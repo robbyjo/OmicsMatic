@@ -1,3 +1,17 @@
+# MapMyCells reference-based cell annotation
+
+250 papers · 572 named tools · 304 validated families (73 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 247 missing labels.
+
+MapMyCells runs Allen's v1.5.5 hierarchical mapper from an H5AD query, reference statistics and markers. Java summarizes assignments, confidence and runners-up. The packaged and original software agreed on all 40,000 taxonomic assignments in Allen's example, the P018 and P158 RNA queries, and the P158 control ATAC gene-activity query.
+
+**Warnings and required actions**
+
+SKIP3 means a required input or the Allen runtime is unavailable. Install v1.5.5 for permitted use and supply the matching reference statistics and markers. For a no-marker FAIL2, check gene identifiers and retry in a new output directory. P018's hosted version, P158's historical RNA labels and the original ATAC gene-activity matrix remain unresolved. Reconstructed ATAC activity totals differed for every historically matched control barcode.
+
+[Command and comparison results](../../literature/mapmycells/WORKFLOW.md)
+
+---
+
 # GWAS benchmarking of enhancer–gene maps
 
 250 papers · 572 named tools · 303 validated families (73 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 248 missing labels.
@@ -2718,7 +2732,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09770-w) · [Pr
 | GraphPad Prism | Most experiments used Prism. The authors evaluated normality and used two-sided tests, Tukey or Šidák comparisons after two-way ANOVA, Tukey comparisons for a nested design, and Dunn comparisons for nonparametric analyses. | Methods / Statistical analysis and reproducibility |
 | GSEA | Used clusterProfiler GSEA on log2-fold-change-ranked differential-expression genes for pathway analysis, separately from overrepresentation analysis. Reported provider label: clusterProfiler 4.10.0. | Methods / Bulk RNA sequencing / Processing and analysis / Pathway analysis |
 | Harmony | Seurat IntegrateLayers used Harmony with the SCT assay to integrate runs before dimensional reduction and clustering. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
-| MapMyCells | The authors submitted their count AnnData to Allen MapMyCells for hierarchical mapping to the 10x Whole Mouse Brain taxonomy CCN20230722. They imported class, subclass and supertype labels into Seurat and excluded neuronal types outside visual cortex. | Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells |
+| MapMyCells | The authors submitted a visual-cortex single-nucleus RNA count matrix to Allen's hierarchical mapper with the 10x Whole Mouse Brain taxonomy CCN20230722. They used class, subclass and supertype annotations for cortical cell selection, then mapped the selected cells again. | Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells |
 | sctransform | Used Seurat 5.1 SCTransform defaults for clustering and visualization after CellRanger 8.0.1 aggregation; differential expression and other analyses used a separately NormalizeData-processed RNA layer. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
 | Seurat | Uses SCTransform for clustering visualization and a separate NormalizeData RNA layer for DE/other analyses; integrates SCT layers with Harmony, attaches MapMyCells labels and runs Wilcoxon FindMarkers with min.pct 0.01 and logFC threshold zero. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
 | STAR | Aligned all bulk RNA-seq samples to mm10 with STAR 2.5.1b using default mapping parameters, then quantified gene expression separately with HOMER before DESeq2 testing. | Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics |
@@ -5787,7 +5801,7 @@ Nature Genetics · 2025-10-29 · [DOI](https://doi.org/10.1038/s41588-025-02368-
 | GenomicRanges | Assigned ChIP-seq peaks to nearest promoters with distanceToNearest(); promoter regions were defined as 2 kb upstream and 200 bp downstream of the TSS. | Methods / ChIP–seq library preparation and analysis |
 | GraphPad Prism | Prism analyzed experimental data, reported as means and standard errors. Main figure captions specify one- or two-tailed unpaired t tests and one- or two-way ANOVA with panel-specific Tukey, Šidák or Fisher comparisons. | Methods / Statistics and reproducibility |
 | Integrative Genomics Viewer (IGV) | Visualized ChIP-seq data with Integrative Genomics Viewer v2.16.0 after mm10 alignment and the stated peak/normalization analysis. | Methods / ChIP–seq library preparation and analysis |
-| MapMyCells | Used MapMyCells for reference cell annotation in the Parse single-cell workflow. | Methods / scATAC-seq and scRNA-seq library preparation and analyses |
+| MapMyCells | The authors used MapMyCells to annotate cells from a scATAC-seq gene-activity matrix and to assign cell identities in a separate scRNA-seq workflow. | Methods / scATAC-seq and scRNA-seq library preparation and analyses |
 | QuPath | Used custom StarDist-based nuclei classification, manual channel-intensity thresholds and exported nuclei measurements for downstream expression summaries. | Methods / Confocal images acquisition and analysis |
 | sctransform | Used SCTransform independently per library with 3000 highly variable genes after Parse Trailmaker 1.4.1 processing against an augmented mm10 reference. | Methods / scATAC-seq and scRNA-seq library preparation and analyses |
 | Seurat | Uses Seurat/Signac for ATAC processing and Seurat RNA filtering, per-library SCT on 3,000 features, dataset integration and cell-type-specific Arc-versus-control FindMarkers tests, with MapMyCells annotations. | Methods / scATAC-seq and scRNA-seq library preparation and analyses |

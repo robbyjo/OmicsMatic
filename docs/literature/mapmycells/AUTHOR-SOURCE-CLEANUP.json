@@ -1,0 +1,107 @@
+{
+  "scope": "MapMyCells public author-source staging only",
+  "verified_published_source_checkpoint": "c1702464c0695a4315c6aedb8750085016584620",
+  "records": [
+    {
+      "feature": "MapMyCells P018 public author-source audit",
+      "published_revision": "c1702464c0695a4315c6aedb8750085016584620",
+      "scratch": "/tmp/omicsmatic-mapmycells-p018-refs-20261206",
+      "removed": {
+        "P018-REFERENCE-LOCK.json": {
+          "bytes": 919,
+          "allocated": 4096,
+          "sha256": "7f5d601ac27197d0889d4c6112b3d7da5ff7fac48a3f53707e0b4beeceff6f7a"
+        },
+        "P018-REFERENCE-GCS.json": {
+          "bytes": 1964,
+          "allocated": 4096,
+          "sha256": "5dd8e4cb52b5b10e2fb6d13ac652d538a2ff649c047a7aa1ca4902f24fc46b06"
+        },
+        "reference_gcs.py": {
+          "bytes": 7926,
+          "allocated": 8192,
+          "sha256": "54ed78680b3d1c9a28d23dcbb281f3f573b7fc915f6f69ed779b0668e82f06c3"
+        },
+        "sources/singlenucleusRNASeq_2.R": {
+          "bytes": 191406,
+          "allocated": 192512,
+          "sha256": "14220e29c85c3079f8697835fa02add37d652319ff543ee0d5d3024425ae21d6"
+        },
+        "sources/41586_2025_9770_MOESM13_ESM.xlsx": {
+          "bytes": 33457,
+          "allocated": 36864,
+          "sha256": "2e12d2e249c9caef10132f8fc873ebb3e7eb1f07ccac7014823f66e46ce442d4"
+        }
+      },
+      "removed_subdirectories": [
+        "sources"
+      ],
+      "removed_scratch_root": true,
+      "logical_file_bytes": 235672,
+      "allocated_bytes_including_directories": 253952,
+      "available_before_bytes": 1685025644544,
+      "available_after_bytes": 1685025898496,
+      "measured_free_space_change_bytes": 253952,
+      "measurements": "Linux statvfs f_bavail multiplied by f_frsize on the containing filesystem, measured in a coordinated cleanup window.",
+      "preserved": "Private scientific runs, original runtimes, unrelated worktrees and other feature work were outside the enumerated scratch root.",
+      "guards": [
+        "Only regular files and directories under the exact root, no symlinks, link count one.",
+        "Working directories, executables and accessible open process file descriptors checked before removal.",
+        "Three local metadata/source-script SHA-256 values matched the published Git revision. Both public input digests matched full immutable-generation readbacks."
+      ],
+      "recovered_sources": {
+        "singlenucleusRNASeq_2.R": "gs://fhs-data/joehanes/omicsmatic/references/mapmycells/P018/source-audit-v1/singlenucleusRNASeq_2.R#1796535856445341",
+        "41586_2025_9770_MOESM13_ESM.xlsx": "gs://fhs-data/joehanes/omicsmatic/references/mapmycells/P018/source-audit-v1/41586_2025_9770_MOESM13_ESM.xlsx#1796535966276863"
+      },
+      "restore_notes": "See P018-AUTHOR-CODE.md for exact generation-specific restoration commands."
+    },
+    {
+      "feature": "MapMyCells P158 public author code release",
+      "published_revision": "c1702464c0695a4315c6aedb8750085016584620",
+      "scratch": "/tmp/omicsmatic-mapmycells-p158-code-20261206",
+      "removed": {
+        "P158-AUTHOR-REFERENCES.json": {
+          "bytes": 1672,
+          "allocated": 4096,
+          "sha256": "a228cfa853cb9608517888e928368210d91adc692366e74224b3d523a25ca2b9"
+        },
+        "P158-LOCK.json": {
+          "bytes": 932,
+          "allocated": 4096,
+          "sha256": "6406880bc19807553f0f065106ab95a78d6c309aba86a7cbf11a951effc1000e"
+        },
+        "sources/2025_Coda_NatureGenetics-v1.1.1.zip": {
+          "bytes": 29262,
+          "allocated": 32768,
+          "sha256": "2a42be3f62ba3f29202c626080899a169d92f103337b3306acd7f7c0b61a21c5"
+        }
+      },
+      "removed_subdirectories": [
+        "sources"
+      ],
+      "removed_scratch_root": true,
+      "logical_file_bytes": 31866,
+      "allocated_bytes_including_directories": 49152,
+      "available_before_bytes": 1685025898496,
+      "available_after_bytes": 1685025947648,
+      "measured_free_space_change_bytes": 49152,
+      "measurements": "Linux statvfs f_bavail multiplied by f_frsize on the containing filesystem, measured in a coordinated cleanup window.",
+      "preserved": "Private scientific runs, original runtimes, unrelated worktrees and other feature work were outside the enumerated scratch root.",
+      "guards": [
+        "Only regular files and directories under the exact root, no symlinks, link count one.",
+        "Working directories, executables and accessible open process file descriptors checked before removal.",
+        "Published source metadata matched the Git revision. The private upload lock was reproduced byte-for-byte from that record. The source ZIP matched its full immutable-generation readback."
+      ],
+      "recovered_sources": {
+        "2025_Coda_NatureGenetics-v1.1.1.zip": "gs://fhs-data/joehanes/omicsmatic/references/mapmycells/P158/source-code-v1/2025_Coda_NatureGenetics-v1.1.1.zip#1796538230320454"
+      },
+      "restore_notes": "Use gcloud storage cp with the object-generation URI under recovered_sources."
+    }
+  ],
+  "measured_free_space_change_bytes": 303104,
+  "allocated_bytes_including_directories": 303104,
+  "logical_file_bytes": 267538,
+  "overall_filesystem_available_before_bytes": 1685025644544,
+  "overall_filesystem_available_after_bytes": 1685025947648,
+  "main_worktree_verification": "The published tools and receipts matched the local worktree and source-staging SHA-256 values before removal. All deletions were on the authorized Linux host in the two listed temporary paths."
+}

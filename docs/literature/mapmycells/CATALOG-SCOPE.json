@@ -1,0 +1,102 @@
+{
+  "status": "upstream-adapter-validated",
+  "paper_notes": {
+    "P018": "All four levels of the authors' second-pass labels were compared with the v1.5.5 replay for 21,144 matched nuclei. Historical name agreements at class, subclass, supertype and cluster were 21,040, 20,952, 20,722, 20,466. The historical hosted build and seed are unknown. The authors' first-run query membership is unresolved.",
+    "P158": "Direct and packaged v1.5.5 agreed on 52,266 RNA cells using raw counts from ten samples and 28,076 cells using per-sample SCT-corrected counts from five overlapping controls. The article reports nine biological samples. GSE299740 supplies no historical RNA barcode labels. For the ATAC control, both software routes agreed on 4,647 filtered barcodes. Relative to the 4,217 deposited subclass assignments, 4,204 reconstructed names and 4,032 bootstrap probabilities matched. The original gene-activity matrix and its GTF annotation revision remain unavailable."
+  },
+  "implementation_scope": "MapMyCells runs Allen's v1.5.5 hierarchical mapper from an H5AD query, reference statistics and markers. Java summarizes assignments, confidence and runners-up. The packaged and original software agreed on all 40,000 taxonomic assignments in Allen's example, the P018 and P158 RNA queries, and the P158 control ATAC gene-activity query.",
+  "required_actions": "SKIP3 means a required input or the Allen runtime is unavailable. Install v1.5.5 for permitted use and supply the matching reference statistics and markers. For a no-marker FAIL2, check gene identifiers and retry in a new output directory. P018's hosted version, P158's historical RNA labels and the original ATAC gene-activity matrix remain unresolved. Reconstructed ATAC activity totals differed for every historically matched control barcode.",
+  "release": "1.5.5",
+  "commit": "d79f2a5a0780170be392da3ba0e7d0eb86a36238",
+  "public_commands": [
+    "mapmycells map",
+    "mapmycells summarize"
+  ],
+  "jar_sha256": "31fb0cb059ed9cd1f5ed3aec5146a1e223022263bd090d2b62a52edf5ee78971",
+  "study_producer": {
+    "jar_sha256": "31fb0cb059ed9cd1f5ed3aec5146a1e223022263bd090d2b62a52edf5ee78971",
+    "jar_bytes": 250126681,
+    "same_as_canonical_control": true,
+    "initial_software_build_commit": "7d8edd4d10e2d907bea1229b14741a7484873af7"
+  },
+  "canonical_example": {
+    "cells": 10000,
+    "genes": 550,
+    "levels": 4,
+    "cell_level_records": 40000,
+    "runner_up_rows": 47278
+  },
+  "P018_historical_labels_matched_of_21144": {
+    "class": 21040,
+    "subclass": 20952,
+    "supertype": 20722,
+    "cluster": 20466
+  },
+  "P158_RNA_query_cells": 52266,
+  "P158_control_comparisons": {
+    "atac_symbol_query": {
+      "accession": "GSM9045358",
+      "cells": 4647,
+      "genes": 21615,
+      "cell_level_rows": 18588,
+      "runner_up_rows": 18258,
+      "original_gene_activity_matrix_available": false
+    },
+    "atac_ensembl_query": {
+      "accession": "GSM9045358",
+      "cells": 4647,
+      "genes": 21615,
+      "cell_level_rows": 18588,
+      "runner_up_rows": 18504,
+      "original_gene_activity_matrix_available": false
+    },
+    "historical_atac_barcodes": 4217,
+    "historical_atac_same_subclass": 4204,
+    "historical_atac_same_probability": 4032,
+    "historical_atac_same_both": 4032,
+    "rna_sct_cells": 28076,
+    "historical_atac_QC_exact_matches": {
+      "qc_raw_activity_total_vs_nCount_RNA": 0,
+      "qc_nonzero_activity_features_vs_nFeature_RNA": 0
+    },
+    "rna_sct_genes": 20339,
+    "rna_sct_levels_checked": 112304
+  },
+  "evidence_sha256": {
+    "BUILD.json": "46487840c0b37a0783d206a0d0d63b85ac1f6db79712699cf7615f5399034d25",
+    "RUNTIME.json": "336e31598cb3a65d4ad81c8e4d0257771a8a0be40bc3d2f6c3129150a667ba39",
+    "REFERENCES.json": "3433a64285f12bd65c210a8d0f920243e2313eed5113089a105e0c6d62fbc88d",
+    "ORIGINAL-COMPARISON.json": "198c03933d5fc5436514be9532bf79100bc18a5dda48fa6c3b11afd770bba1d1",
+    "ORIGINAL-LIMITS.json": "94c8a87fda929fbe3542c707c58b860b88bb618cab0cd3ddd79a2c135f91dde5",
+    "STUDY-COMPARISON.json": "3624580f04250e1ce357a691744a113a103e87bc54281d2780dc2c6e2eac3cc7",
+    "STUDY-REFERENCES.json": "e0f2994bb1452a23cc0cc29d450ced19670cb39f8fffc502d44086f7fbe46a47",
+    "P018-AUTHOR-CODE.json": "b2329a040b652356c4ef561b3fdea48bae769a5c79cea33500c28923d3f52028",
+    "P018-REFERENCE-LOCK.json": "7f5d601ac27197d0889d4c6112b3d7da5ff7fac48a3f53707e0b4beeceff6f7a",
+    "P018-REFERENCE-GCS.json": "5dd8e4cb52b5b10e2fb6d13ac652d538a2ff649c047a7aa1ca4902f24fc46b06",
+    "P158-AUTHOR-REFERENCES.json": "a228cfa853cb9608517888e928368210d91adc692366e74224b3d523a25ca2b9",
+    "P158-ATAC-REFERENCES.json": "6d2759eaa7829249d98776255ddc9f79c65f339a4c4dfacf418797534af81b5b",
+    "P158-ATAC-COMPARISON.json": "ed26d80535ef6b0ec3795d5b23895884cb46665d5c7d71f4cdb5c3a16aa5823b",
+    "P158-ATAC-ENSEMBL-COMPARISON.json": "071430e8bfda82fd0d91f1fc7b92b9900e4b0b3b327d5525d3c638995c512bcc",
+    "P158-ATAC-AUTHOR-COMPARISON.json": "780ce9f3e69071da13fab66768ffd90b7a24c9a9c1db81c2c618ed2edfe55fa2",
+    "P158-RNA-SCT-COMPARISON.json": "b3166be18e2f7730251fcd2ef1e6b2c5f3bd611eb86809e341d7785984552627"
+  },
+  "previous_catalog": "be67d7967d2f32283defc53d2fdfaba96c544e27",
+  "source_role_record": "docs/literature/mapmycells/SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_observations": 0,
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 304,
+    "native": 73,
+    "upstream": 231,
+    "missing_labels": 247,
+    "whole_goal_complete": false
+  }
+}

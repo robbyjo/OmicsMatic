@@ -1,3 +1,17 @@
+# MapMyCells reference-based cell annotation
+
+250 papers · 572 named tools · 304 validated families (73 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 247 missing labels.
+
+MapMyCells runs Allen's v1.5.5 hierarchical mapper from an H5AD query, reference statistics and markers. Java summarizes assignments, confidence and runners-up. The packaged and original software agreed on all 40,000 taxonomic assignments in Allen's example, the P018 and P158 RNA queries, and the P158 control ATAC gene-activity query.
+
+**Warnings and required actions**
+
+SKIP3 means a required input or the Allen runtime is unavailable. Install v1.5.5 for permitted use and supply the matching reference statistics and markers. For a no-marker FAIL2, check gene identifiers and retry in a new output directory. P018's hosted version, P158's historical RNA labels and the original ATAC gene-activity matrix remain unresolved. Reconstructed ATAC activity totals differed for every historically matched control barcode.
+
+[Command and comparison results](../../literature/mapmycells/WORKFLOW.md)
+
+---
+
 # GWAS benchmarking of enhancer–gene maps
 
 250 papers · 572 named tools · 303 validated families (73 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 248 missing labels.
@@ -2609,7 +2623,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | LAVA | 2 | upstream-adapter-validated | Estimate local SNP heritability and bivariate genetic correlations using LAVA 0.1.0 from signed GWAS statistics, reference genotypes, loci and sample overlap. The native hotspot command ranks supplied loci by the number of significant trait pairs. |
 | LOVD | 2 | missing | Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated. |
 | MAJIQ | 2 | upstream-adapter-validated | Licensed MAJIQ V3 builds splice graphs and quantifies per-sample PSI. Java extracts retained-intron identifiers and PSI following the Geuvadis study script. MAJIQTL and the MAJIQ-CAT portal have separate pending records. |
-| MapMyCells | 2 | missing | Reference-taxonomy mapping remains pending. CCN20230722 identifies the taxonomy. The paper does not report a software release. The paper does not specify the mapper release. The two assay inputs need separate qualification. |
+| MapMyCells | 2 | upstream-adapter-validated | MapMyCells runs Allen's v1.5.5 hierarchical mapper from an H5AD query, reference statistics and markers. Java summarizes assignments, confidence and runners-up. The packaged and original software agreed on all 40,000 taxonomic assignments in Allen's example, the P018 and P158 RNA queries, and the P158 control ATAC gene-activity query. |
 | MAPS | 2 | missing | The specific MAPS chromatin-contact pipeline and its AND/XOR/background model remain missing. |
 | MEGAHIT | 2 | missing | A tested implementation of this paper's workflow remains pending. |
 | MetaBAT2 | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |

@@ -7377,12 +7377,14 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "00e8e1fa413a1504c3311fae61d4dcbe08382de5935552c17d52f469c7870208",
-        "use_summary": "The authors submitted their count AnnData to Allen MapMyCells for hierarchical mapping to the 10x Whole Mouse Brain taxonomy CCN20230722. They imported class, subclass and supertype labels into Seurat and excluded neuronal types outside visual cortex.",
+        "use_summary": "The authors submitted a visual-cortex single-nucleus RNA count matrix to Allen's hierarchical mapper with the 10x Whole Mouse Brain taxonomy CCN20230722. They used class, subclass and supertype annotations for cortical cell selection, then mapped the selected cells again.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells)",
-        "implementation_scope_note": "Reference-taxonomy mapping remains pending. CCN20230722 identifies the taxonomy. The paper does not report a software release.",
+        "implementation_scope_note": "All four levels of the authors' second-pass labels were compared with the v1.5.5 replay for 21,144 matched nuclei. Historical name agreements at class, subclass, supertype and cluster were 21,040, 20,952, 20,722, 20,466. The historical hosted build and seed are unknown. The authors' first-run query membership is unresolved.",
         "source_role_qualification": {
-          "record": "docs/literature/cellex/SOURCE-ROLES.json",
-          "attribution": "study methods"
+          "record": "docs/literature/mapmycells/SOURCE-ROLES.json",
+          "operation": "Reference taxonomy assignment",
+          "reported_edition": null,
+          "comparison_record": "docs/literature/mapmycells/STUDY-COMPARISON.json"
         },
         "evidence_source_kind": "primary-jats",
         "version_reported": null,
@@ -71050,9 +71052,15 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "fe4a48372e4d69c8e930c737612330e6dfb203b8e8bad97cb856660c40fa86b0",
-        "use_summary": "Used MapMyCells for reference cell annotation in the Parse single-cell workflow.",
+        "use_summary": "The authors used MapMyCells to annotate cells from a scATAC-seq gene-activity matrix and to assign cell identities in a separate scRNA-seq workflow.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597831/ (section: Methods / scATAC-seq and scRNA-seq library preparation and analyses)",
-        "implementation_scope_note": "Reference annotation is separate from per-library normalization."
+        "implementation_scope_note": "Direct and packaged v1.5.5 agreed on 52,266 RNA cells using raw counts from ten samples and 28,076 cells using per-sample SCT-corrected counts from five overlapping controls. The article reports nine biological samples. GSE299740 supplies no historical RNA barcode labels. For the ATAC control, both software routes agreed on 4,647 filtered barcodes. Relative to the 4,217 deposited subclass assignments, 4,204 reconstructed names and 4,032 bootstrap probabilities matched. The original gene-activity matrix and its GTF annotation revision remain unavailable.",
+        "source_role_qualification": {
+          "record": "docs/literature/mapmycells/SOURCE-ROLES.json",
+          "operation": "Reference taxonomy assignment",
+          "reported_edition": null,
+          "comparison_record": "docs/literature/mapmycells/STUDY-COMPARISON.json"
+        }
       },
       {
         "tool_id": "sctransform",
