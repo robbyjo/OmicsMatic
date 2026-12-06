@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.CompletableFuture;
 import com.google.gson.Gson;
 import com.google.gson.JsonParser;
 
@@ -40,7 +41,7 @@ final class AmpliconSeqOriginal {
         for (String key : List.of("nextflow","rscript")) {
             if (opts.containsKey(key)) parameters.put(key, FollowupSupport.executable(opts.get(key)));
         }
-        Path client = Files.createTempDirectory(stage,"client-");
+        Path client = Files.createTempDirectory(stage.getParent(),".omicsmatic-ampliconseq-runtime-");
         try {
             for (String name : List.of("original.py","release.json")) {
                 try (var data = AmpliconSeqOriginal.class.getResourceAsStream("/org/jlinalg/ampliconseq/" + name)) {
@@ -49,7 +50,7 @@ final class AmpliconSeqOriginal {
                 }
             }
             var request = Map.of("operation",op,"options",parameters,"stage",stage.toString(),
-                "products",products.toString(),"release",client.resolve("release.json").toString());
+                "products",products.toString(),"release",client.resolve("release.json").toString(),"scratch",client.toString());
             Path job = client.resolve("job.json");
             Files.writeString(job,new Gson().toJson(request));
             int timeout = FollowupSupport.integer(opts,"timeout-seconds",0,0,Integer.MAX_VALUE);
@@ -64,10 +65,7 @@ final class AmpliconSeqOriginal {
                 else if (!proc.waitFor(timeout,TimeUnit.SECONDS))
                     throw new IOException("Original ampliconseq exceeded --timeout-seconds " + timeout);
             } finally {
-                if (proc.isAlive()) {
-                    proc.descendants().forEach(ProcessHandle::destroyForcibly);
-                    proc.destroyForcibly().waitFor();
-                }
+                if (proc.isAlive()) stopTree(proc);
             }
             if (proc.exitValue() != 0) {
                 Path error = stage.resolve("runtime-error.txt");
@@ -84,7 +82,27 @@ final class AmpliconSeqOriginal {
             return Map.of("operation",op,"upstream_tag","1.0","verified_result","original-result.json",
                 "worker_sha256",FollowupSupport.hash(client.resolve("original.py")),"warnings",warnings);
         } finally {
-            FollowupSupport.removeTree(client);
+            try {
+                FollowupSupport.removeTree(client);
+            } catch (IOException failure) {
+                throw new IOException("Could not remove private upstream workspace " + client
+                    + ". Check whether a task still has it open before retiring it.", failure);
+            }
+        }
+    }
+
+    private static void stopTree(Process process) throws Exception {
+        List<ProcessHandle> children = process.descendants().toList();
+        for (int i = children.size() - 1; i >= 0; i--) children.get(i).destroyForcibly();
+        process.destroyForcibly();
+        if (!process.waitFor(15, TimeUnit.SECONDS))
+            throw new IOException("An original process did not stop after cancellation");
+        var pending = children.stream().filter(ProcessHandle::isAlive).map(ProcessHandle::onExit)
+            .toArray(CompletableFuture<?>[]::new);
+        try {
+            CompletableFuture.allOf(pending).get(15, TimeUnit.SECONDS);
+        } catch (java.util.concurrent.TimeoutException e) {
+            throw new IOException("An original subprocess did not exit after cancellation. Check the runtime log.", e);
         }
     }
 }

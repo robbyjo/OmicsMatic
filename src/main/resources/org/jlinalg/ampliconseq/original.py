@@ -14,7 +14,7 @@ class Missing(Exception):
     pass
 
 def require_file(value):
-    path=Path(value).resolve()
+    path=Path(value).absolute()
     if not path.is_file():raise Missing("Supply the required file "+str(path))
     return path
 
@@ -95,7 +95,7 @@ def settings_file(value):
         elif k in BOOLS:
             if str(v).lower() not in {"true","false"}:raise ValueError("Expected true/false for "+k)
             settings[k]=str(v).lower()=="true"
-        elif k in PATHS:settings[k]=str((path.parent/str(v)).resolve())
+        elif k in PATHS:settings[k]=str((path.parent/str(v)).absolute())
         elif k in TEXT:settings[k]=str(v)
         else:raise ValueError("Unsupported release setting "+k)
     return settings
@@ -103,7 +103,7 @@ def settings_file(value):
 def samples(opt,work,hashes):
     sheet=require_file(opt["samples"]);cols,rows=table(sheet)
     if not {"ID","Sample"}<=set(cols) or not rows:raise ValueError("Sample sheet requires ID and Sample, with at least one record")
-    directory=Path(opt.get("bam-dir",sheet.parent)).resolve()
+    directory=Path(opt.get("bam-dir",sheet.parent)).absolute()
     alias=work/"alignments";alias.mkdir()
     normalized=work/"samples.tsv"
     with normalized.open("x",encoding="utf-8",newline="") as f:
@@ -208,7 +208,7 @@ def main(job):
     try:
         spec=json.loads(require_file(job["release"]).read_text());source=Path(opt["source"]).resolve()
         hashes=source_files(source,spec)
-        with tempfile.TemporaryDirectory(prefix="ampliconseq-",dir=stage) as temp:
+        with tempfile.TemporaryDirectory(prefix="ampliconseq-",dir=job["scratch"]) as temp:
             work=Path(temp);published=work/"publish";published.mkdir()
             env=os.environ.copy()
             env.update(NXF_ANSI_LOG="false",NXF_DISABLE_CHECK_LATEST="true",NXF_HOME=str(work/"nxf-home"),OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
