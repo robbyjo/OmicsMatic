@@ -61,6 +61,6 @@ java -jar omicsmatic.jar washu render-original --session saved-session.json --ur
 
 For a partially available hub or session, pass `--select-tracks selected.tsv`. Its single column `track_index` uses one-based positions in the saved track order. The renderer records omitted tracks. Use `--url-map tracks.tsv` to resolve saved URLs to restored files on the rendering host.
 
-The original browser is separately provisioned on Linux. Installation and a generation-pinned restore of the public test inputs are available with the setup script and reference receipt. [Runtime installer](../../../tools/literature/washu/original_install.py) · [Reference restore commands](ORIGINAL-REFERENCES.json)
+The original browser is separately provisioned on Linux. Installation and a generation-pinned restore of the public test inputs are available with the setup script and reference receipt. [Installation and render example](ORIGINAL.md) · [Reference restore commands](ORIGINAL-REFERENCES.json)
 
 **Exit 3 means a prerequisite is unavailable.** Read `WARNINGS.md`, restore the named file, index or original runtime, and retry with a new output directory. **Exit 2 means the query or runtime failed.** Check the assembly and coordinate convention, selected track type and upstream diagnostics. Successful queries with partial coverage or upstream fallback retain their results and a warning. Existing output directories are preserved.
