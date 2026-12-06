@@ -1898,9 +1898,15 @@
       "doi": "10.1038/s41586-026-10987-6",
       "tool_id": "maps-contact",
       "evidence_paragraph_sha256": "be45e1d92e47a160bc97cc21a6cdc81a0884080aa2c028d7350532bdcf9e2471",
-      "use_summary": "Called H3K4me3 PLAC-seq interactions with the MAPS pipeline using MACS2-derived anchors, AND/XOR/NOT interaction classes and Poisson-regression modelling.",
-      "implementation_scope_note": "The contact-specific model, downsampling and classification workflow remain missing.",
-      "usage_context": "workflow-orchestration"
+      "use_summary": "Called H3K4me3 PLAC-seq contacts at 2-kb resolution within 2 Mb using the authors’ common anchor set and chromosome-specific Poisson models for AND and XOR interactions.",
+      "implementation_scope_note": "The four published browser tracks recover 555,898 loop coordinates and their scores. The historical caller refit requires controlled reads, the matching 2-kb covariates and the original sampling procedure.",
+      "usage_context": "workflow-orchestration",
+      "analysis_role": "Cell-class-specific H3K4me3 PLAC-seq contacts at 2 kb",
+      "source_role_qualification": {
+        "record": "docs/literature/maps/SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/maps/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/maps/STUDY-COMPARISON.json"
+      }
     },
     {
       "pmcid": "PMC13668669",
@@ -53904,17 +53910,22 @@
       "doi": "10.1038/s41586-025-09890-3",
       "tool_id": "maps-contact",
       "version_reported": null,
-      "analysis_role": "Chromatin loop calling from PLAC-seq",
-      "use_summary": "MAPS called PLAC-seq loops at 10-kb resolution using default parameters. The authors combined those results with the 5-kb ChiaSig and Peakachu predictions.",
-      "implementation_scope_note": "The specific MAPS chromatin-contact pipeline and its AND/XOR/background model remain missing.",
+      "analysis_role": "H3K4me3 PLAC-seq loop calling at 10 kb",
+      "use_summary": "Called H3K4me3 PLAC-seq loops at 10-kb resolution with default MAPS settings for H1 embryonic stem cells and foreskin fibroblasts; the study combined these calls with a separate 5-kb ChiaSig-Peakachu analysis.",
+      "implementation_scope_note": "The published six-column MAPS tables omit fitted statistics. A separate chromosome-21 fit recovered 283 of 290 published HFFc6 contacts and produced 569 additional calls. The 19-input union reproduced both published multi-platform tables.",
       "matched_text": "MAPS",
       "evidence_paragraph_index": 89,
       "evidence_paragraph_sha256": "f6b3e026bbd2a4cd12c8e136effb8def3c040dcef1b3964a83c91f58734c2cc7",
       "evidence_section": "Methods / Identification of chromatin loops in different platforms",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / Identification of chromatin loops in different platforms)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/maps/SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/maps/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/maps/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {

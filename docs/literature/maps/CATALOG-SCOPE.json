@@ -1,0 +1,198 @@
+{
+  "jar_sha256": "44879de402287e304c5136dd0d5a767c04377ca14321e350e8fcf10de6aa71ce",
+  "jar_bytes": 250594346,
+  "source_commit": "7abb4923f60096698f9f346b273b5398399bebe2",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "55d220318f2963dbb690938df62471ad01f1ad3fdfdad90064eb88f668538595",
+    "src/main/java/org/jlinalg/cli/MapsCli.java": "0a5b1760675620e38ae1c8709b9c0904fc31c06e9d24797fb35965cd5d016399",
+    "src/main/java/org/jlinalg/cli/MapsInputs.java": "1f0507f4fa3e7c915a9e42a0a2cc6ef3e073222d638315deff90eafd9a8703f7",
+    "src/main/java/org/jlinalg/cli/MapsPrepare.java": "b96f5a0a07273a02d870d2b9325372cde8b88da4ac617343b16a670e59689061",
+    "src/main/java/org/jlinalg/cli/MapsPeaks.java": "baf81cade7518e812fd5d27a05d9831e5a7da11b13917c4fc21c12730caba403",
+    "src/main/java/org/jlinalg/cli/MapsOriginal.java": "4037e88e124f12cc11ba27abb7a145aef52abb67a29013a88ea3a95e5b621ddd",
+    "src/main/resources/org/jlinalg/omics/maps/MAPS.py": "566d5347caa453b8b745eb847eb972a6467a96ffcc5c13bd9c892a4d85f92ec1",
+    "src/main/resources/org/jlinalg/omics/maps/make_maps_runfile.py": "6fa3206042032fe4a9194acb6b11c8cc2a636dedf494fdca34f7cf8b22e7cd49",
+    "src/main/resources/org/jlinalg/omics/maps/MAPS_regression_and_peak_caller.r": "85e66cc34fc4e06891495c8bb60cbaaad4ecb6e2fbf3cc2caa72ef99e68578c6",
+    "src/main/resources/org/jlinalg/omics/maps/MAPS_peak_formatting.r": "15e582f09133f1c9edd86b0252bbb908aeeffc2392799cc91b8b13c111998ac1",
+    "src/test/java/org/jlinalg/cli/MapsCliTest.java": "883f8d15fa8c56138da787cf143f401eb2e5afd5c3e5bfc850a86a31c98296df",
+    "src/test/java/org/jlinalg/cli/MapsPeaksTest.java": "7ef824b8ef9b495fc9261976d9395b05bd5a9bb4f35e48f48e1e25b4d00b1c0d",
+    "src/test/java/org/jlinalg/cli/MapsPrepareTest.java": "31f4f7fdd7ad3a8a92c24549baf1b8ca4b1a523cf4e5f927417ac883c7952787",
+    ".gitattributes": "ff9d24833560d7f964d6598bf515430b4533ce9de191a03d7ae29a0a97a85a9a",
+    "docs/literature/maps/WORKFLOW.md": "c9715956511f28da18ab9c119bffc8b7b7d1a677ffc3fa8b3133432c3e1c3988",
+    "src/main/resources/META-INF/licenses/maps.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "tools/literature/maps/qualify_package.py": "9fe7c8006e20882115b9c1878350be9f896757e1a27c070021cec2b4cf06b5f2",
+    "tools/literature/maps/check_relative_input.py": "7ddb31a98ba8121d7877ccf8bdf37bcbed6eff3a17a00f66b76bbfadf8a57e3e"
+  },
+  "public_commands": [
+    "maps prepare",
+    "maps call-peaks",
+    "maps format-peaks",
+    "maps prepare-original",
+    "maps fit-call-original",
+    "maps format-peaks-original"
+  ],
+  "native_commands": [
+    "maps prepare",
+    "maps call-peaks",
+    "maps format-peaks"
+  ],
+  "upstream_commands": [
+    "maps prepare-original",
+    "maps fit-call-original",
+    "maps format-peaks-original"
+  ],
+  "original_runtime": {
+    "original_version": "0dfac91b74f465f49b130ef3007de1857d62ba66",
+    "example_revision": "21222de72b30457365af378a84e27a9b05f86e36",
+    "python": {
+      "python": "3.9.7",
+      "numpy": "1.21.4",
+      "pandas": "1.3.4"
+    },
+    "r": {
+      "R": "4.6.2",
+      "VGAM": "1.1-14",
+      "MASS": "7.3-65",
+      "data.table": "1.18.99"
+    },
+    "released_data_table_comparator": "1.18.6.1"
+  },
+  "original_references": {
+    "original_files": 133,
+    "reference_bytes": 25344000,
+    "reference_generation": "1796559591238392"
+  },
+  "original_scopes": {
+    "prepared_rows": 12885,
+    "same_resolution_earlier_5kb_BEDPE": {
+      "earlier_rows": 47,
+      "current_rows": 37,
+      "shared_anchors": 37,
+      "earlier_only": 10,
+      "current_only": 0,
+      "shared_with_equal_count": 0,
+      "shared_with_equal_class": 30,
+      "shared_with_equal_summit": 35
+    },
+    "fitted_model_files": {
+      "pospoisson": 40,
+      "negbinom-chr1-5": 10,
+      "filtered-autosomes": 38
+    },
+    "fitted_rows": {
+      "pospoisson": 10468,
+      "negbinom-chr1-5": 3550,
+      "filtered-autosomes": 10309
+    },
+    "final_interaction_rows": {
+      "pospoisson": 54,
+      "negbinom-chr1-5": 13,
+      "filtered-autosomes": 54
+    },
+    "archived_final_10kb_interactions": 54,
+    "historical_fitted_fields_above_tolerance": {
+      "expected": 6554,
+      "p_val": 6552,
+      "expected2": 6562,
+      "ratio2": 6562,
+      "p_val_reg2": 6558,
+      "p_bonferroni": 6558,
+      "fdr": 6585
+    },
+    "earlier_5kb_BEDPE": {
+      "earlier": 47,
+      "later": 54,
+      "shared_anchors": 0,
+      "earlier_only": 47,
+      "later_only": 54
+    },
+    "retained_original_failures": {
+      "full_negbinom": {
+        "upstream_exit": 1,
+        "packaged_exit": 2,
+        "prominent_warning": true,
+        "upstream_diagnostic": "theta.ml"
+      },
+      "filter_with_X": {
+        "upstream_exit": 1,
+        "packaged_exit": 2,
+        "prominent_warning": true,
+        "upstream_diagnostic": "character string or connection"
+      }
+    }
+  },
+  "paper_comparisons": {
+    "P003": {
+      "published_MAPS_pairs": {
+        "H1": 32302,
+        "HFF": 22855
+      },
+      "published_unions": {
+        "H1": 141365,
+        "HFF": 146140
+      },
+      "complete_chr21_contacts": 1328383,
+      "chromosome_only_calls": 852,
+      "historical_chr21_calls": 290,
+      "shared": 283,
+      "historical_only": 7,
+      "reanalysis_only": 569,
+      "historical_full_study_replayed": false
+    },
+    "P046": {
+      "published_interactions": {
+        "vRG": 136389,
+        "oRG": 144089,
+        "OPC": 140297,
+        "MG": 135123
+      },
+      "exactly_recovered_interactions": 555898,
+      "peak_intervals": 24167,
+      "anchor_bins": 47412,
+      "positive_infinite_browser_scores": 23,
+      "historical_original_refit": false
+    }
+  },
+  "study_reference_objects": 67,
+  "study_reference_bytes": 147318206,
+  "evidence_sha256": {
+    "SOURCE-ROLES.json": "3bb3081bf88ee8148585c5ae55c17952245797e1f765263c3d03e85b0bcec025",
+    "BUILD.json": "cdb57ffb9d0410f6a6722e4ba44604acdf0e43ff081a3b41997afe2c203b24cd",
+    "RUNTIME.json": "a5120471181873bb204094b36076ea218f799a6dcb3a1036cbba0d7361a65009",
+    "REFERENCES.json": "2b95e126e63597814a616c00663d82c581611422501f70598d3ea7c18b5d7cf0",
+    "RELATIVE-INPUT.json": "994c5a1e6ea956a7b3233cdee7b91b2a98b1bfd51083e647baa51329f1b364ff",
+    "ORIGINAL-COMPARISON.json": "57cda5e65bdbc20ef3e27d801df078b4f8b6e325678cd8ba3ef0ad1f585da6c3",
+    "ORIGINAL-EDGES.json": "d1b6f5ae1d015fa59270ffcbfe6ff5631da73caf33a7a5d34c8002cd5fd35f80",
+    "ORIGINAL-PREPARE-EDGE.json": "cc8c28a0e1b95c1345881a6c5e0c8cf10ad0ca3cdfbd7bbfc45ee49cb606f68a",
+    "ORIGINAL-FIVE-KB.json": "69ea88f42b537dc6c038cff844a671577d5d28b2a17bfb802477dce0d6aa2e82",
+    "ORIGINAL-EXPLICIT-FILTER.json": "0054ddefe29068241426e693495c05d2d1da2cb95d8dedbc3fabcdd907b7ed82",
+    "STUDY-REFERENCES.json": "83bc2ff0e2f696d547508a2420e46eac1b5e17deef95e9d8fdd547c81b8eac62",
+    "STUDY-COMPARISON.json": "82fe8f12111c693f159e66325c0c0d6626f9bd5725f1cc56d09dd8f0ac0b19f3"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 313,
+    "native": 82,
+    "upstream": 231,
+    "missing_labels": 238,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "7fe035c6e061e7f920334db876409df4e78e3200",
+  "source_role_record": "docs/literature/maps/SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "Native Java prepares AND and XOR model tables from chromosome-specific PLAC-seq contact files, genomic features and one-dimensional enrichment peaks. It filters fitted contacts, groups nearby bin pairs, classifies peak clusters and writes BEDPE interactions with cluster summits. The original programs support both preparation and peak formatting, and fit positive Poisson or negative binomial regressions separately for each chromosome and anchor class.",
+  "required_actions": "Supply chromosome-matched long BEDPE and short BED reads, anchor peaks, genomic features and a common bin size. SKIP3 lists a missing file or original runtime; install Python/pandas or R with VGAM, MASS and data.table for the indicated stage. FAIL2 reports an invalid table or a model or clustering failure. If zero contacts clear the fitted thresholds, inspect source counts and assay coverage. Use a new output directory to retry.",
+  "paper_notes": {
+    "P003": "The published six-column MAPS tables omit fitted statistics. A separate chromosome-21 fit recovered 283 of 290 published HFFc6 contacts and produced 569 additional calls. The 19-input union reproduced both published multi-platform tables.",
+    "P046": "The four published browser tracks recover 555,898 loop coordinates and their scores. The historical caller refit requires controlled reads, the matching 2-kb covariates and the original sampling procedure."
+  }
+}

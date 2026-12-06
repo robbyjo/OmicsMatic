@@ -1,3 +1,17 @@
+# MAPS contact preparation, regression and peak calling
+
+250 papers · 572 named tools · 313 validated families (82 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 238 missing labels.
+
+Native Java prepares AND and XOR model tables from chromosome-specific PLAC-seq contact files, genomic features and one-dimensional enrichment peaks. It filters fitted contacts, groups nearby bin pairs, classifies peak clusters and writes BEDPE interactions with cluster summits. The original programs support both preparation and peak formatting, and fit positive Poisson or negative binomial regressions separately for each chromosome and anchor class.
+
+**Warnings and required actions**
+
+Supply chromosome-matched long BEDPE and short BED reads, anchor peaks, genomic features and a common bin size. SKIP3 lists a missing file or original runtime; install Python/pandas or R with VGAM, MASS and data.table for the indicated stage. FAIL2 reports an invalid table or a model or clustering failure. If zero contacts clear the fitted thresholds, inspect source counts and assay coverage. Use a new output directory to retry.
+
+[Command and comparison results](../../literature/maps/WORKFLOW.md)
+
+---
+
 # GTEx expression aggregation and QTL phenotype preparation
 
 250 papers · 572 named tools · 312 validated families (81 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 239 missing labels.
@@ -2736,7 +2750,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | LOVD | 2 | missing | Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated. |
 | MAJIQ | 2 | upstream-adapter-validated | Licensed MAJIQ V3 builds splice graphs and quantifies per-sample PSI. Java extracts retained-intron identifiers and PSI following the Geuvadis study script. MAJIQTL and the MAJIQ-CAT portal have separate pending records. |
 | MapMyCells | 2 | upstream-adapter-validated | MapMyCells runs Allen's v1.5.5 hierarchical mapper from an H5AD query, reference statistics and markers. Java summarizes assignments, confidence and runners-up. The packaged and original software agreed on all 40,000 taxonomic assignments in Allen's example, the P018 and P158 RNA queries, and the P158 control ATAC gene-activity query. |
-| MAPS | 2 | missing | The specific MAPS chromatin-contact pipeline and its AND/XOR/background model remain missing. |
+| MAPS | 2 | native-subset-validated | Native Java prepares AND and XOR model tables from chromosome-specific PLAC-seq contact files, genomic features and one-dimensional enrichment peaks. It filters fitted contacts, groups nearby bin pairs, classifies peak clusters and writes BEDPE interactions with cluster summits. The original programs support both preparation and peak formatting, and fit positive Poisson or negative binomial regressions separately for each chromosome and anchor class. |
 | MEGAHIT | 2 | missing | A tested implementation of this paper's workflow remains pending. |
 | MetaBAT2 | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | MetaboAnalyst | 2 | upstream-adapter-validated | Native two-group protein t-tests and published-table threshold checks, with an upstream MetaboAnalyst workflow for imputation, normalization and release-specific test behavior. |

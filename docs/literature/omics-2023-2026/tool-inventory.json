@@ -36005,21 +36005,47 @@
     "name": "MAPS",
     "pattern": "(?<![A-Za-z0-9_])(?:(?-i:MAPS))(?![A-Za-z0-9_])",
     "role": "PLAC-seq chromatin-interaction calling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The specific MAPS chromatin-contact pipeline and its AND/XOR/background model remain missing.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MapsCli.java",
+    "coverage_note": "Native Java prepares AND and XOR model tables from chromosome-specific PLAC-seq contact files, genomic features and one-dimensional enrichment peaks. It filters fitted contacts, groups nearby bin pairs, classifies peak clusters and writes BEDPE interactions with cluster summits. The original programs support both preparation and peak formatting, and fit positive Poisson or negative binomial regressions separately for each chromosome and anchor class.",
     "paper_count": 2,
     "papers": [
       "P003",
       "P046"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The specific MAPS chromatin-contact pipeline and its AND/XOR/background model remain missing.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MapsCli.java",
+    "implementation_scope": "Native Java prepares AND and XOR model tables from chromosome-specific PLAC-seq contact files, genomic features and one-dimensional enrichment peaks. It filters fitted contacts, groups nearby bin pairs, classifies peak clusters and writes BEDPE interactions with cluster summits. The original programs support both preparation and peak formatting, and fit positive Poisson or negative binomial regressions separately for each chromosome and anchor class.",
+    "validation_note": "Supply chromosome-matched long BEDPE and short BED reads, anchor peaks, genomic features and a common bin size. SKIP3 lists a missing file or original runtime; install Python/pandas or R with VGAM, MASS and data.table for the indicated stage. FAIL2 reports an invalid table or a model or clustering failure. If zero contacts clear the fitted thresholds, inspect source counts and assay coverage. Use a new output directory to retry.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "public_commands": [
+      "maps prepare",
+      "maps call-peaks",
+      "maps format-peaks",
+      "maps prepare-original",
+      "maps fit-call-original",
+      "maps format-peaks-original"
+    ],
+    "native_commands": [
+      "maps prepare",
+      "maps call-peaks",
+      "maps format-peaks"
+    ],
+    "upstream_commands": [
+      "maps prepare-original",
+      "maps fit-call-original",
+      "maps format-peaks-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/maps/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/maps/SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/maps/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "metaboanalyst",

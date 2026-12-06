@@ -1,3 +1,17 @@
+# MAPS contact preparation, regression and peak calling
+
+250 papers · 572 named tools · 313 validated families (82 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 238 missing labels.
+
+Native Java prepares AND and XOR model tables from chromosome-specific PLAC-seq contact files, genomic features and one-dimensional enrichment peaks. It filters fitted contacts, groups nearby bin pairs, classifies peak clusters and writes BEDPE interactions with cluster summits. The original programs support both preparation and peak formatting, and fit positive Poisson or negative binomial regressions separately for each chromosome and anchor class.
+
+**Warnings and required actions**
+
+Supply chromosome-matched long BEDPE and short BED reads, anchor peaks, genomic features and a common bin size. SKIP3 lists a missing file or original runtime; install Python/pandas or R with VGAM, MASS and data.table for the indicated stage. FAIL2 reports an invalid table or a model or clustering failure. If zero contacts clear the fitted thresholds, inspect source counts and assay coverage. Use a new output directory to retry.
+
+[Command and comparison results](../../literature/maps/WORKFLOW.md)
+
+---
+
 # GTEx expression aggregation and QTL phenotype preparation
 
 250 papers · 572 named tools · 312 validated families (81 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 239 missing labels.
@@ -2510,7 +2524,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09890-3) · [Pr
 | Integrative Genomics Viewer (IGV) | Plotted the CUT&amp;Run chromatin profile with IGV and the WashU browser across the reported chromosome2 interval20404583–58108703. | Methods / Chromatin dataset processing |
 | Leiden | Partitioned chromatin-loop neighbor graphs at resolution 0.5, varying k from 50 to 2,000 in steps of 50, then combined the partitions. | Methods / UMAP projection and clustering of chromatin loops |
 | MACS | Generated CUT&amp;RUN peaks and P-value tracks with MACS3 after hg38 Bowtie2 alignment. Compared SPIN-state signal with the genome-wide expectation using log2(mean state signal / mean genome signal). | Methods / Processing other epigenomic data |
-| MAPS | MAPS called PLAC-seq loops at 10-kb resolution using default parameters. The authors combined those results with the 5-kb ChiaSig and Peakachu predictions. | Methods / Identification of chromatin loops in different platforms |
+| MAPS | Called H3K4me3 PLAC-seq loops at 10-kb resolution with default MAPS settings for H1 embryonic stem cells and foreskin fibroblasts; the study combined these calls with a separate 5-kb ChiaSig-Peakachu analysis. | Methods / Identification of chromatin loops in different platforms |
 | Peakachu | Peakachu learned chromatin contact patterns from GM12878 loops and predicted loops in H1 and HFFc6 Hi-C and Micro-C maps at 2, 5 and 10 kb. The ChIA-PET analysis trained chromosome-held-out models on ChiaSig loops at 2 and 5 kb, and the PLAC-seq analysis used 5-kb predictions. | Methods / Identification of chromatin loops in different platforms |
 | RSEM | Estimated gene-level expected counts from alignment BAM files using RSEM; NOIseq separately normalized them to RPKM. | Methods / Categorization of genes by expression levels |
 | SAMtools | The authors used SAMtools for alignment quality filtering in both assays and for duplicate and blacklist filtering in CUT&amp;Run. They attributed coverage calculations to other tools. | Methods / Chromatin dataset processing |
@@ -3519,7 +3533,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 | Louvain | Clustered outer radial glial cell profiles with Seurat 5.4.0 after neighbor construction on 30 components, removed low-UMI clusters and repeated clustering. | Methods / scRNA-seq analysis of oRG |
 | LS-GKM | Trained a gapped-kmer SVM with LS-GKM gkmtrain and wgkm kernel t=4, held chromosome 2 out for evaluation, retrained and used gkmpredict on all 11-mers for deltaSVM scoring. | Methods / Training the GKM model |
 | MACS | Identified cell-type H3K4me3 anchor peaks for the MAPS PLAC-seq pipeline using MACS2 with human genome shortcut, broad mode, disabled local lambda and broad cutoff 0.01 on short-distance interaction reads; merged anchors and evaluated replicates before contact modelling. | Methods / PLAC-seq library creation and analysis |
-| MAPS | Called H3K4me3 PLAC-seq interactions with the MAPS pipeline using MACS2-derived anchors, AND/XOR/NOT interaction classes and Poisson-regression modelling. | Methods / PLAC-seq library creation and analysis |
+| MAPS | Called H3K4me3 PLAC-seq contacts at 2-kb resolution within 2 Mb using the authors’ common anchor set and chromosome-specific Poisson models for AND and XOR interactions. | Methods / PLAC-seq library creation and analysis |
 | Revvity Harmony | Built-in Harmony software on the Opera Phenix Plus identified nuclei and quantified condensed Ki67 puncta in images. | Methods / Immunocytochemistry |
 | RSEM | Performed strand-specific RSEM quantification against GENCODE 38 after STAR alignment to hg38. | Methods / RNA-seq library creation and analysis |
 | scCODA | Used scCODA for differential cell-composition analysis. | Methods / scRNA-seq analysis of oRG |
