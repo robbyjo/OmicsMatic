@@ -1,3 +1,17 @@
+# Native scHiCluster contact imputation
+
+250 papers · 571 named tools · 298 validated families (71 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 252 missing labels.
+
+Native Java reads raw cis counts from fixed-resolution Cooler groups, including single cells in scool files. It applies scHiCluster 1.3.2 Gaussian smoothing, random walk with restart and symmetric normalization, and writes a float32 Cooler with window-level convergence diagnostics.
+
+**Warnings and required actions**
+
+Inspect windows that reached the 30-iteration limit. For study reconstruction, filter cis contacts at greater than 2,500 bp before binning and use the reported distances. The studies did not specify the historical imputation window and step sizes. P053 group loop calling requires separate inputs.
+
+[Command and comparison results](../../literature/schicluster/WORKFLOW.md)
+
+---
+
 # Original FastTree phylogenetic inference
 
 250 papers · 571 named tools · 297 validated families (70 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 253 missing labels.

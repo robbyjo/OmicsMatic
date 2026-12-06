@@ -1,3 +1,17 @@
+# Native scHiCluster contact imputation
+
+250 papers · 571 named tools · 298 validated families (71 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 252 missing labels.
+
+Native Java reads raw cis counts from fixed-resolution Cooler groups, including single cells in scool files. It applies scHiCluster 1.3.2 Gaussian smoothing, random walk with restart and symmetric normalization, and writes a float32 Cooler with window-level convergence diagnostics.
+
+**Warnings and required actions**
+
+Inspect windows that reached the 30-iteration limit. For study reconstruction, filter cis contacts at greater than 2,500 bp before binning and use the reported distances. The studies did not specify the historical imputation window and step sizes. P053 group loop calling requires separate inputs.
+
+[Command and comparison results](../../literature/schicluster/WORKFLOW.md)
+
+---
+
 # Original FastTree phylogenetic inference
 
 250 papers · 571 named tools · 297 validated families (70 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 253 missing labels.
@@ -3512,7 +3526,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06819-6) · [Pr
 | MACS | Called cross-species pseudobulk ATAC peaks with MACS2, reporting BAMPE, shift -75, extension 150, q-value 0.1, bedGraph/SPMR and summits. Extended summits to 500 bases, applied score-per-million at least 2 and excluded blacklist/low-mappability regions before comparative analysis. | Methods / ATAC–seq peak calling and filtering |
 | Picard | Listed Picard alongside SAMtools for alignment-file processing and quality control in the cross-species methylome pipeline. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
 | SAMtools | The methylome workflow names SAMtools and Picard together for processing and QC of aligned BAM files. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
-| scHiCluster | scHiCluster imputed intrachromosomal contact matrices for individual neocortex cells. The authors used 100-kb, 25-kb and 10-kb matrices for compartments, boundaries and loops, respectively, and called loops in aggregated cell groups at 10 kb. | Methods / Cell- and cluster-level 3D genome analysis / Generating the chromatin contact matrix and imputation |
+| scHiCluster | The authors imputed single-cell cis maps in four mammalian neocortices with scHiCluster 1.3.2 at 100, 25 and 10 kb. They also called loops in aggregated groups with call_loop at 10 kb. | Methods / Cell- and cluster-level 3D genome analysis / Generating the chromatin contact matrix and imputation |
 | sctransform | Used Seurat 4 SCTransform with 3000 highly variable genes; DoubletFinder removed the top ten percent per sample and Harmony/orthologue/RPCA integration followed. | Methods / 10x multiome sequence data processing and clustering |
 | Seurat | Runs SCT/PCA, Harmony correction, Louvain/UMAP and reference annotation of multiome RNA; integrates orthologous genes across species by RPCA and maps paired-tag RNA to study references. | Methods / 10x multiome sequence data processing and clustering |
 | t-SNE | Used openTSNE to visualize principal components from selected cluster-enriched methylome features, alongside a UMAP view. | Methods / Methylome clustering |
@@ -3692,7 +3706,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06805-y) · [Pr
 | SAMtools | The single-cell methylome workflow paired SAMtools 1.9 with Picard for BAM processing and quality control. | Methods / Mapping and primary QC |
 | Scanpy | Supported iterative Leiden clustering at reported low resolutions. | Methods / Methylome clustering analysis / Methylome clustering |
 | SCENIC+ | Scanned DMRs with the SCENIC+ motif-cluster resource and Cluster-Buster, then applied cisTarget enrichment separately to positively and negatively correlated DMRs using NES &gt; 3 and leading-edge motif assignment. | Methods / GRN analysis / DMR motif scan and TF motif enrichment analysis |
-| scHiCluster | Imputed contact matrices using convolution and random-walk restart. | Methods / Cell and cluster-level chromatin conformation analysis / Generation of the chromatin contact matrix and imputation |
+| scHiCluster | The authors used scHiCluster 1.3.2 to smooth single-cell cis matrices and apply random walk with restart. The 100, 25 and 10 kb maps supported compartment, domain-boundary and variable-interaction analyses, respectively. | Methods / Cell and cluster-level chromatin conformation analysis / Generation of the chromatin contact matrix and imputation |
 | Seurat | Adapted anchor finding/scoring for methylome–transcriptome integration. | Methods / Atlas-level data integration and cluster annotation / Integration of methylome and transcriptome profiles |
 | SkyPilot | Provisioned cloud analysis environments for large tensor workflows. | Methods / Analysis infrastructures |
 | Snakemake | Constructed pipelines for large-scale computation alongside ALLCools, Xarray and dask; the tensor datasets were stored as Zarr on Google Cloud Platform. | Methods / Analysis infrastructures |

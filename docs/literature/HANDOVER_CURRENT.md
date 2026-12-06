@@ -1,6 +1,10 @@
 # Omics toolbox handover, 2026-12-05
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **297 tool families** have validated operations, including 70 native Java families and 227 upstream integrations. All 2,964 cataloged paper–tool observations have individually reviewed sources. The inventory lists 571 named tools, including 253 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](fasttree/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **298 tool families** have validated operations, including 71 native Java families and 227 upstream integrations. All 2,964 cataloged paper–tool observations have individually reviewed sources. The inventory lists 571 named tools, including 252 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](schicluster/REGISTRY.json)
+
+scHiCluster 1.3.2 single-cell cis imputation is available in Java. Comparisons cover one named public mouse cell per paper and the full length of chromosome 19 at 100, 25 and 10 kb. All 1,481,425 scores and their coordinates matched upstream exactly. The original studies' window and step sizes remain unknown. P053 group-level loop calling still needs the group moment matrices. [Command and warnings](schicluster/WORKFLOW.md) · [Study comparisons](schicluster/STUDY-COMPARISON.json)
+
+CellProfiler is a candidate for the next image-analysis integration. The P040 lymph-node study provides its analysis projects, images and segmentation masks. Begin with one complete image and compare its segmentation and per-cell measurements against the authors' release. [P040 source data](https://doi.org/10.5281/zenodo.20038486)
 
 FastTree 2.1.10 and 2.1.11 now have a tested tree-inference command. P017's protein command is documented, its historical codon-tree invocation remains unresolved, and the P026 paper tree was not replayed. P037’s reconstruction recovered four cultured-isolate clades and 15 distance ranks. Absolute branch distances differed and the 11 study MAGs were absent. [Commands](fasttree/WORKFLOW.md) · [Study scope and source evidence](fasttree/SOURCE-ROLES.json) · [P037 reconstruction](fasttree/P037.md)
 

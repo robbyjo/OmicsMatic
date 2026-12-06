@@ -124,6 +124,8 @@ dependencies {
     implementation 'org.apache.commons:commons-compress:1.28.0'
     implementation 'org.apache.commons:commons-csv:1.14.1'
     implementation 'io.jhdf:jhdf:0.16.0'
+    // The HDF5 writer works independently of Nujan's optional NetCDF conversion API.
+    implementation('eu.hoefel:nujan:1.4.7') { exclude group: 'edu.ucar', module: 'cdm-core' }
     implementation 'org.apache.httpcomponents.client5:httpclient5:5.6.4'
     implementation 'org.knowm.xchart:xchart:4.0.4'
     implementation 'de.erichseifert.vectorgraphics2d:VectorGraphics2D:0.13'

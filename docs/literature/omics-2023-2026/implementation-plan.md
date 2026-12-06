@@ -1,3 +1,17 @@
+# Native scHiCluster contact imputation
+
+250 papers · 571 named tools · 298 validated families (71 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 252 missing labels.
+
+Native Java reads raw cis counts from fixed-resolution Cooler groups, including single cells in scool files. It applies scHiCluster 1.3.2 Gaussian smoothing, random walk with restart and symmetric normalization, and writes a float32 Cooler with window-level convergence diagnostics.
+
+**Warnings and required actions**
+
+Inspect windows that reached the 30-iteration limit. For study reconstruction, filter cis contacts at greater than 2,500 bp before binning and use the reported distances. The studies did not specify the historical imputation window and step sizes. P053 group loop calling requires separate inputs.
+
+[Command and comparison results](../../literature/schicluster/WORKFLOW.md)
+
+---
+
 # Original FastTree phylogenetic inference
 
 250 papers · 571 named tools · 297 validated families (70 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 253 missing labels.
@@ -2550,7 +2564,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | SAW | 2 | missing | Uppercase SAW is the named Stereo-seq pipeline. P117 reports7.0.0/GRCh38; P094 leaves its edition unstated. Source, license and runtime require separate review before permitted installation. |
 | scCODA | 2 | upstream-adapter-validated | Fit scCODA 0.1.9 models to sample-by-cell-type counts with the original CPU HMC runtime. Native Java aggregates cell annotations and recalculates posterior inclusion, credible effects, expected counts and fold changes at a chosen expected FDR. |
 | scds | 2 | upstream-adapter-validated | Per-sample scds doublet detection with native Java CXDS scoring and an original 1.18.0 runtime for boosted scores, hybrid scores and estimated calls. |
-| scHiCluster | 2 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
+| scHiCluster | 2 | native-subset-validated | Native Java reads raw cis counts from fixed-resolution Cooler groups, including single cells in scool files. It applies scHiCluster 1.3.2 Gaussian smoothing, random walk with restart and symmetric normalization, and writes a float32 Cooler with window-level convergence diagnostics. |
 | scrattch.bigcat | 2 | upstream-adapter-validated | Original BIGCAT 0.0.5 build_dend, plot_constellation, i_harmonize, iter_clust_big, find_doublet_by_marker, select_N_markers, map_cells_knn_big and impute_cross_big across explicitly selected 2023/R4.2 and 2022/R4.1 profiles. Original Parquet/FBM/Annoy preparation, all-training-cell centroid cross-validation, constellation assembly and explicit post-integration SPN selection. Author commits, P058 edition, unreported settings, manual biological decisions, reciprocal correspondence, live R-object identity and paper reproduction remain unqualified. |
 | scrattch.mapping | 2 | upstream-adapter-validated | Unchanged original v0.2 public run_mapping_on_taxonomy with complete caller-prepared TaxFN/Annoy assets, correlation distance and serial blocks; dense/dgCMatrix queries. Full original bootstrap aggregation and saved returns/RNG/conditions. Scientific template/marker discovery, MapMyCells service, downstream paper-specific summaries, unknown paper options and biological reproduction are not qualified. |
 | SnapATAC | 2 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |

@@ -1,0 +1,83 @@
+{
+  "jar_bytes": 249609826,
+  "jar_sha256": "f7eabd6dbaae44a822c2fd2d59eb0d92dabb67821821d653f6d2de17f2c1aacc",
+  "build": {
+    "java": "Eclipse Temurin 21.0.4+7",
+    "gradle": "9.7.1",
+    "tasks": [
+      "executableJar",
+      "test"
+    ],
+    "flags": [
+      "--no-daemon",
+      "--no-configuration-cache",
+      "--max-workers=1"
+    ],
+    "tests": "JUnit 5",
+    "jdistlib_sha256": "8b50aaa11d2cbd512525e0d74f8e609f40db9f4fc179ccb7a885a82257e0ac81",
+    "hdf5_writer": {
+      "coordinate": "eu.hoefel:nujan:1.4.7",
+      "sha256": "0b09eee3916f641940c52535acee6ecfed5e1d269ed192d5dc62f27c2ce6be98",
+      "source": "https://repo.maven.apache.org/maven2/eu/hoefel/nujan/1.4.7/"
+    }
+  },
+  "junit": {
+    "org.jlinalg.cli.ScHiClusterCliTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.hic.ScHiClusterImputationTest": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "extra_cli_coverage": [
+    "reads an all-filtered zero-pixel Cooler and restores isolated-bin self loops",
+    "rejects a non-ASCII chromosome label with FAIL2 before committing any results"
+  ],
+  "packaged_cli_exit_codes": {
+    "command_help": 0,
+    "impute_help": 0,
+    "missing_input": 3,
+    "retry_existing_dir": 2,
+    "unrecognized_option": 2
+  },
+  "upstream_numerical_fixtures": {
+    "upstream_commit": "300a134b8fb0b5a7ad2bf3d445908e9c388c3cb6",
+    "impute_chromosome_py_sha256": "911fd97a999fbe582902b6ce68acacc53f9d8b96627f81cae476d781d9c5ff14",
+    "numpy": "1.16.4",
+    "scipy": "1.3.0",
+    "input": "seven-bin symmetric Cooler matrix supplied to the original impute_chromosome function via in-memory fetch and a captured write_coo output",
+    "comparison": "sorted upper-triangle coordinates, values (absolute tolerance 2e-6), iteration diagnostics, window starts, strict cutoff, isolated bins, distance and restart shortcuts"
+  },
+  "sha256_source": {
+    "build.gradle": "dff54b1a9e33955d2dea581bb6db41456ca0a99d5b3c2284fff79339013c9af2",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "5e339d8b71937997885668ecaf16f03c04cafef9340276594bcdc6112ae4ec8c",
+    "src/main/java/org/jlinalg/cli/ScHiClusterCli.java": "4106e70a3768df4dd8623c6da253f307e588360d4db204e1cbdbcf64aea67764",
+    "src/main/java/org/jlinalg/cli/ScHiClusterCooler.java": "ba9a628308278af4d591a7f36de5114c44e604e6b1a57f7f71ed7c10256144db",
+    "src/main/java/org/jlinalg/cli/ScHiClusterCoolerWriter.java": "a765c6b5f47b6ad50ff56a69daeac23793df0cbd2d30fe96c08ac7a50aef378a",
+    "src/main/java/org/jlinalg/hic/ScHiClusterImputation.java": "5babbdb49c44e79905ad2d78db97a863bc58813e51932bf54af3cfbf40208a6f",
+    "src/main/resources/META-INF/licenses/nujan.txt": "fbf9f994cead12bbd329025d244e5093c3e0a2e88006ff84c9639db33793f8c5",
+    "src/test/java/org/jlinalg/cli/ScHiClusterCliTest.java": "00b4b75462a8dfcad89126a8f5cc84e942bef01b2e96e3579dfd6a77e5394eba",
+    "src/test/java/org/jlinalg/hic/ScHiClusterImputationTest.java": "f531e49ebadf2526fab5c1c00704bf6790c86cd2d536f91b9d90a8afd4ab7c98"
+  },
+  "sha256_packaged_class": {
+    "org/jlinalg/cli/JLinAlgCli.class": "bc14a585acd2732c2bdfa5104c27f898a8ff2bcdb9ff5fcf4f77b507c4b4a5c0",
+    "org/jlinalg/cli/ScHiClusterCli.class": "0693e1762406db83a22b99b5a8cab85c454015807c494049d957c4ba4e2e26fd",
+    "org/jlinalg/cli/ScHiClusterCooler$Chromosome.class": "328706b924ac9b59f908f776762fd426f53a0063d8fe645389f951c2c9b96c61",
+    "org/jlinalg/cli/ScHiClusterCooler$Pixels.class": "24b2bb11f8e5e94d3d992d1a2de2a7adfb6506644d37beace154113a958a7fea",
+    "org/jlinalg/cli/ScHiClusterCooler.class": "05043fffc64e436df816c0e99aac87257441a86dee395708f2ecda28db441710",
+    "org/jlinalg/cli/ScHiClusterCoolerWriter.class": "f33060a02b505fa20b263020c40ab00fa391e7ecbf5d80d2b4e9581bb76c4e21",
+    "org/jlinalg/hic/ScHiClusterImputation$Options.class": "f796b67f085f4bb66095e975f493c1ea4371bf661f26257e2f6f6d19ba7925c0",
+    "org/jlinalg/hic/ScHiClusterImputation$Result.class": "fe707cc3a275909955526993236ab7846773c322bb9e2b214f92a00ee8fcbc72",
+    "org/jlinalg/hic/ScHiClusterImputation$Row.class": "2e9f1d595945951fcba273ad832fa9bc7a3babae0294878be1e9e1f5c4a168aa",
+    "org/jlinalg/hic/ScHiClusterImputation$Scratch.class": "1ad4cbdb42b86e0f2bdabc09ec313852d2511ffa86973b38669c3740c1166b16",
+    "org/jlinalg/hic/ScHiClusterImputation$Walk.class": "401c328a8c2836b891c5355fb653b9fd69c22bd1b072bef2e73a95b746c3b7ff",
+    "org/jlinalg/hic/ScHiClusterImputation$Window.class": "55f03c1049f1d111542211c5b80495c757b30921128de6ee751bc06dad6c401f",
+    "org/jlinalg/hic/ScHiClusterImputation.class": "2f914529217f4ffd8a3517526222beaca639a1076e50d60a8ddb69b61b16da51"
+  }
+}

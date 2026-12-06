@@ -36587,21 +36587,29 @@
     "name": "scHiCluster",
     "pattern": "\\bscHiCluster\\b",
     "role": "Single-cell chromosome-conformation imputation and analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ScHiClusterCli.java",
+    "coverage_note": "Native Java reads raw cis counts from fixed-resolution Cooler groups, including single cells in scool files. It applies scHiCluster 1.3.2 Gaussian smoothing, random walk with restart and symmetric normalization, and writes a float32 Cooler with window-level convergence diagnostics.",
     "paper_count": 2,
     "papers": [
       "P053",
       "P061"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ScHiClusterCli.java",
+    "implementation_scope": "Native Java reads raw cis counts from fixed-resolution Cooler groups, including single cells in scool files. It applies scHiCluster 1.3.2 Gaussian smoothing, random walk with restart and symmetric normalization, and writes a float32 Cooler with window-level convergence diagnostics.",
+    "validation_note": "Inspect windows that reached the 30-iteration limit. For study reconstruction, filter cis contacts at greater than 2,500 bp before binning and use the reported distances. The studies did not specify the historical imputation window and step sizes. P053 group loop calling requires separate inputs.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "source_role_qualification": "docs/literature/schicluster/SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/schicluster/WORKFLOW.md",
+    "current_qualification": "docs/literature/schicluster/ORIGINAL-COMPARISON.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "rctd",
