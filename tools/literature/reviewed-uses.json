@@ -12210,11 +12210,16 @@
       "doi": "10.1038/s41586-025-09873-4",
       "tool_id": "omnipath",
       "evidence_paragraph_sha256": "f9c422f4b10222c4d49f8c638b42bff23691fe2deee0963a0edccef563e75de9",
-      "use_summary": "Used OmniPath through Squidpy together with its CellPhoneDB integration to identify time-dependent receptor–ligand interactions, followed by temporal Spearman correlations, Bonferroni correction and visualization.",
-      "implementation_scope_note": "The paragraph establishes interaction-resource/integration use; it does not establish a standalone OmniPath client, exact database snapshot or extraction/mapping settings. Preserve the separate Squidpy implementation and downstream temporal statistics rather than assigning them to an OmniPath runtime.",
+      "use_summary": "The authors used Squidpy with OmniPath and CellPhoneDB to examine candidate ligand–receptor interactions at each time point. Their downstream temporal analysis used Spearman correlation and Bonferroni correction.",
+      "implementation_scope_note": "On the complete pooled mouse expression matrix, the packaged operations reproduced two original network tables and the ordered pairs under Squidpy 1.6.1’s min and all complex policies. The original client returned only the undirected pairs on mixed CellPhoneDB inputs. The comparisons used dated reference captures, uppercased symbols and the original OmniPath 1.0.12 client. The paper’s historical database, per-time-point inference and temporal statistics remain outside this qualification.",
       "usage_context": "interaction-resource-through-Squidpy",
       "version_reported_near_name": null,
-      "supporting_evidence": []
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "record": "docs/literature/omnipath/SOURCE-ROLES.json",
+        "observed_resource_context": "Squidpy ligand–receptor inference",
+        "comparison_record": "docs/literature/omnipath/P010.json"
+      }
     },
     {
       "pmcid": "PMC12695644",
@@ -12295,11 +12300,16 @@
       "doi": "10.1038/s41588-024-01900-w",
       "tool_id": "omnipath",
       "evidence_paragraph_sha256": "23eafa4ba6db3f74dc7d7546cea631ce8377f3f22ede4e3be2431aacd14d8da9",
-      "use_summary": "Obtained regulatory interaction evidence from OmniPath and DoRothEA for transcription-factor–target links, combining curated knowledge, ChIP-seq, motif and expression evidence in the effector-gene investigation. Expression-informed interactions use TCGA tumors or GTEx normal tissues.",
-      "implementation_scope_note": "This role concerns a regulatory interaction resource, not a demonstrated OmniPath ligand–receptor communication run or client invocation. Exact resource snapshots, confidence cutoffs and extraction commands are unstated. Do not attribute all combined DoRothEA/OmniPath evidence to OmniPath alone or treat expression-inferred links as experimental proof.",
+      "use_summary": "The study used OmniPath and DoRothEA as sources of transcription-factor–target evidence for candidate colorectal cancer risk genes. The authors reported using oncoEnrichR v1.4.2.1 for the gene-list analysis.",
+      "implementation_scope_note": "The native TF-target command matched all 16 original ordered tables for two public gene lists and the global and pan-cancer collections. These include one-endpoint evidence and both-endpoint display networks. The union’s pan-cancer set recovered 31 of 31 readable Supplementary Figure 7 labels and its global set recovered 49 of 50. Both contained extra candidates. The exact supplementary figure network, provider-specific attribution and TF-activity scores would require separate evidence.",
       "usage_context": "transcription-factor-target-evidence-resource",
       "version_reported_near_name": null,
-      "supporting_evidence": []
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "record": "docs/literature/omnipath/SOURCE-ROLES.json",
+        "observed_resource_context": "gene evidence in the oncoEnrichR analysis",
+        "comparison_record": "docs/literature/omnipath/P169-COMPARISON.json"
+      }
     },
     {
       "pmcid": "PMC13600946",
@@ -12392,10 +12402,18 @@
       "tool_id": "dorothea",
       "evidence_paragraph_sha256": "23eafa4ba6db3f74dc7d7546cea631ce8377f3f22ede4e3be2431aacd14d8da9",
       "use_summary": "Obtained transcription-factor–target regulatory interactions from the DoRothEA and OmniPath resources, using evidence from curated literature, ChIP-seq peaks, binding-site motifs and expression-inferred interactions. The expression evidence derives from TCGA tumors or GTEx normal tissues.",
-      "implementation_scope_note": "The resource snapshot, confidence-level selection, extraction commands and exact allocation of evidence between DoRothEA and OmniPath are unspecified. This is resource reuse, not a demonstrated DoRothEA/VIPER transcription-factor activity fit or ligand–receptor inference. Expression-inferred links remain distinct from experimentally confirmed regulatory effects.",
+      "implementation_scope_note": "P169 reused DoRothEA and OmniPath regulatory evidence. Use omnipath tf-target for reporting and graph tables from the matched oncoEnrichR collections. A separate DoRothEA regulon import would require source-specific edges, identifiers and grades. The paper describes regulatory evidence retrieval.",
       "usage_context": "tf-target-regulatory-evidence-resource",
       "version_reported_near_name": null,
-      "supporting_evidence": []
+      "supporting_evidence": [],
+      "shared_validated_operation": {
+        "family": "omnipath",
+        "command": "omnipath tf-target",
+        "source": "src/main/java/org/jlinalg/cli/OmniPathCli.java",
+        "evidence": "docs/literature/omnipath/P169-COMPARISON.json",
+        "guide": "docs/literature/omnipath/WORKFLOW.md",
+        "new_family_credit": 0
+      }
     },
     {
       "pmcid": "PMC11798877",
@@ -17597,10 +17615,18 @@
           "paragraph_sha256": "28d71cf404534fc00e29007cb45e0002d11facd89a5cc7899c68ef79c20348ff"
         }
       ],
-      "implementation_scope_note": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
+      "implementation_scope_note": "Use omnipath tf-target for the TF-target reports and display networks from the validated global and pan-cancer collections. P169 also used oncoEnrichR v1.4.2.1 for cancer and drug associations, synthetic lethality, gene fitness and protein interactions. Those analyses remain pending for this package.",
       "uncertainties": [
         "Exact executed source/deployed server, complete author inputs and unreported caller settings remain unknown."
-      ]
+      ],
+      "shared_validated_operation": {
+        "family": "omnipath",
+        "command": "omnipath tf-target",
+        "source": "src/main/java/org/jlinalg/cli/OmniPathCli.java",
+        "evidence": "docs/literature/omnipath/P169-COMPARISON.json",
+        "guide": "docs/literature/omnipath/WORKFLOW.md",
+        "new_family_credit": 0
+      }
     },
     {
       "paper_id": "P042",

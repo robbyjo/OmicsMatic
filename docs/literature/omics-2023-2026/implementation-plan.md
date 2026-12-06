@@ -1,3 +1,17 @@
+# OmniPath signaling and regulatory interactions
+
+250 papers · 572 named tools · 305 validated families (74 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 246 missing labels.
+
+OmniPath now prepares expression-supported ligand–receptor pairs and source evidence for Squidpy, and reports transcription-factor–target evidence and graph tables from oncoEnrichR collections. Native Java implements both operations. The packaged original Python client also reconstructs intercellular networks from three captured resource responses.
+
+**Warnings and required actions**
+
+Supply dated interaction and annotation snapshots with their resource licenses. SKIP3 identifies a missing input or runtime. For FAIL2, check required fields, policy and identifiers, then retry in a new directory. Check WARNINGS.md on successful mixed-direction runs. In the CellPhoneDB control the original client returned the same 483 pairs as the undirected-only input. Running directed rows separately recovered 1,644 additional pairs. Split inputs by direction and inspect both outputs before interpreting coverage. The full academic capture contained only directed rows. P010’s historical resource and P169’s exact figure inputs remain unresolved.
+
+[Command and comparison results](../../literature/omnipath/WORKFLOW.md)
+
+---
+
 # MapMyCells reference-based cell annotation
 
 250 papers · 572 named tools · 304 validated families (73 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 247 missing labels.
@@ -2631,7 +2645,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MetaSTAAR | 2 | upstream-adapter-validated | MetaSTAAR 0.9.6.3 cohort null models, score statistics, sparse trait-weighted LD and annotation-weighted rare-variant meta-analysis. |
 | MultiQC | 2 | upstream-adapter-validated | MultiQC 1.35 aggregation of explicit FastQC ZIP/Cutadapt JSON inputs; exact sample naming and raw read totals checked across colliding original basenames; AI/version checks/uploads disabled |
 | NanoSeq | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
-| OmniPath | 2 | missing | Primary P010 uses OmniPath through Squidpy; this resource use does not establish standalone CellPhoneDB, OmniPath client or generic Java interaction parity. |
+| OmniPath | 2 | native-subset-validated | OmniPath now prepares expression-supported ligand–receptor pairs and source evidence for Squidpy, and reports transcription-factor–target evidence and graph tables from oncoEnrichR collections. Native Java implements both operations. The packaged original Python client also reconstructs intercellular networks from three captured resource responses. |
 | PAL2NAL | 2 | native-subset-validated | Native Java v14/v14.1-matching protein-guided codon back-translation through pal2nal-tools. Complete UTF-8 protein FASTA/CLUSTAL and 1..128 DNA/RNA FASTA files; explicit headers, ID/order pairing, placement, exact/relaxed matching, genetic code, normalization, selection, filters, verification thresholds and capacities. Complete raw snapshots, per-cell DNA coordinates, original flanks and every triplet drop remain available. Filtered/expanded FASTA and opaque-ID sequential PHYLIP/CLUSTAL exports are checked; portable verification recomputes the complete mapping and result. No external PAL2NAL runtime or analysis-time installation. Original table 10, initiator and uppercase universal-stop filter differences remain explicit; optional selected-v14-table filtering is a named native departure. Current-source Windows/Linux workflow is available; older released0.3.7 executables lack this command. No full original web/HTML/unknown-residue/partial-splice behavior, inferred author options, PAML inference or full-paper equivalence. Read PAL2NAL_WORKFLOW.md. |
 | Palantir | 2 | upstream-adapter-validated | Original Palantir1.4.4/1.4.6 diffusion maps, trajectory and combined coordinate workflows with explicit float64 PCA/multiscale inputs, DataFrame versus coordinate-only AnnData interface, roots, terminal/waypoint policies, backend, scientific parameters and seeds. Native Java audits observed kernel equations, transition/eigenpair residuals, exact native multiscale coordinates, scaling, version-specific weights, Markov/absorption equations, projection, preclip entropy, original below0.01 clipping and complete TSV exports. Neighbors, ARPACK, RNG, graph/waypoint/root/terminal selection and trajectory fitting remain original upstream, not an independent refit. No expression normalization/HVG/PCA fitting, gene trends, unreported paper edition/options or whole-paper reproduction. P024 selects a maximum correlation over200 roots; P094 uses diffusion space upstream of scFates, not a demonstrated Palantir fate workflow. Read PALANTIR_WORKFLOW_DEVELOPMENT.md. |
 | PeptideProphet | 2 | upstream-adapter-validated | Original PeptideProphet fits and filters MSFragger pepXML using separate or pooled models. |
@@ -2730,7 +2744,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | DEXSeq | 1 | missing | The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access. |
 | DIRECT-NET | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
 | DiscoDivas | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
-| DoRothEA | 1 | missing | P169 reuses regulatory evidence alongside OmniPath. It does not demonstrate a DoRothEA/VIPER activity fit; the resource snapshot and confidence selection remain unspecified. |
+| DoRothEA | 1 | missing | P169 reused DoRothEA and OmniPath regulatory evidence. Use omnipath tf-target for reporting and graph tables from the matched oncoEnrichR collections. A separate DoRothEA regulon import would require source-specific edges, identifiers and grades. The paper describes regulatory evidence retrieval. |
 | DOSE | 1 | upstream-adapter-validated | Explicit original legacy DOSE4.5.0 generic ORA/GSEA in a separate sealed library;the main current4.6.0 dependency profile is unchanged. Multilevel/simple/DOSE permutation choices,annotated-query denominator and exact original core-enrichment helper audited. A negative first-hit boundary can exclude the first hit,and ES0 can retain a nonempty raw-helper core. No silent downgrade,DOSE3.24.2 parity,online annotation or full-paper reconstruction. See ENRICHMENT_WORKFLOWS.md |
 | DREME | 1 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
 | DropEst | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
@@ -2830,7 +2844,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | NS-Forest | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | NucFreq | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | Numbat | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
-| oncoEnrichR | 1 | missing | Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred. |
+| oncoEnrichR | 1 | missing | Use omnipath tf-target for the TF-target reports and display networks from the validated global and pan-cancer collections. P169 also used oncoEnrichR v1.4.2.1 for cancer and drug associations, synthetic lethality, gene fitness and protein interactions. Those analyses remain pending for this package. |
 | OncoScore | 1 | missing | Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred. |
 | PADLOC | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | Peakachu | 1 | missing | A tested implementation of this paper's workflow remains pending. |

@@ -1,3 +1,17 @@
+# OmniPath signaling and regulatory interactions
+
+250 papers · 572 named tools · 305 validated families (74 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 246 missing labels.
+
+OmniPath now prepares expression-supported ligand–receptor pairs and source evidence for Squidpy, and reports transcription-factor–target evidence and graph tables from oncoEnrichR collections. Native Java implements both operations. The packaged original Python client also reconstructs intercellular networks from three captured resource responses.
+
+**Warnings and required actions**
+
+Supply dated interaction and annotation snapshots with their resource licenses. SKIP3 identifies a missing input or runtime. For FAIL2, check required fields, policy and identifiers, then retry in a new directory. Check WARNINGS.md on successful mixed-direction runs. In the CellPhoneDB control the original client returned the same 483 pairs as the undirected-only input. Running directed rows separately recovered 1,644 additional pairs. Split inputs by direction and inspect both outputs before interpreting coverage. The full academic capture contained only directed rows. P010’s historical resource and P169’s exact figure inputs remain unresolved.
+
+[Command and comparison results](../../literature/omnipath/WORKFLOW.md)
+
+---
+
 # MapMyCells reference-based cell annotation
 
 250 papers · 572 named tools · 304 validated families (73 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 247 missing labels.
@@ -2557,7 +2571,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09873-4) · [Pr
 | Fiji/ImageJ | Processed cell images and enhanced contrast in Flamingo/DAPI channels before multiplication into a synthetic nuclear image used to train and apply a separate StarDist3D model. | Methods / Cell culture and transfection |
 | FlowJo | Postacquisition flow-cytometry analysis with gating and threshold schemes shown in supplementary figures. | Methods / Flow cytometry |
 | Harmony | The authors integrated blood T-cell samples within each age group using RunHarmony on PCs 1–20 with orig.ident. They used the resulting reduction for neighbours and UMAP and recalculated a T-cell subset embedding. | Methods / scRNA-seq analysis of circulating T cells |
-| OmniPath | Used OmniPath through Squidpy together with its CellPhoneDB integration to identify time-dependent receptor–ligand interactions, followed by temporal Spearman correlations, Bonferroni correction and visualization. | Methods / Receptor–ligand analysis |
+| OmniPath | The authors used Squidpy with OmniPath and CellPhoneDB to examine candidate ligand–receptor interactions at each time point. Their downstream temporal analysis used Spearman correlation and Bonferroni correction. | Methods / Receptor–ligand analysis |
 | Scanpy | Normalized and scaled STARmap profiles using stated standard Scanpy procedures before a hierarchical three-level marker-based k-means annotation. | Methods / STARmap data analysis |
 | Seurat | Processes blood T cells with normalization, VST features, scaling, PCA, Harmony-based neighbors/UMAP/clusters and FindAllMarkers; a separate TIL workflow uses Seurat RNA/ADT objects and CLR ADT normalization. | Methods / scRNA-seq analysis of circulating T cells |
 | Squidpy | Used Squidpy for CellPhoneDB/OmniPath receptor-ligand inference across time points; temporal correlation was a separate downstream calculation. | Methods / Receptor–ligand analysis |
@@ -6042,7 +6056,7 @@ Nature Genetics · 2024-09-16 · [DOI](https://doi.org/10.1038/s41588-024-01900-
 | MELODI Presto | Surveyed semantic subject-predicate-object literature triples in MELODI Presto, accessed 3 April 2024, with the candidate gene list as subject and colorectal cancer as object, complementing OncoScore. This is not the presto single-cell Wilcoxon/AUC R package. | Methods / Gene evidence |
 | Nextflow | Processed ChIPmentation with nf-core/chipseq1.2.1 and Omni-ATAC with nf-core/atacseq1.2.1, both as Nextflow pipelines with reported default parameters. | Methods / ChIPmentation |
 | nf-core | Used nf-core/chipseq 1.2.1 with default parameters for five histone marks and CTCF in six colorectal-cancer cell lines, and nf-core/atacseq 1.2.1 with default parameters for Omni-ATAC in eight cell lines. BAMs from the ChIP workflow were subsequently binarized for a separate ChromHMM 1.24 chromatin-state analysis. | Methods / ChIPmentation |
-| OmniPath | Obtained regulatory interaction evidence from OmniPath and DoRothEA for transcription-factor–target links, combining curated knowledge, ChIP-seq, motif and expression evidence in the effector-gene investigation. Expression-informed interactions use TCGA tumors or GTEx normal tissues. | Methods / Gene evidence |
+| OmniPath | The study used OmniPath and DoRothEA as sources of transcription-factor–target evidence for candidate colorectal cancer risk genes. The authors reported using oncoEnrichR v1.4.2.1 for the gene-list analysis. | Methods / Gene evidence |
 | oncoEnrichR | Characterized candidate gene sets with oncoEnrichR1.4.2.1, including cancer/drug associations, synthetic lethality, gene fitness and protein interactions. The results discussion draws on Open Targets and DepMap; this is not the separate Enrichr pathway-enrichment step. | Methods / Gene evidence |
 | OncoScore | Ranked candidate target genes by cancer association using literature mining in OncoScore1.30.0; used a score of21.09 as the stated novelty threshold. This analysis is separate from the MELODI Presto literature survey. | Methods / Gene evidence |
 | PEER | Used probabilistic-estimation-of-expression-residuals-adjusted expression for Matrix eQTL analysis in the SOCCS and GTEx colorectal datasets, accounting for age, sex, batch and hidden covariates equal to one quarter of each sample size. | Methods / eQTLs and SMR |

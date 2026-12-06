@@ -1,0 +1,135 @@
+{
+  "status": "native-subset-validated",
+  "implementation_scope": "OmniPath now prepares expression-supported ligand–receptor pairs and source evidence for Squidpy, and reports transcription-factor–target evidence and graph tables from oncoEnrichR collections. Native Java implements both operations. The packaged original Python client also reconstructs intercellular networks from three captured resource responses.",
+  "required_actions": "Supply dated interaction and annotation snapshots with their resource licenses. SKIP3 identifies a missing input or runtime. For FAIL2, check required fields, policy and identifiers, then retry in a new directory. Check WARNINGS.md on successful mixed-direction runs. In the CellPhoneDB control the original client returned the same 483 pairs as the undirected-only input. Running directed rows separately recovered 1,644 additional pairs. Split inputs by direction and inspect both outputs before interpreting coverage. The full academic capture contained only directed rows. P010’s historical resource and P169’s exact figure inputs remain unresolved.",
+  "public_commands": [
+    "omnipath ligrec",
+    "omnipath tf-target",
+    "omnipath intercell"
+  ],
+  "paper_notes": {
+    "P010": "On the complete pooled mouse expression matrix, the packaged operations reproduced two original network tables and the ordered pairs under Squidpy 1.6.1’s min and all complex policies. The original client returned only the undirected pairs on mixed CellPhoneDB inputs. The comparisons used dated reference captures, uppercased symbols and the original OmniPath 1.0.12 client. The paper’s historical database, per-time-point inference and temporal statistics remain outside this qualification.",
+    "P169": "The native TF-target command matched all 16 original ordered tables for two public gene lists and the global and pan-cancer collections. These include one-endpoint evidence and both-endpoint display networks. The union’s pan-cancer set recovered 31 of 31 readable Supplementary Figure 7 labels and its global set recovered 49 of 50. Both contained extra candidates. The exact supplementary figure network, provider-specific attribution and TF-activity scores would require separate evidence."
+  },
+  "P010_pooled_preparation": {
+    "academic": {
+      "resource_filter": null,
+      "license_request": "academic",
+      "network_rows": 12210,
+      "columns": 45,
+      "expressed_pairs_by_complex_policy": {
+        "min": 1284,
+        "all": 1293
+      }
+    },
+    "cellphonedb": {
+      "resource_filter": "CellPhoneDB",
+      "license_request": "commercial",
+      "network_rows": 483,
+      "columns": 48,
+      "expressed_pairs_by_complex_policy": {
+        "min": 24,
+        "all": 26
+      }
+    }
+  },
+  "P169_original_table_comparisons": {
+    "figure4": {
+      "global": {
+        "tables": {
+          "tf-targets.tsv": 8598,
+          "one-endpoint.tsv": 8478,
+          "network-edges.tsv": 120,
+          "network-nodes.tsv": 56
+        },
+        "matched_visible_nodes": 25,
+        "visible_nodes": 50,
+        "checked_directed_edges": 14,
+        "matched_directed_edges": 3
+      },
+      "pancancer": {
+        "tables": {
+          "tf-targets.tsv": 1813,
+          "one-endpoint.tsv": 1787,
+          "network-edges.tsv": 26,
+          "network-nodes.tsv": 25
+        },
+        "matched_visible_nodes": 14,
+        "visible_nodes": 31,
+        "checked_directed_edges": 15,
+        "matched_directed_edges": 8
+      }
+    },
+    "figure4_and_supplementary_table6": {
+      "global": {
+        "tables": {
+          "tf-targets.tsv": 143158,
+          "one-endpoint.tsv": 139327,
+          "network-edges.tsv": 150,
+          "network-nodes.tsv": 84
+        },
+        "matched_visible_nodes": 49,
+        "visible_nodes": 50,
+        "checked_directed_edges": 14,
+        "matched_directed_edges": 14
+      },
+      "pancancer": {
+        "tables": {
+          "tf-targets.tsv": 7784,
+          "one-endpoint.tsv": 7469,
+          "network-edges.tsv": 150,
+          "network-nodes.tsv": 84
+        },
+        "matched_visible_nodes": 31,
+        "visible_nodes": 31,
+        "checked_directed_edges": 15,
+        "matched_directed_edges": 15
+      }
+    }
+  },
+  "mixed_direction_diagnostic": {
+    "mixed_returned_exactly_undirected_id_symbol_pairs": true,
+    "directed_only_unique_id_symbol_pairs": 1648,
+    "undirected_only_unique_id_symbol_pairs": 483,
+    "directed_only_pairs_absent_from_mixed": 1644
+  },
+  "jar_sha256": "7c52a9196cb9fd3b508adb8832dc0e7cc3270adf6564338785673893994cb14f",
+  "jar_bytes": 250160247,
+  "evidence_sha256": {
+    "BUILD.json": "0f38b6f63745033977ce157fde046dd3ecb29059b6e1a2bacd6492c8a0b514bd",
+    "P010.json": "93f4f6233f72d5a69c8543fe927296abd384906b65d0fa33140a316766e8c14d",
+    "P169-COMPARISON.json": "4084381db2de9abc4a122f80fd205833da3acb28a369b94d0bf46ef660becda4",
+    "P010-SOURCES.json": "ba3f559d00b319dabcbfec024d4bda14f8a0143eb30688236e55a705bbda8a5b",
+    "P010-DIAGNOSTICS.json": "0be168f861a5a87cd366bda5978031e4ac626ee814508150867869ef5adf763e",
+    "DIRECTION-WARNING.json": "5049e7742fb0d75489efce1c158b27336e8b1054187e9504f0a5bcba5710dffd",
+    "P169-FOLLOWUP-JAR.json": "36d7abc80927ad624435d39c13089fe60aa4d8bffa8c8a17327671d037f2ff31",
+    "P010-REFERENCES.json": "48008b851d516e9967f7dcfbcd8879ddbedbc235e6d02250fada9ceb731121e7",
+    "P010-RUNTIME.json": "34288afaf459f713491a3c1ecb0f02874c72c81c77f9a1753ec1cb91275681c2",
+    "P169-REFERENCES.json": "07140911d70c843b34bbc492a1b686a4c1e64d6c353909ac094a2270d7031346",
+    "P169-QUERY-RESOLUTION.tsv": "b7befa3b82bd44949af0e664ad0e8d719eafa65948ec555140121d2732afa3f4"
+  },
+  "related_P169_family_notes_without_additional_credit": {
+    "dorothea": "P169 reused DoRothEA and OmniPath regulatory evidence. Use omnipath tf-target for reporting and graph tables from the matched oncoEnrichR collections. A separate DoRothEA regulon import would require source-specific edges, identifiers and grades. The paper describes regulatory evidence retrieval.",
+    "oncoenrichr": "Use omnipath tf-target for the TF-target reports and display networks from the validated global and pan-cancer collections. P169 also used oncoEnrichR v1.4.2.1 for cancer and drug associations, synthetic lethality, gene fitness and protein interactions. Those analyses remain pending for this package."
+  },
+  "previous_catalog": "8e9b0a8a1f13037b0bcfdf0460d06200033db571",
+  "source_role_record": "docs/literature/omnipath/SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "new_observations": 0,
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 305,
+    "native": 74,
+    "upstream": 231,
+    "missing_labels": 246,
+    "whole_goal_complete": false
+  }
+}

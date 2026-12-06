@@ -36209,18 +36209,31 @@
     "name": "OmniPath",
     "pattern": "\\bOmniPath\\b",
     "role": "Curated signaling-interaction resource",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Primary P010 uses OmniPath through Squidpy; this resource use does not establish standalone CellPhoneDB, OmniPath client or generic Java interaction parity.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/OmniPathCli.java",
+    "coverage_note": "OmniPath now prepares expression-supported ligand–receptor pairs and source evidence for Squidpy, and reports transcription-factor–target evidence and graph tables from oncoEnrichR collections. Native Java implements both operations. The packaged original Python client also reconstructs intercellular networks from three captured resource responses.",
     "paper_count": 2,
     "papers": [
       "P010",
       "P169"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Primary P010 uses OmniPath through Squidpy; this resource use does not establish standalone CellPhoneDB, OmniPath client or generic Java interaction parity.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/OmniPathCli.java",
+    "implementation_scope": "OmniPath now prepares expression-supported ligand–receptor pairs and source evidence for Squidpy, and reports transcription-factor–target evidence and graph tables from oncoEnrichR collections. Native Java implements both operations. The packaged original Python client also reconstructs intercellular networks from three captured resource responses.",
+    "validation_note": "Supply dated interaction and annotation snapshots with their resource licenses. SKIP3 identifies a missing input or runtime. For FAIL2, check required fields, policy and identifiers, then retry in a new directory. Check WARNINGS.md on successful mixed-direction runs. In the CellPhoneDB control the original client returned the same 483 pairs as the undirected-only input. Running directed rows separately recovered 1,644 additional pairs. Split inputs by direction and inspect both outputs before interpreting coverage. The full academic capture contained only directed rows. P010’s historical resource and P169’s exact figure inputs remain unresolved.",
+    "source_role_qualification": "docs/literature/omnipath/SOURCE-ROLES.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "public_commands": [
+      "omnipath ligrec",
+      "omnipath tf-target",
+      "omnipath intercell"
+    ],
+    "current_documentation": "docs/literature/omnipath/WORKFLOW.md",
+    "current_qualification": "docs/literature/omnipath/CATALOG-SCOPE.json",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "apbs",
@@ -39964,15 +39977,26 @@
     "role": "TF-target regulatory evidence resource",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "P169 reuses regulatory evidence alongside OmniPath. It does not demonstrate a DoRothEA/VIPER activity fit; the resource snapshot and confidence selection remain unspecified.",
+    "coverage_note": "P169 reused DoRothEA and OmniPath regulatory evidence. Use omnipath tf-target for reporting and graph tables from the matched oncoEnrichR collections. A separate DoRothEA regulon import would require source-specific edges, identifiers and grades. The paper describes regulatory evidence retrieval.",
     "paper_count": 1,
     "papers": [
       "P169"
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "P169 reuses regulatory evidence alongside OmniPath. It does not demonstrate a DoRothEA/VIPER activity fit; the resource snapshot and confidence selection remain unspecified.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "P169 reused DoRothEA and OmniPath regulatory evidence. Use omnipath tf-target for reporting and graph tables from the matched oncoEnrichR collections. A separate DoRothEA regulon import would require source-specific edges, identifiers and grades. The paper describes regulatory evidence retrieval.",
+    "validation_note": "See the P169 TF-target comparison for the shared operation.",
+    "superseded_coverage_notes": [
+      "P169 reuses regulatory evidence alongside OmniPath. It does not demonstrate a DoRothEA/VIPER activity fit; the resource snapshot and confidence selection remain unspecified."
+    ],
+    "shared_validated_operation": {
+      "family": "omnipath",
+      "command": "omnipath tf-target",
+      "source": "src/main/java/org/jlinalg/cli/OmniPathCli.java",
+      "evidence": "docs/literature/omnipath/P169-COMPARISON.json",
+      "guide": "docs/literature/omnipath/WORKFLOW.md",
+      "new_family_credit": 0
+    }
   },
   {
     "id": "lush-dnaseq",
@@ -44297,19 +44321,30 @@
     "role": "Cancer-focused gene-set characterization and functional/drug evidence",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
+    "coverage_note": "Use omnipath tf-target for the TF-target reports and display networks from the validated global and pan-cancer collections. P169 also used oncoEnrichR v1.4.2.1 for cancer and drug associations, synthetic lethality, gene fitness and protein interactions. Those analyses remain pending for this package.",
     "paper_count": 1,
     "papers": [
       "P169"
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
-    "validation_note": "All250 primary sources searched; use-specific roles, versions and reported settings reviewed. No runtime/implementation credit.",
+    "implementation_scope": "Use omnipath tf-target for the TF-target reports and display networks from the validated global and pan-cancer collections. P169 also used oncoEnrichR v1.4.2.1 for cancer and drug associations, synthetic lethality, gene fitness and protein interactions. Those analyses remain pending for this package.",
+    "validation_note": "See the P169 TF-target comparison for the shared operation.",
     "source_roles_reviewed": 1,
     "new_scoped_integration_credit": 0,
     "whole_tool_qualified": false,
-    "whole_paper_reproduced": false
+    "whole_paper_reproduced": false,
+    "superseded_coverage_notes": [
+      "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred."
+    ],
+    "shared_validated_operation": {
+      "family": "omnipath",
+      "command": "omnipath tf-target",
+      "source": "src/main/java/org/jlinalg/cli/OmniPathCli.java",
+      "evidence": "docs/literature/omnipath/P169-COMPARISON.json",
+      "guide": "docs/literature/omnipath/WORKFLOW.md",
+      "new_family_credit": 0
+    }
   },
   {
     "id": "intogen",
