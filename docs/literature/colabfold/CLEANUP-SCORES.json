@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-12-06T22:20:06.471879+00:00",
+  "published_git_commit": "f2d058d0d905390b9deb49f760cac99f92f1dc48",
+  "removed_directory": "/tmp/omicsmatic-colabfold-native-scores-20261206",
+  "removed_immediate_children": [
+    "NATIVE-SCORES-COMPARISON-02.json",
+    "NATIVE-SCORES-COMPARISON-03.json",
+    "NATIVE-SCORES-COMPARISON-initial.json",
+    "NATIVE-SCORES-REFERENCES.json",
+    "__pycache__",
+    "compare01",
+    "compare02",
+    "compare02.log",
+    "compare03",
+    "compare03.log",
+    "complete-gcs-readback.tar.gz",
+    "human-scores",
+    "human-scores.tar.gz",
+    "native01",
+    "native_scores_compare.py",
+    "native_scores_reference.py",
+    "restore.log",
+    "zenodo-archive.json",
+    "zenodo-cd.bin"
+  ],
+  "regular_files": 244,
+  "logical_bytes": 21139346,
+  "allocated_bytes": 21983232,
+  "filesystem_free_before": 1585023205376,
+  "filesystem_free_after": 1585045188608,
+  "observed_shared_volume_free_byte_change": 21983232,
+  "measurement_note": "Other groups may be writing on the shared volume. Allocated bytes count only the named directory.",
+  "checks": [
+    "Exact resolved child of /tmp",
+    "No active process held a file or working directory in the scratch",
+    "No symlinks, nested Git or credential directories",
+    "Stable sizes and timestamps on two reads",
+    "Complete archive generation independently read and hashed before deletion",
+    "Post-deletion exact path absent"
+  ],
+  "published_source_and_receipt_sha256": {
+    "native_scores_compare.py": "83d2b65fbf7dc48a8bad19e5bd630e7905ba573aaa4947d0968a5ff39e1c1e12",
+    "native_scores_reference.py": "9d36090da5288379d79bec28e36cbfec4df031faf588cfc3542ab3863c36782a",
+    "NATIVE-SCORES-COMPARISON-03.json": "70e25211c63e5cf529ffbc2229b66f93397eff066f26ef9920d1ad1bb0598dfe",
+    "NATIVE-SCORES-REFERENCES.json": "b0f6f2b0d0dc3beb3ceccb290413389a42f49cc2bb6de8709469c9170a9ceac9"
+  },
+  "reference": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/colabfold/published-scores/atlas-human-scores-v1.tar.gz",
+    "generation": "1796593679230112",
+    "bytes": 2632574,
+    "sha256": "f38e29fe9a4fdc90552eb578fe74e1dec8b07c6cc86ed35cdf69136cf6b9fd04",
+    "full_generation_readback_verified": true,
+    "restore": [
+      "gcloud",
+      "storage",
+      "cp",
+      "gs://fhs-data/joehanes/omicsmatic/references/colabfold/published-scores/atlas-human-scores-v1.tar.gz#1796593679230112",
+      "human-scores.tar.gz"
+    ]
+  },
+  "recovery": "Native verifier and reference extraction sources under tools/literature/colabfold. Models produced for this software control can be regenerated from the release runtime and recorded settings. Shared original jobs and installed runtimes were outside this directory."
+}
