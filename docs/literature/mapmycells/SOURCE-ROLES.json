@@ -1,0 +1,85 @@
+{
+  "previous_catalog": "be67d7967d2f32283defc53d2fdfaba96c544e27",
+  "articles_checked": 250,
+  "matching_rule": "\\bmap[\\s-]*my[\\s-]*cells(?=\\b|\\d)",
+  "previous_inventory_status": "missing",
+  "historical_software_versions_reported": 0,
+  "resource_contexts": {
+    "P059": {
+      "doi": "10.1038/s41586-023-06812-z",
+      "primary_paragraph": 17,
+      "paragraph_sha256": "11c8fced262ba24406cc4785ff5980c583961fb4662177e38683f3921a47323d",
+      "analysis_use_added": false,
+      "role": "The authors introduced their portal for other researchers to upload data and cited scrattch.mapping."
+    }
+  },
+  "paper_tool_observations": 2,
+  "roles": {
+    "P018": {
+      "use_summary": "The authors submitted a visual-cortex single-nucleus RNA count matrix to Allen's hierarchical mapper with the 10x Whole Mouse Brain taxonomy CCN20230722. They used class, subclass and supertype annotations for cortical cell selection, then mapped the selected cells again.",
+      "paper_doi": "10.1038/s41586-025-09770-w",
+      "pmcid": "PMC12823447",
+      "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/",
+      "primary_xml_sha256": "481dd1887424526f042a1651da067eb836e52d1a90ac370277b468a13acc6e9b",
+      "primary": {
+        "section": "Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells",
+        "paragraph_index": 54,
+        "paragraph_sha256": "00e8e1fa413a1504c3311fae61d4dcbe08382de5935552c17d52f469c7870208"
+      },
+      "matching_contexts": [
+        {
+          "index": 22,
+          "section": "snRNA-seq identifies cell targets of CCN1",
+          "paragraph_sha256": "63ec1515dec9b8dcf81c9264e20e29362667c6a983d9608fcbf4479598acab6e"
+        },
+        {
+          "index": 54,
+          "section": "Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells",
+          "paragraph_sha256": "00e8e1fa413a1504c3311fae61d4dcbe08382de5935552c17d52f469c7870208"
+        }
+      ],
+      "named_input_modalities": [
+        "single-nucleus RNA counts in AnnData.X"
+      ],
+      "historical_software_release": null,
+      "algorithm_reported": "Hierarchical Mapping",
+      "reference_taxonomy_reported": "CCN20230722",
+      "author_script": "docs/literature/mapmycells/P018-AUTHOR-CODE.json",
+      "study_data": "GSE298814",
+      "first_run_public_counts": {
+        "classes": 8,
+        "subclasses": 25
+      },
+      "second_run_source": "GEO vc_3.rds stores raw counts and per-nucleus labels from the second mapping."
+    },
+    "P158": {
+      "use_summary": "The authors used MapMyCells for two cell-annotation tasks: mapping gene activity derived from scATAC-seq and assigning cell identities in a separate scRNA-seq workflow.",
+      "paper_doi": "10.1038/s41588-025-02368-y",
+      "pmcid": "PMC12597831",
+      "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597831/",
+      "primary_xml_sha256": "43ad08ecc1cfa9a6ddc89d82679dcf2b5e69d29c23bdcea15009587bddf2b53a",
+      "primary": {
+        "section": "Methods / scATAC-seq and scRNA-seq library preparation and analyses",
+        "paragraph_index": 28,
+        "paragraph_sha256": "fe4a48372e4d69c8e930c737612330e6dfb203b8e8bad97cb856660c40fa86b0"
+      },
+      "matching_contexts": [
+        {
+          "index": 28,
+          "section": "Methods / scATAC-seq and scRNA-seq library preparation and analyses",
+          "paragraph_sha256": "fe4a48372e4d69c8e930c737612330e6dfb203b8e8bad97cb856660c40fa86b0"
+        }
+      ],
+      "named_input_modalities": [
+        "scATAC-seq-derived gene activity",
+        "scRNA-seq"
+      ],
+      "historical_software_release": null,
+      "algorithm_reported": null,
+      "reference_taxonomy_reported": null,
+      "study_data": "GSE299742",
+      "code_availability_citation": "10.5281/zenodo.16834059"
+    }
+  },
+  "previous_review": "docs/literature/cellex/SOURCE-ROLES.json"
+}

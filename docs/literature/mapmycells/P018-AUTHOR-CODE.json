@@ -1,0 +1,173 @@
+{
+  "study": "P018",
+  "paper": "10.1038/s41586-025-09770-w",
+  "data_accession": "GSE298814",
+  "code_concept_doi": "10.5281/zenodo.15785196",
+  "code_version_doi": "10.5281/zenodo.17156454",
+  "sources": {
+    "code": {
+      "url": "https://zenodo.org/api/records/17156454/files/singlenucleusRNASeq_2.R/content",
+      "bytes": 191406,
+      "sha256": "14220e29c85c3079f8697835fa02add37d652319ff543ee0d5d3024425ae21d6"
+    },
+    "workbook": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823447.1/41586_2025_9770_MOESM13_ESM.xlsx",
+      "bytes": 33457,
+      "sha256": "2e12d2e249c9caef10132f8fc873ebb3e7eb1f07ccac7014823f66e46ce442d4"
+    }
+  },
+  "query": {
+    "assay": "snRNA-seq",
+    "input": "Transposed raw RNA count matrix in AnnData.X",
+    "requested_reference": "10x Whole Mouse Brain CCN20230722",
+    "method": "Hierarchical Mapping",
+    "study_reported_mapper_release": null,
+    "study_reported_mapping_seed": null,
+    "initial_qc": {
+      "seurat_per_replicate_min_cells": 3,
+      "seurat_min_features": 200,
+      "features_strictly_between": [
+        500,
+        8000
+      ],
+      "mitochondrial_percent_strictly_below": 20,
+      "rna_umis_strictly_below": 100000,
+      "additional_Seurat_cluster_curation": true
+    },
+    "named_jobs": [
+      {
+        "query_basename": "vc_mapmycells_ensemblIDs.h5ad",
+        "query_line": 324,
+        "result_basename": "vc_mapmycells_ensemblIDs_10xWholeMouseBrain(CCN20230722)_HierarchicalMapping_UTC_1738862276312.csv",
+        "result_line": 330
+      },
+      {
+        "query_basename": "vc_3_mapmycells_ensemblIDs.h5ad",
+        "query_line": 493,
+        "result_basename": "vc_3_mapmycells_ensemblIDs_10xWholeMouseBrain(CCN20230722)_HierarchicalMapping_UTC_1739572415775.csv",
+        "result_line": 499
+      }
+    ]
+  },
+  "published_first_run_counts": {
+    "scope": "Most frequent labels before the reported cortical subclass selection.",
+    "class_script_lines": [
+      340,
+      347
+    ],
+    "class": {
+      "01 IT-ET Glut": 8875,
+      "31 OPC-Oligo": 4135,
+      "30 Astro-Epen": 3125,
+      "02 NP-CT-L6b Glut": 2885,
+      "34 Immune": 1727,
+      "07 CTX-MGE GABA": 1072,
+      "06 CTX-CGE GABA": 980,
+      "33 Vascular": 306
+    },
+    "subclass_script_lines": [
+      356,
+      380
+    ],
+    "subclass": {
+      "319 Astro-TE NN": 3070,
+      "006 L4/5 IT CTX Glut": 2911,
+      "327 Oligo NN": 2814,
+      "030 L6 CT CTX Glut": 2434,
+      "007 L2/3 IT CTX Glut": 2282,
+      "334 Microglia NN": 1600,
+      "326 OPC NN": 1321,
+      "004 L6 IT CTX Glut": 932,
+      "052 Pvalb Gaba": 873,
+      "005 L5 IT CTX Glut": 711,
+      "046 Vip Gaba": 463,
+      "020 L2/3 IT RSP Glut": 435,
+      "049 Lamp5 Gaba": 414,
+      "022 L5 ET CTX Glut": 396,
+      "019 L2/3 IT PPP Glut": 339,
+      "029 L6b CTX Glut": 310,
+      "001 CLA-EPd-CTX Car3 Glut": 221,
+      "333 Endo NN": 165,
+      "053 Sst Gaba": 144,
+      "045 OB-STR-CTX Inh IMN": 142,
+      "016 CA1-ProS Glut": 128,
+      "331 Peri NN": 128,
+      "047 Sncg Gaba": 93,
+      "018 L2 IT PPP-APr Glut": 89,
+      "335 BAM NN": 86
+    }
+  },
+  "postprocessing": {
+    "subclasses_retained_before_second_run": [
+      "333 Endo NN",
+      "327 Oligo NN",
+      "319 Astro-TE NN",
+      "006 L4/5 IT CTX Glut",
+      "007 L2/3 IT CTX Glut",
+      "326 OPC NN",
+      "334 Microglia NN",
+      "005 L5 IT CTX Glut",
+      "004 L6 IT CTX Glut",
+      "047 Sncg Gaba",
+      "029 L6b CTX Glut",
+      "030 L6 CT CTX Glut",
+      "022 L5 ET CTX Glut",
+      "335 BAM NN",
+      "052 Pvalb Gaba",
+      "049 Lamp5 Gaba",
+      "046 Vip Gaba",
+      "053 Sst Gaba",
+      "331 Peri NN"
+    ],
+    "script_lines": [
+      452,
+      470
+    ],
+    "plot_level_grouping_top_n": {
+      "class": 8,
+      "subclass": 25,
+      "supertype": 59
+    },
+    "metadata_columns_imported": [
+      "class_name",
+      "subclass_name",
+      "supertype_name",
+      "cluster_name",
+      "class_new",
+      "subclass_new",
+      "supertype_new"
+    ]
+  },
+  "limitations": [
+    "The first export reads vc_3 at line 313 before its first assignment at line 452. The ordered initial query and barcode membership need an independent record.",
+    "The two result CSVs are named in the script. The Zenodo version lists neither query H5AD nor either output CSV as a standalone deposited file.",
+    "The script gives aggregate counts from the first run. Its second run has a different cell population.",
+    "The source workbook for Figure 4 and Extended Data Figure 10 has no per-cell mapping sheet."
+  ],
+  "figure_source_workbook": {
+    "Description": {
+      "rows": 3,
+      "columns": 1
+    },
+    "Fig4C": {
+      "rows": 6,
+      "columns": 2
+    },
+    "Fig4E": {
+      "rows": 6,
+      "columns": 2
+    },
+    "Fig4G": {
+      "rows": 287,
+      "columns": 3
+    },
+    "Fig4I": {
+      "rows": 6,
+      "columns": 3
+    },
+    "ExtendedDataFig10A": {
+      "rows": 7,
+      "columns": 7
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "jar_sha256": "04995066480b0260d096961662d19d9be9f005b9815fb3d893623ccf219a7118",
+  "cases": [
+    {
+      "case": "single-bootstrap",
+      "original_exit": 0,
+      "packaged_exit": 0,
+      "original_result_cells": 24,
+      "packaged_result_cells": 24,
+      "full_results_equal": true,
+      "original_confidence_column_names": [
+        "cell_id",
+        "class_label",
+        "class_name",
+        "class_correlation_coefficient",
+        "subclass_label",
+        "subclass_name",
+        "subclass_correlation_coefficient",
+        "supertype_label",
+        "supertype_name",
+        "supertype_correlation_coefficient",
+        "cluster_label",
+        "cluster_name",
+        "cluster_alias",
+        "cluster_correlation_coefficient"
+      ],
+      "csv_bytes_equal": true,
+      "passed": true
+    },
+    {
+      "case": "no-overlap",
+      "original_exit": 1,
+      "packaged_exit": 2,
+      "original_result_cells": 0,
+      "packaged_result_cells": 0,
+      "native_warning": "FAIL2. Check the query matrix, marker identifiers, reference taxonomy and runtime.log. Allen mapper exited 1. FILE TRACKER: cleaning up ../file_tracker_gpcly9mm Retry with a fresh output directory.\n",
+      "original_diagnostic": "RuntimeError: After comparing query data to reference data, no valid marker genes could be found at any level in the taxonomy.",
+      "passed": true
+    }
+  ]
+}
