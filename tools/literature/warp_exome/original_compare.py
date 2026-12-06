@@ -129,6 +129,8 @@ def measure(root, version, key, label="pack"):
         xv="WarpTask.contamination"; orig=float(d[xv]); pkg=float(p[xv]);assert orig==float(r[0]["FREEMIX"])/.75 and pkg==float(q[0]["FREEMIX"])/.75
         ctl=work/("native-contamination-"+version); native=float((ctl/"contamination.txt").read_text());assert orig==native
         changes=[col for col in r[0] if r[0][col]!=q[0][col]]
+        if changes or dp(x).read_bytes()!=pp(x).read_bytes() or orig!=pkg:
+            raise ValueError("Direct and packaged original VerifyBamID differ for "+version+" in columns "+str(changes))
         facts.update(direct_and_packaged_selfsm_bytes_identical=dp(x).read_bytes()==pp(x).read_bytes(),selfsm_columns=len(r[0]),
                      differing_selfsm_columns=changes,
                      adjusted_direct_vs_packaged_absolute_difference=abs(orig-pkg),adjusted_direct_vs_native_absolute_difference=abs(orig-native),
