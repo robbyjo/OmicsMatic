@@ -47174,21 +47174,50 @@
     "name": "WashU Epigenome Browser",
     "pattern": "(?<![A-Za-z0-9_])(?:WashU (?:Epigenome|Genome) Browser)(?![A-Za-z0-9_])",
     "role": "Hi-C matrix visualization",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "A tested implementation of this paper's workflow remains pending.",
-    "paper_count": 2,
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/WashuCli.java",
+    "coverage_note": "WashU regional genome tracks support contact-matrix extraction, paired BED anchors, comparative alignment projection, categorical chromatin states and portable data hubs. The original browser renders qualifying local tracks. Native Java matched all coordinates and scores across 19,667 original contact records. Eleven direct and packaged original browser views matched in track data and all 16,828,000 rendered pixels.",
+    "paper_count": 5,
     "papers": [
+      "P003",
+      "P046",
+      "P053",
       "P089",
       "P126"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "A tested implementation of this paper's workflow remains pending.",
-    "validation_note": "A tested implementation of this paper's workflow remains pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/WashuCli.java",
+    "implementation_scope": "WashU regional genome tracks support contact-matrix extraction, paired BED anchors, comparative alignment projection, categorical chromatin states and portable data hubs. The original browser renders qualifying local tracks. Native Java matched all coordinates and scores across 19,667 original contact records. Eleven direct and packaged original browser views matched in track data and all 16,828,000 rendered pixels.",
+    "validation_note": "Match the track assembly and browser position before querying. Genomic output is BED zero-based and half-open. WashU can return raw counts when a selected Hi-C chromosome lacks normalization vectors. An unavailable file-wide normalization produces an empty table. For SKIP3 restore the input, index or original browser runtime. For FAIL2 check assembly, track format and diagnostic files before retrying in a fresh directory.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "public_commands": [
+      "washu contacts",
+      "washu longrange",
+      "washu states",
+      "washu align-region",
+      "washu prepare-hub",
+      "washu render-original"
+    ],
+    "native_commands": [
+      "washu contacts",
+      "washu longrange",
+      "washu states",
+      "washu align-region",
+      "washu prepare-hub"
+    ],
+    "upstream_commands": [
+      "washu render-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/washu/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/washu/PAPERS-SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/washu/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "ampliconclassifier",

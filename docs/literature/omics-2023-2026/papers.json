@@ -1269,6 +1269,28 @@
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "evidence_selection": "individually-reviewed-paragraph",
         "version_reported_near_name": null
+      },
+      {
+        "tool_id": "washu-epigenome",
+        "matched_text": "WashU browser",
+        "evidence_paragraph_index": 147,
+        "evidence_paragraph_sha256": "59e0974ce84fa4756e55758e0cb98349cec4def2996acfed153cafca2db4a347",
+        "evidence_section": "Methods / Chromatin dataset processing",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / Chromatin dataset processing)",
+        "tool": "WashU Epigenome Browser",
+        "usage_context": "current-study-analysis",
+        "evidence_source_kind": "primary-jats",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null,
+        "use_summary": "Plotted the chr2 chromatin profile with WashU and IGV and obtained EpiMap bigWig inputs from the WashU portal.",
+        "analysis_role": "Chromatin-profile visualization and data acquisition",
+        "implementation_scope_note": "WashU and IGV plotted the H1 chr2:20404583–58108703 profile. The authors’ H1 SPIN source contains 40 intervals and agrees with the printed colour in 861 of 960 columns. The 4DN alternative has 25 intervals and agrees in 558. The authors’ compartment track matches the 4DN file byte for byte and agrees in direction in 919 of 959 columns. The authors separately obtained EpiMap inputs from WashU.",
+        "source_role_qualification": {
+          "record": "docs/literature/washu/PAPERS-SOURCE-ROLES.json",
+          "study_comparison": "docs/literature/washu/STUDY-COMPARISON.json",
+          "role": "applied"
+        }
       }
     ],
     "status": "extracted",
@@ -21285,6 +21307,28 @@
         "evidence_selection": "individually-reviewed-paragraph",
         "tool": "Intervene",
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open"
+      },
+      {
+        "tool_id": "washu-epigenome",
+        "matched_text": "WashU Epigenome",
+        "evidence_paragraph_index": 74,
+        "evidence_paragraph_sha256": "9999998ff99025744f0cc524d471626000eec8e70c84733bf2e65e46544e9e59",
+        "evidence_section": "Data availability",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Data availability)",
+        "tool": "WashU Epigenome Browser",
+        "usage_context": "published-data-dissemination",
+        "evidence_source_kind": "primary-jats",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null,
+        "use_summary": "Shared the glial-cell hg38 data through a public WashU session.",
+        "analysis_role": "Published data exploration and dissemination",
+        "implementation_scope_note": "The public hg38 session distributes 35 tracks. Its four indexed longrange tracks return 306 glial-cell links at the saved viewport, with both anchors visible for 74. The authors cite it in data availability. Their printed figures have separate analysis provenance.",
+        "source_role_qualification": {
+          "record": "docs/literature/washu/PAPERS-SOURCE-ROLES.json",
+          "study_comparison": "docs/literature/washu/STUDY-COMPARISON.json",
+          "role": "dissemination"
+        }
       }
     ],
     "status": "extracted",
@@ -26442,6 +26486,28 @@
             "section": "Methods / Methylome clustering"
           }
         ]
+      },
+      {
+        "tool_id": "washu-epigenome",
+        "matched_text": "WashU Comparative Epigenome Browser",
+        "evidence_paragraph_index": 5,
+        "evidence_paragraph_sha256": "b6eb7bf6053baadd9ec537c057dc0850ce88bd77c5957a416e2c50b354c957fd",
+        "evidence_section": "Single-cell assays of the M1 in four mammals",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Single-cell assays of the M1 in four mammals)",
+        "tool": "WashU Epigenome Browser",
+        "usage_context": "current-study-analysis",
+        "evidence_source_kind": "primary-jats",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null,
+        "use_summary": "Displayed aligned mammalian cortical regions and their epigenomic tracks, including human and macaque L2/3 IT and FOXP2/RYR3 comparisons.",
+        "analysis_role": "Comparative cortical epigenome visualization",
+        "implementation_scope_note": "Fourteen rough and fine genome-alignment queries matched the original browser intervals. The published macaque labels calibrated the human windows. Those windows also tested the marmoset and mouse projections.",
+        "source_role_qualification": {
+          "record": "docs/literature/washu/PAPERS-SOURCE-ROLES.json",
+          "study_comparison": "docs/literature/washu/STUDY-COMPARISON.json",
+          "role": "applied"
+        }
       }
     ],
     "status": "extracted",
@@ -41418,17 +41484,22 @@
         "tool": "WashU Epigenome Browser",
         "usage_context": "analysis-method-description",
         "evidence_source_kind": "primary-jats",
-        "analysis_role": "Hi-C matrix visualization",
-        "use_summary": "The authors visualized lymphoma Hi-C contact matrices in the WashU Epigenome Browser.",
-        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "analysis_role": "Regional Hi-C matrix visualization",
+        "use_summary": "Visualized GM12878 Hi-C maps for the lymphoma analysis using WashU 54.0.4.",
+        "implementation_scope_note": "Ten regional matrix queries matched the independent reader. The best tested source-to-figure rank correlations were 0.997, 0.890 and 0.954 for panels 5b–d. The authors reported neither resolution nor normalization. The figure uses GRCh38 and the separate bait-selection maps use GRCh37.",
         "matched_text": "WashU Epigenome Browser",
         "evidence_paragraph_index": 38,
         "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
         "evidence_section": "Methods / Additional software used",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)",
         "source_role_qualification": {
-          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/washu/PAPERS-SOURCE-ROLES.json",
+          "study_comparison": "docs/literature/washu/STUDY-COMPARISON.json",
+          "role": "applied",
+          "previous_source_review": {
+            "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+            "attribution": "individually reviewed primary study"
+          }
         },
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "evidence_selection": "individually-reviewed-paragraph",
@@ -58111,17 +58182,22 @@
         "tool": "WashU Epigenome Browser",
         "usage_context": "analysis-method-description",
         "evidence_source_kind": "primary-jats",
-        "analysis_role": "Chromatin-state visualization in diabetes locus interpretation",
-        "use_summary": "The authors used the WashU Epigenome Browser to view published chromatin-state annotations lifted to GRCh38 when interpreting diabetes-associated variants.",
-        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "analysis_role": "Human regulatory chromatin-state visualization",
+        "use_summary": "Displayed 25-state Roadmap chromatin annotations across 127 epigenomes at a type 2 diabetes locus.",
+        "implementation_scope_note": "All 2,874 source intervals and 381 coverage rows matched across 127 Roadmap tracks. Four labelled inset rows agreed with printed colour boundaries within one pixel. The authors credit UCSC for other regulatory and contact views.",
         "matched_text": "WashU Epigenome Browser",
         "evidence_paragraph_index": 53,
         "evidence_paragraph_sha256": "022aa74694cb13459981f21d615186fd88efdf424e675e43e9dc73fac1897563",
         "evidence_section": "Methods / Functional analysis of noncoding variants / In silico interpretation of new noncoding variants",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549050/ (section: Methods / Functional analysis of noncoding variants / In silico interpretation of new noncoding variants)",
         "source_role_qualification": {
-          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/washu/PAPERS-SOURCE-ROLES.json",
+          "study_comparison": "docs/literature/washu/STUDY-COMPARISON.json",
+          "role": "applied",
+          "previous_source_review": {
+            "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+            "attribution": "individually reviewed primary study"
+          }
         },
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "evidence_selection": "individually-reviewed-paragraph",

@@ -1,3 +1,17 @@
+# WashU genomic contact maps, comparative tracks and chromatin states
+
+250 papers · 572 named tools · 323 validated families (92 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 228 missing labels.
+
+WashU regional genome tracks support contact-matrix extraction, paired BED anchors, comparative alignment projection, categorical chromatin states and portable data hubs. The original browser renders qualifying local tracks. Native Java matched all coordinates and scores across 19,667 original contact records. Eleven direct and packaged original browser views matched in track data and all 16,828,000 rendered pixels. WashU and IGV plotted the H1 chr2:20404583–58108703 profile. The authors’ H1 SPIN source contains 40 intervals and agrees with the printed colour in 861 of 960 columns. The 4DN alternative has 25 intervals and agrees in 558. The authors’ compartment track matches the 4DN file byte for byte and agrees in direction in 919 of 959 columns. The authors separately obtained EpiMap inputs from WashU. The public hg38 session distributes 35 tracks. Its four indexed longrange tracks return 306 glial-cell links at the saved viewport, with both anchors visible for 74. The authors cite it in data availability. Their printed figures have separate analysis provenance. Fourteen rough and fine genome-alignment queries matched the original browser intervals. The published macaque labels calibrated the human windows. Those windows also tested the marmoset and mouse projections. Ten regional matrix queries matched the independent reader. The best tested source-to-figure rank correlations were 0.997, 0.890 and 0.954 for panels 5b–d. The authors reported neither resolution nor normalization. The figure uses GRCh38 and the separate bait-selection maps use GRCh37. All 2,874 source intervals and 381 coverage rows matched across 127 Roadmap tracks. Four labelled inset rows agreed with printed colour boundaries within one pixel. The authors credit UCSC for other regulatory and contact views.
+
+**Warnings and required actions**
+
+Match the track assembly and browser position before querying. Genomic output is BED zero-based and half-open. WashU can return raw counts when a selected Hi-C chromosome lacks normalization vectors. An unavailable file-wide normalization produces an empty table. For SKIP3 restore the input, index or original browser runtime. For FAIL2 check assembly, track format and diagnostic files before retrying in a fresh directory.
+
+[Command and comparison results](../../literature/washu/README.md)
+
+---
+
 # SAW spatial expression and original workflow
 
 250 papers · 572 named tools · 322 validated families (91 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 229 missing labels.

@@ -1,3 +1,17 @@
+# WashU genomic contact maps, comparative tracks and chromatin states
+
+250 papers · 572 named tools · 323 validated families (92 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 228 missing labels.
+
+WashU regional genome tracks support contact-matrix extraction, paired BED anchors, comparative alignment projection, categorical chromatin states and portable data hubs. The original browser renders qualifying local tracks. Native Java matched all coordinates and scores across 19,667 original contact records. Eleven direct and packaged original browser views matched in track data and all 16,828,000 rendered pixels. WashU and IGV plotted the H1 chr2:20404583–58108703 profile. The authors’ H1 SPIN source contains 40 intervals and agrees with the printed colour in 861 of 960 columns. The 4DN alternative has 25 intervals and agrees in 558. The authors’ compartment track matches the 4DN file byte for byte and agrees in direction in 919 of 959 columns. The authors separately obtained EpiMap inputs from WashU. The public hg38 session distributes 35 tracks. Its four indexed longrange tracks return 306 glial-cell links at the saved viewport, with both anchors visible for 74. The authors cite it in data availability. Their printed figures have separate analysis provenance. Fourteen rough and fine genome-alignment queries matched the original browser intervals. The published macaque labels calibrated the human windows. Those windows also tested the marmoset and mouse projections. Ten regional matrix queries matched the independent reader. The best tested source-to-figure rank correlations were 0.997, 0.890 and 0.954 for panels 5b–d. The authors reported neither resolution nor normalization. The figure uses GRCh38 and the separate bait-selection maps use GRCh37. All 2,874 source intervals and 381 coverage rows matched across 127 Roadmap tracks. Four labelled inset rows agreed with printed colour boundaries within one pixel. The authors credit UCSC for other regulatory and contact views.
+
+**Warnings and required actions**
+
+Match the track assembly and browser position before querying. Genomic output is BED zero-based and half-open. WashU can return raw counts when a selected Hi-C chromosome lacks normalization vectors. An unavailable file-wide normalization produces an empty table. For SKIP3 restore the input, index or original browser runtime. For FAIL2 check assembly, track format and diagnostic files before retrying in a fresh directory.
+
+[Command and comparison results](../../literature/washu/README.md)
+
+---
+
 # SAW spatial expression and original workflow
 
 250 papers · 572 named tools · 322 validated families (91 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 229 missing labels.
@@ -2657,6 +2671,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09890-3) · [Pr
 | SHAP | Computed nucleotide contribution scores with DeepExplainer/DeepSHAP for motif logos in Akita sequence-to-genome-folding analyses. | Methods / Methods for predicting Hi-C maps from sequence (Akita) |
 | t-SNE | Mapped six standardized chromatin-structure measurements into two dimensions with scikit-learn; perplexity 80, 300 iterations, seed 123. | Methods / Dimension reduction of structural features with t-SNE |
 | UMAP | Projected standardized chromatin-loop anchor-state profiles into two dimensions with UMAP, using 60 neighbours for H1 cells or 65 for HFFc6 cells, min_dist=0 and Euclidean distance. | Methods / UMAP projection and clustering of chromatin loops |
+| WashU Epigenome Browser | Plotted the chr2 chromatin profile with WashU and IGV and obtained EpiMap bigWig inputs from the WashU portal. | Methods / Chromatin dataset processing |
 
 XML SHA-256: `ba8bdba91bac062550a30b47fa2f0dba8a5caef915fedf15ee341d4c5bda6370`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -3670,6 +3685,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 | STAR | Aligned reads trimmed to100 bases to hg38 with STAR 2.7.10a using the authors' stated standard ENCODE parameters, before strand-specific RSEM quantification against GENCODE 38. | Methods / RNA-seq library creation and analysis |
 | Trim Galore | Trimmed paired WGBS reads using TrimGalore 0.6.6 with Illumina adapter removal, plus 15-base fixed removal from the 5-prime end of read 2 and 3-prime end of read 1; assessed reads with FastQC before and after trimming. | Methods / WGBS library creation and analysis |
 | tximport | Imported bulk vRG,oRG,OPC and MG RSEM estimates with tximport for CIBERSORTx cell-composition analysis against a matched single-cell reference. | Methods / Characterizing bulk RNA-seq with scRNA-seq |
+| WashU Epigenome Browser | Shared the glial-cell hg38 data through a public WashU session. | Data availability |
 
 XML SHA-256: `06059f0f86607700494cb0b2477f8a9c03605b8c2089576e3b913baac4036be2`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -3870,6 +3886,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06819-6) · [Pr
 | t-SNE | Used openTSNE to visualize principal components from selected cluster-enriched methylome features, alongside a UMAP view. | Methods / Methylome clustering |
 | UCSC liftOver | Mapped human ATAC peaks and DMRs across species with minMatch0.5, and longer10-kb loop anchors/boundaries with minMatch0.3. ATAC targets had to be at most1kb and map back to the same original peak identity. | Methods / Droplet paired-tag / Identification of orthologous sequence elements across species (level 0) |
 | UMAP | Visualized multiome RNA clusters with UMAP after Seurat 4 preprocessing and Harmony correction. Separately generated UMAP views from PCA of methylome cell-by-cluster-enriched-feature matrices. | Methods / 10x multiome sequence data processing and clustering |
+| WashU Epigenome Browser | Displayed aligned mammalian cortical regions and their epigenomic tracks, including human and macaque L2/3 IT and FOXP2/RYR3 comparisons. | Single-cell assays of the M1 in four mammals |
 
 XML SHA-256: `09ff276fa0ecc0e114a8e0f9af929fbb974a3124b01ef8ef205ed117198b41fe`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -4598,7 +4615,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01561-
 | ProteinPaint | ProteinPaint drew the study's lollipop mutation diagrams for the lymphoma analysis. | Methods / Additional software used |
 | SAMtools | BWA aligned the reads to hg38 and SAMtools sorted them by coordinate before Picard duplicate marking. | Methods / Preprocessing of WGS data |
 | STAR | Mapped RNA-seq with STAR 2.7.3a; the source separately assigns expression counting to featureCounts2.0.0 and fusion-event analysis to Arriba2.3.0. | Methods / Additional software used |
-| WashU Epigenome Browser | The authors visualized lymphoma Hi-C contact matrices in the WashU Epigenome Browser. | Methods / Additional software used |
+| WashU Epigenome Browser | Visualized GM12878 Hi-C maps for the lymphoma analysis using WashU 54.0.4. | Methods / Additional software used |
 | WGCNA | WGCNA1.72-1 rankPvalue evaluated consistently high/low ranks for 19,676 candidate gene pairs across three rankings: mean gene-A expression, mean gene-B expression and Spearman correlation across 11 DLBCL cell lines. The source describes a CLT rank test; it does not report WGCNA network fitting here. | Methods / Identification of potential ER gene pairs in the B cell lymphoma genome |
 
 XML SHA-256: `797f72ef972809efe0e2165df2e1b17c3e883e9ddbc7451c15e9573fa77fadd9`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5414,7 +5431,7 @@ Nature Genetics · 2024-10-08 · [DOI](https://doi.org/10.1038/s41588-024-01947-
 | METAL | Combine discovery and replication T2D GWAS; prepare external GWAS summary input for PRS-CS using inverse-variance meta-analysis. | Methods / Association analysis |
 | PRS-CS | Inferred type2-diabetes PRS weights with PRS-CS-auto from a European GWAS meta-analysis excluding UKB,using a European UK Biobank LD panel,for later rare-gene carrier stratification. | Methods / Analysis of variants in monogenic diabetes genes / PRSs to stratify carriers of monogenic diabetes variants |
 | REGENIE | Ran two-step binary T2D association using REGENIE v2 in UKB/GERA/MGBB and v3 in AoU, with step block sizes 1000/400 and age/sex/BMI/PC/batch covariates. Used approximate Firth plus Firth SE; pThresh 0.999 for UKB/GERA/MGBB and 0.05 for AoU. | Methods / Association analysis |
-| WashU Epigenome Browser | The authors used the WashU Epigenome Browser to view published chromatin-state annotations lifted to GRCh38 when interpreting diabetes-associated variants. | Methods / Functional analysis of noncoding variants / In silico interpretation of new noncoding variants |
+| WashU Epigenome Browser | Displayed 25-state Roadmap chromatin annotations across 127 epigenomes at a type 2 diabetes locus. | Methods / Functional analysis of noncoding variants / In silico interpretation of new noncoding variants |
 
 XML SHA-256: `52c69604a05c9f2c48debb522594ea3f39de3a7ccf0e701fed27530c99bc7bf5`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
