@@ -1,0 +1,868 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "jar_sha256": "794f6d1ed15bfc8241e3c503a0ce4de783d8063703875e1878eedb6e90e6cfda",
+  "paper_id": "P169",
+  "source": {
+    "article_doi": "10.1038/s41588-024-01900-w",
+    "pmcid": "PMC11525171",
+    "figure4_sha256": "ead10881d28842330ab264161fc5ad4433df91cea8e2fef1362d490f5aa9cf2d",
+    "workbook_sha256": "47517ece44bcb4c055e07716d3db323935a22f75420b495ed44bb7f37c6a2602",
+    "supplement_pdf_sha256": "af2276073295c36b5ed267020ef6dc1e918f9172dc1f3340eebd6187bf00dab3",
+    "table6": "ST6 - SNP-gene associations, header row 8, column Transcription Factor",
+    "TF_mentions": 407,
+    "distinct_TF_labels": 202,
+    "overlap_with_208_figure4_genes": [
+      "KLF5",
+      "RREB1",
+      "SMAD3",
+      "TCF7L2"
+    ],
+    "published_figure": "Supplementary Figure 7, A/B page 11, C and caption page 12",
+    "figure_panel_source": "Raster artwork, accessible as three image objects. Complete historical edge lists and plot configuration were not deposited.",
+    "independent_figure_check": "All readable labels in A (31) and B (50) transcribed from extracted original images before reference intersections. Fifteen unambiguous signed cancer arrows and fourteen directed gray global arrows transcribed. C is compared at published one-endpoint membership scope only.",
+    "public_references": "P169-REFERENCES.json",
+    "earlier_immutable_supplements": "../nfcore-p169/PUBLIC-REFERENCE-GCS.json"
+  },
+  "runtime": {
+    "galaxy_wrapper_version": "1.4.2.1",
+    "toolshed_changeset": "023155e2e66c",
+    "toolshed_repository_id": "68c4a168503b3a16",
+    "wrapper_sha256": "61ffb314e293d3708aeccd515db8f0e09ceee387ce85367e5e068e5be361f116",
+    "wrapper_source_url": "https://toolshed.g2.bx.psu.edu/api/tools/sigven~oncoenrichr~oncoenrichr_wrapper/versions/1.4.2.1/tool_source",
+    "engine_version": "1.4.2",
+    "image": "sigven/oncoenrichr:1.4.2",
+    "oci_manifest_sha256": "7a55fdcaed2717b415690b4a7606fdef063ec305ec4fba61036ebed6a55da6f5",
+    "oci_config_sha256": "89437a21b2d011637fde7acd59ba84d9a0d967892c173eb29a1b4c8bc8b57d59",
+    "source_package_layer_sha256": "04abd0cc9bc815dd2d514056e9e9cd1a06b09cde48cb995940c9c5cb94de90ea",
+    "source_commit": "3a42581a7fdf90ff33d955b0b8135f71217412ec",
+    "shipped_R_source_matches_tag": true,
+    "shipped_scientific_source_sha256": {
+      "utils.R": "cf82b44caea2434dc6cf9d4cecbf67576ade919229344a65fb0f8ccaba7bfc66",
+      "tf_targets.R": "4f12d930bb1835d15d0ce9b32e1e9ee74397b412e0a95e321aef123726c8a48c",
+      "onco_enrichr.R": "9882f83e28f068e37e07295b165371daf27a55f0d4af60019cbaf00e7ab4373b",
+      "sysdata.rda": "c116cf3f3ecfeb8f1cecc4f4a227892b25da3e9be42b799afe6518dd1f39010d"
+    },
+    "minimum_confidence": "D",
+    "ignore_erroneous_identifiers": true,
+    "symbol_id_type": true,
+    "databases": {
+      "genedb": {
+        "sha256": "aaf46e04c3c6cff61c06fc2c68eba516b0946b53d6eef93d8cffda368899bdb9",
+        "upstream_md5": "b3033c6aff2aeabee08cfb64d5b9a556",
+        "bytes": 11741452
+      },
+      "tftargetdb": {
+        "sha256": "fa81771906b6220ab3bbdba00517af236de53f5e0a7e6ec52d285021c07f9e13",
+        "upstream_md5": "0ebc6e00cce5c5c9014a1b3cb1f3fc30",
+        "bytes": 3107938
+      }
+    },
+    "full_source_reference_rows": {
+      "global": 276731,
+      "pancancer": 213230,
+      "gene_db": 65499
+    },
+    "published_renv_lock_sha256": "2bb81e282d183227c82159ce2c264d6ffc68939a45d4db299d9a924a2e4d2829",
+    "historically_matched_direct_runtime": {
+      "R": "4.3.1",
+      "dplyr": "1.1.2",
+      "textclean": "0.9.3",
+      "stringr": "1.5.0",
+      "lgr": "0.4.4",
+      "assertable": "0.2.8",
+      "assertthat": "0.2.1"
+    },
+    "separate_compatibility_runtime": {
+      "R": "4.5.3",
+      "dplyr": "1.2.1",
+      "textclean": "0.9.7",
+      "stringr": "1.6.0",
+      "lgr": "0.5.2",
+      "assertable": "0.2.8",
+      "assertthat": "0.2.1"
+    },
+    "all_direct_output_files_same_across_both_runtimes": true,
+    "qualification_scope": "Original shipped R functions and reference tables executed in isolated locally restored R environments. Full Galaxy service was not deployed.",
+    "reproduction_lock_sha256": "97d0fafe73e922c48cdb2d642e219be6a66dd9a33e59d2d544bfeea035de8cea",
+    "reproduction_lock_packages": 151,
+    "validation_scripts_sha256": {
+      "p169_original.R": "ebd835f90ab17c1b519c52716d9b336434514e9803ab9c9a0f64e10fb4820f2a",
+      "p169_study.py": "178876689b82ee46f7c47f188d9237a2dbd9089246179bd1f49867a163d13bec"
+    }
+  },
+  "queries": {
+    "figure4": {
+      "published_inputs": 208,
+      "resolved_symbols": 205,
+      "published_resolution_counts": {
+        "not_found": 3,
+        "found_as_alias": 3,
+        "found": 202
+      },
+      "complete_id_ledger": "P169-QUERY-RESOLUTION.tsv",
+      "collections": {
+        "global": {
+          "status": "PASS",
+          "collection": "global",
+          "jar_sha256": "794f6d1ed15bfc8241e3c503a0ce4de783d8063703875e1878eedb6e90e6cfda",
+          "tables": {
+            "tf-targets.tsv": {
+              "rows": 8598,
+              "fields": 11,
+              "ordered_exact": true,
+              "original_file_sha256": "66f5925ac61202b0ce1f3bf4d97387fc626bd37b2a30082c4b03d468834ef6dc",
+              "native_file_sha256": "125618c03185d19eab92ac8226da01faa50ca8bca9202be5f65f26d0cb22e658"
+            },
+            "one-endpoint.tsv": {
+              "rows": 8478,
+              "fields": 11,
+              "ordered_exact": true,
+              "original_file_sha256": "6151a1734b4e9082cbd9002e29efb5171a17faae095b802f7bb371617cdf3af7",
+              "native_file_sha256": "4bf48c7bd972d377b8833e8d1ba3340468af2ddcee926f9f59ba04ff11e380a3"
+            },
+            "network-edges.tsv": {
+              "rows": 120,
+              "fields": 9,
+              "ordered_exact": true,
+              "original_file_sha256": "b3949510981836b5ebbe1e34da15d11e3c1b5b3c2957a6f2d55a437c5263e23a",
+              "native_file_sha256": "b63fb5f2f86330b47926104487e7a05b79453ac54a5bed8ac347a0be73c82061"
+            },
+            "network-nodes.tsv": {
+              "rows": 56,
+              "fields": 6,
+              "ordered_exact": true,
+              "original_file_sha256": "2b2ea4d58d7163526be8e2b5039b3aac2a8e66cb338db54feb9ea9ddf71fd2c9",
+              "native_file_sha256": "b4b391afd163385f6cbaa98fee16ad817785d6fb477d6ba5691e4e9cfb45ebca"
+            }
+          },
+          "execution": {
+            "exit": 0,
+            "jar_sha256": "794f6d1ed15bfc8241e3c503a0ce4de783d8063703875e1878eedb6e90e6cfda",
+            "input_sha256": {
+              "interactions": "650821243cac9082b66b38af8abbfbc84e325d1f2b62715a0c1581443c003009",
+              "genes": "760427fc4ce105307428dc63f1cec578b0f9ead6b2ee25f22232970edc87284c",
+              "genedb": "cac8c2b8909434a3de288d29d6dde7df2891f21754c8a8f232887f9d7e44d3ab"
+            }
+          },
+          "complete_both_endpoint_annotation": {
+            "candidate_edges": 120,
+            "candidate_unique_nodes": 56,
+            "published_readable_node_labels": 50,
+            "matching_published_node_labels": 25,
+            "visible_labels_absent_from_candidate": [
+              "ARFRP1",
+              "ATXN2",
+              "CHRDL2",
+              "CTCF",
+              "DIP2B",
+              "EGR1",
+              "FAM118A",
+              "INSM1",
+              "KLF1",
+              "KLF12",
+              "LPCAT1",
+              "LRP1",
+              "MAZ",
+              "MZF1",
+              "NR2F1",
+              "RFX2",
+              "SENP8",
+              "SP1",
+              "SRMS",
+              "STK39",
+              "TFAP2A",
+              "TFAP2C",
+              "WNT4",
+              "ZBTB14",
+              "ZNF263"
+            ],
+            "additional_candidate_nodes": 31,
+            "independently_read_figure_edge_directions_and_modes": 14,
+            "matching_selected_figure_edges": 3,
+            "selected_figure_edges_absent_from_candidate": [
+              [
+                "CTCF",
+                "DIP2B",
+                "NA"
+              ],
+              [
+                "CTCF",
+                "SH2B3",
+                "NA"
+              ],
+              [
+                "CTCF",
+                "STK39",
+                "NA"
+              ],
+              [
+                "CTCF",
+                "TMBIM1",
+                "NA"
+              ],
+              [
+                "EGR1",
+                "ARHGAP42",
+                "NA"
+              ],
+              [
+                "EGR1",
+                "FAM118A",
+                "NA"
+              ],
+              [
+                "EGR1",
+                "ZBTB14",
+                "NA"
+              ],
+              [
+                "MYC",
+                "INSM1",
+                "NA"
+              ],
+              [
+                "MYC",
+                "KLF1",
+                "NA"
+              ],
+              [
+                "MZF1",
+                "TERT",
+                "NA"
+              ],
+              [
+                "NR2F1",
+                "LRP1",
+                "NA"
+              ]
+            ]
+          },
+          "bounded_display_network": {
+            "candidate_edges": 120,
+            "candidate_unique_nodes": 56,
+            "published_readable_node_labels": 50,
+            "matching_published_node_labels": 25,
+            "visible_labels_absent_from_candidate": [
+              "ARFRP1",
+              "ATXN2",
+              "CHRDL2",
+              "CTCF",
+              "DIP2B",
+              "EGR1",
+              "FAM118A",
+              "INSM1",
+              "KLF1",
+              "KLF12",
+              "LPCAT1",
+              "LRP1",
+              "MAZ",
+              "MZF1",
+              "NR2F1",
+              "RFX2",
+              "SENP8",
+              "SP1",
+              "SRMS",
+              "STK39",
+              "TFAP2A",
+              "TFAP2C",
+              "WNT4",
+              "ZBTB14",
+              "ZNF263"
+            ],
+            "additional_candidate_nodes": 31,
+            "independently_read_figure_edge_directions_and_modes": 14,
+            "matching_selected_figure_edges": 3,
+            "selected_figure_edges_absent_from_candidate": [
+              [
+                "CTCF",
+                "DIP2B",
+                "NA"
+              ],
+              [
+                "CTCF",
+                "SH2B3",
+                "NA"
+              ],
+              [
+                "CTCF",
+                "STK39",
+                "NA"
+              ],
+              [
+                "CTCF",
+                "TMBIM1",
+                "NA"
+              ],
+              [
+                "EGR1",
+                "ARHGAP42",
+                "NA"
+              ],
+              [
+                "EGR1",
+                "FAM118A",
+                "NA"
+              ],
+              [
+                "EGR1",
+                "ZBTB14",
+                "NA"
+              ],
+              [
+                "MYC",
+                "INSM1",
+                "NA"
+              ],
+              [
+                "MYC",
+                "KLF1",
+                "NA"
+              ],
+              [
+                "MZF1",
+                "TERT",
+                "NA"
+              ],
+              [
+                "NR2F1",
+                "LRP1",
+                "NA"
+              ]
+            ]
+          },
+          "queryset_overlap_counts": {
+            "TF_TARGET_A": 19,
+            "TF_TARGET_B": 4,
+            "TF_TARGET_C": 14,
+            "TF_TARGET_D": 83,
+            "TF_A": 485,
+            "TF_B": 27,
+            "TF_C": 345,
+            "TF_D": 3462,
+            "TARGET_A": 193,
+            "TARGET_B": 206,
+            "TARGET_C": 270,
+            "TARGET_D": 3490
+          }
+        },
+        "pancancer": {
+          "status": "PASS",
+          "collection": "pancancer",
+          "jar_sha256": "794f6d1ed15bfc8241e3c503a0ce4de783d8063703875e1878eedb6e90e6cfda",
+          "tables": {
+            "tf-targets.tsv": {
+              "rows": 1813,
+              "fields": 11,
+              "ordered_exact": true,
+              "original_file_sha256": "186c13f418215e40d1d20828223497cff760b836c5b0cd2a2a1e777ed5e5e502",
+              "native_file_sha256": "7760998302f2931b2805c6392f1ff34d339cdbca9135ddb4de79eb47f1b4c2a4"
+            },
+            "one-endpoint.tsv": {
+              "rows": 1787,
+              "fields": 11,
+              "ordered_exact": true,
+              "original_file_sha256": "119be33078ba1e7933df48104314b0b8ba82a15c3012b974b0a3cd80391afecf",
+              "native_file_sha256": "e2b1f323b4ae2dbd98e4968fe89766713b590a45a97b5c5a05b70a7287790347"
+            },
+            "network-edges.tsv": {
+              "rows": 26,
+              "fields": 9,
+              "ordered_exact": true,
+              "original_file_sha256": "ab4223dccd911cd1199de5387f42056c17c02555a23794ff2766906b481b95cf",
+              "native_file_sha256": "004aafdba3ccf9720e5d2747b964cf6473d26fd0ce34b50da618dbaa9ae71085"
+            },
+            "network-nodes.tsv": {
+              "rows": 25,
+              "fields": 6,
+              "ordered_exact": true,
+              "original_file_sha256": "c5c873aa2fedfe40d3f5cb61b29ad385a126c16deb1c7354373f73ecab6dbd31",
+              "native_file_sha256": "ed92f9b4c145f08341e2b8eebb63220c8885c549fddce777dbdf25c5a1b678eb"
+            }
+          },
+          "execution": {
+            "exit": 0,
+            "jar_sha256": "794f6d1ed15bfc8241e3c503a0ce4de783d8063703875e1878eedb6e90e6cfda",
+            "input_sha256": {
+              "interactions": "313622debbde6435ef7dc0938fdc36b10044f76f07d58d2f3a11f0fc880f2fa4",
+              "genes": "760427fc4ce105307428dc63f1cec578b0f9ead6b2ee25f22232970edc87284c",
+              "genedb": "cac8c2b8909434a3de288d29d6dde7df2891f21754c8a8f232887f9d7e44d3ab"
+            }
+          },
+          "complete_both_endpoint_annotation": {
+            "candidate_edges": 26,
+            "candidate_unique_nodes": 25,
+            "published_readable_node_labels": 31,
+            "matching_published_node_labels": 14,
+            "visible_labels_absent_from_candidate": [
+              "CD9",
+              "CDH1",
+              "CDH3",
+              "CTCF",
+              "DIP2B",
+              "EGR1",
+              "INSM1",
+              "KLF1",
+              "LPCAT1",
+              "MAZ",
+              "SP1",
+              "TBCD",
+              "TFAP2A",
+              "TFAP2C",
+              "TNS3",
+              "WNT4",
+              "ZNF263"
+            ],
+            "additional_candidate_nodes": 11,
+            "independently_read_figure_edge_directions_and_modes": 15,
+            "matching_selected_figure_edges": 8,
+            "selected_figure_edges_absent_from_candidate": [
+              [
+                "CTCF",
+                "DIP2B",
+                "Stimulation"
+              ],
+              [
+                "CTCF",
+                "TERT",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "LAMA5",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "LPCAT1",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "TBCD",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "TNS3",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "WNT4",
+                "Repression"
+              ]
+            ]
+          },
+          "bounded_display_network": {
+            "candidate_edges": 26,
+            "candidate_unique_nodes": 25,
+            "published_readable_node_labels": 31,
+            "matching_published_node_labels": 14,
+            "visible_labels_absent_from_candidate": [
+              "CD9",
+              "CDH1",
+              "CDH3",
+              "CTCF",
+              "DIP2B",
+              "EGR1",
+              "INSM1",
+              "KLF1",
+              "LPCAT1",
+              "MAZ",
+              "SP1",
+              "TBCD",
+              "TFAP2A",
+              "TFAP2C",
+              "TNS3",
+              "WNT4",
+              "ZNF263"
+            ],
+            "additional_candidate_nodes": 11,
+            "independently_read_figure_edge_directions_and_modes": 15,
+            "matching_selected_figure_edges": 8,
+            "selected_figure_edges_absent_from_candidate": [
+              [
+                "CTCF",
+                "DIP2B",
+                "Stimulation"
+              ],
+              [
+                "CTCF",
+                "TERT",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "LAMA5",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "LPCAT1",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "TBCD",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "TNS3",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "WNT4",
+                "Repression"
+              ]
+            ]
+          },
+          "queryset_overlap_counts": {
+            "TF_TARGET_A": 16,
+            "TF_TARGET_D": 10,
+            "TF_A": 474,
+            "TF_C": 45,
+            "TF_D": 509,
+            "TARGET_A": 158,
+            "TARGET_B": 28,
+            "TARGET_C": 115,
+            "TARGET_D": 458
+          }
+        }
+      }
+    },
+    "figure4_and_supplementary_table6": {
+      "published_inputs": 406,
+      "resolved_symbols": 379,
+      "published_resolution_counts": {
+        "not_found": 27,
+        "found_as_alias": 3,
+        "found": 376
+      },
+      "complete_id_ledger": "P169-QUERY-RESOLUTION.tsv",
+      "collections": {
+        "global": {
+          "status": "PASS",
+          "collection": "global",
+          "jar_sha256": "794f6d1ed15bfc8241e3c503a0ce4de783d8063703875e1878eedb6e90e6cfda",
+          "tables": {
+            "tf-targets.tsv": {
+              "rows": 143158,
+              "fields": 11,
+              "ordered_exact": true,
+              "original_file_sha256": "30300e5413c535fa1fd5cb65a5cf4cf86995820c62517f2d741e45109fde811d",
+              "native_file_sha256": "5cf36dc0fff8fb7d5d283d2acd60c6ea82d97269285facb2f83be3544959eef6"
+            },
+            "one-endpoint.tsv": {
+              "rows": 139327,
+              "fields": 11,
+              "ordered_exact": true,
+              "original_file_sha256": "7a2d856774b0f261a55172e2200a9fbe2729dab13e18ba6785d2d06a173143bc",
+              "native_file_sha256": "91733dc08ff98b8411b7f662f6175f2a108e5d234035386c95e389929e06e11e"
+            },
+            "network-edges.tsv": {
+              "rows": 150,
+              "fields": 9,
+              "ordered_exact": true,
+              "original_file_sha256": "4f91f55e62854c22cca50f895c4fd3cf3c5a0896e9b24d73495528ef7f4c4a31",
+              "native_file_sha256": "eaa812d3540bfe30b86624e34bbd71c60d984ba4bf44a217303df819c15dcfa0"
+            },
+            "network-nodes.tsv": {
+              "rows": 84,
+              "fields": 6,
+              "ordered_exact": true,
+              "original_file_sha256": "b3ae14f863676a633fece69bd57b214f2e2550cebf70cfb61256b91f0addd026",
+              "native_file_sha256": "e3a51dd6d7b92144a50213a3cd2d3ee5acdef5b2208020f3fccc1c7c47c07f31"
+            }
+          },
+          "execution": {
+            "exit": 0,
+            "jar_sha256": "794f6d1ed15bfc8241e3c503a0ce4de783d8063703875e1878eedb6e90e6cfda",
+            "input_sha256": {
+              "interactions": "650821243cac9082b66b38af8abbfbc84e325d1f2b62715a0c1581443c003009",
+              "genes": "40d47dc7029f93934ec05e2a67a986e5070105657658b39b9a3e8f280b2a9290",
+              "genedb": "cac8c2b8909434a3de288d29d6dde7df2891f21754c8a8f232887f9d7e44d3ab"
+            }
+          },
+          "complete_both_endpoint_annotation": {
+            "candidate_edges": 3831,
+            "candidate_unique_nodes": 324,
+            "published_readable_node_labels": 50,
+            "matching_published_node_labels": 49,
+            "visible_labels_absent_from_candidate": [
+              "SRMS"
+            ],
+            "additional_candidate_nodes": 275,
+            "independently_read_figure_edge_directions_and_modes": 14,
+            "matching_selected_figure_edges": 14,
+            "selected_figure_edges_absent_from_candidate": []
+          },
+          "bounded_display_network": {
+            "candidate_edges": 150,
+            "candidate_unique_nodes": 84,
+            "published_readable_node_labels": 50,
+            "matching_published_node_labels": 19,
+            "visible_labels_absent_from_candidate": [
+              "ARFRP1",
+              "ARHGAP42",
+              "ATXN2",
+              "BCKDHA",
+              "CD9",
+              "CHRDL2",
+              "FADS1",
+              "FAM118A",
+              "GNA12",
+              "KLF12",
+              "KLF5",
+              "LAMA5",
+              "LPCAT1",
+              "LRP1",
+              "MAZ",
+              "MZF1",
+              "NR2F1",
+              "PREX1",
+              "RFX2",
+              "RIPOR3",
+              "RREB1",
+              "SENP8",
+              "SH2B3",
+              "SRMS",
+              "STK39",
+              "TBCD",
+              "TMBIM1",
+              "TNS3",
+              "WNT4",
+              "ZBTB14",
+              "ZNF263"
+            ],
+            "additional_candidate_nodes": 65,
+            "independently_read_figure_edge_directions_and_modes": 14,
+            "matching_selected_figure_edges": 5,
+            "selected_figure_edges_absent_from_candidate": [
+              [
+                "CTCF",
+                "SH2B3",
+                "NA"
+              ],
+              [
+                "CTCF",
+                "STK39",
+                "NA"
+              ],
+              [
+                "CTCF",
+                "TMBIM1",
+                "NA"
+              ],
+              [
+                "EGR1",
+                "ARHGAP42",
+                "NA"
+              ],
+              [
+                "EGR1",
+                "FAM118A",
+                "NA"
+              ],
+              [
+                "EGR1",
+                "ZBTB14",
+                "NA"
+              ],
+              [
+                "MZF1",
+                "TERT",
+                "NA"
+              ],
+              [
+                "NR2F1",
+                "LRP1",
+                "NA"
+              ],
+              [
+                "SOX9",
+                "CLDN4",
+                "NA"
+              ]
+            ]
+          },
+          "queryset_overlap_counts": {
+            "TF_TARGET_A": 190,
+            "TF_TARGET_B": 232,
+            "TF_TARGET_C": 266,
+            "TF_TARGET_D": 3143,
+            "TF_A": 2772,
+            "TF_B": 5218,
+            "TF_C": 7449,
+            "TF_D": 119017,
+            "TARGET_A": 252,
+            "TARGET_B": 165,
+            "TARGET_C": 389,
+            "TARGET_D": 4065
+          }
+        },
+        "pancancer": {
+          "status": "PASS",
+          "collection": "pancancer",
+          "jar_sha256": "794f6d1ed15bfc8241e3c503a0ce4de783d8063703875e1878eedb6e90e6cfda",
+          "tables": {
+            "tf-targets.tsv": {
+              "rows": 7784,
+              "fields": 11,
+              "ordered_exact": true,
+              "original_file_sha256": "e9cc6658606ba8e35f03574c8af2897fc4487491cb9a12ced869269ca2e065a4",
+              "native_file_sha256": "578f9a8c3808906aead3a67fcabef9535909cb28f060b34fbc93e1c13893ffe0"
+            },
+            "one-endpoint.tsv": {
+              "rows": 7469,
+              "fields": 11,
+              "ordered_exact": true,
+              "original_file_sha256": "b9470210d4c059d7f0994a4c826ee6f1e2c46a2555e98cd891fba74682969bd4",
+              "native_file_sha256": "4bfcba1359682a5e6752201dc271499853656ad5fa0e7ebf82c6d0b709f7c2ed"
+            },
+            "network-edges.tsv": {
+              "rows": 150,
+              "fields": 9,
+              "ordered_exact": true,
+              "original_file_sha256": "a28f8f93b993227e26cd9591ca2f4512cc2dea448e469e57b03c94b304a32c2d",
+              "native_file_sha256": "18882e529007d476c71ab883e6836c00ed166408f13d5a32bb8b7339d1428818"
+            },
+            "network-nodes.tsv": {
+              "rows": 84,
+              "fields": 6,
+              "ordered_exact": true,
+              "original_file_sha256": "12d711ffbc2e44c8f68a796d97774a95100a7da3daa2c5b7d9a7abc7ac4e98e6",
+              "native_file_sha256": "0e355182d601e153a447d3c8ceee39abc6ec393ad7734b9df27437f74635222d"
+            }
+          },
+          "execution": {
+            "exit": 0,
+            "jar_sha256": "794f6d1ed15bfc8241e3c503a0ce4de783d8063703875e1878eedb6e90e6cfda",
+            "input_sha256": {
+              "interactions": "313622debbde6435ef7dc0938fdc36b10044f76f07d58d2f3a11f0fc880f2fa4",
+              "genes": "40d47dc7029f93934ec05e2a67a986e5070105657658b39b9a3e8f280b2a9290",
+              "genedb": "cac8c2b8909434a3de288d29d6dde7df2891f21754c8a8f232887f9d7e44d3ab"
+            }
+          },
+          "complete_both_endpoint_annotation": {
+            "candidate_edges": 315,
+            "candidate_unique_nodes": 160,
+            "published_readable_node_labels": 31,
+            "matching_published_node_labels": 31,
+            "visible_labels_absent_from_candidate": [],
+            "additional_candidate_nodes": 129,
+            "independently_read_figure_edge_directions_and_modes": 15,
+            "matching_selected_figure_edges": 15,
+            "selected_figure_edges_absent_from_candidate": []
+          },
+          "bounded_display_network": {
+            "candidate_edges": 150,
+            "candidate_unique_nodes": 84,
+            "published_readable_node_labels": 31,
+            "matching_published_node_labels": 18,
+            "visible_labels_absent_from_candidate": [
+              "CALML4",
+              "FADS1",
+              "LAMA5",
+              "LPCAT1",
+              "MAZ",
+              "MYNN",
+              "PITX1",
+              "RIPOR3",
+              "RREB1",
+              "SH2B3",
+              "TBCD",
+              "TNS3",
+              "ZNF263"
+            ],
+            "additional_candidate_nodes": 66,
+            "independently_read_figure_edge_directions_and_modes": 15,
+            "matching_selected_figure_edges": 3,
+            "selected_figure_edges_absent_from_candidate": [
+              [
+                "MYNN",
+                "CALML4",
+                "Stimulation"
+              ],
+              [
+                "MYNN",
+                "FADS1",
+                "Stimulation"
+              ],
+              [
+                "MYNN",
+                "LAMA5",
+                "Stimulation"
+              ],
+              [
+                "MYNN",
+                "RIPOR3",
+                "Stimulation"
+              ],
+              [
+                "MYNN",
+                "RREB1",
+                "Stimulation"
+              ],
+              [
+                "MYNN",
+                "SH2B3",
+                "Stimulation"
+              ],
+              [
+                "PITX1",
+                "TERT",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "LAMA5",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "LPCAT1",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "TBCD",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "TNS3",
+                "Repression"
+              ],
+              [
+                "ZNF263",
+                "WNT4",
+                "Repression"
+              ]
+            ]
+          },
+          "queryset_overlap_counts": {
+            "TF_TARGET_A": 156,
+            "TF_TARGET_B": 23,
+            "TF_TARGET_C": 89,
+            "TF_TARGET_D": 47,
+            "TF_A": 2580,
+            "TF_B": 476,
+            "TF_C": 1779,
+            "TF_D": 1341,
+            "TARGET_A": 193,
+            "TARGET_B": 34,
+            "TARGET_C": 171,
+            "TARGET_D": 895
+          }
+        }
+      }
+    }
+  },
+  "all_16_ordered_tables_exact": true,
+  "complete_historical_figure_reproduced": false,
+  "scope": "Published Figure 4 query and independently defined gene-plus-TF union, two original evidence collections, complete native/reference annotation and display tables. Historical network artwork comparison is partial.",
+  "query_resolution_sha256": "b7befa3b82bd44949af0e664ad0e8d719eafa65948ec555140121d2732afa3f4"
+}
