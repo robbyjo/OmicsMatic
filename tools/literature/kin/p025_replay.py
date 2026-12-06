@@ -1,5 +1,6 @@
 """Fit a four-specimen, all-read KIN control and compare its six pairs with published P025 reports."""
 import argparse
+import itertools
 import json
 import os
 from pathlib import Path
@@ -7,8 +8,36 @@ import subprocess
 
 import numpy as np
 
-from compare import check_hmm
+from compare import check_reports, files, REPORTS
 from study_tables import compare, digest, FIELDS, key, tsv, write
+
+
+def check_models(prep, direct, packaged, native):
+    names = (prep/"target_samples.txt").read_text().splitlines()
+    pairs = ["_._".join(p) for p in itertools.combinations(names,2)]
+    totals = np.loadtxt(prep/"input_total_hmm.csv",delimiter=",")
+    if totals.shape[1] != len(pairs):
+        raise ValueError("Window matrix and target list disagree.")
+    expected = {}
+    for i, pair in enumerate(pairs):
+        count = int(np.count_nonzero(totals[:,i] > 0))
+        if count <= 10:
+            raise ValueError("Insufficient overlapping windows for this study comparison.")
+        expected["likfiles/"+pair+".csv"] = (10,)
+        for model in ("un","deg5","deg4","deg3","gr","hsib","avu","sib","pc","id"):
+            suffix = "/pw_"+pair+"/rel_"+model+".csv"
+            expected["gammafiles"+suffix] = (count,3)
+            expected["resfiles"+suffix] = (count,)
+    if files(direct) != set(expected) | set(REPORTS) or files(direct) != files(packaged):
+        raise ValueError("Study HMM results have unexpected files.")
+    for name,shape in expected.items():
+        if (direct/name).read_bytes() != (packaged/name).read_bytes():
+            raise ValueError("Packaged HMM output differs from direct KIN: "+name)
+        if np.loadtxt(direct/name,delimiter=",").shape != shape:
+            raise ValueError("HMM output shape disagrees with this pair's overlapping windows: "+name)
+    return {"pairs":len(pairs),"models":10,"prepared_windows":totals.shape[0],"hmm_files":len(expected),
+            "hmm_values_byte_identical":sum(int(np.prod(s)) for s in expected.values()),
+            "packaged_reports":check_reports(direct,packaged,pairs),"native_reports":check_reports(direct,native,pairs)}
 
 
 def run(args):
@@ -29,8 +58,7 @@ def run(args):
     for name,cmd in jobs:
         with (args.out / (name+".log")).open("x") as log:
             subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
-    windows = np.loadtxt(prep/"chrm_list.csv",delimiter=",").shape[0]
-    original_check = check_hmm(direct,packaged/"results",native,prep/"target_samples.txt",windows)
+    original_check = check_models(prep,direct,packaged/"results",native)
     out = args.out
     observed = tsv(direct/"KIN_results.csv")
     if len(observed) != 6 or not set(FIELDS).issubset(observed[0]):

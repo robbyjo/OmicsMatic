@@ -102,7 +102,20 @@ def run(args):
             chromosome_rows[int(chrom)] += 1
             dst.write(f"{chrom}\t{int(pos)-1}\t{pos}\t{ref}\t{alt}\n")
     workbook = openpyxl.load_workbook(args.library_table, read_only=True, data_only=True)
-    source_libraries = {r[3]:r[0] for r in workbook.worksheets[2].values if r and r[0] in TARGETS}
+    source_libraries = {}
+    for r in workbook.worksheets[2].values:
+        if not r or r[0] not in TARGETS:
+            continue
+        specimen, core, other = r[0],r[2],r[3]
+        if other == "NA":
+            if not core.startswith("Lib."):
+                raise ValueError("Unrecognized CoreDB identifier in Supplementary Table S1.3.")
+            name = core
+        else:
+            name = other
+        if name in source_libraries:
+            raise ValueError("Ambiguous library identifier in Supplementary Table S1.3.")
+        source_libraries[name] = specimen
     observed_libraries = {Path(r["file"]).name.split(".TF.")[0]:r["specimen"] for r in rows}
     if observed_libraries != source_libraries or len(source_libraries) != 10:
         raise ValueError("Deposited capture libraries differ from Supplementary Table S1.3.")

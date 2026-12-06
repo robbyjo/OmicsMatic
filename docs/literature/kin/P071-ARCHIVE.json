@@ -1,0 +1,53 @@
+{
+  "status": "PARTIAL",
+  "bioproject": "PRJCA028402",
+  "accession": "HRA008688",
+  "access_class": "Open access",
+  "catalog": "https://ngdc.cncb.ac.cn/gsa-human/browse/HRA008688",
+  "manifest_source": "https://download.cncb.ac.cn/gsa-human/HRA008688/md5sum.txt",
+  "manifest_sha256": "aeba346bbdefe01baf25ee54f4a036d49143d5517b2b8dc5ab3ca03a77e843a6",
+  "manifest_bytes": 27720,
+  "parser_sha256": "0d2b23e14e5d626ffdbaec289beb45a8dce1467c12944877b1f8cc7cd4a300cb",
+  "bams_listed": 396,
+  "headers_checked": 14,
+  "headers_outstanding": 382,
+  "current_parser_headers": 14,
+  "legacy_zero_dictionary_headers": 0,
+  "headers_with_reference_dictionary": 1,
+  "headers_without_reference_dictionary": 13,
+  "headers_with_read_group": 0,
+  "mapped_records_in_sampled_prefixes": 1025,
+  "unmapped_records_in_sampled_prefixes": 18053,
+  "last_pass": {
+    "attempted": 30,
+    "succeeded": 14,
+    "failed": 16,
+    "failed_entries_by_reason": {
+      "transport_error": 15,
+      "invalid_range_response": 1
+    },
+    "unsuccessful_http_attempts_by_reason": {
+      "transport_error": 53,
+      "timeout": 3,
+      "invalid_range_response": 1
+    }
+  },
+  "measurement": "At most 65,536 compressed bytes and 2,000,000 decoded bytes per entry. Complete BAM record blocks within the available prefix are counted. The last BGZF member can be partial; its trailer is verified only when present in full.",
+  "scope": "A BAM with no binary reference dictionary supplies no usable genomic coordinates for KINgaroo. Prior zero-reference results are identified separately; prior positive or incompatible cached entries require a fresh check. This survey does not establish individual identities or reproduce the study HMM.",
+  "selection": "Thirty entries evenly spaced through the 396 public accessions in the publisher-linked archive MD5 list. Partial retrieval on 2026-12-06 UTC.",
+  "public_manifest_recovery": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/kin/HRA008688/md5sum.txt",
+    "generation": "1796546577148269",
+    "bytes": 27720,
+    "sha256": "aeba346bbdefe01baf25ee54f4a036d49143d5517b2b8dc5ab3ca03a77e843a6",
+    "crc32c": "2QwkjA==",
+    "full_generation_readback_verified": true,
+    "restore": [
+      "gcloud",
+      "storage",
+      "cp",
+      "gs://fhs-data/joehanes/omicsmatic/references/kin/HRA008688/md5sum.txt#1796546577148269",
+      "md5sum.txt"
+    ]
+  }
+}
