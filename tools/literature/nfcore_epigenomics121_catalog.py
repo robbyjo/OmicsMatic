@@ -105,6 +105,27 @@ def checked_tasks(side):
     return Counter(row["name"] for row in tasks)
 
 
+def check_design_task_names(direct, packaged, pipeline):
+    original_name = f"CHECK_DESIGN ({pipeline}.csv)"
+    staged_name = "CHECK_DESIGN (design.csv)"
+    counts = []
+    logical_tags = []
+    for run, expected in ((direct, original_name), (packaged, staged_name)):
+        names = checked_tasks(run)
+        require(names.pop(expected, 0) == 1 and not any(name.startswith("CHECK_DESIGN") for name in names),
+                "Expected exactly one release-specific CHECK_DESIGN task: " + pipeline)
+        for task in run["tasks"]:
+            if task["name"] == expected:
+                logical_tags.append(task["logical_name"])
+            else:
+                require(task["logical_name"] == task["name"], "Unrelated task display name was normalized")
+        counts.append(names)
+    require(counts[0] == counts[1] and logical_tags == ["CHECK_DESIGN", "CHECK_DESIGN"],
+            "Other task names, task multiplicities or the mapped CHECK_DESIGN task differ")
+    return {"direct_task": original_name, "packaged_task": staged_name, "logical_task": logical_tags[0],
+            "other_verbatim_task_labels": sum(counts[0].values())}
+
+
 def checked_counts(control):
     files = control["files"]["feature_counts"]
     compare = control["comparison"]
@@ -117,6 +138,39 @@ def checked_counts(control):
                 "Missing, empty or different complete featureCounts table")
     require(sum(f["direct_rows"] for f in files) == compare["feature_counts_rows"],
             "featureCounts row total differs from its individual files")
+
+
+def checked_attempts(packaged):
+    runs, engines = packaged["attempts"], packaged["engine_attempts"]
+    require(runs and len(engines) == len(runs) and runs[-1]["exit_code"] == 0
+            and packaged["producer_verify_exit_code"] == 0 and packaged["all_engine_attempts_admitted"] is True,
+            "Final packaged command and producer-side portable verification must succeed")
+    required = checked_tasks(packaged)
+    completed = Counter()
+    history = []
+    for i, (run, engine) in enumerate(zip(runs, engines), 1):
+        require(run["attempt"] == engine["attempt"] == i and run["mode"] == ("fresh" if i == 1 else "resume"),
+                "Missing or reordered workflow attempt")
+        if run["exit_code"] != 0:
+            require(i < len(runs) and re.fullmatch(r"[0-9a-f]{64}", run["failure_record_sha256"]),
+                    "Missing original failed attempt evidence")
+        tasks = engine["tasks"]
+        require(engine["matched_complete_task_set"] is True and engine["all_cached_tasks_match_previously_completed"] is True
+                and not engine["unmatched_cached_tasks"] and not engine["invalid_tasks"]
+                and Counter(t["name"] for t in tasks) == required, "Engine attempt lost or added named tasks")
+        cached, fresh = Counter(), Counter()
+        for t in tasks:
+            require(str(t["exit"]) == "0" and t["status"] in {"COMPLETED", "CACHED"}
+                    and re.fullmatch(r"[0-9a-f]{2}/[0-9a-f]{6,64}", t["hash"]), "Invalid engine trace task")
+            destination = fresh if t["status"] == "COMPLETED" else cached
+            destination[t["name"], t["hash"]] += 1
+        require(not (cached - completed), "A resumed cached task lacks a prior matching name, hash, and successful exit")
+        observed = Counter(t["status"] for t in tasks)
+        require(observed == Counter(engine["status_counts"]), "Engine task status counts differ")
+        completed |= fresh
+        history.append({"attempt": i, "mode": run["mode"], "outer_exit_code": run["exit_code"],
+                        "task_status_counts": dict(observed)})
+    return history
 
 
 def qualify():
@@ -157,9 +211,19 @@ def qualify():
         require(name not in admitted and c["version"] == "1.2.1" and c["layout"] == required[name],
                 "Ambiguous broad workflow control: " + name)
         direct, package, compare = c["direct"], c["packaged"], c["comparison"]
-        require(checked_tasks(direct) == checked_tasks(package) and package["verify_exit_code"] == 0,
-                "Original and packaged task names or multiplicities differ: " + name)
+        design_task = check_design_task_names(direct, package, name)
+        mapping = c["design_mapping"]
+        sheet_counts = {"chipseq": (6, 6), "atacseq": (4, 8)}
+        require((mapping["rows"], mapping["fastq_files"]) == sheet_counts[name]
+                and mapping["direct_tag"] == design_task["direct_task"] and mapping["packaged_tag"] == design_task["packaged_task"]
+                and mapping["logical_name"] == "CHECK_DESIGN" and mapping["all_fields_and_fastq_bytes_equal"] is True
+                and all(re.fullmatch(r"[0-9a-f]{64}", mapping[k]) for k in ("direct_sheet_sha256", "packaged_sheet_sha256")),
+                "The staged task tag must refer to identical experimental metadata and FASTQ contents: " + name)
+        require(compare["raw_task_names_statuses_exits_equal"] is False
+                and compare["all_task_names_statuses_exits_equal"] is True, "Unexpected trace name comparison: " + name)
+        require(package["verify_exit_code"] == 0, "Portable result verification failed: " + name)
         checked_counts(c)
+        history = checked_attempts(package)
         jars = c["packaged_jars"]
         for role in ("producer", "verifier"):
             require(re.fullmatch(r"[0-9a-f]{64}", jars[role]["sha256"]) and jars[role]["bytes"] > 0,
@@ -170,7 +234,8 @@ def qualify():
                 and compare["all_peak_rows_equal"] is True and compare["all_consensus_rows_equal"] is True,
                 "Missing or different returned peak/consensus rows: " + name)
         admitted[name] = {"version": c["version"], "layout": c["layout"], "peak_mode": c["peak_mode"],
-                          "tasks_completed": direct["tasks_completed"], "comparison": compare, "packaged_jars": jars}
+                          "tasks_completed": direct["tasks_completed"], "design_task": design_task,
+                          "comparison": compare, "packaged_jars": jars, "packaged_attempts": history}
     require(set(admitted) == set(required), "Both distinct scoped original workflow controls are required")
     return {"qualified_jar_sha256": jar, "controls": admitted,
             "qualification_receipt_sha256": {r: prior.digest((ROOT / r).read_bytes()) for r in receipts}}
@@ -191,6 +256,12 @@ def handover(before, counts, qualified):
     reference = WORKFLOW.removeprefix("literature/") if qualified else "nfcore-epigenomics121-oci/CATALOG-SCOPE.json"
     note = SCOPE + " " + (PASSED if qualified else PENDING) + " [Commands and scope](" + reference + ")"
     require("supplementary-tool-roles/QUEUE.json" in rest, "Supplementary role queue missing from the handover")
+    if qualified:
+        previous = "The three roles await implementation qualification and catalog integration."
+        require(rest.count(previous) == 1, "Missing prior Intervene queue note")
+        rest = rest.replace(previous, "Prioritize these three uses next by implementing Intervene's Venn and UpSet "
+                            "operations and comparing them with the open upstream CLI on published peak sets, "
+                            "starting with P046's released open-chromatin peaks.")
     return "\n\n".join((heading, intro, note, rest)).encode()
 
 

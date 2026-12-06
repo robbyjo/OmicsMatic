@@ -1,0 +1,4393 @@
+{
+  "schema_version": 1,
+  "inputs": "Deterministically generated artificial chromosome and 550 loci with explicit replicate variability. ChIP used every first mate; ATAC used every matched pair.",
+  "execution": {
+    "nextflow": "21.04.1",
+    "task_cpus": 2,
+    "executor_cpus": 12,
+    "executor_memory_bytes": 34359738368,
+    "effective_genome_size": 3500000,
+    "summary": "Wall times are observed run-directory timestamps during concurrent controls on a shared host."
+  },
+  "jar": {
+    "bytes": 249726887,
+    "sha256": "b3c93c19f7fe6e9b3aa1666c7023d2d23cd7f11c534a69693ca13c580f330089"
+  },
+  "controls": [
+    {
+      "pipeline": "nf-core/chipseq",
+      "version": "1.2.1",
+      "layout": "single",
+      "peak_mode": "broad",
+      "direct": {
+        "tasks_completed": 91,
+        "tasks_failed": 0,
+        "status_counts": {
+          "COMPLETED": 91
+        },
+        "tasks": [
+          {
+            "name": "BIGWIG (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (A_R1)"
+          },
+          {
+            "name": "BIGWIG (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (A_R2)"
+          },
+          {
+            "name": "BIGWIG (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (B_R1)"
+          },
+          {
+            "name": "BIGWIG (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (B_R2)"
+          },
+          {
+            "name": "BIGWIG (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (INPUT_R1)"
+          },
+          {
+            "name": "BIGWIG (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (INPUT_R2)"
+          },
+          {
+            "name": "BWA_INDEX (genome.fa)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_INDEX (genome.fa)"
+          },
+          {
+            "name": "BWA_MEM (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (A_R1_T1)"
+          },
+          {
+            "name": "BWA_MEM (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (A_R2_T1)"
+          },
+          {
+            "name": "BWA_MEM (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (B_R1_T1)"
+          },
+          {
+            "name": "BWA_MEM (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (B_R2_T1)"
+          },
+          {
+            "name": "BWA_MEM (INPUT_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (INPUT_R1_T1)"
+          },
+          {
+            "name": "BWA_MEM (INPUT_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (INPUT_R2_T1)"
+          },
+          {
+            "name": "CHECK_DESIGN (chipseq.csv)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CHECK_DESIGN"
+          },
+          {
+            "name": "CONSENSUS_PEAKS (MARK)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CONSENSUS_PEAKS (MARK)"
+          },
+          {
+            "name": "CONSENSUS_PEAKS_ANNOTATE (MARK)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CONSENSUS_PEAKS_ANNOTATE (MARK)"
+          },
+          {
+            "name": "CONSENSUS_PEAKS_COUNTS (MARK)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CONSENSUS_PEAKS_COUNTS (MARK)"
+          },
+          {
+            "name": "CONSENSUS_PEAKS_DESEQ2 (MARK)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CONSENSUS_PEAKS_DESEQ2 (MARK)"
+          },
+          {
+            "name": "FASTQC (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (A_R1_T1)"
+          },
+          {
+            "name": "FASTQC (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (A_R2_T1)"
+          },
+          {
+            "name": "FASTQC (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (B_R1_T1)"
+          },
+          {
+            "name": "FASTQC (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (B_R2_T1)"
+          },
+          {
+            "name": "FASTQC (INPUT_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (INPUT_R1_T1)"
+          },
+          {
+            "name": "FASTQC (INPUT_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (INPUT_R2_T1)"
+          },
+          {
+            "name": "IGV",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "IGV"
+          },
+          {
+            "name": "MACS2 (A_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2 (A_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "MACS2 (A_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2 (A_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "MACS2 (B_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2 (B_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "MACS2 (B_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2 (B_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "MACS2_ANNOTATE (A_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2_ANNOTATE (A_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "MACS2_ANNOTATE (A_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2_ANNOTATE (A_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "MACS2_ANNOTATE (B_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2_ANNOTATE (B_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "MACS2_ANNOTATE (B_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2_ANNOTATE (B_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "MACS2_QC",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2_QC"
+          },
+          {
+            "name": "MAKE_GENE_BED (genes.gtf)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MAKE_GENE_BED (genes.gtf)"
+          },
+          {
+            "name": "MAKE_GENOME_FILTER (genome.fa)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MAKE_GENOME_FILTER (genome.fa)"
+          },
+          {
+            "name": "MERGED_BAM (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (A_R1)"
+          },
+          {
+            "name": "MERGED_BAM (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (A_R2)"
+          },
+          {
+            "name": "MERGED_BAM (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (B_R1)"
+          },
+          {
+            "name": "MERGED_BAM (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (B_R2)"
+          },
+          {
+            "name": "MERGED_BAM (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (INPUT_R1)"
+          },
+          {
+            "name": "MERGED_BAM (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (INPUT_R2)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (A_R1)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (A_R2)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (B_R1)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (B_R2)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (INPUT_R1)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (INPUT_R2)"
+          },
+          {
+            "name": "MULTIQC (1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MULTIQC (1)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (A_R1)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (A_R2)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (B_R1)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (B_R2)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (INPUT_R1)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (INPUT_R2)"
+          },
+          {
+            "name": "PICARD_METRICS (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (A_R1)"
+          },
+          {
+            "name": "PICARD_METRICS (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (A_R2)"
+          },
+          {
+            "name": "PICARD_METRICS (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (B_R1)"
+          },
+          {
+            "name": "PICARD_METRICS (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (B_R2)"
+          },
+          {
+            "name": "PICARD_METRICS (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (INPUT_R1)"
+          },
+          {
+            "name": "PICARD_METRICS (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (INPUT_R2)"
+          },
+          {
+            "name": "PLOTFINGERPRINT (A_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTFINGERPRINT (A_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "PLOTFINGERPRINT (A_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTFINGERPRINT (A_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "PLOTFINGERPRINT (B_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTFINGERPRINT (B_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "PLOTFINGERPRINT (B_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTFINGERPRINT (B_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "PLOTPROFILE (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (A_R1)"
+          },
+          {
+            "name": "PLOTPROFILE (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (A_R2)"
+          },
+          {
+            "name": "PLOTPROFILE (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (B_R1)"
+          },
+          {
+            "name": "PLOTPROFILE (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (B_R2)"
+          },
+          {
+            "name": "PLOTPROFILE (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (INPUT_R1)"
+          },
+          {
+            "name": "PLOTPROFILE (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (INPUT_R2)"
+          },
+          {
+            "name": "PRESEQ (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (A_R1)"
+          },
+          {
+            "name": "PRESEQ (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (A_R2)"
+          },
+          {
+            "name": "PRESEQ (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (B_R1)"
+          },
+          {
+            "name": "PRESEQ (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (B_R2)"
+          },
+          {
+            "name": "PRESEQ (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (INPUT_R1)"
+          },
+          {
+            "name": "PRESEQ (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (INPUT_R2)"
+          },
+          {
+            "name": "SORT_BAM (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (A_R1_T1)"
+          },
+          {
+            "name": "SORT_BAM (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (A_R2_T1)"
+          },
+          {
+            "name": "SORT_BAM (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (B_R1_T1)"
+          },
+          {
+            "name": "SORT_BAM (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (B_R2_T1)"
+          },
+          {
+            "name": "SORT_BAM (INPUT_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (INPUT_R1_T1)"
+          },
+          {
+            "name": "SORT_BAM (INPUT_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (INPUT_R2_T1)"
+          },
+          {
+            "name": "TRIMGALORE (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (A_R1_T1)"
+          },
+          {
+            "name": "TRIMGALORE (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (A_R2_T1)"
+          },
+          {
+            "name": "TRIMGALORE (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (B_R1_T1)"
+          },
+          {
+            "name": "TRIMGALORE (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (B_R2_T1)"
+          },
+          {
+            "name": "TRIMGALORE (INPUT_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (INPUT_R1_T1)"
+          },
+          {
+            "name": "TRIMGALORE (INPUT_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (INPUT_R2_T1)"
+          },
+          {
+            "name": "get_software_versions",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "get_software_versions"
+          },
+          {
+            "name": "output_documentation",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "output_documentation"
+          }
+        ],
+        "unsuccessful_tasks": [],
+        "all_tasks_exited_zero_and_completed": true,
+        "exit_code": 0,
+        "wall_seconds": 335.21
+      },
+      "packaged": {
+        "tasks_completed": 91,
+        "tasks_failed": 0,
+        "status_counts": {
+          "COMPLETED": 91
+        },
+        "tasks": [
+          {
+            "name": "BIGWIG (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (A_R1)"
+          },
+          {
+            "name": "BIGWIG (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (A_R2)"
+          },
+          {
+            "name": "BIGWIG (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (B_R1)"
+          },
+          {
+            "name": "BIGWIG (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (B_R2)"
+          },
+          {
+            "name": "BIGWIG (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (INPUT_R1)"
+          },
+          {
+            "name": "BIGWIG (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BIGWIG (INPUT_R2)"
+          },
+          {
+            "name": "BWA_INDEX (genome.fa)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_INDEX (genome.fa)"
+          },
+          {
+            "name": "BWA_MEM (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (A_R1_T1)"
+          },
+          {
+            "name": "BWA_MEM (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (A_R2_T1)"
+          },
+          {
+            "name": "BWA_MEM (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (B_R1_T1)"
+          },
+          {
+            "name": "BWA_MEM (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (B_R2_T1)"
+          },
+          {
+            "name": "BWA_MEM (INPUT_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (INPUT_R1_T1)"
+          },
+          {
+            "name": "BWA_MEM (INPUT_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (INPUT_R2_T1)"
+          },
+          {
+            "name": "CHECK_DESIGN (design.csv)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CHECK_DESIGN"
+          },
+          {
+            "name": "CONSENSUS_PEAKS (MARK)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CONSENSUS_PEAKS (MARK)"
+          },
+          {
+            "name": "CONSENSUS_PEAKS_ANNOTATE (MARK)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CONSENSUS_PEAKS_ANNOTATE (MARK)"
+          },
+          {
+            "name": "CONSENSUS_PEAKS_COUNTS (MARK)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CONSENSUS_PEAKS_COUNTS (MARK)"
+          },
+          {
+            "name": "CONSENSUS_PEAKS_DESEQ2 (MARK)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CONSENSUS_PEAKS_DESEQ2 (MARK)"
+          },
+          {
+            "name": "FASTQC (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (A_R1_T1)"
+          },
+          {
+            "name": "FASTQC (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (A_R2_T1)"
+          },
+          {
+            "name": "FASTQC (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (B_R1_T1)"
+          },
+          {
+            "name": "FASTQC (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (B_R2_T1)"
+          },
+          {
+            "name": "FASTQC (INPUT_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (INPUT_R1_T1)"
+          },
+          {
+            "name": "FASTQC (INPUT_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (INPUT_R2_T1)"
+          },
+          {
+            "name": "IGV",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "IGV"
+          },
+          {
+            "name": "MACS2 (A_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2 (A_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "MACS2 (A_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2 (A_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "MACS2 (B_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2 (B_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "MACS2 (B_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2 (B_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "MACS2_ANNOTATE (A_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2_ANNOTATE (A_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "MACS2_ANNOTATE (A_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2_ANNOTATE (A_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "MACS2_ANNOTATE (B_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2_ANNOTATE (B_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "MACS2_ANNOTATE (B_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2_ANNOTATE (B_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "MACS2_QC",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MACS2_QC"
+          },
+          {
+            "name": "MAKE_GENE_BED (genes.gtf)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MAKE_GENE_BED (genes.gtf)"
+          },
+          {
+            "name": "MAKE_GENOME_FILTER (genome.fa)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MAKE_GENOME_FILTER (genome.fa)"
+          },
+          {
+            "name": "MERGED_BAM (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (A_R1)"
+          },
+          {
+            "name": "MERGED_BAM (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (A_R2)"
+          },
+          {
+            "name": "MERGED_BAM (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (B_R1)"
+          },
+          {
+            "name": "MERGED_BAM (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (B_R2)"
+          },
+          {
+            "name": "MERGED_BAM (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (INPUT_R1)"
+          },
+          {
+            "name": "MERGED_BAM (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM (INPUT_R2)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (A_R1)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (A_R2)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (B_R1)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (B_R2)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (INPUT_R1)"
+          },
+          {
+            "name": "MERGED_BAM_FILTER (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_BAM_FILTER (INPUT_R2)"
+          },
+          {
+            "name": "MULTIQC (1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MULTIQC (1)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (A_R1)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (A_R2)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (B_R1)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (B_R2)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (INPUT_R1)"
+          },
+          {
+            "name": "PHANTOMPEAKQUALTOOLS (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PHANTOMPEAKQUALTOOLS (INPUT_R2)"
+          },
+          {
+            "name": "PICARD_METRICS (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (A_R1)"
+          },
+          {
+            "name": "PICARD_METRICS (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (A_R2)"
+          },
+          {
+            "name": "PICARD_METRICS (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (B_R1)"
+          },
+          {
+            "name": "PICARD_METRICS (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (B_R2)"
+          },
+          {
+            "name": "PICARD_METRICS (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (INPUT_R1)"
+          },
+          {
+            "name": "PICARD_METRICS (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PICARD_METRICS (INPUT_R2)"
+          },
+          {
+            "name": "PLOTFINGERPRINT (A_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTFINGERPRINT (A_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "PLOTFINGERPRINT (A_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTFINGERPRINT (A_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "PLOTFINGERPRINT (B_R1 vs INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTFINGERPRINT (B_R1 vs INPUT_R1)"
+          },
+          {
+            "name": "PLOTFINGERPRINT (B_R2 vs INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTFINGERPRINT (B_R2 vs INPUT_R2)"
+          },
+          {
+            "name": "PLOTPROFILE (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (A_R1)"
+          },
+          {
+            "name": "PLOTPROFILE (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (A_R2)"
+          },
+          {
+            "name": "PLOTPROFILE (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (B_R1)"
+          },
+          {
+            "name": "PLOTPROFILE (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (B_R2)"
+          },
+          {
+            "name": "PLOTPROFILE (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (INPUT_R1)"
+          },
+          {
+            "name": "PLOTPROFILE (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PLOTPROFILE (INPUT_R2)"
+          },
+          {
+            "name": "PRESEQ (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (A_R1)"
+          },
+          {
+            "name": "PRESEQ (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (A_R2)"
+          },
+          {
+            "name": "PRESEQ (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (B_R1)"
+          },
+          {
+            "name": "PRESEQ (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (B_R2)"
+          },
+          {
+            "name": "PRESEQ (INPUT_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (INPUT_R1)"
+          },
+          {
+            "name": "PRESEQ (INPUT_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "PRESEQ (INPUT_R2)"
+          },
+          {
+            "name": "SORT_BAM (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (A_R1_T1)"
+          },
+          {
+            "name": "SORT_BAM (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (A_R2_T1)"
+          },
+          {
+            "name": "SORT_BAM (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (B_R1_T1)"
+          },
+          {
+            "name": "SORT_BAM (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (B_R2_T1)"
+          },
+          {
+            "name": "SORT_BAM (INPUT_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (INPUT_R1_T1)"
+          },
+          {
+            "name": "SORT_BAM (INPUT_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (INPUT_R2_T1)"
+          },
+          {
+            "name": "TRIMGALORE (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (A_R1_T1)"
+          },
+          {
+            "name": "TRIMGALORE (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (A_R2_T1)"
+          },
+          {
+            "name": "TRIMGALORE (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (B_R1_T1)"
+          },
+          {
+            "name": "TRIMGALORE (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (B_R2_T1)"
+          },
+          {
+            "name": "TRIMGALORE (INPUT_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (INPUT_R1_T1)"
+          },
+          {
+            "name": "TRIMGALORE (INPUT_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (INPUT_R2_T1)"
+          },
+          {
+            "name": "get_software_versions",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "get_software_versions"
+          },
+          {
+            "name": "output_documentation",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "output_documentation"
+          }
+        ],
+        "unsuccessful_tasks": [],
+        "all_tasks_exited_zero_and_completed": true,
+        "exit_code": 0,
+        "verify_exit_code": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "mode": "fresh",
+            "exit_code": 2,
+            "failure_record_sha256": "d817d06efc39137f389d37378ba7cf96e8d8c9a7440f9314a2aa75ec0f662864"
+          },
+          {
+            "attempt": 2,
+            "mode": "resume",
+            "exit_code": 0
+          }
+        ],
+        "engine_attempts": [
+          {
+            "attempt": 1,
+            "status_counts": {
+              "COMPLETED": 91
+            },
+            "tasks": [
+              {
+                "name": "BIGWIG (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "9f/7f963e"
+              },
+              {
+                "name": "BIGWIG (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "fd/800f18"
+              },
+              {
+                "name": "BIGWIG (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "3a/1277e9"
+              },
+              {
+                "name": "BIGWIG (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "f7/8dcc54"
+              },
+              {
+                "name": "BIGWIG (INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "35/eb0bae"
+              },
+              {
+                "name": "BIGWIG (INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "d9/adf4e9"
+              },
+              {
+                "name": "BWA_INDEX (genome.fa)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "bd/a1999f"
+              },
+              {
+                "name": "BWA_MEM (A_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "cf/820385"
+              },
+              {
+                "name": "BWA_MEM (A_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "aa/ec6fef"
+              },
+              {
+                "name": "BWA_MEM (B_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "b6/8e6ab0"
+              },
+              {
+                "name": "BWA_MEM (B_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "6e/f54e6a"
+              },
+              {
+                "name": "BWA_MEM (INPUT_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "87/0c313c"
+              },
+              {
+                "name": "BWA_MEM (INPUT_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "a1/121f64"
+              },
+              {
+                "name": "CHECK_DESIGN (design.csv)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "56/f44f73"
+              },
+              {
+                "name": "CONSENSUS_PEAKS (MARK)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e5/01ef4f"
+              },
+              {
+                "name": "CONSENSUS_PEAKS_ANNOTATE (MARK)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "68/2e2343"
+              },
+              {
+                "name": "CONSENSUS_PEAKS_COUNTS (MARK)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "cc/c82873"
+              },
+              {
+                "name": "CONSENSUS_PEAKS_DESEQ2 (MARK)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "f0/99ad61"
+              },
+              {
+                "name": "FASTQC (A_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "ea/69d50d"
+              },
+              {
+                "name": "FASTQC (A_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "0f/c63a4d"
+              },
+              {
+                "name": "FASTQC (B_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "ba/ecbeb0"
+              },
+              {
+                "name": "FASTQC (B_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "59/f633dc"
+              },
+              {
+                "name": "FASTQC (INPUT_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "75/a7d062"
+              },
+              {
+                "name": "FASTQC (INPUT_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "02/d4ee6d"
+              },
+              {
+                "name": "IGV",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "30/59a5f3"
+              },
+              {
+                "name": "MACS2 (A_R1 vs INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "39/502379"
+              },
+              {
+                "name": "MACS2 (A_R2 vs INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "c8/596b5c"
+              },
+              {
+                "name": "MACS2 (B_R1 vs INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "11/bacc76"
+              },
+              {
+                "name": "MACS2 (B_R2 vs INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "11/fcced0"
+              },
+              {
+                "name": "MACS2_ANNOTATE (A_R1 vs INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "41/60696d"
+              },
+              {
+                "name": "MACS2_ANNOTATE (A_R2 vs INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "77/3cfde7"
+              },
+              {
+                "name": "MACS2_ANNOTATE (B_R1 vs INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "4c/4a3e7b"
+              },
+              {
+                "name": "MACS2_ANNOTATE (B_R2 vs INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "8f/c6d9a5"
+              },
+              {
+                "name": "MACS2_QC",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "d8/fc38ce"
+              },
+              {
+                "name": "MAKE_GENE_BED (genes.gtf)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "38/9a0958"
+              },
+              {
+                "name": "MAKE_GENOME_FILTER (genome.fa)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e9/6a1341"
+              },
+              {
+                "name": "MERGED_BAM (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "8c/ba98d9"
+              },
+              {
+                "name": "MERGED_BAM (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "4f/b63ad0"
+              },
+              {
+                "name": "MERGED_BAM (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e3/50faa7"
+              },
+              {
+                "name": "MERGED_BAM (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e5/886ceb"
+              },
+              {
+                "name": "MERGED_BAM (INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "95/91055a"
+              },
+              {
+                "name": "MERGED_BAM (INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "fb/a71805"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e8/d0ccf1"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "08/e24e43"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "c5/95fa23"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "ce/de5d77"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "3b/975d87"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "2d/eba6d2"
+              },
+              {
+                "name": "MULTIQC (1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "c8/297964"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "c9/364069"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "3a/639ff9"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "9b/842060"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "5f/c91e7e"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "fc/27196e"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "27/004666"
+              },
+              {
+                "name": "PICARD_METRICS (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "65/088e7b"
+              },
+              {
+                "name": "PICARD_METRICS (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "10/0c8fd8"
+              },
+              {
+                "name": "PICARD_METRICS (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "73/3839d7"
+              },
+              {
+                "name": "PICARD_METRICS (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "fd/d9dd0d"
+              },
+              {
+                "name": "PICARD_METRICS (INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "c1/6c35b6"
+              },
+              {
+                "name": "PICARD_METRICS (INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "d8/02ab57"
+              },
+              {
+                "name": "PLOTFINGERPRINT (A_R1 vs INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "60/29ef33"
+              },
+              {
+                "name": "PLOTFINGERPRINT (A_R2 vs INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "3b/1f7938"
+              },
+              {
+                "name": "PLOTFINGERPRINT (B_R1 vs INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "91/87bd8a"
+              },
+              {
+                "name": "PLOTFINGERPRINT (B_R2 vs INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "81/c000bf"
+              },
+              {
+                "name": "PLOTPROFILE (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "46/80b187"
+              },
+              {
+                "name": "PLOTPROFILE (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "f4/2bd342"
+              },
+              {
+                "name": "PLOTPROFILE (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "53/f7a4de"
+              },
+              {
+                "name": "PLOTPROFILE (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "d8/b0aaa2"
+              },
+              {
+                "name": "PLOTPROFILE (INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "6c/7e6704"
+              },
+              {
+                "name": "PLOTPROFILE (INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "60/78067e"
+              },
+              {
+                "name": "PRESEQ (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "be/faf198"
+              },
+              {
+                "name": "PRESEQ (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "90/98eb5e"
+              },
+              {
+                "name": "PRESEQ (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "31/6d96d9"
+              },
+              {
+                "name": "PRESEQ (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "3e/db5833"
+              },
+              {
+                "name": "PRESEQ (INPUT_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "29/81971b"
+              },
+              {
+                "name": "PRESEQ (INPUT_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e7/d30190"
+              },
+              {
+                "name": "SORT_BAM (A_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "0d/d104c9"
+              },
+              {
+                "name": "SORT_BAM (A_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "0d/ab43c9"
+              },
+              {
+                "name": "SORT_BAM (B_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "60/f2c412"
+              },
+              {
+                "name": "SORT_BAM (B_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e4/d072bf"
+              },
+              {
+                "name": "SORT_BAM (INPUT_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "6e/a0d56f"
+              },
+              {
+                "name": "SORT_BAM (INPUT_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "07/efe451"
+              },
+              {
+                "name": "TRIMGALORE (A_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "0a/611a28"
+              },
+              {
+                "name": "TRIMGALORE (A_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "6e/66f0f5"
+              },
+              {
+                "name": "TRIMGALORE (B_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "15/ec8341"
+              },
+              {
+                "name": "TRIMGALORE (B_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "96/55fd87"
+              },
+              {
+                "name": "TRIMGALORE (INPUT_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "3e/a11f62"
+              },
+              {
+                "name": "TRIMGALORE (INPUT_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "67/79c86f"
+              },
+              {
+                "name": "get_software_versions",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "76/e8f107"
+              },
+              {
+                "name": "output_documentation",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "2e/202a5d"
+              }
+            ],
+            "unmatched_cached_tasks": [],
+            "invalid_tasks": [],
+            "matched_complete_task_set": true,
+            "all_cached_tasks_match_previously_completed": true
+          },
+          {
+            "attempt": 2,
+            "status_counts": {
+              "CACHED": 89,
+              "COMPLETED": 2
+            },
+            "tasks": [
+              {
+                "name": "BIGWIG (A_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "9f/7f963e"
+              },
+              {
+                "name": "BIGWIG (A_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "fd/800f18"
+              },
+              {
+                "name": "BIGWIG (B_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "3a/1277e9"
+              },
+              {
+                "name": "BIGWIG (B_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "f7/8dcc54"
+              },
+              {
+                "name": "BIGWIG (INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "35/eb0bae"
+              },
+              {
+                "name": "BIGWIG (INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "d9/adf4e9"
+              },
+              {
+                "name": "BWA_INDEX (genome.fa)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "bd/a1999f"
+              },
+              {
+                "name": "BWA_MEM (A_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "cf/820385"
+              },
+              {
+                "name": "BWA_MEM (A_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "aa/ec6fef"
+              },
+              {
+                "name": "BWA_MEM (B_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "b6/8e6ab0"
+              },
+              {
+                "name": "BWA_MEM (B_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "6e/f54e6a"
+              },
+              {
+                "name": "BWA_MEM (INPUT_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "87/0c313c"
+              },
+              {
+                "name": "BWA_MEM (INPUT_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "a1/121f64"
+              },
+              {
+                "name": "CHECK_DESIGN (design.csv)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "56/f44f73"
+              },
+              {
+                "name": "CONSENSUS_PEAKS (MARK)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "e5/01ef4f"
+              },
+              {
+                "name": "CONSENSUS_PEAKS_ANNOTATE (MARK)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "68/2e2343"
+              },
+              {
+                "name": "CONSENSUS_PEAKS_COUNTS (MARK)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "cc/c82873"
+              },
+              {
+                "name": "CONSENSUS_PEAKS_DESEQ2 (MARK)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "f0/99ad61"
+              },
+              {
+                "name": "FASTQC (A_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "ea/69d50d"
+              },
+              {
+                "name": "FASTQC (A_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "0f/c63a4d"
+              },
+              {
+                "name": "FASTQC (B_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "ba/ecbeb0"
+              },
+              {
+                "name": "FASTQC (B_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "59/f633dc"
+              },
+              {
+                "name": "FASTQC (INPUT_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "75/a7d062"
+              },
+              {
+                "name": "FASTQC (INPUT_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "02/d4ee6d"
+              },
+              {
+                "name": "IGV",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "30/59a5f3"
+              },
+              {
+                "name": "MACS2 (A_R1 vs INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "39/502379"
+              },
+              {
+                "name": "MACS2 (A_R2 vs INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "c8/596b5c"
+              },
+              {
+                "name": "MACS2 (B_R1 vs INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "11/bacc76"
+              },
+              {
+                "name": "MACS2 (B_R2 vs INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "11/fcced0"
+              },
+              {
+                "name": "MACS2_ANNOTATE (A_R1 vs INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "41/60696d"
+              },
+              {
+                "name": "MACS2_ANNOTATE (A_R2 vs INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "77/3cfde7"
+              },
+              {
+                "name": "MACS2_ANNOTATE (B_R1 vs INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "4c/4a3e7b"
+              },
+              {
+                "name": "MACS2_ANNOTATE (B_R2 vs INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "8f/c6d9a5"
+              },
+              {
+                "name": "MACS2_QC",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "d8/fc38ce"
+              },
+              {
+                "name": "MAKE_GENE_BED (genes.gtf)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "38/9a0958"
+              },
+              {
+                "name": "MAKE_GENOME_FILTER (genome.fa)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "e9/6a1341"
+              },
+              {
+                "name": "MERGED_BAM (A_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "8c/ba98d9"
+              },
+              {
+                "name": "MERGED_BAM (A_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "4f/b63ad0"
+              },
+              {
+                "name": "MERGED_BAM (B_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "e3/50faa7"
+              },
+              {
+                "name": "MERGED_BAM (B_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "e5/886ceb"
+              },
+              {
+                "name": "MERGED_BAM (INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "95/91055a"
+              },
+              {
+                "name": "MERGED_BAM (INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "fb/a71805"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (A_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "e8/d0ccf1"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (A_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "08/e24e43"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (B_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "c5/95fa23"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (B_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "ce/de5d77"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "3b/975d87"
+              },
+              {
+                "name": "MERGED_BAM_FILTER (INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "2d/eba6d2"
+              },
+              {
+                "name": "MULTIQC (1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "fc/ed337a"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (A_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "c9/364069"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (A_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "3a/639ff9"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (B_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "9b/842060"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (B_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "5f/c91e7e"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "fc/27196e"
+              },
+              {
+                "name": "PHANTOMPEAKQUALTOOLS (INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "27/004666"
+              },
+              {
+                "name": "PICARD_METRICS (A_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "65/088e7b"
+              },
+              {
+                "name": "PICARD_METRICS (A_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "10/0c8fd8"
+              },
+              {
+                "name": "PICARD_METRICS (B_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "73/3839d7"
+              },
+              {
+                "name": "PICARD_METRICS (B_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "fd/d9dd0d"
+              },
+              {
+                "name": "PICARD_METRICS (INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "c1/6c35b6"
+              },
+              {
+                "name": "PICARD_METRICS (INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "d8/02ab57"
+              },
+              {
+                "name": "PLOTFINGERPRINT (A_R1 vs INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "60/29ef33"
+              },
+              {
+                "name": "PLOTFINGERPRINT (A_R2 vs INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "3b/1f7938"
+              },
+              {
+                "name": "PLOTFINGERPRINT (B_R1 vs INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "91/87bd8a"
+              },
+              {
+                "name": "PLOTFINGERPRINT (B_R2 vs INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "81/c000bf"
+              },
+              {
+                "name": "PLOTPROFILE (A_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "46/80b187"
+              },
+              {
+                "name": "PLOTPROFILE (A_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "f4/2bd342"
+              },
+              {
+                "name": "PLOTPROFILE (B_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "53/f7a4de"
+              },
+              {
+                "name": "PLOTPROFILE (B_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "d8/b0aaa2"
+              },
+              {
+                "name": "PLOTPROFILE (INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "6c/7e6704"
+              },
+              {
+                "name": "PLOTPROFILE (INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "60/78067e"
+              },
+              {
+                "name": "PRESEQ (A_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "be/faf198"
+              },
+              {
+                "name": "PRESEQ (A_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "90/98eb5e"
+              },
+              {
+                "name": "PRESEQ (B_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "31/6d96d9"
+              },
+              {
+                "name": "PRESEQ (B_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "3e/db5833"
+              },
+              {
+                "name": "PRESEQ (INPUT_R1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "29/81971b"
+              },
+              {
+                "name": "PRESEQ (INPUT_R2)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "e7/d30190"
+              },
+              {
+                "name": "SORT_BAM (A_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "0d/d104c9"
+              },
+              {
+                "name": "SORT_BAM (A_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "0d/ab43c9"
+              },
+              {
+                "name": "SORT_BAM (B_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "60/f2c412"
+              },
+              {
+                "name": "SORT_BAM (B_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "e4/d072bf"
+              },
+              {
+                "name": "SORT_BAM (INPUT_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "6e/a0d56f"
+              },
+              {
+                "name": "SORT_BAM (INPUT_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "07/efe451"
+              },
+              {
+                "name": "TRIMGALORE (A_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "0a/611a28"
+              },
+              {
+                "name": "TRIMGALORE (A_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "6e/66f0f5"
+              },
+              {
+                "name": "TRIMGALORE (B_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "15/ec8341"
+              },
+              {
+                "name": "TRIMGALORE (B_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "96/55fd87"
+              },
+              {
+                "name": "TRIMGALORE (INPUT_R1_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "3e/a11f62"
+              },
+              {
+                "name": "TRIMGALORE (INPUT_R2_T1)",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "67/79c86f"
+              },
+              {
+                "name": "get_software_versions",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "36/4dac92"
+              },
+              {
+                "name": "output_documentation",
+                "status": "CACHED",
+                "exit": "0",
+                "hash": "2e/202a5d"
+              }
+            ],
+            "unmatched_cached_tasks": [],
+            "invalid_tasks": [],
+            "matched_complete_task_set": true,
+            "all_cached_tasks_match_previously_completed": true
+          }
+        ],
+        "all_engine_attempts_admitted": true,
+        "producer_verify_exit_code": 0,
+        "wall_seconds": 1144.073,
+        "verification_wall_seconds": 10.723
+      },
+      "comparison": {
+        "raw_task_names_statuses_exits_equal": false,
+        "all_design_fields_and_fastq_bytes_equal": true,
+        "all_task_names_statuses_exits_equal": true,
+        "direct_only_tasks": [
+          [
+            "CHECK_DESIGN (chipseq.csv)",
+            "COMPLETED",
+            "0"
+          ]
+        ],
+        "packaged_only_tasks": [
+          [
+            "CHECK_DESIGN (design.csv)",
+            "COMPLETED",
+            "0"
+          ]
+        ],
+        "peak_files": 8,
+        "peak_rows": 3928,
+        "all_peak_rows_equal": true,
+        "consensus_files": 3,
+        "consensus_rows": 675,
+        "all_consensus_rows_equal": true,
+        "feature_counts_files": 1,
+        "feature_counts_rows": 554,
+        "all_feature_counts_rows_equal": true
+      },
+      "packaged_jars": {
+        "producer": {
+          "bytes": 249724055,
+          "sha256": "827030cdfffa4e3981ad416a4b66614d18b9af8ec732f2f3cf1d03a1bf3d95a3"
+        },
+        "verifier": {
+          "bytes": 249726887,
+          "sha256": "b3c93c19f7fe6e9b3aa1666c7023d2d23cd7f11c534a69693ca13c580f330089"
+        }
+      },
+      "design_mapping": {
+        "direct_tag": "CHECK_DESIGN (chipseq.csv)",
+        "packaged_tag": "CHECK_DESIGN (design.csv)",
+        "logical_name": "CHECK_DESIGN",
+        "rows": 6,
+        "fastq_files": 6,
+        "direct_sheet_sha256": "97aeacd7c0322037e05654b5533312562695d72ea623beda8e221031da44f8e6",
+        "packaged_sheet_sha256": "d587a5ad89477f5ba9cbb84c85c01787ee873cddc7cc8abb3d7915dcddde7d0a",
+        "all_fields_and_fastq_bytes_equal": true
+      },
+      "files": {
+        "peaks": [
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/A_R1_peaks.broadPeak",
+            "direct_rows": 486,
+            "packaged_rows": 486,
+            "direct_sha256": "14aa0468b7397bb1c356d5ad4f1ccad4c0e71e0bf147ee6ed97676ad22194c62",
+            "packaged_sha256": "14aa0468b7397bb1c356d5ad4f1ccad4c0e71e0bf147ee6ed97676ad22194c62",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/A_R1_peaks.gappedPeak",
+            "direct_rows": 486,
+            "packaged_rows": 486,
+            "direct_sha256": "8c9c5190a25afcd5ba97864f6dc7f3c06479960c17420f838ce62ea8e23dd6d8",
+            "packaged_sha256": "8c9c5190a25afcd5ba97864f6dc7f3c06479960c17420f838ce62ea8e23dd6d8",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/A_R2_peaks.broadPeak",
+            "direct_rows": 494,
+            "packaged_rows": 494,
+            "direct_sha256": "cd286bb68c73b3199a5af0836d621d7fb7a772245ebcd4c007c54d8e9ade23ab",
+            "packaged_sha256": "cd286bb68c73b3199a5af0836d621d7fb7a772245ebcd4c007c54d8e9ade23ab",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/A_R2_peaks.gappedPeak",
+            "direct_rows": 494,
+            "packaged_rows": 494,
+            "direct_sha256": "f2e454cd085f5ee0b4d11f767d4510bd6e2f9cddd492d976c6aded807788140a",
+            "packaged_sha256": "f2e454cd085f5ee0b4d11f767d4510bd6e2f9cddd492d976c6aded807788140a",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/B_R1_peaks.broadPeak",
+            "direct_rows": 489,
+            "packaged_rows": 489,
+            "direct_sha256": "a0f18b25b6079b4d5e8ab83b4148106ef20b58dc24052f4affe70953914ded68",
+            "packaged_sha256": "a0f18b25b6079b4d5e8ab83b4148106ef20b58dc24052f4affe70953914ded68",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/B_R1_peaks.gappedPeak",
+            "direct_rows": 489,
+            "packaged_rows": 489,
+            "direct_sha256": "3a359f894e894db74c735038134bc43388691ddb034f6dea6a4ee9e4d585ac34",
+            "packaged_sha256": "3a359f894e894db74c735038134bc43388691ddb034f6dea6a4ee9e4d585ac34",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/B_R2_peaks.broadPeak",
+            "direct_rows": 495,
+            "packaged_rows": 495,
+            "direct_sha256": "6ba20d9a7e13c30ae53a8c25adcec4f483d27aca09993638fdb0fe50892e2193",
+            "packaged_sha256": "6ba20d9a7e13c30ae53a8c25adcec4f483d27aca09993638fdb0fe50892e2193",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/B_R2_peaks.gappedPeak",
+            "direct_rows": 495,
+            "packaged_rows": 495,
+            "direct_sha256": "a12bd44f83a2e6b32a5bf1ea273f81b1e09dc5b7f3f940865c34f6e48fc5f57f",
+            "packaged_sha256": "a12bd44f83a2e6b32a5bf1ea273f81b1e09dc5b7f3f940865c34f6e48fc5f57f",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          }
+        ],
+        "consensus_bed": [
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/consensus/MARK/MARK.consensus_peaks.bed",
+            "direct_rows": 554,
+            "packaged_rows": 554,
+            "direct_sha256": "e3cc4fe72e32180c2bb41b2f3f21481a18309a9fde72017c479a934992c9c84c",
+            "packaged_sha256": "e3cc4fe72e32180c2bb41b2f3f21481a18309a9fde72017c479a934992c9c84c",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/consensus/MARK/deseq2/AvsB/AvsB.deseq2.FDR0.01.results.bed",
+            "direct_rows": 23,
+            "packaged_rows": 23,
+            "direct_sha256": "f5bdf467e24a44af83258b8dceadca73bc3ffd1bed8700c28991216ae57138d3",
+            "packaged_sha256": "f5bdf467e24a44af83258b8dceadca73bc3ffd1bed8700c28991216ae57138d3",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/consensus/MARK/deseq2/AvsB/AvsB.deseq2.FDR0.05.results.bed",
+            "direct_rows": 98,
+            "packaged_rows": 98,
+            "direct_sha256": "5154a65b8159578688103db22779b12d762ba9e1aa4bcaeef86cffaac820537f",
+            "packaged_sha256": "5154a65b8159578688103db22779b12d762ba9e1aa4bcaeef86cffaac820537f",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          }
+        ],
+        "feature_counts": [
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/consensus/MARK/MARK.consensus_peaks.featureCounts.txt",
+            "direct_rows": 554,
+            "packaged_rows": 554,
+            "direct_sha256": "803618fc87adbc5b9a461b8a9a2c9db02085831f0710212c128655d7aa4af1cf",
+            "packaged_sha256": "862becd8f05d9faa9e1c279d42e89d17851a6826cb5239bc6f10e63551895bab",
+            "byte_identical": false,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          }
+        ]
+      },
+      "warnings": [
+        "Synthetic libraries and reference. Study raw-data reproduction remains separate.",
+        "FeatureCounts comparison ignores the command-path comment and aligns sample columns by name."
+      ]
+    },
+    {
+      "pipeline": "nf-core/atacseq",
+      "version": "1.2.1",
+      "layout": "paired",
+      "peak_mode": "broad",
+      "direct": {
+        "tasks_completed": 88,
+        "tasks_failed": 0,
+        "status_counts": {
+          "COMPLETED": 88
+        },
+        "tasks": [
+          {
+            "name": "BWA_INDEX (genome.fa)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_INDEX (genome.fa)"
+          },
+          {
+            "name": "BWA_MEM (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (A_R1_T1)"
+          },
+          {
+            "name": "BWA_MEM (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (A_R2_T1)"
+          },
+          {
+            "name": "BWA_MEM (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (B_R1_T1)"
+          },
+          {
+            "name": "BWA_MEM (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (B_R2_T1)"
+          },
+          {
+            "name": "CHECK_DESIGN (atacseq.csv)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CHECK_DESIGN"
+          },
+          {
+            "name": "FASTQC (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (A_R1_T1)"
+          },
+          {
+            "name": "FASTQC (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (A_R2_T1)"
+          },
+          {
+            "name": "FASTQC (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (B_R1_T1)"
+          },
+          {
+            "name": "FASTQC (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (B_R2_T1)"
+          },
+          {
+            "name": "IGV",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "IGV"
+          },
+          {
+            "name": "MAKE_GENE_BED (genes.gtf)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MAKE_GENE_BED (genes.gtf)"
+          },
+          {
+            "name": "MAKE_GENOME_FILTER (genome.fa)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MAKE_GENOME_FILTER (genome.fa)"
+          },
+          {
+            "name": "MAKE_TSS_BED (genes.bed)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MAKE_TSS_BED (genes.bed)"
+          },
+          {
+            "name": "MERGED_LIB_ATAQV (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_ATAQV (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_ATAQV (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_ATAQV (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_ATAQV (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_ATAQV (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_ATAQV (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_ATAQV (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_ATAQV_MKARV",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_ATAQV_MKARV"
+          },
+          {
+            "name": "MERGED_LIB_BAM (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BAM (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_FILTER (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_FILTER (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_FILTER (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_FILTER (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_FILTER (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_FILTER (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_FILTER (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_FILTER (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_REMOVE_ORPHAN (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_REMOVE_ORPHAN (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_REMOVE_ORPHAN (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_REMOVE_ORPHAN (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BIGWIG (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BIGWIG (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BIGWIG (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BIGWIG (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BIGWIG (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BIGWIG (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BIGWIG (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BIGWIG (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_CONSENSUS",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_CONSENSUS"
+          },
+          {
+            "name": "MERGED_LIB_CONSENSUS_ANNOTATE",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_CONSENSUS_ANNOTATE"
+          },
+          {
+            "name": "MERGED_LIB_CONSENSUS_COUNTS",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_CONSENSUS_COUNTS"
+          },
+          {
+            "name": "MERGED_LIB_CONSENSUS_DESEQ2",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_CONSENSUS_DESEQ2"
+          },
+          {
+            "name": "MERGED_LIB_MACS2 (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2 (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2 (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2 (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2 (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2 (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2 (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2 (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2_ANNOTATE (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2_ANNOTATE (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2_ANNOTATE (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2_ANNOTATE (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2_ANNOTATE (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2_ANNOTATE (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2_ANNOTATE (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2_ANNOTATE (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2_QC",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2_QC"
+          },
+          {
+            "name": "MERGED_LIB_PICARD_METRICS (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PICARD_METRICS (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PICARD_METRICS (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PICARD_METRICS (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PICARD_METRICS (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PICARD_METRICS (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PICARD_METRICS (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PICARD_METRICS (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTFINGERPRINT (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTFINGERPRINT (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTFINGERPRINT (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTFINGERPRINT (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTFINGERPRINT (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTFINGERPRINT (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTFINGERPRINT (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTFINGERPRINT (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTPROFILE (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTPROFILE (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTPROFILE (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTPROFILE (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTPROFILE (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTPROFILE (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTPROFILE (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTPROFILE (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PRESEQ (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PRESEQ (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PRESEQ (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PRESEQ (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PRESEQ (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PRESEQ (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PRESEQ (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PRESEQ (B_R2)"
+          },
+          {
+            "name": "MERGED_REP_BAM (A)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_BAM (A)"
+          },
+          {
+            "name": "MERGED_REP_BAM (B)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_BAM (B)"
+          },
+          {
+            "name": "MERGED_REP_BIGWIG (A)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_BIGWIG (A)"
+          },
+          {
+            "name": "MERGED_REP_BIGWIG (B)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_BIGWIG (B)"
+          },
+          {
+            "name": "MERGED_REP_CONSENSUS",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_CONSENSUS"
+          },
+          {
+            "name": "MERGED_REP_CONSENSUS_ANNOTATE",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_CONSENSUS_ANNOTATE"
+          },
+          {
+            "name": "MERGED_REP_CONSENSUS_COUNTS",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_CONSENSUS_COUNTS"
+          },
+          {
+            "name": "MERGED_REP_CONSENSUS_DESEQ2",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_CONSENSUS_DESEQ2"
+          },
+          {
+            "name": "MERGED_REP_MACS2 (A)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_MACS2 (A)"
+          },
+          {
+            "name": "MERGED_REP_MACS2 (B)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_MACS2 (B)"
+          },
+          {
+            "name": "MERGED_REP_MACS2_ANNOTATE (A)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_MACS2_ANNOTATE (A)"
+          },
+          {
+            "name": "MERGED_REP_MACS2_ANNOTATE (B)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_MACS2_ANNOTATE (B)"
+          },
+          {
+            "name": "MERGED_REP_MACS2_QC",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_MACS2_QC"
+          },
+          {
+            "name": "MULTIQC (1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MULTIQC (1)"
+          },
+          {
+            "name": "SORT_BAM (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (A_R1_T1)"
+          },
+          {
+            "name": "SORT_BAM (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (A_R2_T1)"
+          },
+          {
+            "name": "SORT_BAM (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (B_R1_T1)"
+          },
+          {
+            "name": "SORT_BAM (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (B_R2_T1)"
+          },
+          {
+            "name": "TRIMGALORE (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (A_R1_T1)"
+          },
+          {
+            "name": "TRIMGALORE (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (A_R2_T1)"
+          },
+          {
+            "name": "TRIMGALORE (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (B_R1_T1)"
+          },
+          {
+            "name": "TRIMGALORE (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (B_R2_T1)"
+          },
+          {
+            "name": "get_software_versions",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "get_software_versions"
+          },
+          {
+            "name": "output_documentation",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "output_documentation"
+          }
+        ],
+        "unsuccessful_tasks": [],
+        "all_tasks_exited_zero_and_completed": true,
+        "exit_code": 0,
+        "wall_seconds": 307.997
+      },
+      "packaged": {
+        "tasks_completed": 88,
+        "tasks_failed": 0,
+        "status_counts": {
+          "COMPLETED": 88
+        },
+        "tasks": [
+          {
+            "name": "BWA_INDEX (genome.fa)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_INDEX (genome.fa)"
+          },
+          {
+            "name": "BWA_MEM (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (A_R1_T1)"
+          },
+          {
+            "name": "BWA_MEM (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (A_R2_T1)"
+          },
+          {
+            "name": "BWA_MEM (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (B_R1_T1)"
+          },
+          {
+            "name": "BWA_MEM (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "BWA_MEM (B_R2_T1)"
+          },
+          {
+            "name": "CHECK_DESIGN (design.csv)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "CHECK_DESIGN"
+          },
+          {
+            "name": "FASTQC (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (A_R1_T1)"
+          },
+          {
+            "name": "FASTQC (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (A_R2_T1)"
+          },
+          {
+            "name": "FASTQC (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (B_R1_T1)"
+          },
+          {
+            "name": "FASTQC (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "FASTQC (B_R2_T1)"
+          },
+          {
+            "name": "IGV",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "IGV"
+          },
+          {
+            "name": "MAKE_GENE_BED (genes.gtf)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MAKE_GENE_BED (genes.gtf)"
+          },
+          {
+            "name": "MAKE_GENOME_FILTER (genome.fa)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MAKE_GENOME_FILTER (genome.fa)"
+          },
+          {
+            "name": "MAKE_TSS_BED (genes.bed)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MAKE_TSS_BED (genes.bed)"
+          },
+          {
+            "name": "MERGED_LIB_ATAQV (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_ATAQV (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_ATAQV (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_ATAQV (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_ATAQV (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_ATAQV (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_ATAQV (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_ATAQV (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_ATAQV_MKARV",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_ATAQV_MKARV"
+          },
+          {
+            "name": "MERGED_LIB_BAM (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BAM (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_FILTER (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_FILTER (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_FILTER (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_FILTER (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_FILTER (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_FILTER (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_FILTER (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_FILTER (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_REMOVE_ORPHAN (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_REMOVE_ORPHAN (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_REMOVE_ORPHAN (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BAM_REMOVE_ORPHAN (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BIGWIG (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BIGWIG (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BIGWIG (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BIGWIG (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_BIGWIG (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BIGWIG (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_BIGWIG (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_BIGWIG (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_CONSENSUS",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_CONSENSUS"
+          },
+          {
+            "name": "MERGED_LIB_CONSENSUS_ANNOTATE",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_CONSENSUS_ANNOTATE"
+          },
+          {
+            "name": "MERGED_LIB_CONSENSUS_COUNTS",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_CONSENSUS_COUNTS"
+          },
+          {
+            "name": "MERGED_LIB_CONSENSUS_DESEQ2",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_CONSENSUS_DESEQ2"
+          },
+          {
+            "name": "MERGED_LIB_MACS2 (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2 (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2 (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2 (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2 (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2 (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2 (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2 (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2_ANNOTATE (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2_ANNOTATE (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2_ANNOTATE (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2_ANNOTATE (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2_ANNOTATE (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2_ANNOTATE (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2_ANNOTATE (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2_ANNOTATE (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_MACS2_QC",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_MACS2_QC"
+          },
+          {
+            "name": "MERGED_LIB_PICARD_METRICS (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PICARD_METRICS (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PICARD_METRICS (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PICARD_METRICS (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PICARD_METRICS (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PICARD_METRICS (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PICARD_METRICS (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PICARD_METRICS (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTFINGERPRINT (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTFINGERPRINT (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTFINGERPRINT (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTFINGERPRINT (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTFINGERPRINT (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTFINGERPRINT (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTFINGERPRINT (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTFINGERPRINT (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTPROFILE (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTPROFILE (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTPROFILE (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTPROFILE (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTPROFILE (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTPROFILE (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PLOTPROFILE (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PLOTPROFILE (B_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PRESEQ (A_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PRESEQ (A_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PRESEQ (A_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PRESEQ (A_R2)"
+          },
+          {
+            "name": "MERGED_LIB_PRESEQ (B_R1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PRESEQ (B_R1)"
+          },
+          {
+            "name": "MERGED_LIB_PRESEQ (B_R2)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_LIB_PRESEQ (B_R2)"
+          },
+          {
+            "name": "MERGED_REP_BAM (A)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_BAM (A)"
+          },
+          {
+            "name": "MERGED_REP_BAM (B)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_BAM (B)"
+          },
+          {
+            "name": "MERGED_REP_BIGWIG (A)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_BIGWIG (A)"
+          },
+          {
+            "name": "MERGED_REP_BIGWIG (B)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_BIGWIG (B)"
+          },
+          {
+            "name": "MERGED_REP_CONSENSUS",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_CONSENSUS"
+          },
+          {
+            "name": "MERGED_REP_CONSENSUS_ANNOTATE",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_CONSENSUS_ANNOTATE"
+          },
+          {
+            "name": "MERGED_REP_CONSENSUS_COUNTS",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_CONSENSUS_COUNTS"
+          },
+          {
+            "name": "MERGED_REP_CONSENSUS_DESEQ2",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_CONSENSUS_DESEQ2"
+          },
+          {
+            "name": "MERGED_REP_MACS2 (A)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_MACS2 (A)"
+          },
+          {
+            "name": "MERGED_REP_MACS2 (B)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_MACS2 (B)"
+          },
+          {
+            "name": "MERGED_REP_MACS2_ANNOTATE (A)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_MACS2_ANNOTATE (A)"
+          },
+          {
+            "name": "MERGED_REP_MACS2_ANNOTATE (B)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_MACS2_ANNOTATE (B)"
+          },
+          {
+            "name": "MERGED_REP_MACS2_QC",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MERGED_REP_MACS2_QC"
+          },
+          {
+            "name": "MULTIQC (1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "MULTIQC (1)"
+          },
+          {
+            "name": "SORT_BAM (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (A_R1_T1)"
+          },
+          {
+            "name": "SORT_BAM (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (A_R2_T1)"
+          },
+          {
+            "name": "SORT_BAM (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (B_R1_T1)"
+          },
+          {
+            "name": "SORT_BAM (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "SORT_BAM (B_R2_T1)"
+          },
+          {
+            "name": "TRIMGALORE (A_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (A_R1_T1)"
+          },
+          {
+            "name": "TRIMGALORE (A_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (A_R2_T1)"
+          },
+          {
+            "name": "TRIMGALORE (B_R1_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (B_R1_T1)"
+          },
+          {
+            "name": "TRIMGALORE (B_R2_T1)",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "TRIMGALORE (B_R2_T1)"
+          },
+          {
+            "name": "get_software_versions",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "get_software_versions"
+          },
+          {
+            "name": "output_documentation",
+            "status": "COMPLETED",
+            "exit": "0",
+            "logical_name": "output_documentation"
+          }
+        ],
+        "unsuccessful_tasks": [],
+        "all_tasks_exited_zero_and_completed": true,
+        "exit_code": 0,
+        "verify_exit_code": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "mode": "fresh",
+            "exit_code": 0
+          }
+        ],
+        "engine_attempts": [
+          {
+            "attempt": 1,
+            "status_counts": {
+              "COMPLETED": 88
+            },
+            "tasks": [
+              {
+                "name": "BWA_INDEX (genome.fa)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "d3/8cf582"
+              },
+              {
+                "name": "BWA_MEM (A_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "8e/c511d9"
+              },
+              {
+                "name": "BWA_MEM (A_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "25/8b6d6a"
+              },
+              {
+                "name": "BWA_MEM (B_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "94/97b745"
+              },
+              {
+                "name": "BWA_MEM (B_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "3e/8b864a"
+              },
+              {
+                "name": "CHECK_DESIGN (design.csv)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "7f/618f12"
+              },
+              {
+                "name": "FASTQC (A_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e2/a0e11f"
+              },
+              {
+                "name": "FASTQC (A_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "24/2dd19e"
+              },
+              {
+                "name": "FASTQC (B_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e3/7d3588"
+              },
+              {
+                "name": "FASTQC (B_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "72/2ba349"
+              },
+              {
+                "name": "IGV",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "3f/5c5c38"
+              },
+              {
+                "name": "MAKE_GENE_BED (genes.gtf)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "26/78802d"
+              },
+              {
+                "name": "MAKE_GENOME_FILTER (genome.fa)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "03/3d8b3a"
+              },
+              {
+                "name": "MAKE_TSS_BED (genes.bed)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "05/2db32d"
+              },
+              {
+                "name": "MERGED_LIB_ATAQV (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "68/ba78bb"
+              },
+              {
+                "name": "MERGED_LIB_ATAQV (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "aa/34a133"
+              },
+              {
+                "name": "MERGED_LIB_ATAQV (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "23/be688d"
+              },
+              {
+                "name": "MERGED_LIB_ATAQV (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "2f/4e1881"
+              },
+              {
+                "name": "MERGED_LIB_ATAQV_MKARV",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "aa/af7fd8"
+              },
+              {
+                "name": "MERGED_LIB_BAM (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "01/ffd12f"
+              },
+              {
+                "name": "MERGED_LIB_BAM (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "ef/b18cde"
+              },
+              {
+                "name": "MERGED_LIB_BAM (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "25/9612b6"
+              },
+              {
+                "name": "MERGED_LIB_BAM (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "3b/55b6de"
+              },
+              {
+                "name": "MERGED_LIB_BAM_FILTER (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "a8/6402af"
+              },
+              {
+                "name": "MERGED_LIB_BAM_FILTER (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "8b/09db05"
+              },
+              {
+                "name": "MERGED_LIB_BAM_FILTER (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "ab/7c5de5"
+              },
+              {
+                "name": "MERGED_LIB_BAM_FILTER (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "fb/87678a"
+              },
+              {
+                "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "dd/0f67ae"
+              },
+              {
+                "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "f8/672321"
+              },
+              {
+                "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "24/1e2805"
+              },
+              {
+                "name": "MERGED_LIB_BAM_REMOVE_ORPHAN (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "45/7c074f"
+              },
+              {
+                "name": "MERGED_LIB_BIGWIG (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "b3/b0fb7c"
+              },
+              {
+                "name": "MERGED_LIB_BIGWIG (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "17/24ceee"
+              },
+              {
+                "name": "MERGED_LIB_BIGWIG (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "2f/f739eb"
+              },
+              {
+                "name": "MERGED_LIB_BIGWIG (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "28/e3b989"
+              },
+              {
+                "name": "MERGED_LIB_CONSENSUS",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "6a/d5c179"
+              },
+              {
+                "name": "MERGED_LIB_CONSENSUS_ANNOTATE",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "82/fb1c96"
+              },
+              {
+                "name": "MERGED_LIB_CONSENSUS_COUNTS",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "27/2c5404"
+              },
+              {
+                "name": "MERGED_LIB_CONSENSUS_DESEQ2",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "23/4f0396"
+              },
+              {
+                "name": "MERGED_LIB_MACS2 (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e7/dab215"
+              },
+              {
+                "name": "MERGED_LIB_MACS2 (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "2d/b287c4"
+              },
+              {
+                "name": "MERGED_LIB_MACS2 (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "66/4b8089"
+              },
+              {
+                "name": "MERGED_LIB_MACS2 (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "4b/5decb7"
+              },
+              {
+                "name": "MERGED_LIB_MACS2_ANNOTATE (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "3a/f339aa"
+              },
+              {
+                "name": "MERGED_LIB_MACS2_ANNOTATE (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "a3/f7bb1e"
+              },
+              {
+                "name": "MERGED_LIB_MACS2_ANNOTATE (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "cf/13b692"
+              },
+              {
+                "name": "MERGED_LIB_MACS2_ANNOTATE (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "ad/04ce73"
+              },
+              {
+                "name": "MERGED_LIB_MACS2_QC",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "d9/e066f6"
+              },
+              {
+                "name": "MERGED_LIB_PICARD_METRICS (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "be/77eb06"
+              },
+              {
+                "name": "MERGED_LIB_PICARD_METRICS (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "f9/5d5d86"
+              },
+              {
+                "name": "MERGED_LIB_PICARD_METRICS (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e3/f517a0"
+              },
+              {
+                "name": "MERGED_LIB_PICARD_METRICS (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "46/e5caf8"
+              },
+              {
+                "name": "MERGED_LIB_PLOTFINGERPRINT (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "dd/c46d9c"
+              },
+              {
+                "name": "MERGED_LIB_PLOTFINGERPRINT (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "fb/8f3a1c"
+              },
+              {
+                "name": "MERGED_LIB_PLOTFINGERPRINT (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "ad/88ea1e"
+              },
+              {
+                "name": "MERGED_LIB_PLOTFINGERPRINT (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "1d/693a7e"
+              },
+              {
+                "name": "MERGED_LIB_PLOTPROFILE (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "ba/1313d4"
+              },
+              {
+                "name": "MERGED_LIB_PLOTPROFILE (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "36/10366f"
+              },
+              {
+                "name": "MERGED_LIB_PLOTPROFILE (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "05/f0925c"
+              },
+              {
+                "name": "MERGED_LIB_PLOTPROFILE (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "ca/917c83"
+              },
+              {
+                "name": "MERGED_LIB_PRESEQ (A_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "88/05d305"
+              },
+              {
+                "name": "MERGED_LIB_PRESEQ (A_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "27/1c06d2"
+              },
+              {
+                "name": "MERGED_LIB_PRESEQ (B_R1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "5a/f9ecd5"
+              },
+              {
+                "name": "MERGED_LIB_PRESEQ (B_R2)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "2e/692915"
+              },
+              {
+                "name": "MERGED_REP_BAM (A)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "56/91e18f"
+              },
+              {
+                "name": "MERGED_REP_BAM (B)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "7c/963f10"
+              },
+              {
+                "name": "MERGED_REP_BIGWIG (A)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "9d/f8d599"
+              },
+              {
+                "name": "MERGED_REP_BIGWIG (B)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "4e/b05bcc"
+              },
+              {
+                "name": "MERGED_REP_CONSENSUS",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "52/011160"
+              },
+              {
+                "name": "MERGED_REP_CONSENSUS_ANNOTATE",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "55/bf7a29"
+              },
+              {
+                "name": "MERGED_REP_CONSENSUS_COUNTS",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "7d/1814bd"
+              },
+              {
+                "name": "MERGED_REP_CONSENSUS_DESEQ2",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "2e/8a4c52"
+              },
+              {
+                "name": "MERGED_REP_MACS2 (A)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "20/198e96"
+              },
+              {
+                "name": "MERGED_REP_MACS2 (B)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "40/78807a"
+              },
+              {
+                "name": "MERGED_REP_MACS2_ANNOTATE (A)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e0/c593a6"
+              },
+              {
+                "name": "MERGED_REP_MACS2_ANNOTATE (B)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "57/e036ed"
+              },
+              {
+                "name": "MERGED_REP_MACS2_QC",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "a1/f906e9"
+              },
+              {
+                "name": "MULTIQC (1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "b2/c14552"
+              },
+              {
+                "name": "SORT_BAM (A_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "56/2ec066"
+              },
+              {
+                "name": "SORT_BAM (A_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "60/f623bb"
+              },
+              {
+                "name": "SORT_BAM (B_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "7d/5e19f9"
+              },
+              {
+                "name": "SORT_BAM (B_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e2/1bdd8b"
+              },
+              {
+                "name": "TRIMGALORE (A_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "02/32afc7"
+              },
+              {
+                "name": "TRIMGALORE (A_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "8e/227b24"
+              },
+              {
+                "name": "TRIMGALORE (B_R1_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "cd/8b9596"
+              },
+              {
+                "name": "TRIMGALORE (B_R2_T1)",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "30/84ce92"
+              },
+              {
+                "name": "get_software_versions",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "a5/e4b0ca"
+              },
+              {
+                "name": "output_documentation",
+                "status": "COMPLETED",
+                "exit": "0",
+                "hash": "e4/bed19b"
+              }
+            ],
+            "unmatched_cached_tasks": [],
+            "invalid_tasks": [],
+            "matched_complete_task_set": true,
+            "all_cached_tasks_match_previously_completed": true
+          }
+        ],
+        "all_engine_attempts_admitted": true,
+        "producer_verify_exit_code": 0,
+        "wall_seconds": 705.3,
+        "verification_wall_seconds": 390.926
+      },
+      "comparison": {
+        "raw_task_names_statuses_exits_equal": false,
+        "all_design_fields_and_fastq_bytes_equal": true,
+        "all_task_names_statuses_exits_equal": true,
+        "direct_only_tasks": [
+          [
+            "CHECK_DESIGN (atacseq.csv)",
+            "COMPLETED",
+            "0"
+          ]
+        ],
+        "packaged_only_tasks": [
+          [
+            "CHECK_DESIGN (design.csv)",
+            "COMPLETED",
+            "0"
+          ]
+        ],
+        "peak_files": 12,
+        "peak_rows": 6274,
+        "all_peak_rows_equal": true,
+        "consensus_files": 6,
+        "consensus_rows": 1352,
+        "all_consensus_rows_equal": true,
+        "feature_counts_files": 2,
+        "feature_counts_rows": 1108,
+        "all_feature_counts_rows_equal": true
+      },
+      "packaged_jars": {
+        "producer": {
+          "bytes": 249724055,
+          "sha256": "827030cdfffa4e3981ad416a4b66614d18b9af8ec732f2f3cf1d03a1bf3d95a3"
+        },
+        "verifier": {
+          "bytes": 249726887,
+          "sha256": "b3c93c19f7fe6e9b3aa1666c7023d2d23cd7f11c534a69693ca13c580f330089"
+        }
+      },
+      "design_mapping": {
+        "direct_tag": "CHECK_DESIGN (atacseq.csv)",
+        "packaged_tag": "CHECK_DESIGN (design.csv)",
+        "logical_name": "CHECK_DESIGN",
+        "rows": 4,
+        "fastq_files": 8,
+        "direct_sheet_sha256": "013470cc1d181f1c970c0bf0d281bd5fe7116c7df1e72124f39d6334d28b6ef5",
+        "packaged_sheet_sha256": "f386e1a2b05761faa1d960f047cc8730d449d27400b7068700e52295cc8bf2a7",
+        "all_fields_and_fastq_bytes_equal": true
+      },
+      "files": {
+        "peaks": [
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/A_R1.mLb.clN_peaks.broadPeak",
+            "direct_rows": 519,
+            "packaged_rows": 519,
+            "direct_sha256": "7c40da72262d7c8c053f44c58405b29327e5afe676faef6b07b3e76e4eb82fc2",
+            "packaged_sha256": "7c40da72262d7c8c053f44c58405b29327e5afe676faef6b07b3e76e4eb82fc2",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/A_R1.mLb.clN_peaks.gappedPeak",
+            "direct_rows": 519,
+            "packaged_rows": 519,
+            "direct_sha256": "054c26f33d2e3d1385d96ec3c7ec53ac2183710759902bc19ca86b0bd0b0e421",
+            "packaged_sha256": "054c26f33d2e3d1385d96ec3c7ec53ac2183710759902bc19ca86b0bd0b0e421",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/A_R2.mLb.clN_peaks.broadPeak",
+            "direct_rows": 508,
+            "packaged_rows": 508,
+            "direct_sha256": "0a0fc732acb6dd1b8a46a545b4ae4df4ab5741e38effd6c1997a95871ad2f2f3",
+            "packaged_sha256": "0a0fc732acb6dd1b8a46a545b4ae4df4ab5741e38effd6c1997a95871ad2f2f3",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/A_R2.mLb.clN_peaks.gappedPeak",
+            "direct_rows": 508,
+            "packaged_rows": 508,
+            "direct_sha256": "da6d99de264d397fa75fd6681ebd7442c8c487787a4c4fbafac7ae6b38ed993e",
+            "packaged_sha256": "da6d99de264d397fa75fd6681ebd7442c8c487787a4c4fbafac7ae6b38ed993e",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/B_R1.mLb.clN_peaks.broadPeak",
+            "direct_rows": 514,
+            "packaged_rows": 514,
+            "direct_sha256": "a3bf5ad4a9175f5458ffa65186e7d87a90691f28312cd2751351068c97ffa7c1",
+            "packaged_sha256": "a3bf5ad4a9175f5458ffa65186e7d87a90691f28312cd2751351068c97ffa7c1",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/B_R1.mLb.clN_peaks.gappedPeak",
+            "direct_rows": 514,
+            "packaged_rows": 514,
+            "direct_sha256": "32952b852c1f4ac8f23a89d5439c88c21ea8dec432ef252a46c38d0cf0a35bfd",
+            "packaged_sha256": "32952b852c1f4ac8f23a89d5439c88c21ea8dec432ef252a46c38d0cf0a35bfd",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/B_R2.mLb.clN_peaks.broadPeak",
+            "direct_rows": 514,
+            "packaged_rows": 514,
+            "direct_sha256": "d2b3bc8170615c5c7df0a3b7b846c1b16a22edbe2c1ab2c1ceaafbaf1fbd9965",
+            "packaged_sha256": "d2b3bc8170615c5c7df0a3b7b846c1b16a22edbe2c1ab2c1ceaafbaf1fbd9965",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/B_R2.mLb.clN_peaks.gappedPeak",
+            "direct_rows": 514,
+            "packaged_rows": 514,
+            "direct_sha256": "dd4037209acac7e5a6af04d5dc55ea475e90174019119c317b92e53120d313fa",
+            "packaged_sha256": "dd4037209acac7e5a6af04d5dc55ea475e90174019119c317b92e53120d313fa",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedReplicate/macs/broadPeak/A.mRp.clN_peaks.broadPeak",
+            "direct_rows": 542,
+            "packaged_rows": 542,
+            "direct_sha256": "00343f3b8387a3c36234f96c0b45ab611c0b6f1d09ee5137c6e93f7c80bc7290",
+            "packaged_sha256": "00343f3b8387a3c36234f96c0b45ab611c0b6f1d09ee5137c6e93f7c80bc7290",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedReplicate/macs/broadPeak/A.mRp.clN_peaks.gappedPeak",
+            "direct_rows": 542,
+            "packaged_rows": 542,
+            "direct_sha256": "cc6a7e0714655bec35c3468a1ffacfa8730f59e0515c7b3e19b33840c56774e5",
+            "packaged_sha256": "cc6a7e0714655bec35c3468a1ffacfa8730f59e0515c7b3e19b33840c56774e5",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedReplicate/macs/broadPeak/B.mRp.clN_peaks.broadPeak",
+            "direct_rows": 540,
+            "packaged_rows": 540,
+            "direct_sha256": "f4e3c18501a34bb04a11c6ca0a5490d1145720cffa5b121939e5b4b274802eae",
+            "packaged_sha256": "f4e3c18501a34bb04a11c6ca0a5490d1145720cffa5b121939e5b4b274802eae",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedReplicate/macs/broadPeak/B.mRp.clN_peaks.gappedPeak",
+            "direct_rows": 540,
+            "packaged_rows": 540,
+            "direct_sha256": "897c23925f66d1661e0bb8bca8b2a2a65ed06f4361211fc9ee7ec5c3cce1d8a2",
+            "packaged_sha256": "897c23925f66d1661e0bb8bca8b2a2a65ed06f4361211fc9ee7ec5c3cce1d8a2",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          }
+        ],
+        "consensus_bed": [
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/consensus/consensus_peaks.mLb.clN.bed",
+            "direct_rows": 554,
+            "packaged_rows": 554,
+            "direct_sha256": "cfab1e11b75f80b6ef7166461a44df6e8f83d7a215f2af17dbf2d7ea3529f0c5",
+            "packaged_sha256": "cfab1e11b75f80b6ef7166461a44df6e8f83d7a215f2af17dbf2d7ea3529f0c5",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/consensus/deseq2/AvsB/AvsB.mLb.clN.deseq2.FDR0.01.results.bed",
+            "direct_rows": 29,
+            "packaged_rows": 29,
+            "direct_sha256": "c8cd756828afd0a167475797ce5d0fee8b761d0e02168019401bcbc6cdd0af51",
+            "packaged_sha256": "c8cd756828afd0a167475797ce5d0fee8b761d0e02168019401bcbc6cdd0af51",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/consensus/deseq2/AvsB/AvsB.mLb.clN.deseq2.FDR0.05.results.bed",
+            "direct_rows": 94,
+            "packaged_rows": 94,
+            "direct_sha256": "d4ff4d2236d4cbc7edef2526f1e99fc1813f3367bd1b91d73f7649738381b1e8",
+            "packaged_sha256": "d4ff4d2236d4cbc7edef2526f1e99fc1813f3367bd1b91d73f7649738381b1e8",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedReplicate/macs/broadPeak/consensus/consensus_peaks.mRp.clN.bed",
+            "direct_rows": 554,
+            "packaged_rows": 554,
+            "direct_sha256": "7d928cd451b534c630fc0e77fa83193826f6e051f3dd1a6d8f4c0822dbb22cbc",
+            "packaged_sha256": "7d928cd451b534c630fc0e77fa83193826f6e051f3dd1a6d8f4c0822dbb22cbc",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedReplicate/macs/broadPeak/consensus/deseq2/AvsB/AvsB.mRp.clN.deseq2.FDR0.01.results.bed",
+            "direct_rows": 29,
+            "packaged_rows": 29,
+            "direct_sha256": "63191eee2482b3f0364ec6451e5879628c8a8223c7e6306fa050499237444a63",
+            "packaged_sha256": "63191eee2482b3f0364ec6451e5879628c8a8223c7e6306fa050499237444a63",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedReplicate/macs/broadPeak/consensus/deseq2/AvsB/AvsB.mRp.clN.deseq2.FDR0.05.results.bed",
+            "direct_rows": 92,
+            "packaged_rows": 92,
+            "direct_sha256": "5d93bd3bd5f886bcce529554415b6d374bcab4783d4c278f5e9c324b12fa449a",
+            "packaged_sha256": "5d93bd3bd5f886bcce529554415b6d374bcab4783d4c278f5e9c324b12fa449a",
+            "byte_identical": true,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          }
+        ],
+        "feature_counts": [
+          {
+            "path": "bwa/mergedLibrary/macs/broadPeak/consensus/consensus_peaks.mLb.clN.featureCounts.txt",
+            "direct_rows": 554,
+            "packaged_rows": 554,
+            "direct_sha256": "6e1156a88ca90e2dc434781e0fafeadfcb829cc68284ce09f180b2d1a43ad97f",
+            "packaged_sha256": "7a0559b31d49d9731e01e7524f7d8a8be7bece2904f42873ff435d335aab6301",
+            "byte_identical": false,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          },
+          {
+            "path": "bwa/mergedReplicate/macs/broadPeak/consensus/consensus_peaks.mRp.clN.featureCounts.txt",
+            "direct_rows": 554,
+            "packaged_rows": 554,
+            "direct_sha256": "87ecdc1d81e6e7f477280c1bba1893e649dd558c82dc5d686deb6f2f163daee7",
+            "packaged_sha256": "c79d36d13fdb63105c688e9e59956327763ee644f2def8525318b1d412d89014",
+            "byte_identical": false,
+            "all_rows_equal": true,
+            "direct_only_rows": 0,
+            "packaged_only_rows": 0
+          }
+        ]
+      },
+      "warnings": [
+        "Synthetic libraries and reference. Study raw-data reproduction remains separate.",
+        "FeatureCounts comparison ignores the command-path comment and aligns sample columns by name."
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

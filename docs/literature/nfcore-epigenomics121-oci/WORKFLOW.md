@@ -31,11 +31,34 @@ java -jar "$OMICS_JAR" nfcore-tools "$profile" --verify "$RUN_ROOT"
 ## Results and warnings
 
 - **SKIP3 (exit 3)** means a prerequisite is missing or the host forbids it. Check the reported runtime or source path and the current-host report. If setup is forbidden, record the dependent analysis as skipped.
-- **FAIL2 (exit 2)** means the submitted analysis or its expected outputs failed verification. Inspect `WARNINGS.md`, the failed task’s logs and the trace. Correct the cause and use a fresh run path. An upstream workflow may return exit 0 even when its trace records an ignored QC failure.
+- **FAIL2 (exit 2)** means the submitted analysis or its expected outputs failed verification. Inspect `WARNINGS.md`, the failed task’s logs and the trace. Use a fresh path for changed inputs or settings. For an eligible ChIP run with unchanged captured inputs, use the resume command below. An upstream workflow may return exit 0 even when its trace records an ignored QC failure.
 - Preseq could not estimate library complexity for some low-duplication controls. The upstream program reported inadequate multiplicity or an unstable extrapolation. The original trace identifies the affected samples. The original scientific settings are retained. [Early execution results](EARLY-ATTEMPTS.json)
 - The userspace runner gives each task writable font caches and supplies a loopback hosts entry for local R workers. The loader verifies the source image inventory and exercises the runtime before accepting an analysis. [Package checks](BUILD.json) · [ChIP runtime](../../../src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/chipseq-runtime.json) · [ATAC runtime](../../../src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/atacseq-runtime.json) · [Input preparation checks](../nfcore-p169/PREPARER-CONTROLS.json)
 
-The packaged setup and command checks passed. End-to-end original-versus-packaged comparisons for single-end ChIP and paired-end ATAC are in progress.
+## Direct and packaged results
+
+The original Nextflow releases and the packaged OmicsMatic commands ran on the same artificial genome and reads. Both packaged runs also passed the standalone `--verify` command. The controls exercised the deposited study layouts and the original broad-peak default. [Complete file comparisons and task traces](ORIGINAL-COMPARISON.json) · [Inputs and original commands](ORIGINAL.md)
+
+| Assay and layout | Successful tasks per run | Peak files / rows | Consensus BEDs / rows | Count tables / feature rows |
+| --- | ---: | ---: | ---: | ---: |
+| ChIP-seq, single-end | 91 | 8 / 3,928 | 3 / 675 | 1 / 554 |
+| ATAC-seq, paired-end | 88 | 12 / 6,274 | 6 / 1,352 | 2 / 1,108 |
+
+In each workflow, the design-check task displays the basename of its input. The direct calls used `chipseq.csv` or `atacseq.csv`, and the importer staged that design as `design.csv`. The comparison retains the original labels. The remaining 90 ChIP and 87 ATAC task labels match verbatim. [Task-by-task comparison](ORIGINAL-COMPARISON.json)
+
+All complete peak and consensus BED records matched, including duplicate multiplicity. All featureCounts annotations and sample counts matched after aligning columns by sample and omitting the invocation comment, which contains run-specific paths. The comparison lists the original file digests and byte identity separately. [Comparison procedure](../../../tools/literature/nfcore_epigenomics121/compare_outputs.py)
+
+ATAC completed in one packaged attempt. ChIP completed all 91 workflow tasks on its first attempt. The follow-up DESeq2 audit then stopped while the Linux process monitor sampled an exiting worker. The supported resume reused 89 tasks, reran two, and completed the audit. All 89 cached tasks were traced to the earlier successful work. [Attempt history](ORIGINAL-COMPARISON.json) · [Earlier failures and actions](EARLY-ATTEMPTS.json)
+
+For a ChIP run whose latest attempt has a recorded terminal state, use its original engine home and host setup report. Then verify the resulting bundle before using its outputs.
+
+```sh
+java -jar "$OMICS_JAR" nfcore-tools CHIPSEQ-1.2.1 --resume "$RUN_ROOT" \
+  --home "$NEXTFLOW_HOME" --setup-report "$NEXTFLOW_REPORT"
+java -jar "$OMICS_JAR" nfcore-tools CHIPSEQ-1.2.1 --verify "$RUN_ROOT"
+```
+
+The JAR that produced both datasets has SHA-256 `827030cdfffa4e3981ad416a4b66614d18b9af8ec732f2f3cf1d03a1bf3d95a3`. The final package, SHA-256 `b3c93c19f7fe6e9b3aa1666c7023d2d23cd7f11c534a69693ca13c580f330089`, passed standalone verification of both outputs. It also reran the original ChIP DESeq2 follow-up on the same fitted inputs. All 30 worker files matched byte for byte. [Package verification](BUILD.json) · [DESeq2 replay](POSTFIT-REPLAY.json)
 
 ## P169 colorectal cancer study
 

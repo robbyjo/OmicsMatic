@@ -73,35 +73,50 @@ public final class LinuxProcessSnapshot {
         return true;
     }
 
+    /** Called only for an incoherent lifecycle observation; a retry requests another complete raw sample. */
+    @FunctionalInterface
+    public interface IncompleteObservation { boolean retry(ReadFailure observation) throws IOException; }
+
+    @FunctionalInterface
+    interface ProcFile { String read(String name) throws IOException; }
+
     /** Read through an anchored proc directory to prevent a reused PID redirecting subsequent opens. */
-    public static Snapshot read(long pid) throws IOException {
+    public static Snapshot read(long pid) throws IOException { return read(pid, refused -> false); }
+
+    /** All permitted retries use the same open proc directory, including the final proof of retirement. */
+    public static Snapshot read(long pid, IncompleteObservation incomplete) throws IOException {
         if (pid < 1) throw new IllegalArgumentException("Require a positive process ID");
         if (!System.getProperty("os.name").equals("Linux"))
             throw new UnsupportedOperationException("Live process snapshots require Linux /proc");
-        try (DirectoryStream<Path> directory = Files.newDirectoryStream(Path.of("/proc", Long.toString(pid)))) {
+        DirectoryStream<Path> directory;
+        try { directory = Files.newDirectoryStream(Path.of("/proc", Long.toString(pid))); }
+        catch (IOException error) { if (retired(error)) return null; throw error; }
+        try (directory) {
             if (!(directory instanceof SecureDirectoryStream<Path> secure))
                 throw new UnsupportedOperationException("This filesystem cannot anchor process metadata opens");
-            for (int attempt = 0; ; attempt++) {
-                String before = read(secure, "stat");
-                String status = read(secure, "status");
-                String after = read(secure, "stat");
-                try { return reconcile(pid, before, status, after); }
-                catch (IOException refused) {
-                    if (refused instanceof ReleasedOwnership && retryReleased(attempt)) continue;
-                    throw new ReadFailure(pid, before, status, after, refused);
-                }
+            return readAnchored(pid, name -> read(secure, name), incomplete);
+        }
+    }
+
+    static Snapshot readAnchored(long pid, ProcFile files, IncompleteObservation incomplete) throws IOException {
+        for (int attempt = 0; ; attempt++) {
+            String before, status, after;
+            try {
+                before = files.read("stat");
+                status = files.read("status");
+                after = files.read("stat");
+            } catch (IOException error) {
+                // Only ESRCH/ENOENT from the anchored proc files proves retirement.
+                if (retired(error)) return null;
+                throw error;
             }
-        } catch (NoSuchFileException gone) {
-            return null;
-        } catch (FileSystemException error) {
-            // An anchored descriptor cannot refer to a replacement process. Other IO errors stay errors.
-            if ("No such process".equals(error.getReason())) return null;
-            throw error;
-        } catch (IOException error) {
-            // FileChannel.read can report ESRCH as a plain IOException rather than a path exception.
-            // These operations used one anchored proc directory, so retirement cannot target a reused PID.
-            if (error.getClass() == IOException.class && "No such process".equals(error.getMessage())) return null;
-            throw error;
+            try { return reconcile(pid, before, status, after); }
+            catch (IOException refused) {
+                var raw = new ReadFailure(pid, before, status, after, refused);
+                if (raw.unstableLifecycle() && incomplete.retry(raw)) continue;
+                if (refused instanceof ReleasedOwnership && retryReleased(attempt)) continue;
+                throw raw;
+            }
         }
     }
 

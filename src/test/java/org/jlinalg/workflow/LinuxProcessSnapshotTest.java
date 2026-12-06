@@ -76,4 +76,66 @@ class LinuxProcessSnapshotTest {
         assertFalse(zombie.liveMetrics());
         assertFalse(zombie.exitRace());
     }
+
+    // Observed last-thread R worker, with PF_EXITING set after exit_mm removed its RSS gauge.
+    private static final long EXITING_PID = 3554137;
+    private static final String EXITING_STAT = "3554137 (R) R 3554136 3554134 3554134 0 0 4194316 0 0 0 0 0 0 0 0 0 0 1 0 164576439 0 0\n";
+    private static final String NO_RSS = "State:\tR (running)\nTgid:\t3554137\nPid:\t3554137\nThreads:\t1\nKthread:\t0\n";
+
+    private static LinuxProcessSnapshot.ProcFile sequence(String... raw) {
+        var items = new java.util.ArrayDeque<>(Arrays.asList(raw));
+        return name -> {
+            if (items.isEmpty()) throw new java.nio.file.NoSuchFileException(name);
+            return items.remove();
+        };
+    }
+
+    @Test void incompleteGaugeCanRecoverThroughTheSameReader() throws IOException {
+        String measured = NO_RSS + "VmRSS:\t7 kB\n";
+        var reads = sequence(EXITING_STAT, NO_RSS, EXITING_STAT, EXITING_STAT, measured, EXITING_STAT);
+        var retained = new java.util.ArrayList<LinuxProcessSnapshot.ReadFailure>();
+        var sample = LinuxProcessSnapshot.readAnchored(EXITING_PID, reads, retained::add);
+        assertEquals(1, retained.size());
+        assertEquals(NO_RSS, retained.get(0).status());
+        assertEquals(164576439L, retained.get(0).initialIdentity().startTicks());
+        assertTrue(sample.liveMetrics());
+        assertEquals(7168, sample.rssBytes());
+        assertEquals(1, sample.threads());
+    }
+
+    @Test void incompleteGaugeNeedsConfirmedRetirementOrTerminalObservation() throws IOException {
+        var gone = sequence(EXITING_STAT, NO_RSS, EXITING_STAT);
+        assertNull(LinuxProcessSnapshot.readAnchored(EXITING_PID, gone, failure -> true));
+        String zombie = EXITING_STAT.replace("(R) R ", "(R) Z ");
+        var completed = sequence(EXITING_STAT, NO_RSS, EXITING_STAT, EXITING_STAT, NO_RSS, zombie);
+        var finalSample = LinuxProcessSnapshot.readAnchored(EXITING_PID, completed, failure -> true);
+        assertFalse(finalSample.liveMetrics());
+        assertTrue(finalSample.exitRace());
+        assertEquals("Z", finalSample.identity().state());
+    }
+
+    @Test void continuedMissingGaugeIsRefusedAtTheDecisionLimit() {
+        var reads = sequence(EXITING_STAT, NO_RSS, EXITING_STAT, EXITING_STAT, NO_RSS, EXITING_STAT);
+        var observed = new java.util.ArrayList<LinuxProcessSnapshot.ReadFailure>();
+        var failure = assertThrows(LinuxProcessSnapshot.ReadFailure.class, () ->
+            LinuxProcessSnapshot.readAnchored(EXITING_PID, reads, unknown -> {
+                observed.add(unknown);
+                return observed.size() == 1;
+            }));
+        assertEquals(2, observed.size());
+        assertSame(observed.get(1), failure);
+        assertTrue(failure.unstableLifecycle());
+        assertEquals(NO_RSS, failure.status());
+    }
+
+    @Test void malformedGaugeAndJournalErrorsCannotRetireAProcess() {
+        var malformed = sequence(EXITING_STAT, NO_RSS + "VmRSS:\t-1 kB\n", EXITING_STAT);
+        var error = assertThrows(LinuxProcessSnapshot.ReadFailure.class, () ->
+            LinuxProcessSnapshot.readAnchored(EXITING_PID, malformed, refused -> { throw new AssertionError("malformed sample retried"); }));
+        assertFalse(error.unstableLifecycle());
+        var missing = new java.nio.file.NoSuchFileException("missing evidence directory");
+        var reads = sequence(EXITING_STAT, NO_RSS, EXITING_STAT);
+        assertSame(missing, assertThrows(java.nio.file.NoSuchFileException.class, () ->
+            LinuxProcessSnapshot.readAnchored(EXITING_PID, reads, refused -> { throw missing; })));
+    }
 }

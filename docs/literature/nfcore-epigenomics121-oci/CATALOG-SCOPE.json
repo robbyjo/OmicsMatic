@@ -26,8 +26,151 @@
     "genome_wide_historical_study_replayed": false,
     "historical_study_action": "Use the documented matching workflow, Linux runtime, library layout and reference. A P169 peak replay requires controlled EGA reads, the corresponding author BEDs, and a verified assembly and file mapping. The other five nf-core study entries retain their own requirements."
   },
-  "qualified_family_credit": 0,
-  "current_status": "source-visible",
+  "qualified_jar_sha256": "b3c93c19f7fe6e9b3aa1666c7023d2d23cd7f11c534a69693ca13c580f330089",
+  "controls": {
+    "chipseq": {
+      "version": "1.2.1",
+      "layout": "single",
+      "peak_mode": "broad",
+      "tasks_completed": 91,
+      "design_task": {
+        "direct_task": "CHECK_DESIGN (chipseq.csv)",
+        "packaged_task": "CHECK_DESIGN (design.csv)",
+        "logical_task": "CHECK_DESIGN",
+        "other_verbatim_task_labels": 90
+      },
+      "comparison": {
+        "raw_task_names_statuses_exits_equal": false,
+        "all_design_fields_and_fastq_bytes_equal": true,
+        "all_task_names_statuses_exits_equal": true,
+        "direct_only_tasks": [
+          [
+            "CHECK_DESIGN (chipseq.csv)",
+            "COMPLETED",
+            "0"
+          ]
+        ],
+        "packaged_only_tasks": [
+          [
+            "CHECK_DESIGN (design.csv)",
+            "COMPLETED",
+            "0"
+          ]
+        ],
+        "peak_files": 8,
+        "peak_rows": 3928,
+        "all_peak_rows_equal": true,
+        "consensus_files": 3,
+        "consensus_rows": 675,
+        "all_consensus_rows_equal": true,
+        "feature_counts_files": 1,
+        "feature_counts_rows": 554,
+        "all_feature_counts_rows_equal": true
+      },
+      "packaged_jars": {
+        "producer": {
+          "bytes": 249724055,
+          "sha256": "827030cdfffa4e3981ad416a4b66614d18b9af8ec732f2f3cf1d03a1bf3d95a3"
+        },
+        "verifier": {
+          "bytes": 249726887,
+          "sha256": "b3c93c19f7fe6e9b3aa1666c7023d2d23cd7f11c534a69693ca13c580f330089"
+        }
+      },
+      "packaged_attempts": [
+        {
+          "attempt": 1,
+          "mode": "fresh",
+          "outer_exit_code": 2,
+          "task_status_counts": {
+            "COMPLETED": 91
+          }
+        },
+        {
+          "attempt": 2,
+          "mode": "resume",
+          "outer_exit_code": 0,
+          "task_status_counts": {
+            "CACHED": 89,
+            "COMPLETED": 2
+          }
+        }
+      ]
+    },
+    "atacseq": {
+      "version": "1.2.1",
+      "layout": "paired",
+      "peak_mode": "broad",
+      "tasks_completed": 88,
+      "design_task": {
+        "direct_task": "CHECK_DESIGN (atacseq.csv)",
+        "packaged_task": "CHECK_DESIGN (design.csv)",
+        "logical_task": "CHECK_DESIGN",
+        "other_verbatim_task_labels": 87
+      },
+      "comparison": {
+        "raw_task_names_statuses_exits_equal": false,
+        "all_design_fields_and_fastq_bytes_equal": true,
+        "all_task_names_statuses_exits_equal": true,
+        "direct_only_tasks": [
+          [
+            "CHECK_DESIGN (atacseq.csv)",
+            "COMPLETED",
+            "0"
+          ]
+        ],
+        "packaged_only_tasks": [
+          [
+            "CHECK_DESIGN (design.csv)",
+            "COMPLETED",
+            "0"
+          ]
+        ],
+        "peak_files": 12,
+        "peak_rows": 6274,
+        "all_peak_rows_equal": true,
+        "consensus_files": 6,
+        "consensus_rows": 1352,
+        "all_consensus_rows_equal": true,
+        "feature_counts_files": 2,
+        "feature_counts_rows": 1108,
+        "all_feature_counts_rows_equal": true
+      },
+      "packaged_jars": {
+        "producer": {
+          "bytes": 249724055,
+          "sha256": "827030cdfffa4e3981ad416a4b66614d18b9af8ec732f2f3cf1d03a1bf3d95a3"
+        },
+        "verifier": {
+          "bytes": 249726887,
+          "sha256": "b3c93c19f7fe6e9b3aa1666c7023d2d23cd7f11c534a69693ca13c580f330089"
+        }
+      },
+      "packaged_attempts": [
+        {
+          "attempt": 1,
+          "mode": "fresh",
+          "outer_exit_code": 0,
+          "task_status_counts": {
+            "COMPLETED": 88
+          }
+        }
+      ]
+    }
+  },
+  "qualification_receipt_sha256": {
+    "docs/literature/nfcore-epigenomics121-oci/BUILD.json": "bc143fc431e01e712d81d4ee3cf35245e2f7b5024ebe3a323aa7835ddee61f52",
+    "docs/literature/nfcore-epigenomics121-oci/ORIGINAL-COMPARISON.json": "6a8938f715f9f1325b4c706d44fb0d1fbdc60d1df401ef4267cc6441c0190da7",
+    "docs/literature/nfcore-p169/PREPARER-CONTROLS.json": "533a4f081df8e840f7f32e41e70038f0c322a4765e20b78ad41e2a431d2f7c7a",
+    "src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/chipseq-runtime.json": "2d6b018e79a931f6ca1707b1b4a4ccd8ca8b46535fe206502d5345a43736c137",
+    "src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/atacseq-runtime.json": "ca780978cb1d3f114859c4babdedfe1f3df0e6724cc064f58e179be64ac393c6"
+  },
+  "earlier_independent_controls": {
+    "nf-core/hic 2.1.0": "docs/literature/nfcore-hic210-conda/QUALIFICATION.json",
+    "nf-core/rnasplice 1.0.4": "docs/literature/nfcore-rnasplice104-validation/QUALIFICATION.json"
+  },
+  "qualified_family_credit": 1,
+  "current_status": "qualified",
   "counts": {
     "papers": 250,
     "named_labels": 571,
@@ -35,10 +178,19 @@
     "observations": 2964,
     "reviewed_uses": 2964,
     "pending_uses": 0,
-    "scoped_families": 300,
+    "scoped_families": 301,
     "native": 71,
-    "upstream": 229,
-    "missing_labels": 250,
+    "upstream": 230,
+    "missing_labels": 249,
     "whole_goal_complete": false
+  },
+  "named_coverage_reconciliation": {
+    "named_tools_checked": 571,
+    "additional_provider_definitions_preserved": 41,
+    "provider_fields_corrected": {
+      "current_coverage": 93,
+      "existing_source": 93,
+      "coverage_note": 133
+    }
   }
 }

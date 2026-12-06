@@ -2,16 +2,200 @@
   "scope": "Diagnostic synthetic controls for nf-core/chipseq and nf-core/atacseq 1.2.1, prior to the final matched broad-peak executions.",
   "scientific_qualification": false,
   "cases": [
-    {"pipeline":"nf-core/atacseq","input_profile":"low","layout":"paired","peak_mode":"narrow","exit_code":0,"completed":84,"failed":4,"aborted":0,"failure":"MERGED_LIB_PRESEQ failed in all four libraries. The greatest observed fragment copy count was 2. Preseq requires at least 4. Nextflow ignored these errors."},
-    {"pipeline":"nf-core/atacseq","input_profile":"amplified","layout":"paired","peak_mode":"narrow","exit_code":0,"completed":87,"failed":1,"aborted":0,"failure":"MERGED_LIB_PRESEQ failed for A_R1 because the original rational approximation exceeded its defect limit. Nextflow ignored the error."},
-    {"pipeline":"nf-core/chipseq","input_profile":"low","layout":"paired","peak_mode":"narrow","exit_code":1,"completed":50,"failed":4,"aborted":4,"failure":"Four PRESEQ tasks failed and four PHANTOMPEAKQUALTOOLS tasks waited for local R workers. The obsolete attempt was terminated after confirming its exact owned processes. No descendants remained."},
-    {"pipeline":"nf-core/chipseq","input_profile":"amplified","layout":"paired","peak_mode":"narrow","exit_code":1,"completed":60,"failed":3,"aborted":4,"failure":"Three PRESEQ tasks exceeded the original approximation's defect limit and four PHANTOMPEAKQUALTOOLS tasks waited for local R workers. The obsolete attempt was terminated after confirming its exact owned processes. No descendants remained."}
+    {
+      "pipeline": "nf-core/atacseq",
+      "input_profile": "low",
+      "layout": "paired",
+      "peak_mode": "narrow",
+      "exit_code": 0,
+      "completed": 84,
+      "failed": 4,
+      "aborted": 0,
+      "failure": "MERGED_LIB_PRESEQ failed in all four libraries. The greatest observed fragment copy count was 2. Preseq requires at least 4. Nextflow ignored these errors."
+    },
+    {
+      "pipeline": "nf-core/atacseq",
+      "input_profile": "amplified",
+      "layout": "paired",
+      "peak_mode": "narrow",
+      "exit_code": 0,
+      "completed": 87,
+      "failed": 1,
+      "aborted": 0,
+      "failure": "MERGED_LIB_PRESEQ failed for A_R1 because the original rational approximation exceeded its defect limit. Nextflow ignored the error."
+    },
+    {
+      "pipeline": "nf-core/chipseq",
+      "input_profile": "low",
+      "layout": "paired",
+      "peak_mode": "narrow",
+      "exit_code": 1,
+      "completed": 50,
+      "failed": 4,
+      "aborted": 4,
+      "failure": "Four PRESEQ tasks failed and four PHANTOMPEAKQUALTOOLS tasks waited for local R workers. The obsolete attempt was terminated after confirming its exact owned processes. No descendants remained."
+    },
+    {
+      "pipeline": "nf-core/chipseq",
+      "input_profile": "amplified",
+      "layout": "paired",
+      "peak_mode": "narrow",
+      "exit_code": 1,
+      "completed": 60,
+      "failed": 3,
+      "aborted": 4,
+      "failure": "Three PRESEQ tasks exceeded the original approximation's defect limit and four PHANTOMPEAKQUALTOOLS tasks waited for local R workers. The obsolete attempt was terminated after confirming its exact owned processes. No descendants remained."
+    },
+    {
+      "pipeline": "nf-core/chipseq",
+      "input_profile": "geometric distributed",
+      "layout": "single",
+      "peak_mode": "broad",
+      "exit_code": 1,
+      "completed": 58,
+      "failed": 1,
+      "failure": "The original MACS2 single-end pairing model had too few matched strand peaks. Its own warning suggested changing --nomodel; the published default was retained."
+    },
+    {
+      "pipeline": "nf-core/atacseq",
+      "input_profile": "geometric distributed",
+      "layout": "paired",
+      "peak_mode": "broad",
+      "direct_exit_code": 1,
+      "packaged_exit_code": 2,
+      "completed_each": 84,
+      "failed_each": 2,
+      "failure": "Both MERGED_LIB_CONSENSUS_DESEQ2 and MERGED_REP_CONSENSUS_DESEQ2 produced the original locfit error newsplit: out of vertex space. Both executions had identical complete rows in six broadPeak files (270 rows), six gappedPeak files (270), two consensus BED files (120) and two consensus feature-count tables (120). The jobs did not qualify as completed analyses."
+    },
+    {
+      "pipeline": "nf-core/chipseq",
+      "input_profile": "geometric strand-model",
+      "layout": "single",
+      "peak_mode": "broad",
+      "direct_exit_code": 1,
+      "completed": 88,
+      "failed": 1,
+      "failure": "All original MACS2 models passed; the original CONSENSUS_PEAKS_DESEQ2 (MARK) failed at locfit with newsplit: out of vertex space."
+    },
+    {
+      "pipeline": "nf-core/chipseq",
+      "input_profile": "geometric strand-model",
+      "layout": "single",
+      "peak_mode": "broad",
+      "packaged_exit_class": "SKIP3",
+      "failure": "In the preliminary per-file resolver launch, concurrent PRoot execution temporarily materialized a mode-000 image/rootfs/etc/hosts while the independently packaged read-only inventory verifier examined it. Preflight skipped the dependent analysis."
+    },
+    {
+      "pipeline": "nf-core/chipseq",
+      "input_profile": "overdispersed",
+      "layout": "single",
+      "peak_mode": "broad",
+      "packaged_exit_code": 2,
+      "stage": "runtime-admission",
+      "failure": "The intermediate launcher placed the original Debian /etc/alternatives links in the monitored working directory. The normal Java link-containment guard rejected the footprint before starting science."
+    },
+    {
+      "pipeline": "nf-core/atacseq",
+      "input_profile": "overdispersed",
+      "layout": "paired",
+      "peak_mode": "broad",
+      "packaged_exit_code": 2,
+      "stage": "runtime-admission",
+      "failure": "The intermediate launcher placed the original Debian /etc/alternatives links in the monitored working directory. The normal Java link-containment guard rejected the footprint before starting science."
+    },
+    {
+      "pipeline": "nf-core/chipseq",
+      "input_profile": "overdispersed",
+      "layout": "single",
+      "peak_mode": "broad",
+      "packaged_jar_sha256": "5b5777c8ea805ddd85a9e67e223bb2cf8922889989764ab93e4c8fbd20c1b447",
+      "completed_scientific_tasks": 91,
+      "failed_scientific_tasks": 0,
+      "packaged_exit_code": 2,
+      "stage": "differential-process monitor",
+      "failure": "The original fitted-object check wrote COMPONENT_AUDIT_COMPLETED.json, but the outer process monitor retained FAIL2 while the same known process changed from Z with its original group/session to X with PPID 0 and group/session -1. An intervening status read reported Z with one thread. Start ticks remained unchanged. The monitor observed no surviving owned processes. The unsuccessful outer attempt contributes no completed result."
+    },
+    {
+      "case": "release-inner-postfit-r-state",
+      "jar_sha256": "827030cdfffa4e3981ad416a4b66614d18b9af8ec732f2f3cf1d03a1bf3d95a3",
+      "scope": "Fresh complete original ChIP workflow with all 91 tasks COMPLETED/0, followed by a separately monitored original DESeq2 post-fit audit.",
+      "outer_command_exit": 2,
+      "observed_state": "R",
+      "raw_flags": 4194316,
+      "status_threads": 1,
+      "kernel_thread_flag": 0,
+      "VmRSS_present": false,
+      "stat_vsize": 0,
+      "stat_rss": 0,
+      "same_pid_group_session_and_start_across_reads": true,
+      "surviving_owned_processes": 0,
+      "warning": "A formerly live R worker was observed during teardown without a complete live memory gauge. The original admission attempt returned no final result. Both original samples and the failed workflow attempt were retained for the immutable resume.",
+      "postfit_component_command_exit": 2
+    }
   ],
   "runtime_corrections": [
-    {"issue":"The image's fontconfig wrote a font-directory UUID and a binary cache during plotting.","resolution":"Copy the original image's font directory and cache into a unique temporary directory for each command, then bind the copies at their normal guest paths."},
-    {"issue":"The original registry image has no /etc/hosts. Local PSOCK workers could not resolve localhost under the first two launcher revisions.","resolution":"Bind a deterministic loopback-only hosts file for each original command. The final scientific canary resolves localhost, starts two original R PSOCK workers, verifies independent worker results and closes the cluster."},
-    {"issue":"The historical Apptainer profile needs an allowed user namespace. This host's unprivileged uid-map probe returned Operation not permitted.","resolution":"The additional qualified PRoot profile uses the original OCI layers in user space. The Apptainer profile retains its original prerequisite check."}
+    {
+      "issue": "The image's fontconfig wrote a font-directory UUID and a binary cache during plotting.",
+      "resolution": "Copy the original image's font directory and cache into a unique temporary directory for each command, then bind the copies at their normal guest paths."
+    },
+    {
+      "issue": "The original registry image has no /etc/hosts. Local PSOCK workers could not resolve localhost under the first two launcher revisions.",
+      "resolution": "Bind a deterministic loopback-only hosts file for each original command. The final scientific canary resolves localhost, starts two original R PSOCK workers, verifies independent worker results and closes the cluster."
+    },
+    {
+      "issue": "The historical Apptainer profile needs an allowed user namespace. This host's unprivileged uid-map probe returned Operation not permitted.",
+      "resolution": "The additional qualified PRoot profile uses the original OCI layers in user space. The Apptainer profile retains its original prerequisite check."
+    },
+    {
+      "issue": "A missing single-file mount target temporarily appeared within the original root filesystem during simultaneous direct and packaged execution.",
+      "resolution": "Binding the existing /etc directory avoided temporary changes to the original root filesystem. The intermediate per-task directory copy exposed Debian alternatives links to the normal work capture guard. The final installation stores and verifies the whole original /etc tree plus the loopback file permanently in the software prefix; each task binds that view at /etc."
+    }
   ],
-  "positive_control_design":"The final synthetic positive control uses a finite geometric frequency spectrum. Five candidate spectra passed the original default seed-1 preseq lc_extrap histogram test, including the selected parameter 0.5. The original workflow runs its normal BAM-level Preseq process.",
-  "user_action":"Inspect task-level failures even if Nextflow exits zero. For an inadequate real library, report the missing complexity curve, review the original library depth and duplicate-count spectrum, and use an appropriate real library for a new run. Synthetic data in these controls are reproducible with original_control.py."
+  "positive_control_design": "The final synthetic positive control uses a finite geometric frequency spectrum. Five candidate spectra passed the original default seed-1 preseq lc_extrap histogram test, including the selected parameter 0.5. The original workflow runs its normal BAM-level Preseq process.",
+  "user_action": "Inspect task-level failures even if Nextflow exits zero. For an inadequate real library, report the missing complexity curve, review the original library depth and duplicate-count spectrum, and use an appropriate real library for a new run. Synthetic data in these controls are reproducible with original_control.py.",
+  "monitored_positive_controls": {
+    "implementation": "NextflowProcess.executeOwned from original packaged Java software, with both R plotting and two R PSOCK workers per task",
+    "concurrent_tasks": 2,
+    "tasks": [
+      {
+        "exit": 0,
+        "peak_processes": 5,
+        "elapsed_millis": 11475,
+        "png_bytes": 3581,
+        "remaining_workers": 0
+      },
+      {
+        "exit": 0,
+        "peak_processes": 5,
+        "elapsed_millis": 11636,
+        "png_bytes": 3581,
+        "remaining_workers": 0
+      }
+    ],
+    "original_rootfs_transient_link_checks_on_prior_directory_control": 288,
+    "permanent_resolver_entries": 508
+  },
+  "linux_exit_sample_replay": {
+    "jar_sha256": "827030cdfffa4e3981ad416a4b66614d18b9af8ec732f2f3cf1d03a1bf3d95a3",
+    "source": "Original failed ChIP post-fit attempt, one saved initial stat/status/final stat triple, ISO-8859-1",
+    "initial_state": "Z",
+    "final_state": "X",
+    "initial_num_threads": 1,
+    "status_threads": 1,
+    "final_num_threads": 0,
+    "final_raw_parent_group_session": [
+      0,
+      -1,
+      -1
+    ],
+    "same_pid_and_start_ticks": true,
+    "retained_original_group_and_session": true,
+    "exit_race": true,
+    "live_metrics": false,
+    "placeholder_rss_bytes": 0,
+    "placeholder_threads": 0,
+    "portable_control_checks": 34,
+    "cumulative_linux_control_checks": 146,
+    "churn_and_owned_leader_exit_cleanup_passed": true
+  }
 }

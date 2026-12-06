@@ -135,9 +135,9 @@ final class NfcoreProcess {
     }
 
     private record Sample(Identity identity, long rssBytes, int threads, LinuxProcessSnapshot.Snapshot raw) { }
-    private static Sample readSample(long pid) throws IOException {
+    private static Sample readSample(long pid, LinuxProcessSnapshot.IncompleteObservation incomplete) throws IOException {
         LinuxProcessSnapshot.Snapshot value;
-        try { value = LinuxProcessSnapshot.read(pid); }
+        try { value = LinuxProcessSnapshot.read(pid, incomplete); }
         catch (UnsupportedOperationException unavailable) { throw new Unavailable(unavailable.getMessage()); }
         if (value == null) return null;
         var id = value.identity();
@@ -154,6 +154,30 @@ final class NfcoreProcess {
         return LinuxProcessSnapshot.terminalGroup(new LinuxProcessSnapshot.Identity(value.pid(), value.startTicks(), value.parent(), value.group(), value.session(), value.state()));
     }
 
+    /** The first refused observation starts the declared resampling budget after its raw evidence is retained. */
+    static final class ResampleWindow {
+        private final long duration;
+        private long deadline;
+        private int observations = 1;
+        ResampleWindow(int millis) { duration = TimeUnit.MILLISECONDS.toNanos(millis); }
+        boolean another(long now) {
+            if (observations == 1) deadline = now + duration;
+            else if (now - deadline >= 0) return false;
+            observations++;
+            return true;
+        }
+        boolean waitForAnother() throws IOException {
+            if (!another(System.nanoTime())) return false;
+            try { Thread.sleep(1); }
+            catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                var error = new java.io.InterruptedIOException("Coherent process observation interrupted");
+                error.initCause(interrupted); throw error;
+            }
+            return true;
+        }
+    }
+
     private static final class Guard implements AutoCloseable {
         private final Path work;
         private final Instant fence = Instant.now().minusSeconds(2);
@@ -166,10 +190,14 @@ final class NfcoreProcess {
         Guard(Path work) {
             this.work = work; hook = new Thread(this::shutdown, "eagle-owned-process-shutdown"); Runtime.getRuntime().addShutdownHook(hook);
         }
-        private Sample sample(long pid) throws IOException {
+        private Sample sample(long pid, ResampleWindow window) throws IOException {
             Identity owner = known.get(pid);
             try {
-                Sample value = readSample(pid);
+                Sample value = readSample(pid, refused -> {
+                    if (owner == null || owner.startTicks() != refused.initialIdentity().startTicks()) return false;
+                    retainSample(pid, owner.startTicks(), "REFUSED_PROCESS_GAUGE", refused.toString(), refused.initialStat(), refused.status(), refused.finalStat());
+                    return window.waitForAnother();
+                });
                 if (value != null && owner != null && owner.startTicks() == value.identity.startTicks() && value.raw.exitRace())
                     retainSample(pid, owner.startTicks(), "TERMINAL_EXIT_NO_LIVE_GAUGE", "", value.raw.initialStat(), value.raw.status(), value.raw.finalStat());
                 return value;
@@ -262,32 +290,22 @@ final class NfcoreProcess {
                 throw new IOException("Nextflow sampled RSS/thread/process capacity exceeded");
         }
         private Sample assess(Identity expected, Limits limits) throws IOException {
-            long started = System.nanoTime(), deadline = started + TimeUnit.MILLISECONDS.toNanos(limits.monitorMillis());
-            int observations = 0; String outcome = "UNASSESSABLE";
+            long started = System.nanoTime();
+            var window = new ResampleWindow(limits.monitorMillis());
+            String outcome = "UNASSESSABLE";
             try {
                 while (true) {
-                    observations++;
-                    try {
-                        Sample value = sample(expected.pid());
-                        if (value == null || value.identity.startTicks() != expected.startTicks()) { outcome = "RETIRED"; return null; }
-                        if (value.raw.liveMetrics()) { outcome = "COHERENT_LIVE_GAUGE"; return value; }
-                        if (terminal(value.identity)) { outcome = "TERMINAL_GROUP"; return value; }
-                        retainSample(expected.pid(), expected.startTicks(), "WAITING_FOR_COHERENT_GROUP_GAUGE", "No live gauge imputed", value.raw.initialStat(), value.raw.status(), value.raw.finalStat());
-                        if (System.nanoTime() >= deadline) throw new IOException("Owned thread group remains unassessable after one requested polling interval; no live gauge or result admitted");
-                    } catch (LinuxProcessSnapshot.ReadFailure transientRead) {
-                        if (!transientRead.unstableLifecycle() || System.nanoTime() >= deadline) throw transientRead;
-                    }
-                    try { Thread.sleep(1); }
-                    catch (InterruptedException interrupted) {
-                        Thread.currentThread().interrupt();
-                        var error = new java.io.InterruptedIOException("Coherent process observation interrupted");
-                        error.initCause(interrupted); throw error;
-                    }
+                    Sample value = sample(expected.pid(), window);
+                    if (value == null || value.identity.startTicks() != expected.startTicks()) { outcome = "RETIRED"; return null; }
+                    if (value.raw.liveMetrics()) { outcome = "COHERENT_LIVE_GAUGE"; return value; }
+                    if (terminal(value.identity)) { outcome = "TERMINAL_GROUP"; return value; }
+                    retainSample(expected.pid(), expected.startTicks(), "WAITING_FOR_COHERENT_GROUP_GAUGE", "No live gauge imputed", value.raw.initialStat(), value.raw.status(), value.raw.finalStat());
+                    if (!window.waitForAnother()) throw new IOException("Owned thread group remains unassessable after one requested polling interval; no live gauge or result admitted");
                 }
             } finally {
-                if (observations > 1) {
+                if (window.observations > 1) {
                     var event = Map.of("pid", expected.pid(), "verified_owned_start_ticks", expected.startTicks(),
-                        "observations", observations, "elapsed_nanos", System.nanoTime() - started,
+                        "observations", window.observations, "elapsed_nanos", System.nanoTime() - started,
                         "poll_budget_millis", limits.monitorMillis(), "outcome", outcome, "live_gauge_imputed", false);
                     byte[] bytes = (NextflowJson.json(event) + "\n").getBytes(StandardCharsets.UTF_8);
                     Path journal = work.resolve("lifecycle-resamples.jsonl");

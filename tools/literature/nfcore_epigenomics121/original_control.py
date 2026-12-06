@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Create deterministic nonbiological controls, or run one unmodified nf-core 1.2.1 release directly."""
 import argparse
+import bisect
+import itertools
 import gzip
 import json
 import os
@@ -17,14 +19,31 @@ def geometric_templates(seed, genome, group_index, peak_pattern):
     # This is an explicit positive control for preseq's seed-1 rational extrapolation.
     templates = []
     used = set()
+    target_depth = 54000 if peak_pattern == "overdispersed" else 18000
+    cumulative = []
+    if peak_pattern == "overdispersed":
+        # Give each locus a shared baseline and independent replicate effects. Abundance
+        # heterogeneity follows a gamma model with larger relative variance at lower means.
+        baseline = random.Random(52213)
+        weights = []
+        for cluster in range(550):
+            mean = 30 * (0.2 + baseline.gammavariate(1.8, 0.6))
+            if cluster % 5 in (0, 1):
+                mean *= 2.5 if cluster % 2 == group_index else 0.45
+            dispersion = 0.12 + 3 / mean
+            weights.append(mean * seed.gammavariate(1 / dispersion, dispersion))
+        cumulative = list(itertools.accumulate(weights))
     for copies in range(1, 120):
-        families = round(18000 * 0.25 * 0.5 ** (copies - 1))
+        families = round(target_depth * 0.25 * 0.5 ** (copies - 1))
         for _ in range(families):
             while True:
                 reverse = seed.random() < 0.5
                 size = seed.randrange(115, 252)
                 chrom = "chrM" if seed.random() < 0.012 else "chr1"
-                if group_index < 2 and chrom == "chr1" and peak_pattern == "strand-model" and seed.random() < 0.82:
+                if group_index < 2 and chrom == "chr1" and peak_pattern == "overdispersed" and seed.random() < 0.82:
+                    cluster = bisect.bisect_left(cumulative, seed.random() * cumulative[-1])
+                    start = round(seed.gauss(1600+5500*cluster, 32+cluster % 15) - size/2)
+                elif group_index < 2 and chrom == "chr1" and peak_pattern == "strand-model" and seed.random() < 0.82:
                     cluster = seed.randrange(175) if seed.random() < 0.77 else seed.randrange(175+45*group_index, 220+45*group_index)
                     start = round(seed.gauss(1600+5500*cluster, 25+cluster % 9) - size/2)
                 elif group_index < 2 and chrom == "chr1" and peak_pattern == "distributed" and seed.random() < 0.68:
@@ -45,7 +64,7 @@ def geometric_templates(seed, genome, group_index, peak_pattern):
 def prepare_fixture(root, duplicate_profile, modes, peak_pattern, calibration):
     root.mkdir()
     rng = random.Random(20261206)
-    genome_size = 1500000 if peak_pattern == "strand-model" else 400000
+    genome_size = {"overdispersed": 3500000, "strand-model": 1500000, "distributed": 400000}[peak_pattern]
     (root / "control-spec.json").write_text(json.dumps({"macs_genome_size": genome_size, "peak_pattern": peak_pattern}))
     genome = {name: "".join(rng.choices(DNA, k=length)) for name, length in [("chr1", genome_size), ("chrM", 12000)]}
     with (root / "genome.fa").open("w") as fasta:
@@ -139,4 +158,33 @@ def run_direct(args):
                NXF_ANSI_LOG="false", NXF_PLUGINS_DEFAULT="false", NXF_ENABLE_SECRETS="false",
                NXF_OPTS="-Xms32m -Xmx1024m -XX:ReservedCodeCacheSize=128m -XX:ActiveProcessorCount=8")
     command = ["/usr/bin/bash", str(engine/"nextflow"), "-C", str(source/"nextflow.config")+","+str(config),
-               "-log", str(out/"nextflow.log"), "run", str(source/"main.nf"), "-a
+               "-log", str(out/"nextflow.log"), "run", str(source/"main.nf"), "-ansi-log", "false", "-params-file",
+               str(out/"params.json"), "-work-dir", str(out/"work"), "-with-trace", str(out/"trace.tsv")]
+    with (out/"console.log").open("w") as log:
+        rc = subprocess.run(command, env=env, cwd=out, stdout=log, stderr=subprocess.STDOUT).returncode
+    (out/"exit-code.txt").write_text(str(rc)+"\n")
+    raise SystemExit(rc)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    f = sub.add_parser("fixture")
+    f.add_argument("--out", type=Path, required=True)
+    f.add_argument("--duplicate-profile", choices=["geometric", "amplified", "low"], default="geometric")
+    f.add_argument("--modes", choices=["study", "paired-narrow"], default="study")
+    f.add_argument("--peak-pattern", choices=["distributed", "strand-model", "overdispersed"], default="distributed")
+    f.add_argument("--calibration-bed", action="store_true", help="Emit the known single-end molecule positions before alignment.")
+    d = sub.add_parser("direct")
+    d.add_argument("--pipeline", choices=["atacseq", "chipseq"], required=True)
+    for name in ["source", "prefix", "engine", "fixture", "out"]:
+        d.add_argument("--"+name, type=Path, required=True)
+    args = parser.parse_args()
+    if args.command == "fixture":
+        prepare_fixture(args.out.resolve(), args.duplicate_profile, args.modes, args.peak_pattern, args.calibration_bed)
+    else:
+        run_direct(args)
+
+
+if __name__ == "__main__":
+    main()
