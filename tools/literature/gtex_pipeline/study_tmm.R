@@ -1,6 +1,6 @@
 # Independent edgeR CPM/TMM and base R rank-normalization on the public P157 cohort.
 args <- commandArgs(trailingOnly=TRUE)
-stopifnot(length(args)==2L, !dir.exists(args[[2]]))
+stopifnot(length(args) %in% c(2L,3L), !dir.exists(args[[2]]))
 dir.create(args[[2]], recursive=TRUE)
 suppressPackageStartupMessages(library(edgeR))
 suppressPackageStartupMessages(library(data.table))
@@ -19,6 +19,12 @@ samples <- colnames(counts)
 rm(tpm)
 gc()
 object <- calcNormFactors(DGEList(counts=counts), method="TMM")
+if (length(args) == 3L) {
+  factors <- read.delim(args[[3]], row.names=1L, check.names=FALSE)
+  stopifnot(identical(rownames(factors), colnames(counts)), all(is.finite(factors$factor)),
+            all(factors$factor > 0))
+  object$samples$norm.factors <- factors$factor
+}
 cp <- cpm(object, normalized.lib.sizes=TRUE, log=FALSE)[keep,,drop=FALSE]
 norm <- t(apply(cp, 1, function(x) qnorm(rank(x, ties.method="average")/(length(x)+1))))
 dst <- args[[2]]

@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "jar_sha256": "f952bb6e46866b6deb9f864cb2fa38333ab34bcdc558ee6c63e15335a3bc3ef9",
+  "six_packaged_commands": {
+    "P157-prepare-expression": 0,
+    "P157-prepare-expression-original": 0,
+    "P157-literal-prepare-expression": 0,
+    "P157-literal-prepare-expression-original": 0,
+    "P182-aggregate-rsem": 0,
+    "P182-aggregate-rsem-original": 0
+  },
+  "P157": {
+    "preparation": {
+      "source_gene_rows": 20329,
+      "distinct_unversioned_genes": 20304,
+      "samples": 1019,
+      "identical_PAR_pairs": 25,
+      "source": "E-GEAD-759",
+      "annotation": "GENCODE human v30 gene bounds, represented as one transcript per gene"
+    },
+    "primary": {
+      "genes": 20304,
+      "samples": 1019,
+      "repeated_gene_coordinate_rows": 0,
+      "runs": {
+        "prepare-expression": {
+          "ordered_keys_equal": false,
+          "order": {
+            "changed_positions": 4,
+            "all_mismatches_at_identical_chr_start_end": true,
+            "affected_tied_coordinate_groups": 2,
+            "affected_group_sizes": {
+              "2": 2
+            }
+          },
+          "sample_columns_equal": true,
+          "values": 20689776,
+          "max_absolute_difference": 1.3322676295501878e-15,
+          "over_tolerance": 0,
+          "tolerance": 1e-10
+        },
+        "prepare-expression-original": {
+          "ordered_keys_equal": true,
+          "order": {
+            "changed_positions": 0,
+            "all_mismatches_at_identical_chr_start_end": true,
+            "affected_tied_coordinate_groups": 0,
+            "affected_group_sizes": {}
+          },
+          "sample_columns_equal": true,
+          "values": 20689776,
+          "max_absolute_difference": 0.0,
+          "over_tolerance": 0,
+          "tolerance": 1e-10
+        }
+      },
+      "independent_R": {
+        "runtime": [
+          "R version 4.6.2 (2026-10-29)",
+          "edgeR 4.10.0",
+          "data.table 1.18.99"
+        ],
+        "values": 20689776,
+        "max_absolute_difference": 0.09551928055261572,
+        "over_tolerance": 185537,
+        "tolerance": 1e-10
+      },
+      "R_using_original_pyqtl_factors": {
+        "runtime": [
+          "R version 4.6.2 (2026-10-29)",
+          "edgeR 4.10.0",
+          "data.table 1.18.99"
+        ],
+        "values": 20689776,
+        "max_absolute_difference": 1.3322676295501878e-15,
+        "over_tolerance": 0,
+        "tolerance": 1e-10
+      },
+      "TMM_factors": {
+        "compared_samples": 1019,
+        "max_absolute_library_size_difference": 1.4901161193847656e-08,
+        "max_absolute_factor_difference": 0.0004152566986325157,
+        "median_absolute_factor_difference": 2.7690635850952106e-06,
+        "factors_differing_over_1e_minus_10": 1019
+      }
+    },
+    "literal_feature_labels": {
+      "genes": 20329,
+      "samples": 1019,
+      "repeated_gene_coordinate_rows": 25,
+      "runs": {
+        "literal-prepare-expression": {
+          "ordered_keys_equal": false,
+          "order": {
+            "changed_positions": 10,
+            "all_mismatches_at_identical_chr_start_end": true,
+            "affected_tied_coordinate_groups": 5,
+            "affected_group_sizes": {
+              "2": 5
+            }
+          },
+          "sample_columns_equal": true,
+          "values": 20715251,
+          "max_absolute_difference": 1.3322676295501878e-15,
+          "over_tolerance": 0,
+          "tolerance": 1e-10
+        },
+        "literal-prepare-expression-original": {
+          "ordered_keys_equal": true,
+          "order": {
+            "changed_positions": 0,
+            "all_mismatches_at_identical_chr_start_end": true,
+            "affected_tied_coordinate_groups": 0,
+            "affected_group_sizes": {}
+          },
+          "sample_columns_equal": true,
+          "values": 20715251,
+          "max_absolute_difference": 0.0,
+          "over_tolerance": 0,
+          "tolerance": 1e-10
+        }
+      }
+    },
+    "released_cis_rows": 22415485,
+    "reported_coordinates": {
+      "model_genes": 20304,
+      "released_genes": 20248,
+      "common_genes": 20248,
+      "exact_reported_chromosome_and_TSS": 20248
+    },
+    "model_comparisons": {
+      "unstranded": {
+        "model_genes": 56607,
+        "released_genes": 20248,
+        "common_genes": 19993,
+        "exact_reported_chromosome_and_TSS": 17775
+      },
+      "stranded": {
+        "model_genes": 57316,
+        "released_genes": 20248,
+        "common_genes": 20158,
+        "exact_reported_chromosome_and_TSS": 19707
+      },
+      "collapse-only": {
+        "model_genes": 58011,
+        "released_genes": 20248,
+        "common_genes": 20248,
+        "exact_reported_chromosome_and_TSS": 20248
+      },
+      "whole_gene_bounds": {
+        "model_genes": 20329,
+        "released_genes": 20248,
+        "common_genes": 20248,
+        "exact_reported_chromosome_and_TSS": 19660
+      }
+    },
+    "historical_normalized_matrix_available": false
+  },
+  "P182": {
+    "excerpt_genes": 6,
+    "excerpt_samples": 20,
+    "excerpt_values": 120,
+    "filtered_cohort_genes": 16993,
+    "filtered_cohort_samples": 498,
+    "all_source_rsem_files_available": false,
+    "source_notebooks": {
+      "3_Differential_gene_expression_analysis.ipynb": "9ab1f5b8e5ec9314cd911f693eb948b237b43de75f0ba2096faf4b81b5021358",
+      "1_Filtering_lowly_expressed_genes_and_checking_sample_outliers.ipynb": "6361d6d58db1f24bd5c849d462a0ca520d3e8fa06874147791c174e73cb5cee8"
+    },
+    "publication_crosscheck": {
+      "unique_genes": 16993,
+      "table_rows": 17085,
+      "fields": 15,
+      "ordered_equal_cells": 256275,
+      "cell_discrepancies": 0,
+      "unique_TREAT_FDR_below_005_by_direction": {
+        "down": 3485,
+        "up": 3304
+      }
+    },
+    "excerpt_aggregation": {
+      "original": {
+        "all_displayed_counts_equal": true,
+        "text_byte_identical_to_direct": true
+      },
+      "aggregate-rsem": {
+        "all_displayed_counts_equal": true,
+        "text_byte_identical_to_direct": true
+      },
+      "aggregate-rsem-original": {
+        "all_displayed_counts_equal": true,
+        "text_byte_identical_to_direct": true
+      }
+    },
+    "scope": "Reformatted released counts feed the aggregation control. The full 16,993-gene differential-expression comparison is independently deposited downstream output."
+  },
+  "earlier_producers": [
+    {
+      "jar_sha256": "b3e7db4fd7291bcfff377107db9e603fef115fff067c34a9afdd90957cf0b1f6",
+      "primary_native": {
+        "ordered_keys_equal": false,
+        "sample_columns_equal": true,
+        "values": 20689776,
+        "max_absolute_difference": 0.06354493733836986,
+        "over_tolerance": 6239,
+        "tolerance": 1e-10
+      },
+      "literal_native": {
+        "ordered_keys_equal": false,
+        "sample_columns_equal": true,
+        "values": 20715251,
+        "max_absolute_difference": 0.06354493733836986,
+        "over_tolerance": 6243,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "jar_sha256": "5f30038b37488b27193308fb3a5f30af7709fe3bf7a2409255302e79c2016da4",
+      "primary_native": {
+        "ordered_keys_equal": false,
+        "order": {
+          "changed_positions": 4,
+          "all_mismatches_at_identical_chr_start_end": true,
+          "affected_tied_coordinate_groups": 2,
+          "affected_group_sizes": {
+            "2": 2
+          }
+        },
+        "sample_columns_equal": true,
+        "values": 20689776,
+        "max_absolute_difference": 0.04823424243728436,
+        "over_tolerance": 2126,
+        "tolerance": 1e-10
+      },
+      "literal_native": {
+        "ordered_keys_equal": false,
+        "order": {
+          "changed_positions": 10,
+          "all_mismatches_at_identical_chr_start_end": true,
+          "affected_tied_coordinate_groups": 5,
+          "affected_group_sizes": {
+            "2": 5
+          }
+        },
+        "sample_columns_equal": true,
+        "values": 20715251,
+        "max_absolute_difference": 0.04823424243728436,
+        "over_tolerance": 2126,
+        "tolerance": 1e-10
+      }
+    }
+  ]
+}
