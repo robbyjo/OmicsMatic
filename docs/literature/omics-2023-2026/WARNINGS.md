@@ -1,14 +1,14 @@
 # Intervene genomic interval intersections
 
-250 papers · 572 named tools · 301 validated families (71 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 250 missing labels.
+250 papers · 572 named tools · 302 validated families (72 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 249 missing labels.
 
-Three source-reviewed uses of genomic interval Venn and UpSet operations. Implementation qualification is pending.
+Native Java Venn and UpSet commands compare ordered genomic BED sets using a one-base overlap, plot membership counts and save the contributing BED records, including duplicate rows.
 
 **Warnings and required actions**
 
 Use compatible genome assemblies and retain the author input order. The studies omit their Intervene releases. P169's original genome-wide BEDs require approved EGA access and a verified sample/mark mapping.
 
-[Study source evidence](../../literature/intervene/SOURCE-ROLES.json)
+[Commands and study uses](../../literature/intervene/WORKFLOW.md)
 
 ---
 

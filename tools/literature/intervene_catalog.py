@@ -43,7 +43,8 @@ P046_LIMIT = ("The article identifies the published UpSet use. Its Figure 1 scri
               "The script alone cannot establish that a Venn graphic was published.")
 ROLE = "Intersection and visualization of genomic region sets"
 SOURCE_ONLY = "Three source-reviewed uses of genomic interval Venn and UpSet operations. Implementation qualification is pending."
-QUALIFIED = "Native Java Venn and UpSet operations compare genomic BED sets and export intersection counts and corresponding interval rows."
+QUALIFIED = ("Native Java Venn and UpSet commands compare ordered genomic BED sets using a one-base overlap, "
+             "plot membership counts and save the contributing BED records, including duplicate rows.")
 ACTION = ("Use compatible genome assemblies and retain the author input order. The studies omit their Intervene releases. "
           "P169's original genome-wide BEDs require approved EGA access and a verified sample/mark mapping.")
 REVIEWED = "usage-summary-reviewed; paper-wide-completeness-review-open"
@@ -121,7 +122,7 @@ def audit(papers, cache, supplement_pdf=None):
     return queue, roles, census
 
 
-def add_observations(papers, ledger, roles):
+def add_observations(papers, ledger, roles, qualified):
     for paper in papers:
         pid = paper["paper_id"]
         if pid not in roles:
@@ -133,6 +134,18 @@ def add_observations(papers, ledger, roles):
                       version_reported_near_name=None, evidence_section=a["section"],
                       source_role_qualification=dict(record=SOURCE, paper_id=pid, operation=role["operation"],
                                                      reported_edition=None), usage_context="analysis-method-description")
+        if qualified:
+            comparison = {
+                "P013": (DIR + "P013.md", "Both commands matched the original on primary 48-hour summits and secondary "
+                         "OCT4 peaks. The primary early/late figure still needs matched call sets."),
+                "P046": (DIR + "P046-FIGURE.json", "Four printed counts and all 15 intersection ranks matched Figure 1e "
+                         "using the released peak sets."),
+                "P169": ("docs/literature/nfcore-p169/EGA-DATASETS.json", "Study replay needs approved EGA BEDs and verified "
+                         "sample-to-target mapping. The synthetic eight-set layout exercises the software only."),
+            }
+            reference, result = comparison[pid]
+            common["implementation_scope_note"] += " " + result
+            common["source_role_qualification"]["comparison_record"] = reference
         if a["source_kind"] == "supplementary-pdf":
             loc = a["evidence_pdf"]
             common.update(evidence_pdf=loc, evidence_source_url=loc["source_url"],
@@ -166,9 +179,13 @@ def handover(raw, c, qualified):
     blocks = rest.split("\n\n")
     old = "The supplementary software queue adds Intervene for follow-up."
     require(sum(p.startswith(old) for p in blocks) == 1, "Preceding supplementary queue summary changed")
+    p169_summary = ("plotted cell-line peak intersections in seven assay panels" if qualified else
+                    "plotted seven cell-line peak intersections")
     detail = ("Intervene now has three reviewed study uses. P013 saved shared peak intervals, P046 compared "
-              "candidate regulatory elements, and P169 plotted seven cell-line peak intersections. " +
-              (QUALIFIED + " [Commands and limitations](intervene/WORKFLOW.md)" if qualified else
+              "candidate regulatory elements, and P169 " + p169_summary + ". " +
+              (QUALIFIED + " For P046 all four printed counts and all 15 intersection ranks matched Figure 1e. "
+               "P013 has two processed-data benchmarks. Its primary early/late figure and P169's controlled peaks await replay. "
+               "[Commands and evidence](intervene/WORKFLOW.md)" if qualified else
                "The native genomic operations await upstream comparison.") +
               " [Study sources and frozen catalog checkpoint](intervene/SOURCE-ROLES.json)")
     return "\n\n".join([heading, synopsis, detail, *(p for p in blocks if not p.startswith(old))]).encode()
@@ -186,7 +203,7 @@ def transition(cache, qualified=False, supplement_pdf=None):
               "qualified_native_family_credit": int(qualified)}
     if qualified:
         source.update(qualify())
-    add_observations(papers, ledger, roles)
+    add_observations(papers, ledger, roles, qualified)
     prior_papers = [dict(p, tools=[t for t in p["tools"] if t["tool_id"] != "intervene"]) for p in papers]
     prior_ledger = dict(ledger, reviews=[t for t in ledger["reviews"] if t["tool_id"] != "intervene"])
     require(encode(prior_papers) == before[META[0]] and encode(prior_ledger) == before[META[7]],
@@ -248,8 +265,128 @@ def transition(cache, qualified=False, supplement_pdf=None):
     return before, after
 
 
+def qualify_build(build):
+    require(build["jar_bytes"] > 0 and re.fullmatch(r"[0-9a-f]{64}", build["jar_sha256"]),
+            "Invalid Intervene packaged JAR identity")
+    require({ENTRY, KERNEL} <= build["sha256_source"].keys(), "Missing native command or genomic kernel source identity")
+    for path, expected in build["sha256_source"].items():
+        require(digest((ROOT / path).read_bytes()) == expected, "Build source drift: " + path)
+    for path in [ENTRY, KERNEL]:
+        classfile = path.removeprefix("src/main/java/").removesuffix(".java") + ".class"
+        require(re.fullmatch(r"[0-9a-f]{64}", build["sha256_packaged_class"][classfile]),
+                "Missing native packaged class: " + classfile)
+    require(build["junit"] and all(v["tests"] > 0 and v["failures"] == v["errors"] == v["skipped"] == 0
+                                  for v in build["junit"].values()), "Intervene build tests failed or skipped")
+    expected_exits = {"help": 0, "version": 0, "four_set_venn_figure_and_bed": 0, "seven_set_upset": 0,
+                      "raster_upset": 0, "no_clobber": 2, "missing_bed": 3, "invalid_options": 2,
+                      "zero_width_at_origin": 2}
+    require(all(build["packaged_cli_exit_codes"][k] == n for k, n in expected_exits.items()),
+            "Packaged execution or expected diagnostic code changed")
+
+
+def qualify_figure():
+    figure = read(DIR + "P046-FIGURE.json")
+    script = read(DIR + "P046-SOURCES.json")["source_script"]
+    order = ["vRG", "oRG", "OPC", "MG"]
+    require(figure["passed"] is True and figure["input_order"] == script["venn"]["names"] == script["upset"]["names"] == order
+            and script["edition_reported"] is None and script["git_blob"] == "ddb2360c815de603bfde78c225c2f3d23cfe68d1"
+            and script["sha256"] == "0371300707d2cabe73936788e489581379189755efac8f02c176e53880a87fa0",
+            "Author script inputs or P046 comparison changed")
+    files = figure["release_comparisons"]
+    require([r["group"] for r in files] == order and all(r["same_coordinate_multiset"] and r["same_reported_size"]
+            and r["browser_only_rows"] == r["sheet_only_rows"] == 0 and r["public_browser_ccre"] == r["table_ccre"]
+            == r["paper_total"] > 0 for r in files) and sum(r["table_ccre"] for r in files) == 267844,
+            "P046 released coordinate collections disagree")
+    expected = {"1000": 4515, "0100": 7443, "0010": 10159, "0001": 30900}
+    require(set(figure["published_singletons"]) == set(expected)
+            and all(r["equal"] and r["computed"] == r["published"] == expected[mask]
+                    for mask, r in figure["published_singletons"].items()), "P046 four printed singleton counts differ")
+    rank = figure["published_mask_order"]
+    values = figure["computed_counts_in_published_order"]
+    require(len(rank) == len(values) == 15 and set(rank) == {f"{i:04b}" for i in range(1, 16)}
+            and figure["published_memberships_in_descending_computed_order"] is True and values == sorted(values, reverse=True)
+            and figure["all_intersection_counts_printed_in_paper"] is False, "P046 published membership order differs")
+    return {"P046": {"record": DIR + "P046-FIGURE.json", "source_comparison": DIR + "P046-SOURCES.json",
+                     "coordinate_rows_reconciled": sum(r["table_ccre"] for r in files),
+                     "published_numeric_values_verified": 4, "published_membership_ranks_verified": 15,
+                     "historical_edition_known": False},
+            "P169": {"record": "docs/literature/nfcore-p169/EGA-DATASETS.json",
+                     "original_genome_wide_peak_replay": False,
+                     "required": "Approved EGA access and mapping between deposited BEDs, target and cell line."}}
+
+
 def qualify():
-    raise ValueError("Complete native-versus-upstream Intervene output comparisons are required for implementation credit")
+    build = read(DIR + "BUILD.json")
+    qualify_build(build)
+    study = qualify_figure()
+    figure = read(DIR + "P046-FIGURE.json")
+    report = read(DIR + "ORIGINAL-COMPARISON.json")
+    release = read(DIR + "RELEASES.json")
+    runtime = read(DIR + "RUNTIME.json")
+    commit = "623caefec8cdcf329c390e1d3b718a2c76c30f15"
+    require(report["passed"] is True and not report["errors"] and report["jar"]["sha256"] == build["jar_sha256"]
+            and report["jar"]["bytes"] == build["jar_bytes"] and report["original_tag_commit"] == release["tag_commit"] == commit
+            and report["original_version"] == release["version"] == "0.6.5", "Original version or compared JAR differs")
+    require(runtime["tag_commit"] == commit and runtime["version"] == release["version"] and
+            runtime["version_checks"] == {k: "intervene version 0.6.5" for k in ("intervene", "intervene-tag")}
+            and runtime["original_rootfs_entries"] == 33270 and runtime["source_files"] == 87
+            and runtime["original_rootfs_inventory_sha256"] == "a26346a800002d49f80facf090bf7023e0b246ed75b319c220f91d0c28e2d70d"
+            and runtime["original_oci_manifest_sha256"] == "936817596f2e8cec901c264c7178adec98f96c17b9b1f8bde62d07bf2ba7e0df"
+            and len({p["name"] for p in runtime["packages"]}) == 171
+            and any(p["name"] == "bedtools" and p["version"] == "2.29.2" for p in runtime["packages"]),
+            "The installed comparison runtime or original BEDTools version differs")
+    both = ("venn", "upset")
+    expected = {"P046": both, "P013-summit-benchmark": both, "P013-secondary-OCT4": both, "ownership": both,
+                "reversed": ("venn",), "five": ("venn",), "six": ("venn",), "seven": ("upset",),
+                "eight-P169-layout-only": ("upset",)}
+    required_keys = {(case, op) for case, operations in expected.items() for op in operations}
+    source_order = {"P046": ["vRG", "oRG", "OPC", "MG"], "P013-summit-benchmark": ["OCT4", "SOX2", "KLF4", "cMYC"],
+                    "P013-secondary-OCT4": ["Day3", "iPSC"]}
+    controls = {}
+    for c in report["cases"]:
+        case, op = c["case"], c["operation"]
+        require((case, op) in required_keys and op not in controls.get(case, {}), "Unexpected or repeated original control")
+        files = c["saved_intervals"]
+        names = c["input_names"]
+        require(len(names) == len(c["inputs"]) == len(set(names)) and c["masks"] == 2**len(names) - 1
+                and all(v["bytes"] > 0 and re.fullmatch(r"[0-9a-f]{64}", v["sha256"]) for v in c["inputs"]),
+                "Incomplete original input or membership coverage")
+        require(all(c["executions"][k]["exit"] == 0 for k in ("original", "native", "native_svg"))
+                and all(c[k] is True for k in ("passed", "all_mask_set_labels_match", "all_saved_intervals_byte_identical",
+                                               "all_counts_match", "native_displayed_counts_match", "figure_labels_match")),
+                "Original/native execution, membership, counts or plot labels differ")
+        require(0 < len(files) == len({r["file"] for r in files}) == c["saved_files"] <= c["masks"]
+                and sum(r["rows"] for r in files) == c["saved_rows"] > 0
+                and all(r["passed"] and r["bytes"] >= 0 and r["rows"] >= 0 and r["original_sha256"] == r["native_sha256"]
+                        and re.fullmatch(r"[0-9a-f]{64}", r["native_sha256"]) for r in files),
+                "At least one saved genomic subset file or row count differs")
+        require(all(c[k]["rendered_nonblank"] is True and c[k]["bytes"] > 0 and c[k]["pages"] > 0
+                    and re.fullmatch(r"[0-9a-f]{64}", c[k]["sha256"]) for k in ("original_figure", "native_figure")),
+                "Missing genuine original or native figure")
+        if case in source_order:
+            require(names == source_order[case] and c["overlap_threshold"] == 1, "Unexpected study input order or threshold")
+        if case == "P046":
+            require(c["intersections_tsv_sha256"] == figure["intersection_table_sha256"],
+                    "Native table for this JAR differs from the independently checked P046 figure table")
+        controls.setdefault(case, {})[op] = {"masks": c["masks"], "saved_files": c["saved_files"],
+                                             "saved_rows": c["saved_rows"], "input_order": names}
+    require({(k, op) for k, modes in controls.items() for op in modes} == required_keys,
+            "Missing complete source comparison for an expected genomic operation")
+    study["P013"] = {"records": [DIR + "P013-REFERENCE-GCS.json", DIR + "SECONDARY-REFERENCE-GCS.json"],
+                     "method_benchmarks": ["Four primary 48-hour mm9 summit sets expanded to 301-bp windows",
+                                           "Secondary GSE101905 OCT4 day-3 and iPSC mm10 peak sets"],
+                     "historical_primary_early_late_figure_replayed": False}
+    limits = read(DIR + "ORIGINAL-LIMITS.json")
+    require(limits["passed"] is True and limits["jar_sha256"] == build["jar_sha256"] and limits["version"] == runtime["version"]
+            and sorted(c["case"] for c in limits["cases"]) == ["non-tab", "zero-origin-first", "zero-origin-second"]
+            and all(c["passed"] and all(c[k]["exit"] == code and c[k]["complete_figure_present"] is False
+                    for k, code in (("original", 1), ("native", 2))) for c in limits["cases"]),
+            "Expected diagnostic outcomes for invalid genomic records were not verified")
+    receipt_names = ("BUILD.json", "RUNTIME.json", "RELEASES.json", "ORIGINAL-COMPARISON.json", "ORIGINAL-LIMITS.json", "P046-FIGURE.json",
+                     "P046-SOURCES.json", "P046-REFERENCE-GCS.json", "P013-REFERENCE-GCS.json", "SECONDARY-REFERENCE-GCS.json")
+    receipts = {n: digest((ROOT / DIR / n).read_bytes()) for n in receipt_names}
+    return {"comparison_jar": report["jar"], "upstream_version": report["original_version"],
+            "controls": controls, "study_coverage": study, "qualification_receipt_sha256": receipts}
 
 
 if __name__ == "__main__":
@@ -260,8 +397,11 @@ if __name__ == "__main__":
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     final = args.stage == "qualified"
-    if final and not (ROOT / DIR / "ORIGINAL-COMPARISON.json").exists():
-        parser.exit(3, "SKIPPED: Complete upstream-versus-native output comparisons are pending. Retain the source-reviewed stage.\n")
+    if final:
+        pending = [p for p in ("BUILD.json", "RUNTIME.json", "ORIGINAL-COMPARISON.json", "ORIGINAL-LIMITS.json", "P046-FIGURE.json")
+                   if not (ROOT / DIR / p).is_file()]
+        if pending:
+            parser.exit(3, "SKIPPED: Final qualification needs " + ", ".join(pending) + ". Retain the source-reviewed stage.\n")
     previous, current = transition(args.xml_cache, final, args.supplement_pdf)
     if final:
         _, preliminary = transition(args.xml_cache)

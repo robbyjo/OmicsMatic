@@ -1,5 +1,6 @@
 // Run with Node, Playwright, an installed Chromium browser and the local generated catalog.
 const assert = require("node:assert/strict");
+const fs = require("node:fs/promises");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
@@ -13,6 +14,11 @@ async function check(browserPath, catalogPath, stage) {
     page.on("pageerror", error => errors.push(error.message));
     await page.route(/^https?:/, route => route.abort());
     await page.goto(pathToFileURL(path.resolve(catalogPath)).href, { waitUntil: "load" });
+    const dataDir = path.resolve(path.dirname(catalogPath), "../docs/literature/omics-2023-2026");
+    const embedded = JSON.parse(await page.locator("#review-data").textContent());
+    for (const [field, file] of Object.entries({papers: "papers.json", tools: "tool-inventory.json", summary: "summary.json"})) {
+      assert.deepEqual(embedded[field], JSON.parse(await fs.readFile(path.join(dataDir, file), "utf8")));
+    }
     assert.equal(await page.locator("#results article").count(), 250);
     await page.locator("#query").fill("Intervene");
     const ids = await page.locator("#results article").evaluateAll(cards => cards.map(card => card.id));
@@ -25,6 +31,11 @@ async function check(browserPath, catalogPath, stage) {
       await row.locator("details > summary").click();
       const text = await row.innerText();
       assert.ok(text.includes("unreported"));
+      if (stage === "qualified") {
+        const evidence = {P013: "early/late figure still needs matched call sets", P046: "all 15 intersection ranks matched Figure 1e",
+                          P169: "Study replay needs approved EGA BEDs"};
+        assert.ok((await row.textContent()).includes(evidence[id]));
+      }
       if (id === "P169") {
         assert.ok(text.includes("physical page 17 of 19"));
         assert.equal(await row.locator('a[href*="#page=17"]').count(), 1);

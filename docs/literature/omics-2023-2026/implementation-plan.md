@@ -1,14 +1,14 @@
 # Intervene genomic interval intersections
 
-250 papers · 572 named tools · 301 validated families (71 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 250 missing labels.
+250 papers · 572 named tools · 302 validated families (72 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 249 missing labels.
 
-Three source-reviewed uses of genomic interval Venn and UpSet operations. Implementation qualification is pending.
+Native Java Venn and UpSet commands compare ordered genomic BED sets using a one-base overlap, plot membership counts and save the contributing BED records, including duplicate rows.
 
 **Warnings and required actions**
 
 Use compatible genome assemblies and retain the author input order. The studies omit their Intervene releases. P169's original genome-wide BEDs require approved EGA access and a verified sample/mark mapping.
 
-[Study source evidence](../../literature/intervene/SOURCE-ROLES.json)
+[Commands and study uses](../../literature/intervene/WORKFLOW.md)
 
 ---
 
@@ -2525,7 +2525,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | HaploReg | 3 | upstream-adapter-validated | HaploReg v4.2 supplies variant annotations, chromatin states, gene distances and population-specific LD through the Broad service or a verified saved response. Unreported LD pairs retain missing values. |
 | ilastik | 3 | upstream-adapter-validated | Run the original ilastik 1.4.0 pixel classifier on supplied images, export class probabilities or labels and refit annotated projects. Java computes directed colocalization on paired registered label masks. |
 | InterProScan | 3 | upstream-adapter-validated | InterProScan 5 annotates crop proteins against member signature databases. Native Java summarizes protein domains, Pfam occurrences and Gene Ontology terms, including the wheat repository's separate score-string selection. |
-| Intervene | 3 | missing | Three source-reviewed uses of genomic interval Venn and UpSet operations. Implementation qualification is pending. |
+| Intervene | 3 | native-subset-validated | Native Java Venn and UpSet commands compare ordered genomic BED sets using a one-base overlap, plot membership counts and save the contributing BED records, including duplicate rows. |
 | Jalview | 3 | native-subset-validated | Native Java computes Jalview 2.11.3.2 protein conservation and centered window means. The original release renders protein or DNA alignments to SVG for inspection. |
 | LDstore | 3 | native-subset-validated | Native Java extracts ordered, signed regional correlation matrices and allele metadata from existing LDstore 2.0 BCOR v1.1 files. Generating BCOR from imputed dosages remains pending. |
 | Locityper | 3 | upstream-adapter-validated | Original Locityper 0.18.0 indexed-BAM genotyping and panel alignment, original 0.10.9 paired-FASTQ genotyping, and native Java diploid trio concordance using panel edit distances. |

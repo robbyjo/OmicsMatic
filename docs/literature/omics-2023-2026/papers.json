@@ -5884,14 +5884,15 @@
         "evidence_source_kind": "primary-jats",
         "analysis_role": "Intersection and visualization of genomic region sets",
         "use_summary": "Intervene identified genomic peaks shared between conditions, using --save-overlaps and admitting intervals with at least one base pair of overlap. The authors counted peaks in the resulting lists for bar plots.",
-        "implementation_scope_note": "The separate analysis of differentially expressed gene IDs names UpSetR.",
+        "implementation_scope_note": "The separate analysis of differentially expressed gene IDs names UpSetR. Both commands matched the original on primary 48-hour summits and secondary OCT4 peaks. The primary early/late figure still needs matched call sets.",
         "version_reported_near_name": null,
         "evidence_section": "Methods / Bioinformatics / Genomic intervals",
         "source_role_qualification": {
           "record": "docs/literature/intervene/SOURCE-ROLES.json",
           "paper_id": "P013",
           "operation": "venn",
-          "reported_edition": null
+          "reported_edition": null,
+          "comparison_record": "docs/literature/intervene/P013.md"
         },
         "usage_context": "analysis-method-description",
         "evidence_paragraph_index": 99,
@@ -21182,14 +21183,15 @@
         "evidence_source_kind": "primary-jats",
         "analysis_role": "Intersection and visualization of genomic region sets",
         "use_summary": "The paper credits Intervene for UpSet plots of candidate cis-regulatory elements and additional UpSet plots. The Figure 1 script runs both upset and venn with --save-overlaps on four peak sets in vRG, oRG, OPC and MG order.",
-        "implementation_scope_note": "The article identifies the published UpSet use. Its Figure 1 script also defines a Venn analysis. The script alone cannot establish that a Venn graphic was published.",
+        "implementation_scope_note": "The article identifies the published UpSet use. Its Figure 1 script also defines a Venn analysis. The script alone cannot establish that a Venn graphic was published. Four printed counts and all 15 intersection ranks matched Figure 1e using the released peak sets.",
         "version_reported_near_name": null,
         "evidence_section": "Methods / Defining cCREs",
         "source_role_qualification": {
           "record": "docs/literature/intervene/SOURCE-ROLES.json",
           "paper_id": "P046",
           "operation": "UpSet plots",
-          "reported_edition": null
+          "reported_edition": null,
+          "comparison_record": "docs/literature/intervene/P046-FIGURE.json"
         },
         "usage_context": "analysis-method-description",
         "evidence_paragraph_index": 38,
@@ -76162,14 +76164,15 @@
         "evidence_source_kind": "supplementary-pdf",
         "analysis_role": "Intersection and visualization of genomic region sets",
         "use_summary": "Intervene plotted peaks shared among cell lines in seven panels, one for ATAC-seq and one each for CTCF, H3K4me1, H3K4me3, H3K27ac, H3K27me3 and H3K36me3 ChIP-seq.",
-        "implementation_scope_note": "nf-core/chipseq and nf-core/atacseq supplied the peaks. Study-specific Intervene settings and a mapping from public BED accessions to cell lines and targets remain unavailable.",
+        "implementation_scope_note": "nf-core/chipseq and nf-core/atacseq supplied the peaks. Study-specific Intervene settings and a mapping from public BED accessions to cell lines and targets remain unavailable. Study replay needs approved EGA BEDs and verified sample-to-target mapping. The synthetic eight-set layout exercises the software only.",
         "version_reported_near_name": null,
         "evidence_section": "Supplementary Figure 9, physical PDF page 17",
         "source_role_qualification": {
           "record": "docs/literature/intervene/SOURCE-ROLES.json",
           "paper_id": "P169",
           "operation": "UpSet plots",
-          "reported_edition": null
+          "reported_edition": null,
+          "comparison_record": "docs/literature/nfcore-p169/EGA-DATASETS.json"
         },
         "usage_context": "analysis-method-description",
         "evidence_pdf": {
