@@ -1,0 +1,65 @@
+{
+  "jar_sha256": "6e4c3c9969f57430663b2015e64a391f1f7f3f7842c54937dd5c86b46aac8686",
+  "jar_bytes": 250241197,
+  "upstream_commit": "730066c8d5da174692c5fc66b7a276147e3a705f",
+  "public_commands": [
+    "kin prepare",
+    "kin infer",
+    "kin summarize",
+    "kin compare"
+  ],
+  "native_commands": [
+    "kin summarize",
+    "kin compare"
+  ],
+  "upstream_commands": [
+    "kin prepare",
+    "kin infer"
+  ],
+  "simulated_pedigree": {
+    "listed": 49,
+    "matching": 44,
+    "unlisted": 87,
+    "unlisted_called_unrelated": 87
+  },
+  "published_workbook_comparisons": 13,
+  "evidence_sha256": {
+    "BUILD.json": "2b4eefe4d91322539581f03e0db05b79433625f7d91802f95c042124c580d596",
+    "ORIGINAL-COMPARISON.json": "69de0341dfdd5b4c80b464c6bb4b3cf9aeed8de97b5d4aa9483f72fac7752cc3",
+    "PREPROCESS-COMPARISON.json": "61942f169c71b2b74b361e4b5d1a0aaf0be4168ab8a5a0f52ba223c37fb7bd68",
+    "SUMMARY-EDGES.json": "9e3398c8112c02d127149c0a21f3d0af95304871043d9322b7d41dc0b2d49be1",
+    "VCF-CONTROL.json": "dd8b3fa1935fa8dcc57ca8ee58c39170bf21239fa36f7f5b6925d283d7ca89f1",
+    "RUNTIME.json": "0174f0411393354d6f01287b690851bd44925b194b7682768839e361a59c58d4",
+    "REFERENCES.json": "3bd7d32438722e08dab4a2c0e1f4bae6c0e4a066ee2395f316cb8341c581b7b7",
+    "STUDY-REFERENCES.json": "de5898a458112f37c18103f704349708b1da0741b2f3efcbe66cb2089841e416",
+    "SOURCE-ROLES.json": "edda99177ae59eee399c47594e1357d98294bffd000e5e7785886dc80342f763",
+    "PUBLIC-SUPPLEMENT-COMPARISON.json": "abb576155402542300d157eae6359d3f5695dc5e493471ae91bbc52df100e090"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 307,
+    "native": 76,
+    "upstream": 231,
+    "missing_labels": 244,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "cf2aad140e48b7d9da6b669423c3718104d658da",
+  "source_role_record": "docs/literature/kin/SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "KINgaroo prepares windowed observations from aligned BAMs. KIN fits ten relationship models per pair. Native Java regenerates relationship and IBD reports from the fitted models and compares published pair tables. KIN and KINgaroo count as one family.",
+  "required_actions": "For SKIP3, supply the named input, index or pinned upstream Python environment and retry in a fresh output directory. For FAIL2, inspect WARNINGS.md and the runtime log. Check for unsupported pairs, tied fits and empty IBD1 windows. On the upstream simulated pedigree, 44 of 49 listed relationships matched the independent labels. All 87 unlisted pairs were called unrelated and lacked an independent label.",
+  "paper_notes": {
+    "P025": "The packaged report comparator was checked on eight published KIN tables covering all reads, deaminated reads and contamination settings. The study’s specimen- and individual-level results use different sample definitions. Full historical cohort inference remains unverified.",
+    "P071": "The packaged comparator was checked on the published KIN, READ, lcMLkin and ancIBD columns. The 66 rows with KIN calls cover 17 people in an ascertained table of 104 candidate pairs. The original all-pairs cohort inference remains unverified."
+  }
+}

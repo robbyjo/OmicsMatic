@@ -1,3 +1,17 @@
+# KIN ancient-genome kinship inference and report comparison
+
+250 papers · 572 named tools · 307 validated families (76 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 244 missing labels.
+
+KINgaroo prepares windowed observations from aligned BAMs. KIN fits ten relationship models per pair. Native Java regenerates relationship and IBD reports from the fitted models and compares published pair tables. KIN and KINgaroo count as one family.
+
+**Warnings and required actions**
+
+For SKIP3, supply the named input, index or pinned upstream Python environment and retry in a fresh output directory. For FAIL2, inspect WARNINGS.md and the runtime log. Check for unsupported pairs, tied fits and empty IBD1 windows. On the upstream simulated pedigree, 44 of 49 listed relationships matched the independent labels. All 87 unlisted pairs were called unrelated and lacked an independent label.
+
+[Command and comparison results](../../literature/kin/WORKFLOW.md)
+
+---
+
 # fgbio molecular families and consensus reads
 
 250 papers · 572 named tools · 306 validated families (75 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 245 missing labels.
@@ -2647,7 +2661,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | inferCNV | 2 | upstream-adapter-validated | Original inferCNV 1.3.3 and 1.14.2 expression-derived copy-number profiles from annotated gene-by-cell counts, including named-reference and all-cell baselines, six-state HMM calls and version-compatible Bayesian filtering. |
 | IntOGen | 2 | missing | Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred. |
 | IRanges | 2 | method-overlap | Related native interval arithmetic exists; R IntegerRanges/Rle, grouping and package-specific metadata/recycling semantics require separate work. |
-| KIN | 2 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
+| KIN | 2 | native-subset-validated | KINgaroo prepares windowed observations from aligned BAMs. KIN fits ten relationship models per pair. Native Java regenerates relationship and IBD reports from the fitted models and compares published pair tables. KIN and KINgaroo count as one family. |
 | LAVA | 2 | upstream-adapter-validated | Estimate local SNP heritability and bivariate genetic correlations using LAVA 0.1.0 from signed GWAS statistics, reference genotypes, loci and sample overlap. The native hotspot command ranks supplied loci by the number of significant trait pairs. |
 | LOVD | 2 | missing | Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated. |
 | MAJIQ | 2 | upstream-adapter-validated | Licensed MAJIQ V3 builds splice graphs and quantifies per-sample PSI. Java extracts retained-intron identifiers and PSI following the Geuvadis study script. MAJIQTL and the MAJIQ-CAT portal have separate pending records. |

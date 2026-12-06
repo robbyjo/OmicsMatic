@@ -52665,17 +52665,22 @@
       "pmcid": "PMC11839475",
       "doi": "10.1038/s41586-024-08420-x",
       "tool_id": "kin",
-      "analysis_role": "Infer kinship among ancient human specimens",
-      "use_summary": "KIN analyzed 1240k on-target sites in specimens above 0.05× coverage, using contamination estimates from AuthentiCT or hapCon_ROH. The authors merged specimens assigned to the same individual and reran the analysis.",
-      "implementation_scope_note": "Reproduction requires the matching target sites, coverage and contamination inputs. The KIN runtime awaits qualification.",
+      "analysis_role": "Ancient specimen and individual relationship inference",
+      "use_summary": "The authors estimated relationships between ancient individuals using KIN on 1240k capture sites above 0.05× coverage. They analyzed individual bone specimens and then combined libraries from specimens assigned to the same person. They compared all reads to a deaminated subset and tested contamination estimates.",
+      "implementation_scope_note": "The packaged report comparator was checked on eight published KIN tables covering all reads, deaminated reads and contamination settings. The study’s specimen- and individual-level results use different sample definitions. Full historical cohort inference remains unverified.",
       "evidence_paragraph_sha256": "aadb67a80e80d366b8e41c5d3870028de6bc4e3177639a1148b3a51f3dc643a6",
       "evidence_paragraph_index": 30,
       "evidence_section": "Methods / Detection of biological kinship and inbreeding",
       "matched_text": "KIN",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
-        "attribution": "study methods"
+        "record": "docs/literature/kin/SOURCE-ROLES.json",
+        "original_software_comparison": "docs/literature/kin/ORIGINAL-COMPARISON.json",
+        "public_workbook_comparison": "docs/literature/kin/PUBLIC-SUPPLEMENT-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/ (article body paragraph 30)",
@@ -52685,17 +52690,22 @@
       "pmcid": "PMC12711557",
       "doi": "10.1038/s41586-025-09799-x",
       "tool_id": "kin",
-      "analysis_role": "Check close kinship with a hidden Markov model",
-      "use_summary": "KIN independently tested relationships through the second degree in the Huangchengtai samples. The authors compared the close-kinship classifications with READ, lcMLkin and segment sharing from ancIBD.",
-      "implementation_scope_note": "The KIN runtime awaits qualification.",
+      "analysis_role": "Within-second-degree relationship assessment at Huangchengtai",
+      "use_summary": "The authors applied KIN to candidate close relationships in the Huangchengtai subgroup and compared these calls with READ, lcMLkin and IBD sharing from ancIBD. Supplementary Table 3 retains calls, second guesses, likelihood ratios, IBD state fractions, lengths and segment counts.",
+      "implementation_scope_note": "The packaged comparator was checked on the published KIN, READ, lcMLkin and ancIBD columns. The 66 rows with KIN calls cover 17 people in an ascertained table of 104 candidate pairs. The original all-pairs cohort inference remains unverified.",
       "evidence_paragraph_sha256": "0a2ef8e155c0dfaa0b2205ef78253c90bf04be3ff3c68754dccf5d9d0713144a",
       "evidence_paragraph_index": 23,
       "evidence_section": "Methods / Relatedness analyses",
       "matched_text": "KIN",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
-        "attribution": "study methods"
+        "record": "docs/literature/kin/SOURCE-ROLES.json",
+        "original_software_comparison": "docs/literature/kin/ORIGINAL-COMPARISON.json",
+        "public_workbook_comparison": "docs/literature/kin/PUBLIC-SUPPLEMENT-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (article body paragraph 23)",

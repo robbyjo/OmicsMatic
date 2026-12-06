@@ -46019,20 +46019,33 @@
     "name": "KIN",
     "pattern": "(?-i:\\bKIN\\b)",
     "role": "Estimate relatedness in low-coverage ancient DNA with a hidden Markov model",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/KinCli.java",
+    "coverage_note": "KINgaroo prepares windowed observations from aligned BAMs. KIN fits ten relationship models per pair. Native Java regenerates relationship and IBD reports from the fitted models and compares published pair tables. KIN and KINgaroo count as one family.",
     "papers": [
       "P025",
       "P071"
     ],
     "paper_count": 2,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
-    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/KinCli.java",
+    "implementation_scope": "KINgaroo prepares windowed observations from aligned BAMs. KIN fits ten relationship models per pair. Native Java regenerates relationship and IBD reports from the fitted models and compares published pair tables. KIN and KINgaroo count as one family.",
+    "validation_note": "For SKIP3, supply the named input, index or pinned upstream Python environment and retry in a fresh output directory. For FAIL2, inspect WARNINGS.md and the runtime log. Check for unsupported pairs, tied fits and empty IBD1 windows. On the upstream simulated pedigree, 44 of 49 listed relationships matched the independent labels. All 87 unlisted pairs were called unrelated and lacked an independent label.",
     "source_roles_reviewed": 2,
-    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/kin/SOURCE-ROLES.json",
+    "public_commands": [
+      "kin prepare",
+      "kin infer",
+      "kin summarize",
+      "kin compare"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/kin/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/kin/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "msigdbr",
