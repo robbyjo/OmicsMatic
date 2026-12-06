@@ -17,6 +17,76 @@ class NfcoreHic210RequestTest {
     static Map<String,Object> request(){
         var result=new LinkedHashMap<String,Object>();result.put("schema_version",1);result.put("pipeline_profile",NfcoreHic210Profile.ID);result.put("engine_profile",NfcoreHic210Profile.ENGINE);for(String key:List.of("source_directory","container_home","image_set"))result.put(key,"/private/"+key);result.put("fasta","/reference/whole.fa");result.put("reference_assembly_label","literal-user-assembly");result.put("samples",new ArrayList<>(List.of(new LinkedHashMap<>(Map.of("id","sample+A","libraries",new ArrayList<>(List.of(new LinkedHashMap<>(Map.of("fastq_1","/data/original_R1.fastq.gz","fastq_2","/data/original_R2.fastq.gz")))))))));result.put("executor_cpus",4);result.put("executor_memory_bytes",12884901888L);result.put("task_cpus",2);result.put("task_memory_bytes",4294967296L);result.put("task_seconds",3600);result.put("maximum_reads_per_sample",1000000);result.put("maximum_pairs",1000000);result.put("maximum_bins",1000000);result.put("maximum_pixels",1000000);result.put("maximum_line_characters",1000000);result.put("maximum_decoded_characters",10000000000L);result.put("limits",Map.of());var science=new LinkedHashMap<String,Object>();science.put("digestion","arima");for(String key:List.of("min_restriction_fragment_size","max_restriction_fragment_size","min_insert_size","max_insert_size","min_cis_dist"))science.put(key,0);science.put("min_mapq",10);for(String key:List.of("keep_dups","keep_multi","hicpro_maps"))science.put(key,false);science.put("bin_size","10000,40000,25000,1000000");science.put("res_zoomify","");science.put("res_dist_decay","250000");science.put("res_tads","40000");science.put("res_compartments","250000");science.put("tads_caller","hicexplorer");science.put("ice_max_iter",100);science.put("ice_filter_low_count_perc",0.02);science.put("ice_filter_high_count_perc",0);science.put("ice_eps",0.1);result.put("science",science);return result;
     }
+    static Map<String,Object> condaRequest() {
+        var candidate = request();
+        candidate.put("schema_version", 2);
+        candidate.remove("container_home");
+        candidate.remove("image_set");
+        candidate.put("execution_backend", "conda");
+        candidate.put("conda_home", "/private/conda");
+        candidate.put("conda_environment_set", "/private/hic-environments.json");
+        return candidate;
+    }
+
+    @Test void savedVersionOneRequestsRetainTheirOriginalApptainerRecipe() throws Exception {
+        var v1 = NfcoreHic210Request.parse(request());
+        assertFalse(v1.conda());
+        assertNull(v1.condaHome());
+        assertNull(v1.condaEnvironmentSet());
+        assertEquals("/private/image_set", v1.imageSet());
+        var recipe = NfcoreHic210Prepare.recipe("/opt/run", v1);
+        assertEquals(List.of("singularity"), object(recipe.get("workflow")).get("profiles"));
+        assertEquals(List.of(Map.of("name","singularity","path","/private/container_home/bin/apptainer")),
+                     recipe.get("required_tools"));
+    }
+
+    @Test void condaRequestBindsBothPathsAndPreservesCohortScienceAndLimits() throws Exception {
+        var legacy = NfcoreHic210Request.parse(request());
+        var parsed = NfcoreHic210Request.parse(condaRequest());
+        assertTrue(parsed.conda());
+        assertEquals("/private/conda", parsed.condaHome());
+        assertEquals("/private/hic-environments.json", parsed.condaEnvironmentSet());
+        assertNull(parsed.containerHome());
+        assertNull(parsed.imageSet());
+        assertEquals(legacy.samples(), parsed.samples());
+        assertEquals(legacy.science(), parsed.science());
+        assertEquals(legacy.auditLimits(), parsed.auditLimits());
+        assertEquals(legacy.limits(), parsed.limits());
+    }
+
+    @Test void condaExporterUsesTheSelectedCoolerPrefixAndAnIsolatedPythonEnvironment() {
+        String prefix = "/private/environments/cooler";
+        String attempt = "/study/attempts/001";
+        assertEquals(List.of(prefix+"/bin/python", attempt+"/export_cooler.py", attempt+"/export-request.json",
+                attempt+"/native-export"), NfcoreHic210Export.condaCommand(prefix,attempt));
+        assertEquals(Map.of("PATH",prefix+"/bin:/usr/bin:/bin","PYTHONNOUSERSITE","1","PYTHONDONTWRITEBYTECODE","1"),
+                NfcoreHic210Export.condaEnvironment(prefix));
+    }
+
+    @Test void rejectsMixedMissingAndUnsupportedBackendDeclarations() {
+        var legacy = request();
+        legacy.put("execution_backend","conda");
+        assertThrows(IOException.class, () -> NfcoreHic210Request.parse(legacy));
+        for (String key : List.of("container_home","image_set")) {
+            var mixed = condaRequest();
+            mixed.put(key, "/unexpected");
+            assertThrows(IOException.class, () -> NfcoreHic210Request.parse(mixed));
+        }
+        for (String key : List.of("execution_backend","conda_home","conda_environment_set")) {
+            var missing = condaRequest();
+            missing.remove(key);
+            assertThrows(IOException.class, () -> NfcoreHic210Request.parse(missing));
+        }
+        var other = condaRequest();
+        other.put("execution_backend","docker");
+        assertThrows(NextflowProcess.Unavailable.class, () -> NfcoreHic210Request.parse(other));
+        for (String key : List.of("conda_home","conda_environment_set")) {
+            var relative = condaRequest();
+            relative.put(key,"../environment");
+            assertThrows(IOException.class, () -> NfcoreHic210Request.parse(relative));
+        }
+    }
+
     @SuppressWarnings("unchecked") static Map<String,Object> science(Map<String,Object> r){return(Map<String,Object>)r.get("science");}
     @SuppressWarnings("unchecked") static Map<String,Object> sample(Map<String,Object> r){return((List<Map<String,Object>>)r.get("samples")).get(0);}
     @SuppressWarnings("unchecked") static List<Map<String,Object>> libraries(Map<String,Object> r){return(List<Map<String,Object>>)sample(r).get("libraries");}

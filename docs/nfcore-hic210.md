@@ -2,11 +2,11 @@
 
 `nfcore-hic210-tools` runs the complete selected original restriction-digestion Hi-C workflow for a new paired-end cohort. It captures the entire input cohort and FASTA, executes the original source, then uses native Java to check every retained valid-pair projection and every raw integer pixel of the selected balanced Cooler maps. The command requires a packaged executable JAR built from the current source.
 
-The profile pins all 126 original files at commit `fe4ac656317d24c37e81e7940a526ed9ea812f8e`, 17 Git executable declarations, 14 exact container images and 30 process/import aliases. Original source files remain unchanged. A separate configuration supplies local images, an executor and a writable per-task `MPLCONFIGDIR=.matplotlib`. The selected engine is Nextflow 22.10.6; this selection does not establish a paper's unreported engine edition.
+The profile pins all 126 original files at commit `fe4ac656317d24c37e81e7940a526ed9ea812f8e`, 17 Git executable declarations, 14 exact container images and 30 process/import aliases. The Apptainer configuration supplies local images and a writable per-task Matplotlib directory. The Conda configuration selects the workflow’s original Conda profile and preinstalled process environments. The selected engine is Nextflow 22.10.6; this selection does not establish a paper's unreported engine edition.
 
-## Prepare exact prerequisites
+## Prepare the Apptainer prerequisites
 
-Execution requires x86_64 Linux Java 17 or later, including Linux Java inside WSL, a native Linux session directory, enough space for complete captured inputs and outputs, and permitted unprivileged container execution. Complete these separate setup operations before analysis:
+Execution requires x86_64 Linux Java 17 or later, a native Linux session directory, enough space for complete captured inputs and outputs, and permitted unprivileged container execution. Complete these separate setup operations before analysis:
 
 1. Use the [source setup](literature/NFCORE_SOURCE_WORKFLOWS.md) with profile `nf-core/hic-2.1.0`. The request's `source_directory` points to the exact extracted source directory. Generated or extra source files are refused.
 2. Use the existing [managed Nextflow setup](literature/NFCORE_FOUNDATION.md) for profile `linux-x86_64-nextflow-22.10.6`, retaining its completed setup report. The current packaged command `nfcore-tools --export-runtime-setup NEW_DIRECTORY` exports that setup kit; consult `nfcore-tools ENGINE --help` for engine execution commands.
@@ -21,6 +21,39 @@ python3 ./new-hic-image-setup/setup.py \
 ```
 
 The image helper requires Linux/WSL Python 3.11 or later. Home, report and cache must be disjoint canonical paths. Use a new report every time. Download and install flags are explicit; omit the download flag to use exact SHA-256-named cache files. Omit both flags to check an existing completed home. Corrupt cache files and incomplete downloads remain retained. The resulting `declaration.json` supplies the request's `image_set`. This helper installs images only; it admits no analysis. Keep upstream images, source, raw outputs and scientific inputs private according to their applicable terms.
+
+## Run with preinstalled Conda environments
+
+Use a native x86_64 Linux host with the exact workflow source and managed Nextflow 22.10.6 setup. The upstream Conda profile assigns dependencies to 30 process names. The versioned setup below prepares their 19 distinct environments once, in a directory separate from the input data and analysis sessions. Use an existing Conda installation with `bin/conda` and `bin/activate`.
+
+Download the [tested package lock](literature/nfcore-hic210-conda/package-lock.json.gz) as `package-lock.json.gz` in your working directory. Its SHA-256 is `710e8f18a79d4e1b3e083f89c439b6c7d3b4fe32b7aacf9689b9e88834ca3724`.
+
+```sh
+java -jar omicsmatic-0.4.1.jar nfcore-hic210-tools --export-conda-setup hic-conda-setup
+python3 -B hic-conda-setup/install_conda.py \
+  --conda-home /opt/anaconda \
+  --lock "$PWD/package-lock.json.gz" \
+  --prefix "$HOME/.local/opt/omicsmatic/nfcore-hic/2.1.0/conda-verified" \
+  --cache "$HOME/.cache/omicsmatic/hic-conda-setup"
+```
+
+Setup downloads packages from conda-forge and Bioconda. The completed `environments.json` lists the exact package builds, upstream archive checksums, installed package metadata hashes and absolute environment paths. Supply a previous package lock using `--lock` to select the same builds on a new installation. An unrestricted solve selected pandas and setuptools versions that prevented the original Cooler and MultiQC from starting. The tested lock restores their historical dependencies. A setup failure identifies the program and its diagnostic log. [Pinned upstream recipes](../src/main/resources/org/jlinalg/omics/nfcore-hic210/RECIPES.json)
+
+Start with the complete request example below. For a Conda run, set `schema_version` to `2`, remove `container_home` and `image_set`, and add these three fields. Use actual absolute Linux paths in the JSON.
+
+```json
+{
+  "execution_backend": "conda",
+  "conda_home": "/opt/anaconda",
+  "conda_environment_set": "/absolute/path/to/conda-verified/environments.json"
+}
+```
+
+Use the usual `--request`, `--home`, `--setup-report` and `--out` arguments. The runner verifies the installed environments, passes the original `conda` profile to Nextflow, and binds each process to the environment prepared for its source declaration. Cooler export uses the prepared Cooler environment. A saved session includes the environment declaration, source and inputs needed for portable verification. Schema version 1 continues to select Apptainer.
+
+**If setup or execution is skipped (exit 3),** read the indicated log. Supply the missing engine, activation script, source release or complete environment set. If installation is unavailable, keep the analysis recorded as skipped. **On an integrity or application failure (exit 2),** inspect the named package, task or audit field and preserve the failure log. Correct the cause before selecting a fresh output path. [Engine and profile checks](literature/nfcore-hic210-conda/PREFLIGHT.json)
+
+The full Arima control ran all 77 original tasks using the tested Conda lock. The Java audit checked 34,636 bins and 161,924 raw pixels. Both samples had 59,091 valid pairs, agreeing with the previous Apptainer control. Verification also passed with the saved session at a new path. The historical archive supports comparison of the recorded scientific summaries and task counts. The full human P228 FASTQ replay is pending. [Arima results](literature/nfcore-hic210-conda/QUALIFICATION.json) · [Full human input and resource requirements](literature/nfcore-hic210-conda/P228.md)
 
 ## Declare the complete cohort and analysis
 

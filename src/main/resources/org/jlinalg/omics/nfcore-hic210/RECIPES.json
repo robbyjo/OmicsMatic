@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "pipeline": "nf-core/hic",
+  "revision": "fe4ac656317d24c37e81e7940a526ed9ea812f8e",
+  "channels": [
+    "conda-forge",
+    "bioconda"
+  ],
+  "environments": [
+    {
+      "id": "bowtie2-2.4.4",
+      "recipe": [
+        "bioconda::bowtie2=2.4.4"
+      ]
+    },
+    {
+      "id": "bowtie2-2.4.4__samtools-1.16.1__pigz-2.6",
+      "recipe": [
+        "bioconda::bowtie2=2.4.4",
+        "bioconda::samtools=1.16.1",
+        "conda-forge::pigz=2.6"
+      ]
+    },
+    {
+      "id": "cooler-0.8.11",
+      "recipe": [
+        "bioconda::cooler=0.8.11"
+      ]
+    },
+    {
+      "id": "cooltools-0.5.1",
+      "recipe": [
+        "bioconda::cooltools=0.5.1"
+      ]
+    },
+    {
+      "id": "cooltools-0.5.1__ucsc-bedgraphtobigwig-377",
+      "recipe": [
+        "bioconda::cooltools=0.5.1",
+        "bioconda::ucsc-bedgraphtobigwig=377"
+      ]
+    },
+    {
+      "id": "fastqc-0.11.9",
+      "recipe": [
+        "bioconda::fastqc=0.11.9"
+      ]
+    },
+    {
+      "id": "gawk-5.1.0",
+      "recipe": [
+        "conda-forge::gawk=5.1.0"
+      ]
+    },
+    {
+      "id": "hicexplorer-3.7.2",
+      "recipe": [
+        "bioconda::hicexplorer=3.7.2"
+      ]
+    },
+    {
+      "id": "multiqc-1.14",
+      "recipe": [
+        "bioconda::multiqc=1.14"
+      ]
+    },
+    {
+      "id": "pairix-0.3.7",
+      "recipe": [
+        "bioconda::pairix=0.3.7"
+      ]
+    },
+    {
+      "id": "python-3.8.3",
+      "recipe": [
+        "conda-forge::python=3.8.3"
+      ]
+    },
+    {
+      "id": "python-3.9",
+      "recipe": [
+        "conda-forge::python=3.9"
+      ]
+    },
+    {
+      "id": "python-3.9__iced-0.5.10__numpy-1.22.3",
+      "recipe": [
+        "conda-forge::python=3.9",
+        "bioconda::iced=0.5.10",
+        "conda-forge::numpy=1.22.3"
+      ]
+    },
+    {
+      "id": "python-3.9__numpy-1.22.3",
+      "recipe": [
+        "conda-forge::python=3.9",
+        "conda-forge::numpy=1.22.3"
+      ]
+    },
+    {
+      "id": "python-3.9__pysam-0.19.0",
+      "recipe": [
+        "conda-forge::python=3.9",
+        "bioconda::pysam=0.19.0"
+      ]
+    },
+    {
+      "id": "python-3.9__pysam-0.19.0__bx-python-0.8.13",
+      "recipe": [
+        "conda-forge::python=3.9",
+        "bioconda::pysam=0.19.0",
+        "bioconda::bx-python=0.8.13"
+      ]
+    },
+    {
+      "id": "samtools-1.15.1",
+      "recipe": [
+        "bioconda::samtools=1.15.1"
+      ]
+    },
+    {
+      "id": "samtools-1.16.1",
+      "recipe": [
+        "bioconda::samtools=1.16.1"
+      ]
+    },
+    {
+      "id": "sed-4.7",
+      "recipe": [
+        "conda-forge::sed=4.7"
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "alias": "BOWTIE2_ALIGN",
+      "module": "modules/nf-core/bowtie2/align/main.nf",
+      "recipe_id": "bowtie2-2.4.4__samtools-1.16.1__pigz-2.6"
+    },
+    {
+      "alias": "BOWTIE2_ALIGN_TRIMMED",
+      "module": "modules/nf-core/bowtie2/align/main.nf",
+      "recipe_id": "bowtie2-2.4.4__samtools-1.16.1__pigz-2.6"
+    },
+    {
+      "alias": "BOWTIE2_BUILD",
+      "module": "modules/nf-core/bowtie2/build/main.nf",
+      "recipe_id": "bowtie2-2.4.4"
+    },
+    {
+      "alias": "BUILD_CONTACT_MAPS",
+      "module": "modules/local/hicpro/build_contact_maps.nf",
+      "recipe_id": "sed-4.7"
+    },
+    {
+      "alias": "COMBINE_MATES",
+      "module": "modules/local/hicpro/combine_mates.nf",
+      "recipe_id": "python-3.9__pysam-0.19.0"
+    },
+    {
+      "alias": "COOLER_BALANCE",
+      "module": "modules/nf-core/cooler/balance/main.nf",
+      "recipe_id": "cooler-0.8.11"
+    },
+    {
+      "alias": "COOLER_CLOAD",
+      "module": "modules/nf-core/cooler/cload/main.nf",
+      "recipe_id": "cooler-0.8.11"
+    },
+    {
+      "alias": "COOLER_DUMP",
+      "module": "modules/nf-core/cooler/dump/main.nf",
+      "recipe_id": "cooler-0.8.11"
+    },
+    {
+      "alias": "COOLER_MAKEBINS",
+      "module": "modules/nf-core/cooler/makebins/main.nf",
+      "recipe_id": "cooler-0.8.11"
+    },
+    {
+      "alias": "COOLER_ZOOMIFY",
+      "module": "modules/nf-core/cooler/zoomify/main.nf",
+      "recipe_id": "cooler-0.8.11"
+    },
+    {
+      "alias": "COOLTOOLS_EIGSCIS",
+      "module": "modules/local/cooltools/eigscis.nf",
+      "recipe_id": "cooltools-0.5.1__ucsc-bedgraphtobigwig-377"
+    },
+    {
+      "alias": "COOLTOOLS_INSULATION",
+      "module": "modules/local/cooltools/insulation.nf",
+      "recipe_id": "cooltools-0.5.1"
+    },
+    {
+      "alias": "CUSTOM_DUMPSOFTWAREVERSIONS",
+      "module": "modules/nf-core/custom/dumpsoftwareversions/main.nf",
+      "recipe_id": "multiqc-1.14"
+    },
+    {
+      "alias": "CUSTOM_GETCHROMSIZES",
+      "module": "modules/nf-core/custom/getchromsizes/main.nf",
+      "recipe_id": "samtools-1.16.1"
+    },
+    {
+      "alias": "FASTQC",
+      "module": "modules/nf-core/fastqc/main.nf",
+      "recipe_id": "fastqc-0.11.9"
+    },
+    {
+      "alias": "GET_RESTRICTION_FRAGMENTS",
+      "module": "modules/local/hicpro/get_restriction_fragments.nf",
+      "recipe_id": "python-3.9__numpy-1.22.3"
+    },
+    {
+      "alias": "GET_VALID_INTERACTION",
+      "module": "modules/local/hicpro/get_valid_interaction.nf",
+      "recipe_id": "python-3.9__pysam-0.19.0__bx-python-0.8.13"
+    },
+    {
+      "alias": "GET_VALID_INTERACTION_DNASE",
+      "module": "modules/local/hicpro/get_valid_interaction_dnase.nf",
+      "recipe_id": "python-3.9__pysam-0.19.0__bx-python-0.8.13"
+    },
+    {
+      "alias": "HICPRO2PAIRS",
+      "module": "modules/local/hicpro/hicpro2pairs.nf",
+      "recipe_id": "pairix-0.3.7"
+    },
+    {
+      "alias": "HIC_FIND_TADS",
+      "module": "modules/local/hicexplorer/hicFindTADs.nf",
+      "recipe_id": "hicexplorer-3.7.2"
+    },
+    {
+      "alias": "HIC_PLOT_DIST_VS_COUNTS",
+      "module": "modules/local/hicexplorer/hicPlotDistVsCounts.nf",
+      "recipe_id": "hicexplorer-3.7.2"
+    },
+    {
+      "alias": "ICE_NORMALIZATION",
+      "module": "modules/local/hicpro/run_ice.nf",
+      "recipe_id": "python-3.9__iced-0.5.10__numpy-1.22.3"
+    },
+    {
+      "alias": "MAPPING_STATS_DNASE",
+      "module": "modules/local/hicpro/dnase_mapping_stats.nf",
+      "recipe_id": "samtools-1.15.1"
+    },
+    {
+      "alias": "MERGE_BOWTIE2",
+      "module": "modules/local/hicpro/bowtie2_merge.nf",
+      "recipe_id": "samtools-1.15.1"
+    },
+    {
+      "alias": "MERGE_STATS",
+      "module": "modules/local/hicpro/merge_stats.nf",
+      "recipe_id": "python-3.9"
+    },
+    {
+      "alias": "MERGE_VALID_INTERACTION",
+      "module": "modules/local/hicpro/merge_valid_interaction.nf",
+      "recipe_id": "gawk-5.1.0"
+    },
+    {
+      "alias": "MULTIQC",
+      "module": "modules/local/multiqc.nf",
+      "recipe_id": "multiqc-1.14"
+    },
+    {
+      "alias": "SAMPLESHEET_CHECK",
+      "module": "modules/local/samplesheet_check.nf",
+      "recipe_id": "python-3.8.3"
+    },
+    {
+      "alias": "SPLIT_COOLER_DUMP",
+      "module": "modules/local/split_cooler_dump.nf",
+      "recipe_id": "gawk-5.1.0"
+    },
+    {
+      "alias": "TRIM_READS",
+      "module": "modules/local/hicpro/trim_reads.nf",
+      "recipe_id": "sed-4.7"
+    }
+  ]
+}

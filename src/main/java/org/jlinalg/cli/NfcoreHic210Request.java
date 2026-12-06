@@ -11,10 +11,29 @@ final class NfcoreHic210Request {
     private NfcoreHic210Request(){ }
     record Library(String first,String second) { }
     record Sample(String id,List<Library> libraries){Sample{libraries=List.copyOf(libraries);}}
-    record Request(String source,String containerHome,String imageSet,String fasta,String assemblyLabel,List<Sample> samples,Map<String,Object> science,int executorCpus,long executorMemory,int taskCpus,long taskMemory,long taskSeconds,long maximumReads,HicProContactAudit.Limits auditLimits,Map<?,?> limits,Map<?,?> raw){Request{samples=List.copyOf(samples);science=Map.copyOf(science);}}
+    record Request(String source,String containerHome,String imageSet,String condaHome,String condaEnvironmentSet,String fasta,String assemblyLabel,List<Sample> samples,Map<String,Object> science,int executorCpus,long executorMemory,int taskCpus,long taskMemory,long taskSeconds,long maximumReads,HicProContactAudit.Limits auditLimits,Map<?,?> limits,Map<?,?> raw) {
+        Request { samples=List.copyOf(samples); science=Map.copyOf(science); }
+        boolean conda() { return condaHome != null; }
+    }
     static Request read(Path p)throws IOException{return parse(object(NextflowParameters.parse(utf8(bytes(p,4194304)),4194304,100000)));}
     static Request parse(Map<?,?> raw)throws IOException{
-        keys(raw,"schema_version","pipeline_profile","engine_profile","source_directory","container_home","image_set","fasta","reference_assembly_label","samples","science","executor_cpus","executor_memory_bytes","task_cpus","task_memory_bytes","task_seconds","maximum_reads_per_sample","maximum_pairs","maximum_bins","maximum_pixels","maximum_line_characters","maximum_decoded_characters","limits");integer(raw.get("schema_version"),1,1);
+        long version = integer(raw.get("schema_version"), 1, 2);
+        boolean conda = version == 2;
+        var fields = new ArrayList<>(List.of(
+            "schema_version", "pipeline_profile", "engine_profile", "source_directory",
+            "fasta", "reference_assembly_label", "samples", "science", "executor_cpus",
+            "executor_memory_bytes", "task_cpus", "task_memory_bytes", "task_seconds",
+            "maximum_reads_per_sample", "maximum_pairs", "maximum_bins", "maximum_pixels",
+            "maximum_line_characters", "maximum_decoded_characters", "limits"));
+        fields.addAll(conda ? List.of("execution_backend", "conda_home", "conda_environment_set")
+                            : List.of("container_home", "image_set"));
+        keys(raw, fields.toArray(String[]::new));
+        if (conda && !"conda".equals(raw.get("execution_backend")))
+            throw new NextflowProcess.Unavailable("Schema version 2 requires execution_backend 'conda'. Use a version 1 request for the Apptainer workflow.");
+        String containerHome = conda ? null : path(raw.get("container_home"));
+        String imageSet = conda ? null : path(raw.get("image_set"));
+        String condaHome = conda ? path(raw.get("conda_home")) : null;
+        String condaEnvironmentSet = conda ? path(raw.get("conda_environment_set")) : null;
         if(!NfcoreHic210Profile.ID.equals(raw.get("pipeline_profile"))||!NfcoreHic210Profile.ENGINE.equals(raw.get("engine_profile")))throw new NextflowProcess.Unavailable("Require explicit original HiC2.1.0 and selected qualified Nextflow22.10.6; another or unreported edition is not substituted");
         int executorCpus=(int)integer(raw.get("executor_cpus"),1,1024),taskCpus=(int)integer(raw.get("task_cpus"),1,1024);long executorMemory=integer(raw.get("executor_memory_bytes"),16777216,1099511627776L),taskMemory=integer(raw.get("task_memory_bytes"),16777216,1099511627776L);if(taskCpus>executorCpus||taskMemory>executorMemory)throw new IOException("Declared original task maxima exceed executor capacity");
         var samples=new ArrayList<Sample>();var ids=new HashSet<String>();int libraries=0;
@@ -33,7 +52,7 @@ final class NfcoreHic210Request {
             catch(NumberFormatException invalid){throw new IOException("Invalid original ICE numeric parameter: "+name,invalid);}science.put(name,value);}
         String fasta=path(raw.get("fasta"));token(fasta.substring(fasta.lastIndexOf('/')+1),"FASTA basename");String label=text(raw.get("reference_assembly_label"));if(label.isEmpty()||label.length()>1024||label.chars().anyMatch(c->c<32||c==127))throw new IOException("Declare the literal reference provenance label; it never certifies assembly identity");
         var capacity=new HicProContactAudit.Limits(integer(raw.get("maximum_pairs"),1,1000000000),(int)integer(raw.get("maximum_bins"),1,Integer.MAX_VALUE),(int)integer(raw.get("maximum_pixels"),1,Integer.MAX_VALUE),(int)integer(raw.get("maximum_line_characters"),128,16000000),integer(raw.get("maximum_decoded_characters"),1,2000000000000L));
-        return new Request(path(raw.get("source_directory")),path(raw.get("container_home")),path(raw.get("image_set")),fasta,label,samples,science,executorCpus,executorMemory,taskCpus,taskMemory,integer(raw.get("task_seconds"),1,604800),integer(raw.get("maximum_reads_per_sample"),1,1000000000),capacity,object(raw.get("limits")),raw);
+        return new Request(path(raw.get("source_directory")),containerHome,imageSet,condaHome,condaEnvironmentSet,fasta,label,samples,science,executorCpus,executorMemory,taskCpus,taskMemory,integer(raw.get("task_seconds"),1,604800),integer(raw.get("maximum_reads_per_sample"),1,1000000000),capacity,object(raw.get("limits")),raw);
     }
     static String path(Object raw)throws IOException{return NfcoreRnasplice104Request.path(raw);}
     static String token(String s,String field)throws IOException{if(s.isEmpty()||s.equals(".")||s.equals(".."))throw new IOException("Empty/dot literal "+field);if(s.codePoints().anyMatch(c->!Character.isLetterOrDigit(c)&&"_.-+:=@%".indexOf(c)<0))throw new NextflowProcess.Unavailable("The original shell/path interpolation cannot safely represent this unchanged "+field+". Analysis skipped; no identifier/filename repair is inferred: "+s);return s;}

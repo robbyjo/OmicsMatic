@@ -12,8 +12,10 @@ final class NfcoreHic210Profile {
     static final String ID="nf-core/hic-2.1.0",ENGINE="linux-x86_64-nextflow-22.10.6",RESOURCE="/org/jlinalg/omics/nfcore-hic210/";
     static final Pin SOURCE=new Pin(34330,"5685f27bfb3e4ffcafb94158bd811ae6d716cdc4a67982d730eb5d0c0e3a233b");
     static final Pin IMAGES=new Pin(10104,"1b1cf58637b4dc57a3eb26f412469d41db9a1e4c97cbf3d5d05120f7529a79ef");
+    static final Pin RECIPES=new Pin(7053,"3662585b83ab204601519638831d33a9269246d10c1ff9bfc4fa098963428be0");
     static final Pin EXPORTER=new Pin(2988,"c5225f0392632911737ca845b284ebb967f55f19b99f764746ccac988c0ffb47");
     static final Pin SETUP=new Pin(7569,"3098a1f35814412a643c980c821fd2ecf3ca72eed85d0227913cfa587da08b83");
+    static final Pin CONDA_SETUP=new Pin(15858,"aa63a9f9c81d8c1ddab586a459dcf5fd58f07684ef490414ead9d900c2105298");
     static final String COMMIT="fe4ac656317d24c37e81e7940a526ed9ea812f8e";
     static byte[] resource(String name,Pin expected)throws IOException{
         try(var stream=NfcoreHic210Profile.class.getResourceAsStream(RESOURCE+name)){
@@ -22,6 +24,22 @@ final class NfcoreHic210Profile {
     }
     static Map<?,?> objectResource(String name,Pin expected)throws IOException{return object(NextflowParameters.parse(utf8(resource(name,expected)),1048576,100000));}
     static void exportSetup(Path supplied)throws IOException{byte[] profile=resource("IMAGES.json",IMAGES),script=resource("install_images.py",SETUP);Path root=supplied.toAbsolutePath().normalize();if(root.getParent()==null||!root.getParent().toRealPath().equals(root.getParent()))throw new IOException("Use a new image-setup export directory with canonical existing parent");Files.createDirectory(root);Files.write(root.resolve("IMAGES.json"),profile,StandardOpenOption.CREATE_NEW);Files.write(root.resolve("setup.py"),script,StandardOpenOption.CREATE_NEW);Files.writeString(root.resolve("README.txt"),"Original HiC2.1.0 source images only. No analysis executed.\n\npython3 setup.py --home NEW_PRIVATE_HOME --report NEW_REPORT --cache PRIVATE_CACHE --allow-install --allow-download\n\nUse Linux/WSL Python3.11+. Omit --allow-download for exact offline SHA256-named cache files. Omit both flags to check an existing completed home. Corrupt caches and partials remain retained. Namespace execution is checked by the typed workflow. SKIP3: dependent analysis skipped until exact permitted prerequisites are ready; FAIL2: preserve diagnostics and correct integrity/input/capacity errors using NEW paths. The generated declaration.json is the typed request image_set.\n",java.nio.charset.StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);}
+    static void exportCondaSetup(Path supplied) throws IOException {
+        byte[] recipes=resource("RECIPES.json",RECIPES),installer=resource("install_conda.py",CONDA_SETUP);
+        Path root=supplied.toAbsolutePath().normalize();
+        if (root.getParent()==null || !root.getParent().toRealPath().equals(root.getParent()))
+            throw new IOException("Choose a fresh setup directory under an existing canonical parent.");
+        Files.createDirectory(root);
+        Files.write(root.resolve("RECIPES.json"),recipes,StandardOpenOption.CREATE_NEW);
+        Files.write(root.resolve("install_conda.py"),installer,StandardOpenOption.CREATE_NEW);
+        Files.writeString(root.resolve("README.txt"),
+                "Prepare the nf-core/hic 2.1.0 Conda environments on x86_64 Linux.\n\n"+
+                "Download docs/literature/nfcore-hic210-conda/package-lock.json.gz from the matching OmicsMatic source release.\npython3 -B install_conda.py --conda-home /path/to/conda --prefix /path/to/private/env-set --cache /path/to/dedicated/cache --lock /path/to/package-lock.json.gz\n\n"+
+                "This command downloads and installs the source-defined packages. The tested lock pins historical Cooler and MultiQC dependencies. An earlier completed environments.json can also be used with --lock. "+
+                "Use conda_home and the resulting conda_environment_set in a schema version 2 Hi-C request. "+
+                "If setup reports SKIP3, supply the named missing prerequisite and retry. Read the specific cause and use a fresh destination after an integrity failure.\n",
+                java.nio.charset.StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);
+    }
     static Map<String,Map<?,?>> sourceFiles()throws IOException{
         var p=objectResource("SOURCE-PROFILE.json",SOURCE);if(!ID.equals(p.get("pipeline_profile"))||!COMMIT.equals(p.get("source_commit")))throw new IOException("Original Hi-C source edition differs");var result=new TreeMap<String,Map<?,?>>();int executable=0;
         for(var entry:object(p.get("files")).entrySet()){

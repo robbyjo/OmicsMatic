@@ -1,0 +1,410 @@
+{
+  "source_revision": "fe4ac656317d24c37e81e7940a526ed9ea812f8e",
+  "solver": {
+    "path": "<private-prefix>/bin/micromamba",
+    "version": "2.3.3",
+    "sha256": "9496f94a8b78c536573c93d946ec9bba74bd9ff79ee55aaa4b546e30db8f511b"
+  },
+  "activation": {
+    "conda_sha256": "f13ec85bcb1434e23ec68d57107b1564ffc2afd0ccfd07be56727625f9371932",
+    "activate_sha256": "d4aac793ff75db2e153e01e320728d296cfb10f86f867bb22b11e57714470d19"
+  },
+  "host_conda_version": "4.7.10",
+  "activation_method": "conda info --json then source bin/activate with real prefix; validate CONDA_PREFIX and leading bin directory",
+  "direct_recipe_count": 19,
+  "process_aliases": 30,
+  "package_records_checked": 1301,
+  "distinct_package_archives": 736,
+  "portable_lock_sha256": "710e8f18a79d4e1b3e083f89c439b6c7d3b4fe32b7aacf9689b9e88834ca3724",
+  "portable_lock_bytes": 95313,
+  "installed_manifest_sha256": "860145e3b5dff91259fbd61b3f33e04390b0c952b406c09f4f2e76b227c58576",
+  "installer_sha256": "aa63a9f9c81d8c1ddab586a459dcf5fd58f07684ef490414ead9d900c2105298",
+  "public_runtime_sources": {
+    "cooler": {
+      "source_image": "https://depot.galaxyproject.org/singularity/cooler:0.8.11--pyh3252c3a_0",
+      "image_sha256": "edeb194654401f38443c145187acf1dd77d9763c48b4c89d43ccd354fc40173f",
+      "records": 91,
+      "original_package_file": "cooler-0.8.11-pyh3252c3a_0.tar.bz2",
+      "original_package_sha256": "5e9fcc615196cb54bf4cf2f7e6b7c30a48f80c41808a3c44746c623d91150a01",
+      "selected_versions": {
+        "setuptools": "49.6.0",
+        "pandas": "1.2.3",
+        "cooler": "0.8.11",
+        "numpy": "1.20.2",
+        "python": "3.8.8"
+      }
+    },
+    "multiqc": {
+      "source_image": "https://depot.galaxyproject.org/singularity/multiqc:1.14--pyhdfd78af_0",
+      "image_sha256": "a4d924126c43574b8043d4aa5eef091d45e0cf8a0502a752a76be7919de8c54e",
+      "records": 96,
+      "original_package_file": "multiqc-1.14-pyhdfd78af_0.tar.bz2",
+      "original_package_sha256": "594df3e4ab72ee483fbb45db320f038de85c6c1c8763be8e6131472c1627c0d9",
+      "selected_versions": {
+        "numpy": "1.24.1",
+        "python": "3.11.0",
+        "setuptools": "65.6.3",
+        "multiqc": "1.14"
+      }
+    },
+    "hicexplorer": {
+      "source_image": "https://depot.galaxyproject.org/singularity/hicexplorer:3.7.2--pyhdfd78af_1",
+      "image_sha256": "4ab1598c87d55a8254f56b5849d44768770b49a8885e3da46913f4055b2531a2",
+      "records": 205,
+      "original_package_file": "hicexplorer-3.7.2-pyhdfd78af_1.tar.bz2",
+      "original_package_sha256": "165b998c5dd3b99faae9d26385fa0643fcd57ec77deb261985cbdf7bca2149e5",
+      "selected_versions": {
+        "python": "3.9.7",
+        "numpy": "1.21.4",
+        "pandas": "1.3.4",
+        "hicexplorer": "3.7.2",
+        "setuptools": "59.4.0"
+      }
+    }
+  },
+  "initial_unconstrained_failures": [
+    {
+      "recipe": "cooler-0.8.11",
+      "command": [
+        "cooler",
+        "--version"
+      ],
+      "exit": 1,
+      "original_diagnostic": "ImportError: cannot import name 'is_categorical' from 'pandas.api.types' (~/.local/opt/omicsmatic/nfcore-hic/2.1.0/conda-v1/envs/cooler-0.8.11/lib/python3.11/site-packages/pandas/api/types/__init__.py)",
+      "initial_resolved_packages": [
+        {
+          "name": "cooler",
+          "version": "0.8.11",
+          "build": "pyh7cba7a3_2",
+          "url": "https://conda.anaconda.org/bioconda/noarch/cooler-0.8.11-pyh7cba7a3_2.tar.bz2",
+          "sha256": "de7981023e9aada741bac8666f7b4d30d03fd64f6538eea59dcbe244d0ff1124"
+        },
+        {
+          "name": "pandas",
+          "version": "2.3.3",
+          "build": "py311hed34c8f_2",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/pandas-2.3.3-py311hed34c8f_2.conda",
+          "sha256": "a2af9dbc4827db418a73127d4001bb3c2ee19adcd2d4387d6bc049c3780d2a62"
+        },
+        {
+          "name": "python",
+          "version": "3.11.18",
+          "build": "h5f976f7_0_cpython",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.11.18-h5f976f7_0_cpython.conda",
+          "sha256": "eba8fa1b26f90800af3dfda1e1f7626282fe925bb4eeccd64a74f8c90ba32533"
+        }
+      ]
+    },
+    {
+      "recipe": "multiqc-1.14",
+      "command": [
+        "multiqc",
+        "--version"
+      ],
+      "exit": 1,
+      "original_diagnostic": "ModuleNotFoundError: No module named 'pkg_resources'",
+      "initial_resolved_packages": [
+        {
+          "name": "multiqc",
+          "version": "1.14",
+          "build": "pyhdfd78af_0",
+          "url": "https://conda.anaconda.org/bioconda/noarch/multiqc-1.14-pyhdfd78af_0.tar.bz2",
+          "sha256": "594df3e4ab72ee483fbb45db320f038de85c6c1c8763be8e6131472c1627c0d9"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "build": "pyhc364b38_0",
+          "url": "https://conda.anaconda.org/conda-forge/noarch/packaging-26.4-pyhc364b38_0.conda",
+          "sha256": "168392f26ecbcf0156efa425ac730d19466ccffad55b15cb90b7f19683b18a31"
+        },
+        {
+          "name": "python",
+          "version": "3.15.2",
+          "build": "hbb36913_103_cp315",
+          "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.15.2-hbb36913_103_cp315.conda",
+          "sha256": "b3147bbcfb402d2973bb992c1c7537e1c3dd57ed13095c664fbb2314292610dc"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "build": "pyhe730653_0",
+          "url": "https://conda.anaconda.org/conda-forge/noarch/setuptools-84.2.1-pyhe730653_0.conda",
+          "sha256": "17add609d1a31c874e39a03935072be59bcafb06d42383eceabea746d12e6025"
+        }
+      ]
+    }
+  ],
+  "recovery": "Restored all archived package identities for the three image-derived environments. Each local build-machine URL was replaced with a public Bioconda URL only after the archive passed the original image metadata SHA-256. The other sixteen solved environments are pinned per package.",
+  "intermediate_replay": "The initial lock verifier rejected missing SHA-256 fields in legitimate MD5-only conda-meta entries. The accepted verifier checked the original archive SHA-256. An interrupted reconstruction also failed its path check and was retained until replacement.",
+  "final_command_checks": [
+    {
+      "recipe": "bowtie2-2.4.4",
+      "command": [
+        "bowtie2",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "bowtie2-2.4.4__samtools-1.16.1__pigz-2.6",
+      "command": [
+        "bowtie2",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "bowtie2-2.4.4__samtools-1.16.1__pigz-2.6",
+      "command": [
+        "samtools",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "bowtie2-2.4.4__samtools-1.16.1__pigz-2.6",
+      "command": [
+        "pigz",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "cooler-0.8.11",
+      "command": [
+        "cooler",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "cooltools-0.5.1",
+      "command": [
+        "cooltools",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "cooltools-0.5.1__ucsc-bedgraphtobigwig-377",
+      "command": [
+        "cooltools",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "cooltools-0.5.1__ucsc-bedgraphtobigwig-377",
+      "command": [
+        "which",
+        "bedGraphToBigWig"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "fastqc-0.11.9",
+      "command": [
+        "fastqc",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "gawk-5.1.0",
+      "command": [
+        "gawk",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "hicexplorer-3.7.2",
+      "command": [
+        "hicFindTADs",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "hicexplorer-3.7.2",
+      "command": [
+        "hicPlotDistVsCounts",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "multiqc-1.14",
+      "command": [
+        "multiqc",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "pairix-0.3.7",
+      "command": [
+        "which",
+        "pairix"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.8.3",
+      "command": [
+        "python",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.9",
+      "command": [
+        "python",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.9__iced-0.5.10__numpy-1.22.3",
+      "command": [
+        "python",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.9__iced-0.5.10__numpy-1.22.3",
+      "command": [
+        "python",
+        "-c",
+        "import iced; print(iced.__version__)"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.9__iced-0.5.10__numpy-1.22.3",
+      "command": [
+        "python",
+        "-c",
+        "import numpy; print(numpy.__version__)"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.9__numpy-1.22.3",
+      "command": [
+        "python",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.9__numpy-1.22.3",
+      "command": [
+        "python",
+        "-c",
+        "import numpy; print(numpy.__version__)"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.9__pysam-0.19.0",
+      "command": [
+        "python",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.9__pysam-0.19.0",
+      "command": [
+        "python",
+        "-c",
+        "import pysam; print(pysam.__version__)"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.9__pysam-0.19.0__bx-python-0.8.13",
+      "command": [
+        "python",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.9__pysam-0.19.0__bx-python-0.8.13",
+      "command": [
+        "python",
+        "-c",
+        "import pysam; print(pysam.__version__)"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "python-3.9__pysam-0.19.0__bx-python-0.8.13",
+      "command": [
+        "python",
+        "-c",
+        "import bx.intervals; print(bx.intervals.__name__)"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "samtools-1.15.1",
+      "command": [
+        "samtools",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "samtools-1.16.1",
+      "command": [
+        "samtools",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "recipe": "sed-4.7",
+      "command": [
+        "sed",
+        "--version"
+      ],
+      "exit": 0
+    }
+  ],
+  "remaining_warnings": [
+    "<private-prefix>/envs/cooltools-0.5.1/lib/python3.8/site-packages/cooltools/api/expected.py:14: FutureWarning: The `cooler.tools` module is deprecated in v0.9 and will be removed in v0.10. Use `cooler.parallel` instead.",
+    "<private-prefix>/envs/cooltools-0.5.1/lib/python3.8/site-packages/cooltools/lib/numutils.py:11: FutureWarning: The `cooler.tools` module is deprecated in v0.9 and will be removed in v0.10. Use `cooler.parallel` instead.",
+    "<private-prefix>/envs/cooltools-0.5.1/lib/python3.8/site-packages/cooltools/lib/numutils.py:652: NumbaDeprecationWarning: The 'nopython' keyword argument was not supplied to the 'numba.jit' decorator. The implicit default value for this argument is currently False, but it will be changed to True in Numba 0.59.0. See https://numba.readthedocs.io/en/stable/reference/deprecation.html#deprecation-of-object-mode-fall-back-behaviour-when-using-jit for details.",
+    "<private-prefix>/envs/cooltools-0.5.1/lib/python3.8/site-packages/cooltools/lib/numutils.py:727: NumbaDeprecationWarning: The 'nopython' keyword argument was not supplied to the 'numba.jit' decorator. The implicit default value for this argument is currently False, but it will be changed to True in Numba 0.59.0. See https://numba.readthedocs.io/en/stable/reference/deprecation.html#deprecation-of-object-mode-fall-back-behaviour-when-using-jit for details.",
+    "<private-prefix>/envs/cooltools-0.5.1__ucsc-bedgraphtobigwig-377/lib/python3.8/site-packages/cooltools/api/expected.py:14: FutureWarning: The `cooler.tools` module is deprecated in v0.9 and will be removed in v0.10. Use `cooler.parallel` instead.",
+    "<private-prefix>/envs/cooltools-0.5.1__ucsc-bedgraphtobigwig-377/lib/python3.8/site-packages/cooltools/lib/numutils.py:11: FutureWarning: The `cooler.tools` module is deprecated in v0.9 and will be removed in v0.10. Use `cooler.parallel` instead.",
+    "<private-prefix>/envs/cooltools-0.5.1__ucsc-bedgraphtobigwig-377/lib/python3.8/site-packages/cooltools/lib/numutils.py:652: NumbaDeprecationWarning: The 'nopython' keyword argument was not supplied to the 'numba.jit' decorator. The implicit default value for this argument is currently False, but it will be changed to True in Numba 0.59.0. See https://numba.readthedocs.io/en/stable/reference/deprecation.html#deprecation-of-object-mode-fall-back-behaviour-when-using-jit for details.",
+    "<private-prefix>/envs/cooltools-0.5.1__ucsc-bedgraphtobigwig-377/lib/python3.8/site-packages/cooltools/lib/numutils.py:727: NumbaDeprecationWarning: The 'nopython' keyword argument was not supplied to the 'numba.jit' decorator. The implicit default value for this argument is currently False, but it will be changed to True in Numba 0.59.0. See https://numba.readthedocs.io/en/stable/reference/deprecation.html#deprecation-of-object-mode-fall-back-behaviour-when-using-jit for details.",
+    "<private-prefix>/envs/python-3.9__iced-0.5.10__numpy-1.22.3/lib/python3.9/site-packages/iced/normalization/_ca_utils.py:8: UserWarning: The API of this module is likely to change. Use only for testing purposes"
+  ],
+  "scope": "Historical tool and interpreter environments with independently checked activation, package identities and entry points. Scientific outputs and original Nextflow execution have separate validation.",
+  "cache_free_reuse": true,
+  "packaged_negative_control": {
+    "jar_sha256": "95ead3691a2a9939111b7e082b79f85ad0e3ab5ca88f43709c66ab605783c16d",
+    "exit": 3,
+    "request_change": "Only conda_environment_set differed from the genuine upstream input control.",
+    "input_request_sha256": "dc4eb23aed0004695aae1ae1c5a1789c8192b8ea7351c0f72c043115a421c181",
+    "negative_request_sha256": "a10350a498bb089d1c90110d3408f489a539d7500fcb5e5630dad35b1f10acaf",
+    "failure_record_sha256": "e21f6ae5b6bb0d619977d73568156eb09b3ecf6648d59fd5d6a255a3c4641b19",
+    "original_process_stderr_sha256": "900ba71e1cf5811fbf8f24efdf28ea8e4fc1acd03baeab688b5e1cb0e0a42e45",
+    "error": "ImportError: cannot import name 'is_categorical' from pandas.api.types",
+    "diagnostic": "SKIP3 - ANALYSIS SKIPPED. cooler cannot start in its installed environment.",
+    "action": "Inspect attempts/000001/runtime-admission/cooler-version/process.stderr and restore the tested package lock before retrying.",
+    "wrapper_failure_written": true,
+    "actionable_warnings_written": true,
+    "completion_marker_present": false,
+    "workflow_trace_present": false,
+    "cooler_result_present": false
+  }
+}

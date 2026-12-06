@@ -1,0 +1,128 @@
+{
+  "utc": "2026-12-05T23:30:50.775814+00:00",
+  "scope": "Original setup and effective Conda configuration only",
+  "engine_home": "~/.local/opt/omicsmatic/nextflow/22.10.6",
+  "engine_setup_report": "~/.local/opt/omicsmatic/nextflow/setup-22.10.6-20261205",
+  "engine": {
+    "version": "22.10.6",
+    "name": "nextflow-22.10.6-all",
+    "url": "https://github.com/nextflow-io/nextflow/releases/download/v22.10.6/nextflow-22.10.6-all",
+    "bytes": 89968128,
+    "sha256": "cde62c2b15919f3af45ba083fb28e8017c0237f01b3793f81e11f5a1fb67ae36"
+  },
+  "engine_banner": "N E X T F L O W\n      version 22.10.6 build 5844\n      created 23-01-2023 23:25 UTC \n      cite doi:10.1038/nbt.3820\n      http://nextflow.io",
+  "jre": {
+    "version": "11.0.32.1+1",
+    "release": "jdk-11.0.32.1+1",
+    "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.32.1%2B1/OpenJDK11U-jre_x64_linux_hotspot_11.0.32.1_1.tar.gz",
+    "bytes": 43500177,
+    "sha256": "5eb6cf7f45c623272c64b8e7b4934a8051abb7ae73bfd28488a9856da3f4848a",
+    "provider_checksum_url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.32.1%2B1/OpenJDK11U-jre_x64_linux_hotspot_11.0.32.1_1.tar.gz.sha256.txt",
+    "archive_root": "jdk-11.0.32.1+1-jre",
+    "reported_version": "openjdk version \"11.0.32.1\" 2026-08-18\nOpenJDK Runtime Environment Temurin-11.0.32.1+1 (build 11.0.32.1+1)\nOpenJDK 64-Bit Server VM Temurin-11.0.32.1+1 (build 11.0.32.1+1, mixed mode)"
+  },
+  "upstream_source_home": "~/.local/opt/omicsmatic/nf-core-hic/2.1.0/source",
+  "source_setup_report": "~/.local/opt/omicsmatic/nf-core-hic/setup-2.1.0-20261205",
+  "source_verification": {
+    "status": "VERIFIED_NFCORE_SOURCE_ONLY_NO_ANALYSIS",
+    "profile": "nf-core/hic-2.1.0",
+    "pipeline": "nf-core/hic",
+    "version": "2.1.0",
+    "commit": "fe4ac656317d24c37e81e7940a526ed9ea812f8e",
+    "source_files": 126,
+    "source_bytes": 3057714,
+    "permission_mode_departures": [],
+    "exact_POSIX_modes_claimed": true,
+    "analysis_admitted": false,
+    "required_next_steps": [
+      "Choose an explicitly supported engine; the upstream constraint is not an exact paper engine version.",
+      "Provide and qualify process software or immutable containers, remote configuration closure, reference resources and complete input/output contracts.",
+      "Run meaningful original pipeline analyses and refusal controls before claiming workflow support."
+    ]
+  },
+  "source_archive": {
+    "bytes": 2364454,
+    "sha256": "ffa2fd5712c3feafb53014cb1daff8e061ce15477d1a249dec97887702965125",
+    "url": "https://codeload.github.com/nf-core/hic/tar.gz/fe4ac656317d24c37e81e7940a526ed9ea812f8e"
+  },
+  "source_permissions_preserved": true,
+  "verified_engine_runtime_members": 430,
+  "setup_health": {
+    "status": "passed-three-task-original-Nextflow-DAG",
+    "version": "22.10.6",
+    "task_count": 3,
+    "workflow": {
+      "bytes": 445,
+      "sha256": "78917a18d8f7720eb20692f1fad27091f90f3953418eeeb954371e1e41f5c769"
+    },
+    "config": {
+      "bytes": 121,
+      "sha256": "07807145d5acad9856ce0da0d91d501f80caada1a4e152a6ab1e3ed44df34edd"
+    },
+    "trace": {
+      "bytes": 403,
+      "sha256": "8b0cd48bd876a0ec987907c97310f3345b01b5343ec5ce50a03f3b7a4c4089e4"
+    },
+    "output": {
+      "bytes": 10,
+      "sha256": "67252bba18242c39b82d8acef803f2b7d1441b697769582eba3049a65980bb34"
+    },
+    "user_analysis_admitted": false
+  },
+  "installers": {
+    "engine/install_nextflow.py": {
+      "bytes": 21170,
+      "sha256": "92ab6bcf5be21f6fa36b1d101cc4eda5c47cc23274c9a26e3d115c83c943aed2"
+    },
+    "engine/nextflow-managed-runtime-lock.json": {
+      "bytes": 50215,
+      "sha256": "594b179c0bc08e63f6d06af92b7243b9a3dc1b42b03adb4646261dda1373e720"
+    },
+    "source/setup.py": {
+      "bytes": 11153,
+      "sha256": "140e66a57a848d94257cf5cc5419300f3e761b7f3cf468e6a1688fd915137b30"
+    },
+    "source/source-lock.json": {
+      "bytes": 210075,
+      "sha256": "41ead51194221d7515e21b2bae7c1ae647e1824b0167e28cd36b95348722fdde"
+    }
+  },
+  "command": [
+    "nextflow",
+    "-C",
+    "~/.local/opt/omicsmatic/nf-core-hic/2.1.0/source/nextflow.config",
+    "config",
+    "-profile",
+    "conda",
+    "-flat",
+    "~/.local/opt/omicsmatic/nf-core-hic/2.1.0/source"
+  ],
+  "network": "NXF_OFFLINE true; both JVM HTTP proxies pointed to localhost port 9; optional institutional include unavailable",
+  "optional_config_warning": "WARNING: Could not load nf-core/config profiles: https://raw.githubusercontent.com/nf-core/configs/master/nfcore_custom.config",
+  "exit_code": 0,
+  "enabled": {
+    "conda": true,
+    "docker": false,
+    "singularity": false,
+    "apptainer": false,
+    "podman": false,
+    "shifter": false,
+    "charliecloud": false
+  },
+  "effective_config": {
+    "bytes": 22431,
+    "sha256": "5d31011886a646c642ecf8b0acb6f0fa5ea81b783f2ff98fea6d0ec4b1692880"
+  },
+  "process_environments_tested": 0,
+  "user_study_executed": false,
+  "private_receipt": {
+    "bytes": 5051,
+    "sha256": "df3f5c82ec5298ccfc20fe09c0346d58ace6ab5adfc70e6f41a1db261725e3dc",
+    "path": "~/.local/opt/omicsmatic/nf-core-hic/conda-profile-2.1.0-20261205.json"
+  },
+  "actions": [
+    "Install the matching engine and source with the project setup helpers. Retain their verification reports.",
+    "To run an analysis, supply an installed module-environment declaration for the original Conda package sets.",
+    "Run the complete control with a schema-2-capable OmicsMatic JAR before interpreting scientific outputs."
+  ]
+}
