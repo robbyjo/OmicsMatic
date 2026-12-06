@@ -2,7 +2,7 @@
 
 The project provides native regional queries, portable local data hubs and an adapter to the original WashU browser. The lymphoma paper reports WashU version 54.0.4. The type 2 diabetes paper identifies its Roadmap chromatin-state model and assembly. A separate cortical atlas uses the comparative browser to align tracks across species. [Lymphoma study](https://doi.org/10.1038/s41588-023-01561-1) · [Diabetes study](https://doi.org/10.1038/s41588-024-01947-9) · [Cortical atlas](https://doi.org/10.1038/s41586-023-06819-6)
 
-The developing-glia study also shared its results through a saved WashU session. The catalog records this separately from the three papers that describe an analysis in the browser. A fifth paper retrieved ChIP-seq tracks from the WashU-hosted EpiMap portal. [Developing-glia study](https://doi.org/10.1038/s41586-026-10987-6) · [Chromatin-state study](https://doi.org/10.1038/s41586-025-09890-3) · [Source roles across the catalog](PAPERS-SOURCE-ROLES.json)
+A fourth study credits WashU and IGV for plotting a chromosome 2 chromatin profile and separately identifies WashU-hosted EpiMap as a source of ChIP-seq tracks. The developing-glia study shared its results through a saved WashU session. [Developing-glia study](https://doi.org/10.1038/s41586-026-10987-6) · [Chromatin-state study](https://doi.org/10.1038/s41586-025-09890-3) · [Source roles across the catalog](PAPERS-SOURCE-ROLES.json)
 
 ### Coordinates and assemblies
 

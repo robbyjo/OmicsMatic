@@ -35,11 +35,11 @@ def audit(cache):
             hits[paper["paper_id"]]=dict(doi=paper["doi"],pmcid=paper["pmcid"],xml_sha256=digest,body=body,bibliography=refs)
     assert len(papers)==250
     return dict(articles_checked=len(papers),matches=hits,applied={
+        "P003":dict(version_reported=None,role="The study used both WashU and IGV to plot its chromosome 2 chromatin profile over initiation zones in Figure 7f.",source_only_role="Separate input acquisition for ChromHMM used WashU-hosted EpiMap bigWigs.",region="chr2:20404583-58108703",public_H1_SPIN="4DNFI22FB8HD",public_H1_compartments="4DNFIOUDCJRH"),
         "P053":dict(version_reported=None,role="Published comparative browser views of aligned orthologous mammalian regions with cell-type-specific tracks, including L2/3 IT Hi-C/RNA/ATAC/mCG and FOXP2/RYR3. The authors also share their public comparative data hub.",scope="Comparative genome-alignment mode requires its published alignment tracks and multi-genome rendering.",hub="https://epigenome.wustl.edu/BrainComparativeEpigenome/"),
         "P089":dict(version_reported="54.0.4",role="Visualization of Hi-C contacts in Figure 5. The paper also describes separate GM12878 DpnII and SMC1A HiChIP inputs for 4C bait selection.",data_accession="4DNES3JX38V5"),
         "P126":dict(version_reported=None,role="Visualization of the 25-state Roadmap ChromHMM annotations across 127 epigenomes at the RBM28/LEP locus, Extended Data Figure 6a.",other_browser="The paper credits UCSC for other regulatory tracks and contact views.")},
-        other_roles={"P003":"Downloaded EpiMap bigWigs for ChromHMM from a WashU-hosted resource.",
-                     "P046":"Deposited an hg38 session to share glial cell tracks. The repeated data availability paragraph points to the same session."})
+        other_roles={"P046":"Deposited an hg38 session to share glial cell tracks. The repeated data availability paragraph points to the same session."})
 
 
 if __name__=="__main__":
