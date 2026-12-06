@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "cef14749f92afcf5c4512234070b70e4f2b30868",
+  "jar_sha256": "d0ba185688eac3ea027c44bf8de052fb0b4393ad51aa897968aa4f45d03d19aa",
+  "jar_bytes": 251101691,
+  "verified_packaged_entries": {
+    "org/jlinalg/cli/GgraphCli.class": "821d8ea53f6ea9be71d2a38549c218fe093320315156fbc343b85624f919dbce",
+    "org/jlinalg/cli/GgraphGradient$Lab.class": "4b3f0d1dda46c4761d05b7b412e6cf0737c61aadb713de7e13c4e030037838b8",
+    "org/jlinalg/cli/GgraphGradient.class": "1eac5a5a086587e31af87220a37a7501028865f2c2cc21f418f8ccf0994eda81",
+    "org/jlinalg/cli/GgraphNative$Graph.class": "5f095a5bc5ec7f54de5fcae277e45d350b53ad883222f97151373e9fed09ed68",
+    "org/jlinalg/cli/GgraphNative$Table.class": "d6a86a475fe06f6988c6659a44e3d3aa3ad813a2b5a5e7c3d3beb1e865bfa6b6",
+    "org/jlinalg/cli/GgraphNative.class": "10cb4bd3825ae05c51b158fe32594023f0b6ac120f2c2e18390a3c8d44f1bd9a",
+    "org/jlinalg/cli/GgraphNativeLayout.class": "d83b737598bddf16548c21c4c080681a1abfa3c1888a149323832805692b09c9",
+    "org/jlinalg/cli/GgraphNativePaths$Widths.class": "e89e6a918e9ebd36183bee3bc8945a9aec535946adfa5caf0acecbb6ea57f82b",
+    "org/jlinalg/cli/GgraphNativePaths.class": "e81c989e25ae7fcbb7d50113e151e8f3d15884defbd11cfddd5fef4ea074c771",
+    "org/jlinalg/cli/GgraphOriginal.class": "e4137d8e35a16b6f48a4f861325baf0f439110dd64f5d72cdee609426f4ec6bf",
+    "org/jlinalg/cli/GgraphRegulatory$Expression.class": "6e0fefdfb9a085be0439c5f3a64b592b86eba6b684a6826f3759f42c46fcbb44",
+    "org/jlinalg/cli/GgraphRegulatory.class": "9406044993f00a177fb7d6741e80bd3b1fdafe22831aa40489cc7b1da4d18c01",
+    "org/jlinalg/cli/JLinAlgCli.class": "45c5f1e7c066a13346a79548d9ea79c5c1f23e03d0dbc48d7683aa312fd04697",
+    "org/jlinalg/ggraph/original.R": "211de3945fb59e6b6268f4a5daf12636f2c406433b4b99082f5b9a520d87e79c"
+  },
+  "unit_and_regression_test_counts": {
+    "org.jlinalg.cli.GgraphNativeTest": 4,
+    "org.jlinalg.cli.GgraphWorkflowTest": 4
+  },
+  "packaged_commands": [
+    "layout",
+    "edge-paths",
+    "gradient",
+    "style-regulatory",
+    "render-original"
+  ],
+  "windows_checks": [
+    "Packaged help exposes all five operations",
+    "Native regulatory styling reproduced the published positive fold-change cutoff and target size range",
+    "Refused overwrites preserve the node table",
+    "Packaged native linear layout and arc sampling returned 200 points for two edges",
+    "Native divergent edge colour scale exercised",
+    "Missing R executable produces exit 3 and actionable warnings",
+    "Unknown operation reports exit 2"
+  ],
+  "jdk": "Temurin 21.0.4",
+  "gradle": "9.7.1",
+  "rebuild": "gradlew test --tests 'org.jlinalg.cli.Ggraph*Test' executableJar",
+  "hosted_actions_used": false
+}
