@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "Aggregate validation of authentic published tables and plots. Documented source discrepancies are retained.",
+  "P036": {
+    "software_version": "3.5.5",
+    "study_samples": 27,
+    "headline_targeted_samples": 168,
+    "headline_patients": 22,
+    "historical_refit": false,
+    "targeted_variant_table_rows": 175469,
+    "targeted_variant_table_distinct_source_ids": 156,
+    "burden": {
+      "prose_r": 0.87,
+      "prose_p": 2.7e-06,
+      "printed_panel_C_r": 0.88,
+      "printed_panel_C_p": 1.4e-06,
+      "figure_rgb_sha256": "42269788cd01a1c37689c28063ba689422495c732e6976e914e0a187590ae6c2",
+      "printed_label_source": "Supplementary Note p. 3, panel c, visible inset; transcription",
+      "author_selection": "Use corrected row, highest muts among alternative comparisons per sample, then total > 3500000000.",
+      "axes": "Targeted mutations per cell per Mb versus corrected NanoSeq mutation count (muts); error bars are burden confidence bounds multiplied by total.",
+      "exact_point_table_available": false
+    },
+    "spectra": {
+      "comparisons": {
+        "kidney": {
+          "channels": 96,
+          "targeted_SNVs": 1942,
+          "targeted_SNVs_VAF_below_0_005": 1942,
+          "targeted_table_vs_notebook": 0.9991047053544155,
+          "targeted_table_vs_published_plot": 0.9973383885690966,
+          "targeted_table_vs_NanoSeq_notebook": 0.905775866807055,
+          "targeted_table_vs_NanoSeq_published_plot": 0.9047726260108405,
+          "targeted_notebook_vs_published_plot": 0.9993692626521974,
+          "NanoSeq_notebook_vs_published_plot": 0.9993938609170177,
+          "cross_assay_from_notebook": 0.9044393183785336,
+          "cross_assay_from_published_plot": 0.9038148095838722,
+          "paper_caption": 0.96
+        },
+        "blood": {
+          "channels": 96,
+          "targeted_SNVs": 859,
+          "targeted_SNVs_VAF_below_0_005": 859,
+          "targeted_table_vs_notebook": 0.9983236727343845,
+          "targeted_table_vs_published_plot": 0.9928779297040495,
+          "targeted_table_vs_NanoSeq_notebook": 0.9762616921909728,
+          "targeted_table_vs_NanoSeq_published_plot": 0.9746400061265293,
+          "targeted_notebook_vs_published_plot": 0.9977636056290643,
+          "NanoSeq_notebook_vs_published_plot": 0.9989289736153422,
+          "cross_assay_from_notebook": 0.9727886031304083,
+          "cross_assay_from_published_plot": 0.9669130850498022,
+          "paper_caption": 0.97
+        }
+      },
+      "color_threshold_sensitivity": {
+        "kidney": [
+          {
+            "color_tolerance": 0,
+            "pdf_cross_assay": 0.9031784413130489,
+            "notebook_cross_assay": 0.9044393183785336
+          },
+          {
+            "color_tolerance": 5,
+            "pdf_cross_assay": 0.9038148095838722,
+            "notebook_cross_assay": 0.9044393183785336
+          },
+          {
+            "color_tolerance": 10,
+            "pdf_cross_assay": 0.9036124204083364,
+            "notebook_cross_assay": 0.9044393183785336
+          },
+          {
+            "color_tolerance": 20,
+            "pdf_cross_assay": 0.903330048777813,
+            "notebook_cross_assay": 0.9044393183785336
+          },
+          {
+            "color_tolerance": 40,
+            "pdf_cross_assay": 0.9034010773162053,
+            "notebook_cross_assay": 0.9044393183785336
+          }
+        ],
+        "blood": [
+          {
+            "color_tolerance": 0,
+            "pdf_cross_assay": 0.9679040889175264,
+            "notebook_cross_assay": 0.9727886031304083
+          },
+          {
+            "color_tolerance": 5,
+            "pdf_cross_assay": 0.9669130850498022,
+            "notebook_cross_assay": 0.9727886031304083
+          },
+          {
+            "color_tolerance": 10,
+            "pdf_cross_assay": 0.9669215427400235,
+            "notebook_cross_assay": 0.9727886031304083
+          },
+          {
+            "color_tolerance": 20,
+            "pdf_cross_assay": 0.9672977899283378,
+            "notebook_cross_assay": 0.9727886031304083
+          },
+          {
+            "color_tolerance": 40,
+            "pdf_cross_assay": 0.9678333013670917,
+            "notebook_cross_assay": 0.9727886031304083
+          }
+        ]
+      },
+      "notebook_summary": {
+        "same_sample": {
+          "notebook_median": 0.9343427,
+          "notebook_mean": 0.9239160166666668,
+          "published_mean": 0.94
+        },
+        "same_tissue": {
+          "notebook_median": 0.88563575,
+          "notebook_mean": 0.8641544842105265,
+          "published_mean": 0.87
+        },
+        "random": {
+          "notebook_median": 0.504457895761,
+          "notebook_mean": 0.49962609758887505,
+          "published_mean": 0.46
+        }
+      },
+      "raw_NanoSeq_96_channels_available": false,
+      "scope": "Linear plotted bar heights, with six source-color bands and 16 channels per band; independently verified against full targeted-table classifications. Heights have finite pixel precision."
+    },
+    "efficiency": "The author notebook selects EFFICIENCY and DUPLICATE_RATE and displays records at efficiency >= 0.04. Underlying duplex efficiency and read-bundle records were not deposited.",
+    "historical_inputs": "Restricted EGA reads; unarchived original variants, opportunities, burden and duplex efficiency inputs."
+  },
+  "P111": {
+    "enrolled": 70,
+    "retained": 69,
+    "external_controls": 31,
+    "groups": {
+      "CROSS": 11,
+      "ECX": 17,
+      "EOX": 13,
+      "FLOT": 7,
+      "NT": 21
+    },
+    "source_table_rows": 69,
+    "software_version": null,
+    "historical_refit": false,
+    "comparisons": {
+      "Fig1d": {
+        "values": 69,
+        "exact": 0,
+        "absolute_tolerance": 0.005,
+        "within_tolerance": 69,
+        "max_abs_difference": 0.004988116231260942
+      },
+      "Fig1f": {
+        "values": 69,
+        "exact": 0,
+        "absolute_tolerance": 5e-06,
+        "within_tolerance": 69,
+        "max_abs_difference": 4.9880195439055974e-06
+      },
+      "ED1d": {
+        "values": 69,
+        "exact": 0,
+        "absolute_tolerance": 5e-07,
+        "within_tolerance": 69,
+        "max_abs_difference": 4.923608220019915e-07,
+        "age": {
+          "values": 69,
+          "exact": 69,
+          "absolute_tolerance": 0,
+          "within_tolerance": 69,
+          "max_abs_difference": 0.0
+        }
+      },
+      "ED1g": {
+        "values": 69,
+        "exact": 0,
+        "absolute_tolerance": 5e-09,
+        "within_tolerance": 68,
+        "max_abs_difference": 0.0003799398677493404,
+        "age": {
+          "values": 69,
+          "exact": 69,
+          "absolute_tolerance": 0,
+          "within_tolerance": 69,
+          "max_abs_difference": 0.0
+        }
+      },
+      "ED1e_plus_ED1f_vs_total_indel": {
+        "values": 69,
+        "exact": 0,
+        "absolute_tolerance": 1e-06,
+        "within_tolerance": 69,
+        "max_abs_difference": 8.944064323890277e-07
+      },
+      "ED1h_indel_SBS_ratio": {
+        "values": 69,
+        "exact": 0,
+        "absolute_tolerance": 5e-07,
+        "within_tolerance": 69,
+        "max_abs_difference": 4.985882279123777e-07
+      },
+      "ED3_de_novo_signatures": {
+        "values": 138,
+        "exact": 5,
+        "absolute_tolerance": 0.005,
+        "within_tolerance": 138,
+        "max_abs_difference": 0.004999162016442404,
+        "matched_ids": 69
+      },
+      "ED4_deconvolved_signatures": {
+        "values": 276,
+        "exact": 95,
+        "absolute_tolerance": 0.005,
+        "within_tolerance": 276,
+        "max_abs_difference": 0.004988912296751025,
+        "matched_ids": 69
+      },
+      "Fig1e_group_mean_signature_percent": {
+        "values": 30,
+        "exact": 0,
+        "absolute_tolerance": 1e-10,
+        "within_tolerance": 0,
+        "max_abs_difference": 4.939251084175275
+      }
+    },
+    "independent_tests": {
+      "1d": {
+        "kruskal_wallis_p": 0.018515348549698503,
+        "versus_NT": {
+          "CROSS": {
+            "published": 0.017,
+            "dunn_unadjusted": 0.004564378893418993,
+            "dunn_bonferroni_five": 0.022821894467094966
+          },
+          "ECX": {
+            "published": 0.938,
+            "dunn_unadjusted": 0.6251069769924553,
+            "dunn_bonferroni_five": 1.0
+          },
+          "EOX": {
+            "published": 0.839,
+            "dunn_unadjusted": 0.40969527269431005,
+            "dunn_bonferroni_five": 1.0
+          },
+          "FLOT": {
+            "published": 0.94,
+            "dunn_unadjusted": 0.8493144482317148,
+            "dunn_bonferroni_five": 1.0
+          },
+          "UK normal": {
+            "published": 0.97,
+            "dunn_unadjusted": 0.934951025300491,
+            "dunn_bonferroni_five": 1.0
+          }
+        }
+      },
+      "1f": {
+        "kruskal_wallis_p": 3.628004704436458e-05,
+        "versus_NT": {
+          "CROSS": {
+            "published": 0.0002,
+            "dunn_unadjusted": 4.6119707306374335e-05,
+            "dunn_bonferroni_five": 0.00023059853653187168
+          },
+          "ECX": {
+            "published": 0.572,
+            "dunn_unadjusted": 0.2669680616713541,
+            "dunn_bonferroni_five": 1.0
+          },
+          "EOX": {
+            "published": 0.812,
+            "dunn_unadjusted": 0.5416213891224289,
+            "dunn_bonferroni_five": 1.0
+          },
+          "FLOT": {
+            "published": 0.795,
+            "dunn_unadjusted": 0.5829440220351882,
+            "dunn_bonferroni_five": 1.0
+          },
+          "UK normal": {
+            "published": 0.855,
+            "dunn_unadjusted": 0.7980197810727747,
+            "dunn_bonferroni_five": 1.0
+          }
+        }
+      }
+    },
+    "median_deposited_duplex_coverage": 0.780588,
+    "percent_comparison_basis": "Group-mean proportions by signature type; figures have independent displayed precision.",
+    "controls": "Same-participant esophageal muscle WGS; one failed normal excluded. Both NanoSeq and WGS read sets are under EGA controlled access.",
+    "scope": "Published sample summaries and rank-based comparisons. Per-site caller inputs and historical PASS VCF files were not available in the displayed public tables."
+  },
+  "input_receipts_sha256": {
+    "P036": "7f60bd1af6e170249837ce2ad1515ec991562bda0baf56f1d6183d031a819691",
+    "P111": "a5cfcd8745a5af14dac2dc8b40a5fc1dcecf37053e6718ed8674f4bca051cb6c"
+  }
+}
