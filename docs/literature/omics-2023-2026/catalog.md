@@ -1,3 +1,17 @@
+# ColabFold prediction confidence and human protein structure comparisons
+
+250 papers · 572 named tools · 324 validated families (93 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 227 missing labels.
+
+ColabFold ranks and summarizes saved prediction confidence, measures Cα distances and compares aligned structures. The native score reader matched the ranking logs, residue confidence and aligned errors from 20 published human models and fresh v1.5.5 controls. The original v1.5.5 runtime supports offline prediction and relaxation for the reference human study proteins. Native Cα distances matched independent calculations on all 127,802 requested residue pairs, including missing coordinates, and all 8,782 rigid-fit residuals agreed within 10⁻¹² Å. The source documents protein-catalogue modelling. Validation for this paper is limited to literature evidence. The source identifies ColabFold v1.5.2 for its complex models. Validation for this paper is limited to literature evidence. The three apoB100 predictions seeded subsequent refinement. The primary deposited model reproduces all 446 published crosslink distances at their printed precision. Among 145 high-confidence pairs, published tables place 88 within 20 Å and the two deposited models place 86. Both give 132 within 50 Å. Three rank-one PAE images survive, while raw prediction scores remain unavailable. The paper reports pTM 0.777 and ipTM 0.795 for JAG1–NOTCH2 and nine JAG1 pTM values. Its original ranked models, alignment and numerical confidence files remain unavailable. Independent original v1.5.5 predictions and deposited reference-structure checks are reported separately.
+
+**Warnings and required actions**
+
+Use the recorded rank and saved score precision when interpreting close models. Missing ipTM or chain boundaries can leave the ranking unresolved. Original inference needs a compatible offline alignment, weights and runtime. For SKIP3 restore the indicated input. For FAIL2 check the model, chain identifiers, residue numbering and diagnostics before retrying in a fresh directory.
+
+[Command and comparison results](../../literature/colabfold/README.md)
+
+---
+
 # WashU genomic contact maps, comparative tracks and chromatin states
 
 250 papers · 572 named tools · 323 validated families (92 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 228 missing labels.
@@ -2976,7 +2990,7 @@ Nature · 2023-12-18 · [DOI](https://doi.org/10.1038/s41586-023-06955-z) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Alistat | Alistat summarized each gene-family alignment, including mean sequence identity and the most divergent comparisons. | Methods / Deep-homology clustering and phylogenetic tree reconstruction |
-| ColabFold | The authors used ColabFold to predict structures for representative proteins from their FESNov families. | Methods / Structural predictions |
+| ColabFold | Used ColabFold to predict structures for a representative protein catalogue and annotate confidence. | Methods / Structural predictions |
 | DIAMOND | Used sensitive DIAMOND protein and translated-nucleotide searches to assess gene-family novelty, expression evidence, ecological distribution, functional matches and representative family abundance. Reported E-value thresholds were generally below0.001; different steps specify query coverage above50%, target coverage at least50%, or coverage without an explicit denominator. | Methods / Detection of protein clusters specifically from uncultivated taxa |
 | ETE3 | The authors used ETE3 to run their workflow for gene-family phylogenies. This produced trees used with codon alignments for downstream selection analyses. | Methods / Calculation of dN/dS |
 | FastTree | The article reports default FastTree2 on aligned proteins and describes trees from back-translated codon alignments. The authors' release explicitly calls default FastTree on proteins and ETE for back-translation. Its displayed ETE command selects no tree builder. | Methods / Deep-homology clustering and phylogenetic tree reconstruction |
@@ -3189,7 +3203,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08493-8) · [Pr
 | APBS | Generated electrostatic maps with the APBS electrostatics plugin in PyMOL for structural figure preparation. | Methods / Figure preparation |
 | Bleach Correction | Applied the Bleach Corrector plugin to correct SYTOX Orange time-lapse photobleaching after separate XY drift correction with Fast4DReg. | Methods / Time-lapse microscopy and data evaluation |
 | ChimeraX | Used ChimeraX during structural model analysis and for comparison figures. | Methods / Model building and validation |
-| ColabFold | A comparative analysis in the paper explicitly used ColabFold v1.5.2. | Article body |
+| ColabFold | Used ColabFold v1.5.2 for structural modelling of study protein complexes. | Methods / Bioinformatic analyses of ZorA motor and tail lengths |
 | FastTree | FastTree estimated the protein tree shown in Extended Data Figure 1b from the chosen representative alignment. The authors used taxonomy annotations to interpret the branches. | Methods / Phylogenetic analysis of Zorya systems |
 | Fiji/ImageJ | Used MicrobeJ for fluorescent maxima, manual cell boundaries and within-cell intensity/focus measurements. For time-lapse data, applied Fast4DReg XY drift correction followed by the Bleach Corrector plugin for SYTOX Orange photobleaching. | Methods / TIRF microscopy acquisition and data evaluation |
 | GraphPad Prism | Prism 9 was used for unpaired t tests or one-way ANOVA. The article also names Prism 9 or 10 for one-way ANOVA with Dunnett comparisons. | Methods / TIRF microscopy acquisition and data evaluation |
@@ -3241,7 +3255,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08467-w) · [Pr
 | --- | --- | --- |
 | AlphaFold | The authors distinguish AlphaFold2 structure predictions for apoB100 from an AlphaFold3 server analysis of a potential complex. The methods identify ColabFold for the earlier prediction workflow. | Atomic model of apoB100 |
 | ChimeraX | Visualized human LDL cryo-EM maps and models with ChimeraX 1.6.1 and clustered the N-terminal domain by its AlphaFold prediction-error matrix. | Methods / Cryo-electron microscopy / Data processing |
-| ColabFold | The methods state that ColabFold provided the AlphaFold2 implementation used in the apoB100 structure analysis. | Methods / Model building, refinement and analysis |
+| ColabFold | Predicted three overlapping human apoB100 fragments with AlphaFold2 through ColabFold as inputs to cryo-EM and molecular-dynamics refinement. | Methods / Model building, refinement and analysis |
 | Jalview | UniProt BLAST produced the apoB100 alignment. The authors used Jalview to display it. | Methods / Sequence analysis |
 
 XML SHA-256: `6b3c7c80d635ca977fcf37f0707536890bcbb3498345dca7c16d332002d5a6be`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -7523,7 +7537,7 @@ American Journal of Human Genetics · 2024-07-22 · [DOI](https://doi.org/10.101
 | AlphaFold | The authors used ColabFold 1.5.5 for JAG1 modeling, compared variant pTM scores, and reported pTM and interface pTM for a JAG1–NOTCH2 complex. They aligned a modeled complex to the deposited 5UK5 structure in PyMOL. | Material and methods / Structural modeling |
 | AlphaMissense | Downloaded JAG1 AlphaMissense scores and compared them with measured membrane expression. The analysis included 435 missense variants with abnormal or likely abnormal expression and 2,194 missense variants overall. | Material and methods / AlphaMissense and CADD analysis |
 | CADD | Downloaded CADD1.6 GRCh38 scores annotated JAG1 missense variants and were plotted against abnormal membrane-expression results; VEP also supplied CADD annotations. | Material and methods / Bioinformatic analysis |
-| ColabFold | The authors specify ColabFold v1.5.5 with MMseqs2 for AlphaFold2 modeling involving JAG1 and for predicted template modeling scores. | Material and methods / Structural modeling |
+| ColabFold | Used ColabFold v1.5.5 with MMseqs2 for JAG1–NOTCH2 structural modelling and reported pTM scores for the JAG1 series. | Material and methods / Structural modeling |
 | Ensembl VEP | VEP supplied JAG1 amino-acid and CADD annotations alongside separately described alignment, depth and experimental filters. | Material and methods / Bioinformatic analysis |
 | FlowJo | Fluorescence histograms and conservative APC-high/low selection, excluding an intermediate range. | Material and methods / Flow cytometry |
 | GATK | Used DepthOfCoverage for per-position read depth and allele counts in JAG1 exons 1–7 before variant annotation and downstream abundance filtering. | Material and methods / Bioinformatic analysis |

@@ -1,3 +1,17 @@
+# ColabFold prediction confidence and human protein structure comparisons
+
+250 papers · 572 named tools · 324 validated families (93 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 227 missing labels.
+
+ColabFold ranks and summarizes saved prediction confidence, measures Cα distances and compares aligned structures. The native score reader matched the ranking logs, residue confidence and aligned errors from 20 published human models and fresh v1.5.5 controls. The original v1.5.5 runtime supports offline prediction and relaxation for the reference human study proteins. Native Cα distances matched independent calculations on all 127,802 requested residue pairs, including missing coordinates, and all 8,782 rigid-fit residuals agreed within 10⁻¹² Å. The source documents protein-catalogue modelling. Validation for this paper is limited to literature evidence. The source identifies ColabFold v1.5.2 for its complex models. Validation for this paper is limited to literature evidence. The three apoB100 predictions seeded subsequent refinement. The primary deposited model reproduces all 446 published crosslink distances at their printed precision. Among 145 high-confidence pairs, published tables place 88 within 20 Å and the two deposited models place 86. Both give 132 within 50 Å. Three rank-one PAE images survive, while raw prediction scores remain unavailable. The paper reports pTM 0.777 and ipTM 0.795 for JAG1–NOTCH2 and nine JAG1 pTM values. Its original ranked models, alignment and numerical confidence files remain unavailable. Independent original v1.5.5 predictions and deposited reference-structure checks are reported separately.
+
+**Warnings and required actions**
+
+Use the recorded rank and saved score precision when interpreting close models. Missing ipTM or chain boundaries can leave the ranking unresolved. Original inference needs a compatible offline alignment, weights and runtime. For SKIP3 restore the indicated input. For FAIL2 check the model, chain identifiers, residue numbering and diagnostics before retrying in a fresh directory.
+
+[Command and comparison results](../../literature/colabfold/README.md)
+
+---
+
 # WashU genomic contact maps, comparative tracks and chromatin states
 
 250 papers · 572 named tools · 323 validated families (92 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 228 missing labels.

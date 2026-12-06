@@ -46065,9 +46065,9 @@
     "name": "ColabFold",
     "pattern": "(?<![A-Za-z0-9_])Colab[\\s_-]*Fold(?![A-Za-z0-9_])",
     "role": "Protein structure prediction workflow",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Four studies name ColabFold. Runtime validation requires the appropriate wrapper edition, its prediction backend and a comparable original result.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ColabfoldCli.java",
+    "coverage_note": "ColabFold ranks and summarizes saved prediction confidence, measures Cα distances and compares aligned structures. The native score reader matched the ranking logs, residue confidence and aligned errors from 20 published human models and fresh v1.5.5 controls. The original v1.5.5 runtime supports offline prediction and relaxation for the reference human study proteins. Native Cα distances matched independent calculations on all 127,802 requested residue pairs, including missing coordinates, and all 8,782 rigid-fit residuals agreed within 10⁻¹² Å.",
     "papers": [
       "P017",
       "P026",
@@ -46075,13 +46075,35 @@
       "P232"
     ],
     "paper_count": 4,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Four studies name ColabFold. Runtime validation requires the appropriate wrapper edition, its prediction backend and a comparable original result.",
-    "validation_note": "Primary source roles are reviewed. ColabFold remains pending runtime qualification.",
-    "current_documentation": "docs/literature/alphafold-remaining/README.md",
-    "source_role_qualification": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
-    "source_roles_reviewed": 4
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ColabfoldCli.java",
+    "implementation_scope": "ColabFold ranks and summarizes saved prediction confidence, measures Cα distances and compares aligned structures. The native score reader matched the ranking logs, residue confidence and aligned errors from 20 published human models and fresh v1.5.5 controls. The original v1.5.5 runtime supports offline prediction and relaxation for the reference human study proteins. Native Cα distances matched independent calculations on all 127,802 requested residue pairs, including missing coordinates, and all 8,782 rigid-fit residuals agreed within 10⁻¹² Å.",
+    "validation_note": "Use the recorded rank and saved score precision when interpreting close models. Missing ipTM or chain boundaries can leave the ranking unresolved. Original inference needs a compatible offline alignment, weights and runtime. For SKIP3 restore the indicated input. For FAIL2 check the model, chain identifiers, residue numbering and diagnostics before retrying in a fresh directory.",
+    "current_documentation": "docs/literature/colabfold/README.md",
+    "source_role_qualification": "docs/literature/colabfold/PAPERS-SOURCE-ROLES.json",
+    "source_roles_reviewed": 4,
+    "public_commands": [
+      "colabfold scores",
+      "colabfold distances",
+      "colabfold compare-structures",
+      "colabfold predict-original",
+      "colabfold relax-original"
+    ],
+    "native_commands": [
+      "colabfold scores",
+      "colabfold distances",
+      "colabfold compare-structures"
+    ],
+    "upstream_commands": [
+      "colabfold predict-original",
+      "colabfold relax-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/colabfold/CATALOG-SCOPE.json",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "ibis",

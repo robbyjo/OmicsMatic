@@ -52448,18 +52448,23 @@
       "pmcid": "PMC10849945",
       "doi": "10.1038/s41586-023-06955-z",
       "tool_id": "colabfold",
-      "analysis_role": "Predict structures for previously uncharacterized protein families",
-      "use_summary": "The authors used ColabFold to predict structures for representative proteins from their FESNov families.",
-      "implementation_scope_note": "The article names ColabFold and reports incomplete predictions. It does not identify the wrapper version or a specific AlphaFold backend.",
+      "analysis_role": "Protein catalogue structure prediction",
+      "use_summary": "Used ColabFold to predict structures for a representative protein catalogue and annotate confidence.",
+      "implementation_scope_note": "The source documents protein-catalogue modelling. Validation for this paper is limited to literature evidence.",
       "evidence_paragraph_sha256": "0a42302032f89ffdaf3932da07ec4899ab714c0565168803e4d1bba41ebcddf6",
       "evidence_paragraph_index": 71,
       "evidence_section": "Methods / Structural predictions",
       "matched_text": "ColabFold",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
-        "attribution": "original workflow",
-        "disposition": "direct"
+        "record": "docs/literature/colabfold/PAPERS-SOURCE-ROLES.json",
+        "role": "applied",
+        "scope": "literature evidence only",
+        "previous_source_review": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original workflow",
+          "disposition": "direct"
+        }
       },
       "usage_context": "original workflow",
       "evidence_source_kind": "primary-jats",
@@ -52469,18 +52474,23 @@
       "pmcid": "PMC11946911",
       "doi": "10.1038/s41586-024-08493-8",
       "tool_id": "colabfold",
-      "analysis_role": "Compare computational structural models in a bacterial defence study",
-      "use_summary": "A comparative analysis in the paper explicitly used ColabFold v1.5.2.",
-      "implementation_scope_note": "The paper separately attributes other predictions to AlphaFold2 and AlphaFold3. The ColabFold version applies to the comparative analysis.",
+      "analysis_role": "Protein-complex structure prediction",
+      "use_summary": "Used ColabFold v1.5.2 for structural modelling of study protein complexes.",
+      "implementation_scope_note": "The source identifies ColabFold v1.5.2 for its complex models. Validation for this paper is limited to literature evidence.",
       "evidence_paragraph_sha256": "01c61918d887b2cd5f147dedf9a4ac0130bce39e8cacf4619e504859e69eb4ec",
       "evidence_paragraph_index": 53,
-      "evidence_section": "Article body",
+      "evidence_section": "Methods / Bioinformatic analyses of ZorA motor and tail lengths",
       "matched_text": "ColabFold",
       "version_reported_near_name": "1.5.2",
       "source_role_qualification": {
-        "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
-        "attribution": "original workflow",
-        "disposition": "direct"
+        "record": "docs/literature/colabfold/PAPERS-SOURCE-ROLES.json",
+        "role": "applied",
+        "scope": "literature evidence only",
+        "previous_source_review": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original workflow",
+          "disposition": "direct"
+        }
       },
       "usage_context": "original workflow",
       "evidence_source_kind": "primary-jats",
@@ -52490,18 +52500,24 @@
       "pmcid": "PMC11839476",
       "doi": "10.1038/s41586-024-08467-w",
       "tool_id": "colabfold",
-      "analysis_role": "Generate AlphaFold2 models of apolipoprotein B100 through ColabFold",
-      "use_summary": "The methods state that ColabFold provided the AlphaFold2 implementation used in the apoB100 structure analysis.",
-      "implementation_scope_note": "The article identifies the backend generation. It reports no ColabFold release number and separately describes use of the AlphaFold3 server.",
+      "analysis_role": "Human apoB100 structural model building",
+      "use_summary": "Predicted three overlapping human apoB100 fragments with AlphaFold2 through ColabFold as inputs to cryo-EM and molecular-dynamics refinement.",
+      "implementation_scope_note": "The three apoB100 predictions seeded subsequent refinement. The primary deposited model reproduces all 446 published crosslink distances at their printed precision. Among 145 high-confidence pairs, published tables place 88 within 20 Å and the two deposited models place 86. Both give 132 within 50 Å. Three rank-one PAE images survive, while raw prediction scores remain unavailable.",
       "evidence_paragraph_sha256": "894e203d8cae2a4973f6c3a01cf5ff186ab7c93785c37ef9eef668c1732a9a32",
       "evidence_paragraph_index": 22,
       "evidence_section": "Methods / Model building, refinement and analysis",
       "matched_text": "ColabFold",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
-        "attribution": "original workflow",
-        "disposition": "direct"
+        "record": "docs/literature/colabfold/PAPERS-SOURCE-ROLES.json",
+        "role": "applied",
+        "scope": "human study comparisons",
+        "study_comparison": "docs/literature/colabfold/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original workflow",
+          "disposition": "direct"
+        }
       },
       "usage_context": "original workflow",
       "evidence_source_kind": "primary-jats",
@@ -52511,18 +52527,24 @@
       "pmcid": "PMC11339624",
       "doi": "10.1016/j.ajhg.2024.06.011",
       "tool_id": "colabfold",
-      "analysis_role": "Use a ColabFold workflow for JAG1 structural predictions",
-      "use_summary": "The authors specify ColabFold v1.5.5 with MMseqs2 for AlphaFold2 modeling involving JAG1 and for predicted template modeling scores.",
-      "implementation_scope_note": "ColabFold is the cited workflow. MMseqs2 supplies sequence search and AlphaFold2 supplies the prediction model.",
+      "analysis_role": "Human JAG1 structure and prediction confidence",
+      "use_summary": "Used ColabFold v1.5.5 with MMseqs2 for JAG1–NOTCH2 structural modelling and reported pTM scores for the JAG1 series.",
+      "implementation_scope_note": "The paper reports pTM 0.777 and ipTM 0.795 for JAG1–NOTCH2 and nine JAG1 pTM values. Its original ranked models, alignment and numerical confidence files remain unavailable. Independent original v1.5.5 predictions and deposited reference-structure checks are reported separately.",
       "evidence_paragraph_sha256": "4c94a69998e064ce6d49049d1688ea3f84dc35881602d28d0e4ca3e2f4a6d182",
       "evidence_paragraph_index": 25,
       "evidence_section": "Material and methods / Structural modeling",
       "matched_text": "ColabFold",
       "version_reported_near_name": "1.5.5",
       "source_role_qualification": {
-        "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
-        "attribution": "original workflow",
-        "disposition": "direct"
+        "record": "docs/literature/colabfold/PAPERS-SOURCE-ROLES.json",
+        "role": "applied",
+        "scope": "human study comparisons",
+        "study_comparison": "docs/literature/colabfold/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original workflow",
+          "disposition": "direct"
+        }
       },
       "usage_context": "original workflow",
       "evidence_source_kind": "primary-jats",
