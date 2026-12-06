@@ -164,6 +164,8 @@ public final class JLinAlgCli {
                 return MsigdbrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("ancibd"))
                 return AncIbdCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("omnipath"))
+                return OmniPathCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("mapmycells"))
                 return MapMyCellsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("gwas-e2g-benchmark"))
@@ -1022,6 +1024,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar ancibd --help
               java -jar omicsmatic-<version>.jar schicluster --help
               java -jar omicsmatic-<version>.jar cellprofiler --help
+              java -jar omicsmatic-<version>.jar omnipath --help
               java -jar omicsmatic-<version>.jar mapmycells --help
               java -jar omicsmatic-<version>.jar gwas-e2g-benchmark --help
               java -jar omicsmatic-<version>.jar intervene --help
