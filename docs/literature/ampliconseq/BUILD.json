@@ -1,8 +1,8 @@
 {
   "status": "PASS",
-  "tested_implementation_commit": "af158b5c9ed678545e4f824c4bbbd5348e19ee94",
-  "jar_sha256": "afba0013f9dcd555f55284c7b3de875df0cc06830285a8d18fe0f7e9c9d82776",
-  "jar_bytes": 250999948,
+  "tested_implementation_commit": "bcdffcbcd34729bf90b1f84eb0259d3d4b39173c",
+  "jar_sha256": "3b8b38ddd1fe917bec4a09e2c93b64a34daf78f1fcb7d8c9fa0422799e1a7ec3",
+  "jar_bytes": 251000952,
   "verified_packaged_entries": {
     "org/jlinalg/cli/AmpliconSeqCli.class": "fe3655d293222edb5210332f673b09b839b4f7c35912fa917f4f7e0b8405f6a4",
     "org/jlinalg/cli/AmpliconSeqNative$Counts.class": "fd29eda951ce17b576d71016a4c826bbfe83a97069d1d2fececb28d388227986",
@@ -13,13 +13,13 @@
     "org/jlinalg/cli/AmpliconSeqNative.class": "befd38b234c723a150e9795be21512552cde3e43fec55abca62b27fe5260074b",
     "org/jlinalg/cli/AmpliconSeqNativeFractions$Measurement.class": "8f5612eaaa82dc1510c36c62c1b38428bb9f08e22cab7be07c2047bfa33c532a",
     "org/jlinalg/cli/AmpliconSeqNativeFractions.class": "fc3a87a2720a6c2f8481e96a216ac05a7a97d547b3c6a6a5962803918a6893bf",
-    "org/jlinalg/cli/AmpliconSeqOriginal.class": "3ae39183b4cd9d82b2180b54425f22a1e7c42aee03dd42cca45396b91bb7bfe5",
+    "org/jlinalg/cli/AmpliconSeqOriginal.class": "7993be9388e794ed5fe01334a8ef1282df6fb393c9967fd12ca2dfac8d30d7ec",
     "org/jlinalg/cli/AmpliconSeqPanel$Contig.class": "930516a0fca69cb499f345ba72f6f8800079a2a983e76f6a428a0344e992ed1c",
     "org/jlinalg/cli/AmpliconSeqPanel$InputCoordinates.class": "d0c60e7d6c062e870c194a20b97b01aa1352a296fb731f8f86537442ff0c60eb",
     "org/jlinalg/cli/AmpliconSeqPanel$Interval.class": "f062ed8713772e850e0329c2790dfe4390497bbd3ceeaa57788e2b176b43eb34",
     "org/jlinalg/cli/AmpliconSeqPanel.class": "7a52a481dbef419eff7595aa188c20172e04839c0dbd1327df3ac6acb21eab03",
     "org/jlinalg/cli/JLinAlgCli.class": "63cf8cdffd99fb6939814d62d2c508b2a7439676faed00d07ec701cfc4cc97c9",
-    "org/jlinalg/ampliconseq/original.py": "a9e3ef8579481fdeaf3f2946eb2a1425301cd17e5f4c6be128c0105333a27851",
+    "org/jlinalg/ampliconseq/original.py": "f5ebb0326b765c16563f27a8d58e4057eebac0cfb79f88eb56706dc8c65ebf13",
     "org/jlinalg/ampliconseq/release.json": "8e60080bd05f895cdcf55d94511a6e787a895ed8cc14e538f08bc1a0334b33db"
   },
   "unit_and_regression_test_counts": {
@@ -45,5 +45,14 @@
   "jdk": "Temurin 21.0.4",
   "gradle": "9.7.1",
   "rebuild": "gradlew test --tests 'org.jlinalg.cli.AmpliconSeq*Test' executableJar",
-  "hosted_actions_used": false
+  "hosted_actions_used": false,
+  "previous_producer": {
+    "jar_sha256": "afba0013f9dcd555f55284c7b3de875df0cc06830285a8d18fe0f7e9c9d82776",
+    "tested_implementation_commit": "af158b5c9ed678545e4f824c4bbbd5348e19ee94",
+    "changed_packaged_entries": [
+      "org/jlinalg/cli/AmpliconSeqOriginal.class",
+      "org/jlinalg/ampliconseq/original.py"
+    ],
+    "scope": "The original worker and its Java launcher changed to preserve staged filenames and isolate interrupted work. All native classes and the source release manifest have the same digests."
+  }
 }
