@@ -89,6 +89,14 @@ class GisticResultsTest {
         assertFalse(Files.exists(tmp.resolve("score-annotations.tsv")));
     }
 
+    @Test void acceptsTheAuthorsOriginalPerlPointSeriesHeader() throws Exception {
+        String header = POINTS.replace("qvalue(-log10)", "-log10(q-value)");
+        Path s = input("author.tsv", header + "Amp\t1\t1\t1\t0\t0\t0\t0\nAmp\t1\t10750\t10750\t0\t0\t0\t0\n");
+        var counts = GisticResults.write(null, null, null, s, null, tmp);
+        assertEquals(2L, counts.get("scores.tsv").longValue());
+        assertEquals("AMP\t1\t10750\t10750\t0\t0\t0\t0\t10750", Files.readAllLines(tmp.resolve("scores.tsv")).get(2));
+    }
+
     @Test void preservesSamePositionScoreTransitionsAndInterleavedFigureLabels() throws Exception {
         Path s = input("figure.tsv", POINTS + "Del\t2\t100\t1100\t0.800\t0.4\t0.1\t0.2\n"
                 + "Gene_del\t2\t100\t1100\tNA\tNA\tGENE1, GENE2\tNA\nDel\t2\t100\t1100\t1.25\t.5\t.2\t.3\n"

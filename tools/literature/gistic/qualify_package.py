@@ -25,7 +25,7 @@ def git(*args):
 def qualify(base, java, revision):
     project = base / "project-build"
     jar, = (project / "cli").glob("*.jar")
-    scratch = base / "package-controls"
+    scratch = base / ("package-controls-" + revision[:12])
     scratch.mkdir()
     cases = {}
 

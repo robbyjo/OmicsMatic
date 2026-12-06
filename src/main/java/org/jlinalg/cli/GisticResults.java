@@ -159,8 +159,9 @@ final class GisticResults {
                      "direction\tchromosome\tstart\tend\tneg_log10_q\tg_score\taverage_amplitude\tfrequency\tposition_offset")) {
             String[] sourceHeader = in.required();
             var h = labels(sourceHeader);
-            boolean points = h.equals(List.of("type", "chromosome", "position", "position offset",
-                    "qvalue(-log10)", "g-score", "average amplitude", "frequency"));
+            boolean points = h.size() == 8 && h.subList(0, 4).equals(List.of("type", "chromosome", "position", "position offset"))
+                    && Set.of("qvalue(-log10)", "-log10(q-value)").contains(h.get(4))
+                    && h.subList(5, 8).equals(List.of("g-score", "average amplitude", "frequency"));
             if (!points && !h.equals(List.of("type", "chromosome", "start", "end", "-log10(q-value)",
                     "g-score", "average amplitude", "frequency")))
                 throw in.error("Expected original GISTIC interval scores or publisher Position/Position_offset scores.");

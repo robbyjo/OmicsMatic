@@ -34,6 +34,10 @@ class GisticRuntimeTest {
         for (var e : Map.of("-broad","1","-armpeel","0","-genegistic","1","-conf",".99","-qvt","1e-3",
                             "-scent","none","-maxseg","4000").entrySet())
             assertEquals(e.getValue(),full.get(full.indexOf(e.getKey())+1));
+        o.putAll(Map.of("remove-x","true","save-gene","true","save-data","false","save-seg","false"));
+        var lymphoma = GisticRuntime.arguments(o,exe,tmp);
+        for (var e : Map.of("-rx","1","-savegene","1","-savedata","0","-saveseg","0").entrySet())
+            assertEquals(e.getValue(),lymphoma.get(lymphoma.indexOf(e.getKey())+1));
         o.put("confidence","2.0");
         assertThrows(IOException.class, () -> GisticRuntime.arguments(o,exe,tmp));
     }

@@ -27,7 +27,9 @@ final class GisticRuntime {
             new Argument("cap","-cap"), new Argument("confidence","-conf"), new Argument("q-cutoff","-qvt"),
             new Argument("broad-analysis","-broad"), new Argument("arm-peel","-armpeel"), new Argument("gene-gistic","-genegistic"),
             new Argument("resolution","-res"), new Argument("broad-length","-brlen"), new Argument("max-segments","-maxseg"),
-            new Argument("join-segments","-js"), new Argument("sample-center","-scent"));
+            new Argument("join-segments","-js"), new Argument("sample-center","-scent"),
+            new Argument("remove-x","-rx"), new Argument("save-gene","-savegene"), new Argument("save-data","-savedata"),
+            new Argument("save-seg","-saveseg"));
     private static final Pattern ALL_LESIONS = Pattern.compile("all_lesions(\\.conf_[0-9.]+\\.txt)");
 
     static void run(Map<String,String> options, Path work, Path stage, Map<String,Object> manifest) throws Exception {
@@ -103,7 +105,7 @@ final class GisticRuntime {
             String value = options.get(opt.name);
             args.add(opt.flag);
             args.add(switch (opt.name) {
-                case "broad-analysis", "arm-peel", "gene-gistic" -> bool(value, opt.name);
+                case "broad-analysis", "arm-peel", "gene-gistic", "remove-x", "save-gene", "save-data", "save-seg" -> bool(value, opt.name);
                 case "max-segments", "join-segments" -> {
                     FollowupSupport.integer(options,opt.name,0,1,Integer.MAX_VALUE);
                     yield value;

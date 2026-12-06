@@ -18,7 +18,7 @@ final class GisticCli {
           Original runtime options: --markers FILE, --cnv FILE, --sample-list FILE, --confidence P,
           --q-cutoff P, --amp-threshold X, --del-threshold X, --cap X, --resolution X, --broad-length X,
           --max-segments N, --join-segments N, --sample-center METHOD, --timeout-seconds N.
-          --broad-analysis, --arm-peel and --gene-gistic take true or false.
+          --broad-analysis, --arm-peel, --gene-gistic, --remove-x, --save-gene, --save-data and --save-seg take true or false.
         Coordinates are 1-based inclusive. The Java marker profile calculates frequencies and mean
         event magnitudes. For deconstruction, G-scores, q-values and fitted peaks, supply your
         registered GISTIC executable or set GISTIC_EXECUTABLE. Missing resources produce SKIP3.
@@ -29,7 +29,7 @@ final class GisticCli {
         "marker-profile",Set.of("segments","markers","unit","amp-threshold","del-threshold","denominator","out"),
         "run",Set.of("segments","refgene","executable","markers","cnv","sample-list","mcr-root","amp-threshold","del-threshold",
                 "confidence","q-cutoff","cap","resolution","broad-length","max-segments","join-segments","sample-center",
-                "timeout-seconds","broad-analysis","arm-peel","gene-gistic","out"));
+                "timeout-seconds","broad-analysis","arm-peel","gene-gistic","remove-x","save-gene","save-data","save-seg","out"));
     private static final List<String> INPUTS=List.of("lesions","amp-genes","del-genes","scores","broad","threshold-matrix","segments","refgene","markers","cnv","sample-list");
     private static Path path(Map<String,String> opts,String key) {
         return opts.containsKey(key)?Path.of(opts.get(key)).toAbsolutePath().normalize():null;
