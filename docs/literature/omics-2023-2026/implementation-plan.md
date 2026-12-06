@@ -1,3 +1,17 @@
+# hdp mutational signature inference
+
+250 papers · 572 named tools · 317 validated families (86 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 234 missing labels.
+
+Native Java computes posterior signature profiles, sample exposures and shortest 95% credible intervals from aligned count draws. It also computes event attribution from released profiles and exposures. An adapter runs the original hdp v0.1.5 Gibbs sampler, with optional signature priors, and extracts components from original single- or multi-chain posterior objects. Sampling from a saved preactivation hdpState activates its held-out DPs independently for each chain while retaining frozen priors and active ancestors. The published 16 named components omit unassigned probability mass in all 157,429 scored SBS rows. Conditional on those components, attribution agrees for all 2,518,864 values within 1e-9. Estimating the omitted component from separate calibration observations also recovers 2,495,424 held-out raw probabilities to within 1.6e-14. The original unassigned profile itself was unavailable. The archived 20 chains with 100 draws each cover 152 branches and 103,301 mutations from 16 patients. Original and packaged extraction recover seven assigned signatures plus component zero. The separately published spectra contain nine assigned signatures plus component zero and list 1,139 clone rows. Only 63 archived branch identifiers match published clone identifiers. The 96 psoralen probabilities in Extended Data Figure 2 also differ from Table 5 and the Mendeley profile, with a maximum absolute difference of 0.00715.
+
+**Warnings and required actions**
+
+Use the same mutation categories and component order across the count tables. Keep component 0 and include every posterior draw, including zero-count draws. The 95% limits are NaN with fewer than two informative draws. For a fresh prior use a source-compatible R runtime. Identical rounded pseudocount totals can cause the original to lose items, which the adapter reports. Supply the original hierarchy and per-chain seeds. SKIP3 identifies a missing input or runtime. Correct invalid inputs or a failed original fit reported as FAIL2 before retrying in a fresh output directory.
+
+[Command and comparison results](../../literature/hdp/WORKFLOW.md)
+
+---
+
 # IntOGen driver discovery and cohort tables
 
 250 papers · 572 named tools · 316 validated families (85 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 235 missing labels.
@@ -2782,7 +2796,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | GREAT | 2 | native-subset-validated | Native GREAT regulatory domains, peak-to-gene assignments and explicit-background region enrichment, with a separate count-table replay for published results. |
 | gsMap | 2 | native-subset-validated | Native Java aggregation of matched per-spot spatial LDSC P values by annotation and section, with gsMap v1.73.8 outlier selection, Cauchy combination and unfiltered medians. |
 | GTEx pipeline | 2 | native-subset-validated | Native Java aggregates RSEM gene or isoform abundance by sample and prepares eQTL expression phenotypes using Broad’s TPM and read-count thresholds, TMM or quantile normalization, row-wise inverse-normal scores and the transcription start sites of annotated transcripts. Outputs include tabular RSEM abundance, indexed BED phenotypes and Parquet. Both operations can also run the pinned original Broad scripts. |
-| hdp | 2 | missing | The published workflow or component requires source-equivalent implementation and validation. |
+| hdp | 2 | native-subset-validated | Native Java computes posterior signature profiles, sample exposures and shortest 95% credible intervals from aligned count draws. It also computes event attribution from released profiles and exposures. An adapter runs the original hdp v0.1.5 Gibbs sampler, with optional signature priors, and extracts components from original single- or multi-chain posterior objects. Sampling from a saved preactivation hdpState activates its held-out DPs independently for each chain while retaining frozen priors and active ancestors. |
 | HyPhy | 2 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
 | inferCNV | 2 | upstream-adapter-validated | Original inferCNV 1.3.3 and 1.14.2 expression-derived copy-number profiles from annotated gene-by-cell counts, including named-reference and all-cell baselines, six-state HMM calls and version-compatible Bayesian filtering. |
 | IntOGen | 2 | native-subset-validated | Native Java retrieves cohort-specific driver evidence from the 2020, 2023 and 2024 releases, counts exact gene memberships, computes weighted Stouffer significance, ranks method ballots with the Schulze election and assigns driver tiers and roles. The v2023 adapter runs original ballot extraction, combination and dNdScv. All 20,091 gene tests matched the original on a public prostate tumor cohort. The stock Nextflow test failed at its first task. A host diagnostic completed six preprocessing tasks before ProcessVariants failed. |

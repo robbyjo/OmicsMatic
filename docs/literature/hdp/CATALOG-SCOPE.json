@@ -1,0 +1,551 @@
+{
+  "jar_sha256": "a521cebc31ff9143ab0a2ba3d2cd0670815e802532fea20f6900aab8e5667b06",
+  "jar_bytes": 250895117,
+  "source_commit": "c8e739b48b1153107f8671d2e60e20abb21c3b9d",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/HdpNative.java": "ec6c4a91303b318ba0f712744d1111303cbf824eb9b6fcd48fc549ad5fa8b8b9",
+    "src/main/java/org/jlinalg/cli/HdpAttribution.java": "b461c57878cc608723a02749422a69bfa87905c82c17def088da07a7d22cbb8e",
+    "src/main/java/org/jlinalg/cli/HdpCli.java": "ff19802d338ee2b9cf47fa66b350ce988070bdd68705040a78a86aa9a0d1b2b6",
+    "src/main/java/org/jlinalg/cli/HdpOriginal.java": "45f9cf5658fca3a7be5af5b0d8e491561757a371eab409a4320d2825c1b81340",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "acec496ed046770198dd47a6369e5566440b00edbb41d6db5b0dd14747ca38dd",
+    "src/main/java/org/jlinalg/cli/FollowupSupport.java": "d675458f500746bfa8ff02fb379a8a7291e5ed83c5535152b03945ca8665af66",
+    "src/main/java/org/jlinalg/cli/NanoSeqCli.java": "62358ca54969caf4b4acc2358e880d49e27aac23827eb422b0a676a327c75104",
+    "src/test/java/org/jlinalg/cli/HdpNativeTest.java": "7c2bc236fa83c99da46936d05b787955be2a96ae9ce49b4974a1548735413e16",
+    "src/test/java/org/jlinalg/cli/HdpWorkflowTest.java": "28cea9c2047b2a17ab25a0a8fec2a9da6d8669f47507ccd65f822d1138be0c5b",
+    "src/test/java/org/jlinalg/cli/NanoSeqCliTest.java": "d5dfe581a8e43c6378bfd41c8817e7ae8775fc4ce7a88f67e3496829f41c50fa",
+    "src/test/java/org/jlinalg/cli/NanoSeqEfficiencyTest.java": "a451368e65d9c9eb47de59c0d821d7cf81070f40c188fbda6f6adb61134b09e7",
+    "src/test/java/org/jlinalg/cli/NanoSeqNativeTest.java": "29acb64ddcc13027feb774f761cabb2fbaffced65eea6c0a8d0caa4016642b41",
+    "src/test/java/org/jlinalg/cli/NanoSeqPipelineTest.java": "842a333a33af2dc7e413ae4c47a389e589fc12e5392792852ee39fe60763f8e8",
+    "src/main/resources/org/jlinalg/hdp/model.R": "3560bf36ec74f8aa817a0f0e375a4bb6147e3376ef9b01757ff621a22bdf0cbc",
+    "src/main/resources/org/jlinalg/hdp/output.R": "532b29311ce668aa95cd34bd2c614adeb1e6397cd77b63ab9af8f97dbb0e075f",
+    "src/main/resources/org/jlinalg/hdp/worker.R": "4e7e7e2a55cc6bb105aceec3c6bc43e6ffc53db83cd0926a3af2f558dc874012"
+  },
+  "public_commands": [
+    "hdp summarize",
+    "hdp attribute",
+    "hdp fit-original",
+    "hdp sample-original",
+    "hdp extract-original"
+  ],
+  "native_commands": [
+    "hdp summarize",
+    "hdp attribute"
+  ],
+  "upstream_commands": [
+    "hdp fit-original",
+    "hdp sample-original",
+    "hdp extract-original"
+  ],
+  "original_source_commit": "c78989b537a3b1c677a10df6c23725dca10bdac5",
+  "native_posterior_controls": {
+    "coda_edges": {
+      "category": {
+        "rows": 9,
+        "ordered_labels_and_valid_draws_exact": true,
+        "finite_values": 17,
+        "matching_undefined": 10,
+        "zero_valid_draw_rows": 0,
+        "single_valid_draw_rows": 5,
+        "maximum_absolute_error": 3.3306690738754696e-16
+      },
+      "dp": {
+        "rows": 9,
+        "ordered_labels_and_valid_draws_exact": true,
+        "finite_values": 18,
+        "matching_undefined": 9,
+        "zero_valid_draw_rows": 3,
+        "single_valid_draw_rows": 0,
+        "maximum_absolute_error": 0
+      },
+      "summary": {
+        "rows": 1,
+        "ordered_labels_and_valid_draws_exact": true,
+        "finite_values": 1,
+        "matching_undefined": 0,
+        "zero_valid_draw_rows": 0,
+        "single_valid_draw_rows": 0,
+        "maximum_absolute_error": 0
+      },
+      "draws": 30,
+      "extracted_components": 2,
+      "proportion_explained": 0.004
+    },
+    "public_300_sample_posterior": {
+      "category": {
+        "rows": 1056,
+        "ordered_labels_and_valid_draws_exact": true,
+        "finite_values": 3168,
+        "matching_undefined": 0,
+        "zero_valid_draw_rows": 0,
+        "single_valid_draw_rows": 0,
+        "maximum_absolute_error": 4.996003610813204e-16
+      },
+      "dp": {
+        "rows": 3344,
+        "ordered_labels_and_valid_draws_exact": true,
+        "finite_values": 10032,
+        "matching_undefined": 0,
+        "zero_valid_draw_rows": 0,
+        "single_valid_draw_rows": 0,
+        "maximum_absolute_error": 5.551115123125783e-16
+      },
+      "summary": {
+        "rows": 1,
+        "ordered_labels_and_valid_draws_exact": true,
+        "finite_values": 1,
+        "matching_undefined": 0,
+        "zero_valid_draw_rows": 0,
+        "single_valid_draw_rows": 0,
+        "maximum_absolute_error": 0
+      },
+      "draws": 200,
+      "extracted_components": 10,
+      "proportion_explained": 0.986
+    }
+  },
+  "original_scientific_controls": {
+    "cases": {
+      "denovo": {
+        "node_count": 304,
+        "category_count": 96,
+        "signals": 6,
+        "draws": 12,
+        "category_tensor_entries": 8064,
+        "category_tensor_missing": 0,
+        "category_distribution_values": 2016,
+        "category_distribution_max_abs_error": 4.9960036108132e-16,
+        "dp_tensor_entries": 25536,
+        "dp_tensor_missing": 0,
+        "dp_distribution_values": 6384,
+        "dp_distribution_max_abs_error": 4.9960036108132e-16,
+        "saved_fitted_cluster_histories_equal": 1,
+        "chains": 2,
+        "retained_rows": 12,
+        "likelihood_rows": 78,
+        "likelihood_max_abs_error": 5.23868948221207e-10,
+        "concentration_max_abs_error": 4.88498130835069e-15
+      },
+      "prior": {
+        "node_count": 31,
+        "category_count": 96,
+        "signals": 6,
+        "draws": 12,
+        "category_tensor_entries": 8064,
+        "category_tensor_missing": 0,
+        "category_distribution_values": 2016,
+        "category_distribution_max_abs_error": 3.05311331771918e-16,
+        "dp_tensor_entries": 2604,
+        "dp_tensor_missing": 0,
+        "dp_distribution_values": 651,
+        "dp_distribution_max_abs_error": 4.9960036108132e-16,
+        "saved_fitted_cluster_histories_equal": 1,
+        "chains": 2,
+        "retained_rows": 12,
+        "likelihood_rows": 78,
+        "likelihood_max_abs_error": 5.0931703299284e-11,
+        "concentration_max_abs_error": 3.73034936274053e-14
+      },
+      "precomputed": {
+        "node_count": 304,
+        "category_count": 96,
+        "signals": 10,
+        "draws": 200,
+        "category_tensor_entries": 211200,
+        "category_tensor_missing": 0,
+        "category_distribution_values": 3168,
+        "category_distribution_max_abs_error": 4.9960036108132e-16,
+        "dp_tensor_entries": 668800,
+        "dp_tensor_missing": 0,
+        "dp_distribution_values": 10032,
+        "dp_distribution_max_abs_error": 4.9960036108132e-16,
+        "chains": 4,
+        "retained_rows": 200,
+        "likelihood_rows": 60000,
+        "likelihood_max_abs_error": 5.23868948221207e-10,
+        "concentration_max_abs_error": 5.32907051820075e-15
+      },
+      "lung": {
+        "node_count": 132,
+        "category_count": 96,
+        "signals": 8,
+        "draws": 200,
+        "category_tensor_entries": 172800,
+        "category_tensor_missing": 0,
+        "category_distribution_values": 2592,
+        "category_distribution_max_abs_error": 4.30211422042248e-16,
+        "dp_tensor_entries": 237600,
+        "dp_tensor_missing": 0,
+        "dp_distribution_values": 3564,
+        "dp_distribution_max_abs_error": 4.9960036108132e-16,
+        "chains": 4,
+        "retained_rows": 200,
+        "likelihood_rows": 36000,
+        "likelihood_max_abs_error": 4.94765117764473e-10,
+        "concentration_max_abs_error": 4.9737991503207e-14
+      },
+      "single": {
+        "node_count": 304,
+        "category_count": 96,
+        "signals": 11,
+        "draws": 50,
+        "category_tensor_entries": 57600,
+        "category_tensor_missing": 0,
+        "category_distribution_values": 3456,
+        "category_distribution_max_abs_error": 4.9960036108132e-16,
+        "dp_tensor_entries": 182400,
+        "dp_tensor_missing": 0,
+        "dp_distribution_values": 10944,
+        "dp_distribution_max_abs_error": 4.9960036108132e-16,
+        "chains": 1,
+        "retained_rows": 50,
+        "likelihood_rows": 15000,
+        "likelihood_max_abs_error": 5.23868948221207e-10,
+        "concentration_max_abs_error": 5.32907051820075e-15
+      },
+      "state": {
+        "node_count": 304,
+        "category_count": 96,
+        "signals": 6,
+        "draws": 12,
+        "category_tensor_entries": 8064,
+        "category_tensor_missing": 0,
+        "category_distribution_values": 2016,
+        "category_distribution_max_abs_error": 4.9960036108132e-16,
+        "dp_tensor_entries": 25536,
+        "dp_tensor_missing": 0,
+        "dp_distribution_values": 6384,
+        "dp_distribution_max_abs_error": 4.9960036108132e-16,
+        "chains": 2,
+        "retained_rows": 12,
+        "likelihood_rows": 78,
+        "likelihood_max_abs_error": 5.23868948221207e-10,
+        "concentration_max_abs_error": 4.88498130835069e-15
+      }
+    },
+    "boundaries": {
+      "naive_equal_data": {
+        "input_rows": 4,
+        "intended_items": 8,
+        "literal_original_items": 4
+      },
+      "packaged_equal_items_per_chain": 8,
+      "sample_original_full_histories_and_observations_equal": true,
+      "single_chain_warning": true,
+      "mismatched_saved_chains_exit": 2,
+      "current_R_fresh_prior_exit": 3,
+      "equal_rounded_prior_intended": 10,
+      "equal_rounded_prior_stored_by_source": 2,
+      "equal_rounded_prior_guard_exit": 2
+    },
+    "runtime": {
+      "revision": "c78989b537a3b1c677a10df6c23725dca10bdac5",
+      "R_versions": {
+        "current": "4.6.2",
+        "historical_prior": "4.0.5"
+      },
+      "source_archive": {
+        "bytes": 2571467,
+        "sha256": "539264b011ab30be1364faac904051d3b30a31fff1397b59719f86cb5d3a2b63",
+        "url": "https://codeload.github.com/nicolaroberts/hdp/tar.gz/c78989b537a3b1c677a10df6c23725dca10bdac5"
+      },
+      "license": {
+        "bytes": 5956,
+        "sha256": "b96eade9363e8da173a4ee547af4676de831b2166a8d3253aa2a53d69aabecb6"
+      },
+      "compatibility": [
+        "GCC 10+ requires common-symbol linkage for the original DEBUG declarations.",
+        "R 4.6 requires the public R_Free name in place of the removed Free header alias.",
+        "Fresh original prior initialization on R 4.2+ fails a length-two matrix class conditional. R 4.0.5 warns and runs; compare rounded pseudocounts before analysis."
+      ]
+    }
+  },
+  "study_aggregate_validation": {
+    "P036": {
+      "assays": {
+        "SBS": {
+          "samples": 168,
+          "categories": 96,
+          "signatures": 16,
+          "profile_column_sum_range": [
+            0.999999999999996,
+            0.9999999999999979
+          ],
+          "exposure_row_sum_range": [
+            0.9857113543091667,
+            0.9999771231422507
+          ]
+        },
+        "ID": {
+          "samples": 168,
+          "categories": 83,
+          "signatures": 7,
+          "profile_column_sum_range": [
+            0.9999999999999978,
+            0.9999999999999986
+          ],
+          "exposure_row_sum_range": [
+            0.9999999999999989,
+            1.0000000000000009
+          ]
+        },
+        "DBS": {
+          "samples": 91,
+          "categories": 78,
+          "signatures": 6,
+          "profile_column_sum_range": [
+            0.9999999999999969,
+            0.9999999999999988
+          ],
+          "exposure_row_sum_range": [
+            0.9999999999999991,
+            1.000000000000001
+          ]
+        }
+      },
+      "source_rows": 175469,
+      "row_types": {
+        "SNV": 157429,
+        "INDEL": 18040
+      },
+      "rows_with_reported_values": {
+        "SNV": 157429
+      },
+      "rows_without_reported_values": {
+        "INDEL": 18040
+      },
+      "distinct_observed_sample_contexts": 14421,
+      "reverse_complement_observations": 0,
+      "published_values": 2518864,
+      "original_notebook_max_abs_error": 0.07077535804129897,
+      "original_notebook_errors_above_1e_minus_9": 2380603,
+      "status": "PASS",
+      "jar_sha256": "a521cebc31ff9143ab0a2ba3d2cd0670815e802532fea20f6900aab8e5667b06",
+      "native_exit": 0,
+      "all_sample_category_combinations": 16128,
+      "original_vs_native_values": 258048,
+      "original_vs_native_max_abs_error": 6.661338147750939e-16,
+      "native_vs_published_max_abs_error": 0.07077535804129909,
+      "native_vs_published_values_above_1e_minus_9": 2380603,
+      "published_named_probability_mass_range": [
+        0.8423898276929689,
+        0.9999982687969515
+      ],
+      "conditional_on_named_components": {
+        "values": 2518864,
+        "max_abs_error": 6.661338147750939e-16,
+        "above_1e_minus_9": 0
+      },
+      "inferred_unassigned": {
+        "categories": 96,
+        "profile_sum": 1.0000000000000808,
+        "fit_sample_context_pairs": 96,
+        "held_out_sample_context_pairs": 14325,
+        "held_out_rows": 155964,
+        "held_out_raw_values": 2495424,
+        "held_out_max_abs_error": 1.5765166949677223e-14,
+        "all_raw_rows_max_abs_error": 1.5765166949677223e-14,
+        "method": "One published sample per category, prioritized by largest unassigned exposure. All other sample/category pairs held out."
+      },
+      "bounded_SBS_sampler": {
+        "source_SBS": 157429,
+        "modeled_SBS": 157429,
+        "samples": 156,
+        "patients": 21,
+        "tissues": 16,
+        "nodes": 204,
+        "activated_nodes": 194,
+        "frozen_prior_nodes": 9,
+        "pseudocount_weight": 1000,
+        "initcc": 33,
+        "prior_seed": 1,
+        "burnin": 3,
+        "space": 2,
+        "draws_per_chain": 4,
+        "cpiter": 3,
+        "chains": 2,
+        "original_and_packaged_chains_identical": true,
+        "all_slots_equal_per_chain": 15
+      }
+    },
+    "P146": {
+      "study_workspace_bytes": 97845376,
+      "workspace_mutations": 103301,
+      "patients_in_workspace": 16,
+      "branches_in_workspace": 152,
+      "study_chains": 20,
+      "posterior_draws": 2000,
+      "nodes": 182,
+      "categories": 96,
+      "extracted_columns": 8,
+      "published_spectra": 10,
+      "direct_and_packaged": {
+        "category": {
+          "direct_R_vs_adapter_means": {
+            "values": 768,
+            "finite": 768,
+            "max_abs_error": 0.0
+          },
+          "adapter_vs_native_means_and_intervals": {
+            "values": 2304,
+            "finite": 2304,
+            "max_abs_error": 4.718447854656915e-16
+          },
+          "valid_draw_counts_equal": true,
+          "labels_equal": true
+        },
+        "dp": {
+          "direct_R_vs_adapter_means": {
+            "values": 1456,
+            "finite": 1456,
+            "max_abs_error": 0.0
+          },
+          "adapter_vs_native_means_and_intervals": {
+            "values": 4368,
+            "finite": 4368,
+            "max_abs_error": 6.661338147750939e-16
+          },
+          "valid_draw_counts_equal": true,
+          "labels_equal": true
+        }
+      },
+      "public_figure_checks": {
+        "psoralen_ED2_vs_table5": {
+          "values": 96,
+          "finite": 96,
+          "max_abs_error": 0.007150171599584004,
+          "categories_different_at_1e_minus_12": 96,
+          "cosine": 0.9991498336257733
+        },
+        "psoralen_ED2_vs_mendeley": {
+          "values": 96,
+          "finite": 96,
+          "max_abs_error": 0.0071501715995839765,
+          "categories_different_at_1e_minus_12": 96,
+          "cosine": 0.9991498336257735
+        },
+        "psoralen_table5_vs_mendeley": {
+          "values": 96,
+          "finite": 96,
+          "max_abs_error": 2.7755575615628914e-17,
+          "categories_different_at_1e_minus_12": 0,
+          "cosine": 1.0
+        },
+        "ED3_clone_burdens": {
+          "Source Data Fig 2a": {
+            "values": 12529,
+            "finite": 12529,
+            "max_abs_error": 1.8189894035458565e-12,
+            "published_rows": 1139,
+            "matched_clones": 1139,
+            "extra_source_ids": 0,
+            "missing_source_ids": 0
+          },
+          "Supplementary Table 3": {
+            "values": 12529,
+            "finite": 12529,
+            "max_abs_error": 1.8189894035458565e-12,
+            "published_rows": 1196,
+            "matched_clones": 1139,
+            "extra_source_ids": 57,
+            "missing_source_ids": 0
+          },
+          "Mendeley v1": {
+            "values": 3773,
+            "finite": 3773,
+            "max_abs_error": 0.0,
+            "published_rows": 914,
+            "matched_clones": 343,
+            "extra_source_ids": 571,
+            "missing_source_ids": 796
+          }
+        },
+        "ED3_clone_rows": 1139,
+        "ED3_total_adjusted_burden_weighted_fractions": {
+          "SBS7b": 0.8001075665641587,
+          "SBS7c": 0.0014695274095843092
+        }
+      },
+      "published_clone_ids_in_workspace": 63,
+      "one_to_one_maximum_total_cosine": {
+        "0": {
+          "published": "Unassigned",
+          "cosine": 0.8566141348355466
+        },
+        "P6": {
+          "published": "Unknown N1",
+          "cosine": 0.794710234192833
+        },
+        "N1": {
+          "published": "Psoralens",
+          "cosine": 0.9989447568229426
+        },
+        "N2": {
+          "published": "SBS1/5",
+          "cosine": 0.8912205730262054
+        },
+        "P5": {
+          "published": "SBS7b - UV",
+          "cosine": 0.895304113020284
+        },
+        "P3": {
+          "published": "SBS2 - APOBEC",
+          "cosine": 0.9987952298441821
+        },
+        "N3": {
+          "published": "Unknown N3",
+          "cosine": 0.8897406272949777
+        },
+        "P4": {
+          "published": "SBS13 - APOBEC",
+          "cosine": 0.9898465896046692
+        }
+      },
+      "comparison_to_full_historical_fit": "Different analyzed cohort dimensions and recovered components."
+    }
+  },
+  "original_references": {
+    "objects": 6,
+    "verified_bytes": 382853
+  },
+  "study_references": {
+    "objects": 3,
+    "verified_bytes": 34660771
+  },
+  "evidence_sha256": {
+    "PAPERS-SOURCE-ROLES.json": "ded6326eda9f3e2bc4c4a98182b709e19c6c5efb1bed36df5bbbdd48209ac048",
+    "BUILD.json": "45166728d7d698ba10d3b837c6d07ddae0c5074453584f8b506e7c7bf28a22af",
+    "NATIVE-COMPARISON.json": "a32da7dad36b5a97af7eacc5041fe8cdea7281e9f2b5a47f330fc3b0ffc683f8",
+    "ORIGINAL-RUNTIME.json": "8b4ac419d0863b4b90f792544a2f562954968d658b0ff785ce2273f1cddff115",
+    "ORIGINAL-REFERENCES.json": "1b51cf7ef458dcc6d4072724d2c78c8dfeda1a35323ac0efc98a61cf12daa5ee",
+    "ORIGINAL-COMPARISON.json": "13abb531bc1c3672d58ad3df3a9c981b21c71fbd4c658c450e9167208cd3f322",
+    "STUDY-COMPARISON.json": "58015600bc2f02855cb196a3f8cdabcc37726fd8dfd8ba6cd40c687ccbe32ce1",
+    "STUDY-REFERENCES.json": "29b6bc2f00f241871a96dfe48f9362e97999b72cae4b55160983400c3e4eb9e8"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 317,
+    "native": 86,
+    "upstream": 231,
+    "missing_labels": 234,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "a72b2ccbcac092f17f4d91c6928876294faff5db",
+  "source_role_record": "docs/literature/hdp/PAPERS-SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "Native Java computes posterior signature profiles, sample exposures and shortest 95% credible intervals from aligned count draws. It also computes event attribution from released profiles and exposures. An adapter runs the original hdp v0.1.5 Gibbs sampler, with optional signature priors, and extracts components from original single- or multi-chain posterior objects. Sampling from a saved preactivation hdpState activates its held-out DPs independently for each chain while retaining frozen priors and active ancestors.",
+  "required_actions": "Use the same mutation categories and component order across the count tables. Keep component 0 and include every posterior draw, including zero-count draws. The 95% limits are NaN with fewer than two informative draws. For a fresh prior use a source-compatible R runtime. Identical rounded pseudocount totals can cause the original to lose items, which the adapter reports. Supply the original hierarchy and per-chain seeds. SKIP3 identifies a missing input or runtime. Correct invalid inputs or a failed original fit reported as FAIL2 before retrying in a fresh output directory.",
+  "paper_notes": {
+    "P036": "The published 16 named components omit unassigned probability mass in all 157,429 scored SBS rows. Conditional on those components, attribution agrees for all 2,518,864 values within 1e-9. Estimating the omitted component from separate calibration observations also recovers 2,495,424 held-out raw probabilities to within 1.6e-14. The original unassigned profile itself was unavailable.",
+    "P146": "The archived 20 chains with 100 draws each cover 152 branches and 103,301 mutations from 16 patients. Original and packaged extraction recover seven assigned signatures plus component zero. The separately published spectra contain nine assigned signatures plus component zero and list 1,139 clone rows. Only 63 archived branch identifiers match published clone identifiers. The 96 psoralen probabilities in Extended Data Figure 2 also differ from Table 5 and the Mendeley profile, with a maximum absolute difference of 0.00715."
+  }
+}

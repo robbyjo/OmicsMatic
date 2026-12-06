@@ -15692,17 +15692,22 @@
         "evidence_selection": "individually-reviewed-paragraph",
         "version_reported_near_name": null,
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "analysis_role": "Hierarchical Dirichlet process mutational signature extraction",
-        "use_summary": "The authors used the hdp software to extract mutational signatures from normal tissues of patients exposed to cancer therapies. They organized samples by patient and tissue and ran 100 independent chains.",
-        "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+        "analysis_role": "Hierarchical mutational signature extraction and per-mutation attribution",
+        "use_summary": "Extracted mutational signatures from normal tissues after cancer treatment with the hdp R package, organizing samples by patient and tissue and running 100 independent chains.",
+        "implementation_scope_note": "The published 16 named components omit unassigned probability mass in all 157,429 scored SBS rows. Conditional on those components, attribution agrees for all 2,518,864 values within 1e-9. Estimating the omitted component from separate calibration observations also recovers 2,495,424 held-out raw probabilities to within 1.6e-14. The original unassigned profile itself was unavailable.",
         "matched_text": "HDP",
         "evidence_paragraph_index": 67,
         "evidence_paragraph_sha256": "19b8c395b82a74c9515deba99e4b50f6ded4d02398d84442ae4b92a550d03760",
         "evidence_section": "Methods / Mutational signature analysis",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Mutational signature analysis)",
         "source_role_qualification": {
-          "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/hdp/PAPERS-SOURCE-ROLES.json",
+          "original_comparison": "docs/literature/hdp/ORIGINAL-COMPARISON.json",
+          "study_comparison": "docs/literature/hdp/STUDY-COMPARISON.json",
+          "previous_source_review": {
+            "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+            "attribution": "individually reviewed primary study"
+          }
         }
       },
       {
@@ -65731,17 +65736,22 @@
         "evidence_selection": "individually-reviewed-paragraph",
         "version_reported_near_name": "0.1.5",
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "analysis_role": "Hierarchical Dirichlet process mutational signature extraction",
-        "use_summary": "The hdp R package extracted mutational signatures and estimated their exposures along the patient phylogenies. The separate custom model for clustering variant allele fractions is described elsewhere in the article.",
-        "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+        "analysis_role": "Mutational signature inference on patient phylogenies",
+        "use_summary": "Fitted mutational signatures and their exposures along patient phylogenies with the hdp R package, using a hierarchy of patients and tree branches.",
+        "implementation_scope_note": "The archived 20 chains with 100 draws each cover 152 branches and 103,301 mutations from 16 patients. Original and packaged extraction recover seven assigned signatures plus component zero. The separately published spectra contain nine assigned signatures plus component zero and list 1,139 clone rows. Only 63 archived branch identifiers match published clone identifiers. The 96 psoralen probabilities in Extended Data Figure 2 also differ from Table 5 and the Mendeley profile, with a maximum absolute difference of 0.00715.",
         "matched_text": "HDP",
         "evidence_paragraph_index": 49,
         "evidence_paragraph_sha256": "400f076ec3905e735138249fd87a15f186f4bc7363bcd46e59f2f4dd63bfdeca",
         "evidence_section": "Methods / Mutational signatures / Extraction of mutational signatures",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632143/ (section: Methods / Mutational signatures / Extraction of mutational signatures)",
         "source_role_qualification": {
-          "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/hdp/PAPERS-SOURCE-ROLES.json",
+          "original_comparison": "docs/literature/hdp/ORIGINAL-COMPARISON.json",
+          "study_comparison": "docs/literature/hdp/STUDY-COMPARISON.json",
+          "previous_source_review": {
+            "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+            "attribution": "individually reviewed primary study"
+          }
         }
       }
     ],

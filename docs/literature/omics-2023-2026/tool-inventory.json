@@ -47202,19 +47202,42 @@
     "name": "hdp",
     "pattern": "(?-i:\\bHDP\\b)|nicolaroberts/hdp",
     "role": "Hierarchical Dirichlet process mutational signature extraction",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The published workflow or component requires source-equivalent implementation and validation.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/HdpCli.java",
+    "coverage_note": "Native Java computes posterior signature profiles, sample exposures and shortest 95% credible intervals from aligned count draws. It also computes event attribution from released profiles and exposures. An adapter runs the original hdp v0.1.5 Gibbs sampler, with optional signature priors, and extracts components from original single- or multi-chain posterior objects. Sampling from a saved preactivation hdpState activates its held-out DPs independently for each chain while retaining frozen priors and active ancestors.",
     "papers": [
       "P036",
       "P146"
     ],
     "paper_count": 2,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The published workflow or component requires source-equivalent implementation and validation.",
-    "validation_note": "The published workflow or component requires source-equivalent implementation and validation.",
-    "source_role_qualification": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json"
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/HdpCli.java",
+    "implementation_scope": "Native Java computes posterior signature profiles, sample exposures and shortest 95% credible intervals from aligned count draws. It also computes event attribution from released profiles and exposures. An adapter runs the original hdp v0.1.5 Gibbs sampler, with optional signature priors, and extracts components from original single- or multi-chain posterior objects. Sampling from a saved preactivation hdpState activates its held-out DPs independently for each chain while retaining frozen priors and active ancestors.",
+    "validation_note": "Use the same mutation categories and component order across the count tables. Keep component 0 and include every posterior draw, including zero-count draws. The 95% limits are NaN with fewer than two informative draws. For a fresh prior use a source-compatible R runtime. Identical rounded pseudocount totals can cause the original to lose items, which the adapter reports. Supply the original hierarchy and per-chain seeds. SKIP3 identifies a missing input or runtime. Correct invalid inputs or a failed original fit reported as FAIL2 before retrying in a fresh output directory.",
+    "source_role_qualification": "docs/literature/hdp/PAPERS-SOURCE-ROLES.json",
+    "public_commands": [
+      "hdp summarize",
+      "hdp attribute",
+      "hdp fit-original",
+      "hdp sample-original",
+      "hdp extract-original"
+    ],
+    "native_commands": [
+      "hdp summarize",
+      "hdp attribute"
+    ],
+    "upstream_commands": [
+      "hdp fit-original",
+      "hdp sample-original",
+      "hdp extract-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/hdp/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/hdp/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "ampliconseq-crukci",

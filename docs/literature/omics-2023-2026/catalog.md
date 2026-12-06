@@ -1,3 +1,17 @@
+# hdp mutational signature inference
+
+250 papers · 572 named tools · 317 validated families (86 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 234 missing labels.
+
+Native Java computes posterior signature profiles, sample exposures and shortest 95% credible intervals from aligned count draws. It also computes event attribution from released profiles and exposures. An adapter runs the original hdp v0.1.5 Gibbs sampler, with optional signature priors, and extracts components from original single- or multi-chain posterior objects. Sampling from a saved preactivation hdpState activates its held-out DPs independently for each chain while retaining frozen priors and active ancestors. The published 16 named components omit unassigned probability mass in all 157,429 scored SBS rows. Conditional on those components, attribution agrees for all 2,518,864 values within 1e-9. Estimating the omitted component from separate calibration observations also recovers 2,495,424 held-out raw probabilities to within 1.6e-14. The original unassigned profile itself was unavailable. The archived 20 chains with 100 draws each cover 152 branches and 103,301 mutations from 16 patients. Original and packaged extraction recover seven assigned signatures plus component zero. The separately published spectra contain nine assigned signatures plus component zero and list 1,139 clone rows. Only 63 archived branch identifiers match published clone identifiers. The 96 psoralen probabilities in Extended Data Figure 2 also differ from Table 5 and the Mendeley profile, with a maximum absolute difference of 0.00715.
+
+**Warnings and required actions**
+
+Use the same mutation categories and component order across the count tables. Keep component 0 and include every posterior draw, including zero-count draws. The 95% limits are NaN with fewer than two informative draws. For a fresh prior use a source-compatible R runtime. Identical rounded pseudocount totals can cause the original to lose items, which the adapter reports. Supply the original hierarchy and per-chain seeds. SKIP3 identifies a missing input or runtime. Correct invalid inputs or a failed original fit reported as FAIL2 before retrying in a fresh output directory.
+
+[Command and comparison results](../../literature/hdp/WORKFLOW.md)
+
+---
+
 # IntOGen driver discovery and cohort tables
 
 250 papers · 572 named tools · 316 validated families (85 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 235 missing labels.
@@ -3306,7 +3320,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09792-4) · [Pr
 | DuplexPipe | The authors' Nextflow DuplexPipe workflow processed duplex FASTQs through UMI-aware consensus, remapping and stringent variant calling. | Methods / Duplex sequencing bioinformatic analyses |
 | Ensembl VEP | The released DuplexPipe postcalling module annotated human variant consequences with Ensembl VEP 109 after BCFtools normalization. | Methods / Duplex sequencing bioinformatic analyses; released workflow postcalling.nf |
 | fgbio | In its duplex sequencing pipeline, the study used fgbio 2.2.1 to extract UMIs, combine aligned and unaligned records, group paired UMIs, call and filter duplex consensus reads, and hard-clip read ends. The archived pipeline also measures duplex family sizes. | Methods / Duplex sequencing bioinformatic analyses |
-| hdp | The authors used the hdp software to extract mutational signatures from normal tissues of patients exposed to cancer therapies. They organized samples by patient and tissue and ran 100 independent chains. | Methods / Mutational signature analysis |
+| hdp | Extracted mutational signatures from normal tissues after cancer treatment with the hdp R package, organizing samples by patient and tissue and running 100 independent chains. | Methods / Mutational signature analysis |
 | mosdepth | The P036 DuplexPipe module used mosdepth 0.3.5 with a target BED and per-base output. A later Python step selected high-coverage cohort intervals before calling. | Methods / Duplex sequencing bioinformatic analyses |
 | NanoSeq | Used cancerit/NanoSeq 3.5.5 to call somatic substitutions and indels in normal tissue following cancer treatment, using another NanoSeq or whole-genome sample from the same participant as a germline comparator. The validation compared corrected mutation counts and substitution spectra with a second duplex assay and assessed sequencing efficiency. | Methods / Duplex sequencing bioinformatic analyses |
 | Nextflow | Used a bespoke Nextflow DuplexPipe workflow for duplex FASTQ processing with fgbio2.2.1, UMI extraction using FastqToBam and bwa-mem0.7.17 alignment. The reference is GRCh38 GCA_000001405.15 without alternate contigs and with a U2FA1 mapping patch. | Methods / Duplex sequencing bioinformatic analyses |
@@ -5721,7 +5735,7 @@ Nature Genetics · 2023-10-26 · [DOI](https://doi.org/10.1038/s41588-023-01545-
 | BWA | BWA-MEM aligned paired-end exome reads to hg38 before on-target coverage and somatic analyses. | Methods / DNA sequencing / Whole-exome sequencing |
 | ConstructASCATFiles | Extracts coverage and BAF for common dbSNP150 GRCh38p7 sites inside the exome panel. | Supplementary Notes 1 and 2; physical PDF page 7 |
 | dndscv | Estimated gene-level dN/dS across lesional and nonlesional skin and global selection for11 predefined gene sets; the figure description identifies a pentanucleotide model for pathway-level estimates. | Methods / Selection and driver analyses / Exome-wide driver discovery |
-| hdp | The hdp R package extracted mutational signatures and estimated their exposures along the patient phylogenies. The separate custom model for clustering variant allele fractions is described elsewhere in the article. | Methods / Mutational signatures / Extraction of mutational signatures |
+| hdp | Fitted mutational signatures and their exposures along patient phylogenies with the hdp R package, using a hierarchy of patients and tree branches. | Methods / Mutational signatures / Extraction of mutational signatures |
 | Picard | Computed duplicate statistics with Picard after biobambam marked PCR duplicates. A second passage cited the Picard SAM flag reference when explaining filters. | Methods / DNA sequencing / Whole-exome sequencing |
 | PREASCAT | Performs coverage QC/PCA and generates normalized logR and BAF before ASCAT fitting. | Supplementary Notes 1 and 2; physical PDF page 7 |
 | SAMtools | SAMtools depth measured on-target coverage using bases and reads with quality scores reported as greater than 30. | Methods / DNA sequencing / Whole-exome sequencing |
