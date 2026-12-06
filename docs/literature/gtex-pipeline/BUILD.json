@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "jar_bytes": 250517798,
+  "jar_sha256": "5f30038b37488b27193308fb3a5f30af7709fe3bf7a2409255302e79c2016da4",
+  "java": "openjdk version \"21.0.4\" 2024-07-16 LTS",
+  "tests": {
+    "org.jlinalg.cli.GtexAggregateTest": 5,
+    "org.jlinalg.cli.GtexPrepareExpressionTest": 9
+  },
+  "windows_packaged_cases": {
+    "aggregate-native": {
+      "exit": 0,
+      "status": "completed-with-warnings"
+    },
+    "aggregate-parquet": {
+      "exit": 0,
+      "status": "completed-with-warnings"
+    },
+    "missing-aggregate-runtime": {
+      "exit": 3,
+      "status": "skipped"
+    },
+    "missing-input-list": {
+      "exit": 3,
+      "status": "skipped"
+    },
+    "duplicate-hdf-columns": {
+      "exit": 2,
+      "status": "failed"
+    },
+    "isoform-pct": {
+      "exit": 0,
+      "status": "completed"
+    },
+    "expression-tmm": {
+      "exit": 0,
+      "status": "completed"
+    },
+    "expression-qn": {
+      "exit": 0,
+      "status": "completed"
+    },
+    "expression-parquet": {
+      "exit": 0,
+      "status": "completed"
+    },
+    "empty-selection": {
+      "exit": 0,
+      "status": "completed-with-warnings"
+    },
+    "missing-preparation-runtime": {
+      "exit": 3,
+      "status": "skipped"
+    },
+    "incomplete-mapping": {
+      "exit": 2,
+      "status": "failed"
+    }
+  },
+  "upstream_commit": "728ea22d24361cf659e10dd0ff71e2faecbeab03",
+  "github_actions_used": false,
+  "source_commit": "aee318778c018a5edddbdee779f853f632e01d1d",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "93a9e80044f6bbd4e88a7e5b6f750cf5160425396449b61a433e10775ad3c769",
+    "src/main/java/org/jlinalg/cli/GtexPipelineCli.java": "fbca1d81c81b4adf71c84f2b6a6aa990a42a929fd84c7b8ec1e7dca176d71bba",
+    "src/main/java/org/jlinalg/cli/GtexAggregate.java": "861088b974af2dd90467df5876daf6fb62d2d4a096ee427f1fed736a5aa9f225",
+    "src/main/java/org/jlinalg/cli/GtexParquet.java": "385a4be19cc17d56b232a5f201444147d4ae451cc3ab8b147b470d57266e34d2",
+    "src/main/java/org/jlinalg/cli/GtexPrepMatrix.java": "fd64c789802c5198f34400e3f01bcfb9ec390cc6e33a350f49bac0c284834af7",
+    "src/main/java/org/jlinalg/cli/GtexPrepNormalization.java": "e520c27b200e222b5f7e8ec35c98309f9f6dd4b63ede24361ca649e945404da9",
+    "src/main/java/org/jlinalg/cli/GtexPrepareExpression.java": "32cf13d47e99ca2855ca1d694a4e71af5e9913410cc4a592749320b658f84255",
+    "src/test/java/org/jlinalg/cli/GtexAggregateTest.java": "a877dddbeccbfc4f2d1b3489a93ad55e7a34c8b7787ff1761a70e792555b67fa",
+    "src/test/java/org/jlinalg/cli/GtexPrepareExpressionTest.java": "2f030598593f6297cc9d830d3757119cdd43e130630ed246bbc0b28b125fdb5f",
+    "src/main/resources/META-INF/licenses/gtex-pipeline.txt": "6536c78f555e936dc69a144f583fa95e0e7460d5ee94cdc480853ab6f06971e3",
+    "src/main/resources/META-INF/licenses/pyqtl.txt": "d56e13c3be41a9ca129a70d6acce586156bbbb9c87ff8fae8f6283b82e4a16c5",
+    "src/main/resources/org/jlinalg/omics/gtex-pipeline/aggregate_rsem_results.py": "a457d4dd2b5d3e459902a0b27e7b4a0534ba6e540c778f373995cdf17e824e67",
+    "src/main/resources/org/jlinalg/omics/gtex-pipeline/eqtl_prepare_expression.py": "38ae4fadb2c1b10d8ea9ee0f878c77ff99e5efe0cc3d626ee6e5c082a22c3f65",
+    "tools/literature/gtex_pipeline/qualify_package.py": "813b500950eae51e7c3515eeeef0eadcc45a4ec391591140b14112eec4c06ae3",
+    "docs/literature/gtex-pipeline/WORKFLOW.md": "523656f1f9643428fd86695ae5e72e33ff4375a6421c0de5ccb0a2adc4aad4c2"
+  },
+  "linux_transfer_sha256": "5f30038b37488b27193308fb3a5f30af7709fe3bf7a2409255302e79c2016da4",
+  "gradle_version": "9.7.1",
+  "build_tasks": [
+    "test --tests org.jlinalg.cli.Gtex*Test",
+    "executableJar"
+  ],
+  "superseded_comparison": "ORIGINAL-INITIAL.json"
+}
