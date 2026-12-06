@@ -34,7 +34,10 @@ final class PlotsrSvg {
     private record Layout(boolean vertical, boolean itx, double min, double max, int rows, List<Map<String,Axis>> axes) {
         double across(double bp) { return (bp-min)/(max-min)*940; }
         double cross(double level) { return level * rowHeight(); }
-        int rowHeight() { return Math.max(110,axes.size()*21); }
+        int rowHeight() {
+            int required = Math.max(110,axes.size()*21);
+            return vertical ? Math.max(required,(500+rows-1)/rows) : required;
+        }
         String point(double bp, double level) {
             return vertical ? (80+cross(level))+","+(1010-across(bp)) : (140+across(bp))+","+(82+cross(level));
         }
@@ -54,8 +57,17 @@ final class PlotsrSvg {
             out.write("<rect width=\"100%\" height=\"100%\" fill=\"white\"/><g font-family=\"sans-serif\" font-size=\"12\" fill=\"#252525\">\n");
             label(out,18,24,"Chromosome synteny and rearrangements",16);
             String[] names={"Synteny","Inversion","Translocation","Duplication"};
+            Set<String> present = new HashSet<>();
+            for (Ribbon r : ribbons) present.add(switch (r.block.type()) {
+                case "INVTR" -> "TRANS";
+                case "INVDP" -> "DUP";
+                default -> r.block.type();
+            });
+            int legendX=18;
             for (int i=0; i<CLASSES.size(); i++) {
-                int x=18+i*134;
+                if (!present.contains(CLASSES.get(i))) continue;
+                int x=legendX;
+                legendX+=134;
                 out.write("<rect x=\""+x+"\" y=\"39\" width=\"15\" height=\"9\" fill=\""+COLORS.get(CLASSES.get(i))+"\"/>\n");
                 label(out,x+21,48,names[i],12);
             }
@@ -82,7 +94,12 @@ final class PlotsrSvg {
             }
             while (drawn<ribbons.size()) path(out,layout,ribbons.get(drawn++));
             drawScale(out,layout);
-            if (layout.vertical || layout.itx) {
+            if (layout.vertical && layout.itx) {
+                for (int i=0; i<s.genomes().size(); i++) {
+                    Axis first=layout.axes.get(i).values().iterator().next();
+                    label(out,77+layout.cross(first.level),1038,s.genomes().get(i).id(),11);
+                }
+            } else if (layout.vertical || layout.itx) {
                 label(out,18,height-52,"Genome order: "+String.join(" → ",s.genomes().stream().map(PlotsrGenomes.Genome::id).toList()),12);
             }
             String axisLabel = layout.itx ? "Concatenated chromosome coordinates (bp)" : "Chromosome coordinates (bp)";

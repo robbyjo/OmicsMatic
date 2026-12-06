@@ -39,8 +39,12 @@ final class PlotsrInspectCli {
                     if (draw) PlotsrSvg.write(stage.resolve("plot.svg"),selected,request.options());
                     writeReports(stage,selected);
                     for (var input : hashes.entrySet()) {
-                        if (!FollowupSupport.hash(Path.of(input.getKey())).equals(input.getValue()))
-                            throw new IOException("Input changed while computing the figure: " + input.getKey());
+                        try {
+                            if (!FollowupSupport.hash(Path.of(input.getKey())).equals(input.getValue()))
+                                throw new IOException("Input changed while calculating the result: " + input.getKey());
+                        } catch (NoSuchFileException | AccessDeniedException changed) {
+                            throw new IOException("Input became unavailable during the analysis: " + input.getKey(),changed);
+                        }
                     }
                     manifest.put("source_release","plotsr 1.0.0");
                     manifest.put("coordinate_system","one-based inclusive; query endpoints oriented for plotting");

@@ -79,6 +79,29 @@ class PlotsrBlocksTest {
         assertTrue(Files.exists(dir.resolve("vertical/plot.svg")));
     }
 
+    @Test void verticalPanelSpansTheCanvasAndLegendsReflectSelectedClasses() throws Exception {
+        inputs();
+        assertEquals(0,run("draw","wide","--itx","-v","--chr","2"));
+        var doc=DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(dir.resolve("wide/plot.svg").toFile());
+        var paths=doc.getElementsByTagName("path");
+        var levels=new ArrayList<Double>();
+        for (int i=0; i<paths.getLength(); i++) {
+            var path=(Element)paths.item(i);
+            if (path.getAttribute("class").equals("chromosome")) {
+                String move=path.getAttribute("d");
+                levels.add(Double.parseDouble(move.substring(1,move.indexOf(','))));
+            }
+        }
+        assertEquals(3,levels.size());
+        assertTrue(Collections.max(levels)-Collections.min(levels)>300);
+        String text=doc.getDocumentElement().getTextContent();
+        assertTrue(text.contains("Synteny"));
+        assertFalse(text.contains("Duplication"));
+        assertEquals(0,run("draw","horizontal"));
+        var svg=table("horizontal","plot.svg");
+        assertTrue(svg.contains("data-coordinates=\"11,100,21,200\" d=\"M145.17,"),svg);
+    }
+
     @Test void compressedFastaAndMissingInputsHaveActionableResults() throws Exception {
         inputs();
         try(var out=new GZIPOutputStream(Files.newOutputStream(dir.resolve("gen.fa")))) {

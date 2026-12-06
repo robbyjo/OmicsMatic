@@ -48,6 +48,19 @@ class PlotsrCliTest {
         assertThrows(NoSuchFileException.class,()->PlotsrCli.stageList(track,tmp.resolve("tracks.tsv"),Map.of(),hashes));
     }
 
+    @Test void changedOrRemovedInputsAfterRenderingAreFailedChecks() throws Exception {
+        Path file=tmp.resolve("alignment.syri.out");
+        Files.writeString(file,"original");
+        var saved=Map.of(file,FollowupSupport.hash(file));
+        PlotsrCli.verifyInputs(saved);
+        Files.writeString(file,"altered");
+        assertTrue(assertThrows(IOException.class,()->PlotsrCli.verifyInputs(saved)).getMessage().contains("changed"));
+        Files.delete(file);
+        IOException failure=assertThrows(IOException.class,()->PlotsrCli.verifyInputs(saved));
+        assertFalse(failure instanceof NoSuchFileException);
+        assertTrue(failure.getMessage().contains("became unreadable"));
+    }
+
     @Test void unavailableRuntimeAndMissingNestedInputsHaveRecoverableOutputsAndNoClobber() throws Exception {
         Path lengths=tmp.resolve("size data"); Files.writeString(lengths,"c1\t30000\n");
         Path list=tmp.resolve("genomes.txt"), pair=tmp.resolve("pair.bedpe");

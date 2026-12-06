@@ -239,13 +239,24 @@ final class PlotsrCli {
                 !"ce7641710f2f76ee6c09e1502a796a17b583f06f".equals(runtime.get("commit").getAsString()))
             throw new IOException("The rendering process identified an unexpected plotsr version");
         verifyFigure(figure);
-        for (var input:inputs.entrySet())
-            if (!input.getValue().equals(FollowupSupport.hash(input.getKey())))
-                throw new IOException("Scientific input changed during rendering: "+input.getKey());
+        verifyInputs(inputs);
         if (!issue.isEmpty()) warn(stage,"plotsr produced a figure with an upstream diagnostic. "+issue+" Inspect plotsr.log and render.log before interpreting it.");
         if (Files.isRegularFile(work.resolve("plotsr_available_font_names.txt")))
             Files.move(work.resolve("plotsr_available_font_names.txt"),stage.resolve("plotsr_available_font_names.txt"));
         Files.move(figure,stage.resolve(name)); return 0;
+    }
+
+    static void verifyInputs(Map<Path,String> expected) throws IOException {
+        for (var input:expected.entrySet()) {
+            Path path=input.getKey();
+            String actual;
+            try {
+                actual=FollowupSupport.hash(path);
+            } catch (IOException failure) {
+                throw new IOException("Scientific input became unreadable during rendering: "+path,failure);
+            }
+            if (!actual.equals(input.getValue())) throw new IOException("Scientific input changed during rendering: "+path);
+        }
     }
 
     private static String diagnostic(Path... logs) throws IOException {
