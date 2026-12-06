@@ -1,6 +1,6 @@
 {
-  "jar_bytes": 250639522,
-  "jar_sha256": "edbba1fb5e0fb35a586f85664c77cd81f902bcec39f61a20ee1a7036cd3d4317",
+  "jar_bytes": 250648102,
+  "jar_sha256": "b64f4feb3d571d6aad07f46d27125f0457490490bb97a9fb3acf4e38d969cccb",
   "released_caller_sha256": "61f0bf3bc72d584aebf28ed47e8da067edfb2cf8dc2bc90b3763d8ad7f9baad7",
   "released_collection_rows": {
     "variants": 0,
@@ -15,7 +15,8 @@
   "local_tests": {
     "org.jlinalg.cli.NanoSeqCliTest": 3,
     "org.jlinalg.cli.NanoSeqEfficiencyTest": 3,
-    "org.jlinalg.cli.NanoSeqNativeTest": 4
+    "org.jlinalg.cli.NanoSeqNativeTest": 4,
+    "org.jlinalg.cli.NanoSeqPipelineTest": 2
   },
   "packaged_cases": {
     "released-collector": {
@@ -31,6 +32,10 @@
       "exit_code": 0
     },
     "missing-substitution-runtime": {
+      "status": "skipped",
+      "exit_code": 3
+    },
+    "missing-workflow-input": {
       "status": "skipped",
       "exit_code": 3
     },
@@ -63,26 +68,28 @@
       "exit_code": 2
     }
   },
-  "source_commit": "09e6d0f088ef0e435ba8ab4ca84739d1980032a1",
+  "source_commit": "ecbf8318340b34ce88c1113d0e5227483c273bbb",
   "source_sha256": {
     "docs/literature/nanoseq/NATIVE.md": "d53b19f1c09a19f4cd6b9522831c6b6a8a4801685a5c0686f8c8a7d3685abe3b",
-    "docs/literature/nanoseq/WORKFLOW.md": "d2ce213bff8f16e44f6d24dfd20a959859570e90ac4f1f233ec0ee0e2e3cd1a7",
+    "docs/literature/nanoseq/WORKFLOW.md": "24c4c8cb0a3e9b05470746ce7308561e17c3f3ec38cc79d2b730b7b6f30c3371",
     "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "7e4264c038c5eea858c9c0ae3f066f3644350d06a2fe9320d3520c25aca6bcc4",
-    "src/main/java/org/jlinalg/cli/NanoSeqCli.java": "36aa1a1de911a9ea5ebc8cbc1cb47d28ae0ef27d38719aa383130e7ac988a98a",
+    "src/main/java/org/jlinalg/cli/NanoSeqCli.java": "fad4bd319d0b95be54e41cbe41a553c5ebde147c2580188ed7c28854de821305",
     "src/main/java/org/jlinalg/cli/NanoSeqCollect.java": "12e3b2fb44035b1abe4146a914c37e295c224dc0420504d4f6ab7b7a95e5727d",
     "src/main/java/org/jlinalg/cli/NanoSeqEfficiency.java": "3e9b6429f6caded7fb214bd57348e8bcb21f6009015ec1eb05dc3c478927e875",
     "src/main/java/org/jlinalg/cli/NanoSeqNative.java": "d3284c3b21bcfd1e442419dd2141d17e5997944f4862badad2f794957da8f825",
-    "src/main/java/org/jlinalg/cli/NanoSeqOriginal.java": "bcbbf093d87e8fb652d5411886647a089aaf1005e54b9ff5777263e3523e912b",
+    "src/main/java/org/jlinalg/cli/NanoSeqOriginal.java": "bd126a6594805f6b8b3732551e7249070b17d02cc5edd6f32c98bc3dc2258dfb",
+    "src/main/java/org/jlinalg/cli/NanoSeqPipeline.java": "075c2a88be079670bea00027384e662dff1fd4e690f8917e09b52b910dc9c6a4",
     "src/test/java/org/jlinalg/cli/NanoSeqCliTest.java": "75eb1a5eca9a4f87869cd90adf5ace0cddacface8b4a1c02867b7fb99b6c5e7e",
     "src/test/java/org/jlinalg/cli/NanoSeqEfficiencyTest.java": "a451368e65d9c9eb47de59c0d821d7cf81070f40c188fbda6f6adb61134b09e7",
     "src/test/java/org/jlinalg/cli/NanoSeqNativeTest.java": "29acb64ddcc13027feb774f761cabb2fbaffced65eea6c0a8d0caa4016642b41",
-    "tools/literature/nanoseq/qualify_package.py": "da58b34fe3f431f28e2ae508ead1d35587145dd90babd34d77d6c00a822782be"
+    "src/test/java/org/jlinalg/cli/NanoSeqPipelineTest.java": "842a333a33af2dc7e413ae4c47a389e589fc12e5392792852ee39fe60763f8e8",
+    "tools/literature/nanoseq/qualify_package.py": "bb9ba4600a399821b8cd34557c9b113505e95c77531c6202280c989bf533dc53"
   },
   "compiler": "Eclipse Adoptium JDK 21.0.4",
   "gradle_version": "9.7.1",
   "tested_jar_class_hashes": {
-    "org/jlinalg/cli/NanoSeqCli$1.class": "e39aa4efb55f5643adec8e6f7d1b71ef3ee63a3ace57c678e587b2fdbfd2da05",
-    "org/jlinalg/cli/NanoSeqCli.class": "363fe4412328b98d8e9268fc915789e58658370d6e253e3856dbefb2b46fe5f4",
+    "org/jlinalg/cli/NanoSeqCli$1.class": "1903af398ca842145e97746ffde6b6168b1ca26148008aad4cf1f3effa51d3b0",
+    "org/jlinalg/cli/NanoSeqCli.class": "c57e88d4594e70268bd53ea60b7742886679faf36cc841239218caeab0199255",
     "org/jlinalg/cli/NanoSeqCollect.class": "923bb5a6e1a16d6a054e4f2997672ff3a16868b7a2434ebb928d356ecfe7771d",
     "org/jlinalg/cli/NanoSeqEfficiency$Reads.class": "1f19d17f88818b77f6063db64e387c339d353412d68e3b19db0d31e381fe3fe3",
     "org/jlinalg/cli/NanoSeqEfficiency.class": "9ec2c3a33f3c4b3765f191f3186f5de256a3722a90de5ec602d36fcd990c2fea",
@@ -91,6 +98,13 @@
     "org/jlinalg/cli/NanoSeqNative$Spectrum.class": "dce76b674d83a18cfb42d67f0202136e8826df911ca8f6a71c2b9f6d2f5fce59",
     "org/jlinalg/cli/NanoSeqNative.class": "ff566a2b1d7ca0c09450921162fe537ca7307c0bed8b460c8fab7505b98b1dcd",
     "org/jlinalg/cli/NanoSeqOriginal$Missing.class": "a1d00a77eb419e7437c9a324357d5007a031316008b15c4f8ed1ccf30bb84a98",
-    "org/jlinalg/cli/NanoSeqOriginal.class": "9f7248799fceee80f3814f0ff97a59bd7f5c352cef9d253e343e33001d7e3c0c"
+    "org/jlinalg/cli/NanoSeqOriginal.class": "b80bbcdaf56b01a40e709016afcf6d3a82a0ed55107915606d868e60f64b89e6",
+    "org/jlinalg/cli/NanoSeqPipeline.class": "fea0b1eb0508f0605de8198687e0dbc31fc7a9850706294a6beedb7138c73d45"
+  },
+  "previous_regional_package": {
+    "jar_sha256": "edbba1fb5e0fb35a586f85664c77cd81f902bcec39f61a20ee1a7036cd3d4317",
+    "source_commit": "09e6d0f088ef0e435ba8ab4ca84739d1980032a1",
+    "qualification_commit": "178a8098bdad056a2604c4453834648e9258da90",
+    "commands": 8
   }
 }

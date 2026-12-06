@@ -73,7 +73,7 @@ def vcf(left, right, indexed=False):
     r["pass"] = sum(x.split("\t")[6] == "PASS" for x in a)
     if indexed:
         for path, rows in ((left,a),(right,b)):
-            region = subprocess.check_output(["bcftools","view","-H","-r","1:1000000-1005001",str(path)],text=True)
+            region = subprocess.check_output(["tabix",str(path),"1:1000000-1005001"],text=True)
             check(Counter(region.splitlines()) == Counter(rows), "Regional indexed query lost or changed a VCF record")
         r["tabix_region_all_records_equal"] = True
     return r

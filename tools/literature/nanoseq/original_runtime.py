@@ -64,6 +64,7 @@ def main():
     p.add_argument("--work",required=True,type=Path);p.add_argument("--out",type=Path,required=True)
     p.add_argument("--install",action="store_true")
     a=p.parse_args();prefix=a.prefix.resolve();w=a.work.resolve();refs=a.refs.resolve();obtain(refs)
+    w.mkdir(parents=True,exist_ok=True)
     if a.install:install(refs,prefix,w/"build")
     check=w/"official-tests";check.mkdir(parents=True)
     src=restore_source(refs/"NanoSeq-3.5.5.tar.gz",check)
