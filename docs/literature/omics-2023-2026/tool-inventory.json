@@ -37675,21 +37675,43 @@
     "name": "Yak",
     "pattern": "(?<![A-Za-z0-9_])(?:Yak(?=\\s*\\(?\\s*(?:v\\.?\\s*)?0\\.))(?![A-Za-z0-9_])",
     "role": "K-mer-based haplotype separation error evaluation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/YakCli.java",
+    "coverage_note": "Native Java counts canonical k-mers into interoperable Yak databases and evaluates assembly phasing using parent-specific k-mer streaks. Reports include per-contig parental votes and transitions, optional fragment and switch locations, and aggregate switch and Hamming error counts and denominators. The original-command adapters run a supplied Yak executable.",
     "paper_count": 2,
     "papers": [
       "P164",
       "P235"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/YakCli.java",
+    "implementation_scope": "Native Java counts canonical k-mers into interoperable Yak databases and evaluates assembly phasing using parent-specific k-mer streaks. Reports include per-contig parental votes and transitions, optional fragment and switch locations, and aggregate switch and Hamming error counts and denominators. The original-command adapters run a supplied Yak executable.",
+    "validation_note": "SKIP3 indicates a missing input or original executable. Provide both parental databases, the assembly and a supported upstream binary for the original commands. For FAIL2, check the k-mer lengths, database format and counters, then retry in a new output directory. A zero switch or Hamming denominator gives an undefined rate; inspect informative votes before interpreting it.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "public_commands": [
+      "yak count",
+      "yak trioeval",
+      "yak count-original",
+      "yak trioeval-original"
+    ],
+    "native_commands": [
+      "yak count",
+      "yak trioeval"
+    ],
+    "upstream_commands": [
+      "yak count-original",
+      "yak trioeval-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/yak/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/yak/SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/yak/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "exome-germline-single-sample",

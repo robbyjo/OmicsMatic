@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "publication_commit": "6de298e45faf37de79d84e7934cdec683befc1ee",
+  "study_comparison_sha256": "bc75644e14ae62765a2a36bc6e1a8ded0f97de78103823ce8cc626697d3ddbc9",
+  "reference_receipt_sha256": "56ccdb1568634ec701e9d4eaf1cd8dc4dae86d5becffa4567f96db904cdb491d",
+  "removed_paths": [
+    "/tmp/omicsmatic-yak-study-20261206",
+    "unused empty P164 input directory under the private study root"
+  ],
+  "removed_regular_files": 238,
+  "removed_directories": 9,
+  "removed_allocated_bytes": 596148224,
+  "free_bytes_before": 1689341124608,
+  "free_bytes_after": 1689937195008,
+  "measured_free_space_change_bytes": 596070400,
+  "recovery": {
+    "public_originals": 16,
+    "pinned_original_bytes": 316308665,
+    "restore": "Use the exact generation-bound restore vectors in STUDY-REFERENCES.json. The snapshot matched every verified source SHA-256 and size at retirement."
+  },
+  "retained": {
+    "private_study_files": 244,
+    "private_study_bytes": 8264328412,
+    "verification": "Each retained scientific file was hashed into a private recovery manifest. All original sizes and modification times and both installed upstream Yak binaries were rechecked after removal."
+  },
+  "checks": [
+    "Fixed absolute temporary root, same filesystem, owned entries, no symlinks, no nested version-control checkout and no active reader verified.",
+    "Retired both temporary Hifiasm builds, original archives after verified GCS readback, tested duplicate data restores, staging, reference conversion and copied scripts.",
+    "Scientific inputs, regional analyses, final comparison outputs, separate study-file manifest and both versioned Yak executables remain."
+  ]
+}

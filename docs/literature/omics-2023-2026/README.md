@@ -1,3 +1,17 @@
+# Yak parental k-mer counting and phasing accuracy
+
+250 papers · 572 named tools · 311 validated families (80 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 240 missing labels.
+
+Native Java counts canonical k-mers into interoperable Yak databases and evaluates assembly phasing using parent-specific k-mer streaks. Reports include per-contig parental votes and transitions, optional fragment and switch locations, and aggregate switch and Hamming error counts and denominators. The original-command adapters run a supplied Yak executable.
+
+**Warnings and required actions**
+
+SKIP3 indicates a missing input or original executable. Provide both parental databases, the assembly and a supported upstream binary for the original commands. For FAIL2, check the k-mer lengths, database format and counters, then retry in a new output directory. A zero switch or Hamming denominator gives an undefined rate; inspect informative votes before interpreting it.
+
+[Command and comparison results](../../literature/yak/WORKFLOW.md)
+
+---
+
 # Legacy SnapATAC accessibility and gene–peak associations
 
 250 papers · 572 named tools · 310 validated families (79 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 241 missing labels.

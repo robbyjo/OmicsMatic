@@ -74105,7 +74105,7 @@
       {
         "tool_id": "yak",
         "tool": "Yak",
-        "analysis_role": "K-mer-based haplotype separation error evaluation",
+        "analysis_role": "Parental k-mer counting and haplotype separation error evaluation",
         "evidence_section": "Methods / Assembly evaluation",
         "evidence_paragraph_index": 34,
         "matched_text": "Yak",
@@ -74115,9 +74115,14 @@
         "version_reported_near_name": "0.1-r66-dirty",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "894b847e78c6bf18abe3805169895d99c944ef49fc673099fb8cce1d9ae717f9",
-        "use_summary": "Ran trioeval against parental Illumina k-mer spectra to estimate haplotype switch and Hamming errors.",
+        "use_summary": "Generated parental k-mer databases from strain-specific Illumina reads for Hifiasm with Yak v0.1-r66-dirty. Used its trioeval command to estimate switch and Hamming errors in the phased assemblies.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597820/ (section: Methods / Assembly evaluation)",
-        "implementation_scope_note": "The exact upstream method, reference inputs and assembly curation decisions remain pending; native sequence transformations alone do not implement this workflow."
+        "implementation_scope_note": "The study built parental spectra from strain-specific short reads with Yak r66 and used trioeval to assess haplotype separation. Validation compared reference-chromosome spectra and final chromosome reports. The authors reported rates for earlier draft assemblies.",
+        "source_role_qualification": {
+          "record": "docs/literature/yak/SOURCE-ROLES.json",
+          "original_comparison": "docs/literature/yak/ORIGINAL-COMPARISON.json",
+          "study_comparison": "docs/literature/yak/STUDY-COMPARISON.json"
+        }
       },
       {
         "tool_id": "star",
@@ -100906,7 +100911,7 @@
       {
         "tool_id": "yak",
         "tool": "Yak",
-        "analysis_role": "Parental k-mer databases for trio phasing",
+        "analysis_role": "Parental k-mer database construction for assembly phasing",
         "evidence_section": "Material and methods / Long-read sequence assembly and QC",
         "evidence_paragraph_index": 4,
         "matched_text": "yak",
@@ -100916,12 +100921,17 @@
         "version_reported_near_name": "0.1",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "65fd96ce40de72bb72b41fffa2caab799aa30131c5f3c547093d3355b0e8a263",
-        "use_summary": "For three HGSVC trios, yak built paternal and maternal k-mer databases from parental short reads. hifiasm used the databases to phase contigs in the child's assembly.",
+        "use_summary": "Built paternal and maternal k-mer databases from parental short reads with Yak v0.1 in three HGSVC trios. Hifiasm used those databases for contig phasing in each child's assembly.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (section: Material and methods / Long-read sequence assembly and QC)",
-        "implementation_scope_note": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
+        "implementation_scope_note": "Yak supplied parental short-read k-mer databases for three HGSVC trios. Hifiasm performed parental phasing. Validation compared six parental read subsets and a regional child assembly at both source tags. The historical Yak command and settings were unreported.",
         "source_role_qualification": {
-          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/yak/SOURCE-ROLES.json",
+          "original_comparison": "docs/literature/yak/ORIGINAL-COMPARISON.json",
+          "study_comparison": "docs/literature/yak/STUDY-COMPARISON.json",
+          "previous_source_review": {
+            "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+            "attribution": "individually reviewed primary study"
+          }
         }
       },
       {

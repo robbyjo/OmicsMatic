@@ -1,3 +1,17 @@
+# Yak parental k-mer counting and phasing accuracy
+
+250 papers · 572 named tools · 311 validated families (80 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 240 missing labels.
+
+Native Java counts canonical k-mers into interoperable Yak databases and evaluates assembly phasing using parent-specific k-mer streaks. Reports include per-contig parental votes and transitions, optional fragment and switch locations, and aggregate switch and Hamming error counts and denominators. The original-command adapters run a supplied Yak executable.
+
+**Warnings and required actions**
+
+SKIP3 indicates a missing input or original executable. Provide both parental databases, the assembly and a supported upstream binary for the original commands. For FAIL2, check the k-mer lengths, database format and counters, then retry in a new output directory. A zero switch or Hamming denominator gives an undefined rate; inspect informative votes before interpreting it.
+
+[Command and comparison results](../../literature/yak/WORKFLOW.md)
+
+---
+
 # Legacy SnapATAC accessibility and gene–peak associations
 
 250 papers · 572 named tools · 310 validated families (79 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 241 missing labels.
@@ -6027,7 +6041,7 @@ Nature Genetics · 2025-10-21 · [DOI](https://doi.org/10.1038/s41588-025-02367-
 | SyRI | The authors aligned C57BL/6J and CAST/EiJ assemblies with minimap2 2.21, sorted and indexed BAMs using samtools 1.10 and called inversions with SyRI 1.6.3. They screened repetitive calls, reviewed dotplots and excluded inversions covered at least 95% by L1 models. | Methods / Inversions methods |
 | Verkko | The authors assembled HiFi and nanopore reads in Verkko 1.3.1 with parental haplotype-specific k-mers prepared using Merqury in homopolymer-compressed space. They compared read subsets and assembly quality before selecting base assemblies for subsequent curation. | Methods / Assembly evaluation |
 | Winnowmap | Compared chromosome assemblies and required HiFi/ONT reads spanning manual sequence integration boundaries to support assembly curation. | Methods / Assembly evaluation |
-| Yak | Ran trioeval against parental Illumina k-mer spectra to estimate haplotype switch and Hamming errors. | Methods / Assembly evaluation |
+| Yak | Generated parental k-mer databases from strain-specific Illumina reads for Hifiasm with Yak v0.1-r66-dirty. Used its trioeval command to estimate switch and Hamming errors in the phased assemblies. | Methods / Assembly evaluation |
 
 XML SHA-256: `0a78a7fb735b5d918f9351cd3f354dacb9cdc0e3a00dde991721c385fe79fb97`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -7405,7 +7419,7 @@ American Journal of Human Genetics · 2024-07-10 · [DOI](https://doi.org/10.101
 | STREME | Detected H3-associated k-mers in intronic MUC5AC VNTR sequences with STREME from MEME Suite 5.5.4. | Material and methods / NHP allele alignments and intronic VNTR analysis |
 | Strobealign | Strobealign 0.11.0 was the short-read mapper in Locityper 0.10.9 for MUC5AC and MUC5B haplogroup genotyping. The study built a panel of 198 haplotypes from 99 diploid genomes. Locityper used the alignments to infer genotypes. | Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper |
 | Verkko | The mucin study used six previously generated Primate T2T assemblies built with Verkko 2.0 from HiFi and ultra-long nanopore reads. These assemblies supplied sequence for comparison of the mucin region. | Material and methods / Long-read sequence assembly and QC |
-| Yak | For three HGSVC trios, yak built paternal and maternal k-mer databases from parental short reads. hifiasm used the databases to phase contigs in the child's assembly. | Material and methods / Long-read sequence assembly and QC |
+| Yak | Built paternal and maternal k-mer databases from parental short reads with Yak v0.1 in three HGSVC trios. Hifiasm used those databases for contig phasing in each child's assembly. | Material and methods / Long-read sequence assembly and QC |
 
 XML SHA-256: `20c83444997cdaf2df0fa3c4774c3ff01f898ece45ec04463618a0ec5268ffe1`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 

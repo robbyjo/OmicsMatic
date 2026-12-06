@@ -1,3 +1,17 @@
+# Yak parental k-mer counting and phasing accuracy
+
+250 papers · 572 named tools · 311 validated families (80 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 240 missing labels.
+
+Native Java counts canonical k-mers into interoperable Yak databases and evaluates assembly phasing using parent-specific k-mer streaks. Reports include per-contig parental votes and transitions, optional fragment and switch locations, and aggregate switch and Hamming error counts and denominators. The original-command adapters run a supplied Yak executable.
+
+**Warnings and required actions**
+
+SKIP3 indicates a missing input or original executable. Provide both parental databases, the assembly and a supported upstream binary for the original commands. For FAIL2, check the k-mer lengths, database format and counters, then retry in a new output directory. A zero switch or Hamming denominator gives an undefined rate; inspect informative votes before interpreting it.
+
+[Command and comparison results](../../literature/yak/WORKFLOW.md)
+
+---
+
 # Legacy SnapATAC accessibility and gene–peak associations
 
 250 papers · 572 named tools · 310 validated families (79 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 241 missing labels.
@@ -2749,7 +2763,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | variancePartition | 2 | upstream-adapter-validated | Native single-predictor fractions, variancePartition 1.33.11 mixed and weighted models, and the original 1.24.0 repeated-measures dream count workflow. |
 | Vireo | 2 | upstream-adapter-validated | Original Vireo 0.5.8 estimates donor and doublet probabilities from pooled allele counts, with a complete, partial or absent donor reference. Java exports its singlets with the original barcode suffixes. |
 | WashU Epigenome Browser | 2 | missing | A tested implementation of this paper's workflow remains pending. |
-| Yak | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
+| Yak | 2 | native-subset-validated | Native Java counts canonical k-mers into interoperable Yak databases and evaluates assembly phasing using parent-specific k-mer streaks. Reports include per-contig parental votes and transitions, optional fragment and switch locations, and aggregate switch and Hamming error counts and denominators. The original-command adapters run a supplied Yak executable. |
 | ABI SDS software | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | AdmixturePlotter | 1 | missing | Explicitly named alongside ADMIXTURE in P002;separate implementation and helper-specific settings remain open. |
 | Alistat | 1 | missing | A tested implementation of this paper's workflow remains pending. |
