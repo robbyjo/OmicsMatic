@@ -29,20 +29,36 @@ final class NfcoreDeseq126Runtime {
     private final Map<String, Pin> guards;
     private final Pin workerPin;
     private final NextflowProcess.Limits limits;
+    private final NfcoreLegacyOci oci;
 
     NfcoreDeseq126Runtime(Path home, Path image, Path root, NextflowProcess.Limits limits) throws IOException {
-        if (!System.getProperty("os.name").equals("Linux")) throw new NextflowProcess.Unavailable("Original DESeq2 postfit inspection requires Linux Java, the pinned private Apptainer runtime and original ChIP-seq1.2.1 image. Analysis skipped.");
-        this.root = directory(root); this.home = home.toAbsolutePath().normalize(); this.image = image.toAbsolutePath().normalize(); this.limits = limits;
-        if (!Files.exists(this.home, LinkOption.NOFOLLOW_LINKS) || !Files.exists(this.image, LinkOption.NOFOLLOW_LINKS)) throw new NextflowProcess.Unavailable("Pinned Apptainer home or original image is missing. Install/download the permitted exact prerequisites separately and retry a NEW audit directory. Analysis skipped.");
-        for (String name : List.of("/usr/bin/setsid", "/usr/bin/prlimit", "/bin/bash", "/usr/bin/realpath", "/usr/bin/uname"))
-            if (!Files.isExecutable(Path.of(name))) throw new NextflowProcess.Unavailable("Required Linux executable is missing or forbidden: " + name + ". Install it if permitted; analysis skipped.");
-        if (!System.getProperty("os.arch").equals("amd64") && !System.getProperty("os.arch").equals("x86_64")) throw new NextflowProcess.Unavailable("Pinned original image/runtime require x86_64 Linux. Analysis skipped.");
-        directory(this.home);
-        if (this.root.startsWith(this.home) || this.home.startsWith(this.root) || this.image.startsWith(this.root)) throw new IOException("Audit workspace, runtime and image must be disjoint");
-        for (Path path : List.of(this.root, this.home, this.image)) if (path.toString().chars().anyMatch(c -> c < 32 || c == 127 || c == ':' || c == ',')) throw new IOException("Container path cannot be represented by exact bind arguments; no path escaping inferred");
-        byte[] raw = resource("runtime-inventory.json", 1048576);
-        if (!new Pin(raw.length, sha(raw)).equals(INVENTORY)) throw new IOException("Private runtime inventory resource differs");
-        inventory = object(SimpleJson.parse(utf8(raw)));
+        this(home, image, root, limits, false);
+    }
+    NfcoreDeseq126Runtime(Path ociHome, Path root, NextflowProcess.Limits limits) throws IOException {
+        this(ociHome, null, root, limits, true);
+    }
+    private NfcoreDeseq126Runtime(Path home, Path image, Path root, NextflowProcess.Limits limits, boolean userspace) throws IOException {
+        this.root = directory(root);
+        this.home = home.toAbsolutePath().normalize();
+        this.image = userspace ? null : image.toAbsolutePath().normalize();
+        this.limits = limits;
+        if (userspace) {
+            oci = new NfcoreLegacyOci("chipseq", this.home, this.root, limits);
+            inventory = Map.of();
+        } else {
+            oci = null;
+            if (!System.getProperty("os.name").equals("Linux")) throw new NextflowProcess.Unavailable("Original DESeq2 postfit inspection requires Linux Java, the pinned private Apptainer runtime and original ChIP-seq1.2.1 image. Analysis skipped.");
+            if (!Files.exists(this.home, LinkOption.NOFOLLOW_LINKS) || !Files.exists(this.image, LinkOption.NOFOLLOW_LINKS)) throw new NextflowProcess.Unavailable("Pinned Apptainer home or original image is missing. Install/download the permitted exact prerequisites separately and retry a NEW audit directory. Analysis skipped.");
+            for (String name : List.of("/usr/bin/setsid", "/usr/bin/prlimit", "/bin/bash", "/usr/bin/realpath", "/usr/bin/uname"))
+                if (!Files.isExecutable(Path.of(name))) throw new NextflowProcess.Unavailable("Required Linux executable is missing or forbidden: " + name + ". Install it if permitted; analysis skipped.");
+            if (!System.getProperty("os.arch").equals("amd64") && !System.getProperty("os.arch").equals("x86_64")) throw new NextflowProcess.Unavailable("Pinned original image/runtime require x86_64 Linux. Analysis skipped.");
+            directory(this.home);
+            if (this.root.startsWith(this.home) || this.home.startsWith(this.root) || this.image.startsWith(this.root)) throw new IOException("Audit workspace, runtime and image must be disjoint");
+            for (Path path : List.of(this.root, this.home, this.image)) if (path.toString().chars().anyMatch(c -> c < 32 || c == 127 || c == ':' || c == ',')) throw new IOException("Container path cannot be represented by exact bind arguments; no path escaping inferred");
+            byte[] raw = resource("runtime-inventory.json", 1048576);
+            if (!new Pin(raw.length, sha(raw)).equals(INVENTORY)) throw new IOException("Private runtime inventory resource differs");
+            inventory = object(SimpleJson.parse(utf8(raw)));
+        }
         byte[] profileRaw = resource("worker-lock.json", 1048576);
         if (!new Pin(profileRaw.length, sha(profileRaw)).equals(PROFILE)) throw new IOException("Original postfit source-lock resource differs");
         Map<?, ?> profile = object(SimpleJson.parse(utf8(profileRaw)));
@@ -58,7 +74,16 @@ final class NfcoreDeseq126Runtime {
         verify();
     }
 
+    void finish() throws IOException {
+        if (oci != null) oci.finish();
+        verify();
+    }
+
     void health() throws IOException {
+        if (oci != null) {
+            oci.health();
+            return;
+        }
         var version = NfcoreProcess.executeSession(List.of(home.resolve("bin/apptainer").toString(), "version"), environment(), root.resolve("version-process"), root, root, limits, this::verify, () -> { });
         if (!utf8(bytes(version.stdout(), 1024)).equals("1.5.5-1\n")) throw new IOException("Original Apptainer literal provider version differs; no build suffix stripped");
         try { NfcoreProcess.executeSession(container(List.of("/bin/true")), environment(), root.resolve("container-health"), root, root, limits, this::verify, () -> { }); }
@@ -103,6 +128,11 @@ final class NfcoreDeseq126Runtime {
         if (!pin(target, 1000000000L, () -> { }).equals(before) || !pin(source, 1000000000L, () -> { }).equals(before)) throw new IOException("Original worker input changed during complete staging"); return target;
     }
     void verify() throws IOException {
+        if (oci != null) {
+            oci.verify();
+            if (!pin(worker, 1048576, () -> { }).equals(workerPin)) throw new IOException("Original postfit worker changed");
+            return;
+        }
         directory(home);
         var seen = new HashSet<String>();
         Files.walkFileTree(home, new SimpleFileVisitor<>() {
@@ -130,9 +160,16 @@ final class NfcoreDeseq126Runtime {
         if (!pin(image, IMAGE.bytes(), () -> { }).equals(IMAGE) || !pin(worker, 1048576, () -> { }).equals(workerPin)) throw new IOException("Original image or postfit worker integrity differs");
     }
     private List<String> container(List<String> command) {
+        if (oci != null) {
+            var result = new ArrayList<String>(command.size() + 1);
+            result.add(home.resolve("bin/exec").toString());
+            result.addAll(command);
+            return result;
+        }
         var result = new ArrayList<>(List.of(home.resolve("bin/apptainer").toString(), "exec", "--userns", "--no-home", "--pid", "--cleanenv", "-B", root + ":" + root, image.toString())); result.addAll(command); return result;
     }
     private Map<String, String> environment() {
+        if (oci != null) return NfcoreLegacyOci.environment();
         return Map.of("PATH", "/usr/bin:/bin", "LANG", "C.UTF-8", "LC_ALL", "C.UTF-8", "APPTAINER_CACHEDIR", root.resolve("container-cache").toString(), "APPTAINER_TMPDIR", root.resolve("container-tmp").toString(), "APPTAINERENV_LC_ALL", "C.UTF-8", "APPTAINERENV_LANG", "C.UTF-8");
     }
     private static byte[] resource(String name, int max) throws IOException {

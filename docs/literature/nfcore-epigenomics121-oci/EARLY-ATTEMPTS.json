@@ -1,0 +1,17 @@
+{
+  "scope": "Diagnostic synthetic controls for nf-core/chipseq and nf-core/atacseq 1.2.1, prior to the final matched broad-peak executions.",
+  "scientific_qualification": false,
+  "cases": [
+    {"pipeline":"nf-core/atacseq","input_profile":"low","layout":"paired","peak_mode":"narrow","exit_code":0,"completed":84,"failed":4,"aborted":0,"failure":"MERGED_LIB_PRESEQ failed in all four libraries. The greatest observed fragment copy count was 2. Preseq requires at least 4. Nextflow ignored these errors."},
+    {"pipeline":"nf-core/atacseq","input_profile":"amplified","layout":"paired","peak_mode":"narrow","exit_code":0,"completed":87,"failed":1,"aborted":0,"failure":"MERGED_LIB_PRESEQ failed for A_R1 because the original rational approximation exceeded its defect limit. Nextflow ignored the error."},
+    {"pipeline":"nf-core/chipseq","input_profile":"low","layout":"paired","peak_mode":"narrow","exit_code":1,"completed":50,"failed":4,"aborted":4,"failure":"Four PRESEQ tasks failed and four PHANTOMPEAKQUALTOOLS tasks waited for local R workers. The obsolete attempt was terminated after confirming its exact owned processes. No descendants remained."},
+    {"pipeline":"nf-core/chipseq","input_profile":"amplified","layout":"paired","peak_mode":"narrow","exit_code":1,"completed":60,"failed":3,"aborted":4,"failure":"Three PRESEQ tasks exceeded the original approximation's defect limit and four PHANTOMPEAKQUALTOOLS tasks waited for local R workers. The obsolete attempt was terminated after confirming its exact owned processes. No descendants remained."}
+  ],
+  "runtime_corrections": [
+    {"issue":"The image's fontconfig wrote a font-directory UUID and a binary cache during plotting.","resolution":"Copy the original image's font directory and cache into a unique temporary directory for each command, then bind the copies at their normal guest paths."},
+    {"issue":"The original registry image has no /etc/hosts. Local PSOCK workers could not resolve localhost under the first two launcher revisions.","resolution":"Bind a deterministic loopback-only hosts file for each original command. The final scientific canary resolves localhost, starts two original R PSOCK workers, verifies independent worker results and closes the cluster."},
+    {"issue":"The historical Apptainer profile needs an allowed user namespace. This host's unprivileged uid-map probe returned Operation not permitted.","resolution":"The additional qualified PRoot profile uses the original OCI layers in user space. The Apptainer profile retains its original prerequisite check."}
+  ],
+  "positive_control_design":"The final synthetic positive control uses a finite geometric frequency spectrum. Five candidate spectra passed the original default seed-1 preseq lc_extrap histogram test, including the selected parameter 0.5. The original workflow runs its normal BAM-level Preseq process.",
+  "user_action":"Inspect task-level failures even if Nextflow exits zero. For an inadequate real library, report the missing complexity curve, review the original library depth and duplicate-count spectrum, and use an appropriate real library for a new run. Synthetic data in these controls are reproducible with original_control.py."
+}

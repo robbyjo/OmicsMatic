@@ -22782,8 +22782,8 @@
     "pattern": "(?<![A-Za-z0-9_])(?:nf[- ]core)(?![A-Za-z0-9_])",
     "role": "Reusable sequencing analysis pipelines",
     "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "existing_source": "src/main/java/org/jlinalg/cli/NfcoreToolsCli.java",
+    "coverage_note": "OmicsMatic runs the original nf-core/chipseq and nf-core/atacseq 1.2.1 workflows through release-specific commands and verifies their returned results. The source and both release-specific commands are available. The two complete original-versus-packaged peak comparisons must pass before the catalog awards a validated family.",
     "paper_count": 6,
     "papers": [
       "P002",
@@ -22794,9 +22794,9 @@
       "P228"
     ],
     "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/NfcoreToolsCli.java",
+    "implementation_scope": "OmicsMatic runs the original nf-core/chipseq and nf-core/atacseq 1.2.1 workflows through release-specific commands and verifies their returned results. The source and both release-specific commands are available. The two complete original-versus-packaged peak comparisons must pass before the catalog awards a validated family.",
+    "validation_note": "Use the documented matching workflow, Linux runtime, library layout and reference. A P169 peak replay requires controlled EGA reads, the corresponding author BEDs, and a verified assembly and file mapping. The other five nf-core study entries retain their own requirements.",
     "paper_role_qualification": {
       "P002": {
         "paper_id": "P002",
@@ -23144,7 +23144,22 @@
       }
     },
     "source_review_qualification": "docs/literature/nfcore-reviewed-source-audit/ROLES.json",
-    "source_review_status": "six-primary-source-role-reviews; runtime-family-admission-open"
+    "source_review_status": "six-primary-source-role-reviews; runtime-family-admission-open",
+    "implementation_sources": {
+      "chipseq": "src/main/java/org/jlinalg/cli/NfcoreChipseqToolsCli.java",
+      "atacseq": "src/main/java/org/jlinalg/cli/NfcoreAtacseq121Cli.java"
+    },
+    "current_documentation": "docs/literature/nfcore-epigenomics121-oci/CATALOG-SCOPE.json",
+    "current_qualification": null,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "public_commands": [
+      "nfcore-tools CHIPSEQ-1.2.1",
+      "nfcore-tools ATACSEQ-1.2.1"
+    ],
+    "new_scoped_integration_credit": 0,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "tsne",

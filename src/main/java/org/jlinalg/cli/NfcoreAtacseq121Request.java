@@ -20,16 +20,27 @@ final class NfcoreAtacseq121Request {
     static final String ENGINE = "linux-x86_64-nextflow-21.04.1";
     static final String EXTERNAL = "// No institutional overrides selected; original scientific defaults remain in force.\n";
     private static final Pin SOURCE = new Pin(15062, "3d37ce495dd8feebeba2d1797de3584d0708b7aced25aa26a074fa9c931218c7");
-    record Request(Path recipe, Path containerHome, Path images, int cpus, long memoryBytes) { }
+    record Request(Path recipe, Path containerHome, Path images, int cpus, long memoryBytes) {
+        boolean userspace() { return images == null; }
+    }
     record Selection(NextflowRecipe.Request recipe, NfcoreAtacseq121Mappings.Design design, String peakType) { }
 
     static Request read(Path file) throws IOException {
         Map<?, ?> raw = object(json(file, 4194304));
-        keys(raw, "schema_version", "pipeline_profile", "engine_recipe", "container_home", "images", "executor_cpus", "executor_memory_bytes");
-        integer(raw.get("schema_version"), 1, 1);
+        boolean userspace = userspaceRequest(raw);
         if (!PROFILE.equals(text(raw.get("pipeline_profile")))) throw new NextflowProcess.Unavailable("Unsupported requested ATAC family/version. No edition is inferred or substituted; analysis skipped.");
-        return new Request(absolute(raw.get("engine_recipe")), absolute(raw.get("container_home")), absolute(raw.get("images")),
+        return new Request(absolute(raw.get("engine_recipe")), absolute(raw.get(userspace ? "oci_home" : "container_home")), userspace ? null : absolute(raw.get("images")),
             (int)integer(raw.get("executor_cpus"), 1, 1024), integer(raw.get("executor_memory_bytes"), 16777216, 1099511627776L));
+    }
+    static boolean userspaceRequest(Map<?, ?> raw) throws IOException {
+        boolean userspace = integer(raw.get("schema_version"), 1, 2) == 2;
+        if (userspace) {
+            keys(raw, "schema_version", "pipeline_profile", "engine_recipe", "execution_backend", "oci_home", "executor_cpus", "executor_memory_bytes");
+            NfcoreLegacyOci.validateBackend(raw);
+        } else {
+            keys(raw, "schema_version", "pipeline_profile", "engine_recipe", "container_home", "images", "executor_cpus", "executor_memory_bytes");
+        }
+        return userspace;
     }
     private static Path absolute(Object value) throws IOException {
         Path path = Path.of(text(value));
@@ -53,12 +64,13 @@ final class NfcoreAtacseq121Request {
         var recipe = NextflowRecipe.read(request.recipe());
         if (!Files.isDirectory(recipe.workflow().source())) throw new NextflowProcess.Unavailable("Original pinned ATAC source is missing. Download the permitted exact source separately; dependent analysis skipped.");
         if (!recipe.profile().equals(ENGINE)) throw new NextflowProcess.Unavailable("This ATAC1.2.1 execution profile selects exact Nextflow21.04.1. The paper's engine remains unreported; no other edition is substituted. Analysis skipped.");
-        if (!recipe.workflow().entrypoint().equals("main.nf") || !recipe.workflow().configs().equals(List.of("nextflow.config", "runtime/host.config")) || !recipe.workflow().profiles().equals(List.of("singularity")) || !recipe.requireTasks()) throw new IOException("Require complete primary-config order, original entrypoint, singularity profile and observed tasks");
+        if (!recipe.workflow().entrypoint().equals("main.nf") || !recipe.workflow().configs().equals(List.of("nextflow.config", "runtime/host.config")) || !recipe.workflow().profiles().equals(request.userspace() ? List.of() : List.of("singularity")) || !recipe.requireTasks()) throw new IOException("Require complete primary-config order, original entrypoint, selected runtime profile and observed tasks");
         Path bundle = recipe.sources().get("bundle");
         if (bundle == null || !recipe.workflow().source().startsWith(bundle) || recipe.sources().values().stream().anyMatch(path -> !path.startsWith(bundle))) throw new IOException("All source, design, reads and references must remain in one completely captured bundle");
         for (String name : tree(bundle, recipe.capture().files(), recipe.capture().bytes(), recipe.capture().fileBytes(), () -> { }).keySet())
             if (name.chars().anyMatch(c -> !(Character.isLetterOrDigit(c) || "/_.-".indexOf(c) >= 0))) throw new NextflowProcess.Unavailable("Original unquoted helper syntax cannot represent a captured input filename. Use NEW explicit staging paths and retain the original path mapping; dependent analysis skipped.");
-        if ((recipe.tools().size() != 1 && recipe.tools().size() != 2) || !recipe.tools().get(0).name().equals("singularity") || !recipe.tools().get(0).executable().equals(request.containerHome().resolve("bin/singularity")) || recipe.tools().size() == 2 && !recipe.tools().get(1).name().equals("dot")) throw new IOException("Require the admitted private singularity launcher and, optionally, an explicit dot visualization executable; no scientific host-PATH substitute");
+        String launcher = request.userspace() ? "exec" : "singularity";
+        if ((recipe.tools().size() != 1 && recipe.tools().size() != 2) || !recipe.tools().get(0).name().equals(launcher) || !recipe.tools().get(0).executable().equals(request.containerHome().resolve("bin").resolve(launcher)) || recipe.tools().size() == 2 && !recipe.tools().get(1).name().equals("dot")) throw new IOException("Require the selected runtime launcher and, optionally, an explicit dot visualization executable; no scientific host-PATH substitute");
         if (System.getProperty("os.name").equals("Linux") && Files.isExecutable(Path.of("/usr/bin/dot")) && recipe.tools().size() == 1) throw new NextflowProcess.Unavailable("Graphviz is present on the engine PATH but undeclared. Prepare a NEW request with --dot /usr/bin/dot so its exact executable identity is recorded; analysis skipped.");
         var expected = new HashSet<String>();
         for (var row : object(sourceLock().get("files")).entrySet()) {

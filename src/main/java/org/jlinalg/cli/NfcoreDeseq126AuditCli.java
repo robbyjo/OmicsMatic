@@ -21,17 +21,22 @@ public final class NfcoreDeseq126AuditCli {
     private NfcoreDeseq126AuditCli() { }
     private static final String ACTION = "Required action: inspect WARNINGS.md, audit.json, every process/process.stderr and the original warning/session files. This is a DESeq2 postfit component audit: no negative-binomial refit, independent rlog/vst recomputation, whole-pipeline, biological or paper admission; zero nf-core tool credit. Preserve originals and failed attempts. SKIP3 means a missing/forbidden prerequisite: install the exact permitted runtime/image separately, or use an allowed Linux environment, then retry a NEW output path. FAIL2 means no component result: inspect the named integrity, input, process, capacity or numeric discrepancy; correct its cause and retry a NEW path. Hashes establish integrity, not execution authenticity.";
     private static final String COORDINATES = "WARNING: Original ChIP-seq1.2.1 copies BED zero-based Start unchanged into SAF; featureCounts treats SAF positions inclusively. This audit preserves that convention and Length=End-Start+1. Any coordinate conversion requires a separate declared analysis with originals retained.";
-    private static final Set<String> REQUIRED = Set.of("--engine-result", "--peak-type", "--min-replicates", "--read-mode", "--container-home", "--image", "--out");
+    private static final Set<String> REQUIRED = Set.of("--engine-result", "--peak-type", "--min-replicates", "--read-mode", "--out");
+    private static final Set<String> RUNTIME_OPTIONS = Set.of("--container-home", "--image", "--oci-home");
     private static final Set<String> CAPACITIES = Set.of("--wall-seconds", "--address-space-bytes", "--cpu-seconds", "--file-bytes", "--open-files", "--workspace-bytes", "--files", "--processes", "--threads", "--sampled-rss-bytes", "--poll-ms");
     public static void main(String[] args) {
         Path out = null; boolean owned = false; int code = 2;
         try {
             if (args.length == 1 && args[0].equals("--help")) {
-                emit(System.out, "--engine-result COMPLETE_SESSION_OR_ATTEMPT --peak-type broadPeak|narrowPeak --min-replicates POSITIVE_SOURCE_VALUE --read-mode paired|single --container-home PINNED_APPTAINER_HOME --image ORIGINAL_CHIPSEQ121_SIF --out NEW_DIRECTORY\nOptional explicit capacities: " + CAPACITIES + "\n" + COORDINATES + "\n" + ACTION); return;
+                emit(System.out, "--engine-result COMPLETE_SESSION_OR_ATTEMPT --peak-type broadPeak|narrowPeak --min-replicates POSITIVE_SOURCE_VALUE --read-mode paired|single (--container-home PINNED_APPTAINER_HOME --image ORIGINAL_CHIPSEQ121_SIF | --oci-home ORIGINAL_OCI_PREFIX) --out NEW_DIRECTORY\nOptional explicit capacities: " + CAPACITIES + "\n" + COORDINATES + "\n" + ACTION); return;
             }
             var options = new LinkedHashMap<String, String>();
-            for (int i = 0; i < args.length; i += 2) if (i + 1 >= args.length || !(REQUIRED.contains(args[i]) || CAPACITIES.contains(args[i])) || options.putIfAbsent(args[i], args[i + 1]) != null) throw new IOException("Require unique complete audit options; see --help");
+            for (int i = 0; i < args.length; i += 2) if (i + 1 >= args.length || !(REQUIRED.contains(args[i]) || CAPACITIES.contains(args[i]) || RUNTIME_OPTIONS.contains(args[i])) || options.putIfAbsent(args[i], args[i + 1]) != null) throw new IOException("Require unique complete audit options; see --help");
             if (!options.keySet().containsAll(REQUIRED) || !Set.of("broadPeak", "narrowPeak").contains(options.get("--peak-type")) || !Set.of("paired", "single").contains(options.get("--read-mode"))) throw new IOException("Declare all original source and runtime options explicitly; see --help");
+            boolean userspace = options.containsKey("--oci-home");
+            if (userspace && (options.containsKey("--container-home") || options.containsKey("--image"))
+                    || !userspace && !(options.containsKey("--container-home") && options.containsKey("--image")))
+                throw new IOException("Select either --oci-home or both --container-home and --image");
             int minimum = (int) positive(options.get("--min-replicates"), 1000000); boolean single = options.get("--read-mode").equals("single");
             var limits = limits(options);
             Path selected = Path.of(options.get("--engine-result")).toAbsolutePath().normalize();
@@ -39,7 +44,8 @@ public final class NfcoreDeseq126AuditCli {
             if (out.getParent() == null || !out.getParent().toRealPath().equals(out.getParent())) throw new IOException("Require a canonical existing parent and a new audit directory");
             if (out.startsWith(selected) || selected.startsWith(out)) throw new IOException("Audit output and original workflow result must be disjoint");
             Files.createDirectory(out); owned = true;
-            var runtime = new NfcoreDeseq126Runtime(Path.of(options.get("--container-home")), Path.of(options.get("--image")), out, limits);
+            var runtime = userspace ? new NfcoreDeseq126Runtime(Path.of(options.get("--oci-home")), out, limits)
+                    : new NfcoreDeseq126Runtime(Path.of(options.get("--container-home")), Path.of(options.get("--image")), out, limits);
             runtime.health();
             var verified = NfcoreEngineBundle.verify(selected, () -> { });
             Path producer = Path.of(text(object(json(verified.attempt().resolve("session.json"), 67108864)).get("producer_root")));
@@ -86,7 +92,7 @@ public final class NfcoreDeseq126AuditCli {
                 if (diagnostics.contains("Warning") || diagnostics.contains("warning")) warnings.add(antibody + ": original runtime reports warnings in " + out.relativize(caseRoot.resolve("process/process.stderr")) + "; review the retained complete stderr and sessionInfo.txt.\n" + diagnostics);
             }
             if (reports.isEmpty()) throw new IOException("No antibody satisfies the original replicatesExist && multipleGroups differential condition; no audit population substituted");
-            runtime.verify(); var after = NfcoreEngineBundle.verify(selected, () -> { });
+            runtime.finish(); var after = NfcoreEngineBundle.verify(selected, () -> { });
             if (!verified.attempt().equals(after.attempt()) || !verified.manifest().equals(after.manifest())) throw new IOException("Selected complete result/latest pointer changed during original postfit audit");
             var report = new LinkedHashMap<String, Object>(); report.put("status", "COMPLETE_ORIGINAL_DESEQ126_POSTFIT_COMPONENT_AUDIT_ONLY"); report.put("original_engine_manifest", verified.manifest()); report.put("source", source); report.put("antibodies", reports); report.put("source_ineligible_antibodies", skippedBranches); report.put("warnings", warnings); report.put("process_capacities", limits); report.put("scientific_result_admitted", false); report.put("nfcore_tool_credit", 0);
             writeJson(out.resolve("audit.json"), report);

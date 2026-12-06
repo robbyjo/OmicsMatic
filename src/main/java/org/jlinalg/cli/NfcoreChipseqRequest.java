@@ -17,28 +17,46 @@ final class NfcoreChipseqRequest {
     static final String ENGINE = "linux-x86_64-nextflow-21.04.1";
     static final String EXTERNAL = "// No institutional overrides selected; original scientific defaults remain in force.\n";
     record Request(Path recipe, Path containerHome, Path image, String peakType, String readMode,
-                   int minimumReplicates, int executorCpus, long executorMemoryBytes, Map<?, ?> raw) { }
+                   int minimumReplicates, int executorCpus, long executorMemoryBytes, Map<?, ?> raw) {
+        boolean userspace() { return raw.containsKey("oci_home"); }
+    }
     static Request read(Path file) throws IOException {
         Map<?, ?> raw = object(NextflowParameters.parse(utf8(bytes(file, 4194304)), 4194304, 100000));
-        keys(raw, "schema_version", "pipeline_profile", "engine_recipe", "container_home", "image", "peak_type", "read_mode", "minimum_replicates", "executor_cpus", "executor_memory_bytes"); integer(raw.get("schema_version"), 1, 1);
+        boolean userspace = userspaceRequest(raw);
         if (!PROFILE.equals(text(raw.get("pipeline_profile")))) throw new NextflowProcess.Unavailable("Requested nf-core family/version is not admitted by this adapter profile. No pipeline/engine version is inferred or substituted; dependent analysis skipped.");
         String peak = text(raw.get("peak_type")), mode = text(raw.get("read_mode")); if (!Set.of("broadPeak", "narrowPeak").contains(peak) || !Set.of("paired", "single").contains(mode)) throw new IOException("Declare exact source peak_type and read_mode");
-        return new Request(absolute(raw.get("engine_recipe")), absolute(raw.get("container_home")), absolute(raw.get("image")), peak, mode, (int) integer(raw.get("minimum_replicates"), 1, 1000000), (int) integer(raw.get("executor_cpus"), 1, 1024), integer(raw.get("executor_memory_bytes"), 16777216, 1099511627776L), raw);
+        return new Request(absolute(raw.get("engine_recipe")), absolute(raw.get(userspace ? "oci_home" : "container_home")), userspace ? null : absolute(raw.get("image")), peak, mode, (int) integer(raw.get("minimum_replicates"), 1, 1000000), (int) integer(raw.get("executor_cpus"), 1, 1024), integer(raw.get("executor_memory_bytes"), 16777216, 1099511627776L), raw);
     }
     private static Path absolute(Object value) throws IOException { Path path = Path.of(text(value)); if (!path.isAbsolute() || !path.normalize().equals(path)) throw new IOException("Require literal normalized absolute source/runtime paths"); return path; }
     static String overlay(Request request, Path engine) throws IOException {
+        if (request.userspace()) return NfcoreLegacyOci.overlay(text(request.raw().get("oci_home")), request.executorCpus(), request.executorMemoryBytes());
         for (Path path : List.of(engine, request.image())) if (path.toString().indexOf(',') >= 0 || path.toString().chars().anyMatch(c -> c < 32 || c == 127)) throw new NextflowProcess.Unavailable("Original config/bind syntax cannot represent the requested path. Use NEW supported run/runtime paths; analysis skipped.");
         return "process.executor = 'local'\nprocess.container = " + quote(request.image().toString()) + "\nexecutor.cpus = " + request.executorCpus() + "\nexecutor.memory = '" + request.executorMemoryBytes() + " B'\nsingularity.cacheDir = " + quote(engine.resolve("workspace/execution/container-cache").toString()) + "\nsingularity.autoMounts = true\nsingularity.runOptions = '--userns --no-home --pid'\n";
+    }
+    static boolean userspaceRequest(Map<?, ?> raw) throws IOException {
+        boolean userspace = integer(raw.get("schema_version"), 1, 2) == 2;
+        if (userspace) {
+            keys(raw, "schema_version", "pipeline_profile", "engine_recipe", "execution_backend", "oci_home", "peak_type", "read_mode",
+                 "minimum_replicates", "executor_cpus", "executor_memory_bytes");
+            NfcoreLegacyOci.validateBackend(raw);
+        } else {
+            keys(raw, "schema_version", "pipeline_profile", "engine_recipe", "container_home", "image", "peak_type", "read_mode",
+                 "minimum_replicates", "executor_cpus", "executor_memory_bytes");
+        }
+        return userspace;
     }
     private static String quote(String value) { return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"; }
     static NextflowRecipe.Request validate(Request request, Path engine) throws IOException {
         NextflowRecipe.Request recipe = NextflowRecipe.read(request.recipe());
         if (!Files.isDirectory(recipe.workflow().source())) throw new NextflowProcess.Unavailable("Pinned original workflow source is missing. Complete permitted source setup before dependent analysis; analysis skipped.");
         if (!recipe.profile().equals(ENGINE)) throw new NextflowProcess.Unavailable("ChIP-seq1.2.1 admission selects exact Nextflow21.04.1. The author engine can remain unreported; requested unsupported engine is not silently replaced. Analysis skipped.");
-        if (!recipe.workflow().entrypoint().equals("main.nf") || !recipe.workflow().configs().equals(List.of("nextflow.config", "runtime/host.config")) || !recipe.workflow().profiles().equals(List.of("singularity")) || !recipe.requireTasks()) throw new IOException("Require the original entrypoint, complete primary-config order, singularity profile and observed tasks");
+        if (!recipe.workflow().entrypoint().equals("main.nf") || !recipe.workflow().configs().equals(List.of("nextflow.config", "runtime/host.config")) || !recipe.workflow().profiles().equals(request.userspace() ? List.of() : List.of("singularity")) || !recipe.requireTasks()) throw new IOException("Require the original entrypoint, complete primary-config order, selected runtime profile and observed tasks");
         Path bundle = recipe.sources().get("bundle"); if (bundle == null || !recipe.workflow().source().startsWith(bundle)) throw new IOException("Declare one complete common bundle containing workflow, bound design, reads and references");
         for (Path source : recipe.sources().values()) if (!source.startsWith(bundle)) throw new IOException("Every declared input alias must remain in the complete captured common bundle");
-        if (recipe.tools().size() != 1 || !recipe.tools().get(0).name().equals("singularity") || !recipe.tools().get(0).executable().equals(request.containerHome().resolve("bin/singularity"))) throw new IOException("Declare only the exact admitted private singularity launcher; no host scientific executable substitute is accepted");
+        String launcher = request.userspace() ? "exec" : "singularity";
+        if (recipe.tools().size() != 1 || !recipe.tools().get(0).name().equals(launcher)
+                || !recipe.tools().get(0).executable().equals(request.containerHome().resolve("bin").resolve(launcher)))
+            throw new IOException("Declare only the selected ChIP-seq launcher and its exact path");
         originalSource(recipe.workflow().source());
         Map<?, ?> parameters = object(recipe.parameters());
         parameterContracts(recipe, parameters);

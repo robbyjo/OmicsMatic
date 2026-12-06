@@ -31,16 +31,29 @@ The [upstream documentation](https://nf-co.re/atacseq/1.2.1) describes the
 original pipeline. The public yeast fixture validates software behavior; it
 does not reproduce either paper's biological experiment.
 
+## Using the original OCI image with a userspace runtime
+
+Export the setup instructions from the current OmicsMatic JAR on the authorized Linux host. Install the release-specific userspace runner in a private prefix and complete its checks. Both backend options use the original scientific workflow and Nextflow 21.04.1.
+
+```sh
+java -jar "$OMICS_JAR" nfcore-tools ATACSEQ-1.2.1 --export-oci-setup /absolute/new-setup
+```
+
+In the preparation example below, select **`--oci-home /absolute/verified-prefix`** as the runtime option. Supply the same study design, genome references, analysis parameters and limits. The preparer writes a version 2 request that binds the original image through its task-shell launcher. For Apptainer, supply `--container-home` and `--images` as shown in the example to generate a version 1 request. Execute version 2 requests using the current OmicsMatic JAR.
+
+Use `--max-cpus` to cap a single scientific task and `--executor-cpus` to declare the total CPU capacity available to Nextflow. Supplying both lets it schedule several tasks without changing the CPUs assigned to each task.
+
+**SKIP3** means a required runtime component is unavailable. If the host forbids Apptainer user namespaces, use the verified userspace setup where permitted. If the matching runtime cannot be installed, keep the analysis marked skipped. For the colorectal cancer study, EGA authorization is also required to obtain the original genome-wide peak files. [Public study comparison](nfcore-p169/PUBLISHED-ANNOTATIONS.md)
+
 ## Requirements and setup
 
 Build the project with the JDK described in the [project README](../../README.md).
 The adapter bytecode targets Java 17; the current execution controls use Java 21.
-Use Linux x86_64 Java, including Linux Java within WSL. Windows supports saved
+Use Linux x86_64 Java on the authorized Linux host. Windows supports saved
 result and source-output verification. Preparation/setup helpers use Linux
 Python 3.10 or newer.
 
-Provide the exact managed Nextflow profile, its completed current-host setup
-report, the admitted private Apptainer **1.5.5-1** runtime and the pinned original
+Both backends require the exact managed Nextflow profile and its completed current-host setup report. The Apptainer backend additionally requires the admitted private Apptainer **1.5.5-1** runtime and the pinned original
 image. The runtime inventory is checked; select that qualified installation
 rather than relying only on a displayed version string. Setup is separate from
 analysis. Download/install only where the operating environment permits it.

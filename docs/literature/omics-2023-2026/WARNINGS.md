@@ -1,3 +1,17 @@
+# nf-core 1.2.1 ChIP-seq and ATAC-seq
+
+250 papers · 571 named tools · 300 validated families (71 native, 229 upstream) · 2,964 of 2,964 uses reviewed · 250 missing labels.
+
+OmicsMatic runs the original nf-core/chipseq and nf-core/atacseq 1.2.1 workflows through release-specific commands and verifies their returned results. The source and both release-specific commands are available. The two complete original-versus-packaged peak comparisons must pass before the catalog awards a validated family.
+
+**Warnings and required actions**
+
+Use the documented matching workflow, Linux runtime, library layout and reference. A P169 peak replay requires controlled EGA reads, the corresponding author BEDs, and a verified assembly and file mapping. The other five nf-core study entries retain their own requirements.
+
+[Command and comparison results](../../literature/nfcore-p169/EGA-DATASETS.md)
+
+---
+
 # pycisTopic accessibility models and consensus peaks
 
 250 papers · 571 named tools · 300 validated families (71 native, 229 upstream) · 2,964 of 2,964 uses reviewed · 250 missing labels.

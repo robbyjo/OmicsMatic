@@ -13,15 +13,27 @@ This development executable runs the locked original nf-core/chipseq **1.2.1** w
 
 The historical standalone executable takes its options directly. The current
 source build accepts the same options after `nfcore-tools CHIPSEQ-1.2.1`.
-Execution requires Linux x86_64 and Java 17 or later, including Linux Java inside
-WSL on Windows. Complete saved results can be verified on Windows and Linux
+Execution requires Linux x86_64 and Java 17 or later. Use the authorized Linux host for execution. Complete saved results can be verified on Windows and Linux
 without installing a scientific runtime.
 
-Verify the repository checkpoint and view help from the repository root:
+## Using the original OCI image with a userspace runtime
 
-```text
-python tools/literature/verify_nfcore_chipseq_checkpoint.py
-java -jar docs/literature/nfcore-chipseq121-development/nfcore-chipseq-javac21.jar --help
+Export the setup instructions from the current OmicsMatic JAR on the authorized Linux host. Install the release-specific userspace runner in a private prefix and complete its checks. Both backend options use the original scientific workflow and Nextflow 21.04.1.
+
+```sh
+java -jar "$OMICS_JAR" nfcore-tools CHIPSEQ-1.2.1 --export-oci-setup /absolute/new-setup
+```
+
+In the preparation example below, select **`--oci-home /absolute/verified-prefix`** as the runtime option. Supply the same study design, genome references, analysis parameters and limits. The preparer writes a version 2 request that binds the original image through its task-shell launcher. For Apptainer, supply `--container-home` and `--image` as shown in the example to generate a version 1 request. Execute version 2 requests using the current OmicsMatic JAR.
+
+Use `--max-cpus` to cap a single scientific task and `--executor-cpus` to declare the total CPU capacity available to Nextflow. Supplying both lets it schedule several tasks without changing the CPUs assigned to each task.
+
+**SKIP3** means a required runtime component is unavailable. If the host forbids Apptainer user namespaces, use the verified userspace setup where permitted. If the matching runtime cannot be installed, keep the analysis marked skipped. For the colorectal cancer study, EGA authorization is also required to obtain the original genome-wide peak files. [Public study comparison](nfcore-p169/PUBLISHED-ANNOTATIONS.md)
+
+View the current command options from the repository root. The historical checkpoint verifier requires the source and build artifacts recorded at commit `a245155f`. [Historical qualification](nfcore-chipseq121-development/VALIDATION.json)
+
+```sh
+java -jar "$OMICS_JAR" nfcore-tools CHIPSEQ-1.2.1 --help
 ```
 
 Prepare the exact prerequisites first. Export the Nextflow setup kit with `--export-runtime-setup NEW_DIRECTORY`, read its `README.txt`, and select exact engine `linux-x86_64-nextflow-21.04.1`. Keep its completed current-host report; repeat the separate health check after a host/kernel change. The [foundation guide](NFCORE_FOUNDATION.md) describes this setup. The [postfit guide](NFCORE_DESEQ126.md) identifies the exact separately staged container runtime and image. The adapter checks their complete admitted inventory and image hash. Arbitrary runtime rebuilds or differently tagged images are not interchangeable. Analysis does not download, install or change namespace/security settings. If the permitted exact setup is unavailable, skip this analysis.
@@ -53,13 +65,13 @@ python3 tools/literature/prepare_nfcore_chipseq121.py \
   --max-cpus 4 --executor-memory-bytes 25769803776 \
   --max-memory 8.GB --max-time 2.h
 
-java -Xmx2g -jar docs/literature/nfcore-chipseq121-development/nfcore-chipseq-javac21.jar \
+java -Xmx2g -jar "$OMICS_JAR" nfcore-tools CHIPSEQ-1.2.1 \
   --request /absolute/new-preparation/request.json \
   --home /absolute/exact-nextflow21-home \
   --setup-report /absolute/current-completed-host-report \
   --out /absolute/new-run
 
-java -Xmx2g -jar docs/literature/nfcore-chipseq121-development/nfcore-chipseq-javac21.jar \
+java -Xmx2g -jar "$OMICS_JAR" nfcore-tools CHIPSEQ-1.2.1 \
   --verify /absolute/new-run
 ```
 

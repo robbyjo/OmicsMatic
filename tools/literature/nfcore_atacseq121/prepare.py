@@ -67,10 +67,15 @@ def absolute(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ['workflow', 'data-root', 'design', 'fasta', 'gtf', 'container-home', 'images', 'out', 'run-root']:
+    for name in ['workflow', 'data-root', 'design', 'fasta', 'gtf', 'out', 'run-root']:
         parser.add_argument('--'+name, required=True, type=Path)
+    backend = parser.add_mutually_exclusive_group(required=True)
+    backend.add_argument('--container-home', type=Path, help='Exact Apptainer installation for an original v1 request')
+    backend.add_argument('--oci-home', type=Path, help='Verified nf-core/atacseq 1.2.1 userspace OCI installation')
+    parser.add_argument('--images', type=Path, help='Original ATAC image binding, required with --container-home')
     parser.add_argument('--macs-genome-size', required=True)
     parser.add_argument('--executor-cpus', type=int, required=True)
+    parser.add_argument('--max-cpus', type=int, help='Per-task CPU cap; defaults to --executor-cpus')
     parser.add_argument('--executor-memory-bytes', type=int, required=True)
     parser.add_argument('--max-memory', required=True)
     parser.add_argument('--max-time', required=True)
@@ -79,8 +84,10 @@ def main():
     parser.add_argument('--resource', action='append', default=[], help='Additional captured input ID=ABSOLUTE_PATH')
     parser.add_argument('--dot', type=Path, help='Optional explicitly bound Graphviz dot executable for the workflow SVG diagram')
     args = parser.parse_args()
+    if bool(args.container_home) != bool(args.images):
+        parser.error('--container-home requires --images; use --oci-home alone for the userspace runtime')
     if sys.platform != 'linux':
-        print('SKIP3 Linux path semantics are required. Run Linux Python within WSL; no preparation/analysis performed. '+ACTION, file=sys.stderr)
+        print('SKIP3 Linux path semantics are required. Run Python on the authorized Linux host; no preparation/analysis performed. '+ACTION, file=sys.stderr)
         return 3
     out = args.out.absolute()
     if out.exists() or out.is_symlink() or out.parent.resolve(strict=True) != out.parent:
@@ -89,6 +96,13 @@ def main():
     try:
         if not 1 <= args.executor_cpus <= 1024 or not 16777216 <= args.executor_memory_bytes <= 1099511627776:
             raise ValueError('Invalid declared local executor capacity')
+        max_cpus = args.executor_cpus if args.max_cpus is None else args.max_cpus
+        if not 1 <= max_cpus <= args.executor_cpus:
+            raise ValueError('Require 1 <= per-task --max-cpus <= total --executor-cpus')
+        if args.oci_home:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            from nfcore_oci121_prepare import prepare_userspace
+            overlay, runtime_tool, runtime_files = prepare_userspace(args.oci_home, args.executor_cpus, args.executor_memory_bytes)
         run = args.run_root
         if not run.is_absolute() or run.resolve() != run or run.exists() or run.is_relative_to(out) or out.is_relative_to(run):
             raise ValueError('Require a disjoint NEW canonical run root')
@@ -218,24 +232,35 @@ def main():
         except json.JSONDecodeError:
             gsize = args.macs_genome_size
         parameters.update(input={'$input': 'design'}, fasta={'$input': 'fasta'}, gtf={'$input': 'gtf'}, custom_config_base={'$input': 'external_configs'},
-                          outdir={'$output': ''}, tracedir={'$output': 'pipeline_info'}, macs_gsize=gsize, max_cpus=args.executor_cpus,
+                          outdir={'$output': ''}, tracedir={'$output': 'pipeline_info'}, macs_gsize=gsize, max_cpus=max_cpus,
                           max_memory=args.max_memory, max_time=args.max_time)
-        home, images_path = absolute(args.container_home), absolute(args.images)
-        guards[str(images_path)] = pin(images_path)
-        images = json.loads(images_path.read_bytes(), object_pairs_hook=unique)
-        image_profile = json.loads((RESOURCE/'images.json').read_bytes(), object_pairs_hook=unique)
-        if set(images) != {'schema_version', 'images'} or images['schema_version'] != 1 or set(images['images']) != set(image_profile['images']):
-            raise ValueError('Incomplete/unknown exact original image binding')
-        quote = lambda text: "'"+str(text).replace('\\', '\\\\').replace("'", "\\'")+"'"
-        overlay = "process.executor = 'local'\nexecutor.cpus = "+str(args.executor_cpus)+"\nexecutor.memory = '"+str(args.executor_memory_bytes)+" B'\nsingularity.cacheDir = "+quote(run/'engine/workspace/execution/container-cache')+"\nsingularity.autoMounts = true\nsingularity.runOptions = '--userns --no-home --pid'\nprocess {\n"
-        for uri, row in image_profile['images'].items():
-            image = absolute(Path(images['images'][uri]))
-            if pin(image) != row['pin']:
-                raise ValueError('Exact original image bytes differ')
-            guards[str(image)] = row['pin']
-            for name in row['process_names']:
-                overlay += '  withName: '+quote(name)+' { container = '+quote(image)+' }\n'
-        overlay += '}\n'
+        if args.oci_home:
+            request_version = 2
+            backend_fields = dict(execution_backend='oci-userspace', oci_home=str(args.oci_home))
+            profiles = []
+            for runtime_file in runtime_files:
+                guards[str(runtime_file)] = pin(runtime_file)
+        else:
+            home, images_path = absolute(args.container_home), absolute(args.images)
+            guards[str(images_path)] = pin(images_path)
+            images = json.loads(images_path.read_bytes(), object_pairs_hook=unique)
+            image_profile = json.loads((RESOURCE/'images.json').read_bytes(), object_pairs_hook=unique)
+            if set(images) != {'schema_version', 'images'} or images['schema_version'] != 1 or set(images['images']) != set(image_profile['images']):
+                raise ValueError('Incomplete/unknown exact original image binding')
+            quote = lambda text: "'"+str(text).replace('\\', '\\\\').replace("'", "\\'")+"'"
+            overlay = "process.executor = 'local'\nexecutor.cpus = "+str(args.executor_cpus)+"\nexecutor.memory = '"+str(args.executor_memory_bytes)+" B'\nsingularity.cacheDir = "+quote(run/'engine/workspace/execution/container-cache')+"\nsingularity.autoMounts = true\nsingularity.runOptions = '--userns --no-home --pid'\nprocess {\n"
+            for uri, row in image_profile['images'].items():
+                image = absolute(Path(images['images'][uri]))
+                if pin(image) != row['pin']:
+                    raise ValueError('Exact original image bytes differ')
+                guards[str(image)] = row['pin']
+                for name in row['process_names']:
+                    overlay += '  withName: '+quote(name)+' { container = '+quote(image)+' }\n'
+            overlay += '}\n'
+            request_version = 1
+            backend_fields = dict(container_home=str(home), images=str(images_path))
+            profiles = ['singularity']
+            runtime_tool = dict(name='singularity', path=str(home/'bin/singularity'))
         (installed/'runtime').mkdir()
         (installed/'runtime/host.config').write_text(overlay, encoding='utf-8', newline='\n')
         limits = dict(wall_seconds=7200, cpu_seconds=7200, address_space_bytes=68719476736, workspace_bytes=274877906944,
@@ -246,19 +271,19 @@ def main():
             guards[str(args.limits)] = pin(args.limits)
             shutil.copyfile(args.limits, out/'original-limits.json')
             limits.update(json.loads(args.limits.read_bytes(), object_pairs_hook=unique))
-        tools = [dict(name='singularity', path=str(home/'bin/singularity'))]
+        tools = [runtime_tool]
         if args.dot:
             dot = absolute(args.dot)
             if not dot.is_file() or not os.access(dot, os.X_OK):
                 raise PermissionError('The explicitly requested Graphviz dot executable is unavailable/forbidden')
             guards[str(dot)] = pin(dot)
             tools.append(dict(name='dot', path=str(dot)))
-        recipe = dict(schema_version=1, engine_profile='linux-x86_64-nextflow-21.04.1', workflow=dict(path=str(installed), entrypoint='main.nf', configs=['nextflow.config', 'runtime/host.config'], profiles=['singularity']),
+        recipe = dict(schema_version=1, engine_profile='linux-x86_64-nextflow-21.04.1', workflow=dict(path=str(installed), entrypoint='main.nf', configs=['nextflow.config', 'runtime/host.config'], profiles=profiles),
                       resources=resources, parameters=parameters, required_tools=tools,
                       outputs=[dict(path=name, kind='directory', allow_empty=False) for name in ['pipeline_info', 'fastqc', 'trim_galore', 'bwa', 'genome', 'multiqc', 'igv']], require_tasks=True, limits=limits)
         recipe_path = out/'engine-recipe.json'
         save(recipe_path, recipe)
-        save(out/'request.json', dict(schema_version=1, pipeline_profile='nfcore-atacseq-1.2.1', engine_recipe=str(recipe_path), container_home=str(home), images=str(images_path), executor_cpus=args.executor_cpus, executor_memory_bytes=args.executor_memory_bytes))
+        save(out/'request.json', dict(schema_version=request_version, pipeline_profile='nfcore-atacseq-1.2.1', engine_recipe=str(recipe_path), **backend_fields, executor_cpus=args.executor_cpus, executor_memory_bytes=args.executor_memory_bytes))
         save(out/'path-bindings.json', mapping)
         if any(pin(Path(name)) != identity for name, identity in guards.items()):
             raise ValueError('Original input/source/image changed during complete preparation')

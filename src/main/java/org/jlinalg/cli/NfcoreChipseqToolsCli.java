@@ -20,7 +20,12 @@ public final class NfcoreChipseqToolsCli {
     static int run(String[] args, java.io.PrintStream output, java.io.PrintStream error) {
         Path root = null; boolean fresh = false;
         try {
-            if (args.length == 1 && args[0].equals("--help")) { emit(output, "--request TYPED_REQUEST.json --home EXACT_NEXTFLOW21_HOME --setup-report CURRENT_HOST_REPORT --out NEW_RUN\n--resume ORIGINAL_RUN --home EXACT_NEXTFLOW21_HOME --setup-report CURRENT_HOST_REPORT\n--verify RUN_OR_PORTABLE_RESULT\n--export-runtime-setup NEW_DIRECTORY\n" + ACTION); return output.checkError() ? 2 : 0; }
+            if (args.length == 1 && args[0].equals("--help")) { emit(output, "--request TYPED_REQUEST.json --home EXACT_NEXTFLOW21_HOME --setup-report CURRENT_HOST_REPORT --out NEW_RUN\n--resume ORIGINAL_RUN --home EXACT_NEXTFLOW21_HOME --setup-report CURRENT_HOST_REPORT\n--verify RUN_OR_PORTABLE_RESULT\n--export-runtime-setup NEW_DIRECTORY\n--export-oci-setup NEW_DIRECTORY\n" + ACTION); return output.checkError() ? 2 : 0; }
+            if (args.length == 2 && args[0].equals("--export-oci-setup")) {
+                NfcoreLegacyOci.exportSetup(Path.of(args[1]));
+                emit(output, "OCI setup scripts exported. Run python3 prepare_oci.py --help for the chipseq or atacseq prefix. Use the new prefix with --oci-home when preparing the workflow.");
+                return output.checkError() ? 2 : 0;
+            }
             if (args.length == 2 && args[0].equals("--export-runtime-setup")) { NextflowSetup.export(Path.of(args[1])); emit(output, "Separate exact Nextflow setup exported. No installation or analysis performed.\n" + ACTION); return output.checkError() ? 2 : 0; }
             if (args.length == 2 && args[0].equals("--verify")) { var result = NfcoreChipseqBundle.verify(Path.of(args[1])); emit(output, "Complete original source-workflow result verified: " + result.payload() + "; manifest " + result.manifest().sha256() + ". Portable verification does not rerun analysis or readmit the producer host.\n" + ACTION); return output.checkError() ? 2 : 0; }
             var options = new LinkedHashMap<String, String>(); for (int i = 0; i < args.length; i += 2) if (i + 1 >= args.length || !Set.of("--request", "--home", "--setup-report", "--out", "--resume").contains(args[i]) || options.putIfAbsent(args[i], args[i + 1]) != null) throw new java.io.IOException("Require complete unique typed options; see --help");

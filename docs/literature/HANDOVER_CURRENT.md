@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-05
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **300 tool families** have validated operations, including 71 native Java families and 229 upstream integrations. All 2,964 cataloged paper–tool observations have individually reviewed sources. The inventory lists 571 named tools, including 250 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](pycistopic/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **300 tool families** have validated operations, including 71 native Java families and 229 upstream integrations. All 2,964 cataloged paper–tool observations have individually reviewed sources. The inventory lists 571 named tools, including 250 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](nfcore-epigenomics121-oci/REGISTRY.json)
+
+OmicsMatic runs the original nf-core/chipseq and nf-core/atacseq 1.2.1 workflows through release-specific commands and verifies their returned results. The source and both release-specific commands are available. The two complete original-versus-packaged peak comparisons must pass before the catalog awards a validated family. [Commands and scope](nfcore-epigenomics121-oci/CATALOG-SCOPE.json)
 
 pycisTopic supports model fitting, native and upstream binarization, and consensus peaks. The packaged commands were compared with original pycisTopic using both fitting backends, synthetic accessibility matrices and synthetic peaks. P008's detailed validation is retained on the authorized host. Its historical full-cohort weights and P094's original metacell fits were unavailable. [Commands and warnings](pycistopic/WORKFLOW.md) · [Study roles and public software comparisons](pycistopic/SOURCE-ROLES.json)
 

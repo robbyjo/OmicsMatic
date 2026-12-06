@@ -68,17 +68,31 @@ final class NfcoreChipseqBundle {
         Map<?, ?> report = object(json(payload.resolve("workflow.json"), 67108864));
         if (!NfcoreChipseqRequest.PROFILE.equals(report.get("pipeline_profile")) || !Boolean.FALSE.equals(report.get("biological_accuracy_certified")) || !Boolean.FALSE.equals(report.get("whole_paper_reproduced")) || !Boolean.FALSE.equals(report.get("independent_whole_model_reimplementation")) || !Boolean.FALSE.equals(report.get("author_engine_inferred")) || !"complete-declared-original-source-workflow".equals(report.get("status")) || !NfcoreChipseqRequest.ENGINE.equals(report.get("engine_profile")) || !fingerprint(report.get("engine_manifest"), 67108864).equals(engine.manifest())) throw new IOException("Adapter workflow/engine scope or binding differs");
         if (integer(report.get("complete_published_files"), 0, 1000000) != engine.outputFiles() || integer(report.get("complete_published_bytes"), 0, 1000000000000L) != engine.outputBytes()) throw new IOException("Reported complete publication census differs");
-        if (!fingerprint(report.get("implementation"), 1000000000L).equals(pin(payload.resolve("adapter.jar"), 1000000000L, () -> { })) || !fingerprint(report.get("original_image"), 2000000000L).equals(new Pin(1131143168L, "50bd3f475b82608dd305138dff30b4789973d930994a5f710a7e5dd8acbb1e38"))) throw new IOException("Adapter implementation or exact original image binding differs");
+        if (!fingerprint(report.get("implementation"), 1000000000L).equals(pin(payload.resolve("adapter.jar"), 1000000000L, () -> { })))
+            throw new IOException("Saved ChIP adapter implementation differs");
         if (!pin(payload.resolve("engine-recipe.json"), 4194304, () -> { }).equals(pin(engine.attempt().resolve("request.json"), 4194304, () -> { }))) throw new IOException("Portable adapter recipe differs from original captured engine recipe");
         Map<?, ?> request = object(NextflowParameters.parse(utf8(bytes(payload.resolve("request.json"), 4194304)), 4194304, 100000));
-        keys(request, "schema_version", "pipeline_profile", "engine_recipe", "container_home", "image", "peak_type", "read_mode", "minimum_replicates", "executor_cpus", "executor_memory_bytes"); integer(request.get("schema_version"), 1, 1);
+        boolean userspace = NfcoreChipseqRequest.userspaceRequest(request);
+        if (userspace) {
+            Pin qualifiedRuntime = NfcoreLegacyOci.verifySaved(payload.resolve("processes/runtime-admission"), "chipseq", text(request.get("oci_home")));
+            if (report.containsKey("original_image") || !qualifiedRuntime.equals(fingerprint(report.get("oci_runtime"), 1048576)))
+                throw new IOException("Saved ChIP OCI runtime identity differs");
+            NfcoreLegacyOci.verifyOverlay(request, engine);
+        } else if (report.containsKey("oci_runtime") || !fingerprint(report.get("original_image"), 2000000000L).equals(
+                new Pin(1131143168L, "50bd3f475b82608dd305138dff30b4789973d930994a5f710a7e5dd8acbb1e38"))) {
+            throw new IOException("Saved original ChIP image binding differs");
+        }
         Map<?, ?> parameters = source.parameters();
         if (!NfcoreChipseqRequest.PROFILE.equals(request.get("pipeline_profile")) || !Set.of("paired", "single").contains(text(request.get("read_mode"))) || !Set.of("broadPeak", "narrowPeak").contains(text(request.get("peak_type"))) || !Boolean.valueOf(request.get("read_mode").equals("single")).equals(parameters.getOrDefault("single_end", null) == null ? Boolean.FALSE : parameters.get("single_end")) || !Boolean.valueOf(request.get("peak_type").equals("narrowPeak")).equals(parameters.getOrDefault("narrow_peak", null) == null ? Boolean.FALSE : parameters.get("narrow_peak"))) throw new IOException("Portable typed peak/read mode differs from original engine selection");
         if (integer(request.get("minimum_replicates"), 1, 1000000) != integer(parameters.containsKey("min_reps_consensus") ? parameters.get("min_reps_consensus") : 1, 1, 1000000)) throw new IOException("Portable consensus minimum differs from original engine selection");
         var componentRecords = new LinkedHashMap<String, Map<?, ?>>();
         for (Object value : list(report.get("source_components"))) { Map<?, ?> row = object(value); if (componentRecords.putIfAbsent(text(row.get("component")), row) != null) throw new IOException("Repeated workflow component report"); }
         if (!componentRecords.keySet().equals(Set.of("reads-and-alignments", "consensus", "complexity", "annotation-QC", "differential"))) throw new IOException("Incomplete workflow component report");
-        for (String stage : List.of("engine", "runtime-admission/version-process", "runtime-admission/container-health")) process(payload.resolve("processes").resolve(stage));
+        process(payload.resolve("processes/engine"));
+        if (!userspace) {
+            process(payload.resolve("processes/runtime-admission/version-process"));
+            process(payload.resolve("processes/runtime-admission/container-health"));
+        }
         var mappings = NfcoreChipseq121Mappings.read(source.output("pipeline_info/design_reads.csv"), source.output("pipeline_info/design_controls.csv"), NfcoreChipseq121Mappings.Limits.defaults()); boolean differentialRequested = mappings.controls().stream().anyMatch(row -> row.replicatesExist() && row.multipleGroups());
         for (String component : List.of("reads-and-alignments", "consensus", "complexity", "annotation-QC", "differential")) {
             Path directory = payload.resolve("audits").resolve(component);
@@ -90,6 +104,7 @@ final class NfcoreChipseqBundle {
                 Map<?, ?> audit = object(json(directory.resolve("audit.json"), 67108864)); if (!fingerprint(audit.get("original_engine_manifest"), 67108864).equals(engine.manifest())) throw new IOException("Component used another original engine result: " + component);
                 Map<?, ?> row = componentRecords.get(component); if (!"complete-source-consistency-contract".equals(row.get("status")) || !fingerprint(row.get("audit"), 67108864).equals(fingerprint(completed.get("audit"), 67108864))) throw new IOException("Workflow component summary differs: " + component);
                 process(payload.resolve("processes").resolve(component));
+                if (userspace && component.equals("differential")) NfcoreLegacyOci.verifySaved(directory, "chipseq", text(request.get("oci_home")));
             }
         }
         return new Verified(payload, expected, engine);
