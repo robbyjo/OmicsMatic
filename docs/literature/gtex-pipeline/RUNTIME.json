@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "broad_commit": "728ea22d24361cf659e10dd0ff71e2faecbeab03",
+  "broad_files": {
+    "rnaseq/src/aggregate_rsem_results.py": "a457d4dd2b5d3e459902a0b27e7b4a0534ba6e540c778f373995cdf17e824e67",
+    "qtl/src/eqtl_prepare_expression.py": "38ae4fadb2c1b10d8ea9ee0f878c77ff99e5efe0cc3d626ee6e5c082a22c3f65",
+    "LICENSE.txt": "6536c78f555e936dc69a144f583fa95e0e7460d5ee94cdc480853ab6f06971e3"
+  },
+  "broad_license": "BSD-3-Clause",
+  "pyqtl_commit": "4f731a0514df6704ba44834e33b80a38edbb2d48",
+  "pyqtl_wheel_matches_tag": {
+    "io.py": "e906f9d1b0f40a140d514a15b41d44c249775044929a271afecc062ab19d7473",
+    "norm.py": "10079e9d700a08bcbce39b4fc0a0b399b9a72a2de70f243df234171dc2c5c8bf"
+  },
+  "python": "3.12.3",
+  "core_packages": {
+    "qtl": "0.1.10",
+    "pandas": "2.2.3",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "pyarrow": "17.0.0",
+    "tables": "3.10.1"
+  },
+  "linux_wheel_count": 44,
+  "linux_wheel_lock_sha256": "dad72de6fe3e0163cf38c8f0885d5a4856397397c8eb44873a7d84d697ede5a8",
+  "htslib": {
+    "bgzip": {
+      "version": "bgzip (htslib) 1.19",
+      "sha256": "e1ca105c4785d70fa8ee21d3a3278605f44d1670585e3c271a835dab29ba5dc9"
+    },
+    "tabix": {
+      "version": "tabix (htslib) 1.19",
+      "sha256": "95dd2b279d9a7b7e6d1d38118be41afe870bdcfebab0da7c5e5a0a77c87e1f5d"
+    }
+  },
+  "selection": "The original Broad Dockerfile installed qtl without a version pin. PyPI qtl 0.1.10 was the latest public release at the pinned pipeline revision. The recorded environment was chosen for this validation."
+}
