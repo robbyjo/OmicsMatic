@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 
@@ -36,6 +37,7 @@ def main():
     doc = {"status":"PASS", "jar_sha256":sha(args.jar), "matrix":original["matrix"],
            "original_squidpy":"1.6.1", "comparison_client":"omnipath 1.0.12", "captures":[]}
     args.out.mkdir()
+    warnings = {"status":"PASS","jar_sha256":doc["jar_sha256"],"cases":{}}
     command = ["java", "-jar", str(args.jar.resolve()), "omnipath"]
     for name, src in args.capture:
         capture = Path(src)
@@ -46,7 +48,7 @@ def main():
             member = capture/(key+".tsv")
             assert sha(member) == before["providers"][key]["sha256"]
             inputs.extend(["--"+key, str(member.resolve())])
-        run(command+["intercell","--python",str(args.python.absolute()),*inputs,"--out",str(network_dir)])
+        client = run(command+["intercell","--python",str(args.python.absolute()),*inputs,"--out",str(network_dir)])
         frozen = capture/"live-original.tsv"
         assert before["original_network"]["sha256"] == sha(frozen) == sha(network_dir/"intercell.tsv")
         header, network = table(frozen)
@@ -55,6 +57,20 @@ def main():
         direction = edge_header.index("is_directed")
         by_dir = {v: sum(row[direction] == v for row in edges) for v in ("True","False")}
         assert sum(by_dir.values()) == len(edges)
+        manifest = (network_dir/"manifest.yaml").read_text()
+        for field,count in (("directed_input_rows",by_dir["True"]),("undirected_input_rows",by_dir["False"])):
+            assert re.search(r"^"+field+r": "+str(count)+r"$",manifest,re.MULTILINE)
+        mixed = bool(by_dir["True"] and by_dir["False"])
+        warning_path = network_dir/"WARNINGS.md"
+        emitted = "WARNING: OmniPath 1.0.12 can omit directed interactions" in client.stderr
+        assert emitted==mixed and warning_path.exists()==mixed
+        if mixed:
+            warning_text = warning_path.read_text().strip()
+            assert warning_text in client.stderr.strip() and "rerun each direction subset" in warning_text
+            assert f"{by_dir['True']} directed, {by_dir['False']} undirected" in warning_text
+        warnings["cases"][name] = {"directed_input_rows":by_dir["True"], "undirected_input_rows":by_dir["False"],
+                                  "output_byte_identical":True,"warnings_file_present":warning_path.exists(),
+                                  "console_warning":emitted,"original_network_sha256":sha(frozen)}
         stage = {"name":name, "resource_filter":before["resource_filter"], "license_request":before["license_request"],
                  "effective_parameters":before["effective_parameters"], "input_directed":by_dir["True"],
                  "input_undirected":by_dir["False"],
@@ -85,6 +101,7 @@ def main():
         "The historical OmniPath client and database snapshot are unspecified. The comparison uses original client 1.0.12 and separate dated human-reference captures against the authors' mouse gene symbols (uppercased without orthology remapping).",
         "The original client's mixed-direction network construction loses directed records before joining. The outputs reproduce that behavior; they cannot establish biological communication."
     ]
+    (args.out/"DIRECTION-WARNING.json").write_text(json.dumps(warnings,indent=2)+"\n",encoding="utf-8")
     (args.out/"P010.json").write_text(json.dumps(doc,indent=2)+"\n",encoding="utf-8")
 
 

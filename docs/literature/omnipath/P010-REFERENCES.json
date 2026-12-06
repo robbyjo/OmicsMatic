@@ -1,0 +1,204 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "name": "thymuscombined_xy.h5ad",
+      "bytes": 1021154064,
+      "source": "https://zenodo.org/api/records/17525729/files/thymuscombined_xy.h5ad/content",
+      "doi": "10.5281/zenodo.17525729",
+      "license": "CC-BY-4.0",
+      "upstream_md5": "93f85935fffb8a85c67fe210736f00f4",
+      "sha256": "4935faf997b3f78fdbe4c8ecdedfe04e01aec1c719dccacc794f05474dec2fa4",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/omnipath/zenodo-17525729-v1/thymuscombined_xy.h5ad",
+      "generation": "1796541691543524",
+      "gcs_crc32c": "OwkIUQ==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/omnipath/zenodo-17525729-v1/thymuscombined_xy.h5ad#1796541691543524",
+        "thymuscombined_xy.h5ad"
+      ]
+    },
+    {
+      "name": "CellPhoneDB-LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/ventolab/CellphoneDB/dc8abd15b24e1d48c8862d54e8122603630a68ed/LICENSE",
+      "license": "MIT notice for CellPhoneDB",
+      "bytes": 1082,
+      "sha256": "b5481e34a31b3b1c7d166d8216b4b24dd1414937809f852ba06fb438c67d0e7e",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/omnipath/p010-cellphonedb-e2dc7581728a/CellPhoneDB-LICENSE.txt",
+      "generation": "1796542088826105",
+      "gcs_crc32c": "d+ec+A==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/omnipath/p010-cellphonedb-e2dc7581728a/CellPhoneDB-LICENSE.txt#1796542088826105",
+        "CellPhoneDB-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "source-resource-terms.json",
+      "source": "https://omnipathdb.org/resources?format=json",
+      "license": "Original per-source terms supplied by OmniPath",
+      "bytes": 88433,
+      "sha256": "84f756a977accc3c05a6d026272cd55fd5f52f75fd3d347d7f3460ea1a7a86da",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/omnipath/p010-cellphonedb-e2dc7581728a/source-resource-terms.json",
+      "generation": "1796542246607974",
+      "gcs_crc32c": "IguDvg==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/omnipath/p010-cellphonedb-e2dc7581728a/source-resource-terms.json#1796542246607974",
+        "source-resource-terms.json"
+      ]
+    },
+    {
+      "name": "interactions.tsv",
+      "source": "https://omnipathdb.org/",
+      "bytes": 360166,
+      "sha256": "25cb90fecacfb29b8d4b908ffec117cb4b6f40f1ae1bc9a8508b9728fb87a54d",
+      "license": "MIT per OmniPath for both contributing resource names. Restore the accompanying copyright/permission notice.",
+      "resources": [
+        "CellPhoneDB",
+        "CellPhoneDB_Cellinker"
+      ],
+      "provider": "interactions",
+      "capture_parameters": {
+        "interactions_params": {
+          "license": "commercial",
+          "resources": "CellPhoneDB",
+          "genesymbols": true,
+          "fields": [
+            "sources",
+            "references"
+          ],
+          "strict_evidences": true
+        },
+        "transmitter_params": {
+          "license": "commercial",
+          "resources": "CellPhoneDB",
+          "categories": "ligand"
+        },
+        "receiver_params": {
+          "license": "commercial",
+          "resources": "CellPhoneDB",
+          "categories": "receptor"
+        }
+      },
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/omnipath/p010-cellphonedb-e2dc7581728a/interactions.tsv",
+      "generation": "1796542306090414",
+      "gcs_crc32c": "MsDhkQ==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/omnipath/p010-cellphonedb-e2dc7581728a/interactions.tsv#1796542306090414",
+        "interactions.tsv"
+      ]
+    },
+    {
+      "name": "transmitters.tsv",
+      "source": "https://omnipathdb.org/",
+      "bytes": 119232,
+      "sha256": "085beb37f8db046682e65b813e5f5fd217224bcec1af26e1a85d5d7e8eaf0ed4",
+      "license": "MIT per OmniPath for both contributing resource names. Restore the accompanying copyright/permission notice.",
+      "resources": [
+        "CellPhoneDB",
+        "CellPhoneDB_Cellinker"
+      ],
+      "provider": "transmitters",
+      "capture_parameters": {
+        "interactions_params": {
+          "license": "commercial",
+          "resources": "CellPhoneDB",
+          "genesymbols": true,
+          "fields": [
+            "sources",
+            "references"
+          ],
+          "strict_evidences": true
+        },
+        "transmitter_params": {
+          "license": "commercial",
+          "resources": "CellPhoneDB",
+          "categories": "ligand"
+        },
+        "receiver_params": {
+          "license": "commercial",
+          "resources": "CellPhoneDB",
+          "categories": "receptor"
+        }
+      },
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/omnipath/p010-cellphonedb-e2dc7581728a/transmitters.tsv",
+      "generation": "1796542314248879",
+      "gcs_crc32c": "J8niVw==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/omnipath/p010-cellphonedb-e2dc7581728a/transmitters.tsv#1796542314248879",
+        "transmitters.tsv"
+      ]
+    },
+    {
+      "name": "receivers.tsv",
+      "source": "https://omnipathdb.org/",
+      "bytes": 154838,
+      "sha256": "7f5db8d86d3b7484d0e1c100e4f556bc1e38119a8075d0aa88c74f255bae0b7e",
+      "license": "MIT per OmniPath for both contributing resource names. Restore the accompanying copyright/permission notice.",
+      "resources": [
+        "CellPhoneDB",
+        "CellPhoneDB_Cellinker"
+      ],
+      "provider": "receivers",
+      "capture_parameters": {
+        "interactions_params": {
+          "license": "commercial",
+          "resources": "CellPhoneDB",
+          "genesymbols": true,
+          "fields": [
+            "sources",
+            "references"
+          ],
+          "strict_evidences": true
+        },
+        "transmitter_params": {
+          "license": "commercial",
+          "resources": "CellPhoneDB",
+          "categories": "ligand"
+        },
+        "receiver_params": {
+          "license": "commercial",
+          "resources": "CellPhoneDB",
+          "categories": "receptor"
+        }
+      },
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/omnipath/p010-cellphonedb-e2dc7581728a/receivers.tsv",
+      "generation": "1796542321851804",
+      "gcs_crc32c": "/xCGyw==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/omnipath/p010-cellphonedb-e2dc7581728a/receivers.tsv#1796542321851804",
+        "receivers.tsv"
+      ]
+    }
+  ],
+  "academic_capture_source_sharing": {
+    "free": 69,
+    "alike": 39,
+    "noderiv": 2
+  },
+  "academic_capture_retention": "The unrestricted eligible academic capture includes share-alike and no-derivatives sources. The complete frozen tables are retained in the private study directory. Use p010_capture.py for a new authorized live snapshot.",
+  "terms": "https://omnipathdb.org/info",
+  "notices": "Retain the OmniPath provenance columns and accompanying original licenses and notices."
+}
