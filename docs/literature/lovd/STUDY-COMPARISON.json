@@ -1,0 +1,742 @@
+{
+  "status": "PASS",
+  "jar_sha256": "eaf36cb7b7f2391f607cbcf333c68110321ec1acc053e99ef87019f9e2c79479",
+  "package_status": {
+    "apc": {
+      "exit_code": 0,
+      "status": "completed-with-warnings"
+    },
+    "jag1": {
+      "exit_code": 0,
+      "status": "completed-with-warnings"
+    }
+  },
+  "P206": {
+    "source_rows": 10228,
+    "worksheets": {
+      "a_structural": 190,
+      "b_non-structural": 10038
+    },
+    "source_counts": {
+      "ClinVar": 8341,
+      "InSiGHT LOVD": 1107,
+      "ClinVar, InSiGHT LOVD": 780
+    },
+    "source_id_types": {
+      "ClinVar": {
+        "numeric": 8341
+      },
+      "InSiGHT LOVD": {
+        "APC_": 1098,
+        "chr5_": 9
+      },
+      "ClinVar, InSiGHT LOVD": {
+        "numeric": 780
+      }
+    },
+    "stage_counts": {
+      "union": {
+        "prior": {
+          "P/LP": 2267,
+          "VUS": 6142,
+          "B/LB": 1819
+        },
+        "algorithm": {
+          "VUS": 3866,
+          "P/LP": 2187,
+          "B/LB": 4175
+        },
+        "followup": {
+          "VUS": 3843,
+          "P/LP": 2211,
+          "B/LB": 4174
+        }
+      },
+      "ClinVar": {
+        "prior": {
+          "P/LP": 1258,
+          "VUS": 6074,
+          "B/LB": 1789
+        },
+        "algorithm": {
+          "VUS": 3764,
+          "P/LP": 1208,
+          "B/LB": 4149
+        },
+        "followup": {
+          "VUS": 3743,
+          "P/LP": 1230,
+          "B/LB": 4148
+        }
+      },
+      "InSiGHT LOVD": {
+        "prior": {
+          "P/LP": 1439,
+          "VUS": 304,
+          "B/LB": 144
+        },
+        "algorithm": {
+          "VUS": 182,
+          "P/LP": 1406,
+          "B/LB": 299
+        },
+        "followup": {
+          "VUS": 170,
+          "P/LP": 1419,
+          "B/LB": 298
+        }
+      }
+    },
+    "override_rows": 40,
+    "transitions": [
+      {
+        "scope": "ClinVar",
+        "comparison": "algorithm_to_followup",
+        "prior": "B/LB",
+        "revised": "B/LB",
+        "rows": 4148
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "algorithm_to_followup",
+        "prior": "B/LB",
+        "revised": "VUS",
+        "rows": 1
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "algorithm_to_followup",
+        "prior": "P/LP",
+        "revised": "P/LP",
+        "rows": 1208
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "algorithm_to_followup",
+        "prior": "VUS",
+        "revised": "P/LP",
+        "rows": 22
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "algorithm_to_followup",
+        "prior": "VUS",
+        "revised": "VUS",
+        "rows": 3742
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_algorithm",
+        "prior": "B/LB",
+        "revised": "B/LB",
+        "rows": 1716
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_algorithm",
+        "prior": "B/LB",
+        "revised": "VUS",
+        "rows": 73
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_algorithm",
+        "prior": "P/LP",
+        "revised": "B/LB",
+        "rows": 1
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_algorithm",
+        "prior": "P/LP",
+        "revised": "P/LP",
+        "rows": 1163
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_algorithm",
+        "prior": "P/LP",
+        "revised": "VUS",
+        "rows": 94
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_algorithm",
+        "prior": "VUS",
+        "revised": "B/LB",
+        "rows": 2432
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_algorithm",
+        "prior": "VUS",
+        "revised": "P/LP",
+        "rows": 45
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_algorithm",
+        "prior": "VUS",
+        "revised": "VUS",
+        "rows": 3597
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_followup",
+        "prior": "B/LB",
+        "revised": "B/LB",
+        "rows": 1716
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_followup",
+        "prior": "B/LB",
+        "revised": "VUS",
+        "rows": 73
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_followup",
+        "prior": "P/LP",
+        "revised": "P/LP",
+        "rows": 1183
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_followup",
+        "prior": "P/LP",
+        "revised": "VUS",
+        "rows": 75
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_followup",
+        "prior": "VUS",
+        "revised": "B/LB",
+        "rows": 2432
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_followup",
+        "prior": "VUS",
+        "revised": "P/LP",
+        "rows": 47
+      },
+      {
+        "scope": "ClinVar",
+        "comparison": "prior_to_followup",
+        "prior": "VUS",
+        "revised": "VUS",
+        "rows": 3595
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "algorithm_to_followup",
+        "prior": "B/LB",
+        "revised": "B/LB",
+        "rows": 298
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "algorithm_to_followup",
+        "prior": "B/LB",
+        "revised": "VUS",
+        "rows": 1
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "algorithm_to_followup",
+        "prior": "P/LP",
+        "revised": "P/LP",
+        "rows": 1406
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "algorithm_to_followup",
+        "prior": "VUS",
+        "revised": "P/LP",
+        "rows": 13
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "algorithm_to_followup",
+        "prior": "VUS",
+        "revised": "VUS",
+        "rows": 169
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_algorithm",
+        "prior": "B/LB",
+        "revised": "B/LB",
+        "rows": 131
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_algorithm",
+        "prior": "B/LB",
+        "revised": "VUS",
+        "rows": 13
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_algorithm",
+        "prior": "P/LP",
+        "revised": "B/LB",
+        "rows": 1
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_algorithm",
+        "prior": "P/LP",
+        "revised": "P/LP",
+        "rows": 1387
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_algorithm",
+        "prior": "P/LP",
+        "revised": "VUS",
+        "rows": 51
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_algorithm",
+        "prior": "VUS",
+        "revised": "B/LB",
+        "rows": 167
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_algorithm",
+        "prior": "VUS",
+        "revised": "P/LP",
+        "rows": 19
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_algorithm",
+        "prior": "VUS",
+        "revised": "VUS",
+        "rows": 118
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_followup",
+        "prior": "B/LB",
+        "revised": "B/LB",
+        "rows": 131
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_followup",
+        "prior": "B/LB",
+        "revised": "VUS",
+        "rows": 13
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_followup",
+        "prior": "P/LP",
+        "revised": "P/LP",
+        "rows": 1399
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_followup",
+        "prior": "P/LP",
+        "revised": "VUS",
+        "rows": 40
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_followup",
+        "prior": "VUS",
+        "revised": "B/LB",
+        "rows": 167
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_followup",
+        "prior": "VUS",
+        "revised": "P/LP",
+        "rows": 20
+      },
+      {
+        "scope": "InSiGHT LOVD",
+        "comparison": "prior_to_followup",
+        "prior": "VUS",
+        "revised": "VUS",
+        "rows": 117
+      },
+      {
+        "scope": "union",
+        "comparison": "algorithm_to_followup",
+        "prior": "B/LB",
+        "revised": "B/LB",
+        "rows": 4174
+      },
+      {
+        "scope": "union",
+        "comparison": "algorithm_to_followup",
+        "prior": "B/LB",
+        "revised": "VUS",
+        "rows": 1
+      },
+      {
+        "scope": "union",
+        "comparison": "algorithm_to_followup",
+        "prior": "P/LP",
+        "revised": "P/LP",
+        "rows": 2187
+      },
+      {
+        "scope": "union",
+        "comparison": "algorithm_to_followup",
+        "prior": "VUS",
+        "revised": "P/LP",
+        "rows": 24
+      },
+      {
+        "scope": "union",
+        "comparison": "algorithm_to_followup",
+        "prior": "VUS",
+        "revised": "VUS",
+        "rows": 3842
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_algorithm",
+        "prior": "B/LB",
+        "revised": "B/LB",
+        "rows": 1733
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_algorithm",
+        "prior": "B/LB",
+        "revised": "VUS",
+        "rows": 86
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_algorithm",
+        "prior": "P/LP",
+        "revised": "B/LB",
+        "rows": 1
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_algorithm",
+        "prior": "P/LP",
+        "revised": "P/LP",
+        "rows": 2136
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_algorithm",
+        "prior": "P/LP",
+        "revised": "VUS",
+        "rows": 130
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_algorithm",
+        "prior": "VUS",
+        "revised": "B/LB",
+        "rows": 2441
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_algorithm",
+        "prior": "VUS",
+        "revised": "P/LP",
+        "rows": 51
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_algorithm",
+        "prior": "VUS",
+        "revised": "VUS",
+        "rows": 3650
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_followup",
+        "prior": "B/LB",
+        "revised": "B/LB",
+        "rows": 1733
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_followup",
+        "prior": "B/LB",
+        "revised": "VUS",
+        "rows": 86
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_followup",
+        "prior": "P/LP",
+        "revised": "P/LP",
+        "rows": 2158
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_followup",
+        "prior": "P/LP",
+        "revised": "VUS",
+        "rows": 109
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_followup",
+        "prior": "VUS",
+        "revised": "B/LB",
+        "rows": 2441
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_followup",
+        "prior": "VUS",
+        "revised": "P/LP",
+        "rows": 53
+      },
+      {
+        "scope": "union",
+        "comparison": "prior_to_followup",
+        "prior": "VUS",
+        "revised": "VUS",
+        "rows": 3648
+      }
+    ],
+    "supplement_S1_lovd_unique": 1877,
+    "main_text_and_workbook_lovd_rows": 1887,
+    "native_variant_fields_checked": 143192,
+    "all_native_fields_equal": true
+  },
+  "P232": {
+    "truth_rows": 181,
+    "assay_rows": 2832,
+    "matched_rows": 175,
+    "missing_rows": 6,
+    "missing_by_truth": {
+      "Benign": 5,
+      "Pathogenic": 1
+    },
+    "source_counts": {
+      "Benign": {
+        "ClinVar-B/LB": 84,
+        "ClinVar-conflicting; B/LB for ALGS": 14,
+        "gnomAD": 11,
+        "LOVD": 2
+      },
+      "Pathogenic": {
+        "HGMD": 54,
+        "ClinVar-P/LP": 9,
+        "ClinVar-conflicting; P/LP for ALGS": 1,
+        "LOVD": 6
+      }
+    },
+    "lovd_rows": 8,
+    "lovd_function_counts": {
+      "Benign": {
+        "normal": 2
+      },
+      "Pathogenic": {
+        "likely_abnormal": 3,
+        "normal": 2,
+        "abnormal": 1
+      }
+    },
+    "all_source_assay_functions": {
+      "normal": 2346,
+      "abnormal": 277,
+      "likely_abnormal": 209
+    },
+    "matched_assay_counts_by_truth": {
+      "Benign": {
+        "normal": 100,
+        "likely_abnormal": 4,
+        "abnormal": 2
+      },
+      "Pathogenic": {
+        "abnormal": 32,
+        "likely_abnormal": 13,
+        "normal": 24
+      }
+    },
+    "reported_OddsPath": {
+      "abnormal": {
+        "benign": 2,
+        "pathogenic": 32,
+        "ratio": 24.57971014492754,
+        "article": 24.6
+      },
+      "at_least_likely_abnormal": {
+        "benign": 6,
+        "pathogenic": 45,
+        "ratio": 11.521739130434783,
+        "article": 11.5
+      }
+    },
+    "all_truth_assay_classes": [
+      {
+        "truth": "Benign",
+        "source": "ClinVar-B/LB",
+        "status": "matched",
+        "assay": "normal",
+        "rows": 77
+      },
+      {
+        "truth": "Benign",
+        "source": "ClinVar-B/LB",
+        "status": "matched",
+        "assay": "likely_abnormal",
+        "rows": 3
+      },
+      {
+        "truth": "Benign",
+        "source": "ClinVar-B/LB",
+        "status": "unmatched",
+        "assay": "unknown",
+        "rows": 3
+      },
+      {
+        "truth": "Benign",
+        "source": "ClinVar-B/LB",
+        "status": "matched",
+        "assay": "abnormal",
+        "rows": 1
+      },
+      {
+        "truth": "Benign",
+        "source": "ClinVar-conflicting; B/LB for ALGS",
+        "status": "matched",
+        "assay": "normal",
+        "rows": 11
+      },
+      {
+        "truth": "Benign",
+        "source": "ClinVar-conflicting; B/LB for ALGS",
+        "status": "unmatched",
+        "assay": "unknown",
+        "rows": 1
+      },
+      {
+        "truth": "Benign",
+        "source": "ClinVar-conflicting; B/LB for ALGS",
+        "status": "matched",
+        "assay": "likely_abnormal",
+        "rows": 1
+      },
+      {
+        "truth": "Benign",
+        "source": "ClinVar-conflicting; B/LB for ALGS",
+        "status": "matched",
+        "assay": "abnormal",
+        "rows": 1
+      },
+      {
+        "truth": "Benign",
+        "source": "gnomAD",
+        "status": "matched",
+        "assay": "normal",
+        "rows": 10
+      },
+      {
+        "truth": "Benign",
+        "source": "gnomAD",
+        "status": "unmatched",
+        "assay": "unknown",
+        "rows": 1
+      },
+      {
+        "truth": "Benign",
+        "source": "LOVD",
+        "status": "matched",
+        "assay": "normal",
+        "rows": 2
+      },
+      {
+        "truth": "Pathogenic",
+        "source": "HGMD",
+        "status": "matched",
+        "assay": "abnormal",
+        "rows": 28
+      },
+      {
+        "truth": "Pathogenic",
+        "source": "HGMD",
+        "status": "matched",
+        "assay": "likely_abnormal",
+        "rows": 9
+      },
+      {
+        "truth": "Pathogenic",
+        "source": "HGMD",
+        "status": "matched",
+        "assay": "normal",
+        "rows": 17
+      },
+      {
+        "truth": "Pathogenic",
+        "source": "ClinVar-P/LP",
+        "status": "unmatched",
+        "assay": "unknown",
+        "rows": 1
+      },
+      {
+        "truth": "Pathogenic",
+        "source": "ClinVar-P/LP",
+        "status": "matched",
+        "assay": "abnormal",
+        "rows": 2
+      },
+      {
+        "truth": "Pathogenic",
+        "source": "ClinVar-P/LP",
+        "status": "matched",
+        "assay": "normal",
+        "rows": 5
+      },
+      {
+        "truth": "Pathogenic",
+        "source": "ClinVar-P/LP",
+        "status": "matched",
+        "assay": "likely_abnormal",
+        "rows": 1
+      },
+      {
+        "truth": "Pathogenic",
+        "source": "ClinVar-conflicting; P/LP for ALGS",
+        "status": "matched",
+        "assay": "abnormal",
+        "rows": 1
+      },
+      {
+        "truth": "Pathogenic",
+        "source": "LOVD",
+        "status": "matched",
+        "assay": "likely_abnormal",
+        "rows": 3
+      },
+      {
+        "truth": "Pathogenic",
+        "source": "LOVD",
+        "status": "matched",
+        "assay": "normal",
+        "rows": 2
+      },
+      {
+        "truth": "Pathogenic",
+        "source": "LOVD",
+        "status": "matched",
+        "assay": "abnormal",
+        "rows": 1
+      }
+    ],
+    "native_truth_fields_checked": 3620,
+    "all_native_fields_equal": true
+  }
+}

@@ -45481,23 +45481,41 @@
     "name": "LOVD",
     "pattern": "\\b(?:LOVD|Leiden Open Variation Database)\\b",
     "role": "Locus-specific variant curation and control ascertainment",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated.",
-    "implementation_status": "missing",
-    "implementation_scope": "Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated.",
-    "implementation_source": null,
-    "validation_note": "Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/LovdCli.java",
+    "coverage_note": "LOVD queries dated variant exports by record ID, database ID or literal HGVS with transcript or chromosome context. The study commands reconcile all 10,228 published APC variants and all 181 JAG1 controls.",
+    "implementation_status": "native-subset-validated",
+    "implementation_scope": "LOVD queries dated variant exports by record ID, database ID or literal HGVS with transcript or chromosome context. The study commands reconcile all 10,228 published APC variants and all 181 JAG1 controls.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/LovdCli.java",
+    "validation_note": "For a historical lookup, restore the dated export from the applicable LOVD installation. The APC supplement supplies one identifier per shared row. The JAG1 supplement identifies its LOVD controls by allele and supplies no database accessions. For SKIP3 restore the named export or workbook. For FAIL2 check the indicated input, column or query and retry in a new directory.",
     "papers": [
       "P206",
       "P232"
     ],
     "paper_count": 2,
-    "source_role_qualification": "docs/literature/community-clustering/SOURCE-ROLES.json",
+    "source_role_qualification": "docs/literature/lovd/PAPERS-SOURCE-ROLES.json",
     "paper_role_coverage": {
-      "P206": "The historical export and original curation are required.",
-      "P232": "Use the study controls and original classifications to reproduce its ascertainment."
-    }
+      "P206": "The combined study table contains 9,121 ClinVar and 1,887 LOVD variants, with 780 shared. Of 6,142 initial variants of uncertain significance, 3,866 remained after the published algorithm and pilot step. The separate follow-up column brings this to 3,843. Supplemental Table S1 lists 1,877 unique database records; Figure 4 and the variant workbook attribute 1,887 rows to LOVD.",
+      "P232": "The published control sets attribute two benign or likely benign and six pathogenic or likely pathogenic alleles to LOVD. All eight match measured assay alleles. Six of the full 181 controls lack an exact assay match."
+    },
+    "public_commands": [
+      "lovd variants",
+      "lovd study-apc",
+      "lovd study-jag1"
+    ],
+    "native_commands": [
+      "lovd variants",
+      "lovd study-apc",
+      "lovd study-jag1"
+    ],
+    "upstream_commands": [],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/lovd/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/lovd/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "ibd-ends",

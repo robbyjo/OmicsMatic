@@ -1,0 +1,60 @@
+{
+  "jar_sha256": "eaf36cb7b7f2391f607cbcf333c68110321ec1acc053e99ef87019f9e2c79479",
+  "jar_bytes": 251435402,
+  "source_commit": "bfb15723afd043a8db8c5b9841a1f37e4f87aa6b",
+  "evidence_sha256": {
+    "BUILD.json": "231b1455d686ac194057d05d72bf0fd9d102a1c5581d0c013d6c0086603f2afe",
+    "PAPERS-SOURCE-ROLES.json": "3a159d313337173cc7d221b5c809337bcbab73200e36924fe59b55513329bad7",
+    "NATIVE-COMPARISON.json": "f9565b58f76d2a0deb168c5a998c345582c46ae542d7e02f235b495951ed171e",
+    "ORIGINAL-COMPARISON.json": "17708abdf49dbb277309fba5d598b2d2471156e2f67ec91bb5eff9163485d1ec",
+    "ORIGINAL-REFERENCES.json": "955a1cb02f0db0b61c9f8fb1c21ad19433ede221ddaea0ce2752135d3ee907ca",
+    "STUDY-COMPARISON.json": "861c7cbf25e0314065e84cbccfcb21f8bb8dacfce159a8aae8522540c3ca8c67",
+    "STUDY-REFERENCES.json": "70dc72c3d662ede4a2beb1e889c0790e8affb6cc707cdd1b2d99189568355123"
+  },
+  "public_commands": [
+    "lovd variants",
+    "lovd study-apc",
+    "lovd study-jag1"
+  ],
+  "native_commands": [
+    "lovd variants",
+    "lovd study-apc",
+    "lovd study-jag1"
+  ],
+  "upstream_commands": [],
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2970,
+    "reviewed_uses": 2970,
+    "pending_uses": 0,
+    "scoped_families": 326,
+    "native": 95,
+    "upstream": 231,
+    "missing_labels": 225,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "252e2c9318b17c91e72a3a037b14507c42e67f8f",
+  "source_role_record": "docs/literature/lovd/PAPERS-SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "status": "native-subset-validated",
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "new_observations": 0,
+  "applied_papers": [
+    "P206",
+    "P232"
+  ],
+  "quantitatively_checked_papers": [
+    "P206",
+    "P232"
+  ],
+  "implementation_scope": "LOVD queries dated variant exports by record ID, database ID or literal HGVS with transcript or chromosome context. The study commands reconcile all 10,228 published APC variants and all 181 JAG1 controls.",
+  "required_actions": "For a historical lookup, restore the dated export from the applicable LOVD installation. The APC supplement supplies one identifier per shared row. The JAG1 supplement identifies its LOVD controls by allele and supplies no database accessions. For SKIP3 restore the named export or workbook. For FAIL2 check the indicated input, column or query and retry in a new directory.",
+  "paper_notes": {
+    "P206": "The combined study table contains 9,121 ClinVar and 1,887 LOVD variants, with 780 shared. Of 6,142 initial variants of uncertain significance, 3,866 remained after the published algorithm and pilot step. The separate follow-up column brings this to 3,843. Supplemental Table S1 lists 1,877 unique database records; Figure 4 and the variant workbook attribute 1,887 rows to LOVD.",
+    "P232": "The published control sets attribute two benign or likely benign and six pathogenic or likely pathogenic alleles to LOVD. All eight match measured assay alleles. Six of the full 181 controls lack an exact assay match."
+  }
+}

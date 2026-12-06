@@ -46198,8 +46198,8 @@
       "doi": "10.1016/j.ajhg.2024.09.002",
       "tool_id": "lovd",
       "analysis_role": "Locus-specific variant curation and control ascertainment",
-      "use_summary": "Merged APC locus-specific databases into a LOVD 3.0 reference, downloaded the May 2022 data and reconciled variant records with ClinVar for expert curation.",
-      "implementation_scope_note": "The historical export and original curation are required.",
+      "use_summary": "Combined the May 2022 APC LOVD download with ClinVar records and followed source membership, initial classifications and subsequent review.",
+      "implementation_scope_note": "The combined study table contains 9,121 ClinVar and 1,887 LOVD variants, with 780 shared. Of 6,142 initial variants of uncertain significance, 3,866 remained after the published algorithm and pilot step. The separate follow-up column brings this to 3,843. Supplemental Table S1 lists 1,877 unique database records; Figure 4 and the variant workbook attribute 1,887 rows to LOVD.",
       "evidence_paragraph_sha256": "cd66d2a6e2d84bf6f868b1d7ab3d597621595458f9307be7978cccb844ee699b",
       "evidence_paragraph_index": 5,
       "evidence_section": "Methods / ClinVar and LOVD variant extraction and annotation",
@@ -46287,9 +46287,14 @@
         }
       ],
       "source_role_qualification": {
-        "reported_edition": "3.0",
-        "attribution": "reviewed primary paper source",
-        "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        "record": "docs/literature/lovd/PAPERS-SOURCE-ROLES.json",
+        "role": "applied",
+        "study_comparison": "docs/literature/lovd/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "reported_edition": "3.0",
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       }
     },
     {
@@ -46297,8 +46302,8 @@
       "doi": "10.1016/j.ajhg.2024.06.011",
       "tool_id": "lovd",
       "analysis_role": "Locus-specific variant curation and control ascertainment",
-      "use_summary": "Used LOVD to supplement JAG1 control variants with two benign or likely benign and six pathogenic or likely pathogenic entries.",
-      "implementation_scope_note": "Use the study controls and original classifications to reproduce its ascertainment.",
+      "use_summary": "Supplemented JAG1 benign and pathogenic control sets with eight LOVD-sourced alleles for comparison with the functional assay.",
+      "implementation_scope_note": "The published control sets attribute two benign or likely benign and six pathogenic or likely pathogenic alleles to LOVD. All eight match measured assay alleles. Six of the full 181 controls lack an exact assay match.",
       "evidence_paragraph_sha256": "9f2b5336530e711726ad113b83b0ec038717b4af6de1e192e8226e79b79ee36b",
       "evidence_paragraph_index": 18,
       "evidence_section": "Material and methods / Curation of benign and pathogenic JAG1 variant control set",
@@ -46311,9 +46316,14 @@
         }
       ],
       "source_role_qualification": {
-        "reported_edition": null,
-        "attribution": "reviewed primary paper source",
-        "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        "record": "docs/literature/lovd/PAPERS-SOURCE-ROLES.json",
+        "role": "applied",
+        "study_comparison": "docs/literature/lovd/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       }
     },
     {

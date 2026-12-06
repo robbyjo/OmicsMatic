@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "bfb15723afd043a8db8c5b9841a1f37e4f87aa6b",
+  "jar_sha256": "eaf36cb7b7f2391f607cbcf333c68110321ec1acc053e99ef87019f9e2c79479",
+  "jar_bytes": 251435402,
+  "implementation_files": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "6fc1f864624bda4c1a5a9e4bdb0fc881a47ec74ba1c6d72550e1220d677bf5ff",
+    "src/main/java/org/jlinalg/cli/LovdCli.java": "5a67685f552d405f6ccf23799e3e3022144e3392db8c0787d7e96dd2a40d390b",
+    "src/main/java/org/jlinalg/cli/LovdStudies.java": "3b326ae75eb450022cc713198875cc5a2c91878d381cdd9bf0009485a4da8832",
+    "src/main/java/org/jlinalg/cli/LovdVariants.java": "1e436150db578d3bcd6d93e5c744c110c94e5b91b740d595ab5a9782bcebe59f",
+    "src/main/java/org/jlinalg/cli/LovdVariantsExport.java": "007bbd27feecdd966bfcc1522f2f85a410edb35fe990c0bb18327205b880dc21",
+    "src/main/java/org/jlinalg/cli/LovdVariantsQuery.java": "0dcc64212914d61f2273879d5d152aa781a74c908e4a0a14d5eee1e02c5c6d76",
+    "src/test/java/org/jlinalg/cli/LovdNativeTest.java": "a51f77a43429393935bbd77f9ceba8172ee8de4ccaae52d8f3b2fd2a74d17d74",
+    "src/test/java/org/jlinalg/cli/LovdStudiesTest.java": "1532b3e11776a6a0c4365f14fd18e508c070360c09feacd960675da08f38fc26"
+  },
+  "verified_packaged_entries": {
+    "org/jlinalg/cli/JLinAlgCli.class": "fbe2d7815defda1c72174b08cfc221c46923c72d8caae5bb92949b359356a6af",
+    "org/jlinalg/cli/LovdCli.class": "bc233bc749f0b3a9a245e368bea365086cb35723f98acb3dbc15946b8d6f2a63",
+    "org/jlinalg/cli/LovdStudies.class": "01c558b81a2ebb771e1b668ea60663c92747408a21ebd457c1839fe5a64bcd6e",
+    "org/jlinalg/cli/LovdStudies$Allele.class": "5a90927e4a1f521c7afa965eac99ea14e937443826520756c3556af166da6caa",
+    "org/jlinalg/cli/LovdStudies$DataRow.class": "78015ee1f29755fc5258c380836b2a8ec10624726fdf5a14eb7e5f402ae433a1",
+    "org/jlinalg/cli/LovdStudies$Joined.class": "f00416b2fa2b795389be36646c7c0da0b4b57185f39230b15414ebe6e958c2aa",
+    "org/jlinalg/cli/LovdStudies$Transition.class": "be8c3cf899aa8d1f4b91aedcf4063fa80f418e5f8206dbd51b7a47e1cbce81bd",
+    "org/jlinalg/cli/LovdStudies$Truth.class": "be2f397c00e9decd9b3e8553c1a8512cac8c031d8c1f56795eac72db5e08b10a",
+    "org/jlinalg/cli/LovdVariants.class": "610de8bb8cc4856134de629c490302d7cf1c2f236a43fdc2c85540476a5e2146",
+    "org/jlinalg/cli/LovdVariants$Variant.class": "085d27575cfc5b9e231288e1d853cbaec748e1f85a6f7b7bd99c52f4428a0a22",
+    "org/jlinalg/cli/LovdVariantsExport.class": "cd53967ef7d58c983b23bacda3afc9e59990df6119594decf57ad341cf2ef5f1",
+    "org/jlinalg/cli/LovdVariantsExport$Row.class": "c76b25329752104f4c3106eb3ba4670a85c656cb7a1b42d550518694cc910fba",
+    "org/jlinalg/cli/LovdVariantsQuery.class": "20208dcdd2ad3f62d48bf4092dacc402b5ed37c9a76a27cdb567fe37294cd03d",
+    "org/jlinalg/cli/LovdVariantsQuery$Hit.class": "9c28fffc51e696cda7ccbdcb4a6642cb605ce7b628d04af7708cc200c0dff1f3",
+    "org/jlinalg/cli/LovdVariantsQuery$Key.class": "25e9013a0bb3726308ade20fdf30fe8930dbbfeb3034c806b9fc289a69fabe4e",
+    "org/jlinalg/cli/LovdVariantsQuery$Request.class": "c402998e08623fb4003dd6bb067235c4c6336beefe795c4c63aeaa3c115cfaef"
+  },
+  "unit_and_regression_test_counts": {
+    "org.jlinalg.cli.DeepRipeStudyTest": 5,
+    "org.jlinalg.cli.LovdNativeTest": 5,
+    "org.jlinalg.cli.LovdStudiesTest": 3
+  },
+  "packaged_commands": [
+    "variants",
+    "study-apc",
+    "study-jag1"
+  ],
+  "windows_checks": [
+    "All three documented CLI operations registered and accessible",
+    "Original APC workbook produced 10,228 records",
+    "Original JAG1 truth and assay workbooks produced 181 controls",
+    "Retry refused to overwrite prior results; existing result digest identical",
+    "Missing-input SKIP3 and invalid-input FAIL2 retain diagnostics and no variant product"
+  ],
+  "jdk": "Temurin 21.0.4",
+  "gradle": "9.7.1",
+  "hosted_actions_used": false,
+  "rebuild": "gradlew test --tests 'org.jlinalg.cli.Lovd*Test' --tests 'org.jlinalg.cli.DeepRipeStudyTest' executableJar"
+}
