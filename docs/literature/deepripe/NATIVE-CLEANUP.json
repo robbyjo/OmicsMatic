@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "published_git_commit": "1886959fc81fda56738d78cfeaf8382ebce59e4a",
+  "timestamp_utc": "2026-12-06T22:55:10.265060+00:00",
+  "removed_directory": "/tmp/omicsmatic-deepripe-native-20261206",
+  "removed_immediate_children": [
+    "02-hdf",
+    "02-paper",
+    "02-parquet",
+    "02-raw",
+    "NATIVE-COMPARISON.json",
+    "NATIVE-REFERENCES.json",
+    "hdf-02.log",
+    "hdf-final",
+    "hdf-final.json",
+    "hdf-final.log",
+    "mbnl1-chain-final",
+    "mbnl1-chain-final.json",
+    "mbnl1-chain-final.log",
+    "minus_scores.h5",
+    "minus_vid.txt.gz",
+    "native_scores_collect.py",
+    "native_scores_compare.py",
+    "native_scores_references.py",
+    "p238-chain-final",
+    "p238-chain-final.json",
+    "p238-chain-final.log",
+    "paper-02.json",
+    "paper-02.log",
+    "paper-final",
+    "paper-final.json",
+    "paper-final.log",
+    "parquet-02.json",
+    "parquet-02.log",
+    "parquet-final",
+    "parquet-final.json",
+    "parquet-final.log",
+    "plus_scores.h5",
+    "plus_vid.txt.gz",
+    "raw-02.json",
+    "raw-02.log",
+    "raw-final",
+    "raw-final.json",
+    "raw-final.log",
+    "references.log",
+    "study-chain-final",
+    "study-chain-final.json",
+    "study-chain-final.log",
+    "test_hg2_deepripe.csv.gz",
+    "test_k5_deepripe.csv.gz"
+  ],
+  "regular_files": 104,
+  "logical_bytes": 1573743920,
+  "allocated_bytes": 1574203392,
+  "filesystem_free_before": 1578490097664,
+  "filesystem_free_after": 1580063580160,
+  "observed_shared_volume_free_byte_change": 1573482496,
+  "measurement_note": "Other studies may write on this volume. The allocated byte count is scoped to the enumerated directory.",
+  "checks": [
+    "Exact resolved child of /tmp",
+    "No symlinks, nested Git or credentials",
+    "Stable snapshots and no live open file or process working directory",
+    "All six reusable inputs match exact fully restored GCS generations",
+    "Native public source scripts and scientific aggregate receipts match their published digests",
+    "Original retained external study workspaces were excluded",
+    "Exact scoped root absent after deletion"
+  ],
+  "retained_sha256": {
+    "NATIVE-COMPARISON.json": "a630a60fd3f418c78ec01eacb745568b98858ba7d56c8e37cdc4ae31e3bfaae4",
+    "NATIVE-REFERENCES.json": "947507796cb7af71b79e3a31122a4032967d76432002f292727f0f33c175afa7",
+    "native_scores_collect.py": "afb87184bc824978c5ffdc40258e34a0627373ca37012379b4ac72bc1fe304e3",
+    "native_scores_compare.py": "8ab34f261e3fb1ec6ee1d10136a48a7532bc6506e607b9ab2f731d145a1a80fd",
+    "native_scores_references.py": "28d74212c97df74c5c985432fd89a048075a24737a0b3f8eddf5856c3a9163c1"
+  },
+  "reference_restore_manifest": "docs/literature/deepripe/NATIVE-REFERENCES.json",
+  "reference_generations": [
+    {
+      "name": "minus_scores.h5",
+      "generation": "1796596561775607",
+      "bytes": 9080968,
+      "sha256": "ca92ba0aa4e71fdaf0394e8d8ed45cfba7ac703cef1ab191096d8417dac81f24",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/deepripe/released-scores-v1/minus_scores.h5"
+    },
+    {
+      "name": "minus_vid.txt.gz",
+      "generation": "1796596649686735",
+      "bytes": 42451,
+      "sha256": "5adb5b1b0f3b2b5e6eb129d4b37b3626210c56fe71ef54ed361257cdd17dbc44",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/deepripe/released-scores-v1/minus_vid.txt.gz"
+    },
+    {
+      "name": "plus_scores.h5",
+      "generation": "1796596832191583",
+      "bytes": 8730424,
+      "sha256": "dfacca4095df93d3fd5ea1a11a2998380fddf12d02663be21781c2f6ededc114",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/deepripe/released-scores-v1/plus_scores.h5"
+    },
+    {
+      "name": "plus_vid.txt.gz",
+      "generation": "1796597009946889",
+      "bytes": 40721,
+      "sha256": "555ec521064ada1a284527c55ad005fb6a4a8f0af5ca10259d27f58bbd1e6431",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/deepripe/released-scores-v1/plus_vid.txt.gz"
+    },
+    {
+      "name": "test_hg2_deepripe.csv.gz",
+      "generation": "1796597190418050",
+      "bytes": 23756,
+      "sha256": "07ce150b4a4d137731b712b199e13efdf03fa6156c42248f638601930030c953",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/deepripe/released-scores-v1/test_hg2_deepripe.csv.gz"
+    },
+    {
+      "name": "test_k5_deepripe.csv.gz",
+      "generation": "1796597371407638",
+      "bytes": 24329,
+      "sha256": "48cd4302a1feeb3c5bebcb65644c00fada191fd1c337f7051d5cee0b36f80848",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/deepripe/released-scores-v1/test_k5_deepripe.csv.gz"
+    }
+  ],
+  "reproducible_from": "tools/literature/deepripe/native_scores_compare.py and native_scores_collect.py; published original and study references and permanent original runtime remain independently recoverable.",
+  "unrelated_worktree_file_preserved": {
+    "docs/literature/credible-set-clpp/P181-RESULTS.json": "6d7b1c397186fd971b495979fe3e7a12fe2ea55a51c92b062a13f12b39dc8d4d"
+  }
+}

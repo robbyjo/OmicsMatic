@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "publication_commit": "1886959fc81fda56738d78cfeaf8382ebce59e4a",
+  "removed_scratch": "/tmp/omicsmatic-deepripe-study-20261206",
+  "removed_preliminary_duplicates": {
+    "P154-candidate02/feature-importance.tsv": "P154-final/feature-importance.tsv",
+    "P154-candidate02/split-importance.tsv": "P154-final/split-importance.tsv",
+    "P238-candidate02/rbp-models.tsv": "P238-final/rbp-models.tsv",
+    "P238-candidate02/reported-rbps.tsv": "P238-final/reported-rbps.tsv",
+    "P238-candidate02/study-scores.tsv": "P238-final/study-scores.tsv"
+  },
+  "removed_files": 183,
+  "removed_directories": 3,
+  "logical_removed_bytes": 326851408,
+  "allocated_removed_bytes": 327401472,
+  "free_bytes_before": 1583487455232,
+  "free_bytes_after": 1583814856704,
+  "observed_free_bytes_gained": 327401472,
+  "source_reference_objects_verified": 115,
+  "source_reference_bytes_verified": 68788122,
+  "verified_full_generations_ledger": "STUDY-REFERENCES.json",
+  "full_temporary_archives": {
+    "deeprvat.zip": {
+      "original_release": "https://zenodo.org/api/records/12742874/files/deeprvat.zip/content",
+      "md5": "844b87ecb26eb7061180fbbb86ee9e25",
+      "bytes": 233941914,
+      "verified_original_members": [
+        {
+          "member": "example/variants.parquet",
+          "recovery_name": "P154-variants.parquet"
+        },
+        {
+          "member": "example/annotations.parquet",
+          "recovery_name": "P154-annotations.parquet"
+        },
+        {
+          "member": "docs/quickstart.md",
+          "recovery_name": "P154-quickstart.md"
+        },
+        {
+          "member": "LICENSE",
+          "recovery_name": "P154-LICENSE"
+        },
+        {
+          "member": "deeprvat/annotations/annotations.py",
+          "recovery_name": "P154-annotations.py"
+        },
+        {
+          "member": "pipelines/annotations/deepripe.snakefile",
+          "recovery_name": "P154-deepripe.snakefile"
+        }
+      ]
+    },
+    "deeprvat-analysis.zip": {
+      "original_release": "https://zenodo.org/api/records/12742896/files/deeprvat-analysis.zip/content",
+      "md5": "897cad0dee552b63aa88f517fcbd91cb",
+      "bytes": 5554858,
+      "verified_original_members": [
+        {
+          "member": "deeprvat-analysis-main/feature_importance/shap/utils.py",
+          "recovery_name": "P154-shap-utils.py"
+        },
+        {
+          "member": "deeprvat-analysis-main/feature_importance/shap/shap_score_per_sampling.pkl",
+          "recovery_name": "P154-shap_score_per_sampling.pkl"
+        },
+        {
+          "member": "deeprvat-analysis-main/feature_importance/shap/shap_relative_per_sampling.pkl",
+          "recovery_name": "P154-shap_relative_per_sampling.pkl"
+        },
+        {
+          "member": "deeprvat-analysis-main/feature_importance/shap/README.md",
+          "recovery_name": "P154-README.md"
+        },
+        {
+          "member": "deeprvat-analysis-main/feature_importance/shap/explainer.ipynb",
+          "recovery_name": "P154-explainer.ipynb"
+        }
+      ]
+    }
+  },
+  "complete_final_and_other_unique_private_files_reverified": 25,
+  "retained": "Both final packaged study analyses, complete per-RBP scores and per-split SHAP values, genomic-reference and figure comparisons, and preliminary command provenance are retained on the authorized analysis host. All five removed preliminary tables have byte-identical final targets and an exact-path recovery ledger.",
+  "active_process_and_worktree_checks": "No current working directory or open file in the enumerated deletion scope, ordinary user-owned files/directories only, and no Git worktree within it.",
+  "windows_study_scratch_created": false
+}
