@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "jar_sha256": "b64f4feb3d571d6aad07f46d27125f0457490490bb97a9fb3acf4e38d969cccb",
+  "jar_sha256": "019d71e2a078fa8ab591e0ae1ab3ca5be8feab46da04efd70368c0fda3540e5c",
   "cases": {
     "substitutions": {
       "stages": {
@@ -191,12 +191,23 @@
       "distinct_substitution_loci": 0,
       "unmasked_opportunities": 2333,
       "raw_observed_burden": 0.0,
+      "manifest_allele_counts": {
+        "substitution_vcf_records": 0,
+        "pass_substitution_observations": 0,
+        "distinct_substitution_alleles": 0,
+        "distinct_pass_substitution_alleles": 0
+      },
       "warnings_file": true,
       "jobs": 1,
       "threads": 1,
       "call_types": "substitutions",
       "original_exit": 0,
-      "packaged_exit": 0
+      "packaged_exit": 0,
+      "warning": {
+        "file_present": true,
+        "mentions_partition_or_shard": false,
+        "console_mentions_partition_or_shard": false
+      }
     },
     "indels": {
       "stages": {
@@ -234,12 +245,23 @@
         }
       },
       "passing_indel_observations": 0,
+      "manifest_allele_counts": {
+        "indel_vcf_records": 0,
+        "pass_indel_observations": 0,
+        "distinct_indel_alleles": 0,
+        "distinct_pass_indel_alleles": 0
+      },
       "warnings_file": true,
       "jobs": 1,
       "threads": 1,
       "call_types": "indels",
       "original_exit": 0,
-      "packaged_exit": 0
+      "packaged_exit": 0,
+      "warning": {
+        "file_present": true,
+        "mentions_partition_or_shard": false,
+        "console_mentions_partition_or_shard": false
+      }
     },
     "both": {
       "stages": {
@@ -489,12 +511,27 @@
       "distinct_substitution_loci": 1,
       "unmasked_opportunities": 2319,
       "raw_observed_burden": 0.00301854247520483,
-      "warnings_file": false,
+      "manifest_allele_counts": {
+        "substitution_vcf_records": 7,
+        "pass_substitution_observations": 7,
+        "distinct_substitution_alleles": 1,
+        "distinct_pass_substitution_alleles": 1,
+        "indel_vcf_records": 7,
+        "pass_indel_observations": 7,
+        "distinct_indel_alleles": 1,
+        "distinct_pass_indel_alleles": 1
+      },
+      "warnings_file": true,
       "jobs": 2,
       "threads": 2,
       "call_types": "both",
       "original_exit": 0,
-      "packaged_exit": 0
+      "packaged_exit": 0,
+      "warning": {
+        "file_present": true,
+        "mentions_partition_or_shard": true,
+        "console_mentions_partition_or_shard": true
+      }
     }
   },
   "original_partition_effect": {
