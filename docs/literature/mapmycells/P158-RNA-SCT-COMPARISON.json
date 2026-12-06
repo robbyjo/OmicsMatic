@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "paper": "P158",
+  "study_accession": "GSE299740",
+  "jar_sha256": "31fb0cb059ed9cd1f5ed3aec5146a1e223022263bd090d2b62a52edf5ee78971",
+  "scope": "Cell-type mapping of the five deposited non-targeting mouse snRNA-seq control samples using per-sample SCT-corrected counts. No experimental contrasts.",
+  "source": {
+    "repository": "https://github.com/allie-burns/2025_Coda_NatureGenetics",
+    "release": "v1.1.1",
+    "commit": "3b37a39fe3568878302a5a6efc89c4cff9ac8173",
+    "processing_R": "code/2_singleNuclear-RNAseq/2_seurat_processing.R",
+    "processing_git_blob": "7f3a4108769e1c5a3a18296507e693c0f0162bf1",
+    "matching_main_commit": "e6c89c050201953754baa1536d4b8a3e60bfe700",
+    "lines": {
+      "version_seed": "13–19",
+      "combined_input_global_filter": "21–41",
+      "strict_cell_QC": "64–75",
+      "per_sample_fits_and_integration": "98–120",
+      "copied_corrected_counts_and_H5AD_export": "163–190",
+      "hosted_reference_and_local_CSV": "194–205",
+      "post_assignment_confidence_filters": "225–238"
+    },
+    "global_scope": "All 82,954 incoming barcodes in the deposited combined Parse DGE contribute to blind initial gene eligibility. Only named non-targeting samples enter the SCT fits and corrected-count query.",
+    "references_gcs_prefix": "gs://fhs-data/joehanes/omicsmatic/references/mapmycells/study-queries-v1/",
+    "immutable_GEO_inputs": {
+      "GSE299740_count_matrix.mtx.gz": {
+        "generation": "1796535855588682",
+        "bytes": 366321058,
+        "sha256": "f2661f42992979cf1e3b3d8c5536fa18c6858d2a9d44aabd4b07bf8adcae9d21"
+      },
+      "GSE299740_all_genes.csv.gz": {
+        "generation": "1796535992680798",
+        "bytes": 232323,
+        "sha256": "7c708a8760fb32ee09addefc0c46ff9749c2e12492249f7d30382f196117d5b9"
+      },
+      "GSE299740_cell_metadata.csv.gz": {
+        "generation": "1796536008606924",
+        "bytes": 1473751,
+        "sha256": "d5748ee177ee5d592e7950212d40b7e563d85dd2c1a9e4d5ba2374fbd4cd7f8c"
+      }
+    }
+  },
+  "runtime": {
+    "R": "4.4.3",
+    "Seurat": "5.2.1",
+    "SeuratObject": "5.0.2",
+    "sctransform": "0.4.1",
+    "glmGamPoi": "1.18.0",
+    "Matrix": "1.7.6",
+    "source_declared_RNA_Seurat": "5.2.1",
+    "historical_R_and_transitive_package_versions_reported": false,
+    "conda_linux_64_packages": 284,
+    "conda_linux_64_lock_sha256": "3727492ad85524441549d59f105bf2eb6d26eafeaea69e94258a1b3a01205d72",
+    "cell_type_mapper": "1.5.5",
+    "cell_type_mapper_commit": "d79f2a5a0780170be392da3ba0e7d0eb86a36238",
+    "atlas": "CCN20230722 hierarchical whole mouse brain",
+    "atlas_inputs_sha256": {
+      "precomputed_stats_ABC_revision_230821.h5": "b21ca985652fb25f9608f99005139a40757133a76fbe845ae5b175c5c26a447b",
+      "mouse_markers_230821.json": "3e2a6a7beb9ab265ff545e9f8dc993b2c0ac6ae66b5e8825c42f8166a2f51035"
+    },
+    "normalization": "raw",
+    "map_symbols_to_ensembl": true,
+    "drop_level": "CCN20230722_SUPT",
+    "bootstrap_iterations": 100,
+    "bootstrap_factor": 0.5,
+    "rng_seed": 11235813,
+    "workers": 4,
+    "runners_up": 5,
+    "min_markers": 10,
+    "chunk_size": 10000,
+    "scripts_sha256": {
+      "p158_rna_sct.R": "0996efabfbb597586e0f301456ff35cb7e4143353b313050c98f179d3a9e3055",
+      "p158_rna_sct.py": "abe3330084e2848ad0fe23f9b1d06cfcb0a12a00b2fac2d203f693a5cafad8b6",
+      "p158_atac_map.py": "9b09da4f9e19bb1c36918967f3f17c62e00e8cd145389dfd666d047d14f0be6f",
+      "original_run.py": "483fcd87d8d556534badd931f6d01b25859ff27ce0ce6cc7028a7a408197dfbf"
+    }
+  },
+  "preparation": {
+    "input_dimensions_features_cells": [
+      32292,
+      82954
+    ],
+    "all_library_features_after_create": 22999,
+    "all_library_cells_after_create": 82648,
+    "all_library_cells_after_strict_qc": 52341,
+    "control_only_features_after_create": 18039,
+    "additional_genes_from_combined_input": 4960,
+    "control_cells": {
+      "29382_nt": {
+        "input": 1315,
+        "after_create": 1315,
+        "after_strict_qc": 1315
+      },
+      "29385_nt": {
+        "input": 30752,
+        "after_create": 30743,
+        "after_strict_qc": 15818
+      },
+      "29419_nt": {
+        "input": 21198,
+        "after_create": 20901,
+        "after_strict_qc": 5542
+      },
+      "29533_nt": {
+        "input": 5263,
+        "after_create": 5263,
+        "after_strict_qc": 5262
+      },
+      "29548_nt": {
+        "input": 139,
+        "after_create": 139,
+        "after_strict_qc": 139
+      }
+    },
+    "warnings": []
+  },
+  "independent_fixed_source_preparation_completed": true,
+  "five_control_Seurat_inputs_and_entire_QC_receipt_byte_identical_to_independent_preparation": true,
+  "fits": [
+    {
+      "sample": "29382_nt",
+      "status": "completed",
+      "cells": 1315,
+      "corrected_features": 16196,
+      "corrected_nonzero": 3283622,
+      "differing_raw_and_corrected_entries_on_common_features": 1356295,
+      "model_arguments": {
+        "counts": {
+          "method": "glmGamPoi_offset",
+          "vst.flavor": "v2",
+          "min_cells": 5,
+          "n_cells": 1315,
+          "n_genes": 2000,
+          "exclude_poisson": true,
+          "fix_slope": false,
+          "fix_intercept": false
+        }
+      },
+      "pct_mt_range": [
+        0,
+        0.11154489682097
+      ],
+      "variable_features": 3000,
+      "warnings": [
+        "future::supportsMulticore() is deprecated. Please use the identical parallelly::supportsMulticore() instead [base::tryCatch() -> tryCatchList() -> tryCatchOne() -> doTryCatch() -> base::withCallingHandlers() -> fit() -> Seurat::SCTransform() -> Seurat::SCTransform.Seurat() -> Seurat::SCTransform() -> Seurat::SCTransform.StdAssay() -> Seurat::sct.function() -> base::do.call() -> sctransform::vst() -> sctransform::get_model_pars() -> future::supportsMulticore()]"
+      ]
+    },
+    {
+      "sample": "29385_nt",
+      "status": "completed",
+      "cells": 15818,
+      "corrected_features": 18184,
+      "corrected_nonzero": 10782200,
+      "differing_raw_and_corrected_entries_on_common_features": 2544566,
+      "model_arguments": {
+        "counts": {
+          "method": "glmGamPoi_offset",
+          "vst.flavor": "v2",
+          "min_cells": 5,
+          "n_cells": 5000,
+          "n_genes": 2000,
+          "exclude_poisson": true,
+          "fix_slope": false,
+          "fix_intercept": false
+        }
+      },
+      "pct_mt_range": [
+        0,
+        0.969529085872576
+      ],
+      "variable_features": 3000,
+      "warnings": [
+        "future::supportsMulticore() is deprecated. Please use the identical parallelly::supportsMulticore() instead [base::tryCatch() -> tryCatchList() -> tryCatchOne() -> doTryCatch() -> base::withCallingHandlers() -> fit() -> Seurat::SCTransform() -> Seurat::SCTransform.Seurat() -> Seurat::SCTransform() -> Seurat::SCTransform.StdAssay() -> Seurat::sct.function() -> base::do.call() -> sctransform::vst() -> sctransform::get_model_pars() -> future::supportsMulticore()]"
+      ]
+    },
+    {
+      "sample": "29419_nt",
+      "status": "completed",
+      "cells": 5542,
+      "corrected_features": 14119,
+      "corrected_nonzero": 2974680,
+      "differing_raw_and_corrected_entries_on_common_features": 395008,
+      "model_arguments": {
+        "counts": {
+          "method": "glmGamPoi_offset",
+          "vst.flavor": "v2",
+          "min_cells": 5,
+          "n_cells": 5000,
+          "n_genes": 2000,
+          "exclude_poisson": true,
+          "fix_slope": false,
+          "fix_intercept": false
+        }
+      },
+      "pct_mt_range": [
+        0,
+        0.94876660341556
+      ],
+      "variable_features": 3000,
+      "warnings": [
+        "future::supportsMulticore() is deprecated. Please use the identical parallelly::supportsMulticore() instead [base::tryCatch() -> tryCatchList() -> tryCatchOne() -> doTryCatch() -> base::withCallingHandlers() -> fit() -> Seurat::SCTransform() -> Seurat::SCTransform.Seurat() -> Seurat::SCTransform() -> Seurat::SCTransform.StdAssay() -> Seurat::sct.function() -> base::do.call() -> sctransform::vst() -> sctransform::get_model_pars() -> future::supportsMulticore()]"
+      ]
+    },
+    {
+      "sample": "29533_nt",
+      "status": "completed",
+      "cells": 5262,
+      "corrected_features": 20020,
+      "corrected_nonzero": 12456090,
+      "differing_raw_and_corrected_entries_on_common_features": 5012761,
+      "model_arguments": {
+        "counts": {
+          "method": "glmGamPoi_offset",
+          "vst.flavor": "v2",
+          "min_cells": 5,
+          "n_cells": 5000,
+          "n_genes": 2000,
+          "exclude_poisson": true,
+          "fix_slope": false,
+          "fix_intercept": false
+        }
+      },
+      "pct_mt_range": [
+        0,
+        0.578871201157742
+      ],
+      "variable_features": 3000,
+      "warnings": [
+        "future::supportsMulticore() is deprecated. Please use the identical parallelly::supportsMulticore() instead [base::tryCatch() -> tryCatchList() -> tryCatchOne() -> doTryCatch() -> base::withCallingHandlers() -> fit() -> Seurat::SCTransform() -> Seurat::SCTransform.Seurat() -> Seurat::SCTransform() -> Seurat::SCTransform.StdAssay() -> Seurat::sct.function() -> base::do.call() -> sctransform::vst() -> sctransform::get_model_pars() -> future::supportsMulticore()]"
+      ]
+    },
+    {
+      "sample": "29548_nt",
+      "status": "completed",
+      "cells": 139,
+      "corrected_features": 11282,
+      "corrected_nonzero": 470511,
+      "differing_raw_and_corrected_entries_on_common_features": 193211,
+      "model_arguments": {
+        "counts": {
+          "method": "glmGamPoi_offset",
+          "vst.flavor": "v2",
+          "min_cells": 5,
+          "n_cells": 139,
+          "n_genes": 2000,
+          "exclude_poisson": true,
+          "fix_slope": false,
+          "fix_intercept": false
+        }
+      },
+      "pct_mt_range": [
+        0,
+        0.00968898362561767
+      ],
+      "variable_features": 3000,
+      "warnings": [
+        "future::supportsMulticore() is deprecated. Please use the identical parallelly::supportsMulticore() instead [base::tryCatch() -> tryCatchList() -> tryCatchOne() -> doTryCatch() -> base::withCallingHandlers() -> fit() -> Seurat::SCTransform() -> Seurat::SCTransform.Seurat() -> Seurat::SCTransform() -> Seurat::SCTransform.StdAssay() -> Seurat::sct.function() -> base::do.call() -> sctransform::vst() -> sctransform::get_model_pars() -> future::supportsMulticore()]"
+      ]
+    }
+  ],
+  "combined": {
+    "samples_completed": [
+      "29382_nt",
+      "29385_nt",
+      "29419_nt",
+      "29533_nt",
+      "29548_nt"
+    ],
+    "failures": [],
+    "cells": 28076,
+    "combined_corrected_features": 20339,
+    "corrected_nonzero": 29967103,
+    "maximum_additional_global_genes_outside_control_sct_union": 2660,
+    "all_saved_corrected_sample_count_blocks_exact_after_seurat_merge": true
+  },
+  "corrected_query": {
+    "cells": 28076,
+    "genes": 20339,
+    "nonzero": 29967103,
+    "query_sha256": "c4962a38c69c561ec58dc0c223d866d7232213b6ef78915e7e62fc1ed4a2037f",
+    "all_corrected_counts_verified": true
+  },
+  "mapping": {
+    "status": "PASS",
+    "cells": 28076,
+    "features": 20339,
+    "hierarchy": [
+      "CCN20230722_CLAS",
+      "CCN20230722_SUBC",
+      "CCN20230722_SUPT",
+      "CCN20230722_CLUS"
+    ],
+    "jar_sha256": "31fb0cb059ed9cd1f5ed3aec5146a1e223022263bd090d2b62a52edf5ee78971",
+    "original_exit": 0,
+    "packaged_exit": 0,
+    "native_assignment_records": 112304,
+    "native_runner_up_records": 108039,
+    "query_sha256": "c4962a38c69c561ec58dc0c223d866d7232213b6ef78915e7e62fc1ed4a2037f",
+    "csv_sha256": "3ed4aa31071917f2f23e022cb41c0e6ccb638ffb0c4cfe0b0462059f9137ac37",
+    "all_extended_cell_results_equal": true,
+    "taxonomy_markers_unmapped_count_equal": true,
+    "original_and_packaged_csv_byte_equal": true,
+    "native_assignment_fields_and_confidence_equal": true,
+    "native_runner_ups_equal": true,
+    "direct_seconds": 264.7313903630711,
+    "packaged_seconds": 277.2226963758003,
+    "authors_historical_RNA_barcode_assignments_available": false
+  },
+  "scope_limits": [
+    "Authors' versioned RNA script references the local CCN20230722 hierarchical CSV and corrected H5AD. The RNA release and sample inventories do not supply those historical outputs or the hosted software/configuration.",
+    "The complete historical RNA library set is uncertain. Five non-targeting inputs are retained for fitting here. Other sample models could have contributed additional gene rows to the merged SCT assay.",
+    "The comparison assesses independently executed original/packaged software agreement on matched inputs. The separate raw-count study comparison and biological truth-label validation answer different questions."
+  ],
+  "execution_history": [
+    "The initial preparation emitted a parser diagnostic after producing its five requested input objects. An independent run using an immutable source copy exited successfully and reproduced all five inputs and its complete QC receipt byte-for-byte.",
+    "A resume omitted H5AD creation. Both original and packaged commands refused the missing input. After a full sparse H5AD readback, both final independent mappings completed and passed."
+  ],
+  "private_results": "Corrected query, per-sample corrected-count matrices, complete original and native assignments and warnings are retained on the authorized Linux study host."
+}
