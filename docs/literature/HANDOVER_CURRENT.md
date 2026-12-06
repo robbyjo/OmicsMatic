@@ -34,6 +34,8 @@ CELLECT 1.3.0 now supports GWAS cell-type prioritization. On all 22 KOBS autosom
 
 P153’s separate GWAS_E2G_benchmarking v1.0 workflow remains an implementation priority. Start with the authors’ deposited blood-trait comparison tables and reconcile repeated strata before pooling. All currently inventoried observations have a source review. Further paper-wide and supplementary tool discovery is open. [Methods, versions and implementation status](omics-study-roles/README.md)
 
+The supplementary software queue adds Intervene for follow-up. P013 saved shared peak intervals with its Venn operation. P046 plotted candidate cis-regulatory element intersections, and P169 plotted seven sets of cell-line ChIP-seq and ATAC-seq peak intersections. The three roles await implementation qualification and catalog integration. [Supplementary source index and implementation queue](supplementary-tool-roles/QUEUE.json)
+
 Eleven additional uses have source-reviewed methods. P103 used the SFARI SPARK cohort. The named software inventory incorporates that correction. [Reviewed roles and source links](genetics-tool-roles/README.md) The Markdown catalog and implementation plan use the same records as the searchable catalog. Run `python tools/literature/catalog_markdown_tables.py --check` after a catalog update.
 
 CELLEX 1.2.2 now computes four specificity estimators and their aggregate scores in Java from original summaries. Original preprocessing is available for count matrices. All 18 outputs were compared in the authors' mouse benchmark and three deposited human adipose cohorts. [Commands and prerequisites](cellex/WORKFLOW.md) · [Study comparisons](cellex/P192.md) · [Single-cell software roles](cellex/STUDY-ROLES.md)

@@ -1,0 +1,47 @@
+{
+  "publication_commit": "60dfdc6577c1338a535615fbea0b09e2323d224b",
+  "scope": "Public publisher reference mirrors and software metadata staging",
+  "windows": {
+    "removed_empty_directory": "D:/projects/JLinAlg/build/fu-1/build/nfcore-p169-ega-audit",
+    "files_removed": 0,
+    "free_bytes_before": 3515394760704,
+    "free_bytes_after": 3515394760704,
+    "observed_free_bytes_change": 0,
+    "checks": ["Exact resolved directory, empty and free of reparse points", "Git merge and worktree checks", "Build owner confirmed idle", "Verified absence after removal"]
+  },
+  "linux": {
+    "removed_directories_and_files": {
+      "/home/joehanesr/omicsmatic-private/analyses/nfcore-p169-public-20261206": [
+        "41588_2024_1900_MOESM1_ESM.pdf",
+        "41588_2024_1900_MOESM4_ESM.xlsx",
+        "41588_2024_1900_MOESM6_ESM.txt"
+      ],
+      "/tmp/omicsmatic-p169-public-refs-20261206": [
+        "reference_gcs.py",
+        "PUBLIC-REFERENCE-LOCK.json",
+        "PUBLIC-REFERENCE-GCS.json"
+      ]
+    },
+    "files_removed": 6,
+    "directories_removed": 2,
+    "removed_logical_file_bytes": 6324843,
+    "removed_allocated_bytes_including_directories": 6344704,
+    "free_bytes_before": 1703859699712,
+    "free_bytes_after": 1703866044416,
+    "observed_free_bytes_change": 6344704,
+    "concurrent_work": "Other nf-core tests were active on the same filesystem. The measured free-space increase matched the removed files' and directories' allocated bytes.",
+    "checks": [
+      "Verified exact directory contents, ownership, ordinary files, single links, canonical paths and SHA-256 values",
+      "Verified the three GCS generation metadata records again before removal, after complete generation-specific byte readback",
+      "Confirmed no study user needed the source copies. Checked visible process file descriptors, current directories and fuser. Restricted handles belonged to SSH, systemd/PAM or exited processes.",
+      "Removed six individual paths, removed the two empty directories, and verified absence"
+    ]
+  },
+  "recovery": {
+    "publisher_sources": "PUBLIC-REFERENCE-GCS.json",
+    "versions_and_hashes": "PUBLIC-REFERENCE-LOCK.json",
+    "restore_commands": "EGA-DATASETS.md",
+    "archive_verifier": "tools/literature/reference_gcs.py"
+  },
+  "retained": "Published study metadata and source checks, three verified object generations and the separately maintained primary article XML cache. Other worktrees, analysis jobs and installed runtimes remain in place."
+}

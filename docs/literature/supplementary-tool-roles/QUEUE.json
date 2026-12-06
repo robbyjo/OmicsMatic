@@ -1,0 +1,71 @@
+{
+  "scope": "Software discovered in supplements and related confirmed uses in the frozen paper collection, pending effective catalog integration",
+  "tools": [
+    {
+      "id": "intervene",
+      "name": "Intervene",
+      "queue": "Implement and validate genomic interval Venn and UpSet operations. Then integrate one tool family and the three confirmed paper uses.",
+      "implementation_status": "pending",
+      "primary_catalog_status": "Absent from the frozen 571-name catalog and its 2964 observations",
+      "upstream": {
+        "publication": "https://pubmed.ncbi.nlm.nih.gov/28569135/",
+        "doi": "10.1186/s12859-017-1708-7",
+        "repository": "https://github.com/asntech/intervene",
+        "candidate_release": "v0.6.5",
+        "candidate_commit": "623caefec8cdcf329c390e1d3b718a2c76c30f15",
+        "release": "https://github.com/asntech/intervene/releases/tag/v0.6.5",
+        "license": "https://github.com/asntech/intervene/blob/623caefec8cdcf329c390e1d3b718a2c76c30f15/LICENSE.md",
+        "operation_documentation": "https://github.com/asntech/intervene/blob/623caefec8cdcf329c390e1d3b718a2c76c30f15/docs/modules.rst"
+      },
+      "source_review": {
+        "frozen_article_xmls_sha256_verified": 250,
+        "scope": "Searched article body paragraphs case-insensitively for the tool name, including adjacent numeric citations, its software DOI, PubMed ID and repository. Reviewed the named method and the P169 supplemental caption.",
+        "primary_method_papers": ["P013", "P046"],
+        "reviewed_supplements_with_method": ["P169"],
+        "other_papers_supplements_exhaustively_reviewed": false
+      },
+      "uses": [
+        {
+          "paper_id": "P013",
+          "doi": "10.1038/s41586-024-08333-9",
+          "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/",
+          "source": "Primary Methods, Genomic intervals",
+          "frozen_body_paragraph_index": 99,
+          "frozen_xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda",
+          "operation": "venn",
+          "version_reported": null,
+          "use": "Intervene identified genomic peaks shared between conditions, using --save-overlaps and admitting intervals with at least one base pair of overlap. The authors counted peaks in the resulting lists for bar plots.",
+          "attribution_limit": "The separate analysis of differentially expressed gene IDs names UpSetR."
+        },
+        {
+          "paper_id": "P046",
+          "doi": "10.1038/s41586-026-10987-6",
+          "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/",
+          "source": "Primary Methods, Defining cCREs",
+          "frozen_body_paragraph_index": 38,
+          "frozen_xml_sha256": "06059f0f86607700494cb0b2477f8a9c03605b8c2089576e3b913baac4036be2",
+          "operation": "UpSet plots",
+          "version_reported": null,
+          "use": "Intervene plotted intersections of candidate cis-regulatory elements and generated additional UpSet plots. The authors cite Khan and Mathelier as reference 89.",
+          "attribution_limit": "The cCRE definitions and interval subtractions precede the Intervene plotting step. The full command and settings are unreported."
+        },
+        {
+          "paper_id": "P169",
+          "doi": "10.1038/s41588-024-01900-w",
+          "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525171/",
+          "source": "Supplementary Figure 9",
+          "pdf_pages": [14, 15, 16, 17],
+          "caption_pdf_page": 17,
+          "software_citation": "Reference 18, PDF page 19",
+          "supplement": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525171.1/41588_2024_1900_MOESM1_ESM.pdf#page=17",
+          "supplement_sha256": "af2276073295c36b5ed267020ef6dc1e918f9172dc1f3340eebd6187bf00dab3",
+          "public_reference_receipt": "../nfcore-p169/PUBLIC-REFERENCE-GCS.json",
+          "operation": "UpSet plots",
+          "version_reported": null,
+          "use": "Intervene plotted peaks shared among cell lines in seven panels, one for ATAC-seq and one each for CTCF, H3K4me1, H3K4me3, H3K27ac, H3K27me3 and H3K36me3 ChIP-seq.",
+          "attribution_limit": "nf-core/chipseq and nf-core/atacseq supplied the peaks. Study-specific Intervene settings and a mapping from public BED accessions to cell lines and targets remain unavailable."
+        }
+      ]
+    }
+  ]
+}
