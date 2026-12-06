@@ -44,6 +44,13 @@ The first two commands implement the original `predictGenePeakPair` analysis in 
 
 `extract`, `diffusion` and `links-r` require the original **SnapATAC 1.0.0** R environment. Set `SNAPATAC_RSCRIPT` or pass `--rscript /path/to/Rscript`. For optional UMAP, install the R package `umap` in that same environment. The native commands run with Java alone. The original R calls save stdout, stderr and session information. Warnings are included in the result bundle.
 
+To restore the qualified Linux environment on a permitted host, obtain the pinned SnapATAC source tree at commit `249f163482c6e4032233ae8dc46a911741de781a` and verify its archive against RUNTIME.json. With an installed micromamba, run the following from the project root. Supply a new prefix and an output file for the installation check. [Environment lock](conda-linux-64.txt) · [Expected package and function hashes](RUNTIME.json)
+
+```sh
+python3 tools/literature/snapatac_legacy/original_runtime.py install --prefix /path/to/new-snapatac-env --source /path/to/verified/SnapATAC --lock docs/literature/snapatac-legacy/conda-linux-64.txt --solver /path/to/micromamba --out runtime-check.json
+export SNAPATAC_RSCRIPT=/path/to/new-snapatac-env/bin/Rscript
+```
+
 **SKIP3 — missing data or software.** Read `WARNINGS.md`, supply the named input or select an R environment with the indicated package, then choose a new output directory.
 
 **FAIL2 — inconsistent inputs or a failed fit.** Check the feature/cell axis order, range convention, availability of the requested bin size and the input scale. Inspect `R-stderr.log` for the original failure. Empty cells cannot enter the diffusion fit, and an uninformative gene window can prevent the original link model from producing a slope. Correct the reported cause and retry in a new output directory.

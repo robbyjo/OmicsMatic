@@ -8,7 +8,11 @@ arg <- function(key, default=NULL) if (is.null(opt[[key]])) default else opt[[ke
 missing_runtime <- function(message) { cat("SKIP3. ", message, "\n", sep="", file=stderr()); quit(status=3) }
 if (!requireNamespace("SnapATAC", quietly=TRUE)) missing_runtime("Install SnapATAC 1.0.0 in this R environment and check its package dependencies.")
 if (as.character(utils::packageVersion("SnapATAC"))!="1.0.0") missing_runtime("Select R with the original SnapATAC 1.0.0 package.")
-suppressPackageStartupMessages(library(SnapATAC))
+suppressPackageStartupMessages({
+    library(SnapATAC)
+    library(Matrix)
+    library(GenomicRanges)
+})
 options(digits=17)
 output <- function(name) file.path(out,name)
 emit <- function(table,name) utils::write.table(table,output(name),quote=FALSE,sep="\t",row.names=FALSE,na="NA")
@@ -30,12 +34,12 @@ wanted <- function(key,axis) {
     index
 }
 ranges <- function(x,key) {
-    if(!identical(names(x),c(key,"chromosome","start","end","strand")) || !nrow(x) ||
+    if(!all(c(key,"chromosome","start","end","strand") %in% names(x)) || !nrow(x) ||
        anyDuplicated(x[[key]]) || any(!nzchar(x[[key]])) || any(!nzchar(x$chromosome)) ||
-       any(!x$strand %in% c("+","-","*")) || any(!grepl(if(key=="gene") "^-?[0-9]+$" else "^[0-9]+$",x$start)) || any(!grepl(if(key=="gene") "^-?[0-9]+$" else "^[0-9]+$",x$end)))
+       any(!x$strand %in% c("+","-","*")) || any(!grepl("^[+-]?[0-9]+$",x$start)) || any(!grepl("^[+-]?[0-9]+$",x$end)))
         stop("Malformed or duplicate ",key," range")
     start <- as.integer(x$start); end <- as.integer(x$end)
-    if(anyNA(start) || anyNA(end) || any(end<start) || key!="gene" && any(start<1)) stop("Invalid 1-based ",key," interval")
+    if(anyNA(start) || anyNA(end) || any(end<start)) stop("Invalid 1-based ",key," interval")
     gr <- GenomicRanges::GRanges(x$chromosome,IRanges::IRanges(start,end),strand=x$strand)
     names(gr) <- x[[key]]; gr
 }
@@ -132,7 +136,7 @@ diffusion <- function(data) {
 }
 links <- function(data) {
     expr <- tab("expression");windows <- tab("windows");gr <- ranges(windows,"gene")
-    if(names(expr)[1]!="cell" || anyDuplicated(expr$cell) || !setequal(expr$cell,data$cells) || !all(windows$gene %in% names(expr)[-1]))
+    if(!"cell" %in% names(expr) || anyDuplicated(expr$cell) || !setequal(expr$cell,data$cells) || !all(windows$gene %in% setdiff(names(expr),"cell")))
         stop("Expression must contain one row per supplied cell and a column for every requested gene.")
     expr <- expr[match(data$cells,expr$cell),windows$gene,drop=FALSE]
     numeric.column <- function(v) {
