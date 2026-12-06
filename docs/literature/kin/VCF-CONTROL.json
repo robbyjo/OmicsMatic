@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "producer_sha256": "6e4c3c9969f57430663b2015e64a391f1f7f3f7842c54937dd5c86b46aac8686",
+  "source_commit": "730066c8d5da174692c5fc66b7a276147e3a705f",
+  "verifier_sha256": "b792cd45a03e9d0e4e392c2422d5b38854a3914747b92801f702b95419e7cdae",
+  "fixture": "Six designed libraries and two numbered chromosomes, with no study participants.",
+  "variant_sites": 3200,
+  "diploid_design": "Target 0/0 throughout; contaminant 1/1 at every fourth SNP and 0/0 otherwise.",
+  "original_divergence": 0.125,
+  "divergence_basis": "All four corrected matrices from original VCF correction are byte-identical to the independent original KINgaroo run with fixed 0.125, as implied by the release's nhFile() expression.",
+  "upstream_and_packaged_outputs": 71,
+  "output_checks": {
+    "bytes": 69,
+    "all records and headers except bcftools command provenance": 2
+  },
+  "corrected_matrices": {
+    "input_diffs_hmm.csv": {
+      "bytes": 18750,
+      "sha256": "0d042325d3ea43cf4ae8c97a20e57644ddef85008736ebc5e9978d40563bcf33"
+    },
+    "input_total_hmm.csv": {
+      "bytes": 18750,
+      "sha256": "9a9e62477dd860e345caeb2e638a37b104d6882f649e21dd93c116c6e06819fb"
+    },
+    "input_hbd_hmm_diffs.csv": {
+      "bytes": 7500,
+      "sha256": "b35ce770ae4dc7ea3ebcb0ac26ca55161df07012d16da7903c5dece8fd641142"
+    },
+    "input_hbd_hmm_total.csv": {
+      "bytes": 7500,
+      "sha256": "7ca210005b64bf85a88c0384f3e7d0933c9aeadf9d0828d2431300b43814a535"
+    }
+  },
+  "input_sha256": {
+    "panel.bed": "1b5904331668681f7dd46e4d2f32688ce8849ab6610573404550d9df09379e8e",
+    "contamination.tsv": "8cdb96c07d44cae67bde9aa700336e397d6f2b59f4908547e922c1429109d4a8",
+    "panel.vcf.gz": "d12efacd4cddcecf3ea65f74b9bdb74582b507d2007cce8ae290d3d8c7f46d86",
+    "panel.vcf": "685f362dff0d9fa615f42e3cb440d38d109c9933b4a710fea976c91467440b6d",
+    "panel.vcf.gz.tbi": "d18474d33cfa8adca8608840427bbd551ebed56112eaf39c3d03e7ef47d9d1f5",
+    "targets.txt": "c2fa43991210c4a71f2397a0b281ea8061505693d2c6d5d3521b569f14615379",
+    "bams/AncientD.bam.bai": "605c4ed298b0e7137cd6548850e1fc82f08deba4f86ac5d7df4e8f18681f2b2c",
+    "bams/AncientE.bam.bai": "8ab9e1ffb00ca858a80070404b23ff6e363b1d05141bfba39d1069848fe32ad7",
+    "bams/UNREQUESTED.bam": "57e4278798563982a48b3fc6a0bf4aaafae44abcc1177ec6d9cba1c72d465850",
+    "bams/AncientF.bam": "c68bbe7848b9d7f1febd19f1cc8f8503ebc36d92c2ac885ef49e1caa5c7a7f63",
+    "bams/AncientC.bam.bai": "27212885c1b7798fce238d365b0268dc8a4d53eda25777df6d0fcea753c4d451",
+    "bams/AncientE.bam": "bb71b7c4dc389866b65829f376505c02a29bc525c5d0bb044fe3a1b87e9df8e9",
+    "bams/AncientD.bam": "f06b41bd5fb5bd7554b53aa8945fae7a8554fce43aef89d2e6217db2373923b8",
+    "bams/AncientB.bam.bai": "ed91d440f35037156f06fe2d44dcaf972c432c6dfc3221771a3c5728bfc24e9c",
+    "bams/AncientF.bam.bai": "858634a3eeb4d1d915f3c978e5752624548a2f8117aab742bff21ffb7ddcc32e",
+    "bams/AncientB.bam": "2572723c96701641af2de2ee6003ee991c0377b2ead415aac74d48c3cb0cdb77",
+    "bams/AncientA.bam.bai": "9cf5f52595e8bdef999d2a775005afc908d7150b2aa7b28a60fabe43a8e96f6a",
+    "bams/AncientA.bam": "892d1ba67ccb1eab97b0aa9bdee3d6ea4dae088655a8e371065da1befc3edc6c",
+    "bams/AncientC.bam": "e8ec2ec58aceab882e4f362f4001ba45b6c9066ab1d134718d091a1ae6dc3c0c"
+  },
+  "consumed_file_count": 17,
+  "unselected_bam_untouched": true,
+  "unchanged_inputs": true,
+  "no_clobber_exit": 2,
+  "missing_vcf_index_exit": 3
+}
