@@ -1,0 +1,1167 @@
+{
+  "entries": {
+    "exome": {
+      "file": "pipelines/broad/dna_seq/germline/single_sample/exome/ExomeGermlineSingleSample.wdl",
+      "workflow": "ExomeGermlineSingleSample",
+      "inputs": {
+        "papi_settings": {
+          "type": "PapiSettings",
+          "required": true
+        },
+        "sample_and_unmapped_bams": {
+          "type": "SampleAndUnmappedBams",
+          "required": true
+        },
+        "references": {
+          "type": "DNASeqSingleSampleReferences",
+          "required": true
+        },
+        "scatter_settings": {
+          "type": "VariantCallingScatterSettings",
+          "required": true
+        },
+        "fingerprint_genotypes_file": {
+          "type": "File?",
+          "required": false
+        },
+        "fingerprint_genotypes_index": {
+          "type": "File?",
+          "required": false
+        },
+        "target_interval_list": {
+          "type": "File",
+          "required": true
+        },
+        "bait_interval_list": {
+          "type": "File",
+          "required": true
+        },
+        "bait_set_name": {
+          "type": "String",
+          "required": true
+        },
+        "provide_bam_output": {
+          "type": "Boolean",
+          "required": false
+        }
+      },
+      "outputs": {
+        "quality_yield_metrics": "Array[File]",
+        "unsorted_read_group_base_distribution_by_cycle_pdf": "Array[File]",
+        "unsorted_read_group_base_distribution_by_cycle_metrics": "Array[File]",
+        "unsorted_read_group_insert_size_histogram_pdf": "Array[File]",
+        "unsorted_read_group_insert_size_metrics": "Array[File]",
+        "unsorted_read_group_quality_by_cycle_pdf": "Array[File]",
+        "unsorted_read_group_quality_by_cycle_metrics": "Array[File]",
+        "unsorted_read_group_quality_distribution_pdf": "Array[File]",
+        "unsorted_read_group_quality_distribution_metrics": "Array[File]",
+        "read_group_alignment_summary_metrics": "File",
+        "cross_check_fingerprints_metrics": "File?",
+        "selfSM": "File",
+        "contamination": "Float",
+        "calculate_read_group_checksum_md5": "File",
+        "agg_alignment_summary_metrics": "File",
+        "agg_bait_bias_detail_metrics": "File",
+        "agg_bait_bias_summary_metrics": "File",
+        "agg_insert_size_histogram_pdf": "File",
+        "agg_insert_size_metrics": "File",
+        "agg_pre_adapter_detail_metrics": "File",
+        "agg_pre_adapter_summary_metrics": "File",
+        "agg_quality_distribution_pdf": "File",
+        "agg_quality_distribution_metrics": "File",
+        "agg_error_summary_metrics": "File",
+        "fingerprint_summary_metrics": "File?",
+        "fingerprint_detail_metrics": "File?",
+        "duplicate_metrics": "File",
+        "output_bqsr_reports": "File?",
+        "gvcf_summary_metrics": "File",
+        "gvcf_detail_metrics": "File",
+        "hybrid_selection_metrics": "File",
+        "output_bam": "File?",
+        "output_bam_index": "File?",
+        "output_cram": "File",
+        "output_cram_index": "File",
+        "output_cram_md5": "File",
+        "validate_cram_file_report": "File",
+        "output_vcf": "File",
+        "output_vcf_index": "File"
+      }
+    },
+    "bam-to-gvcf": {
+      "file": "pipelines/broad/dna_seq/germline/variant_calling/VariantCalling.wdl",
+      "workflow": "VariantCalling",
+      "inputs": {
+        "run_dragen_mode_variant_calling": {
+          "type": "Boolean",
+          "required": false
+        },
+        "use_spanning_event_genotyping": {
+          "type": "Boolean",
+          "required": false
+        },
+        "calling_interval_list": {
+          "type": "File",
+          "required": true
+        },
+        "evaluation_interval_list": {
+          "type": "File",
+          "required": true
+        },
+        "haplotype_scatter_count": {
+          "type": "Int",
+          "required": true
+        },
+        "break_bands_at_multiples_of": {
+          "type": "Int",
+          "required": true
+        },
+        "contamination": {
+          "type": "Float?",
+          "required": false
+        },
+        "input_bam": {
+          "type": "File",
+          "required": true
+        },
+        "input_bam_index": {
+          "type": "File",
+          "required": true
+        },
+        "ref_fasta": {
+          "type": "File",
+          "required": true
+        },
+        "ref_fasta_index": {
+          "type": "File",
+          "required": true
+        },
+        "ref_dict": {
+          "type": "File",
+          "required": true
+        },
+        "ref_str": {
+          "type": "File?",
+          "required": false
+        },
+        "dbsnp_vcf": {
+          "type": "File",
+          "required": true
+        },
+        "dbsnp_vcf_index": {
+          "type": "File",
+          "required": true
+        },
+        "base_file_name": {
+          "type": "String",
+          "required": true
+        },
+        "final_vcf_base_name": {
+          "type": "String",
+          "required": true
+        },
+        "agg_preemptible_tries": {
+          "type": "Int",
+          "required": true
+        },
+        "make_gvcf": {
+          "type": "Boolean",
+          "required": false
+        },
+        "make_bamout": {
+          "type": "Boolean",
+          "required": false
+        },
+        "use_gatk3_haplotype_caller": {
+          "type": "Boolean",
+          "required": false
+        },
+        "skip_reblocking": {
+          "type": "Boolean",
+          "required": false
+        },
+        "use_dragen_hard_filtering": {
+          "type": "Boolean",
+          "required": false
+        }
+      },
+      "outputs": {
+        "vcf_summary_metrics": "File",
+        "vcf_detail_metrics": "File",
+        "output_vcf": "File",
+        "output_vcf_index": "File",
+        "bamout": "File?",
+        "bamout_index": "File?"
+      }
+    },
+    "contamination-resources": {
+      "file": "contamination-resources.wdl",
+      "workflow": "WarpTask",
+      "inputs": {
+        "bait_set_name": {
+          "type": "String",
+          "required": true
+        },
+        "target_interval_list": {
+          "type": "File",
+          "required": true
+        },
+        "contamination_sites_ud": {
+          "type": "File",
+          "required": true
+        },
+        "contamination_sites_bed": {
+          "type": "File",
+          "required": true
+        },
+        "contamination_sites_mu": {
+          "type": "File",
+          "required": true
+        },
+        "preemptible_tries": {
+          "type": "Int",
+          "required": true
+        }
+      },
+      "outputs": {
+        "subsetted_contamination_ud": "File",
+        "subsetted_contamination_bed": "File",
+        "subsetted_contamination_mu": "File"
+      }
+    },
+    "check-contamination": {
+      "file": "check-contamination.wdl",
+      "workflow": "WarpTask",
+      "inputs": {
+        "input_bam": {
+          "type": "File",
+          "required": true
+        },
+        "input_bam_index": {
+          "type": "File",
+          "required": true
+        },
+        "contamination_sites_ud": {
+          "type": "File",
+          "required": true
+        },
+        "contamination_sites_bed": {
+          "type": "File",
+          "required": true
+        },
+        "contamination_sites_mu": {
+          "type": "File",
+          "required": true
+        },
+        "ref_fasta": {
+          "type": "File",
+          "required": true
+        },
+        "ref_fasta_index": {
+          "type": "File",
+          "required": true
+        },
+        "output_prefix": {
+          "type": "String",
+          "required": true
+        },
+        "preemptible_tries": {
+          "type": "Int",
+          "required": true
+        },
+        "contamination_underestimation_factor": {
+          "type": "Float",
+          "required": true
+        },
+        "disable_sanity_check": {
+          "type": "Boolean",
+          "required": false
+        }
+      },
+      "outputs": {
+        "selfSM": "File",
+        "contamination": "Float"
+      }
+    },
+    "scatter": {
+      "file": "scatter.wdl",
+      "workflow": "WarpTask",
+      "inputs": {
+        "interval_list": {
+          "type": "File",
+          "required": true
+        },
+        "scatter_count": {
+          "type": "Int",
+          "required": true
+        },
+        "break_bands_at_multiples_of": {
+          "type": "Int",
+          "required": true
+        }
+      },
+      "outputs": {
+        "out": "Array[File]",
+        "interval_count": "Int"
+      }
+    },
+    "haplotype-caller": {
+      "file": "haplotype-caller.wdl",
+      "workflow": "WarpTask",
+      "inputs": {
+        "input_bam": {
+          "type": "File",
+          "required": true
+        },
+        "input_bam_index": {
+          "type": "File",
+          "required": true
+        },
+        "interval_list": {
+          "type": "File",
+          "required": true
+        },
+        "vcf_basename": {
+          "type": "String",
+          "required": true
+        },
+        "ref_dict": {
+          "type": "File",
+          "required": true
+        },
+        "ref_fasta": {
+          "type": "File",
+          "required": true
+        },
+        "ref_fasta_index": {
+          "type": "File",
+          "required": true
+        },
+        "contamination": {
+          "type": "Float?",
+          "required": false
+        },
+        "make_gvcf": {
+          "type": "Boolean",
+          "required": true
+        },
+        "make_bamout": {
+          "type": "Boolean",
+          "required": true
+        },
+        "preemptible_tries": {
+          "type": "Int",
+          "required": true
+        },
+        "hc_scatter": {
+          "type": "Int",
+          "required": true
+        },
+        "run_dragen_mode_variant_calling": {
+          "type": "Boolean",
+          "required": false
+        },
+        "use_dragen_hard_filtering": {
+          "type": "Boolean",
+          "required": false
+        },
+        "use_spanning_event_genotyping": {
+          "type": "Boolean",
+          "required": false
+        },
+        "dragstr_model": {
+          "type": "File?",
+          "required": false
+        },
+        "gatk_docker": {
+          "type": "String",
+          "required": false
+        },
+        "memory_multiplier": {
+          "type": "Int",
+          "required": false
+        }
+      },
+      "outputs": {
+        "output_vcf": "File",
+        "output_vcf_index": "File",
+        "bamout": "File"
+      }
+    },
+    "merge-vcfs": {
+      "file": "merge-vcfs.wdl",
+      "workflow": "WarpTask",
+      "inputs": {
+        "input_vcfs": {
+          "type": "Array[File]",
+          "required": true
+        },
+        "input_vcfs_indexes": {
+          "type": "Array[File]",
+          "required": true
+        },
+        "output_vcf_name": {
+          "type": "String",
+          "required": true
+        },
+        "preemptible_tries": {
+          "type": "Int",
+          "required": true
+        }
+      },
+      "outputs": {
+        "output_vcf": "File",
+        "output_vcf_index": "File"
+      }
+    }
+  },
+  "structs": {
+    "SampleAndUnmappedBams": {
+      "base_file_name": "String",
+      "final_gvcf_base_name": "String?",
+      "flowcell_unmapped_bams": "Array[File]",
+      "sample_name": "String",
+      "unmapped_bam_suffix": "String"
+    },
+    "ReferenceFasta": {
+      "ref_dict": "File",
+      "ref_fasta": "File",
+      "ref_fasta_index": "File",
+      "ref_alt": "File",
+      "ref_sa": "File",
+      "ref_amb": "File",
+      "ref_bwt": "File",
+      "ref_ann": "File",
+      "ref_pac": "File",
+      "ref_str": "File?"
+    },
+    "DragmapReference": {
+      "reference_bin": "File",
+      "hash_table_cfg_bin": "File",
+      "hash_table_cmp": "File"
+    },
+    "DNASeqSingleSampleReferences": {
+      "contamination_sites_ud": "File",
+      "contamination_sites_bed": "File",
+      "contamination_sites_mu": "File",
+      "calling_interval_list": "File",
+      "reference_fasta": "ReferenceFasta",
+      "known_indels_sites_vcfs": "Array[File]",
+      "known_indels_sites_indices": "Array[File]",
+      "dbsnp_vcf": "File",
+      "dbsnp_vcf_index": "File",
+      "evaluation_interval_list": "File",
+      "haplotype_database_file": "File"
+    },
+    "VariantCallingScatterSettings": {
+      "haplotype_scatter_count": "Int",
+      "break_bands_at_multiples_of": "Int"
+    },
+    "ExomeGermlineSingleSampleOligos": {
+      "target_interval_list": "File",
+      "bait_interval_list": "File",
+      "bait_set_name": "String"
+    },
+    "CrossSpeciesContaminationReferences": {
+      "filter_bwa_image": "File",
+      "kmer_file": "File",
+      "meats_bwa_image": "File",
+      "meats_fasta": "File",
+      "meats_fasta_dict": "File",
+      "meats_taxonomy_file": "File",
+      "microbe_bwa_image": "File",
+      "microbe_fasta": "File",
+      "microbe_fasta_dict": "File",
+      "microbe_taxonomy_file": "File",
+      "normalization_file": "File",
+      "metrics_script_file": "File",
+      "score_min_identity": "Float",
+      "reads_after_downsampling": "Int"
+    },
+    "PapiSettings": {
+      "preemptible_tries": "Int",
+      "agg_preemptible_tries": "Int"
+    }
+  },
+  "calls": {
+    "ExomeGermlineSingleSample": {
+      "fields": {
+        "papi_settings": "PapiSettings",
+        "sample_and_unmapped_bams": "SampleAndUnmappedBams",
+        "references": "DNASeqSingleSampleReferences",
+        "scatter_settings": "VariantCallingScatterSettings",
+        "fingerprint_genotypes_file": "File?",
+        "fingerprint_genotypes_index": "File?",
+        "target_interval_list": "File",
+        "bait_interval_list": "File",
+        "bait_set_name": "String",
+        "provide_bam_output": "Boolean"
+      },
+      "calls": {
+        "GenerateSubsettedContaminationResources": "GenerateSubsettedContaminationResources",
+        "UnmappedBamToAlignedBam": "UnmappedBamToAlignedBam",
+        "AggregatedBamQC": "AggregatedBamQC",
+        "BamToCram": "BamToCram",
+        "BamToGvcf": "VariantCalling",
+        "CollectHsMetrics": "CollectHsMetrics"
+      }
+    },
+    "VariantCalling": {
+      "fields": {
+        "run_dragen_mode_variant_calling": "Boolean",
+        "use_spanning_event_genotyping": "Boolean",
+        "calling_interval_list": "File",
+        "evaluation_interval_list": "File",
+        "haplotype_scatter_count": "Int",
+        "break_bands_at_multiples_of": "Int",
+        "contamination": "Float?",
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "ref_dict": "File",
+        "ref_str": "File?",
+        "dbsnp_vcf": "File",
+        "dbsnp_vcf_index": "File",
+        "base_file_name": "String",
+        "final_vcf_base_name": "String",
+        "agg_preemptible_tries": "Int",
+        "make_gvcf": "Boolean",
+        "make_bamout": "Boolean",
+        "use_gatk3_haplotype_caller": "Boolean",
+        "skip_reblocking": "Boolean",
+        "use_dragen_hard_filtering": "Boolean"
+      },
+      "calls": {
+        "DragstrAutoCalibration": "CalibrateDragstrModel",
+        "ScatterIntervalList": "ScatterIntervalList",
+        "HaplotypeCallerGATK3": "HaplotypeCaller_GATK35_GVCF",
+        "HaplotypeCallerGATK4": "HaplotypeCaller_GATK4_VCF",
+        "DragenHardFilterVcf": "DragenHardFilterVcf",
+        "SortBamout": "SortSam",
+        "MergeVCFs": "MergeVCFs",
+        "Reblock": "Reblock",
+        "MergeBamouts": "MergeBamouts",
+        "ValidateVCF": "ValidateVCF",
+        "CollectVariantCallingMetrics": "CollectVariantCallingMetrics"
+      }
+    },
+    "MergeBamouts": {
+      "fields": {
+        "bams": "Array[File]",
+        "output_base_name": "String"
+      },
+      "calls": {}
+    },
+    "SamToFastqAndBwaMemAndMba": {
+      "fields": {
+        "input_bam": "File",
+        "bwa_commandline": "String",
+        "output_bam_basename": "String",
+        "reference_fasta": "ReferenceFasta",
+        "compression_level": "Int",
+        "preemptible_tries": "Int",
+        "hard_clip_reads": "Boolean",
+        "unmap_contaminant_reads": "Boolean",
+        "allow_empty_ref_alt": "Boolean"
+      },
+      "calls": {}
+    },
+    "SamSplitter": {
+      "fields": {
+        "input_bam": "File",
+        "n_reads": "Int",
+        "preemptible_tries": "Int",
+        "compression_level": "Int"
+      },
+      "calls": {}
+    },
+    "SortSam": {
+      "fields": {
+        "input_bam": "File",
+        "output_bam_basename": "String",
+        "preemptible_tries": "Int",
+        "compression_level": "Int"
+      },
+      "calls": {}
+    },
+    "MarkDuplicates": {
+      "fields": {
+        "input_bams": "Array[File]",
+        "output_bam_basename": "String",
+        "metrics_filename": "String",
+        "total_input_size": "Float",
+        "compression_level": "Int",
+        "preemptible_tries": "Int",
+        "read_name_regex": "String?",
+        "memory_multiplier": "Int",
+        "additional_disk": "Int",
+        "sorting_collection_size_ratio": "Float?"
+      },
+      "calls": {}
+    },
+    "BaseRecalibrator": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "recalibration_report_filename": "String",
+        "sequence_group_interval": "Array[String]",
+        "dbsnp_vcf": "File",
+        "dbsnp_vcf_index": "File",
+        "known_indels_sites_vcfs": "Array[File]",
+        "known_indels_sites_indices": "Array[File]",
+        "ref_dict": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "bqsr_scatter": "Int",
+        "preemptible_tries": "Int",
+        "gatk_docker": "String"
+      },
+      "calls": {}
+    },
+    "ApplyBQSR": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "output_bam_basename": "String",
+        "recalibration_report": "File",
+        "sequence_group_interval": "Array[String]",
+        "ref_dict": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "compression_level": "Int",
+        "bqsr_scatter": "Int",
+        "preemptible_tries": "Int",
+        "gatk_docker": "String",
+        "memory_multiplier": "Int",
+        "additional_disk": "Int",
+        "bin_base_qualities": "Boolean",
+        "somatic": "Boolean"
+      },
+      "calls": {}
+    },
+    "GatherBqsrReports": {
+      "fields": {
+        "input_bqsr_reports": "Array[File]",
+        "output_report_filename": "String",
+        "preemptible_tries": "Int",
+        "gatk_docker": "String"
+      },
+      "calls": {}
+    },
+    "GatherSortedBamFiles": {
+      "fields": {
+        "input_bams": "Array[File]",
+        "output_bam_basename": "String",
+        "total_input_size": "Float",
+        "compression_level": "Int",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "GatherUnsortedBamFiles": {
+      "fields": {
+        "input_bams": "Array[File]",
+        "output_bam_basename": "String",
+        "total_input_size": "Float",
+        "compression_level": "Int",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "GenerateSubsettedContaminationResources": {
+      "fields": {
+        "bait_set_name": "String",
+        "target_interval_list": "File",
+        "contamination_sites_ud": "File",
+        "contamination_sites_bed": "File",
+        "contamination_sites_mu": "File",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "CheckContamination": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "contamination_sites_ud": "File",
+        "contamination_sites_bed": "File",
+        "contamination_sites_mu": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "output_prefix": "String",
+        "preemptible_tries": "Int",
+        "contamination_underestimation_factor": "Float",
+        "disable_sanity_check": "Boolean"
+      },
+      "calls": {}
+    },
+    "BamToCram": {
+      "fields": {
+        "input_bam": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "ref_dict": "File",
+        "duplication_metrics": "File",
+        "chimerism_metrics": "File",
+        "base_file_name": "String",
+        "agg_preemptible_tries": "Int"
+      },
+      "calls": {
+        "ConvertToCram": "ConvertToCram",
+        "CheckPreValidation": "CheckPreValidation",
+        "ValidateCram": "ValidateSamFile"
+      }
+    },
+    "CalibrateDragstrModel": {
+      "fields": {
+        "ref_fasta": "File",
+        "ref_fasta_idx": "File",
+        "ref_dict": "File",
+        "str_table_file": "File",
+        "alignment": "File",
+        "alignment_index": "File",
+        "docker": "String",
+        "preemptible_tries": "Int",
+        "threads": "Int",
+        "memory_mb": "Int?",
+        "use_ssd": "Boolean"
+      },
+      "calls": {}
+    },
+    "SamToFastqAndDragmapAndMba": {
+      "fields": {
+        "input_bam": "File",
+        "output_bam_basename": "String",
+        "reference_fasta": "ReferenceFasta",
+        "dragmap_reference": "DragmapReference",
+        "compression_level": "Int",
+        "preemptible_tries": "Int",
+        "hard_clip_reads": "Boolean",
+        "unmap_contaminant_reads": "Boolean",
+        "docker": "String",
+        "cpu": "Int",
+        "disk_multiplier": "Float",
+        "memory_mb": "Int"
+      },
+      "calls": {}
+    },
+    "HaplotypeCaller_GATK35_GVCF": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "interval_list": "File",
+        "gvcf_basename": "String",
+        "ref_dict": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "contamination": "Float?",
+        "preemptible_tries": "Int",
+        "hc_scatter": "Int"
+      },
+      "calls": {}
+    },
+    "HaplotypeCaller_GATK4_VCF": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "interval_list": "File",
+        "vcf_basename": "String",
+        "ref_dict": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "contamination": "Float?",
+        "make_gvcf": "Boolean",
+        "make_bamout": "Boolean",
+        "preemptible_tries": "Int",
+        "hc_scatter": "Int",
+        "run_dragen_mode_variant_calling": "Boolean",
+        "use_dragen_hard_filtering": "Boolean",
+        "use_spanning_event_genotyping": "Boolean",
+        "dragstr_model": "File?",
+        "gatk_docker": "String",
+        "memory_multiplier": "Int"
+      },
+      "calls": {}
+    },
+    "MergeVCFs": {
+      "fields": {
+        "input_vcfs": "Array[File]",
+        "input_vcfs_indexes": "Array[File]",
+        "output_vcf_name": "String",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "Reblock": {
+      "fields": {
+        "gvcf": "File",
+        "gvcf_index": "File",
+        "ref_dict": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "output_vcf_filename": "String",
+        "docker_image": "String"
+      },
+      "calls": {}
+    },
+    "HardFilterVcf": {
+      "fields": {
+        "input_vcf": "File",
+        "input_vcf_index": "File",
+        "vcf_basename": "String",
+        "interval_list": "File",
+        "preemptible_tries": "Int",
+        "gatk_docker": "String"
+      },
+      "calls": {}
+    },
+    "DragenHardFilterVcf": {
+      "fields": {
+        "input_vcf": "File",
+        "input_vcf_index": "File",
+        "make_gvcf": "Boolean",
+        "vcf_basename": "String",
+        "preemptible_tries": "Int",
+        "gatk_docker": "String"
+      },
+      "calls": {}
+    },
+    "CNNScoreVariants": {
+      "fields": {
+        "bamout": "File?",
+        "bamout_index": "File?",
+        "input_vcf": "File",
+        "input_vcf_index": "File",
+        "vcf_basename": "String",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "ref_dict": "File",
+        "preemptible_tries": "Int",
+        "gatk_docker": "String"
+      },
+      "calls": {}
+    },
+    "FilterVariantTranches": {
+      "fields": {
+        "input_vcf": "File",
+        "input_vcf_index": "File",
+        "vcf_basename": "String",
+        "snp_tranches": "Array[String]",
+        "indel_tranches": "Array[String]",
+        "hapmap_resource_vcf": "File",
+        "hapmap_resource_vcf_index": "File",
+        "omni_resource_vcf": "File",
+        "omni_resource_vcf_index": "File",
+        "one_thousand_genomes_resource_vcf": "File",
+        "one_thousand_genomes_resource_vcf_index": "File",
+        "dbsnp_resource_vcf": "File",
+        "dbsnp_resource_vcf_index": "File",
+        "info_key": "String",
+        "preemptible_tries": "Int",
+        "gatk_docker": "String"
+      },
+      "calls": {}
+    },
+    "CollectQualityYieldMetrics": {
+      "fields": {
+        "input_bam": "File",
+        "metrics_filename": "String",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "CollectUnsortedReadgroupBamQualityMetrics": {
+      "fields": {
+        "input_bam": "File",
+        "output_bam_prefix": "String",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "CollectReadgroupBamQualityMetrics": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "output_bam_prefix": "String",
+        "ref_dict": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "collect_gc_bias_metrics": "Boolean",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "CollectAggregationMetrics": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "output_bam_prefix": "String",
+        "ref_dict": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "collect_gc_bias_metrics": "Boolean",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "ConvertSequencingArtifactToOxoG": {
+      "fields": {
+        "pre_adapter_detail_metrics": "File",
+        "bait_bias_detail_metrics": "File",
+        "base_name": "String",
+        "ref_dict": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "preemptible_tries": "Int",
+        "memory_multiplier": "Int"
+      },
+      "calls": {}
+    },
+    "CrossCheckFingerprints": {
+      "fields": {
+        "input_bams": "Array[File]",
+        "input_bam_indexes": "Array[File]",
+        "haplotype_database_file": "File",
+        "metrics_filename": "String",
+        "total_input_size": "Float",
+        "preemptible_tries": "Int",
+        "lod_threshold": "Float",
+        "cross_check_by": "String"
+      },
+      "calls": {}
+    },
+    "CheckFingerprint": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "output_basename": "String",
+        "haplotype_database_file": "File",
+        "genotypes": "File?",
+        "genotypes_index": "File?",
+        "sample": "String",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "CheckPreValidation": {
+      "fields": {
+        "duplication_metrics": "File",
+        "chimerism_metrics": "File",
+        "max_duplication_in_reasonable_sample": "Float",
+        "max_chimerism_in_reasonable_sample": "Float",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "ValidateSamFile": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File?",
+        "report_filename": "String",
+        "ref_dict": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "max_output": "Int?",
+        "ignore": "Array[String]?",
+        "is_outlier_data": "Boolean?",
+        "preemptible_tries": "Int",
+        "memory_multiplier": "Int",
+        "additional_disk": "Int"
+      },
+      "calls": {}
+    },
+    "CollectWgsMetrics": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "metrics_filename": "String",
+        "wgs_coverage_interval_list": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "read_length": "Int",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "CollectRawWgsMetrics": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "metrics_filename": "String",
+        "wgs_coverage_interval_list": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "read_length": "Int",
+        "preemptible_tries": "Int",
+        "memory_multiplier": "Int",
+        "additional_disk": "Int"
+      },
+      "calls": {}
+    },
+    "CollectHsMetrics": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "metrics_filename": "String",
+        "target_interval_list": "File",
+        "bait_interval_list": "File",
+        "preemptible_tries": "Int",
+        "memory_multiplier": "Int",
+        "additional_disk": "Int"
+      },
+      "calls": {}
+    },
+    "CalculateReadGroupChecksum": {
+      "fields": {
+        "input_bam": "File",
+        "input_bam_index": "File",
+        "read_group_md5_filename": "String",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "ValidateVCF": {
+      "fields": {
+        "input_vcf": "File",
+        "input_vcf_index": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "ref_dict": "File",
+        "dbsnp_vcf": "File?",
+        "dbsnp_vcf_index": "File?",
+        "calling_interval_list": "File",
+        "calling_interval_list_index": "File?",
+        "preemptible_tries": "Int",
+        "is_gvcf": "Boolean",
+        "extra_args": "String?",
+        "gatk_docker": "String"
+      },
+      "calls": {}
+    },
+    "CollectVariantCallingMetrics": {
+      "fields": {
+        "input_vcf": "File",
+        "input_vcf_index": "File",
+        "metrics_basename": "String",
+        "dbsnp_vcf": "File",
+        "dbsnp_vcf_index": "File",
+        "ref_dict": "File",
+        "evaluation_interval_list": "File",
+        "is_gvcf": "Boolean",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "SplitLargeReadGroup": {
+      "fields": {
+        "input_bam": "File",
+        "bwa_commandline": "String",
+        "output_bam_basename": "String",
+        "reference_fasta": "ReferenceFasta",
+        "dragmap_reference": "DragmapReference?",
+        "compression_level": "Int",
+        "preemptible_tries": "Int",
+        "reads_per_file": "Int",
+        "hard_clip_reads": "Boolean",
+        "unmap_contaminant_reads": "Boolean",
+        "use_bwa_mem": "Boolean",
+        "allow_empty_ref_alt": "Boolean"
+      },
+      "calls": {
+        "SamSplitter": "SamSplitter",
+        "SamToFastqAndBwaMemAndMba": "SamToFastqAndBwaMemAndMba",
+        "SamToFastqAndDragmapAndMba": "SamToFastqAndDragmapAndMba",
+        "SumSplitAlignedSizes": "SumFloats",
+        "GatherMonolithicBamFile": "GatherUnsortedBamFiles"
+      }
+    },
+    "UnmappedBamToAlignedBam": {
+      "fields": {
+        "sample_and_unmapped_bams": "SampleAndUnmappedBams",
+        "references": "DNASeqSingleSampleReferences",
+        "dragmap_reference": "DragmapReference?",
+        "papi_settings": "PapiSettings",
+        "contamination_sites_ud": "File",
+        "contamination_sites_bed": "File",
+        "contamination_sites_mu": "File",
+        "cross_check_fingerprints_by": "String",
+        "haplotype_database_file": "File",
+        "lod_threshold": "Float",
+        "recalibrated_bam_basename": "String",
+        "hard_clip_reads": "Boolean",
+        "unmap_contaminant_reads": "Boolean",
+        "bin_base_qualities": "Boolean",
+        "somatic": "Boolean",
+        "perform_bqsr": "Boolean",
+        "use_bwa_mem": "Boolean",
+        "allow_empty_ref_alt": "Boolean"
+      },
+      "calls": {
+        "CollectQualityYieldMetrics": "CollectQualityYieldMetrics",
+        "SplitRG": "SplitLargeReadGroup",
+        "SamToFastqAndBwaMemAndMba": "SamToFastqAndBwaMemAndMba",
+        "SamToFastqAndDragmapAndMba": "SamToFastqAndDragmapAndMba",
+        "CollectUnsortedReadgroupBamQualityMetrics": "CollectUnsortedReadgroupBamQualityMetrics",
+        "SumFloats": "SumFloats",
+        "MarkDuplicates": "MarkDuplicates",
+        "SortSampleBam": "SortSam",
+        "CrossCheckFingerprints": "CrossCheckFingerprints",
+        "CreateSequenceGroupingTSV": "CreateSequenceGroupingTSV",
+        "CheckContamination": "CheckContamination",
+        "BaseRecalibrator": "BaseRecalibrator",
+        "GatherBqsrReports": "GatherBqsrReports",
+        "ApplyBQSR": "ApplyBQSR",
+        "GatherBamFiles": "GatherSortedBamFiles"
+      }
+    },
+    "CreateSequenceGroupingTSV": {
+      "fields": {
+        "ref_dict": "File",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "ScatterIntervalList": {
+      "fields": {
+        "interval_list": "File",
+        "scatter_count": "Int",
+        "break_bands_at_multiples_of": "Int"
+      },
+      "calls": {}
+    },
+    "ConvertToCram": {
+      "fields": {
+        "input_bam": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "output_basename": "String",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "ConvertToBam": {
+      "fields": {
+        "input_cram": "File",
+        "ref_fasta": "File",
+        "ref_fasta_index": "File",
+        "output_basename": "String"
+      },
+      "calls": {}
+    },
+    "SumFloats": {
+      "fields": {
+        "sizes": "Array[Float]",
+        "preemptible_tries": "Int"
+      },
+      "calls": {}
+    },
+    "ErrorWithMessage{": {
+      "fields": {
+        "message": "String"
+      },
+      "calls": {}
+    }
+  }
+}
