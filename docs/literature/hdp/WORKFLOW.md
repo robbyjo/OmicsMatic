@@ -18,7 +18,7 @@ java -jar omicsmatic.jar hdp summarize --category-counts extracted/category-coun
   --dp-counts extracted/dp-counts.tsv.gz --out java-summary
 ```
 
-The first command shows the vignette's sampling settings. Choose the chain count, burn-in and spacing for your study. Use `sample-original` to save expensive chains before extraction. `fit-original` runs sampling and extraction together. `extract-original` also accepts a trusted original RDS containing an `hdpSampleChain`, an `hdpSampleMulti`, or a list of chains. The original extraction routine uses the first chain's sampling seed to align clusters. [Original examples and diagnostics](https://github.com/nicolaroberts/hdp/blob/c78989b537a3b1c677a10df6c23725dca10bdac5/vignettes/mutation_signatures.Rmd)
+The first command shows the vignette's sampling settings. Choose the chain count, burn-in and spacing for your study. Use `sample-original` to save expensive chains before extraction. `fit-original` runs sampling and extraction together. `extract-original` also accepts a trusted original RDS containing an `hdpSampleChain`, an `hdpSampleMulti`, or a list of chains. When supplying a list, select independent chains for the same study model, with the same category order, frozen priors and concentration hyperparameters. The original extraction routine uses the first chain's sampling seed to align clusters. [Original examples and diagnostics](https://github.com/nicolaroberts/hdp/blob/c78989b537a3b1c677a10df6c23725dca10bdac5/vignettes/mutation_signatures.Rmd)
 
 | Input | Format and ordering |
 | --- | --- |

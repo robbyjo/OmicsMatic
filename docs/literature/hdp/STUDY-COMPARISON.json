@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "jar_sha256": "a521cebc31ff9143ab0a2ba3d2cd0670815e802532fea20f6900aab8e5667b06",
+  "P036": {
+    "assays": {
+      "SBS": {
+        "samples": 168,
+        "categories": 96,
+        "signatures": 16,
+        "profile_column_sum_range": [
+          0.999999999999996,
+          0.9999999999999979
+        ],
+        "exposure_row_sum_range": [
+          0.9857113543091667,
+          0.9999771231422507
+        ]
+      },
+      "ID": {
+        "samples": 168,
+        "categories": 83,
+        "signatures": 7,
+        "profile_column_sum_range": [
+          0.9999999999999978,
+          0.9999999999999986
+        ],
+        "exposure_row_sum_range": [
+          0.9999999999999989,
+          1.0000000000000009
+        ]
+      },
+      "DBS": {
+        "samples": 91,
+        "categories": 78,
+        "signatures": 6,
+        "profile_column_sum_range": [
+          0.9999999999999969,
+          0.9999999999999988
+        ],
+        "exposure_row_sum_range": [
+          0.9999999999999991,
+          1.000000000000001
+        ]
+      }
+    },
+    "source_rows": 175469,
+    "row_types": {
+      "SNV": 157429,
+      "INDEL": 18040
+    },
+    "rows_with_reported_values": {
+      "SNV": 157429
+    },
+    "rows_without_reported_values": {
+      "INDEL": 18040
+    },
+    "distinct_observed_sample_contexts": 14421,
+    "reverse_complement_observations": 0,
+    "published_values": 2518864,
+    "original_notebook_max_abs_error": 0.07077535804129897,
+    "original_notebook_errors_above_1e_minus_9": 2380603,
+    "status": "PASS",
+    "jar_sha256": "a521cebc31ff9143ab0a2ba3d2cd0670815e802532fea20f6900aab8e5667b06",
+    "native_exit": 0,
+    "all_sample_category_combinations": 16128,
+    "original_vs_native_values": 258048,
+    "original_vs_native_max_abs_error": 6.661338147750939e-16,
+    "native_vs_published_max_abs_error": 0.07077535804129909,
+    "native_vs_published_values_above_1e_minus_9": 2380603,
+    "published_named_probability_mass_range": [
+      0.8423898276929689,
+      0.9999982687969515
+    ],
+    "conditional_on_named_components": {
+      "values": 2518864,
+      "max_abs_error": 6.661338147750939e-16,
+      "above_1e_minus_9": 0
+    },
+    "inferred_unassigned": {
+      "categories": 96,
+      "profile_sum": 1.0000000000000808,
+      "fit_sample_context_pairs": 96,
+      "held_out_sample_context_pairs": 14325,
+      "held_out_rows": 155964,
+      "held_out_raw_values": 2495424,
+      "held_out_max_abs_error": 1.5765166949677223e-14,
+      "all_raw_rows_max_abs_error": 1.5765166949677223e-14,
+      "method": "One published sample per category, prioritized by largest unassigned exposure. All other sample/category pairs held out."
+    },
+    "bounded_SBS_sampler": {
+      "source_SBS": 157429,
+      "modeled_SBS": 157429,
+      "samples": 156,
+      "patients": 21,
+      "tissues": 16,
+      "nodes": 204,
+      "activated_nodes": 194,
+      "frozen_prior_nodes": 9,
+      "pseudocount_weight": 1000,
+      "initcc": 33,
+      "prior_seed": 1,
+      "burnin": 3,
+      "space": 2,
+      "draws_per_chain": 4,
+      "cpiter": 3,
+      "chains": 2,
+      "original_and_packaged_chains_identical": true,
+      "all_slots_equal_per_chain": 15
+    }
+  },
+  "P146": {
+    "study_workspace_bytes": 97845376,
+    "workspace_mutations": 103301,
+    "patients_in_workspace": 16,
+    "branches_in_workspace": 152,
+    "study_chains": 20,
+    "posterior_draws": 2000,
+    "nodes": 182,
+    "categories": 96,
+    "extracted_columns": 8,
+    "published_spectra": 10,
+    "direct_and_packaged": {
+      "category": {
+        "direct_R_vs_adapter_means": {
+          "values": 768,
+          "finite": 768,
+          "max_abs_error": 0.0
+        },
+        "adapter_vs_native_means_and_intervals": {
+          "values": 2304,
+          "finite": 2304,
+          "max_abs_error": 4.718447854656915e-16
+        },
+        "valid_draw_counts_equal": true,
+        "labels_equal": true
+      },
+      "dp": {
+        "direct_R_vs_adapter_means": {
+          "values": 1456,
+          "finite": 1456,
+          "max_abs_error": 0.0
+        },
+        "adapter_vs_native_means_and_intervals": {
+          "values": 4368,
+          "finite": 4368,
+          "max_abs_error": 6.661338147750939e-16
+        },
+        "valid_draw_counts_equal": true,
+        "labels_equal": true
+      }
+    },
+    "public_figure_checks": {
+      "psoralen_ED2_vs_table5": {
+        "values": 96,
+        "finite": 96,
+        "max_abs_error": 0.007150171599584004,
+        "categories_different_at_1e_minus_12": 96,
+        "cosine": 0.9991498336257733
+      },
+      "psoralen_ED2_vs_mendeley": {
+        "values": 96,
+        "finite": 96,
+        "max_abs_error": 0.0071501715995839765,
+        "categories_different_at_1e_minus_12": 96,
+        "cosine": 0.9991498336257735
+      },
+      "psoralen_table5_vs_mendeley": {
+        "values": 96,
+        "finite": 96,
+        "max_abs_error": 2.7755575615628914e-17,
+        "categories_different_at_1e_minus_12": 0,
+        "cosine": 1.0
+      },
+      "ED3_clone_burdens": {
+        "Source Data Fig 2a": {
+          "values": 12529,
+          "finite": 12529,
+          "max_abs_error": 1.8189894035458565e-12,
+          "published_rows": 1139,
+          "matched_clones": 1139,
+          "extra_source_ids": 0,
+          "missing_source_ids": 0
+        },
+        "Supplementary Table 3": {
+          "values": 12529,
+          "finite": 12529,
+          "max_abs_error": 1.8189894035458565e-12,
+          "published_rows": 1196,
+          "matched_clones": 1139,
+          "extra_source_ids": 57,
+          "missing_source_ids": 0
+        },
+        "Mendeley v1": {
+          "values": 3773,
+          "finite": 3773,
+          "max_abs_error": 0.0,
+          "published_rows": 914,
+          "matched_clones": 343,
+          "extra_source_ids": 571,
+          "missing_source_ids": 796
+        }
+      },
+      "ED3_clone_rows": 1139,
+      "ED3_total_adjusted_burden_weighted_fractions": {
+        "SBS7b": 0.8001075665641587,
+        "SBS7c": 0.0014695274095843092
+      }
+    },
+    "published_clone_ids_in_workspace": 63,
+    "one_to_one_maximum_total_cosine": {
+      "0": {
+        "published": "Unassigned",
+        "cosine": 0.8566141348355466
+      },
+      "P6": {
+        "published": "Unknown N1",
+        "cosine": 0.794710234192833
+      },
+      "N1": {
+        "published": "Psoralens",
+        "cosine": 0.9989447568229426
+      },
+      "N2": {
+        "published": "SBS1/5",
+        "cosine": 0.8912205730262054
+      },
+      "P5": {
+        "published": "SBS7b - UV",
+        "cosine": 0.895304113020284
+      },
+      "P3": {
+        "published": "SBS2 - APOBEC",
+        "cosine": 0.9987952298441821
+      },
+      "N3": {
+        "published": "Unknown N3",
+        "cosine": 0.8897406272949777
+      },
+      "P4": {
+        "published": "SBS13 - APOBEC",
+        "cosine": 0.9898465896046692
+      }
+    },
+    "comparison_to_full_historical_fit": "Different analyzed cohort dimensions and recovered components."
+  }
+}
