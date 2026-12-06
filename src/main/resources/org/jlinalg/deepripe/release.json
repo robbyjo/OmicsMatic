@@ -1,0 +1,2491 @@
+{
+  "version": "278402c27f74",
+  "commit": "278402c27f74f57bdc82c4b57d8e6d49ede647e1",
+  "repo": "https://github.com/ohlerlab/DeepRiPe",
+  "license": "GPL-3.0",
+  "models": {
+    "PARCLIP_low": {
+      "filename": "model_RBPslow.h5",
+      "source_path": "Results/PARCLIP_models/model_RBPslow.h5",
+      "sha256": "60d68743dd091d9b9f9fc201f820b540e4d644944731e382e8a2578859440dbb",
+      "bytes": 7036280,
+      "width": 150,
+      "outputs": 27
+    },
+    "eCLIP_K562_low": {
+      "filename": "eclip_model_encodeK562_low.h5",
+      "source_path": "Results/Encode_models/K562/eclip_model_encodeK562_low.h5",
+      "sha256": "73965d4f4929bd0ebd94a8d17015083518aa296ad1677b9f8903997d8dffceb2",
+      "bytes": 8512376,
+      "width": 200,
+      "outputs": 18
+    },
+    "eCLIP_K562_mid1": {
+      "filename": "eclip_model_encodeK562_mid1.h5",
+      "source_path": "Results/Encode_models/K562/eclip_model_encodeK562_mid1.h5",
+      "sha256": "0d0f92ff5c485a9585198c8338b6912b4a7ad2bd60440558a5e56d5bdc3ca6fa",
+      "bytes": 8515376,
+      "width": 200,
+      "outputs": 19
+    },
+    "eCLIP_K562_mid2": {
+      "filename": "eclip_model_encodeK562_mid2.h5",
+      "source_path": "Results/Encode_models/K562/eclip_model_encodeK562_mid2.h5",
+      "sha256": "5a3a59cca313268932f9afac8b1340f75b71218b7b72ba8f55b1e89f5dce278d",
+      "bytes": 8515376,
+      "width": 200,
+      "outputs": 19
+    },
+    "eCLIP_K562_high1": {
+      "filename": "eclip_model_encodeK562_high1.h5",
+      "source_path": "Results/Encode_models/K562/eclip_model_encodeK562_high1.h5",
+      "sha256": "bc9bbb8e0be4af0825d18906d79a671a35933539875e704fd9103e654068d565",
+      "bytes": 8473376,
+      "width": 200,
+      "outputs": 5
+    },
+    "eCLIP_K562_high2": {
+      "filename": "eclip_model_encodeK562_high2.h5",
+      "source_path": "Results/Encode_models/K562/eclip_model_encodeK562_high2.h5",
+      "sha256": "abc65a1c23bcba00f5002a2e068c79bc88d4041d3fab29f92abf960363f3b42e",
+      "bytes": 8491376,
+      "width": 200,
+      "outputs": 11
+    },
+    "eCLIP_HepG2_low": {
+      "filename": "eclip_model_encodeHepG2_low.h5",
+      "source_path": "Results/Encode_models/HepG2/eclip_model_encodeHepG2_low.h5",
+      "sha256": "bb9f08d184f7282e4362ab3316074857d582aaa573f2c1395dfab5d52a1ca8ff",
+      "bytes": 8500376,
+      "width": 200,
+      "outputs": 14
+    },
+    "eCLIP_HepG2_mid1": {
+      "filename": "eclip_model_encodeHepG2_mid1.h5",
+      "source_path": "Results/Encode_models/HepG2/eclip_model_encodeHepG2_mid1.h5",
+      "sha256": "ec0b4ac48d15a307b44e617556565b228f1886eb676ea5c8ca2a9e05de346412",
+      "bytes": 8530376,
+      "width": 200,
+      "outputs": 24
+    },
+    "eCLIP_HepG2_mid2": {
+      "filename": "eclip_model_encodeHepG2_mid2.h5",
+      "source_path": "Results/Encode_models/HepG2/eclip_model_encodeHepG2_mid2.h5",
+      "sha256": "a9066e7da230330b3e3b39b1f90e1f2cfe54bd03128699e1f43aa14a5f60b586",
+      "bytes": 8494376,
+      "width": 200,
+      "outputs": 12
+    },
+    "eCLIP_HepG2_high1": {
+      "filename": "eclip_model_encodeHepG2_high1.h5",
+      "source_path": "Results/Encode_models/HepG2/eclip_model_encodeHepG2_high1.h5",
+      "sha256": "0142f824baca7773f86d3e33d179f5dbbce2aba07f0531b891dc286aa1853d96",
+      "bytes": 8488376,
+      "width": 200,
+      "outputs": 10
+    },
+    "eCLIP_HepG2_high2": {
+      "filename": "eclip_model_encodeHepG2_high2.h5",
+      "source_path": "Results/Encode_models/HepG2/eclip_model_encodeHepG2_high2.h5",
+      "sha256": "07f29086e6d48b6d6e9b07568f4bb95ff0786e8d25e72c544f389b85b1713ab9",
+      "bytes": 8488376,
+      "width": 200,
+      "outputs": 10
+    }
+  },
+  "panels": {
+    "original-mbnl1": {
+      "assembly": "hg19",
+      "source": "https://github.com/ohlerlab/DeepRiPe/blob/278402c27f74f57bdc82c4b57d8e6d49ede647e1/Notebooks/score_variants.ipynb",
+      "variants": [
+        {
+          "id": "COSN20570016",
+          "chrom": "chr1",
+          "pos": 23463451,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "CTCCAGCCTGGGCGACAGAGCAAGACTCCATCTCAAAAAAATAAAATAAAAGTTCCCCAGTTCCCAGTTAAATGCTTACTTCCTTTCTTGTAATCAAAGGCTTCTAGAACTGCATAACAACAATGGTGCTATCTGTCATATGGCAATCAC"
+        },
+        {
+          "id": "COSN6770341",
+          "chrom": "chr3",
+          "pos": 54360029,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "G",
+          "sequence": "TTTTGCTTAAAAATAAATACCTTTGCTTGTTGGGAAGAGCTAAAGGAGACTAGATTTTATATTAAGTTTTCCCCCCTTCCTATAGTTACCTGCTGTTCATTGTGGAACTGATTCCCATTATAGCTTTACTGTGGAAAGTAATTGCTGTTG"
+        },
+        {
+          "id": "COSN28578284",
+          "chrom": "chr3",
+          "pos": 77695126,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "C",
+          "sequence": "TCTCCTTCAAGTAAAATTACTTAAATTCACAAACTCATCTATCTGAAGACCTTATTTTCATTGATTATCTGTTGGCTTTGCTTTTTGTTATGCTGGTCAGAAAAGCAGAATGCTTAATTTATATTTTATTTCTACTTTTTTCTCTTTCTT"
+        },
+        {
+          "id": "COSN5605138",
+          "chrom": "chr5",
+          "pos": 39393068,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "A",
+          "sequence": "TCCCAGGTCTAAAACAGGATATTCCGTGCTCTCCACATATAGTAAGACAAGCAATGCAAATATTTGCACACAGCTTTTATAGGAATAGAAATAGGAATACGCTTGGTTCGTCCTAATGTTGAGCTTGCCAGAAGGAAAAGGCATCTAGAG"
+        }
+      ],
+      "models": {
+        "PARCLIP_low": [
+          {
+            "column": 0,
+            "rbp": "MBNL1"
+          }
+        ]
+      }
+    },
+    "p238": {
+      "assembly": "hg19",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339621/",
+      "variants": [
+        {
+          "id": "CMC|chr6_41070321_41070321_ENSG00000001167.15_exonic_part_number_017_A/G_+",
+          "chrom": "chr6",
+          "pos": 41070321,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "GGTGTTTTCTTATTTTCTGCCATGTATTAAGCTTTTAGATATTTGCCAGATATCCAGTATCTGGAAAAAACTCATTTATGTAGTACCCATGTTTTGAGTACCTACCCTGTGACATGGACTGTAATAGGTGCAGGCAGGGCAAGAACCCACTCTTGAACTTTTTAGTTAGGCCTACCCAACAGAAATTACTCTGACCTTAT"
+        },
+        {
+          "id": "CMC|chr17_46184883_46184883_ENSG00000002919.15_exonic_part_number_003_G/A_+",
+          "chrom": "chr17",
+          "pos": 46184883,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "ACAAGAGTAACAACCCCCTTACACCCCTCTGCTCCCGGGACCCACTGGCTGCCCGTCGCTGACGCCCCCTGGCCGCTGATTGGCTTCCCCTGACAGTGGGCGGAACGCGGCCCCGGATTGGATATCCATTCGCCGTCCCTCACCCGGCACCTGCGTGCACTCTCCGGCGTCCCAAGTGAGTGGAGGGGGGATCCCGACTC"
+        },
+        {
+          "id": "CMC|chr3_50131691_50131691_ENSG00000003756.17_exonic_part_number_004_G/A_+",
+          "chrom": "chr3",
+          "pos": 50131691,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "TTTTTTTTTTTTTTTTAAGACAGAGTCTTGCTCTGTCACCCAGGCTGGAGTGCAGTGGTACAACCTCGGCTCACTGCAAGCTCTGCCTCCCGGGTTCACGCCATTCTCCTGCCTCAGCCTCCTGAGTAGCTGGGACTACAGGCGCCCGCCACCGCACCCGGCTAACTTTTTTCGTATTTTTAGTAGAGACGGGGTTTCAC"
+        },
+        {
+          "id": "CMC|chr9_33750748_33750748_ENSG00000010438.17_exonic_part_number_002_G/T_+",
+          "chrom": "chr9",
+          "pos": 33750748,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "GGAGCTGCACCCGCTTCTGGGTGGACGCACTTGGCGAGCGGCGCGGGATGCAGACGGCTGCGAGGCGCTGGGCACAGGTCAGACGTCAGTACCCGCAGGGGGCTTGAAACTGGAGGAGGGCTCGAAGGGAGAGGGAGCCCCGCCAAGGAGCGGGGCTGTGATGGAGAGGGGGTTCCGACTCGCATGGGACCTGCGGGGGA"
+        },
+        {
+          "id": "CMC|chr9_33751015_33751015_ENSG00000010438.17_exonic_part_number_002_C/A_+",
+          "chrom": "chr9",
+          "pos": 33751015,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "GGGAGGACGGGAGGGGATGGAGGGCCCTGGTGTCGCAGAAGCCCACCTGGGGCCCCCTCCGGGCTGCGGCACCGATGCGCACACTACTCCCACCGCCCCCGAGTGCCTATGTCCGGCTGGCCGCGGCCCTGGAATGAATATTGCTCAGTCCCCCGCGAGTCAGGTCTGCCGCGTTGCAGGGTGAGGGGAAGGTGTGAAGC"
+        },
+        {
+          "id": "CMC|chr13_42866181_42866181_ENSG00000023516.9_exonic_part_number_004_C/T_+",
+          "chrom": "chr13",
+          "pos": 42866181,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "TTGTTAATGGAGTAATCACTGTTGTTAAGGGAGTAATCACTGTTGTGCACCTTACCATAGCTCCCACATCATCTCATTCAATCATATAAATTGTTGCTTCTGTTCTACGCCAGTGACTTGGAAATCAGATATGCAGTTTGTTAAGTTTTAGTGTAAGGTAAGAGTAAGTGAACCTGGTATGAGATCTCACGTGATCTTCT"
+        },
+        {
+          "id": "CMC|chr13_42866183_42866183_ENSG00000023516.9_exonic_part_number_004_G/A_+",
+          "chrom": "chr13",
+          "pos": 42866183,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GTTAATGGAGTAATCACTGTTGTTAAGGGAGTAATCACTGTTGTGCACCTTACCATAGCTCCCACATCATCTCATTCAATCATATAAATTGTTGCTTCTGTTCTACGCCAGTGACTTGGAAATCAGATATGCAGTTTGTTAAGTTTTAGTGTAAGGTAAGAGTAAGTGAACCTGGTATGAGATCTCACGTGATCTTCTAG"
+        },
+        {
+          "id": "CMC|chr13_42866795_42866795_ENSG00000023516.9_exonic_part_number_004_A/G_+",
+          "chrom": "chr13",
+          "pos": 42866795,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "CTTTGTAGGACTCTATGATCTATTTTTAAAATGCCTAAAATCTCTATTTGTTGTTACATGTATCAGAAGTACCTGTTTTGTGGGCGGGAGAGGGGAAAAAAAAGAAGTACCTGTTTTAAATACTGGCTAAAATAATTTTCTTAATTGACAATGAACTCAAACAAATGAGCACATTTATTTTATGCAGAGTACTAATTGGA"
+        },
+        {
+          "id": "CMC|chr13_42867117_42867117_ENSG00000023516.9_exonic_part_number_004_A/G_+",
+          "chrom": "chr13",
+          "pos": 42867117,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "TTGACTGTTTAAATTCAGTGCTTTGATTAAAAATGAAAAAGTAGTGATAAATTTATCTTTGAAATTAAGATACTTACTCTATTACTTGAGGATAAGATAATATACCTTGCTCACCTATTTCTCTGCTACATCCAGTGTTTCAAATCTTTGTTTGAATTTATTATTATAAAAAGAGTAAGATCCTTTTCTATAATATATCC"
+        },
+        {
+          "id": "CMC|chr22_50960682_50960682_ENSG00000025770.19_exonic_part_number_020_C/T_+",
+          "chrom": "chr22",
+          "pos": 50960682,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GAGCCCTCACAAGGCCTTTGTCTGCAGACATGGAGGTCCTGTACTGGACACACGTGAAGGAGCAGTTGGAAACTCTCCGGAAGCTGCAGAGGAGGGAGGCAAGTCCCAGCTGGTCAGCTGTGATCTAGGACCCCGTGGTGGCCCTGATGGGAGGTGACAGTGCCCCTCACAGATGCTTTCTCTGGACAGGTGGCTGAGCA"
+        },
+        {
+          "id": "CMC|chr5_153434737_153434737_ENSG00000037749.13_exonic_part_number_007_C/T_+",
+          "chrom": "chr5",
+          "pos": 153434737,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "CTTCAGAACAATTTCTTCAGCTACAGGAAGCGTGGTGCCATATAATTTTAAGAACTTGGCAGTGGAGCTCCATTTGGGGCTTCACGTTTCTTCATATGACTTCTGATTATTGAAGCATTACTTCAGCTAGAGGCTCCTGAGGGAAATGTTCAGAGGAGGTTTTATCAGGATTTTAATTTAAGGTTTCAAACAGGGGAAGA"
+        },
+        {
+          "id": "CMC|chr5_153434737_153434737_ENSG00000037749.13_exonic_part_number_008_C/T_+",
+          "chrom": "chr5",
+          "pos": 153434737,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "CTTCAGAACAATTTCTTCAGCTACAGGAAGCGTGGTGCCATATAATTTTAAGAACTTGGCAGTGGAGCTCCATTTGGGGCTTCACGTTTCTTCATATGACTTCTGATTATTGAAGCATTACTTCAGCTAGAGGCTCCTGAGGGAAATGTTCAGAGGAGGTTTTATCAGGATTTTAATTTAAGGTTTCAAACAGGGGAAGA"
+        },
+        {
+          "id": "CMC|chr5_153435497_153435497_ENSG00000037749.13_exonic_part_number_008_G/A_+",
+          "chrom": "chr5",
+          "pos": 153435497,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GCTTCAAATGATCCTCCTGCCTTACCTCCCAAAGTGTTGAGATTACAGGCATGAGCCACTGTGCCTGGCCAAAAAACATTTTAAATCCCTTGTCTGGGGGTCAGTCCTCTAAACATCCCTCAGATTTCAGATAGTACTTTCAACCCTGTCCTAACATAGCAGGTTTGCAGTAATCTTTTAGAATATAGCTTGTCAAATTA"
+        },
+        {
+          "id": "CMC|chr5_153437416_153437416_ENSG00000037749.13_exonic_part_number_008_T/C_+",
+          "chrom": "chr5",
+          "pos": 153437416,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "CTCAAGTAATCCTCCTGCCTGGACCTCCCGAAATGCTGGGATTACAATCATGAGCCACAGCCCCCAGCATAGGAGTAAATTTGAATTCAACTTGGATTCTAGTGTGGCTGGAATCCACTTTAACTTTACAAATATTTACACCTAAGCACTGTGTATGTTTTCAGTGCTATGAGCTACACTGAGATGGGTATCCTGCCCAC"
+        },
+        {
+          "id": "CMC|chr18_52495324_52495324_ENSG00000041353.10_exonic_part_number_001_G/T_+",
+          "chrom": "chr18",
+          "pos": 52495324,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "GAAGTGAATTTGGATGTTGCATACTGATTAATGCATTCATACGAACACATCCTAACTTTTAAAATATTAATTTCTTTCCAACGCCCTCTTTTATTTCCCGAGGCCATCCTCTGCTCCCCACTCGCAATCCCTCGCCTTCACTCCTCATAGTTAATGAGACACCCCCTCGGAGGAGAGAACGCAATGTCAGGGCCCCAGTT"
+        },
+        {
+          "id": "CMC|chr18_52495506_52495506_ENSG00000041353.10_exonic_part_number_001_A/G_+",
+          "chrom": "chr18",
+          "pos": 52495506,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "AATGTCAGGGCCCCAGTTCTCACAGCGCCCTGGGCTCTTTGAATGAGAGACATCAAAGAAAACACAGAACAAAAATGAATAAAAATGAGCTCGCTGGTAAGGCTAGAAGCCCCACAGTGTGGAGACTTCATCCCCGAGAGGAGTGTGTTTCTCACTGCAGCAGTTGAGTCACCAGCAAGACTTGCCTGAGGTGAGCTCCG"
+        },
+        {
+          "id": "CMC|chr15_78832397_78832397_ENSG00000041357.16_exonic_part_number_006_G/A_+",
+          "chrom": "chr15",
+          "pos": 78832397,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AGGCATGAGCCACCCGGCCTTCCTCATCATAATGTGTATGTCCAAAATGTATGCATCAGCAGTAAAAGTGAAAGCCAGAATGAAAAAGGAAGGTGATGAGAGGGGTAAAGTCTCATGTGGTTGGAACCATTTTGGGAAACAGGACAGGAATGATAGCAATTAAGAAGCCGGTCCACACTATTTGCTATCCTAGGTCTGAA"
+        },
+        {
+          "id": "CMC|chr15_78832588_78832588_ENSG00000041357.16_exonic_part_number_006_T/C_+",
+          "chrom": "chr15",
+          "pos": 78832588,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "AGGTCTGAATAGTGAAGAGAAAATGAAAGGAGAGCGCCAAGGGTAAGAGAAAGAAATTAGCTATTCCACCTCCTGGTTGGCTACTGTCTTCCTGCCCTCTTCCCCATGGCACAGCAACTCCTCCACCTGCTGAGGACCCTAGCCTAAGCTGCAGCGCCCCAGAGCCTCAGCACCCCCGCGACCCAGCTCCCACGAGGGGC"
+        },
+        {
+          "id": "CMC|chr15_78832792_78832792_ENSG00000041357.16_exonic_part_number_006_G/T_+",
+          "chrom": "chr15",
+          "pos": 78832792,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "GTTCTAGCTCCGCCCCGCAAGAAGGACTTCCGCGTCCTCGGCCGTCCCGCTCCCCCCGCCCCAACCCAGCGGTTCTGCGCATGCGCGGGGGCCATATTAGCAGCGGTTATTCGGTGAGCGGTGGTGGTTTATTCTTCCGTGGAGTTAAGGGCTCCGTGGACATCTCAGGTCTTCAGGGTCTTCCATCTGGTGAGCCTTTG"
+        },
+        {
+          "id": "CMC|chr15_78832832_78832832_ENSG00000041357.16_exonic_part_number_006_T/C_+",
+          "chrom": "chr15",
+          "pos": 78832832,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "GCCGTCCCGCTCCCCCCGCCCCAACCCAGCGGTTCTGCGCATGCGCGGGGGCCATATTAGCAGCGGTTATTCGGTGAGCGGTGGTGGTTTATTCTTCCGTGGAGTTAAGGGCTCCGTGGACATCTCAGGTCTTCAGGGTCTTCCATCTGGTGAGCCTTTGGCCCCTTGGGGCCCGCGGAAGCTTGGCCGCTTTCCCATTG"
+        },
+        {
+          "id": "CMC|chr15_78833036_78833036_ENSG00000041357.16_exonic_part_number_006_C/A_+",
+          "chrom": "chr15",
+          "pos": 78833036,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "GGGGTCGTGAACGTCAAGACAGTCGGTCCCGGCCTGCAGTTGCCGCCGAGGAGCCGTGGGCACGATGACTCTGCACCGCCTCCTCTGTGACGGACCGACCGCCGGGAATGGCCCCCGCCGGCCGCCGTCGGGGGCTTCCCAGTGCCAAGCCTGGACGCCGGGGCCCGCGAGGGGGCGGGCTGAGGGTGGGGGTCTGTGGG"
+        },
+        {
+          "id": "CMC|chr22_41615376_41615376_ENSG00000100395.15_exonic_part_number_006_C/T_+",
+          "chrom": "chr22",
+          "pos": 41615376,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "TTTATCTCTAGTAGCTGGTTCTGCACACAGTGGGTGATGTGAAAAGTTGAGGTGCAAACGAGGACTTGACTGAGGCCGTGAGGCAGTCTGTCTCCCCTGCTAGCACAGTTAGCTCACTCTCTCGGTACACTCTCATCGCCACACAGGTCCCACTCTATGACCAGTGGGAGGATGTGATGAAAGGGATGAAGGTGGAGGTG"
+        },
+        {
+          "id": "CMC|chr14_35649527_35649527_ENSG00000100890.16_exonic_part_number_013_C/T_+",
+          "chrom": "chr14",
+          "pos": 35649527,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "ACCACTGCTCTCTTCAAAGCTCAGTTGAAAGTGCAGAAATCACCCATCTTCCGCATCGCTCACGCTGGGAGCCGTGGACTGGAGCTGTTCCTATTCGGCCATCTTGGAACCGCCAGTTCATTCTTATCATAACTATCATGTGGGTTAATTTAGAAGTCTAGATAGGCCAGCTGCAGATCAAATGAAATTACATATGAAAG"
+        },
+        {
+          "id": "CMC|chr3_52742413_52742413_ENSG00000114902.14_exonic_part_number_006_T/C_+",
+          "chrom": "chr3",
+          "pos": 52742413,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "TAAGGCAGGAGGATGACTTGAGCCCAGGAGTTTGAGACATTTCATGGTATGTAATTAATAGTTGTCATTAGAACATTAGTTCCATGAGAACGGGGACTTTGTTTTGCTCACTGCTGTCTACCCAGTACATAGAAGAGTACACGATGCATTGTTAAGTACTTAAGATTTATTGAATGAGAACTGCATTGTACAATATGGTG"
+        },
+        {
+          "id": "CMC|chr3_52742413_52742413_ENSG00000114902.14_exonic_part_number_007_T/C_+",
+          "chrom": "chr3",
+          "pos": 52742413,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "TAAGGCAGGAGGATGACTTGAGCCCAGGAGTTTGAGACATTTCATGGTATGTAATTAATAGTTGTCATTAGAACATTAGTTCCATGAGAACGGGGACTTTGTTTTGCTCACTGCTGTCTACCCAGTACATAGAAGAGTACACGATGCATTGTTAAGTACTTAAGATTTATTGAATGAGAACTGCATTGTACAATATGGTG"
+        },
+        {
+          "id": "CMC|chr3_52742413_52742413_ENSG00000114902.14_exonic_part_number_008_T/C_+",
+          "chrom": "chr3",
+          "pos": 52742413,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "TAAGGCAGGAGGATGACTTGAGCCCAGGAGTTTGAGACATTTCATGGTATGTAATTAATAGTTGTCATTAGAACATTAGTTCCATGAGAACGGGGACTTTGTTTTGCTCACTGCTGTCTACCCAGTACATAGAAGAGTACACGATGCATTGTTAAGTACTTAAGATTTATTGAATGAGAACTGCATTGTACAATATGGTG"
+        },
+        {
+          "id": "CMC|chr3_52743384_52743384_ENSG00000114902.14_exonic_part_number_008_G/A_+",
+          "chrom": "chr3",
+          "pos": 52743384,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "TATTCGGAAGAAAATTCACAGTCTTAAAGATGAGTTTTTAAATTAATTTAGGAAGATGAATTAAGCACTCAAGTAAAAACGATAAAAGTGGGAAGAAAAGATGTTTAAACAAAATAAAAATATACAGTATGGTAATTAATAAGAAAGTATGGGGGAAGTCAGGTGTGGTGGTTCATGCCTATAATCCCAGCACTTTCAGA"
+        },
+        {
+          "id": "CMC|chr3_52743854_52743854_ENSG00000114902.14_exonic_part_number_008_G/A_+",
+          "chrom": "chr3",
+          "pos": 52743854,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "CTTTAATTCTAATAAAATACCTACTTTATACCAATACATTAGAAAAATTAAGTAAAACTGATGACTCTCCAGAACGATGTGGATTTCCAAAACATGCACGGAAAGGTGAATAGCTCAAGGATACCAAGTTTGCCAAAGATTTGTTCCCAACTGGGCATTGGGACTTGATGGTTTTGCAAGTTGAGTTCTAGCAAACCCTT"
+        },
+        {
+          "id": "CMC|chr3_52744460_52744460_ENSG00000114902.14_exonic_part_number_008_A/G_+",
+          "chrom": "chr3",
+          "pos": 52744460,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "ACAGAGCAAGACTGTGTCTTAAAAAAAAAAAAAAATTGTTAAGTGGCTGTAAAGGGAACATTTCATTAGAGTATTTGTGTGTGTGTGTAATTTTCAAAGATAGATATATTTTTAGTTATAGAAACTGAAAACAGGGCTGGGCACAGTGGCTCATTCCTGTAATCCTGGCACTTTGGGAGGCTGAGGTGAGTGGATTGCTT"
+        },
+        {
+          "id": "CMC|chr14_104040065_104040065_ENSG00000126214.21_exonic_part_number_011_T/C_+",
+          "chrom": "chr14",
+          "pos": 104040065,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "TGCAACCTCCGCCTCCTGGGTTCAAGCAGTTCTCCCGCCTCAGCCTCCTAAGTAGGTGGGATTACAGGTGCCCACCATCACATTGGGCTAATTTTTGTATTTTTAGTAGAGACGGGGTTTCTCCATGTTGGCCAGGCTGGTCTGGAACTCCTGACCTCAGGTGATCCACCCACCTCGTCCTCCCAAAGTGCTGGCATTAT"
+        },
+        {
+          "id": "CMC|chr14_104040414_104040414_ENSG00000126214.21_exonic_part_number_011_C/A_+",
+          "chrom": "chr14",
+          "pos": 104040414,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "CTAGCTTCTCAGAAAATCCACATCTAAACTTCTCCAGTACACCGTGAGCTGTGCTCTAGCCAAAGAAAAATGGAAAGACAGAGAAAGGAGTTCTGAGAGCCTTTTTTTTTTTTTTTTTTTTTTTTTAAGGAAAAAGAAGAATTTATTCACTCAAGACTAAAAACTAAAGGCCTGGGCCTGAGAACTGAATCAGGTTAGTG"
+        },
+        {
+          "id": "CMC|chr14_104047428_104047428_ENSG00000126214.21_exonic_part_number_012_C/T_+",
+          "chrom": "chr14",
+          "pos": 104047428,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GTTTCTCCATTTTGGTCAGGCTGTTCTGGAACTCCCAACCTCAGGTGATCCGCCCGTCTTGGCCTCCCAAAGTCCTGGGATTACAGGCGTGAGCCACCGCGCCCAGCCTGTTACACCATTTTATATAAAGGATTTGAGCATCCTGAAATGTTGGTATCTGTAGGAGTCCTGGAACCAACCTCCTATCGATACCAAGGGAC"
+        },
+        {
+          "id": "CMC|chr14_104047734_104047734_ENSG00000126214.21_exonic_part_number_012_A/G_+",
+          "chrom": "chr14",
+          "pos": 104047734,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "CTTGTATTTTGCAACCATTACCAAGTAAATAAGGGTTACTCAGACACAAGCACTGCTGTACGACGACAGTGGATCTGATCACCGAGACGGCTGCTGAGTAACTAACGAGTGGGGCGCGTCTACACTGTGGAGGTGCTGGACAGAGGGAGGAGTCGCCTCCTGGGCTGGTCGGAGTAGGACCTTGGGAGGTTTCATCACGC"
+        },
+        {
+          "id": "CMC|chr14_104047757_104047757_ENSG00000126214.21_exonic_part_number_012_C/T_+",
+          "chrom": "chr14",
+          "pos": 104047757,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "AGTAAATAAGGGTTACTCAGACACAAGCACTGCTGTACGACGACAGTGGATCTGATCACCGAGACGGCTGCTGAGTAACTAACGAGTGGGGCGCGTCTACACTGTGGAGGTGCTGGACAGAGGGAGGAGTCGCCTCCTGGGCTGGTCGGAGTAGGACCTTGGGAGGTTTCATCACGCTACTCAGAACAGCATGCAGTTCA"
+        },
+        {
+          "id": "CMC|chr12_123739111_123739111_ENSG00000130921.9_exonic_part_number_012_G/A_+",
+          "chrom": "chr12",
+          "pos": 123739111,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GGCCACATCCTCCACGCCTCTCTGTCCCCTTTGGTAAATGTCGGTGATACCTCCTCTTCTGGACAGAGAGGACTGAGGGCGAGATCATGGAGGATCATGGAGGCCAGGCATTTTCCAACCTCAGAAGAAAAAATGCTGTGCACAGCTGCCTATAGGAGTCTTCCTTTTTACATAAAAAAACAAGTCTCGGGCCAGGCACA"
+        },
+        {
+          "id": "CMC|chr16_68345644_68345644_ENSG00000132600.17_exonic_part_number_004_T/C_+",
+          "chrom": "chr16",
+          "pos": 68345644,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "CGGGGGGCTTCTGCAAAAGTGCTTCGGTCGCTCAGGCTTTTGGCACATTTTGCTTATGCAACCTAGTTCTTTCTACCTTAGGGCCTTTTCTTGGGAAAGTTGGGGTAAGGATTCCTGACCTGTAAAAACTCTTCCCCAACTTTTATCCCGGTCTGTCTTGTAGATCTCAAATGCTAGTTTCCTCAGAGTCCTTCTGTAAC"
+        },
+        {
+          "id": "CMC|chr1_150039047_150039047_ENSG00000136631.15_exonic_part_number_002_G/A_+",
+          "chrom": "chr1",
+          "pos": 150039047,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AAATCCCCACGCTAGTTTTAGTTCTACCGGATACGTGTCCCCTACCCATTTCAAAGGACCCAGTCACCTCGGCTCTTGCCTGAGTTTCAGAGTCCCGCCGGAGTTAGAGCTGGCAGAGTCCAATTGCTCAGAGCGCCGAGGCGGGGGCGGGGCAGGGGGACGCTTGCAGGTCCGGTGGTCCCGCGGGCTGCGAGCCCCCA"
+        },
+        {
+          "id": "CMC|chr1_150039207_150039207_ENSG00000136631.15_exonic_part_number_002_C/A_+",
+          "chrom": "chr1",
+          "pos": 150039207,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "CGCTTGCAGGTCCGGTGGTCCCGCGGGCTGCGAGCCCCCACGGCCGACCCTAGCTGCAGACCCTCCTGGAGAACCTCAGGCCTTTCCCCCAGAAACATCCCTAAAAGGCGTTCCCTTTGTTCATTCATTCAACAAATATTTGTTCAATCTCATATGCCCTTCTGTCTTGGGAAAACCAATTAGGGCCTCTGCAGCCTCAA"
+        },
+        {
+          "id": "CMC|chr3_63813654_63813654_ENSG00000163632.14_exonic_part_number_005_A/C_+",
+          "chrom": "chr3",
+          "pos": 63813654,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "TCTGGGTCAGATTCTTCTACTTCTAAGCTCAAACTGTTCAGCTTCTACTACATCTGGGCAACAGTGGATGGAGTTTGGATTTTTATAACTGACTTTCTCACTCTTCAAATGTTAGTATATTAGCATTCTGGCCTATCTGTGCATACTATGTGGAGTGGAACTCATTAGACCAGCACTGTCCAGTGGAACTTTCTGTGAAG"
+        },
+        {
+          "id": "CMC|chr3_52719816_52719816_ENSG00000163938.17_exonic_part_number_003_C/T_+",
+          "chrom": "chr3",
+          "pos": 52719816,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "CAGCTGACCAAGGGGGAGCGGCCCCACCCGCCCTGGGCCCGGCCTTACCCAGCCGCTCCGCCGCCTGCAGCCCCGGCCGCGGTCACCGACCGCCGCGCCCCGCCCCGTGGCCGCCACGGCTGCTGCTATTGCTCCTCCGGCCGCGGCCGCTGCCGTCGCTTCGGCACCCGCCGCCCTCACCTCCCTTACCCCTCCCGGTG"
+        },
+        {
+          "id": "CMC|chr2_48574164_48574164_ENSG00000170802.16_exonic_part_number_005_T/C_+",
+          "chrom": "chr2",
+          "pos": 48574164,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "GATATAAATTTAGCAGAATTATGTTTTGTCCACTATAGGTACCTAGATTAGTCTTTTTATTATTTTAGTTCTTTGTTTCTAGTTTCTGTAGTGTTCCTATAACTATCAGCATTTGATTCTTTATTCAATATGATAATCTCTGCCTTATAATCAAAGTATAGACCATTTAAATTAATGAAATTGATATGGTTGGGTTTAAA"
+        },
+        {
+          "id": "CMC|chr2_48585963_48585963_ENSG00000170802.16_exonic_part_number_007_A/C_+",
+          "chrom": "chr2",
+          "pos": 48585963,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "GTTATCTAAATAATTGTTAATGTAGTCGTAAAGGTAATTCAAATTTTAAGAAAGAGTTTTTGAAGTAGAAAAGGCATAATATAAAACCAGAAGCTAATAACATTTGAACCTCACTAATCTTGTGAATTAGAGGAAGTTTTGTACATCATAGGATGAATCCCTTTTAGTCACTACAGTGCACACATAGCAAGCTCACTTCA"
+        },
+        {
+          "id": "CMC|chr2_48586713_48586713_ENSG00000170802.16_exonic_part_number_007_G/A_+",
+          "chrom": "chr2",
+          "pos": 48586713,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GTAGAGACACGGTTTCACCATGTTGGCCTGGGTGGTCTCTAACTCCTGACTTCAAGTGATCCTCCCACCTCTGCCTCCCAAAGTGCTGGGATTACAGGCGTGAGCCACCATCCTCGGCCTGTTTTTTCTTTTCTTTTCTTTTCTTTTCTTTTTTTAAGAAGTATTTATGGATAAGACATTAGCCTAAGTTAGTTTTCCTT"
+        },
+        {
+          "id": "CMC|chr8_8093511_8093511_ENSG00000173295.8_exonic_part_number_007_A/G_+",
+          "chrom": "chr8",
+          "pos": 8093511,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "GGATGCCGCCCTCTACATTGCAGAATGGGCCATCGAGAACCCGGCAGCCTTCACTCACAGGTGACCTTGGGGCGCAGGGCAGGGCACCGAGGCGGGCTTACCCTGGTGCAGTCGCAGACACGGTCCCCTTTCCTCTCGCCAGGTCTGTCTTAGAGCTTGGCAGTGGTGCCAGCCTCACAGGCCTGGCCATCTGCAAGATA"
+        },
+        {
+          "id": "CMC|chr8_8093592_8093592_ENSG00000173295.8_exonic_part_number_007_G/T_+",
+          "chrom": "chr8",
+          "pos": 8093592,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "GGGCACCGAGGCGGGCTTACCCTGGTGCAGTCGCAGACACGGTCCCCTTTCCTCTCGCCAGGTCTGTCTTAGAGCTTGGCAGTGGTGCCAGCCTCACAGGCCTGGCCATCTGCAAGATATGCCGCCCCCGGGCATACATCTTCAGCGACTGTCACAGCCGAGTCCTCGAGCAGCTCCAAGGAAATGTCCTTCTCAATGGC"
+        },
+        {
+          "id": "CMC|chr8_8093967_8093967_ENSG00000173295.8_exonic_part_number_007_A/C_+",
+          "chrom": "chr8",
+          "pos": 8093967,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "TCTACCCAGCTCTTGGCTCTGGGAAAAGGGAACAATGGGCGCTGTCAGGCATGGACATGATGGGGCTTCCAGAAGAGTTACTCTGGGCCTCCAGGGTGAAATCAAAGGACGGGGTGCCTCTTAAGGTGACCTTCAAGCCACAGCCCTCTTGTTGGAGTCAGGCATACTCCCATTACAGTCATCACCACATGGCTCTGTCC"
+        },
+        {
+          "id": "CMC|chr8_8094672_8094672_ENSG00000173295.8_exonic_part_number_008_T/C_+",
+          "chrom": "chr8",
+          "pos": 8094672,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "CGCCCTGCTGCTGAGGTCAGCGTGACCTGGAACTGTCCGCTGGTCCCTTTCAGTAACCTGAAGCTTTCACCGTAGATGTGCTGTATTGCCCAGAAGCCATTGTGTCACTGGTCAGGGTCCTGCGGAGGCTGGCTGCCTGCCGGGAGCACCAGCGGGCTTCTGAGGTCTACGTGGCCTTCGCTGTCCGCAATTGAGAGACG"
+        },
+        {
+          "id": "CMC|chr8_8094726_8094726_ENSG00000173295.8_exonic_part_number_008_G/A_+",
+          "chrom": "chr8",
+          "pos": 8094726,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AACCTGAAGCTTTCACCGTAGATGTGCTGTATTGCCCAGAAGCCATTGTGTCACTGGTCAGGGTCCTGCGGAGGCTGGCTGCCTGCCGGGAGCACCAGCGGGCTTCTGAGGTCTACGTGGCCTTCGCTGTCCGCAATTGAGAGACGTGCCAGCTGTTCACCACCGAGCTAGGTGAGCCCCCACCCCAGCCTGGGCCTGTA"
+        },
+        {
+          "id": "CMC|chr8_8094763_8094763_ENSG00000173295.8_exonic_part_number_008_T/C_+",
+          "chrom": "chr8",
+          "pos": 8094763,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "AGAAGCCATTGTGTCACTGGTCAGGGTCCTGCGGAGGCTGGCTGCCTGCCGGGAGCACCAGCGGGCTTCTGAGGTCTACGTGGCCTTCGCTGTCCGCAATTGAGAGACGTGCCAGCTGTTCACCACCGAGCTAGGTGAGCCCCCACCCCAGCCTGGGCCTGTATGTCCCTGAGCTGTCACTGCAGGACTCCAGTGGAAGT"
+        },
+        {
+          "id": "CMC|chr8_8094870_8094870_ENSG00000173295.8_exonic_part_number_008_G/A_+",
+          "chrom": "chr8",
+          "pos": 8094870,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "CGTGCCAGCTGTTCACCACCGAGCTAGGTGAGCCCCCACCCCAGCCTGGGCCTGTATGTCCCTGAGCTGTCACTGCAGGACTCCAGTGGAAGTGAAAGAGCTGGGCACCAGGGAAGAGCTAGGATGCCCCACACTCCGACACCATGAGGGGAACTCGGGCAGAGGCCGGTGAGCAGGGTGGGCTCGGGGCATTGGGGGCT"
+        },
+        {
+          "id": "CMC|chr8_8094961_8094961_ENSG00000173295.8_exonic_part_number_008_A/G_+",
+          "chrom": "chr8",
+          "pos": 8094961,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "GTGAAAGAGCTGGGCACCAGGGAAGAGCTAGGATGCCCCACACTCCGACACCATGAGGGGAACTCGGGCAGAGGCCGGTGAGCAGGGTGGGCTCGGGGCATTGGGGGCTTGCAGCAGGAGGAGGGTAGCTCAGCACAGGGAGGGAGGGTCTGAGCCCAGCAGCCCTACTGTGTGCTTCAGAGCAGGGTTCCCTAAGCCCT"
+        },
+        {
+          "id": "CMC|chr8_8095009_8095009_ENSG00000173295.8_exonic_part_number_008_G/A_+",
+          "chrom": "chr8",
+          "pos": 8095009,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "CACCATGAGGGGAACTCGGGCAGAGGCCGGTGAGCAGGGTGGGCTCGGGGCATTGGGGGCTTGCAGCAGGAGGAGGGTAGCTCAGCACAGGGAGGGAGGGTCTGAGCCCAGCAGCCCTACTGTGTGCTTCAGAGCAGGGTTCCCTAAGCCCTTGGGCCTCGGTTTCCTCATCTATAAAATGGAGGTGGCAGGAGGGGCAG"
+        },
+        {
+          "id": "CMC|chr15_51675625_51675625_ENSG00000186417.14_exonic_part_number_006_C/T_+",
+          "chrom": "chr15",
+          "pos": 51675625,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "TCCATTGCTTAGGGTCAGTAGATAATTAGGAGATTTGAAGGTCGGGGGTGCTCTTTGTTTTCTGGGTTCGGTGCTGGTTTCTCAACTAAATTTTTTTTCCGTTGTAGGACCTTCTGGACCACCAGGTAAGAGCCCATGGATTTTCTAGTTCAAGGGGAGGCTGTGGGTGGCCAGACCCTAGGATCTCCCTGTTGGGACAG"
+        },
+        {
+          "id": "CMC|chr22_42528851_42528851_ENSG00000227370.1_exonic_part_number_021_A/C_+",
+          "chrom": "chr22",
+          "pos": 42528851,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "ATGTGGTGGTGGCAGAAGTGACACAACTGTCCCTGGGTATAGGCTATGATCTGTGCCAGGCCACAGCCCTCAATAAGTGAATCCTGTGCCTGCTCCAGCAGCAGTCCGGTGGAGTGCTGTCGGCCATGATCTGGGAAGAGGCAGATGGCTCTGGGTTCCAGGTGTGGGACTACGGAGAGGGACAGGTGGAGGCCCTGCTG"
+        },
+        {
+          "id": "CMC|chr22_42528858_42528858_ENSG00000227370.1_exonic_part_number_021_C/T_+",
+          "chrom": "chr22",
+          "pos": 42528858,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GGTGGCAGAAGTGACACAACTGTCCCTGGGTATAGGCTATGATCTGTGCCAGGCCACAGCCCTCAATAAGTGAATCCTGTGCCTGCTCCAGCAGCAGTCCGGTGGAGTGCTGTCGGCCATGATCTGGGAAGAGGCAGATGGCTCTGGGTTCCAGGTGTGGGACTACGGAGAGGGACAGGTGGAGGCCCTGCTGCATGGAT"
+        },
+        {
+          "id": "CMC|chr22_42528976_42528976_ENSG00000227370.1_exonic_part_number_021_C/T_+",
+          "chrom": "chr22",
+          "pos": 42528976,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "ATGATCTGGGAAGAGGCAGATGGCTCTGGGTTCCAGGTGTGGGACTACGGAGAGGGACAGGTGGAGGCCCTGCTGCATGGATAGGTTGAGGCTGATCCTCCCGAGCAGGTTGCCTCCCCTAACCCAACCATTGGACCTAATCCCATTTTATTAAATTCTTCTCATCCCAGACACTGCTCTAGTACCAGTCCTGGCTCTTT"
+        },
+        {
+          "id": "CMC|chr22_42529219_42529219_ENSG00000227370.1_exonic_part_number_021_A/G_+",
+          "chrom": "chr22",
+          "pos": 42529219,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "AGAAAAATCTGTCTTTTGACAGTGATTATGATGATGCGTATGGCTGAAGATCTCTTTGAGTTTACCCTACTTGGAGTTTGATGAGCTTTTTGGATGTACAGATTAATATTTTTCATCAGATTTGGGAGGTTTTTCAGCCATTAATTCTTCAACTATTCCTTTACTCCTTTCTCCCTGTCTTCTTTCCTGGGACTCCCATT"
+        },
+        {
+          "id": "CMC|chr22_42529321_42529321_ENSG00000227370.1_exonic_part_number_021_C/T_+",
+          "chrom": "chr22",
+          "pos": 42529321,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "TTAATATTTTTCATCAGATTTGGGAGGTTTTTCAGCCATTAATTCTTCAACTATTCCTTTACTCCTTTCTCCCTGTCTTCTTTCCTGGGACTCCCATTGCGTGTATGTCGGAAAGCTTGACGGCGTCTCCAGGTCTCTGGATCTCTGTGCATTGCTCTTCATGCTTGTTCCTGTTCCTCAGAGGGGACTACCTCAGGTGG"
+        },
+        {
+          "id": "CMC|chr22_42529407_42529407_ENSG00000227370.1_exonic_part_number_021_G/T_+",
+          "chrom": "chr22",
+          "pos": 42529407,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "GGGACTCCCATTGCGTGTATGTCGGAAAGCTTGACGGCGTCTCCAGGTCTCTGGATCTCTGTGCATTGCTCTTCATGCTTGTTCCTGTTCCTCAGAGGGGACTACCTCAGGTGGCCTCTCTCCATAGTCACAGGCTCTTTCTTCCAATTGTTCCAATCTGCTCTTGGGCCCCTGGGATGAATTTTCATTTATTTTACCCT"
+        },
+        {
+          "id": "CMC|chr15_84782417_84782417_ENSG00000259404.5_exonic_part_number_011_A/C_+",
+          "chrom": "chr15",
+          "pos": 84782417,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "CCTAAACAACAGACTTCAGCTATGGTATGTCAGAAACTTCCTTGTCCCCTTGATATTACAGCCCAGAGAATGGAGAGACTGATGTGCACAGGATCACAAACTTTTGACTCTCTTCCACCAGAAACTCAAGCACTGAAAGCAGGTGAGGAAAGATGGACCTGTTGGAATATACCATGTCATTGACTGTCCTCCATCCTGGC"
+        },
+        {
+          "id": "CMC|chr15_84782417_84782417_ENSG00000259404.5_exonic_part_number_012_A/C_+",
+          "chrom": "chr15",
+          "pos": 84782417,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "CCTAAACAACAGACTTCAGCTATGGTATGTCAGAAACTTCCTTGTCCCCTTGATATTACAGCCCAGAGAATGGAGAGACTGATGTGCACAGGATCACAAACTTTTGACTCTCTTCCACCAGAAACTCAAGCACTGAAAGCAGGTGAGGAAAGATGGACCTGTTGGAATATACCATGTCATTGACTGTCCTCCATCCTGGC"
+        },
+        {
+          "id": "CMC|chr15_84946273_84946273_ENSG00000259683.1_exonic_part_number_004_C/T_+",
+          "chrom": "chr15",
+          "pos": 84946273,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "TGAGATACATCAGGTACAGAAGCTTGGGAGGAACTTGTTCAAACTCAAAAACCAGACGGGTAAGATGGGGCTGCCATGACCTAGGAGCAGGACTGGCATCAGAGGGCTGTGAGGGTGACTTAGAATGCCCCGGGGAGGTGGGTAGATGGAAGGGCTTTGAGGCAGAGGGAAAGAGGTCTGTGCCAGGAGATGGCAAGTCT"
+        },
+        {
+          "id": "CMC|chr15_84946326_84946326_ENSG00000259683.1_exonic_part_number_004_G/A_+",
+          "chrom": "chr15",
+          "pos": 84946326,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AGACGGGTAAGATGGGGCTGCCATGACCTAGGAGCAGGACTGGCATCAGAGGGCTGTGAGGGTGACTTAGAATGCCCCGGGGAGGTGGGTAGATGGAAGGGCTTTGAGGCAGAGGGAAAGAGGTCTGTGCCAGGAGATGGCAAGTCTTGTCATCTCCATGAGCCTCAGTGTCCCTCTCAGTAAAGAGGGAGGAGTGCCCG"
+        },
+        {
+          "id": "CMC|chr15_84946377_84946377_ENSG00000259683.1_exonic_part_number_004_C/T_+",
+          "chrom": "chr15",
+          "pos": 84946377,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GGCTGTGAGGGTGACTTAGAATGCCCCGGGGAGGTGGGTAGATGGAAGGGCTTTGAGGCAGAGGGAAAGAGGTCTGTGCCAGGAGATGGCAAGTCTTGTCATCTCCATGAGCCTCAGTGTCCCTCTCAGTAAAGAGGGAGGAGTGCCCGTTGTCAGCCACCCACAGTGCTATCTGAAAGTGACTTGGAAGATTGGCTACC"
+        },
+        {
+          "id": "CMC|chr15_84950634_84950634_ENSG00000259683.1_exonic_part_number_008_C/A_+",
+          "chrom": "chr15",
+          "pos": 84950634,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "GCAGCAACCCCTGCATGCCATTCTTTTTGGGCTGCCGAGAACAGGGAGATAAACACCACCATCATCTAAGAGCCGGGGAGGGGAGGGCGTAGGTGTGGGCATGGCAAGGTTCCTGGTAAAGGGGCTGGAAGGGAAAGGGGAGGAAGATGGAGGGAGAAGCTGGAGTGCCTGGGGGCTGTGGCAGCCCTCCCCACCCCACA"
+        },
+        {
+          "id": "CMC|chr15_84950757_84950757_ENSG00000259683.1_exonic_part_number_008_C/T_+",
+          "chrom": "chr15",
+          "pos": 84950757,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GCTGGAAGGGAAAGGGGAGGAAGATGGAGGGAGAAGCTGGAGTGCCTGGGGGCTGTGGCAGCCCTCCCCACCCCACACACACTGGCCTCTCCCACGGCACCCAGGCAGTCCACCCACAGTTCAGACCAATGCTCAACCCCCTCAGGCTTCCGCTTCTCTGGTCACCGTCTTCCAACGCACTGGCCCAGGGCCACCTCTTG"
+        },
+        {
+          "id": "BGVEX|chr6_41068500_41068500_ENSG00000001167.15_1+ENSG00000161912.18_1_exonic_part_number_014_G/A_+",
+          "chrom": "chr6",
+          "pos": 41068500,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "ACCAAATTCAGAGATGACCCAAGATTCTACTCTGTGGTATGAGGGAAAGACCTCTCGATATTTATCTCACACCAACGGCTTTATCGTAGGAGCGTCTTCGCCTCCCCCGTTTCCAGTAGAAAAGACAGCTTTGCTCCTTTGAAAGCGCAGACCGCCGCACCTCCAGCCCCTTCTCCCCGGGGAAGTAGGCCCCGCTAAGA"
+        },
+        {
+          "id": "BGVEX|chr6_41068541_41068541_ENSG00000001167.15_1+ENSG00000161912.18_1_exonic_part_number_014_G/T_+",
+          "chrom": "chr6",
+          "pos": 41068541,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "AGGGAAAGACCTCTCGATATTTATCTCACACCAACGGCTTTATCGTAGGAGCGTCTTCGCCTCCCCCGTTTCCAGTAGAAAAGACAGCTTTGCTCCTTTGAAAGCGCAGACCGCCGCACCTCCAGCCCCTTCTCCCCGGGGAAGTAGGCCCCGCTAAGAATGTGGGAAGGTGGTGGGGCGGCGACTGAAGTCGCTTCCGA"
+        },
+        {
+          "id": "BGVEX|chr6_41068600_41068600_ENSG00000001167.15_1+ENSG00000161912.18_1_exonic_part_number_014_A/G_+",
+          "chrom": "chr6",
+          "pos": 41068600,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "CCTCCCCCGTTTCCAGTAGAAAAGACAGCTTTGCTCCTTTGAAAGCGCAGACCGCCGCACCTCCAGCCCCTTCTCCCCGGGGAAGTAGGCCCCGCTAAGAATGTGGGAAGGTGGTGGGGCGGCGACTGAAGTCGCTTCCGATTGGCGTTGTCCCAAGGAAGCCTGCGCGGATTGATCGGCGGCAGGCCTCCAATAGAGCC"
+        },
+        {
+          "id": "BGVEX|chr6_41068789_41068789_ENSG00000001167.15_1+ENSG00000161912.18_1_exonic_part_number_014_C/A_+",
+          "chrom": "chr6",
+          "pos": 41068789,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "CCAATAGAGCCTGCTAGGCGGATTGGCTGCTACGCGGCTGGGCCCTGTTTCCGGTACCTAGGCGGGCAGCCATGGTGACCGGCGAGCGGCATGCGACGCCGCCTCTGTGGCCTGTGGAGGCCCGCTTGGCGGCGCTGCTTCCCGACCTACTGGTCTTTCGGAAGCCTCGGGGATGGGAACCCGAGCTCGCCACGGCCCAG"
+        },
+        {
+          "id": "BGVEX|chr6_41068995_41068995_ENSG00000001167.15_1+ENSG00000161912.18_1_exonic_part_number_014_G/T_+",
+          "chrom": "chr6",
+          "pos": 41068995,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "CTCCTAGGCGTCCATGTGACGGGTGAGGGCGACGGCCGGCACTTGCACTTAAGTCTCCTGGCCTGCGGGAGAGGCGGCCGTTGGGTCTAAGCCCCTGGAGGCCTCGACGGTTACAGGCCTAGCCTCCCGCGAGCTAAGGCACAGTTTAACTTCGTGCTGCGGCTTCCTTAGGAAACTTTGAGTATCTTCGTTTTAGCGTG"
+        },
+        {
+          "id": "BGVEX|chr17_37026139_37026139_ENSG00000002834.18_1_exonic_part_number_001_C/T_+",
+          "chrom": "chr17",
+          "pos": 37026139,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "CGGGCGCCCCAGATGTGCAGCCTGCTCGCCTCTGCGCCGCCTCCGGCTGGGGAAGGGCCCTGGGCACCGGGCGCAGTCAGCCTGAGAGCGCTGAGGCGCCAGCACCGCGGGCCCCGCCGTCCCCCCAGGAACCCGCCCCCGCGCAGCCCCACGTCGCCCGGAGAGCGCGCCTCGCTGCGCGTGCCCTTGCCCGCGCCCGA"
+        },
+        {
+          "id": "BGVEX|chr17_37026236_37026236_ENSG00000002834.18_1_exonic_part_number_001_C/T_+",
+          "chrom": "chr17",
+          "pos": 37026236,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GCCAGCACCGCGGGCCCCGCCGTCCCCCCAGGAACCCGCCCCCGCGCAGCCCCACGTCGCCCGGAGAGCGCGCCTCGCTGCGCGTGCCCTTGCCCGCGCCCGAGGCGCGTGCCCGCCCCAGTGCAGCCCCTCCTCCCCGCTGTGTTTATTAGGGGAAGGAGGGCGGAGGCGGAGGCCAGTTCCCCAGCTCCAGCCGCCGT"
+        },
+        {
+          "id": "BGVEX|chr2_202048123_202048123_ENSG00000003400.15_1_exonic_part_number_007_C/T_+",
+          "chrom": "chr2",
+          "pos": 202048123,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "ATCTGAAGGTATGTAATTAACAACCCTTCTTACTCCAGAGTCTCATGCTTGAATCTTTTCCTTTGCTTCATGGCTTCGTGTTGTAGAAACTTGCAAAAACTTGTCAGCAATGGCACTATTTTTTCTTAGATTTCTTTGTCATGCCTGGGAAAACAAAAGTTAAAAAATCCGGAAGCCTCCAACATAGCCTTTTACCGGGG"
+        },
+        {
+          "id": "BGVEX|chr19_36265955_36265955_ENSG00000004777.18_1_exonic_part_number_001_A/G_+",
+          "chrom": "chr19",
+          "pos": 36265955,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "GAGGCTGAGGAGGGAGTATCTCTTGAGCCCCAGAGATCAAGACCATCCTGGGTAACATAGTGAGACCCCCATGTCTAAAAAAAATTAGCCAGGCGTGGTAGCGCACGCCTGTAGTCCCAGCTACATGGGAGGTATCGCTTGAGCCCAGGAGGTTGAGGCTGCAGTAAGCCACGATTGCAGGACTGCGCTCCAGCCTGGGC"
+        },
+        {
+          "id": "BGVEX|chr19_36266776_36266776_ENSG00000004777.18_1_exonic_part_number_001_A/G_+",
+          "chrom": "chr19",
+          "pos": 36266776,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "TTCAGCCGTGGTCCCTCCCGTCCTGCGGCCCCATCCCGGGTCCCAGCCCGTACCTCGACCCCGCCCCCTAAGCGCGCATCCCCGTCTTCCACGCCCTGGATGGGGTGACAGGGACCTAGGGCCTGGGCTGGGAGGAGGCGGGGCTAGTCCAGGAAGGGACCCGCGCCACCCAAGTGGCCCCTGCAGGGGCCTCCTGAGGC"
+        },
+        {
+          "id": "BGVEX|chr19_36266822_36266822_ENSG00000004777.18_1_exonic_part_number_001_A/G_+",
+          "chrom": "chr19",
+          "pos": 36266822,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "CCCGTACCTCGACCCCGCCCCCTAAGCGCGCATCCCCGTCTTCCACGCCCTGGATGGGGTGACAGGGACCTAGGGCCTGGGCTGGGAGGAGGCGGGGCTAGTCCAGGAAGGGACCCGCGCCACCCAAGTGGCCCCTGCAGGGGCCTCCTGAGGCTCCTGGGTCCTTCCCCAGCTCCCATCCCAGCACCTTCCTCGGCATC"
+        },
+        {
+          "id": "BGVEX|chr12_16516260_16516260_ENSG00000008394.13_1_exonic_part_number_008_G/A_+",
+          "chrom": "chr12",
+          "pos": 16516260,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "ATTTGAAAGGCTAGTTATGTATTCTGTTATTTAGATATAAGAGCATGAGAGTCTTGATATTAAATTGGTAAATTAATTATTGGCAACCTAGTGGTTTGGGTTGGCAAGGATTCTGTCAATAATCATTTGGTAGAGTAGCAGAAGCAAAGGAGGTGTCTTAAGAAAAATCAACACCAAAAGGGTTTTCTTCCTTCGGGAGA"
+        },
+        {
+          "id": "BGVEX|chr12_16516710_16516710_ENSG00000008394.13_1_exonic_part_number_008_T/C_+",
+          "chrom": "chr12",
+          "pos": 16516710,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "TTACTTTGAAATTTAAGGATCCATTAGTGCTCAGATTTAGTTTTTAGAAGAGAGAGAAAAAAGGATACATATCTAGTATTTTGAAATTAGTGTCTTTAATAGTTATCTTTTTCCACAGAGCCCACCTGAATGACCTTGAAAATATTATTCCATTTCTTGGAATTGGCCTCCTGTATTCCTTGAGTGGTCCCGACCCCTCT"
+        },
+        {
+          "id": "BGVEX|chr12_16516994_16516994_ENSG00000008394.13_1_exonic_part_number_008_G/A_+",
+          "chrom": "chr12",
+          "pos": 16516994,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AGAGCTTTGAGTTTTTTTGTTGGATATGGAGTTACTCTTTCCATGGCTTACAGGTTGCTGAAAAGTAAATTGTACCTGTAAAGAAAATCATACAACTCAGCATCCAGTTGGCTTTTTAAGAATTCTGTACTTCCAATTTATAATGAATACTTTCTTAGATTTTAGGTAGGAGGGGAGCAGAGGAATTATGAACTGGGGTA"
+        },
+        {
+          "id": "BGVEX|chr12_16517491_16517491_ENSG00000008394.13_1_exonic_part_number_008_C/T_+",
+          "chrom": "chr12",
+          "pos": 16517491,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "AACCTAGGGTAAAGTTGAAAAATAGTACAAAGAACCACTCTGTACCCTGCTTAGAATCGCCAGTTGTTAACATTTTGCATATTTGCTTTCCTTCTCTCTCTGTTTTCTTTTTCTCTGAAACATCTGAGAGTAAGTGGCAGATATCATGACATGTCACTCTTTAAAACTTCAGCACGTTTTTCCTATGAACAAGACATTCT"
+        },
+        {
+          "id": "BGVEX|chr5_149582817_149582817_ENSG00000011083.9_1_exonic_part_number_010_A/G_+",
+          "chrom": "chr5",
+          "pos": 149582817,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "GCTGGTCTCTGGTGGTCCATGTGCAAGGGGATGGGTGAGCAAACGAGTGTGCATTAACCCATGTCTGGAGGCCAATGAGTTTCTGTGCAAGATTGTCACATTTTGTGCTTTGGTTGCACAAATAAGTCATATTGTGTGTGGAGGTGTCTATGTGCAAGTGAAAAGGGTGAGAATGATCTTGTGAATCACTGTGTCTTTTG"
+        },
+        {
+          "id": "BGVEX|chr5_149583175_149583175_ENSG00000011083.9_1_exonic_part_number_010_G/A_+",
+          "chrom": "chr5",
+          "pos": 149583175,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "TTAAGGAAGTATCAGAGGGTGCATTTAAGTGGGCATCTCTGGGTTAGGCTAAACAAATGGCCCAAATGAGTGTAAGTGGCCGTGTGTGTCTGAGTGTGCGTATGGGAGCCCACCGCATGACCCAAGCTGCTGACCCCGTGTGCCCCTGGCCCAGGCCCTGGCCTGGCCTTTGTCGTCTACCCACAGGCCATGACCATGCT"
+        },
+        {
+          "id": "BGVEX|chr13_42846438_42846438_ENSG00000023516.9_1_exonic_part_number_001_G/A_+",
+          "chrom": "chr13",
+          "pos": 42846438,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "TGAGCTGCGGAGGCTGCGGCCCCCAGGTGAGCCGGGCGCCGACGTGCTCGCCGCGGAGGCTGCGTTTAGATGGGGTGGCGGCGGGTGTGCGGCCGGCATGGATGGAGCGGCCCGGCTCCGGCGCTCCAGCCCCTCCGCCTGCCGCTGGTCCCCCTTCTGGCTTCGGGGCCGCCCGAGAGCTGCGCCTTCGCATGGCGGAG"
+        },
+        {
+          "id": "BGVEX|chr18_52495324_52495324_ENSG00000041353.10_1_exonic_part_number_001_G/T_+",
+          "chrom": "chr18",
+          "pos": 52495324,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "GAAGTGAATTTGGATGTTGCATACTGATTAATGCATTCATACGAACACATCCTAACTTTTAAAATATTAATTTCTTTCCAACGCCCTCTTTTATTTCCCGAGGCCATCCTCTGCTCCCCACTCGCAATCCCTCGCCTTCACTCCTCATAGTTAATGAGACACCCCCTCGGAGGAGAGAACGCAATGTCAGGGCCCCAGTT"
+        },
+        {
+          "id": "BGVEX|chr18_52495506_52495506_ENSG00000041353.10_1_exonic_part_number_001_A/G_+",
+          "chrom": "chr18",
+          "pos": 52495506,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "AATGTCAGGGCCCCAGTTCTCACAGCGCCCTGGGCTCTTTGAATGAGAGACATCAAAGAAAACACAGAACAAAAATGAATAAAAATGAGCTCGCTGGTAAGGCTAGAAGCCCCACAGTGTGGAGACTTCATCCCCGAGAGGAGTGTGTTTCTCACTGCAGCAGTTGAGTCACCAGCAAGACTTGCCTGAGGTGAGCTCCG"
+        },
+        {
+          "id": "BGVEX|chr1_243467611_243467611_ENSG00000054282.16_1_exonic_part_number_007_G/T_+",
+          "chrom": "chr1",
+          "pos": 243467611,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "AGTTCAAGCCACCTTCATCTTAGATACACAATAAATATTTGTTGAATGAAAGAATAACTGGATACCAACAGAGGCTTGTAGGAGTTAGTCTATCATCATGTGATATAAAACTTTACTTTTGATCATTCATCTAGCACATATTTATTATATGTCAAATATTCAACAGCCACAATGAAGGATTCTAATAAGATTTGATCTTT"
+        },
+        {
+          "id": "BGVEX|chr1_243467689_243467689_ENSG00000054282.16_1_exonic_part_number_007_G/T_+",
+          "chrom": "chr1",
+          "pos": 243467689,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "TAGGAGTTAGTCTATCATCATGTGATATAAAACTTTACTTTTGATCATTCATCTAGCACATATTTATTATATGTCAAATATTCAACAGCCACAATGAAGGATTCTAATAAGATTTGATCTTTGCCCTCATGGACCTTATGGGTTATAACTGTTTTTCCCCAGAGTCACACTTTTAGGGATAAGACCTGATATATGCAATT"
+        },
+        {
+          "id": "BGVEX|chr1_44290530_44290530_ENSG00000066135.13_1+ENSG00000284989.1_1+ENSG00000126091.21_1_exonic_part_number_045_A/G_+",
+          "chrom": "chr1",
+          "pos": 44290530,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "TTTGGCCTTGACTGCATATTGGAATCACCTGGAGAGCCTAAAAAATTACTGATGCCTGCATCCCACCCTCTAGAGATTTTGAAGTCACTGAGCGAGGACACAGCCTTTGCATTAGGATTTTTAAAGCTGCCCAGGTGAGTCTAATATGCAGCCAAATTGAGAACCACTGCTTTAATAAAAGATTCTGTTTCCTGTCTCAG"
+        },
+        {
+          "id": "BGVEX|chr17_18058521_18058521_ENSG00000091536.19_1_exonic_part_number_051_C/T_+",
+          "chrom": "chr17",
+          "pos": 18058521,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "AGCCCAGAACCAGCTGGACACACAGAAGCCTCTGGTAACGGAAAGCGTGAAGCGGGCCGTGGTCAGCACTGCACGAGACACCTGGGAGGTCTACTTCTCCCGCATCTTCCCCGCCACGGTGCGAGCCCCTCACTTGCCCCCTACCTGTCCAGAGGATTCAGGGATGAGACAAGAGGATCCTCACACGCCCTTCATCTCTG"
+        },
+        {
+          "id": "BGVEX|chr14_104195664_104195664_ENSG00000100711.14_1_exonic_part_number_007_C/T_+",
+          "chrom": "chr14",
+          "pos": 104195664,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "ATGCGTGGGTGACAAGAGGAGCATGCACTTTTGGGATCAGGCAGCTGCCCTGAGGAGTGGGGTCTGCTGGGTTTCCAGGACAATCTGCCTTTCCTCTTTCGCGGGGCGTGTATTTACTCAGTGGCTTTAGAACTCGCCAGGTGAGTGGAGACTTAAACTGTAAGACAACAAAGGGACATTTGCCTCAGCATGTCATAATG"
+        },
+        {
+          "id": "BGVEX|chr14_104196607_104196607_ENSG00000100711.14_1_exonic_part_number_007_G/A_+",
+          "chrom": "chr14",
+          "pos": 104196607,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GCCAACACTGCCCTTCCCCCCGAGGCCTGCTGCTCCCCAGCTCAGTGTGGCCTCCTGGGACCCCTGACTCTCCTGGCACTTCTGTCAGCCTCCTGGATGGTGAGGTGAGATGCCCAGGCCAGTGTTCTGTCCTGAGCTCAGGGATGTGTGTGGAGCCGGGATGGCATCAAGCTGGTTGCCTTGAGCAGGCTGCAAGGTAT"
+        },
+        {
+          "id": "BGVEX|chr2_73653138_73653138_ENSG00000116127.20_1_exonic_part_number_008_A/G_+",
+          "chrom": "chr2",
+          "pos": 73653138,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "GTTATTCCAGAGCTTAAGTCATCTGCTTCTTTGAGTGAAAAATCTTACAACCAGGCTGTTGGTCTTGGCAAAACACAGTCAGCTTTATTTCAGTGTGATATAGGCAATGAACCATTTCTTCCCTTTGGGAAGATAAAGTCTGTTCCTTCTCTTGACCTTGCAGAGAAGGTAGGATCTTCAGATGTTATTTATCATGTGAA"
+        },
+        {
+          "id": "BGVEX|chr2_73653332_73653332_ENSG00000116127.20_1_exonic_part_number_008_T/C_+",
+          "chrom": "chr2",
+          "pos": 73653332,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "TGTGAAAGTATTAACTTCAGAATCTTTGGTTTTACAAGATTTAAAGCAGCCAACCTTTGAAGAAGTTGCAGATTACTCAAACTTTAATTTGGGTAAGGATGTTAACTGTAGAAATGCCATTAAAGGTCCACCTGCAGCTGTAGGAAGCAGCTTTTCAGCAAACTTGGTGGCATGTGATGCAAAGTCACAAGGTGCTTGTA"
+        },
+        {
+          "id": "BGVEX|chr14_104038418_104038418_ENSG00000126214.21_1+ENSG00000256500.6_1+ENSG00000256053.9_1_exonic_part_number_010_T/G_+",
+          "chrom": "chr14",
+          "pos": 104038418,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "G",
+          "sequence": "CCCGGCGTGGTGGCGGGCGCCTGTAGTTCCAGCTACTCGGGAGGCTGAGGCAGGAGAATGGCGTGAACCCGGGAGGCAGAGCTTGCAGTGAGCGGAGATTGCGCCACTGCACTCCAGCCTGGGTGACAGAGCCAGACTCGTCTCAAAAAAAAAAAAAGAAAAAAAAGTTTTAGATCAGAATGAGAAATAACACAGTTGGC"
+        },
+        {
+          "id": "BGVEX|chr14_104040065_104040065_ENSG00000126214.21_1+ENSG00000256500.6_1+ENSG00000256053.9_1_exonic_part_number_011_T/C_+",
+          "chrom": "chr14",
+          "pos": 104040065,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "TGCAACCTCCGCCTCCTGGGTTCAAGCAGTTCTCCCGCCTCAGCCTCCTAAGTAGGTGGGATTACAGGTGCCCACCATCACATTGGGCTAATTTTTGTATTTTTAGTAGAGACGGGGTTTCTCCATGTTGGCCAGGCTGGTCTGGAACTCCTGACCTCAGGTGATCCACCCACCTCGTCCTCCCAAAGTGCTGGCATTAT"
+        },
+        {
+          "id": "BGVEX|chr14_104040414_104040414_ENSG00000126214.21_1+ENSG00000256500.6_1+ENSG00000256053.9_1_exonic_part_number_011_C/A_+",
+          "chrom": "chr14",
+          "pos": 104040414,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "CTAGCTTCTCAGAAAATCCACATCTAAACTTCTCCAGTACACCGTGAGCTGTGCTCTAGCCAAAGAAAAATGGAAAGACAGAGAAAGGAGTTCTGAGAGCCTTTTTTTTTTTTTTTTTTTTTTTTTAAGGAAAAAGAAGAATTTATTCACTCAAGACTAAAAACTAAAGGCCTGGGCCTGAGAACTGAATCAGGTTAGTG"
+        },
+        {
+          "id": "BGVEX|chr14_104151060_104151060_ENSG00000126214.21_1+ENSG00000256500.6_1+ENSG00000256053.9_1_exonic_part_number_044_C/T_+",
+          "chrom": "chr14",
+          "pos": 104151060,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "TTCTGGGACTCCTGGGCCCATTGCCCAGCTGTCAGCTGTCAGCTTGCTACTCCAGCAGCTGCAGAGGGGAGAGAGAGCATGAGTGAGCGTGTGTGCACGCGTGTGTGTGTGTGTCACATGAAATACTTTTGAATCTGAGTGAAATGAATCTTCTGTGTTCTGCCAAGCATTTAGTTGAGGTGTATTATAAACTACTGTAG"
+        },
+        {
+          "id": "BGVEX|chr14_104151400_104151400_ENSG00000126214.21_1+ENSG00000256500.6_1+ENSG00000256053.9_1_exonic_part_number_044_C/T_+",
+          "chrom": "chr14",
+          "pos": 104151400,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GTGTTATTTTTCCATTTTAAAGATGAGGAAAATGAAGCTCGGGCTGGTTAACTGACTTGCTCAGCGTCCCATGGTGAGTCCGAGCGGGCGGGGCGCAGGCCCTGCCGTCTGGCGCTTCTGTCGAGACGTCGGCTTTCCAACCTGGCAGGACCCAGGACGCATTGCTGCCTGTGGAAATTAATTTTCTTTTGGATTATCAA"
+        },
+        {
+          "id": "BGVEX|chr14_104151400_104151400_ENSG00000126214.21_1+ENSG00000256500.6_1+ENSG00000256053.9_1_exonic_part_number_045_C/T_+",
+          "chrom": "chr14",
+          "pos": 104151400,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GTGTTATTTTTCCATTTTAAAGATGAGGAAAATGAAGCTCGGGCTGGTTAACTGACTTGCTCAGCGTCCCATGGTGAGTCCGAGCGGGCGGGGCGCAGGCCCTGCCGTCTGGCGCTTCTGTCGAGACGTCGGCTTTCCAACCTGGCAGGACCCAGGACGCATTGCTGCCTGTGGAAATTAATTTTCTTTTGGATTATCAA"
+        },
+        {
+          "id": "BGVEX|chr17_19921799_19921799_ENSG00000128487.18_1_exonic_part_number_012_G/A_+",
+          "chrom": "chr17",
+          "pos": 19921799,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "ATGTGTTTAGTTTATTGTTTTGGGGACAGGGTCTTGCTCTGTCTCCCAGGTTAGAGTGCATTGGCGCAGTCATAGGTCACTGTAACTTTGAACTTTTGGGCTTAACTGGTCCTCCTGCCTCGGCCTCCCAAAGCGCTGAGATTACCGGCATGGGCCACCATGCCCAGTCCTTGGTCTTTTATAATTTATTTCTGTGTTGG"
+        },
+        {
+          "id": "BGVEX|chr17_19960859_19960859_ENSG00000128487.18_1_exonic_part_number_014_C/T_+",
+          "chrom": "chr17",
+          "pos": 19960859,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "AACAAACAACAACAACAACAGCAAAAAACAGGAAGGTTAAGTGTTTTTTGTTTGTTTTTGTTTTTGAGACAGGGTCTCTCTCTGTCACTCAGGCTGTGGCGCAGCATGACCACGGCTCACTGCAGTCTTGATCTCCTGGGCTCAAGCAGTCCTCCTACTTCAGCTTCCAGAGTAGCTGGGATTACAAGCATCTGCCACCA"
+        },
+        {
+          "id": "BGVEX|chr17_19960873_19960873_ENSG00000128487.18_1_exonic_part_number_014_G/A_+",
+          "chrom": "chr17",
+          "pos": 19960873,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "ACAACAGCAAAAAACAGGAAGGTTAAGTGTTTTTTGTTTGTTTTTGTTTTTGAGACAGGGTCTCTCTCTGTCACTCAGGCTGTGGCGCAGCATGACCACGGCTCACTGCAGTCTTGATCTCCTGGGCTCAAGCAGTCCTCCTACTTCAGCTTCCAGAGTAGCTGGGATTACAAGCATCTGCCACCATGCCTGGTTAATTT"
+        },
+        {
+          "id": "BGVEX|chr17_19960884_19960884_ENSG00000128487.18_1_exonic_part_number_014_G/A_+",
+          "chrom": "chr17",
+          "pos": 19960884,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AAACAGGAAGGTTAAGTGTTTTTTGTTTGTTTTTGTTTTTGAGACAGGGTCTCTCTCTGTCACTCAGGCTGTGGCGCAGCATGACCACGGCTCACTGCAGTCTTGATCTCCTGGGCTCAAGCAGTCCTCCTACTTCAGCTTCCAGAGTAGCTGGGATTACAAGCATCTGCCACCATGCCTGGTTAATTTTTTTTTTTTTT"
+        },
+        {
+          "id": "BGVEX|chr12_123736084_123736084_ENSG00000130921.9_1_exonic_part_number_009_G/T_+",
+          "chrom": "chr12",
+          "pos": 123736084,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "CCACCCTCCCGATGGATCCCTGTGGTGCCAGGCAGGAATGGGCCTTCTGGGGACCCAGCGAGCTCCCACGGCCTTTCTGCTGCTTCCTCTACCCCTGTAGTTCGCTCTGCTGAGTCTGACTTAGCTCCAGGTAAAGTTGGAAATTTCTCCTGCAAACAGACCTTCAGCCTCTCCAGTGGGGGGGTGTGTGTTCGGGAGAG"
+        },
+        {
+          "id": "BGVEX|chr12_123739111_123739111_ENSG00000130921.9_1_exonic_part_number_012_G/A_+",
+          "chrom": "chr12",
+          "pos": 123739111,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GGCCACATCCTCCACGCCTCTCTGTCCCCTTTGGTAAATGTCGGTGATACCTCCTCTTCTGGACAGAGAGGACTGAGGGCGAGATCATGGAGGATCATGGAGGCCAGGCATTTTCCAACCTCAGAAGAAAAAATGCTGTGCACAGCTGCCTATAGGAGTCTTCCTTTTTACATAAAAAAACAAGTCTCGGGCCAGGCACA"
+        },
+        {
+          "id": "BGVEX|chr1_150039207_150039207_ENSG00000136631.15_1_exonic_part_number_004_C/A_+",
+          "chrom": "chr1",
+          "pos": 150039207,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "CGCTTGCAGGTCCGGTGGTCCCGCGGGCTGCGAGCCCCCACGGCCGACCCTAGCTGCAGACCCTCCTGGAGAACCTCAGGCCTTTCCCCCAGAAACATCCCTAAAAGGCGTTCCCTTTGTTCATTCATTCAACAAATATTTGTTCAATCTCATATGCCCTTCTGTCTTGGGAAAACCAATTAGGGCCTCTGCAGCCTCAA"
+        },
+        {
+          "id": "BGVEX|chr10_64161394_64161394_ENSG00000138311.18_1+ENSG00000285837.1_1+ENSG00000263920.1+ENSG00000285551.2_1_exonic_part_number_006_A/C_+",
+          "chrom": "chr10",
+          "pos": 64161394,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "AAAACATTGCTGTGAATAGCACTGTTTAGGCTAACATTGTAAAAATTGTAATGTTATAATTATTATTTATTTGGAGAATTAACTTCCCCCTCTAAAGTTATTTATTATTGATGCTTATACCATGATTGCACCTTAGCCTTTTACATACTAAAAACATGACTTGTTAGTTGTATTGCATGCTCTTTGTCCTGTAATGTGTG"
+        },
+        {
+          "id": "BGVEX|chr21_45723683_45723683_ENSG00000141959.17_1_exonic_part_number_003_T/C_+",
+          "chrom": "chr21",
+          "pos": 45723683,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "ATCATTAAACTTTGTGACCATTTCATGCTCACTGCTTTCTTGCCTGGGAGCTAATGGTGAGGAAAGGTCACTGGGAACCAGCGCACCAACCTCAGACATTGATTTTGTTCCAGCCTTTTTTCCTGGGCAGGGGTGGCTATCACCTGCTGGTAGGCAGCGGCAGGCCCACTGTCCTGCCTGCCCTCTGACTGCGGTGTCGG"
+        },
+        {
+          "id": "BGVEX|chr21_45724055_45724055_ENSG00000141959.17_1_exonic_part_number_003_G/A_+",
+          "chrom": "chr21",
+          "pos": 45724055,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AATCCAGTCCCAACAACAAAGTGGCCATGTGACATGGCCACTTTGTTCTCCTCCCAAGGGCTCAGCACAAAGCTGGGTTTTGGCAGCTTCATTGTCTCCGGGCGTCAAAGCAGGTTTTATTTTGCAGAGCACCCTGAAGACATTTGGAAGTGAGGGGTACCCTTGCTGACCCCTGATCCTGGGGCCCCTTTGCCGTTCCC"
+        },
+        {
+          "id": "BGVEX|chr21_45724141_45724141_ENSG00000141959.17_1_exonic_part_number_003_C/T_+",
+          "chrom": "chr21",
+          "pos": 45724141,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "CTTCATTGTCTCCGGGCGTCAAAGCAGGTTTTATTTTGCAGAGCACCCTGAAGACATTTGGAAGTGAGGGGTACCCTTGCTGACCCCTGATCCTGGGGCCCCTTTGCCGTTCCCAGGTCCCCTGACAAGCCCACCAGGCCCCCTGCTGAGATGGCTGTGACCCTGGGCTGACCCGCCCAGTGGCACATTGACTCCGCCTG"
+        },
+        {
+          "id": "BGVEX|chr21_45724388_45724388_ENSG00000141959.17_1_exonic_part_number_003_G/A_+",
+          "chrom": "chr21",
+          "pos": 45724388,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GCGCTGCTCCTGCCCTCTCCTTGCCCTGCCTCAGCTGCTGCCTGCCAGAGGTGGGCTTGGACCTGTGGTGGGACCAGGTCTGCAGGGAGGGCGAGGGAGGGACGGAGGCTTAGCTTCGGCCAGCTGTGGCTGAGTGGATCTCCCTCACTGCCCCCAACTCCAGTGAGGGTGGGGGACAGGGCGCTGCACTCACAGCACCA"
+        },
+        {
+          "id": "BGVEX|chr21_45724459_45724459_ENSG00000141959.17_1_exonic_part_number_003_G/A_+",
+          "chrom": "chr21",
+          "pos": 45724459,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GACCAGGTCTGCAGGGAGGGCGAGGGAGGGACGGAGGCTTAGCTTCGGCCAGCTGTGGCTGAGTGGATCTCCCTCACTGCCCCCAACTCCAGTGAGGGTGGGGGACAGGGCGCTGCACTCACAGCACCACCTTGGACGCCCAGCCTCAGGCAGCAGGACTTGGCTCTGCTGACTGTTTTTGGTTGTCGGGTGCTTGGGGT"
+        },
+        {
+          "id": "BGVEX|chr15_84706197_84706197_ENSG00000156218.13_1_exonic_part_number_032_C/T_+",
+          "chrom": "chr15",
+          "pos": 84706197,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GTTATATGTAAAAACTGTAGGTTTATTTTTCTAGGGAGTAGGTGTGTAGCATTCATAAGTTTTTCAAGGAGTCCATGACCCTGCAAAAGTTAAGCATTGCTGCTCTGAGAACTCAAAGGAGCAGCATGGGCCAGAGGGACTGGGAGGGTCCAGAGAGCAGCAAGAGGTCACTTGGCTGAGCTGAAAGGGAATCCAATGCA"
+        },
+        {
+          "id": "BGVEX|chr15_84706461_84706461_ENSG00000156218.13_1_exonic_part_number_032_C/T_+",
+          "chrom": "chr15",
+          "pos": 84706461,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "TCTCAATTTATGGCTTTTCATAAAGTCAAATAATTTTTAATTAGGTCTCTAATAAGCTATATGTTACAGATATTTGTTTCTTTTTTGCAGGAGACTGCACAGACACAACTCACTACTGTATGTTTGTAAAACATCTTAATTTGTGTTCTCTAGACCGCTACAAACAAAGGTGCTGCCAGTCATGTCAAGAGGGATAAACC"
+        },
+        {
+          "id": "BGVEX|chr3_52719816_52719816_ENSG00000163938.17_1_exonic_part_number_003_C/T_+",
+          "chrom": "chr3",
+          "pos": 52719816,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "CAGCTGACCAAGGGGGAGCGGCCCCACCCGCCCTGGGCCCGGCCTTACCCAGCCGCTCCGCCGCCTGCAGCCCCGGCCGCGGTCACCGACCGCCGCGCCCCGCCCCGTGGCCGCCACGGCTGCTGCTATTGCTCCTCCGGCCGCGGCCGCTGCCGTCGCTTCGGCACCCGCCGCCCTCACCTCCCTTACCCCTCCCGGTG"
+        },
+        {
+          "id": "BGVEX|chr10_104503584_104503584_ENSG00000166272.18_1_exonic_part_number_001_C/T_+",
+          "chrom": "chr10",
+          "pos": 104503584,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "CTTCGCAGCATTCAAGATGGTCCGGCTTCCTCCTACTTTTTATTGGCTGCATCGCTTCGTCTTCAGGGGAAGGCGGGACTTATATTTGATCGACAGCTACATTGATCAATGGACAAAGGGCAAAGGCCAATGAAGCGCTGGAACTGGAGAGTCTCTCGCGTGTCTGGGAGGGTGTTTTGCGCGGGGCGGGGTGGAGCAGA"
+        },
+        {
+          "id": "BGVEX|chr19_19606264_19606264_ENSG00000167491.18_1_exonic_part_number_012_C/T_+",
+          "chrom": "chr19",
+          "pos": 19606264,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "TGGAGTGCAGTGGCGCGATCTTGGGTCACTGCAACCTCCGCCTCCCAGGTTCAAGCAATTCTCCTGCCTCAGCCTTCTGAGTAGCTGGGACTACAGGCACGTGCCACCACGCCTGGCTAATTTTTGTATTTTTAGTAGAGATGGGGTTTCACCACGTTGGCCAGGCTGGTCTCAAACTTCTGACCTCATGATCTGCCTAC"
+        },
+        {
+          "id": "BGVEX|chr19_19606634_19606634_ENSG00000167491.18_1_exonic_part_number_012_G/A_+",
+          "chrom": "chr19",
+          "pos": 19606634,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "TAAATCTGGGTCTTGGTATCGTTGGCAGACCTCTTCAGCTCGGATGCCCGGCAGTGTCATACCCCCGCCCCTGGTCCGAGGTGGGCAGCAGGCGTCCTCGAAGCTGGGGCCACAGGCGAGCTCACAGGTCGTCATGCCCCCACTCGTCAGGGGGGCTCAGGTAAGCAGGGCTGTGCACATGGGGGAGACCTGGCAGCCTC"
+        },
+        {
+          "id": "BGVEX|chr8_8093511_8093511_ENSG00000173295.8_1_exonic_part_number_007_A/G_+",
+          "chrom": "chr8",
+          "pos": 8093511,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "GGATGCCGCCCTCTACATTGCAGAATGGGCCATCGAGAACCCGGCAGCCTTCACTCACAGGTGACCTTGGGGCGCAGGGCAGGGCACCGAGGCGGGCTTACCCTGGTGCAGTCGCAGACACGGTCCCCTTTCCTCTCGCCAGGTCTGTCTTAGAGCTTGGCAGTGGTGCCAGCCTCACAGGCCTGGCCATCTGCAAGATA"
+        },
+        {
+          "id": "BGVEX|chr8_8093592_8093592_ENSG00000173295.8_1_exonic_part_number_007_G/T_+",
+          "chrom": "chr8",
+          "pos": 8093592,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "T",
+          "sequence": "GGGCACCGAGGCGGGCTTACCCTGGTGCAGTCGCAGACACGGTCCCCTTTCCTCTCGCCAGGTCTGTCTTAGAGCTTGGCAGTGGTGCCAGCCTCACAGGCCTGGCCATCTGCAAGATATGCCGCCCCCGGGCATACATCTTCAGCGACTGTCACAGCCGAGTCCTCGAGCAGCTCCAAGGAAATGTCCTTCTCAATGGC"
+        },
+        {
+          "id": "BGVEX|chr8_8093967_8093967_ENSG00000173295.8_1_exonic_part_number_007_A/C_+",
+          "chrom": "chr8",
+          "pos": 8093967,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "TCTACCCAGCTCTTGGCTCTGGGAAAAGGGAACAATGGGCGCTGTCAGGCATGGACATGATGGGGCTTCCAGAAGAGTTACTCTGGGCCTCCAGGGTGAAATCAAAGGACGGGGTGCCTCTTAAGGTGACCTTCAAGCCACAGCCCTCTTGTTGGAGTCAGGCATACTCCCATTACAGTCATCACCACATGGCTCTGTCC"
+        },
+        {
+          "id": "BGVEX|chr7_1884937_1884937_ENSG00000176349.11_1_exonic_part_number_001_A/G_+",
+          "chrom": "chr7",
+          "pos": 1884937,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "GCATGATTCCTATCTTGTCTGTAGCTTTCCTGAGGCTGACGCAGGGCCCAGCGCTCCGGAGGGAGACTTGATCACACACAGGCAGTGCACAGAATGTCAATGTGGGAGAGGCCGGCGGCTCTGACCTTGGTGTGTTACAGCCCTTGCCACCTCCCTCCGCTGCCCTGCATGGGGACTCAAACCACAAACAGCAGCTCGGA"
+        },
+        {
+          "id": "BGVEX|chr7_1885415_1885415_ENSG00000176349.11_1_exonic_part_number_001_T/C_+",
+          "chrom": "chr7",
+          "pos": 1885415,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "TCTGGTTCACGGGGAAGAGCGCTGTTTAGGAGATGGACACGCTCCACGCAGACACGCGTCGGGTTCCGGCTCACGGGGAGGAGCGCGCTGTTTAGGAGATGGACACGCTCCACACCACCTCTGGCGTCCTCTCTGCCCTCAGGCTCTTGGGCATTCAGAGCCAGGAGCTGTTTCTGGGGAGGCAGAGATCCCTCCAAGCC"
+        },
+        {
+          "id": "BGVEX|chr7_1885600_1885600_ENSG00000176349.11_1_exonic_part_number_001_A/G_+",
+          "chrom": "chr7",
+          "pos": 1885600,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "AGATCCCTCCAAGCCCCAGGAAAGGCCTCCTGCTGCCTCGGGGACAAAGCTGTGTCAGGCTCTTCTCTCCACGCTCCCCAAGGGAGGGGAGGTGCTCAGAAACAGACCAAGAGACTCAGTTGGTGCCAGGATGGTGCCCGTGACCAGGGAGATGTGCACATGCGTTCAGCGTCACTGGGGAAGGGACAGCCACACAGGCA"
+        },
+        {
+          "id": "BGVEX|chr7_1886805_1886805_ENSG00000176349.11_1_exonic_part_number_001_A/G_+",
+          "chrom": "chr7",
+          "pos": 1886805,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "TACAGATAATCTGCTCACATCCATCAGGTATCTTTCTGTGATTTCATTTTGGAAATGATGTTTTAAAGGCCTCTGACTTTCCCGTCTGTCCTGGGAACAAGGAGTTCCTCCCTGGTCCAGGGTGTTTGTTTGAAGGCCACACATCTTTTCCAACTGACGCTTGTCCTTTTCTGTTTAGGAAGCACTGGTTTTCTTTCGGG"
+        },
+        {
+          "id": "BGVEX|chr7_1886865_1886865_ENSG00000176349.11_1_exonic_part_number_001_C/A_+",
+          "chrom": "chr7",
+          "pos": 1886865,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "TTTTAAAGGCCTCTGACTTTCCCGTCTGTCCTGGGAACAAGGAGTTCCTCCCTGGTCCAGGGTGTTTGTTTGAAGGCCACACATCTTTTCCAACTGACGCTTGTCCTTTTCTGTTTAGGAAGCACTGGTTTTCTTTCGGGACACAACCGAACGTGCCAGGACTGCAGGAGCCGCTGGATTACAGAGCAGCAAACCAGGCA"
+        },
+        {
+          "id": "BGVEX|chr7_1886872_1886872_ENSG00000176349.11_1_exonic_part_number_001_T/G_+",
+          "chrom": "chr7",
+          "pos": 1886872,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "G",
+          "sequence": "GGCCTCTGACTTTCCCGTCTGTCCTGGGAACAAGGAGTTCCTCCCTGGTCCAGGGTGTTTGTTTGAAGGCCACACATCTTTTCCAACTGACGCTTGTCCTTTTCTGTTTAGGAAGCACTGGTTTTCTTTCGGGACACAACCGAACGTGCCAGGACTGCAGGAGCCGCTGGATTACAGAGCAGCAAACCAGGCATGGCAGG"
+        },
+        {
+          "id": "BGVEX|chr7_1886937_1886937_ENSG00000176349.11_1_exonic_part_number_001_C/T_+",
+          "chrom": "chr7",
+          "pos": 1886937,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "AAGGCCACACATCTTTTCCAACTGACGCTTGTCCTTTTCTGTTTAGGAAGCACTGGTTTTCTTTCGGGACACAACCGAACGTGCCAGGACTGCAGGAGCCGCTGGATTACAGAGCAGCAAACCAGGCATGGCAGGCGGTGCTCGCGGAGGTACCACGGGGCGGACCAGGGTGTGCAGCGTTACGTGACTTGGGAAGATGT"
+        },
+        {
+          "id": "BGVEX|chr7_1887037_1887037_ENSG00000176349.11_1_exonic_part_number_001_T/C_+",
+          "chrom": "chr7",
+          "pos": 1887037,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "GCTGGATTACAGAGCAGCAAACCAGGCATGGCAGGCGGTGCTCGCGGAGGTACCACGGGGCGGACCAGGGTGTGCAGCGTTACGTGACTTGGGAAGATGTGGGGGGCCCGATGTATCTACCAGGAGACAGTGGAGACCTCTACCCTTTAGCTGTCCTCTGTCCCACACAACCCAGCCCCCACTGGGCGGCCACTGCAGGG"
+        },
+        {
+          "id": "BGVEX|chr19_19636702_19636702_ENSG00000186010.19_1+ENSG00000250067.12_1+ENSG00000258674.5_1_exonic_part_number_005_T/C_+",
+          "chrom": "chr19",
+          "pos": 19636702,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "TGCCTGTCCCTGGCAGCTGTGTGCAGCCCCCGCAGGGCAGCACGCGGAACTGTGGCCCAGGTGGCCGGGAGCCACCATGGACACTGTCAGAACTGCCCTTCCACTTCAGGGCCAGCCTGCCGCCCAGGGTCCAAACAGCCTTCTAGAACACGATGGACCTGGGGCCCCCCTAGCAACCACCATCTAGACCCTCAGGCCTC"
+        },
+        {
+          "id": "BGVEX|chr19_19637437_19637437_ENSG00000186010.19_1+ENSG00000250067.12_1+ENSG00000258674.5_1_exonic_part_number_005_G/A_+",
+          "chrom": "chr19",
+          "pos": 19637437,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GCAACAGAGGGAAACCCTGTCCTCGCCACCCCAAAAAATGTGTCTAGTGAGGAGGGTTGGGACCCGTGGATCCAGATTAGGACAGGATATGAGTGGGGGGCCTGCCTCGGGCCCTCTAAGCAGGATTTTGTCAGAGGTGACCAGGCTCAAACCAGACCACACCAGGCAGTGGACACACAGGGCCAGATGAACTAGGGCCA"
+        },
+        {
+          "id": "BGVEX|chr19_19643715_19643715_ENSG00000186010.19_1+ENSG00000250067.12_1+ENSG00000258674.5_1_exonic_part_number_016_G/A_+",
+          "chrom": "chr19",
+          "pos": 19643715,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GCTGTGACCAGGGTGGTTCACCCCTCAAGAACTCCCTTTTTGCTTGGGCCTACCCCAGCCTGATGGGTAAACTGAGGCCCAGAGAGGCTCATGGCTGGTGCAGGCCAGATGGGGACCTGAGACCCCTGGTATCAGAGAAGGCCAGGGTGGAGGTTATTGCAGGGACAGTGCCACGACCCTGGAAGTGCAACCCCTCCTGC"
+        },
+        {
+          "id": "BGVEX|chr22_42300948_42300948_ENSG00000198911.12_1_exonic_part_number_020_C/A_+",
+          "chrom": "chr22",
+          "pos": 42300948,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "ACCCCGGCACCTCCCCAGGTGTTCCTGCATGAAGCCACCGTGCGCCTGATGGCAGGAGCCAGCCCCACCCGCACCCACCAGCTGCTGGAACACAGCCTGCGGCGGCGCACCACGCAGAGCACCAAGCACGGTGAGTCCACCCCTCCCCAGCTCACAGGCTGGGCCAGGCCCTGCGCCCTAGGAAGAGAGGAGAAGAGGGG"
+        },
+        {
+          "id": "BGVEX|chr22_42301014_42301014_ENSG00000198911.12_1_exonic_part_number_020_A/G_+",
+          "chrom": "chr22",
+          "pos": 42301014,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "ACCCGCACCCACCAGCTGCTGGAACACAGCCTGCGGCGGCGCACCACGCAGAGCACCAAGCACGGTGAGTCCACCCCTCCCCAGCTCACAGGCTGGGCCAGGCCCTGCGCCCTAGGAAGAGAGGAGAAGAGGGGCCAGCCCAGCTCCCACATCTGGCATTGGTGCCCAGCACACCTCTCGCCTCTCTGAGAATGAAAGAA"
+        },
+        {
+          "id": "BGVEX|chr22_42301133_42301133_ENSG00000198911.12_1_exonic_part_number_020_T/C_+",
+          "chrom": "chr22",
+          "pos": 42301133,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "AGAGGAGAAGAGGGGCCAGCCCAGCTCCCACATCTGGCATTGGTGCCCAGCACACCTCTCGCCTCTCTGAGAATGAAAGAAGCCCGAGGCCGCCCTTGGTGGGTTGCAGGGGTTGGGGTGGTCATGGGTCATGCTGTGATCAGGGAAGGAGGGTTGGGGTGGCGTCCCAGCACAGGTGCAGGCATAGAAGCAGAAGCTCG"
+        },
+        {
+          "id": "BGVEX|chr9_131909736_131909736_ENSG00000204055.5_1+ENSG00000235007.3_1+ENSG00000119383.21_1_exonic_part_number_035_C/T_+",
+          "chrom": "chr9",
+          "pos": 131909736,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "CACTCTGCTCACCTGCTCCTTCCTCACAGTGCCTGGAGAAGTTCCCTGTGATCCAGCACTTCAAGTTCGGGAGCCTGCTGCCCATCCATCCTGTCACGTCGGGCTAGGAGGGGCCAAGCCGAAGAGCCACCCAGGCCACAGTTCCTGTGCCTGCCTTCCCCACCCCAGCAGTGGCCCCTCCCCATCCCCTCCCTCTGTTC"
+        },
+        {
+          "id": "BGVEX|chr10_104629465_104629465_ENSG00000214435.8_1+ENSG00000166275.16_1+ENSG00000270316.1_1_exonic_part_number_014_T/G_+",
+          "chrom": "chr10",
+          "pos": 104629465,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "G",
+          "sequence": "GGGCGCCCCGCCCCAGCCCCCAGCCCCTTCCCTGGGCCCCCGCAAGGCGGGAACGCGAGCGCCTCCCCCGAGCTGTGTCTCGAGACCTTTGTCCTCCCCTCACCCCTCGGCCCGCTGCCTGCCCTTTACTGGCCCCCTCCCTCATGCCCGTCCCTCAGCACCCTCTCCTTTCAACTAACTTTCCCGCTCCCGACAGTGGC"
+        },
+        {
+          "id": "BGVEX|chr10_104630181_104630181_ENSG00000214435.8_1+ENSG00000166275.16_1+ENSG00000270316.1_1_exonic_part_number_014_T/C_+",
+          "chrom": "chr10",
+          "pos": 104630181,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "GTCTATTGTAAAAATCCTAAATCTCAGCACCCATCATCTTACTGCTCTAAGAACCTCCGATGAGTCTGGGCGCGCCAGTGAGCCTGTAGTCCCAAGTGCTTGGGAGGCTGAGGCAGAGGATCGCGTGAGCCCAGAAGTTACAGGCTGTAGTGTGCGATCCGGGATGTGAATAGCCACTGCACTCCAGCTTGGTCAACATA"
+        },
+        {
+          "id": "BGVEX|chr22_42487900_42487900_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_005_G/A_+",
+          "chrom": "chr22",
+          "pos": 42487900,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "CCATTTCGAAGGGTTAAAAAACCAGATATACTTTTTTTCTTCCTTATTATCTTCTAAAATGTATATATATATTCAAGTGAGCTATACAAAAGAAAGCACGTAACATATATAAATTATAAAGCATAATAATAAAATGGAAGCTTTTGAACCTCAGTACTGACTTAAGAAGTTGTAACACAGTTAAGGTTTGTATAAAGTGT"
+        },
+        {
+          "id": "BGVEX|chr22_42488160_42488160_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_005_C/A_+",
+          "chrom": "chr22",
+          "pos": 42488160,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "CTTCACAACACACCAGTGAGATTGTGTTGATATACCCTTTTTTTTTTTTTTTTTTGAGACAGAGTGAGACTCACCTAGGCTGGACTGCAATGGTGCAATCTCGGCTCACTGCAACCTCCGCCTCTCATGTTCAAGCCATTCTCCTGCCTCAGCTTTCCGAATCGCTGGGATTACAGGTGCGCACCACCATGCATGGCTAA"
+        },
+        {
+          "id": "BGVEX|chr22_42488163_42488163_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_005_G/A_+",
+          "chrom": "chr22",
+          "pos": 42488163,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "CACAACACACCAGTGAGATTGTGTTGATATACCCTTTTTTTTTTTTTTTTTTGAGACAGAGTGAGACTCACCTAGGCTGGACTGCAATGGTGCAATCTCGGCTCACTGCAACCTCCGCCTCTCATGTTCAAGCCATTCTCCTGCCTCAGCTTTCCGAATCGCTGGGATTACAGGTGCGCACCACCATGCATGGCTAATGC"
+        },
+        {
+          "id": "BGVEX|chr22_42528224_42528224_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_017_G/A_+",
+          "chrom": "chr22",
+          "pos": 42528224,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GCTCACTACAACCTTCACCTCTAGGCTTCAAGCAATTCTCCTGCCTCAGCCTCCTAAGTAGCTGGGATTACAGGTGTGTGCCACCACGTCTAGCTTTTTGTATTTTCAGTAGAGATAGGGTTTCACCATGTTGGCCAGGCTAGTCTTGAACTCCTGACTTCAGGTGATCCACCCACCTCAGGCTCCCAAAGTGCTGGGAT"
+        },
+        {
+          "id": "BGVEX|chr22_42528851_42528851_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_017_A/C_+",
+          "chrom": "chr22",
+          "pos": 42528851,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "ATGTGGTGGTGGCAGAAGTGACACAACTGTCCCTGGGTATAGGCTATGATCTGTGCCAGGCCACAGCCCTCAATAAGTGAATCCTGTGCCTGCTCCAGCAGCAGTCCGGTGGAGTGCTGTCGGCCATGATCTGGGAAGAGGCAGATGGCTCTGGGTTCCAGGTGTGGGACTACGGAGAGGGACAGGTGGAGGCCCTGCTG"
+        },
+        {
+          "id": "BGVEX|chr22_42528858_42528858_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_017_C/T_+",
+          "chrom": "chr22",
+          "pos": 42528858,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GGTGGCAGAAGTGACACAACTGTCCCTGGGTATAGGCTATGATCTGTGCCAGGCCACAGCCCTCAATAAGTGAATCCTGTGCCTGCTCCAGCAGCAGTCCGGTGGAGTGCTGTCGGCCATGATCTGGGAAGAGGCAGATGGCTCTGGGTTCCAGGTGTGGGACTACGGAGAGGGACAGGTGGAGGCCCTGCTGCATGGAT"
+        },
+        {
+          "id": "BGVEX|chr22_42528976_42528976_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_017_C/T_+",
+          "chrom": "chr22",
+          "pos": 42528976,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "ATGATCTGGGAAGAGGCAGATGGCTCTGGGTTCCAGGTGTGGGACTACGGAGAGGGACAGGTGGAGGCCCTGCTGCATGGATAGGTTGAGGCTGATCCTCCCGAGCAGGTTGCCTCCCCTAACCCAACCATTGGACCTAATCCCATTTTATTAAATTCTTCTCATCCCAGACACTGCTCTAGTACCAGTCCTGGCTCTTT"
+        },
+        {
+          "id": "BGVEX|chr22_42528224_42528224_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_018_G/A_+",
+          "chrom": "chr22",
+          "pos": 42528224,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "GCTCACTACAACCTTCACCTCTAGGCTTCAAGCAATTCTCCTGCCTCAGCCTCCTAAGTAGCTGGGATTACAGGTGTGTGCCACCACGTCTAGCTTTTTGTATTTTCAGTAGAGATAGGGTTTCACCATGTTGGCCAGGCTAGTCTTGAACTCCTGACTTCAGGTGATCCACCCACCTCAGGCTCCCAAAGTGCTGGGAT"
+        },
+        {
+          "id": "BGVEX|chr22_42528851_42528851_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_018_A/C_+",
+          "chrom": "chr22",
+          "pos": 42528851,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "ATGTGGTGGTGGCAGAAGTGACACAACTGTCCCTGGGTATAGGCTATGATCTGTGCCAGGCCACAGCCCTCAATAAGTGAATCCTGTGCCTGCTCCAGCAGCAGTCCGGTGGAGTGCTGTCGGCCATGATCTGGGAAGAGGCAGATGGCTCTGGGTTCCAGGTGTGGGACTACGGAGAGGGACAGGTGGAGGCCCTGCTG"
+        },
+        {
+          "id": "BGVEX|chr22_42528858_42528858_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_018_C/T_+",
+          "chrom": "chr22",
+          "pos": 42528858,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GGTGGCAGAAGTGACACAACTGTCCCTGGGTATAGGCTATGATCTGTGCCAGGCCACAGCCCTCAATAAGTGAATCCTGTGCCTGCTCCAGCAGCAGTCCGGTGGAGTGCTGTCGGCCATGATCTGGGAAGAGGCAGATGGCTCTGGGTTCCAGGTGTGGGACTACGGAGAGGGACAGGTGGAGGCCCTGCTGCATGGAT"
+        },
+        {
+          "id": "BGVEX|chr22_42528976_42528976_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_018_C/T_+",
+          "chrom": "chr22",
+          "pos": 42528976,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "ATGATCTGGGAAGAGGCAGATGGCTCTGGGTTCCAGGTGTGGGACTACGGAGAGGGACAGGTGGAGGCCCTGCTGCATGGATAGGTTGAGGCTGATCCTCCCGAGCAGGTTGCCTCCCCTAACCCAACCATTGGACCTAATCCCATTTTATTAAATTCTTCTCATCCCAGACACTGCTCTAGTACCAGTCCTGGCTCTTT"
+        },
+        {
+          "id": "BGVEX|chr22_42531210_42531210_ENSG00000227370.1_1+ENSG00000237037.9_1_exonic_part_number_023_C/T_+",
+          "chrom": "chr22",
+          "pos": 42531210,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "CTTTTTAACCCCAGCTGTTATCCATCACCACAGGCAGCTTCGATTTTCAATCATGGATCTGATGACTTTCAACAAACTTTCCTGAGGAAAGTGCTGTTCCCACCAGAAGAGATCTCAGGACAAATGTAGACAGCCCTGGCAAGTGGGGTCTCCCTGGGAGCTAGCAGACAGGTGAAAGACTGACAGTTCTTGGGGAATTA"
+        },
+        {
+          "id": "BGVEX|chr1_207936103_207936103_ENSG00000234219.1_1_exonic_part_number_001_G/A_+",
+          "chrom": "chr1",
+          "pos": 207936103,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "TCCAGCTTTACCACTTGCTGGTGGAGCCCAACCACTGCCGCAGGGTCCTCATCGCCAACACGCCTGGCAGATCCAAGAGGAGATGGCCCAGGATGAGACGTGGCACACACAGGCACCCGAGAGTGTGGGGTTGGCGTTGTTCCACTGCCTGGTTTCTGCAGAGATCCTGTGCCTGTGGCCTGTGCCCGCCATGTGGAAGC"
+        },
+        {
+          "id": "BGVEX|chr1_207936886_207936886_ENSG00000234219.1_1_exonic_part_number_001_C/T_+",
+          "chrom": "chr1",
+          "pos": 207936886,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GGAGCTAGGGCTCTCCTCAAGGGCTTTTTGACCTTGGGCCAGTCTTGACATCCCCACAGCCCTGCGCCCCTCATCACTTTTCGTGTCTCTCGGAGACGGCGAGCTGCAACTGCAGCAATCTTGTTTAAATTTAGGTAGGTGAATTTCTTAGAATTAAGTTTCATATGTTTTGAGCAATAAGTTTTCTTAAGATATATATA"
+        },
+        {
+          "id": "BGVEX|chr15_84782417_84782417_ENSG00000259404.5_1_exonic_part_number_011_A/C_+",
+          "chrom": "chr15",
+          "pos": 84782417,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "CCTAAACAACAGACTTCAGCTATGGTATGTCAGAAACTTCCTTGTCCCCTTGATATTACAGCCCAGAGAATGGAGAGACTGATGTGCACAGGATCACAAACTTTTGACTCTCTTCCACCAGAAACTCAAGCACTGAAAGCAGGTGAGGAAAGATGGACCTGTTGGAATATACCATGTCATTGACTGTCCTCCATCCTGGC"
+        },
+        {
+          "id": "BGVEX|chr15_84782417_84782417_ENSG00000259404.5_1_exonic_part_number_012_A/C_+",
+          "chrom": "chr15",
+          "pos": 84782417,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "C",
+          "sequence": "CCTAAACAACAGACTTCAGCTATGGTATGTCAGAAACTTCCTTGTCCCCTTGATATTACAGCCCAGAGAATGGAGAGACTGATGTGCACAGGATCACAAACTTTTGACTCTCTTCCACCAGAAACTCAAGCACTGAAAGCAGGTGAGGAAAGATGGACCTGTTGGAATATACCATGTCATTGACTGTCCTCCATCCTGGC"
+        },
+        {
+          "id": "BGVEX|chr15_84949458_84949458_ENSG00000259570.1_1+ENSG00000221247.1_exonic_part_number_001_C/T_+",
+          "chrom": "chr15",
+          "pos": 84949458,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "TCCTCCTGGGAGCCAGTGGTCAGACACCATTTCACCTGTGACCAACAGGTGCACTCTGTGAGGCCCGAAAGGAGGGGGCTATGCTCCATCTCCCTGCCCCGGTTGTTATGTGTATACCCCTACAAGAATACTCACCTCTTGCCTTCAGGTGGCATTTTTCAACTCCGCTGGAGCCAATGCCCAGGAGGAGCAAAGGGTGT"
+        },
+        {
+          "id": "BGVEX|chr15_84949664_84949664_ENSG00000259570.1_1+ENSG00000221247.1_exonic_part_number_001_A/G_+",
+          "chrom": "chr15",
+          "pos": 84949664,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "AGCCCCTGGCTCACCCAGTGGCCTCGTCCCAGAAAAAGCCAGAGGTAGCGGCCCCAGCCCCAGAGACTGGGGGTGAATCTGTGTGTGGGGAGACCCACCAGGCCCTGCAGGGGGCCATGGAGAAGCTGCAGGTGAGTAGTCCTGGCATGGGCCAACAAGGGTGGGGTCGGGACAAGGCAGGTGACTCCTGACATGTGACC"
+        },
+        {
+          "id": "BGVEX|chr15_84946273_84946273_ENSG00000259683.1_1_exonic_part_number_004_C/T_+",
+          "chrom": "chr15",
+          "pos": 84946273,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "TGAGATACATCAGGTACAGAAGCTTGGGAGGAACTTGTTCAAACTCAAAAACCAGACGGGTAAGATGGGGCTGCCATGACCTAGGAGCAGGACTGGCATCAGAGGGCTGTGAGGGTGACTTAGAATGCCCCGGGGAGGTGGGTAGATGGAAGGGCTTTGAGGCAGAGGGAAAGAGGTCTGTGCCAGGAGATGGCAAGTCT"
+        },
+        {
+          "id": "BGVEX|chr15_84946326_84946326_ENSG00000259683.1_1_exonic_part_number_004_G/A_+",
+          "chrom": "chr15",
+          "pos": 84946326,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AGACGGGTAAGATGGGGCTGCCATGACCTAGGAGCAGGACTGGCATCAGAGGGCTGTGAGGGTGACTTAGAATGCCCCGGGGAGGTGGGTAGATGGAAGGGCTTTGAGGCAGAGGGAAAGAGGTCTGTGCCAGGAGATGGCAAGTCTTGTCATCTCCATGAGCCTCAGTGTCCCTCTCAGTAAAGAGGGAGGAGTGCCCG"
+        },
+        {
+          "id": "BGVEX|chr15_84946377_84946377_ENSG00000259683.1_1_exonic_part_number_004_C/T_+",
+          "chrom": "chr15",
+          "pos": 84946377,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GGCTGTGAGGGTGACTTAGAATGCCCCGGGGAGGTGGGTAGATGGAAGGGCTTTGAGGCAGAGGGAAAGAGGTCTGTGCCAGGAGATGGCAAGTCTTGTCATCTCCATGAGCCTCAGTGTCCCTCTCAGTAAAGAGGGAGGAGTGCCCGTTGTCAGCCACCCACAGTGCTATCTGAAAGTGACTTGGAAGATTGGCTACC"
+        },
+        {
+          "id": "BGVEX|chr15_84950634_84950634_ENSG00000259683.1_1_exonic_part_number_009_C/A_+",
+          "chrom": "chr15",
+          "pos": 84950634,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "A",
+          "sequence": "GCAGCAACCCCTGCATGCCATTCTTTTTGGGCTGCCGAGAACAGGGAGATAAACACCACCATCATCTAAGAGCCGGGGAGGGGAGGGCGTAGGTGTGGGCATGGCAAGGTTCCTGGTAAAGGGGCTGGAAGGGAAAGGGGAGGAAGATGGAGGGAGAAGCTGGAGTGCCTGGGGGCTGTGGCAGCCCTCCCCACCCCACA"
+        },
+        {
+          "id": "BGVEX|chr15_84950757_84950757_ENSG00000259683.1_1_exonic_part_number_009_C/T_+",
+          "chrom": "chr15",
+          "pos": 84950757,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GCTGGAAGGGAAAGGGGAGGAAGATGGAGGGAGAAGCTGGAGTGCCTGGGGGCTGTGGCAGCCCTCCCCACCCCACACACACTGGCCTCTCCCACGGCACCCAGGCAGTCCACCCACAGTTCAGACCAATGCTCAACCCCCTCAGGCTTCCGCTTCTCTGGTCACCGTCTTCCAACGCACTGGCCCAGGGCCACCTCTTG"
+        },
+        {
+          "id": "BGVEX|chr15_84950833_84950833_ENSG00000259683.1_1_exonic_part_number_009_C/T_+",
+          "chrom": "chr15",
+          "pos": 84950833,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "ACACACTGGCCTCTCCCACGGCACCCAGGCAGTCCACCCACAGTTCAGACCAATGCTCAACCCCCTCAGGCTTCCGCTTCTCTGGTCACCGTCTTCCAACGCACTGGCCCAGGGCCACCTCTTGCTTGGGGAGCCCCACCCAACAGCCACCAAGCCTGACAGAAGGAACACTGCTTGAACCAAAATGGTGAAGCTATAAG"
+        },
+        {
+          "id": "BGVEX|chr15_84950895_84950895_ENSG00000259683.1_1_exonic_part_number_009_G/A_+",
+          "chrom": "chr15",
+          "pos": 84950895,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "CCCTCAGGCTTCCGCTTCTCTGGTCACCGTCTTCCAACGCACTGGCCCAGGGCCACCTCTTGCTTGGGGAGCCCCACCCAACAGCCACCAAGCCTGACAGAAGGAACACTGCTTGAACCAAAATGGTGAAGCTATAAGGGATGGCTGGCTGGAGTGAATGCCAGAGGCCCCTCTGGGCTGTCTGAAAGCCCAGGGTCCTC"
+        },
+        {
+          "id": "BGVEX|chr16_58550484_58550484_ENSG00000276259.1_1+ENSG00000103037.12_1_exonic_part_number_007_G/A_+",
+          "chrom": "chr16",
+          "pos": 58550484,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AGAGGAGGAGCGCCGGTGCCTGCTCCAGGGCACAGGCGTACCTGAGGCCGTGGAGAAGGATTTGGCCAACATCCGCAGCGAGTACCAGTCCATCGTGCTGCCCTTCATGGAAGCCCACCCCGATCTCTTCAGCCTCAGGGTTCGCTCCCTAGAACTCTACCACCAGCTGGTGGCCCTTGTGATGGCCTATAGGTCAGTGG"
+        },
+        {
+          "id": "BGVEX|chr22_42534148_42534148_ENSG00000281538.1_1_exonic_part_number_001_C/T_+",
+          "chrom": "chr22",
+          "pos": 42534148,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GCAAACTCGTCACTGGTCAGGGGTCCGGACAGCAGCATCCCTGAGGGCCCAGAGAGGTGGCCAGTCCTGTGGTGAGGGTGAGAGGTGTCAACGTGCTGGCGGTCCTCGCTCGCTCTCAGCGCCTCCTCGGCCTCAGCTTCTGCTCTGACCACACTTGAGGAGCCCTTCAGCCCAGCGCTGCACTGTGGGAGCCCCTCTCT"
+        },
+        {
+          "id": "BGVEX|chr22_42534601_42534601_ENSG00000281538.1_1_exonic_part_number_001_G/A_+",
+          "chrom": "chr22",
+          "pos": 42534601,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AATTGTCGCCAGGCCTCAGTCACCTCCCCGCGGGGCAGGGCTCAGGACTTGCAGCCTGCCATGCCCAAGCCTCCCTACGGTGGGCTCCCTGCGAGGCCTGAGCCTCCCGGATGGGTGCCTCCCACTGCTCCACGGCACCTGGTCCCGTCCACTGCCCAAGGGCTGAGGAGTACAGGTGCCTGGTGTGGGACTAGCAGGCA"
+        },
+        {
+          "id": "BGVEX|chr22_42534148_42534148_ENSG00000281538.1_1_exonic_part_number_002_C/T_+",
+          "chrom": "chr22",
+          "pos": 42534148,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GCAAACTCGTCACTGGTCAGGGGTCCGGACAGCAGCATCCCTGAGGGCCCAGAGAGGTGGCCAGTCCTGTGGTGAGGGTGAGAGGTGTCAACGTGCTGGCGGTCCTCGCTCGCTCTCAGCGCCTCCTCGGCCTCAGCTTCTGCTCTGACCACACTTGAGGAGCCCTTCAGCCCAGCGCTGCACTGTGGGAGCCCCTCTCT"
+        },
+        {
+          "id": "BGVEX|chr22_42534601_42534601_ENSG00000281538.1_1_exonic_part_number_002_G/A_+",
+          "chrom": "chr22",
+          "pos": 42534601,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AATTGTCGCCAGGCCTCAGTCACCTCCCCGCGGGGCAGGGCTCAGGACTTGCAGCCTGCCATGCCCAAGCCTCCCTACGGTGGGCTCCCTGCGAGGCCTGAGCCTCCCGGATGGGTGCCTCCCACTGCTCCACGGCACCTGGTCCCGTCCACTGCCCAAGGGCTGAGGAGTACAGGTGCCTGGTGTGGGACTAGCAGGCA"
+        },
+        {
+          "id": "BGVEX|chr22_42534148_42534148_ENSG00000281538.1_1_exonic_part_number_003_C/T_+",
+          "chrom": "chr22",
+          "pos": 42534148,
+          "strand": "+",
+          "genome_ref": "C",
+          "allele1": "C",
+          "allele2": "T",
+          "sequence": "GCAAACTCGTCACTGGTCAGGGGTCCGGACAGCAGCATCCCTGAGGGCCCAGAGAGGTGGCCAGTCCTGTGGTGAGGGTGAGAGGTGTCAACGTGCTGGCGGTCCTCGCTCGCTCTCAGCGCCTCCTCGGCCTCAGCTTCTGCTCTGACCACACTTGAGGAGCCCTTCAGCCCAGCGCTGCACTGTGGGAGCCCCTCTCT"
+        },
+        {
+          "id": "BGVEX|chr22_42534601_42534601_ENSG00000281538.1_1_exonic_part_number_003_G/A_+",
+          "chrom": "chr22",
+          "pos": 42534601,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "AATTGTCGCCAGGCCTCAGTCACCTCCCCGCGGGGCAGGGCTCAGGACTTGCAGCCTGCCATGCCCAAGCCTCCCTACGGTGGGCTCCCTGCGAGGCCTGAGCCTCCCGGATGGGTGCCTCCCACTGCTCCACGGCACCTGGTCCCGTCCACTGCCCAAGGGCTGAGGAGTACAGGTGCCTGGTGTGGGACTAGCAGGCA"
+        },
+        {
+          "id": "BGVEX|chr22_42534682_42534682_ENSG00000281538.1_1_exonic_part_number_003_T/C_+",
+          "chrom": "chr22",
+          "pos": 42534682,
+          "strand": "+",
+          "genome_ref": "T",
+          "allele1": "T",
+          "allele2": "C",
+          "sequence": "GGGCTCCCTGCGAGGCCTGAGCCTCCCGGATGGGTGCCTCCCACTGCTCCACGGCACCTGGTCCCGTCCACTGCCCAAGGGCTGAGGAGTACAGGTGCCTGGTGTGGGACTAGCAGGCAGCTCTGCCTGTGGCCCTGGCATAGGATCCACTAGGCGAAGCTGGCTGGGCTCCTGAGTCAGGTGGGGACTTGGAGAACTTT"
+        },
+        {
+          "id": "BGVEX|chr22_42534956_42534956_ENSG00000281538.1_1_exonic_part_number_004_A/G_+",
+          "chrom": "chr22",
+          "pos": 42534956,
+          "strand": "+",
+          "genome_ref": "A",
+          "allele1": "A",
+          "allele2": "G",
+          "sequence": "TAGCACTCTGTATCTAGCTAATCTGGTGGGGACTTGGGGAACCTTTATTTCTAGCTAAAAGATTGTAAATACACCAATCAGCACTCTGTGTCTAGCTCAAGGTTTGTAAACACACCAGTCAGCACCCTGTGTCTAACTCAAGGTTTGTAAACGCACCAATCAGTGCTCTCTGTCTACTCTATCTAGCTAATCTAGTGGGG"
+        },
+        {
+          "id": "BGVEX|chr22_42535636_42535636_ENSG00000281538.1_1_exonic_part_number_004_G/A_+",
+          "chrom": "chr22",
+          "pos": 42535636,
+          "strand": "+",
+          "genome_ref": "G",
+          "allele1": "G",
+          "allele2": "A",
+          "sequence": "CACCAGAAGGAAGAAACTCTGAACACGTCTTAACATCAGAAGGAACAAACTCTGAACACACCATCTTTAAGAACTGTAACACTCACCGTGAGGGTCCACGGCTTCATTCTTGAAGTCAGTGAGACCAAGAACCCACCAATTTTGGACACAAGGTGACAGGCTGAGGGCGGTGGCTCGGTCCTGGGTTTTCCTGGGGCCTT"
+        }
+      ],
+      "models": {
+        "eCLIP_K562_low": [
+          {
+            "column": 0,
+            "rbp": "MTPAP"
+          },
+          {
+            "column": 1,
+            "rbp": "RBM22"
+          },
+          {
+            "column": 2,
+            "rbp": "DHX30"
+          },
+          {
+            "column": 3,
+            "rbp": "DDX6"
+          },
+          {
+            "column": 4,
+            "rbp": "DDX55"
+          },
+          {
+            "column": 5,
+            "rbp": "TRA2A"
+          },
+          {
+            "column": 6,
+            "rbp": "XRN2"
+          },
+          {
+            "column": 7,
+            "rbp": "U2AF1"
+          },
+          {
+            "column": 8,
+            "rbp": "LSM11"
+          },
+          {
+            "column": 9,
+            "rbp": "ZC3H11A"
+          },
+          {
+            "column": 10,
+            "rbp": "NOLC1"
+          },
+          {
+            "column": 11,
+            "rbp": "KHDRBS1"
+          },
+          {
+            "column": 12,
+            "rbp": "GPKOW"
+          },
+          {
+            "column": 13,
+            "rbp": "DGCR8"
+          },
+          {
+            "column": 14,
+            "rbp": "AKAP1"
+          },
+          {
+            "column": 15,
+            "rbp": "FXR1"
+          },
+          {
+            "column": 16,
+            "rbp": "DDX52"
+          },
+          {
+            "column": 17,
+            "rbp": "AATF"
+          }
+        ],
+        "eCLIP_K562_mid1": [
+          {
+            "column": 0,
+            "rbp": "U2AF2"
+          },
+          {
+            "column": 1,
+            "rbp": "AKAP8L"
+          },
+          {
+            "column": 2,
+            "rbp": "METAP2"
+          },
+          {
+            "column": 3,
+            "rbp": "SMNDC1"
+          },
+          {
+            "column": 4,
+            "rbp": "GEMIN5"
+          },
+          {
+            "column": 5,
+            "rbp": "HNRNPK"
+          },
+          {
+            "column": 6,
+            "rbp": "SLTM"
+          },
+          {
+            "column": 7,
+            "rbp": "SRSF1"
+          },
+          {
+            "column": 8,
+            "rbp": "FMR1"
+          },
+          {
+            "column": 9,
+            "rbp": "SAFB2"
+          },
+          {
+            "column": 10,
+            "rbp": "DROSHA"
+          },
+          {
+            "column": 11,
+            "rbp": "RPS3"
+          },
+          {
+            "column": 12,
+            "rbp": "IGF2BP2"
+          },
+          {
+            "column": 13,
+            "rbp": "ILF3"
+          },
+          {
+            "column": 14,
+            "rbp": "RBFOX2"
+          },
+          {
+            "column": 15,
+            "rbp": "QKI"
+          },
+          {
+            "column": 16,
+            "rbp": "PCBP1"
+          },
+          {
+            "column": 17,
+            "rbp": "ZNF800"
+          },
+          {
+            "column": 18,
+            "rbp": "PUM1"
+          }
+        ],
+        "eCLIP_K562_mid2": [
+          {
+            "column": 0,
+            "rbp": "EFTUD2"
+          },
+          {
+            "column": 1,
+            "rbp": "LIN28B"
+          },
+          {
+            "column": 2,
+            "rbp": "AGGF1"
+          },
+          {
+            "column": 3,
+            "rbp": "HNRNPL"
+          },
+          {
+            "column": 4,
+            "rbp": "SND1"
+          },
+          {
+            "column": 5,
+            "rbp": "GTF2F1"
+          },
+          {
+            "column": 6,
+            "rbp": "EIF4G2"
+          },
+          {
+            "column": 7,
+            "rbp": "TIA1"
+          },
+          {
+            "column": 8,
+            "rbp": "TARDBP"
+          },
+          {
+            "column": 9,
+            "rbp": "FXR2"
+          },
+          {
+            "column": 10,
+            "rbp": "HNRNPM"
+          },
+          {
+            "column": 11,
+            "rbp": "IGF2BP1"
+          },
+          {
+            "column": 12,
+            "rbp": "PUM2"
+          },
+          {
+            "column": 13,
+            "rbp": "FAM120A"
+          },
+          {
+            "column": 14,
+            "rbp": "DDX3X"
+          },
+          {
+            "column": 15,
+            "rbp": "MATR3"
+          },
+          {
+            "column": 16,
+            "rbp": "FUS"
+          },
+          {
+            "column": 17,
+            "rbp": "GRWD1"
+          },
+          {
+            "column": 18,
+            "rbp": "PABPC4"
+          }
+        ],
+        "eCLIP_K562_high1": [
+          {
+            "column": 0,
+            "rbp": "BUD13"
+          },
+          {
+            "column": 1,
+            "rbp": "PTBP1"
+          },
+          {
+            "column": 2,
+            "rbp": "DDX24"
+          },
+          {
+            "column": 3,
+            "rbp": "EWSR1"
+          },
+          {
+            "column": 4,
+            "rbp": "RBM15"
+          }
+        ],
+        "eCLIP_K562_high2": [
+          {
+            "column": 0,
+            "rbp": "SF3B4"
+          },
+          {
+            "column": 1,
+            "rbp": "YBX3"
+          },
+          {
+            "column": 2,
+            "rbp": "UCHL5"
+          },
+          {
+            "column": 3,
+            "rbp": "KHSRP"
+          },
+          {
+            "column": 4,
+            "rbp": "ZNF622"
+          },
+          {
+            "column": 5,
+            "rbp": "NONO"
+          },
+          {
+            "column": 6,
+            "rbp": "EXOSC5"
+          },
+          {
+            "column": 7,
+            "rbp": "PRPF8"
+          },
+          {
+            "column": 8,
+            "rbp": "CSTF2T"
+          },
+          {
+            "column": 9,
+            "rbp": "AQR"
+          },
+          {
+            "column": 10,
+            "rbp": "UPF1"
+          }
+        ],
+        "eCLIP_HepG2_low": [
+          {
+            "column": 0,
+            "rbp": "RBM22"
+          },
+          {
+            "column": 1,
+            "rbp": "GRSF1"
+          },
+          {
+            "column": 2,
+            "rbp": "CDC40"
+          },
+          {
+            "column": 3,
+            "rbp": "NOLC1"
+          },
+          {
+            "column": 4,
+            "rbp": "FKBP4"
+          },
+          {
+            "column": 5,
+            "rbp": "DGCR8"
+          },
+          {
+            "column": 6,
+            "rbp": "ZC3H11A"
+          },
+          {
+            "column": 7,
+            "rbp": "XRN2"
+          },
+          {
+            "column": 8,
+            "rbp": "SLTM"
+          },
+          {
+            "column": 9,
+            "rbp": "DDX55"
+          },
+          {
+            "column": 10,
+            "rbp": "TIA1"
+          },
+          {
+            "column": 11,
+            "rbp": "SRSF1"
+          },
+          {
+            "column": 12,
+            "rbp": "U2AF1"
+          },
+          {
+            "column": 13,
+            "rbp": "RBM15"
+          }
+        ],
+        "eCLIP_HepG2_mid1": [
+          {
+            "column": 0,
+            "rbp": "LSM11"
+          },
+          {
+            "column": 1,
+            "rbp": "NKRF"
+          },
+          {
+            "column": 2,
+            "rbp": "SUB1"
+          },
+          {
+            "column": 3,
+            "rbp": "NCBP2"
+          },
+          {
+            "column": 4,
+            "rbp": "UCHL5"
+          },
+          {
+            "column": 5,
+            "rbp": "LIN28B"
+          },
+          {
+            "column": 6,
+            "rbp": "IGF2BP3"
+          },
+          {
+            "column": 7,
+            "rbp": "SF3A3"
+          },
+          {
+            "column": 8,
+            "rbp": "AGGF1"
+          },
+          {
+            "column": 9,
+            "rbp": "DROSHA"
+          },
+          {
+            "column": 10,
+            "rbp": "DDX59"
+          },
+          {
+            "column": 11,
+            "rbp": "CSTF2"
+          },
+          {
+            "column": 12,
+            "rbp": "DKC1"
+          },
+          {
+            "column": 13,
+            "rbp": "EIF3H"
+          },
+          {
+            "column": 14,
+            "rbp": "FUBP3"
+          },
+          {
+            "column": 15,
+            "rbp": "SFPQ"
+          },
+          {
+            "column": 16,
+            "rbp": "HNRNPC"
+          },
+          {
+            "column": 17,
+            "rbp": "ILF3"
+          },
+          {
+            "column": 18,
+            "rbp": "TIAL1"
+          },
+          {
+            "column": 19,
+            "rbp": "HLTF"
+          },
+          {
+            "column": 20,
+            "rbp": "ZNF800"
+          },
+          {
+            "column": 21,
+            "rbp": "PABPN1"
+          },
+          {
+            "column": 22,
+            "rbp": "YBX3"
+          },
+          {
+            "column": 23,
+            "rbp": "FXR2"
+          }
+        ],
+        "eCLIP_HepG2_mid2": [
+          {
+            "column": 0,
+            "rbp": "GTF2F1"
+          },
+          {
+            "column": 1,
+            "rbp": "IGF2BP1"
+          },
+          {
+            "column": 2,
+            "rbp": "HNRNPK"
+          },
+          {
+            "column": 3,
+            "rbp": "XPO5"
+          },
+          {
+            "column": 4,
+            "rbp": "RPS3"
+          },
+          {
+            "column": 5,
+            "rbp": "SF3B4"
+          },
+          {
+            "column": 6,
+            "rbp": "LARP4"
+          },
+          {
+            "column": 7,
+            "rbp": "BUD13"
+          },
+          {
+            "column": 8,
+            "rbp": "SND1"
+          },
+          {
+            "column": 9,
+            "rbp": "G3BP1"
+          },
+          {
+            "column": 10,
+            "rbp": "AKAP1"
+          },
+          {
+            "column": 11,
+            "rbp": "KHSRP"
+          }
+        ],
+        "eCLIP_HepG2_high1": [
+          {
+            "column": 0,
+            "rbp": "DDX3X"
+          },
+          {
+            "column": 1,
+            "rbp": "PCBP2"
+          },
+          {
+            "column": 2,
+            "rbp": "FAM120A"
+          },
+          {
+            "column": 3,
+            "rbp": "HNRNPL"
+          },
+          {
+            "column": 4,
+            "rbp": "RBFOX2"
+          },
+          {
+            "column": 5,
+            "rbp": "PTBP1"
+          },
+          {
+            "column": 6,
+            "rbp": "MATR3"
+          },
+          {
+            "column": 7,
+            "rbp": "EFTUD2"
+          },
+          {
+            "column": 8,
+            "rbp": "PRPF4"
+          },
+          {
+            "column": 9,
+            "rbp": "UPF1"
+          }
+        ],
+        "eCLIP_HepG2_high2": [
+          {
+            "column": 0,
+            "rbp": "GRWD1"
+          },
+          {
+            "column": 1,
+            "rbp": "PRPF8"
+          },
+          {
+            "column": 2,
+            "rbp": "PPIG"
+          },
+          {
+            "column": 3,
+            "rbp": "CSTF2T"
+          },
+          {
+            "column": 4,
+            "rbp": "QKI"
+          },
+          {
+            "column": 5,
+            "rbp": "U2AF2"
+          },
+          {
+            "column": 6,
+            "rbp": "SUGP2"
+          },
+          {
+            "column": 7,
+            "rbp": "HNRNPM"
+          },
+          {
+            "column": 8,
+            "rbp": "AQR"
+          },
+          {
+            "column": 9,
+            "rbp": "BCLAF1"
+          }
+        ]
+      },
+      "warnings": [
+        "P238 contains the 174 released variant cases whose actual model input changes to the observed genomic alternate allele. Unchanged and off-pair historical inputs are accounted for separately in the study evidence."
+      ]
+    }
+  }
+}
