@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "version": "0.4.1",
+  "jar_sha256": "6e4c3c9969f57430663b2015e64a391f1f7f3f7842c54937dd5c86b46aac8686",
+  "jar_bytes": 250241197,
+  "utc": "2026-12-06T08:25:36.209989+00:00",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/KinCli.java": "aaa5e29d59b1ee25efd7acb2c41615dd6e05e64f36cf92757decfa8143f47421",
+    "src/main/java/org/jlinalg/cli/KinSummary.java": "cb22663d086cfd6352172186bf24c5f2c76b40ad51db6e09647fbf9db1c62fc2",
+    "src/main/java/org/jlinalg/cli/KinSummaryCli.java": "3e1823c7c9a3e6d1324937335f08022ca2e188242896163991bb0cae18b5c112",
+    "src/main/java/org/jlinalg/cli/KinComparison.java": "f09341131bf15ce1e68d21ca715636d71e351b323258b3bdd688f33720ead50f",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "14c579eaeb78e4208b777d14aeb15ef67dfd62e50fbdda4c0a314bf40ae571a6",
+    "src/test/java/org/jlinalg/cli/KinCliTest.java": "acec1f35e17ba9852d0d1829dd064b9390306391d9d1cab1b0addc1996987253",
+    "src/test/java/org/jlinalg/cli/KinReportTest.java": "e53df9685a0e764e094932058aa9a1dec8f88281808b1c13ad6bc1e513e5405a",
+    "src/main/resources/org/jlinalg/omics/kin/kin_driver.py": "9061607e4f4fd7bf1675b9097841c39a6aa546df12126f1c6a9dd5f0cf0b841a"
+  },
+  "build": "Java 21, Gradle 9.7.1, executableJar and test --tests org.jlinalg.cli.KinCliTest --tests org.jlinalg.cli.KinReportTest",
+  "focused_junit": {
+    "KinCliTest": [
+      "packagedDriverSelectsOnlyConsumedInputsAndKeepsPairSentinels()",
+      "windowAndDiversityOptionsDoNotSilentlyChangeRequestedAnalysis()",
+      "contaminationAndRohHaveOriginalScopes()",
+      "missingRuntimeAndNoClobberHaveVisibleActions()"
+    ],
+    "KinReportTest": [
+      "firstDegreeOnlyRetainsUnroundedWithinDegreeLikelihood()",
+      "joinsPairOrientationsAndKeepsUnmatchedRowsAndMissingClass()",
+      "ranksAgainstOutsideDegreeAndCountsContiguousStateRuns()",
+      "noInformativeModelsRetainSourceSentinelAndEmptyIbdCount()",
+      "refusesToMergeAmbiguousRepeatedPairsAndSupportsQuotedCsv()",
+      "missingWinningPathAndMalformedPosteriorDoNotPublishReports()"
+    ]
+  },
+  "windows_packaged_cases": {
+    "four public stages": {
+      "args": [
+        "--help"
+      ],
+      "exit": 0
+    },
+    "comparison instructions": {
+      "args": [
+        "compare",
+        "--help"
+      ],
+      "exit": 0
+    },
+    "regenerate scientific reports": {
+      "args": [
+        "summarize",
+        "--input",
+        "build\\kin-tool-20261206\\probes",
+        "--targets",
+        "build\\kin-tool-20261206\\probes\\targets.txt",
+        "--out",
+        "build\\kin-tool-20261206\\probes\\native"
+      ],
+      "exit": 0
+    },
+    "compare independent pair list": {
+      "args": [
+        "compare",
+        "--expected",
+        "build\\kin-tool-20261206\\probes\\native\\KIN_results.csv",
+        "--observed",
+        "build\\kin-tool-20261206\\probes\\external.tsv",
+        "--out",
+        "build\\kin-tool-20261206\\probes\\comparison"
+      ],
+      "exit": 0
+    },
+    "existing destination": {
+      "args": [
+        "compare",
+        "--expected",
+        "build\\kin-tool-20261206\\probes\\native\\KIN_results.csv",
+        "--observed",
+        "build\\kin-tool-20261206\\probes\\external.tsv",
+        "--out",
+        "build\\kin-tool-20261206\\probes\\comparison"
+      ],
+      "exit": 2
+    },
+    "missing HMM model directory": {
+      "args": [
+        "summarize",
+        "--input",
+        "build\\kin-tool-20261206\\probes\\absent",
+        "--targets",
+        "build\\kin-tool-20261206\\probes\\targets.txt",
+        "--out",
+        "build\\kin-tool-20261206\\probes\\skip-native"
+      ],
+      "exit": 3
+    },
+    "absent original Python runtime": {
+      "args": [
+        "infer",
+        "--input",
+        "build\\kin-tool-20261206\\probes",
+        "--python",
+        "build\\kin-tool-20261206\\probes\\missing-python.exe",
+        "--out",
+        "build\\kin-tool-20261206\\probes\\skip-infer"
+      ],
+      "exit": 3
+    },
+    "bad contamination option": {
+      "args": [
+        "prepare",
+        "--bam-dir",
+        "build\\kin-tool-20261206\\probes",
+        "--bed",
+        "build\\kin-tool-20261206\\probes\\targets.txt",
+        "--targets",
+        "build\\kin-tool-20261206\\probes\\targets.txt",
+        "--contamination",
+        "2",
+        "--out",
+        "build\\kin-tool-20261206\\probes\\bad"
+      ],
+      "exit": 2
+    }
+  },
+  "native_precision_test": {
+    "": "0",
+    "Pair": "A_._B",
+    "Relatedness": "Parent-Child",
+    "Second Guess": "Unrelated",
+    "Log Likelihood Ratio": "40.0",
+    "Within Degree Second Guess": "Siblings",
+    "Within Degree Log Likelihood Ratio": "1.1234567890123",
+    "k0": "0.447",
+    "k1": "0.45",
+    "k2": "0.103",
+    "IBD Length": "2",
+    "IBD Number": "2"
+  },
+  "compile_provenance": "Packaged class entries and original Python driver compared with the compiled build and checked-in driver."
+}
