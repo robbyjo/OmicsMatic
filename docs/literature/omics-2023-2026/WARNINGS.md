@@ -1,3 +1,17 @@
+# NanoSeq somatic mutation calling, burden and duplex efficiency
+
+250 papers · 572 named tools · 314 validated families (83 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 237 missing labels.
+
+NanoSeq 3.5.5 runs the original whole-library driver or individual stages to tag and sample duplex read bundles, prepare a reference-backed site table and call somatic substitutions and indels against a matched control. Native Java collects caller partitions, computes observed and trinucleotide-corrected mutation burden with Poisson intervals, builds unique-site SBS96 profiles, and calculates duplex sequencing efficiency and duplicate rate from matched merged and deduplicated alignments.
+
+**Warnings and required actions**
+
+Supply a matched normal and duplex alignment, matching reference and indexes, and the source filters for the intended stage. For native burden, use the variant rows, trinucleotide opportunities and masking counts from the same collection. Keep job count and partition order fixed when comparing corrected burdens because NanoSeq 3.5.5 can change its correction after sharding even with identical mutations and opportunities. Zero unmasked variants leave the corrected confidence interval undefined. Read the detailed tables and the VCF for counts because the original summary can mislabel empty or repeated outcomes. SKIP3 lists missing inputs or software. FAIL2 records a data or process error. Resolve the reported cause and retry in a new output directory.
+
+[Command and comparison results](../../literature/nanoseq/WORKFLOW.md)
+
+---
+
 # MAPS contact preparation, regression and peak calling
 
 250 papers · 572 named tools · 313 validated families (82 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 238 missing labels.

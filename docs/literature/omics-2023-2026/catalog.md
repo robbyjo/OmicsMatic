@@ -1,3 +1,17 @@
+# NanoSeq somatic mutation calling, burden and duplex efficiency
+
+250 papers · 572 named tools · 314 validated families (83 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 237 missing labels.
+
+NanoSeq 3.5.5 runs the original whole-library driver or individual stages to tag and sample duplex read bundles, prepare a reference-backed site table and call somatic substitutions and indels against a matched control. Native Java collects caller partitions, computes observed and trinucleotide-corrected mutation burden with Poisson intervals, builds unique-site SBS96 profiles, and calculates duplex sequencing efficiency and duplicate rate from matched merged and deduplicated alignments.
+
+**Warnings and required actions**
+
+Supply a matched normal and duplex alignment, matching reference and indexes, and the source filters for the intended stage. For native burden, use the variant rows, trinucleotide opportunities and masking counts from the same collection. Keep job count and partition order fixed when comparing corrected burdens because NanoSeq 3.5.5 can change its correction after sharding even with identical mutations and opportunities. Zero unmasked variants leave the corrected confidence interval undefined. Read the detailed tables and the VCF for counts because the original summary can mislabel empty or repeated outcomes. SKIP3 lists missing inputs or software. FAIL2 records a data or process error. Resolve the reported cause and retry in a new output directory.
+
+[Command and comparison results](../../literature/nanoseq/WORKFLOW.md)
+
+---
+
 # MAPS contact preparation, regression and peak calling
 
 250 papers · 572 named tools · 313 validated families (82 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 238 missing labels.
@@ -3266,7 +3280,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09792-4) · [Pr
 | fgbio | In its duplex sequencing pipeline, the study used fgbio 2.2.1 to extract UMIs, combine aligned and unaligned records, group paired UMIs, call and filter duplex consensus reads, and hard-clip read ends. The archived pipeline also measures duplex family sizes. | Methods / Duplex sequencing bioinformatic analyses |
 | hdp | The authors used the hdp software to extract mutational signatures from normal tissues of patients exposed to cancer therapies. They organized samples by patient and tissue and ran 100 independent chains. | Methods / Mutational signature analysis |
 | mosdepth | The P036 DuplexPipe module used mosdepth 0.3.5 with a target BED and per-base output. A later Python step selected high-coverage cohort intervals before calling. | Methods / Duplex sequencing bioinformatic analyses |
-| NanoSeq | The cancerit NanoSeq 3.5.5 pipeline called somatic variants in normal tissues of individuals exposed to cancer treatment. Whole-genome sequence or a separate NanoSeq sample from the same individual supplied the normal control. | Methods / Duplex sequencing bioinformatic analyses |
+| NanoSeq | Used cancerit/NanoSeq 3.5.5 to call somatic substitutions and indels in normal tissue following cancer treatment, using another NanoSeq or whole-genome sample from the same participant as a germline comparator. The validation compared corrected mutation counts and substitution spectra with a second duplex assay and assessed sequencing efficiency. | Methods / Duplex sequencing bioinformatic analyses |
 | Nextflow | Used a bespoke Nextflow DuplexPipe workflow for duplex FASTQ processing with fgbio2.2.1, UMI extraction using FastqToBam and bwa-mem0.7.17 alignment. The reference is GRCh38 GCA_000001405.15 without alternate contigs and with a U2FA1 mapping patch. | Methods / Duplex sequencing bioinformatic analyses |
 | Sambamba | The released DuplexPipe preprocessing module invoked Sambamba 1.0 to sort, index and obtain alignment flag statistics. The paper assigns template-coordinate sorting to SAMtools. | Methods / Duplex sequencing bioinformatic analyses; released workflow preprocessing.nf |
 | SAMtools | SAMtools sorted reformatted BAM files in template-coordinate order before UMI grouping and duplex consensus calling. | Methods / Duplex sequencing bioinformatic analyses |
@@ -4991,7 +5005,7 @@ Nature Genetics · 2026-09-11 · [DOI](https://doi.org/10.1038/s41588-026-02738-
 | BEDTools | BEDTools calculated per-base depth after the authors applied separate alignment-quality and duplicate filters. Coverage also informed sample exclusion. | Methods / DNA sequencing / Targeted sequencing |
 | BWA | The authors report Burrows–Wheeler Aligner-MEM mapping to GRCh37d5 before filtering targeted oesophageal sequencing alignments and calculating depth. | Methods / DNA sequencing / Targeted sequencing |
 | dndscv | Applied the previously described dN/dS analysis using dNdScv; the statistics paragraph used global q&lt;0.01 and a separate filter for genes with no synonymous mutations and few nonsynonymous mutations. | Methods / DNA sequencing / Calculations of percentage mutant epithelia |
-| NanoSeq | The authors used NanoSeq duplex reads to call somatic single-nucleotide variants and indels in normal esophageal tissue. Matched muscle whole-genome sequence supplied the germline control. They retained variants that passed all calling filters. | Methods / DNA sequencing / NanoSeq |
+| NanoSeq | Called somatic substitutions and indels in normal oesophageal epithelium after cancer treatment using duplex reads and matched muscle controls. The authors retained PASS calls, checked contamination and studied mutational burden and signatures. | Methods / DNA sequencing / NanoSeq |
 | SAMtools | SAMtools marked duplicates and calculated coverage after excluding unmapped, nonprimary, QC-failed and duplicate reads. | Methods / DNA sequencing / Targeted sequencing |
 
 XML SHA-256: `6f15acd2c2b4e39ed605d4f8a146f80c34601ad1ceeadd3931babb55174e310e`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

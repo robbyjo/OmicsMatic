@@ -1,0 +1,282 @@
+{
+  "jar_sha256": "019d71e2a078fa8ab591e0ae1ab3ca5be8feab46da04efd70368c0fda3540e5c",
+  "jar_bytes": 250650481,
+  "source_commit": "9795cfcc2408949f520eaf769f2afbc293982787",
+  "source_sha256": {
+    "docs/literature/nanoseq/NATIVE.md": "d53b19f1c09a19f4cd6b9522831c6b6a8a4801685a5c0686f8c8a7d3685abe3b",
+    "docs/literature/nanoseq/WORKFLOW.md": "4876f1242558e7a1e4f81f25e1de11c3794650e2e25e1df441100cee8e6a90af",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "7e4264c038c5eea858c9c0ae3f066f3644350d06a2fe9320d3520c25aca6bcc4",
+    "src/main/java/org/jlinalg/cli/NanoSeqCli.java": "fad4bd319d0b95be54e41cbe41a553c5ebde147c2580188ed7c28854de821305",
+    "src/main/java/org/jlinalg/cli/NanoSeqCollect.java": "12e3b2fb44035b1abe4146a914c37e295c224dc0420504d4f6ab7b7a95e5727d",
+    "src/main/java/org/jlinalg/cli/NanoSeqEfficiency.java": "3e9b6429f6caded7fb214bd57348e8bcb21f6009015ec1eb05dc3c478927e875",
+    "src/main/java/org/jlinalg/cli/NanoSeqNative.java": "d3284c3b21bcfd1e442419dd2141d17e5997944f4862badad2f794957da8f825",
+    "src/main/java/org/jlinalg/cli/NanoSeqOriginal.java": "5612b82e5bf76027f2faa8906814d0a1d5cefed85ee357437b91c9d25537cde9",
+    "src/main/java/org/jlinalg/cli/NanoSeqPipeline.java": "5c0416ce8ff637c4bfe4b54ce635b3acb9f54b5b8d98ecf80d0fc093a1ff50f2",
+    "src/test/java/org/jlinalg/cli/NanoSeqCliTest.java": "d5dfe581a8e43c6378bfd41c8817e7ae8775fc4ce7a88f67e3496829f41c50fa",
+    "src/test/java/org/jlinalg/cli/NanoSeqEfficiencyTest.java": "a451368e65d9c9eb47de59c0d821d7cf81070f40c188fbda6f6adb61134b09e7",
+    "src/test/java/org/jlinalg/cli/NanoSeqNativeTest.java": "29acb64ddcc13027feb774f761cabb2fbaffced65eea6c0a8d0caa4016642b41",
+    "src/test/java/org/jlinalg/cli/NanoSeqPipelineTest.java": "842a333a33af2dc7e413ae4c47a389e589fc12e5392792852ee39fe60763f8e8",
+    "tools/literature/nanoseq/qualify_package.py": "2f908e185fff501f16e19c015b431dfd60f83ef3bbdf23dbaa3b49cbdbb351f5"
+  },
+  "public_commands": [
+    "nanoseq collect-calls",
+    "nanoseq burden",
+    "nanoseq efficiency",
+    "nanoseq tag-bundles-original",
+    "nanoseq sample-bundles-original",
+    "nanoseq site-table-original",
+    "nanoseq call-substitutions-original",
+    "nanoseq call-indels-original",
+    "nanoseq run-original"
+  ],
+  "native_commands": [
+    "nanoseq collect-calls",
+    "nanoseq burden",
+    "nanoseq efficiency"
+  ],
+  "upstream_commands": [
+    "nanoseq tag-bundles-original",
+    "nanoseq sample-bundles-original",
+    "nanoseq site-table-original",
+    "nanoseq call-substitutions-original",
+    "nanoseq call-indels-original",
+    "nanoseq run-original"
+  ],
+  "original_runtime": {
+    "source_version": "3.5.5",
+    "source_revision": "fc6f91e1d438bcb38c80dc9a65cfdf9689d21db7",
+    "python_driver_embedded_version": "3.5.4",
+    "source_license": "AGPL-3.0",
+    "original_tests": {
+      "dsa": {
+        "fixture_driver": "test/run1",
+        "exit": 0,
+        "expected_output_comparison": true
+      },
+      "variantcaller": {
+        "fixture_driver": "test/run2",
+        "exit": 0,
+        "expected_output_comparison": true
+      },
+      "bamaddreadbundles": {
+        "fixture_driver": "test/run3",
+        "exit": 0,
+        "expected_output_comparison": true
+      },
+      "randomreadinbundle": {
+        "fixture_driver": "test/run4",
+        "exit": 0,
+        "expected_output_comparison": true
+      }
+    }
+  },
+  "original_references": {
+    "upstream_and_dependency_archives": 10,
+    "original_fixture_files": 19,
+    "bytes": 10188800,
+    "generation": "1796562767132511"
+  },
+  "original_scopes": {
+    "cases": {
+      "genuine": {
+        "site_rows": 4255,
+        "caller_rows": 516,
+        "coverage_rows": 635,
+        "substitution_observations": 0,
+        "unique_substitutions": 0,
+        "passing_indel_records": 0,
+        "unique_passing_indels": 0,
+        "native_profile_rows": 4
+      },
+      "constructed": {
+        "site_rows": 4255,
+        "caller_rows": 529,
+        "coverage_rows": 633,
+        "substitution_observations": 7,
+        "unique_substitutions": 1,
+        "passing_indel_records": 7,
+        "unique_passing_indels": 1,
+        "native_profile_rows": 132
+      }
+    },
+    "read_bundle_bams": {
+      "tagged": 6,
+      "sampled": 109
+    },
+    "native_efficiency": {
+      "NUM_READS_SEQUENCED": 372.0,
+      "NUM_UNIQUE_READS": 109.0,
+      "DUPLICATE_RATE": 0.706989247311828,
+      "TOTAL_RBS": 54.0,
+      "TOTAL_READS_IN_RBS": 360.0,
+      "OK_RBS(2+2)": 15.0,
+      "READS_PER_RB": 3.333333,
+      "F-EFF": 0.08798363,
+      "EFFICIENCY": 0.0833333333333333
+    },
+    "original_only_efficiency": [
+      "GC_BOTH",
+      "GC_SINGLE",
+      "PDF"
+    ]
+  },
+  "whole_library_original": {
+    "genuine": {
+      "stages": [
+        "cov",
+        "part",
+        "dsa",
+        "var",
+        "indel",
+        "post"
+      ],
+      "scientific_files": 29,
+      "substitution_observations": 0,
+      "passing_indel_observations": 0,
+      "unmasked_opportunities": 2333,
+      "pdf_figures": 5
+    },
+    "constructed": {
+      "stages": [
+        "cov",
+        "part",
+        "dsa",
+        "var",
+        "indel",
+        "post"
+      ],
+      "scientific_files": 36,
+      "substitution_observations": 7,
+      "passing_indel_observations": 7,
+      "unmasked_opportunities": 2319,
+      "pdf_figures": 8
+    }
+  },
+  "caller_branches": {
+    "selected_callers": [
+      "substitutions",
+      "indels",
+      "both"
+    ],
+    "multiple_jobs_checked": 2,
+    "original_partition_effect": {
+      "keyed_unmasked_context_counts_identical": true,
+      "context_keys": 32,
+      "first_occurrence_order_identical": false,
+      "observed_estimate_and_confidence_bounds_identical": true,
+      "one_job_corrected_count": 3.68496377941515,
+      "two_jobs_corrected_count": 4.6756639578579,
+      "one_job_corrected_burden": 0.00158903138396514,
+      "two_jobs_corrected_burden": 0.00201624146522549,
+      "explanation": "Original data.table grouping preserves first-occurrence ordering. The R correction divides the grouped opportunity vector by a fixed-order reference vector positionally, then attaches the former names. Partitioning can change the group order and hence the result."
+    }
+  },
+  "explicit_genomic_contexts": {
+    "genomic_background_total": 2861326455,
+    "matched_files": 4
+  },
+  "paper_comparisons": {
+    "P036": {
+      "NanoSeq_validation_samples": 27,
+      "targeted_assay_table_rows": 175469,
+      "prose_pearson_r": 0.87,
+      "printed_pearson_r": 0.88,
+      "spectra": {
+        "kidney": {
+          "channels": 96,
+          "plotted_cross_assay_cosine": 0.9038148095838722
+        },
+        "blood": {
+          "channels": 96,
+          "plotted_cross_assay_cosine": 0.9669130850498022
+        }
+      },
+      "historical_refit": false
+    },
+    "P111": {
+      "enrolled": 70,
+      "retained": 69,
+      "external_controls": 31,
+      "source_comparisons": {
+        "Fig1d": {
+          "values": 69,
+          "within_tolerance": 69
+        },
+        "Fig1f": {
+          "values": 69,
+          "within_tolerance": 69
+        },
+        "ED1d": {
+          "values": 69,
+          "within_tolerance": 69
+        },
+        "ED1g": {
+          "values": 69,
+          "within_tolerance": 68
+        },
+        "ED1e_plus_ED1f_vs_total_indel": {
+          "values": 69,
+          "within_tolerance": 69
+        },
+        "ED1h_indel_SBS_ratio": {
+          "values": 69,
+          "within_tolerance": 69
+        },
+        "ED3_de_novo_signatures": {
+          "values": 138,
+          "within_tolerance": 138
+        },
+        "ED4_deconvolved_signatures": {
+          "values": 276,
+          "within_tolerance": 276
+        },
+        "Fig1e_group_mean_signature_percent": {
+          "values": 30,
+          "within_tolerance": 0
+        }
+      },
+      "historical_refit": false
+    }
+  },
+  "study_reference_objects": 15,
+  "study_reference_bytes": 48909730,
+  "evidence_sha256": {
+    "PAPERS-SOURCE-ROLES.json": "a4d804efa16fa76484180f374721ac7e404b562654614376b0c75a2649a934d0",
+    "BUILD.json": "8a604297f0ae42317864836bd9c18e6950fa8ee95e044580d0979b2a2de5e54d",
+    "ORIGINAL-RUNTIME.json": "5fa27bd0fa0df1b13d2e7c815904d43b4bf4721e20de53d4fe4edabe8b0e74d9",
+    "ORIGINAL-REFERENCES.json": "fec94d48a9445a3b9008ab02c199bf185b727cf30001367a428295185002e8ab",
+    "ORIGINAL-COMPARISON.json": "a7e9685271044546bf319b9691469c55fa927a3358cdb8a778223090593c3dbd",
+    "ORIGINAL-WORKFLOW.json": "9a5cefe2e84b571f04f8576486ee6a8e2743180b67bea5f97b65aa67be170854",
+    "ORIGINAL-BRANCHES.json": "5968a460d7bb19166a0a0ccadc9a6a2f4a4e71b01c57a22880334700ecfa862c",
+    "ORIGINAL-CONTEXTS.json": "10a9e74d9d848ec7ffbea7c056932aa39a7203fe9a190ea64f53cac4359d49ff",
+    "STUDY-REFERENCES.json": "c98016faf5237008506fedc944339d11dbaa093a1715971cd4bb44e928888486",
+    "STUDY-COMPARISON.json": "a736cc290eb0e4d19c2546220d567d591d4393da77f170f0cda4d75440af654a"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 314,
+    "native": 83,
+    "upstream": 231,
+    "missing_labels": 237,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "87fca6fd5f324f14222d1e3e0aad7ce9e2be781e",
+  "source_role_record": "docs/literature/nanoseq/PAPERS-SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "NanoSeq 3.5.5 runs the original whole-library driver or individual stages to tag and sample duplex read bundles, prepare a reference-backed site table and call somatic substitutions and indels against a matched control. Native Java collects caller partitions, computes observed and trinucleotide-corrected mutation burden with Poisson intervals, builds unique-site SBS96 profiles, and calculates duplex sequencing efficiency and duplicate rate from matched merged and deduplicated alignments.",
+  "required_actions": "Supply a matched normal and duplex alignment, matching reference and indexes, and the source filters for the intended stage. For native burden, use the variant rows, trinucleotide opportunities and masking counts from the same collection. Keep job count and partition order fixed when comparing corrected burdens because NanoSeq 3.5.5 can change its correction after sharding even with identical mutations and opportunities. Zero unmasked variants leave the corrected confidence interval undefined. Read the detailed tables and the VCF for counts because the original summary can mislabel empty or repeated outcomes. SKIP3 lists missing inputs or software. FAIL2 records a data or process error. Resolve the reported cause and retry in a new output directory.",
+  "paper_notes": {
+    "P036": "The notebook compares corrected counts to the other assay. Its printed correlation is 0.88, while the prose reports 0.87. Digitized SBS96 cross-assay cosine similarity is 0.904 for kidney and 0.967 for blood. Individual caller observations and opportunities require controlled input.",
+    "P111": "Both Figure 1 burden panels agree with the published summaries for all 69 study participants. One age-linked indel value and the 30 mean signature percentages differ under the reported reconstruction. The 31 external controls are separate. Original matched alignments require controlled access."
+  }
+}

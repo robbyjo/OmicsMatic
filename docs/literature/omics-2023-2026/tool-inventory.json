@@ -36637,20 +36637,51 @@
     "name": "NanoSeq",
     "pattern": "(?<![A-Za-z0-9_])(?:NanoSeq)(?![A-Za-z0-9_])",
     "role": "Low-error somatic mutation sequencing analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/NanoSeqCli.java",
+    "coverage_note": "NanoSeq 3.5.5 runs the original whole-library driver or individual stages to tag and sample duplex read bundles, prepare a reference-backed site table and call somatic substitutions and indels against a matched control. Native Java collects caller partitions, computes observed and trinucleotide-corrected mutation burden with Poisson intervals, builds unique-site SBS96 profiles, and calculates duplex sequencing efficiency and duplicate rate from matched merged and deduplicated alignments.",
     "paper_count": 2,
     "papers": [
       "P036",
       "P111"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
-    "source_role_qualification": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 2
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/NanoSeqCli.java",
+    "implementation_scope": "NanoSeq 3.5.5 runs the original whole-library driver or individual stages to tag and sample duplex read bundles, prepare a reference-backed site table and call somatic substitutions and indels against a matched control. Native Java collects caller partitions, computes observed and trinucleotide-corrected mutation burden with Poisson intervals, builds unique-site SBS96 profiles, and calculates duplex sequencing efficiency and duplicate rate from matched merged and deduplicated alignments.",
+    "validation_note": "Supply a matched normal and duplex alignment, matching reference and indexes, and the source filters for the intended stage. For native burden, use the variant rows, trinucleotide opportunities and masking counts from the same collection. Keep job count and partition order fixed when comparing corrected burdens because NanoSeq 3.5.5 can change its correction after sharding even with identical mutations and opportunities. Zero unmasked variants leave the corrected confidence interval undefined. Read the detailed tables and the VCF for counts because the original summary can mislabel empty or repeated outcomes. SKIP3 lists missing inputs or software. FAIL2 records a data or process error. Resolve the reported cause and retry in a new output directory.",
+    "source_role_qualification": "docs/literature/nanoseq/PAPERS-SOURCE-ROLES.json",
+    "source_roles_reviewed": 2,
+    "public_commands": [
+      "nanoseq collect-calls",
+      "nanoseq burden",
+      "nanoseq efficiency",
+      "nanoseq tag-bundles-original",
+      "nanoseq sample-bundles-original",
+      "nanoseq site-table-original",
+      "nanoseq call-substitutions-original",
+      "nanoseq call-indels-original",
+      "nanoseq run-original"
+    ],
+    "native_commands": [
+      "nanoseq collect-calls",
+      "nanoseq burden",
+      "nanoseq efficiency"
+    ],
+    "upstream_commands": [
+      "nanoseq tag-bundles-original",
+      "nanoseq sample-bundles-original",
+      "nanoseq site-table-original",
+      "nanoseq call-substitutions-original",
+      "nanoseq call-indels-original",
+      "nanoseq run-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/nanoseq/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/nanoseq/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "ggtree",

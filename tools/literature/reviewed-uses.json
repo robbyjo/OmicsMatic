@@ -53664,17 +53664,22 @@
       "doi": "10.1038/s41586-025-09792-4",
       "tool_id": "nanoseq",
       "version_reported": "3.5.5",
-      "analysis_role": "Somatic variant calling from duplex reads",
-      "use_summary": "The cancerit NanoSeq 3.5.5 pipeline called somatic variants in normal tissues of individuals exposed to cancer treatment. Whole-genome sequence or a separate NanoSeq sample from the same individual supplied the normal control.",
-      "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+      "analysis_role": "Somatic mutation calling and validation in normal tissue",
+      "use_summary": "Used cancerit/NanoSeq 3.5.5 to call somatic substitutions and indels in normal tissue following cancer treatment, using another NanoSeq or whole-genome sample from the same participant as a germline comparator. The validation compared corrected mutation counts and substitution spectra with a second duplex assay and assessed sequencing efficiency.",
+      "implementation_scope_note": "The notebook compares corrected counts to the other assay. Its printed correlation is 0.88, while the prose reports 0.87. Digitized SBS96 cross-assay cosine similarity is 0.904 for kidney and 0.967 for blood. Individual caller observations and opportunities require controlled input.",
       "matched_text": "Nanoseq",
       "evidence_paragraph_index": 62,
       "evidence_paragraph_sha256": "242bacbfb392f90a7ce5fc818ee66e817cc956aa55ddea72122d5fd35e538c81",
       "evidence_section": "Methods / Duplex sequencing bioinformatic analyses",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Duplex sequencing bioinformatic analyses)",
       "source_role_qualification": {
-        "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/nanoseq/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/nanoseq/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/nanoseq/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {
@@ -53682,17 +53687,22 @@
       "doi": "10.1038/s41588-026-02738-0",
       "tool_id": "nanoseq",
       "version_reported": null,
-      "analysis_role": "Somatic variant calling in normal esophagus",
-      "use_summary": "The authors used NanoSeq duplex reads to call somatic single-nucleotide variants and indels in normal esophageal tissue. Matched muscle whole-genome sequence supplied the germline control. They retained variants that passed all calling filters.",
-      "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+      "analysis_role": "Duplex somatic variant calling in normal oesophageal tissue",
+      "use_summary": "Called somatic substitutions and indels in normal oesophageal epithelium after cancer treatment using duplex reads and matched muscle controls. The authors retained PASS calls, checked contamination and studied mutational burden and signatures.",
+      "implementation_scope_note": "Both Figure 1 burden panels agree with the published summaries for all 69 study participants. One age-linked indel value and the 30 mean signature percentages differ under the reported reconstruction. The 31 external controls are separate. Original matched alignments require controlled access.",
       "matched_text": "NanoSeq",
       "evidence_paragraph_index": 40,
       "evidence_paragraph_sha256": "cbc348603160ad8d19a9d54063430d1a44ca08228e941a1b3cc6a4afa19aa7f3",
       "evidence_section": "Methods / DNA sequencing / NanoSeq",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649571/ (section: Methods / DNA sequencing / NanoSeq)",
       "source_role_qualification": {
-        "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/nanoseq/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/nanoseq/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/nanoseq/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {
