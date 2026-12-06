@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "producer_sha256": "413a8f601310ef9ef60459fa82080e805241f29f6046857d289f209a08c65fc5",
+  "picard_sha256": "224b2928f7c8c27902bf4107c2bebe002f85bf99fcad5552b8ec0af6bb5ed429",
+  "bedtools_sha256": "0d7e8a17efed2a2d608f1afa1ea44029cc6a4516277e803aa380cad24c7bd294",
+  "wdl_release_commands_identical": [
+    "3.0.0",
+    "3.0.4"
+  ],
+  "scatter": {
+    "overflow": {
+      "original_exit": 0,
+      "native_exit": 0,
+      "files": 3,
+      "all_paths_dictionary_and_rows_equal": true,
+      "covered_bases": [
+        17,
+        12,
+        7
+      ]
+    },
+    "indivisible": {
+      "original_exit": 0,
+      "native_exit": 0,
+      "files": 1,
+      "all_paths_dictionary_and_rows_equal": true,
+      "covered_bases": [
+        95
+      ]
+    },
+    "empty": {
+      "original_exit": 0,
+      "native_exit": 0,
+      "files": 0,
+      "all_paths_dictionary_and_rows_equal": true,
+      "covered_bases": []
+    },
+    "single-request": {
+      "original_exit": 1,
+      "native_exit": 2
+    }
+  },
+  "resources": {
+    "touching-and-duplicates": {
+      "original_exit": 0,
+      "native_exit": 0,
+      "files_byte_identical": [
+        "target_overlap_counts.txt",
+        "panel.ref.UD",
+        "panel.ref.mu",
+        "panel.ref.bed"
+      ],
+      "source_site_overlap_counts": [
+        0,
+        0,
+        2,
+        3,
+        1,
+        0,
+        0
+      ]
+    },
+    "zero-overlaps": {
+      "original_exit": 1,
+      "native_exit": 2
+    }
+  },
+  "contamination": {
+    "above-one": {
+      "original_python_exit": 0,
+      "native_exit": 0,
+      "matched_contamination": 1.2
+    },
+    "zero-likelihood": {
+      "original_python_exit": 1,
+      "native_exit": 2,
+      "original_scalar_output_available": false
+    },
+    "multiple": {
+      "original_python_exit": 2,
+      "native_exit": 2,
+      "original_scalar_output_available": false
+    },
+    "empty": {
+      "original_python_exit": 0,
+      "native_exit": 2,
+      "original_scalar_output_available": false
+    }
+  }
+}
