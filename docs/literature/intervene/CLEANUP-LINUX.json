@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "recorded_utc": "2026-12-06T05:00:23.728370+00:00",
+  "published_commit": "7d7d6b21b9ec41f5f78371954d1b8aaab2355aaa",
+  "removed_root": "/tmp/omicsmatic-intervene065-20261206",
+  "immediate_children": [
+    "ORIGINAL-COMPARISON.json",
+    "ORIGINAL-FINAL.json",
+    "ORIGINAL-LIMITS.json",
+    "P013-REFERENCE-GCS.json",
+    "RELEASES.json",
+    "RUNTIME-AFTER-CONTROLS.json",
+    "RUNTIME-FINAL.json",
+    "RUNTIME.json",
+    "SECONDARY-REFERENCE-GCS.json",
+    "SETUP-DIAGNOSTIC.json",
+    "installer-replay",
+    "oci-layout",
+    "original.tar.gz",
+    "original_compare.py",
+    "original_exec.py",
+    "original_limits.py",
+    "original_order.R",
+    "original_setup.py",
+    "p013",
+    "p013-secondary",
+    "p046",
+    "p046-inputs",
+    "packaged-intervene-final.jar",
+    "packaged-intervene.jar",
+    "paper.xml",
+    "pdf-check",
+    "prepare_oci.py",
+    "prepare_p013_windows.py",
+    "pristine-controls",
+    "probes",
+    "qualified-controls",
+    "qualified-refusals",
+    "reference_gcs.py",
+    "registry",
+    "rootfs-diff.json",
+    "seven",
+    "source",
+    "synthetic"
+  ],
+  "descendant_counts": {
+    "directories": 3104,
+    "regular_files": 31154,
+    "symlinks": 1906
+  },
+  "postcheck_root_absent": true,
+  "guard_checks": [
+    "Exact owner and physical paths for the scratch, private studies and runtime",
+    "Each descendant on the same filesystem with matching uid",
+    "No nested mount or Git metadata",
+    "No accessible owner process cwd, fd, executable or mapped file in the target",
+    "Symlink-safe removal, no processes signalled"
+  ],
+  "login_service_procfs_permissions": {
+    "same_user_tasks_with_protected_proc_records": {
+      "3653702": "systemd",
+      "3653708": "(sd-pam)",
+      "3844013": "sshd",
+      "3844651": "sshd",
+      "3845282": "sshd"
+    },
+    "scope": "Host ptrace restrictions hide these independently identified systemd login manager, PAM and SSH service records. All other same-UID processes passed membership checks."
+  },
+  "free_bytes_before": 1708056559616,
+  "free_bytes_after": 1711300341760,
+  "measured_change_bytes": 3243782144,
+  "measurement": "Filesystem available bytes bracketing only this Intervene scratch removal on the Linux host. The separate P046 reference cleanup has its own measurement.",
+  "runtime": {
+    "preserved": "/home/joehanesr/.local/opt/omicsmatic/intervene/0.6.5",
+    "complete_inventory_checked_before_and_after": true,
+    "runtime_manifest_sha256": "418ab353113f9452cea019ff98d5a5664c45697807d9d470ce30e8ed7bd49fa4",
+    "rootfs_entries": 33270,
+    "installed_conda_package_records": 171,
+    "recovery": "tools/literature/intervene/original_setup.py and docs/literature/intervene/{RUNTIME.json,ORIGINAL.md} at the published commit"
+  },
+  "real_study_outputs": {
+    "preserved": "/home/joehanesr/omicsmatic-private/analyses/intervene065-20261206",
+    "all_files_rehashed_before_and_after": true,
+    "manifest_sha256": "e5c03493aa4829a4b3cb224b8409244e981c858d594fe3e0ccfd224d43012b90",
+    "logical_files": 171,
+    "unique_payloads": 69,
+    "unique_bytes": 37052523
+  },
+  "public_reference_generations_previously_read_back_and_staged_bytes_rechecked": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/intervene/P013-mm9-summits-v1/OSKM48hrOCT4_summits.bed",
+      "generation": "1796531769424223",
+      "bytes": 10086950,
+      "sha256": "2789c8ed63287afd2f80747a1f5cc993afda71fcbee4ac1ad4bb70ffcdef5a3f"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/intervene/P013-mm9-summits-v1/OSKM48hrSOX2_summits.bed",
+      "generation": "1796531881578738",
+      "bytes": 26613532,
+      "sha256": "d6b9341cc8ce8da1ad305ad94d819aa07ccc27ab17757206151b881425ee5672"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/intervene/P013-mm9-summits-v1/OSKM48hrKLF4_summits.bed",
+      "generation": "1796531997207664",
+      "bytes": 9384905,
+      "sha256": "786add05067c8b6bb981f85164851f5b7215be760638a2405e35220c33bf3c5f"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/intervene/P013-mm9-summits-v1/OSKM48hrcMYC_summits.bed",
+      "generation": "1796532095818350",
+      "bytes": 2180418,
+      "sha256": "151c6a709ec02461abe6fddce2ebda91d3d973134a3ffc45ab11fd16ba036524"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/intervene/P013-coordinate-resources-v1/GSE101905_all_chip_peak_calls.xlsx",
+      "generation": "1796532155240097",
+      "bytes": 30785105,
+      "sha256": "492963cd4138cb1701c46ca83789a35d8f2bd175cf8174551fc144ea8560c02d"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/intervene/P013-coordinate-resources-v1/mm10.chrom.sizes",
+      "generation": "1796532244305647",
+      "bytes": 1405,
+      "sha256": "55463d59f400b2c8260d100f4b521800ee773fa9711fe3f6dad9c7887db2574f"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/intervene/P013-coordinate-resources-v1/mm9.chrom.sizes",
+      "generation": "1796532275190846",
+      "bytes": 584,
+      "sha256": "5737a0a2a5eb712bba0e33565e8d6f2c68c9b89bcfa992dc22da0c8def5e8dce"
+    }
+  ],
+  "synthetic_control_recovery": "tools/literature/intervene/original_compare.py, original_order.R and original_limits.py at the published commit",
+  "real_comparison_sha256": "9c76d0c711f4fda578287c20d54749a165950132f69fa1f5011a120c35027d63"
+}

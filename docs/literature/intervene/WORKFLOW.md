@@ -32,3 +32,7 @@ The published Java build and Intervene 0.6.5 agreed across 13 paired comparisons
 **SKIP3 (exit 3)** identifies a missing or unreadable input. Supply the indicated BED file. These two Java operations run without a separate Python, R or BEDTools installation. For an independent upstream comparison, use the pinned environment documented in the original-software guide. [Original environment and checks](ORIGINAL.md)
 
 **FAIL2 (exit 2)** identifies a malformed BED, conflicting option, incompatible coordinate, or output problem. Check the specific diagnostic and select a new output directory. For a scientific discrepancy, retain the input order, original coordinates and complete `intersections.tsv`, then compare the saved BED records for the affected mask. [Full software comparison](ORIGINAL-COMPARISON.json)
+
+## Retained results and cleanup
+
+The authorized Linux host retains six computed study result bundles under `/home/joehanesr/omicsmatic-private/analyses/intervene065-20261206`. Their manifest identifies 171 logical files. The private original runtime remains available for replay. After publication, the retained outputs and all 33,270 runtime entries passed full verification. Temporary build, replay and reference files were retired. [Linux cleanup](CLEANUP-LINUX.json) · [Windows cleanup](CLEANUP-WINDOWS.json) · [P046 reference restoration](P046-REFERENCE-CLEANUP.json)
