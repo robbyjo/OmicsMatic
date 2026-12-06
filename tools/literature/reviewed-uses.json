@@ -12373,11 +12373,17 @@
       "doi": "10.1038/s41588-026-02748-y",
       "tool_id": "stereo-saw",
       "evidence_paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55",
-      "use_summary": "Processed Stereo-seq reads with the SAW pipeline for mapping, expression counting and cell segmentation. Stereopy conversion to h5ad, CellTypist label transfer and COMMOT communication inference were performed as subsequent, distinct stages.",
-      "implementation_scope_note": "The SAW edition, reference build, alignment/counting/segmentation options and full sample-specific settings are not reported in this paragraph. Space Ranger processes the separate Visium data; do not attribute that execution or downstream file conversion to SAW. Source/license/runtime availability requires a separate review before installation or analysis.",
+      "use_summary": "Mapped reads, counted molecules and segmented human craniofacial Stereo-seq tissue.",
+      "implementation_scope_note": "The C01939A4 section supplied 32,841,794 positive entries at bin50. Count reconstruction and rebinning can be checked at that resolution. The public Dryad record lists the finer GEFs, but its data stream was unavailable during validation. Historical raw reads require EGA access.",
       "usage_context": "stereo-seq-mapping-counting-segmentation",
       "version_reported_near_name": null,
-      "supporting_evidence": []
+      "supporting_evidence": [],
+      "analysis_role": "Spatial gene quantification and human facial tissue segmentation",
+      "source_role_qualification": {
+        "record": "docs/literature/saw/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/saw/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/saw/STUDY-COMPARISON.json"
+      }
     },
     {
       "pmcid": "PMC13649600",
@@ -12399,11 +12405,17 @@
       "doi": "10.1038/s41588-026-02737-1",
       "tool_id": "stereo-saw",
       "evidence_paragraph_sha256": "e2c6f98e5541a60faa48a5498ea4c082d1daa727103b49f2db92c7a1d21e8d88",
-      "use_summary": "Processed adrenal Stereo-seq sequencing data with SAW7.0.0 using the GRCh38 reference. The resulting tissue.gef expression data at bin_size40 and adjusted.cellbin.gef segmented-cell expression data were used for subsequent conversion to Seurat objects.",
-      "implementation_scope_note": "Detailed mapping, filtering and segmentation settings and the exact reference bundle are not stated. bin_size40 describes the reported binned output; no physical size or alignment setting is inferred. Stereopy1.1.0 and the separate h5ad2rds.R script perform the downstream conversion. Preserve binned versus segmented-cell data and the declared GRCh38 identity.",
+      "use_summary": "Processed human adrenal Stereo-seq against GRCh38 with SAW 7.0.0 and supplied tissue and adjusted cell-bin expression for downstream analyses.",
+      "implementation_scope_note": "The GRCh38 study released three human adrenal tissue GEMs containing 311,944,347 bin1 rows and 449,170,140 UMIs. They yield 212,370,650 gene/bin40 entries and 268,597 occupied bins. Native summaries cover 373,961 adjusted cells. Independent checks against the published atlas use 225,177 shared cells. On the 7.0.1 image tile, six of 276 historical interior centres matched exactly and none matched both centre and UMI count. Historical FASTQs require controlled access and the study did not deposit its binary cell masks.",
       "usage_context": "adrenal-stereo-seq-processing",
       "version_reported_near_name": "7.0.0",
-      "supporting_evidence": []
+      "supporting_evidence": [],
+      "analysis_role": "Human adrenal spatial expression quantification",
+      "source_role_qualification": {
+        "record": "docs/literature/saw/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/saw/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/saw/STUDY-COMPARISON.json"
+      }
     },
     {
       "pmcid": "PMC13553300",

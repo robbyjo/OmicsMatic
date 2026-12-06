@@ -1,3 +1,17 @@
+# SAW spatial expression and original workflow
+
+250 papers · 572 named tools · 322 validated families (91 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 229 missing labels.
+
+Native Java quantifies square-bin gene, molecule and exon counts from GEM or bin1 GEF and summarizes cell expression from GEF or H5AD. The original 7.0.1 Linux tools provide single-lane PE+Q40 mapping and counting, tissue quantification, image registration, segmentation and cell assignment. A 200,000-read-pair mouse kidney control matched all 138,690 mapped alignments, and the full 26,460 × 26,460 registered image and mask matched the original. The C01939A4 section supplied 32,841,794 positive entries at bin50. Count reconstruction and rebinning can be checked at that resolution. The public Dryad record lists the finer GEFs, but its data stream was unavailable during validation. Historical raw reads require EGA access. The GRCh38 study released three human adrenal tissue GEMs containing 311,944,347 bin1 rows and 449,170,140 UMIs. They yield 212,370,650 gene/bin40 entries and 268,597 occupied bins. Native summaries cover 373,961 adjusted cells. Independent checks against the published atlas use 225,177 shared cells. On the 7.0.1 image tile, six of 276 historical interior centres matched exactly and none matched both centre and UMI count. Historical FASTQs require controlled access and the study did not deposit its binary cell masks.
+
+**Warnings and required actions**
+
+Bin local expression coordinates on the original grid. Add the recorded chip offsets when joining positions to chip-space barcode read counts, and use masks, registered images and assemblies from the same section. P117 reports 7.0.0. The official registry supplied 7.0.1 for comparison. For multiple lanes, perform deduplication jointly before counting under the original workflow. SKIP3 identifies missing source files or runtime. For FAIL2, check component diagnostics and the declared input matrix type before retrying in a fresh output directory.
+
+[Command and comparison results](../../literature/saw/README.md)
+
+---
+
 # ggraph network geometry and original figures
 
 250 papers · 572 named tools · 321 validated families (90 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 230 missing labels.

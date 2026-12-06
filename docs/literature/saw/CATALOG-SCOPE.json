@@ -1,0 +1,181 @@
+{
+  "jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
+  "jar_bytes": 251160688,
+  "source_commit": "bb58b59731d08d3a75d61eecf58b44aeec90886e",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "c9ba2aff5999ade392840e1eb3c517d084a77039338af994d5e4ef43574eafee",
+    "src/main/java/org/jlinalg/cli/SawCellSummary.java": "6ee3819563f7727377cfd6f7f41e355544979ddb47ee7875184a86f6b0cd945b",
+    "src/main/java/org/jlinalg/cli/SawCgefCells.java": "a4dc0d2e72ac5513596668737a5a59ea6463751ce76cff1f58e87c0c7f580660",
+    "src/main/java/org/jlinalg/cli/SawCli.java": "cc1dd53e2f1bfb16eeb646e89ed00de5270517696b34c55d3374c31d2ee409d1",
+    "src/main/java/org/jlinalg/cli/SawH5adCells.java": "c01b8adbd67f67b59c24b67c339725830513ffb313c5d22a44a1734265aee6f3",
+    "src/main/java/org/jlinalg/cli/SawNative.java": "2462498f6171fdee34e7e74837dd4cd8d07843e995f832eeb019a2c7478dd1d9",
+    "src/main/java/org/jlinalg/cli/SawNativeBins.java": "443fd04657c107bbac48793fd5d74e78ddd8e1586a2a64c34bccef43c3691393",
+    "src/main/java/org/jlinalg/cli/SawNativeGef.java": "5a7294ac078e21de67021326cce15aaded881f269ef0ac1469d13a1783c87d6e",
+    "src/main/java/org/jlinalg/cli/SawOriginal.java": "73c4f56a95abb0e3c5699f0b5edf868f4fc437302f0f7d34bddcdc9144f8493c",
+    "src/main/resources/org/jlinalg/saw/original.py": "876fc4f25d3127048633775ccd3b250e007c93149bb83851bd97c90e9f0d50ab",
+    "src/main/resources/org/jlinalg/saw/release.json": "84d8daeede3dfc8b43b35ad6499c3a1b2db50138382c29d6f4bb5fe742e6eb2d",
+    "src/main/resources/org/jlinalg/saw/segment.py": "37ed5d8bd5a30c507ee5bd3ff132530e04880a89d1df4e0b4cdd72e9ffcdd7c2",
+    "src/test/java/org/jlinalg/cli/SawCellSummaryTest.java": "369af783938f68eb866384c768392a8c01602ab695261dde9159019f4a0f7f77",
+    "src/test/java/org/jlinalg/cli/SawNativeTest.java": "215b7771769c5e41b167192cd8c8f41977ca84302ede00bc9571675621c09d7c",
+    "src/test/resources/saw/bin1-tiny.gef": "0dec9d5721f9d76a5c1b41676c0744f6f5e3ceb601fdb3f87b5c31e22e1f7bc2"
+  },
+  "public_commands": [
+    "saw bin-expression",
+    "saw cell-summary",
+    "saw map-count-original",
+    "saw count-original",
+    "saw bin-original",
+    "saw segment-original",
+    "saw cells-original",
+    "saw tissue-original",
+    "saw register-original"
+  ],
+  "native_commands": [
+    "saw bin-expression",
+    "saw cell-summary"
+  ],
+  "upstream_commands": [
+    "saw map-count-original",
+    "saw count-original",
+    "saw bin-original",
+    "saw segment-original",
+    "saw cells-original",
+    "saw tissue-original",
+    "saw register-original"
+  ],
+  "native_controls": {
+    "original_bin_cases": 16,
+    "published_kidney_gene_bins": 151770,
+    "kidney_cell_and_adjusted_umi": [
+      50226213,
+      92852388
+    ]
+  },
+  "original_controls": {
+    "source_operations": {
+      "bin": {
+        "actual_jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+        "bins.gef": "hdf"
+      },
+      "cells": {
+        "actual_jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+        "cellbin.gef": "hdf",
+        "adjusted.cellbin.gef": "hdf"
+      },
+      "count": {
+        "actual_jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
+        "annotated.bam": "bam",
+        "raw.gef": "hdf",
+        "count-summary.tsv": "table",
+        "saturation.tsv": "table"
+      },
+      "map": {
+        "actual_jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+        "annotated.bam": "bam",
+        "raw.gef": "hdf",
+        "count-summary.tsv": "table",
+        "saturation.tsv": "table",
+        "mapped.bam": "bam",
+        "barcode-reads-counts.tsv": "table",
+        "mapping-summary.txt": "STAR metrics",
+        "cid-stats.txt": "table",
+        "CIDCount.txt": "table"
+      },
+      "registration": {
+        "actual_jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
+        "registered.ipr": "Registered image or IPR",
+        "registered-image.tif": "Registered image or IPR",
+        "registered-tissue-mask.tif": "Registered image or IPR"
+      },
+      "segment": {
+        "actual_jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+        "cell-mask.tif": "tiff"
+      },
+      "tissue-dnb": {
+        "actual_jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
+        "tissue.gef": "hdf",
+        "tissuecut.stat": "table",
+        "tissue-bins.gef": "hdf"
+      },
+      "tissue-expression": {
+        "actual_jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+        "tissue.gef": "hdf",
+        "tissuecut.stat": "table",
+        "tissue-bins.gef": "hdf",
+        "detected-tissue-mask.tif": "tiff"
+      },
+      "tissue-masked": {
+        "actual_jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
+        "tissue.gef": "hdf",
+        "tissuecut.stat": "table",
+        "tissue-bins.gef": "hdf"
+      }
+    },
+    "immutable_references": 13,
+    "mouse_lane_read_pairs": 200000,
+    "mouse_mapped_bam_records": 138690
+  },
+  "study_controls": {
+    "P094_retained_count_entries": 32841794,
+    "P117": {
+      "source_rows": 311944347,
+      "occupied_gene_bins": 212370650,
+      "occupied_bins": 268597,
+      "umi": 449170140,
+      "exon": 404617594,
+      "cells": 373961,
+      "atlas_cells": 225177,
+      "matrix_entries_compared": 4787589398
+    },
+    "study_reference_objects": 9,
+    "historical_raw_mapping_replayed": false
+  },
+  "actual_study_producers": {
+    "whole_study_jar": "23015c89c83a48574fecf22d723bf163f7422f6c3987ff0b283c08a5e8eff6df",
+    "tile_jar": "9a21e1bab94db2f140bf03726b07c04118a0986281430108729808a02314c72d",
+    "native_class_entries_compared": 15
+  },
+  "native_bin_science_jar": "9a21e1bab94db2f140bf03726b07c04118a0986281430108729808a02314c72d",
+  "evidence_sha256": {
+    "PAPERS-SOURCE-ROLES.json": "e039a91edf8860f44a401c118b6078661e91fb6c6b28eda779c090d07638b165",
+    "BUILD.json": "005114812e79e6c02c37d07527a8228aaec277ba416f4021521a478da64d1c75",
+    "NATIVE-COMPARISON.json": "0d3f79a159fa7927c5d348ccd032d5797ebdafa94f7898e683fc86611cdfb981",
+    "NATIVE-PUBLISHED.json": "a8166169edccce15fd7311b43c79191e8b95e254199e6ec7bdee84133f4aa1fe",
+    "CELLBIN-CONTROLS.json": "ff235fe62909109220e05be51a7e5e35d15f49b0417ec554c87883246457aab7",
+    "PRODUCER-COMPARISON.json": "9e748fddb6b63299ca096f704048632a8c2146637a772d18c9aae0a9592431ee",
+    "STUDY-TILE.json": "9116d753fecf60c12cf2513d9cb404901596eb511b15758b0551d412d6ed93d7",
+    "ORIGINAL-RUNTIME.json": "d1868a6bd97ee9158706eb4c162372cd8078bdfa0625f39614754089c0ed13e6",
+    "ORIGINAL-DIAGNOSTICS.json": "4b0cb19ab0cbadf4f6fbdb28e3dbb0ebe87b0510ebed85dfb12f6a8ad3e56436",
+    "ORIGINAL-REFERENCES.json": "0b7baa14451908e1583156f66d535965db6f93fff44f354006ae5fa1d8091bbc",
+    "ORIGINAL-COMPARISON.json": "64f278e92f687acfcfd26fe2e182d735ca907b027b7b9d85eacbf759f0828f56",
+    "STUDY-COMPARISON.json": "5aeb7f737ad1d63ec8d6f8249413ce52834f1e76b68ecf5c1cc535007385001f",
+    "STUDY-REFERENCES.json": "c0a11bef9eea112b76a02fdb381c58d72a7ab631ea04b12c4b4c2b68f91cc01e"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 322,
+    "native": 91,
+    "upstream": 231,
+    "missing_labels": 229,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "c371465f4fa05e79906f75c39bf62fa7fadaefb3",
+  "source_role_record": "docs/literature/saw/PAPERS-SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "Native Java quantifies square-bin gene, molecule and exon counts from GEM or bin1 GEF and summarizes cell expression from GEF or H5AD. The original 7.0.1 Linux tools provide single-lane PE+Q40 mapping and counting, tissue quantification, image registration, segmentation and cell assignment. A 200,000-read-pair mouse kidney control matched all 138,690 mapped alignments, and the full 26,460 × 26,460 registered image and mask matched the original.",
+  "required_actions": "Bin local expression coordinates on the original grid. Add the recorded chip offsets when joining positions to chip-space barcode read counts, and use masks, registered images and assemblies from the same section. P117 reports 7.0.0. The official registry supplied 7.0.1 for comparison. For multiple lanes, perform deduplication jointly before counting under the original workflow. SKIP3 identifies missing source files or runtime. For FAIL2, check component diagnostics and the declared input matrix type before retrying in a fresh output directory.",
+  "paper_notes": {
+    "P094": "The C01939A4 section supplied 32,841,794 positive entries at bin50. Count reconstruction and rebinning can be checked at that resolution. The public Dryad record lists the finer GEFs, but its data stream was unavailable during validation. Historical raw reads require EGA access.",
+    "P117": "The GRCh38 study released three human adrenal tissue GEMs containing 311,944,347 bin1 rows and 449,170,140 UMIs. They yield 212,370,650 gene/bin40 entries and 268,597 occupied bins. Native summaries cover 373,961 adjusted cells. Independent checks against the published atlas use 225,177 shared cells. On the 7.0.1 image tile, six of 276 historical interior centres matched exactly and none matched both centre and UMI count. Historical FASTQs require controlled access and the study did not deposit its binary cell masks."
+  }
+}

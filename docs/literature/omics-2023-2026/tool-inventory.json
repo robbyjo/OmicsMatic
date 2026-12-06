@@ -37345,18 +37345,50 @@
     "name": "SAW",
     "pattern": "(?-i:\\bSAW\\b)",
     "role": "Stereo-seq mapping, counting and segmentation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Uppercase SAW is the named Stereo-seq pipeline. P117 reports7.0.0/GRCh38; P094 leaves its edition unstated. Source, license and runtime require separate review before permitted installation.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SawCli.java",
+    "coverage_note": "Native Java quantifies square-bin gene, molecule and exon counts from GEM or bin1 GEF and summarizes cell expression from GEF or H5AD. The original 7.0.1 Linux tools provide single-lane PE+Q40 mapping and counting, tissue quantification, image registration, segmentation and cell assignment. A 200,000-read-pair mouse kidney control matched all 138,690 mapped alignments, and the full 26,460 × 26,460 registered image and mask matched the original.",
     "paper_count": 2,
     "papers": [
       "P094",
       "P117"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Uppercase SAW is the named Stereo-seq pipeline. P117 reports7.0.0/GRCh38; P094 leaves its edition unstated. Source, license and runtime require separate review before permitted installation.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SawCli.java",
+    "implementation_scope": "Native Java quantifies square-bin gene, molecule and exon counts from GEM or bin1 GEF and summarizes cell expression from GEF or H5AD. The original 7.0.1 Linux tools provide single-lane PE+Q40 mapping and counting, tissue quantification, image registration, segmentation and cell assignment. A 200,000-read-pair mouse kidney control matched all 138,690 mapped alignments, and the full 26,460 × 26,460 registered image and mask matched the original.",
+    "validation_note": "Bin local expression coordinates on the original grid. Add the recorded chip offsets when joining positions to chip-space barcode read counts, and use masks, registered images and assemblies from the same section. P117 reports 7.0.0. The official registry supplied 7.0.1 for comparison. For multiple lanes, perform deduplication jointly before counting under the original workflow. SKIP3 identifies missing source files or runtime. For FAIL2, check component diagnostics and the declared input matrix type before retrying in a fresh output directory.",
+    "public_commands": [
+      "saw bin-expression",
+      "saw cell-summary",
+      "saw map-count-original",
+      "saw count-original",
+      "saw bin-original",
+      "saw segment-original",
+      "saw cells-original",
+      "saw tissue-original",
+      "saw register-original"
+    ],
+    "native_commands": [
+      "saw bin-expression",
+      "saw cell-summary"
+    ],
+    "upstream_commands": [
+      "saw map-count-original",
+      "saw count-original",
+      "saw bin-original",
+      "saw segment-original",
+      "saw cells-original",
+      "saw tissue-original",
+      "saw register-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/saw/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/saw/PAPERS-SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/saw/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "stereopy",
