@@ -116,6 +116,19 @@ final class FollowupSupport {
             }
         }
     }
+    static void removeTree(Path root) throws IOException {
+        if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) return;
+        Files.walkFileTree(root,new SimpleFileVisitor<>() {
+            @Override public FileVisitResult visitFile(Path file, java.nio.file.attribute.BasicFileAttributes attrs) throws IOException {
+                Files.delete(file); return FileVisitResult.CONTINUE;
+            }
+            @Override public FileVisitResult postVisitDirectory(Path dir, IOException error) throws IOException {
+                if (error != null) throw error;
+                Files.delete(dir); return FileVisitResult.CONTINUE;
+            }
+        });
+    }
+
     static void table(Path file,List<String> header,List<String[]> rows) throws IOException {
         try(var out=Files.newBufferedWriter(file)) {
             row(out,header.toArray(String[]::new)); for(String[] row:rows) { if(row.length!=header.size())throw new IOException("Internal table width mismatch"); row(out,row); }

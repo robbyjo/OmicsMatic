@@ -55,19 +55,6 @@ final class NanoSeqCli {
         return file;
     }
 
-    static void removeTree(Path root) throws IOException {
-        if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) return;
-        Files.walkFileTree(root,new SimpleFileVisitor<>() {
-            @Override public FileVisitResult visitFile(Path file, java.nio.file.attribute.BasicFileAttributes attrs) throws IOException {
-                Files.delete(file); return FileVisitResult.CONTINUE;
-            }
-            @Override public FileVisitResult postVisitDirectory(Path dir, IOException error) throws IOException {
-                if (error != null) throw error;
-                Files.delete(dir); return FileVisitResult.CONTINUE;
-            }
-        });
-    }
-
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || (args.length == 1 && Set.of("help","--help","-h").contains(args[0]))) {
             out.print(HELP); return 0;
@@ -108,14 +95,14 @@ final class NanoSeqCli {
                     code[0] = 2;
                     warnings.add("FAIL2. " + e.getMessage() + ". Check the scientific inputs, options, and available upstream logs, then retry in a new output directory.");
                 } finally {
-                    removeTree(work);
+                    FollowupSupport.removeTree(work);
                 }
                 if (code[0] == 0) {
                     try (var list = Files.list(products)) {
                         for (Path file : list.toList()) Files.move(file,stage.resolve(file.getFileName()));
                     }
                 }
-                removeTree(products);
+                FollowupSupport.removeTree(products);
                 String status = switch (code[0]) {
                     case 3 -> "skipped"; case 2 -> "failed";
                     default -> warnings.isEmpty() ? "completed" : "completed-with-warnings";
