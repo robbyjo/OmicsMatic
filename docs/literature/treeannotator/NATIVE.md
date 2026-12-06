@@ -1,0 +1,23 @@
+# Posterior clades and tree heights
+
+The native command selects the sampled tree with the greatest log clade credibility and reports the contribution of every retained tree. It reads rooted, bifurcating posterior trees from a NEXUS TREES block, including its TRANSLATE table, or from a sequence of semicolon-terminated Newick trees. It detects gzip compression from the file header. Each retained tree must have the same distinct taxa.
+
+```text
+omicsmatic treeannotator summarize --trees primate-mtDNA.trees --burnin-percent 10 --heights ca --out primate-mcc
+```
+
+Burn-in defaults to zero. The command drops the first floor(percent × input trees / 100) trees in file order. A clade's posterior is the fraction of the retained trees in which its entire descendant taxon set occurs at a node. The score sums the log posterior probabilities of internal clades, including the root. Among trees that have exactly the same maximum floating-point score, the first retained occurrence wins. The command reports the tie count and both input and post-burn-in tree ordinals.
+
+| Output | Quantity |
+| --- | --- |
+| `clades.tsv` | Every observed clade, including tips and root. Each row carries a sorted taxon list in JSON, count, posterior, conditional mean, median, shortest 95% interval and range of tree heights. |
+| `tree-scores.tsv` | Per-tree log clade credibility in retained file order, with its original NEXUS tree name or generated one-based Newick ordinal. |
+| `target-nodes.tsv` | Each selected node and its parent, clade, posterior, original sampled height, output height, conditional distribution and, in CA mode, common-ancestor distribution. The node numbers are zero-based preorder identifiers local to this output. |
+| `target.nwk` | The selected rooted topology, original translated tip names, internal posterior annotations and branch lengths calculated from the selected heights. |
+| `manifest.yaml` | Selected tree ordinal and name, maximum score, number of exact ties, counts and warning messages. |
+
+**Choosing a height.** `keep` retains the selected sample's branch-derived node heights. `mean` and `median` condition on observations of the exact clade. The default `ca` uses its most recent common ancestor in *every* retained tree, including those where it subtends additional tips. The 95% interval contains round(0.95 × draws) sorted values, choosing the first shortest interval. Conditional height summaries can yield a negative output branch. The command preserves the value and records a warning. The Java implementation derives heights from cumulative input branch lengths using the most distant tip as height zero, which preserves heterochronous sample ages. It uses BEAST2's default length of `0.001f` when a length is omitted.
+
+**Version and input scope.** The native options follow BEAST 2.6.7. The original 2.6.0 command accepts a literal `-heights keep` but computes common-ancestor heights. With nonzero burn-in, BEAST 2.6.0 also includes unused zero-initialized slots in its CAheight metadata even though its output branches use the retained-tree heights. BEAST 2.6.7 uses the retained draws for both. The numerical comparison tests both original behaviors and preserves the measured differences. Native output includes the height fields listed above. Other node or branch metadata, including discrete states and rate distributions, can be summarized with the release-matched original command. Multichild or single-child nodes, sampled ancestors (tips exactly at parental height), explicitly unrooted trees and negative input branch lengths produce diagnostics. [BEAST 2.6.0 TreeAnnotator](https://github.com/CompEvol/beast2/blob/v2.6.0/src/beast/app/treeannotator/TreeAnnotator.java) · [BEAST 2.6.7 TreeAnnotator](https://github.com/CompEvol/beast2/blob/v2.6.7/src/beast/app/treeannotator/TreeAnnotator.java) · [CladeSystem](https://github.com/CompEvol/beast2/blob/v2.6.7/src/beast/app/treeannotator/CladeSystem.java) · [TreeParser](https://github.com/CompEvol/beast2/blob/v2.6.7/src/beast/util/TreeParser.java)
+
+The independent oracle uses the original releases' NEXUS parser and CladeSystem on two publicly released primate mitochondrial posterior tree sets, which include *Homo sapiens*. It compares the exported MCC topology, branch lengths and available height annotations, as well as all posterior clade counts and per-tree scores. Exact input and producer digests, validation dimensions and errors are recorded in the comparison. [Numerical comparison](NATIVE-COMPARISON.json) · [Primate tutorial posterior files](https://github.com/Taming-the-BEAST/Introduction-to-BEAST2/tree/5bd82fa6a0dae938934a52b031922a640972b3b0/precooked_runs)

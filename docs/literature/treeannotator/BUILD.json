@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "c3e0605055619f5234febff7c74f3decbb8b9d8e",
+  "jar_sha256": "29b98ae57951f99ca6e807a8e707ff5f26caf56307d56daaebb4749f1cd68f2a",
+  "jar_bytes": 251464598,
+  "implementation_files": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "a98229710d9d8b9aca059265e17fc45d83c31fbcce92731f7ee74b6509956c59",
+    "src/main/java/org/jlinalg/cli/TreeAnnotatorCli.java": "76cf15196ed22c3977f6234c606ceb0b46fc6efd8a83a6310466ae1ba30d5059",
+    "src/main/java/org/jlinalg/cli/TreeAnnotatorNative.java": "385a803ffda80b2e1f804ec5a46e35f385f9f53e0b4a0c612d24bc10b6d8a2f7",
+    "src/main/java/org/jlinalg/cli/TreeAnnotatorNativeTrees.java": "9f1a88779f1357cbfdc1ea8e7a904e6de4e8da98e07071a456029d81745d3f6c",
+    "src/test/java/org/jlinalg/cli/TreeAnnotatorCliTest.java": "a5b8b16b93f4c8010c7b0af968a28aa9713aa4f15c2f41cec2e9ab7cd91c289c",
+    "src/test/java/org/jlinalg/cli/TreeAnnotatorNativeTest.java": "4bbe7d2f54d6aa2248988b28475a59979f8de29b990c7ad007ec0aa2f488ec1d"
+  },
+  "verified_packaged_entries": {
+    "org/jlinalg/cli/JLinAlgCli.class": "707a7df35a16108b63d7cfa23b61261f68ff251b43baf750641ace330aa53c8d",
+    "org/jlinalg/cli/TreeAnnotatorCli.class": "773bb22b681ef6788990bc92bb5dc220861c0a06e974c71342b82c8a130f61bc",
+    "org/jlinalg/cli/TreeAnnotatorNative.class": "7c211d729f0a8e5e839e76a24e3e1306d6b417ca06210e3349462db333166b91",
+    "org/jlinalg/cli/TreeAnnotatorNative$Draws.class": "88e0955726b129c3c58a3cbb31f83685219219fe9f5e56baa0d98ebe3ae5b02e",
+    "org/jlinalg/cli/TreeAnnotatorNative$Maximum.class": "c428312cb711b3d880990b4207ed674331ab25063887f3e7ae4aa079fae0a679",
+    "org/jlinalg/cli/TreeAnnotatorNative$Posterior.class": "b573a6007295fe57c72f4f1bf5d383100d5ca3d2654589cda7c9d1cd16f136e0",
+    "org/jlinalg/cli/TreeAnnotatorNative$Sample.class": "245820205b77703cf601225ce15b28374647d0e5d013dfe7fca9267b8192e386",
+    "org/jlinalg/cli/TreeAnnotatorNative$Stats.class": "e4b80e835397ca67536509432c379f47b891104f7a0148486117b7595b59c328",
+    "org/jlinalg/cli/TreeAnnotatorNativeTrees.class": "6ba2b1644a39a044850b1694ee7c2749d2633270bb8aea8becbef286318d577a",
+    "org/jlinalg/cli/TreeAnnotatorNativeTrees$Visitor.class": "987bba4f086a9e2ebbe75f4c0d7bbb1e13bc17b3f5eadeccf1bfd12332fe67f2"
+  },
+  "unit_and_regression_test_counts": {
+    "org.jlinalg.cli.TreeAnnotatorCliTest": 5,
+    "org.jlinalg.cli.TreeAnnotatorNativeTest": 5,
+    "org.jlinalg.phylogeny.NewickReaderTest": 19,
+    "org.jlinalg.phylogeny.NewickTreeTest": 38
+  },
+  "packaged_commands": [
+    "summarize",
+    "summarize-original"
+  ],
+  "windows_checks": {
+    "status": "PASS",
+    "jar_sha256": "29b98ae57951f99ca6e807a8e707ff5f26caf56307d56daaebb4749f1cd68f2a",
+    "first_native_input_index": 101,
+    "retained_gzipped_tree_count": 901,
+    "originals": {
+      "2.6.0": {
+        "annotated_bytes": 9857,
+        "affected_run_warned": true
+      },
+      "2.6.7": {
+        "annotated_bytes": 10179,
+        "affected_run_warned": false
+      }
+    },
+    "missing_runtime_exit": 3,
+    "invalid_burnin_exit": 2,
+    "overwrite_protection": true
+  },
+  "jdk": "Temurin 21.0.4",
+  "gradle": "9.7.1",
+  "hosted_actions_used": false,
+  "rebuild": "gradlew test --tests 'org.jlinalg.cli.TreeAnnotator*Test' --tests 'org.jlinalg.phylogeny.Newick*Test' executableJar"
+}
