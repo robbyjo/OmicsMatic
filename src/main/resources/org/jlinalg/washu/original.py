@@ -30,13 +30,13 @@ def identity(path):
 TRACK_TYPES = {"ruler","hic","bigwig","bigbed","bed","bedgraph","categorical","longrange","refbed","qbed","bedcolor","methylc","genomealign","bigchain","geneannotation"}
 
 
-def file_in_root(root, name):
+def file_in_root(root, name, required=True):
     if not isinstance(name,str) or not name or urlsplit(name).scheme or urlsplit(name).netloc:
         raise ValueError("Supply locally restored track URLs relative to --track-root")
     f = (root / name).resolve()
     if not f.is_relative_to(root):
         raise ValueError("Track or index is outside --track-root: "+name)
-    if not f.is_file() or f.stat().st_size==0:
+    if required and (not f.is_file() or f.stat().st_size==0):
         raise FileNotFoundError("Restore the local track or its index: "+str(f))
     return f
 
@@ -63,7 +63,7 @@ def session(options):
         if not any(t.get("type", "").lower() == "ruler" for t in visible):
             visible = [{"type":"ruler", "name":"Ruler"}, *visible]
         state = {"genomeName":options["genome"], "displayRegion":options["region"],
-                 "trackLegendWidth":160, "isShowingNavigator":True}
+                 "isShowingNavigator":True}
     if not visible or not all(isinstance(t, dict) for t in visible):
         raise ValueError("No track objects in the selected hub or session")
     omitted = []
@@ -91,12 +91,12 @@ def session(options):
                 url = entry["url"]
                 if url in aliases or urlsplit(url).scheme not in {"http","https"}:
                     raise ValueError("Duplicate or non-HTTP original URL in --url-map")
-                aliases[url] = file_in_root(root, entry["path"])
+                aliases[url] = file_in_root(root, entry["path"], required=False)
     def restore(url):
         if isinstance(url, str) and urlsplit(url).scheme in {"http","https"}:
             if url not in aliases:
                 raise FileNotFoundError("Restore this original URL under --track-root and add it to --url-map: " + url)
-            return aliases[url]
+            return file_in_root(root, str(aliases[url]))
         return file_in_root(root, url)
     display = []
     routes = {}
@@ -121,7 +121,7 @@ def session(options):
                 if track.get("indexUrl"):
                     idx = restore(track["indexUrl"])
                 elif url + ".tbi" in aliases:
-                    idx = aliases[url + ".tbi"]
+                    idx = file_in_root(root, str(aliases[url + ".tbi"]))
                 else:
                     idx = file_in_root(root, str(path.relative_to(root)) + ".tbi")
                 routes[unquote(route) + ".tbi"] = idx
@@ -237,7 +237,7 @@ def render(job):
     width,height=(int(options.get("width",1400)),int(options.get("height",850)))
     if not (400<=width<=8192 and 200<=height<=8192):raise ValueError("Width must be 400–8192 and height 200–8192 pixels")
     local,live,routes,aliases,omitted=session(options)
-    before={f:identity(f) for f in [*routes.values(), *aliases.values()]}
+    before={f:identity(f) for f in routes.values()}
     products=Path(job["products"])
     transfers=[]
     errors=[]
@@ -259,7 +259,8 @@ def render(job):
                     # 2.0.3 uses its ordinary in-file index reader if its optional URL cache misses.
                     local_nvi_fallback.add(unquote(urlsplit(url).path.rsplit("/",1)[-1]))
                     req.fulfill(status=404,body="",headers={"Access-Control-Allow-Origin":"*"})
-                elif url in aliases:
+                elif url in aliases and aliases[url].is_file():
+                    before.setdefault(aliases[url],identity(aliases[url]))
                     restored_api.add(url)
                     req.fulfill(path=aliases[url], content_type="application/json", headers={"Access-Control-Allow-Origin":"*"})
                 else:
