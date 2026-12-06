@@ -47014,21 +47014,38 @@
     "name": "GISTIC",
     "pattern": "(?<![A-Za-z0-9_])(?:GISTIC(?:2(?:\\.0)?)?)(?![A-Za-z0-9_])",
     "role": "Recurrent somatic copy-number aberrations",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "A tested implementation of this paper's workflow remains pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/GisticCli.java",
+    "coverage_note": "Native Java reads GISTIC lesion, gene, arm and score files, compares reported intervals and q-values, plots genomic score tracks, and computes marker frequencies and mean amplitude from segmented samples. The four qualified commands cover published outputs and descriptive marker profiles. GISTIC recurrence significance and peak calling require the original engine.",
     "paper_count": 2,
     "papers": [
       "P042",
       "P089"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "A tested implementation of this paper's workflow remains pending.",
-    "validation_note": "A tested implementation of this paper's workflow remains pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/GisticCli.java",
+    "implementation_scope": "Native Java reads GISTIC lesion, gene, arm and score files, compares reported intervals and q-values, plots genomic score tracks, and computes marker frequencies and mean amplitude from segmented samples. The four qualified commands cover published outputs and descriptive marker profiles. GISTIC recurrence significance and peak calling require the original engine.",
+    "validation_note": "SKIP3 indicates a missing input or runtime. For gistic run, supply a registered local GISTIC executable and its compatible MATLAB runtime. The registered engine has not been scientifically qualified in this environment. For FAIL2, check the file schemas, genome build, coordinate units and original GISTIC logs, then retry in a new directory. Some compact deletion-score intervals span distinct marker-level q-values. Consult the original marker curves for interior positions.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "public_commands": [
+      "gistic report",
+      "gistic compare",
+      "gistic plot",
+      "gistic marker-profile"
+    ],
+    "unqualified_public_commands": [
+      "gistic run"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/gistic/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/gistic/SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/gistic/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "quast",

@@ -1,3 +1,17 @@
+# GISTIC recurrent copy-number results
+
+250 papers · 572 named tools · 309 validated families (78 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 242 missing labels.
+
+Native Java reads GISTIC lesion, gene, arm and score files, compares reported intervals and q-values, plots genomic score tracks, and computes marker frequencies and mean amplitude from segmented samples. The four qualified commands cover published outputs and descriptive marker profiles. GISTIC recurrence significance and peak calling require the original engine.
+
+**Warnings and required actions**
+
+SKIP3 indicates a missing input or runtime. For gistic run, supply a registered local GISTIC executable and its compatible MATLAB runtime. The registered engine has not been scientifically qualified in this environment. For FAIL2, check the file schemas, genome build, coordinate units and original GISTIC logs, then retry in a new directory. Some compact deletion-score intervals span distinct marker-level q-values. Consult the original marker curves for interior positions.
+
+[Command and comparison results](../../literature/gistic/WORKFLOW.md)
+
+---
+
 # plotsr synteny and structural rearrangements
 
 250 papers · 572 named tools · 308 validated families (77 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 243 missing labels.
@@ -3356,7 +3370,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09812-3) · [Pr
 | dndscv | Used dNdSCV as one of seven components in IntOGen2023 for protein-coding driver discovery, and used its missense and nonsense selection ratios for a separate driver-role classification. | Methods / Identification of protein-coding driver genes |
 | Ensembl VEP | VEP release112 annotated germline and somatic variants before separate bcftools and manual browser review. | Methods / Genomic analysis and interpretation |
 | GATK | Combined Mutect2 and Strelka2 calls in breast tumours and matched normals, then applied the study’s read-support, VAF and population filters. | Methods / Genomic analysis and interpretation |
-| GISTIC | GISTIC identified recurrently amplified or deleted regions in breast cancer genomes after copy-number segmentation. | Methods / Genomic analysis and interpretation |
+| GISTIC | Figure 3a, bottom, reports the recurrent CNV landscape. Author scripts also process GISTIC actual changes and thresholded amplitudes for different displays and subgroup analyses. | Methods / Genomic analysis and interpretation |
 | GSEA | Reported GSEA results for cell-cycle and DNA-repair pathways in homologous-recombination-deficient breast tumours. | Potential biomarkers from whole genomes |
 | IntOGen | Identified protein-coding cancer driver genes with IntOGen v.2023, integrating dNdSCV, OncodriveFML, OncodriveCLUSTL, cBaSE, MutPanning, HotMaps3D and smRegions. Separately annotated candidates against IntOGen cohorts from a prior pan-cancer analysis; that resource reuse does not establish another pipeline execution. | Methods / Identification of protein-coding driver genes |
 | Mutect2 | Called somatic SNVs and short indels with Mutect2 in GATK 4.0 as part of the CancerVision tumour/normal workflow. | Methods / Genomic analysis and interpretation |
@@ -4394,7 +4408,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01561-
 | fastp | Used fastp v0.23 for WGS preprocessing, removing adapters and reads with over 40% Q&lt;15 bases, then retaining clean reads of at least 45 bp before BWA/SAMtools/Picard. | Methods / Preprocessing of WGS data |
 | featureCounts | The software methods name featureCounts 2.0.0 for measuring gene expression after STAR alignment. | Methods / Additional software used |
 | Fiji/ImageJ | Generated maximum projections of immunofluorescence Z stacks. Photoshop performed separate figure cropping/adjustment, with matched acquisition/adjustment across comparable panels. | Methods / Indirect IF |
-| GISTIC | The authors used GISTIC to find significant focal copy-number changes in lymphoma from exonic CNVkit calls. CNVkit used matched nontumor DNA where available and a generic neutral reference otherwise. | Methods / Copy number variant (CNV) detection |
+| GISTIC | Figure 3a and b show the follicular and double-hit tumor groups, respectively. Source data provide separate genomic score tracks and annotation rows. | Methods / Copy number variant (CNV) detection |
 | Integrative Genomics Viewer (IGV) | Manually screened default-filtered Manta structural-variant calls involving BCL2 and MYC using Integrative Genomics Viewer v2.7.2. | Methods / Structural variant (SV) identification |
 | Manta | Manta identified somatic rearrangements involving BCL2 and MYC. The authors filtered the calls with the defaults, inspected them in IGV and estimated allele frequencies from breakpoint-supporting reads and coverage. | Methods / Structural variant (SV) identification |
 | Picard | Marked duplicates in coordinate-sorted, human-aligned reads to prepare BAMs for mutation identification. | Methods / Preprocessing of WGS data |

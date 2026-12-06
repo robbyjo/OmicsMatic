@@ -1,3 +1,17 @@
+# GISTIC recurrent copy-number results
+
+250 papers · 572 named tools · 309 validated families (78 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 242 missing labels.
+
+Native Java reads GISTIC lesion, gene, arm and score files, compares reported intervals and q-values, plots genomic score tracks, and computes marker frequencies and mean amplitude from segmented samples. The four qualified commands cover published outputs and descriptive marker profiles. GISTIC recurrence significance and peak calling require the original engine.
+
+**Warnings and required actions**
+
+SKIP3 indicates a missing input or runtime. For gistic run, supply a registered local GISTIC executable and its compatible MATLAB runtime. The registered engine has not been scientifically qualified in this environment. For FAIL2, check the file schemas, genome build, coordinate units and original GISTIC logs, then retry in a new directory. Some compact deletion-score intervals span distinct marker-level q-values. Consult the original marker curves for interior positions.
+
+[Command and comparison results](../../literature/gistic/WORKFLOW.md)
+
+---
+
 # plotsr synteny and structural rearrangements
 
 250 papers · 572 named tools · 308 validated families (77 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 243 missing labels.
@@ -2666,7 +2680,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | FragPipe | 2 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
 | ggraph | 2 | missing | The studies use ggraph to render networks. The original rendering operation awaits qualification. |
 | ggtree | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
-| GISTIC | 2 | missing | A tested implementation of this paper's workflow remains pending. |
+| GISTIC | 2 | native-subset-validated | Native Java reads GISTIC lesion, gene, arm and score files, compares reported intervals and q-values, plots genomic score tracks, and computes marker frequencies and mean amplitude from segmented samples. The four qualified commands cover published outputs and descriptive marker profiles. GISTIC recurrence significance and peak calling require the original engine. |
 | GREAT | 2 | native-subset-validated | Native GREAT regulatory domains, peak-to-gene assignments and explicit-background region enrichment, with a separate count-table replay for published results. |
 | gsMap | 2 | native-subset-validated | Native Java aggregation of matched per-spot spatial LDSC P values by annotation and section, with gsMap v1.73.8 outlier selection, Cauchy combination and unfiltered medians. |
 | GTEx pipeline | 2 | missing | The published workflow or component requires source-equivalent implementation and validation. |

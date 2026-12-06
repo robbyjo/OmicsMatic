@@ -54466,17 +54466,23 @@
       "doi": "10.1038/s41586-025-09812-3",
       "tool_id": "gistic",
       "version_reported": "2.0.23",
-      "analysis_role": "Recurrent somatic copy-number aberrations",
-      "use_summary": "GISTIC identified recurrently amplified or deleted regions in breast cancer genomes after copy-number segmentation.",
-      "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+      "analysis_role": "Identify recurrent amplified and deleted regions across the breast tumor cohort after Sequenza segmentation.",
+      "use_summary": "Figure 3a, bottom, reports the recurrent CNV landscape. Author scripts also process GISTIC actual changes and thresholded amplitudes for different displays and subgroup analyses.",
+      "implementation_scope_note": "The authors reported GISTIC 2.0.23 across 1,364 breast cancers. The public thresholded example covers ten regions and 14 profiles. The full historical recurrence analysis remains unverified.",
       "matched_text": "GISTIC",
       "evidence_paragraph_index": 42,
       "evidence_paragraph_sha256": "8c8107a4b7b62968a75304f09da16c03e6f74777a6e966e557786a2bbbafc7e6",
       "evidence_section": "Methods / Genomic analysis and interpretation",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/ (section: Methods / Genomic analysis and interpretation)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/gistic/SOURCE-ROLES.json",
+        "original_result_comparison": "docs/literature/gistic/ORIGINAL-COMPARISON.json",
+        "marker_profile_comparison": "docs/literature/gistic/ORIGINAL-MARKER.json",
+        "study_comparison": "docs/literature/gistic/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {
@@ -54484,17 +54490,23 @@
       "doi": "10.1038/s41588-023-01561-1",
       "tool_id": "gistic",
       "version_reported": "2.0",
-      "analysis_role": "Significant focal copy-number changes",
-      "use_summary": "The authors used GISTIC to find significant focal copy-number changes in lymphoma from exonic CNVkit calls. CNVkit used matched nontumor DNA where available and a generic neutral reference otherwise.",
-      "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+      "analysis_role": "Identify significant focal gains and losses following exonic CNVkit segmentation of paired follicular and double-hit lymphoma tumors.",
+      "use_summary": "Figure 3a and b show the follicular and double-hit tumor groups, respectively. Source data provide separate genomic score tracks and annotation rows.",
+      "implementation_scope_note": "The article reported GISTIC 2.0. Archived run metadata identify 2.0.23. The native commands compare released tumor-cohort peaks, genes, sample calls and scores. The authors’ converter reproduces both source tables. Four deposited points fall beyond the printed q-axis. Raw segment frequencies differ from some fitted GISTIC frequencies.",
       "matched_text": "GISTIC",
       "evidence_paragraph_index": 32,
       "evidence_paragraph_sha256": "1aa92379b3ebcd47466c65fd2609dbe2a13be19519c6640b58e6e855661d0a8f",
       "evidence_section": "Methods / Copy number variant (CNV) detection",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Copy number variant (CNV) detection)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/gistic/SOURCE-ROLES.json",
+        "original_result_comparison": "docs/literature/gistic/ORIGINAL-COMPARISON.json",
+        "marker_profile_comparison": "docs/literature/gistic/ORIGINAL-MARKER.json",
+        "study_comparison": "docs/literature/gistic/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {
