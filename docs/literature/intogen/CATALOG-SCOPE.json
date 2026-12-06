@@ -1,0 +1,1060 @@
+{
+  "jar_sha256": "868ebcaa0f7d0d494ff2eebdbce8a32b55e2e374fce610dbcbeffa43427aceb9",
+  "jar_bytes": 250865589,
+  "source_commit": "d360000e1d47bd184a5f7d446efa05c79d5b716c",
+  "source_sha256": {
+    "docs/literature/intogen/NATIVE.md": "255b34698b1dd2f016ecdda11fe05a51991c3fb87a7877796ccf3ea8a405ae53",
+    "docs/literature/intogen/SOURCES.json": "a47573aa65048b8ff242d4a723bd3bd6c9045192e858cc94124500467957ea55",
+    "docs/literature/intogen/WORKFLOW.md": "a7cfcd4fd1033d1ce8abc6f19985d5aefdf451f5bb962c9f1357b4ae9a3c08b1",
+    "src/main/java/org/jlinalg/cli/IntogenCli.java": "5cac860f8e119aaabfe5e664e3adbe4d231817c1c8099593d85af6904ef08b42",
+    "src/main/java/org/jlinalg/cli/IntogenElection.java": "c87091bf6fbf415ced1bc88c8c333f81871f4237ad9d9e179194abe19fbd5eee",
+    "src/main/java/org/jlinalg/cli/IntogenNative.java": "57cfe427ef94bf1c7a6c5d4bc88ed078dbbd3325da29a9a7a947309721d463f9",
+    "src/main/java/org/jlinalg/cli/IntogenNativeTiers.java": "5cc26d6c3d444001c2aaf51b60f355c3937a0c7ac29587399f19d6ae4939c0a4",
+    "src/main/java/org/jlinalg/cli/IntogenOriginal.java": "4524ff879ddb6a453ae69075bd0c166e348317969986c1ef1b71f0cb1fea2cd3",
+    "src/main/java/org/jlinalg/cli/IntogenSource.java": "e7b7d652e7e7e35d935ffc77607bc4ddb7f32f0c2fb969951365831ad7b01dc6",
+    "src/main/java/org/jlinalg/cli/IntogenStouffer.java": "5aa4e6c43d3be423636b6c01db674e0882185de699eb4f9c3b9194aada670aab",
+    "src/main/java/org/jlinalg/cli/IntogenTables.java": "dc9e810f7d35d200240a51a89e7f17c5ac843398779b7212c31be1ee42891730",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "8cd282ff1a4507545d3c52a1bcd5f0105434a6f1b6e5678e263abaa29865d0c5",
+    "src/main/resources/org/jlinalg/omics/intogen/combine_driver.py": "705502692f2f2dbd072e485ec280544e8b3fc93b4d2b28f25a25e5dac1a42f50",
+    "src/main/resources/org/jlinalg/omics/intogen/v2023.zip": "2d0fa9ba7447f56b1580bb89c22e62a08d6d1e5df4c4313b965522b9ce89f2b9",
+    "src/test/java/org/jlinalg/cli/IntogenNativeTest.java": "49c36cc7da9f0789e4e9a277d07692d4f81be4a0e66e34ece0232bb48ad66edc",
+    "src/test/java/org/jlinalg/cli/IntogenWorkflowTest.java": "8532535a7dc757ba193f0316136684a0b9898a0c3b4d5539159f838ae6a23ceb",
+    "tools/literature/intogen/bundle_source.py": "99a824a79739385b7f8aa5450a383d87006f2def48d3fa906c3b8d35106a5395",
+    "tools/literature/intogen/qualify_package.py": "6cdfcd8ab16dcc65559444dfcbf6fd62663556e1809a54c590a3db55d2751611"
+  },
+  "public_commands": [
+    "intogen lookup",
+    "intogen stouffer",
+    "intogen schulze",
+    "intogen tiers",
+    "intogen ballots-original",
+    "intogen combine-original",
+    "intogen dndscv-original"
+  ],
+  "native_commands": [
+    "intogen lookup",
+    "intogen stouffer",
+    "intogen schulze",
+    "intogen tiers"
+  ],
+  "upstream_commands": [
+    "intogen ballots-original",
+    "intogen combine-original",
+    "intogen dndscv-original"
+  ],
+  "additional_commands": {
+    "intogen export-source": "Verified source and bundled notices",
+    "intogen run-original": "Exposed; complete pipeline remains unqualified"
+  },
+  "released_source": {
+    "commit": "ac28bb1326985aa49103914ef3c6b8474e063d89",
+    "archive_sha256": "2d0fa9ba7447f56b1580bb89c22e62a08d6d1e5df4c4313b965522b9ce89f2b9",
+    "files": 32
+  },
+  "native_scientific_comparison": {
+    "compendia": {
+      "2023": {
+        "release": "20230531",
+        "legacy_endpoint": false,
+        "source_driver_archive_sha256": "5e752492da6ebc903be238fddacea9b95d5ce50c5838319b1cd75c6a7c60ff61",
+        "source_cohort_archive_sha256": "dbf120b6b6802a394e88c1029acbf36a89de916d81ce36020c15f239307fc448",
+        "source_and_native_driver_rows": 4360,
+        "source_and_native_cohorts": 266,
+        "distinct_matched_genes": 619,
+        "source_driver_widths": {
+          "12": 2770,
+          "13": 948,
+          "14": 389,
+          "15": 253
+        },
+        "source_header_width": 15,
+        "all_raw_driver_and_cohort_fields_equal": true,
+        "all_numeric_and_named_evidence_fields_equal": true,
+        "all_gene_membership_counts_equal": true,
+        "archive_and_extracted_products_byte_identical": true
+      },
+      "2024": {
+        "release": "20240920",
+        "legacy_endpoint": false,
+        "source_driver_archive_sha256": "854def4465bcd7f90f0f8c7857dee9a4cf9da66a4c477c3fe4abeb510358a53c",
+        "source_cohort_archive_sha256": "f2643874217500dfc3a7099547df7d83a17a97afc3daeff7f861b8f722362287",
+        "source_and_native_driver_rows": 4478,
+        "source_and_native_cohorts": 271,
+        "distinct_matched_genes": 633,
+        "source_driver_widths": {
+          "18": 4478
+        },
+        "source_header_width": 18,
+        "all_raw_driver_and_cohort_fields_equal": true,
+        "all_numeric_and_named_evidence_fields_equal": true,
+        "all_gene_membership_counts_equal": true,
+        "archive_and_extracted_products_byte_identical": true
+      },
+      "2020-current": {
+        "release": "20200201",
+        "legacy_endpoint": false,
+        "source_driver_archive_sha256": "a390799f9168dfea95feded1d9f0f91a7d3fae5e99857e4e8a6d2434b90aab28",
+        "source_cohort_archive_sha256": "858c0e227697a88780476690a1cc85b1b7c1894e3ee2c2b7a5ccf6cbe5ddc615",
+        "source_and_native_driver_rows": 3333,
+        "source_and_native_cohorts": 221,
+        "distinct_matched_genes": 568,
+        "source_driver_widths": {
+          "13": 2005,
+          "14": 763,
+          "15": 339,
+          "16": 226
+        },
+        "source_header_width": 16,
+        "all_raw_driver_and_cohort_fields_equal": true,
+        "all_numeric_and_named_evidence_fields_equal": true,
+        "all_gene_membership_counts_equal": true,
+        "archive_and_extracted_products_byte_identical": true
+      },
+      "2020-legacy": {
+        "release": "20200201",
+        "legacy_endpoint": true,
+        "source_driver_archive_sha256": "86805f962dff5ae6142a43713daa3608e623a4ff4ee0538241def21bed27e6aa",
+        "source_cohort_archive_sha256": "858c0e227697a88780476690a1cc85b1b7c1894e3ee2c2b7a5ccf6cbe5ddc615",
+        "source_and_native_driver_rows": 3333,
+        "source_and_native_cohorts": 221,
+        "distinct_matched_genes": 568,
+        "source_driver_widths": {
+          "18": 3333
+        },
+        "source_header_width": 18,
+        "all_raw_driver_and_cohort_fields_equal": true,
+        "all_numeric_and_named_evidence_fields_equal": true,
+        "all_gene_membership_counts_equal": true,
+        "archive_and_extracted_products_byte_identical": true
+      }
+    },
+    "tier_controls": {
+      "original_generated_seven_method_cohort": {
+        "01": {
+          "rows": 43,
+          "columns": 15,
+          "source_gene_tier_counts": {
+            "1": 41,
+            "3": 1,
+            "4": 1
+          },
+          "all_keyed_fields_match": true,
+          "tier_and_role_decisions_all_equal": true,
+          "rank_order_equal": true,
+          "within_rank_order_identical": true,
+          "maximum_numeric_absolute_error": 0
+        },
+        "05": {
+          "rows": 43,
+          "columns": 15,
+          "source_gene_tier_counts": {
+            "1": 41,
+            "3": 1,
+            "4": 1
+          },
+          "all_keyed_fields_match": true,
+          "tier_and_role_decisions_all_equal": true,
+          "rank_order_equal": true,
+          "within_rank_order_identical": true,
+          "maximum_numeric_absolute_error": 0
+        }
+      },
+      "thresholds_and_cgc_rescue": {
+        "01": {
+          "rows": 5,
+          "columns": 15,
+          "source_gene_tier_counts": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 2
+          },
+          "all_keyed_fields_match": true,
+          "tier_and_role_decisions_all_equal": true,
+          "rank_order_equal": true,
+          "within_rank_order_identical": true,
+          "maximum_numeric_absolute_error": 0
+        },
+        "05": {
+          "rows": 5,
+          "columns": 15,
+          "source_gene_tier_counts": {
+            "1": 1,
+            "2": 1,
+            "3": 3
+          },
+          "all_keyed_fields_match": true,
+          "tier_and_role_decisions_all_equal": true,
+          "rank_order_equal": true,
+          "within_rank_order_identical": true,
+          "maximum_numeric_absolute_error": 0
+        }
+      },
+      "singleton": {
+        "01": {
+          "rows": 0,
+          "columns": 14,
+          "source_gene_tier_counts": {},
+          "all_keyed_fields_match": true,
+          "tier_and_role_decisions_all_equal": true,
+          "rank_order_equal": true,
+          "within_rank_order_identical": true,
+          "maximum_numeric_absolute_error": 0
+        },
+        "05": {
+          "rows": 0,
+          "columns": 14,
+          "source_gene_tier_counts": {},
+          "all_keyed_fields_match": true,
+          "tier_and_role_decisions_all_equal": true,
+          "rank_order_equal": true,
+          "within_rank_order_identical": true,
+          "maximum_numeric_absolute_error": 0
+        }
+      },
+      "no_eligible_fdr": {
+        "01": {
+          "rows": 0,
+          "columns": 14,
+          "source_gene_tier_counts": {},
+          "all_keyed_fields_match": true,
+          "tier_and_role_decisions_all_equal": true,
+          "rank_order_equal": true,
+          "within_rank_order_identical": true,
+          "maximum_numeric_absolute_error": 0
+        },
+        "05": {
+          "rows": 0,
+          "columns": 14,
+          "source_gene_tier_counts": {},
+          "all_keyed_fields_match": true,
+          "tier_and_role_decisions_all_equal": true,
+          "rank_order_equal": true,
+          "within_rank_order_identical": true,
+          "maximum_numeric_absolute_error": 0
+        }
+      }
+    }
+  },
+  "original_comparisons": {
+    "generated_combination": {
+      "step1": {
+        "top_level_keys": 7,
+        "mapping_equal": true
+      },
+      "step1b": {
+        "rows": 100,
+        "columns": 15,
+        "max_abs_error": 0.0
+      },
+      "step2": {
+        "rows": 1,
+        "columns": 8,
+        "max_abs_error": 0.0
+      },
+      "step3": {
+        "rows": 83,
+        "columns": 10,
+        "max_abs_error": 0.0
+      },
+      "step3b": {
+        "top_level_keys": 83,
+        "mapping_equal": true
+      },
+      "stouffer.out.gz": {
+        "rows": 100,
+        "columns": 40,
+        "max_abs_error": 0.0
+      },
+      "01.out.gz": {
+        "rows": 43,
+        "columns": 15,
+        "max_abs_error": 0.0
+      },
+      "05.out.gz": {
+        "rows": 43,
+        "columns": 15,
+        "max_abs_error": 0.0
+      }
+    },
+    "real_prostate_method": {
+      "status": "PASS",
+      "source_commit": "ac28bb1326985aa49103914ef3c6b8474e063d89",
+      "jar_sha256": "868ebcaa0f7d0d494ff2eebdbce8a32b55e2e374fce610dbcbeffa43427aceb9",
+      "cohort": "CBIOP_WXS_PRAD_BROAD",
+      "assembly": "hg19",
+      "samples": 112,
+      "donors": 112,
+      "input_mutations": 5764,
+      "tables": {
+        "dnds": {
+          "rows": 20091,
+          "fields": 19,
+          "decompressed_bytes_equal": true
+        },
+        "annotmuts": {
+          "rows": 5746,
+          "fields": 16,
+          "decompressed_bytes_equal": true
+        },
+        "genemuts": {
+          "rows": 20091,
+          "fields": 10,
+          "decompressed_bytes_equal": true
+        }
+      },
+      "upstream_warning": "Same mutations observed in different sampleIDs. Verify independence before interpreting recurrence.",
+      "empty_control": {
+        "original_exit": 0,
+        "original_header_only_outputs": 3,
+        "packaged_exit": 2,
+        "packaged_diagnosis": true
+      },
+      "scope": "Example-profile method control. The released input is in hg19 and uses dNdScv's matching package reference without the full pipeline's default hg38 liftover."
+    },
+    "method_tables": [
+      {
+        "case": "seven_constructed_methods",
+        "top": 40,
+        "ballots": {
+          "rows": 280,
+          "columns": 3,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "RANK": 0.0
+          }
+        },
+        "probabilities": {
+          "rows": 100,
+          "columns": 15,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "PVALUE_oncodriveclustl": 0.0,
+            "PVALUE_dndscv": 6.617444900424222e-24,
+            "PVALUE_oncodrivefml": 0.0,
+            "PVALUE_hotmaps": 0.0,
+            "PVALUE_smregions": 0.0,
+            "PVALUE_cbase": 2.6469779601696886e-23,
+            "PVALUE_mutpanning": 3.3881317890172014e-21,
+            "QVALUE_oncodriveclustl": 0.0,
+            "QVALUE_dndscv": 1.3234889800848443e-23,
+            "QVALUE_oncodrivefml": 0.0,
+            "QVALUE_hotmaps": 0.0,
+            "QVALUE_smregions": 0.0,
+            "QVALUE_cbase": 0.0,
+            "QVALUE_mutpanning": 0.0
+          }
+        },
+        "schulze": {
+          "rows": 83,
+          "columns": 10,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "RANKING": 0.0,
+            "Median_Ranking": 0.0,
+            "Best_Ranking": 0.0,
+            "Total_Bidders": 0.0,
+            "RANKING_BORDA": 0.0,
+            "SCORE_BORDA": 0.0
+          }
+        },
+        "original_step3": {
+          "rows": 83,
+          "columns": 10,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "RANKING": 0.0,
+            "Median_Ranking": 0.0,
+            "Best_Ranking": 0.0,
+            "Total_Bidders": 0.0,
+            "RANKING_BORDA": 0.0,
+            "SCORE_BORDA": 0.0
+          }
+        },
+        "stouffer": {
+          "rows": 100,
+          "columns": 8,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "PVALUE_stouffer_w": 2.220446049250313e-16,
+            "QVALUE_stouffer_w": 1.6653345369377348e-16,
+            "QVALUE_CGC_stouffer_w": 7.754818242684634e-24,
+            "QVALUE_before_fml": 1.6653345369377348e-16,
+            "SAMPLES": 0.0,
+            "MUTS": 0.0,
+            "MUTS_RECURRENCE": 0.0
+          }
+        }
+      },
+      {
+        "case": "seven_constructed_methods",
+        "top": 100,
+        "ballots": {
+          "rows": 698,
+          "columns": 3,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "RANK": 0.0
+          }
+        },
+        "probabilities": {
+          "rows": 100,
+          "columns": 15,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "PVALUE_oncodriveclustl": 0.0,
+            "PVALUE_dndscv": 6.617444900424222e-24,
+            "PVALUE_oncodrivefml": 0.0,
+            "PVALUE_hotmaps": 0.0,
+            "PVALUE_smregions": 0.0,
+            "PVALUE_cbase": 2.6469779601696886e-23,
+            "PVALUE_mutpanning": 3.3881317890172014e-21,
+            "QVALUE_oncodriveclustl": 0.0,
+            "QVALUE_dndscv": 1.3234889800848443e-23,
+            "QVALUE_oncodrivefml": 0.0,
+            "QVALUE_hotmaps": 0.0,
+            "QVALUE_smregions": 0.0,
+            "QVALUE_cbase": 0.0,
+            "QVALUE_mutpanning": 0.0
+          }
+        },
+        "schulze": {
+          "rows": 100,
+          "columns": 10,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "RANKING": 0.0,
+            "Median_Ranking": 0.0,
+            "Best_Ranking": 0.0,
+            "Total_Bidders": 0.0,
+            "RANKING_BORDA": 0.0,
+            "SCORE_BORDA": 0.0
+          }
+        }
+      },
+      {
+        "case": "released_prostate_dndscv",
+        "top": 40,
+        "ballots": {
+          "rows": 40,
+          "columns": 3,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "RANK": 0.0
+          }
+        },
+        "probabilities": {
+          "rows": 20091,
+          "columns": 15,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "PVALUE_oncodriveclustl": 0.0,
+            "PVALUE_dndscv": 2.0679515313825692e-25,
+            "PVALUE_oncodrivefml": 0.0,
+            "PVALUE_hotmaps": 0.0,
+            "PVALUE_smregions": 0.0,
+            "PVALUE_cbase": 0.0,
+            "PVALUE_mutpanning": 0.0,
+            "QVALUE_oncodriveclustl": 0.0,
+            "QVALUE_dndscv": 0.0,
+            "QVALUE_oncodrivefml": 0.0,
+            "QVALUE_hotmaps": 0.0,
+            "QVALUE_smregions": 0.0,
+            "QVALUE_cbase": 0.0,
+            "QVALUE_mutpanning": 0.0
+          }
+        },
+        "schulze": {
+          "rows": 40,
+          "columns": 10,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "RANKING": 0.0,
+            "Median_Ranking": 0.0,
+            "Best_Ranking": 0.0,
+            "Total_Bidders": 0.0,
+            "RANKING_BORDA": 0.0,
+            "SCORE_BORDA": 0.0
+          }
+        }
+      },
+      {
+        "case": "released_prostate_dndscv",
+        "top": 100,
+        "ballots": {
+          "rows": 100,
+          "columns": 3,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "RANK": 0.0
+          }
+        },
+        "probabilities": {
+          "rows": 20091,
+          "columns": 15,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "PVALUE_oncodriveclustl": 0.0,
+            "PVALUE_dndscv": 2.0679515313825692e-25,
+            "PVALUE_oncodrivefml": 0.0,
+            "PVALUE_hotmaps": 0.0,
+            "PVALUE_smregions": 0.0,
+            "PVALUE_cbase": 0.0,
+            "PVALUE_mutpanning": 0.0,
+            "QVALUE_oncodriveclustl": 0.0,
+            "QVALUE_dndscv": 0.0,
+            "QVALUE_oncodrivefml": 0.0,
+            "QVALUE_hotmaps": 0.0,
+            "QVALUE_smregions": 0.0,
+            "QVALUE_cbase": 0.0,
+            "QVALUE_mutpanning": 0.0
+          }
+        },
+        "schulze": {
+          "rows": 100,
+          "columns": 10,
+          "exact_keys": true,
+          "numeric_max_abs_errors": {
+            "RANKING": 0.0,
+            "Median_Ranking": 0.0,
+            "Best_Ranking": 0.0,
+            "Total_Bidders": 0.0,
+            "RANKING_BORDA": 0.0,
+            "SCORE_BORDA": 0.0
+          }
+        }
+      }
+    ],
+    "full_original_nextflow": {
+      "qualified": false,
+      "original_stock_workflow": {
+        "engine_exit": 1,
+        "tasks": [
+          {
+            "process": "ParseInput",
+            "status": "FAILED",
+            "exit": "127"
+          }
+        ],
+        "trace_sha256": "cca7388f7ee22c11ef1a77a4fffdac14455962348a5589356a477019f5e606b8",
+        "log_sha256": "4b8916c83cd5311435240ff00d5776406bc1916920d50803a70799b73c32a626",
+        "complete_drivers_artifact": false
+      },
+      "original_host_processes": {
+        "engine_exit": 0,
+        "tasks": [
+          {
+            "process": "CohortCounts",
+            "status": "COMPLETED",
+            "exit": "0"
+          },
+          {
+            "process": "CohortSummary",
+            "status": "COMPLETED",
+            "exit": "0"
+          },
+          {
+            "process": "LoadCancer",
+            "status": "COMPLETED",
+            "exit": "0"
+          },
+          {
+            "process": "LoadGenome",
+            "status": "COMPLETED",
+            "exit": "0"
+          },
+          {
+            "process": "LoadPlatform",
+            "status": "COMPLETED",
+            "exit": "0"
+          },
+          {
+            "process": "ParseInput",
+            "status": "COMPLETED",
+            "exit": "0"
+          },
+          {
+            "process": "ProcessVariants",
+            "status": "FAILED",
+            "exit": "127"
+          }
+        ],
+        "trace_sha256": "1fe5bde007346e14b073b00b461cde9fb2609fca954e179ed2ff2dd878522ddb",
+        "log_sha256": "60f7067d699c0571e00ac962ec5ef9effbab7df43a50adcc51c0693c4248eb34",
+        "complete_drivers_artifact": false
+      },
+      "action": "Supply all release-matched containers and built datasets, including an authorized CGC installation and required method resources, and verify the driver outputs plus all trace statuses."
+    }
+  },
+  "study_comparisons": {
+    "P042": {
+      "cases": [
+        {
+          "case": "P042-2023",
+          "release": "2023",
+          "filters": {
+            "cohort": "TCGA_WXS_BRCA,HARTWIG_WGS_BRCA_2023,ICGC_WGS_BRCA_BRCA_EU_2019,OTHER_WGS_BRCA_SCANB_TNBC_2019,PCAWG_WGS_BREAST_ADENOCA,CPTAC_WXS_BRCA_2020,ICGC_WXS_BRCA_BRCA_UK_2019,ICGC_WGS_BRCA_BRCA_FR_2019,ICGC_WXS_BRCA_BRCA_KR_2019,CBIOP_WXS_BRCA_MBCP_MET_NOTREAT_2020,CBIOP_WXS_BRCA_MBCP_PRY_NOTREAT_2020,CBIOP_WXS_BRCA_MBCP_MET_TREAT_2020,PCAWG_WGS_BREAST_LOBULARCA,CBIOP_WXS_BRCA_MBCP_PRY_TREAT_2020"
+          },
+          "command_exit": 0,
+          "source_driver_rows": 4360,
+          "source_cohort_rows": 266,
+          "all_cohort_driver_rows": 232,
+          "selected_driver_rows": 144,
+          "query_rows": 41,
+          "positive_genes": 33,
+          "all_selected_driver_and_cohort_fields_equal": true,
+          "all_query_evidence_equal": true,
+          "selected_cohorts": 13,
+          "published_driver_genes": 41,
+          "exact_figure_values": 14,
+          "figure_differences": {
+            "TP53": {
+              "figure": 14,
+              "archive": 13
+            },
+            "PIK3CA": {
+              "figure": 12,
+              "archive": 11
+            },
+            "KMT2C": {
+              "figure": 11,
+              "archive": 10
+            },
+            "GATA3": {
+              "figure": 6,
+              "archive": 5
+            },
+            "AKT1": {
+              "figure": 7,
+              "archive": 6
+            },
+            "MAP3K1": {
+              "figure": 8,
+              "archive": 7
+            },
+            "PTEN": {
+              "figure": 10,
+              "archive": 9
+            },
+            "SPEN": {
+              "figure": 5,
+              "archive": 4
+            },
+            "ARID1A": {
+              "figure": 8,
+              "archive": 7
+            },
+            "CBFB": {
+              "figure": 5,
+              "archive": 6
+            },
+            "ERBB2": {
+              "figure": 4,
+              "archive": 3
+            },
+            "RB1": {
+              "figure": 5,
+              "archive": 4
+            },
+            "SF3B1": {
+              "figure": 5,
+              "archive": 4
+            },
+            "NF1": {
+              "figure": 5,
+              "archive": 3
+            },
+            "ESR1": {
+              "figure": 2,
+              "archive": 1
+            },
+            "ERBB3": {
+              "figure": 3,
+              "archive": 2
+            },
+            "BRCA1": {
+              "figure": 4,
+              "archive": 2
+            },
+            "CDH1": {
+              "figure": 10,
+              "archive": 9
+            },
+            "CTCF": {
+              "figure": 3,
+              "archive": 2
+            },
+            "MAP2K4": {
+              "figure": 6,
+              "archive": 5
+            },
+            "PIK3R1": {
+              "figure": 5,
+              "archive": 4
+            },
+            "DNMT3A": {
+              "figure": 1,
+              "archive": 0
+            },
+            "FOXA1": {
+              "figure": 4,
+              "archive": 3
+            },
+            "NCOR1": {
+              "figure": 6,
+              "archive": 4
+            },
+            "CDKN2A": {
+              "figure": 3,
+              "archive": 2
+            },
+            "KRAS": {
+              "figure": 2,
+              "archive": 1
+            },
+            "BRAF": {
+              "figure": 1,
+              "archive": 0
+            }
+          },
+          "missing_named_cohorts": [
+            "HARTWIG_WGS_BRCA_2023"
+          ],
+          "published_sample_sizes_matched": 13
+        },
+        {
+          "case": "P042-2024",
+          "release": "2024",
+          "filters": {
+            "cohort": "TCGA_WXS_BRCA,HARTWIG_WGS_BRCA_2023,ICGC_WGS_BRCA_BRCA_EU_2019,OTHER_WGS_BRCA_SCANB_TNBC_2019,PCAWG_WGS_BREAST_ADENOCA,CPTAC_WXS_BRCA_2020,ICGC_WXS_BRCA_BRCA_UK_2019,ICGC_WGS_BRCA_BRCA_FR_2019,ICGC_WXS_BRCA_BRCA_KR_2019,CBIOP_WXS_BRCA_MBCP_MET_NOTREAT_2020,CBIOP_WXS_BRCA_MBCP_PRY_NOTREAT_2020,CBIOP_WXS_BRCA_MBCP_MET_TREAT_2020,PCAWG_WGS_BREAST_LOBULARCA,CBIOP_WXS_BRCA_MBCP_PRY_TREAT_2020"
+          },
+          "command_exit": 0,
+          "source_driver_rows": 4478,
+          "source_cohort_rows": 271,
+          "all_cohort_driver_rows": 287,
+          "selected_driver_rows": 172,
+          "query_rows": 41,
+          "positive_genes": 35,
+          "all_selected_driver_and_cohort_fields_equal": true,
+          "all_query_evidence_equal": true,
+          "selected_cohorts": 14,
+          "published_driver_genes": 41,
+          "exact_figure_values": 41,
+          "figure_differences": {},
+          "missing_named_cohorts": [],
+          "published_sample_sizes_matched": 14
+        }
+      ],
+      "primary_affected_cases_text_vs_figure": {
+        "RREB1": {
+          "paper": 26,
+          "chart": 26.024,
+          "integer_from_chart": 26
+        },
+        "BCL11B": {
+          "paper": 23,
+          "chart": 23.02,
+          "integer_from_chart": 23
+        },
+        "RAF1": {
+          "paper": 5,
+          "chart": 4.997,
+          "integer_from_chart": 5
+        },
+        "SPECC1": {
+          "paper": 5,
+          "chart": 4.997,
+          "integer_from_chart": 5
+        }
+      },
+      "published_zero_external_cohorts": [
+        "RREB1",
+        "BCL11B",
+        "PTPRT",
+        "FOXO3",
+        "RAF1",
+        "SPECC1"
+      ],
+      "nominated_novel": [
+        "RREB1",
+        "BCL11B",
+        "RAF1",
+        "SPECC1"
+      ],
+      "primary_seven_method_refit": "SKIPPED_MISSING_STUDY_INPUTS"
+    },
+    "P169": {
+      "cases": [
+        {
+          "case": "P169-all-COREAD",
+          "release": "2020",
+          "filters": {
+            "cancer-type": "COREAD"
+          },
+          "command_exit": 0,
+          "source_driver_rows": 3333,
+          "source_cohort_rows": 221,
+          "all_cohort_driver_rows": 147,
+          "selected_driver_rows": 15,
+          "query_rows": 208,
+          "positive_genes": 5,
+          "all_selected_driver_and_cohort_fields_equal": true,
+          "all_query_evidence_equal": true,
+          "selected_cohorts": 7,
+          "published_colorectal_drivers": [
+            "BCL9L",
+            "CDH1",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "reproduced": [
+            "BCL9L",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "reported_but_absent": [
+            "CDH1"
+          ],
+          "additional_genes": [],
+          "unfiltered_CDH1_records_in_selected_cohorts": 0
+        },
+        {
+          "case": "P169-TCGA-only",
+          "release": "2020",
+          "filters": {
+            "cohort": "TCGA_WXS_COADREAD"
+          },
+          "command_exit": 0,
+          "source_driver_rows": 3333,
+          "source_cohort_rows": 221,
+          "all_cohort_driver_rows": 45,
+          "selected_driver_rows": 5,
+          "query_rows": 208,
+          "positive_genes": 5,
+          "all_selected_driver_and_cohort_fields_equal": true,
+          "all_query_evidence_equal": true,
+          "selected_cohorts": 1,
+          "published_colorectal_drivers": [
+            "BCL9L",
+            "CDH1",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "reproduced": [
+            "BCL9L",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "reported_but_absent": [
+            "CDH1"
+          ],
+          "additional_genes": [],
+          "unfiltered_CDH1_records_in_selected_cohorts": 0
+        },
+        {
+          "case": "P169-literal-COADREAD",
+          "release": "2020",
+          "filters": {
+            "cancer-type": "COADREAD"
+          },
+          "command_exit": 0,
+          "source_driver_rows": 3333,
+          "source_cohort_rows": 221,
+          "all_cohort_driver_rows": 0,
+          "selected_driver_rows": 0,
+          "query_rows": 208,
+          "positive_genes": 0,
+          "all_selected_driver_and_cohort_fields_equal": true,
+          "all_query_evidence_equal": true,
+          "selected_cohorts": 0,
+          "published_colorectal_drivers": [
+            "BCL9L",
+            "CDH1",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "reproduced": [],
+          "reported_but_absent": [
+            "BCL9L",
+            "CDH1",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "additional_genes": [],
+          "unfiltered_CDH1_records_in_selected_cohorts": 0
+        },
+        {
+          "case": "P169-legacy-all-COREAD",
+          "release": "2020",
+          "filters": {
+            "cancer-type": "COREAD"
+          },
+          "command_exit": 0,
+          "source_driver_rows": 3333,
+          "source_cohort_rows": 221,
+          "all_cohort_driver_rows": 147,
+          "selected_driver_rows": 15,
+          "query_rows": 208,
+          "positive_genes": 5,
+          "all_selected_driver_and_cohort_fields_equal": true,
+          "all_query_evidence_equal": true,
+          "selected_cohorts": 7,
+          "published_colorectal_drivers": [
+            "BCL9L",
+            "CDH1",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "reproduced": [
+            "BCL9L",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "reported_but_absent": [
+            "CDH1"
+          ],
+          "additional_genes": [],
+          "unfiltered_CDH1_records_in_selected_cohorts": 0
+        },
+        {
+          "case": "P169-legacy-TCGA-only",
+          "release": "2020",
+          "filters": {
+            "cohort": "TCGA_WXS_COADREAD"
+          },
+          "command_exit": 0,
+          "source_driver_rows": 3333,
+          "source_cohort_rows": 221,
+          "all_cohort_driver_rows": 45,
+          "selected_driver_rows": 5,
+          "query_rows": 208,
+          "positive_genes": 5,
+          "all_selected_driver_and_cohort_fields_equal": true,
+          "all_query_evidence_equal": true,
+          "selected_cohorts": 1,
+          "published_colorectal_drivers": [
+            "BCL9L",
+            "CDH1",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "reproduced": [
+            "BCL9L",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "reported_but_absent": [
+            "CDH1"
+          ],
+          "additional_genes": [],
+          "unfiltered_CDH1_records_in_selected_cohorts": 0
+        },
+        {
+          "case": "P169-legacy-literal-COADREAD",
+          "release": "2020",
+          "filters": {
+            "cancer-type": "COADREAD"
+          },
+          "command_exit": 0,
+          "source_driver_rows": 3333,
+          "source_cohort_rows": 221,
+          "all_cohort_driver_rows": 0,
+          "selected_driver_rows": 0,
+          "query_rows": 208,
+          "positive_genes": 0,
+          "all_selected_driver_and_cohort_fields_equal": true,
+          "all_query_evidence_equal": true,
+          "selected_cohorts": 0,
+          "published_colorectal_drivers": [
+            "BCL9L",
+            "CDH1",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "reproduced": [],
+          "reported_but_absent": [
+            "BCL9L",
+            "CDH1",
+            "SMAD3",
+            "SOX9",
+            "TBX3",
+            "TCF7L2"
+          ],
+          "additional_genes": [],
+          "unfiltered_CDH1_records_in_selected_cohorts": 0
+        }
+      ],
+      "full_reported_overlap_reproduced": false
+    }
+  },
+  "original_references": {
+    "objects": 2,
+    "verified_bytes": 37029876
+  },
+  "study_references": {
+    "objects": 9,
+    "verified_bytes": 43639730
+  },
+  "evidence_sha256": {
+    "PAPERS-SOURCE-ROLES.json": "dfdeb1d5e3eea652fd985d040fb494869ca84a7481a7fae5b207c9dcabe95e41",
+    "SOURCES.json": "a47573aa65048b8ff242d4a723bd3bd6c9045192e858cc94124500467957ea55",
+    "BUILD.json": "9f5e702190d9a65c6dd9bca299604b3cd82e91b80b985d3a6eb4b8425eb6bf6f",
+    "NATIVE-COMPARISON.json": "a7f564d54e422ab9c235d4fc9f8b8e093aaeb13fce12d76545d57e3e5a5fa437",
+    "ORIGINAL-COMBINATION.json": "3a560e685d877858dfe2bed2fb9738c6c902f4728ae1ecc9ad36e486baf0edc2",
+    "ORIGINAL-NATIVE.json": "88fecbb6cb0495ef33114571aeabf43d0160f7841244c1cb61f80de38ffb52dd",
+    "ORIGINAL-PROSTATE.json": "453c50ffb904447c78ca5c36f166e804ca62c52be1a0558f59f80784aae309ae",
+    "ORIGINAL-RUNTIME.json": "43aaf83777a9901b3856717d32615b98c1b2980f1e2a8419a95b491534cfe363",
+    "ORIGINAL-REFERENCES.json": "7ce8b9240a6655071d276ae154c1e3e6b3fa960bab4c8d3fc5488fb1c06b1b35",
+    "STUDY-COMPARISON.json": "52102b2d409e678b2f5d68c0553d96c01b85632200ab8f121d60838503592936",
+    "STUDY-REFERENCES.json": "510d15dd4a8fb4afc2f5d3e9371fce2f39a45a4d9b40cc67e25a1e3f9d7261dc"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 316,
+    "native": 85,
+    "upstream": 231,
+    "missing_labels": 235,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "5f3a8230e5fd8034f4c7b7aa926791e50a643204",
+  "source_role_record": "docs/literature/intogen/PAPERS-SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "Native Java retrieves cohort-specific driver evidence from the 2020, 2023 and 2024 releases, counts exact gene memberships, computes weighted Stouffer significance, ranks method ballots with the Schulze election and assigns driver tiers and roles. The v2023 adapter runs original ballot extraction, combination and dNdScv. All 20,091 gene tests matched the original on a public prostate tumor cohort. The stock Nextflow test failed at its first task. A host diagnostic completed six preprocessing tasks before ProcessVariants failed.",
+  "required_actions": "Supply matching driver and cohort releases. The colorectal disease code is COREAD in 2020 and COADREAD in the newer tables. Ragged annotation suffixes and missing driver roles are preserved. Use the original seven method tables for combination and supply the tested-gene and cancer-gene reference sets. Inspect missing method evidence, CGC eligibility and low optimized objective scores before interpreting a rank. SKIP3 identifies an unavailable reference or runtime. Correct the reported input or scientific error on FAIL2 and retry in a fresh directory.",
+  "paper_notes": {
+    "P042": "The September 2024 compendium reproduces all 41 printed external recurrence counts. The May 2023 compendium contains 13 of 14 named cohorts. The study reported running v2023 for its own tumors. The seven original study-method tables are unavailable.",
+    "P169": "Five of six paper-named colorectal drivers are present in both 2020 distributions. The authors name CDH1, which is absent from the released colorectal calls. Filtering by the exact COREAD disease code and selecting the TCGA_WXS_COADREAD cohort are distinct queries."
+  }
+}

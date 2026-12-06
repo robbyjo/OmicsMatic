@@ -1,3 +1,17 @@
+# IntOGen driver discovery and cohort tables
+
+250 papers · 572 named tools · 316 validated families (85 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 235 missing labels.
+
+Native Java retrieves cohort-specific driver evidence from the 2020, 2023 and 2024 releases, counts exact gene memberships, computes weighted Stouffer significance, ranks method ballots with the Schulze election and assigns driver tiers and roles. The v2023 adapter runs original ballot extraction, combination and dNdScv. All 20,091 gene tests matched the original on a public prostate tumor cohort. The stock Nextflow test failed at its first task. A host diagnostic completed six preprocessing tasks before ProcessVariants failed.
+
+**Warnings and required actions**
+
+Supply matching driver and cohort releases. The colorectal disease code is COREAD in 2020 and COADREAD in the newer tables. Ragged annotation suffixes and missing driver roles are preserved. Use the original seven method tables for combination and supply the tested-gene and cancer-gene reference sets. Inspect missing method evidence, CGC eligibility and low optimized objective scores before interpreting a rank. SKIP3 identifies an unavailable reference or runtime. Correct the reported input or scientific error on FAIL2 and retry in a fresh directory.
+
+[Command and comparison results](../../literature/intogen/WORKFLOW.md)
+
+---
+
 # Broad WARP single-sample germline exomes
 
 250 papers · 572 named tools · 315 validated families (84 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 236 missing labels.

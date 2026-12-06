@@ -17656,7 +17656,7 @@
       "evidence_paragraph_sha256": "a49a22ebc6de76c07baffda0bc23980f6ea94a230e2ccd208e0418aa4f33ba43",
       "version_reported_near_name": "2023",
       "usage_context": "analysis-method-description",
-      "use_summary": "Identified protein-coding cancer driver genes with IntOGen v.2023, integrating dNdSCV, OncodriveFML, OncodriveCLUSTL, cBaSE, MutPanning, HotMaps3D and smRegions. Separately annotated candidates against IntOGen cohorts from a prior pan-cancer analysis; that resource reuse does not establish another pipeline execution.",
+      "use_summary": "Used IntOGen v2023 to integrate seven somatic driver-gene methods across 1,364 breast cancers and compared driver recurrence with 14 external cohorts.",
       "reported_settings": {
         "pipeline_version_literal": "2023",
         "component_methods": [
@@ -17689,10 +17689,16 @@
           "paragraph_sha256": "930d3442a997e2ce99d86e438c354ad1def5beb43df2526a0deb0fa5a8e07862"
         }
       ],
-      "implementation_scope_note": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
+      "implementation_scope_note": "The September 2024 compendium reproduces all 41 printed external recurrence counts. The May 2023 compendium contains 13 of 14 named cohorts. The study reported running v2023 for its own tumors. The seven original study-method tables are unavailable.",
       "uncertainties": [
         "Exact executed source/deployed server, complete author inputs and unreported caller settings remain unknown."
-      ]
+      ],
+      "analysis_role": "Protein-coding driver discovery and comparison with external tumor cohorts",
+      "source_role_qualification": {
+        "record": "docs/literature/intogen/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/intogen/ORIGINAL-COMBINATION.json",
+        "study_comparison": "docs/literature/intogen/STUDY-COMPARISON.json"
+      }
     },
     {
       "paper_id": "P169",
@@ -17704,7 +17710,7 @@
       "evidence_paragraph_sha256": "232c64703d45d46b578f47a31a6252c32c11565c6cce0f9925a60e214091be0c",
       "version_reported_near_name": null,
       "usage_context": "resource-data-reuse",
-      "use_summary": "Used the IntOGen driver-gene resource released1February2020, restricted to colorectal COADREAD cohorts, for driver-gene evidence. The source does not establish execution of the IntOGen mutation-analysis pipeline in this paper.",
+      "use_summary": "Queried the February 1, 2020 driver-gene resource for colorectal cancer evidence among 208 prioritized genes.",
       "reported_settings": {
         "resource_release_date": "2020-02-01",
         "cohort_restriction": "COADREAD",
@@ -17717,10 +17723,16 @@
           "paragraph_sha256": "232c64703d45d46b578f47a31a6252c32c11565c6cce0f9925a60e214091be0c"
         }
       ],
-      "implementation_scope_note": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
+      "implementation_scope_note": "Five of six paper-named colorectal drivers are present in both 2020 distributions. The authors name CDH1, which is absent from the released colorectal calls. Filtering by the exact COREAD disease code and selecting the TCGA_WXS_COADREAD cohort are distinct queries.",
       "uncertainties": [
         "Exact executed source/deployed server, complete author inputs and unreported caller settings remain unknown."
-      ]
+      ],
+      "analysis_role": "Annotation of candidate genes using released colorectal driver cohorts",
+      "source_role_qualification": {
+        "record": "docs/literature/intogen/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/intogen/ORIGINAL-COMBINATION.json",
+        "study_comparison": "docs/literature/intogen/STUDY-COMPARISON.json"
+      }
     },
     {
       "paper_id": "P073",

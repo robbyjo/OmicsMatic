@@ -44466,22 +44466,49 @@
     "name": "IntOGen",
     "pattern": "(?<![A-Za-z0-9_])intOGen(?![A-Za-z0-9_])",
     "role": "Somatic driver-gene pipeline and distinct driver-cohort resource reuse",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/IntogenCli.java",
+    "coverage_note": "Native Java retrieves cohort-specific driver evidence from the 2020, 2023 and 2024 releases, counts exact gene memberships, computes weighted Stouffer significance, ranks method ballots with the Schulze election and assigns driver tiers and roles. The v2023 adapter runs original ballot extraction, combination and dNdScv. All 20,091 gene tests matched the original on a public prostate tumor cohort. The stock Nextflow test failed at its first task. A host diagnostic completed six preprocessing tasks before ProcessVariants failed.",
     "paper_count": 2,
     "papers": [
       "P042",
       "P169"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
-    "validation_note": "All250 primary sources searched; use-specific roles, versions and reported settings reviewed. No runtime/implementation credit.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/IntogenCli.java",
+    "implementation_scope": "Native Java retrieves cohort-specific driver evidence from the 2020, 2023 and 2024 releases, counts exact gene memberships, computes weighted Stouffer significance, ranks method ballots with the Schulze election and assigns driver tiers and roles. The v2023 adapter runs original ballot extraction, combination and dNdScv. All 20,091 gene tests matched the original on a public prostate tumor cohort. The stock Nextflow test failed at its first task. A host diagnostic completed six preprocessing tasks before ProcessVariants failed.",
+    "validation_note": "Supply matching driver and cohort releases. The colorectal disease code is COREAD in 2020 and COADREAD in the newer tables. Ragged annotation suffixes and missing driver roles are preserved. Use the original seven method tables for combination and supply the tested-gene and cancer-gene reference sets. Inspect missing method evidence, CGC eligibility and low optimized objective scores before interpreting a rank. SKIP3 identifies an unavailable reference or runtime. Correct the reported input or scientific error on FAIL2 and retry in a fresh directory.",
     "source_roles_reviewed": 2,
-    "new_scoped_integration_credit": 0,
+    "new_scoped_integration_credit": 1,
     "whole_tool_qualified": false,
-    "whole_paper_reproduced": false
+    "whole_paper_reproduced": false,
+    "public_commands": [
+      "intogen lookup",
+      "intogen stouffer",
+      "intogen schulze",
+      "intogen tiers",
+      "intogen ballots-original",
+      "intogen combine-original",
+      "intogen dndscv-original"
+    ],
+    "native_commands": [
+      "intogen lookup",
+      "intogen stouffer",
+      "intogen schulze",
+      "intogen tiers"
+    ],
+    "upstream_commands": [
+      "intogen ballots-original",
+      "intogen combine-original",
+      "intogen dndscv-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/intogen/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/intogen/PAPERS-SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/intogen/WORKFLOW.md",
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "haploreg",

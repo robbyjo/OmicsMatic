@@ -1,3 +1,17 @@
+# IntOGen driver discovery and cohort tables
+
+250 papers · 572 named tools · 316 validated families (85 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 235 missing labels.
+
+Native Java retrieves cohort-specific driver evidence from the 2020, 2023 and 2024 releases, counts exact gene memberships, computes weighted Stouffer significance, ranks method ballots with the Schulze election and assigns driver tiers and roles. The v2023 adapter runs original ballot extraction, combination and dNdScv. All 20,091 gene tests matched the original on a public prostate tumor cohort. The stock Nextflow test failed at its first task. A host diagnostic completed six preprocessing tasks before ProcessVariants failed.
+
+**Warnings and required actions**
+
+Supply matching driver and cohort releases. The colorectal disease code is COREAD in 2020 and COADREAD in the newer tables. Ragged annotation suffixes and missing driver roles are preserved. Use the original seven method tables for combination and supply the tested-gene and cancer-gene reference sets. Inspect missing method evidence, CGC eligibility and low optimized objective scores before interpreting a rank. SKIP3 identifies an unavailable reference or runtime. Correct the reported input or scientific error on FAIL2 and retry in a fresh directory.
+
+[Command and comparison results](../../literature/intogen/WORKFLOW.md)
+
+---
+
 # Broad WARP single-sample germline exomes
 
 250 papers · 572 named tools · 315 validated families (84 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 236 missing labels.
@@ -3456,7 +3470,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09812-3) · [Pr
 | GATK | Combined Mutect2 and Strelka2 calls in breast tumours and matched normals, then applied the study’s read-support, VAF and population filters. | Methods / Genomic analysis and interpretation |
 | GISTIC | Figure 3a, bottom, reports the recurrent CNV landscape. Author scripts also process GISTIC actual changes and thresholded amplitudes for different displays and subgroup analyses. | Methods / Genomic analysis and interpretation |
 | GSEA | Reported GSEA results for cell-cycle and DNA-repair pathways in homologous-recombination-deficient breast tumours. | Potential biomarkers from whole genomes |
-| IntOGen | Identified protein-coding cancer driver genes with IntOGen v.2023, integrating dNdSCV, OncodriveFML, OncodriveCLUSTL, cBaSE, MutPanning, HotMaps3D and smRegions. Separately annotated candidates against IntOGen cohorts from a prior pan-cancer analysis; that resource reuse does not establish another pipeline execution. | Methods / Identification of protein-coding driver genes |
+| IntOGen | Used IntOGen v2023 to integrate seven somatic driver-gene methods across 1,364 breast cancers and compared driver recurrence with 14 external cohorts. | Methods / Identification of protein-coding driver genes |
 | Mutect2 | Called somatic SNVs and short indels with Mutect2 in GATK 4.0 as part of the CancerVision tumour/normal workflow. | Methods / Genomic analysis and interpretation |
 | Strelka2 | Called somatic SNVs and short indels with Strelka2 alongside Mutect2 in the whole-genome cancer analysis. | Methods / Genomic analysis and interpretation |
 
@@ -6190,7 +6204,7 @@ Nature Genetics · 2024-09-16 · [DOI](https://doi.org/10.1038/s41588-024-01900-
 | GCTA | Identify secondary colorectal-cancer GWAS signals by conditional/joint analysis of East Asian and European summary statistics separately, then combine results by meta-analysis and retain conditional P&lt;5e-8 associations. | Methods / GWAS statistics and definition of risk loci |
 | HaploReg | Obtained gene distances from HaploReg 4.1 for the colorectal cancer effector-gene prioritization. | Methods / Gene evidence |
 | Intervene | Intervene plotted peaks shared among cell lines in seven panels, one for ATAC-seq and one each for CTCF, H3K4me1, H3K4me3, H3K27ac, H3K27me3 and H3K36me3 ChIP-seq. | Supplementary Figure 9, physical PDF page 17 |
-| IntOGen | Used the IntOGen driver-gene resource released1February2020, restricted to colorectal COADREAD cohorts, for driver-gene evidence. The source does not establish execution of the IntOGen mutation-analysis pipeline in this paper. | Methods / Gene evidence |
+| IntOGen | Queried the February 1, 2020 driver-gene resource for colorectal cancer evidence among 208 prioritized genes. | Methods / Gene evidence |
 | MAGMA | Used MAGMA1.10 to define the top1000 CRC disease-associated genes from GWAS summary statistics for scDRS1.0.1 analyses of Tabula Sapiens and Gut Cell Atlas profiles. | Methods / Cell-type specificity of risk variants |
 | Matrix eQTL | Matrix eQTL 2.3 fits cis expression associations in GTEx transverse-colon and SOCCS mucosa cohorts; the study separately prepares expression residuals, restricts loci/MAF and combines associations for SMR. | Methods / eQTLs and SMR |
 | MELODI Presto | Surveyed semantic subject-predicate-object literature triples in MELODI Presto, accessed 3 April 2024, with the candidate gene list as subject and colorectal cancer as object, complementing OncoScore. This is not the presto single-cell Wilcoxon/AUC R package. | Methods / Gene evidence |
