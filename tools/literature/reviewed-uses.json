@@ -55295,17 +55295,22 @@
       "doi": "10.1038/s41586-025-09762-w",
       "tool_id": "ampliconseq-crukci",
       "version_reported": null,
-      "analysis_role": "Variant calling from high-depth amplicon reads",
-      "use_summary": "Ampliconseq used VarDict to call mutations in targeted mouse sequencing. The authors applied pipeline noise filters and required supporting reads in overlapping amplicons.",
-      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "analysis_role": "Targeted mutation calling in mouse intestine",
+      "use_summary": "Used VarDict within ampliconseq on paired GRCm39-aligned reads with a 1% minimum allele fraction; filtered calls by read and overlapping amplicon support.",
+      "implementation_scope_note": "The released 1,122 variant allele fractions have a mean of 0.07766, matching the printed 0.078. All nine checked sites in five libraries have at least eight alternate fragments, and three pooled fragment fractions fall below the paper’s 1% threshold. The historical primer intervals and workflow version were unavailable.",
       "matched_text": "ampliconseq",
       "evidence_paragraph_index": 46,
       "evidence_paragraph_sha256": "1ce0d87c76d168220e2d9908b186cef3e57db1a769852bf0c4caccf720ef47b1",
       "evidence_section": "Methods / Targeted amplicon sequencing variant calling and filtering",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804087/ (section: Methods / Targeted amplicon sequencing variant calling and filtering)",
       "source_role_qualification": {
-        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/ampliconseq/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/ampliconseq/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/ampliconseq/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {
@@ -55379,17 +55384,22 @@
       "doi": "10.1038/s41588-026-02673-0",
       "tool_id": "ampliconseq-crukci",
       "version_reported": null,
-      "analysis_role": "Variant calling from high-depth amplicon reads",
-      "use_summary": "The authors used Ampliconseq as an independent check on replicate-based mutation calls. The pipeline used VarDict and modeled background substitution noise by amplicon position.",
-      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "analysis_role": "Targeted sequencing confirmation in mouse colitis",
+      "use_summary": "Used ampliconseq with a 0.01% minimum allele fraction and position-specific noise thresholds as an independent check on replicate-based calls.",
+      "implementation_scope_note": "All 844 published calls carry PASS. Of those, 813 exceed the reported site threshold, five are below and 26 have no threshold. Each of six sites checked against deposited reads has support from at least two distinct assays. The complete historical per-library inputs remain unavailable.",
       "matched_text": "Ampliconseq",
       "evidence_paragraph_index": 63,
       "evidence_paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae",
       "evidence_section": "Methods / Mutation calling",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Mutation calling)",
       "source_role_qualification": {
-        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/ampliconseq/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/ampliconseq/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/ampliconseq/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {

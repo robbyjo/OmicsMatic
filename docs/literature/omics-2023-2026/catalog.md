@@ -1,3 +1,17 @@
+# CRUK-CI ampliconseq targeted variant calling
+
+250 papers · 572 named tools · 319 validated families (88 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 232 missing labels.
+
+Native Java groups overlapping amplicons, joins per-library base counts, applies fitted position and library noise thresholds, and assigns replicate confidence. The pinned CRUK-CI release 1.0 provides the original Nextflow workflow and the R beta-noise estimator. The original VarDict route completed 264 tasks on the 377-target human panel. HaplotypeCaller and Mutect2 each completed 60 tasks on eight targets in four capped libraries. In 12 complete human reference libraries, all 1,520 position-noise flags, 5,858 library-noise flags and 3,627 confidence labels matched the original. The released 1,122 variant allele fractions have a mean of 0.07766, matching the printed 0.078. All nine checked sites in five libraries have at least eight alternate fragments, and three pooled fragment fractions fall below the paper’s 1% threshold. The historical primer intervals and workflow version were unavailable. All 844 published calls carry PASS. Of those, 813 exceed the reported site threshold, five are below and 26 have no threshold. Each of six sites checked against deposited reads has support from at least two distinct assays. The complete historical per-library inputs remain unavailable.
+
+**Warnings and required actions**
+
+Use a panel and reference from the same assembly, and place a matching BAI or CSI beside each coordinate-sorted BAM. Preserve the two studies’ distinct minimum allele fractions and their separate downstream filters. Release 1.0 reads caller depth as text when assigning confidence. SKIP3 identifies missing inputs or runtimes. FAIL2 reports invalid data or an original program failure.
+
+[Command and comparison results](../../literature/ampliconseq/WORKFLOW.md)
+
+---
+
 # AmpliconArchitect human tumour reconstruction
 
 250 papers · 572 named tools · 318 validated families (87 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 233 missing labels.
@@ -3879,7 +3893,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09762-w) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| Ampliconseq | Ampliconseq used VarDict to call mutations in targeted mouse sequencing. The authors applied pipeline noise filters and required supporting reads in overlapping amplicons. | Methods / Targeted amplicon sequencing variant calling and filtering |
+| Ampliconseq | Used VarDict within ampliconseq on paired GRCm39-aligned reads with a 1% minimum allele fraction; filtered calls by read and overlapping amplicon support. | Methods / Targeted amplicon sequencing variant calling and filtering |
 | bcl2fastq | Converted NovaSeq 6000 raw sequencing data to FASTQ using the two reported bcl2fastq versions 2.19.1.403 and 2.20.0.422 within the HOLMES workflow. | Methods / INCISE adenoma tissue processing and DNA sequencing |
 | biobambam2 | Used biobambam2v2.0.79 for adapter clipping and PCR-duplicate marking in hybrid-capture tumor/normal sequencing. | Methods / Hybridization capture panel sequencing |
 | BWA | The authors used BWA for mouse capture, GRCm39 amplicon and shallow mm10 genome data. They separately report 0.7.15 for INCISE human adenoma sequencing. QDNAseq used the shallow genome alignments for copy-number analysis. | Methods / Hybridization capture panel sequencing |
@@ -6149,7 +6163,7 @@ Nature Genetics · 2026-07-28 · [DOI](https://doi.org/10.1038/s41588-026-02673-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| Ampliconseq | The authors used Ampliconseq as an independent check on replicate-based mutation calls. The pipeline used VarDict and modeled background substitution noise by amplicon position. | Methods / Mutation calling |
+| Ampliconseq | Used ampliconseq with a 0.01% minimum allele fraction and position-specific noise thresholds as an independent check on replicate-based calls. | Methods / Mutation calling |
 | DESeq2 | Used DESeq2 for bulk RNA-seq differential expression and ranked genes by descending log fold change for GSEA. | Methods / Bulk RNA sequencing |
 | dndscv | Applied dNdScv to independent-clone mutation counts using a custom GRCm39 reference whose trinucleotide substitution-consequence opportunities were restricted to the targeted genomic regions. | Methods / Quantifying selection using dN/dS |
 | Fiji/ImageJ | Manually counted lineage-tracing clones with Cell Counter and measured Trop2-positive pixel areas with ImageJ area measurement before a separately adapted RHClones fission-rate model. | Methods / Three-dimensional imaging and clone counting |

@@ -47272,19 +47272,44 @@
     "name": "Ampliconseq",
     "pattern": "\\bampliconseq\\b",
     "role": "Variant calling from high-depth amplicon reads",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The published workflow or component requires source-equivalent implementation and validation.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/AmpliconSeqCli.java",
+    "coverage_note": "Native Java groups overlapping amplicons, joins per-library base counts, applies fitted position and library noise thresholds, and assigns replicate confidence. The pinned CRUK-CI release 1.0 provides the original Nextflow workflow and the R beta-noise estimator. The original VarDict route completed 264 tasks on the 377-target human panel. HaplotypeCaller and Mutect2 each completed 60 tasks on eight targets in four capped libraries. In 12 complete human reference libraries, all 1,520 position-noise flags, 5,858 library-noise flags and 3,627 confidence labels matched the original.",
     "papers": [
       "P056",
       "P165"
     ],
     "paper_count": 2,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The published workflow or component requires source-equivalent implementation and validation.",
-    "validation_note": "The published workflow or component requires source-equivalent implementation and validation.",
-    "source_role_qualification": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json"
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/AmpliconSeqCli.java",
+    "implementation_scope": "Native Java groups overlapping amplicons, joins per-library base counts, applies fitted position and library noise thresholds, and assigns replicate confidence. The pinned CRUK-CI release 1.0 provides the original Nextflow workflow and the R beta-noise estimator. The original VarDict route completed 264 tasks on the 377-target human panel. HaplotypeCaller and Mutect2 each completed 60 tasks on eight targets in four capped libraries. In 12 complete human reference libraries, all 1,520 position-noise flags, 5,858 library-noise flags and 3,627 confidence labels matched the original.",
+    "validation_note": "Use a panel and reference from the same assembly, and place a matching BAI or CSI beside each coordinate-sorted BAM. Preserve the two studies’ distinct minimum allele fractions and their separate downstream filters. Release 1.0 reads caller depth as text when assigning confidence. SKIP3 identifies missing inputs or runtimes. FAIL2 reports invalid data or an original program failure.",
+    "source_role_qualification": "docs/literature/ampliconseq/PAPERS-SOURCE-ROLES.json",
+    "public_commands": [
+      "ampliconseq group-targets",
+      "ampliconseq pileup-fractions",
+      "ampliconseq apply-noise",
+      "ampliconseq replicate-confidence",
+      "ampliconseq run-original",
+      "ampliconseq fit-noise-original"
+    ],
+    "native_commands": [
+      "ampliconseq group-targets",
+      "ampliconseq pileup-fractions",
+      "ampliconseq apply-noise",
+      "ampliconseq replicate-confidence"
+    ],
+    "upstream_commands": [
+      "ampliconseq run-original",
+      "ampliconseq fit-noise-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/ampliconseq/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/ampliconseq/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "vardict",
