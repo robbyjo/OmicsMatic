@@ -55602,38 +55602,50 @@
       "doi": "10.1038/s41586-025-09792-4",
       "tool_id": "fgbio",
       "version_reported": "2.2.1",
-      "analysis_role": "UMI grouping and duplex-read consensus",
-      "use_summary": "The study used fgbio for UMI extraction and grouping, duplex consensus calling, consensus-read filtering and end clipping.",
+      "analysis_role": "Duplex UMI consensus processing and family metrics",
+      "use_summary": "In its duplex sequencing pipeline, the study used fgbio 2.2.1 to extract UMIs, combine aligned and unaligned records, group paired UMIs, call and filter duplex consensus reads, and hard-clip read ends. The archived pipeline also measures duplex family sizes.",
       "matched_text": "fgbio",
       "evidence_paragraph_index": 54,
       "evidence_paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Duplex sequencing bioinformatic analyses)",
       "evidence_section": "Methods / Duplex sequencing bioinformatic analyses",
       "source_role_qualification": {
-        "record": "docs/literature/vardict/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/fgbio/SOURCE-ROLES.json",
+        "additional_methods_paragraph": 55,
+        "original_software_comparison": "docs/literature/fgbio/ORIGINAL-COMPARISON.json",
+        "original_study_input_access": "docs/literature/fgbio/STUDY-SOURCES.json",
+        "previous_source_review": {
+          "record": "docs/literature/vardict/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       "reported_version_locator": "Methods / Duplex sequencing bioinformatic analyses",
-      "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+      "implementation_scope_note": "The original 2.2.1 profile covers UMI extraction, alignment-tag transfer, paired grouping, duplex consensus calling and filtering, hard clipping and duplex metrics. The authors’ module and defaults identify these operations. The study FASTQs are controlled, and its historical mapping reference and cohort results require separate verification."
     },
     {
       "pmcid": "PMC12695633",
       "doi": "10.1038/s41588-025-02349-1",
       "tool_id": "fgbio",
       "version_reported": "1.3.0",
-      "analysis_role": "UMI grouping and duplex-read consensus",
-      "use_summary": "FastqToBam generated unmapped BAMs for FFPE–PS specimens. GroupReadsByUMI then grouped UMIs by adjacency with one edit and minimum mapping quality 30.",
+      "analysis_role": "UMI adjacency grouping and molecular consensus",
+      "use_summary": "For the targeted FFPE panel, fgbio 1.3.0 converted three FASTQ streams to unaligned BAM and grouped aligned templates by UMI adjacency with one mismatch and minimum mapping quality 30. The authors then called single-strand molecular consensus reads and filtered them.",
       "matched_text": "Fgbio",
       "evidence_paragraph_index": 45,
       "evidence_paragraph_sha256": "7ec371fd9586c0904f830e9c506556138ac11a00f295557bd961d4169e4541a8",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695633/ (section: Methods / Processing of sequencing data)",
       "evidence_section": "Methods / Processing of sequencing data",
       "source_role_qualification": {
-        "record": "docs/literature/vardict/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/fgbio/SOURCE-ROLES.json",
+        "additional_methods_paragraph": 46,
+        "original_software_comparison": "docs/literature/fgbio/ORIGINAL-COMPARISON.json",
+        "original_study_input_access": "docs/literature/fgbio/STUDY-SOURCES.json",
+        "previous_source_review": {
+          "record": "docs/literature/vardict/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       "reported_version_locator": "Methods / Processing of sequencing data",
-      "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+      "implementation_scope_note": "The Java adjacency operation was compared with original fgbio 1.3.0. The original-tool profile also covers FASTQ conversion, grouping, molecular consensus and filtering. The three read structures and caller minimum are unspecified in the article. The paper’s pre-group records and corresponding molecular IDs were unavailable."
     },
     {
       "pmcid": "PMC13190248",

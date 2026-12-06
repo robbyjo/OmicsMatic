@@ -1,3 +1,17 @@
+# fgbio molecular families and consensus reads
+
+250 papers · 572 named tools · 306 validated families (75 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 245 missing labels.
+
+Native Java groups aligned, UMI-tagged templates by fgbio 1.3.0 adjacency and reports the family-size histogram. The paper profiles run the original tools for FASTQ conversion, UMI grouping, molecular or duplex consensus, and consensus filtering. The duplex profile also transfers alignment tags, clips reads and measures duplex families.
+
+**Warnings and required actions**
+
+SKIP3 identifies missing inputs or a missing fgbio runtime. Supply the pinned JAR and the files named in WARNINGS.md, then rerun in a new directory. For FAIL2, correct the reported input, profile or parameter. Check warnings for empty output after filtering. ZipperBams requires the matching reference dictionary. If duplex QC returns numeric tables without plots, check Rscript, ggplot2 and scales. For P137, supply the three FASTQ read structures and the molecular caller’s minimum read count. The paper specifies the minimum of two for filtering. Both studies’ original sequences require authorization. P137’s release describes UMI-resolved BAMs. Obtain suitable pre-group inputs and family assignments to verify the historical grouping.
+
+[Command and comparison results](../../literature/fgbio/WORKFLOW.md)
+
+---
+
 # OmniPath signaling and regulatory interactions
 
 250 papers · 572 named tools · 305 validated families (74 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 246 missing labels.

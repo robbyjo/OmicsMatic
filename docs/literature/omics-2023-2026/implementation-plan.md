@@ -1,3 +1,17 @@
+# fgbio molecular families and consensus reads
+
+250 papers · 572 named tools · 306 validated families (75 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 245 missing labels.
+
+Native Java groups aligned, UMI-tagged templates by fgbio 1.3.0 adjacency and reports the family-size histogram. The paper profiles run the original tools for FASTQ conversion, UMI grouping, molecular or duplex consensus, and consensus filtering. The duplex profile also transfers alignment tags, clips reads and measures duplex families.
+
+**Warnings and required actions**
+
+SKIP3 identifies missing inputs or a missing fgbio runtime. Supply the pinned JAR and the files named in WARNINGS.md, then rerun in a new directory. For FAIL2, correct the reported input, profile or parameter. Check warnings for empty output after filtering. ZipperBams requires the matching reference dictionary. If duplex QC returns numeric tables without plots, check Rscript, ggplot2 and scales. For P137, supply the three FASTQ read structures and the molecular caller’s minimum read count. The paper specifies the minimum of two for filtering. Both studies’ original sequences require authorization. P137’s release describes UMI-resolved BAMs. Obtain suitable pre-group inputs and family assignments to verify the historical grouping.
+
+[Command and comparison results](../../literature/fgbio/WORKFLOW.md)
+
+---
+
 # OmniPath signaling and regulatory interactions
 
 250 papers · 572 named tools · 305 validated families (74 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 246 missing labels.
@@ -2619,7 +2633,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | EasyQC | 2 | upstream-adapter-validated | EasyQC 23.8 allele harmonization with GRCh37 SNP filters, native Wald P, EAF and cohort SE diagnostics, and optional signed positive controls. |
 | eCAVIAR | 2 | upstream-adapter-validated | Run original eCAVIAR for two traits with variant-aligned signed Z scores and LD matrices. The command preserves the original posterior, credible-set and CLPP files and reports indefinite LD and non-unit probability histograms. |
 | Exome Germline Single Sample | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
-| fgbio | 2 | missing | A source-compatible implementation and original data comparison remain pending. |
+| fgbio | 2 | native-subset-validated | Native Java groups aligned, UMI-tagged templates by fgbio 1.3.0 adjacency and reports the family-size histogram. The paper profiles run the original tools for FASTQ conversion, UMI grouping, molecular or duplex consensus, and consensus filtering. The duplex profile also transfers alignment tags, clips reads and measures duplex families. |
 | FLASH | 2 | native-subset-validated | Native Java FLASH 1.2.11 ungapped paired-read merging, original binary32 scoring/ties and quality consensus, innies/optional outies, N exclusion, both Phred encodings and older capped mismatch qualities. Streaming paired/interleaved plain/gzip FASTQ retains merged and both unmerged streams, source hashes, every original/merged header, per-pair scores and normalization counts. Maximum overlap caps the scoring denominator; it is not a hard length exclusion. Original slash/barcode header changes and sequence cleanup produce actionable warnings. Strict mate identities are the default; original positional pairing is explicit. No external runtime. Worst-case quadratic search; no wrapped/tab input, original threading/text-report, historical-version or whole-paper parity. See FLASH_WORKFLOWS.md. |
 | FragPipe | 2 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
 | ggraph | 2 | missing | The studies use ggraph to render networks. The original rendering operation awaits qualification. |

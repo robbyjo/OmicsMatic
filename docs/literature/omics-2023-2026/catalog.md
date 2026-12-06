@@ -1,3 +1,17 @@
+# fgbio molecular families and consensus reads
+
+250 papers · 572 named tools · 306 validated families (75 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 245 missing labels.
+
+Native Java groups aligned, UMI-tagged templates by fgbio 1.3.0 adjacency and reports the family-size histogram. The paper profiles run the original tools for FASTQ conversion, UMI grouping, molecular or duplex consensus, and consensus filtering. The duplex profile also transfers alignment tags, clips reads and measures duplex families.
+
+**Warnings and required actions**
+
+SKIP3 identifies missing inputs or a missing fgbio runtime. Supply the pinned JAR and the files named in WARNINGS.md, then rerun in a new directory. For FAIL2, correct the reported input, profile or parameter. Check warnings for empty output after filtering. ZipperBams requires the matching reference dictionary. If duplex QC returns numeric tables without plots, check Rscript, ggplot2 and scales. For P137, supply the three FASTQ read structures and the molecular caller’s minimum read count. The paper specifies the minimum of two for filtering. Both studies’ original sequences require authorization. P137’s release describes UMI-resolved BAMs. Obtain suitable pre-group inputs and family assignments to verify the historical grouping.
+
+[Command and comparison results](../../literature/fgbio/WORKFLOW.md)
+
+---
+
 # OmniPath signaling and regulatory interactions
 
 250 papers · 572 named tools · 305 validated families (74 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 246 missing labels.
@@ -3151,7 +3165,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09792-4) · [Pr
 | dndscv | Estimated positive and negative selection using a bespoke coding reference for the sequencing panel, with the192-channel opportunity matrix adjusted by per-gene median coverage for each sample, tissue and cohort and zero coverage at blacklisted sites. | Methods / Positive selection analyses |
 | DuplexPipe | The authors' Nextflow DuplexPipe workflow processed duplex FASTQs through UMI-aware consensus, remapping and stringent variant calling. | Methods / Duplex sequencing bioinformatic analyses |
 | Ensembl VEP | The released DuplexPipe postcalling module annotated human variant consequences with Ensembl VEP 109 after BCFtools normalization. | Methods / Duplex sequencing bioinformatic analyses; released workflow postcalling.nf |
-| fgbio | The study used fgbio for UMI extraction and grouping, duplex consensus calling, consensus-read filtering and end clipping. | Methods / Duplex sequencing bioinformatic analyses |
+| fgbio | In its duplex sequencing pipeline, the study used fgbio 2.2.1 to extract UMIs, combine aligned and unaligned records, group paired UMIs, call and filter duplex consensus reads, and hard-clip read ends. The archived pipeline also measures duplex family sizes. | Methods / Duplex sequencing bioinformatic analyses |
 | hdp | The authors used the hdp software to extract mutational signatures from normal tissues of patients exposed to cancer therapies. They organized samples by patient and tissue and ran 100 independent chains. | Methods / Mutational signature analysis |
 | mosdepth | The P036 DuplexPipe module used mosdepth 0.3.5 with a target BED and per-base output. A later Python step selected high-coverage cohort intervals before calling. | Methods / Duplex sequencing bioinformatic analyses |
 | NanoSeq | The cancerit NanoSeq 3.5.5 pipeline called somatic variants in normal tissues of individuals exposed to cancer treatment. Whole-genome sequence or a separate NanoSeq sample from the same individual supplied the normal control. | Methods / Duplex sequencing bioinformatic analyses |
@@ -5405,7 +5419,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02349-
 | --- | --- | --- |
 | BWA | Picard produced FASTQ from unmapped BAM. BWA-MEM aligned the reads to GRCh38/hg38 before downstream analysis. | Methods / Processing of sequencing data |
 | DESeq2 | Used DESeq2 variance stabilization for between-sample comparisons of the same gene. TPM was described separately for constitutive gene-expression comparisons; an EPICC 2.Rmd script was referenced. | Methods / Processing of sequencing data |
-| fgbio | FastqToBam generated unmapped BAMs for FFPE–PS specimens. GroupReadsByUMI then grouped UMIs by adjacency with one edit and minimum mapping quality 30. | Methods / Processing of sequencing data |
+| fgbio | For the targeted FFPE panel, fgbio 1.3.0 converted three FASTQ streams to unaligned BAM and grouped aligned templates by UMI adjacency with one mismatch and minimum mapping quality 30. The authors then called single-strand molecular consensus reads and filtered them. | Methods / Processing of sequencing data |
 | GenomicRanges | Used distanceToNearest() to associate predicted TF binding sites with recurrent SCAA-loss peaks using a distance strictly below 1,000 bp, then selected TFs associated with more than two regions for plotting. | Methods / SCAA and SCAA loss analysis / TF analysis |
 | Mutect2 | Used Mutect2 4.1.4.1 with a targeted-panel BED file and matched normal samples from adjacent muscle after realignment to GRCh38/hg38. Per-patient VCFs were then merged and supplied to Platypus 0.8.1.1 for multiregion variant calling. | Methods / Processing of sequencing data |
 | Picard | Exported FASTQs with SamToFastq and restored the unmapped BAM metadata using MergeBamAlignment after BWA-MEM alignment and before fgbio UMI grouping. | Methods / Processing of sequencing data |

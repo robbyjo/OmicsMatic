@@ -1,0 +1,92 @@
+{
+  "jar_sha256": "ca773e0b9001d82471a54db6ce2b1989aa1316355c63b3f5762da413a89d2618",
+  "jar_bytes": 250193638,
+  "direct_original_jar_sha256": {
+    "P036": "bb875e9a9218b841f39bdd007492b56be25b4d112ef7c22311c554b7b60fcd2c",
+    "P137": "f35f0287848516d6ac40eb248cccba9fc39c516aa1cfa05e71a86e67bb3dfd42"
+  },
+  "public_commands": [
+    "fgbio group-native",
+    "fgbio fastq-to-bam",
+    "fgbio group",
+    "fgbio zipper",
+    "fgbio call-molecular",
+    "fgbio call-duplex",
+    "fgbio filter-consensus",
+    "fgbio clip",
+    "fgbio duplex-metrics"
+  ],
+  "matched_record_counts_by_profile_and_stage": {
+    "P036-designed": {
+      "reads": 84,
+      "raw-zip": 84,
+      "group": 84,
+      "called": 6,
+      "consensus-zip": 6,
+      "filtered": 6,
+      "clipped": 6
+    },
+    "P036-observed": {
+      "reads": 19802,
+      "raw-zip": 19999,
+      "group": 16184,
+      "called": 24,
+      "consensus-zip": 24,
+      "filtered": 24,
+      "clipped": 24
+    },
+    "P137-simplex": {
+      "reads": 84,
+      "group": 84,
+      "called": 16,
+      "filtered": 12
+    },
+    "P137-observed": {
+      "reads": 19802,
+      "group": 15780,
+      "called": 13638,
+      "filtered": 1758
+    }
+  },
+  "native_external_sort_records": 102347,
+  "observed_public_control": "SRR6109255, independent sequencing control from a different study",
+  "historical_studies": {
+    "P036": "SKIPPED, controlled reads",
+    "P137": "SKIPPED, controlled UMI-resolved BAMs"
+  },
+  "evidence_sha256": {
+    "BUILD.json": "c9446f94ff5c650b989da967c58cc981e6cdc18eedaa7c06d1dfac688ef523bd",
+    "ORIGINAL-COMPARISON.json": "fd7e27f2b991ea3120a5e71d8eb77a708859980a4c27e6f9ec4010e00b020166",
+    "NATIVE-STRESS.json": "f437c54a33e82ad494168ddef301b11e857922a25b078514a2dd994763b8e0d7",
+    "DEPENDENCY-CONTROLS.json": "2d5454e7eca8e22fec935794868c1e64972da69884fe58ad65c9329723b1b0fd",
+    "SOURCE-ROLES.json": "595a8094652f53e617dd7efc9e0c687d94e3014434eae5372bc1402a87eb3104",
+    "STUDY-SOURCES.json": "220d5f76c1182c0c83edf3298cd76dab50c8acfaf63ce87a0f377aa9e5bc2929"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 306,
+    "native": 75,
+    "upstream": 231,
+    "missing_labels": 245,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "b3cc7b6cd7c2f2e3df786df8e9ec7dafe506a1c5",
+  "source_role_record": "docs/literature/fgbio/SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "Native Java groups aligned, UMI-tagged templates by fgbio 1.3.0 adjacency and reports the family-size histogram. The paper profiles run the original tools for FASTQ conversion, UMI grouping, molecular or duplex consensus, and consensus filtering. The duplex profile also transfers alignment tags, clips reads and measures duplex families.",
+  "required_actions": "SKIP3 identifies missing inputs or a missing fgbio runtime. Supply the pinned JAR and the files named in WARNINGS.md, then rerun in a new directory. For FAIL2, correct the reported input, profile or parameter. Check warnings for empty output after filtering. ZipperBams requires the matching reference dictionary. If duplex QC returns numeric tables without plots, check Rscript, ggplot2 and scales. For P137, supply the three FASTQ read structures and the molecular caller’s minimum read count. The paper specifies the minimum of two for filtering. Both studies’ original sequences require authorization. P137’s release describes UMI-resolved BAMs. Obtain suitable pre-group inputs and family assignments to verify the historical grouping.",
+  "paper_notes": {
+    "P137": "The Java adjacency operation was compared with original fgbio 1.3.0. The original-tool profile also covers FASTQ conversion, grouping, molecular consensus and filtering. The three read structures and caller minimum are unspecified in the article. The paper’s pre-group records and corresponding molecular IDs were unavailable.",
+    "P036": "The original 2.2.1 profile covers UMI extraction, alignment-tag transfer, paired grouping, duplex consensus calling and filtering, hard clipping and duplex metrics. The authors’ module and defaults identify these operations. The study FASTQs are controlled, and its historical mapping reference and cohort results require separate verification."
+  }
+}
