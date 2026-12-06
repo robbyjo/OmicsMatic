@@ -13,14 +13,15 @@
     if (!p || !p.trackData || !Array.isArray(p.tracks) || !p.viewRegion ||
         typeof p.viewRegion.getGenomeIntervals !== "function") continue;
     const loci = p.viewRegion.getGenomeIntervals().map(interval);
-    const overlaps = x => x && loci.some(l => l.chromosome===x.chr && l.start<x.end && x.start<l.end);
     const tracks = p.tracks.map(track => {
       const info = p.trackData[track.getId()];
       const data = info && Array.isArray(info.data) ? info.data : null;
+      const aligned = info && info.alignment;
+      const trackLoci=aligned ? aligned.queryRegion.getGenomeIntervals().map(interval) : loci;
+      const overlaps=x=>x && trackLoci.some(l=>l.chromosome===x.chr && l.start<x.end && x.start<l.end);
       const inside = data && data.filter(x => x.locus1 ? overlaps(x.locus1) && overlaps(x.locus2) :
         (typeof x.getLocus === "function" && overlaps(x.getLocus())));
       const scores = inside ? inside.map(x=>x.score).filter(Number.isFinite) : [];
-      const aligned = info && info.alignment;
       return {name:track.name, label:track.getDisplayLabel(), type:track.type,
               loaded:!!info && !info.isLoading, error:info && info.error ? String(info.error.message || info.error) : "",
               sourceRecords:data ? data.length : null, viewRecords:inside ? inside.length : null,
