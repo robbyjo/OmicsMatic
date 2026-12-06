@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "build": "Java 21, Gradle 9.7.1; test --tests org.jlinalg.cli.Plotsr*Test executableJar",
+  "jar_sha256": "7f4126c2ea98cc4e54403c1cd02542188c2530499785cfa53a69c509e552baef",
+  "jar_bytes": 250298750,
+  "sources": {
+    "src/main/java/org/jlinalg/cli/PlotsrCli.java": "3f2b16b52ee240996e14454cb2233fa3589b4cd323e31d4478b152157302a159",
+    "src/main/java/org/jlinalg/cli/PlotsrGenomes.java": "a74e99c5c1d4ca2007ab87c33f60414c8c3184d81b1290cf6842bb5da1c5b357",
+    "src/main/java/org/jlinalg/cli/PlotsrBlocks.java": "57bfa6f783df725d1969d54264dd7489266935669dffabbcbb5abacb89dae133",
+    "src/main/java/org/jlinalg/cli/PlotsrRegion.java": "cc056d354b013b4a40a88c459e8069dd116d9327e8e3a4e1d3ccccece7ddf131",
+    "src/main/java/org/jlinalg/cli/PlotsrSvg.java": "9ffa9baed69c4b1f449dca83a75ccaea5f4521bed8693d5ef468b6e84f4e8ef5",
+    "src/main/java/org/jlinalg/cli/PlotsrInspectCli.java": "3c99bbc2838a669a7c8d406f348a190bffe20b3bbd0f321cea91cd0a79fc4f79",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "6be23139e6ca91d559194ee275365ead09bd6ea454d4e4f5ebc6296177c6a586",
+    "src/test/java/org/jlinalg/cli/PlotsrBlocksTest.java": "5fda445ba2dabeddd01c3d3667cfd0a185580473c91d04e1671be468ceaca57e",
+    "src/test/java/org/jlinalg/cli/PlotsrCliTest.java": "addece937c8d383620b1f1a7ae9f979cfe3f13f17b2212f801259ece147b74a7",
+    "src/main/resources/org/jlinalg/omics/plotsr/render.py": "de2f26c430088b36efc6fe261ffc82b6e66c0a8c5ff3db23df033195313058ee"
+  },
+  "focused_junit": {
+    "org.jlinalg.cli.PlotsrBlocksTest": [
+      "chromosomeAnchorsAndNativePathsUseTheSameEndpoints()",
+      "compressedFastaAndMissingInputsHaveActionableResults()",
+      "internalFocalGenomePropagatesToBothNeighborsWithTruncation()",
+      "bedpeUsesOneBasedStartsSignedSizeAndTranslocationFiltering()",
+      "preservesRibbonGroupingAndRejectsMixedInversionOrientation()"
+    ],
+    "org.jlinalg.cli.PlotsrCliTest": [
+      "orderedPairsSelectionsAndUpstreamFlagsAreDistinct()",
+      "admittedFiguresMustMatchTheRequestedFilenameAndFileFormat()",
+      "unavailableRuntimeAndMissingNestedInputsHaveRecoverableOutputsAndNoClobber()",
+      "nestedListsUseOriginalOrExplicitRootAndPreserveTags()"
+    ]
+  },
+  "windows_packaged_cases": {
+    "root-help": {
+      "exit": 0,
+      "stderr": ""
+    },
+    "render-help": {
+      "exit": 0,
+      "stderr": ""
+    },
+    "inspect-help": {
+      "exit": 0,
+      "stderr": ""
+    },
+    "draw-help": {
+      "exit": 0,
+      "stderr": ""
+    },
+    "native-bedpe": {
+      "exit": 0,
+      "stderr": ""
+    },
+    "native-interchromosomal": {
+      "exit": 0,
+      "stderr": ""
+    },
+    "native-region": {
+      "exit": 0,
+      "stderr": ""
+    },
+    "upstream-python-unavailable": {
+      "exit": 3,
+      "stderr": "SKIP3. Cannot start <fixture>\\missing-python.exe. Supply --python for the documented plotsr 1.0.0 installation and retry in a new directory.\n"
+    },
+    "refuse-overwrite": {
+      "exit": 0,
+      "stderr": ""
+    },
+    "refuse-second-publication": {
+      "exit": 2,
+      "stderr": "FAIL2. Output already exists: <fixture>\\refuse-overwrite. Check plotsr --help and choose a new output directory.\n"
+    },
+    "unknown-stage": {
+      "exit": 2,
+      "stderr": "FAIL2. Choose plotsr render, inspect or draw. Check plotsr --help and choose a new output directory.\n"
+    },
+    "malformed-annotation": {
+      "exit": 2,
+      "stderr": "FAIL2. Truncated BEDPE row at <fixture>\\broken:1 Check the genome table, chromosome lengths, adjacent alignment order and selection. Retry in a new output directory.\n"
+    }
+  },
+  "native_interchromosomal_svg_blocks": 4,
+  "provenance": "Compared each main class entry and the pinned original-runtime driver with their packaged bytes."
+}
