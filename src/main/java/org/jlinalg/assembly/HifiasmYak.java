@@ -28,13 +28,22 @@ public final class HifiasmYak {
     public record Inspection(int k,int prefixBits,long entries,int occupiedBuckets,int maximumBucketEntries,long bytes,OptionalLong minimumCount,OptionalLong maximumCount,List<Long> countHistogram,String unsignedHashSum,String unsignedHashXor){
         public Inspection{Objects.requireNonNull(minimumCount);Objects.requireNonNull(maximumCount);countHistogram=List.copyOf(countHistogram);if(countHistogram.size()!=1024)throw new IllegalArgumentException("Require complete ten-bit counter histogram");}
     }
+    @FunctionalInterface
+    public interface EntryVisitor {
+        void accept(long hash, int count);
+    }
     public static Inspection inspect(InputStream supplied,Limits limits)throws IOException{
+        return inspect(supplied, limits, null);
+    }
+    /** Visits the restored complete hash and its ten-bit counter while inspecting the stream. */
+    public static Inspection inspect(InputStream supplied, Limits limits, EntryVisitor visitor) throws IOException {
         Objects.requireNonNull(supplied);Objects.requireNonNull(limits);var counted=new Counted(supplied,limits.bytes());var input=new DataInputStream(new BufferedInputStream(counted,65536));long total=0,sum=0,xor=0;int occupied=0,maximumBucket=0;long[] counts=new long[1024];
         try{
             if(input.readUnsignedByte()!='Y'||input.readUnsignedByte()!='A'||input.readUnsignedByte()!='K'||input.readUnsignedByte()!=2)throw new IOException("Original YAK2 magic differs");int k=Integer.reverseBytes(input.readInt()),prefix=Integer.reverseBytes(input.readInt()),counter=Integer.reverseBytes(input.readInt());if(k<1||k>63||prefix<10||prefix>20||counter!=10)throw new IOException("Unsupported original YAK k/prefix/ten-bit counter domain");
             for(int bucket=0;bucket<(1<<prefix);bucket++){
                 long capacity=Integer.toUnsignedLong(Integer.reverseBytes(input.readInt())),size=Integer.toUnsignedLong(Integer.reverseBytes(input.readInt()));if(capacity>1073741824||size>capacity||capacity!=0&&(capacity&(capacity-1))!=0||size>limits.entriesPerBucket()||size>limits.entries()-total)throw new IOException("Original YAK bucket capacity or declared complete entry limit exceeded");int n=(int)size;long[] hashes=new long[n];if(n>0)occupied++;maximumBucket=Math.max(maximumBucket,n);total+=n;
-                for(int i=0;i<n;i++){long key=Long.reverseBytes(input.readLong()),high=key>>>10;if((high>>>(64-prefix))!=0)throw new IOException("Original YAK stored key exceeds its prefix/hash domain");long hash=high<<prefix|bucket;if(k<32&&(hash>>>(2*k))!=0)throw new IOException("Original YAK short-k hash exceeds its complete domain");hashes[i]=high;counts[(int)(key&1023)]++;sum+=hash;xor^=hash;}
+                for(int i=0;i<n;i++){long key=Long.reverseBytes(input.readLong()),high=key>>>10;if((high>>>(64-prefix))!=0)throw new IOException("Original YAK stored key exceeds its prefix/hash domain");long hash=high<<prefix|bucket;if(k<32&&(hash>>>(2*k))!=0)throw new IOException("Original YAK short-k hash exceeds its complete domain");int count=(int)(key&1023);hashes[i]=high;counts[count]++;sum+=hash;xor^=hash;
+                    if(visitor!=null)visitor.accept(hash,count);}
                 // Private scratch order only. Full hashes in distinct buckets cannot
                 // duplicate because their low prefix bits are the bucket identity.
                 Arrays.sort(hashes);for(int i=1;i<n;i++)if(hashes[i-1]==hashes[i])throw new IOException("Duplicate original YAK hash in bucket "+bucket);
