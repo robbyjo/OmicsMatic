@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "published_main_commit": "dfbc7873134540f94a370a67fabfc43d74f0e755",
+  "root": "/home/joehanesr/omicsmatic-private/analyses/cellprofiler-imc-20261206",
+  "removed": {
+    ".p040-directory-filter-control": {
+      "files": 5,
+      "directories": 3
+    },
+    "candidate-32ba06dd.jar": {
+      "files": 1,
+      "directories": 0
+    },
+    "candidate-fda281b9.jar": {
+      "files": 1,
+      "directories": 0
+    },
+    "native-32ba06dd.json": {
+      "files": 1,
+      "directories": 0
+    },
+    "original-comparison.json": {
+      "files": 1,
+      "directories": 0
+    },
+    "p018-manual-fda281b9": {
+      "files": 5,
+      "directories": 3
+    },
+    "p018-verified-fda281b9": {
+      "files": 6,
+      "directories": 3
+    },
+    "p040-adapter-32ba06dd": {
+      "files": 4,
+      "directories": 2
+    },
+    "p040-adapter-32ba06dd.log": {
+      "files": 1,
+      "directories": 0
+    },
+    "p040-native-32ba06dd": {
+      "files": 4,
+      "directories": 2
+    },
+    "p040-native-32ba06dd.log": {
+      "files": 1,
+      "directories": 0
+    },
+    "selected": {
+      "files": 6,
+      "directories": 1
+    },
+    "p040-export/image-f64le.bin": {
+      "files": 1,
+      "directories": 0
+    },
+    "p040-export/labels-i32le.bin": {
+      "files": 1,
+      "directories": 0
+    },
+    "tiff-reader": {
+      "files": 31,
+      "directories": 5
+    },
+    "source/41586_2025_9770_MOESM2_ESM.pdf": {
+      "files": 1,
+      "directories": 0
+    },
+    "STUDY-REFERENCE-GCS.json": {
+      "files": 1,
+      "directories": 0
+    },
+    "STUDY-SOURCES.json": {
+      "files": 1,
+      "directories": 0
+    },
+    "study_benchmark.py": {
+      "files": 1,
+      "directories": 0
+    },
+    "study_extract_p040.R": {
+      "files": 1,
+      "directories": 0
+    },
+    "study_manual_check.py": {
+      "files": 1,
+      "directories": 0
+    },
+    "study_p040.py": {
+      "files": 1,
+      "directories": 0
+    },
+    "study_sources.py": {
+      "files": 1,
+      "directories": 0
+    }
+  },
+  "links_to_preserved_inputs": "Two debug TIFFs shared inodes with retained input TIFFs; only debug directory entries removed.",
+  "study_sources_preserved": {
+    "CellProfilerPipelines-main.zip": "83890a7403b92457c88f5a8279d9d017e124e7de63244e22ad43fd85be7355c1",
+    "MicrogliaMorphologyAnalysis-main.zip": "eea06279e4b093603da84653e9b04f936e0911a0100a97734f0c8e085091293d",
+    "masks_spe.rds": "95fba802121b4f53527444769bf26be206fb8ee22887a432a6669f79b73bcff4",
+    "images_spe.rds": "1b7daf2fdab0a87f66690a700054ebfb450649773607a56e5a3252bfa9668a95",
+    "spe_TDLN_Mela.rds": "e3bf8fc5d27a3c3c9bfebe4657ba14b5049bc9e84e2692fc5f001e73d7473bb6"
+  },
+  "scientific_paths_retained": [
+    "source",
+    "p040",
+    "p040-export",
+    "p040-upstream",
+    "p040-upstream.log",
+    "final-fda281b9"
+  ],
+  "method": "Removed disposable runtimes, scripts, diagnostic runs, duplicate first runs, and intermediate raw arrays. The original study inputs, authoritative per-cell tables, lossless image projections and final direct and Java analysis results remain private on the authorized Linux host.",
+  "verified_array_reconstruction": {
+    "all_float64_signal_bytes_from_each_uint16_TIFF_divided_by_65535": "1db9d40c3943382e17b79b7cf05170bd783b5132f8538f50b9035fa7d723f90b",
+    "all_int32_label_bytes_from_uint16_mask": "3a41054b285bfcc90068d9bb8a689d5d31d7b568f272c9da7213f2c2a742d758",
+    "selected_RDS_arrays_equal_raw_exports": true
+  },
+  "exact_duplicate_files_verified": {
+    "p040-native-32ba06dd/results/objects.tsv": "final-fda281b9/native/results/objects.tsv",
+    "selected/P001_1-author-counts.tsv": "p040-export/author-counts.tsv",
+    "selected/P001_1-f64le.bin": "p040-export/image-f64le.bin",
+    "selected/P001_1-int32le.bin": "p040-export/labels-i32le.bin"
+  },
+  "paper_reference_restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/cellprofiler/p018/PMC12823447.1/41586_2025_9770_MOESM2_ESM.pdf#1796519125240919",
+    "41586_2025_9770_MOESM2_ESM.pdf"
+  ],
+  "paper_reference_full_generation_sha256": "5d6f1d1fe9bf38d379a3954816183f7e2fa6c4c485aa11ba4feba71f9285c493",
+  "active_cleanup_target_descriptors": [],
+  "statvfs_free_before": 1726123741184,
+  "statvfs_free_after": 1726801707008,
+  "statvfs_free_change": 677965824,
+  "verified_against_published_git_blobs": {
+    "study_benchmark.py": "9487f15726aa1f671345935b10ac37cb38048e8211eb6de74a30c2e452454d80",
+    "study_extract_p040.R": "2e459aba7b48c322a661de043cceea417fec31573b8d6d9d31c7576775e99cfc",
+    "study_manual_check.py": "ab3eeaec6a9b53a7d7d2ca269cb198e331be2687c9c7fb257bb829e6feaf7876",
+    "study_p040.py": "63bcd0c6d2479230e634edb16210af1b899a4ed0addee54db8f62aa7114bdcc6",
+    "study_sources.py": "fedce9ee5a024a9c866180e5d6a301acae0658731f71468ed3789409a6512a94",
+    "STUDY-SOURCES.json": "c139302e5ebed31ed275d4e1804dd49da96d740dfea1cfee28a0788728ded9d6",
+    "STUDY-REFERENCE-GCS.json": "bdef6de0001818b3f29a8a2084469e452ff14c17c72705021e028d5a78519b56",
+    "p018-verified-fda281b9/STUDY-P018-MANUAL.json": "4e29d51c9849b83775c282bfeaf745925554cdc091b949d59c99a3decc251f64",
+    "final-fda281b9/STUDY-COMPARISON.json": "55a1fc97634a4e3d0cf7d8401e08ee44f67661a57586e1b873290aed3c558857"
+  },
+  "kept_measurement_table_sha256": {
+    "native": "53bed7c046947fb98b3b3a756e5f2737337c4033b1d95bd58e545b852d377ee8",
+    "upstream_direct": "be7cce59de4119003fa75110a4f970a031e190e4e8343aa664478d38dbfe0ec2",
+    "upstream_adapter": "be7cce59de4119003fa75110a4f970a031e190e4e8343aa664478d38dbfe0ec2"
+  },
+  "verified_final_study": {
+    "objects": 1626,
+    "markers": 40,
+    "all_direct_and_adapter_fields_exact": true
+  }
+}

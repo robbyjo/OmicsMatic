@@ -1,0 +1,84 @@
+{
+  "publication_commit": "dfbc7873134540f94a370a67fabfc43d74f0e755",
+  "removed_root": "/tmp/omicsmatic-cellprofiler-20261206",
+  "removed_direct_children": [
+    ".cache",
+    ".config",
+    "RUNTIME-IMC-PLUGINS.json",
+    "RUNTIME-final.json",
+    "RUNTIME-verified.json",
+    "RUNTIME.json",
+    "__pycache__",
+    "cache",
+    "controls",
+    "final-fda281b9.log",
+    "headless-32ba06dd.log",
+    "help424.txt",
+    "measure-32ba06dd.log",
+    "measure-4.2.5.log",
+    "measure-4.2.6.log",
+    "measure424.log",
+    "original_controls.py",
+    "original_headless.py",
+    "original_measurements.py",
+    "original_plugins.py",
+    "original_setup.py",
+    "setup.log",
+    "signed-fda281b9.log"
+  ],
+  "removed_entries": {
+    "regular_files": 540,
+    "directories_including_root": 197,
+    "symlinks": 0
+  },
+  "linux_free_bytes_before": 1720888049664,
+  "linux_free_bytes_after": 1726123913216,
+  "measured_change_bytes": 5235863552,
+  "free_space_measurement": "Available filesystem blocks times fragment size, synced immediately before and after removal",
+  "started_utc": "2026-12-06T01:19:35.886088+00:00",
+  "ended_utc": "2026-12-06T01:19:36.411839+00:00",
+  "checks": {
+    "owned_staging": true,
+    "unchanged_inventory": true,
+    "open_handles": 0,
+    "nested_mounts_or_repositories": 0,
+    "source_and_report_sha256": {
+      "RUNTIME-final.json": "106c11699963c536da370b4fc1674a374c17856496e85e15a7cc3bfa22d12082",
+      "controls/final-fda281b9/ORIGINAL-COMPARISON.json": "66ae650435a3625d26868329e6cc3da5f9674754b34675c1416274c0a4e3c354",
+      "controls/final-fda281b9/HEADLESS-COMPARISON.json": "f830dc2caa66a737ee30c044146f5a6717cbc83fed7a0d8e259afd9d767b66b3",
+      "original_controls.py": "4e4ecf361dd3b2f97b1e39459eabfafa47804efa645c5c3ad437fe8cdf981fd2",
+      "original_headless.py": "4c0a008b11a0e814a38cd79515b142cca0987c813d059ffb0d1b2c12ae2597aa",
+      "original_measurements.py": "2702c82bc50b2634b1202ca8052287fd2844483316805a39c115da96dc0bcb39",
+      "original_plugins.py": "76912a489232a6d724845d118b40df016a29ca3367ecc6af9bb8e13468872d9f",
+      "original_setup.py": "419c71cf3a7a47fe0b629377ef51b304169939e28884b93bc6cfbbbbc6477ba4"
+    },
+    "verified_distinct_cache_blobs": 34,
+    "verified_distinct_oci_bytes": 5230251840,
+    "official_manifests_read_back_by_digest": {
+      "4.2.4": "4632ff505913f08f2dbb25254dbc2d21d30e88ee3062edd45eb74d28f1ef20e4",
+      "4.2.5": "8ee98e528793cb2cce5f8e6d36fb4010d7fb85ea4c1f97acf3457ff6c06d9738",
+      "4.2.6": "e9d6ec33e06981afa4d6f978f824631d3cf4f12815e6d85209412995456b906f"
+    },
+    "verified_private_startup_editions": [
+      "4.2.4",
+      "4.2.5",
+      "4.2.6"
+    ],
+    "plugins_verified_files_including_license": 6
+  },
+  "preserved": {
+    "runtime_parent": "/home/joehanesr/.local/opt/omicsmatic/cellprofiler",
+    "editions": [
+      "4.2.4",
+      "4.2.5",
+      "4.2.6"
+    ],
+    "imc_plugins": "/home/joehanesr/.local/opt/omicsmatic/cellprofiler/ImcPluginsCP-v4.2.1",
+    "study_files": "Outside original software staging, preserved under the separate private study directory."
+  },
+  "recovery": {
+    "runtime": "Restore the three images by digest with tools/literature/cellprofiler/original_setup.py. Original manifests and layer identities are in docs/literature/cellprofiler/RUNTIME.json.",
+    "plugins": "tools/literature/cellprofiler/original_plugins.py restores the five selected modules and original license from ImcPluginsCP v4.2.1.",
+    "controls": "tools/literature/cellprofiler/original_controls.py regenerates all original and packaged fixtures. Compact results are in docs/literature/cellprofiler/ORIGINAL-COMPARISON.json and HEADLESS-COMPARISON.json."
+  }
+}
