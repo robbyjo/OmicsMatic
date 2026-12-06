@@ -1,0 +1,75 @@
+{
+  "jar_bytes": 249698607,
+  "jar_sha256": "38aed6e63bb634715e299f24a36116c82f8c1e5a1c924bf6f9aa8fadbeace306",
+  "build": {
+    "java": "Eclipse Temurin 21.0.4+7",
+    "gradle": "9.7.1",
+    "tasks": [
+      "executableJar",
+      "test"
+    ],
+    "flags": [
+      "--offline",
+      "--no-daemon",
+      "--no-configuration-cache",
+      "--max-workers=1"
+    ],
+    "jdistlib_sha256": "8b50aaa11d2cbd512525e0d74f8e609f40db9f4fc179ccb7a885a82257e0ac81"
+  },
+  "junit": {
+    "org.jlinalg.cli.PyCisTopicBinarizeCliTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.PyCisTopicCliTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "packaged_cli_exit_codes": {
+    "fit_help": 0,
+    "consensus_help": 0,
+    "binarize_help": 0,
+    "binarize-upstream_help": 0,
+    "command_help": 0,
+    "missing_input": 3,
+    "no_clobber": 2,
+    "duplicate_topics": 2,
+    "native_ntop_data": 0,
+    "python_missing_package": 3
+  },
+  "source_commit_pycistopic": "dca4bb6bc03ae1fba651075334bb19324331e4e8",
+  "runtime_distributed": false,
+  "scope": "Local tests check native numerical behavior, dispatch, candidate configuration, smoke command exits and failure transactions. Original runtime comparisons and paper data are documented independently in this directory.",
+  "sha256_source": {
+    "build.gradle": "dff54b1a9e33955d2dea581bb6db41456ca0a99d5b3c2284fff79339013c9af2",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "3c3a49d3d89583398d33e21fdb147245efa8efb3fb747eb75e34ebecd60b6600",
+    "src/main/java/org/jlinalg/singlecell/TopicBinarization.java": "ea2a4ba2a241f944d451cb07e1da869f991f5eb55b45cfa91f2bce0576c18c77",
+    "src/main/java/org/jlinalg/cli/PyCisTopicBinarizeCli.java": "8bc2b9bcf1b0f5bb5ff69153fe254749d7c80a060e24f6002b826dfde22cc5a8",
+    "src/main/java/org/jlinalg/cli/PyCisTopicCli.java": "561db088b6c3c9f0d9bcfddbe8d35d1c70619bb9e37a66ea29cf74ec020e5371",
+    "src/main/java/org/jlinalg/cli/PyCisTopicConsensusCli.java": "f020020a36e661d0727468159a3026ef23112e4a5840b907d756d92b204abd4e",
+    "src/test/java/org/jlinalg/cli/PyCisTopicBinarizeCliTest.java": "de28d6b68ff5264056e3e8a50686872976f4eb8420101089ced19a067b370497",
+    "src/test/java/org/jlinalg/cli/PyCisTopicCliTest.java": "32f7dcd1ec84b3695c8f359348de568928409ee21c4ffa16c13a6b55fd536048",
+    "src/main/resources/org/jlinalg/omics/pycistopic/consensus.py": "9cdc5bd7778e27b00af5eade616c2e2028df0d4c707084f97ac9fb97cebaafa8",
+    "src/main/resources/org/jlinalg/omics/pycistopic/driver.py": "01d4b4885a87ce30f03f6e88924c1e62f2b59272607bbdade1d8cf57ab779674"
+  },
+  "sha256_packaged_class": {
+    "org/jlinalg/cli/JLinAlgCli.class": "9cd35f56742849348fc5963766cfbef6547a6d27864470c3d133377eb678a2fa",
+    "org/jlinalg/cli/PyCisTopicBinarizeCli$Matrix.class": "26b710b3dc9c04cfd35b8d7730db0418fd06dce455667b87b58c167a3b3672ec",
+    "org/jlinalg/cli/PyCisTopicBinarizeCli.class": "05b2a5eb7031e652885938bdc247878ca3702a08a684460fb0a01b538bb1c378",
+    "org/jlinalg/cli/PyCisTopicCli$Unavailable.class": "c85b5873ced4fdab0db0edf8fbf1f351a141adda82adc03689c7528a0c15d7b5",
+    "org/jlinalg/cli/PyCisTopicCli.class": "e5e105b4c42998e895af6814ff78265edc7ecd077c06fe429fa729fb386f4851",
+    "org/jlinalg/cli/PyCisTopicConsensusCli.class": "900b263372a9b5444e8c065a93e419aa1eccb8b59cfef819b3ed011dfe8b6a91",
+    "org/jlinalg/singlecell/TopicBinarization$Method.class": "e558a6b68d7f8c2c2fe82eb114ed19fce285d5b9b283319160db63d31cd89b6e",
+    "org/jlinalg/singlecell/TopicBinarization$Selection.class": "b2d6c0e7bc1cbd685e1de2617c0248f23a76a6af1ba34b6724ef05aa9a505c00",
+    "org/jlinalg/singlecell/TopicBinarization.class": "6556c33f518e65c6bfa7837d63155dceca64a620c76752aa348c0dd98b6138a2"
+  },
+  "sha256_packaged_resources": {
+    "org/jlinalg/omics/pycistopic/consensus.py": "9cdc5bd7778e27b00af5eade616c2e2028df0d4c707084f97ac9fb97cebaafa8",
+    "org/jlinalg/omics/pycistopic/driver.py": "01d4b4885a87ce30f03f6e88924c1e62f2b59272607bbdade1d8cf57ab779674"
+  }
+}

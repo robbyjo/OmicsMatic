@@ -164,6 +164,8 @@ public final class JLinAlgCli {
                 return MsigdbrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("ancibd"))
                 return AncIbdCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("pycistopic"))
+                return PyCisTopicCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("cellprofiler"))
                 return CellProfilerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("schicluster"))
@@ -1014,6 +1016,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar ancibd --help
               java -jar omicsmatic-<version>.jar schicluster --help
               java -jar omicsmatic-<version>.jar cellprofiler --help
+              java -jar omicsmatic-<version>.jar pycistopic --help
               java -jar omicsmatic-<version>.jar fasttree --help
               java -jar omicsmatic-<version>.jar biostrings --help
               java -jar omicsmatic-<version>.jar bsgenome --help
