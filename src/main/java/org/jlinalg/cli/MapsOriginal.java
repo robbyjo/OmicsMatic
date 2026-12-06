@@ -119,8 +119,10 @@ final class MapsOriginal {
     private static void stageInput(Path source, Path target) throws IOException {
         // Original operations read these files. Keeping each one in a separate work directory
         // protects the user's directory from the caller's neighboring output filenames.
-        try { Files.createLink(target,source); }
-        catch (IOException | UnsupportedOperationException noLink) { Files.copy(source,target); }
+        // A relative symlink is interpreted from its parent. Linking the symlink itself into a new directory breaks that reference.
+        Path data=source.toRealPath();
+        try { Files.createLink(target,data); }
+        catch (IOException | UnsupportedOperationException noLink) { Files.copy(data,target); }
     }
 
     private void promote(String name, String output) throws IOException {
