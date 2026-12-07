@@ -144,6 +144,8 @@ final class GgtreeNativeAnnotations {
             if (matchedTips<rows.size()) warnings.add((rows.size()-matchedTips)+" heatmap row names did not match tips.");
             Scale scale=new Scale(training,gathered.numeric(),"#00FF00","#FF0000","none");
             if (matchedTips<tips.size()) scale.hasMissing=true;
+            if (!scale.hasObserved)
+                warnings.add("All plotted heatmap cells are missing. The SVG contains transparent tiles. The original 3.2.1 discrete heatmap renderer can fail to train a hue palette without observed levels.");
             legends.add(new Legend("Heatmap value",scale));
             for (int col=1;col<header.size();col++) for (var tip:tips) {
                 String[] raw=rows.get(tip.label());
@@ -221,13 +223,14 @@ final class GgtreeNativeAnnotations {
         final GgraphGradient.Lab low,high;
         final String missing;
         double min=Double.POSITIVE_INFINITY,max=Double.NEGATIVE_INFINITY;
-        boolean continuous=true,hasMissing;
+        boolean continuous=true,hasMissing,hasObserved;
         Scale(List<String> values,boolean numericSource,String low,String high,String missing) {
             continuous=numericSource;
             this.low=GgraphGradient.Lab.from(low);this.high=GgraphGradient.Lab.from(high);this.missing=missing;
             TreeSet<String> categories=new TreeSet<>();
             for (String s:values) {
                 if (absent(s)) { hasMissing=true;continue; }
+                hasObserved=true;
                 categories.add(s);
                 try {
                     double x=GgraphGradient.value(s);

@@ -74,9 +74,10 @@ class GgtreeNativeTest {
                 first.evaluate("//rect[@class='legend-swatch' and @data-value='5.0']/@fill",doc));
         assertEquals("0",first.evaluate("count(//rect[@class='legend-ramp'])",doc));
         Files.writeString(heat,"label\ttrait\na\tNA\nb\tNA\n");
-        GgtreeNative.run(tree,Map.of("heatmap",heat.toString()),dir);
+        var missingResult=GgtreeNative.run(tree,Map.of("heatmap",heat.toString()),dir);
+        assertTrue(missingResult.get("warnings").toString().contains("All plotted heatmap cells are missing"));
         doc=DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(dir.resolve("figure.svg").toFile());
-        assertEquals("none",first.evaluate("//rect[@data-value='No finite values']/@fill",doc));
+        assertEquals("none",first.evaluate("//rect[@data-value='No observed values']/@fill",doc));
     }
     @Test void unmatchedTextControlsSourceTypeButDoesNotBecomeAColorLevel() throws Exception {
         Path tree=Files.writeString(dir.resolve("tree"),"(a:1,b:2);");

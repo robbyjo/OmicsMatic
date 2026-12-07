@@ -42,7 +42,8 @@ final class GgtreeNativeSvg {
                 labels.add(Map.entry(Double.toString(scale.min),scale.colour(Double.toString(scale.min))));
             if (scale.continuous && Double.isFinite(scale.min) && scale.min!=scale.max) x+=310;
             if (scale.hasMissing || (scale.continuous && !Double.isFinite(scale.min)))
-                labels.add(Map.entry(scale.continuous && !Double.isFinite(scale.min) ? "No finite values" : "Missing",scale.missing));
+                labels.add(Map.entry(!scale.hasObserved ? "No observed values" :
+                        scale.continuous && !Double.isFinite(scale.min) ? "No finite values" : "Missing",scale.missing));
             for (var entry:labels) {
                 int span=40+textWidth(entry.getKey());
                 if (x>35 && x+span>width-20) { x=35;y+=23; }
