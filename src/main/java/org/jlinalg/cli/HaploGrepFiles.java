@@ -128,7 +128,7 @@ final class HaploGrepFiles {
         return fields;
     }
 
-    static Report verify(Path path, Input input, int hits, boolean extended) throws IOException {
+    static Report verify(Path path, Input input, int hits, boolean extended, boolean singleHit) throws IOException {
         if(!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS) || Files.size(path)==0)
             throw new IOException("HaploGrep did not produce a classification report");
         Map<String,Set<Integer>> observed=new HashMap<>();
@@ -138,10 +138,11 @@ final class HaploGrepFiles {
             String header=in.readLine();
             if(header==null) throw new IOException("Empty classification report");
             var fields=quotedTsv(header);
-            if(!fields.containsAll(List.of("SampleID","Haplogroup","Rank","Quality","Range")) ||
-                    extended && !fields.containsAll(List.of("Not_Found_Polys","Found_Polys","Remaining_Polys","Input_Sample")))
+            String scoreField=singleHit?"Overall_Rank":"Quality";
+            if(!fields.containsAll(List.of("SampleID","Haplogroup","Range",scoreField)) || !singleHit && !fields.contains("Rank") ||
+                    extended && !fields.containsAll(List.of("Not_Found_Polys","Found_Polys","Remaining_Polys","AAC_In_Remainings","Input_Sample")))
                 throw new IOException("Unexpected HaploGrep report header: "+header);
-            int id=fields.indexOf("SampleID"),rank=fields.indexOf("Rank"),hg=fields.indexOf("Haplogroup"),q=fields.indexOf("Quality");
+            int id=fields.indexOf("SampleID"),rank=fields.indexOf("Rank"),hg=fields.indexOf("Haplogroup"),q=fields.indexOf(scoreField);
             for(String line;(line=in.readLine())!=null;) {
                 if(line.isBlank()) continue;
                 var values=quotedTsv(line);
@@ -151,7 +152,7 @@ final class HaploGrepFiles {
                 int ordinal;
                 double quality;
                 try {
-                    ordinal=Integer.parseInt(values.get(rank));
+                    ordinal=singleHit?1:Integer.parseInt(values.get(rank));
                     quality=Double.parseDouble(values.get(q));
                 } catch(NumberFormatException bad) { throw new IOException("Malformed original rank or quality for "+sample); }
                 if(!Double.isFinite(quality)) nonfinite++;

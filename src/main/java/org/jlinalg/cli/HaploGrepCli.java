@@ -12,22 +12,24 @@ final class HaploGrepCli {
     private HaploGrepCli() {}
     static final String HELP = """
         Classify human mitochondrial profiles using the original HaploGrep 2 application
-        haplogrep classify-original --input FILE --format hsd|vcf|fasta --release 2.1.25|2.4.0 --out NEW
+        haplogrep classify-original --input FILE --format hsd|vcf|fasta --release 2.1.16|2.1.25|2.4.0 --out NEW
           [--haplogrep-jar FILE --java FILE --phylotree BUILD --rsrs true|false]
           [--metric kulczynski|hamming|jaccard --hits N --extend-report true|false]
           [--chip true|false --het-level X --mt-contig NAME]
           [--skip-alignment-rules true|false | --fix-nomenclature true|false] [--timeout-seconds N]
         Data may be gzip-compressed. Use only human mitochondrial input and a matching reference.
-        2.1.25 defaults to PhyloTree 17, 2.4.0 to 17_FU1. Use --phylotree 17 for unmodified Build 17.
+        2.1.16 and 2.1.25 default to PhyloTree 17, 2.4.0 to 17_FU1. Use --phylotree 17 for unmodified Build 17.
         The newer release supports --het-level (VCF) and --skip-alignment-rules (FASTA).
-        The earlier release supports --fix-nomenclature (FASTA). --chip and --mt-contig apply to VCF.
-        The unmodified original classifications.tsv retains ranks, quality, range and optional extended fields.
+        2.1.25 supports --fix-nomenclature (FASTA). 2.1.16 produces one top call and its original Overall_Rank score.
+        --chip and --mt-contig apply to VCF.
+        The unmodified classifications.tsv retains each release's original columns, optional extended fields and covered range.
         See docs/literature/haplogrep2/ADAPTER.md for runtime installation and output checks.
         """;
     private static final Set<String> OPTIONS=Set.of("input","format","release","out","haplogrep-jar","java",
             "phylotree","rsrs","metric","hits","extend-report","chip","het-level","mt-contig",
             "skip-alignment-rules","fix-nomenclature","timeout-seconds");
     private static final Map<String,String> DIGESTS=Map.of(
+            "2.1.16","424d17c0e6e9ab4348d06293053a7edfacd24a606790b8badd1391408c48998e",
             "2.1.25","0197ab269bb1cb12cf033c05c8770900b73cc400a3c93573049641d7e5153ad1",
             "2.4.0","f11bddf6f2ca792663f82b84268a19bf071c07d64b41a4a4eda2cb2099f1326b");
 
@@ -35,11 +37,12 @@ final class HaploGrepCli {
                     boolean extended, boolean chip, Double heteroplasmy, String mtContig,
                     boolean skipRules, boolean fixRules, int timeout) {
         boolean modern() { return release.equals("2.4.0"); }
+        boolean singleHit() { return release.equals("2.1.16"); }
     }
 
     static Settings settings(Map<String,String> o) throws IOException {
         String release=FollowupSupport.required(o,"release");
-        if(!DIGESTS.containsKey(release)) throw new IOException("Choose release 2.1.25 or 2.4.0");
+        if(!DIGESTS.containsKey(release)) throw new IOException("Choose release 2.1.16, 2.1.25 or 2.4.0");
         boolean modern=release.equals("2.4.0");
         String format=FollowupSupport.required(o,"format").toLowerCase(Locale.ROOT);
         if(!Set.of("hsd","vcf","fasta").contains(format)) throw new IOException("Format must be hsd, vcf or fasta");
@@ -48,6 +51,7 @@ final class HaploGrepCli {
         String metric=o.getOrDefault("metric","kulczynski");
         if(!Set.of("kulczynski","jaccard","hamming").contains(metric)) throw new IOException("Unknown HaploGrep distance metric: "+metric);
         int hits=FollowupSupport.integer(o,"hits",1,1,Integer.MAX_VALUE);
+        if(release.equals("2.1.16") && hits!=1) throw new IOException("HaploGrep 2.1.16 returns one top hit per sample. Use --hits 1 with this release");
         boolean chip=FollowupSupport.bool(o,"chip",false);
         if(!format.equals("vcf") && (chip || o.containsKey("mt-contig") || o.containsKey("het-level")))
             throw new IOException("--chip, --mt-contig and --het-level require VCF input");
@@ -56,7 +60,7 @@ final class HaploGrepCli {
         if(level!=null && (level<0 || level>1)) throw new IOException("--het-level must be between 0 and 1");
         if(o.containsKey("skip-alignment-rules") && (!modern || !format.equals("fasta")))
             throw new IOException("--skip-alignment-rules requires 2.4.0 and FASTA");
-        if(o.containsKey("fix-nomenclature") && (modern || !format.equals("fasta")))
+        if(o.containsKey("fix-nomenclature") && (!release.equals("2.1.25") || !format.equals("fasta")))
             throw new IOException("--fix-nomenclature requires 2.1.25 and FASTA");
         String contig=o.get("mt-contig");
         if(contig!=null && (contig.isBlank() || contig.chars().anyMatch(Character::isWhitespace)))
@@ -71,7 +75,8 @@ final class HaploGrepCli {
         var cmd=new ArrayList<String>();
         if(s.modern()) cmd.add("classify");
         cmd.addAll(List.of("--in",input.toString(),"--format",s.format(),"--out",output.toString(),
-                "--phylotree",s.tree(),"--metric",s.metric(),"--hits",Integer.toString(s.hits())));
+                "--phylotree",s.tree(),"--metric",s.metric()));
+        if(!s.singleHit()) cmd.addAll(List.of("--hits",Integer.toString(s.hits())));
         if(s.rsrs()) cmd.add("--rsrs");
         if(s.extended()) cmd.add("--extend-report");
         if(s.chip()) cmd.add("--chip");
@@ -94,7 +99,7 @@ final class HaploGrepCli {
         try(JarFile release=new JarFile(jar.toFile())) {
             if(release.getJarEntry(tree)==null || release.getJarEntry(weights)==null)
                 throw new IOException("The selected release does not contain both reference tree and weights for "+id+
-                        ". Select a bundled pair. Build 17 supports rCRS and RSRS in both qualified releases");
+                        ". Select a bundled pair. Build 17 supports rCRS and RSRS in all three qualified releases");
         }
     }
 
@@ -147,7 +152,7 @@ final class HaploGrepCli {
         cmd.addAll(arguments(s,staged,report));
         Path log=stage.resolve("runtime.log");
         launch(cmd,work,log,s.timeout());
-        var checked=HaploGrepFiles.verify(report,source,s.hits(),s.extended());
+        var checked=HaploGrepFiles.verify(report,source,s.hits(),s.extended(),s.singleHit());
         if(checked.shortRankings()>0) warnings.add("The original returned fewer than "+s.hits()+" ranked hits for "+checked.shortRankings()+" samples. All original ranks are preserved.");
         if(checked.nonfiniteQualities()>0) warnings.add(checked.nonfiniteQualities()+" original classification rows have nonfinite quality. Treat those assignments as unreportable.");
         try(var lines=Files.lines(log)) {

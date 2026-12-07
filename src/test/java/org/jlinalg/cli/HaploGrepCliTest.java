@@ -84,14 +84,32 @@ class HaploGrepCliTest {
         String second="\"human\"\t\"H\"\t\"2\"\t\"0.8054\"\t\"1-16569\"\n";
         Path report=tmp.resolve("results");
         Files.writeString(report,header+first+second);
-        var checked=HaploGrepFiles.verify(report,input,3,false);
+        var checked=HaploGrepFiles.verify(report,input,3,false,false);
         assertEquals(2,checked.rows());
         assertEquals(1,checked.shortRankings());
         Files.writeString(report,header+first+second.replace("\"2\"","\"3\""));
-        assertThrows(IOException.class,()->HaploGrepFiles.verify(report,input,3,false));
+        assertThrows(IOException.class,()->HaploGrepFiles.verify(report,input,3,false,false));
         Files.writeString(report,header+first.replace("0.8351","NaN"));
-        assertEquals(1,HaploGrepFiles.verify(report,input,1,false).nonfiniteQualities());
-        assertThrows(IOException.class,()->HaploGrepFiles.verify(report,new HaploGrepFiles.Input(Set.of("human","omitted"),2,false),1,false));
+        assertEquals(1,HaploGrepFiles.verify(report,input,1,false,false).nonfiniteQualities());
+        assertThrows(IOException.class,()->HaploGrepFiles.verify(report,new HaploGrepFiles.Input(Set.of("human","omitted"),2,false),1,false,false));
+    }
+
+    @Test void retainsPrinted216ScoreAndSingleHitSemantics() throws Exception {
+        var s=HaploGrepCli.settings(Map.of("release","2.1.16","format","fasta","hits","1"));
+        assertTrue(s.singleHit());
+        assertEquals("17",s.tree());
+        assertFalse(HaploGrepCli.arguments(s,Path.of("i"),Path.of("o")).contains("--hits"));
+        assertThrows(IOException.class,()->HaploGrepCli.settings(Map.of("release","2.1.16","format","hsd","hits","2")));
+        assertThrows(IOException.class,()->HaploGrepCli.settings(Map.of("release","2.1.16","format","fasta","fix-nomenclature","true")));
+        var input=new HaploGrepFiles.Input(Set.of("H100"),1,false);
+        Path report=tmp.resolve("single.tsv");
+        String header="SampleID\tRange\tHaplogroup\tOverall_Rank\n";
+        String row="H100\t1-16569;\tH100\t0.8351\n";
+        Files.writeString(report,header+row);
+        assertEquals(1,HaploGrepFiles.verify(report,input,1,false,true).samples());
+        assertThrows(IOException.class,()->HaploGrepFiles.verify(report,input,1,false,false));
+        Files.writeString(report,header+row+row);
+        assertThrows(IOException.class,()->HaploGrepFiles.verify(report,input,1,false,true));
     }
 
     @Test void preservesHsdRangeAndInputIds() throws Exception {
