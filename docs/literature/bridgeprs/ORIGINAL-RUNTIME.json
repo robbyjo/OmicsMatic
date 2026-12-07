@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "method_paper": "10.1038/s41588-023-01583-9",
+  "publication": "2023-12-20",
+  "paper_software_concept_doi": "10.5281/zenodo.8385983",
+  "paper_software_version_doi": "10.5281/zenodo.8385984",
+  "releases": {
+    "0.1": {
+      "source_commit": "fc7eb56a30aaee2d45c4fc3f0a8e5ee45105576b",
+      "source_archive": "BridgePRS-0.1.zip",
+      "source_archive_sha256": "caa1332d4664f5159519fe9bd4b26d5ffaac2277945bc743508045c7d1e3369e",
+      "private_runtime": "/home/joehanesr/.local/opt/omicsmatic/bridgeprs/0.1",
+      "source_hashes": {
+        "LICENSE": "625970613e840d14aea218af7792197eb1d3b19a1452359f26b1e98eac1aa992",
+        "bridgePRS": "e5272890884cd062afe5851feebce9ee222fa128d70876a5e53c5db5f436df45",
+        "src/Bash/BridgePRS.sh": "030cbba36ff391c7757fdcb23da9c1103b0754e04d831de3f73ded1cb849a2b2",
+        "src/Rscripts/check_availability.R": "acb6c5d6477f2bf455caccbeb83abeda0594c05f01632d4bdf7e533001b1e355",
+        "src/Rscripts/est_beta_InformPrior_bychr.R": "bc7093cb9037f9e0201d00c499042725fff14f61b6aa2846aeb07f6fe6bfca76",
+        "src/Rscripts/est_beta_bychr.R": "1da8a6352727420281f6a38a095d208ce1b183b9da1920ce14a01e147650e6b2",
+        "src/Rscripts/functions.R": "58282791bd64bd0a06f318fc585595e3059ce5f97acac11105d85e667f8a7b2f",
+        "src/Rscripts/pred_combine_en.R": "aac7931a5737dd191955f325f213fbefff37c2b4dfad7e95444a23431be2ea64",
+        "src/Rscripts/pred_combine_prior_only.R": "61dbc3ca52be6fe15b47540b0bb76c08a5e9ab22f8d468857f59b46b27fda282",
+        "src/Rscripts/predict_bychr.R": "de9a72257ba06f8ddacafae381bb83d882278eee0e4f7150fc4de8bc515adb12"
+      },
+      "example": {
+        "files": 117,
+        "content_and_name_sha256": "ecfa0aaf4bbf27efe6112f6ecfc5f134ec3d8854bd68d1ffc16c63c0621eabf8",
+        "phenotypes": {
+          "eur_test": {
+            "rows": 1000,
+            "cases": 668.0
+          },
+          "afr_test": {
+            "rows": 1000,
+            "cases": 524.0
+          },
+          "afr_valid": {
+            "rows": 1000,
+            "cases": 491.0
+          }
+        },
+        "chromosomes": 22,
+        "genotype_people": 3000,
+        "genotype_markers": 19734,
+        "qc_rsids": 69996,
+        "euros_ld": 1000,
+        "afr_ld": 1000,
+        "summary_rows": {
+          "eur": 19711,
+          "afr": 19685
+        }
+      },
+      "plink_sha256": "0105040613b5e2d89f634e415b935a7221a1cfb1a6069c119cc06f1282bd9253",
+      "plink": "PLINK v1.90b7.2 64-bit (11 Dec 2023)",
+      "r_version": "Rscript (R) version 4.6.2 (2026-10-29)",
+      "r_packages": {
+        "BEDMatrix": "2.0.4",
+        "crochet": "2.3.0",
+        "data.table": "1.18.99",
+        "doMC": "1.3.8",
+        "MASS": "7.3.65",
+        "boot": "1.3.32",
+        "optparse": "1.8.2",
+        "glmnet": "5.0",
+        "parallel": "4.6.2"
+      }
+    },
+    "2023-11-13": {
+      "source_commit": "e441bccdc5b831b9e32796933ade05acd3c55e99",
+      "source_archive": "BridgePRS-e441bccdc5b831b9e32796933ade05acd3c55e99.tar.gz",
+      "source_archive_sha256": "1f85bfd9a56543dacf2a5ebea588fc813934749cb1685f69f0114e38466d8f02",
+      "private_runtime": "/home/joehanesr/.local/opt/omicsmatic/bridgeprs/e441bccd",
+      "source_hashes": {
+        "LICENSE": "625970613e840d14aea218af7792197eb1d3b19a1452359f26b1e98eac1aa992",
+        "bridgePRS": "5b4bd3e7c97c73d5e488b90a0c418a8e6ab95a8d04371c5c57a4d9680cc27cbd",
+        "src/Bash/BridgePRS.sh": "02b42cf18506336c0bfbb80a30be9c53c275f36aed594dfec5a6ea26eb6f68d2",
+        "src/Rscripts/check_availability.R": "acb6c5d6477f2bf455caccbeb83abeda0594c05f01632d4bdf7e533001b1e355",
+        "src/Rscripts/est_beta_InformPrior_bychr.R": "bc7093cb9037f9e0201d00c499042725fff14f61b6aa2846aeb07f6fe6bfca76",
+        "src/Rscripts/est_beta_bychr.R": "fad25d36780a8a813d85b5f623b8faf5c97ba584e4ecc91f4b1242c3be5d5fbb",
+        "src/Rscripts/functions.R": "58282791bd64bd0a06f318fc585595e3059ce5f97acac11105d85e667f8a7b2f",
+        "src/Rscripts/pred_combine_en.R": "9de5558fe2b45c83e2a70586c165ced90915d645d1bea9649139c14966760923",
+        "src/Rscripts/pred_combine_prior_only.R": "61dbc3ca52be6fe15b47540b0bb76c08a5e9ab22f8d468857f59b46b27fda282",
+        "src/Rscripts/predict_bychr.R": "de9a72257ba06f8ddacafae381bb83d882278eee0e4f7150fc4de8bc515adb12"
+      },
+      "example": {
+        "files": 117,
+        "content_and_name_sha256": "ecfa0aaf4bbf27efe6112f6ecfc5f134ec3d8854bd68d1ffc16c63c0621eabf8",
+        "phenotypes": {
+          "eur_test": {
+            "rows": 1000,
+            "cases": 668.0
+          },
+          "afr_test": {
+            "rows": 1000,
+            "cases": 524.0
+          },
+          "afr_valid": {
+            "rows": 1000,
+            "cases": 491.0
+          }
+        },
+        "chromosomes": 22,
+        "genotype_people": 3000,
+        "genotype_markers": 19734,
+        "qc_rsids": 69996,
+        "euros_ld": 1000,
+        "afr_ld": 1000,
+        "summary_rows": {
+          "eur": 19711,
+          "afr": 19685
+        }
+      },
+      "plink_sha256": "0105040613b5e2d89f634e415b935a7221a1cfb1a6069c119cc06f1282bd9253",
+      "plink": "PLINK v1.90b7.2 64-bit (11 Dec 2023)",
+      "r_version": "Rscript (R) version 4.6.2 (2026-10-29)",
+      "r_packages": {
+        "BEDMatrix": "2.0.4",
+        "crochet": "2.3.0",
+        "data.table": "1.18.99",
+        "doMC": "1.3.8",
+        "MASS": "7.3.65",
+        "boot": "1.3.32",
+        "optparse": "1.8.2",
+        "glmnet": "5.0",
+        "parallel": "4.6.2"
+      }
+    }
+  },
+  "shared_complete_example_identity": true,
+  "fresh_paper_runtime_and_data_restore_verified": true
+}

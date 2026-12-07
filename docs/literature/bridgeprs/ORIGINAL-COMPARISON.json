@@ -1,0 +1,502 @@
+{
+  "status": "PASS",
+  "included_packaged": true,
+  "primary_release": "0.1",
+  "secondary_release": "2023-11-13",
+  "seed": 25176,
+  "cores": 2,
+  "blas_threads": 1,
+  "runs": {
+    "paper-continuous": {
+      "validation_samples": 1000,
+      "binary_cases": null,
+      "matched_phenotype_and_id": true,
+      "score_columns": [
+        "---",
+        "pheno",
+        "prs.Stage1",
+        "prs.Stage2",
+        "prs.Stages1+2",
+        "prs.weighted"
+      ],
+      "max_weighted_prediction_error": 9.592326932761353e-14,
+      "performance": {
+        "Stage1": {
+          "estimate": 0.0160011976807382,
+          "independent_estimate": 0.016001197680738044,
+          "absolute_difference": 1.5612511283791264e-16,
+          "probability": 0.0004486061381499,
+          "lower": -0.00106938115484967,
+          "upper": 0.0312417244627388
+        },
+        "Stage2": {
+          "estimate": 0.0370379838798627,
+          "independent_estimate": 0.037037983879863456,
+          "absolute_difference": 7.563394355258879e-16,
+          "probability": 0.183559091872758,
+          "lower": 0.01303993947399,
+          "upper": 0.0590535484708638
+        },
+        "Stage1+2": {
+          "estimate": 0.0336550588731785,
+          "independent_estimate": 0.03365505887317899,
+          "absolute_difference": 4.85722573273506e-16,
+          "probability": 0.815992301989092,
+          "lower": 0.0102528451064021,
+          "upper": 0.0548658734321117
+        },
+        "Weighted": {
+          "estimate": 0.0354501212875722,
+          "independent_estimate": 0.03545012128757197,
+          "absolute_difference": 2.3592239273284576e-16,
+          "probability": 1.0,
+          "lower": 0.0119041140503757,
+          "upper": 0.0573668135977084
+        }
+      },
+      "snp_weight_rows": 3976,
+      "unique_weight_ids": 3976,
+      "finite_snp_effects": 3976,
+      "snp_weight_columns": [
+        "snp",
+        "effect.allele",
+        "ref.allele",
+        "effect"
+      ],
+      "prediction_sha256": "3e29a7ee8bb6af9bf0d7ceebe0fa97d270fae28eff02efd0ca8d1a184d12ce4a",
+      "snp_weights_sha256": "dcf0cc0e8b108fdf2d87ffee9bcdfe811790f4d9dd72189530ebea8c1fc1705a",
+      "summary_sha256": "5daf8c1edc3f8eb94ee3c392516b8e2e688494cde2c874cde495bc427b246a4d",
+      "original_warnings": {
+        "missing_sex_clump_warnings": 44,
+        "missing_top_clump_variants": [
+          "rs4535615",
+          "rs16952825"
+        ],
+        "r_coercion_warnings": 1
+      },
+      "adapter_status": {
+        "status": "completed-with-warnings",
+        "operation": "run",
+        "exit_code": 0
+      },
+      "packaged_warnings": {
+        "missing_sex_clump_warnings": 44,
+        "missing_top_clump_variants": [
+          "rs4535615",
+          "rs16952825"
+        ],
+        "r_coercion_warnings": 1
+      },
+      "packaged": {
+        "status": "PASS",
+        "files": 3273,
+        "packaged_files": 3273,
+        "identical_uncompressed_files": 3273,
+        "numeric_changes": 0,
+        "max_absolute_difference": 0.0,
+        "comparison_relative_tolerance": 2e-09,
+        "comparison_absolute_tolerance": 3e-13,
+        "direct_only": [],
+        "packaged_only": [],
+        "categories": {
+          "final": {
+            "files": 25,
+            "identical": 25
+          },
+          "clump": {
+            "files": 88,
+            "identical": 88
+          },
+          "models": {
+            "files": 110,
+            "identical": 110
+          },
+          "models/lambda": {
+            "files": 3050,
+            "identical": 3050
+          }
+        },
+        "differing_files": []
+      }
+    },
+    "paper-binary": {
+      "validation_samples": 1000,
+      "binary_cases": 491.0,
+      "matched_phenotype_and_id": true,
+      "score_columns": [
+        "---",
+        "pheno",
+        "prs.Stage1",
+        "prs.Stage2",
+        "prs.Stages1+2",
+        "prs.weighted"
+      ],
+      "max_weighted_prediction_error": 5.10702591327572e-15,
+      "performance": {
+        "Stage1": {
+          "estimate": 0.0164782799309504,
+          "independent_estimate": 0.016478279930950385,
+          "absolute_difference": 1.3877787807814457e-17,
+          "probability": 0.0174913019951262,
+          "lower": -0.00298020845477623,
+          "upper": 0.0335155621578133
+        },
+        "Stage2": {
+          "estimate": 0.0287391956886933,
+          "independent_estimate": 0.028739195688693275,
+          "absolute_difference": 2.42861286636753e-17,
+          "probability": 0.326805104052592,
+          "lower": 0.00379181627785926,
+          "upper": 0.0512139706580407
+        },
+        "Stage1+2": {
+          "estimate": 0.0316791416545014,
+          "independent_estimate": 0.031679141654501385,
+          "absolute_difference": 1.3877787807814457e-17,
+          "probability": 0.655703593952281,
+          "lower": 0.00559019014838384,
+          "upper": 0.0551072982185578
+        },
+        "Weighted": {
+          "estimate": 0.0325038015651316,
+          "independent_estimate": 0.03250380156513151,
+          "absolute_difference": 9.020562075079397e-17,
+          "probability": 1.0,
+          "lower": 0.00631782658674312,
+          "upper": 0.0563252012648783
+        }
+      },
+      "snp_weight_rows": 3967,
+      "unique_weight_ids": 3967,
+      "finite_snp_effects": 3967,
+      "snp_weight_columns": [
+        "snp",
+        "effect.allele",
+        "ref.allele",
+        "effect"
+      ],
+      "prediction_sha256": "e2d6c2b4efdbfd805467f86046381dac0d91ff51aedeb837fbd66f0679e8067f",
+      "snp_weights_sha256": "ab25988e98ec6cd925a504557325092e05e68ac82cc584a2928517b0844be49b",
+      "summary_sha256": "7beed974ad2d612dcf339574d95b93ddf660cb4832a28325f831401d80421721",
+      "original_warnings": {
+        "missing_sex_clump_warnings": 44,
+        "missing_top_clump_variants": [
+          "rs4535615",
+          "rs16952825"
+        ],
+        "r_coercion_warnings": 1
+      },
+      "adapter_status": {
+        "operation": "run",
+        "exit_code": 0,
+        "status": "completed-with-warnings"
+      },
+      "packaged_warnings": {
+        "missing_sex_clump_warnings": 44,
+        "missing_top_clump_variants": [
+          "rs4535615",
+          "rs16952825"
+        ],
+        "r_coercion_warnings": 1
+      },
+      "packaged": {
+        "status": "PASS",
+        "files": 3273,
+        "packaged_files": 3273,
+        "identical_uncompressed_files": 3273,
+        "numeric_changes": 0,
+        "max_absolute_difference": 0.0,
+        "comparison_relative_tolerance": 2e-09,
+        "comparison_absolute_tolerance": 3e-13,
+        "direct_only": [],
+        "packaged_only": [],
+        "categories": {
+          "final": {
+            "files": 25,
+            "identical": 25
+          },
+          "clump": {
+            "files": 88,
+            "identical": 88
+          },
+          "models": {
+            "files": 110,
+            "identical": 110
+          },
+          "models/lambda": {
+            "files": 3050,
+            "identical": 3050
+          }
+        },
+        "differing_files": []
+      }
+    },
+    "direct-continuous": {
+      "validation_samples": 1000,
+      "binary_cases": null,
+      "matched_phenotype_and_id": true,
+      "score_columns": [
+        "---",
+        "pheno",
+        "Stage1",
+        "Stage2",
+        "Stages1+2",
+        "Weighted"
+      ],
+      "max_weighted_prediction_error": 9.592326932761353e-14,
+      "performance": {
+        "Stage1": {
+          "estimate": 0.0160011976807382,
+          "independent_estimate": 0.016001197680738044,
+          "absolute_difference": 1.5612511283791264e-16,
+          "probability": 0.0004486061381499,
+          "lower": -0.00106938115484967,
+          "upper": 0.0312417244627388
+        },
+        "Stage2": {
+          "estimate": 0.0370379838798627,
+          "independent_estimate": 0.037037983879863456,
+          "absolute_difference": 7.563394355258879e-16,
+          "probability": 0.183559091872758,
+          "lower": 0.01303993947399,
+          "upper": 0.0590535484708638
+        },
+        "Stage1+2": {
+          "estimate": 0.0336550588731785,
+          "independent_estimate": 0.03365505887317899,
+          "absolute_difference": 4.85722573273506e-16,
+          "probability": 0.815992301989092,
+          "lower": 0.0102528451064021,
+          "upper": 0.0548658734321117
+        },
+        "Weighted": {
+          "estimate": 0.0354501212875722,
+          "independent_estimate": 0.03545012128757197,
+          "absolute_difference": 2.3592239273284576e-16,
+          "probability": 1.0,
+          "lower": 0.0119041140503757,
+          "upper": 0.0573668135977084
+        }
+      },
+      "snp_weight_rows": 3976,
+      "unique_weight_ids": 3976,
+      "finite_snp_effects": 3976,
+      "snp_weight_columns": [
+        "snp",
+        "effect.allele",
+        "ref.allele",
+        "effect"
+      ],
+      "prediction_sha256": "ac3f1632bd06315ef91af303218a2c5cd231a528f18afbe1fb466f1025412314",
+      "snp_weights_sha256": "dcf0cc0e8b108fdf2d87ffee9bcdfe811790f4d9dd72189530ebea8c1fc1705a",
+      "summary_sha256": "5daf8c1edc3f8eb94ee3c392516b8e2e688494cde2c874cde495bc427b246a4d",
+      "original_warnings": {
+        "missing_sex_clump_warnings": 44,
+        "missing_top_clump_variants": [
+          "rs4535615",
+          "rs16952825"
+        ],
+        "r_coercion_warnings": 1
+      },
+      "adapter_status": {
+        "operation": "run",
+        "status": "completed-with-warnings",
+        "exit_code": 0
+      },
+      "packaged_warnings": {
+        "missing_sex_clump_warnings": 44,
+        "missing_top_clump_variants": [
+          "rs4535615",
+          "rs16952825"
+        ],
+        "r_coercion_warnings": 1
+      },
+      "packaged": {
+        "status": "PASS",
+        "files": 3272,
+        "packaged_files": 3272,
+        "identical_uncompressed_files": 3272,
+        "numeric_changes": 0,
+        "max_absolute_difference": 0.0,
+        "comparison_relative_tolerance": 2e-09,
+        "comparison_absolute_tolerance": 3e-13,
+        "direct_only": [],
+        "packaged_only": [],
+        "categories": {
+          "final": {
+            "files": 24,
+            "identical": 24
+          },
+          "clump": {
+            "files": 88,
+            "identical": 88
+          },
+          "models": {
+            "files": 110,
+            "identical": 110
+          },
+          "models/lambda": {
+            "files": 3050,
+            "identical": 3050
+          }
+        },
+        "differing_files": []
+      }
+    },
+    "direct-binary": {
+      "validation_samples": 1000,
+      "binary_cases": 491.0,
+      "matched_phenotype_and_id": true,
+      "score_columns": [
+        "---",
+        "pheno",
+        "Stage1",
+        "Stage2",
+        "Stages1+2",
+        "Weighted"
+      ],
+      "max_weighted_prediction_error": 5.10702591327572e-15,
+      "performance": {
+        "Stage1": {
+          "estimate": 0.0164782799309504,
+          "independent_estimate": 0.016478279930950385,
+          "absolute_difference": 1.3877787807814457e-17,
+          "probability": 0.0174913019951262,
+          "lower": -0.00298020845477623,
+          "upper": 0.0335155621578133
+        },
+        "Stage2": {
+          "estimate": 0.0287391956886933,
+          "independent_estimate": 0.028739195688693275,
+          "absolute_difference": 2.42861286636753e-17,
+          "probability": 0.326805104052592,
+          "lower": 0.00379181627785926,
+          "upper": 0.0512139706580407
+        },
+        "Stage1+2": {
+          "estimate": 0.0316791416545014,
+          "independent_estimate": 0.031679141654501385,
+          "absolute_difference": 1.3877787807814457e-17,
+          "probability": 0.655703593952281,
+          "lower": 0.00559019014838384,
+          "upper": 0.0551072982185578
+        },
+        "Weighted": {
+          "estimate": 0.0325038015651316,
+          "independent_estimate": 0.03250380156513151,
+          "absolute_difference": 9.020562075079397e-17,
+          "probability": 1.0,
+          "lower": 0.00631782658674312,
+          "upper": 0.0563252012648783
+        }
+      },
+      "snp_weight_rows": 3967,
+      "unique_weight_ids": 3967,
+      "finite_snp_effects": 3967,
+      "snp_weight_columns": [
+        "snp",
+        "effect.allele",
+        "ref.allele",
+        "effect"
+      ],
+      "prediction_sha256": "6dc80c9801faeb92fafc52eaef9c8628cf28d25162328de46ef9c1dfedf31a6a",
+      "snp_weights_sha256": "ab25988e98ec6cd925a504557325092e05e68ac82cc584a2928517b0844be49b",
+      "summary_sha256": "7beed974ad2d612dcf339574d95b93ddf660cb4832a28325f831401d80421721",
+      "original_warnings": {
+        "missing_sex_clump_warnings": 44,
+        "missing_top_clump_variants": [
+          "rs4535615",
+          "rs16952825"
+        ],
+        "r_coercion_warnings": 1
+      },
+      "adapter_status": {
+        "operation": "run",
+        "exit_code": 0,
+        "status": "completed-with-warnings"
+      },
+      "packaged_warnings": {
+        "missing_sex_clump_warnings": 44,
+        "missing_top_clump_variants": [
+          "rs4535615",
+          "rs16952825"
+        ],
+        "r_coercion_warnings": 1
+      },
+      "packaged": {
+        "status": "PASS",
+        "files": 3272,
+        "packaged_files": 3272,
+        "identical_uncompressed_files": 3272,
+        "numeric_changes": 0,
+        "max_absolute_difference": 0.0,
+        "comparison_relative_tolerance": 2e-09,
+        "comparison_absolute_tolerance": 3e-13,
+        "direct_only": [],
+        "packaged_only": [],
+        "categories": {
+          "final": {
+            "files": 24,
+            "identical": 24
+          },
+          "clump": {
+            "files": 88,
+            "identical": 88
+          },
+          "models": {
+            "files": 110,
+            "identical": 110
+          },
+          "models/lambda": {
+            "files": 3050,
+            "identical": 3050
+          }
+        },
+        "differing_files": []
+      }
+    }
+  },
+  "revision_final_outputs": {
+    "continuous": {
+      "AFR_weighted_combined_preds.dat": {
+        "same_data_rows": true,
+        "same_header": false,
+        "primary_header": "--- pheno prs.Stage1 prs.Stage2 prs.Stages1+2 prs.weighted",
+        "november_header": "--- pheno Stage1 Stage2 Stages1+2 Weighted"
+      },
+      "AFR_weighted_combined_snp_weights.dat": {
+        "same_data_rows": true,
+        "same_header": true,
+        "primary_header": "snp effect.allele ref.allele effect",
+        "november_header": "snp effect.allele ref.allele effect"
+      },
+      "AFR_weighted_combined_var_explained.txt": {
+        "same_data_rows": true,
+        "same_header": true,
+        "primary_header": "---,Prob,Est,2.5%,97.5%,cv.dev,cv.dev.sd",
+        "november_header": "---,Prob,Est,2.5%,97.5%,cv.dev,cv.dev.sd"
+      }
+    },
+    "binary": {
+      "AFR_weighted_combined_preds.dat": {
+        "same_data_rows": true,
+        "same_header": false,
+        "primary_header": "--- pheno prs.Stage1 prs.Stage2 prs.Stages1+2 prs.weighted",
+        "november_header": "--- pheno Stage1 Stage2 Stages1+2 Weighted"
+      },
+      "AFR_weighted_combined_snp_weights.dat": {
+        "same_data_rows": true,
+        "same_header": true,
+        "primary_header": "snp effect.allele ref.allele effect",
+        "november_header": "snp effect.allele ref.allele effect"
+      },
+      "AFR_weighted_combined_var_explained.txt": {
+        "same_data_rows": true,
+        "same_header": true,
+        "primary_header": "---,Prob,Est,2.5%,97.5%,cv.dev,cv.dev.sd",
+        "november_header": "---,Prob,Est,2.5%,97.5%,cv.dev,cv.dev.sd"
+      }
+    }
+  },
+  "packaged_jar_sha256": "bb5a5abaf43a32c178f426a0d70678977cdb84347c1df999fc799ea000e43b8f"
+}
