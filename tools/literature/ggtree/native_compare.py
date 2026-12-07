@@ -190,7 +190,9 @@ def main():
            ("muc5b","MUC5B",True,False,"branch.length",0,.3,.65),
            ("muc5ac-right","MUC5AC",True,True,"branch.length",-1,.1,.7),
            ("muc5b-cladogram","MUC5B",False,False,"none",1,2,.5),
-           ("edge","edge",True,False,"branch.length",2,.3,.7)]
+           ("edge","edge",True,False,"branch.length",2,.3,.7),
+           ("source-types","mixed",True,False,"branch.length",0,.2,.8),
+           ("numeric-logical","logical",True,False,"branch.length",0,.2,.8)]
     result={"status":"PASS","controls":[]}
     for name,symbol,ladder,right,lengths,shift,offset,width in cases:
         folder=work/name;folder.mkdir(exist_ok=True)
@@ -199,6 +201,17 @@ def main():
             write_table(folder/"metadata.tsv",[["label","species","event"],["a","alpha","X"],["a","DUP","BAD"],["c","gamma","Y"],["b","beta","Y"],["none","absent","Z"]])
             write_table(folder/"heatmap.tsv",[["tip","r1","r2"],["a","up","down"],["c","down","up"],["x","up","up"]])
             meta={"control":"constructed mixed branch lengths, multifurcation, duplicate metadata, and missing and unmatched heatmap labels"}
+        elif symbol in ("mixed","logical"):
+            (folder/"tree.nwk").write_text("((a:1,b:2):2,c:3,d:1);\n")
+            write_table(folder/"metadata.tsv",[["label","species","event"],["a","alpha","01"],["b","beta","1"],
+                       ["c","gamma","2"],["d","delta","NA"],["unused","zeta","unknown"]])
+            matrix=[["label","whole","logical","measured"],["a","01","TRUE","1e-4"],["b","02","F","1e-3"],
+                    ["c","01","T","1.00000"],["d","NA","NA","NA"],["unused","2","FALSE","2.0"]]
+            if symbol=="mixed":
+                for row,val in zip(matrix,["mixed","1","1","2","NA","not_measured"],strict=True):
+                    row.append(val)
+            write_table(folder/"heatmap.tsv",matrix)
+            meta={"control":"source column typing before matching, repeated numeric codes, numeric/logical gathering, and missing values"}
         else:meta=prepare(args.refs,symbol,folder)
         direct=folder/"r";direct.mkdir(exist_ok=True)
         r_args=[args.rscript,"--vanilla",Path(__file__).with_name("native_oracle.R"),folder,direct,str(ladder).upper(),str(right).upper(),lengths,shift,offset,width]
@@ -212,6 +225,27 @@ def main():
                      lengths,"--root-position",shift,"--out",native],folder/(native.name+".log"))
         result["controls"].append(dict(name=name,**meta,**comparisons(native,direct),decoded_svg=raster_check(native,args.rasterizer)))
     if not args.r_only:
+        empty=work/"empty";empty.mkdir(exist_ok=True)
+        (empty/"tree.nwk").write_text("(a:1,b:2);\n")
+        write_table(empty/"metadata.tsv",[["label","species","event"],["a","alpha","X"],["b","beta","Y"]])
+        write_table(empty/"heatmap.tsv",[["label","measurement"],["a","NA"],["b","NA"]])
+        direct=empty/"original";direct.mkdir(exist_ok=True)
+        proc=subprocess.run([args.rscript,"--vanilla",Path(__file__).with_name("native_oracle.R"),empty,direct,
+                             "TRUE","FALSE","branch.length","0","0","1"],capture_output=True,text=True)
+        message="Must request at least one colour from a hue palette"
+        assert proc.returncode and message in proc.stderr
+        native=empty/("native-"+digest(args.jar)[:12])
+        if not native.exists():
+            execute(["java","-jar",args.jar,"ggtree","layout","--tree",empty/"tree.nwk","--heatmap",empty/"heatmap.tsv",
+                     "--out",native],empty/(native.name+".log"))
+        svg=ET.parse(native/"figure.svg").getroot();ns="{http://www.w3.org/2000/svg}"
+        tiles=[r for r in svg.findall(ns+"rect") if r.get("class")=="tile"]
+        swatches=[r for g in svg.findall(ns+"g") for r in g.findall(ns+"rect") if r.get("class")=="legend-swatch"]
+        assert len(tiles)==2 and all(t.get("fill")=="none" for t in tiles)
+        assert len(swatches)==1 and swatches[0].get("data-value")=="No observed values" and swatches[0].get("fill")=="none"
+        assert "All plotted heatmap cells are missing" in (native/"manifest.yaml").read_text()
+        result["all_missing_logical_heatmap"]={"original_exit":proc.returncode,"original_error":message,"native_exit":0,
+                "native_transparent_tiles":2,"explicit_native_warning":True,"native_empty_scale_label":"No observed values"}
         result["jar_sha256"]=digest(args.jar);result["release"]="3.2.1"
         result["source_scope"]="Complete publicly released Ensembl mammalian gene families containing the human loci. The paper's within-human haplotype trees are separate."
         args.output.write_text(json.dumps(result,indent=2)+"\n")
