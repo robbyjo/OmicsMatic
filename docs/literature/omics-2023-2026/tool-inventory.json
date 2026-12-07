@@ -38907,19 +38907,58 @@
     "name": "MiXeR",
     "pattern": "(?-i:(?<![A-Za-z0-9_])(?:(?:univariate |bivariate )?(?<!GSA-)(?<!GSA )MiXeR)(?![A-Za-z0-9_]))",
     "role": "Polygenic mixture modelling and genetic overlap",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MixerCli.java",
+    "coverage_note": "MiXeR estimates trait-specific and shared causal variation from GWAS summary statistics and an LD reference. Its four original commands fit and test one- and two-trait models. Native Java derives architecture from original model parameters, combines replicate estimates, screens traits on effective sample size and heritability, computes overlap from published counts and effect correlations, and estimates the sample size needed to capture a specified fraction of heritability from original power curves.",
     "paper_count": 1,
     "papers": [
       "P035"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
-    "source_role_qualification": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 1
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MixerCli.java",
+    "implementation_scope": "MiXeR estimates trait-specific and shared causal variation from GWAS summary statistics and an LD reference. Its four original commands fit and test one- and two-trait models. Native Java derives architecture from original model parameters, combines replicate estimates, screens traits on effective sample size and heritability, computes overlap from published counts and effect correlations, and estimates the sample size needed to capture a specified fraction of heritability from original power curves.",
+    "validation_note": "Use a matching LD panel, trait alleles and replicate extraction lists. Keep fitted parameters in trait order and inspect the optimizer and evidence for distinguishable overlap boundaries. With four threads, seven of 37 ADHD–anorexia bivariate estimates exceeded the replay tolerance (largest absolute difference 6.68 × 10⁻⁷). Both overlap-boundary AIC decisions agreed. With one thread all 183 model, estimate and optimizer numbers matched exactly. Use one thread and a fixed seed for numerical replay. A single-chromosome result covers only that reference universe. P131 used the separate GSA-MiXeR gene-set model. SKIP3 identifies a missing or incompatible runtime or input. FAIL2 identifies invalid input or an unsuccessful analysis. Read WARNINGS.md and the original log before rerunning.",
+    "source_role_qualification": "docs/literature/mixer/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "superseded_coverage_notes": [
+      "No equivalent workflow identified in the current source inventory."
+    ],
+    "public_commands": [
+      "mixer architecture",
+      "mixer combine",
+      "mixer eligibility",
+      "mixer overlap",
+      "mixer power",
+      "mixer fit1",
+      "mixer test1",
+      "mixer fit2",
+      "mixer test2"
+    ],
+    "native_commands": [
+      "mixer architecture",
+      "mixer combine",
+      "mixer eligibility",
+      "mixer overlap",
+      "mixer power"
+    ],
+    "upstream_commands": [
+      "mixer fit1",
+      "mixer test1",
+      "mixer fit2",
+      "mixer test2"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/mixer/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P035": "The paper selected seven traits by its reported power threshold and included anorexia nervosa after reviewing its near-threshold result and AIC. Using the printed inputs and their rounding, 27 of 28 Dice scores, 20 genetic correlations and 17 within-shared concordance fractions are compatible with their published values. For ADHD–anorexia nervosa, the two chromosome 21 fits gave Dice 0.318 and 0.439, and genetic correlations −0.200 and −0.020. The genome-wide paper reported 0.82 and 0.16. Both chromosome fits had negative AIC differences against both overlap boundaries."
+    },
+    "current_documentation": "docs/literature/mixer/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "cancervision",

@@ -1,0 +1,94 @@
+{
+  "evidence_commit": "7589a4e51891f076c4b49fd4af40e91cf114ce4b",
+  "evidence_sha256": {
+    "BUILD.json": "a78bd18738ceeda8ba172bf915485b186459fed5d58e4a5d30db66051a03add8",
+    "POWER-BUILD.json": "269819523f53064cb2acaefcb2032d934a148fdc349f7d045bcc8f20ebcb9ba5",
+    "STUDY-NATIVE-POWER.json": "46cdea97543bf26a17b82c19007e8eeb9ec358c8d60c089a2bbba4600c592295",
+    "SOURCE-ROLES.json": "cc9975679610731b3f0a4060e7c5411e0fcf7ac4221417372e959c09b0aebc5b",
+    "ADAPTER-DIAGNOSTICS.json": "4168b90c85fd970b6114a544b2addb1ace3bc425292c5ddf4de04177d4499cf9",
+    "ORIGINAL-RUNTIME.json": "521da2e2c071d33927da733510011d41e0d66f41b4e278acd9f6baf7eb1f5658",
+    "ORIGINAL-REFERENCES.json": "13ad6a7975e3b1255c99881d6dde6abab7af604b42bec0ef055963dea1e2f30d",
+    "ORIGINAL-INPUTS.json": "64288a76ba768c1beed1f7809724158e0b13f5bf96fef1f9a2057840dc12e267",
+    "ORIGINAL-RECONSTRUCTION.json": "519647c9d8420a35104b8d73147c5dfec98db66739478493fc9c81568a203bb7",
+    "ORIGINAL-SOURCE.json": "c89cb53ff97f54ae2410e04ec52687d90364ed1277b93ad554ea9230ce994f81",
+    "STUDY-TABLES.json": "d31cb581d1853d150d8a52c851a5518f8848ab9882497fe642b9ad96f9212216",
+    "STUDY-REFERENCES.json": "6daee1e06443b15255b5ebf7ab3658a787700ff792336bec8c3cd1aabf17515a",
+    "STUDY-NATIVE-TABLES.json": "0ce72643d7a5120198a3664529249582f05c142c02a753c259452baba81a3cc3",
+    "STUDY-ARCHITECTURE.json": "9f910e5ccfe2253ae15718ad3d0c9f38c7bfd94827164fa6cae1f11bde75eae5",
+    "STUDY-GWAS.json": "022491185515851cff28168c3943fca947492fe967e5eeb4a2443dba16dcecc3",
+    "NATIVE-STUDY.json": "b410d604da7b9e62dbf1dc88be8726ff1d2f7b9eab13b5aeae834e10c6e047a8",
+    "NATIVE-STUDY-RETENTION.json": "a406fc8d0e51704a4d54e31e8ee608fa65cca298bcb41d622c17e6014bb79f35",
+    "STUDY-RETENTION.json": "06cc5bf7efbc441dafa029f8b289b30a00ca296f1e66370b8c0390a143763a3e",
+    "STUDY-ADAPTER.json": "55fb60a4442e4b3d1f4bbacd7a6214839abd6184abd17b83dd4b81c3e246d1c9",
+    "STUDY-ADAPTER-RETENTION.json": "443209fb1d60edfebc479b63da9315bbbceffc6def41efd3298cf8c401a752c7",
+    "NATIVE-COMPARISON.json": "cc039d672aab874ae8a275ff7216395a1fed2cc784677461c7b1c6de97218c16",
+    "ORIGINAL-COMPARISON.json": "5ab95ed1b8c048c5c2199dfceb16bc94d30f7e69ee2b61f0b18b5fe7bd321e88",
+    "ORIGINAL-DENSITY.json": "d0445c4dd4a19d9f3a8c3f9bda1d95a318f1cccbea16e5d9072a0b97df7b563c"
+  },
+  "jar_sha256": "3ade5389264f4cd8bd1cf61e14da59cc1e151b126b147876394c352454ffacfb",
+  "jar_bytes": 252184133,
+  "base_jar_sha256": "860656759ca95a5d19eeed8a03321052686b182586cccb3c7606828013dd39f6",
+  "base_fit_test_source_commit": "79395389495bb36da7e5ab27bc852129bb4385fa",
+  "source_commit": "bb0ae32d99625366106a663ca7c6d5045ee8d580",
+  "public_commands": [
+    "mixer architecture",
+    "mixer combine",
+    "mixer eligibility",
+    "mixer overlap",
+    "mixer power",
+    "mixer fit1",
+    "mixer test1",
+    "mixer fit2",
+    "mixer test2"
+  ],
+  "native_commands": [
+    "mixer architecture",
+    "mixer combine",
+    "mixer eligibility",
+    "mixer overlap",
+    "mixer power"
+  ],
+  "upstream_commands": [
+    "mixer fit1",
+    "mixer test1",
+    "mixer fit2",
+    "mixer test2"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 345,
+    "native": 110,
+    "upstream": 235,
+    "missing_labels": 213,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "a42d37fdb747cb792cbf5b2dff54e3bbaede25e3",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P035"
+  ],
+  "related_gene_set_model_papers": [
+    "P131"
+  ],
+  "unrelated_matches": [
+    "P113"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P035"
+  ],
+  "implementation_scope": "MiXeR estimates trait-specific and shared causal variation from GWAS summary statistics and an LD reference. Its four original commands fit and test one- and two-trait models. Native Java derives architecture from original model parameters, combines replicate estimates, screens traits on effective sample size and heritability, computes overlap from published counts and effect correlations, and estimates the sample size needed to capture a specified fraction of heritability from original power curves.",
+  "required_actions": "Use a matching LD panel, trait alleles and replicate extraction lists. Keep fitted parameters in trait order and inspect the optimizer and evidence for distinguishable overlap boundaries. With four threads, seven of 37 ADHD–anorexia bivariate estimates exceeded the replay tolerance (largest absolute difference 6.68 × 10⁻⁷). Both overlap-boundary AIC decisions agreed. With one thread all 183 model, estimate and optimizer numbers matched exactly. Use one thread and a fixed seed for numerical replay. A single-chromosome result covers only that reference universe. P131 used the separate GSA-MiXeR gene-set model. SKIP3 identifies a missing or incompatible runtime or input. FAIL2 identifies invalid input or an unsuccessful analysis. Read WARNINGS.md and the original log before rerunning.",
+  "paper_notes": {
+    "P035": "The paper selected seven traits by its reported power threshold and included anorexia nervosa after reviewing its near-threshold result and AIC. Using the printed inputs and their rounding, 27 of 28 Dice scores, 20 genetic correlations and 17 within-shared concordance fractions are compatible with their published values. For ADHD–anorexia nervosa, the two chromosome 21 fits gave Dice 0.318 and 0.439, and genetic correlations −0.200 and −0.020. The genome-wide paper reported 0.82 and 0.16. Both chromosome fits had negative AIC differences against both overlap boundaries."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
