@@ -17,7 +17,7 @@ from paper_role_publication import publish_review_views, require, update_outputs
 ROOT, META, DATA, SUMS, HANDOVER = prior.ROOT, prior.META, prior.DATA, prior.SUMS, prior.HANDOVER
 raw_git, sha = prior.raw_git, prior.sha
 BASE = "eaa4e0e2518d2042c75cf3b6fa32a00c70e2b05e"
-SCIENCE = "5c11299663ccc59f160052e1af4f01705954100c"
+SCIENCE = "cb2d72070d29cdcf92568798688412211fe6f933"
 DIR = "docs/literature/allelicseries/"
 SOURCE, SCOPE, REGISTRY = [DIR + n for n in ("SOURCE-ROLES.json","CATALOG-SCOPE.json","REGISTRY.json")]
 ENTRY = "src/main/java/org/jlinalg/cli/AllelicSeriesCli.java"
@@ -130,7 +130,8 @@ def qualify():
             [x["figure5_associations"] for x in fig["traits"].values()]==[21,41,22,24],"Figure 5 numbers differ")
     stored = data["STUDY-PRIVATE-RETENTION.json"]
     require(stored["reusable_public_reference_objects"]==9 and stored["private_scientific_files"]==715 and
-            stored["full_GCS_generation_readback"] and stored["full_private_readback"],"MVP retention or public reference verification differs")
+            stored["full_GCS_generation_readback"] and stored["full_private_readback"] and stored["complete_original_files_protected_in_place"]==4 and
+            stored["complete_original_bytes_protected_in_place"]==1933827983 and stored["complete_original_SHA256_readback"],"MVP retention or public reference verification differs")
     sources = data["STUDY-MVP-SOURCES.json"]
     require(sources["public_verma_release_accession"]=="phs002453" and len(sources["sources"])==4 and
             sources["regional_input_verification"].startswith("PASS"),"Public MVP source cohort or aggregation differs")
