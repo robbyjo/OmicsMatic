@@ -1,0 +1,230 @@
+{
+  "status": "PASS",
+  "jar_sha256": "299b7b1cccf6931adcb860e02610c92323c5e78a7449c09e74a498fa32da88f9",
+  "scope": "Historical standalone 0.0.2 seeded inference, sample-matched numerical extraction and original public example. The distributed X2 table and the newly recomputed source result have a documented discrepancy.",
+  "original_build": {
+    "original_unmodified_CPP_and_headers": 110,
+    "gsl": "2.7",
+    "compiler": "13.3.0",
+    "binary_sha256": "0dae7ca5ea95dc7d5f5567c142b3d2ab5453c75e53de0f483be390dea86b1bbb",
+    "archive_sha256": "9a3780fd0ad5668324607d7706f46aebc7661f7293d4f925dc90decb39d480f6"
+  },
+  "historical_example": {
+    "X2_scope": "The distributed 17-by-17 relative copying table differs from the source formula applied to the distributed count matrix and tree grouping. The sole value equal at reported precision is the singleton diagonal.",
+    "all_X2_match_as_six_significant_digits": false,
+    "clusters_per_draw": {
+      "17": 1000
+    },
+    "draw_numbers": {
+      "first": 0,
+      "last": 99900,
+      "step": 100
+    },
+    "jar_sha256": "299b7b1cccf6931adcb860e02610c92323c5e78a7449c09e74a498fa32da88f9",
+    "original_draws": 1000,
+    "original_sample_count": 140,
+    "original_seed": 1,
+    "original_software_version": "0.0.2",
+    "packaged": {
+      "coincidence": {
+        "cells": 19600,
+        "max_absolute_error": 0,
+        "nonidentical_binary64_values": 0
+      },
+      "copying-matrix": {
+        "cells": 289,
+        "max_absolute_error": 6.938893903907228e-18,
+        "nonidentical_binary64_values": 221
+      }
+    },
+    "pairwise_probability_strictly_between_zero_and_one": 422,
+    "published_X2": {
+      "cells": 289,
+      "matching_at_six_significant_digits": 1,
+      "max_absolute_error": 0.017670893462355005,
+      "nonidentical_binary64_values": 288
+    },
+    "published_coincidence": {
+      "cells": 19600,
+      "max_absolute_error": 0,
+      "nonidentical_binary64_values": 0
+    },
+    "published_xml_header": {
+      "burnin": "100000",
+      "copymodel": "1",
+      "datafilename": "EastAsiaSimple.EMlinked.chunkcounts.out",
+      "inflation": "0.32843",
+      "mcmclength": "100000",
+      "runtype": "MCMC",
+      "skip": "100"
+    },
+    "singleton_row_weighted_total": {
+      "published": 0.98941575,
+      "recomputed": 1
+    },
+    "source_members_sha256": {
+      "chunkcounts.out": "82fc8f8eb9d1ced649f75b7172db5529ff13b7613f858125140c07101738e4bc",
+      "mapstate.csv": "2cb3658e947319e9ec58af84734c0b28f4b25d4e85e837d3e6298bff90de5194",
+      "mcmc.xml": "ac49543953a1d6ebb139ebe3557b0e2db42f8f7b41c4702221d096af5f175e96",
+      "meancoincidence.csv": "fa3530daf044615abed1ba2426c72d503491b92368084b19cd0d79114d8ea312",
+      "tree.xml": "dd6c40b4e5c1065176ae0c218293cd4d045ae62cbcb61dded9388d40a029d6bf"
+    },
+    "standalone_0.0.2": {
+      "X2": {
+        "byte_identical_to_published": false,
+        "formula": {
+          "cells": 289,
+          "matching_at_six_significant_digits": 289,
+          "max_absolute_error": 4.6537644994570915e-08,
+          "nonidentical_binary64_values": 288
+        },
+        "output_sha256": "8fc83ae1615f6b5eb0316f4bc4c740c78a0c66fa2172bc2d8b0b5ea4d5ad760c",
+        "published": {
+          "cells": 289,
+          "matching_at_six_significant_digits": 1,
+          "max_absolute_error": 0.01767094,
+          "nonidentical_binary64_values": 288
+        }
+      },
+      "binary_sha256": "0dae7ca5ea95dc7d5f5567c142b3d2ab5453c75e53de0f483be390dea86b1bbb",
+      "meancoincidence": {
+        "byte_identical_to_published": true,
+        "formula": {
+          "cells": 19600,
+          "matching_at_six_significant_digits": 19600,
+          "max_absolute_error": 0,
+          "nonidentical_binary64_values": 0
+        },
+        "output_sha256": "fa3530daf044615abed1ba2426c72d503491b92368084b19cd0d79114d8ea312",
+        "published": {
+          "cells": 19600,
+          "matching_at_six_significant_digits": 19600,
+          "max_absolute_error": 0,
+          "nonidentical_binary64_values": 0
+        }
+      },
+      "version": "finestructure 0.0.2 build date Dec  7 2026 at 05:54:21"
+    },
+    "status": "PASS",
+    "tree_singleton_groups": 1,
+    "tree_state_clusters": 17
+  },
+  "direct_versus_packaged": {
+    "runtime": "finestructure 0.0.2 build date Dec  7 2026 at 05:54:21",
+    "binary_sha256": "0dae7ca5ea95dc7d5f5567c142b3d2ab5453c75e53de0f483be390dea86b1bbb",
+    "jar_sha256": "299b7b1cccf6931adcb860e02610c92323c5e78a7449c09e74a498fa32da88f9",
+    "bounded_mcmc": {
+      "individuals": 140,
+      "iterations": 41,
+      "ordered_iteration_fields_identical": 492,
+      "settings": {
+        "runtype": "MCMC",
+        "inflation": "0.328430293",
+        "burnin": "600",
+        "mcmclength": "1200",
+        "skip": "30",
+        "copymodel": "1"
+      },
+      "minimum_K": 30,
+      "maximum_K": 54,
+      "first_number": 0,
+      "last_number": 1200,
+      "all_populations_and_floating_fields_exact": true,
+      "direct_seconds": 2.484,
+      "packaged_seconds": 2.921
+    },
+    "bounded_tree": {
+      "individuals": 140,
+      "iterations": 1,
+      "ordered_iteration_fields_identical": 12,
+      "settings": {
+        "runtype": "MergeTree",
+        "inflation": "0.328430293",
+        "burnin": "100",
+        "copymodel": "1"
+      },
+      "minimum_K": 29,
+      "maximum_K": 29,
+      "first_number": 0,
+      "last_number": 0,
+      "all_populations_and_floating_fields_exact": true,
+      "tree_tips": 140,
+      "newick_chars": 5084,
+      "complete_newick_exact": true,
+      "direct_seconds": 0.67,
+      "packaged_seconds": 1.197
+    },
+    "meancoincidence": {
+      "matrix_cells": 19600,
+      "complete_original_csv_byte_identical": true,
+      "sha256": "fa3530daf044615abed1ba2426c72d503491b92368084b19cd0d79114d8ea312",
+      "direct_seconds": 0.992,
+      "packaged_seconds": 1.682
+    },
+    "X2": {
+      "matrix_cells": 289,
+      "complete_original_csv_byte_identical": true,
+      "sha256": "8fc83ae1615f6b5eb0316f4bc4c740c78a0c66fa2172bc2d8b0b5ea4d5ad760c",
+      "direct_seconds": 0.102,
+      "packaged_seconds": 0.516
+    },
+    "whole_historical_schedule": {
+      "individuals": 140,
+      "iterations": 1001,
+      "ordered_iteration_fields_identical": 12012,
+      "settings": {
+        "runtype": "MCMC",
+        "inflation": "0.328430293",
+        "burnin": "100000",
+        "mcmclength": "100000",
+        "skip": "100",
+        "copymodel": "1"
+      },
+      "minimum_K": 17,
+      "maximum_K": 17,
+      "first_number": 0,
+      "last_number": 100000,
+      "all_populations_and_floating_fields_exact": true,
+      "packaged_seconds": 154.506
+    },
+    "status": "PASS"
+  },
+  "full_schedule_deposit_versus_direct": {
+    "source_archive_draws": 1000,
+    "fresh_draws": 1001,
+    "matched_draw_numbers": 1000,
+    "fresh_extra_last_draw": 100000,
+    "source_draw_number_last": 99900,
+    "saved_partition_strings_identical": 0,
+    "partitions_identical_as_unordered_groups_at_matching_draw": 717,
+    "cluster_count_identical_at_matching_draw": 1000,
+    "original_cluster_count_distribution": {
+      "17": 1000
+    },
+    "fresh_cluster_count_distribution": {
+      "17": 1001
+    },
+    "all_fresh_draws_vs_published_coincidence": {
+      "cells": 19600,
+      "identical": 19162,
+      "max_absolute_error": 0.02303096903096903,
+      "mean_absolute_error": 0.00013549114151154983
+    },
+    "matching_draw_numbers_vs_published_coincidence": {
+      "cells": 19600,
+      "identical": 19166,
+      "max_absolute_error": 0.023,
+      "mean_absolute_error": 0.00013571428571428578
+    },
+    "fresh_xml_sha256": "bacded16e7270edbfba97b215acb435fafdd2a3ad0557abe54474a876c41d314",
+    "elapsed_seconds": 150.25062124594115
+  },
+  "private_canonical_chain": {
+    "filename": "EastAsiaSimple.EMlinked.xml",
+    "private_directory": "~/omicsmatic-private/analyses/finestructure-original-20261207/",
+    "sha256": "bacded16e7270edbfba97b215acb435fafdd2a3ad0557abe54474a876c41d314",
+    "bytes": 1314780,
+    "copies_retained": 1,
+    "new_study_outputs_sent_to_gcs": false
+  }
+}
