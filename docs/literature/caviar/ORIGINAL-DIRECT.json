@@ -1,0 +1,572 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "cardiogenics": {
+      "variants": 75,
+      "signed_Z": [
+        -1.66234125696875,
+        1.62375177546768
+      ],
+      "perfect_off_diagonal_pairs": 109,
+      "ld_sha256": "2b408af8971e50a95bb153f9b5234cfc6355afc6c53989766c0c45c378a1680c",
+      "z_sha256": "95b17cd679b33786c846e5fcc38565e2c465cdbc407f87d43796d963eda526ee"
+    },
+    "cardiogenics-first20": {
+      "variants": 20,
+      "signed_Z": [
+        -0.712900289255513,
+        1.35466505791408
+      ],
+      "perfect_off_diagonal_pairs": 7,
+      "ld_sha256": "7b79eebf2d851ff44cc04fb138a74f9ab044fbe39e3f9b632fabccb626f13908",
+      "z_sha256": "43968a40fcc7dff53e9367411defa883c6a4f8990acc961feb537c2a7defb9be"
+    },
+    "cardiogenics-first20-inverted": {
+      "variants": 20,
+      "signed_Z": [
+        -1.35466505791408,
+        1.34015006450776
+      ],
+      "perfect_off_diagonal_pairs": 7,
+      "ld_sha256": "050912a89b3f7ef67f370b5410e8e18e6b3d156a1c29ed3af61adc6c47592916",
+      "z_sha256": "75de4cec17943793dbb75d23bbe1e9f2e563fe837e59222758e100771208c475"
+    },
+    "cardiogenics-perfect": {
+      "variants": 2,
+      "signed_Z": [
+        -0.134400458168381,
+        -0.1319060244648
+      ],
+      "perfect_off_diagonal_pairs": 1,
+      "ld_sha256": "f5c5e583808c61ef64c7c606dbd9f107efadadc78ef231dae68662e333a2d573",
+      "z_sha256": "d0829cc639597a103b4dc8d0b757f1dfd4866ab8d423d2d1f97f2b229ca53daf"
+    },
+    "ddb1": {
+      "variants": 100,
+      "signed_Z": [
+        -6.56681,
+        6.00169
+      ],
+      "perfect_off_diagonal_pairs": 49,
+      "ld_sha256": "4073bcfa2f9eabe2eb6b7ab40d337943e27e689034812dec9be167ef798862c4",
+      "z_sha256": "e98ab78ef15d5ac96a34844db6212abf19908eb8d2312b8e578b31ee713159f0"
+    },
+    "igap": {
+      "variants": 75,
+      "signed_Z": [
+        -6.57805,
+        3.87647
+      ],
+      "perfect_off_diagonal_pairs": 5,
+      "ld_sha256": "e76202846640e779a35627d2b587bd89f8bb721426546fb807059de13fb6345f",
+      "z_sha256": "224fc693fe50c6a2a8f9c1a3a67540445a9286e0eaeb7e7e57ef2fc51893002a"
+    }
+  },
+  "results": [
+    {
+      "status": "reportable",
+      "release": "2.0",
+      "name": "ddb1-one",
+      "input": "ddb1",
+      "variants": 100,
+      "max_causal": 1,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": false,
+      "credible_set_size": 26,
+      "top_id": "11:61137147",
+      "top_pip": 0.34109,
+      "sum_pip": 0.999996709,
+      "sum_mass": 1.000000226,
+      "histogram": [
+        4.14431e-06,
+        0.999996
+      ],
+      "likelihood": 88321.7
+    },
+    {
+      "status": "reportable",
+      "release": "2.0",
+      "name": "ddb1-two",
+      "input": "ddb1",
+      "variants": 100,
+      "max_causal": 2,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": false,
+      "credible_set_size": 2,
+      "top_id": "11:61141259",
+      "top_pip": 1.0,
+      "sum_pip": 2.0000001798442404,
+      "sum_mass": 0.9999995899220896,
+      "histogram": [
+        5.99234e-55,
+        1.44591e-49,
+        1.0
+      ],
+      "likelihood": 6.10834e+53
+    },
+    {
+      "status": "reportable",
+      "release": "2.0",
+      "name": "ddb1-no-hist",
+      "input": "ddb1",
+      "variants": 100,
+      "max_causal": 1,
+      "rho": 0.8,
+      "gamma": 0.1,
+      "histogram_enabled": false,
+      "output_header": false,
+      "credible_set_size": 10,
+      "top_id": "11:61137147",
+      "top_pip": 0.341091,
+      "sum_pip": 1.000000117,
+      "sum_mass": 1.000000226,
+      "histogram": [],
+      "likelihood": 70.5001
+    },
+    {
+      "status": "reportable",
+      "release": "2.0",
+      "name": "igap-one",
+      "input": "igap",
+      "variants": 75,
+      "max_causal": 1,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": false,
+      "credible_set_size": 1,
+      "top_id": "11:121435587:T:C",
+      "top_pip": 0.98699,
+      "sum_pip": 0.9999978627612001,
+      "sum_mass": 0.9999998984797,
+      "histogram": [
+        2.56607e-06,
+        0.999997
+      ],
+      "likelihood": 183388.0
+    },
+    {
+      "release": "2.0",
+      "name": "igap-two",
+      "input": "igap",
+      "variants": 75,
+      "max_causal": 2,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "status": "unreportable_original_error",
+      "return_code": -6,
+      "reason": "Armadillo singular inverse",
+      "partial_output_files": []
+    },
+    {
+      "status": "reportable",
+      "release": "2.0",
+      "name": "qtl-one",
+      "input": "cardiogenics",
+      "variants": 75,
+      "max_causal": 1,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": false,
+      "credible_set_size": 71,
+      "top_id": "11:121433339:C:T",
+      "top_pip": 0.00821586,
+      "sum_pip": 0.25769564,
+      "sum_mass": 0.9999999,
+      "histogram": [
+        0.742304,
+        0.257696
+      ],
+      "likelihood": 0.633954
+    },
+    {
+      "status": "reportable",
+      "release": "2.0",
+      "name": "qtl-two",
+      "input": "cardiogenics",
+      "variants": 75,
+      "max_causal": 2,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": false,
+      "credible_set_size": 71,
+      "top_id": "11:121433339:C:T",
+      "top_pip": 0.0105587,
+      "sum_pip": 0.33573491,
+      "sum_mass": 1.0000001,
+      "histogram": [
+        0.709056,
+        0.246153,
+        0.0447908
+      ],
+      "likelihood": 0.663681
+    },
+    {
+      "status": "reportable",
+      "release": "2.0",
+      "name": "qtl-three-prior",
+      "input": "cardiogenics-first20",
+      "variants": 20,
+      "max_causal": 3,
+      "rho": 0.8,
+      "gamma": 0.1,
+      "histogram_enabled": true,
+      "output_header": false,
+      "credible_set_size": 16,
+      "top_id": "11:121372082:C:T",
+      "top_pip": 0.0722399,
+      "sum_pip": 0.9621207,
+      "sum_mass": 1.0000002,
+      "histogram": [
+        0.366374,
+        0.372693,
+        0.193372,
+        0.0675612
+      ],
+      "likelihood": 0.331838
+    },
+    {
+      "status": "reportable",
+      "release": "2.0",
+      "name": "qtl-three-prior-inverted",
+      "input": "cardiogenics-first20-inverted",
+      "variants": 20,
+      "max_causal": 3,
+      "rho": 0.8,
+      "gamma": 0.1,
+      "histogram_enabled": true,
+      "output_header": false,
+      "credible_set_size": 16,
+      "top_id": "11:121372082:C:T",
+      "top_pip": 0.0722399,
+      "sum_pip": 0.9621207,
+      "sum_mass": 1.0000002,
+      "histogram": [
+        0.366374,
+        0.372693,
+        0.193372,
+        0.0675612
+      ],
+      "likelihood": 0.331838
+    },
+    {
+      "status": "reportable",
+      "release": "2.0",
+      "name": "qtl-perfect",
+      "input": "cardiogenics-perfect",
+      "variants": 2,
+      "max_causal": 1,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": false,
+      "credible_set_size": 2,
+      "top_id": "11:121364027:G:A",
+      "top_pip": 0.00374463,
+      "sum_pip": 0.00748828,
+      "sum_mass": 1.0,
+      "histogram": [
+        0.992512,
+        0.00748828
+      ],
+      "likelihood": 0.987495
+    },
+    {
+      "status": "reportable",
+      "release": "2.2",
+      "name": "ddb1-one",
+      "input": "ddb1",
+      "variants": 100,
+      "max_causal": 1,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": true,
+      "credible_set_size": 22,
+      "top_id": "11:61137147",
+      "top_pip": 0.37103,
+      "sum_pip": 0.999998791,
+      "sum_mass": 0.999999485,
+      "histogram": [
+        1.49508e-06,
+        0.999999
+      ],
+      "likelihood": 244824.0
+    },
+    {
+      "status": "reportable",
+      "release": "2.2",
+      "name": "ddb1-two",
+      "input": "ddb1",
+      "variants": 100,
+      "max_causal": 2,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": true,
+      "credible_set_size": 2,
+      "top_id": "11:61137147",
+      "top_pip": 1.0,
+      "sum_pip": 2.0000000406905714,
+      "sum_mass": 1.0000000203452857,
+      "histogram": [
+        2.97559e-75,
+        1.99025e-69,
+        1.0
+      ],
+      "likelihood": 1.23012e+74
+    },
+    {
+      "status": "reportable",
+      "release": "2.2",
+      "name": "ddb1-no-hist",
+      "input": "ddb1",
+      "variants": 100,
+      "max_causal": 1,
+      "rho": 0.8,
+      "gamma": 0.1,
+      "histogram_enabled": false,
+      "output_header": true,
+      "credible_set_size": 8,
+      "top_id": "11:61137147",
+      "top_pip": 0.37103,
+      "sum_pip": 0.999999481,
+      "sum_mass": 0.999999485,
+      "histogram": [],
+      "likelihood": 195.424
+    },
+    {
+      "status": "reportable",
+      "release": "2.2",
+      "name": "igap-one",
+      "input": "igap",
+      "variants": 75,
+      "max_causal": 1,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": true,
+      "credible_set_size": 1,
+      "top_id": "11:121435587:T:C",
+      "top_pip": 0.985599,
+      "sum_pip": 0.9999964579444,
+      "sum_mass": 1.0000004986705,
+      "histogram": [
+        3.19825e-06,
+        0.999997
+      ],
+      "likelihood": 147139.0
+    },
+    {
+      "status": "unreportable_original_histogram",
+      "release": "2.2",
+      "name": "igap-two",
+      "input": "igap",
+      "variants": 75,
+      "max_causal": 2,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": true,
+      "credible_set_size": 42,
+      "top_id": "11:121435587:T:C",
+      "top_pip": 0.875047,
+      "sum_pip": 1.74394771,
+      "sum_mass": 0.999999853,
+      "histogram": [
+        2.55912e-08,
+        0.00800159,
+        0.743948
+      ],
+      "likelihood": 18388600.0
+    },
+    {
+      "status": "reportable",
+      "release": "2.2",
+      "name": "qtl-one",
+      "input": "cardiogenics",
+      "variants": 75,
+      "max_causal": 1,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": true,
+      "credible_set_size": 71,
+      "top_id": "11:121433339:C:T",
+      "top_pip": 0.00923383,
+      "sum_pip": 0.2756703,
+      "sum_mass": 0.9999998,
+      "histogram": [
+        0.72433,
+        0.27567
+      ],
+      "likelihood": 0.649686
+    },
+    {
+      "status": "reportable",
+      "release": "2.2",
+      "name": "qtl-two",
+      "input": "cardiogenics",
+      "variants": 75,
+      "max_causal": 2,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": true,
+      "credible_set_size": 71,
+      "top_id": "11:121433339:C:T",
+      "top_pip": 0.0120707,
+      "sum_pip": 0.367212,
+      "sum_mass": 0.9999997,
+      "histogram": [
+        0.685876,
+        0.261035,
+        0.0530883
+      ],
+      "likelihood": 0.68611
+    },
+    {
+      "status": "reportable",
+      "release": "2.2",
+      "name": "qtl-three-prior",
+      "input": "cardiogenics-first20",
+      "variants": 20,
+      "max_causal": 3,
+      "rho": 0.8,
+      "gamma": 0.1,
+      "histogram_enabled": true,
+      "output_header": true,
+      "credible_set_size": 15,
+      "top_id": "11:121372082:C:T",
+      "top_pip": 0.0798053,
+      "sum_pip": 1.0552964,
+      "sum_mass": 1.0000002,
+      "histogram": [
+        0.330877,
+        0.36869,
+        0.214691,
+        0.0857416
+      ],
+      "likelihood": 0.367437
+    },
+    {
+      "status": "reportable",
+      "release": "2.2",
+      "name": "qtl-three-prior-inverted",
+      "input": "cardiogenics-first20-inverted",
+      "variants": 20,
+      "max_causal": 3,
+      "rho": 0.8,
+      "gamma": 0.1,
+      "histogram_enabled": true,
+      "output_header": true,
+      "credible_set_size": 15,
+      "top_id": "11:121372082:C:T",
+      "top_pip": 0.0798053,
+      "sum_pip": 1.0552964,
+      "sum_mass": 1.0000002,
+      "histogram": [
+        0.330877,
+        0.36869,
+        0.214691,
+        0.0857416
+      ],
+      "likelihood": 0.367437
+    },
+    {
+      "status": "reportable",
+      "release": "2.2",
+      "name": "qtl-perfect",
+      "input": "cardiogenics-perfect",
+      "variants": 2,
+      "max_causal": 1,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": true,
+      "credible_set_size": 2,
+      "top_id": "11:121364027:G:A",
+      "top_pip": 0.00403736,
+      "sum_pip": 0.0080736,
+      "sum_mass": 1.0,
+      "histogram": [
+        0.991926,
+        0.0080736
+      ],
+      "likelihood": 0.988077
+    },
+    {
+      "status": "reportable",
+      "release": "1.0",
+      "name": "ddb1-one",
+      "input": "ddb1",
+      "variants": 100,
+      "max_causal": 1,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": false,
+      "credible_set_size": 26,
+      "top_id": "11:61137147",
+      "top_pip": 0.34109,
+      "sum_pip": 0.999996709,
+      "sum_mass": 1.000000226,
+      "histogram": [
+        4.14431e-06,
+        0.999996
+      ],
+      "likelihood": null
+    },
+    {
+      "status": "reportable",
+      "release": "1.0",
+      "name": "igap-one",
+      "input": "igap",
+      "variants": 75,
+      "max_causal": 1,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": false,
+      "credible_set_size": 1,
+      "top_id": "11:121435587:T:C",
+      "top_pip": 0.98699,
+      "sum_pip": 0.9999978627612001,
+      "sum_mass": 0.9999998984797,
+      "histogram": [
+        2.56607e-06,
+        0.999997
+      ],
+      "likelihood": null
+    },
+    {
+      "status": "reportable",
+      "release": "1.0",
+      "name": "qtl-one",
+      "input": "cardiogenics",
+      "variants": 75,
+      "max_causal": 1,
+      "rho": 0.95,
+      "gamma": 0.01,
+      "histogram_enabled": true,
+      "output_header": false,
+      "credible_set_size": 71,
+      "top_id": "11:121433339:C:T",
+      "top_pip": 0.00821586,
+      "sum_pip": 0.25769564,
+      "sum_mass": 0.9999999,
+      "histogram": [
+        0.742304,
+        0.257696
+      ],
+      "likelihood": null
+    }
+  ]
+}

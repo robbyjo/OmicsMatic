@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "dataset": "Measured E-GEUV-1 lymphoblastoid cell LDLR expression and 1000 Genomes phase 3 GRCh37 genotypes.",
+  "samples": 445,
+  "variants": 70,
+  "covariates": [
+    "male",
+    "FIN",
+    "GBR",
+    "TSI",
+    "YRI"
+  ],
+  "definition": "All complete biallelic SNPs with MAF >=0.05. In genomic order retain each SNP with covariate-adjusted r-squared <0.95 to every retained SNP. LD correlates residualized ALT dosage. Signed Z uses the two-sided Student t P from the same regression.",
+  "df": 438,
+  "max_abs_z": 2.112447281401422,
+  "lead_variant": "19:11220654:G:A",
+  "minimum_p": 0.03464810321855687,
+  "ld_min_eigenvalue": 1.1387998367900342e-15,
+  "reference": {
+    "name": "LDLR.b37.1kg.vcf.gz",
+    "source": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr19.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz [19:11200038-11244492; biallelic SNPs]",
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/allelicseries/geuvadis-ldlr-grch37/LDLR.b37.1kg.vcf.gz",
+    "generation": "1796653352262433",
+    "bytes": 271303,
+    "sha256": "d920e38af14e53e0d4eb69f4ac38dac945a946f9fa2bc816e9d83667a1c69cdd",
+    "full_generation_readback": true,
+    "restore": [
+      "gcloud",
+      "storage",
+      "cp",
+      "gs://fhs-data/joehanes/omicsmatic/references/allelicseries/geuvadis-ldlr-grch37/LDLR.b37.1kg.vcf.gz#1796653352262433",
+      "LDLR.b37.1kg.vcf.gz"
+    ]
+  },
+  "input_sha256": {
+    "associations.tsv": "56f4dfe9e18775075e41a62d2e37f9d9c140ad6fd97afbf2682f0b85e1a05d7d",
+    "keyed-ld.tsv": "9eec7bb36646a5e3ac3a8b4799228d5914fcb0c83adc4e0ef2883f5ef181789b",
+    "ld-variants.tsv": "53af78a7173c972d73b4a4b60f85dce475846ca584aebcc4c402804435a31c82",
+    "locus.ld": "aba17f01d14701073c03780e3b6368bceb4cdecd2f58e4c81909bc9f45327e04",
+    "locus.z": "d38cf1c279687989f547455c811eb4d0d545d42e8f03042062a2738491164c81",
+    "z.tsv": "8694eecd5601cfaaa863f9d3b0d833ab37937e5085e2555931201fee94ccfc22"
+  }
+}

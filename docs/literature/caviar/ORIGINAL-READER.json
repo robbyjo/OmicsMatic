@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "test": "Original fileSize and double LD reader on numeric and labelled two-variant inputs",
+  "results": {
+    "1.0": {
+      "numeric": {
+        "source_count": 5,
+        "numeric_writes": 4,
+        "values": [
+          1.0,
+          0.2,
+          0.2,
+          1.0
+        ],
+        "equals_expected": true
+      },
+      "labelled": {
+        "source_count": 1,
+        "numeric_writes": 0,
+        "values": [],
+        "equals_expected": false
+      }
+    },
+    "2.0": {
+      "numeric": {
+        "source_count": 5,
+        "numeric_writes": 4,
+        "values": [
+          1.0,
+          0.2,
+          0.2,
+          1.0
+        ],
+        "equals_expected": true
+      },
+      "labelled": {
+        "source_count": 1,
+        "numeric_writes": 0,
+        "values": [],
+        "equals_expected": false
+      }
+    },
+    "2.2": {
+      "numeric": {
+        "source_count": 5,
+        "numeric_writes": 4,
+        "values": [
+          1.0,
+          0.2,
+          0.2,
+          1.0
+        ],
+        "equals_expected": true
+      },
+      "labelled": {
+        "source_count": 9,
+        "numeric_writes": 8,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.2,
+          0.0,
+          0.2,
+          1.0
+        ],
+        "equals_expected": false
+      }
+    }
+  }
+}
