@@ -50,6 +50,8 @@ Run `test1` for the second trait with its own fitted parameters. The authors' re
 
 `original/model.json` preserves the complete original fit or test, including parameters, uncertainty entries, optimizers, reference counts and generated diagnostic curves. `results.tsv` exports the named entries in the original `ci` object as metric, summary and value. `runtime.log` records standard output/error, and `original/model.log` contains the engine log. The manifest records file hashes, original arguments and diagnostic numeric counts. Inspect the optimizer termination codes, information criteria and trait-specific power when interpreting a fit.
 
+In independent four-thread launches on the filtered ADHD–anorexia nervosa chromosome 21 data, 14 of 37 bivariate estimates matched exactly. Of the 23 that differed numerically, seven exceeded the comparison tolerance. The largest absolute difference was 6.68 × 10⁻⁷. Both overlap-boundary AIC decisions agreed. The matching one-thread control gave exactly the same 37 derived values, nine raw model parameters and 137 optimizer numbers in the direct and packaged runs. Use `--threads 1` and the same seed, release, inputs and optimization settings when exact numerical replay is important. [Thread comparison and warnings](STUDY-ADAPTER.json)
+
 | Exit | Outcome and action |
 |---|---|
 | 0 | Results are available. Read `WARNINGS.md` when present. Examine any unsuccessful optimizer stages, non-finite estimates, empty curves, or numerical warnings before reporting the model. |

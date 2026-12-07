@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "published": "70655e3954467d0521f06116e96db194c9d06e81",
+  "removed": "/tmp/omicsmatic-mixer-adapter-20261207",
+  "top_level": [
+    "ADAPTER-DIAGNOSTICS.json",
+    "adapter_diagnostics.py",
+    "direct-adhd.json",
+    "direct-adhd.log",
+    "direct-console.log",
+    "qualified"
+  ],
+  "regular_files": 59,
+  "logical_bytes": 350965,
+  "allocated_bytes_including_subdirectories": 622592,
+  "free_before": 1561308667904,
+  "free_after": 1561309290496,
+  "observed_recovered_bytes": 622592,
+  "published_sha256": {
+    "adapter_diagnostics.py": "0d05f434460149f37e6d727aed83b7ab96a37d550e782b22085888fa6fcb2c29",
+    "ADAPTER-DIAGNOSTICS.json": "4168b90c85fd970b6114a544b2addb1ace3bc425292c5ddf4de04177d4499cf9"
+  },
+  "symlinks_removed": {
+    "qualified/reference with spaces/1000G.EUR.QC.21.run4.ld": "/tmp/omicsmatic-mixer-original-20261207/refs/reference/ldsc/1000G_EUR_Phase3_plink/1000G.EUR.QC.21.run4.ld",
+    "qualified/reference with spaces/1000G.EUR.QC.prune_maf0p05_rand2M_r2p8.rep1.snps": "/tmp/omicsmatic-mixer-original-20261207/refs/reference/ldsc/1000G_EUR_Phase3_plink/1000G.EUR.QC.prune_maf0p05_rand2M_r2p8.rep1.snps",
+    "qualified/reference with spaces/1000G.EUR.QC.21.bim": "/tmp/omicsmatic-mixer-original-20261207/refs/reference/ldsc/1000G_EUR_Phase3_plink/1000G.EUR.QC.21.bim"
+  },
+  "diagnostic_comparison": {
+    "original_sha256": "8bbc407e91e15c1e608a744f611655a5b2f35773edcd3d2b8813432e8cee8d95",
+    "packaged_table_sha256": "17d6d00213d50cac4e16a5a42adc59f3f83885904bc24497d844099c4c534ae5",
+    "original_point_estimates": {
+      "pi": {
+        "point_estimate": 0.01617799267343167
+      },
+      "nc": {
+        "point_estimate": 2244.081719717054
+      },
+      "nc@p9": {
+        "point_estimate": 715.8620685897403
+      },
+      "sig2_beta": {
+        "point_estimate": 0.000007998752498521279
+      },
+      "sig2_zero": {
+        "point_estimate": 1.036250726693488
+      },
+      "h2": {
+        "point_estimate": 0.0038500241856033774
+      }
+    }
+  },
+  "checks": "Verified ownership, device, stable filenames and metadata, hardlinks and symlinks, no Git metadata or same-user open readers. All original fit and optimizer statistics matched the packaged model. The separate scientific study and its inputs remained in place.",
+  "recovery": "Replay the published adapter_diagnostics.py with the 1.3.0 references and the public ADHD study preprocessing. The verifier recreates its separate reduced-optimizer fit automatically. The original runtime, shared JAR and full study analysis were preserved."
+}
