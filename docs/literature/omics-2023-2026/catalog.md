@@ -1,3 +1,17 @@
+# Tracer posterior summaries and trace plots
+
+250 papers · 573 named tools · 331 validated families (99 native, 232 upstream) · 2,973 of 2,973 uses reviewed · 221 missing labels.
+
+Tracer summarizes samples from Bayesian posterior trace logs. The native commands compute posterior statistics, including effective sample size, and draw trace and marginal-distribution plots. On two public primate runs, 11 of 25 parameters in the shorter run and all 25 in the longer one exceeded ESS 200. P002 records a bibliographic method attribution in reference CR104. P041 Supplementary Note 7 reports Tracer v1.7 and a strict ESS > 200 criterion. The Reporting Summary independently confirms v1.7 on page 2. Neither document identifies the patch release. The historical posterior trace is unavailable for public comparison.
+
+**Warnings and required actions**
+
+Specify burn-in in logged state units. Consider each chain separately when assessing mixing and read the diagnostics for parameters with a constant trace or too few samples. SKIP3 identifies a missing input. FAIL2 identifies an unusable log or incompatible explicit combination.
+
+[Command and comparison results](../../literature/tracer/README.md)
+
+---
+
 # BEAST 2 Bayesian phylogenetic inference
 
 250 papers · 572 named tools · 330 validated families (98 native, 232 upstream) · 2,971 of 2,971 uses reviewed · 221 missing labels.
@@ -2739,6 +2753,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08515-5) · [Pr
 | nf-core/eager | Processed ancient-DNA shotgun and human-enriched capture data using nf-core/eager 2.3.4, coordinating preprocessing/mapping and ANGSD contamination estimation. | Methods / Human ancestry analyses |
 | SAMtools | The study used SAMtools to filter ancient alignments by mapping quality. Its separate human ancestry analysis used pileup output for downstream genotype sampling. | Methods / Human ancestry analyses |
 | SnpEff | Annotated called SNP functional impacts across eight ancient and 53 modern T. pallidum genomes. The author repository specifies TXT input/output and -ud 100. | Methods / Virulence factor analysis |
+| Tracer | The published Methods cite Tracer and list the Tracer 1.7 software article as CR104. This entry records the bibliographic attribution. | Methods (bibliographic citation) |
 | TreeAnnotator | Summarized the sampled trees into the published maximum clade credibility tree in Fig. 4. | Methods / Molecular dating |
 
 XML SHA-256: `7970057057eb527abb957f1fb9b21306dc3c3eeb89dcdc4aa3b874df7ee15965`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -3647,6 +3662,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06831-w) · [Pr
 | SHAPEIT | Phased genomes with the reported ShapeIT v2.12 at default parameters, using the low-coverage 1000 Genomes reference panel and phase-informative reads. Linked reads were used to estimate switch error rates and select a phasing strategy. | Methods / Haplotype inference |
 | SIFT | Requested SIFT scores and predictions from VEP on masked and unmasked data. Counted homozygous nonreference substitutions with SIFT scores below 0.05 per individual and compared populations. | Methods / Genomic variation |
 | smartpca | Used PCA with the lsqproject feature in the reported EIGENSTRAT/EIGENSOFT 7.2.1 package to validate ancestry-masked genotypes alongside F4 ratios and ADMIXTURE. | Methods / Ancestry inference |
+| Tracer | Used Tracer v1.7 to inspect effective sample size (ESS) for model parameters in human mitochondrial analyses and judged mixing adequate when ESS exceeded 200. | Supplementary Note 7, Mitochondrial Genetic Structure and Diversity, physical PDF page 25 (printed page 24) |
 | TreeAnnotator | Summarized the human mitochondrial posterior into the MCC tree plotted in Extended Data Fig. 10. | Methods / Mitochondrial genetic structure and diversity |
 | UMAP | Applied UMAP 0.2.7.0 to the first ten components of multidimensional scaling derived from the genomic covariance matrix to visualize population structure. | Methods / Population structure |
 

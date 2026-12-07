@@ -607,6 +607,26 @@
         "implementation_scope_note": "Original SnpEff 5.2 VCF annotation and selected unmodified 3.1i-r354 source-built TXT annotation, with native Java record/format/diagnostic audits, complete captured runtime/reference/input, independent directory verification and genuine replay. Selected original/default settings do not establish author binaries, configs or database snapshots. Every ANN allele/transcript and original legacy TXT representation remains available; no most-severe transcript, pathogenicity or burden class is inferred. Legacy runtime/evidence is restricted to permitted private academic noncommercial use; bundled Flanagan redistribution permissions are separate. Missing/forbidden prerequisites mean SKIP3 and dependent analysis skipped. FAIL2 admits no complete result, including zero-exit original errors. Preserve diagnostics, resolve the named cause and retry NEW output. MultiVCFAnalyzer integration, lineage filtering, virulence interpretation and author binary/source revision remain unresolved or separate."
       },
       {
+        "tool_id": "tracer",
+        "use_summary": "The published Methods cite Tracer and list the Tracer 1.7 software article as CR104. This entry records the bibliographic attribution.",
+        "implementation_scope_note": "Bibliographic method attribution only. The software citation is CR104.",
+        "source_role_qualification": {
+          "record": "docs/literature/tracer/SOURCE-ROLES.json",
+          "role": "bibliographic-method-attribution"
+        },
+        "usage_context": "analysis-method-description",
+        "analysis_role": "Bibliographic method attribution",
+        "evidence_section": "Methods (bibliographic citation)",
+        "evidence_paragraph_index": 39,
+        "evidence_paragraph_sha256": "4c1e10540c75eec5484df906554a26ced2f38d6da311ae14a51d81832aa95bbf",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "matched_text": "Tracer",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/#CR104",
+        "tool": "Tracer",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": null
+      },
+      {
         "tool_id": "treeannotator",
         "tool": "TreeAnnotator",
         "analysis_role": "Posterior tree summarization",
@@ -18738,6 +18758,61 @@
           "source_table_evidence": [],
           "scope_limit": "RFMIX local ancestry, construction of masks, F4 ratios, ADMIXTURE and the greater-than-95-percent masking exclusion are separate. Do not reinterpret the EIGENSTRAT package mention as its case-control association command."
         }
+      },
+      {
+        "tool_id": "tracer",
+        "use_summary": "Used Tracer v1.7 to inspect effective sample size (ESS) for model parameters in human mitochondrial analyses and judged mixing adequate when ESS exceeded 200.",
+        "implementation_scope_note": "Supplementary Note 7 reports Tracer v1.7 and a strict ESS > 200 criterion. The Reporting Summary independently confirms v1.7 on page 2. Neither document identifies the patch release. The historical posterior trace is unavailable for public comparison.",
+        "source_role_qualification": {
+          "record": "docs/literature/tracer/SOURCE-ROLES.json",
+          "role": "reported-human-study-method",
+          "supporting_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM2_ESM.pdf#page=2",
+          "corroborating_record": "docs/literature/tracer/SUPPLEMENT-SCREEN.json"
+        },
+        "usage_context": "analysis-method-description",
+        "analysis_role": "Human mitochondrial posterior mixing diagnostics",
+        "evidence_source_kind": "supplementary-pdf",
+        "evidence_pdf": {
+          "source_kind": "supplementary-pdf",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf",
+          "article_version": 1,
+          "source_identity": {
+            "bytes": 2289002,
+            "sha256": "58b68e684069ca7a21fc279096d3a984120731618b427dac76b22413e9c8bfec"
+          },
+          "page_number": 25,
+          "page_count": 28,
+          "page_text_sha256": "df8c33876a5acceaac3f802d91f6f7557c5b2b753aa02a31ef3e93cb139c05c1",
+          "text_extractor": {
+            "library": "pypdf",
+            "version": "6.21.4",
+            "method": "PageObject.extract_text",
+            "extraction_mode": "plain",
+            "strict": true,
+            "normalization": "none"
+          },
+          "named_tool": "TRACER",
+          "named_occurrences": [
+            {
+              "start": 2050,
+              "end": 2056
+            }
+          ],
+          "parser_diagnostics": [
+            {
+              "level": "WARNING",
+              "message_sha256": "ed5ef4ada3bd1852e9620758ea7ae3a40f865bc80f1f8f5b4bc3b37f595fb679",
+              "count": 1
+            }
+          ]
+        },
+        "evidence_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf",
+        "evidence_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf#page=25",
+        "evidence_section": "Supplementary Note 7, Mitochondrial Genetic Structure and Diversity, physical PDF page 25 (printed page 24)",
+        "evidence_selection": "individually-reviewed-supplementary-PDF-page",
+        "tool": "Tracer",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "1.7"
       },
       {
         "tool_id": "treeannotator",

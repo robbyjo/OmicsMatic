@@ -48143,5 +48143,44 @@
     "native_source": "src/main/java/org/jlinalg/genetics/InterveneIntersections.java",
     "current_documentation": "docs/literature/intervene/WORKFLOW.md",
     "current_qualification": "docs/literature/intervene/ORIGINAL-COMPARISON.json"
+  },
+  {
+    "id": "tracer",
+    "name": "Tracer",
+    "pattern": "(?i:\\bTracer\\s*\\(?v?1\\.[0-9]+(?:\\.[0-9]+)?\\b)",
+    "role": "Bayesian posterior trace diagnostics",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/TracerCli.java",
+    "coverage_note": "Tracer summarizes samples from Bayesian posterior trace logs. The native commands compute posterior statistics, including effective sample size, and draw trace and marginal-distribution plots. On two public primate runs, 11 of 25 parameters in the shorter run and all 25 in the longer one exceeded ESS 200.",
+    "papers": [
+      "P002",
+      "P041"
+    ],
+    "paper_count": 2,
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/TracerCli.java",
+    "implementation_scope": "Tracer summarizes samples from Bayesian posterior trace logs. The native commands compute posterior statistics, including effective sample size, and draw trace and marginal-distribution plots. On two public primate runs, 11 of 25 parameters in the shorter run and all 25 in the longer one exceeded ESS 200.",
+    "validation_note": "Specify burn-in in logged state units. Consider each chain separately when assessing mixing and read the diagnostics for parameters with a constant trace or too few samples. SKIP3 identifies a missing input. FAIL2 identifies an unusable log or incompatible explicit combination.",
+    "public_commands": [
+      "tracer summarize",
+      "tracer plot"
+    ],
+    "native_commands": [
+      "tracer summarize",
+      "tracer plot"
+    ],
+    "upstream_commands": [],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/tracer/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/tracer/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P002": "Bibliographic method attribution only. The software citation is CR104.",
+      "P041": "Supplementary Note 7 reports Tracer v1.7 and a strict ESS > 200 criterion. The Reporting Summary independently confirms v1.7 on page 2. Neither document identifies the patch release. The historical posterior trace is unavailable for public comparison."
+    },
+    "current_documentation": "docs/literature/tracer/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   }
 ]
