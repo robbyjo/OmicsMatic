@@ -1,3 +1,17 @@
+# Meta-SAIGE rare-variant meta-analysis
+
+250 papers · 579 named tools · 341 validated families (106 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 217 missing labels.
+
+Meta-SAIGE tests gene-level rare-variant associations across cohorts. Native Java scans reported combined probabilities and reproduces the publication function for combining supplied mask probabilities. The original R adapter runs the publication workflow from cohort-level GWAS, marker info and sparse LD files. P106 The 83 public phenotype files contain 1,500,955 gene–phenotype tests. At the exome-wide threshold the reported combined rows identify 228 associations, 211 shared with the 237 in Supplementary Table 4. Recombining the deposited mask values gives 254 associations, 235 shared. P127 cites a related per-variant SPA strategy for REMETA.
+
+**Warnings and required actions**
+
+Use scan-results for the deposited Cauchy rows. Meta-SAIGE can adjust the displayed mask probabilities after computing its combined test. The 435,750 out-of-range mask values prevent fresh combinations for 313,815 gene–phenotype tests. For a new analysis restore per-cohort variant summaries, marker tables, LD matrices and the authors’ SKAT fork. SKIP3 identifies missing input or software. FAIL2 identifies invalid input, failed execution or a run without a reportable mask.
+
+[Command and comparison results](../../literature/meta-saige/README.md)
+
+---
+
 # MEGAHIT read assembly and contig filtering
 
 250 papers · 579 named tools · 340 validated families (105 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 218 missing labels.
@@ -5235,7 +5249,7 @@ Nature Genetics · 2025-11-20 · [DOI](https://doi.org/10.1038/s41588-025-02403-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | LOFTEE | Annotated variants pooled from UKB and All of Us with VEP105 and reported LOFTEE GRCh38 v.1.04, grouping them as loss-of-function, missense or synonymous before constructing the LD matrix. | Methods / UKB and All of Us WES data meta-analysis |
-| Meta-SAIGE | Combined cohort summaries with Meta-SAIGE,compared results against individual-level SAIGE-GENE+,and analyzed ancestry-specific UKB/All of Us rare-variant data. | Methods / Comparison of Meta-SAIGE and SAIGE-GENE+ |
+| Meta-SAIGE | Developed Meta-SAIGE to combine cohort variant scores and gene LD matrices, compared it with individual-level SAIGE-GENE+, and studied 83 binary traits in UK Biobank and All of Us. Also evaluated ancestry-specific ultrarare collapsing for type 2 diabetes and colorectal cancer. | Methods / Comparison of Meta-SAIGE and SAIGE-GENE+ |
 | MetaSTAAR | The authors ran MetaSTAAR and Meta-SAIGE in three UK Biobank subcohorts at four total sample sizes and measured runtime and memory across null fitting, per-variant scores, covariance construction and meta-analysis. They used seqminer for genotype preprocessing and included TTN and MSH6. | Methods / Computational cost evaluation |
 | SAIGE | Generated per-cohort SAIGE variant score statistics,variances and P values,plus phenotype-independent sparse genotype cross-product LD matrices,for Meta-SAIGE analyses of binary and continuous traits. | Methods / Summary statistics from each cohort |
 | SAIGE-GENE | Used SAIGE-GENE+ on all individual-level UKB exome data as the comparator to Meta-SAIGE across three binary and three continuous traits,with age,sex,batch,ten PCs and a sparse GRM cutoff0.05. | Methods / Comparison of Meta-SAIGE and SAIGE-GENE+ |

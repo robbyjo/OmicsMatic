@@ -39613,26 +39613,51 @@
     "name": "Meta-SAIGE",
     "pattern": "(?<![A-Za-z0-9_])(?:Meta[- ]?SAIGE)(?![A-Za-z0-9_])",
     "role": "Rare-variant association meta-analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "SAIGE has a bounded original PLINK single-association integration; SAIGE-GENE and Meta-SAIGE remain missing. Nineteen reviewed roles distinguish 16 SAIGE, 2 SAIGE-GENE(+) and 1 Meta-SAIGE uses; P147 published-summary reuse is retained. Direct association, framework reuse, gene tests, LD and external-summary reuse remain distinct. An admitted runtime and explicit installer now support original unmodified SAIGE 1.5.2/R4.5.2 typed development sparse-grm and fit-null operations. Sparse/full GRM, quantitative IRNT, 22 LOCO models and categorical variance-ratio fitting are validated; PLINK single association is now validated; BGEN/VCF, gene/conditional/LD and Meta-SAIGE project analyses must still be skipped. Read SAIGE_NUMERICAL_FINDINGS.md, SAIGE_ASSOCIATION_WORKFLOWS.md and saige-numerical-validation.json for current scope. The separate native unrelated-select component in candidate 9786ba29 requires only Java. It applies explicit phenotype eligibility, ties and complete additive-GRM graph assertions. Its result is maximal, not guaranteed largest; it does not calculate a GRM, fit SAIGE or run association tests.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MetaSaigeCli.java",
+    "coverage_note": "Meta-SAIGE tests gene-level rare-variant associations across cohorts. Native Java scans reported combined probabilities and reproduces the publication function for combining supplied mask probabilities. The original R adapter runs the publication workflow from cohort-level GWAS, marker info and sparse LD files.",
     "paper_count": 1,
     "papers": [
       "P106"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "SAIGE has a bounded original PLINK single-association integration; SAIGE-GENE and Meta-SAIGE remain missing. Nineteen reviewed roles distinguish 16 SAIGE, 2 SAIGE-GENE(+) and 1 Meta-SAIGE uses; P147 published-summary reuse is retained. Direct association, framework reuse, gene tests, LD and external-summary reuse remain distinct. An admitted runtime and explicit installer now support original unmodified SAIGE 1.5.2/R4.5.2 typed development sparse-grm and fit-null operations. Sparse/full GRM, quantitative IRNT, 22 LOCO models and categorical variance-ratio fitting are validated; PLINK single association is now validated; BGEN/VCF, gene/conditional/LD and Meta-SAIGE project analyses must still be skipped. Read SAIGE_NUMERICAL_FINDINGS.md, SAIGE_ASSOCIATION_WORKFLOWS.md and saige-numerical-validation.json for current scope. The separate native unrelated-select component in candidate 9786ba29 requires only Java. It applies explicit phenotype eligibility, ties and complete additive-GRM graph assertions. Its result is maximal, not guaranteed largest; it does not calculate a GRM, fit SAIGE or run association tests.",
-    "validation_note": "The FUMA review preserves 631 other review objects and revises seven prior FUMA roles. The current catalog has 250 papers, 379 tools, 2,428 observations, 671 reviews and 197 supporting pointers. Native component: 32 tests in 5 suites, 32 standalone tests per Java 21 and 25, 501 independent full-decision graphs and 21 actual packaged cases. The original probe does not establish independent GLMM, SPA, Firth or historical/full-paper parity. SAIGE credits only the bounded development subset; SAIGE-GENE and Meta-SAIGE remain missing. The historical internal data-foundation stage passed 14 new native tests and a 46-test gate before the bounded GRM/null command was added. Read SAIGE_DATA_AUDITS.md for actual empty-output, imputation/QC, self-conditioning and sparse-GRM pair-coverage cases.",
-    "project_adapter_available": false,
-    "canonical_adapter_available": false,
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MetaSaigeCli.java",
+    "implementation_scope": "Meta-SAIGE tests gene-level rare-variant associations across cohorts. Native Java scans reported combined probabilities and reproduces the publication function for combining supplied mask probabilities. The original R adapter runs the publication workflow from cohort-level GWAS, marker info and sparse LD files.",
+    "validation_note": "Use scan-results for the deposited Cauchy rows. Meta-SAIGE can adjust the displayed mask probabilities after computing its combined test. The 435,750 out-of-range mask values prevent fresh combinations for 313,815 gene–phenotype tests. For a new analysis restore per-cohort variant summaries, marker tables, LD matrices and the authors’ SKAT fork. SKIP3 identifies missing input or software. FAIL2 identifies invalid input, failed execution or a run without a reportable mask.",
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
     "original_runtime_probe_only": false,
-    "internal_data_audit_candidate": "build/literature-review/saige-data-candidate-1/jlinalg-0.3.7.jar",
-    "internal_data_audit_candidate_sha256": "e6a56db1a85f5529e88768f849210f289433399a85d1b28e9d3e87bf1fc4f7e7",
-    "data_foundation_validation": "saige-data-validation.json",
     "superseded_coverage_notes": [
       "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending."
-    ]
+    ],
+    "prior_saige_family_evidence": {
+      "internal_data_audit_candidate": "build/literature-review/saige-data-candidate-1/jlinalg-0.3.7.jar",
+      "internal_data_audit_candidate_sha256": "e6a56db1a85f5529e88768f849210f289433399a85d1b28e9d3e87bf1fc4f7e7",
+      "data_foundation_validation": "saige-data-validation.json"
+    },
+    "public_commands": [
+      "meta-saige combine-masks",
+      "meta-saige scan-results",
+      "meta-saige run"
+    ],
+    "native_commands": [
+      "meta-saige combine-masks",
+      "meta-saige scan-results"
+    ],
+    "upstream_commands": [
+      "meta-saige run"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/meta-saige/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/meta-saige/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P106": "The 83 public phenotype files contain 1,500,955 gene–phenotype tests. At the exome-wide threshold the reported combined rows identify 228 associations, 211 shared with the 237 in Supplementary Table 4. Recombining the deposited mask values gives 254 associations, 235 shared. P127 cites a related per-variant SPA strategy for REMETA."
+    },
+    "current_documentation": "docs/literature/meta-saige/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "snptest",

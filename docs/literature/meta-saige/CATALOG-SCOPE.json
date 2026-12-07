@@ -1,0 +1,66 @@
+{
+  "evidence_commit": "884d2eab379f11daf6bcc8c611b23d8018bef736",
+  "evidence_sha256": {
+    "BUILD.json": "d37790b20c9eb8b0c15d687934688769ffb613e81f537923cb2ebd5f383423c1",
+    "SOURCE-ROLES.json": "626dfaff7c27ec1ec70705de68212e9e31d341ddbf852a5b2491b397d9cb642d",
+    "NATIVE-COMPARISON.json": "81903c95a1d4c25e9aee4c6a8b48d1b1d7748c0fe7f268216b2c908be2a2d4b8",
+    "ORIGINAL-COMPARISON.json": "f0ed5982b6bb6dcfcaaa23195b7da90c7c9b20be7b41d6a6ea840893a73487ea",
+    "ORIGINAL-HISTORY.json": "f8c18b16ccac6b5110cee53ae93b29c503771c46fa1352160e9d13908e709619",
+    "ORIGINAL-RUNTIME.json": "30d39e39577159fbf7a2209120d438ba165efc238cd8a7a205082ec916edbee7",
+    "ORIGINAL-REFERENCES.json": "80404fd2a0fa136b529713c17d0b5ee6862f46ab45a53ba993739461cf302fd9",
+    "ADAPTER-DIAGNOSTICS.json": "c07c81fe922ac524c4407dbfb5e2802f264a1a3e8692a3f0f792958cc9a92ab1",
+    "STUDY-COMPARISON.json": "ea3414ec0b8f8fe4a081284317251ac1b09011261c6c00f581b93f615205fe3b",
+    "STUDY-REFERENCES.json": "aeecf962b719213173a4eb91db24dc97e3b4569a2091bb9d0da979e971dda270",
+    "STUDY-DIAGNOSTICS.json": "99431cc8f6d8a2b962938e016056949ab4bf7444ca09c71e18e8ad36e0b4067b",
+    "STUDY-PACKAGED.json": "550a88c7444925341e786b886bf1a99a6e1d21455625b3f465018690789e039f"
+  },
+  "jar_sha256": "fad87acbc9d5558e71623a23186ee4938c47e992182d2ede2d0d74a1d874bdfb",
+  "jar_bytes": 251997767,
+  "source_commit": "c16acb3bac388501f4e0baf5a37eda9d0a3312b9",
+  "public_commands": [
+    "meta-saige combine-masks",
+    "meta-saige scan-results",
+    "meta-saige run"
+  ],
+  "native_commands": [
+    "meta-saige combine-masks",
+    "meta-saige scan-results"
+  ],
+  "upstream_commands": [
+    "meta-saige run"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 341,
+    "native": 106,
+    "upstream": 235,
+    "missing_labels": 217,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "df62d6fe3b9035dd7736ed0f82401d3bfeab736d",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P106"
+  ],
+  "citation_only_papers": [
+    "P127"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P106"
+  ],
+  "implementation_scope": "Meta-SAIGE tests gene-level rare-variant associations across cohorts. Native Java scans reported combined probabilities and reproduces the publication function for combining supplied mask probabilities. The original R adapter runs the publication workflow from cohort-level GWAS, marker info and sparse LD files.",
+  "required_actions": "Use scan-results for the deposited Cauchy rows. Meta-SAIGE can adjust the displayed mask probabilities after computing its combined test. The 435,750 out-of-range mask values prevent fresh combinations for 313,815 gene–phenotype tests. For a new analysis restore per-cohort variant summaries, marker tables, LD matrices and the authors’ SKAT fork. SKIP3 identifies missing input or software. FAIL2 identifies invalid input, failed execution or a run without a reportable mask.",
+  "paper_notes": {
+    "P106": "The 83 public phenotype files contain 1,500,955 gene–phenotype tests. At the exome-wide threshold the reported combined rows identify 228 associations, 211 shared with the 237 in Supplementary Table 4. Recombining the deposited mask values gives 254 associations, 235 shared. P127 cites a related per-variant SPA strategy for REMETA."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

@@ -50485,9 +50485,9 @@
         "version_reported_near_name": "",
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "6d0f85b09055863c75b17aa2adc1040c973bc73372fe3b4befd88dd23e86822f",
-        "use_summary": "Combined cohort summaries with Meta-SAIGE,compared results against individual-level SAIGE-GENE+,and analyzed ancestry-specific UKB/All of Us rare-variant data.",
+        "use_summary": "Developed Meta-SAIGE to combine cohort variant scores and gene LD matrices, compared it with individual-level SAIGE-GENE+, and studied 83 binary traits in UK Biobank and All of Us. Also evaluated ancestry-specific ultrarare collapsing for type 2 diabetes and colorectal cancer.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695641/ (section: Methods / Comparison of Meta-SAIGE and SAIGE-GENE+)",
-        "implementation_scope_note": "Meta-SAIGE performs summary-statistic combination and ancestry-specific ultrarare collapsing;SAIGE creates its cohort statistics/LD. It is a separate missing integration,not established by a SAIGE runtime. Source comparison cohort sizes are retained without silently reconciling their totals. No version is stated.",
+        "implementation_scope_note": "The 83 public phenotype files contain 1,500,955 gene–phenotype tests. At the exome-wide threshold the reported combined rows identify 228 associations, 211 shared with the 237 in Supplementary Table 4. Recombining the deposited mask values gives 254 associations, 235 shared. P127 cites a related per-variant SPA strategy for REMETA.",
         "supporting_evidence": [
           {
             "paragraph_index": 26,
@@ -50509,7 +50509,12 @@
             "paragraph_sha256": "1eed10d62e07dcbeb465cdf2629ae6c5d0a9a28726dd612a1cb606bbff737418",
             "section": "Methods / Computational cost evaluation"
           }
-        ]
+        ],
+        "source_role_qualification": {
+          "record": "docs/literature/meta-saige/SOURCE-ROLES.json",
+          "role": "method development, comparison with individual-level tests, simulation and human cohort application",
+          "reported_version": null
+        }
       },
       {
         "tool_id": "metastaar",
