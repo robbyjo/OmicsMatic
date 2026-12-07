@@ -1,0 +1,876 @@
+{
+  "status": "PASS",
+  "jar_sha256": "a71e75bd692495a2ee708cab0b0015f80be5cdbd97d8e029924261d3487c1ff3",
+  "releases": [
+    "2017-06-12",
+    "5.1",
+    "7.0.1"
+  ],
+  "case_count": 18,
+  "binary_sha256": {
+    "2017-06-12": {
+      "qpDstat": "8b962561144f4c3a82d7174906fb066d25712634c4d0945fe7200dcf6a04d48c",
+      "qp3Pop": "62db23f288005681364794171e931e177845a0612c230babd93f59e547d95c92",
+      "qpAdm": "61aaa1a28da3c52e9c21ce3483a9415d962c5a5e5e9fb560b4a52b57f39d1f5b",
+      "qpWave": "bf4f71a8ca5aa0625a38ea75dfd5a4c353689a426b3ccb5bafd2f7078238417a",
+      "qpGraph": "43f93f0c0e78bce505c0f7be5e0b66a93f9d6a1765557131da93b5fd278a30a4"
+    },
+    "5.1": {
+      "qpDstat": "ede00d006c54678ff44dc067f5051566f69a689fd65a83998b64a919443684a8",
+      "qp3Pop": "26225ff1140e345ced89b8f56cdcc4daea52cbd9441eb9ef8e7b8a767980d4f9",
+      "qpAdm": "88adb031071b57f874bf1ba195b9a0242096215ca21c7631ce57daf63f77af38",
+      "qpWave": "7d9657dc78f9898f5ed6d67e4630e1711ab6420888653afb97dcef0934a85251",
+      "qpGraph": "30d09a077f59ab02a8fc9a18233e400bea4f72523c9f28ebaf5bf528a176c498"
+    },
+    "7.0.1": {
+      "qpDstat": "b3703c53a5c908da2a485a8a103a8dc9dd6780b0d7a5a1119b2111dd7bed88a3",
+      "qp3Pop": "c82f5c84c2d0dbd0776e6cef8a00b587a5b982933bd3b0157026e35a68815e19",
+      "qpAdm": "d939e9121449eef926c756e02522df0ad63c70be0b674599149502de3825b371",
+      "qpWave": "d969300fae72a1cfdcf9a092207e69752354a08abb4489dcf128b4f433b04db8",
+      "qpGraph": "9d1feb664a071d0b1158dbd2ceb222860db93eb4056b68b72176dc5d6ab5238b"
+    }
+  },
+  "cases": {
+    "2017-06-12": {
+      "d": {
+        "case": "d",
+        "program": "qpDstat",
+        "normalized_header": [
+          "population1",
+          "population2",
+          "population3",
+          "population4",
+          "D",
+          "Z",
+          "pattern1_count",
+          "pattern2_count",
+          "SNPs"
+        ],
+        "normalized_rows": 2,
+        "normalized_fields": 18,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 2,
+          "fields": {
+            "D": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "Z": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "pattern1_count": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "pattern2_count": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "SNPs": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            }
+          }
+        }
+      },
+      "f4": {
+        "case": "f4",
+        "program": "qpDstat",
+        "normalized_header": [
+          "population1",
+          "population2",
+          "population3",
+          "population4",
+          "f4",
+          "standard_error",
+          "Z",
+          "pattern1_count",
+          "pattern2_count",
+          "SNPs"
+        ],
+        "normalized_rows": 2,
+        "normalized_fields": 20,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": false
+        }
+      },
+      "f3": {
+        "case": "f3",
+        "program": "qp3Pop",
+        "normalized_header": [
+          "source1",
+          "source2",
+          "target",
+          "f3",
+          "standard_error",
+          "Z",
+          "SNPs"
+        ],
+        "normalized_rows": 6,
+        "normalized_fields": 42,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 6,
+          "fields": {
+            "f3": {
+              "same": 6,
+              "max_abs_difference": 0.0
+            },
+            "standard_error": {
+              "same": 6,
+              "max_abs_difference": 0.0
+            },
+            "Z": {
+              "same": 6,
+              "max_abs_difference": 0.0
+            },
+            "SNPs": {
+              "same": 0,
+              "max_abs_difference": 39088.0
+            }
+          }
+        }
+      },
+      "adm": {
+        "case": "adm",
+        "program": "qpAdm",
+        "normalized_header": [
+          "f4rank",
+          "dof",
+          "chisq",
+          "tail",
+          "dofdiff",
+          "chisqdiff",
+          "taildiff"
+        ],
+        "normalized_rows": 2,
+        "normalized_fields": 14,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 2,
+          "ranks": [
+            {
+              "rank": 2,
+              "archived_chisq": 0.536,
+              "direct_chisq": 0.535,
+              "archived_p": 0.764859564,
+              "direct_p": 0.765146877
+            },
+            {
+              "rank": 3,
+              "archived_chisq": 0.0,
+              "direct_chisq": 0.0,
+              "archived_p": 1.0,
+              "direct_p": 1.0
+            }
+          ],
+          "best coefficients": {
+            "archived": [
+              0.228,
+              0.14,
+              0.632
+            ],
+            "direct": [
+              0.228,
+              0.14,
+              0.632
+            ]
+          },
+          "std. errors": {
+            "archived": [
+              0.156,
+              0.089,
+              0.098
+            ],
+            "direct": [
+              0.155,
+              0.089,
+              0.097
+            ]
+          }
+        },
+        "coefficient_and_uncertainty_rows_exact": 3
+      },
+      "wave": {
+        "case": "wave",
+        "program": "qpWave",
+        "normalized_header": [
+          "f4rank",
+          "dof",
+          "chisq",
+          "tail",
+          "dofdiff",
+          "chisqdiff",
+          "taildiff"
+        ],
+        "normalized_rows": 4,
+        "normalized_fields": 28,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 4,
+          "ranks": [
+            {
+              "rank": 0,
+              "archived_chisq": 460.444,
+              "direct_chisq": 460.303,
+              "archived_p": 5.71351953e-91,
+              "direct_p": 6.12060876e-91
+            },
+            {
+              "rank": 1,
+              "archived_chisq": 24.489,
+              "direct_chisq": 24.487,
+              "archived_p": 0.00042443713,
+              "direct_p": 0.000424832872
+            },
+            {
+              "rank": 2,
+              "archived_chisq": 0.536,
+              "direct_chisq": 0.536,
+              "archived_p": 0.764859692,
+              "direct_p": 0.764865942
+            },
+            {
+              "rank": 3,
+              "archived_chisq": 0.0,
+              "direct_chisq": 0.0,
+              "archived_p": 1.0,
+              "direct_p": 1.0
+            }
+          ]
+        }
+      },
+      "graph": {
+        "case": "graph",
+        "program": "qpGraph",
+        "normalized_header": [
+          "final_score",
+          "dof",
+          "nominal_p"
+        ],
+        "normalized_rows": 1,
+        "normalized_fields": 3,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_graph_score": 0.038,
+          "direct_graph_score": 298.963,
+          "archived_admixture_weights": [
+            0.291,
+            0.709
+          ],
+          "direct_admixture_weights": [
+            0.292,
+            0.708
+          ],
+          "f2_rows": 10
+        },
+        "fitted_graph_file_byte_identical": true,
+        "dot_equal_after_caption_path_normalization": true,
+        "f2_rows_exact": 10,
+        "mixture_rows_exact": 1
+      }
+    },
+    "5.1": {
+      "d": {
+        "case": "d",
+        "program": "qpDstat",
+        "normalized_header": [
+          "population1",
+          "population2",
+          "population3",
+          "population4",
+          "D",
+          "Z",
+          "pattern1_count",
+          "pattern2_count",
+          "SNPs"
+        ],
+        "normalized_rows": 2,
+        "normalized_fields": 18,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 2,
+          "fields": {
+            "D": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "Z": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "pattern1_count": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "pattern2_count": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "SNPs": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            }
+          }
+        }
+      },
+      "f4": {
+        "case": "f4",
+        "program": "qpDstat",
+        "normalized_header": [
+          "population1",
+          "population2",
+          "population3",
+          "population4",
+          "f4",
+          "standard_error",
+          "Z",
+          "pattern1_count",
+          "pattern2_count",
+          "SNPs"
+        ],
+        "normalized_rows": 2,
+        "normalized_fields": 20,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": false
+        }
+      },
+      "f3": {
+        "case": "f3",
+        "program": "qp3Pop",
+        "normalized_header": [
+          "source1",
+          "source2",
+          "target",
+          "f3",
+          "standard_error",
+          "Z",
+          "SNPs"
+        ],
+        "normalized_rows": 6,
+        "normalized_fields": 42,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 6,
+          "fields": {
+            "f3": {
+              "same": 6,
+              "max_abs_difference": 0.0
+            },
+            "standard_error": {
+              "same": 6,
+              "max_abs_difference": 0.0
+            },
+            "Z": {
+              "same": 6,
+              "max_abs_difference": 0.0
+            },
+            "SNPs": {
+              "same": 0,
+              "max_abs_difference": 39088.0
+            }
+          }
+        }
+      },
+      "adm": {
+        "case": "adm",
+        "program": "qpAdm",
+        "normalized_header": [
+          "f4rank",
+          "dof",
+          "chisq",
+          "tail",
+          "dofdiff",
+          "chisqdiff",
+          "taildiff"
+        ],
+        "normalized_rows": 2,
+        "normalized_fields": 14,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 2,
+          "ranks": [
+            {
+              "rank": 2,
+              "archived_chisq": 0.536,
+              "direct_chisq": 0.535,
+              "archived_p": 0.764859564,
+              "direct_p": 0.765146877
+            },
+            {
+              "rank": 3,
+              "archived_chisq": 0.0,
+              "direct_chisq": 0.0,
+              "archived_p": 1.0,
+              "direct_p": 1.0
+            }
+          ],
+          "best coefficients": {
+            "archived": [
+              0.228,
+              0.14,
+              0.632
+            ],
+            "direct": [
+              0.228,
+              0.14,
+              0.632
+            ]
+          },
+          "std. errors": {
+            "archived": [
+              0.156,
+              0.089,
+              0.098
+            ],
+            "direct": [
+              0.155,
+              0.089,
+              0.097
+            ]
+          }
+        },
+        "coefficient_and_uncertainty_rows_exact": 3
+      },
+      "wave": {
+        "case": "wave",
+        "program": "qpWave",
+        "normalized_header": [
+          "f4rank",
+          "dof",
+          "chisq",
+          "tail",
+          "dofdiff",
+          "chisqdiff",
+          "taildiff"
+        ],
+        "normalized_rows": 4,
+        "normalized_fields": 28,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 4,
+          "ranks": [
+            {
+              "rank": 0,
+              "archived_chisq": 460.444,
+              "direct_chisq": 460.303,
+              "archived_p": 5.71351953e-91,
+              "direct_p": 6.12060876e-91
+            },
+            {
+              "rank": 1,
+              "archived_chisq": 24.489,
+              "direct_chisq": 24.487,
+              "archived_p": 0.00042443713,
+              "direct_p": 0.000424832872
+            },
+            {
+              "rank": 2,
+              "archived_chisq": 0.536,
+              "direct_chisq": 0.536,
+              "archived_p": 0.764859692,
+              "direct_p": 0.764865942
+            },
+            {
+              "rank": 3,
+              "archived_chisq": 0.0,
+              "direct_chisq": 0.0,
+              "archived_p": 1.0,
+              "direct_p": 1.0
+            }
+          ]
+        }
+      },
+      "graph": {
+        "case": "graph",
+        "program": "qpGraph",
+        "normalized_header": [
+          "final_score",
+          "dof",
+          "nominal_p"
+        ],
+        "normalized_rows": 1,
+        "normalized_fields": 3,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_graph_score": 0.038,
+          "direct_graph_score": 298.963,
+          "archived_admixture_weights": [
+            0.291,
+            0.709
+          ],
+          "direct_admixture_weights": [
+            0.292,
+            0.708
+          ],
+          "f2_rows": 10
+        },
+        "fitted_graph_file_byte_identical": true,
+        "dot_equal_after_caption_path_normalization": true,
+        "f2_rows_exact": 10,
+        "mixture_rows_exact": 1
+      }
+    },
+    "7.0.1": {
+      "d": {
+        "case": "d",
+        "program": "qpDstat",
+        "normalized_header": [
+          "population1",
+          "population2",
+          "population3",
+          "population4",
+          "D",
+          "Z",
+          "pattern1_count",
+          "pattern2_count",
+          "SNPs"
+        ],
+        "normalized_rows": 2,
+        "normalized_fields": 18,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 2,
+          "fields": {
+            "D": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "Z": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "pattern1_count": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "pattern2_count": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            },
+            "SNPs": {
+              "same": 2,
+              "max_abs_difference": 0.0
+            }
+          }
+        }
+      },
+      "f4": {
+        "case": "f4",
+        "program": "qpDstat",
+        "normalized_header": [
+          "population1",
+          "population2",
+          "population3",
+          "population4",
+          "f4",
+          "standard_error",
+          "Z",
+          "pattern1_count",
+          "pattern2_count",
+          "SNPs"
+        ],
+        "normalized_rows": 2,
+        "normalized_fields": 20,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": false
+        }
+      },
+      "f3": {
+        "case": "f3",
+        "program": "qp3Pop",
+        "normalized_header": [
+          "source1",
+          "source2",
+          "target",
+          "f3",
+          "standard_error",
+          "Z",
+          "SNPs"
+        ],
+        "normalized_rows": 6,
+        "normalized_fields": 42,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 6,
+          "fields": {
+            "f3": {
+              "same": 6,
+              "max_abs_difference": 0.0
+            },
+            "standard_error": {
+              "same": 6,
+              "max_abs_difference": 0.0
+            },
+            "Z": {
+              "same": 6,
+              "max_abs_difference": 0.0
+            },
+            "SNPs": {
+              "same": 0,
+              "max_abs_difference": 39088.0
+            }
+          }
+        }
+      },
+      "adm": {
+        "case": "adm",
+        "program": "qpAdm",
+        "normalized_header": [
+          "f4rank",
+          "dof",
+          "chisq",
+          "tail",
+          "dofdiff",
+          "chisqdiff",
+          "taildiff"
+        ],
+        "normalized_rows": 2,
+        "normalized_fields": 14,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 2,
+          "ranks": [
+            {
+              "rank": 2,
+              "archived_chisq": 0.536,
+              "direct_chisq": 0.535,
+              "archived_p": 0.764859564,
+              "direct_p": 0.765146877
+            },
+            {
+              "rank": 3,
+              "archived_chisq": 0.0,
+              "direct_chisq": 0.0,
+              "archived_p": 1.0,
+              "direct_p": 1.0
+            }
+          ],
+          "best coefficients": {
+            "archived": [
+              0.228,
+              0.14,
+              0.632
+            ],
+            "direct": [
+              0.228,
+              0.14,
+              0.632
+            ]
+          },
+          "std. errors": {
+            "archived": [
+              0.156,
+              0.089,
+              0.098
+            ],
+            "direct": [
+              0.155,
+              0.089,
+              0.097
+            ]
+          }
+        },
+        "coefficient_and_uncertainty_rows_exact": 3
+      },
+      "wave": {
+        "case": "wave",
+        "program": "qpWave",
+        "normalized_header": [
+          "f4rank",
+          "dof",
+          "chisq",
+          "tail",
+          "dofdiff",
+          "chisqdiff",
+          "taildiff"
+        ],
+        "normalized_rows": 4,
+        "normalized_fields": 28,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_rows": 4,
+          "ranks": [
+            {
+              "rank": 0,
+              "archived_chisq": 460.444,
+              "direct_chisq": 458.614,
+              "archived_p": 5.71351953e-91,
+              "direct_p": 1.39830948e-90
+            },
+            {
+              "rank": 1,
+              "archived_chisq": 24.489,
+              "direct_chisq": 24.442,
+              "archived_p": 0.00042443713,
+              "direct_p": 0.000432972452
+            },
+            {
+              "rank": 2,
+              "archived_chisq": 0.536,
+              "direct_chisq": 0.536,
+              "archived_p": 0.764859692,
+              "direct_p": 0.76473964
+            },
+            {
+              "rank": 3,
+              "archived_chisq": 0.0,
+              "direct_chisq": 0.0,
+              "archived_p": 1.0,
+              "direct_p": 1.0
+            }
+          ]
+        }
+      },
+      "graph": {
+        "case": "graph",
+        "program": "qpGraph",
+        "normalized_header": [
+          "final_score",
+          "dof",
+          "nominal_p"
+        ],
+        "normalized_rows": 1,
+        "normalized_fields": 3,
+        "all_scientific_rows_equal": true,
+        "source_report": {
+          "matching_archived_run": true,
+          "archived_graph_score": 0.038,
+          "direct_graph_score": 298.963,
+          "archived_admixture_weights": [
+            0.291,
+            0.709
+          ],
+          "direct_admixture_weights": [
+            0.292,
+            0.708
+          ],
+          "f2_rows": 10
+        },
+        "fitted_graph_file_byte_identical": true,
+        "dot_equal_after_caption_path_normalization": true,
+        "f2_rows_exact": 10,
+        "mixture_rows_exact": 1
+      }
+    }
+  },
+  "patterson_2012_table5": {
+    "San": {
+      "rows": 29,
+      "snps_in_published_demo_panel": 163313,
+      "within_printed_rounding_including_ties": 0,
+      "same_sign": 29,
+      "same_below_minus_four": 28,
+      "maximum_absolute_z_difference": 8.379000000000001,
+      "mean_absolute_z_difference": 1.6928620689655172,
+      "direct_vs_package_29_complete_triplet_rows_exact": true
+    },
+    "Han": {
+      "rows": 29,
+      "snps_in_published_demo_panel": 78253,
+      "within_printed_rounding_including_ties": 0,
+      "same_sign": 29,
+      "same_below_minus_four": 25,
+      "maximum_absolute_z_difference": 6.946999999999999,
+      "mean_absolute_z_difference": 1.499137931034483,
+      "direct_vs_package_29_complete_triplet_rows_exact": true
+    }
+  },
+  "patterson_2012_table3": [
+    {
+      "sources_target": [
+        "French",
+        "Japanese",
+        "Uygur"
+      ],
+      "published_f3": -0.0255,
+      "published_z": -76.109,
+      "example_f3": -0.02517,
+      "example_z": -66.384
+    },
+    {
+      "sources_target": [
+        "French",
+        "Han",
+        "Uygur"
+      ],
+      "published_f3": -0.0254,
+      "published_z": -77.185,
+      "example_f3": -0.025172,
+      "example_z": -67.09
+    },
+    {
+      "sources_target": [
+        "Russian",
+        "Japanese",
+        "Uygur"
+      ],
+      "published_f3": -0.0216,
+      "published_z": -68.232,
+      "example_f3": -0.021377,
+      "example_z": -59.897
+    },
+    {
+      "sources_target": [
+        "Russian",
+        "Han",
+        "Uygur"
+      ],
+      "published_f3": -0.0217,
+      "published_z": -68.486,
+      "example_f3": -0.021403,
+      "example_z": -58.92
+    }
+  ],
+  "examples": {
+    "allmap": {
+      "snp_file_rows": 621038,
+      "ind_file_rows": 836
+    },
+    "qpdata": {
+      "snp_file_rows": 354212,
+      "ind_file_rows": 129
+    },
+    "sim1": {
+      "snp_file_rows": 50000,
+      "ind_file_rows": 251
+    },
+    "panel2": {
+      "snp_file_rows": 78253,
+      "ind_file_rows": 881
+    },
+    "panel4": {
+      "snp_file_rows": 163313,
+      "ind_file_rows": 881
+    }
+  },
+  "patterson_supplement_table8": {
+    "published_populations": 53,
+    "published_people": 828,
+    "all_53_population_sizes_equal": true,
+    "ind_file_rows": 836,
+    "additional_reference_rows": 8,
+    "separately_labeled_discovery_people": 10,
+    "note": "Discovery labels were folded for this head count only. Source labels were untouched for qp3Pop."
+  },
+  "scope": "Source-exact CLI replay of public data. Historical example and paper differences are retained."
+}
