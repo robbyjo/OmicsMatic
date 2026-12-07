@@ -1,0 +1,193 @@
+{
+  "status": "PASS",
+  "producer_sha256": "48d62363e1ccac71440f9096db74a52433f4763d800d07252981789b98a903b1",
+  "official_jar_sha256": {
+    "2.1.16": "424d17c0e6e9ab4348d06293053a7edfacd24a606790b8badd1391408c48998e",
+    "2.1.25": "0197ab269bb1cb12cf033c05c8770900b73cc400a3c93573049641d7e5153ad1",
+    "2.4.0": "f11bddf6f2ca792663f82b84268a19bf071c07d64b41a4a4eda2cb2099f1326b"
+  },
+  "original_public_input_sha256": {
+    "test-data/h100.hsd.txt": "5f09cc426584e416b94163c01e0522bba999c0ad46278dc196f347933f1de2ba",
+    "test-data/h100/H100.fasta": "4c1e6e35e424ba09e7d849a81d69408d9e87d00ca57f9d1f1147b3975926ecd2",
+    "test-data/vcf/HG00097.vcf": "3203923e37237b0c229403e3c57a5e1dd2faff2dbec8129d624172853564c199"
+  },
+  "positive": [
+    {
+      "name": "compressed-hsd-2.1.16",
+      "release": "2.1.16",
+      "format": "hsd",
+      "complete_report_identical": true,
+      "rows": 1,
+      "columns": 9,
+      "top_haplogroup": "H100",
+      "top_quality": 0.8351,
+      "full_report_sha256": "be5b5a6ac8571611edad9c37373495231bceb97522fb7d61ba0d5b83ba12e643"
+    },
+    {
+      "name": "published-build17-fasta-2.1.16",
+      "release": "2.1.16",
+      "format": "fasta",
+      "complete_report_identical": true,
+      "rows": 1,
+      "columns": 4,
+      "top_haplogroup": "H100",
+      "top_quality": 0.8351,
+      "full_report_sha256": "b2bbacf966a419705347f180a3627eea12de8903e262c9863dfc950c265fef47"
+    },
+    {
+      "name": "build17-vcf-2.1.16",
+      "release": "2.1.16",
+      "format": "vcf",
+      "complete_report_identical": true,
+      "rows": 1,
+      "columns": 4,
+      "top_haplogroup": "T2f1a1",
+      "top_quality": 0.9189,
+      "full_report_sha256": "c5dbe45c6497a7ab962d6636f365a844294c07c06dd58aa1984989ca7b2bb03f"
+    },
+    {
+      "name": "compressed-hsd-2.1.25",
+      "release": "2.1.25",
+      "format": "hsd",
+      "complete_report_identical": true,
+      "rows": 2,
+      "columns": 10,
+      "top_haplogroup": "H100",
+      "top_quality": 0.8351,
+      "full_report_sha256": "f4433b39b1616673ac3bbaeedf23e0b65656d1d4789731bfd79eb78389c342e5"
+    },
+    {
+      "name": "compressed-hsd-2.4.0",
+      "release": "2.4.0",
+      "format": "hsd",
+      "complete_report_identical": true,
+      "rows": 2,
+      "columns": 10,
+      "top_haplogroup": "H100",
+      "top_quality": 0.8356,
+      "full_report_sha256": "61bbfdf3c43b7576e41200f4212568cf1ddd167e3cb762af3ae8aa23a77457a0"
+    },
+    {
+      "name": "fasta-rsrs-17",
+      "release": "2.4.0",
+      "format": "fasta",
+      "complete_report_identical": true,
+      "rows": 1,
+      "columns": 5,
+      "top_haplogroup": "H100",
+      "top_quality": 0.9299,
+      "full_report_sha256": "6106a75cb9cfad8741d08e2a69b898321c8197a67af1879dbc8991a1aea515df"
+    },
+    {
+      "name": "fasta-legacy-rules",
+      "release": "2.1.25",
+      "format": "fasta",
+      "complete_report_identical": true,
+      "rows": 1,
+      "columns": 5,
+      "top_haplogroup": "H100",
+      "top_quality": 0.8351,
+      "full_report_sha256": "463cfb689b528b0350434bd518c211d80d07d1ea9a2a3093d5635d98ac64caf7"
+    },
+    {
+      "name": "vcf-sites-only",
+      "release": "2.4.0",
+      "format": "vcf",
+      "complete_report_identical": true,
+      "rows": 1,
+      "columns": 5,
+      "top_haplogroup": "T2f1a1",
+      "top_quality": 0.9696,
+      "full_report_sha256": "dd64a05c29960928a00227013863b0d6b29c39b0a2d77c05456b042c8e1102d0"
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "missing-input",
+      "exit_code": 3,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "missing-runtime",
+      "exit_code": 3,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "wrong-release",
+      "exit_code": 3,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "unsupported-kimura",
+      "exit_code": 2,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "missing-reference-pair",
+      "exit_code": 2,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "wrong-chip-format",
+      "exit_code": 2,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "unsupported-old-heteroplasmy",
+      "exit_code": 2,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "unsupported-2.1.16-multiple-hits",
+      "exit_code": 2,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "unsupported-2.1.16-rule-switch",
+      "exit_code": 2,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "upstream-zero-exit-without-classifications",
+      "exit_code": 2,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "nuclear-vcf",
+      "exit_code": 2,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "colliding-identities",
+      "exit_code": 2,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "silent-source-header-loss",
+      "exit_code": 2,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    },
+    {
+      "name": "existing-output",
+      "exit_code": 2,
+      "scientific_reports": 0,
+      "diagnostic_verified": true
+    }
+  ],
+  "all_reports_byte_identical": true,
+  "all_original_inputs_and_engines_unchanged": true,
+  "vcf_sites_only_scope": "Technical probe of the original chip setting on the published HG00097 VCF. It restricts the covered range to listed sites."
+}

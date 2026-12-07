@@ -1,0 +1,132 @@
+{
+  "study": "P180",
+  "status": "PASS",
+  "producer_sha256": "48d62363e1ccac71440f9096db74a52433f4763d800d07252981789b98a903b1",
+  "published_wgs_rows": 36,
+  "newly_sequenced": 34,
+  "study_comparators": 2,
+  "public_wgs_comparators_reanalysed": 2,
+  "workbook_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11739871.1/mmc2.xlsx",
+  "workbook_sha256": "cc7091c00f230cd4f53d4b1af89fa161ae05f03a412cea3bca5f9eaf7f1e257b",
+  "bams_url": "https://sharehost.hms.harvard.edu/genetics/reich_lab/sgdp/MT-bams/MT.bams.tar",
+  "public_metadata_url": "https://sharehost.hms.harvard.edu/genetics/reich_lab/sgdp/SGDP_metadata.279public.21signedLetter.44Fan.samples.txt",
+  "scan_headers": 443,
+  "http_payload_bytes": 65002837,
+  "complete_tar_bytes": 47634698240,
+  "saved_mt_bam_bytes": 64776021,
+  "public_status": "Both matched source metadata X=FullyPublic, ENA pointers, WGS worksheet identifiers and BAM read-group SM",
+  "samtools": "1.19.2+htslib-1.19",
+  "filters": [
+    {
+      "name": "study-mq20",
+      "minimum_mapping_quality": 20,
+      "minimum_base_quality": 20,
+      "minimum_depth": 10,
+      "minimum_fraction": 0.75,
+      "excluded_sam_flags": "UNMAP,SECONDARY,QCFAIL,DUP,SUPPLEMENTARY",
+      "records": 2,
+      "total_passing_mapped_reads": 788262,
+      "callable_ACGT_bases": 33138,
+      "emitted_bases_including_N": 33139,
+      "reference_positions_meeting_depth_of_33138": 33138,
+      "median_per_base_depth_range": [
+        2097,
+        2468
+      ]
+    },
+    {
+      "name": "strict",
+      "minimum_mapping_quality": 30,
+      "minimum_base_quality": 30,
+      "minimum_depth": 20,
+      "minimum_fraction": 0.9,
+      "excluded_sam_flags": "UNMAP,SECONDARY,QCFAIL,DUP,SUPPLEMENTARY",
+      "records": 2,
+      "total_passing_mapped_reads": 745575,
+      "callable_ACGT_bases": 33134,
+      "emitted_bases_including_N": 33138,
+      "reference_positions_meeting_depth_of_33138": 33138,
+      "median_per_base_depth_range": [
+        1880,
+        2256
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "filter": "study-mq20",
+      "release": "2.1.16",
+      "tree": "17",
+      "reference": "rCRS",
+      "metric": "kulczynski",
+      "direct_packaged_identical": true,
+      "subjects": 2,
+      "exact_label_matches": 2,
+      "same_or_more_specific_textual_labels": 2,
+      "same_first_letter": 2
+    },
+    {
+      "filter": "study-mq20",
+      "release": "2.1.25",
+      "tree": "17",
+      "reference": "rCRS",
+      "metric": "kulczynski",
+      "direct_packaged_identical": true,
+      "subjects": 2,
+      "exact_label_matches": 2,
+      "same_or_more_specific_textual_labels": 2,
+      "same_first_letter": 2
+    },
+    {
+      "filter": "study-mq20",
+      "release": "2.4.0",
+      "tree": "17",
+      "reference": "rCRS",
+      "metric": "kulczynski",
+      "direct_packaged_identical": true,
+      "subjects": 2,
+      "exact_label_matches": 2,
+      "same_or_more_specific_textual_labels": 2,
+      "same_first_letter": 2
+    },
+    {
+      "filter": "strict",
+      "release": "2.1.16",
+      "tree": "17",
+      "reference": "rCRS",
+      "metric": "kulczynski",
+      "direct_packaged_identical": true,
+      "subjects": 2,
+      "exact_label_matches": 2,
+      "same_or_more_specific_textual_labels": 2,
+      "same_first_letter": 2
+    },
+    {
+      "filter": "strict",
+      "release": "2.1.25",
+      "tree": "17",
+      "reference": "rCRS",
+      "metric": "kulczynski",
+      "direct_packaged_identical": true,
+      "subjects": 2,
+      "exact_label_matches": 2,
+      "same_or_more_specific_textual_labels": 2,
+      "same_first_letter": 2
+    },
+    {
+      "filter": "strict",
+      "release": "2.4.0",
+      "tree": "17",
+      "reference": "rCRS",
+      "metric": "kulczynski",
+      "direct_packaged_identical": true,
+      "subjects": 2,
+      "exact_label_matches": 2,
+      "same_or_more_specific_textual_labels": 2,
+      "same_first_letter": 2
+    }
+  ],
+  "filter_settings_identical_consensus_sequences": 0,
+  "scope": "Two previously published Mallick comparators in the 36-member WGS worksheet; neither of these is one of the 34 newly sequenced participants. Independent dominant-allele consensus with indels and missing bases from full MT reads extracted after nuclear and decoy competitive mapping to hs37d5. Original per-sample GATK genotypes, HaploGrep patch and original analyst settings were not deposited.",
+  "individual_outputs": "Private on the authorized analysis host"
+}

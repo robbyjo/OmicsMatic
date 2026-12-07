@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "894b49ac2c9b623b95979ad6e47c9718a1797d31",
+  "jar_sha256": "48d62363e1ccac71440f9096db74a52433f4763d800d07252981789b98a903b1",
+  "jar_bytes": 251689098,
+  "implementation_files": {
+    "src/main/java/org/jlinalg/cli/HaploGrepCli.java": "90dfdda4507cb8e5f9112482b4a3e6164334a5431a832f2aa9915b0f72f85c82",
+    "src/main/java/org/jlinalg/cli/HaploGrepFiles.java": "299f9072072c5518f46f6ad441ca0f435d3ed57cbea95c9ef7b2ac08a7fbfe1e",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "7ed69057893fcde3321db86400035f80770f1b64b99e9666d484d66cf2a4046d",
+    "src/main/java/org/jlinalg/cli/FollowupSupport.java": "d675458f500746bfa8ff02fb379a8a7291e5ed83c5535152b03945ca8665af66",
+    "src/main/java/org/jlinalg/cli/OwnedProcesses.java": "cafb2bfa44b62e5029ec2b40fa7031738b73bd7637d941f015e938f11cfa5226",
+    "src/test/java/org/jlinalg/cli/HaploGrepCliTest.java": "c8f5bf8343e6b8a828405a94009cddaeb1638b7f38227370eb32cc7217ba7818",
+    "build.gradle": "afd8e636e3110d138654f90983239203b6cb3088515f0434f3abbb2c5b22d44f",
+    "gradle/wrapper/gradle-wrapper.properties": "dd7f9ae2b5f8b2282ef84335c9120582cd6e56a0c784ca04a33355295cdefa55"
+  },
+  "packaged_class_sha256": {
+    "org/jlinalg/cli/HaploGrepCli$Settings.class": "276c08033295c7755c274e4ae53558c28258807239e9aad55101424c3b92c0fa",
+    "org/jlinalg/cli/HaploGrepCli.class": "7534ef6f3b81131a75e40379af88498612c8dee47a61b5d1036edea280849413",
+    "org/jlinalg/cli/HaploGrepFiles$Input.class": "3ee208d912ce5f62d8b999827f96f09a46074f1b5bd0f996ae63d09f01b463f0",
+    "org/jlinalg/cli/HaploGrepFiles$Report.class": "4a2b2a5aa3b9d8a8845b3235fe0e7691fe3c78158c5438b32a305c4592f2c92c",
+    "org/jlinalg/cli/HaploGrepFiles.class": "5369f4d9a0252ae4d90a49bff2cae739bba84b49897ad40b067770e0ccdee093",
+    "org/jlinalg/cli/JLinAlgCli.class": "18d2ec2355ab67b0cd975c9c4618877f12d89ace41b62b7a0d5de854e022c9ad",
+    "org/jlinalg/cli/FollowupSupport$1.class": "cde0cc9cb12ebfba760a05d2cee5ff99ac9ded35557d3db684d360c9a5fcc100",
+    "org/jlinalg/cli/FollowupSupport$Job.class": "65f2bbd63714c605fc03ae32972de57d45752d54e46b75933f45cdbf9ea0f4a1",
+    "org/jlinalg/cli/FollowupSupport.class": "639ccd399a325ef4616de5488ab8023e6c3316f695de67ee66811f0929b48c23",
+    "org/jlinalg/cli/OwnedProcesses$Identity.class": "3660b8ef78648b8a8fa2e673ce4bdce1fa8145314db7fc5e9b0b2f6212a0baf0",
+    "org/jlinalg/cli/OwnedProcesses$ScopedHandle.class": "79c794e437bfa7b28707febbd4bdb534ed5e3d065066581d1d704cc61d30c730",
+    "org/jlinalg/cli/OwnedProcesses.class": "05a0206ff7564a9abdfea9e89809769fc61dfbaf22b52dd1c76b4ff226f8fe41"
+  },
+  "targeted_tests": {
+    "org.jlinalg.cli.HaploGrepCliTest": [
+      "validatesCompleteOriginalRankSeries()",
+      "acceptsLegacyConsoleEncodingAndStillRequiresSuccessfulCompletion()",
+      "selectsReleaseSpecificDefaultsAndDoesNotSubstituteKimura()",
+      "missingRuntimeIsSkippedAndExistingResultsAreProtected()",
+      "validatesVcfSampleAndMitochondrialContig()",
+      "readsGzipFastaHeadersAndRejectsNormalizationCollisions()",
+      "retainsPrinted216ScoreAndSingleHitSemantics()",
+      "verifiesReleaseSpecificTreeAndMatchingWeights()",
+      "preservesHsdRangeAndInputIds()"
+    ]
+  },
+  "unit_and_regression_test_counts": {
+    "org.jlinalg.cli.HaploGrepCliTest": 9
+  },
+  "total_tests": 9,
+  "packaged_commands": [
+    "haplogrep classify-original"
+  ],
+  "windows_checks": {
+    "status": "PASS",
+    "jar_sha256": "48d62363e1ccac71440f9096db74a52433f4763d800d07252981789b98a903b1",
+    "public_input_sha256": "5f09cc426584e416b94163c01e0522bba999c0ad46278dc196f347933f1de2ba",
+    "releases": {
+      "2.1.16": {
+        "runtime_sha256": "424d17c0e6e9ab4348d06293053a7edfacd24a606790b8badd1391408c48998e",
+        "report_sha256": "456e76ce55b169ab156d313c30955ba2bfb47366046f05062845337bbe327303",
+        "columns": [
+          "SampleID",
+          "Range",
+          "Haplogroup",
+          "Overall_Rank"
+        ],
+        "haplogroup": "H100",
+        "direct_and_packaged_byte_identical": true
+      },
+      "2.1.25": {
+        "runtime_sha256": "0197ab269bb1cb12cf033c05c8770900b73cc400a3c93573049641d7e5153ad1",
+        "report_sha256": "7c9941592bb0cc78288f04c97318a5a311026b1ff25648e4cbf4c3710af7b80b",
+        "columns": [
+          "SampleID",
+          "Range",
+          "Haplogroup",
+          "Rank",
+          "Quality"
+        ],
+        "haplogroup": "H100",
+        "direct_and_packaged_byte_identical": true
+      },
+      "2.4.0": {
+        "runtime_sha256": "f11bddf6f2ca792663f82b84268a19bf071c07d64b41a4a4eda2cb2099f1326b",
+        "report_sha256": "df0f2f5728966bd80708919daf973d6eaeffa7c6f12aded962f342432d5892da",
+        "columns": [
+          "SampleID",
+          "Haplogroup",
+          "Rank",
+          "Quality",
+          "Range"
+        ],
+        "haplogroup": "H100",
+        "direct_and_packaged_byte_identical": true
+      }
+    }
+  },
+  "hosted_actions_used": false,
+  "rebuild": "gradlew test --tests org.jlinalg.cli.HaploGrepCliTest executableJar"
+}
