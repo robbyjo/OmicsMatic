@@ -10,6 +10,7 @@ final class MixerNative {
     private MixerNative() { }
     static final String HELP = """
             mixer architecture --input ORIGINAL_FIT_OR_TEST.json --out FRESH_DIR
+            mixer power --input ORIGINAL_TEST_OR_COMBINED.json [--threshold 0.9] --out FRESH_DIR
             mixer combine --inputs REPLICATES.txt --out FRESH_DIR
             mixer eligibility --input TRAITS.tsv [--threshold 12000] --out FRESH_DIR
             mixer overlap --input PUBLISHED_COMPONENTS.tsv --out FRESH_DIR
@@ -26,7 +27,7 @@ final class MixerNative {
         try {
             Set<String> allowed=switch (op) {
                 case "architecture","overlap" -> Set.of("input","out");
-                case "eligibility" -> Set.of("input","threshold","out");
+                case "eligibility","power" -> Set.of("input","threshold","out");
                 case "combine" -> Set.of("inputs","out");
                 default -> throw new IllegalArgumentException("Unknown native MiXeR command "+op);
             };
@@ -57,6 +58,7 @@ final class MixerNative {
                         manifest.put("analysis",data.get("analysis").getAsString());
                         manifest.put("parameters",values.size());
                     }
+                    case "power" -> MixerPower.write(input,dir,FollowupSupport.number(parsed,"threshold",0.9),manifest);
                     case "overlap" -> manifest.put("trait_pairs",MixerStudy.overlap(input,dir,warnings));
                     case "eligibility" -> manifest.put("traits",MixerStudy.eligibility(input,dir,FollowupSupport.number(parsed,"threshold",12000),warnings));
                     default -> throw new AssertionError(op);
@@ -75,10 +77,11 @@ final class MixerNative {
             out.println("MiXeR "+op+" completed in "+opts.get("out"));
             return 0;
         } catch (Exception failure) {
-            boolean missing=failure instanceof NoSuchFileException;
+            boolean missing=failure instanceof NoSuchFileException || failure instanceof MixerPower.Unavailable;
             String status=missing?"skipped":"failed";
             int code=missing?3:2;
-            String action=missing?"Restore the named input or replicate files, then use a new output directory."
+            String action=failure instanceof MixerPower.Unavailable?"Supply the required test1 power curve, then use a new output directory."
+                    :missing?"Restore the named input or replicate files, then use a new output directory."
                     :"Review the indicated input fields, file formats and command options, then use a new output directory.";
             String message="MiXeR "+status.toUpperCase(Locale.ROOT)+" — "+failure+"\n"+action;
             err.println(message);

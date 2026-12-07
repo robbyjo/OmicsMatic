@@ -36,7 +36,7 @@ final class MixerCli {
             return 0;
         }
         String operation = args[0];
-        if (Set.of("architecture","combine","eligibility","overlap").contains(operation)) return MixerNative.run(args,out,err);
+        if (Set.of("architecture","combine","eligibility","overlap","power").contains(operation)) return MixerNative.run(args,out,err);
         try {
             if (!ORIGINAL.contains(operation)) throw new IOException("Unknown MiXeR operation " + operation);
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), MixerOriginalInputs.OPTIONS);
