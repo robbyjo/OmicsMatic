@@ -141,7 +141,23 @@ final class AdmixToolsCli {
         Path stdout=stage.resolve("runtime.log"),stderr=stage.resolve("runtime.stderr");
         int exit=process(List.of(exe.toString(),"-p","parameters.par"),work,stdout,stderr,timeout);
         if(exit!=0) throw new IOException("Original "+method.program+" exited "+exit+". Check runtime.log and runtime.stderr for the upstream diagnostic");
-        facts.putAll(AdmixToolsReport.verify(method,stdout,work,params,order,warnings));
+        Map<List<String>,Long> auditedCounts=Map.of();
+        if(method==AdmixToolsMethod.DSTAT && "NO".equals(params.get("printssize"))) {
+            var zeros=AdmixToolsSnpAudit.ambiguous(stdout,"YES".equals(params.get("printsd")));
+            if(!zeros.isEmpty()) {
+                Files.write(work.resolve("zero-quartets.txt"),zeros.keySet().stream().map(q->String.join(" ",q)).toList());
+                var auditParams=new LinkedHashMap<>(params);
+                auditParams.put("popfilename","zero-quartets.txt");auditParams.put("printssize","YES");
+                var auditFile=work.resolve("count-audit.par");
+                Files.write(auditFile,auditParams.entrySet().stream().map(e->e.getKey()+": "+e.getValue()).toList());
+                Path result=stage.resolve("count-audit.log");
+                int auditExit=process(List.of(exe.toString(),"-p",auditFile.getFileName().toString()),work,result,stage.resolve("count-audit.stderr"),timeout);
+                if(auditExit!=0) throw new IOException("Original qpDstat SNP-count verification exited "+auditExit+". Inspect count-audit.log and count-audit.stderr");
+                auditedCounts=AdmixToolsSnpAudit.readCounts(result,zeros);
+                facts.put("count_audited_quartets",auditedCounts.size());
+            }
+        }
+        facts.putAll(AdmixToolsReport.verify(method,stdout,work,params,order,warnings,auditedCounts));
         for(var in:inputs.entrySet()) if(!FollowupSupport.hash(in.getValue()).equals(hashes.get(in.getKey()))) throw new IOException("Input changed during analysis: "+in.getKey());
         if(!FollowupSupport.hash(exe).equals(sha)) throw new IOException("Executable changed during analysis");
         for(String file:List.of("results.tsv","coefficients.tsv","graph.txt","graph.dot"))

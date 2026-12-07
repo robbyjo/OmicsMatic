@@ -30,6 +30,11 @@ final class AdmixToolsReport {
 
     static Map<String,Object> verify(AdmixToolsMethod m,Path log,Path work,Map<String,String> params,
                                      List<List<String>> groups,List<String> warnings) throws IOException {
+        return verify(m,log,work,params,groups,warnings,Map.of());
+    }
+
+    static Map<String,Object> verify(AdmixToolsMethod m,Path log,Path work,Map<String,String> params,
+                                     List<List<String>> groups,List<String> warnings,Map<List<String>,Long> auditedCounts) throws IOException {
         boolean d=m==AdmixToolsMethod.DSTAT, three=m==AdmixToolsMethod.THREE;
         boolean printsd="YES".equals(params.get("printsd")),sizes=!"NO".equals(params.get("printssize"));
         boolean program=false,done=false;
@@ -64,7 +69,13 @@ final class AdmixToolsReport {
                     requested.put(key,count-1);
                     boolean ok=finite(Arrays.copyOfRange(fields,n,fields.length));
                     // The old C programs can print a numerical placeholder even when zero SNPs were used.
-                    if((three || sizes) && number(fields[fields.length-1])<=0)ok=false;
+                    boolean noSupport=(three || sizes) && number(fields[fields.length-1])<=0;
+                    if(d && !sizes && Long.valueOf(0).equals(auditedCounts.get(key)))noSupport=true;
+                    if(noSupport) {
+                        ok=false;
+                        if(d)warnings.add("Unreportable qpDstat quartet "+String.join(" ",key)+
+                                ". The original returned zero usable SNPs. Its printed placeholders provide no evidence of a zero effect.");
+                    }
                     if(!ok)noData++;else usable++;
                     int z=d?5+(printsd?1:0):5;
                     if(d && Math.abs(number(fields[z]))==100.0)clipped++;

@@ -41,6 +41,30 @@ class AdmixToolsCliTest {
         assertThrows(IOException.class,()->AdmixToolsReport.verify(m,log("## qp3Pop version: 412\nresult: X Y Z -0.001 0.002 -0.5 125\n"),dir,Map.of(),g,new ArrayList<>()));
         assertThrows(IOException.class,()->AdmixToolsReport.verify(m,log("## qp3Pop version: 412\nresult: X A Z -0.001 0.002 -0.5 125\n##end of qp3Pop\n"),dir,Map.of(),g,new ArrayList<>()));
     }
+    @Test void checksSuppressedSampleSizesWithoutRejectingTrueZeroEffects() throws Exception {
+        String header="## qpDstat version: 970\n",end="##end of qpDstat: cpu\n";
+        String zero="result: A B C D 0.0000 0.000",empty="result: A B B2 C 0.0000 0.000";
+        Path primary=log(header+zero+"\n"+empty+"\n"+end);
+        var request=AdmixToolsSnpAudit.ambiguous(primary,false);
+        assertEquals(2,request.size());
+        Path audit=dir.resolve("checked.log");
+        Files.writeString(audit,header+zero+" 10 10 408\n"+empty+" 0 0 0\n"+end);
+        var counts=AdmixToolsSnpAudit.readCounts(audit,request);
+        var order=List.copyOf(request.keySet());
+        var warnings=new ArrayList<String>();
+        var analysis=AdmixToolsReport.verify(AdmixToolsMethod.DSTAT,primary,dir,Map.of("printssize","NO"),order,warnings,counts);
+        assertEquals(1L,analysis.get("rows_with_reportable_primary_statistic"));
+        assertTrue(warnings.stream().anyMatch(x->x.contains("A B B2 C")));
+        assertEquals(6,Files.readAllLines(dir.resolve("results.tsv")).get(1).split("\t").length);
+        Files.writeString(audit,header+zero+" 1 2 0\n"+end);
+        assertThrows(IOException.class,()->AdmixToolsSnpAudit.readCounts(audit,request));
+        Files.writeString(audit,header+zero.replace("0.0000","0.0020")+" 2 4 23\n"+empty+" 0 0 0\n"+end);
+        assertThrows(IOException.class,()->AdmixToolsSnpAudit.readCounts(audit,request));
+        Files.writeString(primary,header+zero.replace("0.0000","-0.0001")+"\n"+end);
+        assertTrue(AdmixToolsSnpAudit.ambiguous(primary,false).isEmpty());
+        Files.writeString(primary,header+zero.replace("0.0000","0.000000 1.000000")+"\n"+end);
+        assertEquals(1,AdmixToolsSnpAudit.ambiguous(primary,true).size());
+    }
     @Test void mapsAdmixtureCoefficientAndErrorByOriginalSourceOrder() throws Exception {
         var groups=List.of(List.of("Target"),List.of("SourceB"),List.of("SourceA"));
         String content="## qpAdm version: 810\nf4rank: 1 dof: 2 chisq: 0.536 tail: 0.764 dofdiff: 1 chisqdiff: 0.2 taildiff: 0.7\nbest coefficients: 1.019 -0.019\n   std. errors: 0.045 0.045\n## end of run\n";
