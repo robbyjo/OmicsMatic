@@ -1,0 +1,1179 @@
+{
+  "selection": {
+    "study": "P025",
+    "workbook_sha256": "f6264a32cfe7c747f0283e8765797387c071b51bc109c4ca1e2e5398f459970d",
+    "input_sites": 7293329,
+    "input_autosomal_sites": 7293329,
+    "input_individuals": 294,
+    "retained_individuals": 7
+  },
+  "jar_sha256": "a71e75bd692495a2ee708cab0b0015f80be5cdbd97d8e029924261d3487c1ff3",
+  "genotype_sources": {
+    "doi": "10.17617/3.EGKV28",
+    "release": "1.0",
+    "metadata": "https://edmond.mpg.de/api/datasets/:persistentId/versions/1.0?persistentId=doi:10.17617/3.EGKV28",
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "name": "all_ind.manifesto.no_sing.geno",
+        "source_url": "https://edmond.mpg.de/api/access/datafile/254137",
+        "id": 254137,
+        "bytes": 2151532055,
+        "md5": "78aed556740487846eea6306c5b15af1",
+        "sha256": "42c380d5dd2f0c623ecc25fe0ac1e1fa735f94d327c84225f2771e36ada2e4eb"
+      },
+      {
+        "name": "all_ind.manifesto.no_sing.ind",
+        "source_url": "https://edmond.mpg.de/api/access/datafile/254139",
+        "id": 254139,
+        "bytes": 6266,
+        "md5": "b83e846a57a6c2517bae31124c778676",
+        "sha256": "01b9038debc2d93944b3ff468a13ed1961739eef623d9f00c382562a15ac0c2b"
+      },
+      {
+        "name": "all_ind.manifesto.no_sing.snp",
+        "source_url": "https://edmond.mpg.de/api/access/datafile/254138",
+        "id": 254138,
+        "bytes": 264686847,
+        "md5": "958f374a6d735b8e5f4d4ac5de85b28e",
+        "sha256": "bf7d75b30457f409f52c847f91e392f62a6c18c1352879ccfecfc57327d76d23"
+      },
+      {
+        "name": "get_input_for_admixtools.pl",
+        "source_url": "https://edmond.mpg.de/api/access/datafile/254136",
+        "id": 254136,
+        "bytes": 2734,
+        "md5": "d2fcb871fe825d69157ea82991b1fefd",
+        "sha256": "f65624241e43f2cef7bc3069f63ce7f705147c7ef6ead69dda5cf2284b764b93"
+      }
+    ]
+  },
+  "runs": {
+    "full_deposit": {
+      "statistics": {
+        "rows": 28,
+        "same_sign": 28,
+        "same_abs_z_above_3": 24,
+        "equal_at_published_precision": 0,
+        "pearson": 0.9459145028774982,
+        "median_absolute_difference": 1.3185000000000002,
+        "maximum_absolute_difference": 23.795,
+        "min_max_runtime_snps": [
+          6892358,
+          7072326
+        ],
+        "f4_same_sign": 28,
+        "min_max_published_snps": [
+          1014535,
+          1015777
+        ]
+      },
+      "original_results_sha256": "c4656a6239f57d101652c1e059848ea64f78b22e809caed0dc231f341cb75b5c",
+      "parameters": [
+        "f4mode: YES",
+        "printsd: YES",
+        "genotypename: geno.geno",
+        "snpname: snp.snp",
+        "indivname: ind.ind",
+        "popfilename: populations.populations"
+      ],
+      "comparisons": [
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Altai",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 2.318,
+          "runtime_z": 2.667,
+          "runtime_snps": 6951257,
+          "runtime_se": 6.7e-05,
+          "sheet": "S4.8",
+          "row": 2,
+          "paper_f4": 0.000321,
+          "paper_se": 0.000139,
+          "paper_snps": 1014908,
+          "runtime_f4": 0.000179,
+          "independent_f4": 0.00017870868535000217,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Altai",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 2.564,
+          "runtime_z": 3.942,
+          "runtime_snps": 6951257,
+          "runtime_se": 6.7e-05,
+          "sheet": "S4.8",
+          "row": 3,
+          "paper_f4": 0.000357,
+          "paper_se": 0.000139,
+          "paper_snps": 1014871,
+          "runtime_f4": 0.000263,
+          "independent_f4": 0.00026329770284712535,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Altai",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -29.776,
+          "runtime_z": -6.05,
+          "runtime_snps": 6951257,
+          "runtime_se": 0.000263,
+          "sheet": "S4.8",
+          "row": 4,
+          "paper_f4": -0.012058,
+          "paper_se": 0.000405,
+          "paper_snps": 1014607,
+          "runtime_f4": -0.001594,
+          "independent_f4": -0.0015936326336373407,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Altai",
+            "Chagyrskaya8",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -2.318,
+          "runtime_z": -2.667,
+          "runtime_snps": 6951257,
+          "runtime_se": 6.7e-05,
+          "sheet": "S4.8",
+          "row": 14,
+          "paper_f4": -0.000321,
+          "paper_se": 0.000139,
+          "paper_snps": 1014908,
+          "runtime_f4": -0.000179,
+          "independent_f4": -0.00017870868535000217,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Chagyrskaya8",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 0.343,
+          "runtime_z": 1.602,
+          "runtime_snps": 6951257,
+          "runtime_se": 5.3e-05,
+          "sheet": "S4.8",
+          "row": 15,
+          "paper_f4": 3.6e-05,
+          "paper_se": 0.000106,
+          "paper_snps": 1014909,
+          "runtime_f4": 8.5e-05,
+          "independent_f4": 8.458901749712319e-05,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Chagyrskaya8",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -29.5,
+          "runtime_z": -6.384,
+          "runtime_snps": 6951257,
+          "runtime_se": 0.000278,
+          "sheet": "S4.8",
+          "row": 16,
+          "paper_f4": -0.012365,
+          "paper_se": 0.000419,
+          "paper_snps": 1014565,
+          "runtime_f4": -0.001772,
+          "independent_f4": -0.0017723413189873428,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Altai",
+            "Vindija33.19",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -2.564,
+          "runtime_z": -3.942,
+          "runtime_snps": 6951257,
+          "runtime_se": 6.7e-05,
+          "sheet": "S4.8",
+          "row": 26,
+          "paper_f4": -0.000357,
+          "paper_se": 0.000139,
+          "paper_snps": 1014871,
+          "runtime_f4": -0.000263,
+          "independent_f4": -0.00026329770284712535,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Vindija33.19",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -0.343,
+          "runtime_z": -1.602,
+          "runtime_snps": 6951257,
+          "runtime_se": 5.3e-05,
+          "sheet": "S4.8",
+          "row": 27,
+          "paper_f4": -3.6e-05,
+          "paper_se": 0.000106,
+          "paper_snps": 1014909,
+          "runtime_f4": -8.5e-05,
+          "independent_f4": -8.458901749712319e-05,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Vindija33.19",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -29.495,
+          "runtime_z": -6.508,
+          "runtime_snps": 6951257,
+          "runtime_se": 0.000285,
+          "sheet": "S4.8",
+          "row": 28,
+          "paper_f4": -0.012414,
+          "paper_se": 0.000421,
+          "paper_snps": 1014535,
+          "runtime_f4": -0.001857,
+          "independent_f4": -0.001856930336484466,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Altai",
+            "Denisova",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 29.776,
+          "runtime_z": 6.05,
+          "runtime_snps": 6951257,
+          "runtime_se": 0.000263,
+          "sheet": "S4.8",
+          "row": 38,
+          "paper_f4": 0.012058,
+          "paper_se": 0.000405,
+          "paper_snps": 1014607,
+          "runtime_f4": 0.001594,
+          "independent_f4": 0.0015936326336373407,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Denisova",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 29.5,
+          "runtime_z": 6.384,
+          "runtime_snps": 6951257,
+          "runtime_se": 0.000278,
+          "sheet": "S4.8",
+          "row": 39,
+          "paper_f4": 0.012365,
+          "paper_se": 0.000419,
+          "paper_snps": 1014565,
+          "runtime_f4": 0.001772,
+          "independent_f4": 0.0017723413189873428,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Denisova",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 29.495,
+          "runtime_z": 6.508,
+          "runtime_snps": 6951257,
+          "runtime_se": 0.000285,
+          "sheet": "S4.8",
+          "row": 40,
+          "paper_f4": 0.012414,
+          "paper_se": 0.000421,
+          "paper_snps": 1014535,
+          "runtime_f4": 0.001857,
+          "independent_f4": 0.001856930336484466,
+          "independent_snps": 6951257
+        },
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Altai",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 1.976,
+          "runtime_z": 1.878,
+          "runtime_snps": 7072326,
+          "runtime_se": 6.5e-05,
+          "sheet": "S4.8",
+          "row": 158,
+          "paper_f4": 0.00026,
+          "paper_se": 0.000132,
+          "paper_snps": 1015777,
+          "runtime_f4": 0.000123,
+          "independent_f4": 0.0001229793422984178,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Altai",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 2.52,
+          "runtime_z": 3.173,
+          "runtime_snps": 7072326,
+          "runtime_se": 6.7e-05,
+          "sheet": "S4.8",
+          "row": 159,
+          "paper_f4": 0.000327,
+          "paper_se": 0.00013,
+          "paper_snps": 1015738,
+          "runtime_f4": 0.000211,
+          "independent_f4": 0.00021149336158994932,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Altai",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -30.279,
+          "runtime_z": -6.484,
+          "runtime_snps": 7072326,
+          "runtime_se": 0.000232,
+          "sheet": "S4.8",
+          "row": 160,
+          "paper_f4": -0.0118,
+          "paper_se": 0.00039,
+          "paper_snps": 1015475,
+          "runtime_f4": -0.001506,
+          "independent_f4": -0.0015058341484824088,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "Altai",
+            "Chagyrskaya8",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -1.976,
+          "runtime_z": -1.878,
+          "runtime_snps": 7072326,
+          "runtime_se": 6.5e-05,
+          "sheet": "S4.8",
+          "row": 170,
+          "paper_f4": -0.00026,
+          "paper_se": 0.000132,
+          "paper_snps": 1015777,
+          "runtime_f4": -0.000123,
+          "independent_f4": -0.0001229793422984178,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Chagyrskaya8",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 0.656,
+          "runtime_z": 1.748,
+          "runtime_snps": 7072326,
+          "runtime_se": 5.1e-05,
+          "sheet": "S4.8",
+          "row": 171,
+          "paper_f4": 6.8e-05,
+          "paper_se": 0.000104,
+          "paper_snps": 1015776,
+          "runtime_f4": 8.9e-05,
+          "independent_f4": 8.851401929153152e-05,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Chagyrskaya8",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -30.354,
+          "runtime_z": -6.601,
+          "runtime_snps": 7072326,
+          "runtime_se": 0.000247,
+          "sheet": "S4.8",
+          "row": 172,
+          "paper_f4": -0.012043,
+          "paper_se": 0.000397,
+          "paper_snps": 1015432,
+          "runtime_f4": -0.001629,
+          "independent_f4": -0.0016288134907808266,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "Altai",
+            "Vindija33.19",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -2.52,
+          "runtime_z": -3.173,
+          "runtime_snps": 7072326,
+          "runtime_se": 6.7e-05,
+          "sheet": "S4.8",
+          "row": 182,
+          "paper_f4": -0.000327,
+          "paper_se": 0.00013,
+          "paper_snps": 1015738,
+          "runtime_f4": -0.000211,
+          "independent_f4": -0.00021149336158994932,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Vindija33.19",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -0.656,
+          "runtime_z": -1.748,
+          "runtime_snps": 7072326,
+          "runtime_se": 5.1e-05,
+          "sheet": "S4.8",
+          "row": 183,
+          "paper_f4": -6.8e-05,
+          "paper_se": 0.000104,
+          "paper_snps": 1015776,
+          "runtime_f4": -8.9e-05,
+          "independent_f4": -8.851401929153152e-05,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Vindija33.19",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -30.237,
+          "runtime_z": -6.793,
+          "runtime_snps": 7072326,
+          "runtime_se": 0.000253,
+          "sheet": "S4.8",
+          "row": 184,
+          "paper_f4": -0.012124,
+          "paper_se": 0.000401,
+          "paper_snps": 1015403,
+          "runtime_f4": -0.001717,
+          "independent_f4": -0.001717327510072358,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "Altai",
+            "Denisova",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 30.279,
+          "runtime_z": 6.484,
+          "runtime_snps": 7072326,
+          "runtime_se": 0.000232,
+          "sheet": "S4.8",
+          "row": 194,
+          "paper_f4": 0.0118,
+          "paper_se": 0.00039,
+          "paper_snps": 1015475,
+          "runtime_f4": 0.001506,
+          "independent_f4": 0.0015058341484824088,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Denisova",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 30.354,
+          "runtime_z": 6.601,
+          "runtime_snps": 7072326,
+          "runtime_se": 0.000247,
+          "sheet": "S4.8",
+          "row": 195,
+          "paper_f4": 0.012043,
+          "paper_se": 0.000397,
+          "paper_snps": 1015432,
+          "runtime_f4": 0.001629,
+          "independent_f4": 0.0016288134907808266,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Denisova",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 30.237,
+          "runtime_z": 6.793,
+          "runtime_snps": 7072326,
+          "runtime_se": 0.000253,
+          "sheet": "S4.8",
+          "row": 196,
+          "paper_f4": 0.012124,
+          "paper_se": 0.000401,
+          "paper_snps": 1015403,
+          "runtime_f4": 0.001717,
+          "independent_f4": 0.001717327510072358,
+          "independent_snps": 7072326
+        },
+        {
+          "groups": [
+            "RNI013",
+            "ZKU002",
+            "Altai",
+            "Chimp"
+          ],
+          "paper_z": 1.598,
+          "runtime_z": 0.849,
+          "runtime_snps": 6892358,
+          "runtime_se": 0.000311,
+          "sheet": "S4.9",
+          "row": 2,
+          "paper_f4": 0.000704,
+          "paper_se": 0.00044,
+          "paper_snps": 1014912,
+          "runtime_f4": 0.000264,
+          "independent_f4": 0.0002644595652170128,
+          "independent_snps": 6892358
+        },
+        {
+          "groups": [
+            "RNI013",
+            "ZKU002",
+            "Chagyrskaya8",
+            "Chimp"
+          ],
+          "paper_z": 1.712,
+          "runtime_z": 0.988,
+          "runtime_snps": 6892358,
+          "runtime_se": 0.000327,
+          "sheet": "S4.9",
+          "row": 3,
+          "paper_f4": 0.000766,
+          "paper_se": 0.000448,
+          "paper_snps": 1014858,
+          "runtime_f4": 0.000323,
+          "independent_f4": 0.00032300266469037156,
+          "independent_snps": 6892358
+        },
+        {
+          "groups": [
+            "RNI013",
+            "ZKU002",
+            "Vindija33.19",
+            "Chimp"
+          ],
+          "paper_z": 1.608,
+          "runtime_z": 0.93,
+          "runtime_snps": 6892358,
+          "runtime_se": 0.000341,
+          "sheet": "S4.9",
+          "row": 4,
+          "paper_f4": 0.000736,
+          "paper_se": 0.000458,
+          "paper_snps": 1014829,
+          "runtime_f4": 0.000317,
+          "independent_f4": 0.00031694523122565604,
+          "independent_snps": 6892358
+        },
+        {
+          "groups": [
+            "RNI013",
+            "ZKU002",
+            "Denisova",
+            "Chimp"
+          ],
+          "paper_z": 1.52,
+          "runtime_z": 1.338,
+          "runtime_snps": 6892358,
+          "runtime_se": 0.000131,
+          "sheet": "S4.9",
+          "row": 5,
+          "paper_f4": 0.000441,
+          "paper_se": 0.000291,
+          "paper_snps": 1014798,
+          "runtime_f4": 0.000175,
+          "independent_f4": 0.00017526657785332683,
+          "independent_snps": 6892358
+        }
+      ]
+    },
+    "overlap_1240k": {
+      "statistics": {
+        "rows": 28,
+        "same_sign": 26,
+        "same_abs_z_above_3": 24,
+        "equal_at_published_precision": 0,
+        "pearson": 0.9987993775823562,
+        "median_absolute_difference": 0.778,
+        "maximum_absolute_difference": 7.343,
+        "min_max_runtime_snps": [
+          564861,
+          582783
+        ],
+        "f4_same_sign": 26,
+        "min_max_published_snps": [
+          1014535,
+          1015777
+        ]
+      },
+      "original_results_sha256": "fe32f60d097436ff35746544420bcce37f7d565d95c1a50d829ae8aadcabf73e",
+      "parameters": [
+        "f4mode: YES",
+        "printsd: YES",
+        "genotypename: geno.geno",
+        "snpname: snp.snp",
+        "indivname: ind.ind",
+        "popfilename: populations.populations"
+      ],
+      "comparisons": [
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Altai",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 2.318,
+          "runtime_z": 3.077,
+          "runtime_snps": 575051,
+          "runtime_se": 0.000148,
+          "sheet": "S4.8",
+          "row": 2,
+          "paper_f4": 0.000321,
+          "paper_se": 0.000139,
+          "paper_snps": 1014908,
+          "runtime_f4": 0.000457
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Altai",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 2.564,
+          "runtime_z": 3.218,
+          "runtime_snps": 575051,
+          "runtime_se": 0.000146,
+          "sheet": "S4.8",
+          "row": 3,
+          "paper_f4": 0.000357,
+          "paper_se": 0.000139,
+          "paper_snps": 1014871,
+          "runtime_f4": 0.00047
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Altai",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -29.776,
+          "runtime_z": -22.433,
+          "runtime_snps": 575051,
+          "runtime_se": 0.000439,
+          "sheet": "S4.8",
+          "row": 4,
+          "paper_f4": -0.012058,
+          "paper_se": 0.000405,
+          "paper_snps": 1014607,
+          "runtime_f4": -0.009859
+        },
+        {
+          "groups": [
+            "Altai",
+            "Chagyrskaya8",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -2.318,
+          "runtime_z": -3.077,
+          "runtime_snps": 575051,
+          "runtime_se": 0.000148,
+          "sheet": "S4.8",
+          "row": 14,
+          "paper_f4": -0.000321,
+          "paper_se": 0.000139,
+          "paper_snps": 1014908,
+          "runtime_f4": -0.000457
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Chagyrskaya8",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 0.343,
+          "runtime_z": 0.107,
+          "runtime_snps": 575051,
+          "runtime_se": 0.000118,
+          "sheet": "S4.8",
+          "row": 15,
+          "paper_f4": 3.6e-05,
+          "paper_se": 0.000106,
+          "paper_snps": 1014909,
+          "runtime_f4": 1.3e-05
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Chagyrskaya8",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -29.5,
+          "runtime_z": -23.102,
+          "runtime_snps": 575051,
+          "runtime_se": 0.000447,
+          "sheet": "S4.8",
+          "row": 16,
+          "paper_f4": -0.012365,
+          "paper_se": 0.000419,
+          "paper_snps": 1014565,
+          "runtime_f4": -0.010316
+        },
+        {
+          "groups": [
+            "Altai",
+            "Vindija33.19",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -2.564,
+          "runtime_z": -3.218,
+          "runtime_snps": 575051,
+          "runtime_se": 0.000146,
+          "sheet": "S4.8",
+          "row": 26,
+          "paper_f4": -0.000357,
+          "paper_se": 0.000139,
+          "paper_snps": 1014871,
+          "runtime_f4": -0.00047
+        },
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Vindija33.19",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -0.343,
+          "runtime_z": -0.107,
+          "runtime_snps": 575051,
+          "runtime_se": 0.000118,
+          "sheet": "S4.8",
+          "row": 27,
+          "paper_f4": -3.6e-05,
+          "paper_se": 0.000106,
+          "paper_snps": 1014909,
+          "runtime_f4": -1.3e-05
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Vindija33.19",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": -29.495,
+          "runtime_z": -22.972,
+          "runtime_snps": 575051,
+          "runtime_se": 0.00045,
+          "sheet": "S4.8",
+          "row": 28,
+          "paper_f4": -0.012414,
+          "paper_se": 0.000421,
+          "paper_snps": 1014535,
+          "runtime_f4": -0.010328
+        },
+        {
+          "groups": [
+            "Altai",
+            "Denisova",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 29.776,
+          "runtime_z": 22.433,
+          "runtime_snps": 575051,
+          "runtime_se": 0.000439,
+          "sheet": "S4.8",
+          "row": 38,
+          "paper_f4": 0.012058,
+          "paper_se": 0.000405,
+          "paper_snps": 1014607,
+          "runtime_f4": 0.009859
+        },
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Denisova",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 29.5,
+          "runtime_z": 23.102,
+          "runtime_snps": 575051,
+          "runtime_se": 0.000447,
+          "sheet": "S4.8",
+          "row": 39,
+          "paper_f4": 0.012365,
+          "paper_se": 0.000419,
+          "paper_snps": 1014565,
+          "runtime_f4": 0.010316
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Denisova",
+            "RNI013",
+            "Chimp"
+          ],
+          "paper_z": 29.495,
+          "runtime_z": 22.972,
+          "runtime_snps": 575051,
+          "runtime_se": 0.00045,
+          "sheet": "S4.8",
+          "row": 40,
+          "paper_f4": 0.012414,
+          "paper_se": 0.000421,
+          "paper_snps": 1014535,
+          "runtime_f4": 0.010328
+        },
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Altai",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 1.976,
+          "runtime_z": 2.295,
+          "runtime_snps": 582783,
+          "runtime_se": 0.000148,
+          "sheet": "S4.8",
+          "row": 158,
+          "paper_f4": 0.00026,
+          "paper_se": 0.000132,
+          "paper_snps": 1015777,
+          "runtime_f4": 0.000339
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Altai",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 2.52,
+          "runtime_z": 2.239,
+          "runtime_snps": 582783,
+          "runtime_se": 0.000144,
+          "sheet": "S4.8",
+          "row": 159,
+          "paper_f4": 0.000327,
+          "paper_se": 0.00013,
+          "paper_snps": 1015738,
+          "runtime_f4": 0.000322
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Altai",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -30.279,
+          "runtime_z": -24.707,
+          "runtime_snps": 582783,
+          "runtime_se": 0.000406,
+          "sheet": "S4.8",
+          "row": 160,
+          "paper_f4": -0.0118,
+          "paper_se": 0.00039,
+          "paper_snps": 1015475,
+          "runtime_f4": -0.01004
+        },
+        {
+          "groups": [
+            "Altai",
+            "Chagyrskaya8",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -1.976,
+          "runtime_z": -2.295,
+          "runtime_snps": 582783,
+          "runtime_se": 0.000148,
+          "sheet": "S4.8",
+          "row": 170,
+          "paper_f4": -0.00026,
+          "paper_se": 0.000132,
+          "paper_snps": 1015777,
+          "runtime_f4": -0.000339
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Chagyrskaya8",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 0.656,
+          "runtime_z": -0.141,
+          "runtime_snps": 582783,
+          "runtime_se": 0.000119,
+          "sheet": "S4.8",
+          "row": 171,
+          "paper_f4": 6.8e-05,
+          "paper_se": 0.000104,
+          "paper_snps": 1015776,
+          "runtime_f4": -1.7e-05
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Chagyrskaya8",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -30.354,
+          "runtime_z": -25.194,
+          "runtime_snps": 582783,
+          "runtime_se": 0.000412,
+          "sheet": "S4.8",
+          "row": 172,
+          "paper_f4": -0.012043,
+          "paper_se": 0.000397,
+          "paper_snps": 1015432,
+          "runtime_f4": -0.010379
+        },
+        {
+          "groups": [
+            "Altai",
+            "Vindija33.19",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -2.52,
+          "runtime_z": -2.239,
+          "runtime_snps": 582783,
+          "runtime_se": 0.000144,
+          "sheet": "S4.8",
+          "row": 182,
+          "paper_f4": -0.000327,
+          "paper_se": 0.00013,
+          "paper_snps": 1015738,
+          "runtime_f4": -0.000322
+        },
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Vindija33.19",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -0.656,
+          "runtime_z": 0.141,
+          "runtime_snps": 582783,
+          "runtime_se": 0.000119,
+          "sheet": "S4.8",
+          "row": 183,
+          "paper_f4": -6.8e-05,
+          "paper_se": 0.000104,
+          "paper_snps": 1015776,
+          "runtime_f4": 1.7e-05
+        },
+        {
+          "groups": [
+            "Denisova",
+            "Vindija33.19",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": -30.237,
+          "runtime_z": -24.69,
+          "runtime_snps": 582783,
+          "runtime_se": 0.00042,
+          "sheet": "S4.8",
+          "row": 184,
+          "paper_f4": -0.012124,
+          "paper_se": 0.000401,
+          "paper_snps": 1015403,
+          "runtime_f4": -0.010362
+        },
+        {
+          "groups": [
+            "Altai",
+            "Denisova",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 30.279,
+          "runtime_z": 24.707,
+          "runtime_snps": 582783,
+          "runtime_se": 0.000406,
+          "sheet": "S4.8",
+          "row": 194,
+          "paper_f4": 0.0118,
+          "paper_se": 0.00039,
+          "paper_snps": 1015475,
+          "runtime_f4": 0.01004
+        },
+        {
+          "groups": [
+            "Chagyrskaya8",
+            "Denisova",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 30.354,
+          "runtime_z": 25.194,
+          "runtime_snps": 582783,
+          "runtime_se": 0.000412,
+          "sheet": "S4.8",
+          "row": 195,
+          "paper_f4": 0.012043,
+          "paper_se": 0.000397,
+          "paper_snps": 1015432,
+          "runtime_f4": 0.010379
+        },
+        {
+          "groups": [
+            "Vindija33.19",
+            "Denisova",
+            "ZKU002",
+            "Chimp"
+          ],
+          "paper_z": 30.237,
+          "runtime_z": 24.69,
+          "runtime_snps": 582783,
+          "runtime_se": 0.00042,
+          "sheet": "S4.8",
+          "row": 196,
+          "paper_f4": 0.012124,
+          "paper_se": 0.000401,
+          "paper_snps": 1015403,
+          "runtime_f4": 0.010362
+        },
+        {
+          "groups": [
+            "RNI013",
+            "ZKU002",
+            "Altai",
+            "Chimp"
+          ],
+          "paper_z": 1.598,
+          "runtime_z": 1.009,
+          "runtime_snps": 564861,
+          "runtime_se": 0.000462,
+          "sheet": "S4.9",
+          "row": 2,
+          "paper_f4": 0.000704,
+          "paper_se": 0.00044,
+          "paper_snps": 1014912,
+          "runtime_f4": 0.000466
+        },
+        {
+          "groups": [
+            "RNI013",
+            "ZKU002",
+            "Chagyrskaya8",
+            "Chimp"
+          ],
+          "paper_z": 1.712,
+          "runtime_z": 1.202,
+          "runtime_snps": 564861,
+          "runtime_se": 0.000466,
+          "sheet": "S4.9",
+          "row": 3,
+          "paper_f4": 0.000766,
+          "paper_se": 0.000448,
+          "paper_snps": 1014858,
+          "runtime_f4": 0.00056
+        },
+        {
+          "groups": [
+            "RNI013",
+            "ZKU002",
+            "Vindija33.19",
+            "Chimp"
+          ],
+          "paper_z": 1.608,
+          "runtime_z": 1.201,
+          "runtime_snps": 564861,
+          "runtime_se": 0.000478,
+          "sheet": "S4.9",
+          "row": 4,
+          "paper_f4": 0.000736,
+          "paper_se": 0.000458,
+          "paper_snps": 1014829,
+          "runtime_f4": 0.000574
+        },
+        {
+          "groups": [
+            "RNI013",
+            "ZKU002",
+            "Denisova",
+            "Chimp"
+          ],
+          "paper_z": 1.52,
+          "runtime_z": 2.205,
+          "runtime_snps": 564861,
+          "runtime_se": 0.000305,
+          "sheet": "S4.9",
+          "row": 5,
+          "paper_f4": 0.000441,
+          "paper_se": 0.000291,
+          "paper_snps": 1014798,
+          "runtime_f4": 0.000671
+        }
+      ]
+    }
+  }
+}
