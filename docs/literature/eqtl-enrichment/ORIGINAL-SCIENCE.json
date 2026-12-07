@@ -1,0 +1,232 @@
+{
+  "status": "PASS",
+  "tissues": [
+    "B",
+    "NK"
+  ],
+  "filtered_eqtl_gene_tissue_rows": 150,
+  "distal_background": 222947,
+  "numeric_checks": 512,
+  "nonfinite_checks": 12,
+  "max_absolute_error": 2.4868995751603507e-14,
+  "source_sentinel_bytes": 100,
+  "positive_intersection_cases": [
+    {
+      "method": "scE2G_multiome",
+      "biosample": "BMMC22_B1_B",
+      "eqtl_overlap_compressed_bytes": 54574,
+      "background_overlap_compressed_bytes": 16114797,
+      "background_distinct_rsid_including_first": 12602,
+      "background_distinct_rsid_after_header": 12602,
+      "first_rsid_recurs_in_other_rows": true
+    },
+    {
+      "method": "distance",
+      "biosample": "BMMC22_B1_B",
+      "eqtl_overlap_compressed_bytes": 39406,
+      "background_overlap_compressed_bytes": 11396788,
+      "background_distinct_rsid_including_first": 12602,
+      "background_distinct_rsid_after_header": 12602,
+      "first_rsid_recurs_in_other_rows": true
+    },
+    {
+      "method": "scE2G_multiome",
+      "biosample": "BMMC22_NK",
+      "eqtl_overlap_compressed_bytes": 80518,
+      "background_overlap_compressed_bytes": 19340237,
+      "background_distinct_rsid_including_first": 15347,
+      "background_distinct_rsid_after_header": 15347,
+      "first_rsid_recurs_in_other_rows": true
+    },
+    {
+      "method": "distance",
+      "biosample": "BMMC22_NK",
+      "eqtl_overlap_compressed_bytes": 58450,
+      "background_overlap_compressed_bytes": 13907155,
+      "background_distinct_rsid_including_first": 15347,
+      "background_distinct_rsid_after_header": 15347,
+      "first_rsid_recurs_in_other_rows": true
+    }
+  ],
+  "matched_all_distance_examples": [
+    {
+      "cell": "BMMC22_B1_B",
+      "method": "scE2G_multiome",
+      "tissue": "B",
+      "eligible_coordinates": 49,
+      "overlap_coordinates": 8,
+      "eligible_pairs": 50,
+      "thresholded_overlap_pairs": 6,
+      "thresholded_linked_pairs": 6,
+      "common_overlaps": 12602,
+      "enrichment": 2.88839154134912
+    },
+    {
+      "cell": "BMMC22_B1_B",
+      "method": "distance",
+      "tissue": "B",
+      "eligible_coordinates": 49,
+      "overlap_coordinates": 8,
+      "eligible_pairs": 50,
+      "thresholded_overlap_pairs": 6,
+      "thresholded_linked_pairs": 6,
+      "common_overlaps": 12602,
+      "enrichment": 2.88839154134912
+    },
+    {
+      "cell": "BMMC22_NK",
+      "method": "scE2G_multiome",
+      "tissue": "NK",
+      "eligible_coordinates": 85,
+      "overlap_coordinates": 26,
+      "eligible_pairs": 88,
+      "thresholded_overlap_pairs": 25,
+      "thresholded_linked_pairs": 21,
+      "common_overlaps": 15347,
+      "enrichment": 4.44357548323298
+    },
+    {
+      "cell": "BMMC22_NK",
+      "method": "distance",
+      "tissue": "NK",
+      "eligible_coordinates": 85,
+      "overlap_coordinates": 26,
+      "eligible_pairs": 88,
+      "thresholded_overlap_pairs": 24,
+      "thresholded_linked_pairs": 22,
+      "common_overlaps": 15347,
+      "enrichment": 4.44357548323298
+    }
+  ],
+  "inputs": {
+    "chromosomes": [
+      "chr19",
+      "chr21",
+      "chr22"
+    ],
+    "eqtl": {
+      "all_rows": 81359,
+      "selected_rows": 213,
+      "source_bytes": 2432402,
+      "source_sha256": "635271d56a6187e43f3e07f34f921e6e96751f7f584ed27916e30283eab2c9af",
+      "path": "eqtl.tsv.gz",
+      "bytes": 5078,
+      "sha256": "095040fd6ec00681ff1806a2f876643d577c04d05cac8d8747b93e05f1a43261"
+    },
+    "predictions": [
+      {
+        "all_rows": 10626748,
+        "selected_rows": 2012404,
+        "source_bytes": 773110658,
+        "source_sha256": "ee2f8c5eb61e4fa9ef29c94ff6c79b92e6cc313aeb86025aff0353fa070e5944",
+        "path": "B1_B.tsv.gz",
+        "bytes": 30805987,
+        "sha256": "087427d685ef6de984751f305bfe2e62df0ef653db1d8b2535628342a09d2d15",
+        "source": "https://data.broadinstitute.org/scE2Gpredictions/BMMC_22_Cell_Types/scE2G/pairs.E2G.scE2G_multiome.res.B1_B.tsv.gz",
+        "cell": "B1_B"
+      },
+      {
+        "all_rows": 11192042,
+        "selected_rows": 2211007,
+        "source_bytes": 855897044,
+        "source_sha256": "f6747231c79627d43945340961105eca6c4c0ed56b7d80972ff23fe1298a4390",
+        "path": "NK.tsv.gz",
+        "bytes": 33655347,
+        "sha256": "d0da1e22b150f003ac46ac839d228ce053d19a3df40dd6b3cfbbf5c218c1e492",
+        "source": "https://data.broadinstitute.org/scE2Gpredictions/BMMC_22_Cell_Types/scE2G/pairs.E2G.scE2G_multiome.res.NK.tsv.gz",
+        "cell": "NK"
+      }
+    ]
+  },
+  "background": {
+    "source_files": [
+      {
+        "name": "1000GENOMES-phase_3.vcf.gz",
+        "source": "https://ftp.ensembl.org/pub/release-115/variation/vcf/homo_sapiens/1000GENOMES-phase_3.vcf.gz",
+        "bytes": 1642012706,
+        "sha256": "b54f496abcab3ab11f9b4991751f48c142b723a834d66a039772236824476928",
+        "upstream_sum_r": [
+          "30378",
+          "1603529"
+        ]
+      },
+      {
+        "name": "1000GENOMES-phase_3.vcf.gz.csi",
+        "source": "https://ftp.ensembl.org/pub/release-115/variation/vcf/homo_sapiens/1000GENOMES-phase_3.vcf.gz.csi",
+        "bytes": 1811247,
+        "sha256": "10959549a48485cd24c7a46b2da29954029a9d858818b68450978787c2d2449d",
+        "upstream_sum_r": [
+          "00191",
+          "1769"
+        ]
+      }
+    ],
+    "source_checklist": "https://ftp.ensembl.org/pub/release-115/variation/vcf/homo_sapiens/CHECKSUMS",
+    "rule": "GRCh38 autosomal biallelic A/C/G/T SNP records with an rs identifier and European Phase 3 allele frequency in [0.01,0.99]; first three BED fields are chromosome, POS-1, POS.",
+    "slices": [
+      {
+        "path": "background.chr19.bed",
+        "counts": {
+          "19": 105243
+        },
+        "bytes": 3633820,
+        "sha256": "517b45e7ad5a9cd86e3171de1a3cca6f7685105e222892264ad4df1e14eb76e5"
+      },
+      {
+        "path": "background.chr21.bed",
+        "counts": {
+          "21": 64818
+        },
+        "bytes": 2249483,
+        "sha256": "06fd2eb655d2caa4c68465052b718ac853e7c503f4c95ff36d58d4624af5cdee"
+      },
+      {
+        "path": "background.chr22.bed",
+        "counts": {
+          "22": 64830
+        },
+        "bytes": 2248933,
+        "sha256": "8ef3da0878ad71813b895a493ad88f586a420ccc738f3a04fb02469da3bfcfbc"
+      },
+      {
+        "path": "background.regional.bed",
+        "counts": {
+          "19": 105243,
+          "21": 64818,
+          "22": 64830
+        },
+        "bytes": 8132236,
+        "sha256": "bfaa95aafb7d790e36ac7f3aaeafc77338aed921ceadf616c679ce015c93f2d3"
+      },
+      {
+        "path": "background.autosomal.bed",
+        "counts": {
+          "1": 359882,
+          "2": 386875,
+          "3": 325242,
+          "4": 334397,
+          "5": 297286,
+          "6": 320964,
+          "7": 273302,
+          "8": 245285,
+          "9": 197606,
+          "10": 238191,
+          "11": 228525,
+          "12": 219339,
+          "13": 171417,
+          "14": 155016,
+          "15": 132324,
+          "16": 134066,
+          "17": 124229,
+          "18": 134151,
+          "19": 105243,
+          "20": 103427,
+          "21": 64818,
+          "22": 64830
+        },
+        "bytes": 160447474,
+        "sha256": "04e1524db602164962e9b2965c61c4f1597ef008ff5c33d12a8a04553cf36eb2"
+      }
+    ]
+  }
+}
