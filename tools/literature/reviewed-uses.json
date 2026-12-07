@@ -14875,8 +14875,8 @@
       "tool_id": "allelicseries",
       "evidence_paragraph_index": 36,
       "evidence_paragraph_sha256": "d435fa8afc7f400f4d00922a09b7c26d662c6246b36386e09ad6b830708d1930",
-      "use_summary": "Ran COAST-SS with full in-sample LD for UKB lipid traits, then borrowed UKB LD for UKB/MVP meta-analysis and TOPMed replication. Per-variant effects/SEs, MAFs, LD and annotations are upstream inputs; missing UKB LD was treated as independence in the paper.",
-      "implementation_scope_note": "The reported 1.1.2 edition remains unresolved. The separately selected 0.1.1.2 candidate supplies original R exports and a batch adapter, plus native Java summary burden components. COAST/SKAT-O remain upstream R. This is a quantitative-trait method; binary/discrete calibration, author preprocessing, ancestry models and paper runtime benchmarks are not established by this implementation.",
+      "use_summary": "Tested for an allelic series across benign missense, damaging missense and truncating variants in genes associated with four lipid traits. COAST-SS combined class-specific burden, weighted burden and allelic SKAT tests using summary effects, standard errors, allele frequencies and LD. The authors used UK Biobank LD for the UK Biobank/MVP meta-analysis and the TOPMed follow-up and treated unavailable LD as independence.",
+      "implementation_scope_note": "Figure 5 reports 108 associations across 64 genes and four lipid traits. The public MVP-only reanalysis had at least three eligible variants for 68 of these pairs, and 33 passed the paper's per-trait threshold. It used ancestry-specific MVP summary statistics, public coding annotations and identity LD. The original combined UK Biobank/MVP analysis used UK Biobank LD. P204 reports version 1.1.2. Its exact correspondence to the archived 0.1.1.2 release remains unresolved.",
       "version_reported_near_name": "1.1.2",
       "usage_context": "All26 named primary paragraphs were individually reviewed in the retained intake. Paragraph36 anchors actual software use; overview, derivation, simulations, benchmarking, limitations and repeated availability statements do not imply separate executions.",
       "supporting_evidence": [
@@ -15010,7 +15010,20 @@
           "paragraph_sha256": "2b72aa76c6847c1de8fa8e8616d3f661b0aed6a4b7c0771457e42e6129025d88",
           "section": "Associated Data / Data Availability Statement"
         }
-      ]
+      ],
+      "source_role_qualification": {
+        "record": "docs/literature/allelicseries/SOURCE-ROLES.json",
+        "role": "applied",
+        "qualified_releases": [
+          "0.1.1.2",
+          "0.1.1.5"
+        ],
+        "reported_version": "1.1.2",
+        "paper_build_equivalence_proven": false,
+        "methods_paragraphs": [
+          36
+        ]
+      }
     },
     {
       "pmcid": "PMC11798877",

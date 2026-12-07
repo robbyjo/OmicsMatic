@@ -44275,24 +44275,24 @@
     "name": "AllelicSeries / COAST-SS",
     "pattern": "(?<![A-Za-z0-9_])(?:AllelicSeries|COAST[-\\s]*SS)(?![A-Za-z0-9_])",
     "role": "Identify rare coding-variant allelic series from summary statistics",
-    "current_coverage": "missing",
-    "existing_source": "",
-    "coverage_note": "The reported AllelicSeries 1.1.2 edition remains missing. Explicit 0.1.1.2 candidate: unchanged original R single-call and batch exports, including COAST/COASTSS/SKAT-O; selected native Java summary burden components are separate. Requires the ready private Linux/WSL R 4.5.3 provider; the Python entry point is source, not a standalone JAR. Quantitative traits, aligned supplied inputs and original model limitations apply. No 20K-gene benchmark or author preprocessing is reproduced. Read PALETTE_ALLELIC_CATALOG.md and ALLELICSERIES0112_BATCH.md.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/AllelicSeriesCli.java",
+    "coverage_note": "AllelicSeries tests whether the effects of rare coding variants within a gene vary across functional classes. Java runs the COAST-SS burden, allelic SKAT and omnibus summary tests. The original R adapters run COAST-SS and individual-level COAST and produce marginal statistics and LD from individual data. The qualified CRAN releases are 0.1.1.2 and 0.1.1.5.",
     "paper_count": 1,
     "source_roles_reviewed": 1,
     "whole_tool_qualified": false,
     "whole_paper_reproduced": false,
     "paper_exact_unknown_settings_available": false,
-    "canonical_adapter_available": false,
-    "root_dispatch_available": false,
+    "canonical_adapter_available": true,
+    "root_dispatch_available": true,
     "papers": [
       "P204"
     ],
-    "implementation_status": "missing",
-    "implementation_source": "",
-    "implementation_scope": "The reported AllelicSeries 1.1.2 edition remains missing. Explicit 0.1.1.2 candidate: unchanged original R single-call and batch exports, including COAST/COASTSS/SKAT-O; selected native Java summary burden components are separate. Requires the ready private Linux/WSL R 4.5.3 provider; the Python entry point is source, not a standalone JAR. Quantitative traits, aligned supplied inputs and original model limitations apply. No 20K-gene benchmark or author preprocessing is reproduced. Read PALETTE_ALLELIC_CATALOG.md and ALLELICSERIES0112_BATCH.md.",
-    "validation_note": "Candidate 0.1.1.2 only: 1,026 complete batch calls compared with an independent unchanged original package, including 1,022 complete returned objects and 4 original errors; all identifiers, conditions and RNG states compared. All 16 original exports, 8 batch refusals, 5 scalar/real-zero controls and lossless tables passed. Native 539 cases/2,623 values matched on three Java platforms. These controls do not establish reported 1.1.2 equivalence or binary/discrete calibration.",
-    "project_adapter_available": false,
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/AllelicSeriesCli.java",
+    "implementation_scope": "AllelicSeries tests whether the effects of rare coding variants within a gene vary across functional classes. Java runs the COAST-SS burden, allelic SKAT and omnibus summary tests. The original R adapters run COAST-SS and individual-level COAST and produce marginal statistics and LD from individual data. The qualified CRAN releases are 0.1.1.2 and 0.1.1.5.",
+    "validation_note": "Align allele orientation, variant IDs, sample IDs and annotation definitions before fitting. Missing LD invokes an identity matrix, and a missing variant class can produce a zero coefficient and SE. Check the component results when the omnibus remains reportable after an allelic SKAT failure. For the independent GEUVADIS analysis, 445 participants supplied LDLR expression and nine retained missense variants. Both release-specific COAST and COAST-SS omnibus P values were 1. SKIP3 identifies a missing input or R dependency or an unavailable original option. FAIL2 identifies invalid data or an unreportable model. Verify allele counts, phenotype coding and the named issue in WARNINGS.md before rerunning in a fresh output directory.",
+    "project_adapter_available": true,
     "development_candidate_available": true,
     "development_candidate": "tools/literature/allelicseries0112/batch.py",
     "development_candidate_sha256": "eed501f52f69de21028116cbe8a155edf7b7781d053213073e76adb727266d8d",
@@ -44301,25 +44301,54 @@
     "development_adapter_cli": "python tools/literature/allelicseries0112/batch.py --provider READY-provider --function COASTSS --arguments-rds aligned-gene-requests.rds --allow-analysis --out NEW-output",
     "native_candidate_component": "src/main/java/org/jlinalg/genetics/AllelicSeries0112.java",
     "available_candidate_versions": [
-      "0.1.1.2"
+      "0.1.1.2",
+      "0.1.1.5"
     ],
     "reported_version_unresolved": "1.1.2",
     "paper_build_equivalence_proven": false,
-    "workflow_validation": "../allelicseries0112-batch-development/VALIDATION.json",
-    "source_role_coverage": "palette-allelic-role-coverage.json",
-    "new_scoped_integration_credit": 0,
+    "workflow_validation": "docs/literature/allelicseries/CATALOG-SCOPE.json",
+    "source_role_coverage": "docs/literature/allelicseries/SOURCE-ROLES.json",
+    "new_scoped_integration_credit": 1,
     "paper_role_coverage": {
-      "P204": "P204 reports AllelicSeries 1.1.2; exact equivalence to the separately tested 0.1.1.2 candidate is unresolved. The candidate provides unchanged original R exports, batch execution and native Java summary burden components. No reported-edition substitution or catalog credit. Read PALETTE_ALLELIC_CATALOG.md. The reported 1.1.2 edition remains unresolved. The separately selected 0.1.1.2 candidate supplies original R exports and a batch adapter, plus native Java summary burden components. COAST/SKAT-O remain upstream R. This is a quantitative-trait method; binary/discrete calibration, author preprocessing, ancestry models and paper runtime benchmarks are not established by this implementation."
+      "P204": "Figure 5 reports 108 associations across 64 genes and four lipid traits. The public MVP-only reanalysis had at least three eligible variants for 68 of these pairs, and 33 passed the paper's per-trait threshold. It used ancestry-specific MVP summary statistics, public coding annotations and identity LD. The original combined UK Biobank/MVP analysis used UK Biobank LD. P204 reports version 1.1.2. Its exact correspondence to the archived 0.1.1.2 release remains unresolved."
     },
     "uncovered_roles": [
-      "Reported1.1.2 edition and author runtime/settings",
-      "Author input preparation, allele/variant alignment, annotation and LD provenance",
-      "Binary/discrete trait calibration and ancestry-specific model validation",
-      "Paper20K-gene performance and biological reproduction"
+      "Exact paper-reported 1.1.2 artifact and analysis settings",
+      "UK Biobank/MVP/TOPMed author-specific joint individual inputs, annotations and LD",
+      "Binary or discrete calibration and ancestry-specific model validation",
+      "Published genome-wide runtime and all original study gene tests"
     ],
     "superseded_coverage_notes": [
-      "P204 reports AllelicSeries 1.1.2; exact equivalence to the separately tested 0.1.1.2 candidate is unresolved. The candidate provides unchanged original R exports, batch execution and native Java summary burden components. No reported-edition substitution or catalog credit. Read PALETTE_ALLELIC_CATALOG.md."
-    ]
+      "P204 reports AllelicSeries 1.1.2; exact equivalence to the separately tested 0.1.1.2 candidate is unresolved. The candidate provides unchanged original R exports, batch execution and native Java summary burden components. No reported-edition substitution or catalog credit. Read PALETTE_ALLELIC_CATALOG.md.",
+      "The reported AllelicSeries 1.1.2 edition remains missing. Explicit 0.1.1.2 candidate: unchanged original R single-call and batch exports, including COAST/COASTSS/SKAT-O; selected native Java summary burden components are separate. Requires the ready private Linux/WSL R 4.5.3 provider; the Python entry point is source, not a standalone JAR. Quantitative traits, aligned supplied inputs and original model limitations apply. No 20K-gene benchmark or author preprocessing is reproduced. Read PALETTE_ALLELIC_CATALOG.md and ALLELICSERIES0112_BATCH.md."
+    ],
+    "public_commands": [
+      "allelic-series summary",
+      "allelic-series original-summary",
+      "allelic-series original-genotype",
+      "allelic-series original-sumstats"
+    ],
+    "native_commands": [
+      "allelic-series summary"
+    ],
+    "upstream_commands": [
+      "allelic-series original-summary",
+      "allelic-series original-genotype",
+      "allelic-series original-sumstats"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "qualified_source_releases": [
+      "0.1.1.2",
+      "0.1.1.5"
+    ],
+    "historical_development_validation": "../allelicseries0112-batch-development/VALIDATION.json",
+    "historical_source_role_coverage": "palette-allelic-role-coverage.json",
+    "current_qualification": "docs/literature/allelicseries/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/allelicseries/SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/allelicseries/README.md",
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "velociraptor",

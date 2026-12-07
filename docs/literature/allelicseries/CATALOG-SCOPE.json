@@ -1,0 +1,76 @@
+{
+  "evidence_commit": "5c11299663ccc59f160052e1af4f01705954100c",
+  "evidence_sha256": {
+    "BUILD.json": "4e737a3abc2f751307353e8eec161e25a0b961f06f00ccd932be21895d0214b7",
+    "SOURCE-ROLES.json": "f260b57cb13e807fd98123b9d917f745b6ab70e2b6087f4cee60a13fd3a0807a",
+    "ADAPTER-HUMAN.json": "8b6cd246b5a29f29e824da81381a53a1c06928fc26de4da46043638a53605afd",
+    "ADAPTER-HUMAN-RETENTION.json": "b5ab02437f165162d4ed38f76a2817dffae144167b0d54f2a31c00a0268de579",
+    "ADAPTER-DIAGNOSTICS.json": "13ba9385dd0bba5606a1ee131a12045077330d450cf2616a6b438c817b87196d",
+    "ADAPTER-REFERENCES.json": "fef66cc6675d02795fd425f85415cd51f4b3b0887d41c7507d654e12b995863e",
+    "ORIGINAL-RUNTIME.json": "f8b441ce957a4bdc6637fdad4e927192b9592e1586880514e1a4f57d2bf36e94",
+    "ORIGINAL-SOURCE-TESTS.json": "10e91a69a4184d7ebbc20947e5d6329df7e5282ae6aa16a693dabea6ac9a4e58",
+    "ORIGINAL-ORACLES.json": "bbcfa258982f3d2488a9f889c2acf826021ae00858f714b12b0c31e468810ea9",
+    "ORIGINAL-REFERENCES.json": "232afdb26c01cd37dc5eafbade38f37c21976a630ae30e13d339bb03cc9a7822",
+    "ORIGINAL-COMPARISON.json": "feb173eed180e76af36c2bd14bfab8f0b651c0525885391b55c870621061e90d",
+    "NATIVE-COMPARISON.json": "352200e597e3e40425d696a7096de3f7bf9de5ee8c2cfa969586f7060ff50a9c",
+    "STUDY-FIGURES.json": "5eeaf8a592ec8e160429ca574fd109b2ca3b0803d7dba4fc5dd3d784ab072826",
+    "STUDY-MVP-VALIDATION.json": "a42fb5b5fa98704aebc90da16d9d43e7fdeb703a1cdef73bed0cff68e2469904",
+    "STUDY-MVP-SOURCES.json": "ee24f45fc4850a9673bc5c3f413c5def7526ef8aec9d94a6360ef2467534088c",
+    "STUDY-PRIVATE-RETENTION.json": "31ac97a8a533d99f60327f9e125c70eb4858dedd0d5fe7f5ee42e77e0894d90c",
+    "STUDY-FIGURE5.tsv": "0add75047d687d3a9da9cac3903a4edfaeda81232a1c41d996f5bc7f62ba53b0",
+    "README.md": "ebed68feb480a010d4c10dfbd5d6a83fa7821c9a2ae9944978802305458a912d",
+    "NATIVE.md": "8ddda7a50a325f4aea7827f7a5a0aacb52c7180537bfc8f5d549144d46790197",
+    "ADAPTER.md": "4db522b459700714d6f9ee1a558d00bf6889fd9fbe33b9f7019c43f36b33ad2a",
+    "ORIGINAL.md": "68dbcbe1dfbfe31046293371c9eb1f45661d1e1379f5938e662db26d81d7d6dc",
+    "PAPERS.md": "f42d3ebdf84d5061e9d799eadf1bbd9d94aea467cdc827d74bc1b678dfd525b2"
+  },
+  "jar_sha256": "c32b255cba1dafb3f27bf6c70a7d90420ca1ee2db99949c062400ccf0f58f01f",
+  "jar_bytes": 252361606,
+  "source_commit": "6d17003176996b0d5505809646130d8411e4edb1",
+  "public_commands": [
+    "allelic-series summary",
+    "allelic-series original-summary",
+    "allelic-series original-genotype",
+    "allelic-series original-sumstats"
+  ],
+  "native_commands": [
+    "allelic-series summary"
+  ],
+  "upstream_commands": [
+    "allelic-series original-summary",
+    "allelic-series original-genotype",
+    "allelic-series original-sumstats"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 348,
+    "native": 113,
+    "upstream": 235,
+    "missing_labels": 210,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "eaa4e0e2518d2042c75cf3b6fa32a00c70e2b05e",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P204"
+  ],
+  "paper_build_equivalence_proven": false,
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P204"
+  ],
+  "implementation_scope": "AllelicSeries tests whether the effects of rare coding variants within a gene vary across functional classes. Java runs the COAST-SS burden, allelic SKAT and omnibus summary tests. The original R adapters run COAST-SS and individual-level COAST and produce marginal statistics and LD from individual data. The qualified CRAN releases are 0.1.1.2 and 0.1.1.5.",
+  "required_actions": "Align allele orientation, variant IDs, sample IDs and annotation definitions before fitting. Missing LD invokes an identity matrix, and a missing variant class can produce a zero coefficient and SE. Check the component results when the omnibus remains reportable after an allelic SKAT failure. For the independent GEUVADIS analysis, 445 participants supplied LDLR expression and nine retained missense variants. Both release-specific COAST and COAST-SS omnibus P values were 1. SKIP3 identifies a missing input or R dependency or an unavailable original option. FAIL2 identifies invalid data or an unreportable model. Verify allele counts, phenotype coding and the named issue in WARNINGS.md before rerunning in a fresh output directory.",
+  "paper_notes": {
+    "P204": "Figure 5 reports 108 associations across 64 genes and four lipid traits. The public MVP-only reanalysis had at least three eligible variants for 68 of these pairs, and 33 passed the paper's per-trait threshold. It used ancestry-specific MVP summary statistics, public coding annotations and identity LD. The original combined UK Biobank/MVP analysis used UK Biobank LD. P204 reports version 1.1.2. Its exact correspondence to the archived 0.1.1.2 release remains unresolved."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

@@ -1,3 +1,17 @@
+# AllelicSeries COAST-SS and P204 lipid associations
+
+250 papers · 579 named tools · 348 validated families (113 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 210 missing labels.
+
+AllelicSeries tests whether the effects of rare coding variants within a gene vary across functional classes. Java runs the COAST-SS burden, allelic SKAT and omnibus summary tests. The original R adapters run COAST-SS and individual-level COAST and produce marginal statistics and LD from individual data. The qualified CRAN releases are 0.1.1.2 and 0.1.1.5. P204 Figure 5 reports 108 associations across 64 genes and four lipid traits. The public MVP-only reanalysis had at least three eligible variants for 68 of these pairs, and 33 passed the paper's per-trait threshold. It used ancestry-specific MVP summary statistics, public coding annotations and identity LD. The original combined UK Biobank/MVP analysis used UK Biobank LD. P204 reports version 1.1.2. Its exact correspondence to the archived 0.1.1.2 release remains unresolved.
+
+**Warnings and required actions**
+
+Align allele orientation, variant IDs, sample IDs and annotation definitions before fitting. Missing LD invokes an identity matrix, and a missing variant class can produce a zero coefficient and SE. Check the component results when the omnibus remains reportable after an allelic SKAT failure. For the independent GEUVADIS analysis, 445 participants supplied LDLR expression and nine retained missense variants. Both release-specific COAST and COAST-SS omnibus P values were 1. SKIP3 identifies a missing input or R dependency or an unavailable original option. FAIL2 identifies invalid data or an unreportable model. Verify allele counts, phenotype coding and the named issue in WARNINGS.md before rerunning in a fresh output directory.
+
+[Command and comparison results](../../literature/allelicseries/README.md)
+
+---
+
 # ashr adaptive shrinkage and P244 platelet enrichments
 
 250 papers · 579 named tools · 347 validated families (112 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 211 missing labels.
@@ -3250,7 +3264,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | ABI SDS software | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | AdmixturePlotter | 1 | missing | Explicitly named alongside ADMIXTURE in P002;separate implementation and helper-specific settings remain open. |
 | Alistat | 1 | missing | A tested implementation of this paper's workflow remains pending. |
-| AllelicSeries / COAST-SS | 1 | missing | The reported AllelicSeries 1.1.2 edition remains missing. Explicit 0.1.1.2 candidate: unchanged original R single-call and batch exports, including COAST/COASTSS/SKAT-O; selected native Java summary burden components are separate. Requires the ready private Linux/WSL R 4.5.3 provider; the Python entry point is source, not a standalone JAR. Quantitative traits, aligned supplied inputs and original model limitations apply. No 20K-gene benchmark or author preprocessing is reproduced. Read PALETTE_ALLELIC_CATALOG.md and ALLELICSERIES0112_BATCH.md. |
+| AllelicSeries / COAST-SS | 1 | native-subset-validated | AllelicSeries tests whether the effects of rare coding variants within a gene vary across functional classes. Java runs the COAST-SS burden, allelic SKAT and omnibus summary tests. The original R adapters run COAST-SS and individual-level COAST and produce marginal statistics and LD from individual data. The qualified CRAN releases are 0.1.1.2 and 0.1.1.5. |
 | AmpliconClassifier | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | AnnotationHub | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
 | APEX | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
