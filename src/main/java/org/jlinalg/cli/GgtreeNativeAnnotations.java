@@ -18,6 +18,8 @@ final class GgtreeNativeAnnotations {
     record Tile(String label,String variable,String value,double x,double y,double width,double height,String fill) {
         boolean missing() { return absent(value); }
     }
+    record Legend(String title,Scale scale) { }
+    final List<Legend> legends=new ArrayList<>();
     List<String> names = List.of();
     String[][] values;
     final List<Tile> tiles=new ArrayList<>();
@@ -84,7 +86,9 @@ final class GgtreeNativeAnnotations {
             }
             if (rows.size()>usedKeys.size()) warnings.add((rows.size()-usedKeys.size())+" metadata keys did not match a node.");
             if (color>=0) {
-                Scale scale=new Scale(Arrays.asList(hues),"#132B43","#56B1F7","#7F7F7F");
+                List<String> tipValues=Arrays.stream(layout.rows).filter(GgtreeNative.Row::tip).map(n -> hues[n.node()-1]).toList();
+                Scale scale=new Scale(tipValues,"#132B43","#56B1F7","#7F7F7F");
+                legends.add(new Legend("Tip colour · "+opts.get("tip-colour"),scale));
                 tipColours=new String[hues.length];
                 for (var n:layout.rows) if (n.tip()) tipColours[n.node()-1]=scale.colour(hues[n.node()-1]);
             }
@@ -123,6 +127,8 @@ final class GgtreeNativeAnnotations {
             if (matchedTips<tips.size()) warnings.add((tips.size()-matchedTips)+" tips have no heatmap row. Their tiles retain missing values.");
             if (matchedTips<rows.size()) warnings.add((rows.size()-matchedTips)+" heatmap row names did not match tips.");
             Scale scale=new Scale(training,"#00FF00","#FF0000","none");
+            if (matchedTips<tips.size()) scale.hasMissing=true;
+            legends.add(new Legend("Heatmap value",scale));
             for (int col=1;col<header.size();col++) for (var tip:tips) {
                 String[] raw=rows.get(tip.label());
                 String value=raw==null || absent(raw[col])?"NA":raw[col];
@@ -139,16 +145,17 @@ final class GgtreeNativeAnnotations {
         }
     }
 
-    private static final class Scale {
-        final Map<String,String> levels=new HashMap<>();
+    static final class Scale {
+        final Map<String,String> levels=new LinkedHashMap<>();
         final GgraphGradient.Lab low,high;
         final String missing;
         double min=Double.POSITIVE_INFINITY,max=Double.NEGATIVE_INFINITY;
-        boolean continuous=true;
+        boolean continuous=true,hasMissing;
         Scale(List<String> values,String low,String high,String missing) {
             this.low=GgraphGradient.Lab.from(low);this.high=GgraphGradient.Lab.from(high);this.missing=missing;
             TreeSet<String> categories=new TreeSet<>();
-            for (String s:values) if (!absent(s)) {
+            for (String s:values) {
+                if (absent(s)) { hasMissing=true;continue; }
                 categories.add(s);
                 try {
                     double x=GgraphGradient.value(s);
@@ -160,6 +167,7 @@ final class GgtreeNativeAnnotations {
                 for (String s:categories) levels.put(s,hue(15+360.0*i++/categories.size()));
             }
         }
+        String at(double fraction) { return low.interpolate(high,fraction); }
         String colour(String s) {
             if (absent(s)) return missing;
             if (!continuous) return levels.get(s);
@@ -167,7 +175,7 @@ final class GgtreeNativeAnnotations {
             if (Double.isNaN(x)) return missing;
             double fraction=x==Double.POSITIVE_INFINITY?1:x==Double.NEGATIVE_INFINITY?0:
                     GgraphGradient.zeroRange(min,max)?.5:(x-min)/(max-min);
-            return low.interpolate(high,fraction);
+            return at(fraction);
         }
         /** R grDevices HCL default hue palette (C=100,L=65), D65, sRGB with fixup. */
         private static String hue(double angle) {

@@ -60,6 +60,24 @@ class GgtreeNativeTest {
         assertEquals("0.0",find(dir.resolve("nodes.tsv"),"node","3")[5]);
         assertEquals("root",find(dir.resolve("nodes.tsv"),"node","3")[9]);
     }
+    @Test void legendsKeepActualColoursAndLabelConstantOrMissingTrainingValues() throws Exception {
+        Path tree=Files.writeString(dir.resolve("tree"),"(a:1,b:2);");
+        Path heat=Files.writeString(dir.resolve("matrix"),"label\ttrait\na\t5\nb\t5\n");
+        Path meta=Files.writeString(dir.resolve("meta"),"label\tcategory\na\tX\nb\tY\n");
+        GgtreeNative.run(tree,Map.of("heatmap",heat.toString(),"metadata",meta.toString(),"tip-colour","category"),dir);
+        var doc=DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(dir.resolve("figure.svg").toFile());
+        var groups=doc.getElementsByTagName("g");
+        assertEquals(2,groups.getLength());
+        var first=javax.xml.xpath.XPathFactory.newInstance().newXPath();
+        assertEquals("#F8766D",first.evaluate("//rect[@class='legend-swatch' and @data-value='X']/@fill",doc));
+        assertEquals(find(dir.resolve("heatmap.tsv"),"label","a")[7],
+                first.evaluate("//rect[@class='legend-swatch' and @data-value='5.0']/@fill",doc));
+        assertEquals("0",first.evaluate("count(//rect[@class='legend-ramp'])",doc));
+        Files.writeString(heat,"label\ttrait\na\tNA\nb\tNA\n");
+        GgtreeNative.run(tree,Map.of("heatmap",heat.toString()),dir);
+        doc=DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(dir.resolve("figure.svg").toFile());
+        assertEquals("none",first.evaluate("//rect[@data-value='No finite values']/@fill",doc));
+    }
     @Test void rejectsMultipleTreesAndConflictingLabelFlags() throws Exception {
         Path tree=Files.writeString(dir.resolve("tree"),"(a:1,b:2);(c:1,d:2);");
         assertThrows(IOException.class,()->GgtreeNative.run(tree,Map.of(),dir));

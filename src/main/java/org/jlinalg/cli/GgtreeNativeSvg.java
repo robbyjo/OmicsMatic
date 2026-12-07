@@ -4,6 +4,9 @@ package org.jlinalg.cli;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
@@ -23,6 +26,57 @@ final class GgtreeNativeSvg {
         double x(double v) { return 35+(v-min)*dx; }
         double y(double v) { return height-35-(v-.5)*dy; }
     }
+    private record Swatch(String label,String fill,double x,double y) { }
+    private record Guide(GgtreeNativeAnnotations.Legend legend,double top,List<Swatch> swatches) { }
+
+    private static int textWidth(String value) { return 9*value.codePointCount(0,value.length()); }
+
+    private static List<Guide> guides(GgtreeNativeAnnotations a,int width,int top) {
+        List<Guide> result=new ArrayList<>();
+        for (var legend:a.legends) {
+            var scale=legend.scale();
+            int x=35,y=top+23;
+            List<Swatch> swatches=new ArrayList<>();
+            List<Map.Entry<String,String>> labels=new ArrayList<>(scale.levels.entrySet());
+            if (scale.continuous && Double.isFinite(scale.min) && scale.min==scale.max)
+                labels.add(Map.entry(Double.toString(scale.min),scale.colour(Double.toString(scale.min))));
+            if (scale.continuous && Double.isFinite(scale.min) && scale.min!=scale.max) x+=310;
+            if (scale.hasMissing || (scale.continuous && !Double.isFinite(scale.min)))
+                labels.add(Map.entry(scale.continuous && !Double.isFinite(scale.min) ? "No finite values" : "Missing",scale.missing));
+            for (var entry:labels) {
+                int span=40+textWidth(entry.getKey());
+                if (x>35 && x+span>width-20) { x=35;y+=23; }
+                swatches.add(new Swatch(entry.getKey(),entry.getValue(),x,y));
+                x+=span;
+            }
+            result.add(new Guide(legend,top,swatches));
+            top=y+35;
+        }
+        return result;
+    }
+
+    private static void drawGuide(XMLStreamWriter w,Guide guide) throws XMLStreamException {
+        var scale=guide.legend.scale();
+        w.writeStartElement("g");attrs(w,"class","legend","data-scale",guide.legend.title());
+        text(w,guide.legend.title(),35,guide.top,"start","black","legend-title");
+        if (scale.continuous && Double.isFinite(scale.min) && scale.min!=scale.max) {
+            int steps=64;
+            for (int i=0;i<=steps;i++) {
+                w.writeEmptyElement("rect");
+                attrs(w,"class","legend-ramp","x",""+(35+3*i),"y",""+(guide.top+9),"width","3.1","height","10",
+                        "fill",scale.at(i/(double)steps));
+            }
+            text(w,Double.toString(scale.min),35,guide.top+34,"start","black","legend-minimum");
+            text(w,Double.toString(scale.max),230,guide.top+34,"end","black","legend-maximum");
+        }
+        for (var s:guide.swatches) {
+            w.writeEmptyElement("rect");attrs(w,"class","legend-swatch","data-value",s.label,"x",""+s.x,"y",""+(s.y-10),
+                    "width","13","height","11","fill",s.fill,"stroke","#777777","stroke-width",".6");
+            text(w,s.label,s.x+18,s.y,"start","black","legend-label");
+        }
+        w.writeEndElement();
+    }
+
     static void write(Path file,GgtreeNative.Layout g,GgtreeNativeAnnotations a,boolean labels) throws IOException {
         Frame f=new Frame(g,a);
         try (var out=Files.newBufferedWriter(file)) {
@@ -32,7 +86,17 @@ final class GgtreeNativeSvg {
                 int labelChars=0;
                 if (labels) for (String value:a.display) if (value!=null) labelChars=Math.max(labelChars,value.codePointCount(0,value.length()));
                 int canvasWidth=Math.max(960,930+9*labelChars);
-                attrs(w,"width",""+canvasWidth,"height",""+f.height,"viewBox","0 0 "+canvasWidth+" "+f.height,
+                for (var legend:a.legends) {
+                    canvasWidth=Math.max(canvasWidth,80+textWidth(legend.title()));
+                    for (String s:legend.scale().levels.keySet()) canvasWidth=Math.max(canvasWidth,100+textWidth(s));
+                }
+                List<Guide> guides=guides(a,canvasWidth,f.height+12);
+                int canvasHeight=f.height;
+                for (var guide:guides) {
+                    canvasHeight=(int)guide.top+48;
+                    for (var sw:guide.swatches) canvasHeight=Math.max(canvasHeight,(int)sw.y+16);
+                }
+                attrs(w,"width",""+canvasWidth,"height",""+canvasHeight,"viewBox","0 0 "+canvasWidth+" "+canvasHeight,
                         "font-family","sans-serif","font-size","11");
                 w.writeStartElement("title");w.writeCharacters("Rectangular phylogenetic tree");w.writeEndElement();
                 w.writeEmptyElement("rect");attrs(w,"width","100%","height","100%","fill","white");
@@ -65,6 +129,7 @@ final class GgtreeNativeSvg {
                     if (labels && s!=null && !s.isEmpty() && !s.equals("NA"))
                         text(w,s,f.x(a.hasHeatmap?f.max:n.x())+4,f.y(n.y())+3,"start",a.tipColours==null?"black":a.tipColours[i],"tip-label");
                 }
+                for (var guide:guides) drawGuide(w,guide);
                 w.writeEndElement();
             } finally { w.close(); }
         } catch (XMLStreamException e) { throw new IOException("Could not write ggtree vector figure",e); }
