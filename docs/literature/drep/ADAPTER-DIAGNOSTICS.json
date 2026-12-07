@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "producer_sha256": "4d02cad7777991d5790c1a6b45065737272f558b23e8fb6155fc500556782175",
+  "release": "2.6.2",
+  "source_sdist_sha256": "8f5f65f4d20a84bdd79a869a181575a867c18847d4348e86d7845677d7faf6b1",
+  "cases": [
+    {
+      "name": "missing-runtime",
+      "operation": "compare-original",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "status": "skipped",
+      "products": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml"
+      ],
+      "warning_checked": "bin/python"
+    },
+    {
+      "name": "wrong-entry-script",
+      "operation": "compare-original",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "status": "skipped",
+      "products": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml"
+      ],
+      "warning_checked": "unmodified PyPI"
+    },
+    {
+      "name": "missing-assembly",
+      "operation": "compare-original",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "status": "skipped",
+      "products": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml"
+      ],
+      "warning_checked": "Genome FASTA"
+    },
+    {
+      "name": "duplicate-assembly-id",
+      "operation": "compare-original",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "status": "failed",
+      "products": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml"
+      ],
+      "warning_checked": "Duplicate genome basename"
+    },
+    {
+      "name": "conflicting-quality-settings",
+      "operation": "dereplicate-original",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "status": "failed",
+      "products": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml"
+      ],
+      "warning_checked": "conflicts"
+    },
+    {
+      "name": "unsupported-fastani-coverage",
+      "operation": "compare-original",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "status": "failed",
+      "products": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml"
+      ],
+      "warning_checked": "only larger"
+    },
+    {
+      "name": "original-malformed-quality-table",
+      "operation": "dereplicate-original",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "status": "failed",
+      "products": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml",
+        "runtime-probe.log",
+        "runtime.log"
+      ],
+      "warning_checked": "did not finish"
+    },
+    {
+      "name": "source-zero-exit-incomplete",
+      "operation": "compare-original",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "status": "failed",
+      "products": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml",
+        "runtime-probe.log",
+        "runtime.log"
+      ],
+      "warning_checked": "exit 0",
+      "original_process_exit": 0,
+      "technical_control": "Disposable Mash shim changes the original self-distance to 0.2. The unmodified dRep squareform error handler exits zero before writing scientific results."
+    },
+    {
+      "name": "real-relative-fasta-space-path",
+      "operation": "compare-original",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "status": "completed",
+      "products": [
+        "analysis-status.json",
+        "data_tables",
+        "figures",
+        "manifest.yaml",
+        "runtime-probe.log",
+        "runtime.log",
+        "warnings.txt"
+      ],
+      "warning_checked": null,
+      "retained_genomes": 2,
+      "secondary_clusters": 1,
+      "source_tables_readback": {
+        "Bdb.csv": "9d7e22af2267509078c6d7274f354c530c6bf81503221acfc0e9b3de5b8d3615",
+        "Cdb.csv": "0769b0cd876ae09327a2ed8150277bb6111683a120a3f82df8a35442857e509e",
+        "Mdb.csv": "ad5485b8f983dc6c44cd78dbcb27e5527f8f4d73793abc38ce5e399cbb8ec12e",
+        "Ndb.csv": "2a8c7ad769ac178b74e29e44e45b7d3fae6d58353845780c6ceb102e745ffe34"
+      }
+    },
+    {
+      "name": "checkm-not-installed",
+      "operation": "dereplicate-original",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "status": "skipped",
+      "products": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml",
+        "runtime-probe.log"
+      ],
+      "warning_checked": "Install checkm"
+    }
+  ],
+  "input_genomes_sha256": {
+    "PCC7942.fna": "49785d1244f4be5c526c613cd6bbcd8373aaec1f5a98fe827ee99f636df32ed9",
+    "PCC6301.fna": "4a8e4b5dd49145f014cc3eb27f9b8e60a6d236db2689b00b40567fdff965140b"
+  },
+  "input_bytes_unchanged": true
+}

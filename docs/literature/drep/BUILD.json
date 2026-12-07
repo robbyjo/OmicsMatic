@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "7543cccd660d332ba59481cebe994f1d6cb66381",
+  "jar_sha256": "4d02cad7777991d5790c1a6b45065737272f558b23e8fb6155fc500556782175",
+  "jar_bytes": 251870866,
+  "implementation_files": {
+    "src/main/java/org/jlinalg/cli/DrepCli.java": "41d6d2edc0cd5f5cce6060ce1747c33afd5157385f5c77d5172245933d884195",
+    "src/main/java/org/jlinalg/cli/DrepClustering.java": "ae5445175a504b738ee61ea91e5783ea1305674f2d9647c86b4bde0e506ff705",
+    "src/main/java/org/jlinalg/cli/DrepNativeCli.java": "8b773488ba3a5c10b09af9dfdfccc9c35d8730ec17f7457e263f5180a1e5884d",
+    "src/main/java/org/jlinalg/cli/DrepOriginal.java": "2c65f943fc612ac64488c93ddc8909ac489dc1656f0ef4afaebb4881d3be2ba4",
+    "src/main/java/org/jlinalg/cli/DrepOutputs.java": "85f35e105aa04496c994d65c5fef1a212cd61b93c7be10b8ed4a06857320a470",
+    "src/test/java/org/jlinalg/cli/DrepCliTest.java": "276bb28e416b1869411478c82289170739035b8250c6383c9af44562fcbb969a",
+    "src/test/java/org/jlinalg/cli/DrepNativeTest.java": "521473d93a7a1b1e1f36d1ad6a57f19e5301f2cff2d8c63ab4441c12d5fb7d65",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "bd8e2aed31072adc9ae41eda4bdf4067cb88902789d6be67275011f9309a13e0"
+  },
+  "packaged_entry_sha256": {
+    "org/jlinalg/cli/DrepCli.class": "ffbb05822178478a6b879e9270ebaaeaa2b543969ed746fdd5aa9288b5d16e98",
+    "org/jlinalg/cli/DrepClustering$Group.class": "9297abce4f3b82ac8a9b328b14b6d01c91301977695b42f88eb4d9d6c4ec4374",
+    "org/jlinalg/cli/DrepClustering$Merge.class": "001400afa01d08d17e5b174527fdc1ee67dcf1bfa6e7e672166ea034ceca36d2",
+    "org/jlinalg/cli/DrepClustering$Pair.class": "f573f1475736f6a466e9dbbbb9a86b9f5ca7f8eb4424f6c2ff71572bba26cd10",
+    "org/jlinalg/cli/DrepClustering$Visit.class": "3a89f06f5c8bcf2ff19793c72db7382ae11e61d7ef26403a57d3e18de9ca26ba",
+    "org/jlinalg/cli/DrepClustering$Visitor.class": "8ff40008752151bc85dcd13382dd661febcb6d2c357a61845bb6ee7f8c0e7b1b",
+    "org/jlinalg/cli/DrepClustering.class": "8917fe24f47143b819a84a575219f93ab2e22ff835311cc0cd03671312820761",
+    "org/jlinalg/cli/DrepNativeCli$Assembly.class": "0dcab42b16afb530d4aac659517468530d295d0554de607812b028f7e1c06759",
+    "org/jlinalg/cli/DrepNativeCli$Choice.class": "5076ad208055522d876d9ecb9021f14a4869dc173e08884536b4a1fa6e703a68",
+    "org/jlinalg/cli/DrepNativeCli.class": "587c146fad97c0443c0208405cb362c2dc01f57ebc50a6920ad692cf8d9321ba",
+    "org/jlinalg/cli/DrepOriginal$Genome.class": "058c229b68c939989f03aefd0f14e576c88f54ea52196679c3d03452a1a089f9",
+    "org/jlinalg/cli/DrepOriginal.class": "6f5fd59ee0a09dbee5e857da52d66b0c96d0c0efa9d0f94e9c0f9ec4bf5e03b8",
+    "org/jlinalg/cli/DrepOutputs$Row.class": "b12a7534ef822598168aae18baf29c9cbffa12a9bb69ec9cbbd7388d4475fe8e",
+    "org/jlinalg/cli/DrepOutputs.class": "541ec57f5a368d1091ba6e189d5c6f05670d07d4e8060e2e06d4ad56cdffa713",
+    "org/jlinalg/cli/JLinAlgCli.class": "5daefbd7331d83de18116d6b466eba1aa51e1dfb27e82a1bcd628c499d7af09b"
+  },
+  "packaged_commands": [
+    "genome-info",
+    "filter",
+    "primary-clusters",
+    "secondary-clusters",
+    "choose",
+    "compare-original",
+    "dereplicate-original"
+  ],
+  "targeted_tests": {
+    "org.jlinalg.cli.DrepCliTest": [
+      "originalDefaultsDifferFromLaterReleases()",
+      "readsRelativeFastaAndPreservesBasenames()",
+      "rejectsMalformedOrIneffectiveParameters()",
+      "secondaryRosterMustCoverWithinClusterPairsOnly()",
+      "missingRuntimeExitsThreeAndPublishesOnlyDiagnostic()"
+    ],
+    "org.jlinalg.cli.DrepNativeTest": [
+      "strictN50AndQuotedGenomeNamesFollowTheHistoricalRelease()",
+      "primaryUsesSourceFloatPrecisionAndValidatesSymmetry()",
+      "suppliedFastaCompletesQualityTableAndSuppliesRepresentativeInputs()",
+      "chooseUsesCliWeightsAndFirstClusterOrderForTiesAndMissingScores()",
+      "missingReciprocalMissingGenomeAndMissingFileLeaveOnlyDiagnostics()",
+      "secondaryUsesDirectedCoverageAndSelfComparisonsAndSingletonZero()",
+      "cutoffsIncludeEqualityAndZeroDisablesTheOriginalContaminationFilter()"
+    ]
+  },
+  "total_tests": 12,
+  "unit_and_regression_test_counts": {
+    "org.jlinalg.cli.DrepCliTest": 5,
+    "org.jlinalg.cli.DrepNativeTest": 7
+  },
+  "windows_checks": [
+    {
+      "operation": "genome-info",
+      "exit": 0,
+      "status": "completed",
+      "checked_product": "genomeInformation.csv"
+    },
+    {
+      "operation": "compare-original",
+      "exit": 3,
+      "status": "skipped",
+      "checked_product": null
+    },
+    {
+      "operation": "dereplicate-original",
+      "exit": 2,
+      "status": "failed",
+      "checked_product": null
+    }
+  ],
+  "windows_linkage_cases": 24,
+  "linux_adapter_diagnostics": 10,
+  "input_genomes_sha256": {
+    "PCC7942.fna": "49785d1244f4be5c526c613cd6bbcd8373aaec1f5a98fe827ee99f636df32ed9",
+    "PCC6301.fna": "4a8e4b5dd49145f014cc3eb27f9b8e60a6d236db2689b00b40567fdff965140b"
+  },
+  "release": "dRep 2.6.2",
+  "release_license": "MIT",
+  "source_sdist_sha256": "8f5f65f4d20a84bdd79a869a181575a867c18847d4348e86d7845677d7faf6b1",
+  "hosted_actions_used": false,
+  "validation_platforms": "Native Windows JAR and authorized Linux original runtime. Original Linux replay and exact ANI method comparisons are recorded separately.",
+  "java": [
+    "openjdk version \"21.0.4\" 2024-07-16 LTS",
+    "OpenJDK Runtime Environment Temurin-21.0.4+7 (build 21.0.4+7-LTS)",
+    "OpenJDK 64-Bit Server VM Temurin-21.0.4+7 (build 21.0.4+7-LTS, mixed mode, sharing)"
+  ],
+  "rebuild": "gradlew test --tests org.jlinalg.cli.Drep*Test executableJar --offline"
+}
