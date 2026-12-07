@@ -1,3 +1,17 @@
+# DEXSeq and the P201 differential transcript usage analysis
+
+250 papers · 579 named tools · 350 validated families (115 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 208 missing labels.
+
+DEXSeq tests differential exon or transcript usage. The Java commands prepare feature counts and within-gene alternatives, calculate exact per-gene q-values, summarize isoform fractions and evaluate published switches. The original Bioconductor adapter fits the negative-binomial model and supports the P201 transcript workflow, including robust abundance correction when covariates are supplied. P201 All 509 released transcript–contrast rows were checked. The strict switch criteria pass 506 using printed values, with three on the rounded dIF boundary. All 9,639 listed exon coordinates match Ensembl 110. The raw participant counts require approved EGA access. A separate six-sample GEUVADIS analysis checked 646 measured transcripts in 195 genes against independent original R fits.
+
+**Warnings and required actions**
+
+Use the complete tested feature family and the intended count-based contrast. P201 rounds estimated counts and turns off independent filtering. Undefined isoform fractions and unavailable p-values remain visible. Inspect robust-regression nonconvergence before interpreting corrected fractions. SKIP3 identifies missing software, a release mismatch or missing inputs. FAIL2 identifies invalid keys, confounded conditions or a failed fit. Read WARNINGS.md and runtime.log and rerun in a new output directory.
+
+[Command and comparison results](../../literature/dexseq/README.md)
+
+---
+
 # eQTLEnrichment and the P153 human eQTL benchmark
 
 250 papers · 579 named tools · 349 validated families (114 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 209 missing labels.

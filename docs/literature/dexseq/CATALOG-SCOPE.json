@@ -1,0 +1,79 @@
+{
+  "evidence_commit": "400adab23fcb06452388d04f003a1ad703d9bc9f",
+  "evidence_sha256": {
+    "BUILD.json": "b714fae133f3f61bb98fbb40027ac185759ab1f7f327a48c19df2c4594e54016",
+    "SOURCE-ROLES.json": "6dd7103ce4d766010a1b9530225dad9f5bedb580320be8bf7e961e74215ff397",
+    "NATIVE-COMPARISON.json": "6bb0d30ef1467e112acc9c51d520bfa630c0477f6ec996418daccfc5abaebf4c",
+    "NATIVE-RETENTION.json": "6da8a3614f7163ada8f2d35ce6e42a9a0b4c13a6f2c3ce8f2c4eef22603b8ff9",
+    "NATIVE-REFERENCE.json": "bb83e6c198bbb68c39413a5eec00d696da9658ef2297318130cbbd55e9b1b8da",
+    "ADAPTER-DIAGNOSTICS.json": "74e5f628bf1a63d9ab396e3428a482f444f96ca81365b3921f308b84ea1ac686",
+    "ADAPTER-GEUVADIS.json": "d7a470da01128f212bf126c12a10b336f9c9d793578c4f17231381493220a594",
+    "ADAPTER-IDENTIFIERS.json": "aaf5cf550061d1741c225d492adae04e8956eac8714dbef12d326f665b7264d1",
+    "ADAPTER-PRIVATE-RETENTION.json": "4418ee17c1df41932d5aa7d628134afa58ce20235d8e3259463944ea5987d513",
+    "ADAPTER-REFERENCES.json": "313e5ec02873fc2daa585dd2714d74446bec99c21b46612f210986a4ca4fb1df",
+    "ORIGINAL-RUNTIME.json": "9560377be03a94a2ad798caa1a455cfb5d16df3f0190fba06499a3f8d966e9d7",
+    "ORIGINAL-COMPARISON.json": "cf062e720c34ac9aa41adeefbd56d007ed5154f2ae788d2d347c0a8c1a944676",
+    "ORIGINAL-REFERENCES.json": "5c2e400863a06c0893cc77ec4b7eb9a84de04dedfdea6e4f2eaf0e2ecb7e7c2a",
+    "ORIGINAL-SCIENCE.json": "8437a2c856ff4041b33dd315f79333d7f2048a488b7aaa19d296613e7c0bfa50",
+    "ORIGINAL-SOURCE-TESTS.json": "30048859fdb9e83d7b08ccd3ab31a313901e0881a07cfe9997cf0354b456db75",
+    "STUDY-TABLES.json": "3a2fe8ff64c7c7cb6a2435b22b403ad360a7e5d7655d93778efb9755865e9cac",
+    "STUDY-NATIVE.json": "45b9137b4712c902a5ea3dd455585e0bb25a036d7e1fd7fc6c936071dfa66712",
+    "STUDY-PRIVATE-RETENTION.json": "da6414cb81bab0975e1a602a185d479a4e9332ace4dcff8db6c40020bf7f1b36",
+    "STUDY-REFERENCES.json": "56be3a760bb46ce00d423fbb4a18f61c350fd2edb14c91e41a50b8615dd484c9",
+    "README.md": "d7fdfaf9a00d8396ab740cfd3d719edcc701cc65e2ffdbdc0670fd17ae57ff66",
+    "NATIVE.md": "6d5febd919c5e219c1e810147ccfae8abafb9cd3d2b27bc4a40544fe7d8bfc21",
+    "ADAPTER.md": "684f9090a535913d3df7fa028fd08cd1707f158295f4048ad0079fab629aa85e",
+    "ORIGINAL.md": "6c44ed5d9d4a98eb1f8b619cdbe3710a0a5b4a885264756f11b241dae284a04d",
+    "PAPERS.md": "ba9cf863c1ecc3c3ed10e8eedb9591887664a32e80568b7a75076ee4e33a2625"
+  },
+  "jar_sha256": "58b659504967bfac3615b47b9d4a9c9bfebd1bface8d5576c842e392a06ebfd3",
+  "jar_bytes": 252477981,
+  "source_commit": "df97bfe2b0ed72a40286487a84288fdc37f5687d",
+  "public_commands": [
+    "dexseq prepare-counts",
+    "dexseq per-gene-qvalue",
+    "dexseq usage",
+    "dexseq switches",
+    "dexseq original"
+  ],
+  "native_commands": [
+    "dexseq prepare-counts",
+    "dexseq per-gene-qvalue",
+    "dexseq usage",
+    "dexseq switches"
+  ],
+  "upstream_commands": [
+    "dexseq original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 350,
+    "native": 115,
+    "upstream": 235,
+    "missing_labels": 208,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "6a8f1c25d258d8c16c53ebcd3cf389e8acd4f2da",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P201"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P201"
+  ],
+  "implementation_scope": "DEXSeq tests differential exon or transcript usage. The Java commands prepare feature counts and within-gene alternatives, calculate exact per-gene q-values, summarize isoform fractions and evaluate published switches. The original Bioconductor adapter fits the negative-binomial model and supports the P201 transcript workflow, including robust abundance correction when covariates are supplied.",
+  "required_actions": "Use the complete tested feature family and the intended count-based contrast. P201 rounds estimated counts and turns off independent filtering. Undefined isoform fractions and unavailable p-values remain visible. Inspect robust-regression nonconvergence before interpreting corrected fractions. SKIP3 identifies missing software, a release mismatch or missing inputs. FAIL2 identifies invalid keys, confounded conditions or a failed fit. Read WARNINGS.md and runtime.log and rerun in a new output directory.",
+  "paper_notes": {
+    "P201": "All 509 released transcript–contrast rows were checked. The strict switch criteria pass 506 using printed values, with three on the rounded dIF boundary. All 9,639 listed exon coordinates match Ensembl 110. The raw participant counts require approved EGA access. A separate six-sample GEUVADIS analysis checked 646 measured transcripts in 195 genes against independent original R fits."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

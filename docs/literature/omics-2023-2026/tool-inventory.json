@@ -40764,20 +40764,50 @@
     "name": "DEXSeq",
     "pattern": "(?<![A-Za-z0-9_])(?:DEXSeq)(?![A-Za-z0-9_])",
     "role": "Differential exon usage",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/DexSeqCli.java",
+    "coverage_note": "DEXSeq tests differential exon or transcript usage. The Java commands prepare feature counts and within-gene alternatives, calculate exact per-gene q-values, summarize isoform fractions and evaluate published switches. The original Bioconductor adapter fits the negative-binomial model and supports the P201 transcript workflow, including robust abundance correction when covariates are supplied.",
     "paper_count": 1,
     "papers": [
       "P201"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access.",
-    "validation_note": "The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access.",
-    "source_role_qualification": "docs/literature/isotwas/SOURCE-ROLES.json",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/DexSeqCli.java",
+    "implementation_scope": "DEXSeq tests differential exon or transcript usage. The Java commands prepare feature counts and within-gene alternatives, calculate exact per-gene q-values, summarize isoform fractions and evaluate published switches. The original Bioconductor adapter fits the negative-binomial model and supports the P201 transcript workflow, including robust abundance correction when covariates are supplied.",
+    "validation_note": "Use the complete tested feature family and the intended count-based contrast. P201 rounds estimated counts and turns off independent filtering. Undefined isoform fractions and unavailable p-values remain visible. Inspect robust-regression nonconvergence before interpreting corrected fractions. SKIP3 identifies missing software, a release mismatch or missing inputs. FAIL2 identifies invalid keys, confounded conditions or a failed fit. Read WARNINGS.md and runtime.log and rerun in a new output directory.",
+    "source_role_qualification": "docs/literature/dexseq/SOURCE-ROLES.json",
     "source_roles_reviewed": 1,
-    "current_documentation": "docs/literature/isotwas/STUDY-ROLES.md"
+    "current_documentation": "docs/literature/dexseq/README.md",
+    "superseded_coverage_notes": [
+      "The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access."
+    ],
+    "public_commands": [
+      "dexseq prepare-counts",
+      "dexseq per-gene-qvalue",
+      "dexseq usage",
+      "dexseq switches",
+      "dexseq original"
+    ],
+    "native_commands": [
+      "dexseq prepare-counts",
+      "dexseq per-gene-qvalue",
+      "dexseq usage",
+      "dexseq switches"
+    ],
+    "upstream_commands": [
+      "dexseq original"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/dexseq/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P201": "All 509 released transcript–contrast rows were checked. The strict switch criteria pass 506 using printed values, with three on the rounded dIF boundary. All 9,639 listed exon coordinates match Ensembl 110. The raw participant counts require approved EGA access. A separate six-sample GEUVADIS analysis checked 646 measured transcripts in 195 genes against independent original R fits."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "liftover-r-workflow",

@@ -88728,12 +88728,20 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d30dfc56247a8da5cc95a3e940944049dda26897aa2f282c2ffd554e7c8cc2e3",
-        "use_summary": "The authors applied DEXSeq to transcripts within genes in pairwise population comparisons. Their IST_DEX helper fit a differential-usage model after filtering and abundance adjustment and selected switches by isoform-fraction difference and adjusted P value.",
+        "use_summary": "Used DEXSeq in the authors’ IST_DEX workflow to test within-gene transcript usage between Korowai, Mentawai and Sumba. The source rounded transcript counts, fitted a sample- and covariate-adjusted feature interaction model, disabled independent filtering, and selected isoforms with adjusted p < 0.05 and absolute dIF > 0.1.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/ (section: Subjects, material, and methods / Isoform switching analyses)",
-        "implementation_scope_note": "The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access.",
+        "implementation_scope_note": "All 509 released transcript–contrast rows were checked. The strict switch criteria pass 506 using printed values, with three on the rounded dIF boundary. All 9,639 listed exon coordinates match Ensembl 110. The raw participant counts require approved EGA access. A separate six-sample GEUVADIS analysis checked 646 measured transcripts in 195 genes against independent original R fits.",
         "source_role_qualification": {
-          "record": "docs/literature/isotwas/SOURCE-ROLES.json",
-          "attribution": "study methods"
+          "record": "docs/literature/dexseq/SOURCE-ROLES.json",
+          "role": "Applied DEXSeq through the IST_DEX helper to compare isoform usage across three Indonesian populations.",
+          "reported_version": null,
+          "qualified_release": "1.58.0",
+          "methods_paragraphs": [
+            12
+          ],
+          "references": [
+            "bib47"
+          ]
         },
         "evidence_source_kind": "primary-jats",
         "version_reported": null,
