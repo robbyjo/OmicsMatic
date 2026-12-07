@@ -1,3 +1,17 @@
+# MEGAHIT read assembly and contig filtering
+
+250 papers · 579 named tools · 340 validated families (105 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 218 missing labels.
+
+MEGAHIT assembles short reads into contigs. Native Java reads FASTA/FASTQ, filters contigs by length, and finalizes existing intermediate contigs. The original adapter assembles reads with the archived 1.1.4 and 1.2.9 distributions. P037 Published quality tables independently identify 118 participants and 707 sequenced/pseudoaligned count pairs. The archived 1.1.4 release reports 1.1.3. The paper supplied no executable checksum. P054 All 1,715 released contigs from ten Danish soil archaeal MAGs passed the reported length cutoff. All 20 original and native filter outputs matched byte for byte. The published 10,042 whole assemblies remain a separate historical result.
+
+**Warnings and required actions**
+
+Select the historical release explicitly and supply the original read-layer or contig-layer inputs for the command. Contig filtering verifies an existing assembly. SKIP3 identifies missing software or files and FAIL2 reports invalid input, a failed run or incomplete outputs.
+
+[Command and comparison results](../../literature/megahit/README.md)
+
+---
+
 # MetaBAT2 contig depth and binning
 
 250 papers · 579 named tools · 339 validated families (104 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 219 missing labels.
@@ -3094,7 +3108,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MAJIQ | 2 | upstream-adapter-validated | Licensed MAJIQ V3 builds splice graphs and quantifies per-sample PSI. Java extracts retained-intron identifiers and PSI following the Geuvadis study script. MAJIQTL and the MAJIQ-CAT portal have separate pending records. |
 | MapMyCells | 2 | upstream-adapter-validated | MapMyCells runs Allen's v1.5.5 hierarchical mapper from an H5AD query, reference statistics and markers. Java summarizes assignments, confidence and runners-up. The packaged and original software agreed on all 40,000 taxonomic assignments in Allen's example, the P018 and P158 RNA queries, and the P158 control ATAC gene-activity query. |
 | MAPS | 2 | native-subset-validated | Native Java prepares AND and XOR model tables from chromosome-specific PLAC-seq contact files, genomic features and one-dimensional enrichment peaks. It filters fitted contacts, groups nearby bin pairs, classifies peak clusters and writes BEDPE interactions with cluster summits. The original programs support both preparation and peak formatting, and fit positive Poisson or negative binomial regressions separately for each chromosome and anchor class. |
-| MEGAHIT | 2 | missing | A tested implementation of this paper's workflow remains pending. |
+| MEGAHIT | 2 | native-subset-validated | MEGAHIT assembles short reads into contigs. Native Java reads FASTA/FASTQ, filters contigs by length, and finalizes existing intermediate contigs. The original adapter assembles reads with the archived 1.1.4 and 1.2.9 distributions. |
 | MetaBAT2 | 2 | native-subset-validated | MetaBAT2 groups contigs by sequence composition and optional abundance. Native Java computes depth from alignments and summarizes contig depth within bins. The original 2.12.1 adapter runs the JGI depth program and MetaBAT2 binning. |
 | MetaboAnalyst | 2 | upstream-adapter-validated | Native two-group protein t-tests and published-table threshold checks, with an upstream MetaboAnalyst workflow for imputation, normalization and release-specific test behavior. |
 | MetaSTAAR | 2 | upstream-adapter-validated | MetaSTAAR 0.9.6.3 cohort null models, score statistics, sparse trait-weighted LD and annotation-weighted rare-variant meta-analysis. |

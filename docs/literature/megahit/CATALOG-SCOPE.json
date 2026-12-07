@@ -1,0 +1,64 @@
+{
+  "jar_sha256": "c335effb5b858eef6e7c3d3d5e22fdf5fb799c151a20462b9ecfb49eab4eae72",
+  "jar_bytes": 251959156,
+  "source_commit": "a3d499cacf3729c29dbb238df838478297368160",
+  "evidence_sha256": {
+    "BUILD.json": "91777d3002bf8114e9839d174a8fabe761480ac114968d6a3f0c4b1aa7c7581f",
+    "NATIVE-COMPARISON.json": "77df4502060edc0998c50a99d1d68147c314c6efb375dade02d01941a732882e",
+    "ADAPTER-DIAGNOSTICS.json": "9d2f553d37708bc05c658f2886134a7765a81aa4cbc44ce3cc6aa5aecebb3002",
+    "ORIGINAL-COMPARISON.json": "4e2c350da8fd7ad6ce67d7214199203b6c7a26e1ad449c7122c611f01c4feffe",
+    "ORIGINAL-RUNTIME.json": "18b4aab9628c635b78e438d8b8a83b54918652084842cbbadd498e5cf6f81d0b",
+    "ORIGINAL-REFERENCES.json": "a0b16bcd395a8dc13eef901395474d5aaba396113db9aa9ed31749dd0ec5944b",
+    "SOURCE-ROLES.json": "2039322b9e776bd1763df893db7cfa6fba9e200ed45e47416ebdb3cfa8c3f8a2",
+    "STUDY-COMPARISON.json": "8d69e22c17613c67f15a919787f77b4580c7de6e6a7d7ad1710c3671222ec87f",
+    "STUDY-REFERENCES.json": "987ec99347de7bf11ff7ee18db5deda762beb213347f0002110450c2e8a64300"
+  },
+  "public_commands": [
+    "megahit read-stat",
+    "megahit filter-contigs",
+    "megahit finalize",
+    "megahit assemble-original"
+  ],
+  "native_commands": [
+    "megahit read-stat",
+    "megahit filter-contigs",
+    "megahit finalize"
+  ],
+  "upstream_commands": [
+    "megahit assemble-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 340,
+    "native": 105,
+    "upstream": 235,
+    "missing_labels": 218,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "bbaf6831ba9c40ad8fa1989b2835196e181a655c",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P037",
+    "P054"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P037",
+    "P054"
+  ],
+  "implementation_scope": "MEGAHIT assembles short reads into contigs. Native Java reads FASTA/FASTQ, filters contigs by length, and finalizes existing intermediate contigs. The original adapter assembles reads with the archived 1.1.4 and 1.2.9 distributions.",
+  "required_actions": "Select the historical release explicitly and supply the original read-layer or contig-layer inputs for the command. Contig filtering verifies an existing assembly. SKIP3 identifies missing software or files and FAIL2 reports invalid input, a failed run or incomplete outputs.",
+  "paper_notes": {
+    "P037": "Published quality tables independently identify 118 participants and 707 sequenced/pseudoaligned count pairs. The archived 1.1.4 release reports 1.1.3. The paper supplied no executable checksum.",
+    "P054": "All 1,715 released contigs from ten Danish soil archaeal MAGs passed the reported length cutoff. All 20 original and native filter outputs matched byte for byte. The published 10,042 whole assemblies remain a separate historical result."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
