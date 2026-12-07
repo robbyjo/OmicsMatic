@@ -1,0 +1,73 @@
+{
+  "jar_sha256": "fad87acbc9d5558e71623a23186ee4938c47e992182d2ede2d0d74a1d874bdfb",
+  "cases": {
+    "binary-gck": {
+      "exit_code": 0,
+      "status": "completed",
+      "direct_output_sha256": "80e9a296e45743a982a5756386a10836cffb94e06b0f61cfdb084359cab751ac",
+      "rows": 5,
+      "combined_p": "1.16318229244926e-21"
+    },
+    "continuous-npc1l1": {
+      "exit_code": 0,
+      "status": "completed",
+      "direct_output_sha256": "ffeaf6a1ffa5499d3b1676f5b365368f7a17182d88665a8faaf7c3512dc85768",
+      "rows": 10,
+      "combined_p": "1.62177381806128e-05"
+    },
+    "gene-absent-in-panel": {
+      "exit_code": 0,
+      "status": "completed-with-warnings",
+      "direct_output_sha256": "80e9a296e45743a982a5756386a10836cffb94e06b0f61cfdb084359cab751ac",
+      "rows": 5,
+      "combined_p": "1.16318229244926e-21"
+    },
+    "ancestry-no-mask": {
+      "exit_code": 2,
+      "status": "failed",
+      "action": "FAIL2. No requested mask produced a reportable association. The release can emit Cauchy=0.5 after all mask tests fail. Inspect upstream-results.tsv, mask-coverage.tsv and runtime.log. Check the input files and runtime.log, then retry with a new --out.",
+      "observed_unreportable_original_combined_p": "0.5"
+    },
+    "entirely-absent-gene": {
+      "exit_code": 2,
+      "status": "failed",
+      "action": "FAIL2. Meta-SAIGE R process exited 1; see runtime.log. Check the input files and runtime.log, then retry with a new --out."
+    },
+    "wrong-chromosome": {
+      "exit_code": 2,
+      "status": "failed",
+      "action": "FAIL2. Meta-SAIGE R process exited 1; see runtime.log. Check the input files and runtime.log, then retry with a new --out."
+    },
+    "absent-ld": {
+      "exit_code": 3,
+      "status": "skipped",
+      "action": "SKIP3. Restore per-gene LD files for the requested genes and verify the ld_prefix in each cohort row.. Restore the named input or runtime, then retry with a new --out."
+    },
+    "standard-skat": {
+      "exit_code": 3,
+      "status": "skipped",
+      "action": "SKIP3. Install the authors' leelabsg/SKAT fork and provide its library with --r-library. The loaded SKAT lacks Met_SKAT_Get_Pvalue_Hybrid.. Restore the named input or runtime, then retry with a new --out."
+    },
+    "missing-source": {
+      "exit_code": 3,
+      "status": "skipped",
+      "action": "SKIP3. Publication release v1.0 R source (--source) needs a readable file at /tmp/omicsmatic-meta-saige-adapter-20261207/packaged/absent.R. Restore the named input or runtime, then retry with a new --out."
+    },
+    "wrong-source": {
+      "exit_code": 3,
+      "status": "skipped",
+      "action": "SKIP3. Restore R/MetaSAIGE.R from leelabsg/META_SAIGE tag v1.0, SHA-256 44040683b19dc1e7f6f0275e76618c7a3c0efbb6334ef2046fcd84bab24f4a44, and pass --source. Restore the named input or runtime, then retry with a new --out."
+    },
+    "missing-rscript": {
+      "exit_code": 3,
+      "status": "skipped",
+      "action": "SKIP3. Rscript could not be started. Install R or select its executable using --rscript. Cannot run program \"/tmp/omicsmatic-meta-saige-adapter-20261207/packaged/absent-Rscript\" (in directory \"/tmp/omicsmatic-meta-saige-adapter-20261207/packaged/.jlinalg-followup-103558416175083222\"): Exec failed, error: 2 (No such file or directory) . Restore the named input or runtime, then retry with a new --out."
+    },
+    "timeout": {
+      "exit_code": 2,
+      "status": "failed",
+      "action": "FAIL2. Original Meta-SAIGE exceeded --timeout-seconds=1. Check the input files and runtime.log, then retry with a new --out."
+    }
+  },
+  "status": "PASS"
+}
