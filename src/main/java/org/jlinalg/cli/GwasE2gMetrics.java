@@ -43,17 +43,26 @@ final class GwasE2gMetrics {
         row.put(COMMON, Long.toString(common));
         row.put(BACKGROUND, Long.toString(background));
         writeRate(row, "recall", hits, variants, z);
-        double enrichment = (hits / (double) variants) / (common / (double) background);
+        Enrichment stats = enrichment(hits, variants, common, background, z);
+        row.put("enrichment", number(stats.ratio()));
+        row.put("SE_log_enr", number(stats.se()));
+        row.put("CI_enr_low", number(stats.low()));
+        row.put("CI_enr_high", number(stats.high()));
+        row.put("p_enr", number(stats.p()));
+    }
+
+    record Enrichment(double ratio, double se, double low, double high, double p) { }
+
+    /** Shared equations from GWAS_E2G and eQTLEnrichment, including the strict upper tail. */
+    static Enrichment enrichment(double hits, double variants, double common, double background, double z) {
+        double ratio = (hits / variants) / (common / background);
         // The original puts only the first term inside the square root.
-        double se = Math.sqrt(((variants - hits) / (double) hits) / variants)
-                + ((background - common) / (double) common) / background;
-        row.put("enrichment", number(enrichment));
-        row.put("SE_log_enr", number(se));
-        row.put("CI_enr_low", number(Math.exp(Math.log(enrichment) - z * se)));
-        row.put("CI_enr_high", number(Math.exp(Math.log(enrichment) + z * se)));
-        // phyper(q, ..., lower.tail=FALSE) tests X strictly greater than q.
-        row.put("p_enr", number(HyperGeometric.cumulative(hits, variants, background,
-                (double) hits + common, false, false)));
+        double se = Math.sqrt(((variants - hits) / hits) / variants)
+                + ((background - common) / common) / background;
+        double p = Double.isNaN(hits + variants + common + background) ? Double.NaN
+                : HyperGeometric.cumulative(hits, variants, background, hits + common, false, false);
+        return new Enrichment(ratio, se, Math.exp(Math.log(ratio) - z * se),
+                Math.exp(Math.log(ratio) + z * se), p);
     }
 
     static void bonferroni(List<Map<String,String>> family) {
