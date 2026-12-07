@@ -130,6 +130,8 @@ public final class JLinAlgCli {
                 return RseqcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("pybigwig"))
                 return PyBigWigCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("drep"))
+                return DrepCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("finestructure"))
                 return FineStructureCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("admixtools2"))
@@ -863,6 +865,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar column-normality --help
               java -jar omicsmatic-<version>.jar rsem-tools --help
               java -jar omicsmatic-<version>.jar cell-embed --help
+              java -jar omicsmatic-<version>.jar drep --help
               java -jar omicsmatic-<version>.jar sequence-qc --help
               java -jar omicsmatic-<version>.jar sequence-tools --help
               java -jar omicsmatic-<version>.jar alignment-tools --help
