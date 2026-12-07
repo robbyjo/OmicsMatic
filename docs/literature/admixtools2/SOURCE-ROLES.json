@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "articles_checked": 250,
+  "xml_corpus_sha256": "343bb17f6647d54861bd7e9137046c3e0490910038b6a511c6628b13191f8eb5",
+  "applied": {
+    "P071": {
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+      "paragraph_index": 36,
+      "section": "Methods / Demographic modelling with qpGraph",
+      "paragraph_sha256": "cb093ccdc126cb68bc16247b303c441ccba81e3a8062c231083837af0406c184",
+      "citation": "CR79",
+      "reviewed_role": "Applied automated graph searches with and without constraints on the number of admixture events. The original C qpGraph analysis is described in the same paragraph.",
+      "matched_text": "findGraphs",
+      "reported_package_version": null
+    },
+    "P180": {
+      "pmcid": "PMC11739871",
+      "doi": "10.1016/j.ajhg.2024.10.022",
+      "xml_sha256": "da52d87762688261114ecbab2ed96ddd482f7cf2c6ec4b1360e0df9f2051eb8a",
+      "paragraph_index": 19,
+      "section": "Material and methods / Population genomic analyses",
+      "paragraph_sha256": "ab1ebf36e51ee24cd0ce31fc13d6edc8f0e9ded2ac8b9b70ae82207321aa5650",
+      "citation": "bib59",
+      "reviewed_role": "Used qpGraph and find_graph for the graph analysis, qpAdm for a two-source model and qpWave to assess source distinguishability.",
+      "matched_text": "ADMIXTOOLS2",
+      "reported_package_version": null
+    }
+  },
+  "primary_hits": {
+    "P071": {
+      "matched_sections": [
+        "body"
+      ],
+      "citations": [
+        "CR79"
+      ],
+      "repository_links_in_attributes": 0
+    },
+    "P180": {
+      "matched_sections": [
+        "body"
+      ],
+      "citations": [
+        "bib59"
+      ],
+      "repository_links_in_attributes": 0
+    }
+  },
+  "related_method_refs": {
+    "P002": [
+      "CR88"
+    ],
+    "P025": [
+      "CR20"
+    ],
+    "P041": [
+      "CR36"
+    ],
+    "P071": [
+      "CR75"
+    ],
+    "P149": [
+      "CR84"
+    ],
+    "P180": [
+      "bib44"
+    ]
+  },
+  "listed_only": {
+    "P025": {
+      "reported_package_version": "2.0.0",
+      "scope": "Reporting Summary, physical page 1, lists lowercase admixtools version 2.0.0 separately from the original binary programs. An operation using the R implementation is not identified.",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11839475.1/41586_2024_8420_MOESM2_ESM.pdf",
+      "document_sha256": "97b2c21de91e37c7404a2be0bbe05e97734c43c14030b203208e5a41e02ebcbd"
+    }
+  },
+  "other_roles": {
+    "P041": "Version 5.1 names the original C programs. A bibliographic superscript after the package name in the supplement does not identify the R package.",
+    "P002": "Bibliographic citation of the original method article only.",
+    "P149": "Cites the original f3 method. The executable is unspecified."
+  },
+  "supplement_screen": {
+    "source": "docs/literature/admixtools/SUPPLEMENT-SCREEN.json",
+    "sha256": "be9fac686767fe26ffe63a35a6f9c43a9c2cc3c8b727637740fed1c856af23b9",
+    "documents": 17,
+    "pages": 513,
+    "optical_pages": 28
+  },
+  "historical_releases": "P071 and P180 do not specify an R package version. The tested public repository tag v2.0.1 installs R package version 2.0.0."
+}
