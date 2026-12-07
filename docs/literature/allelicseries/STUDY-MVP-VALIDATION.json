@@ -1,0 +1,191 @@
+{
+  "status": "PASS",
+  "jar_sha256": "c32b255cba1dafb3f27bf6c70a7d90420ca1ee2db99949c062400ccf0f58f01f",
+  "source_profile": "AllelicSeries 0.1.1.2; publication gives v1.1.2",
+  "annotated_reference": "gnomAD genomes 3.1.2, GRCh38, PASS; GENCODE v35 capture targets",
+  "author_genome_wide_threshold": 2.856653145175113e-06,
+  "reported_UKB_MVP_pairs": 108,
+  "pairs_testable_on_public_MVP_only": 68,
+  "packaged_executions": 136,
+  "independent_direct_R_executions": 68,
+  "MVP_only_significant_at_paper_threshold": 33,
+  "traits": {
+    "Cholesterol": {
+      "study_pairs": 21,
+      "tested": 15,
+      "below_three": 6,
+      "MVP_only_omnibus_at_paper_threshold": 7,
+      "MVP_only_omnibus_P_below_0.05": 14,
+      "missing_one_or_more_annotation_categories": 13,
+      "complete_GWAS_file_rows": 19721985,
+      "matched_allele_gene_pairs_before_MAF": 237,
+      "qualified_trait_gene_alleles": 125,
+      "qualified_effects_recoded_to_genomic_ALT": 125
+    },
+    "HDL": {
+      "study_pairs": 41,
+      "tested": 26,
+      "below_three": 15,
+      "MVP_only_omnibus_at_paper_threshold": 14,
+      "MVP_only_omnibus_P_below_0.05": 24,
+      "missing_one_or_more_annotation_categories": 21,
+      "complete_GWAS_file_rows": 19720257,
+      "matched_allele_gene_pairs_before_MAF": 352,
+      "qualified_trait_gene_alleles": 185,
+      "qualified_effects_recoded_to_genomic_ALT": 185
+    },
+    "LDL": {
+      "study_pairs": 22,
+      "tested": 13,
+      "below_three": 9,
+      "MVP_only_omnibus_at_paper_threshold": 5,
+      "MVP_only_omnibus_P_below_0.05": 11,
+      "missing_one_or_more_annotation_categories": 11,
+      "complete_GWAS_file_rows": 19719728,
+      "matched_allele_gene_pairs_before_MAF": 223,
+      "qualified_trait_gene_alleles": 120,
+      "qualified_effects_recoded_to_genomic_ALT": 120
+    },
+    "Triglycerides": {
+      "study_pairs": 24,
+      "tested": 14,
+      "below_three": 10,
+      "MVP_only_omnibus_at_paper_threshold": 7,
+      "MVP_only_omnibus_P_below_0.05": 11,
+      "missing_one_or_more_annotation_categories": 9,
+      "complete_GWAS_file_rows": 19720967,
+      "matched_allele_gene_pairs_before_MAF": 246,
+      "qualified_trait_gene_alleles": 127,
+      "qualified_effects_recoded_to_genomic_ALT": 127
+    }
+  },
+  "published_potentially_novel_HDL_genes_MVP_only": {
+    "BAHCC1": {
+      "status": "does_not_meet_original_screen_threshold",
+      "variants": 6
+    },
+    "CREB3L3": {
+      "status": "passes_original_screen_threshold",
+      "variants": 3
+    },
+    "GYS2": {
+      "status": "does_not_meet_original_screen_threshold",
+      "variants": 4
+    },
+    "HBB": {
+      "status": "passes_original_screen_threshold",
+      "variants": 3
+    },
+    "ROCK2": {
+      "status": "does_not_meet_original_screen_threshold",
+      "variants": 3
+    }
+  },
+  "direct_R_vs_packaged_original": {
+    "pval": {
+      "comparisons": 272,
+      "max_absolute_error": 4.996003610813204e-16,
+      "max_scaled_error": 4.996003610813204e-16,
+      "max_absolute_error_at": [
+        "LDL/APOB",
+        "baseline",
+        1
+      ],
+      "max_scaled_error_at": [
+        "LDL/APOB",
+        "baseline",
+        1
+      ],
+      "max_log10_error": 3.552713678800501e-15,
+      "max_log10_error_at": [
+        "HDL/APOA5",
+        "baseline"
+      ]
+    },
+    "beta": {
+      "comparisons": 272,
+      "max_absolute_error": 2.220446049250313e-15,
+      "max_scaled_error": 2.0428216997272877e-15,
+      "max_absolute_error_at": [
+        "HDL/SCARB1",
+        "base",
+        2
+      ],
+      "max_scaled_error_at": [
+        "HDL/SCARB1",
+        "base",
+        2
+      ]
+    },
+    "se": {
+      "comparisons": 272,
+      "max_absolute_error": 4.85722573273506e-17,
+      "max_scaled_error": 4.85722573273506e-17,
+      "max_absolute_error_at": [
+        "Cholesterol/ABCA1",
+        "sum",
+        4
+      ],
+      "max_scaled_error_at": [
+        "Cholesterol/ABCA1",
+        "sum",
+        4
+      ]
+    }
+  },
+  "packaged_original_vs_native": {
+    "pval": {
+      "comparisons": 272,
+      "max_absolute_error": 2.7597986829858145e-13,
+      "max_scaled_error": 2.7597986829858145e-13,
+      "max_absolute_error_at": [
+        "Triglycerides/ACACB",
+        "omni",
+        4
+      ],
+      "max_scaled_error_at": [
+        "Triglycerides/ACACB",
+        "omni",
+        4
+      ],
+      "max_log10_error": 4.808373576636882e-06,
+      "max_log10_error_at": [
+        "HDL/LPL",
+        "allelic_skat"
+      ]
+    },
+    "beta": {
+      "comparisons": 272,
+      "max_absolute_error": 2.7755575615628914e-17,
+      "max_scaled_error": 2.7755575615628914e-17,
+      "max_absolute_error_at": [
+        "Cholesterol/ABCA1",
+        "sum",
+        4
+      ],
+      "max_scaled_error_at": [
+        "Cholesterol/ABCA1",
+        "sum",
+        4
+      ]
+    },
+    "se": {
+      "comparisons": 272,
+      "max_absolute_error": 6.938893903907228e-18,
+      "max_scaled_error": 6.938893903907228e-18,
+      "max_absolute_error_at": [
+        "HDL/BBS2",
+        "sum",
+        4
+      ],
+      "max_scaled_error_at": [
+        "HDL/BBS2",
+        "sum",
+        4
+      ]
+    }
+  },
+  "component_threshold_decision_disagreements": 0,
+  "public_source_effect_orientation": "All retained effect alleles in this regional extraction were genomic REF. AF was complemented and beta negated to refer to the annotated genomic ALT; SE remained unchanged.",
+  "limits": "Study-selected gene-trait pairs, public MVP EUR inverse-normal mean longitudinal traits, identity LD, alternative transcript annotation. The original longitudinal choice, UKB variant inputs and in-sample LD were unavailable."
+}
