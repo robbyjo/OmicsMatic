@@ -22,6 +22,12 @@ List one original JSON file per line in the replicate manifest. Relative paths a
 
 `combined.json` uses the original `mixer_figures.py combine` field names. The table of `ci` entries gives the mean, median, population standard deviation, minimum and maximum across replicate point estimates. The shared-effect concordance is calculated separately for every replicate before aggregation. The command also aggregates available QQ, power and PDF arrays, retains the replicate power curves and converts each bivariate brute-force likelihood grid to shared-variant counts. For univariate fits, model-selection values give the infinitesimal model’s information criterion minus the mixture model’s. For bivariate fits with an overlap grid, each contrast compares the fitted model to either the minimum or maximum overlap. Missing model comparisons appear as JSON null. [Original replicate aggregation](https://github.com/precimed/mixer/blob/ae2bd1c43d3c4b1e006fe2025c38b1dfacb1e87b/precimed/mixer/figures.py)
 
+## Sample size for discovery saturation
+
+`mixer power --input model.json --threshold 0.9 --out power` reads a univariate MiXeR test result or combined replicate result. For each supplied discovery-yield curve, it interpolates the fraction of SNP heritability explained by genome-wide significant variants at the current sample size. It also inverts the curve to estimate the sample size needed for the specified target fraction. Both operations interpolate linearly in log10(sample size), as in the original plotting function. The default target is 90%. [Original power plot calculation](https://github.com/precimed/mixer/blob/ae2bd1c43d3c4b1e006fe2025c38b1dfacb1e87b/precimed/mixer/figures.py)
+
+Read the central estimate in `power.tsv`. A combined input produces the projection from its mean curve, plus a population standard deviation calculated from the separate replicate projections. `power-replicates.tsv` records those individual values. A missing curve is skipped. If the target or current sample size lies outside the supplied curve, the command reports a failure and names the quantity. Supply a curve spanning the requested value. These sample-size estimates depend on the fit, reference and hypothesis threshold used to generate the curve.
+
 ## Published summary tables
 
 ```sh
