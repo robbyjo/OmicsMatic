@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "scope": "Independent public GEUVADIS LCL expression on five Ensembl release 110 event classes. The 115 P201 whole-blood TPMs were unavailable.",
+  "samples": [
+    {
+      "sample": "ERR188021",
+      "transcript_rows": 200401,
+      "quant_bytes": 2876807,
+      "quant_sha256": "2d82342c724832c19b2cd528a204ad7013a047d38287ebb393427a24e564003c",
+      "command_sha256": "c945a2c913c6d377818809fca70696c3df5fcc30fd0e8eaae28fe91454937b0b"
+    },
+    {
+      "sample": "ERR188088",
+      "transcript_rows": 200401,
+      "quant_bytes": 2728467,
+      "quant_sha256": "1568713a7f15d8b749717442bc5f7e6dbd3adb187be180b1e98a5dcb23c73994",
+      "command_sha256": "02cd01b900bb05c9e05bfd7a472a9b70aedd796da7587d5793eda8576a467fe3"
+    }
+  ],
+  "normalized_ids": 200401,
+  "source_package": "Bioconductor tximportData 1.42.0",
+  "unchanged_ids": 0,
+  "source_release": "SUPPA2 2.3",
+  "controls": {
+    "exact": {
+      "class_counts": {
+        "SE": {
+          "events": 56820,
+          "events_missing_transcript": 56820
+        },
+        "A3": {
+          "events": 24202,
+          "events_missing_transcript": 24202
+        },
+        "A5": {
+          "events": 21641,
+          "events_missing_transcript": 21641
+        },
+        "MX": {
+          "events": 10349,
+          "events_missing_transcript": 10349
+        },
+        "RI": {
+          "events": 10555,
+          "events_missing_transcript": 10555
+        }
+      },
+      "unique_denominator_transcripts": 163798,
+      "missing_unique_transcripts": 163798,
+      "matched_unique_transcripts": 0,
+      "missing_transcripts_sha256": "d97a3d32a8250d58d9aec85a9e45ad0de657ee30a072f0efdb3ac0ec731043e5",
+      "focal_event": {
+        "id": "ENSG00000197959;SE:1:172308839-172323329:172323340-172379018:+",
+        "inclusion": [
+          "ENST00000627582"
+        ],
+        "total": [
+          "ENST00000355305",
+          "ENST00000367731",
+          "ENST00000485254",
+          "ENST00000627582"
+        ],
+        "missing": [
+          "ENST00000355305",
+          "ENST00000367731",
+          "ENST00000485254",
+          "ENST00000627582"
+        ],
+        "finite_psi": 0
+      },
+      "maximum_absolute_error": {
+        "psi": 0.0,
+        "event_tpm": 0.0
+      }
+    },
+    "ensembl-stable": {
+      "class_counts": {
+        "SE": {
+          "events": 56820,
+          "events_with_all_transcripts": 30847,
+          "zero_denominator_cells": 12074,
+          "finite_psi_cells": 49620,
+          "events_missing_transcript": 25973
+        },
+        "A3": {
+          "events": 24202,
+          "events_with_all_transcripts": 12694,
+          "zero_denominator_cells": 4616,
+          "events_missing_transcript": 11508,
+          "finite_psi_cells": 20772
+        },
+        "A5": {
+          "events": 21641,
+          "events_missing_transcript": 9774,
+          "events_with_all_transcripts": 11867,
+          "finite_psi_cells": 18962,
+          "zero_denominator_cells": 4772
+        },
+        "MX": {
+          "events": 10349,
+          "events_missing_transcript": 5659,
+          "events_with_all_transcripts": 4690,
+          "finite_psi_cells": 6261,
+          "zero_denominator_cells": 3119
+        },
+        "RI": {
+          "events": 10555,
+          "events_missing_transcript": 5555,
+          "events_with_all_transcripts": 5000,
+          "finite_psi_cells": 8670,
+          "zero_denominator_cells": 1330
+        }
+      },
+      "unique_denominator_transcripts": 163798,
+      "missing_unique_transcripts": 45892,
+      "matched_unique_transcripts": 117906,
+      "missing_transcripts_sha256": "0c72e948ba74d03e84bbf606dbfb134aea066bd950902700ee10f96efb8d37e1",
+      "focal_event": {
+        "id": "ENSG00000197959;SE:1:172308839-172323329:172323340-172379018:+",
+        "inclusion": [
+          "ENST00000627582"
+        ],
+        "total": [
+          "ENST00000355305",
+          "ENST00000367731",
+          "ENST00000485254",
+          "ENST00000627582"
+        ],
+        "missing": [],
+        "finite_psi": 2
+      },
+      "maximum_absolute_error": {
+        "psi": 5.551115123125783e-16,
+        "event_tpm": 1.8189894035458565e-12
+      }
+    }
+  }
+}

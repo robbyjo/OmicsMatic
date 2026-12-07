@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "jar_sha256": "9333401f73d9ebcb1b8250813775fc54ee4ff324f59a0a64fd8563c54e667f8e",
+  "cases": [
+    {
+      "case": "valid-single-isoform",
+      "exit_code": 0,
+      "warnings": ""
+    },
+    {
+      "case": "empty-event-family",
+      "exit_code": 0,
+      "warnings": "No transcript pairs support a requested event. Check the selected event classes and annotation."
+    },
+    {
+      "case": "missing-annotation",
+      "exit_code": 3,
+      "warnings": "SKIP3. Required file unavailable: <test>/missing.gtf. Restore the annotation and retry with a new --out."
+    },
+    {
+      "case": "reversed-coordinates",
+      "exit_code": 2,
+      "warnings": "FAIL2. Invalid exon interval on line 1 Check the GTF fields and options, then use a new --out."
+    },
+    {
+      "case": "no-valid-ids",
+      "exit_code": 2,
+      "warnings": "FAIL2. No exons with both gene_id and transcript_id in the GTF. Check the GTF fields and options, then use a new --out."
+    },
+    {
+      "case": "unsupported-event",
+      "exit_code": 2,
+      "warnings": "FAIL2. Select distinct event classes SE,SS,MX,RI,FL. Check the GTF fields and options, then use a new --out."
+    },
+    {
+      "case": "unsupported-boundary",
+      "exit_code": 2,
+      "warnings": "FAIL2. Choose strict or variable boundaries. Check the GTF fields and options, then use a new --out."
+    },
+    {
+      "case": "negative-threshold",
+      "exit_code": 2,
+      "warnings": "FAIL2. threshold must be in [0, 2147483647] Check the GTF fields and options, then use a new --out."
+    },
+    {
+      "case": "existing",
+      "exit_code": 2,
+      "warnings": "FAIL2. Output already exists: <test>/existing Supply readable inputs and a new --out directory."
+    }
+  ],
+  "existing_output_unchanged": true
+}
