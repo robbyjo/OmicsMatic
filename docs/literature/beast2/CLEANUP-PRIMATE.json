@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "published_head": "d96eeda1e3b6fd137de4eef13e9cb9397f88858a",
+  "removed_directory": "/tmp/omicsmatic-beast2-primate-regression-20261206",
+  "removed_children": {
+    "beast.jar": "Restorable original BEAST release",
+    "direct": "Reproducible original release checks, seed 128",
+    "direct-comparison.json": "Intermediate comparison before packaged checks",
+    "frozen.jar": "Final qualified OmicsMatic JAR",
+    "independent": "Reproducible original release checks, seed 129",
+    "packaged": "Final replicated MCMC outputs and logs",
+    "packages": "Isolated empty package directory",
+    "primate-comparison.json": "Duplicate of published aggregate results",
+    "primate_references.py": "Published source restoration and verification script",
+    "primate_regression.py": "Published comparison script",
+    "qualified.jar": "Superseded candidate JAR",
+    "references.json": "Duplicate of published generation manifest",
+    "refs": "Nine original sources with generation-certified replacements"
+  },
+  "regular_files": 41,
+  "logical_bytes": 517763140,
+  "allocated_bytes": 517914624,
+  "free_bytes_before": 1579714797568,
+  "free_bytes_after": 1580232712192,
+  "measured_free_space_change_bytes": 517914624,
+  "history": {
+    "references.json": "d0534be7fffe7915480a7bb8df516afa478a5eef5305b574c909c2aef7a8476e",
+    "primate-comparison.json": "e628ad6fa9a0c77a9386ca2e11155ce434c72ece7cc05aefb2ac9ce33c002719",
+    "primate_regression.py": "fd1e0845405343cb104d4b389db3be0de7c12edf68f994ffdb86e7ee2bb3c4f6",
+    "primate_references.py": "6c89b532fb82ebd5660f8b339ea75465263b808465a5ef686161b3951b573e65"
+  },
+  "upstream_jar_restoration": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/treeannotator/2.6.0/beast.jar#1796599852399397",
+    "2.6.0/beast.jar"
+  ],
+  "final_jar_sha256": "65cfd754dbde305973517f6f56eb828f5dc24dc1eedd6acb846c531ac1400a9c",
+  "retained": "Original BEAST 2 JAR, all nine original numerical regression sources in generation-verified GCS objects, public aggregate comparisons and their reproduction scripts.",
+  "recovery": "Restore the runtime and inputs using ADAPTER.md and PRIMATE-REFERENCES.json. Repeat the original and packaged analyses as in PRIMATE.md. Rebuild the software using BUILD.json.",
+  "checks": "Exact directory, owner, filesystem, symlinks, nested Git and process handles checked before deletion. Exclusive kernel write leases established absence of open file handles. Source and receipts match GitHub-published Git blobs."
+}
