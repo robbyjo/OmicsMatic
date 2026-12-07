@@ -1,0 +1,16 @@
+# Export a manageable block of the exact four-person families from the original 10,000-person vignette.
+suppressPackageStartupMessages(library(Matrix))
+args<-commandArgs(TRUE);stopifnot(length(args)==1L)
+root<-normalizePath(args[1]);a<-file.path(root,"inputs/vignette");b<-file.path(root,"inputs/pedigree")
+dir.create(b,recursive=TRUE,showWarnings=FALSE)
+read<-function(n)read.delim(file.path(a,n),check.names=FALSE,stringsAsFactors=FALSE)
+write<-function(d,n)write.table(d,file.path(b,n),sep="\t",row.names=FALSE,quote=FALSE)
+old<-options(digits=17)
+s<-read("samples.tsv");k<-readRDS(file.path(a,"kinship.rds"))
+ids<-s$sample_id[1:400];stopifnot(identical(rownames(k)[1:400],ids))
+g<-read("genotypes.tsv")
+write(g[1:400,],"genotypes.tsv");s<-s[1:400,];s$high_related<-as.integer(s$related>median(s$related));write(s,"samples.tsv")
+file.copy(file.path(a,c("sets.tsv","annotations.tsv")),b,overwrite=TRUE)
+block<-as.matrix(k[ids,ids]);write(data.frame(sample_id=ids,block,check.names=FALSE),"kinship.tsv")
+writeLines(jsonlite::toJSON(list(families=100,samples=400,off_diagonal_kinship=sum(block[lower.tri(block)]>0),
+    first_vignette_family=1,last_vignette_family=100),auto_unbox=TRUE),file.path(b,"summary.json"))

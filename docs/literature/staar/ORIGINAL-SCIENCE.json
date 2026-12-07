@@ -1,0 +1,570 @@
+{
+  "status": "PASS",
+  "historical_vignette": [
+    {
+      "model": "unrelated",
+      "printed_values": 77,
+      "matched_to_printed_rounding": 77,
+      "published_omnibus": "6.438597e-09",
+      "computed_omnibus": 6.438596544811048e-09,
+      "published_variants": 145
+    },
+    {
+      "model": "related",
+      "printed_values": 77,
+      "matched_to_printed_rounding": 77,
+      "published_omnibus": "1.78779e-08",
+      "computed_omnibus": 1.787789805085538e-08,
+      "published_variants": 145
+    }
+  ],
+  "modern_R_sampling_control": {
+    "variants": 163,
+    "omnibus": 0.02326161035932972,
+    "printed_cells_matching": 0,
+    "printed_cells_compared": 77
+  },
+  "measured_input": {
+    "dataset": "GeuvadisTranscriptExpr 1.40.0, CEU chr19",
+    "samples": 91,
+    "gene": "ENSG00000141933.6",
+    "transcript": "ENST00000359315.4",
+    "interval_one_based": [
+      507498,
+      519653
+    ],
+    "variants": 52,
+    "rare_at_0_05": 45,
+    "detected_above_one_count": 61,
+    "genotype_complete": true,
+    "variant_ids_sha256": "0f484520186d1bf1bbf5580ce4973476684822a82c96d5bccc58bf4791f92692"
+  },
+  "small_pedigree": {
+    "families": 100,
+    "samples": 400,
+    "off_diagonal_kinship": 500,
+    "first_vignette_family": 1,
+    "last_vignette_family": 100
+  },
+  "original_simulation": {
+    "samples": 10000,
+    "variants": 145,
+    "rare_variants": 145,
+    "annotations": 10,
+    "kinship": "dsCMatrix",
+    "profile": "legacy-rng"
+  },
+  "direct_source_analyses": [
+    {
+      "release": "0.9.6",
+      "profile": "geuvadis-all-low-MAC",
+      "input": "geuvadis",
+      "trait": "expression",
+      "family": "gaussian",
+      "cutoff": 0.05,
+      "covariates": "log_library",
+      "samples": 91,
+      "sets": [
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "gene_span",
+          "requested": 52,
+          "rare": 45,
+          "cMAC": 187,
+          "omnibus": 0.5877304443293792,
+          "ACAT_O": 0.6753426320177726
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "left_half",
+          "requested": 19,
+          "rare": 19,
+          "cMAC": 75,
+          "omnibus": 0.3666289890931411,
+          "ACAT_O": 0.2359522149405181
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "right_half",
+          "requested": 33,
+          "rare": 26,
+          "cMAC": 112,
+          "omnibus": 0.45908890878035025,
+          "ACAT_O": 0.44149845892943285
+        }
+      ]
+    },
+    {
+      "release": "0.9.6",
+      "profile": "geuvadis-binomial",
+      "input": "geuvadis",
+      "trait": "detected",
+      "family": "binomial",
+      "cutoff": 0.12,
+      "covariates": "log_library",
+      "samples": 91,
+      "sets": [
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "gene_span",
+          "requested": 52,
+          "rare": 52,
+          "cMAC": 317,
+          "omnibus": 0.5997927923001125,
+          "ACAT_O": 0.5474184540371213
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "left_half",
+          "requested": 19,
+          "rare": 19,
+          "cMAC": 75,
+          "omnibus": 0.5824971505204393,
+          "ACAT_O": 0.30961085869578997
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "right_half",
+          "requested": 33,
+          "rare": 33,
+          "cMAC": 242,
+          "omnibus": 0.9036113867146646,
+          "ACAT_O": 0.9361797951380773
+        }
+      ]
+    },
+    {
+      "release": "0.9.6",
+      "profile": "geuvadis-gaussian",
+      "input": "geuvadis",
+      "trait": "expression",
+      "family": "gaussian",
+      "cutoff": 0.12,
+      "covariates": "log_library",
+      "samples": 91,
+      "sets": [
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "gene_span",
+          "requested": 52,
+          "rare": 52,
+          "cMAC": 317,
+          "omnibus": 0.705771265588068,
+          "ACAT_O": 0.7903533326676911
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "left_half",
+          "requested": 19,
+          "rare": 19,
+          "cMAC": 75,
+          "omnibus": 0.3666289890931411,
+          "ACAT_O": 0.2359522149405181
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "right_half",
+          "requested": 33,
+          "rare": 33,
+          "cMAC": 242,
+          "omnibus": 0.6650019854889306,
+          "ACAT_O": 0.7253406771877107
+        }
+      ]
+    },
+    {
+      "release": "0.9.6",
+      "profile": "geuvadis-no-annotations",
+      "input": "geuvadis",
+      "trait": "detected",
+      "family": "binomial",
+      "cutoff": 0.12,
+      "covariates": "log_library",
+      "samples": 91,
+      "sets": [
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "gene_span",
+          "requested": 52,
+          "rare": 52,
+          "cMAC": 317,
+          "omnibus": 0.5474184540371213,
+          "ACAT_O": 0.5474184540371213
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "left_half",
+          "requested": 19,
+          "rare": 19,
+          "cMAC": 75,
+          "omnibus": 0.30961085869578997,
+          "ACAT_O": 0.30961085869578997
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "right_half",
+          "requested": 33,
+          "rare": 33,
+          "cMAC": 242,
+          "omnibus": 0.9361797951380773,
+          "ACAT_O": 0.9361797951380773
+        }
+      ]
+    },
+    {
+      "release": "0.9.6",
+      "profile": "pedigree-binomial",
+      "input": "pedigree",
+      "trait": "high_related",
+      "family": "binomial",
+      "cutoff": 0.05,
+      "covariates": [
+        "X1",
+        "X2"
+      ],
+      "samples": 400,
+      "sets": [
+        {
+          "gene": "COSI",
+          "mask": "signal",
+          "requested": 145,
+          "rare": 40,
+          "cMAC": 369,
+          "omnibus": 0.484522421451522,
+          "ACAT_O": 0.5339193819271776
+        }
+      ]
+    },
+    {
+      "release": "0.9.6",
+      "profile": "pedigree-related",
+      "input": "pedigree",
+      "trait": "related",
+      "family": "gaussian",
+      "cutoff": 0.05,
+      "covariates": [
+        "X1",
+        "X2"
+      ],
+      "samples": 400,
+      "sets": [
+        {
+          "gene": "COSI",
+          "mask": "signal",
+          "requested": 145,
+          "rare": 40,
+          "cMAC": 369,
+          "omnibus": 0.06509373367909832,
+          "ACAT_O": 0.07171076116982023
+        }
+      ]
+    },
+    {
+      "release": "0.9.6",
+      "profile": "vignette-paper-filter",
+      "input": "vignette",
+      "trait": "quantitative",
+      "family": "gaussian",
+      "cutoff": 0.001,
+      "covariates": [
+        "X1",
+        "X2"
+      ],
+      "samples": 10000,
+      "sets": [
+        {
+          "gene": "COSI",
+          "mask": "signal",
+          "requested": 145,
+          "rare": 114,
+          "cMAC": 437,
+          "omnibus": 0.09111452468902326,
+          "ACAT_O": 0.11256261214600005
+        }
+      ]
+    },
+    {
+      "release": "0.9.6",
+      "profile": "vignette-unrelated",
+      "input": "vignette",
+      "trait": "quantitative",
+      "family": "gaussian",
+      "cutoff": 0.05,
+      "covariates": [
+        "X1",
+        "X2"
+      ],
+      "samples": 10000,
+      "sets": [
+        {
+          "gene": "COSI",
+          "mask": "signal",
+          "requested": 145,
+          "rare": 145,
+          "cMAC": 9336,
+          "omnibus": 6.438596544811048e-09,
+          "ACAT_O": 1.031813294916084e-06
+        }
+      ]
+    },
+    {
+      "release": "0.9.8.2",
+      "profile": "geuvadis-all-low-MAC",
+      "input": "geuvadis",
+      "trait": "expression",
+      "family": "gaussian",
+      "cutoff": 0.05,
+      "covariates": "log_library",
+      "samples": 91,
+      "sets": [
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "gene_span",
+          "requested": 52,
+          "rare": 45,
+          "cMAC": 187,
+          "omnibus": 0.5877304443293792,
+          "ACAT_O": 0.6753426320177726
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "left_half",
+          "requested": 19,
+          "rare": 19,
+          "cMAC": 75,
+          "omnibus": 0.3666289890931411,
+          "ACAT_O": 0.2359522149405181
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "right_half",
+          "requested": 33,
+          "rare": 26,
+          "cMAC": 112,
+          "omnibus": 0.45908890878035025,
+          "ACAT_O": 0.44149845892943285
+        }
+      ]
+    },
+    {
+      "release": "0.9.8.2",
+      "profile": "geuvadis-binomial",
+      "input": "geuvadis",
+      "trait": "detected",
+      "family": "binomial",
+      "cutoff": 0.12,
+      "covariates": "log_library",
+      "samples": 91,
+      "sets": [
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "gene_span",
+          "requested": 52,
+          "rare": 52,
+          "cMAC": 317,
+          "omnibus": 0.5997927923001125,
+          "ACAT_O": 0.5474184540371213
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "left_half",
+          "requested": 19,
+          "rare": 19,
+          "cMAC": 75,
+          "omnibus": 0.5824971505204393,
+          "ACAT_O": 0.30961085869578997
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "right_half",
+          "requested": 33,
+          "rare": 33,
+          "cMAC": 242,
+          "omnibus": 0.9036113867146646,
+          "ACAT_O": 0.9361797951380773
+        }
+      ]
+    },
+    {
+      "release": "0.9.8.2",
+      "profile": "geuvadis-gaussian",
+      "input": "geuvadis",
+      "trait": "expression",
+      "family": "gaussian",
+      "cutoff": 0.12,
+      "covariates": "log_library",
+      "samples": 91,
+      "sets": [
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "gene_span",
+          "requested": 52,
+          "rare": 52,
+          "cMAC": 317,
+          "omnibus": 0.705771265588068,
+          "ACAT_O": 0.7903533326676911
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "left_half",
+          "requested": 19,
+          "rare": 19,
+          "cMAC": 75,
+          "omnibus": 0.3666289890931411,
+          "ACAT_O": 0.2359522149405181
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "right_half",
+          "requested": 33,
+          "rare": 33,
+          "cMAC": 242,
+          "omnibus": 0.6650019854889306,
+          "ACAT_O": 0.7253406771877107
+        }
+      ]
+    },
+    {
+      "release": "0.9.8.2",
+      "profile": "geuvadis-no-annotations",
+      "input": "geuvadis",
+      "trait": "detected",
+      "family": "binomial",
+      "cutoff": 0.12,
+      "covariates": "log_library",
+      "samples": 91,
+      "sets": [
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "gene_span",
+          "requested": 52,
+          "rare": 52,
+          "cMAC": 317,
+          "omnibus": 0.5474184540371213,
+          "ACAT_O": 0.5474184540371213
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "left_half",
+          "requested": 19,
+          "rare": 19,
+          "cMAC": 75,
+          "omnibus": 0.30961085869578997,
+          "ACAT_O": 0.30961085869578997
+        },
+        {
+          "gene": "ENSG00000141933.6",
+          "mask": "right_half",
+          "requested": 33,
+          "rare": 33,
+          "cMAC": 242,
+          "omnibus": 0.9361797951380773,
+          "ACAT_O": 0.9361797951380773
+        }
+      ]
+    },
+    {
+      "release": "0.9.8.2",
+      "profile": "pedigree-binomial",
+      "input": "pedigree",
+      "trait": "high_related",
+      "family": "binomial",
+      "cutoff": 0.05,
+      "covariates": [
+        "X1",
+        "X2"
+      ],
+      "samples": 400,
+      "sets": [
+        {
+          "gene": "COSI",
+          "mask": "signal",
+          "requested": 145,
+          "rare": 40,
+          "cMAC": 369,
+          "omnibus": 0.484522421451522,
+          "ACAT_O": 0.5339193819271776
+        }
+      ]
+    },
+    {
+      "release": "0.9.8.2",
+      "profile": "pedigree-related",
+      "input": "pedigree",
+      "trait": "related",
+      "family": "gaussian",
+      "cutoff": 0.05,
+      "covariates": [
+        "X1",
+        "X2"
+      ],
+      "samples": 400,
+      "sets": [
+        {
+          "gene": "COSI",
+          "mask": "signal",
+          "requested": 145,
+          "rare": 40,
+          "cMAC": 369,
+          "omnibus": 0.06509373367909832,
+          "ACAT_O": 0.07171076116982023
+        }
+      ]
+    },
+    {
+      "release": "0.9.8.2",
+      "profile": "vignette-paper-filter",
+      "input": "vignette",
+      "trait": "quantitative",
+      "family": "gaussian",
+      "cutoff": 0.001,
+      "covariates": [
+        "X1",
+        "X2"
+      ],
+      "samples": 10000,
+      "sets": [
+        {
+          "gene": "COSI",
+          "mask": "signal",
+          "requested": 145,
+          "rare": 114,
+          "cMAC": 437,
+          "omnibus": 0.09111452468902326,
+          "ACAT_O": 0.11256261214600005
+        }
+      ]
+    },
+    {
+      "release": "0.9.8.2",
+      "profile": "vignette-unrelated",
+      "input": "vignette",
+      "trait": "quantitative",
+      "family": "gaussian",
+      "cutoff": 0.05,
+      "covariates": [
+        "X1",
+        "X2"
+      ],
+      "samples": 10000,
+      "sets": [
+        {
+          "gene": "COSI",
+          "mask": "signal",
+          "requested": 145,
+          "rare": 145,
+          "cMAC": 9336,
+          "omnibus": 6.438596544811048e-09,
+          "ACAT_O": 1.031813294916084e-06
+        }
+      ]
+    }
+  ],
+  "private_scientific_retention": {
+    "alias": "$STAAR_RESULTS/STAAR-geuvadis-chr19-0.9.6-0.9.8.2-v1.tar.gz",
+    "bytes": 28175,
+    "sha256": "47c6824f4f5bed9416a19329479943cfab9758820fb306195c3bc6c4214cc331",
+    "members": 24,
+    "all_members_reverified": true
+  }
+}
