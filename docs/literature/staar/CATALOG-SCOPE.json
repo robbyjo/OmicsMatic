@@ -1,0 +1,75 @@
+{
+  "evidence_commit": "875efe912a20b8c770047fad5fa37196fa71f944",
+  "evidence_sha256": {
+    "BUILD.json": "38f3f3fc78f8b53fa4ccac056b13a4ea6dbc06a1a36c067d06a362991eb24dd6",
+    "SOURCE-ROLES.json": "931c75ac476286dd509e5ce74351e691ac31bdbd945658701795366a8136fca8",
+    "NATIVE-COMPARISON.json": "3f66e6f9410c0f098540299e4cd145fccaddd6d39f33bb283a108e2e65e31d84",
+    "NATIVE-RETENTION.json": "8f295bbe0869893f5a595f10bb35bc9ee8e54d5e9f40ff20a156bf2163946a5f",
+    "ADAPTER-DIAGNOSTICS.json": "bb11daff1fb75e1f31b864053f4bfcb54cadce6df84599c6c47637cc49f9630a",
+    "ADAPTER-HUMAN.json": "0236779edca99c8fb8840ab61aa8847162d9c761f94efffd6519f835211f0c95",
+    "ADAPTER-PRIVATE-RETENTION.json": "00c62878a2852563c47e0b4950a747f6d67c241ea5b678be631297865f543ac3",
+    "ADAPTER-REFERENCES.json": "af12fc95d52c0a4416765cec2854ed5200fef13a87da576fea35ac97ffa7707c",
+    "ORIGINAL-RUNTIME.json": "bfec86d607494a3727730c55a9e3b9dc807a2141286ee92d3844964f36c3bb4b",
+    "ORIGINAL-COMPARISON.json": "fd5e56c22eab81e064d629f39ee39618c27cb3749569de9202dcf96faa64f5b0",
+    "ORIGINAL-REFERENCES.json": "88031edb4142abebfc5e9831bd854c291dd0d29ac1f35960b5d5fdbc13e71284",
+    "ORIGINAL-SCIENCE.json": "4b6cad7f56f40fb92b0230df78276a4a1d8f620dee5a62e0ed66f49f47eb02cf",
+    "STUDY-TABLES.json": "a98d406043fccba5c54bb6f4b120a8f7dc36e882162f3ff363d1c4eaa5a7dc2a",
+    "STUDY-NATIVE.json": "b105fb587b9368a92ae71feecc9479613c05f81729261e15e70305992295dec1",
+    "STUDY-FIGURES.json": "09e4bea519d675a0cc62ab06630fe93d4328a1015e913b1128220318c96ba2d4",
+    "STUDY-PRIVATE-RETENTION.json": "5f39ffd3e49d0a4e0a71df4b1dd45e8daf65dacd4ae776e0aca7f88da4b12531",
+    "STUDY-REFERENCES.json": "c8cf5de5f4f142aa940330120bda5b95aa2f1326f691ebc0531f9420f4249700",
+    "README.md": "ce99c81cfaeae09796c748cccae72d2626db2b9352acde666cc27f6f87828830",
+    "NATIVE.md": "c46252ec566f224ef00301e9e99bcfa40ae93b1bdfd54dc623f81b97179f8165",
+    "ADAPTER.md": "2aa7daf4f107185c6651388b1164f08da08fdb592035dff9ab5ce9b77f515aac",
+    "ORIGINAL.md": "c416d8a06b2357fd63f5f69c64396a58e6f0ad38be9f9535421584035d0e6da6",
+    "PAPERS.md": "c2e208f59bc7acb4ace7fc8527f46d522e9555167b764c95372a6282c916fc20"
+  },
+  "jar_sha256": "effd09529c5d67432786d5b6a56d1518bf1520cb0fd4a51203e362cfdd35bb88",
+  "jar_bytes": 252525420,
+  "source_commit": "fd48e7ceecbd2e5a1ee74e000defa56cb4b2f87e",
+  "public_commands": [
+    "staar score-test",
+    "staar combine-components",
+    "staar correct-masks",
+    "staar original"
+  ],
+  "native_commands": [
+    "staar score-test",
+    "staar combine-components",
+    "staar correct-masks"
+  ],
+  "upstream_commands": [
+    "staar original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 351,
+    "native": 116,
+    "upstream": 235,
+    "missing_labels": 207,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "db32d842dd355756459dab60773230178a31483d",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P154"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P154"
+  ],
+  "implementation_scope": "STAAR tests rare-variant sets for association using functional annotations. Java calculates Burden, SKAT and ACAT-V from keyed scores and covariance, combines their weighted components, and applies the P154 corrections. The original R adapter fits quantitative or binary null models, supports kinship in the standard profile, and runs each requested gene and mask.",
+  "required_actions": "EAC sums the input effect-allele dosages across a mask before MAF filtering. The cumulative minor allele count describes the variants retained by the test. P154 skips raw EAC below 10 and retains variants with MAF strictly below 0.001. Selected findings alone cannot establish the full study denominator. SKIP3 identifies unavailable dependencies or inputs, or a batch without eligible masks. FAIL2 identifies invalid data, failed original models or incompatible options. Read WARNINGS.md and runtime.log before retrying in a fresh directory.",
+  "paper_notes": {
+    "P154": "Published P154 figures report 255 STAAR discoveries in training traits and 70 in held-out traits. The held-out replication curve marks rank 69. Participant-level UK Biobank data require approved access. Independent LDLR tests matched original fits on measured expression in 445 GEUVADIS participants and on recorded sex as a population-adjusted negative control in 2,504 1000 Genomes participants."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

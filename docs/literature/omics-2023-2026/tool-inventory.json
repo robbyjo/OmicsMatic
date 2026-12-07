@@ -40282,19 +40282,48 @@
     "name": "STAAR",
     "pattern": "(?-i:(?<![A-Za-z0-9_])(?:STAAR(?:pipeline)?(?:[- ]O)?)(?![A-Za-z0-9_]))",
     "role": "Annotation-informed rare-variant set tests",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/StaarCli.java",
+    "coverage_note": "STAAR tests rare-variant sets for association using functional annotations. Java calculates Burden, SKAT and ACAT-V from keyed scores and covariance, combines their weighted components, and applies the P154 corrections. The original R adapter fits quantitative or binary null models, supports kinship in the standard profile, and runs each requested gene and mask.",
     "paper_count": 1,
     "papers": [
       "P154"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
-    "source_role_qualification": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 1
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/StaarCli.java",
+    "implementation_scope": "STAAR tests rare-variant sets for association using functional annotations. Java calculates Burden, SKAT and ACAT-V from keyed scores and covariance, combines their weighted components, and applies the P154 corrections. The original R adapter fits quantitative or binary null models, supports kinship in the standard profile, and runs each requested gene and mask.",
+    "validation_note": "EAC sums the input effect-allele dosages across a mask before MAF filtering. The cumulative minor allele count describes the variants retained by the test. P154 skips raw EAC below 10 and retains variants with MAF strictly below 0.001. Selected findings alone cannot establish the full study denominator. SKIP3 identifies unavailable dependencies or inputs, or a batch without eligible masks. FAIL2 identifies invalid data, failed original models or incompatible options. Read WARNINGS.md and runtime.log before retrying in a fresh directory.",
+    "source_role_qualification": "docs/literature/staar/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "superseded_coverage_notes": [
+      "No equivalent workflow identified in the current source inventory."
+    ],
+    "public_commands": [
+      "staar score-test",
+      "staar combine-components",
+      "staar correct-masks",
+      "staar original"
+    ],
+    "native_commands": [
+      "staar score-test",
+      "staar combine-components",
+      "staar correct-masks"
+    ],
+    "upstream_commands": [
+      "staar original"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/staar/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P154": "Published P154 figures report 255 STAAR discoveries in training traits and 70 in held-out traits. The held-out replication curve marks rank 69. Participant-level UK Biobank data require approved access. Independent LDLR tests matched original fits on measured expression in 445 GEUVADIS participants and on recorded sex as a population-adjusted negative control in 2,504 1000 Genomes participants."
+    },
+    "current_documentation": "docs/literature/staar/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "trailmaker",

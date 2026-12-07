@@ -1,3 +1,17 @@
+# STAAR and the P154 rare-variant association comparison
+
+250 papers · 579 named tools · 351 validated families (116 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 207 missing labels.
+
+STAAR tests rare-variant sets for association using functional annotations. Java calculates Burden, SKAT and ACAT-V from keyed scores and covariance, combines their weighted components, and applies the P154 corrections. The original R adapter fits quantitative or binary null models, supports kinship in the standard profile, and runs each requested gene and mask. P154 Published P154 figures report 255 STAAR discoveries in training traits and 70 in held-out traits. The held-out replication curve marks rank 69. Participant-level UK Biobank data require approved access. Independent LDLR tests matched original fits on measured expression in 445 GEUVADIS participants and on recorded sex as a population-adjusted negative control in 2,504 1000 Genomes participants.
+
+**Warnings and required actions**
+
+EAC sums the input effect-allele dosages across a mask before MAF filtering. The cumulative minor allele count describes the variants retained by the test. P154 skips raw EAC below 10 and retains variants with MAF strictly below 0.001. Selected findings alone cannot establish the full study denominator. SKIP3 identifies unavailable dependencies or inputs, or a batch without eligible masks. FAIL2 identifies invalid data, failed original models or incompatible options. Read WARNINGS.md and runtime.log before retrying in a fresh directory.
+
+[Command and comparison results](../../literature/staar/README.md)
+
+---
+
 # DEXSeq and the P201 differential transcript usage analysis
 
 250 papers · 579 named tools · 350 validated families (115 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 208 missing labels.

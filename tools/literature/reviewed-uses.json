@@ -51743,17 +51743,27 @@
       "doi": "10.1038/s41588-024-01919-z",
       "tool_id": "staar",
       "analysis_role": "Annotation-weighted rare-variant association benchmark",
-      "use_summary": "The authors used STAAR with PHRED-scaled annotations shared with DeepRVAT across five variant groups. They applied Bonferroni correction to gene-level tests and across 19,388 genes and evaluated calibration on imbalanced binary traits.",
-      "implementation_scope_note": "The groups comprised predicted loss of function, missense, disruptive missense, loss of function plus disruptive missense, and synonymous variants. The paper reports poor calibration in its imbalanced binary-trait benchmark.",
+      "use_summary": "Used STAAR 0.9.6 to test five coding variant masks per gene using PHRED-scaled annotations. The authors compared STAAR-O discoveries and replication across quantitative traits and examined calibration in binary traits. Their script applies Bonferroni correction across observed masks per gene and then across tested genes per trait. The paper reports 19,388 genes.",
+      "implementation_scope_note": "Published P154 figures report 255 STAAR discoveries in training traits and 70 in held-out traits. The held-out replication curve marks rank 69. Participant-level UK Biobank data require approved access. Independent LDLR tests matched original fits on measured expression in 445 GEUVADIS participants and on recorded sex as a population-adjusted negative control in 2,504 1000 Genomes participants.",
       "evidence_paragraph_sha256": "4f928fa8ee557d339fc9b2b6d1f0a19e93004aa7daab88eedbbc9d9240159f4b",
       "evidence_paragraph_index": 40,
       "evidence_section": "Methods / Alternative RVAT methods / STAAR",
       "matched_text": "STAAR",
       "version_reported_near_name": "0.9.6",
       "source_role_qualification": {
-        "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
-        "attribution": "study analysis",
-        "disposition": "direct"
+        "record": "docs/literature/staar/SOURCE-ROLES.json",
+        "role": "Directly ran STAAR 0.9.6 and used its omnibus P as the comparator in human gene discovery.",
+        "reported_version": "0.9.6",
+        "qualified_releases": [
+          "0.9.6",
+          "0.9.8.2"
+        ],
+        "methods_paragraphs": [
+          40
+        ],
+        "references": [
+          "CR28"
+        ]
       }
     },
     {

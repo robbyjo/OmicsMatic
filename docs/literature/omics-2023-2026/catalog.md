@@ -1,3 +1,17 @@
+# STAAR and the P154 rare-variant association comparison
+
+250 papers · 579 named tools · 351 validated families (116 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 207 missing labels.
+
+STAAR tests rare-variant sets for association using functional annotations. Java calculates Burden, SKAT and ACAT-V from keyed scores and covariance, combines their weighted components, and applies the P154 corrections. The original R adapter fits quantitative or binary null models, supports kinship in the standard profile, and runs each requested gene and mask. P154 Published P154 figures report 255 STAAR discoveries in training traits and 70 in held-out traits. The held-out replication curve marks rank 69. Participant-level UK Biobank data require approved access. Independent LDLR tests matched original fits on measured expression in 445 GEUVADIS participants and on recorded sex as a population-adjusted negative control in 2,504 1000 Genomes participants.
+
+**Warnings and required actions**
+
+EAC sums the input effect-allele dosages across a mask before MAF filtering. The cumulative minor allele count describes the variants retained by the test. P154 skips raw EAC below 10 and retains variants with MAF strictly below 0.001. Selected findings alone cannot establish the full study denominator. SKIP3 identifies unavailable dependencies or inputs, or a batch without eligible masks. FAIL2 identifies invalid data, failed original models or incompatible options. Read WARNINGS.md and runtime.log before retrying in a fresh directory.
+
+[Command and comparison results](../../literature/staar/README.md)
+
+---
+
 # DEXSeq and the P201 differential transcript usage analysis
 
 250 papers · 579 named tools · 350 validated families (115 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 208 missing labels.
@@ -6367,7 +6381,7 @@ Nature Genetics · 2024-09-25 · [DOI](https://doi.org/10.1038/s41588-024-01919-
 | SIFT | Used SIFT as a DeepRVAT input. The STAAR comparator required both a deleterious SIFT call and a probably damaging PolyPhen2 call for disruptive missense variants. The alternative gene burden took the minimum SIFT value across an individual's variants in each gene. | Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / Burden and gene impairment scores |
 | SKAT | Burden/SKAT combinations select DeepRVAT seed genes and baseline prediction genes. The alternative tests use SEAK 0.4.3 score tests and a separate REGENIE comparison. | Methods / DeepRVAT model / Ensembling and CV scheme |
 | SpliceAI | SpliceAI maximum across the four delta scores was one of the annotation features for12,704,497 DeepRVAT exome variants. | Methods / Variant annotations / SpliceAI |
-| STAAR | The authors used STAAR with PHRED-scaled annotations shared with DeepRVAT across five variant groups. They applied Bonferroni correction to gene-level tests and across 19,388 genes and evaluated calibration on imbalanced binary traits. | Methods / Alternative RVAT methods / STAAR |
+| STAAR | Used STAAR 0.9.6 to test five coding variant masks per gene using PHRED-scaled annotations. The authors compared STAAR-O discoveries and replication across quantitative traits and examined calibration in binary traits. Their script applies Bonferroni correction across observed masks per gene and then across tested genes per trait. The paper reports 19,388 genes. | Methods / Alternative RVAT methods / STAAR |
 
 XML SHA-256: `fc8f4f7a20372c8d7efbb1645cda3008e9a3472b0768fcae0105772b0472351d`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 

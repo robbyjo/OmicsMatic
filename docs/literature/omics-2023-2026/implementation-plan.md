@@ -1,3 +1,17 @@
+# STAAR and the P154 rare-variant association comparison
+
+250 papers · 579 named tools · 351 validated families (116 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 207 missing labels.
+
+STAAR tests rare-variant sets for association using functional annotations. Java calculates Burden, SKAT and ACAT-V from keyed scores and covariance, combines their weighted components, and applies the P154 corrections. The original R adapter fits quantitative or binary null models, supports kinship in the standard profile, and runs each requested gene and mask. P154 Published P154 figures report 255 STAAR discoveries in training traits and 70 in held-out traits. The held-out replication curve marks rank 69. Participant-level UK Biobank data require approved access. Independent LDLR tests matched original fits on measured expression in 445 GEUVADIS participants and on recorded sex as a population-adjusted negative control in 2,504 1000 Genomes participants.
+
+**Warnings and required actions**
+
+EAC sums the input effect-allele dosages across a mask before MAF filtering. The cumulative minor allele count describes the variants retained by the test. P154 skips raw EAC below 10 and retains variants with MAF strictly below 0.001. Selected findings alone cannot establish the full study denominator. SKIP3 identifies unavailable dependencies or inputs, or a batch without eligible masks. FAIL2 identifies invalid data, failed original models or incompatible options. Read WARNINGS.md and runtime.log before retrying in a fresh directory.
+
+[Command and comparison results](../../literature/staar/README.md)
+
+---
+
 # DEXSeq and the P201 differential transcript usage analysis
 
 250 papers · 579 named tools · 350 validated families (115 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 208 missing labels.
@@ -3513,7 +3527,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | SPOTlight | 1 | upstream-adapter-validated | Project availability: complete unchanged original SPOTlight1.0.3 R/C++ deconvolution from upstream commit0a85246f93167f869de704166627fe6679fe03b5, selected by the project. Complete SPOTlight, trainNMF and runDeconvolution calls and an explicit training/deconvolution composition preserve full original objects, conditions, RNG, IDs and NA/NaN/Inf. In this source, model ns/std use the same routine, min_prop does not filter proportions and extra arguments may be ignored; the original return does not certify NMF convergence. Original zero-signal spot NaN values and source errors remain unchanged. The reported &gt;=10% neutrophil labeling is a separate downstream choice with no inferred reference column. Both full process-specific C++ backtraces are retained; source-origin frames and all other condition fields/calls are compared, without requiring ASLR addresses or wrapper frames to match. Analysis runs offline and installs nothing. SKIP3 skips dependent analysis for missing/forbidden prerequisites; FAIL2 admits no complete result, including recording failure after an original return. Exact author commit, references, markers, settings, seed and environment remain unknown. SingleR annotation and celldex retrieval are separate operations. Whole-tool validity, model convergence, biological accuracy and paper reproduction remain unqualified. |
 | SPRINTER | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | Spyrrow | 1 | missing | Primary P167 executes commu.cn.call from Spyrrow0.1 on spatial neighborhoods. This is separate from the CellPhoneDB and iTALK databases and from standalone CellPhoneDB permutation/DEG methods. |
-| STAAR | 1 | missing | No equivalent workflow identified in the current source inventory. |
+| STAAR | 1 | native-subset-validated | STAAR tests rare-variant sets for association using functional annotations. Java calculates Burden, SKAT and ACAT-V from keyed scores and covariance, combines their weighted components, and applies the P154 corrections. The original R adapter fits quantitative or binary null models, supports kinship in the standard profile, and runs each requested gene and mask. |
 | StainedGlass | 1 | missing | The exact repeat-structure visualization workflow remains missing. |
 | STAR-Fusion | 1 | missing | Implementation and direct comparison with the original software remain pending. |
 | STARE | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
