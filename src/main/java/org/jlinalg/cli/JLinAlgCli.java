@@ -106,6 +106,8 @@ public final class JLinAlgCli {
                 return Seqminer2Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("seqminer-tss"))
                 return SeqMinerTssCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("staar"))
+                return StaarCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("metastaar"))
                 return MetaStaarCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("polyfun"))
@@ -1082,6 +1084,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar metaboanalyst --help
               java -jar omicsmatic-<version>.jar seqminer2 --help
               java -jar omicsmatic-<version>.jar seqminer-tss --help
+              java -jar omicsmatic-<version>.jar staar --help
               java -jar omicsmatic-<version>.jar metastaar --help
               java -jar omicsmatic-<version>.jar polyfun --help
               java -jar omicsmatic-<version>.jar tradeseq --help
