@@ -28,3 +28,5 @@ Use Linux with Rscript, MAGMA.Celltyping 2.0.15 and its R dependencies, plus the
 **Exit 3 — skipped.** The warning names the missing file, R package, library or executable. Restore the named original data file or select the licensed local MAGMA installation and matching R package, then rerun with a fresh output directory.
 
 **Exit 2 — failed.** Check the two original gene files and the selected CTD level, matrices, labels and gene overlap. Missing probabilities stay visible for a mode with reportable results. A requested mode with no reportable probability fails the analysis. Check `WARNINGS.md` and `runtime.log` for the exact cause. If present, `diagnostic-original/` contains the partial upstream products. Increase `--timeout-seconds` when a healthy job needs longer than the default 3,600 seconds.
+
+The packaged Linux checks exercised five missing prerequisites, six analysis failures and one completed prepared-input analysis. All six top-decile AIBS rows agreed with the original MAGMA output for BETA, BETA_STD, SE and P. [Diagnostics](ADAPTER-DIAGNOSTICS.json) · [Replay script](../../../tools/literature/magma-celltyping/adapter_diagnostics.py)
