@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "3d645fa673842fb4746dbeae10830fe854984c77",
+  "jar_sha256": "b06eb09d9ef2e0137193143bc0e5b168260020d72a702250922ddc621bd32b02",
+  "jar_bytes": 251751538,
+  "implementation_files": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "b9c16309b7d3d53e58e3af5afd1fe9033055451c2d176511f32b95f8e058c3e7",
+    "src/main/java/org/jlinalg/cli/AdmixTools2Cli.java": "67612247cdc5086e0323ba27bd328ce0a8871bfcab6db7b14159f5bc370ba022",
+    "src/main/java/org/jlinalg/cli/AdmixTools2Inputs.java": "e11d90cf101c3b83d9ff46a1678bef0da1d440580f228e9aabd00ede2ed0e959",
+    "src/main/java/org/jlinalg/cli/AdmixTools2Original.java": "02bf409c96011a0c3a70b4fa3bcab6cc77cf574bca2bd2a451bd2b7e99de7a29",
+    "src/main/java/org/jlinalg/cli/AdmixTools2GraphCheck.java": "81fc1b65d8b2fb35b965e63cf8e3b542f18d3dd7530e82e4c8b06271d89cfb9e",
+    "src/main/java/org/jlinalg/genetics/AdmixtureGraphDepth.java": "83a1bf26f33a12de3e895bcac62a76fc679b8b12900698d2883892dd9ad62a55",
+    "src/test/java/org/jlinalg/cli/AdmixTools2CliTest.java": "2324bc1002c8ae813e42dc73bb0db3b781cf4bc40236b967b28a2597c79ff46f",
+    "src/test/java/org/jlinalg/cli/AdmixTools2GraphCheckTest.java": "d141408a229adb47f89af4faf19b061293d5ed90ab521fbeaac8e45cb0cb0a63",
+    "src/main/resources/org/jlinalg/admixtools2/release.json": "1b89096b94fc7baefa672fde4a49e5250caa1733c40eb668df46b094d14c1f71",
+    "src/main/resources/org/jlinalg/admixtools2/models.R": "e6bbf7512ba795bd6cd8607b2f56b323545da9d787e29b1d859ca9c4647b8790",
+    "src/main/resources/org/jlinalg/admixtools2/original.R": "e3fcf205679fee8eeb70fa7b67ffc6af27101f08fc23cec863a7fe2f29c547b2"
+  },
+  "packaged_entry_sha256": {
+    "org/jlinalg/cli/AdmixTools2Cli.class": "fedbba1269ed5ea97cb78f5205cd89e59dd7e795fc71d3c991e1b4f0ae729790",
+    "org/jlinalg/cli/AdmixTools2GraphCheck.class": "cc361af5cd4af97fb0febf1ef4baa6fbe153b6007c00e078c8548778a64d9397",
+    "org/jlinalg/cli/AdmixTools2Inputs.class": "299f04edc843ca1004de59b316282b483cc9a87a080f3eb5990d9a9519d29afc",
+    "org/jlinalg/cli/AdmixTools2Original.class": "36e87462db1350b8a1b3105177d740f24314856e41fd8b98059c09029e6febc0",
+    "org/jlinalg/cli/JLinAlgCli.class": "3cf6b4f0e02647af293202bb8d851a88afcef8001fa81667bf8121c49309c9d6",
+    "org/jlinalg/genetics/AdmixtureGraphDepth$Edge.class": "7261333e63c8f919dff94f61959d4355b2dfe4597a2f460f11f8f9192f3952a4",
+    "org/jlinalg/genetics/AdmixtureGraphDepth.class": "d4ae276f522eebcca51e647bbea810fc2953d4c114151b81965b9427044c6f09",
+    "org/jlinalg/admixtools2/models.R": "9c814d52970333ca3596794a620332ed5eae86d61c872053bc23092cc1ea5a60",
+    "org/jlinalg/admixtools2/original.R": "e3fcf205679fee8eeb70fa7b67ffc6af27101f08fc23cec863a7fe2f29c547b2",
+    "org/jlinalg/admixtools2/release.json": "1b89096b94fc7baefa672fde4a49e5250caa1733c40eb668df46b094d14c1f71"
+  },
+  "packaged_commands": [
+    "f2-original",
+    "qpadm-original",
+    "qpwave-original",
+    "qpgraph-original",
+    "find-graphs-original",
+    "compare-graphs-original",
+    "graph-constraints"
+  ],
+  "targeted_tests": {
+    "org.jlinalg.cli.AdmixTools2CliTest": [
+      "missingRAndInvalidInputPublishOnlyActionableDiagnostics()",
+      "inventoriesEveryExistingGenotypeSidecar()",
+      "precomputedDirectoryFingerprintDetectsNestedChangesAndExcludesOwnOutput()",
+      "acceptsBalancedNumericalControlsAndRejectsInvalidSettingsBeforeR()",
+      "rejectsZeroExitWorkerWithoutVerifiedRequiredScience()",
+      "genotypeOrPrecomputedInputAndMethodSpecificOptions()"
+    ],
+    "org.jlinalg.cli.AdmixTools2GraphCheckTest": [
+      "rejectsCyclesIncludingDetachedCyclesAndMultipleRoots()",
+      "reportsSourceBooleanAndUnmatchedNamesAtTheNormalCli()",
+      "missingAndInvalidInputProduceActionableDiagnosticsWithoutResults()",
+      "maximumIsOverPathsRatherThanAllAncestralNodes()"
+    ]
+  },
+  "total_tests": 10,
+  "unit_and_regression_test_counts": {
+    "org.jlinalg.cli.AdmixTools2CliTest": 6,
+    "org.jlinalg.cli.AdmixTools2GraphCheckTest": 4
+  },
+  "windows_checks": [
+    {
+      "operation": "f2-original",
+      "exit": 3,
+      "status": "skipped",
+      "case": "explicitly missing Rscript; no scientific outputs"
+    },
+    {
+      "operation": "qpadm-original",
+      "exit": 3,
+      "status": "skipped",
+      "case": "explicitly missing Rscript; no scientific outputs"
+    },
+    {
+      "operation": "qpwave-original",
+      "exit": 3,
+      "status": "skipped",
+      "case": "explicitly missing Rscript; no scientific outputs"
+    },
+    {
+      "operation": "qpgraph-original",
+      "exit": 3,
+      "status": "skipped",
+      "case": "explicitly missing Rscript; no scientific outputs"
+    },
+    {
+      "operation": "find-graphs-original",
+      "exit": 3,
+      "status": "skipped",
+      "case": "explicitly missing Rscript; no scientific outputs"
+    },
+    {
+      "operation": "compare-graphs-original",
+      "exit": 3,
+      "status": "skipped",
+      "case": "explicitly missing Rscript; no scientific outputs"
+    },
+    {
+      "operation": "graph-constraints",
+      "exit": 0,
+      "status": "completed",
+      "case": "three leaves including one admixed lineage"
+    }
+  ],
+  "upstream_license": "GPL-3",
+  "upstream_tag": "v2.0.1",
+  "upstream_package_version": "2.0.0",
+  "upstream_source": "b9be65b5e62144c94467ac7868b754a6a00b0e68",
+  "hosted_actions_used": false,
+  "rebuild": "gradlew test --tests org.jlinalg.cli.AdmixTools2CliTest --tests org.jlinalg.cli.AdmixTools2GraphCheckTest executableJar --offline",
+  "java": [
+    "openjdk version \"21.0.4\" 2024-07-16 LTS",
+    "OpenJDK Runtime Environment Temurin-21.0.4+7 (build 21.0.4+7-LTS)",
+    "OpenJDK 64-Bit Server VM Temurin-21.0.4+7 (build 21.0.4+7-LTS, mixed mode, sharing)"
+  ]
+}

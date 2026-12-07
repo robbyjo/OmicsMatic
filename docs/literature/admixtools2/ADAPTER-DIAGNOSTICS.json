@@ -1,0 +1,252 @@
+{
+  "status": "PASS",
+  "producer_sha256": "b06eb09d9ef2e0137193143bc0e5b168260020d72a702250922ddc621bd32b02",
+  "package": "admixtools 2.0.0",
+  "source_commit": "b9be65b5e62144c94467ac7868b754a6a00b0e68",
+  "systematic_marker_control": {
+    "source_markers": 1233013,
+    "retained_markers": 33325,
+    "individuals": 62,
+    "interval": 37,
+    "selected_populations": 7
+  },
+  "genuine_controls": {
+    "f2": {
+      "exit": 0,
+      "products": [
+        "blocks.tsv",
+        "f2-blocks.rds",
+        "populations.tsv"
+      ],
+      "warnings": [
+        "Discarding 1 block(s) due to missing values!",
+        "Discarded block(s): 525"
+      ]
+    },
+    "qpAdm-shared": {
+      "exit": 0,
+      "products": [
+        "f4.tsv",
+        "popdrop.tsv",
+        "rankdrop.tsv",
+        "result.rds",
+        "weights.tsv"
+      ],
+      "warnings": []
+    },
+    "qpAdm-allsnps": {
+      "exit": 0,
+      "products": [
+        "f4.tsv",
+        "popdrop.tsv",
+        "rankdrop.tsv",
+        "result.rds",
+        "weights.tsv"
+      ],
+      "warnings": []
+    },
+    "qpWave-shared": {
+      "exit": 0,
+      "products": [
+        "rankdrop.tsv",
+        "result.rds"
+      ],
+      "warnings": []
+    },
+    "qpWave-allsnps": {
+      "exit": 0,
+      "products": [
+        "rankdrop.tsv",
+        "result.rds"
+      ],
+      "warnings": []
+    },
+    "directory": {
+      "exit": 0,
+      "products": [
+        "f4.tsv",
+        "popdrop.tsv",
+        "rankdrop.tsv",
+        "result.rds",
+        "weights.tsv"
+      ],
+      "warnings": []
+    },
+    "open-bound": {
+      "exit": 0,
+      "products": [
+        "best-edges.tsv",
+        "best-graph.rds",
+        "edges.tsv",
+        "models.tsv",
+        "result.rds"
+      ],
+      "warnings": []
+    },
+    "identical-graphs": {
+      "exit": 0,
+      "products": [
+        "comparison.tsv",
+        "paired-scores.tsv",
+        "result.rds"
+      ],
+      "warnings": [
+        "The paired graph scores are identical. The original reports its empirical P floor for ties. This value gives no evidence to prefer either model.",
+        "Some source comparison statistics are nonfinite. Inspect each estimate and its bootstrap support."
+      ],
+      "original_result": {
+        "warnings": [
+          "The paired graph scores are identical. The original reports its empirical P floor for ties. This value gives no evidence to prefer either model.",
+          "Some source comparison statistics are nonfinite. Inspect each estimate and its bootstrap support."
+        ]
+      }
+    }
+  },
+  "numeric_comparisons": {
+    "f2": {
+      "shape": [
+        7,
+        7,
+        692
+      ],
+      "comparisons": 33908,
+      "identical": true
+    },
+    "directory": {
+      "tables": {
+        "weights": [
+          2,
+          5
+        ],
+        "f4": [
+          36,
+          9
+        ],
+        "rankdrop": [
+          2,
+          7
+        ],
+        "popdrop": [
+          3,
+          13
+        ]
+      },
+      "identical": true
+    },
+    "qpAdm-shared": {
+      "tables": {
+        "weights": [
+          2,
+          5
+        ],
+        "f4": [
+          6,
+          9
+        ],
+        "rankdrop": [
+          2,
+          7
+        ],
+        "popdrop": [
+          3,
+          13
+        ]
+      },
+      "identical": true
+    },
+    "qpAdm-allsnps": {
+      "tables": {
+        "weights": [
+          2,
+          5
+        ],
+        "f4": [
+          6,
+          9
+        ],
+        "rankdrop": [
+          2,
+          7
+        ],
+        "popdrop": [
+          3,
+          13
+        ]
+      },
+      "identical": true
+    },
+    "qpWave-shared": {
+      "tables": {
+        "rankdrop": [
+          2,
+          7
+        ]
+      },
+      "identical": true
+    },
+    "qpWave-allsnps": {
+      "tables": {
+        "rankdrop": [
+          2,
+          7
+        ]
+      },
+      "identical": true
+    },
+    "shared_vs_quartet_specific": {
+      "original_weights_differ": true,
+      "maximum_abs_weight_change": 0.2740199562099291
+    }
+  },
+  "diagnostics": {
+    "unknown-leaf": {
+      "exit": 2,
+      "scientific_products": 0,
+      "warnings": [
+        "FAIL2. Every constraint must name a unique population present in the analysis. Review the study design and runtime.log, then retry in a new output directory."
+      ]
+    },
+    "inverted-bound": {
+      "exit": 2,
+      "scientific_products": 0,
+      "warnings": [
+        "FAIL2. Minimum admixtures exceed maximum admixtures. Review the study design and runtime.log, then retry in a new output directory."
+      ]
+    },
+    "invalid-rds": {
+      "exit": 2,
+      "scientific_products": 0,
+      "warnings": [
+        "FAIL2. unknown input format. Review the study design and runtime.log, then retry in a new output directory."
+      ]
+    },
+    "quartet-sites-from-blocks": {
+      "exit": 2,
+      "scientific_products": 0,
+      "warnings": [
+        "FAIL2. --allsnps true requires genotype input to compute quartet-specific SNP sets. Review the study design and runtime.log, then retry in a new output directory."
+      ]
+    },
+    "missing-graph": {
+      "exit": 3,
+      "scientific_products": 0,
+      "warnings": [
+        "SKIP3. Missing --graph <validation>/final/absent.graph. Restore the exact runtime or indicated local input and retry. See docs/literature/admixtools2/ADAPTER.md."
+      ]
+    },
+    "missing-f2": {
+      "exit": 3,
+      "scientific_products": 0,
+      "warnings": [
+        "SKIP3. Missing --f2-rds <validation>/final/absent.rds. Restore the exact runtime or indicated local input and retry. See docs/literature/admixtools2/ADAPTER.md."
+      ]
+    },
+    "missing-runtime": {
+      "exit": 3,
+      "scientific_products": 0,
+      "warnings": [
+        "SKIP3. Cannot launch Rscript: Cannot run program \"<validation>/final/absent-Rscript\" (in directory \"/tmp/omicsmatic-admixtools2-1755870556303073886\"): Exec failed, error: 2 (No such file or directory) . Restore the exact runtime or indicated local input and retry. See docs/literature/admixtools2/ADAPTER.md."
+      ]
+    }
+  }
+}
