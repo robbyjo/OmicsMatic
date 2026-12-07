@@ -1,0 +1,23 @@
+# Captioned categorical control using exactly the first 16 source tips and their published taxonomic names.
+# Rscript --vanilla original_categories.R GEIGER_PRIMATES_RDA OUT
+args <- commandArgs(TRUE)
+stopifnot(length(args)==2)
+options(digits=17)
+load(args[1])
+out <- args[2];dir.create(out,recursive=TRUE,showWarnings=FALSE)
+suppressPackageStartupMessages(library(ggtree))
+stopifnot(as.character(packageVersion("ggtree"))=="3.2.1")
+keep <- primates$phy$tip.label[seq_len(16)]
+tree <- ape::keep.tip(primates$phy,keep)
+treeFile <- file.path(out,"primate-subtree.nwk")
+ape::write.tree(tree,treeFile,digits=15)
+h <- data.frame(genus=sub("_.*","",keep),specific_epithet=sub("^[^_]+_","",keep),row.names=keep)
+w <- function(x,n) write.table(x,file.path(out,n),sep="\t",row.names=FALSE,quote=FALSE,na="NA")
+w(data.frame(label=rownames(h),h,check.names=FALSE),"categorical.tsv")
+p <- gheatmap(ggtree(ape::read.tree(treeFile)),h,width=0.4,offset=0.15)
+i <- which(vapply(p$layers,function(l) inherits(l$geom,"GeomTile"),logical(1)))
+built <- ggplot2::ggplot_build(p)
+w(p$layers[[i]]$data,"direct-heatmap.tsv")
+w(built$data[[i]],"direct-tiles.tsv")
+png(file.path(out,"direct.png"),width=10,height=8,units="in",res=150,type="cairo")
+print(p);dev.off()

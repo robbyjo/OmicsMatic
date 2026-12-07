@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "objects": [
+    {
+      "bytes": 344549,
+      "sha256": "6803a1dd37c6fd86fa1ec7ec6a62c8423676b5f045c45da1b47f127fdb4b6362",
+      "source": "https://bioconductor.org/packages/3.14/bioc/src/contrib/ggtree_3.2.1.tar.gz",
+      "license": "Artistic-2.0",
+      "source_commit": "d3747e636fe1a6a9e09b56a3a3899208ebd05547",
+      "name": "ggtree_3.2.1.tar.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ggtree/ggtree_3.2.1.tar.gz",
+      "generation": "1796601584662629",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ggtree/ggtree_3.2.1.tar.gz#1796601584662629",
+        "ggtree_3.2.1.tar.gz"
+      ]
+    },
+    {
+      "bytes": 360148,
+      "sha256": "dcc5a0a988439110078867e0aaf09b048e27db7f02e4cbdfe35783611fde3f69",
+      "source": "https://cran.r-project.org/src/contrib/Archive/geiger/geiger_2.0.11.tar.gz",
+      "license": "GPL-2.0-or-later",
+      "name": "geiger_2.0.11.tar.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ggtree/geiger_2.0.11.tar.gz",
+      "generation": "1796601588222174",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ggtree/geiger_2.0.11.tar.gz#1796601588222174",
+        "geiger_2.0.11.tar.gz"
+      ]
+    }
+  ],
+  "verified_geiger_members": {
+    "geiger/data/primates.rda": {
+      "bytes": 9008,
+      "sha256": "b866d94d9ac30834133367eaac232d5f8dd8bb6c8c8fd0d1dd9c4551bf8523d3"
+    },
+    "geiger/data/geospiza.rda": {
+      "bytes": 1298,
+      "sha256": "b41ec01af2bf8f15dafd31ce476f05760cdd13368ff11e4f3d20f7f56bb5ebfe"
+    },
+    "geiger/man/geiger-data.Rd": {
+      "bytes": 5170,
+      "sha256": "03dd513b27262eec4a4ec7520d3bf02a1e6dafa4f7a2318d24a246b19d678320"
+    },
+    "geiger/DESCRIPTION": {
+      "bytes": 882,
+      "sha256": "de95848d4aa22fc4a84270549a815cab5bb00bcf5c755ef3af8b1651defe6050"
+    }
+  },
+  "independent_annotated_tree_source": {
+    "recovery": "../treeannotator/ORIGINAL-REFERENCES.json",
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/treeannotator/primate-mtDNA.trees#1796600140368415",
+    "bytes": 478489,
+    "sha256": "d5cb8214a8f1165f1dc41edd41dba45aecc6c4b7bd2211d82d2ed2633f628067",
+    "reconstruction": "BEAST2 2.6.7 TreeAnnotator -burnin 10 -heights ca"
+  }
+}
