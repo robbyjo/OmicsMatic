@@ -130,6 +130,8 @@ public final class JLinAlgCli {
                 return RseqcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("pybigwig"))
                 return PyBigWigCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("dexseq"))
+                return DexSeqCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("eqtl-enrichment"))
                 return EqtlEnrichmentCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("allelic-series"))
@@ -889,6 +891,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar cell-embed --help
               java -jar omicsmatic-<version>.jar ewce --help
               java -jar omicsmatic-<version>.jar mixer --help
+              java -jar omicsmatic-<version>.jar dexseq --help
               java -jar omicsmatic-<version>.jar eqtl-enrichment --help
               java -jar omicsmatic-<version>.jar allelic-series --help
               java -jar omicsmatic-<version>.jar ashr --help
