@@ -40887,20 +40887,58 @@
     "name": "SUPPA2",
     "pattern": "(?<![A-Za-z0-9_])(?:SUPPA2?)(?![A-Za-z0-9_])",
     "role": "Alternative splicing quantification",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The released script uses SUPPA 2.3. Event generation and PSI calculation remain pending. The Figshare deposit contains sQTL test results, while the original per-sample analyses refer to study expression inputs.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SuppaCli.java",
+    "coverage_note": "SUPPA2 quantifies alternative splicing from transcript annotations and abundances. Java generates strict and variable-boundary event definitions, creates Salmon expression matrices and estimates event or transcript PSI. The original 2.3 and 2.4 workflows also run differential splicing and event clustering.",
     "paper_count": 1,
     "papers": [
       "P201"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The released script uses SUPPA 2.3. Event generation and PSI calculation remain pending. The Figshare deposit contains sQTL test results, while the original per-sample analyses refer to study expression inputs.",
-    "validation_note": "The released script uses SUPPA 2.3. Event generation and PSI calculation remain pending. The Figshare deposit contains sQTL test results, while the original per-sample analyses refer to study expression inputs.",
-    "source_role_qualification": "docs/literature/isotwas/SOURCE-ROLES.json",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SuppaCli.java",
+    "implementation_scope": "SUPPA2 quantifies alternative splicing from transcript annotations and abundances. Java generates strict and variable-boundary event definitions, creates Salmon expression matrices and estimates event or transcript PSI. The original 2.3 and 2.4 workflows also run differential splicing and event clustering.",
+    "validation_note": "Check the genome assembly, transcript IDs and annotation release. A missing transcript can produce NA in event PSI. A zero denominator yields an undefined ratio. SKIP3 records a missing input or runtime. FAIL2 records invalid input or an upstream process error, including the original 2.3 classical differential test that failed on the measured tutorial data. Inspect the run warnings, correct the input and use a fresh destination.",
+    "source_role_qualification": "docs/literature/suppa2/SOURCE-ROLES.json",
     "source_roles_reviewed": 1,
-    "current_documentation": "docs/literature/isotwas/STUDY-ROLES.md"
+    "current_documentation": "docs/literature/suppa2/README.md",
+    "superseded_coverage_notes": [
+      "The released script uses SUPPA 2.3. Event generation and PSI calculation remain pending. The Figshare deposit contains sQTL test results, while the original per-sample analyses refer to study expression inputs."
+    ],
+    "public_commands": [
+      "suppa2 generate-events",
+      "suppa2 psi",
+      "suppa2 isoform-psi",
+      "suppa2 salmon-matrix",
+      "suppa2 original-events",
+      "suppa2 original-psi",
+      "suppa2 original-isoform",
+      "suppa2 original-diff",
+      "suppa2 original-cluster"
+    ],
+    "native_commands": [
+      "suppa2 generate-events",
+      "suppa2 psi",
+      "suppa2 isoform-psi",
+      "suppa2 salmon-matrix"
+    ],
+    "upstream_commands": [
+      "suppa2 original-events",
+      "suppa2 original-psi",
+      "suppa2 original-isoform",
+      "suppa2 original-diff",
+      "suppa2 original-cluster"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/suppa2/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P201": "The original study script requested strict definitions for seven event classes. The exact Ensembl release yielded 297,986 definitions matching the original, including 123,567 in the five classes used downstream. An independent human chromosome 19 comparison checked 80,828 event and isoform rows across strict, variable and pooled annotations. The paper reports 419, 515 and 738 significant event incidences across three population contrasts. The printed and plotted population sharing counts disagree. Original whole-blood TPMs from 115 participants require controlled access. In two independent public libraries, exact GENCODE identifiers yielded no finite PSI values against this Ensembl annotation. Explicit stable-ID matching yielded 104,285 finite and 142,849 missing values."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "discodivas",

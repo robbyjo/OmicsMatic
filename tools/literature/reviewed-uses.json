@@ -53279,16 +53279,28 @@
       "doi": "10.1016/j.ajhg.2024.09.004",
       "tool_id": "suppa2",
       "analysis_role": "Generate annotated splicing events and compute sample-wise PSI from transcript TPM",
-      "use_summary": "The authors used SUPPA2 to generate events from Ensembl GRCh38 release 110 and calculate percent spliced in from Salmon 1.9.0 transcript TPM. They subsequently adjusted PSI for study covariates with fractional regression and selected events by absolute change and FDR.",
-      "implementation_scope_note": "The released script uses SUPPA 2.3. Event generation and PSI calculation remain pending. The Figshare deposit contains sQTL test results, while the original per-sample analyses refer to study expression inputs.",
+      "use_summary": "The authors used SUPPA2 2.3 to enumerate annotated splice events from Ensembl GRCh38 release 110. They calculated sample PSI from Salmon 1.9.0 transcript TPMs. Their population contrasts used a separate fractional regression.",
+      "implementation_scope_note": "The original study script requested strict definitions for seven event classes. The exact Ensembl release yielded 297,986 definitions matching the original, including 123,567 in the five classes used downstream. An independent human chromosome 19 comparison checked 80,828 event and isoform rows across strict, variable and pooled annotations. The paper reports 419, 515 and 738 significant event incidences across three population contrasts. The printed and plotted population sharing counts disagree. Original whole-blood TPMs from 115 participants require controlled access. In two independent public libraries, exact GENCODE identifiers yielded no finite PSI values against this Ensembl annotation. Explicit stable-ID matching yielded 104,285 finite and 142,849 missing values.",
       "evidence_paragraph_sha256": "315ffb53be9913128434d7d0a40e0c2dc86ece12a0463519047cd0fad40ff580",
       "evidence_paragraph_index": 8,
       "evidence_section": "Subjects, material, and methods / Differential alternative splicing analysis",
       "matched_text": "SUPPA2",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/isotwas/SOURCE-ROLES.json",
-        "attribution": "study methods"
+        "record": "docs/literature/suppa2/SOURCE-ROLES.json",
+        "role": "Applied SUPPA2 to enumerate annotated local splice events and calculate sample PSI from transcript TPM. Population contrasts used separate fractional regression.",
+        "reported_version": "2.3",
+        "qualified_releases": [
+          "2.3",
+          "2.4"
+        ],
+        "methods_paragraphs": [
+          8,
+          9
+        ],
+        "references": [
+          "bib39"
+        ]
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/ (section: Subjects, material, and methods / Differential alternative splicing analysis)",

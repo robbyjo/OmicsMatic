@@ -1,3 +1,17 @@
+# SUPPA2 and P201 human alternative splicing
+
+250 papers · 579 named tools · 353 validated families (118 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 205 missing labels.
+
+SUPPA2 quantifies alternative splicing from transcript annotations and abundances. Java generates strict and variable-boundary event definitions, creates Salmon expression matrices and estimates event or transcript PSI. The original 2.3 and 2.4 workflows also run differential splicing and event clustering. P201 The original study script requested strict definitions for seven event classes. The exact Ensembl release yielded 297,986 definitions matching the original, including 123,567 in the five classes used downstream. An independent human chromosome 19 comparison checked 80,828 event and isoform rows across strict, variable and pooled annotations. The paper reports 419, 515 and 738 significant event incidences across three population contrasts. The printed and plotted population sharing counts disagree. Original whole-blood TPMs from 115 participants require controlled access. In two independent public libraries, exact GENCODE identifiers yielded no finite PSI values against this Ensembl annotation. Explicit stable-ID matching yielded 104,285 finite and 142,849 missing values.
+
+**Warnings and required actions**
+
+Check the genome assembly, transcript IDs and annotation release. A missing transcript can produce NA in event PSI. A zero denominator yields an undefined ratio. SKIP3 records a missing input or runtime. FAIL2 records invalid input or an upstream process error, including the original 2.3 classical differential test that failed on the measured tutorial data. Inspect the run warnings, correct the input and use a fresh destination.
+
+[Command and comparison results](../../literature/suppa2/README.md)
+
+---
+
 # CAVIAR and the P104 human brain cis-eQTL fine-mapping
 
 250 papers · 579 named tools · 352 validated families (117 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 206 missing labels.

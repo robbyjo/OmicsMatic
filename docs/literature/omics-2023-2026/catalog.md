@@ -1,3 +1,17 @@
+# SUPPA2 and P201 human alternative splicing
+
+250 papers · 579 named tools · 353 validated families (118 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 205 missing labels.
+
+SUPPA2 quantifies alternative splicing from transcript annotations and abundances. Java generates strict and variable-boundary event definitions, creates Salmon expression matrices and estimates event or transcript PSI. The original 2.3 and 2.4 workflows also run differential splicing and event clustering. P201 The original study script requested strict definitions for seven event classes. The exact Ensembl release yielded 297,986 definitions matching the original, including 123,567 in the five classes used downstream. An independent human chromosome 19 comparison checked 80,828 event and isoform rows across strict, variable and pooled annotations. The paper reports 419, 515 and 738 significant event incidences across three population contrasts. The printed and plotted population sharing counts disagree. Original whole-blood TPMs from 115 participants require controlled access. In two independent public libraries, exact GENCODE identifiers yielded no finite PSI values against this Ensembl annotation. Explicit stable-ID matching yielded 104,285 finite and 142,849 missing values.
+
+**Warnings and required actions**
+
+Check the genome assembly, transcript IDs and annotation release. A missing transcript can produce NA in event PSI. A zero denominator yields an undefined ratio. SKIP3 records a missing input or runtime. FAIL2 records invalid input or an upstream process error, including the original 2.3 classical differential test that failed on the measured tutorial data. Inspect the run warnings, correct the input and use a fresh destination.
+
+[Command and comparison results](../../literature/suppa2/README.md)
+
+---
+
 # CAVIAR and the P104 human brain cis-eQTL fine-mapping
 
 250 papers · 579 named tools · 352 validated families (117 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 206 missing labels.
@@ -7340,7 +7354,7 @@ American Journal of Human Genetics · 2024-10-08 · [DOI](https://doi.org/10.101
 | QTLtools | Mapped intron-ratio cis-sQTLs with QTLtools using a reported 10000 adaptive permutations, first within 1 Mb and then a restricted 250 kb window, adjusting for 29 PEER factors and five genotype PCs; effect sizes and standard errors fed a separate mashr comparison. | Subjects, material, and methods / cis-sQTL mapping |
 | Salmon | Obtained transcript TPM with Salmon 1.9.0 and supplied these abundances to SUPPA2 to calculate sample-wise alternative-splicing PSI for events generated from GRCh38 Ensembl release 110 annotations. | Subjects, material, and methods / Differential alternative splicing analysis |
 | STAR | Aligned quality-controlled and Trimmomatic-processed RNA-seq to GRCh38/Ensembl 110 with STAR 2.7, using EndToEnd alignment and sjdbOverhang100 as exceptions to the authors' stated defaults. | Subjects, material, and methods / RNA-seq processing |
-| SUPPA2 | The authors used SUPPA2 to generate events from Ensembl GRCh38 release 110 and calculate percent spliced in from Salmon 1.9.0 transcript TPM. They subsequently adjusted PSI for study covariates with fractional regression and selected events by absolute change and FDR. | Subjects, material, and methods / Differential alternative splicing analysis |
+| SUPPA2 | The authors used SUPPA2 2.3 to enumerate annotated splice events from Ensembl GRCh38 release 110. They calculated sample PSI from Salmon 1.9.0 transcript TPMs. Their population contrasts used a separate fractional regression. | Subjects, material, and methods / Differential alternative splicing analysis |
 | Trimmomatic | Used Trimmomatic0.36 to remove leading/trailing RNA-seq bases below Phred20, then STAR with EndToEnd and sjdbOverhang100 against GRCh38 Ensembl110. | Subjects, material, and methods / RNA-seq processing |
 
 XML SHA-256: `405d53aae833dabbdca2d4dcf82fd0ce5d250102cd27c27f0e707acbb3b4163f`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
