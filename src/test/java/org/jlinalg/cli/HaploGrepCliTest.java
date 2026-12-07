@@ -14,6 +14,18 @@ import org.junit.jupiter.api.io.TempDir;
 class HaploGrepCliTest {
     @TempDir Path tmp;
 
+    @Test void acceptsLegacyConsoleEncodingAndStillRequiresSuccessfulCompletion() throws IOException {
+        Path log=tmp.resolve("runtime.log");
+        byte[] output=("Sebastian Sch\u00f6nherr\r\n[WARNING] First\r\nWARN second\r\nHaploGrep file written to results.tsv\r\n")
+                .getBytes(StandardCharsets.ISO_8859_1);
+        Files.write(log,output);
+        assertEquals(2,HaploGrepCli.verifyRuntimeLog(log,0));
+        assertArrayEquals(output,Files.readAllBytes(log));
+        assertThrows(IOException.class,()->HaploGrepCli.verifyRuntimeLog(log,1));
+        Files.write(log,"Sch\u00f6nherr\n".getBytes(StandardCharsets.ISO_8859_1));
+        assertThrows(IOException.class,()->HaploGrepCli.verifyRuntimeLog(log,0));
+    }
+
     @Test void selectsReleaseSpecificDefaultsAndDoesNotSubstituteKimura() throws Exception {
         var old=HaploGrepCli.settings(Map.of("release","2.1.25","format","fasta","fix-nomenclature","true"));
         var modern=HaploGrepCli.settings(Map.of("release","2.4.0","format","vcf","het-level","0.8","chip","true"));

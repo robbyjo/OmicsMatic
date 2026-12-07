@@ -103,7 +103,7 @@ final class HaploGrepCli {
         }
     }
 
-    private static void launch(List<String> cmd, Path privateDir, Path log, int timeout) throws Exception {
+    private static long launch(List<String> cmd, Path privateDir, Path log, int timeout) throws Exception {
         var builder=new ProcessBuilder(cmd).directory(privateDir.toFile()).redirectErrorStream(true).redirectOutput(log.toFile());
         for(String key:List.of("JAVA_TOOL_OPTIONS","JDK_JAVA_OPTIONS","_JAVA_OPTIONS")) builder.environment().remove(key);
         Process p=builder.start();
@@ -117,15 +117,24 @@ final class HaploGrepCli {
                 p.destroyForcibly();p.waitFor();
             }
         }
+        return verifyRuntimeLog(log,p.exitValue());
+    }
+
+    static long verifyRuntimeLog(Path log, int exitCode) throws IOException {
         boolean completed=false, missingNative=false;
-        try(var lines=Files.newBufferedReader(log)) {
+        long warningCount=0;
+        var warning=java.util.regex.Pattern.compile("\\bwarn(?:ing)?\\b",java.util.regex.Pattern.CASE_INSENSITIVE);
+        // Match ASCII status markers while preserving the original platform-encoded log.
+        try(var lines=Files.newBufferedReader(log,java.nio.charset.StandardCharsets.ISO_8859_1)) {
             for(String line;(line=lines.readLine())!=null;) {
+                if(warning.matcher(line).find()) warningCount++;
                 if(line.contains("HaploGrep file written to ")) completed=true;
                 if(line.contains("UnsatisfiedLinkError") || line.contains("cannot open shared object file")) missingNative=true;
             }
         }
         if(missingNative) throw new NoSuchFileException("The original FASTA native alignment library could not load. Use the release's supported x86-64 Linux/macOS JVM or provide a matching human mitochondrial HSD/VCF");
-        if(p.exitValue()!=0 || !completed) throw new IOException("Original HaploGrep did not complete (process exit "+p.exitValue()+"). See runtime.log");
+        if(exitCode!=0 || !completed) throw new IOException("Original HaploGrep did not complete (process exit "+exitCode+"). See runtime.log");
+        return warningCount;
     }
 
     private static void execute(Map<String,String> o, Path stage, Path work, List<String> warnings, Map<String,Object> manifest) throws Exception {
@@ -151,14 +160,11 @@ final class HaploGrepCli {
                 "-Djava.io.tmpdir="+temp,"-Duser.home="+home,"-jar",jar.toString()));
         cmd.addAll(arguments(s,staged,report));
         Path log=stage.resolve("runtime.log");
-        launch(cmd,work,log,s.timeout());
+        long warningCount=launch(cmd,work,log,s.timeout());
         var checked=HaploGrepFiles.verify(report,source,s.hits(),s.extended(),s.singleHit());
         if(checked.shortRankings()>0) warnings.add("The original returned fewer than "+s.hits()+" ranked hits for "+checked.shortRankings()+" samples. All original ranks are preserved.");
         if(checked.nonfiniteQualities()>0) warnings.add(checked.nonfiniteQualities()+" original classification rows have nonfinite quality. Treat those assignments as unreportable.");
-        try(var lines=Files.lines(log)) {
-            long n=lines.filter(l->l.matches("(?i).*\\bwarn(?:ing)?\\b.*")).count();
-            if(n>0) warnings.add("The original runtime emitted "+n+" warning lines. Review runtime.log.");
-        }
+        if(warningCount>0) warnings.add("The original runtime emitted "+warningCount+" warning lines. Review runtime.log.");
         if(!FollowupSupport.hash(input).equals(inputHash) || !FollowupSupport.hash(jar).equals(expected))
             throw new IOException("The supplied mitochondrial data or application JAR changed during classification");
         var metrics=new LinkedHashMap<String,Object>();
