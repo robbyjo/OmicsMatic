@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "jar_sha256": "299b7b1cccf6931adcb860e02610c92323c5e78a7449c09e74a498fa32da88f9",
+  "source_commit": "8431f656c9074459a6c5c51939b3b269887ace69",
+  "runtime": {
+    "source_sha256": "f5181e4827f3b9931f881bf13ae632ba7e41c664f7a24dadd079eff4ae7578d3",
+    "source_commit": "8431f656c9074459a6c5c51939b3b269887ace69",
+    "executable_sha256": "5c10bf0a260b562c20883f762911e4689d3b5174356aedb7cc1fecca51760fa3",
+    "license_sha256": "9b96c51c8734085964e27df1416d0ecebbd6c0c6a13b5a87d84208fd310c00bc",
+    "compiler": "/usr/bin/gcc",
+    "compiler_version": "13.3.0",
+    "compile_command": "gcc -Wall -o ChromoPainterv2 ChromoPainterv2.c -lm -lz",
+    "unchanged_since_parent_commit": "9eb996ed5e7a9c5aa2c339edbf812deb48ac81af",
+    "commit_only_change": [
+      [
+        "ChromoPainterv2",
+        "removed"
+      ]
+    ]
+  },
+  "cases": {
+    "default": {
+      "status": "PASS",
+      "recipients": 20,
+      "donor_groups": 93,
+      "iterations": 0,
+      "samples_per_haplotype": 10,
+      "matrices": {
+        "priorprobs": {
+          "donor_values": 1860,
+          "complete_bytes_equal": true,
+          "regional_counter_values": 0
+        },
+        "chunkcounts": {
+          "donor_values": 1860,
+          "complete_bytes_equal": true,
+          "regional_counter_values": 0
+        },
+        "chunklengths": {
+          "donor_values": 1860,
+          "complete_bytes_equal": true,
+          "regional_counter_values": 0
+        },
+        "mutationprobs": {
+          "donor_values": 1860,
+          "complete_bytes_equal": true,
+          "regional_counter_values": 0
+        },
+        "regionchunkcounts": {
+          "donor_values": 1860,
+          "complete_bytes_equal": true,
+          "regional_counter_values": 20
+        },
+        "regionsquaredchunkcounts": {
+          "donor_values": 1860,
+          "complete_bytes_equal": true,
+          "regional_counter_values": 20
+        }
+      },
+      "emitted_em": {
+        "rows": 20,
+        "likelihoods_per_row": 2,
+        "final_ne_mean": 138.3125864454,
+        "final_emission_mean": 2.01956e-05
+      },
+      "all_em_bytes_equal": true,
+      "stochastic_validation_each_run": {
+        "haplotypes": 40,
+        "paths": 400,
+        "donor_states_checked": 2724400
+      },
+      "observed_stochastic_differences": {
+        "paths_compared": 400,
+        "complete_paths_identical": 0,
+        "different_donor_states": 1675098
+      },
+      "diploid_genetic_map_cm": 145.440443383787,
+      "maximum_diploid_map_difference_cm": 5.383786998436335e-06,
+      "maximum_prior_error_against_donor_counts": 4.965421853382959e-07,
+      "optional_per_locus_gzip_uncompressed_bytes": 0
+    }
+  },
+  "whole_original_inputs": {
+    "phased_haplotypes": 2932,
+    "people": 1466,
+    "empirical_donors": 1446,
+    "simulated_recipients": 20,
+    "chromosome": 22,
+    "snps": 6811
+  },
+  "scope": "Original worked simulations with empirical donors. The release supplies the input files and worked dimensions. It supplies no golden painting values. Sampled paths use the original wall-clock RNG; comparison checks all states and labels against the permitted input without requiring random paths to coincide."
+}

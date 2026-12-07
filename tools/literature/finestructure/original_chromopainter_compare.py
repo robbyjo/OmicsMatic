@@ -175,6 +175,8 @@ def main():
     parser.add_argument("--packaged-root", type=Path, required=True, help="Parent of packaged-default and packaged-em")
     parser.add_argument("--jar", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
+    parser.add_argument("--case", choices=("both", "default", "em"), default="both",
+                        help="Verify one complete worked example or both, including their matched comparison")
     parser.add_argument("--out", type=Path, required=True)
     a = parser.parse_args()
     info = json.loads((a.runtime / "ORIGINAL-BUILD.json").read_text())
@@ -182,13 +184,15 @@ def main():
     assert info["source_sha256"] == sha(a.runtime / "source" / "ChromoPainterv2.c")
     assert info["executable_sha256"] == sha(a.runtime / "bin" / "ChromoPainterv2")
     inputs = axes(a.examples)
+    names = ("default", "em") if a.case == "both" else (a.case,)
     cases = {name: check_case(a.direct_root / ("direct-" + name), a.packaged_root / ("packaged-" + name),
-                              inputs, name) for name in ("default", "em")}
+                              inputs, name) for name in names}
     report = dict(status="PASS", jar_sha256=sha(a.jar), source_commit=COMMIT, runtime=info, cases=cases,
-                  matched_recipient_comparison_between_examples=between_examples(a.direct_root),
                   whole_original_inputs=dict(phased_haplotypes=2932, people=1466, empirical_donors=1446,
                                              simulated_recipients=20, chromosome=22, snps=6811),
                   scope="Original worked simulations with empirical donors. The release supplies the input files and worked dimensions. It supplies no golden painting values. Sampled paths use the original wall-clock RNG; comparison checks all states and labels against the permitted input without requiring random paths to coincide.")
+    if a.case == "both":
+        report["matched_recipient_comparison_between_examples"] = between_examples(a.direct_root)
     with a.out.open("x") as stream:
         stream.write(json.dumps(report, indent=2) + "\n")
 
