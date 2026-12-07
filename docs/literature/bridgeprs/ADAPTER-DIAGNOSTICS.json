@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "jar_sha256": "bb5a5abaf43a32c178f426a0d70678977cdb84347c1df999fc799ea000e43b8f",
+  "source_version": "0.1",
+  "driver_sha256": "030cbba36ff391c7757fdcb23da9c1103b0754e04d831de3f73ded1cb849a2b2",
+  "cases": {
+    "missing-manifest": {
+      "exit_code": 3,
+      "status": "skipped",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "SKIP3"
+    },
+    "unknown-release": {
+      "exit_code": 2,
+      "status": "failed",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "--release must be 0.1 or 2023-11-13"
+    },
+    "duplicate-population": {
+      "exit_code": 2,
+      "status": "failed",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "two distinct populations"
+    },
+    "missing-runtime": {
+      "exit_code": 3,
+      "status": "skipped",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "SKIP3"
+    },
+    "source-drift": {
+      "exit_code": 2,
+      "status": "failed",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "source differs"
+    },
+    "missing-plink": {
+      "exit_code": 3,
+      "status": "skipped",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "Executable"
+    },
+    "missing-rscript": {
+      "exit_code": 3,
+      "status": "skipped",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "Executable"
+    },
+    "missing-r-packages": {
+      "exit_code": 3,
+      "status": "skipped",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "Install the R packages"
+    },
+    "missing-chromosome": {
+      "exit_code": 3,
+      "status": "skipped",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "chr1.glm.linear.gz"
+    },
+    "unrecognized-summary-suffix": {
+      "exit_code": 2,
+      "status": "failed",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "--summary-suffix"
+    },
+    "wrong-plink-runtime": {
+      "exit_code": 2,
+      "status": "failed",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "requires PLINK 1.9"
+    },
+    "invalid-covariate-name": {
+      "exit_code": 2,
+      "status": "failed",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": false,
+      "diagnostic_message": "Invalid covariate column"
+    },
+    "invalid-snp-header": {
+      "exit_code": 2,
+      "status": "failed",
+      "recovery_visible": true,
+      "admitted_model": false,
+      "retained_partial_tree": true,
+      "diagnostic_message": "upstream"
+    }
+  },
+  "full_workflow_comparisons": "ORIGINAL-COMPARISON.json"
+}
