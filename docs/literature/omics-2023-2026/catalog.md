@@ -1,3 +1,17 @@
+# eQTLEnrichment and the P153 human eQTL benchmark
+
+250 papers · 579 named tools · 349 validated families (114 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 209 missing labels.
+
+eQTLEnrichment benchmarks published human annotation intervals against eQTLs. Native Java prepares interval and gene inputs, calculates enrichment and target-gene recall by distance and score threshold, and reconstructs metrics from deposited count tables. The original v1.0 workflow runs the authors’ statistical Snakemake, R and bedtools rules with user-supplied matched biosamples and common variants. P153 The authors’ released fine and coarse tissue comparisons provide 3,757 matched rows. Independent interval processing recovers all 50 checked counts for K562 blood and spleen. A separate chromosome 22 GM12878–LCL reanalysis found 4.69-fold enrichment and correct-gene recall of 14/76 using a public European 1000 Genomes background; the deposited genome-wide enrichment was 7.01.
+
+**Warnings and required actions**
+
+Use a common assembly and coordinate convention, explicit tissue matches and the intended common-SNP background. A missing or zero denominator can produce a missing or infinite metric. Inspect counts and affected tissues before interpretation. The original uses distinct counting rules for variants and variant–gene pairs. Threshold inclusion and the handling of empty intersections can affect comparisons. SKIP3 identifies missing files, runtimes or incompatible source. FAIL2 identifies invalid input, failed original rules or incomplete output. Correct the named issue, check runtime.log and choose a fresh output directory.
+
+[Command and comparison results](../../literature/eqtl-enrichment/README.md)
+
+---
+
 # AllelicSeries COAST-SS and P204 lipid associations
 
 250 papers · 579 named tools · 348 validated families (113 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 210 missing labels.
@@ -6295,7 +6309,7 @@ Nature Genetics · 2026-08-03 · [DOI](https://doi.org/10.1038/s41588-026-02695-
 | Cicero | Benchmarked Cicero predictions after subsetting candidate pairs by peak accessibility for individual cell types. | Methods / Published predictors |
 | deMULTIplex2 | Demultiplexed high-quality cells in the K562 dataset generated for this study and the Jurkat and HCT116 datasets. The authors then subsetted the relevant cell types in their Signac/Seurat workflow. | Methods / Quality control for 10x Multiome data |
 | DIRECT-NET | Inferred accessibility–expression links across cell types in each dataset. The authors adapted the aggregation and prediction code for their Seurat objects and the benchmark distance window. | Results / Benchmarking of scE2G models |
-| eQTLEnrichment | Compared overlap with fine-mapped eQTLs against common variants, then evaluated target-gene assignments in matched biosamples. Input was published eQTL Catalogue v7 SuSiE fine-mapping, restricted to distal noncoding variants with PIP &gt; 0.5. The listed GitHub ref is integrated. | Methods / eQTL benchmark |
+| eQTLEnrichment | Benchmarked previously scored human annotation intervals against fine-mapped eQTL Catalogue v7 variants across matched biosamples. The authors measured relative overlap with a common-variant background and recall of the assigned target gene by distance, score cutoff and tissue match. The text describes a PIP cutoff of 0.5. Released v1.0 includes variants at the cutoff. | Methods / eQTL benchmark |
 | FigR | Used expression–accessibility rank correlations across cell types and compared them with backgrounds matched on accessibility and GC content. Predictions entered the shared benchmark. | Results / Benchmarking of scE2G models |
 | FIMO | Quantified the effect of a variant on a transcription-factor motif using JASPAR motifs and FIMO 5.5.9 match scores. The results show TP73 MA0861.1 aligned to reference and alternative rs7696969 sequences and report log-odds-based motif-match P values. | Methods / Applying scE2G to prioritize causal genes and cell types for GWAS loci |
 | GenomicInteractions | GenomicInteractions 1.36.0 supplied scored enhancer-to-TSS arcs to Gviz. The authors sorted qualifying scores, set arc width through the fdr display field and scaled three color vectors. | Methods / Data visualization / Locus plots |

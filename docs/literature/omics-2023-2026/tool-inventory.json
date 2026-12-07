@@ -48219,18 +48219,47 @@
     "name": "eQTLEnrichment",
     "pattern": "\\beQTLEnrichment\\b",
     "role": "Evaluation against fine-mapped eQTL variants and genes",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/EqtlEnrichmentCli.java",
+    "coverage_note": "eQTLEnrichment benchmarks published human annotation intervals against eQTLs. Native Java prepares interval and gene inputs, calculates enrichment and target-gene recall by distance and score threshold, and reconstructs metrics from deposited count tables. The original v1.0 workflow runs the authors’ statistical Snakemake, R and bedtools rules with user-supplied matched biosamples and common variants.",
     "papers": [
       "P153"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
-    "validation_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
-    "source_role_qualification": "docs/literature/p153-code-availability/SOURCE-ROLES.json"
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/EqtlEnrichmentCli.java",
+    "implementation_scope": "eQTLEnrichment benchmarks published human annotation intervals against eQTLs. Native Java prepares interval and gene inputs, calculates enrichment and target-gene recall by distance and score threshold, and reconstructs metrics from deposited count tables. The original v1.0 workflow runs the authors’ statistical Snakemake, R and bedtools rules with user-supplied matched biosamples and common variants.",
+    "validation_note": "Use a common assembly and coordinate convention, explicit tissue matches and the intended common-SNP background. A missing or zero denominator can produce a missing or infinite metric. Inspect counts and affected tissues before interpretation. The original uses distinct counting rules for variants and variant–gene pairs. Threshold inclusion and the handling of empty intersections can affect comparisons. SKIP3 identifies missing files, runtimes or incompatible source. FAIL2 identifies invalid input, failed original rules or incomplete output. Correct the named issue, check runtime.log and choose a fresh output directory.",
+    "source_role_qualification": "docs/literature/eqtl-enrichment/SOURCE-ROLES.json",
+    "superseded_coverage_notes": [
+      "The named package or workflow awaits a source-compatible implementation and direct comparison."
+    ],
+    "public_commands": [
+      "eqtl-enrichment prepare",
+      "eqtl-enrichment benchmark",
+      "eqtl-enrichment metrics",
+      "eqtl-enrichment original"
+    ],
+    "native_commands": [
+      "eqtl-enrichment prepare",
+      "eqtl-enrichment benchmark",
+      "eqtl-enrichment metrics"
+    ],
+    "upstream_commands": [
+      "eqtl-enrichment original"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/eqtl-enrichment/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P153": "The authors’ released fine and coarse tissue comparisons provide 3,757 matched rows. Independent interval processing recovers all 50 checked counts for K562 blood and spleen. A separate chromosome 22 GM12878–LCL reanalysis found 4.69-fold enrichment and correct-gene recall of 14/76 using a public European 1000 Genomes background; the deposited genome-wide enrichment was 7.01."
+    },
+    "current_documentation": "docs/literature/eqtl-enrichment/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "duplexpipe",

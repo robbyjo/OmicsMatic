@@ -69923,16 +69923,22 @@
         "reported_version_locator": null,
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "analysis_role": "Evaluation against fine-mapped eQTL variants and genes",
-        "use_summary": "Compared overlap with fine-mapped eQTLs against common variants, then evaluated target-gene assignments in matched biosamples. Input was published eQTL Catalogue v7 SuSiE fine-mapping, restricted to distal noncoding variants with PIP > 0.5. The listed GitHub ref is integrated.",
-        "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+        "use_summary": "Benchmarked previously scored human annotation intervals against fine-mapped eQTL Catalogue v7 variants across matched biosamples. The authors measured relative overlap with a common-variant background and recall of the assigned target gene by distance, score cutoff and tissue match. The text describes a PIP cutoff of 0.5. Released v1.0 includes variants at the cutoff.",
+        "implementation_scope_note": "The authors’ released fine and coarse tissue comparisons provide 3,757 matched rows. Independent interval processing recovers all 50 checked counts for K562 blood and spleen. A separate chromosome 22 GM12878–LCL reanalysis found 4.69-fold enrichment and correct-gene recall of 14/76 using a public European 1000 Genomes background; the deposited genome-wide enrichment was 7.01.",
         "matched_text": "eQTL benchmarking pipeline",
         "evidence_paragraph_index": 61,
         "evidence_paragraph_sha256": "a37fb06002d44a5dd6e58a56d0c1b5df9e86881a28cbf94bc9fb27a072f3e3b7",
         "evidence_section": "Methods / eQTL benchmark",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Methods / eQTL benchmark)",
         "source_role_qualification": {
-          "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
-          "attribution": "reviewed frozen primary source"
+          "record": "docs/literature/eqtl-enrichment/SOURCE-ROLES.json",
+          "role": "applied",
+          "reported_version": "integrated branch",
+          "qualified_release": "v1.0",
+          "methods_paragraphs": [
+            61
+          ],
+          "archive_doi": "10.5281/zenodo.18320671"
         }
       }
     ],

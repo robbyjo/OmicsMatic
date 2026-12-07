@@ -1,0 +1,74 @@
+{
+  "evidence_commit": "e579b45ffe5746c5d8767ccd1848181554727d6c",
+  "evidence_sha256": {
+    "BUILD.json": "5de8bb9e70ba3460abef08875195b259d9f85958d25229c250071307b7f67244",
+    "SOURCE-ROLES.json": "7ca4982abe4936793876be3f7a9dc0aec559ba0f1d6f95e615b2827752582f5e",
+    "NATIVE-COMPARISON.json": "ddc3017a2b4ab9f978877f12d5d38c65fa7caac00b220327ed49a3980e362276",
+    "ADAPTER-DIAGNOSTICS.json": "63bb60c46da9ef3d8d4912b67eab3580fe06c0495df30a25fe98f684c9611886",
+    "ADAPTER-LCL.json": "1df4dff10ed9d76d43d93142480fd2825b5e05befb54720a4848c35cf38fb987",
+    "ADAPTER-LCL-RETENTION.json": "284a7ee89a7a498bb3edc510972c1ce2089816f7dcccebc69ca49033b43524f4",
+    "ADAPTER-REFERENCES.json": "db6044d735344d11e1044aecb43bcd8742b810de1ede88138868ae17c0aba840",
+    "ORIGINAL-RUNTIME.json": "4361f40c8f93f8b853eed17d8e15902705fbe5ab3c23d8fe23ba77fcf19903a6",
+    "ORIGINAL-REFERENCES.json": "166482dad6326c5fccbd06c388fd40af9ef4b78470b0213a6b4b674be5a950b4",
+    "ORIGINAL-SCIENCE.json": "a697df75159e2f1122234a397081f67122799994dfa07426d338d4e4182a2826",
+    "ORIGINAL-COMPARISON.json": "6a441a293178e8f07db686adee6bf69b2b3d814c9f6045b1181616157bb7b374",
+    "STUDY-FIGURES.json": "cf9e3aff5e118bea51dbf5327ca5fa9730a097499e89d304174aa258bd842e4a",
+    "STUDY-NATIVE.json": "e43cd597682624f6ae1d040b4adf840665da85fb8d8afa50ab801a88fc13b150",
+    "STUDY-K562.json": "547eac95e420d09b87649f176f28720ea07780e1c1e778ff519effcc1dbb5506",
+    "STUDY-PRIVATE-RETENTION.json": "036dddb895220f24bccabc91e23eed5c03e98937d849c32933d7e25e51b78c51",
+    "STUDY-REFERENCES.json": "4437e7a334d0261c3b11a58e9f9dd9111643a40a3b65cd81491750e3fc44d888",
+    "README.md": "444a7facb4e2690697ad361dad0b06393a978578e6eae3d0cab1a967a1135df9",
+    "NATIVE.md": "86b3693211c5542caa48f8c1e53f490e1129dcec2e60de156231f6160d9013b7",
+    "ADAPTER.md": "15285648407032de7648cd140917a96a48742ac9cbf4db609c421bcb5ee81c31",
+    "ORIGINAL.md": "bfd38e0f0217b2ec8c55590eb46b5f77385d3b12c1d94684a9e8e556fde7db0e",
+    "PAPERS.md": "317e7cfc418533f64e7e1e9a0077f3fe8d7946956ee8f807376493c9e4cd7623"
+  },
+  "jar_sha256": "ebef4814dbd81faefe8b93649b41e7ac0b5852e70811833ff350e0055c964fee",
+  "jar_bytes": 252428552,
+  "source_commit": "0e739cae18d05ff98ecff54dcc71309f161e85f4",
+  "public_commands": [
+    "eqtl-enrichment prepare",
+    "eqtl-enrichment benchmark",
+    "eqtl-enrichment metrics",
+    "eqtl-enrichment original"
+  ],
+  "native_commands": [
+    "eqtl-enrichment prepare",
+    "eqtl-enrichment benchmark",
+    "eqtl-enrichment metrics"
+  ],
+  "upstream_commands": [
+    "eqtl-enrichment original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 349,
+    "native": 114,
+    "upstream": 235,
+    "missing_labels": 209,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "4aba19785023703afdef84483ca569309e49aeb7",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P153"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P153"
+  ],
+  "implementation_scope": "eQTLEnrichment benchmarks published human annotation intervals against eQTLs. Native Java prepares interval and gene inputs, calculates enrichment and target-gene recall by distance and score threshold, and reconstructs metrics from deposited count tables. The original v1.0 workflow runs the authors’ statistical Snakemake, R and bedtools rules with user-supplied matched biosamples and common variants.",
+  "required_actions": "Use a common assembly and coordinate convention, explicit tissue matches and the intended common-SNP background. A missing or zero denominator can produce a missing or infinite metric. Inspect counts and affected tissues before interpretation. The original uses distinct counting rules for variants and variant–gene pairs. Threshold inclusion and the handling of empty intersections can affect comparisons. SKIP3 identifies missing files, runtimes or incompatible source. FAIL2 identifies invalid input, failed original rules or incomplete output. Correct the named issue, check runtime.log and choose a fresh output directory.",
+  "paper_notes": {
+    "P153": "The authors’ released fine and coarse tissue comparisons provide 3,757 matched rows. Independent interval processing recovers all 50 checked counts for K562 blood and spleen. A separate chromosome 22 GM12878–LCL reanalysis found 4.69-fold enrichment and correct-gene recall of 14/76 using a public European 1000 Genomes background; the deposited genome-wide enrichment was 7.01."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
