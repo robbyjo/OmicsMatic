@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "published_main": "884d2eab379f11daf6bcc8c611b23d8018bef736",
+  "retired": "/tmp/omicsmatic-meta-saige-original-20261207",
+  "explicit_top_level": [
+    "comparison.json",
+    "comparison_final.py",
+    "comparison_numeric.py",
+    "comparison_packaged.py",
+    "direct",
+    "direct-comparison.json",
+    "history",
+    "inputs",
+    "install.log",
+    "lock.json",
+    "original_compare.py",
+    "original_history.py",
+    "original_install.py",
+    "original_run.py",
+    "packaged",
+    "reference_gcs.py",
+    "references.json",
+    "repeatability",
+    "stock-control",
+    "work"
+  ],
+  "regular_files": 4646,
+  "directories": 53,
+  "bytes": 789794213,
+  "allocated_bytes": 803115008,
+  "before_free_bytes": 1566233927680,
+  "after_free_bytes": 1567037042688,
+  "observed_gain": 803115008,
+  "observed_gain_after_private_retention": 801247232,
+  "private_science": {
+    "path": "/home/joehanesr/omicsmatic-private/analyses/meta-saige-chr7-20261207",
+    "files": {
+      "t2d-all/upstream-results.tsv": {
+        "sha256": "91403875971a31eebafcce498bcecbed29cb3004684c1bc491145ff6df333111",
+        "bytes": 280374
+      },
+      "t2d-all/results.tsv": {
+        "sha256": "57aa6db81e928da5ce488e86fa7c8baf051863841e09b036aef5efc3dfad35cb",
+        "bytes": 280056
+      },
+      "t2d-all/mask-coverage.tsv": {
+        "sha256": "77cc76bde5bd263a21bcc6f0888e560f48d3b5535c233971ff9a4d5e45623d2d",
+        "bytes": 14933
+      },
+      "ldl-all/upstream-results.tsv": {
+        "sha256": "14840851540562fc20f41686df1080f2f39b9194cbdfd0b538ea3f9af6816c91",
+        "bytes": 625412
+      },
+      "ldl-all/results.tsv": {
+        "sha256": "a708ee0dfa5f900a9e1be9454d5827b1861102a868afae293b1adfbd4ab434df",
+        "bytes": 624938
+      },
+      "ldl-all/mask-coverage.tsv": {
+        "sha256": "3274f423afa526b4ad7acadd71c6bec70c7d854430ecbd85f0613fa5e83e6fa2",
+        "bytes": 16287
+      },
+      "SHA256SUMS": {
+        "sha256": "c1942a9d6b6070b4110d4c5d3222e81349ba3163b82d32ee6a09795c13092ec8",
+        "bytes": 546
+      }
+    },
+    "allocated_bytes": 1867776,
+    "source_description": "Two recalculated public chromosome-7 cohort result sets, filtered calls and respective gene mask status."
+  },
+  "runtime": "/home/joehanesr/.local/opt/omicsmatic/meta-saige/1.0",
+  "runtime_regular_files_rehashed": 37,
+  "runtime_source_and_dependencies": {
+    "SKAT": "2.3.2",
+    "SPAtest": "3.1.2",
+    "Matrix": "1.7.5",
+    "data.table": "1.18.99",
+    "dplyr": "1.2.1",
+    "sqldf": "0.4.12",
+    "argparser": "0.7.3",
+    "RSpectra": "0.16.2"
+  },
+  "protected_reference_generations": {
+    "META_SAIGE-v1.0.zip": "1796634988880305",
+    "SKAT-0af21aa.tar.gz": "1796635101488512"
+  },
+  "extracted_reference_files_checked": 4482,
+  "complete_reference_bytes": 158028377,
+  "aggregate_comparison_sha256": "f0ed5982b6bb6dcfcaaa23195b7da90c7c9b20be7b41d6a6ea840893a73487ea",
+  "privileged_session_services_without_fd_visibility": {
+    "sshd": 1,
+    "systemd": 1,
+    "(sd-pam)": 1
+  },
+  "checks": "Original files matched their immutable release members; same-owner same-filesystem regular files and directories; no links, active owned processes, open descriptors, mounts, nested repositories or shared file inodes.",
+  "utc": "2026-12-07T09:41:22.069381+00:00",
+  "recovery": "ORIGINAL-REFERENCES.json records exact GCS generations for both source archives. ORIGINAL.md describes complete restore and both replay commands. The two private raw tables contain the direct author results. The distinct packaged raw tables can be recovered from these files using the five printed decimal substitutions recorded in ORIGINAL-COMPARISON.json; the reportable tables retain the packaged view. Short controls, temporary compiler files, duplicate statistical tables and runtime logs are reproducible from the sources."
+}
