@@ -1,0 +1,556 @@
+{
+  "status": "PASS",
+  "published_vignette": {
+    "cells": {
+      "numeric": 80,
+      "coordinate_fields": 40,
+      "displayed_read_counts": 30
+    },
+    "within_printed_rounding": 80,
+    "rounding_exceptions": [],
+    "published_bin_counts": [
+      426,
+      17
+    ],
+    "published_gene_fdr10": 9
+  },
+  "source_contrasts": [
+    {
+      "profile": "standard",
+      "constructor": "pasilla-matrix",
+      "comparison": {
+        "exonBaseMean": {
+          "finite": 498,
+          "undefined": 0,
+          "max_absolute_error": 0.0
+        },
+        "dispersion": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 1.9767466970410652e-05
+        },
+        "stat": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.00011223690488293414
+        },
+        "pvalue": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 2.4720187758453527e-05
+        },
+        "padj": {
+          "finite": 443,
+          "undefined": 55,
+          "max_absolute_error": 6.704787697375814e-06
+        },
+        "treated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 9.70953948353781e-07
+        },
+        "untreated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 1.109190264969584e-06
+        },
+        "log2fold_untreated_treated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 4.248091427072609e-06
+        }
+      }
+    },
+    {
+      "profile": "standard",
+      "constructor": "pasilla-legacy",
+      "comparison": {
+        "exonBaseMean": {
+          "finite": 498,
+          "undefined": 0,
+          "max_absolute_error": 0.0
+        },
+        "dispersion": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        },
+        "stat": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        },
+        "pvalue": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        },
+        "padj": {
+          "finite": 443,
+          "undefined": 55,
+          "max_absolute_error": 0.0
+        },
+        "treated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        },
+        "untreated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        },
+        "log2fold_untreated_treated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        }
+      }
+    },
+    {
+      "profile": "covariate",
+      "constructor": "pasilla-matrix",
+      "comparison": {
+        "exonBaseMean": {
+          "finite": 498,
+          "undefined": 0,
+          "max_absolute_error": 0.0
+        },
+        "dispersion": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0006447688701012311
+        },
+        "stat": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.00530816728300465
+        },
+        "pvalue": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 2.4531459468013495e-05
+        },
+        "padj": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 3.6249360194862135e-05
+        },
+        "treated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.00121341523964702
+        },
+        "untreated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0012989412467803163
+        },
+        "log2fold_untreated_treated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 8.17226392939574e-05
+        }
+      }
+    },
+    {
+      "profile": "covariate",
+      "constructor": "pasilla-legacy",
+      "comparison": {
+        "exonBaseMean": {
+          "finite": 498,
+          "undefined": 0,
+          "max_absolute_error": 0.0
+        },
+        "dispersion": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        },
+        "stat": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        },
+        "pvalue": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        },
+        "padj": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        },
+        "treated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        },
+        "untreated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        },
+        "log2fold_untreated_treated": {
+          "finite": 460,
+          "undefined": 38,
+          "max_absolute_error": 0.0
+        }
+      }
+    }
+  ],
+  "fits": [
+    {
+      "dataset": "pasilla",
+      "model": "standard",
+      "independent_filter": true,
+      "full": "~sample + exon + condition:exon",
+      "reduced": "~sample + exon",
+      "rows": 498,
+      "columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj",
+        "treated",
+        "untreated",
+        "log2fold_untreated_treated",
+        "genomicData.seqnames",
+        "genomicData.start",
+        "genomicData.end",
+        "genomicData.width",
+        "genomicData.strand",
+        "countData.treated1fb",
+        "countData.treated2fb",
+        "countData.treated3fb",
+        "countData.untreated1fb",
+        "countData.untreated2fb",
+        "countData.untreated3fb",
+        "countData.untreated4fb"
+      ],
+      "finite_p": 460,
+      "finite_padj": 443,
+      "bins_at_fdr_10": 17,
+      "genes_at_fdr_10": 9,
+      "gene_qvalues": 43,
+      "warnings": []
+    },
+    {
+      "dataset": "pasilla",
+      "model": "covariate",
+      "independent_filter": false,
+      "full": "~sample + exon + type:exon + condition:exon",
+      "reduced": "~sample + exon + type:exon",
+      "rows": 498,
+      "columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj",
+        "treated",
+        "untreated",
+        "log2fold_untreated_treated",
+        "genomicData.seqnames",
+        "genomicData.start",
+        "genomicData.end",
+        "genomicData.width",
+        "genomicData.strand",
+        "countData.treated1fb",
+        "countData.treated2fb",
+        "countData.treated3fb",
+        "countData.untreated1fb",
+        "countData.untreated2fb",
+        "countData.untreated3fb",
+        "countData.untreated4fb"
+      ],
+      "finite_p": 460,
+      "finite_padj": 460,
+      "bins_at_fdr_10": 21,
+      "genes_at_fdr_10": 12,
+      "gene_qvalues": 43,
+      "warnings": []
+    },
+    {
+      "dataset": "pasilla-matrix",
+      "model": "standard",
+      "independent_filter": true,
+      "full": "~sample + exon + condition:exon",
+      "reduced": "~sample + exon",
+      "rows": 498,
+      "columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj",
+        "treated",
+        "untreated",
+        "log2fold_untreated_treated",
+        "countData.treated1fb",
+        "countData.treated2fb",
+        "countData.treated3fb",
+        "countData.untreated1fb",
+        "countData.untreated2fb",
+        "countData.untreated3fb",
+        "countData.untreated4fb"
+      ],
+      "finite_p": 460,
+      "finite_padj": 443,
+      "bins_at_fdr_10": 17,
+      "genes_at_fdr_10": 9,
+      "gene_qvalues": 43,
+      "warnings": []
+    },
+    {
+      "dataset": "pasilla-matrix",
+      "model": "covariate",
+      "independent_filter": false,
+      "full": "~sample + exon + type:exon + condition:exon",
+      "reduced": "~sample + exon + type:exon",
+      "rows": 498,
+      "columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj",
+        "treated",
+        "untreated",
+        "log2fold_untreated_treated",
+        "countData.treated1fb",
+        "countData.treated2fb",
+        "countData.treated3fb",
+        "countData.untreated1fb",
+        "countData.untreated2fb",
+        "countData.untreated3fb",
+        "countData.untreated4fb"
+      ],
+      "finite_p": 460,
+      "finite_padj": 460,
+      "bins_at_fdr_10": 21,
+      "genes_at_fdr_10": 12,
+      "gene_qvalues": 43,
+      "warnings": []
+    },
+    {
+      "dataset": "airway",
+      "model": "standard",
+      "independent_filter": true,
+      "full": "~sample + exon + condition:exon",
+      "reduced": "~sample + exon",
+      "rows": 254,
+      "columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj",
+        "untrt",
+        "trt",
+        "log2fold_trt_untrt",
+        "countData.SRR1039508",
+        "countData.SRR1039509",
+        "countData.SRR1039512",
+        "countData.SRR1039513",
+        "countData.SRR1039516",
+        "countData.SRR1039517",
+        "countData.SRR1039520",
+        "countData.SRR1039521"
+      ],
+      "finite_p": 192,
+      "finite_padj": 192,
+      "bins_at_fdr_10": 0,
+      "genes_at_fdr_10": 0,
+      "gene_qvalues": 12,
+      "warnings": []
+    },
+    {
+      "dataset": "airway",
+      "model": "covariate",
+      "independent_filter": false,
+      "full": "~sample + exon + cell:exon + condition:exon",
+      "reduced": "~sample + exon + cell:exon",
+      "rows": 254,
+      "columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj",
+        "untrt",
+        "trt",
+        "log2fold_trt_untrt",
+        "countData.SRR1039508",
+        "countData.SRR1039509",
+        "countData.SRR1039512",
+        "countData.SRR1039513",
+        "countData.SRR1039516",
+        "countData.SRR1039517",
+        "countData.SRR1039520",
+        "countData.SRR1039521"
+      ],
+      "finite_p": 192,
+      "finite_padj": 192,
+      "bins_at_fdr_10": 0,
+      "genes_at_fdr_10": 0,
+      "gene_qvalues": 12,
+      "warnings": []
+    },
+    {
+      "dataset": "transcript",
+      "model": "standard",
+      "independent_filter": true,
+      "full": "~sample + exon + condition:exon",
+      "reduced": "~sample + exon",
+      "rows": 1203,
+      "columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj",
+        "Fibroblasts",
+        "hESC",
+        "log2fold_hESC_Fibroblasts",
+        "countData.H1_rep1",
+        "countData.H1_rep3",
+        "countData.NHLF_rep1",
+        "countData.NHLF_rep2"
+      ],
+      "finite_p": 900,
+      "finite_padj": 861,
+      "bins_at_fdr_10": 243,
+      "genes_at_fdr_10": 106,
+      "gene_qvalues": 219,
+      "warnings": []
+    },
+    {
+      "dataset": "transcript",
+      "model": "unfiltered",
+      "independent_filter": false,
+      "full": "~sample + exon + condition:exon",
+      "reduced": "~sample + exon",
+      "rows": 1203,
+      "columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj",
+        "countData.H1_rep1",
+        "countData.H1_rep3",
+        "countData.NHLF_rep1",
+        "countData.NHLF_rep2"
+      ],
+      "finite_p": 900,
+      "finite_padj": 900,
+      "bins_at_fdr_10": 237,
+      "genes_at_fdr_10": 105,
+      "gene_qvalues": 221,
+      "warnings": []
+    }
+  ],
+  "inputs": {
+    "pasilla": {
+      "samples": 7,
+      "bins": 498,
+      "genes": 46,
+      "condition_levels": [
+        "treated",
+        "untreated"
+      ],
+      "sum_counts": 428039,
+      "covariate": "type"
+    },
+    "airway": {
+      "samples": 8,
+      "bins": 254,
+      "genes": 20,
+      "condition_levels": [
+        "untrt",
+        "trt"
+      ],
+      "sum_counts": 125096,
+      "covariate": "cell"
+    },
+    "transcript": {
+      "samples": 4,
+      "bins": 1203,
+      "genes": 400,
+      "condition_levels": [
+        "Fibroblasts",
+        "hESC"
+      ],
+      "sum_counts": 4016995,
+      "covariate": {}
+    }
+  },
+  "airway_alignment_counts": [
+    {
+      "sample": "SRR1039508",
+      "quoted_features": 254,
+      "observed_alignments": 14282
+    },
+    {
+      "sample": "SRR1039509",
+      "quoted_features": 254,
+      "observed_alignments": 14399
+    },
+    {
+      "sample": "SRR1039512",
+      "quoted_features": 254,
+      "observed_alignments": 17070
+    },
+    {
+      "sample": "SRR1039513",
+      "quoted_features": 254,
+      "observed_alignments": 15087
+    },
+    {
+      "sample": "SRR1039516",
+      "quoted_features": 254,
+      "observed_alignments": 17634
+    },
+    {
+      "sample": "SRR1039517",
+      "quoted_features": 254,
+      "observed_alignments": 23694
+    },
+    {
+      "sample": "SRR1039520",
+      "quoted_features": 254,
+      "observed_alignments": 11748
+    },
+    {
+      "sample": "SRR1039521",
+      "quoted_features": 254,
+      "observed_alignments": 20413
+    }
+  ],
+  "retained_scientific_archive": {
+    "alias": "$DEXSEQ_RESULTS/DEXSeq-three-experiments-v1.tar.gz",
+    "bytes": 4328208,
+    "sha256": "3cf41fdbad635f40f2504d2ee93c35600503c9635a95b94d9a72759590c9695f",
+    "members": 48,
+    "all_read_back": true
+  }
+}
