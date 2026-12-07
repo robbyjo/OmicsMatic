@@ -36897,24 +36897,50 @@
   },
   {
     "id": "cibersort",
-    "name": "CIBERSORT",
+    "name": "CIBERSORTx",
     "pattern": "(?<![A-Za-z0-9_])(?:CIBERSORTx?)(?![A-Za-z0-9_])",
     "role": "Cell-type deconvolution",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Two studies used CIBERSORTx for human bulk RNA deconvolution. P046 used a matched cortex single-cell reference. P148 used the LM22 immune-cell signature. CIBERSORTx execution remains pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/CibersortxCli.java",
+    "coverage_note": "CIBERSORTx estimates cell-type abundances in bulk human gene expression. The Java workflow prepares a labelled single-cell reference, fits relative fractions from a supplied signature without batch correction, and applies optional quality filters and group comparisons to reported abundances. Licensed signature fitting and B-mode inference have separate adapter commands. Fresh licensed execution was skipped.",
     "paper_count": 2,
     "papers": [
       "P046",
       "P148"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Two studies used CIBERSORTx for human bulk RNA deconvolution. P046 used a matched cortex single-cell reference. P148 used the LM22 immune-cell signature. CIBERSORTx execution remains pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
-    "current_documentation": "docs/literature/sccoda/STUDY-ROLES.md",
-    "source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
-    "source_roles_reviewed": 2
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/CibersortxCli.java",
+    "implementation_scope": "CIBERSORTx estimates cell-type abundances in bulk human gene expression. The Java workflow prepares a labelled single-cell reference, fits relative fractions from a supplied signature without batch correction, and applies optional quality filters and group comparisons to reported abundances. Licensed signature fitting and B-mode inference have separate adapter commands. Fresh licensed execution was skipped.",
+    "validation_note": "Use unlogged nonnegative expression and a matching signature. Native fitting uses zero permutations and reports the original uncomputed P-value sentinel 9999. The strict P < 0.05 filter requires a computed fit P-value. SKIP3 identifies a missing prerequisite. FAIL2 identifies an input or execution error.",
+    "current_documentation": "docs/literature/cibersortx/README.md",
+    "source_role_qualification": "docs/literature/cibersortx/SOURCE-ROLES.json",
+    "source_roles_reviewed": 2,
+    "public_commands": [
+      "cibersortx fractions",
+      "cibersortx prepare-reference",
+      "cibersortx summarize-fractions",
+      "cibersortx signature-original",
+      "cibersortx fractions-original"
+    ],
+    "native_commands": [
+      "cibersortx fractions",
+      "cibersortx prepare-reference",
+      "cibersortx summarize-fractions"
+    ],
+    "upstream_commands": [
+      "cibersortx signature-original",
+      "cibersortx fractions-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/cibersortx/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P046": "All 112 displayed fractions were checked in 14 cortical mixtures. The 14 deposited RSEM files agreed with tximport for counts and TPM. Two eight-class reference preparations reflect different labels in the Methods (iN) and figure (AC). The trained historical signature is unavailable.",
+      "P148": "The 121 displayed mixtures yielded 5,324 figure-derived abundances across relative and absolute scales. Five Wilcoxon P-values reconstructed from the figure markers agree at the reported precision with two-sided tests, although the caption specifies one-sided tests. Per-mixture fit P-values and exact original fractions were unavailable."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "sccoda",

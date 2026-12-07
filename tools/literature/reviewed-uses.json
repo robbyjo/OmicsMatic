@@ -53429,16 +53429,17 @@
       "doi": "10.1038/s41586-026-10987-6",
       "tool_id": "cibersort",
       "analysis_role": "Estimate cell fractions in developing human cortex bulk RNA libraries",
-      "use_summary": "The authors used CIBERSORTx to estimate relative cell fractions in bulk vRG, oRG, OPC and MG libraries. They used matching single-cell RNA data for the reference, B-mode batch correction and 100 permutations.",
-      "implementation_scope_note": "CIBERSORTx bulk deconvolution with a study-specific cell-type reference remains pending.",
+      "use_summary": "Estimated relative cell fractions in sorted human cortical RNA libraries with a matched single-cell reference, B-mode correction and 100 permutations.",
+      "implementation_scope_note": "All 112 displayed fractions were checked in 14 cortical mixtures. The 14 deposited RSEM files agreed with tximport for counts and TPM. Two eight-class reference preparations reflect different labels in the Methods (iN) and figure (AC). The trained historical signature is unavailable.",
       "evidence_paragraph_sha256": "58acc092b4933e627eba280afd038a734bed7fa369528a88e11d1506426a287c",
       "evidence_paragraph_index": 31,
       "evidence_section": "Methods / Characterizing bulk RNA-seq with scRNA-seq",
       "matched_text": "CIBERSORTx",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/sccoda/SOURCE-ROLES.json",
-        "attribution": "study methods"
+        "record": "docs/literature/cibersortx/SOURCE-ROLES.json",
+        "role": "applied",
+        "reported_name": "CIBERSORTx"
       },
       "reported_software_name": "CIBERSORTx",
       "current_source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
@@ -53449,16 +53450,17 @@
       "doi": "10.1038/s41588-026-02692-x",
       "tool_id": "cibersort",
       "analysis_role": "Estimate immune-cell composition of bulk human colorectal tumors",
-      "use_summary": "The authors used CIBERSORTx with the LM22 reference to infer 22 immune-cell fractions from colorectal tumor RNA. They ran B-mode, disabled quantile normalization and retained samples with a CIBERSORTx P value below 0.05.",
-      "implementation_scope_note": "CIBERSORTx LM22 bulk deconvolution remains pending. The P-value cutoff filters samples for downstream analysis.",
+      "use_summary": "Estimated relative abundances of 22 immune cell populations in colorectal tumors using LM22 with B-mode batch correction enabled and quantile normalization disabled. Retained mixtures with fit P < 0.05.",
+      "implementation_scope_note": "The 121 displayed mixtures yielded 5,324 figure-derived abundances across relative and absolute scales. Five Wilcoxon P-values reconstructed from the figure markers agree at the reported precision with two-sided tests, although the caption specifies one-sided tests. Per-mixture fit P-values and exact original fractions were unavailable.",
       "evidence_paragraph_sha256": "cd4db2337f153208bd76565d1eba42b65bc4de3ab859cc198d12dcb5fc9c5dc8",
       "evidence_paragraph_index": 58,
       "evidence_section": "Methods / Decomposition of tumor immune environments",
       "matched_text": "CIBERSORTx",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/sccoda/SOURCE-ROLES.json",
-        "attribution": "study methods"
+        "record": "docs/literature/cibersortx/SOURCE-ROLES.json",
+        "role": "applied",
+        "reported_name": "CIBERSORTx"
       },
       "reported_software_name": "CIBERSORTx",
       "current_source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",

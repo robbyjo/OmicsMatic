@@ -1,0 +1,69 @@
+{
+  "jar_sha256": "a9a4c98d7840eea5f2c8051514a87db4b34517c8595ff31d1129de74471d2cf0",
+  "jar_bytes": 251611305,
+  "source_commit": "92bc9c90c4c9746045eec4437c72d6b87fde0ca2",
+  "evidence_sha256": {
+    "BUILD.json": "bfc446b7cca5c003f75e07bff25c4aaaabb251962c337bc75fa1bba103511d05",
+    "INFERENCE-COMPARISON.json": "59e3f5a6a2a553ac52108304840cebd9cde6dbf411ac63c549881ed800ddf168",
+    "INFERENCE-REFERENCES.json": "7c7096cf3d2d73b2ae79386b45e48b69213427312087870c7af6faea26ec04a0",
+    "NATIVE-COMPARISON.json": "350dc4f1de178ef8b716f42ad26de428a427de0ae07257520814c2bbb1e1da88",
+    "NATIVE-REFERENCES.json": "1cc5984f5545802766e4a15cddff882d3cb254b9e63b26206ca543e24816002a",
+    "ORIGINAL-COMPARISON.json": "3403b63cf0a8d738f73ab0bcd195cf4dc69decc2a06c7c445e9a770268c525c0",
+    "ORIGINAL-REFERENCES.json": "f299073d8491ffe2a6d59f85b44d770fe46420d625810228afb7392d571562f2",
+    "STUDY-COMPARISON.json": "05d9c9aee47840c0f9e0687a5c9ef308c3c1db5839f04fb5287492a41d22ddf4",
+    "STUDY-REFERENCES.json": "f5b6ec5f1475699539cd49c6b740edb45099a853a6d8096566599a65787e609b",
+    "SOURCE-ROLES.json": "b4a8b885ce0c86cd9d19967a7d4d5334cd0d80dff1349ffb20edeef597716332"
+  },
+  "public_commands": [
+    "cibersortx fractions",
+    "cibersortx prepare-reference",
+    "cibersortx summarize-fractions",
+    "cibersortx signature-original",
+    "cibersortx fractions-original"
+  ],
+  "native_commands": [
+    "cibersortx fractions",
+    "cibersortx prepare-reference",
+    "cibersortx summarize-fractions"
+  ],
+  "upstream_commands": [
+    "cibersortx signature-original",
+    "cibersortx fractions-original"
+  ],
+  "licensed_engine_executions": 0,
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2971,
+    "reviewed_uses": 2971,
+    "pending_uses": 0,
+    "scoped_families": 329,
+    "native": 98,
+    "upstream": 231,
+    "missing_labels": 222,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "ab89376594c37960e6a7fc2cbe8ea24b9af3a7de",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P046",
+    "P148"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P046",
+    "P148"
+  ],
+  "historical_fits_replayed": [],
+  "implementation_scope": "CIBERSORTx estimates cell-type abundances in bulk human gene expression. The Java workflow prepares a labelled single-cell reference, fits relative fractions from a supplied signature without batch correction, and applies optional quality filters and group comparisons to reported abundances. Licensed signature fitting and B-mode inference have separate adapter commands. Fresh licensed execution was skipped.",
+  "required_actions": "Use unlogged nonnegative expression and a matching signature. Native fitting uses zero permutations and reports the original uncomputed P-value sentinel 9999. The strict P < 0.05 filter requires a computed fit P-value. SKIP3 identifies a missing prerequisite. FAIL2 identifies an input or execution error.",
+  "paper_notes": {
+    "P046": "All 112 displayed fractions were checked in 14 cortical mixtures. The 14 deposited RSEM files agreed with tximport for counts and TPM. Two eight-class reference preparations reflect different labels in the Methods (iN) and figure (AC). The trained historical signature is unavailable.",
+    "P148": "The 121 displayed mixtures yielded 5,324 figure-derived abundances across relative and absolute scales. Five Wilcoxon P-values reconstructed from the figure markers agree at the reported precision with two-sided tests, although the caption specifies one-sided tests. Per-mixture fit P-values and exact original fractions were unavailable."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
