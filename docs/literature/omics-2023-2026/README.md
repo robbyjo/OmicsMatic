@@ -1,3 +1,17 @@
+# ADMIXTOOLS population statistics and admixture models
+
+250 papers · 575 named tools · 333 validated families (99 native, 234 upstream) · 2,982 of 2,982 uses reviewed · 221 missing labels.
+
+ADMIXTOOLS computes population allele-sharing statistics and fits admixture models. Five original-program adapters run qpDstat (D or f4), qp3Pop, qpAdm, qpWave and qpGraph using the 2017-06-12 source or releases 5.1 and 7.0.1. P025 — The Reporting Summary identifies 5.1 program versions. On 28 published comparisons the full public deposit agreed with all 28 Z signs and 24 significance decisions. No Z matched at printed precision. P041 — Extended Data Fig. 8 publishes aggregate comparisons. Both figure sources agree on the classifications of 15 f4 Z scores, 30 directed f3 Z scores and six adjusted rank-test P values. The underlying genotypes are governed under NCI TE53. P071 — Four program-version strings match the 2017-06-12 source. The paper separately used ADMIXTOOLS2 findGraphs in R. All 60 published Z signs and significance decisions matched with 14 Mbuti.DG outgroup individuals. No Z matched at printed precision. P180 — Ten published workbooks contain 4,067 D values compatible with the reported pattern counts at joint print precision. For 411 eligible S14 rows, two genotype selections agreed with 388 and 394 published significance decisions. The authors used the separate R implementation for their modeling.
+
+**Warnings and required actions**
+
+Record group order, marker selection, outgroups, program release and jackknife settings when comparing estimates. Inspect SNP counts for unsupported comparisons. SKIP3 reports missing prerequisites. FAIL2 reports invalid inputs or an unsuccessful run.
+
+[Command and comparison results](../../literature/admixtools/README.md)
+
+---
+
 # HaploGrep 2 human mitochondrial haplogroup classification
 
 250 papers · 574 named tools · 332 validated families (99 native, 233 upstream) · 2,978 of 2,978 uses reviewed · 221 missing labels.

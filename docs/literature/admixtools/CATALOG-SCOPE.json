@@ -1,0 +1,96 @@
+{
+  "jar_sha256": "a71e75bd692495a2ee708cab0b0015f80be5cdbd97d8e029924261d3487c1ff3",
+  "jar_bytes": 251715533,
+  "source_commit": "4d378231ffc740f111538d051554cc3fa4a8891a",
+  "evidence_sha256": {
+    "BUILD.json": "cfbeb377455090cab99e9c283451fb420a7916ac982e8ecc92cde10860c8fb3a",
+    "ADAPTER-DIAGNOSTICS.json": "facdc9d47c3596e51529c7a612d60be332bffb2595c798af3fab9d6d893e7a62",
+    "ORIGINAL-COMPARISON.json": "93323af4f1b4336268cd425b14de0aba6cc32b1bb5ae325026330d6e83bd0aba",
+    "REFERENCES.json": "cc3ef61bb1b9de655d1b2e513dbbe5559378085a8b5894882874bbee95b060ce",
+    "P025-COMPARISON.json": "aa32cbd31aab574dfdba4c51433e4ad3f6311a923a3b2a85226fa333e0a3173c",
+    "P041-PUBLISHED-FIGURE.json": "e6718243ba6f8202a86dab5e36fc2cd0fac8c7f4dcce0e9ba0fd96b1038f2412",
+    "P071-COMPARISON.json": "f8f74a00ebbe17f4903a30d8fc0521fdba31ab1bbfea312e7058ca20639fcb46",
+    "P180-COMPARISON.json": "4d677a2b029eb71e782cf43c5a46e837ee47c04bc4923242e1fe1b55722cdb8c",
+    "STUDY-REFERENCES.json": "5be0ca9b33013980ca22e0ed3336779e0b71c51d5f2b3092144d7d8012c488f5",
+    "AADR-REFERENCES.json": "1bec44da36b3a5fdef1de42db92b8fcce137350fb55871c155fdc95d92f7a9fa",
+    "SOURCE-ROLES.json": "78364d2a84862606b5e57d4a883cf12289614cd769b41d2cbaf95c2f07612ba2",
+    "SUPPLEMENT-SCREEN.json": "be9fac686767fe26ffe63a35a6f9c43a9c2cc3c8b727637740fed1c856af23b9"
+  },
+  "public_commands": [
+    "admixtools qpdstat-original",
+    "admixtools qp3pop-original",
+    "admixtools qpadm-original",
+    "admixtools qpwave-original",
+    "admixtools qpgraph-original"
+  ],
+  "native_commands": [],
+  "upstream_commands": [
+    "admixtools qpdstat-original",
+    "admixtools qp3pop-original",
+    "admixtools qpadm-original",
+    "admixtools qpwave-original",
+    "admixtools qpgraph-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 575,
+    "provider_definitions": 616,
+    "observations": 2982,
+    "reviewed_uses": 2982,
+    "pending_uses": 0,
+    "scoped_families": 333,
+    "native": 99,
+    "upstream": 234,
+    "missing_labels": 221,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "d6dc63cb573719ca011fbae0430a281532108d21",
+  "status": "upstream-adapter-validated",
+  "previous_status": "unlisted",
+  "reviewed_papers": [
+    "P025",
+    "P041",
+    "P071",
+    "P180"
+  ],
+  "new_observations": 4,
+  "biological_studies": [
+    "P025",
+    "P041",
+    "P071",
+    "P180"
+  ],
+  "indirect_source_roles": {
+    "P002": {
+      "pmcid": "PMC11964931",
+      "doi": "10.1038/s41586-024-08515-5",
+      "xml_sha256": "7970057057eb527abb957f1fb9b21306dc3c3eeb89dcdc4aa3b874df7ee15965",
+      "role": "Bibliographic attribution to the original method article only.",
+      "reference_ids": [
+        "CR88"
+      ]
+    },
+    "P149": {
+      "pmcid": "PMC10632135",
+      "doi": "10.1038/s41588-023-01538-0",
+      "xml_sha256": "1a0fc0dd6a23b6f6035edaf86021ad90a1024a40a474cf1f62c49500ff3a97b1",
+      "role": "Paragraph 44 cites Patterson et al. for outgroup f3 used in human GWAS sample selection. The paper and its screened reporting and methods supplements do not identify an executable.",
+      "reference_ids": [
+        "CR84"
+      ],
+      "paragraph_index": 44,
+      "paragraph_sha256": "712ac5f58cc78a8a4b1b333a8749bef5b8404c7534bae971831493b337d15ee7"
+    }
+  },
+  "implementation_scope": "ADMIXTOOLS computes population allele-sharing statistics and fits admixture models. Five original-program adapters run qpDstat (D or f4), qp3Pop, qpAdm, qpWave and qpGraph using the 2017-06-12 source or releases 5.1 and 7.0.1.",
+  "required_actions": "Record group order, marker selection, outgroups, program release and jackknife settings when comparing estimates. Inspect SNP counts for unsupported comparisons. SKIP3 reports missing prerequisites. FAIL2 reports invalid inputs or an unsuccessful run.",
+  "paper_notes": {
+    "P025": "The Reporting Summary identifies 5.1 program versions. On 28 published comparisons the full public deposit agreed with all 28 Z signs and 24 significance decisions. No Z matched at printed precision.",
+    "P041": "Extended Data Fig. 8 publishes aggregate comparisons. Both figure sources agree on the classifications of 15 f4 Z scores, 30 directed f3 Z scores and six adjusted rank-test P values. The underlying genotypes are governed under NCI TE53.",
+    "P071": "Four program-version strings match the 2017-06-12 source. The paper separately used ADMIXTOOLS2 findGraphs in R. All 60 published Z signs and significance decisions matched with 14 Mbuti.DG outgroup individuals. No Z matched at printed precision.",
+    "P180": "Ten published workbooks contain 4,067 D values compatible with the reported pattern counts at joint print precision. For 411 eligible S14 rows, two genotype selections agreed with 388 and 394 published significance decisions. The authors used the separate R implementation for their modeling."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1
+}

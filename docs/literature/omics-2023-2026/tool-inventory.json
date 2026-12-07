@@ -48225,5 +48225,54 @@
     "new_scoped_integration_credit": 1,
     "new_native_family_credit": 0,
     "new_upstream_family_credit": 1
+  },
+  {
+    "id": "admixtools",
+    "name": "ADMIXTOOLS",
+    "pattern": "(?i:(?<![a-z0-9_])admix[\\s_-]*tools(?![a-z0-9_]|[\\s_-]*v?(?:ersion\\s*)?2\\b))",
+    "role": "Human population allele-sharing statistics and admixture models",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/AdmixToolsCli.java",
+    "coverage_note": "ADMIXTOOLS computes population allele-sharing statistics and fits admixture models. Five original-program adapters run qpDstat (D or f4), qp3Pop, qpAdm, qpWave and qpGraph using the 2017-06-12 source or releases 5.1 and 7.0.1.",
+    "papers": [
+      "P025",
+      "P041",
+      "P071",
+      "P180"
+    ],
+    "paper_count": 4,
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/AdmixToolsCli.java",
+    "implementation_scope": "ADMIXTOOLS computes population allele-sharing statistics and fits admixture models. Five original-program adapters run qpDstat (D or f4), qp3Pop, qpAdm, qpWave and qpGraph using the 2017-06-12 source or releases 5.1 and 7.0.1.",
+    "validation_note": "Record group order, marker selection, outgroups, program release and jackknife settings when comparing estimates. Inspect SNP counts for unsupported comparisons. SKIP3 reports missing prerequisites. FAIL2 reports invalid inputs or an unsuccessful run.",
+    "public_commands": [
+      "admixtools qpdstat-original",
+      "admixtools qp3pop-original",
+      "admixtools qpadm-original",
+      "admixtools qpwave-original",
+      "admixtools qpgraph-original"
+    ],
+    "native_commands": [],
+    "upstream_commands": [
+      "admixtools qpdstat-original",
+      "admixtools qp3pop-original",
+      "admixtools qpadm-original",
+      "admixtools qpwave-original",
+      "admixtools qpgraph-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/admixtools/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/admixtools/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P025": "The Reporting Summary identifies 5.1 program versions. On 28 published comparisons the full public deposit agreed with all 28 Z signs and 24 significance decisions. No Z matched at printed precision.",
+      "P041": "Extended Data Fig. 8 publishes aggregate comparisons. Both figure sources agree on the classifications of 15 f4 Z scores, 30 directed f3 Z scores and six adjusted rank-test P values. The underlying genotypes are governed under NCI TE53.",
+      "P071": "Four program-version strings match the 2017-06-12 source. The paper separately used ADMIXTOOLS2 findGraphs in R. All 60 published Z signs and significance decisions matched with 14 Mbuti.DG outgroup individuals. No Z matched at printed precision.",
+      "P180": "Ten published workbooks contain 4,067 D values compatible with the reported pattern counts at joint print precision. For 411 eligible S14 rows, two genotype selections agreed with 388 and 394 published significance decisions. The authors used the separate R implementation for their modeling."
+    },
+    "current_documentation": "docs/literature/admixtools/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   }
 ]
