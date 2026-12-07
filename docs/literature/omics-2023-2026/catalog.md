@@ -1,3 +1,17 @@
+# EWCE brain cell-type enrichment
+
+250 papers · 579 named tools · 344 validated families (109 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 214 missing labels.
+
+EWCE compares the summed cell-type specificity of a target gene list with the same sum in size-matched random lists. Native Java tests a prepared specificity matrix and applies BH across factors and cell types in each stage, dataset and region. The original R adapter performs species mapping, length/GC-matched or cell-type-conditional sampling and returns its complete bootstrap object. P035 Of 210 printed EWCE comparisons, 18 had FDR below 0.05. A reanalysis of ten adult Siletti cell groups used 100,000 draws per list. With the historical default background, the p-factor in oligodendrocyte precursors (FDR 0.00120) was the only one of two published associations to cross 0.05 again. Internalizing in Bergmann glia had FDR 0.44635. With all expressed genes as background, neither published association crossed 0.05 and five other associations did. The exact original references, gene background and FDR families remain unavailable.
+
+**Warnings and required actions**
+
+Supply the CTD species, annotation level, target genes and intended background. Inspect the effective hit count and the number of resamples before interpreting empirical zeros. In P035 the FDR family spans multiple target lists. SKIP3 identifies missing files, software or required reference resources. Restore the named dependency. FAIL2 identifies invalid inputs or an unsuccessful enrichment. Inspect WARNINGS.md and runtime.log, then choose a new output directory.
+
+[Command and comparison results](../../literature/ewce/README.md)
+
+---
+
 # MAGMA.Celltyping brain-cell enrichment
 
 250 papers · 579 named tools · 343 validated families (108 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 215 missing labels.
@@ -3635,7 +3649,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09820-3) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | DEPICT | Tissue-specific gene-expression annotations derived from GTEx and DEPICT entered the stratified Genomic SEM analysis. The paper reports using the resulting annotations. | Methods / Genomic SEM / Stratified genomic SEM |
-| EWCE | Compared EWCE and competitive MAGMA enrichment and averaged their FDR-adjusted P-values for the reported results. | Methods / Functional annotation |
+| EWCE | Used EWCE 1.16.0 to test whether psychiatric factor target genes showed increased specificity for adult and fetal brain cell types. Sampled 100,000 equal-sized gene lists, adjusted across cell types and gene lists within brain region and dataset, and averaged EWCE and MAGMA FDR-adjusted probabilities. | Methods / Functional annotation |
 | Genomic SEM | Used Genomic SEM to model shared genetic liability across 14 psychiatric traits, compare common and five-factor structures, perform stratified factor/residual-variance enrichment and run multivariate GWAS with factor-specific heterogeneity tests. | Methods / Genomic SEM / Genome-wide models |
 | LAVA | After screening 1,093 loci for local SNP heritability in each disorder, the authors tested 24,273 pairs of regional signals with LAVA. They supplied bivariate LDSC intercepts to account for sample overlap. | Methods / LAVA |
 | LDSC | Used multivariable LDSC within Genomic SEM to estimate genetic/sampling covariance matrices, liability-scale heritabilities and annotation-stratified matrices; bivariate intercepts also informed LAVA. | Methods / Genomic SEM / Genome-wide models |

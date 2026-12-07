@@ -1,3 +1,17 @@
+# EWCE brain cell-type enrichment
+
+250 papers · 579 named tools · 344 validated families (109 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 214 missing labels.
+
+EWCE compares the summed cell-type specificity of a target gene list with the same sum in size-matched random lists. Native Java tests a prepared specificity matrix and applies BH across factors and cell types in each stage, dataset and region. The original R adapter performs species mapping, length/GC-matched or cell-type-conditional sampling and returns its complete bootstrap object. P035 Of 210 printed EWCE comparisons, 18 had FDR below 0.05. A reanalysis of ten adult Siletti cell groups used 100,000 draws per list. With the historical default background, the p-factor in oligodendrocyte precursors (FDR 0.00120) was the only one of two published associations to cross 0.05 again. Internalizing in Bergmann glia had FDR 0.44635. With all expressed genes as background, neither published association crossed 0.05 and five other associations did. The exact original references, gene background and FDR families remain unavailable.
+
+**Warnings and required actions**
+
+Supply the CTD species, annotation level, target genes and intended background. Inspect the effective hit count and the number of resamples before interpreting empirical zeros. In P035 the FDR family spans multiple target lists. SKIP3 identifies missing files, software or required reference resources. Restore the named dependency. FAIL2 identifies invalid inputs or an unsuccessful enrichment. Inspect WARNINGS.md and runtime.log, then choose a new output directory.
+
+[Command and comparison results](../../literature/ewce/README.md)
+
+---
+
 # MAGMA.Celltyping brain-cell enrichment
 
 250 papers · 579 named tools · 343 validated families (108 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 215 missing labels.
@@ -3263,7 +3277,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | dupRadar | 1 | missing | Original per-gene duplicate counts and expression-dependent QC await qualification. The original RNA-seq inputs are controlled and the technical-covariate workbook omits duplicate-marked alignments. |
 | eQTLEnrichment | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
 | ETE3 | 1 | missing | A tested implementation of this paper's workflow remains pending. |
-| EWCE | 1 | missing | Distinct source-named method/wrapper; integration and independent scientific validation pending. |
+| EWCE | 1 | native-subset-validated | EWCE compares the summed cell-type specificity of a target gene list with the same sum in size-matched random lists. Native Java tests a prepared specificity matrix and applies BH across factors and cell types in each stage, dataset and region. The original R adapter performs species mapping, length/GC-matched or cell-type-conditional sampling and returns its complete bootstrap object. |
 | ExpansionHunter | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | ExpansionHunter Denovo | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | FAME | 1 | missing | The epistasis model and stochastic estimators/trace reuse require independent scientific validation; no substitute ordinary interaction regression. |

@@ -1,0 +1,62 @@
+{
+  "evidence_commit": "b4361e40d7339807d8ac9b5fa014fd8c91c53ce6",
+  "evidence_sha256": {
+    "BUILD.json": "e4d0dd3f25a6cdb87ca74213258912c18b587d79d2b9d16d4934accb40c85e6e",
+    "SOURCE-ROLES.json": "d73cbb36c4e7c4ae27d2cb7329420c874fa24b53b2bf6f2bd256b7c5f4a3e76a",
+    "ADAPTER-DIAGNOSTICS.json": "461db5ecbfea5aec36859ebaefe091a88ce1d1220d09d9c6e731e861a35637a5",
+    "ORIGINAL-RUNTIME.json": "3dcdf109130395c1b3fa79d40d3bfc56e97f290e66cc631b5eea67aeb6c9b4c9",
+    "ORIGINAL-REFERENCES.json": "a3e32962a7b7ae87937f1a66f74137f38ff30739fdc5e253457d04bfde98e35e",
+    "ORIGINAL-COMPARISON.json": "a139ac90fc3add45da652c2488721a67be9ab02c8bb53edc2604aa28456d2a8f",
+    "ORIGINAL-NATIVE.json": "4b749ed2126592b776fac3568cdc0ed93ca6cea5eeaeacc8d7272b2f497518de",
+    "STUDY-INPUTS.json": "81631c9e6f71fbc0e3159a6c28c67affa4e8044bf28b19996b78298d69c8a712",
+    "STUDY-REFERENCES.json": "444a973a3a3de4ee57d2716377cca6b23f9e57d152baeecd9b6f7cd3b042bb55",
+    "STUDY-COMPARISON.json": "e6c14c4184223bbef562f68d792fbda597ec989f8d4c1a169047a059c042285d",
+    "STUDY-RETENTION.json": "9df54a070282a597d9b6de0cb210b261a0a2eec1c7662e63ebd1a01ae0d6af95"
+  },
+  "jar_sha256": "1f9b4ae9222b1a4022baa34560e6dfa96fdc497d2b2bf02a235ca020ea7f48e3",
+  "jar_bytes": 252128481,
+  "source_commit": "b4c48075a1676f8e3e55bbaaa1723d9d3b6ac4b9",
+  "public_commands": [
+    "ewce enrich",
+    "ewce adjust-study",
+    "ewce run"
+  ],
+  "native_commands": [
+    "ewce enrich",
+    "ewce adjust-study"
+  ],
+  "upstream_commands": [
+    "ewce run"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 344,
+    "native": 109,
+    "upstream": 235,
+    "missing_labels": 214,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "8f0b0eaf7588c577054fc350e2f2582107b0a601",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P035"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P035"
+  ],
+  "implementation_scope": "EWCE compares the summed cell-type specificity of a target gene list with the same sum in size-matched random lists. Native Java tests a prepared specificity matrix and applies BH across factors and cell types in each stage, dataset and region. The original R adapter performs species mapping, length/GC-matched or cell-type-conditional sampling and returns its complete bootstrap object.",
+  "required_actions": "Supply the CTD species, annotation level, target genes and intended background. Inspect the effective hit count and the number of resamples before interpreting empirical zeros. In P035 the FDR family spans multiple target lists. SKIP3 identifies missing files, software or required reference resources. Restore the named dependency. FAIL2 identifies invalid inputs or an unsuccessful enrichment. Inspect WARNINGS.md and runtime.log, then choose a new output directory.",
+  "paper_notes": {
+    "P035": "Of 210 printed EWCE comparisons, 18 had FDR below 0.05. A reanalysis of ten adult Siletti cell groups used 100,000 draws per list. With the historical default background, the p-factor in oligodendrocyte precursors (FDR 0.00120) was the only one of two published associations to cross 0.05 again. Internalizing in Bergmann glia had FDR 0.44635. With all expressed genes as background, neither published association crossed 0.05 and five other associations did. The exact original references, gene background and FDR families remain unavailable."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

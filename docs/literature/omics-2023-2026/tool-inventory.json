@@ -38783,17 +38783,45 @@
     "name": "EWCE",
     "pattern": "(?<![A-Za-z0-9_])(?:(?-i:EWCE))(?![A-Za-z0-9_])",
     "role": "Expression-weighted cell-type enrichment",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Distinct source-named method/wrapper; integration and independent scientific validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/EwceCli.java",
+    "coverage_note": "EWCE compares the summed cell-type specificity of a target gene list with the same sum in size-matched random lists. Native Java tests a prepared specificity matrix and applies BH across factors and cell types in each stage, dataset and region. The original R adapter performs species mapping, length/GC-matched or cell-type-conditional sampling and returns its complete bootstrap object.",
     "paper_count": 1,
     "papers": [
       "P035"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Distinct source-named method/wrapper; integration and independent scientific validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/EwceCli.java",
+    "implementation_scope": "EWCE compares the summed cell-type specificity of a target gene list with the same sum in size-matched random lists. Native Java tests a prepared specificity matrix and applies BH across factors and cell types in each stage, dataset and region. The original R adapter performs species mapping, length/GC-matched or cell-type-conditional sampling and returns its complete bootstrap object.",
+    "validation_note": "Supply the CTD species, annotation level, target genes and intended background. Inspect the effective hit count and the number of resamples before interpreting empirical zeros. In P035 the FDR family spans multiple target lists. SKIP3 identifies missing files, software or required reference resources. Restore the named dependency. FAIL2 identifies invalid inputs or an unsuccessful enrichment. Inspect WARNINGS.md and runtime.log, then choose a new output directory.",
+    "superseded_coverage_notes": [
+      "Distinct source-named method/wrapper; integration and independent scientific validation pending."
+    ],
+    "public_commands": [
+      "ewce enrich",
+      "ewce adjust-study",
+      "ewce run"
+    ],
+    "native_commands": [
+      "ewce enrich",
+      "ewce adjust-study"
+    ],
+    "upstream_commands": [
+      "ewce run"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/ewce/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/ewce/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P035": "Of 210 printed EWCE comparisons, 18 had FDR below 0.05. A reanalysis of ten adult Siletti cell groups used 100,000 draws per list. With the historical default background, the p-factor in oligodendrocyte precursors (FDR 0.00120) was the only one of two published associations to cross 0.05 again. Internalizing in Bergmann glia had FDR 0.44635. With all expressed genes as background, neither published association crossed 0.05 and five other associations did. The exact original references, gene background and FDR families remain unavailable."
+    },
+    "current_documentation": "docs/literature/ewce/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "lava",

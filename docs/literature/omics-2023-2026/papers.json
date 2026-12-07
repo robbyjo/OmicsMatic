@@ -15180,9 +15180,19 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "80acd32842b360a1a64fb479f2796061059c6f8c8e7faecac7f482d09f535e70",
-        "use_summary": "Compared EWCE and competitive MAGMA enrichment and averaged their FDR-adjusted P-values for the reported results.",
+        "use_summary": "Used EWCE 1.16.0 to test whether psychiatric factor target genes showed increased specificity for adult and fetal brain cell types. Sampled 100,000 equal-sized gene lists, adjusted across cell types and gene lists within brain region and dataset, and averaged EWCE and MAGMA FDR-adjusted probabilities.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779569/ (section: Methods / Functional annotation)",
-        "implementation_scope_note": "EWCE enrichment and this reporting average remain separate from MAGMA."
+        "implementation_scope_note": "Of 210 printed EWCE comparisons, 18 had FDR below 0.05. A reanalysis of ten adult Siletti cell groups used 100,000 draws per list. With the historical default background, the p-factor in oligodendrocyte precursors (FDR 0.00120) was the only one of two published associations to cross 0.05 again. Internalizing in Bergmann glia had FDR 0.44635. With all expressed genes as background, neither published association crossed 0.05 and five other associations did. The exact original references, gene background and FDR families remain unavailable.",
+        "source_role_qualification": {
+          "record": "docs/literature/ewce/SOURCE-ROLES.json",
+          "role": "Tested enrichment of psychiatric factor target genes in adult and fetal brain cell types with 100,000 size-matched gene sets; the authors adjusted across cell types and target lists within region and dataset.",
+          "reported_version": "1.16.0",
+          "methods_paragraphs": [
+            46,
+            47
+          ],
+          "version_paragraph": 54
+        }
       },
       {
         "tool_id": "genomicsem",
