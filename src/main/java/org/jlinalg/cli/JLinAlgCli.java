@@ -130,6 +130,8 @@ public final class JLinAlgCli {
                 return RseqcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("pybigwig"))
                 return PyBigWigCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("ewce"))
+                return EwceCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("magma-celltyping"))
                 return MagmaCelltypingCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("bridgeprs"))
@@ -875,6 +877,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar column-normality --help
               java -jar omicsmatic-<version>.jar rsem-tools --help
               java -jar omicsmatic-<version>.jar cell-embed --help
+              java -jar omicsmatic-<version>.jar ewce --help
               java -jar omicsmatic-<version>.jar magma-celltyping --help
               java -jar omicsmatic-<version>.jar bridgeprs --help
               java -jar omicsmatic-<version>.jar meta-saige --help

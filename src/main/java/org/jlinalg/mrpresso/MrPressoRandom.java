@@ -80,6 +80,12 @@ public final class MrPressoRandom {
         System.arraycopy(mt,0,result,2,LENGTH);return result;
     }
 
+    /** One zero-based sample.int draw with the configured R sampling kind. */
+    public int sampleIndex(int population) {
+        if (population < 1) throw new IllegalArgumentException("Require a positive population");
+        return index(population);
+    }
+
     private int index(int population) {
         if(sampling==Sampling.ROUNDING)return (int)Math.floor(population*uniform());
         int bits=population==1?0:32-Integer.numberOfLeadingZeros(population-1);long value;
