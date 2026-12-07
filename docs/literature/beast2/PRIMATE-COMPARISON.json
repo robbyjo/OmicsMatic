@@ -1,0 +1,622 @@
+{
+  "release": "2.6.0",
+  "upstream_seed": 128,
+  "independent_seed": 129,
+  "burn_in_states": 1000000,
+  "source_tolerance": "abs(observed mean - published mean) <= 2 * (observed MCSE + published MCSE)",
+  "cases": {
+    "testBSPNoClock": {
+      "taxa": [
+        "bonobo",
+        "chimp",
+        "gorilla",
+        "human",
+        "orangutan",
+        "siamang"
+      ],
+      "sites": 768,
+      "final_state": 10000000,
+      "log_every": 1000,
+      "sampled_rows": 10001,
+      "retained_rows": 9001,
+      "expected_parameters": 16,
+      "numeric_columns": 17,
+      "direct_runs": {
+        "128": {
+          "trace_sha256": "cd6ac1a49e995a876912fb67a3b07f6f33aea0ae7e11f6c0ae9f960a17e006c2",
+          "means": {
+            "posterior": {
+              "mean": -1809.823516315405,
+              "mcse": 0.07968156021446392,
+              "ess": 1751.4459291122507,
+              "published_mean": -1809.8121,
+              "published_mcse": 0.076417,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "prior": {
+              "mean": 6.953533656672191,
+              "mcse": 0.038702862373063106,
+              "ess": 4931.169492687139,
+              "published_mean": 7.0426,
+              "published_mcse": 0.037042,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "tree.height": {
+              "mean": 0.06210540117889892,
+              "mcse": 6.535980307815493e-05,
+              "ess": 8585.492053861652,
+              "published_mean": 0.062187,
+              "published_mcse": 6.4148e-05,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "popSizes1": {
+              "mean": 0.2188194407667245,
+              "mcse": 0.008613128960589939,
+              "ess": 6401.059758238202,
+              "published_mean": 0.2084,
+              "published_mcse": 0.0044215,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "popSizes2": {
+              "mean": 0.1031652172780326,
+              "mcse": 0.0011148133562640286,
+              "ess": 7730.265674528156,
+              "published_mean": 0.1012,
+              "published_mcse": 0.0011132,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "popSizes3": {
+              "mean": 0.05098894857960065,
+              "mcse": 0.0007200599312150593,
+              "ess": 7220.039100994772,
+              "published_mean": 0.050552,
+              "published_mcse": 0.00078572,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "groupSizes1": {
+              "mean": 1.7469170092211976,
+              "mcse": 0.008919926055247183,
+              "ess": 7399.795832130449,
+              "published_mean": 1.7396,
+              "published_mcse": 0.0082581,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "groupSizes3": {
+              "mean": 1.4757249194533941,
+              "mcse": 0.008328219241300559,
+              "ess": 6918.034170317111,
+              "published_mean": 1.4804,
+              "published_mcse": 0.0077151,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.kappa": {
+              "mean": 26.015479953996746,
+              "mcse": 0.19809376254578512,
+              "ess": 1318.4123564811894,
+              "published_mean": 26.0187,
+              "published_mcse": 0.2286,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies1": {
+              "mean": 0.32594764528801423,
+              "mcse": 0.0007127328940753449,
+              "ess": 480.39053434841327,
+              "published_mean": 0.3262,
+              "published_mcse": 0.00070596,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies2": {
+              "mean": 0.2567047457449082,
+              "mcse": 0.0006269978849021691,
+              "ess": 544.9344798497766,
+              "published_mean": 0.2571,
+              "published_mcse": 0.0005876,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies3": {
+              "mean": 0.15467051227011785,
+              "mcse": 0.00047071932536608756,
+              "ess": 594.5854384540795,
+              "published_mean": 0.1546,
+              "published_mcse": 0.00048206,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies4": {
+              "mean": 0.26267709669695954,
+              "mcse": 0.0005660998697306909,
+              "ess": 610.9476546946065,
+              "published_mean": 0.262,
+              "published_mcse": 0.00059621,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "treeLikelihood": {
+              "mean": -1816.777049972077,
+              "mcse": 0.06003964369605153,
+              "ess": 1315.3912802125267,
+              "published_mean": -1816.8547,
+              "published_mcse": 0.063527,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "skyline": {
+              "mean": 7.923262377540595,
+              "mcse": 0.016278248089830805,
+              "ess": 6206.741052788251,
+              "published_mean": 7.9513,
+              "published_mcse": 0.016384,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "eml1": {
+              "mean": 4.998610157138878,
+              "mcse": 0.021267582652988077,
+              "ess": 7276.830149375047,
+              "published_mean": 5.059,
+              "published_mcse": 0.021669,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            }
+          },
+          "estimates_within_source_tolerance": 16,
+          "effective_sizes_above_100": 16
+        },
+        "129": {
+          "trace_sha256": "567e97a5d183f8a67172d3817efac772f541b819b788abed801418122e0cfa26",
+          "means": {
+            "posterior": {
+              "mean": -1809.8470587172847,
+              "mcse": 0.08186615028534337,
+              "ess": 1705.3038706777206,
+              "published_mean": -1809.8121,
+              "published_mcse": 0.076417,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "prior": {
+              "mean": 6.997359083910891,
+              "mcse": 0.039018777500565524,
+              "ess": 4899.530774251073,
+              "published_mean": 7.0426,
+              "published_mcse": 0.037042,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "tree.height": {
+              "mean": 0.06215890440787904,
+              "mcse": 6.831522624444375e-05,
+              "ess": 8043.812234135359,
+              "published_mean": 0.062187,
+              "published_mcse": 6.4148e-05,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "popSizes1": {
+              "mean": 0.20617134868322282,
+              "mcse": 0.00403969551155419,
+              "ess": 7114.690921468971,
+              "published_mean": 0.2084,
+              "published_mcse": 0.0044215,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "popSizes2": {
+              "mean": 0.10292086427905849,
+              "mcse": 0.0010733507570495136,
+              "ess": 6726.081413104737,
+              "published_mean": 0.1012,
+              "published_mcse": 0.0011132,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "popSizes3": {
+              "mean": 0.05112601538779633,
+              "mcse": 0.000725998341886265,
+              "ess": 7171.143730806722,
+              "published_mean": 0.050552,
+              "published_mcse": 0.00078572,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "groupSizes1": {
+              "mean": 1.7349183424063992,
+              "mcse": 0.009040253201525452,
+              "ess": 7149.797818622559,
+              "published_mean": 1.7396,
+              "published_mcse": 0.0082581,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "groupSizes3": {
+              "mean": 1.4959448950116654,
+              "mcse": 0.008950986932188534,
+              "ess": 6215.114395045567,
+              "published_mean": 1.4804,
+              "published_mcse": 0.0077151,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.kappa": {
+              "mean": 26.01651014729135,
+              "mcse": 0.21104661742643271,
+              "ess": 1232.0544287835498,
+              "published_mean": 26.0187,
+              "published_mcse": 0.2286,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies1": {
+              "mean": 0.3258198585172714,
+              "mcse": 0.0007377894154422897,
+              "ess": 480.1873210435177,
+              "published_mean": 0.3262,
+              "published_mcse": 0.00070596,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies2": {
+              "mean": 0.25783407406821174,
+              "mcse": 0.0005460402739045006,
+              "ess": 680.5372890358694,
+              "published_mean": 0.2571,
+              "published_mcse": 0.0005876,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies3": {
+              "mean": 0.15457373168472963,
+              "mcse": 0.0004186033966220111,
+              "ess": 735.0868372832402,
+              "published_mean": 0.1546,
+              "published_mcse": 0.00048206,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies4": {
+              "mean": 0.26177233572978753,
+              "mcse": 0.0006610393221300755,
+              "ess": 526.3151856936972,
+              "published_mean": 0.262,
+              "published_mcse": 0.00059621,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "treeLikelihood": {
+              "mean": -1816.8444178011955,
+              "mcse": 0.07457229343892428,
+              "ess": 881.2440479301143,
+              "published_mean": -1816.8547,
+              "published_mcse": 0.063527,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "skyline": {
+              "mean": 7.946347278225341,
+              "mcse": 0.016082193746371556,
+              "ess": 6365.021627644715,
+              "published_mean": 7.9513,
+              "published_mcse": 0.016384,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "eml1": {
+              "mean": 5.016357061543375,
+              "mcse": 0.02210429634316225,
+              "ess": 6554.663624012925,
+              "published_mean": 5.059,
+              "published_mcse": 0.021669,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            }
+          },
+          "estimates_within_source_tolerance": 16,
+          "effective_sizes_above_100": 16
+        }
+      },
+      "packaged_trace_values_compared": 170017,
+      "all_packaged_trace_values_identical": true,
+      "packaged_trace_sha256": "cd6ac1a49e995a876912fb67a3b07f6f33aea0ae7e11f6c0ae9f960a17e006c2"
+    },
+    "testUCRelaxedClockLogNormal": {
+      "taxa": [
+        "bonobo",
+        "chimp",
+        "gorilla",
+        "human",
+        "orangutan",
+        "siamang"
+      ],
+      "sites": 768,
+      "final_state": 10000000,
+      "log_every": 10000,
+      "sampled_rows": 1001,
+      "retained_rows": 901,
+      "expected_parameters": 14,
+      "numeric_columns": 26,
+      "direct_runs": {
+        "128": {
+          "trace_sha256": "7bc676958152a5a9a2676cffdbf40ae255281aa86f53ddcd55fb69bee7041728",
+          "means": {
+            "posterior": {
+              "mean": -1812.1386072403186,
+              "mcse": 0.10432995696798132,
+              "ess": 565.1216018007517,
+              "published_mean": -1812.117,
+              "published_mcse": 0.1369,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "prior": {
+              "mean": 4.247184018313619,
+              "mcse": 0.050542432501068095,
+              "ess": 900.9999999999999,
+              "published_mean": 4.3666,
+              "published_mcse": 0.052353,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "treeLikelihood": {
+              "mean": -1816.3857912586325,
+              "mcse": 0.08387922512681714,
+              "ess": 664.9225688015223,
+              "published_mean": -1816.4836,
+              "published_mcse": 0.094437,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "tree.height": {
+              "mean": 0.06511313183406628,
+              "mcse": 0.00032645074964986697,
+              "ess": 901.0,
+              "published_mean": 0.064535,
+              "published_mcse": 0.00043471,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "popSize": {
+              "mean": 0.09884985257007284,
+              "mcse": 0.002116240332879888,
+              "ess": 901.0,
+              "published_mean": 0.094535,
+              "published_mcse": 0.0017803,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.kappa": {
+              "mean": 26.165130416816588,
+              "mcse": 0.2861692414799908,
+              "ess": 669.1233809364379,
+              "published_mean": 26.0574,
+              "published_mcse": 0.2775,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies1": {
+              "mean": 0.32658756910933057,
+              "mcse": 0.000709613012169637,
+              "ess": 496.3753022910551,
+              "published_mean": 0.3262,
+              "published_mcse": 0.00094363,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies2": {
+              "mean": 0.2563668620871037,
+              "mcse": 0.000691506052714389,
+              "ess": 406.9737187857571,
+              "published_mean": 0.2575,
+              "published_mcse": 0.00075592,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies3": {
+              "mean": 0.15503303832011447,
+              "mcse": 0.0005583334869980139,
+              "ess": 384.27614833275226,
+              "published_mean": 0.1545,
+              "published_mcse": 0.00051935,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies4": {
+              "mean": 0.2620125304834507,
+              "mcse": 0.0006654928810690309,
+              "ess": 470.2809732491131,
+              "published_mean": 0.2618,
+              "published_mcse": 0.00059827,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "S": {
+              "mean": 0.1797485464498759,
+              "mcse": 0.0051235172712272205,
+              "ess": 865.3323972997699,
+              "published_mean": 0.1786,
+              "published_mcse": 0.0049947,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "coalescent": {
+              "mean": 7.2211457034917315,
+              "mcse": 0.03272800336791462,
+              "ess": 901.0,
+              "published_mean": 7.3012,
+              "published_mcse": 0.030267,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "rate.mean": {
+              "mean": 0.9919147452124136,
+              "mcse": 0.0029310050789607715,
+              "ess": 768.6828816243764,
+              "published_mean": 0.9962,
+              "published_mcse": 0.0031704,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "rate.coefficientOfVariation": {
+              "mean": 0.15403144133595395,
+              "mcse": 0.004482983431688589,
+              "ess": 780.6926423559823,
+              "published_mean": 0.1565,
+              "published_mcse": 0.0043557,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            }
+          },
+          "estimates_within_source_tolerance": 14,
+          "effective_sizes_above_100": 14
+        },
+        "129": {
+          "trace_sha256": "145ad4cc7faea18d5c906cc2442c11f30a20d3e7cbf9d8ca8723399501862c34",
+          "means": {
+            "posterior": {
+              "mean": -1812.4169935051664,
+              "mcse": 0.10450522994788562,
+              "ess": 684.9092044134825,
+              "published_mean": -1812.117,
+              "published_mcse": 0.1369,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "prior": {
+              "mean": 4.211586243129552,
+              "mcse": 0.051302743163928695,
+              "ess": 901.0,
+              "published_mean": 4.3666,
+              "published_mcse": 0.052353,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "treeLikelihood": {
+              "mean": -1816.628579748296,
+              "mcse": 0.10383526380639738,
+              "ess": 501.61768417748715,
+              "published_mean": -1816.4836,
+              "published_mcse": 0.094437,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "tree.height": {
+              "mean": 0.06461241011952165,
+              "mcse": 0.0003484265124846884,
+              "ess": 901.0,
+              "published_mean": 0.064535,
+              "published_mcse": 0.00043471,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "popSize": {
+              "mean": 0.1014513946542469,
+              "mcse": 0.002012173299894342,
+              "ess": 901.0,
+              "published_mean": 0.094535,
+              "published_mcse": 0.0017803,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.kappa": {
+              "mean": 26.275726535381978,
+              "mcse": 0.26673885431859023,
+              "ess": 813.3523846451984,
+              "published_mean": 26.0574,
+              "published_mcse": 0.2775,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies1": {
+              "mean": 0.3262455811165249,
+              "mcse": 0.0007285579737726806,
+              "ess": 438.7994393647586,
+              "published_mean": 0.3262,
+              "published_mcse": 0.00094363,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies2": {
+              "mean": 0.2570356072994943,
+              "mcse": 0.0006961858484621731,
+              "ess": 457.1164496210822,
+              "published_mean": 0.2575,
+              "published_mcse": 0.00075592,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies3": {
+              "mean": 0.15444441883254303,
+              "mcse": 0.0005748784418276889,
+              "ess": 420.3431766098894,
+              "published_mean": 0.1545,
+              "published_mcse": 0.00051935,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "hky.frequencies4": {
+              "mean": 0.2622743927514378,
+              "mcse": 0.0007051441888851962,
+              "ess": 447.45491964252005,
+              "published_mean": 0.2618,
+              "published_mcse": 0.00059827,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "S": {
+              "mean": 0.18309339395384866,
+              "mcse": 0.005340845809547043,
+              "ess": 835.5221714528893,
+              "published_mean": 0.1786,
+              "published_mcse": 0.0049947,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "coalescent": {
+              "mean": 7.229208678478841,
+              "mcse": 0.03497508674920124,
+              "ess": 804.0780898246264,
+              "published_mean": 7.3012,
+              "published_mcse": 0.030267,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "rate.mean": {
+              "mean": 0.9974198216433048,
+              "mcse": 0.002967541745290929,
+              "ess": 901.0,
+              "published_mean": 0.9962,
+              "published_mcse": 0.0031704,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            },
+            "rate.coefficientOfVariation": {
+              "mean": 0.15926751216987858,
+              "mcse": 0.00456432677803947,
+              "ess": 791.2904732530891,
+              "published_mean": 0.1565,
+              "published_mcse": 0.0043557,
+              "within_source_tolerance": true,
+              "ess_above_100": true
+            }
+          },
+          "estimates_within_source_tolerance": 14,
+          "effective_sizes_above_100": 14
+        }
+      },
+      "packaged_trace_values_compared": 26026,
+      "all_packaged_trace_values_identical": true,
+      "packaged_trace_sha256": "7bc676958152a5a9a2676cffdbf40ae255281aa86f53ddcd55fb69bee7041728"
+    }
+  },
+  "jar_sha256": "65cfd754dbde305973517f6f56eb828f5dc24dc1eedd6acb846c531ac1400a9c"
+}
