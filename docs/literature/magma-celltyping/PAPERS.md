@@ -2,6 +2,8 @@
 
 Grotzinger and colleagues studied GWAS summary statistics for 14 psychiatric disorders. They used MAGMA.Celltyping 2.0.15 to test whether genes expressed preferentially in brain cell populations carried stronger genome-wide association signals for psychiatric factors. The published cell-type tables show the schizophrenia/bipolar (SB), internalizing (Int) and hierarchical p-factor. The authors analyzed GWAS factor association signals and excluded the Q-SNP heterogeneity statistics from this step. [Paper and methods](https://doi.org/10.1038/s41586-025-09820-3) · [PGC v1 factor releases](https://doi.org/10.6084/m9.figshare.30359017.v1)
 
+The 75 released fetal comparisons are available in full. The original Polioudakis labels were recovered for all 33,976 cells. A fresh fit still requires the full expression matrix or the authors’ cell-type reference. [Fetal source audit and recovery](FETAL.md)
+
 ## What the original supplementary tables establish
 
 Each entry supplies a separately FDR-adjusted MAGMA P value, a separately FDR-adjusted expression-weighted cell-type enrichment (EWCE) P value and their reported arithmetic mean. EWCE compared selected genes to 100,000 permuted gene lists. MAGMA used genome-wide gene associations and a European 1000 Genomes LD reference. The paper describes correcting within dataset and brain region. Its table footnotes specify two-sided tests. The combined quantity is a descriptive average of adjusted P values. [Tables 48 and 49 in the original supplementary workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC12779569.1/41586_2025_9820_MOESM3_ESM.xlsx)

@@ -17,6 +17,15 @@ write.table(MAGMA.Celltyping::hgnc2entrez_orthogene, "hgnc-to-entrez.tsv",
 
 The command bins positive entries independently in each cell type, using the type-7 quantiles and right-closed intervals of EWCE 1.16.0. Nonpositive entries receive bin zero. Tied cut points collapse. For a single distinct positive value, EWCE assigns the middle bin. The default is 40 bins for the gene-property analysis and 10 for the marker sets. The gene mapping follows the saved map order and retains the first symbol and then the first Entrez ID for duplicates. The original workflow requires at least 100 mapped genes.
 
+Project users with bucket access can restore the exact Java-ready example and map. These two files have been verified by complete readback. [Reference manifest](NATIVE-REFERENCES.json)
+
+```sh
+gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/magma-celltyping/native-v1/hgnc-entrez-2.0.15.tsv#1796640407801507' hgnc-entrez-2.0.15.tsv
+gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/magma-celltyping/native-v1/AIBS-human-specificity.tsv#1796640532877306' AIBS-human-specificity.tsv
+java -jar omicsmatic.jar magma-celltyping prepare-covariates \
+  --specificity AIBS-human-specificity.tsv --gene-map hgnc-entrez-2.0.15.tsv --out aibs-cell-model
+```
+
 To preserve a precomputed annotation, substitute `--quantiles specificity-quantiles.tsv --deciles specificity-deciles.tsv` for `--specificity`. The matrices must have the same gene IDs and ordered cell types. The Java command accepts human gene symbols. For a mouse reference, the [original R adapter](ADAPTER.md) can perform the documented ortholog conversion.
 
 - `gene-covariates.tsv` has an `entrez` column followed by the linear MAGMA covariates. The original version drops later cell-type columns whose names are duplicates when converted to uppercase.
