@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "4d378231ffc740f111538d051554cc3fa4a8891a",
+  "jar_sha256": "a71e75bd692495a2ee708cab0b0015f80be5cdbd97d8e029924261d3487c1ff3",
+  "jar_bytes": 251715533,
+  "implementation_files": {
+    "src/main/java/org/jlinalg/cli/AdmixToolsCli.java": "22774a4576dffb77cd795e561fd9bc4111b893520a2833b6491178b6a00650c6",
+    "src/main/java/org/jlinalg/cli/AdmixToolsMethod.java": "6a35877dd3633b375c249e5da318c45c888bf27d8a8fbbd877963f50986b81fa",
+    "src/main/java/org/jlinalg/cli/AdmixToolsReport.java": "ff86711d3fd544e121ac2b89ee1d3bcf30c01d9eeb689ea4d63fdd29aa78c8c7",
+    "src/main/java/org/jlinalg/cli/AdmixToolsSnpAudit.java": "97d453bac876985ce8d68d90782e1503047402e4492e660132bddabe1f78a843",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "652560c8baff99b9bad899639793638b47f37b2bbc477a5d88781e3ceb1b69c2",
+    "src/test/java/org/jlinalg/cli/AdmixToolsCliTest.java": "f901c0a0ba33623d849c697cf1fcfc15d4c517e09b8b4e98bcd02408b3720e41"
+  },
+  "packaged_class_sha256": {
+    "org/jlinalg/cli/AdmixToolsCli.class": "83412d9abc80df24f76142911d9723c4f3fa3157a1efe6373b15285c098c6a2c",
+    "org/jlinalg/cli/AdmixToolsMethod.class": "fcd6abb2a5990121e37a076e36dd28d1b0e23fc20712109389c1d400bc9e4fc8",
+    "org/jlinalg/cli/AdmixToolsReport.class": "2be55cbdcd844427474595c05db80458efc541b31e69e54ab1b0e0b405031017",
+    "org/jlinalg/cli/AdmixToolsSnpAudit.class": "567b950588fa24612f3bcb0134cb121e87ad3cf8f67ffe3accf395be4e11d93f",
+    "org/jlinalg/cli/JLinAlgCli.class": "9f12940543fcfe48aad29a44100e7d040694e4ee56900f471ad998448c4ac246"
+  },
+  "targeted_tests": [
+    "stagesSpaceContainingInputsAndPreservesPlinkExtension()",
+    "preservesOrderedFourPopulationTestsAndCappedZ()",
+    "bindsHistoricalProgramsAndExactOriginalParameters()",
+    "mapsAdmixtureCoefficientAndErrorByOriginalSourceOrder()",
+    "missingEngineWritesActionableSkipAndExistingOutSurvives()",
+    "requiresActualGraphOutputsAndRetainsNominalScore()",
+    "checksSuppressedSampleSizesWithoutRejectingTrueZeroEffects()",
+    "rejectsFailedAndPartialReportsWithMissingStatisticalEvidence()"
+  ],
+  "total_tests": 8,
+  "unit_and_regression_test_counts": {
+    "org.jlinalg.cli.AdmixToolsCliTest": 8
+  },
+  "packaged_commands": [
+    "qpdstat-original",
+    "qp3pop-original",
+    "qpadm-original",
+    "qpwave-original",
+    "qpgraph-original"
+  ],
+  "windows_checks": [
+    {
+      "operation": "qpdstat-original",
+      "missing_original_runtime_exit": 3,
+      "status": "skipped",
+      "help_lists_operation": true,
+      "actionable_warning": true,
+      "scientific_products": 0
+    },
+    {
+      "operation": "qp3pop-original",
+      "missing_original_runtime_exit": 3,
+      "status": "skipped",
+      "help_lists_operation": true,
+      "actionable_warning": true,
+      "scientific_products": 0
+    },
+    {
+      "operation": "qpadm-original",
+      "missing_original_runtime_exit": 3,
+      "status": "skipped",
+      "help_lists_operation": true,
+      "actionable_warning": true,
+      "scientific_products": 0
+    },
+    {
+      "operation": "qpwave-original",
+      "missing_original_runtime_exit": 3,
+      "status": "skipped",
+      "help_lists_operation": true,
+      "actionable_warning": true,
+      "scientific_products": 0
+    },
+    {
+      "operation": "qpgraph-original",
+      "missing_original_runtime_exit": 3,
+      "status": "skipped",
+      "help_lists_operation": true,
+      "actionable_warning": true,
+      "scientific_products": 0
+    }
+  ],
+  "original_runtime": "Five external C executables per source release, qualified separately on Linux.",
+  "java": [
+    "openjdk version \"21.0.4\" 2024-07-16 LTS",
+    "OpenJDK Runtime Environment Temurin-21.0.4+7 (build 21.0.4+7-LTS)",
+    "OpenJDK 64-Bit Server VM Temurin-21.0.4+7 (build 21.0.4+7-LTS, mixed mode, sharing)"
+  ],
+  "hosted_actions_used": false,
+  "rebuild": "gradlew test --tests org.jlinalg.cli.AdmixToolsCliTest executableJar --offline"
+}

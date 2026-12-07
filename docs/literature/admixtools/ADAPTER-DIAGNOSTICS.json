@@ -1,0 +1,513 @@
+{
+  "all_inputs_unchanged": true,
+  "diagnostics": [
+    {
+      "expected_exit": 3,
+      "name": "missing-executable",
+      "no_scientific_products": true,
+      "observed_exit": 3,
+      "warning_published": true
+    },
+    {
+      "expected_exit": 3,
+      "name": "wrong-program-banner",
+      "no_scientific_products": true,
+      "observed_exit": 3,
+      "warning_published": true
+    },
+    {
+      "expected_exit": 3,
+      "name": "wrong-release-banner",
+      "no_scientific_products": true,
+      "observed_exit": 3,
+      "warning_published": true
+    },
+    {
+      "expected_exit": 3,
+      "name": "binary-pin-mismatch",
+      "no_scientific_products": true,
+      "observed_exit": 3,
+      "warning_published": true
+    },
+    {
+      "expected_exit": 3,
+      "name": "unavailable-genotypes",
+      "no_scientific_products": true,
+      "observed_exit": 3,
+      "warning_published": true
+    },
+    {
+      "expected_exit": 2,
+      "name": "bad-population-arity",
+      "no_scientific_products": true,
+      "observed_exit": 2,
+      "warning_published": true
+    },
+    {
+      "expected_exit": 2,
+      "name": "empty-population",
+      "no_scientific_products": true,
+      "observed_exit": 2,
+      "warning_published": true
+    },
+    {
+      "expected_exit": 2,
+      "name": "unsupported-source-parameter",
+      "no_scientific_products": true,
+      "observed_exit": 2,
+      "warning_published": true
+    },
+    {
+      "expected_exit": 2,
+      "name": "zero-block-length",
+      "no_scientific_products": true,
+      "observed_exit": 2,
+      "warning_published": true
+    },
+    {
+      "expected_exit": 2,
+      "name": "wrong-release-name",
+      "no_scientific_products": true,
+      "observed_exit": 2,
+      "warning_published": true
+    },
+    {
+      "expected_exit": 2,
+      "name": "malformed-binary-pin",
+      "no_scientific_products": true,
+      "observed_exit": 2,
+      "warning_published": true
+    },
+    {
+      "existing_data_unchanged": true,
+      "expected_exit": 2,
+      "name": "existing-output-preserved",
+      "observed_exit": 2
+    }
+  ],
+  "example_subset": {
+    "first_index_zero": 0,
+    "genotype_format": "original PACKEDANCESTRYMAP to EIGENSTRAT text",
+    "individuals": 836,
+    "reference": "allmap",
+    "represented_chromosomes": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "2",
+      "20",
+      "21",
+      "22",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "retained_markers": 6403,
+    "source_markers": 621038,
+    "stride": 97
+  },
+  "genuine_controls": [
+    {
+      "all_reported_fields": 18,
+      "all_values_and_population_order_equal": true,
+      "columns": [
+        "population1",
+        "population2",
+        "population3",
+        "population4",
+        "D",
+        "Z",
+        "pattern1_count",
+        "pattern2_count",
+        "SNPs"
+      ],
+      "name": "dstat-published-2017",
+      "original_program": "qpDstat",
+      "packaged_exit": 0,
+      "parameters": {},
+      "program_sha256": "8b962561144f4c3a82d7174906fb066d25712634c4d0945fe7200dcf6a04d48c",
+      "release": "2017-06-12",
+      "result_tsv_sha256": "7082737e8d2108a85677e857f3bc0e15481488aaaaede6cbf0eba81f98ee8228",
+      "rows": 2,
+      "source_exit": 0
+    },
+    {
+      "all_reported_fields": 14,
+      "all_values_and_population_order_equal": true,
+      "columns": [
+        "population1",
+        "population2",
+        "population3",
+        "population4",
+        "f4",
+        "standard_error",
+        "Z"
+      ],
+      "name": "f4-with-standard-error",
+      "original_program": "qpDstat",
+      "packaged_exit": 0,
+      "parameters": {
+        "f4mode": "YES",
+        "printsd": "YES",
+        "printssize": "NO"
+      },
+      "program_sha256": "ede00d006c54678ff44dc067f5051566f69a689fd65a83998b64a919443684a8",
+      "release": "5.1",
+      "result_tsv_sha256": "3b1b81307d70399e840e55051458b4b694c62ccdf3e64f39bdae253fcfb3c329",
+      "rows": 2,
+      "source_exit": 0
+    },
+    {
+      "all_reported_fields": 42,
+      "all_values_and_population_order_equal": true,
+      "columns": [
+        "source1",
+        "source2",
+        "target",
+        "f3",
+        "standard_error",
+        "Z",
+        "SNPs"
+      ],
+      "name": "outgroup-f3",
+      "original_program": "qp3Pop",
+      "packaged_exit": 0,
+      "parameters": {
+        "outgroupmode": "YES",
+        "seed": 611
+      },
+      "program_sha256": "c82f5c84c2d0dbd0776e6cef8a00b587a5b982933bd3b0157026e35a68815e19",
+      "release": "7.0.1",
+      "result_tsv_sha256": "6def8302bf29d39b1b4de9c1818f98e675c2082c06d2bc73dac761d00b853bcc",
+      "rows": 6,
+      "source_exit": 0
+    }
+  ],
+  "original_releases": [
+    "2017-06-12",
+    "5.1",
+    "7.0.1"
+  ],
+  "producer_sha256": "a71e75bd692495a2ee708cab0b0015f80be5cdbd97d8e029924261d3487c1ff3",
+  "sparse_snp_controls": [
+    {
+      "cohort": "constructed balanced genotypes",
+      "design": "mixed",
+      "expected_exit": 0,
+      "packaged_exit": 0,
+      "release": "2017-06-12",
+      "requested_source_count_suppressed_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000"
+        ]
+      ],
+      "source_count_enabled_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000",
+          "10",
+          "10",
+          "20"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "unsupported_quartet_named": true,
+      "verified_against_original_count_enabled_output": true
+    },
+    {
+      "cohort": "constructed balanced genotypes",
+      "design": "sparse",
+      "expected_exit": 2,
+      "packaged_exit": 2,
+      "release": "2017-06-12",
+      "requested_source_count_suppressed_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000"
+        ]
+      ],
+      "source_count_enabled_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000",
+          "10",
+          "10",
+          "20"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "unsupported_quartet_named": true,
+      "verified_against_original_count_enabled_output": true
+    },
+    {
+      "cohort": "constructed balanced genotypes",
+      "design": "mixed",
+      "expected_exit": 0,
+      "packaged_exit": 0,
+      "release": "5.1",
+      "requested_source_count_suppressed_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000"
+        ]
+      ],
+      "source_count_enabled_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000",
+          "10",
+          "10",
+          "20"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "unsupported_quartet_named": true,
+      "verified_against_original_count_enabled_output": true
+    },
+    {
+      "cohort": "constructed balanced genotypes",
+      "design": "sparse",
+      "expected_exit": 2,
+      "packaged_exit": 2,
+      "release": "5.1",
+      "requested_source_count_suppressed_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000"
+        ]
+      ],
+      "source_count_enabled_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000",
+          "10",
+          "10",
+          "20"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "unsupported_quartet_named": true,
+      "verified_against_original_count_enabled_output": true
+    },
+    {
+      "cohort": "constructed balanced genotypes",
+      "design": "mixed",
+      "expected_exit": 0,
+      "packaged_exit": 0,
+      "release": "7.0.1",
+      "requested_source_count_suppressed_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000"
+        ]
+      ],
+      "source_count_enabled_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000",
+          "10",
+          "10",
+          "20"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "unsupported_quartet_named": true,
+      "verified_against_original_count_enabled_output": true
+    },
+    {
+      "cohort": "constructed balanced genotypes",
+      "design": "sparse",
+      "expected_exit": 2,
+      "packaged_exit": 2,
+      "release": "7.0.1",
+      "requested_source_count_suppressed_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000"
+        ]
+      ],
+      "source_count_enabled_rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "0.0000",
+          "0.000",
+          "10",
+          "10",
+          "20"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "E",
+          "0.0000",
+          "0.000",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "unsupported_quartet_named": true,
+      "verified_against_original_count_enabled_output": true
+    }
+  ],
+  "status": "PASS"
+}
