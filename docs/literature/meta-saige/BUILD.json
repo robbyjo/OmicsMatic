@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "c16acb3bac388501f4e0baf5a37eda9d0a3312b9",
+  "jar_sha256": "fad87acbc9d5558e71623a23186ee4938c47e992182d2ede2d0d74a1d874bdfb",
+  "jar_bytes": 251997767,
+  "implementation_files": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "0c1ccc90ea5328e28dd00c1547ce480bba0f6788939ab582ad9eb5a5461e3cfa",
+    "src/main/java/org/jlinalg/cli/MetaSaigeCli.java": "29287486fb3c02a6fa50d3f251014e4e2c53c6a767289679424de44f51ce57da",
+    "src/main/java/org/jlinalg/cli/MetaSaigeInputs.java": "cef3ed0b003c593a42badfa76a001fa315cd7b4a9dfe355113737f4420b0cef6",
+    "src/main/java/org/jlinalg/cli/MetaSaigeResults.java": "1121c301ba5e25e21614811ec7030c77934250358b68d6e4b70498021dbedbde",
+    "src/main/java/org/jlinalg/cli/MetaSaigeTables.java": "99b89dde2d8ce7e7367fb97cead9ad68af4e12cb90618fbd03904cb745b996d5",
+    "src/main/java/org/jlinalg/cli/MetaSaigeNative.java": "459271935c72cd68b1de40ad374c320a1df102ef26bd98f2f30cb4ae0ae99b9d",
+    "src/main/java/org/jlinalg/settest/MetaSaigeCct.java": "9801d11567eab27722cc3a83b8769523e4e8fe1fb45989e20e167623e663c4f4",
+    "src/main/resources/org/jlinalg/metasaige/run.R": "75a9a312c4642457015e585d8656352e875a97d53cab07e632fd311d363af355",
+    "src/test/java/org/jlinalg/cli/MetaSaigeNativeTest.java": "2a9ee26774e914c3b7fa4c4e924d22ea4ea4e571d09ac571ac3932220c116628",
+    "src/test/java/org/jlinalg/cli/MetaSaigeCliTest.java": "317f3ada71e9deaf380a60be189368be71da8a19ddd74dac493b2e92183dd869"
+  },
+  "packaged_entry_sha256": {
+    "org/jlinalg/cli/JLinAlgCli.class": "3189266769b12e92ebe97c44e69e4577160b71fd08aa6fe08bbc9a00e3acf75d",
+    "org/jlinalg/cli/MetaSaigeCli.class": "91a7ae775ed1a872f53f3b600505e6ed25607e9ad89ac387303b87773a4c78ac",
+    "org/jlinalg/cli/MetaSaigeInputs.class": "fd96ce3150011ead796a192db173783a1c85163ed5ce806322a4f3de8f0e4963",
+    "org/jlinalg/cli/MetaSaigeNative$Counts.class": "8ef5c7e2ee15fd877cdbd7ba25379eb0c2e578f5bf431a04fd9b761d0e419fa4",
+    "org/jlinalg/cli/MetaSaigeNative.class": "505a6612ca4ead91a094c154f943d156117662182f2a8f4ed3a953223de5e3e4",
+    "org/jlinalg/cli/MetaSaigeResults$Gene.class": "5f720ab0d9b8715287da4028f0cd5e09cb9f2f790df1730dd1c62c03f3672ca6",
+    "org/jlinalg/cli/MetaSaigeResults.class": "46c594453ada65210916bd93c2ea002c34c61ce39f579b3a0b3ed2eb17631e29",
+    "org/jlinalg/cli/MetaSaigeTables$Gene.class": "1e2df49febff7dc7c337c22c72c089cfa1bce18d5f8c4ab4e85f17a6408a3ffb",
+    "org/jlinalg/cli/MetaSaigeTables$Masks.class": "d4b146a8c1e6389d68f6cb5029d11c98081a942cc19ab567df43a574217bf4e8",
+    "org/jlinalg/cli/MetaSaigeTables$Study.class": "fd0f1a8ef2aae004fd90c19ae374fb909be00d66591314cc197a4c9b8e191cfd",
+    "org/jlinalg/cli/MetaSaigeTables.class": "a8daa42f8ad3f54e46d03fe6f7c7d125e5f6f0ad666f3c1f402a37641ae93b63",
+    "org/jlinalg/settest/MetaSaigeCct$Result.class": "6018cfd11efc33fa7d57bfdf6f58291b1a3350701130ea369e81f508b33e0224",
+    "org/jlinalg/settest/MetaSaigeCct.class": "cf8d9bdb64a0f8b0f274961b5257778e0fc6f58b948179dbd0abbdf9eb6181d2",
+    "org/jlinalg/metasaige/run.R": "75a9a312c4642457015e585d8656352e875a97d53cab07e632fd311d363af355"
+  },
+  "tests": [
+    "org.jlinalg.cli.MetaSaigeCliTest.rejectsMalformedResultCoordinateAndDuplicateRows()",
+    "org.jlinalg.cli.MetaSaigeCliTest.cohortOrderRelativePrefixesAndOptionalAncestryArePreserved()",
+    "org.jlinalg.cli.MetaSaigeCliTest.completeResultsPreserveExactOriginalBytes()",
+    "org.jlinalg.cli.MetaSaigeCliTest.cachedCauchyWithoutAnyComputedMaskIsARecordedFailure()",
+    "org.jlinalg.cli.MetaSaigeCliTest.helpAndFailureStatusesWorkThroughMainEntryPoint()",
+    "org.jlinalg.cli.MetaSaigeCliTest.partialResultsPreserveOriginalAndWithholdUnsupportedCombinations()",
+    "org.jlinalg.cli.MetaSaigeNativeTest.originalRMaskCctAcrossBothTailBranches()",
+    "org.jlinalg.cli.MetaSaigeNativeTest.validScanCanYieldZeroHits()",
+    "org.jlinalg.cli.MetaSaigeNativeTest.malformedOrIncompleteTablesCannotPublishPartialResults()",
+    "org.jlinalg.cli.MetaSaigeNativeTest.depositedCauchyRemainsIndependentOfInputMaskValues()",
+    "org.jlinalg.cli.MetaSaigeNativeTest.rawMaskColumnLeavesOriginalReportedRowUntouched()",
+    "org.jlinalg.cli.MetaSaigeNativeTest.invalidPublishedMasksKeepTheirTokensAndNeverEraseIndependentGeneTests()",
+    "org.jlinalg.cli.MetaSaigeNativeTest.scanUsesPublishedRowsStrictThresholdsAndLiteralPhenotypeIDs()",
+    "org.jlinalg.cli.MetaSaigeNativeTest.zeroPrecedesOneAndOneUsesBonferroniFallback()"
+  ],
+  "focused_tests": 14,
+  "help_operations": [
+    "run",
+    "combine-masks",
+    "scan-results"
+  ],
+  "packaged_missing_input_code": 3,
+  "build_command": "gradlew test --tests org.jlinalg.cli.MetaSaige*Test executableJar --no-daemon --offline",
+  "upstream_comparisons": "ORIGINAL-COMPARISON.json",
+  "runtime_diagnostics": "ADAPTER-DIAGNOSTICS.json"
+}
