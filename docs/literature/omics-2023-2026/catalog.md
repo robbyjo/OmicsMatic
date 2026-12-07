@@ -1,3 +1,17 @@
+# RareEffect gene heritability and rare-variant effects
+
+250 papers · 579 named tools · 354 validated families (119 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 204 missing labels.
+
+RareEffect estimates gene heritability and variant effects using loss-of-function, missense and synonymous variants. Java prepares allele dosages, fits quantitative or binary traits, scores participants and summarizes the released estimates. The original SAIGE v1.5.2 workflows fit genes and calculate risk scores from PLINK genotypes. P141 The authors released 3,034 gene–trait estimates and 407,378 effect rows across 100 UK Biobank phenotypes. Measured public validation used LDLR gene expression in 445 GEUVADIS participants and recorded sex as a negative control in 2,504 participants. In an independent 3,202-sample APOC3 panel, 50 participants had nonzero scores from verified allele dosages. The archived reader changed five scores when a group revisited the first BIM marker. Serum triglycerides were unavailable. Re-estimating the UK Biobank models and evaluating individual prediction requires authorized participant data.
+
+**Warnings and required actions**
+
+Check the PLINK ALT and REF convention, retained annotation groups and sample identifiers. The archived PLINK reader can misread the first BIM marker when a group revisits it after another marker. Check marker order and compare the scored genotypes. Fit one gene at a time. A large dense Java model can exceed its memory allowance. Use the original sparse R workflow if needed. SKIP3 identifies unavailable inputs or runtimes. FAIL2 identifies invalid data or failed execution. Read the warnings and retry in a fresh output directory.
+
+[Command and comparison results](../../literature/rareeffect/README.md)
+
+---
+
 # SUPPA2 and P201 human alternative splicing
 
 250 papers · 579 named tools · 353 validated families (118 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 205 missing labels.

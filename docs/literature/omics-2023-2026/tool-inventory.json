@@ -46940,19 +46940,52 @@
     "name": "RareEffect",
     "pattern": "(?<![A-Za-z0-9_])Rare[-_ ]?Effect(?![A-Za-z0-9_])",
     "role": "Rare-variant effect estimation and risk prediction",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "RareEffect is implemented in the authors' SAIGE 1.5.2 R package. Its heritability and empirical Bayes effect estimation require a separate implementation.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/RareEffectCli.java",
+    "coverage_note": "RareEffect estimates gene heritability and variant effects using loss-of-function, missense and synonymous variants. Java prepares allele dosages, fits quantitative or binary traits, scores participants and summarizes the released estimates. The original SAIGE v1.5.2 workflows fit genes and calculate risk scores from PLINK genotypes.",
     "papers": [
       "P141"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_scope": "RareEffect is implemented in the authors' SAIGE 1.5.2 R package. Its heritability and empirical Bayes effect estimation require a separate implementation.",
-    "implementation_source": null,
-    "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+    "implementation_status": "native-subset-validated",
+    "implementation_scope": "RareEffect estimates gene heritability and variant effects using loss-of-function, missense and synonymous variants. Java prepares allele dosages, fits quantitative or binary traits, scores participants and summarizes the released estimates. The original SAIGE v1.5.2 workflows fit genes and calculate risk scores from PLINK genotypes.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/RareEffectCli.java",
+    "source_role_qualification": "docs/literature/rareeffect/SOURCE-ROLES.json",
     "source_roles_reviewed": 1,
-    "validation_note": "The paper role is reviewed. The software operation is pending."
+    "validation_note": "Check the PLINK ALT and REF convention, retained annotation groups and sample identifiers. The archived PLINK reader can misread the first BIM marker when a group revisits it after another marker. Check marker order and compare the scored genotypes. Fit one gene at a time. A large dense Java model can exceed its memory allowance. Use the original sparse R workflow if needed. SKIP3 identifies unavailable inputs or runtimes. FAIL2 identifies invalid data or failed execution. Read the warnings and retry in a fresh output directory.",
+    "superseded_coverage_notes": [
+      "RareEffect is implemented in the authors' SAIGE 1.5.2 R package. Its heritability and empirical Bayes effect estimation require a separate implementation."
+    ],
+    "public_commands": [
+      "rareeffect prepare",
+      "rareeffect fit",
+      "rareeffect score",
+      "rareeffect summary",
+      "rareeffect original",
+      "rareeffect original-score"
+    ],
+    "native_commands": [
+      "rareeffect prepare",
+      "rareeffect fit",
+      "rareeffect score",
+      "rareeffect summary"
+    ],
+    "upstream_commands": [
+      "rareeffect original",
+      "rareeffect original-score"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/rareeffect/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P141": "The authors released 3,034 gene–trait estimates and 407,378 effect rows across 100 UK Biobank phenotypes. Measured public validation used LDLR gene expression in 445 GEUVADIS participants and recorded sex as a negative control in 2,504 participants. In an independent 3,202-sample APOC3 panel, 50 participants had nonzero scores from verified allele dosages. The archived reader changed five scores when a group revisited the first BIM marker. Serum triglycerides were unavailable. Re-estimating the UK Biobank models and evaluating individual prediction requires authorized participant data."
+    },
+    "current_documentation": "docs/literature/rareeffect/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "seak",

@@ -64782,15 +64782,22 @@
         "evidence_paragraph_sha256": "58ae040d127ad5cca6e89f39f66d9d8d55c39154d3616b8ba03e9ac38cc682b2",
         "analysis_role": "Estimate gene-level heritability and rare-variant effects for risk prediction",
         "use_summary": "The authors used RareEffect to estimate gene-level heritability and variant effects by empirical Bayes shrinkage. They assessed signed estimates in UK Biobank exomes and used the estimated effects in rare-variant risk scores.",
-        "implementation_scope_note": "RareEffect is implemented in the authors' SAIGE 1.5.2 R package. Its heritability and empirical Bayes effect estimation require a separate implementation.",
+        "implementation_scope_note": "The authors released 3,034 gene–trait estimates and 407,378 effect rows across 100 UK Biobank phenotypes. Measured public validation used LDLR gene expression in 445 GEUVADIS participants and recorded sex as a negative control in 2,504 participants. In an independent 3,202-sample APOC3 panel, 50 participants had nonzero scores from verified allele dosages. The archived reader changed five scores when a group revisited the first BIM marker. Serum triglycerides were unavailable. Re-estimating the UK Biobank models and evaluating individual prediction requires authorized participant data.",
         "evidence_paragraph_index": 10,
         "evidence_section": "Results / UKB WES data analysis",
         "matched_text": "RareEffect",
         "version_reported_near_name": "SAIGE 1.5.2 (RareEffect implementation)",
         "source_role_qualification": {
-          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
-          "attribution": "primary article",
-          "disposition": "direct"
+          "record": "docs/literature/rareeffect/SOURCE-ROLES.json",
+          "role": "Developed RareEffect and applied it to 100 UK Biobank exome traits for gene heritability, variant effect and polygenic score analyses.",
+          "reported_version": "SAIGE v1.5.2",
+          "qualified_releases": [
+            "v1.5.2"
+          ],
+          "methods_paragraphs": [
+            10
+          ],
+          "references": []
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",

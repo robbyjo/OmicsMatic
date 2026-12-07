@@ -1,3 +1,17 @@
+# RareEffect gene heritability and rare-variant effects
+
+250 papers · 579 named tools · 354 validated families (119 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 204 missing labels.
+
+RareEffect estimates gene heritability and variant effects using loss-of-function, missense and synonymous variants. Java prepares allele dosages, fits quantitative or binary traits, scores participants and summarizes the released estimates. The original SAIGE v1.5.2 workflows fit genes and calculate risk scores from PLINK genotypes. P141 The authors released 3,034 gene–trait estimates and 407,378 effect rows across 100 UK Biobank phenotypes. Measured public validation used LDLR gene expression in 445 GEUVADIS participants and recorded sex as a negative control in 2,504 participants. In an independent 3,202-sample APOC3 panel, 50 participants had nonzero scores from verified allele dosages. The archived reader changed five scores when a group revisited the first BIM marker. Serum triglycerides were unavailable. Re-estimating the UK Biobank models and evaluating individual prediction requires authorized participant data.
+
+**Warnings and required actions**
+
+Check the PLINK ALT and REF convention, retained annotation groups and sample identifiers. The archived PLINK reader can misread the first BIM marker when a group revisits it after another marker. Check marker order and compare the scored genotypes. Fit one gene at a time. A large dense Java model can exceed its memory allowance. Use the original sparse R workflow if needed. SKIP3 identifies unavailable inputs or runtimes. FAIL2 identifies invalid data or failed execution. Read the warnings and retry in a fresh output directory.
+
+[Command and comparison results](../../literature/rareeffect/README.md)
+
+---
+
 # SUPPA2 and P201 human alternative splicing
 
 250 papers · 579 named tools · 353 validated families (118 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 205 missing labels.
@@ -3517,7 +3531,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | qnorm | 1 | native-subset-validated | Native finite float64 column-wise rank-target normalization, default rank means or supplied sorted target, tied-rank averages and exact input/output order. 500actual original0.8.0cases/61403values, independent API/CLI/error/precision checks and20packaged runs. Explicit raw/estimated/continuous input units; raw integer text limited to2^53-1. No float32/int32 casting, ndarray axis0 transpose, pandas/incremental/multiprocessing, inverse-normal scoring, bitwise or downstream/full-paper parity. See QNORM_WORKFLOWS.md |
 | QUAST | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | RANN | 1 | missing | P051 uses RANN for spatial nearest-neighbor search. This search awaits qualification. |
-| RareEffect | 1 | missing | RareEffect is implemented in the authors' SAIGE 1.5.2 R package. Its heritability and empirical Bayes effect estimation require a separate implementation. |
+| RareEffect | 1 | native-subset-validated | RareEffect estimates gene heritability and variant effects using loss-of-function, missense and synonymous variants. Java prepares allele dosages, fits quantitative or binary traits, scores participants and summarizes the released estimates. The original SAIGE v1.5.2 workflows fit genes and calculate risk scores from PLINK genotypes. |
 | RE2C | 1 | missing | Source-specific Lin-Sullivan/sample-overlap behavior requires its own implementation and validation; independent-cohort inverse-variance meta-analysis is not equivalent. |
 | READ | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
 | RePlow | 1 | missing | A source-compatible implementation and original data comparison remain pending. |
