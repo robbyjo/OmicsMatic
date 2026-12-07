@@ -23,18 +23,23 @@ public final class RelativeFractionSvr {
             throw new IllegalArgumentException("A signature needs two or more shared genes and cell types");
         types = signature[0].length;
         long count = (long)signature.length * types;
-        double sum = 0.0;
         for (double[] row : signature) {
             if (row.length != types) throw new IllegalArgumentException("Ragged signature matrix");
-            for (double value : row) {
+            for (double value : row)
                 if (!Double.isFinite(value)) throw new IllegalArgumentException("Invalid signature expression");
-                sum += value;
-            }
         }
-        double mean = sum/count, ss = 0.0;
-        for (double[] row : signature)
-            for (double value : row) ss += (value-mean)*(value-mean);
-        double sd = Math.sqrt(ss/(count-1));
+        // R traverses a matrix column first when it calculates mean(x) and sd(as.vector(x)).
+        ExtendedSum total = new ExtendedSum();
+        for (int k = 0; k < types; k++)
+            for (double[] row : signature) total.add(row[k]);
+        double mean = total.dividedBy(count);
+        ExtendedSum squares = new ExtendedSum();
+        for (int k = 0; k < types; k++)
+            for (double[] row : signature) {
+                double deviation = row[k] - mean;
+                squares.add(deviation * deviation);
+            }
+        double sd = Math.sqrt(squares.value() / (count - 1));
         if (!(sd>0) || !Double.isFinite(sd)) throw new IllegalArgumentException("The shared signature needs finite nonzero variance");
         genes = new svm_node[signature.length][types];
         for (int i=0;i<genes.length;i++) {
@@ -49,9 +54,15 @@ public final class RelativeFractionSvr {
 
     public Fit estimate(double[] mixture) {
         if (mixture.length!=genes.length) throw new IllegalArgumentException("Mixture and signature gene counts differ");
-        double mean=Arrays.stream(mixture).average().orElseThrow(), ss=0;
-        for (double x:mixture) ss+=(x-mean)*(x-mean);
-        double sd=Math.sqrt(ss/(mixture.length-1));
+        ExtendedSum sum = new ExtendedSum();
+        for (double value : mixture) sum.add(value);
+        double mean = sum.dividedBy(mixture.length);
+        ExtendedSum squares = new ExtendedSum();
+        for (double value : mixture) {
+            double deviation = value - mean;
+            squares.add(deviation * deviation);
+        }
+        double sd = Math.sqrt(squares.value() / (mixture.length - 1));
         if (!(sd>0) || !Double.isFinite(sd)) throw new IllegalArgumentException("The shared mixture expression needs finite nonzero variance");
         var problem = new svm_problem();
         problem.l = genes.length;
@@ -96,5 +107,41 @@ public final class RelativeFractionSvr {
         }
         if (best==null) throw new IllegalArgumentException("No nu-SVR fit had positive finite cell-type weight");
         return best;
+    }
+
+    /**
+     * R on x86 Linux accumulates doubles in a long double with 64 significant bits.
+     * Reproducing that rounding matters for ill-conditioned support-vector fits.
+     */
+    private static final class ExtendedSum {
+        private double high;
+        private double low;
+
+        void add(double value) {
+            double sum = high + value;
+            double residual = Math.abs(high) >= Math.abs(value)
+                    ? (high - sum) + value : (value - sum) + high;
+            residual += low;
+            high = sum + residual;
+            low = (sum - high) + residual;
+            if (high == 0.0 || !Double.isFinite(high)) return;
+
+            int exponent = Math.getExponent(high);
+            // Immediately below a power of two, the significand has one extra fractional bit.
+            if (Math.abs(high) == Math.scalb(1.0, exponent) && Math.signum(low) == -Math.signum(high))
+                exponent--;
+            double unit = Math.scalb(1.0, exponent - 63);
+            if (unit != 0.0) low = Math.rint(low / unit) * unit;
+        }
+
+        double value() {
+            return high + low;
+        }
+
+        double dividedBy(long count) {
+            double quotient = high / count;
+            double remainder = Math.fma(-quotient, (double) count, high) + low;
+            return quotient + remainder / count;
+        }
     }
 }
