@@ -1,3 +1,17 @@
+# MetaBAT2 contig depth and binning
+
+250 papers · 579 named tools · 339 validated families (104 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 219 missing labels.
+
+MetaBAT2 groups contigs by sequence composition and optional abundance. Native Java computes depth from alignments and summarizes contig depth within bins. The original 2.12.1 adapter runs the JGI depth program and MetaBAT2 binning. P037 Among 1,000 final MAGs, 254 carry an explicit MetaBAT tag and contain 22,591 contigs. The 407 generic bin or cluster tags do not identify a binner. This comparison used published table values. P054 In a pooled test of ten deposited Danish soil MAGs, composition-only binning placed 1,600 of 1,715 contigs into one bin. All 11 direct and packaged runs agreed. The paper used multisample depth, which was unavailable for these contigs.
+
+**Warnings and required actions**
+
+Match contig identifiers and lengths across the assembly, alignments and depth table. Omission of depth changes the analysis. A successful run can produce zero bins. SKIP3 identifies missing prerequisites and FAIL2 reports invalid input or failed analysis.
+
+[Command and comparison results](../../literature/metabat2/README.md)
+
+---
+
 # dRep genome dereplication
 
 250 papers · 579 named tools · 338 validated families (103 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 220 missing labels.
@@ -3625,7 +3639,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06838-3) · [Pr
 | MAGpurify | MAGpurify used the distribution of phylogenetic markers to refine genome bins after the initial completeness and contamination assessment. | Methods / MAGs / MAG dereplication, curation and abundance calculations |
 | MaxBin 2 | MaxBin2 grouped assembled stool metagenome contigs into candidate genomes. DAS Tool reconciled these bins with the independent MetaBAT2 bins for each participant. | Methods / MAGs / Short-read shotgun sequencing |
 | MEGAHIT | MEGAHIT assembled pooled shotgun reads separately for each of the 118 participants. The resulting contigs were quantified and binned into metagenome-assembled genomes. | Methods / MAGs / Short-read shotgun sequencing |
-| MetaBAT2 | MetaBAT2 and MaxBin2 independently binned contigs from participant-specific stool metagenome assemblies. The authors combined and dereplicated their bin sets with DAS Tool. | Methods / MAGs / Short-read shotgun sequencing |
+| MetaBAT2 | Binned contigs with MetaBAT2 2.12.1 and MaxBin2, then merged and dereplicated the per-participant binning results with DAS Tool. | Methods / MAGs / Short-read shotgun sequencing |
 | QUAST | QUAST provided assembly summary statistics for reconstructed stool microbial genomes. The authors aggregated them with CheckM measurements for their supplementary results. | Methods / MAGs / MAG dereplication, curation and abundance calculations |
 | Trim Galore | Removed adapters and low-quality sequence using TrimGalore 0.6.4 for shotgun microbial DNA and RNA. Discarded the entire paired observation if either mate was shorter than 50 bases for DNA or 100 bases for RNA; used separate pre/post FastQC checks. | Methods / MAGs / Short-read shotgun sequencing |
 | variancePartition | Used TMM normalization, voomWithDreamWeights and dream to estimate treatment and treatment-by-week effects on MAG abundance, with a participant random intercept. The authors used span 0.8 and tested both coefficients with BH adjustment. | Methods / Determining the effects of MDCF-2 supplementation on the abundances of WLZ-associated MAGs |
@@ -4105,7 +4119,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09794-2) · [Pr
 | IQ-TREE | Used 2.2.0.3 for protein phylogenies with 1,000 ultrafast replicates and ModelFinder-selected LG+R6, LG+F+R10 or LG+F+R8, plus WAG+R for archaeal AmoA. Separately used 2.4.0 with GTR+F+I+R10 on 591 amoA nucleotide sites, and 2.1.2 with WAG+G and 1,000 ultrafast replicates on concatenated GTDB marker proteins. | Methods / Gene-centric investigation of short-read metagenomes |
 | MAFFT | Used 7.490 to align NxrA/NarG and AmoA protein sequences before trimAl filtering and IQ-TREE trees. The additional phylogenomic paragraph also uses 7.490 for Nitrobacter-like cytoplasmic NxrA sequences and defined outgroups. | Methods / Gene-centric investigation of short-read metagenomes |
 | MEGAHIT | MEGAHIT assembled trimmed reads from Danish shallow metagenomes. The study used 10,042 qualifying assemblies for genome recovery. | Methods / Metagenomic assembly and binning |
-| MetaBAT2 | MetaBAT2 computed contig coverage from the selected samples' alignments and grouped assembly contigs into metagenome-assembled genomes. | Methods / Metagenomic assembly and binning |
+| MetaBAT2 | Computed contig depth with jgi_summarize_bam_contig_depths and binned with MetaBAT2 2.12.1. The Danish atlas used a 1,500 bp minimum contig size and 100,000 bp minimum bin size. | Methods / Metagenomic assembly and binning |
 | minimap2 | Mapped selected metagenomic short reads to assemblies using minimap2 2.24 -ax sr, followed by SAMtools 1.16.1 view -Sb -F 2308 and sorting. | Methods / Metagenomic assembly and binning |
 | rstatix | Used Shapiro normality and Levene variance checks, Pearson correlation, Kruskal-Wallis comparisons, pairwise Mann-Whitney comparisons with Bonferroni or BH adjustment, paired t-tests of false negatives and one-sided group-versus-all Mann-Whitney comparisons. | Methods / Estimation of the Danish terrestrial diversity |
 | SAMtools | One workflow filtered flags and sorted short-read alignments. A second selected alignments by mapping quality and CIGAR-based query length. | Methods / Metagenomic assembly and binning |

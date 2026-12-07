@@ -1,3 +1,17 @@
+# MetaBAT2 contig depth and binning
+
+250 papers · 579 named tools · 339 validated families (104 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 219 missing labels.
+
+MetaBAT2 groups contigs by sequence composition and optional abundance. Native Java computes depth from alignments and summarizes contig depth within bins. The original 2.12.1 adapter runs the JGI depth program and MetaBAT2 binning. P037 Among 1,000 final MAGs, 254 carry an explicit MetaBAT tag and contain 22,591 contigs. The 407 generic bin or cluster tags do not identify a binner. This comparison used published table values. P054 In a pooled test of ten deposited Danish soil MAGs, composition-only binning placed 1,600 of 1,715 contigs into one bin. All 11 direct and packaged runs agreed. The paper used multisample depth, which was unavailable for these contigs.
+
+**Warnings and required actions**
+
+Match contig identifiers and lengths across the assembly, alignments and depth table. Omission of depth changes the analysis. A successful run can produce zero bins. SKIP3 identifies missing prerequisites and FAIL2 reports invalid input or failed analysis.
+
+[Command and comparison results](../../literature/metabat2/README.md)
+
+---
+
 # dRep genome dereplication
 
 250 papers · 579 named tools · 338 validated families (103 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 220 missing labels.

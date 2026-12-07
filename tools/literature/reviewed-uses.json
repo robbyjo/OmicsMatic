@@ -54405,16 +54405,17 @@
       "tool_id": "metabat2",
       "version_reported": "2.12.1",
       "analysis_role": "Binning stool metagenome assemblies",
-      "use_summary": "MetaBAT2 and MaxBin2 independently binned contigs from participant-specific stool metagenome assemblies. The authors combined and dereplicated their bin sets with DAS Tool.",
-      "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+      "use_summary": "Binned contigs with MetaBAT2 2.12.1 and MaxBin2, then merged and dereplicated the per-participant binning results with DAS Tool.",
+      "implementation_scope_note": "Among 1,000 final MAGs, 254 carry an explicit MetaBAT tag and contain 22,591 contigs. The 407 generic bin or cluster tags do not identify a binner. This comparison used published table values.",
       "matched_text": "MetaBAT2",
       "evidence_paragraph_index": 34,
       "evidence_paragraph_sha256": "9c74aa41a30897fde688e0148db475a7d4241169fcd2ca2501dff3dc4c52d400",
       "evidence_section": "Methods / MAGs / Short-read shotgun sequencing",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / Short-read shotgun sequencing)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/metabat2/SOURCE-ROLES.json",
+        "role": "applied",
+        "reported_version": "2.12.1"
       }
     },
     {
@@ -54423,16 +54424,17 @@
       "tool_id": "metabat2",
       "version_reported": "2.12.1",
       "analysis_role": "Binning environmental metagenome assemblies",
-      "use_summary": "MetaBAT2 computed contig coverage from the selected samples' alignments and grouped assembly contigs into metagenome-assembled genomes.",
-      "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+      "use_summary": "Computed contig depth with jgi_summarize_bam_contig_depths and binned with MetaBAT2 2.12.1. The Danish atlas used a 1,500 bp minimum contig size and 100,000 bp minimum bin size.",
+      "implementation_scope_note": "In a pooled test of ten deposited Danish soil MAGs, composition-only binning placed 1,600 of 1,715 contigs into one bin. All 11 direct and packaged runs agreed. The paper used multisample depth, which was unavailable for these contigs.",
       "matched_text": "MetaBAT2",
       "evidence_paragraph_index": 78,
       "evidence_paragraph_sha256": "85fd4c76eea40fc30953e5f625d7bb431abf94462ebe1d4c3dc8b1d4a98c2aa5",
       "evidence_section": "Methods / Metagenomic assembly and binning",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/metabat2/SOURCE-ROLES.json",
+        "role": "applied",
+        "reported_version": "2.12.1"
       }
     },
     {

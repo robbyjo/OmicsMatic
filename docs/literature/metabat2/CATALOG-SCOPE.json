@@ -1,0 +1,64 @@
+{
+  "jar_sha256": "a38fd73c5c083669610a329b02ee8fdba087788e0185beb01a79557f96783c1d",
+  "jar_bytes": 251921275,
+  "source_commit": "ac54688eb97bd1a4d947ce92b683d5ce7f276abc",
+  "evidence_sha256": {
+    "BUILD.json": "d17c61c848649910dc45a8188fd0d80ee12cc409b5ba8d12c764f78fb5817264",
+    "NATIVE-COMPARISON.json": "1b0f38b149c2d92f4f266ffac9c9db7274fb3a187afc21603705830cd5f94c1f",
+    "ADAPTER-DIAGNOSTICS.json": "fef4817ca73446d6da20dcbdeae2aa0445c6b34c6fbe310fd912e1b95e53c09c",
+    "ORIGINAL-COMPARISON.json": "1a7b06e9edfb0e070fe093dbd9483d6261e414c0d2dabf718c48082391cbfa86",
+    "ORIGINAL-RUNTIME.json": "291b260e9575898439ccdfe861007de9821f99f52b0e3ff28d90ff426c1ae4e8",
+    "ORIGINAL-REFERENCES.json": "804ef500f5bef52b5f06f47b92c83c8d176a7c788516ccf6fd756fa52ed60c38",
+    "SOURCE-ROLES.json": "e9dc72cc61315a63bb604d1a3b1cd001a0da1f1dd063ef1afe7d0fc0a58ea62e",
+    "STUDY-COMPARISON.json": "abede757590c88e3c1b5f861e1c8c97f2f12073579a9e50c6c05a02e5a867bac",
+    "STUDY-REFERENCES.json": "8047c14691f56dbe2f34eddf7cc4f307c8d7377a01cd4edd374b0a3d769de688"
+  },
+  "public_commands": [
+    "metabat2 depth",
+    "metabat2 bin-depths",
+    "metabat2 depth-original",
+    "metabat2 bin-original"
+  ],
+  "native_commands": [
+    "metabat2 depth",
+    "metabat2 bin-depths"
+  ],
+  "upstream_commands": [
+    "metabat2 depth-original",
+    "metabat2 bin-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 339,
+    "native": 104,
+    "upstream": 235,
+    "missing_labels": 219,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "4552e7c2f64844cb43ced935e66dec47de2a34b8",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P037",
+    "P054"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P037",
+    "P054"
+  ],
+  "implementation_scope": "MetaBAT2 groups contigs by sequence composition and optional abundance. Native Java computes depth from alignments and summarizes contig depth within bins. The original 2.12.1 adapter runs the JGI depth program and MetaBAT2 binning.",
+  "required_actions": "Match contig identifiers and lengths across the assembly, alignments and depth table. Omission of depth changes the analysis. A successful run can produce zero bins. SKIP3 identifies missing prerequisites and FAIL2 reports invalid input or failed analysis.",
+  "paper_notes": {
+    "P037": "Among 1,000 final MAGs, 254 carry an explicit MetaBAT tag and contain 22,591 contigs. The 407 generic bin or cluster tags do not identify a binner. This comparison used published table values.",
+    "P054": "In a pooled test of ten deposited Danish soil MAGs, composition-only binning placed 1,600 of 1,715 contigs into one bin. All 11 direct and packaged runs agreed. The paper used multisample depth, which was unavailable for these contigs."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
