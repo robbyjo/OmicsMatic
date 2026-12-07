@@ -67,7 +67,7 @@ def totals():
         upstream=n["upstream"]+1,scoped_families=n["scoped_families"]+3)
 
 
-def handover(raw):
+def handover(raw, notes=NOTES):
     title,intro,*sections=raw.decode().split("\n\n")
     require(title=="# Omics toolbox handover, 2026-12-07","Baseline handover differs")
     for fmt,key in [("**{} tool families**","scoped_families"),("{} native Java families","native"),
@@ -78,10 +78,10 @@ def handover(raw):
     intro=intro.replace(prior.REGISTRY.removeprefix("docs/literature/"),REGISTRY.removeprefix("docs/literature/"))
     require(sections.count(prior.PRIORITY)==1,"Previous candidate description differs")
     return "\n\n".join([title,intro,DETAIL+" [Commands](finestructure/README.md) · [Paper checks](finestructure/PAPERS.md)",
-        "\n".join("- **"+pid+"** "+v for pid,v in NOTES.items()),ACTION,PRIORITY,*[s for s in sections if s!=prior.PRIORITY]]).encode()
+        "\n".join("- **"+pid+"** "+v for pid,v in notes.items()),ACTION,PRIORITY,*[s for s in sections if s!=prior.PRIORITY]]).encode()
 
 
-def paper_uses(papers,ledger,record):
+def paper_uses(papers,ledger,record,notes=NOTES):
     for tid,group in FAMILIES.items():
         sources=record["applied"] if tid=="finestructure" else record["other_applied_programs"][tid]
         for paper in papers:
@@ -89,7 +89,7 @@ def paper_uses(papers,ledger,record):
             if pid not in sources:continue
             a=sources[pid]
             require(a["pmcid"]==paper["pmcid"] and a["xml_sha256"]==paper["xml_sha256"],"Paper identity differs")
-            entry=dict(tool_id=tid,use_summary=group["methods"][pid],implementation_scope_note=NOTES[pid],analysis_role=group["role"],
+            entry=dict(tool_id=tid,use_summary=group["methods"][pid],implementation_scope_note=notes[pid],analysis_role=group["role"],
                 source_role_qualification=dict(record=SOURCE,role="applied"),usage_context="analysis-method-description",evidence_section=a["section"],
                 matched_text=a["matched_text"])
             if a.get("source_kind")=="supplementary-pdf":
@@ -147,14 +147,16 @@ def qualify():
     return dict(jar_sha256=jar,jar_bytes=build["jar_bytes"],source_commit=build["tested_implementation_commit"],evidence_sha256=evidence)
 
 
-def transition(cache,supplement):
+def transition(cache,supplement, *, notes=NOTES, followup=None):
     before={p:raw_git(BASE,p) for p in [*META,SUMS,HANDOVER,prior.REGISTRY]}
     papers,inventory,summary,ledger,registry=[json.loads(before[p]) for p in [*META[:3],META[7],prior.REGISTRY]]
     require(validate(papers,inventory,summary,ledger,registry)==prior.totals(),"Baseline differs")
     verify_fixed_cohort(ROOT,ROOT/DATA,papers)
     record=audit(cache,supplement)
     require(record==read("SOURCE-ROLES.json") and set(record["applied"])==set(NOTES) and set(record["other_roles"])=={"P175"},"Corpus or supplement attribution differs")
-    scope=qualify();paper_uses(papers,ledger,record);groups=[]
+    scope=qualify()
+    if followup:scope["subsequent_study_validation"]=followup
+    paper_uses(papers,ledger,record,notes);groups=[]
     for tid,g in FAMILIES.items():
         require(all(v["id"]!=tid for v in registry+inventory),"Existing named family "+tid)
         native=["finestructure "+k for k in g["native"]];up=["finestructure "+k for k in g["original"]]
@@ -164,7 +166,7 @@ def transition(cache,supplement):
         item=dict(provider,papers=sorted(g["methods"]),paper_count=len(g["methods"]),implementation_status=status,implementation_source=ENTRY,
             implementation_scope=g["detail"],validation_note=ACTION,public_commands=native+up,native_commands=native,upstream_commands=up,
             public_CLI_available=True,global_CLI_dispatch_available=True,current_qualification=SCOPE,source_role_qualification=SOURCE,
-            paper_role_coverage=NOTES,current_documentation="docs/"+GUIDE,new_scoped_integration_credit=1,new_native_family_credit=int(bool(native)),new_upstream_family_credit=int(not native))
+            paper_role_coverage=notes,current_documentation="docs/"+GUIDE,new_scoped_integration_credit=1,new_native_family_credit=int(bool(native)),new_upstream_family_credit=int(not native))
         inventory.append(item);groups.append((item,g["methods"]))
     n=totals();counts=Counter(r["implementation_status"] for r in inventory);observed=sum(len(p["tools"]) for p in papers)
     summary.update(current_effective_registry=REGISTRY,finestructure_scope=SCOPE,implementation_status_counts=dict(counts),paper_tool_observations=observed,
@@ -177,11 +179,11 @@ def transition(cache,supplement):
     require([dict(p,tools=[r for r in p["tools"] if r["tool_id"] not in FAMILIES]) for p in papers]==json.loads(before[META[0]]),"Unrelated paper use changed")
     scope.update(counts=n,previous_catalog=BASE,reviewed_programs={item["id"]:dict(papers=item["papers"],status=item["current_coverage"],
         native_commands=item["native_commands"],upstream_commands=item["upstream_commands"]) for item,_ in groups},new_observations=6,other_source_roles=record["other_roles"],
-        paper_notes=NOTES,qualified_family_credit=3,new_native_family_credit=2,new_upstream_family_credit=1)
+        paper_notes=notes,qualified_family_credit=3,new_native_family_credit=2,new_upstream_family_credit=1)
     after={p:encode(obj) for p,obj in zip([*META[:3],META[7],SCOPE,REGISTRY],[papers,inventory,summary,ledger,scope,registry])}
-    after[HANDOVER]=handover(before[HANDOVER])
+    after[HANDOVER]=handover(before[HANDOVER],notes)
     census=f'{n["papers"]} papers · {n["named_labels"]} named tools · {n["scoped_families"]} validated families ({n["native"]} native, {n["upstream"]} upstream) · {n["reviewed_uses"]:,} of {n["observations"]:,} uses reviewed · {n["missing_labels"]} missing labels'
-    notice=("fineSTRUCTURE, ChromoPainter and ChromoCombine",census,DETAIL+" "+" ".join(pid+" — "+v for pid,v in NOTES.items()),ACTION,GUIDE,NOTICE,prior.NOTICE)
+    notice=("fineSTRUCTURE, ChromoPainter and ChromoCombine",census,DETAIL+" "+" ".join(pid+" — "+v for pid,v in notes.items()),ACTION,GUIDE,NOTICE,prior.NOTICE)
     after.update(publish_review_views(before,META,papers,inventory,summary,groups,None,notice))
     update_checksums(before,after)
     return before,after

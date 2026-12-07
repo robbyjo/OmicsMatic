@@ -4,7 +4,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
 
-async function check(executablePath, root, profile) {
+async function check(executablePath, root, profile, extended) {
   const browser = await chromium.launchPersistentContext(profile, {executablePath, headless: true});
   try {
     const page = await browser.newPage();
@@ -58,6 +58,12 @@ async function check(executablePath, root, profile) {
       const notice=page.locator("#finestructure-notice");const text=await notice.innerText();
       for (const value of ["337 validated families","102 native","235 upstream","221 missing labels","2,990 of 2,990",
             "P041","P180","36 Armenians","ChromoPainter","ChromoCombine","SKIP3","FAIL2"]) assert.ok(text.includes(value),file+" missing "+value);
+      if (extended) {
+        for (const value of ["four autosomes", "0.0.2 clustering", "Sasun samples", "4.1.1"]) {
+          assert.ok(text.includes(value), file+" missing "+value);
+        }
+        assert.ok(!text.includes("in progress"));
+      }
       assert.ok((await notice.getByRole("link").getAttribute("href")).endsWith("literature/finestructure/README.md"));
     }
     assert.deepEqual(errors,[]);
@@ -65,5 +71,7 @@ async function check(executablePath, root, profile) {
   } finally {await browser.close();}
 }
 
-if(process.argv.length!==5)throw new Error("Pass CHROMIUM ROOT EMPTY_PROFILE_DIRECTORY");
+if (![5,6].includes(process.argv.length) || (process.argv[5] && process.argv[5] !== "--extended")) {
+  throw new Error("Pass CHROMIUM ROOT PROFILE_DIRECTORY [--extended]");
+}
 check(...process.argv.slice(2)).catch(e=>{console.error(e);process.exitCode=1;});
