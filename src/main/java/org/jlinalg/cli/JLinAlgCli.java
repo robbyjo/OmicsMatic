@@ -457,6 +457,8 @@ public final class JLinAlgCli {
             return SequenceUtilsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("lava"))
             return LavaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("rareeffect"))
+            return RareEffectCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("suppa2"))
             return SuppaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("caviar"))
@@ -945,6 +947,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar syri --help
               java -jar omicsmatic-<version>.jar stardist --help
               java -jar omicsmatic-<version>.jar lava --help
+              java -jar omicsmatic-<version>.jar rareeffect --help
               java -jar omicsmatic-<version>.jar suppa2 --help
               java -jar omicsmatic-<version>.jar caviar --help
               java -jar omicsmatic-<version>.jar ecaviar --help
