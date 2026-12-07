@@ -1,0 +1,81 @@
+{
+  "evidence_commit": "99037d6fae7f1f9e7b2a1f9fb8ef536908f3463d",
+  "evidence_sha256": {
+    "BUILD.json": "f3efff68c2c58c64857118638eeae3eda5086325f4ca240e23c5335610fad075",
+    "SOURCE-ROLES.json": "aa92a3f2e5ceb12a64486aa791d7195b9b7e0a6497e51c83e761144cbb54c21d",
+    "ADAPTER-DIAGNOSTICS.json": "6a48a39b4c1632c270b15167e2f7e0c788c647affd1a9faa6ee590a5b8818d46",
+    "ADAPTER-FISHER-RETENTION.json": "da4dc052ed773af0c65cf6ab7a34a82bb1b2c7388e4f699d9abbe949a9518896",
+    "ORIGINAL-REFERENCES.json": "0f5ac5c59f02f0dcb766f61dd7c90f4c1174f1d596de8cbe463cc7bd05a1c626",
+    "ORIGINAL-RUNTIME.json": "139059787dca0429a7ca78f7b4255696c1b7a86cfde28bc0c59fcaced11c805d",
+    "ORIGINAL-CLOSED-FORM.json": "0720f42e9258dde0f82347822c675cbfdb7dd68c185137a8fde7c33d7de5b3f6",
+    "ORIGINAL-OPTIMIZER.json": "9024e3503d098969d44d007151b13fb7ee11ee527a3191e9dbd7ff67c36e18e1",
+    "ORIGINAL-COMPARISON.json": "7aa665030d219d4a6923e9377d3e34457e8e368ae28cd9c71b781fde04924691",
+    "STUDY-SOURCES.json": "b53fade2bfb2ba0d54e3124dafa90a2657b5656470252de1511deb212904db2a",
+    "STUDY-FIGURE.json": "af9267f1b8320bdd1396005c0dca6ee05a95009e7e61d45ebbbfe938a5fa89cd",
+    "STUDY-S11-ORIGINAL.json": "119f7c93ffa36a6bab3df17ee27f9e863e52fe0c637a174c27996ab346901a79",
+    "STUDY-STORAGE.json": "8d3557fc34d9e75d873914fc43841b847cee6d872a6ef2d4fdc0fb9f866fe79c",
+    "NATIVE-COMPARISON.json": "534dcc740ed08dca1dd4bf36bf6bf71050bca9f35a4b19a12876db5ab18432ed",
+    "STUDY-PACKAGED.json": "e5d1b4f9bfac6bdd3f789f513757090e2fb482b61e5661615082a8ae01d49a1f",
+    "STUDY-COMPONENTS.json": "169bbe1e6559750090f3a2869b532d60fcf4baf79dc95ae6fe1daf15e0622340",
+    "STUDY-ESTIMATES.tsv": "67b079f0fe2f66de11aba67c2df71c20c2616a10e74733494194617a2c3f8931",
+    "STUDY-FACTOR-SELECTION.tsv": "be297e36e1614964face2501f8d54419a8e13cfcefd8816a05473363bf8cdf34",
+    "STUDY-FIGURE-S20.tsv": "bf029c29be03005cb7cb9a3696a0dc852ac19d37015324aabe9b5984af9d2231",
+    "STUDY-LIBRARY-COMPARISON.tsv": "a8b2b4d93af2936eea655d4cfb03b004562eba549c46690980596011d78cf260",
+    "STUDY-S11.tsv": "5b030fbd5bc26551525a39c2b5b9755373c77bb24b51cd29fa3da30415692689"
+  },
+  "jar_sha256": "091ac5035d6f795b349b257ac4b2f313b5f82354ebed64ee5ef03bf245a8225e",
+  "jar_bytes": 252319025,
+  "source_commit": "c92e684633fd2c03de2cdc376e4c3e68cb2187a2",
+  "public_commands": [
+    "ashr fit",
+    "ashr posterior",
+    "ashr fisher",
+    "ashr original"
+  ],
+  "native_commands": [
+    "ashr fit",
+    "ashr posterior",
+    "ashr fisher"
+  ],
+  "upstream_commands": [
+    "ashr original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 347,
+    "native": 112,
+    "upstream": 235,
+    "missing_labels": 211,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "ca5b07818931a5f6712cc9a6cc7e8ebd66cc2bb8",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P244"
+  ],
+  "related_multivariate_shrinkage_papers": [
+    "P019",
+    "P092",
+    "P104",
+    "P201",
+    "P213"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P244"
+  ],
+  "implementation_scope": "ashr fits univariate adaptive shrinkage models to effect estimates and standard errors. Native Java learns normal or uniform mixture priors, computes posterior summaries, sign probabilities, false-sign rates and intervals, and derives the Fisher log odds ratios and standard errors used in P244. The original R 2.2-63 adapter also fits truncated normal components and supports the original Student-t likelihood for applicable mixture families.",
+  "required_actions": "Use full background membership counts including top genes for P244 and fit the two study panels separately. Inspect observations with missing SE and original probabilities inherited from the fitted prior. Keep Figure S20's marker source distinct from the expanded Enrichr list. Inspect optimizer warnings and fit convergence. On the measured Pasilla panel the original cxxMixSquarem solver exited with a segmentation fault. A credible-interval request on the missing-observation profile also failed. Use an available solver or inspect the affected inputs and original R log. SKIP3 identifies missing inputs, R or the pinned package. FAIL2 identifies invalid arguments, original-process failures or incomplete outputs. Correct the named issue and choose a fresh output directory.",
+  "paper_notes": {
+    "P244": "Two separate original fits on the reconstructed 12 platelet and nine PanglaoDB tables reproduce all 21 positive-enrichment bar heights and all 19 visible false-sign colors within the resolution of Figure S20. Two zero-cell platelet tables have negative-infinite log odds and missing SE; the original returns zero positive probability and a local false-sign rate of 0.16051 for both. The supplemental Enrichr panel is retained as a separate marker-source comparison."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

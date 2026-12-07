@@ -1,3 +1,17 @@
+# ashr adaptive shrinkage and P244 platelet enrichments
+
+250 papers · 579 named tools · 347 validated families (112 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 211 missing labels.
+
+ashr fits univariate adaptive shrinkage models to effect estimates and standard errors. Native Java learns normal or uniform mixture priors, computes posterior summaries, sign probabilities, false-sign rates and intervals, and derives the Fisher log odds ratios and standard errors used in P244. The original R 2.2-63 adapter also fits truncated normal components and supports the original Student-t likelihood for applicable mixture families. P244 Two separate original fits on the reconstructed 12 platelet and nine PanglaoDB tables reproduce all 21 positive-enrichment bar heights and all 19 visible false-sign colors within the resolution of Figure S20. Two zero-cell platelet tables have negative-infinite log odds and missing SE; the original returns zero positive probability and a local false-sign rate of 0.16051 for both. The supplemental Enrichr panel is retained as a separate marker-source comparison.
+
+**Warnings and required actions**
+
+Use full background membership counts including top genes for P244 and fit the two study panels separately. Inspect observations with missing SE and original probabilities inherited from the fitted prior. Keep Figure S20's marker source distinct from the expanded Enrichr list. Inspect optimizer warnings and fit convergence. On the measured Pasilla panel the original cxxMixSquarem solver exited with a segmentation fault. A credible-interval request on the missing-observation profile also failed. Use an available solver or inspect the affected inputs and original R log. SKIP3 identifies missing inputs, R or the pinned package. FAIL2 identifies invalid arguments, original-process failures or incomplete outputs. Correct the named issue and choose a fresh output directory.
+
+[Command and comparison results](../../literature/ashr/README.md)
+
+---
+
 # GSA-MiXeR gene-set heritability and enrichment
 
 250 papers · 579 named tools · 346 validated families (111 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 212 missing labels.
@@ -3245,7 +3259,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | aREA | 1 | missing | Distinct named analytic method; ordinary area and GSEA running scores are excluded. Original VIPER/aREA runtime eligibility is pending. |
 | arrow (R) | 1 | upstream-adapter-validated | Original R Arrow 12.0.1 local Parquet chunk reads and lazy Dataset filter/select/arrange/collect using caller-declared assets and options. Required recipe-unpatched C++ h32ed672_2_cpu; same-version patched builds blocked. Complete collected R data frames and conditions retained. Author sparse-matrix encoding/conversion, exact calls/mmap/query options, other interfaces, live pointers and biological/paper reproduction are not qualified. |
 | artMS | 1 | missing | A tested implementation of this paper's workflow remains pending. |
-| ashr | 1 | missing | The study version is unreported. The released manuscript code names the two input tables, which were absent from the public result ZIP. The fitted ashr model and its posterior probabilities await qualification. |
+| ashr | 1 | native-subset-validated | ashr fits univariate adaptive shrinkage models to effect estimates and standard errors. Native Java learns normal or uniform mixture priors, computes posterior summaries, sign probabilities, false-sign rates and intervals, and derives the Fisher log odds ratios and standard errors used in P244. The original R 2.2-63 adapter also fits truncated normal components and supports the original Student-t likelihood for applicable mixture families. |
 | ataqv | 1 | missing | The named ATAC QC workflow and its metric definitions remain missing. |
 | AutoDock Vina | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | Avocado | 1 | missing | Reusing published imputed tracks is distinct from running Avocado or recreating its model. |

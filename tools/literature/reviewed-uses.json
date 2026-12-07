@@ -53284,16 +53284,22 @@
       "doi": "10.1016/j.ajhg.2025.07.003",
       "tool_id": "ashr",
       "analysis_role": "Perform Bayesian shrinkage of conditional enrichment log odds ratios",
-      "use_summary": "The authors supplied conditional Fisher log odds ratios and their maximum-likelihood standard errors to ashr::ash for platelet and Panglao enrichments. Their figure code used the posterior probability of positive enrichment and local false sign rate.",
-      "implementation_scope_note": "The study version is unreported. The released manuscript code names the two input tables, which were absent from the public result ZIP. The fitted ashr model and its posterior probabilities await qualification.",
+      "use_summary": "Fitted two adaptive shrinkage models to Fisher conditional log odds ratios and approximate standard errors, one for platelet disease-gene sets and one for PanglaoDB cell markers. Figure S20 displays the posterior probability of positive enrichment and local false-sign rate for each factor and gene set.",
+      "implementation_scope_note": "Two separate original fits on the reconstructed 12 platelet and nine PanglaoDB tables reproduce all 21 positive-enrichment bar heights and all 19 visible false-sign colors within the resolution of Figure S20. Two zero-cell platelet tables have negative-infinite log odds and missing SE; the original returns zero positive probability and a local false-sign rate of 0.16051 for both. The supplemental Enrichr panel is retained as a separate marker-source comparison.",
       "evidence_paragraph_sha256": "7a50bdbe4645169b138508387860d6679f5aa939a070880e8544f0746766e2ed",
       "evidence_paragraph_index": 47,
       "evidence_section": "Methods / UKBB analysis across 137 diverse GWASs / GLEANR factor evaluation / SNP gene mapping and gene set enrichment analysis.",
       "matched_text": "ashr",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/isotwas/SOURCE-ROLES.json",
-        "attribution": "study methods"
+        "record": "docs/literature/ashr/SOURCE-ROLES.json",
+        "role": "applied",
+        "reported_version": null,
+        "qualified_release": "2.2-63",
+        "methods_paragraphs": [
+          47
+        ],
+        "results_paragraph": 77
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12461026/ (section: Methods / UKBB analysis across 137 diverse GWASs / GLEANR factor evaluation / SNP gene mapping and gene set enrichment analysis.)",

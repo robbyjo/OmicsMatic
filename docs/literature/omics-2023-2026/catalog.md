@@ -1,3 +1,17 @@
+# ashr adaptive shrinkage and P244 platelet enrichments
+
+250 papers · 579 named tools · 347 validated families (112 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 211 missing labels.
+
+ashr fits univariate adaptive shrinkage models to effect estimates and standard errors. Native Java learns normal or uniform mixture priors, computes posterior summaries, sign probabilities, false-sign rates and intervals, and derives the Fisher log odds ratios and standard errors used in P244. The original R 2.2-63 adapter also fits truncated normal components and supports the original Student-t likelihood for applicable mixture families. P244 Two separate original fits on the reconstructed 12 platelet and nine PanglaoDB tables reproduce all 21 positive-enrichment bar heights and all 19 visible false-sign colors within the resolution of Figure S20. Two zero-cell platelet tables have negative-infinite log odds and missing SE; the original returns zero positive probability and a local false-sign rate of 0.16051 for both. The supplemental Enrichr panel is retained as a separate marker-source comparison.
+
+**Warnings and required actions**
+
+Use full background membership counts including top genes for P244 and fit the two study panels separately. Inspect observations with missing SE and original probabilities inherited from the fitted prior. Keep Figure S20's marker source distinct from the expanded Enrichr list. Inspect optimizer warnings and fit convergence. On the measured Pasilla panel the original cxxMixSquarem solver exited with a segmentation fault. A credible-interval request on the missing-observation profile also failed. Use an available solver or inspect the affected inputs and original R log. SKIP3 identifies missing inputs, R or the pinned package. FAIL2 identifies invalid arguments, original-process failures or incomplete outputs. Correct the named issue and choose a fresh output directory.
+
+[Command and comparison results](../../literature/ashr/README.md)
+
+---
+
 # GSA-MiXeR gene-set heritability and enrichment
 
 250 papers · 579 named tools · 346 validated families (111 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 212 missing labels.
@@ -8025,7 +8039,7 @@ American journal of human genetics · 2025-07-28 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ashr | The authors supplied conditional Fisher log odds ratios and their maximum-likelihood standard errors to ashr::ash for platelet and Panglao enrichments. Their figure code used the posterior probability of positive enrichment and local false sign rate. | Methods / UKBB analysis across 137 diverse GWASs / GLEANR factor evaluation / SNP gene mapping and gene set enrichment analysis. |
+| ashr | Fitted two adaptive shrinkage models to Fisher conditional log odds ratios and approximate standard errors, one for platelet disease-gene sets and one for PanglaoDB cell markers. Figure S20 displays the posterior probability of positive enrichment and local false-sign rate for each factor and gene set. | Methods / UKBB analysis across 137 diverse GWASs / GLEANR factor evaluation / SNP gene mapping and gene set enrichment analysis. |
 | Enrichr | Queried canonical annotation libraries through the Enrichr API for GLEANR factors, with reported BH adjustment per gene-set library for each single factor. | Methods / UKBB analysis across 137 diverse GWASs / GLEANR factor evaluation / SNP gene mapping and gene set enrichment analysis. |
 | LDSC | Estimated cross-trait LD-score intercepts to construct the sample-sharing residual-correlation matrix used by GLEANR across GWAS, including an additional trait-selection scaling step. | Methods / UKBB analysis across 137 diverse GWASs / UKBB GLEANR analysis |
 | PLINK | LD-clumps selected Pan-UKBB/HapMap3 SNPs against a European 1000 Genomes reference, prioritizing variants by the number of studies with nominal significance. | Methods / UKBB analysis across 137 diverse GWASs / SNP selection |

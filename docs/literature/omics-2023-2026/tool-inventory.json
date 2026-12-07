@@ -41066,20 +41066,48 @@
     "name": "ashr",
     "pattern": "(?<![A-Za-z0-9_])(?:ashr)(?![A-Za-z0-9_])",
     "role": "Adaptive effect-size shrinkage",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The study version is unreported. The released manuscript code names the two input tables, which were absent from the public result ZIP. The fitted ashr model and its posterior probabilities await qualification.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/AshrCli.java",
+    "coverage_note": "ashr fits univariate adaptive shrinkage models to effect estimates and standard errors. Native Java learns normal or uniform mixture priors, computes posterior summaries, sign probabilities, false-sign rates and intervals, and derives the Fisher log odds ratios and standard errors used in P244. The original R 2.2-63 adapter also fits truncated normal components and supports the original Student-t likelihood for applicable mixture families.",
     "paper_count": 1,
     "papers": [
       "P244"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The study version is unreported. The released manuscript code names the two input tables, which were absent from the public result ZIP. The fitted ashr model and its posterior probabilities await qualification.",
-    "validation_note": "The study version is unreported. The released manuscript code names the two input tables, which were absent from the public result ZIP. The fitted ashr model and its posterior probabilities await qualification.",
-    "source_role_qualification": "docs/literature/isotwas/SOURCE-ROLES.json",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/AshrCli.java",
+    "implementation_scope": "ashr fits univariate adaptive shrinkage models to effect estimates and standard errors. Native Java learns normal or uniform mixture priors, computes posterior summaries, sign probabilities, false-sign rates and intervals, and derives the Fisher log odds ratios and standard errors used in P244. The original R 2.2-63 adapter also fits truncated normal components and supports the original Student-t likelihood for applicable mixture families.",
+    "validation_note": "Use full background membership counts including top genes for P244 and fit the two study panels separately. Inspect observations with missing SE and original probabilities inherited from the fitted prior. Keep Figure S20's marker source distinct from the expanded Enrichr list. Inspect optimizer warnings and fit convergence. On the measured Pasilla panel the original cxxMixSquarem solver exited with a segmentation fault. A credible-interval request on the missing-observation profile also failed. Use an available solver or inspect the affected inputs and original R log. SKIP3 identifies missing inputs, R or the pinned package. FAIL2 identifies invalid arguments, original-process failures or incomplete outputs. Correct the named issue and choose a fresh output directory.",
+    "source_role_qualification": "docs/literature/ashr/SOURCE-ROLES.json",
     "source_roles_reviewed": 1,
-    "current_documentation": "docs/literature/isotwas/STUDY-ROLES.md"
+    "current_documentation": "docs/literature/ashr/README.md",
+    "superseded_coverage_notes": [
+      "The study version is unreported. The released manuscript code names the two input tables, which were absent from the public result ZIP. The fitted ashr model and its posterior probabilities await qualification."
+    ],
+    "public_commands": [
+      "ashr fit",
+      "ashr posterior",
+      "ashr fisher",
+      "ashr original"
+    ],
+    "native_commands": [
+      "ashr fit",
+      "ashr posterior",
+      "ashr fisher"
+    ],
+    "upstream_commands": [
+      "ashr original"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/ashr/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P244": "Two separate original fits on the reconstructed 12 platelet and nine PanglaoDB tables reproduce all 21 positive-enrichment bar heights and all 19 visible false-sign colors within the resolution of Figure S20. Two zero-cell platelet tables have negative-infinite log odds and missing SE; the original returns zero positive probability and a local false-sign rate of 0.16051 for both. The supplemental Enrichr panel is retained as a separate marker-source comparison."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "rphenograph",
