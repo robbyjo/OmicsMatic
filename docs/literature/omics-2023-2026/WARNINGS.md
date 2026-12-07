@@ -1,3 +1,17 @@
+# HaploGrep 2 human mitochondrial haplogroup classification
+
+250 papers · 574 named tools · 332 validated families (99 native, 233 upstream) · 2,978 of 2,978 uses reviewed · 221 missing labels.
+
+HaploGrep 2 assigns mitochondrial haplogroups to human profiles. The adapter runs the original 2.1.16, 2.1.25 or 2.4.0 classifier on HSD, FASTA or VCF input and preserves the selected engine’s report. P002 — Bibliographic attribution only, original software citation CR82. P041 — Supplementary Note 7 credits HaploGrep2. Historical sequence data and calls are governed under NCI TE53. P045 — The Reporting Summary identifies v2.1.16 and PhyloTree Build 17. Six recoverable indexed alignments reproduced six of the 28 published assignments under both independent consensus settings. P071 — The Methods and Reporting Summary identify HaploGrep2 and the Methods specify Build 17. Table S1 has 206 assignments and one missing marker. Of 204 unambiguously linked samples, 184 labels matched releases 2.1.16 and 2.1.25, and 185 matched 2.4.0. P180 — Table S1 includes 34 new and two previously published assignments. Both external comparator genomes matched both published labels across all three releases and two consensus settings. The two public VCFs and BIM lack mitochondrial loci for checking the 34 new assignments.
+
+**Warnings and required actions**
+
+Record the classifier release, phylogenetic tree build and reference convention when comparing assignments. Read the release-specific column definitions. In 2.1.16, Overall_Rank is a quality score. SKIP3 identifies a missing prerequisite. FAIL2 identifies unusable input or an unsuccessful analysis.
+
+[Command and comparison results](../../literature/haplogrep2/README.md)
+
+---
+
 # Tracer posterior summaries and trace plots
 
 250 papers · 573 named tools · 331 validated families (99 native, 232 upstream) · 2,973 of 2,973 uses reviewed · 221 missing labels.

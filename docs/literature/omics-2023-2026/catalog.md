@@ -1,3 +1,17 @@
+# HaploGrep 2 human mitochondrial haplogroup classification
+
+250 papers · 574 named tools · 332 validated families (99 native, 233 upstream) · 2,978 of 2,978 uses reviewed · 221 missing labels.
+
+HaploGrep 2 assigns mitochondrial haplogroups to human profiles. The adapter runs the original 2.1.16, 2.1.25 or 2.4.0 classifier on HSD, FASTA or VCF input and preserves the selected engine’s report. P002 — Bibliographic attribution only, original software citation CR82. P041 — Supplementary Note 7 credits HaploGrep2. Historical sequence data and calls are governed under NCI TE53. P045 — The Reporting Summary identifies v2.1.16 and PhyloTree Build 17. Six recoverable indexed alignments reproduced six of the 28 published assignments under both independent consensus settings. P071 — The Methods and Reporting Summary identify HaploGrep2 and the Methods specify Build 17. Table S1 has 206 assignments and one missing marker. Of 204 unambiguously linked samples, 184 labels matched releases 2.1.16 and 2.1.25, and 185 matched 2.4.0. P180 — Table S1 includes 34 new and two previously published assignments. Both external comparator genomes matched both published labels across all three releases and two consensus settings. The two public VCFs and BIM lack mitochondrial loci for checking the 34 new assignments.
+
+**Warnings and required actions**
+
+Record the classifier release, phylogenetic tree build and reference convention when comparing assignments. Read the release-specific column definitions. In 2.1.16, Overall_Rank is a quality score. SKIP3 identifies a missing prerequisite. FAIL2 identifies unusable input or an unsuccessful analysis.
+
+[Command and comparison results](../../literature/haplogrep2/README.md)
+
+---
+
 # Tracer posterior summaries and trace plots
 
 250 papers · 573 named tools · 331 validated families (99 native, 232 upstream) · 2,973 of 2,973 uses reviewed · 221 missing labels.
@@ -2745,6 +2759,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08515-5) · [Pr
 | BEAST 2 | The published Methods cite BEAST. This catalog entry records that bibliographic attribution. | Methods (bibliographic citation) |
 | BEDTools | The authors summarized the fraction of each investigated gene covered and plotted the gene-level results. | Methods / Virulence factor analysis |
 | BWA | The human ancestry analysis mapped preprocessed reads to GRCh37 with BWA 0.7.12 and a seed length of 32. A separate historical screening workflow lists BWA 0.7.17. | Methods / Human ancestry analyses |
+| HaploGrep 2 | The Methods cite HaploGrep and its 2016 software article (CR82). This entry records the bibliographic attribution. | Methods (bibliographic citation) |
 | HOPS | Used the HOPS workflow to assess pathogen candidates from MALT screening and damage-related profiles. Candidates with too few reads to assess remained unassessable; this did not establish absence. | Methods / Computational screening for T. pallidum DNA |
 | MALT | Used MALT within eager/HOPS for ancient-pathogen screening against a stated 2017 database. Separately built a 91-spirochete custom index and screened 36214 sequencing datasets with MALT 0.5.2, BlastN/SemiGlobal, identity 90%, up to 25 alignments per query and 100000 per reference, followed by target extraction and a separate bacterial rescreen. | Methods / Computational screening for T. pallidum DNA |
 | MaltExtract | Used MaltExtract on custom-screening RMA6 output to identify Treponema pallidum subsp. pallidum candidates. Extraction was followed by manual summary/damage assessment and a separate screen against 7508 bacterial genomes. | Supplementary information / 3.3 Candidate identification and RMA extraction |
@@ -3655,6 +3670,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06831-w) · [Pr
 | Ensembl VEP | VEP annotated nonsynonymous variants using SIFT and PolyPhen and a custom ClinVar VCF with CLNSIG, CLNREVSTAT and CLNDN, with coding-only output. SIFT below0.05 informed per-person homozygous-nonreference deleterious counts. | Methods / Genomic variation |
 | GATK | Called mitochondrial variants with HaplotypeCaller at ploidy one. The study used maternal parent–offspring concordance among its validation checks. | Methods / Mitochondrial genetic structure and diversity |
 | ggtree | Visualized the human mitochondrial maximum-clade-credibility tree using ggtree, as reported in Supplementary Note 7. | Supplementary Note 7, Mitochondrial Genetic Structure and Diversity, physical PDF page 25 (printed page 24) |
+| HaploGrep 2 | Assigned human mitochondrial lineages using HaploGrep2, as reported in Supplementary Note 7. | Supplementary Note 7, physical PDF page 25 (printed page 24) |
 | KING | Uses KING --unrelated --degree 2 on unmasked NCIG plus PNG genotypes, then applies additional ancestry/outlier selections; discusses relatedness constraints for later population subsamples. | Methods / Kinship inference |
 | PLINK | Merges comparison genotypes, excludes triallelic sites, keeps specified population subsets and tabulates allele frequencies/counts; also calculates allele-frequency-corrected covariance and contributes empirical demographic summary statistics. | Methods / Genomic variation |
 | PolyPhen-2 | Requested PolyPhen scores and predictions from VEP on masked and unmasked data and compared the predicted functional burden of coding variants across populations. | Methods / Genomic variation |
@@ -3752,6 +3768,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09811-4) · [Pr
 | ADMIXTURE | Used unsupervised ADMIXTURE 1.3.0 to estimate ancestry components from pseudohaploidized data for K=2..10, reporting 25 iterations for each K. | Methods / Analysis of pseudohaploidized data |
 | BCFtools | Merged per-sample VCFs by chromosome and used annotate with dbSNP 142. Used stats to summarize variants and estimated heterozygosity from heterozygous and total genotype calls. Picard handled genome-build conversion. | Methods / Analysis of complete genomes |
 | BWA | The study used bwa aln against hs37d5. SAMtools merged resequenced libraries before PCR duplicate handling. | Methods / Data processing and authentication |
+| HaploGrep 2 | Inferred mitochondrial haplogroups using HaploGrep with PhyloTree Build 17. The Reporting Summary specifies v2.1.16 and the tree release of 18 February 2016. | Methods / Determining sex, uniparental haplogroups |
 | Picard | Lifted per-chromosome, dbSNP-annotated human variants using LiftoverVcf and the UCSC hg19ToHg38 chain. Removed positions that changed chromosomes. | Methods / Analysis of complete genomes |
 | PLINK | Filters and LD-prunes the ancient/modern comparison dataset, uses PLINK --pca for the analysis described as PCoA, and computes ROH for complete genomes. | Methods / Analysis of pseudohaploidized data |
 | SAMtools | The authors merged resequenced human libraries before duplicate collapse. A separate Y-chromosome procedure used pileup for haplogroup assignment. | Methods / Data processing and authentication |
@@ -4355,6 +4372,7 @@ Nature · 2025-11-26 · [DOI](https://doi.org/10.1038/s41586-025-09799-x) · [Pr
 | ancIBD | The authors ran ancIBD on chromosome-merged GLIMPSE2 imputed data from individuals above 0.5× coverage. They counted and summed segments longer than 12 cM to check close kinship. | Methods / Relatedness analyses |
 | BWA | The bam2bam workflow used BWA to map merged reads, with treatment-specific alignment settings for samples without UDG. | Methods / Read alignment and variant calling |
 | GLIMPSE | Imputed low-coverage ancient genomes with GLIMPSE2 before separate ancIBD inference, using the 1000 Genomes Phase 3 panel and explicit mapping/base quality thresholds of 30. Genomes entering imputation had coverage above 0.5x; later IBD interpretation distinguished pairs above 1x from lower-confidence pairs involving 0.5-1x coverage. | Methods / Relatedness analyses |
+| HaploGrep 2 | Called mitochondrial haplogroups for each individual using HaploGrep2 with PhyloTree Build 17. The authors also checked assignments by a separate method. | Methods / Uniparental haplogroup identification |
 | KIN | The authors applied KIN to candidate close relationships in the Huangchengtai subgroup and compared these calls with READ, lcMLkin and IBD sharing from ancIBD. Supplementary Table 3 retains calls, second guesses, likelihood ratios, IBD state fractions, lengths and segment counts. | Methods / Relatedness analyses |
 | lcMLkin | The authors called genotype likelihoods with the lcMLkin SNPbam2vcf.py script at frequency-filtered, LD-pruned variants. lcMLkin estimated k0, k1 and k2 and the coefficient k1/2 + k2 to classify related pairs. | Methods / Relatedness analyses |
 | PLINK | LD-prunes SNP panels with 200-variant windows and step 25, using r2 thresholds 0.4 for population ancestry analysis and 0.5 for the reference panel used by genotype-likelihood relatedness analysis. | Methods / Population structure analysis |
@@ -6626,6 +6644,7 @@ American Journal of Human Genetics · 2024-11-25 · [DOI](https://doi.org/10.101
 | Ensembl VEP | VEP consequences were accessed through Vcftomaf VCF-to-MAF conversion and used in seven author loss-of-function MAF categories before maftools analysis. | Material and methods / Variant annotation |
 | GATK | Calibrated bases, called per-person gVCFs, imported them into GenomicsDB and used GenotypeGVCFs for joint calls. Separate SNP and indel recalibration and SelectVariants filtering followed. Syrian comparisons used a distinct Long Ranger workflow. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | hap-ibd | Called IBD segments and discarded reported segments shorter than 3 cM before inferring population size histories with HapNe-IBD. | Material and methods / Population genomic analyses |
+| HaploGrep 2 | Assigned mitochondrial haplogroups using HaploGrep2 and reported individual assignments in Supplementary Table S1. | Material and methods / Population genomic analyses |
 | HapNe-IBD | Inferred changes in population size from the distribution of retained identity-by-descent segments of at least 3 cM. | Material and methods / Population genomic analyses |
 | IMPUTE | An Armenian genome is masked at Illumina1M SNPs and imputed with IMPUTE5 using either 1000GP Phase3 or that panel augmented by 35 phased Armenian genomes. Squared Pearson correlation compares imputed dosage with CG genotypes. | Material and methods / Imputation |
 | KING | Checks newly generated WGS and chip samples for relatedness with KING, using a coefficient cutoff of 0.0884 described as filtering second-degree or closer relatives. | Material and methods / Data processing for population genomics analyses with WGS samples |

@@ -48182,5 +48182,48 @@
     "new_scoped_integration_credit": 1,
     "new_native_family_credit": 1,
     "new_upstream_family_credit": 0
+  },
+  {
+    "id": "haplogrep2",
+    "name": "HaploGrep 2",
+    "pattern": "(?i:(?<![a-z0-9_])haplo[\\s_-]*grep(?:[\\s_-]*2)?(?![a-z_]|[\\s_-]*v?(?:ersion\\s*)?3\\b))",
+    "role": "Human mitochondrial haplogroup classification",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/HaploGrepCli.java",
+    "coverage_note": "HaploGrep 2 assigns mitochondrial haplogroups to human profiles. The adapter runs the original 2.1.16, 2.1.25 or 2.4.0 classifier on HSD, FASTA or VCF input and preserves the selected engine’s report.",
+    "papers": [
+      "P002",
+      "P041",
+      "P045",
+      "P071",
+      "P180"
+    ],
+    "paper_count": 5,
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/HaploGrepCli.java",
+    "implementation_scope": "HaploGrep 2 assigns mitochondrial haplogroups to human profiles. The adapter runs the original 2.1.16, 2.1.25 or 2.4.0 classifier on HSD, FASTA or VCF input and preserves the selected engine’s report.",
+    "validation_note": "Record the classifier release, phylogenetic tree build and reference convention when comparing assignments. Read the release-specific column definitions. In 2.1.16, Overall_Rank is a quality score. SKIP3 identifies a missing prerequisite. FAIL2 identifies unusable input or an unsuccessful analysis.",
+    "public_commands": [
+      "haplogrep classify-original"
+    ],
+    "native_commands": [],
+    "upstream_commands": [
+      "haplogrep classify-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/haplogrep2/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/haplogrep2/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P002": "Bibliographic attribution only, original software citation CR82.",
+      "P041": "Supplementary Note 7 credits HaploGrep2. Historical sequence data and calls are governed under NCI TE53.",
+      "P045": "The Reporting Summary identifies v2.1.16 and PhyloTree Build 17. Six recoverable indexed alignments reproduced six of the 28 published assignments under both independent consensus settings.",
+      "P071": "The Methods and Reporting Summary identify HaploGrep2 and the Methods specify Build 17. Table S1 has 206 assignments and one missing marker. Of 204 unambiguously linked samples, 184 labels matched releases 2.1.16 and 2.1.25, and 185 matched 2.4.0.",
+      "P180": "Table S1 includes 34 new and two previously published assignments. Both external comparator genomes matched both published labels across all three releases and two consensus settings. The two public VCFs and BIM lack mitochondrial loci for checking the 34 new assignments."
+    },
+    "current_documentation": "docs/literature/haplogrep2/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   }
 ]

@@ -1,0 +1,71 @@
+{
+  "jar_sha256": "48d62363e1ccac71440f9096db74a52433f4763d800d07252981789b98a903b1",
+  "jar_bytes": 251689098,
+  "source_commit": "894b49ac2c9b623b95979ad6e47c9718a1797d31",
+  "evidence_sha256": {
+    "BUILD.json": "32d4a1d060378a69dd481e9698a999be6a99c989e22b706923d199796833e78b",
+    "ORIGINAL-COMPARISON.json": "1cc769602cd964a0d590ef10671b5289fe0830d7d9a1a663e17962368c9ca346",
+    "ADAPTER-DIAGNOSTICS.json": "dbdd3946144c9b345fbc3fa9cbbcfdc9eb84caf997860b8768ddf6a5a18ffa22",
+    "REFERENCES.json": "ce3ccde209b8b19b8c3a7f5720cc61016ba42ac54539acec0e1d354b2dc91662",
+    "ORIGINAL-PUBLISHED-DATA.json": "0693268472c0d5bafca70aaadd853dea041036f562965786e9b31ca7680ed706",
+    "STUDY-SOURCES.json": "29991b84b12c57ebc0a144f3f06dad03d3e52a317201c2aef05d5eb0a6632c51",
+    "STUDY-COMPARISON.json": "9778cc260f2d3e4c0c601268c362c27ded1a1068fdf3a4079e87bf3e12487e94",
+    "ARMENIAN-DEPOSIT.json": "8f446459db71edcbb7503d6999dfe9510ae174cd20924b7397569ba00357dda2",
+    "ARMENIAN-STUDY.json": "e8ace8036bb98c96e8cc9577b25131299c8b471ab60aed9900997552a919a058",
+    "SOURCE-ROLES.json": "df15f45422e24383d7a6d8c3e7f36d2b90e6b50f7d32578c6c204110e569203c",
+    "SUPPLEMENT-SCREEN.json": "c07fd3f4572826824f7d18c1f96914f2638611f0fa75f02964a4c4efd2952dd3",
+    "STUDY-WORKBOOK-REFERENCES.json": "858613b254af8af56a91455515fc911525fdad57b52d288df4c95ea006d5ac48"
+  },
+  "public_commands": [
+    "haplogrep classify-original"
+  ],
+  "native_commands": [],
+  "upstream_commands": [
+    "haplogrep classify-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 574,
+    "provider_definitions": 615,
+    "observations": 2978,
+    "reviewed_uses": 2978,
+    "pending_uses": 0,
+    "scoped_families": 332,
+    "native": 99,
+    "upstream": 233,
+    "missing_labels": 221,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "6b83f2697f7463985a732c7337763f15f71436fb",
+  "status": "upstream-adapter-validated",
+  "previous_status": "unlisted",
+  "reviewed_papers": [
+    "P002",
+    "P041",
+    "P045",
+    "P071",
+    "P180"
+  ],
+  "new_observations": 5,
+  "biological_studies": [
+    "P041",
+    "P045",
+    "P071",
+    "P180"
+  ],
+  "bibliographic_method_attribution_only": [
+    "P002"
+  ],
+  "implementation_scope": "HaploGrep 2 assigns mitochondrial haplogroups to human profiles. The adapter runs the original 2.1.16, 2.1.25 or 2.4.0 classifier on HSD, FASTA or VCF input and preserves the selected engine’s report.",
+  "required_actions": "Record the classifier release, phylogenetic tree build and reference convention when comparing assignments. Read the release-specific column definitions. In 2.1.16, Overall_Rank is a quality score. SKIP3 identifies a missing prerequisite. FAIL2 identifies unusable input or an unsuccessful analysis.",
+  "paper_notes": {
+    "P002": "Bibliographic attribution only, original software citation CR82.",
+    "P041": "Supplementary Note 7 credits HaploGrep2. Historical sequence data and calls are governed under NCI TE53.",
+    "P045": "The Reporting Summary identifies v2.1.16 and PhyloTree Build 17. Six recoverable indexed alignments reproduced six of the 28 published assignments under both independent consensus settings.",
+    "P071": "The Methods and Reporting Summary identify HaploGrep2 and the Methods specify Build 17. Table S1 has 206 assignments and one missing marker. Of 204 unambiguously linked samples, 184 labels matched releases 2.1.16 and 2.1.25, and 185 matched 2.4.0.",
+    "P180": "Table S1 includes 34 new and two previously published assignments. Both external comparator genomes matched both published labels across all three releases and two consensus settings. The two public VCFs and BIM lack mitochondrial loci for checking the 34 new assignments."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1
+}
