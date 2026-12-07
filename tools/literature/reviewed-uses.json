@@ -56735,6 +56735,198 @@
       "pmcid": "PMC11739871",
       "doi": "10.1016/j.ajhg.2024.10.022",
       "version_reported": null
+    },
+    {
+      "tool_id": "finestructure",
+      "use_summary": "Used fineSTRUCTURE 4.0.1 to infer population clusters and compare their geographic distribution.",
+      "implementation_scope_note": "All 45 displayed tree clades and 74 positive population counts agree with the open Extended Data Fig. 4A. The Tiwi clade contains exactly 34 people. The study genomes remain governed under the NCIG Governance Framework in NCI project TE53.",
+      "analysis_role": "Posterior population clustering, copying and tree composition",
+      "source_role_qualification": {
+        "record": "docs/literature/finestructure/SOURCE-ROLES.json",
+        "role": "applied"
+      },
+      "usage_context": "analysis-method-description",
+      "evidence_section": "Methods / Population structure",
+      "matched_text": "fineSTRUCTURE",
+      "evidence_paragraph_index": 74,
+      "evidence_paragraph_sha256": "b051e0944bd99ea589df2cc3fc98a07cd272e64c253d1c0799b356686176aeec",
+      "evidence_selection": "individually-reviewed-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733150/#CR33",
+      "pmcid": "PMC10733150",
+      "doi": "10.1038/s41586-023-06831-w",
+      "version_reported": "4.0.1"
+    },
+    {
+      "tool_id": "finestructure",
+      "use_summary": "Used fineSTRUCTURE 4.1.1 on a combined coancestry matrix to infer a hierarchical population tree.",
+      "implementation_scope_note": "The 86 labels in Fig. S10 identify 915 of the reported 926 people. The clade containing all 36 Armenians also contains five other individuals. On chromosome 22, the original painter used 12,423 sites in all 36 available Armenian genomes and native calibration reproduced the original combined correction factor of 0.394169633. Four-autosome fixed-parameter painting is in progress.",
+      "analysis_role": "Posterior population clustering, copying and tree composition",
+      "source_role_qualification": {
+        "record": "docs/literature/finestructure/SOURCE-ROLES.json",
+        "role": "applied"
+      },
+      "usage_context": "analysis-method-description",
+      "evidence_section": "Material and methods / Population genomic analyses",
+      "matched_text": "fineSTRUCTURE",
+      "evidence_paragraph_index": 17,
+      "evidence_paragraph_sha256": "caae9ef3578f360dbf2857cacce7410e19d93dc0a5b8f5c60a5b5e39d802a81c",
+      "evidence_selection": "individually-reviewed-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739871/#bib51",
+      "pmcid": "PMC11739871",
+      "doi": "10.1016/j.ajhg.2024.10.022",
+      "version_reported": "4.1.1"
+    },
+    {
+      "tool_id": "chromopainter",
+      "use_summary": "Ran CHROMOPAINTER with the reported default settings to obtain per-chromosome coancestry matrices. The supplement leaves the painter version unspecified.",
+      "implementation_scope_note": "All 45 displayed tree clades and 74 positive population counts agree with the open Extended Data Fig. 4A. The Tiwi clade contains exactly 34 people. The study genomes remain governed under the NCIG Governance Framework in NCI project TE53.",
+      "analysis_role": "Linked haplotype painting",
+      "source_role_qualification": {
+        "record": "docs/literature/finestructure/SOURCE-ROLES.json",
+        "role": "applied"
+      },
+      "usage_context": "analysis-method-description",
+      "evidence_section": "Supplementary Note 4, physical PDF page 12 (printed page 11)",
+      "matched_text": "CHROMOPAINTER",
+      "evidence_source_kind": "supplementary-pdf",
+      "evidence_pdf": {
+        "source_kind": "supplementary-pdf",
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf",
+        "article_version": 1,
+        "source_identity": {
+          "bytes": 2289002,
+          "sha256": "58b68e684069ca7a21fc279096d3a984120731618b427dac76b22413e9c8bfec"
+        },
+        "page_number": 12,
+        "page_count": 28,
+        "page_text_sha256": "315cffc53534b42d467034d1867f8f2fc6c0f2e58224143fad5d44ec37366b1d",
+        "text_extractor": {
+          "library": "pypdf",
+          "version": "6.21.4",
+          "method": "PageObject.extract_text",
+          "extraction_mode": "plain",
+          "strict": true,
+          "normalization": "none"
+        },
+        "named_tool": "CHROMOPAINTER",
+        "named_occurrences": [
+          {
+            "start": 2301,
+            "end": 2314
+          },
+          {
+            "start": 2547,
+            "end": 2560
+          }
+        ],
+        "parser_diagnostics": [
+          {
+            "level": "WARNING",
+            "message_sha256": "ed5ef4ada3bd1852e9620758ea7ae3a40f865bc80f1f8f5b4bc3b37f595fb679",
+            "count": 1
+          }
+        ]
+      },
+      "evidence_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf",
+      "evidence_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf#page=12",
+      "evidence_selection": "individually-reviewed-supplementary-PDF-page",
+      "pmcid": "PMC10733150",
+      "doi": "10.1038/s41586-023-06831-w",
+      "version_reported": null
+    },
+    {
+      "tool_id": "chromopainter",
+      "use_summary": "Estimated recombination and mutation parameters with CHROMOPAINTER version 2 on four chromosomes and used the averages for all-against-all genome-wide painting.",
+      "implementation_scope_note": "The 86 labels in Fig. S10 identify 915 of the reported 926 people. The clade containing all 36 Armenians also contains five other individuals. On chromosome 22, the original painter used 12,423 sites in all 36 available Armenian genomes and native calibration reproduced the original combined correction factor of 0.394169633. Four-autosome fixed-parameter painting is in progress.",
+      "analysis_role": "Linked haplotype painting",
+      "source_role_qualification": {
+        "record": "docs/literature/finestructure/SOURCE-ROLES.json",
+        "role": "applied"
+      },
+      "usage_context": "analysis-method-description",
+      "evidence_section": "Material and methods / Population genomic analyses",
+      "matched_text": "CHROMOPAINTER",
+      "evidence_paragraph_index": 16,
+      "evidence_paragraph_sha256": "d94c868e99d1a1ec56babbca1fe876d62666452bdd0f3979d893e2ac15cf75e5",
+      "evidence_selection": "individually-reviewed-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739871/#bib51",
+      "pmcid": "PMC11739871",
+      "doi": "10.1016/j.ajhg.2024.10.022",
+      "version_reported": "2"
+    },
+    {
+      "tool_id": "chromocombine",
+      "use_summary": "Used chromocombine to combine the per-chromosome coancestry matrices before fineSTRUCTURE analysis. The supplement gives no standalone release.",
+      "implementation_scope_note": "All 45 displayed tree clades and 74 positive population counts agree with the open Extended Data Fig. 4A. The Tiwi clade contains exactly 34 people. The study genomes remain governed under the NCIG Governance Framework in NCI project TE53.",
+      "analysis_role": "Combination and calibration of chromosome-painting outputs",
+      "source_role_qualification": {
+        "record": "docs/literature/finestructure/SOURCE-ROLES.json",
+        "role": "applied"
+      },
+      "usage_context": "analysis-method-description",
+      "evidence_section": "Supplementary Note 4, physical PDF page 12 (printed page 11)",
+      "matched_text": "chromocombine",
+      "evidence_source_kind": "supplementary-pdf",
+      "evidence_pdf": {
+        "source_kind": "supplementary-pdf",
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf",
+        "article_version": 1,
+        "source_identity": {
+          "bytes": 2289002,
+          "sha256": "58b68e684069ca7a21fc279096d3a984120731618b427dac76b22413e9c8bfec"
+        },
+        "page_number": 12,
+        "page_count": 28,
+        "page_text_sha256": "315cffc53534b42d467034d1867f8f2fc6c0f2e58224143fad5d44ec37366b1d",
+        "text_extractor": {
+          "library": "pypdf",
+          "version": "6.21.4",
+          "method": "PageObject.extract_text",
+          "extraction_mode": "plain",
+          "strict": true,
+          "normalization": "none"
+        },
+        "named_tool": "chromocombine",
+        "named_occurrences": [
+          {
+            "start": 2654,
+            "end": 2667
+          }
+        ],
+        "parser_diagnostics": [
+          {
+            "level": "WARNING",
+            "message_sha256": "ed5ef4ada3bd1852e9620758ea7ae3a40f865bc80f1f8f5b4bc3b37f595fb679",
+            "count": 1
+          }
+        ]
+      },
+      "evidence_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf",
+      "evidence_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf#page=12",
+      "evidence_selection": "individually-reviewed-supplementary-PDF-page",
+      "pmcid": "PMC10733150",
+      "doi": "10.1038/s41586-023-06831-w",
+      "version_reported": null
+    },
+    {
+      "tool_id": "chromocombine",
+      "use_summary": "Used ChromoCombine to combine chromosome-specific paintings before analysis of genome-wide haplotype similarity. The paper gives no standalone release.",
+      "implementation_scope_note": "The 86 labels in Fig. S10 identify 915 of the reported 926 people. The clade containing all 36 Armenians also contains five other individuals. On chromosome 22, the original painter used 12,423 sites in all 36 available Armenian genomes and native calibration reproduced the original combined correction factor of 0.394169633. Four-autosome fixed-parameter painting is in progress.",
+      "analysis_role": "Combination and calibration of chromosome-painting outputs",
+      "source_role_qualification": {
+        "record": "docs/literature/finestructure/SOURCE-ROLES.json",
+        "role": "applied"
+      },
+      "usage_context": "analysis-method-description",
+      "evidence_section": "Material and methods / Population genomic analyses",
+      "matched_text": "ChromoCombine",
+      "evidence_paragraph_index": 16,
+      "evidence_paragraph_sha256": "d94c868e99d1a1ec56babbca1fe876d62666452bdd0f3979d893e2ac15cf75e5",
+      "evidence_selection": "individually-reviewed-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739871/#bib51",
+      "pmcid": "PMC11739871",
+      "doi": "10.1016/j.ajhg.2024.10.022",
+      "version_reported": null
     }
   ]
 }

@@ -48324,5 +48324,130 @@
     "new_scoped_integration_credit": 1,
     "new_native_family_credit": 1,
     "new_upstream_family_credit": 0
+  },
+  {
+    "id": "finestructure",
+    "name": "fineSTRUCTURE",
+    "pattern": "(?i:(?<![a-z0-9_])fine[\\s_-]*structure(?![a-z_]))",
+    "role": "Posterior population clustering, copying and tree composition",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/FineStructureCli.java",
+    "coverage_note": "Native Java summarizes posterior co-assignment, relative copying and population composition on published trees. The original 0.0.2 release fits a population chain and tree and extracts saved results.",
+    "papers": [
+      "P041",
+      "P180"
+    ],
+    "paper_count": 2,
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/FineStructureCli.java",
+    "implementation_scope": "Native Java summarizes posterior co-assignment, relative copying and population composition on published trees. The original 0.0.2 release fits a population chain and tree and extracts saved results.",
+    "validation_note": "For a new painting run, record the phase and map inputs, donor roster, runtime and parameter estimates. Check the raw regional matrices when estimating the correction factor. P041 reports fineSTRUCTURE 4.0.1 and P180 reports 4.1.1. These two historical executions are unverified. SKIP3 identifies missing inputs or runtimes and FAIL2 identifies invalid requests or unsuccessful analyses.",
+    "public_commands": [
+      "finestructure coincidence",
+      "finestructure copying-matrix",
+      "finestructure clade-counts",
+      "finestructure mcmc-original",
+      "finestructure tree-original",
+      "finestructure extract-original"
+    ],
+    "native_commands": [
+      "finestructure coincidence",
+      "finestructure copying-matrix",
+      "finestructure clade-counts"
+    ],
+    "upstream_commands": [
+      "finestructure mcmc-original",
+      "finestructure tree-original",
+      "finestructure extract-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/finestructure/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/finestructure/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P041": "All 45 displayed tree clades and 74 positive population counts agree with the open Extended Data Fig. 4A. The Tiwi clade contains exactly 34 people. The study genomes remain governed under the NCIG Governance Framework in NCI project TE53.",
+      "P180": "The 86 labels in Fig. S10 identify 915 of the reported 926 people. The clade containing all 36 Armenians also contains five other individuals. On chromosome 22, the original painter used 12,423 sites in all 36 available Armenian genomes and native calibration reproduced the original combined correction factor of 0.394169633. Four-autosome fixed-parameter painting is in progress."
+    },
+    "current_documentation": "docs/literature/finestructure/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
+  },
+  {
+    "id": "chromopainter",
+    "name": "ChromoPainter",
+    "pattern": "(?i:(?<![a-z0-9_])chromo(?:some)?[\\s_-]*painter(?:v?2)?(?![a-z_]))",
+    "role": "Linked haplotype painting",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/FineStructureCli.java",
+    "coverage_note": "Standalone ChromoPainter v2 paints phased diploid haplotypes against other cohort members, with either estimated or supplied recombination and mutation parameters.",
+    "papers": [
+      "P041",
+      "P180"
+    ],
+    "paper_count": 2,
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/FineStructureCli.java",
+    "implementation_scope": "Standalone ChromoPainter v2 paints phased diploid haplotypes against other cohort members, with either estimated or supplied recombination and mutation parameters.",
+    "validation_note": "For a new painting run, record the phase and map inputs, donor roster, runtime and parameter estimates. Check the raw regional matrices when estimating the correction factor. P041 reports fineSTRUCTURE 4.0.1 and P180 reports 4.1.1. These two historical executions are unverified. SKIP3 identifies missing inputs or runtimes and FAIL2 identifies invalid requests or unsuccessful analyses.",
+    "public_commands": [
+      "finestructure paint-original"
+    ],
+    "native_commands": [],
+    "upstream_commands": [
+      "finestructure paint-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/finestructure/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/finestructure/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P041": "All 45 displayed tree clades and 74 positive population counts agree with the open Extended Data Fig. 4A. The Tiwi clade contains exactly 34 people. The study genomes remain governed under the NCIG Governance Framework in NCI project TE53.",
+      "P180": "The 86 labels in Fig. S10 identify 915 of the reported 926 people. The clade containing all 36 Armenians also contains five other individuals. On chromosome 22, the original painter used 12,423 sites in all 36 available Armenian genomes and native calibration reproduced the original combined correction factor of 0.394169633. Four-autosome fixed-parameter painting is in progress."
+    },
+    "current_documentation": "docs/literature/finestructure/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
+  },
+  {
+    "id": "chromocombine",
+    "name": "ChromoCombine",
+    "pattern": "(?i:(?<![a-z0-9_])chromo[\\s_-]*combine(?![a-z_]))",
+    "role": "Combination and calibration of chromosome-painting outputs",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/FineStructureCli.java",
+    "coverage_note": "ChromoCombine 0.0.4 combines published-format painting matrices and calculates the correction factor for clustering. The native Java calibration command independently calculates this factor from the original regional input matrices.",
+    "papers": [
+      "P041",
+      "P180"
+    ],
+    "paper_count": 2,
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/FineStructureCli.java",
+    "implementation_scope": "ChromoCombine 0.0.4 combines published-format painting matrices and calculates the correction factor for clustering. The native Java calibration command independently calculates this factor from the original regional input matrices.",
+    "validation_note": "For a new painting run, record the phase and map inputs, donor roster, runtime and parameter estimates. Check the raw regional matrices when estimating the correction factor. P041 reports fineSTRUCTURE 4.0.1 and P180 reports 4.1.1. These two historical executions are unverified. SKIP3 identifies missing inputs or runtimes and FAIL2 identifies invalid requests or unsuccessful analyses.",
+    "public_commands": [
+      "finestructure calibration-factor",
+      "finestructure combine-original"
+    ],
+    "native_commands": [
+      "finestructure calibration-factor"
+    ],
+    "upstream_commands": [
+      "finestructure combine-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/finestructure/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/finestructure/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P041": "All 45 displayed tree clades and 74 positive population counts agree with the open Extended Data Fig. 4A. The Tiwi clade contains exactly 34 people. The study genomes remain governed under the NCIG Governance Framework in NCI project TE53.",
+      "P180": "The 86 labels in Fig. S10 identify 915 of the reported 926 people. The clade containing all 36 Armenians also contains five other individuals. On chromosome 22, the original painter used 12,423 sites in all 36 available Armenian genomes and native calibration reproduced the original combined correction factor of 0.394169633. Four-autosome fixed-parameter painting is in progress."
+    },
+    "current_documentation": "docs/literature/finestructure/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   }
 ]

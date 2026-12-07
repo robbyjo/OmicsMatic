@@ -1,3 +1,17 @@
+# fineSTRUCTURE, ChromoPainter and ChromoCombine
+
+250 papers · 579 named tools · 337 validated families (102 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 221 missing labels.
+
+fineSTRUCTURE, ChromoPainter and ChromoCombine are three independently distributed programs used by P041 and P180. The native and upstream commands share the finestructure CLI. Each named program receives one family credit. P041 — All 45 displayed tree clades and 74 positive population counts agree with the open Extended Data Fig. 4A. The Tiwi clade contains exactly 34 people. The study genomes remain governed under the NCIG Governance Framework in NCI project TE53. P180 — The 86 labels in Fig. S10 identify 915 of the reported 926 people. The clade containing all 36 Armenians also contains five other individuals. On chromosome 22, the original painter used 12,423 sites in all 36 available Armenian genomes and native calibration reproduced the original combined correction factor of 0.394169633. Four-autosome fixed-parameter painting is in progress.
+
+**Warnings and required actions**
+
+For a new painting run, record the phase and map inputs, donor roster, runtime and parameter estimates. Check the raw regional matrices when estimating the correction factor. P041 reports fineSTRUCTURE 4.0.1 and P180 reports 4.1.1. These two historical executions are unverified. SKIP3 identifies missing inputs or runtimes and FAIL2 identifies invalid requests or unsuccessful analyses.
+
+[Command and comparison results](../../literature/finestructure/README.md)
+
+---
+
 # ADMIXTOOLS2 population models and graph searches
 
 250 papers · 576 named tools · 334 validated families (100 native, 234 upstream) · 2,984 of 2,984 uses reviewed · 221 missing labels.

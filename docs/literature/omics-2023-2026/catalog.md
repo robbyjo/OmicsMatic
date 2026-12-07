@@ -1,3 +1,17 @@
+# fineSTRUCTURE, ChromoPainter and ChromoCombine
+
+250 papers · 579 named tools · 337 validated families (102 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 221 missing labels.
+
+fineSTRUCTURE, ChromoPainter and ChromoCombine are three independently distributed programs used by P041 and P180. The native and upstream commands share the finestructure CLI. Each named program receives one family credit. P041 — All 45 displayed tree clades and 74 positive population counts agree with the open Extended Data Fig. 4A. The Tiwi clade contains exactly 34 people. The study genomes remain governed under the NCIG Governance Framework in NCI project TE53. P180 — The 86 labels in Fig. S10 identify 915 of the reported 926 people. The clade containing all 36 Armenians also contains five other individuals. On chromosome 22, the original painter used 12,423 sites in all 36 available Armenian genomes and native calibration reproduced the original combined correction factor of 0.394169633. Four-autosome fixed-parameter painting is in progress.
+
+**Warnings and required actions**
+
+For a new painting run, record the phase and map inputs, donor roster, runtime and parameter estimates. Check the raw regional matrices when estimating the correction factor. P041 reports fineSTRUCTURE 4.0.1 and P180 reports 4.1.1. These two historical executions are unverified. SKIP3 identifies missing inputs or runtimes and FAIL2 identifies invalid requests or unsuccessful analyses.
+
+[Command and comparison results](../../literature/finestructure/README.md)
+
+---
+
 # ADMIXTOOLS2 population models and graph searches
 
 250 papers · 576 named tools · 334 validated families (100 native, 234 upstream) · 2,984 of 2,984 uses reviewed · 221 missing labels.
@@ -3697,7 +3711,10 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06831-w) · [Pr
 | ADMIXTURE | Estimated global ancestry after merging with low-coverage 1000 Genomes and LD thinning, testing K=2..12 with CV and reporting K=6. Separately analyzed ancestry-masked data with K=2..8, with CV supporting K=4/5, and compared structure in other continental cohorts. | Methods / Ancestry inference |
 | BCFtools | Called ROH with 1.11 defaults on unmasked datasets, then counted segments longer than one megabase per individual and summed their lengths. | Methods / Runs of homozygosity |
 | BEAST 2 | Inferred human mitochondrial phylogenies with BEAST 2.6.0. The original Methods name the release and Supplementary Note 7 describes the analysis. | Methods / Mitochondrial genetic structure and diversity |
+| ChromoCombine | Used chromocombine to combine the per-chromosome coancestry matrices before fineSTRUCTURE analysis. The supplement gives no standalone release. | Supplementary Note 4, physical PDF page 12 (printed page 11) |
+| ChromoPainter | Ran CHROMOPAINTER with the reported default settings to obtain per-chromosome coancestry matrices. The supplement leaves the painter version unspecified. | Supplementary Note 4, physical PDF page 12 (printed page 11) |
 | Ensembl VEP | VEP annotated nonsynonymous variants using SIFT and PolyPhen and a custom ClinVar VCF with CLNSIG, CLNREVSTAT and CLNDN, with coding-only output. SIFT below0.05 informed per-person homozygous-nonreference deleterious counts. | Methods / Genomic variation |
+| fineSTRUCTURE | Used fineSTRUCTURE 4.0.1 to infer population clusters and compare their geographic distribution. | Methods / Population structure |
 | GATK | Called mitochondrial variants with HaplotypeCaller at ploidy one. The study used maternal parent–offspring concordance among its validation checks. | Methods / Mitochondrial genetic structure and diversity |
 | ggtree | Visualized the human mitochondrial maximum-clade-credibility tree using ggtree, as reported in Supplementary Note 7. | Supplementary Note 7, Mitochondrial Genetic Structure and Diversity, physical PDF page 25 (printed page 24) |
 | HaploGrep 2 | Assigned human mitochondrial lineages using HaploGrep2, as reported in Supplementary Note 7. | Supplementary Note 7, physical PDF page 25 (printed page 24) |
@@ -6674,8 +6691,11 @@ American Journal of Human Genetics · 2024-11-25 · [DOI](https://doi.org/10.101
 | ADMIXTURE | Estimated ancestry proportions with ADMIXTURE 1.3 after LD pruning in Armenian-only, comparative-modern and combined-ancient/modern datasets, using 199,955, 203,863 and 289,247 SNPs respectively. Ran each analysis five times and passed membership-coefficient matrices to CLUMPP. | Material and methods / Population genomic analyses |
 | BCFtools | Counted SNPs and indels at variant positions in a VCF containing 36 Armenian samples. The authors defined variant loci by observed nonreference alleles. | Material and methods / Variant annotation |
 | BWA | BWA aligned whole-genome reads to hs37d5 before clonal-read removal with SAMBLASTER. | Material and methods / Data processing for population genomics analyses with WGS samples |
+| ChromoCombine | Used ChromoCombine to combine chromosome-specific paintings before analysis of genome-wide haplotype similarity. The paper gives no standalone release. | Material and methods / Population genomic analyses |
+| ChromoPainter | Estimated recombination and mutation parameters with CHROMOPAINTER version 2 on four chromosomes and used the averages for all-against-all genome-wide painting. | Material and methods / Population genomic analyses |
 | CLUMPP | Analyzed cluster-membership coefficient matrices from five ADMIXTURE runs with CLUMPP. | Material and methods / Population genomic analyses |
 | Ensembl VEP | VEP consequences were accessed through Vcftomaf VCF-to-MAF conversion and used in seven author loss-of-function MAF categories before maftools analysis. | Material and methods / Variant annotation |
+| fineSTRUCTURE | Used fineSTRUCTURE 4.1.1 on a combined coancestry matrix to infer a hierarchical population tree. | Material and methods / Population genomic analyses |
 | GATK | Calibrated bases, called per-person gVCFs, imported them into GenomicsDB and used GenotypeGVCFs for joint calls. Separate SNP and indel recalibration and SelectVariants filtering followed. Syrian comparisons used a distinct Long Ranger workflow. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | hap-ibd | Called IBD segments and discarded reported segments shorter than 3 cM before inferring population size histories with HapNe-IBD. | Material and methods / Population genomic analyses |
 | HaploGrep 2 | Assigned mitochondrial haplogroups using HaploGrep2 and reported individual assignments in Supplementary Table S1. | Material and methods / Population genomic analyses |
