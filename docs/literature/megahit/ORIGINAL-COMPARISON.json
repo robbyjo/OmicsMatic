@@ -1,0 +1,398 @@
+{
+  "status": "PASS",
+  "jar_sha256": "c335effb5b858eef6e7c3d3d5e22fdf5fb799c151a20462b9ecfb49eab4eae72",
+  "dataset": "Public wild-type PCC 7942 and PCC 6803 freshwater whole-genome read libraries",
+  "pairs": 419627,
+  "bases": 159367085,
+  "threads_per_release": 1,
+  "max_memory_bytes_per_release": 4000000000,
+  "minimum_contig_length": 200,
+  "inputs": {
+    "runs": {
+      "SRR21512102": {
+        "pairs": 250000,
+        "bases": 74439216
+      },
+      "SRR9843033": {
+        "pairs": 169627,
+        "bases": 84927869
+      }
+    },
+    "maximum_pairs_per_run": 250000,
+    "outputs": {
+      "reference.fa": "ada0594f7f942decca614cc804471dfcb613bab1e5a4c11f4e887ac9d75db1aa",
+      "mixed.2.fq": "af37f21263e097cf29b82c78e33a154589c2b843293eced03bc32feecddcc190",
+      "mixed.1.fq": "408c671eaa3979d8fa624a3e0ad83c928c4439a71d2685e98d4210c9da2f2f0f"
+    }
+  },
+  "cases": {
+    "1.1.4": {
+      "status": "PASS",
+      "release": "1.1.4",
+      "minimum_contig_length": 200,
+      "jar_sha256": "c335effb5b858eef6e7c3d3d5e22fdf5fb799c151a20462b9ecfb49eab4eae72",
+      "inputs": {
+        "runs": {
+          "SRR21512102": {
+            "pairs": 250000,
+            "bases": 74439216
+          },
+          "SRR9843033": {
+            "pairs": 169627,
+            "bases": 84927869
+          }
+        },
+        "maximum_pairs_per_run": 250000,
+        "outputs": {
+          "reference.fa": "ada0594f7f942decca614cc804471dfcb613bab1e5a4c11f4e887ac9d75db1aa",
+          "mixed.2.fq": "af37f21263e097cf29b82c78e33a154589c2b843293eced03bc32feecddcc190",
+          "mixed.1.fq": "408c671eaa3979d8fa624a3e0ad83c928c4439a71d2685e98d4210c9da2f2f0f"
+        }
+      },
+      "k_values": [
+        21,
+        29,
+        39,
+        59,
+        79,
+        99,
+        119,
+        141
+      ],
+      "direct_vs_packaged": {
+        "identical_fasta_bytes": true,
+        "exact_ordered_records": true,
+        "source_stats": {
+          "contigs": 432,
+          "bases": 6750834,
+          "min_bp": 200,
+          "max_bp": 948451,
+          "N50_bp": 158874
+        },
+        "packaged_stats": {
+          "contigs": 432,
+          "bases": 6750834,
+          "min_bp": 200,
+          "max_bp": 948451,
+          "N50_bp": 158874
+        },
+        "source_fasta_sha256": "bf85214c7a8c7f419114109f9aeca6e9c7a3be3f01fe1e0933999999f60a6b77",
+        "packaged_fasta_sha256": "bf85214c7a8c7f419114109f9aeca6e9c7a3be3f01fe1e0933999999f60a6b77",
+        "shared_strand_independent_contigs": 432,
+        "shared_strand_independent_bases": 6750834,
+        "all_strand_independent_contigs_exact": true
+      },
+      "original_vs_native_finalize": {
+        "direct": {
+          "fasta_byte_exact": true,
+          "stats_byte_exact": true,
+          "final_fasta_sha256": "bf85214c7a8c7f419114109f9aeca6e9c7a3be3f01fe1e0933999999f60a6b77",
+          "original_contig_statistics": "432 contigs, total 6750834 bp, min 200 bp, max 948451 bp, avg 15627 bp, N50 158874 bp",
+          "input_fragment_sha256": {
+            "k119.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k141.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k21.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k29.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k39.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k59.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k79.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k99.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k141.contigs.fa": "687fc0da17980821cdc57632ed868af998482ae9cde1207ebf74c2bf39b238db"
+          }
+        },
+        "packaged": {
+          "fasta_byte_exact": true,
+          "stats_byte_exact": true,
+          "final_fasta_sha256": "bf85214c7a8c7f419114109f9aeca6e9c7a3be3f01fe1e0933999999f60a6b77",
+          "original_contig_statistics": "432 contigs, total 6750834 bp, min 200 bp, max 948451 bp, avg 15627 bp, N50 158874 bp",
+          "input_fragment_sha256": {
+            "k119.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k141.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k21.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k29.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k39.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k59.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k79.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k99.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k141.contigs.fa": "687fc0da17980821cdc57632ed868af998482ae9cde1207ebf74c2bf39b238db"
+          }
+        }
+      },
+      "read_stat": {
+        "byte_identical": true,
+        "source_output": [
+          "number reads: 839254",
+          "total size: 159367085",
+          "longest: 251",
+          "shortest: 32",
+          "avg: 189.891362"
+        ]
+      },
+      "reference_alignment": {
+        "alignment_blocks": 197,
+        "aligned_contigs": 178,
+        "aligned_query_bp": 6615196,
+        "total_query_bp": 6750834,
+        "references": {
+          "PCC7942": {
+            "replicons": 2,
+            "reference_bp": 2742269,
+            "aligned_reference_bp": 2733737,
+            "fraction_covered": 0.9968887078546999
+          },
+          "PCC6803": {
+            "replicons": 5,
+            "reference_bp": 3947019,
+            "aligned_reference_bp": 3873388,
+            "fraction_covered": 0.9813451620070742
+          }
+        },
+        "reference_alignment_length_weighted_percent_identity": 99.98398995792795,
+        "one_to_one_coords_sha256": "47ca1577a1d9b4d220b38fffe50d1f74e7b2a718cf3bc2e64bd2693f41bfdc99"
+      }
+    },
+    "1.2.9": {
+      "status": "PASS",
+      "release": "1.2.9",
+      "minimum_contig_length": 200,
+      "jar_sha256": "c335effb5b858eef6e7c3d3d5e22fdf5fb799c151a20462b9ecfb49eab4eae72",
+      "inputs": {
+        "runs": {
+          "SRR21512102": {
+            "pairs": 250000,
+            "bases": 74439216
+          },
+          "SRR9843033": {
+            "pairs": 169627,
+            "bases": 84927869
+          }
+        },
+        "maximum_pairs_per_run": 250000,
+        "outputs": {
+          "reference.fa": "ada0594f7f942decca614cc804471dfcb613bab1e5a4c11f4e887ac9d75db1aa",
+          "mixed.2.fq": "af37f21263e097cf29b82c78e33a154589c2b843293eced03bc32feecddcc190",
+          "mixed.1.fq": "408c671eaa3979d8fa624a3e0ad83c928c4439a71d2685e98d4210c9da2f2f0f"
+        }
+      },
+      "k_values": [
+        21,
+        29,
+        39,
+        59,
+        79,
+        99,
+        119,
+        141
+      ],
+      "direct_vs_packaged": {
+        "identical_fasta_bytes": true,
+        "exact_ordered_records": true,
+        "source_stats": {
+          "contigs": 550,
+          "bases": 6799675,
+          "min_bp": 200,
+          "max_bp": 948451,
+          "N50_bp": 156320
+        },
+        "packaged_stats": {
+          "contigs": 550,
+          "bases": 6799675,
+          "min_bp": 200,
+          "max_bp": 948451,
+          "N50_bp": 156320
+        },
+        "source_fasta_sha256": "1dc873361f85692768320688676acdf9f36e02fdcc1149443a38d0cbbe3a2458",
+        "packaged_fasta_sha256": "1dc873361f85692768320688676acdf9f36e02fdcc1149443a38d0cbbe3a2458",
+        "shared_strand_independent_contigs": 550,
+        "shared_strand_independent_bases": 6799675,
+        "all_strand_independent_contigs_exact": true
+      },
+      "original_vs_native_finalize": {
+        "direct": {
+          "fasta_byte_exact": true,
+          "stats_byte_exact": true,
+          "final_fasta_sha256": "1dc873361f85692768320688676acdf9f36e02fdcc1149443a38d0cbbe3a2458",
+          "original_contig_statistics": "550 contigs, total 6799675 bp, min 200 bp, max 948451 bp, avg 12363 bp, N50 156320 bp",
+          "input_fragment_sha256": {
+            "k119.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k141.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k21.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k29.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k39.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k59.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k79.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k99.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k141.contigs.fa": "3bf28023c0cbd7dd1e183bff715c3e4d24de818a0590448cf509e058cbfc17ff"
+          }
+        },
+        "packaged": {
+          "fasta_byte_exact": true,
+          "stats_byte_exact": true,
+          "final_fasta_sha256": "1dc873361f85692768320688676acdf9f36e02fdcc1149443a38d0cbbe3a2458",
+          "original_contig_statistics": "550 contigs, total 6799675 bp, min 200 bp, max 948451 bp, avg 12363 bp, N50 156320 bp",
+          "input_fragment_sha256": {
+            "k119.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k141.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k21.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k29.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k39.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k59.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k79.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k99.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "k141.contigs.fa": "3bf28023c0cbd7dd1e183bff715c3e4d24de818a0590448cf509e058cbfc17ff"
+          }
+        }
+      },
+      "read_stat": {
+        "byte_identical": true,
+        "source_output": [
+          "number reads: 839254",
+          "total size: 159367085",
+          "longest: 251",
+          "shortest: 32",
+          "avg: 189.891362"
+        ]
+      },
+      "reference_alignment": {
+        "alignment_blocks": 229,
+        "aligned_contigs": 203,
+        "aligned_query_bp": 6624864,
+        "total_query_bp": 6799675,
+        "references": {
+          "PCC7942": {
+            "replicons": 2,
+            "reference_bp": 2742269,
+            "aligned_reference_bp": 2733987,
+            "fraction_covered": 0.9969798732363601
+          },
+          "PCC6803": {
+            "replicons": 5,
+            "reference_bp": 3947019,
+            "aligned_reference_bp": 3879433,
+            "fraction_covered": 0.982876697578603
+          }
+        },
+        "reference_alignment_length_weighted_percent_identity": 99.97869517811921,
+        "one_to_one_coords_sha256": "0bf352966d1e642113aa7a77120b7c3ebb0bfcabfc991c8c254f5207555ff5ff"
+      }
+    }
+  },
+  "p054_option_sensitivity": {
+    "status": "PASS",
+    "release": "1.2.9",
+    "minimum_contig_length": 1000,
+    "jar_sha256": "c335effb5b858eef6e7c3d3d5e22fdf5fb799c151a20462b9ecfb49eab4eae72",
+    "inputs": {
+      "runs": {
+        "SRR21512102": {
+          "pairs": 250000,
+          "bases": 74439216
+        },
+        "SRR9843033": {
+          "pairs": 169627,
+          "bases": 84927869
+        }
+      },
+      "maximum_pairs_per_run": 250000,
+      "outputs": {
+        "reference.fa": "ada0594f7f942decca614cc804471dfcb613bab1e5a4c11f4e887ac9d75db1aa",
+        "mixed.2.fq": "af37f21263e097cf29b82c78e33a154589c2b843293eced03bc32feecddcc190",
+        "mixed.1.fq": "408c671eaa3979d8fa624a3e0ad83c928c4439a71d2685e98d4210c9da2f2f0f"
+      }
+    },
+    "k_values": [
+      27,
+      43,
+      71,
+      99,
+      127
+    ],
+    "direct_vs_packaged": {
+      "identical_fasta_bytes": true,
+      "exact_ordered_records": true,
+      "source_stats": {
+        "contigs": 125,
+        "bases": 6613160,
+        "min_bp": 1004,
+        "max_bp": 948423,
+        "N50_bp": 215962
+      },
+      "packaged_stats": {
+        "contigs": 125,
+        "bases": 6613160,
+        "min_bp": 1004,
+        "max_bp": 948423,
+        "N50_bp": 215962
+      },
+      "source_fasta_sha256": "6d7bb30513c956bc8d1f82004aa62c35fb6a7004e5c1e7b6ab1a079039cf5d94",
+      "packaged_fasta_sha256": "6d7bb30513c956bc8d1f82004aa62c35fb6a7004e5c1e7b6ab1a079039cf5d94",
+      "shared_strand_independent_contigs": 125,
+      "shared_strand_independent_bases": 6613160,
+      "all_strand_independent_contigs_exact": true
+    },
+    "original_vs_native_finalize": {
+      "direct": {
+        "fasta_byte_exact": true,
+        "stats_byte_exact": true,
+        "final_fasta_sha256": "6d7bb30513c956bc8d1f82004aa62c35fb6a7004e5c1e7b6ab1a079039cf5d94",
+        "original_contig_statistics": "125 contigs, total 6613160 bp, min 1004 bp, max 948423 bp, avg 52905 bp, N50 215962 bp",
+        "input_fragment_sha256": {
+          "k127.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "k27.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "k43.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "k71.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "k99.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "k127.contigs.fa": "1b2ca134659883c876a256b1837f4991675f672051300c160c3fcd19b544ba49"
+        }
+      },
+      "packaged": {
+        "fasta_byte_exact": true,
+        "stats_byte_exact": true,
+        "final_fasta_sha256": "6d7bb30513c956bc8d1f82004aa62c35fb6a7004e5c1e7b6ab1a079039cf5d94",
+        "original_contig_statistics": "125 contigs, total 6613160 bp, min 1004 bp, max 948423 bp, avg 52905 bp, N50 215962 bp",
+        "input_fragment_sha256": {
+          "k127.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "k27.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "k43.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "k71.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "k99.final.contigs.fa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "k127.contigs.fa": "1b2ca134659883c876a256b1837f4991675f672051300c160c3fcd19b544ba49"
+        }
+      }
+    },
+    "read_stat": {
+      "byte_identical": true,
+      "source_output": [
+        "number reads: 839254",
+        "total size: 159367085",
+        "longest: 251",
+        "shortest: 32",
+        "avg: 189.891362"
+      ]
+    },
+    "reference_alignment": {
+      "alignment_blocks": 145,
+      "aligned_contigs": 119,
+      "aligned_query_bp": 6590915,
+      "total_query_bp": 6613160,
+      "references": {
+        "PCC7942": {
+          "replicons": 2,
+          "reference_bp": 2742269,
+          "aligned_reference_bp": 2731615,
+          "fraction_covered": 0.9961148960951679
+        },
+        "PCC6803": {
+          "replicons": 5,
+          "reference_bp": 3947019,
+          "aligned_reference_bp": 3857407,
+          "fraction_covered": 0.9772962836003576
+        }
+      },
+      "reference_alignment_length_weighted_percent_identity": 99.97039694657181,
+      "one_to_one_coords_sha256": "56c8466236ad3b65dfb37901d0c3e00abb96c29b728c1d3eb9347e3cb5bca5fa"
+    }
+  },
+  "reference_alignment_method": "MUMmer 3.23, nucmer --maxmatch, delta-filter -1, show-coords -THrcl. Coverage is the union of closed alignment intervals per replicon or contig. Identity weights the reported two-decimal identity by reference alignment length.",
+  "scope": "Independent public freshwater assembly qualification across two historical releases. Their historical paper samples were outside this benchmark."
+}
