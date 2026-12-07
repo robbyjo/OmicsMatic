@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "articles_checked": 250,
+  "xml_corpus_sha256": "343bb17f6647d54861bd7e9137046c3e0490910038b6a511c6628b13191f8eb5",
+  "original_method_doi": "10.7717/peerj.7359",
+  "applied": {
+    "P037": {
+      "pmcid": "PMC10764277",
+      "doi": "10.1038/s41586-023-06838-3",
+      "xml_sha256": "812e36432230a2cb9fdad7c98df03a2ab9131acdee41ba0847b8aa9c9aa312f7",
+      "role": "applied",
+      "reported_version": "2.12.1",
+      "original_method_reference": "CR36",
+      "matched_text": "MetaBAT2",
+      "evidence": [
+        {
+          "paragraph_index": 34,
+          "section": "Methods / MAGs / Short-read shotgun sequencing",
+          "paragraph_sha256": "9c74aa41a30897fde688e0148db475a7d4241169fcd2ca2501dff3dc4c52d400"
+        }
+      ],
+      "interpretation": "Used the 2.12.1 binner alongside MaxBin2 before per-participant DAS Tool merging. The paper names kallisto for quantification and leaves binner settings unspecified."
+    },
+    "P054": {
+      "pmcid": "PMC12823411",
+      "doi": "10.1038/s41586-025-09794-2",
+      "xml_sha256": "36f1b5bf78bf819751b8224a4d682ab83afc0e2e87a1f6a821a53d0a531e80b2",
+      "role": "applied",
+      "reported_version": "2.12.1",
+      "original_method_reference": "CR130",
+      "matched_text": "MetaBAT2",
+      "evidence": [
+        {
+          "paragraph_index": 78,
+          "section": "Methods / Metagenomic assembly and binning",
+          "paragraph_sha256": "85fd4c76eea40fc30953e5f625d7bb431abf94462ebe1d4c3dc8b1d4a98c2aa5"
+        }
+      ],
+      "interpretation": "Used the 2.12.1 jgi_summarize_bam_contig_depths utility on sorted alignments before binning at a 1,500 bp minimum contig and 100,000 bp minimum bin size. Up to ten related samples were selected for multisample binning.",
+      "pinned_author_example": {
+        "commit": "957591d4104462ec6e52ab58d85a69798057e582",
+        "file": "scripts/mag_recovery.md",
+        "scope": "Author command example, complementing the reported Methods.",
+        "percent_identity": 97,
+        "threads": 10,
+        "min_contig": 1500,
+        "min_bin": 100000,
+        "save_membership": true,
+        "source_url": "https://github.com/cmc-aau/mfd_sr_mags/blob/957591d4104462ec6e52ab58d85a69798057e582/scripts/mag_recovery.md"
+      }
+    }
+  },
+  "additional_citation_only": {},
+  "new_tool_observations": 0
+}

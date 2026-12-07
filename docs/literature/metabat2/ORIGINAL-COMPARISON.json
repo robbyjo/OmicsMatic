@@ -1,0 +1,279 @@
+{
+  "status": "PASS",
+  "release": "2.12.1",
+  "jar_sha256": "a38fd73c5c083669610a329b02ee8fdba087788e0185beb01a79557f96783c1d",
+  "inputs": {
+    "fragment_size": 20000,
+    "genomes": {
+      "PCC7942": {
+        "contigs": 138,
+        "bases": 2742269
+      },
+      "PCC6803": {
+        "contigs": 200,
+        "bases": 3947019
+      },
+      "PCC6301": {
+        "contigs": 135,
+        "bases": 2696255
+      },
+      "UTEX2973": {
+        "contigs": 139,
+        "bases": 2744626
+      }
+    },
+    "reads": {
+      "SRR21512102": {
+        "pairs_used": 250000,
+        "maximum_pairs": 250000,
+        "primary_alignment_records": 500000,
+        "primary_mapped_records": 486210,
+        "bam_sha256": "c66e1480c07948378fbd0d2aa1f5e41b493637eac25b4fd73f94a366fb9a393d"
+      },
+      "SRR9843033": {
+        "pairs_used": 169627,
+        "maximum_pairs": 250000,
+        "primary_alignment_records": 339254,
+        "primary_mapped_records": 330933,
+        "bam_sha256": "79f715cc391e920d10935c714d68f9af1e8a225d1f9d64d8ecb20b28a98b2ab1"
+      }
+    }
+  },
+  "direct_versus_packaged_depth": {
+    "default": {
+      "rows": 338,
+      "columns": [
+        "contigName",
+        "contigLen",
+        "totalAvgDepth",
+        "SRR21512102.bam",
+        "SRR21512102.bam-var",
+        "SRR9843033.bam",
+        "SRR9843033.bam-var"
+      ],
+      "sha256": "03beb0acc2044804aa01137526221ad86fa67e9773329caafda4d9e900cc6faa",
+      "all_bytes_exact": true
+    },
+    "edge": {
+      "rows": 338,
+      "columns": [
+        "contigName",
+        "contigLen",
+        "totalAvgDepth",
+        "SRR21512102.bam",
+        "SRR21512102.bam-var",
+        "SRR9843033.bam",
+        "SRR9843033.bam-var"
+      ],
+      "sha256": "3ade3eecc454ecaec84e66c0cf28ace6e3a17e13b80083edbce1b83d2124b609",
+      "all_bytes_exact": true
+    },
+    "identity": {
+      "rows": 338,
+      "columns": [
+        "contigName",
+        "contigLen",
+        "totalAvgDepth",
+        "SRR21512102.bam",
+        "SRR21512102.bam-var",
+        "SRR9843033.bam",
+        "SRR9843033.bam-var"
+      ],
+      "sha256": "def46953a260c1d9b491aaa8631c6876b85f2e45a1d09820a8d8fd28ca7f1be5",
+      "all_bytes_exact": true
+    }
+  },
+  "direct_versus_packaged_binning": {
+    "observed": {
+      "all_FASTA_bytes_equal": true,
+      "all_saved_classes_equal": true,
+      "input_contigs": 338,
+      "input_bases": 6689288,
+      "bins": 2,
+      "assigned_contigs": 303,
+      "assigned_bases": 6049373,
+      "unassigned_contigs": 35,
+      "binned_bases_by_source": {
+        "bin.1.fa": {
+          "PCC6803": 3473470
+        },
+        "bin.2.fa": {
+          "PCC7942": 2575903
+        }
+      },
+      "binned_contigs_by_source": {
+        "bin.1.fa": {
+          "PCC6803": 174
+        },
+        "bin.2.fa": {
+          "PCC7942": 129
+        }
+      }
+    },
+    "four_tnf": {
+      "all_FASTA_bytes_equal": true,
+      "all_saved_classes_equal": true,
+      "input_contigs": 612,
+      "input_bases": 12130169,
+      "bins": 5,
+      "assigned_contigs": 552,
+      "assigned_bases": 11011994,
+      "unassigned_contigs": 60,
+      "binned_bases_by_source": {
+        "bin.1.fa": {
+          "PCC6803": 3133470
+        },
+        "bin.2.fa": {
+          "PCC6803": 100000
+        },
+        "bin.3.fa": {
+          "PCC6301": 2420000,
+          "PCC7942": 2442269,
+          "UTEX2973": 2420000
+        },
+        "bin.4.fa": {
+          "PCC6301": 116255,
+          "PCC7942": 120000,
+          "UTEX2973": 160000
+        },
+        "bin.5.fa": {
+          "PCC6301": 20000,
+          "PCC7942": 40000,
+          "UTEX2973": 40000
+        }
+      },
+      "binned_contigs_by_source": {
+        "bin.1.fa": {
+          "PCC6803": 157
+        },
+        "bin.2.fa": {
+          "PCC6803": 5
+        },
+        "bin.3.fa": {
+          "PCC6301": 121,
+          "PCC7942": 123,
+          "UTEX2973": 121
+        },
+        "bin.4.fa": {
+          "PCC6301": 6,
+          "PCC7942": 6,
+          "UTEX2973": 8
+        },
+        "bin.5.fa": {
+          "PCC6301": 1,
+          "PCC7942": 2,
+          "UTEX2973": 2
+        }
+      }
+    },
+    "controlled_depth": {
+      "all_FASTA_bytes_equal": true,
+      "all_saved_classes_equal": true,
+      "input_contigs": 612,
+      "input_bases": 12130169,
+      "bins": 12,
+      "assigned_contigs": 578,
+      "assigned_bases": 11485543,
+      "unassigned_contigs": 34,
+      "binned_bases_by_source": {
+        "bin.1.fa": {
+          "UTEX2973": 140000
+        },
+        "bin.10.fa": {
+          "PCC6301": 1300000
+        },
+        "bin.11.fa": {
+          "PCC7942": 100000
+        },
+        "bin.12.fa": {
+          "PCC6803": 100000
+        },
+        "bin.2.fa": {
+          "UTEX2973": 1360000
+        },
+        "bin.3.fa": {
+          "UTEX2973": 960000
+        },
+        "bin.4.fa": {
+          "PCC6803": 3847019
+        },
+        "bin.5.fa": {
+          "PCC7942": 1200000
+        },
+        "bin.6.fa": {
+          "PCC7942": 1075903
+        },
+        "bin.7.fa": {
+          "PCC6301": 980000
+        },
+        "bin.8.fa": {
+          "PCC6301": 236255
+        },
+        "bin.9.fa": {
+          "PCC7942": 186366
+        }
+      },
+      "binned_contigs_by_source": {
+        "bin.1.fa": {
+          "UTEX2973": 7
+        },
+        "bin.10.fa": {
+          "PCC6301": 65
+        },
+        "bin.11.fa": {
+          "PCC7942": 5
+        },
+        "bin.12.fa": {
+          "PCC6803": 5
+        },
+        "bin.2.fa": {
+          "UTEX2973": 68
+        },
+        "bin.3.fa": {
+          "UTEX2973": 48
+        },
+        "bin.4.fa": {
+          "PCC6803": 195
+        },
+        "bin.5.fa": {
+          "PCC7942": 60
+        },
+        "bin.6.fa": {
+          "PCC7942": 54
+        },
+        "bin.7.fa": {
+          "PCC6301": 49
+        },
+        "bin.8.fa": {
+          "PCC6301": 12
+        },
+        "bin.9.fa": {
+          "PCC7942": 10
+        }
+      }
+    }
+  },
+  "native_depth": {
+    "contigs": 338,
+    "column_names": [
+      "contigName",
+      "contigLen",
+      "totalAvgDepth",
+      "SRR21512102.bam",
+      "SRR21512102.bam-var",
+      "SRR9843033.bam",
+      "SRR9843033.bam-var"
+    ],
+    "numeric_depth_fields": 1690,
+    "exact_numeric_fields": 1690,
+    "maximum_absolute_error": 0.0,
+    "equals_original_at_printed_precision": true,
+    "all_lengths_equal": true
+  },
+  "native_bin_depths": {
+    "original": "aggregateBinDepths.pl",
+    "bins_and_unassigned_files": 3,
+    "all_bytes_equal": true,
+    "reported_decimal_places": 2
+  }
+}
