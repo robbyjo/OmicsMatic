@@ -1,0 +1,71 @@
+{
+  "jar_sha256": "4d02cad7777991d5790c1a6b45065737272f558b23e8fb6155fc500556782175",
+  "jar_bytes": 251870866,
+  "source_commit": "7543cccd660d332ba59481cebe994f1d6cb66381",
+  "evidence_sha256": {
+    "BUILD.json": "e2d236361346365274b14b207daa65aefd367893705589b0b8e079e761edd9c7",
+    "NATIVE-LINKAGE.json": "95b3b27d1220fb77d020360da12aeedafa0a91d48d2609412d05b2a83e8f8eec",
+    "NATIVE-QUALITY.json": "c4c0be005989d9885dd84194c883ca6e6adc73bb127e730df30fdc5feaa9bce5",
+    "ADAPTER-DIAGNOSTICS.json": "7fd691d81855d4c94134c2bb47dcfe144215b0c927222f4fe85d49bbcc7503cf",
+    "ORIGINAL-COMPARISON.json": "b9b8160b95371092c7f9832c0889e60b5b7f36ffef33896d3158399a525f201a",
+    "ORIGINAL-ENVIRONMENT.json": "22003cab992d29ac86202ed9a02d1cdb4ed8958d100688277e7dcdc3fb9fc61c",
+    "ORIGINAL-REFERENCES.json": "99e5c257094e018068e80efad4948119170c89e58e2195bc17224578fed1a6ba",
+    "SOURCE-ROLES.json": "fd7befd58f9f5edbda891c02a69725b593ec7ee31e5a13fc6cbaa5bd5d2d9c0a",
+    "STUDY-COMPARISON.json": "4b10e1eab0f7740a228ae38eff232507fb9d3906ad0cc08f41391f8678b8d39f",
+    "STUDY-REFERENCES.json": "c57f02753e57c298212613a2ddaedb3c658957d51597db148ad40229d4b4b8a5"
+  },
+  "public_commands": [
+    "drep genome-info",
+    "drep filter",
+    "drep primary-clusters",
+    "drep secondary-clusters",
+    "drep choose",
+    "drep compare-original",
+    "drep dereplicate-original"
+  ],
+  "native_commands": [
+    "drep genome-info",
+    "drep filter",
+    "drep primary-clusters",
+    "drep secondary-clusters",
+    "drep choose"
+  ],
+  "upstream_commands": [
+    "drep compare-original",
+    "drep dereplicate-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 338,
+    "native": 103,
+    "upstream": 235,
+    "missing_labels": 220,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "f82109eb86ccca45eb6c71ebc7f75e7c689f1c01",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P037",
+    "P054"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P037",
+    "P054"
+  ],
+  "implementation_scope": "dRep groups assemblies and selects representatives. Native Java computes assembly statistics, filters quality, clusters supplied Mash or ANI tables, and scores representatives. Original dRep 2.6.2 workflows compare and dereplicate FASTAs with its installed tools.",
+  "required_actions": "Preserve source genome names, quality provenance and ANI/coverage settings. Exact score ties depend on row order. SKIP3 identifies a missing input or runtime. FAIL2 identifies invalid input or an unsuccessful original comparison.",
+  "paper_notes": {
+    "P037": "All 1,000 final published quality rows passed the tested thresholds. The check used numerical Tables 1 and 2, with zero clinical sequences. Candidate-level clusters were unavailable.",
+    "P054": "Ten Danish soil archaeal genomes formed five clusters. All nine direct and packaged tables matched exactly. Four of five selected representatives matched the published roster. All 45 pairwise assignments agreed with independent GTDB R232 species labels."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

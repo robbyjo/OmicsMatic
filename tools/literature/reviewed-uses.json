@@ -54549,16 +54549,17 @@
       "tool_id": "drep",
       "version_reported": "2.6.2",
       "analysis_role": "Dereplicating participant metagenome assemblies",
-      "use_summary": "dRep dereplicated the high-quality genome bins across participants following completeness and contamination checks.",
-      "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+      "use_summary": "Used dRep 2.6.2 to compare and dereplicate metagenome-assembled genomes at 99% secondary ANI.",
+      "implementation_scope_note": "All 1,000 final published quality rows passed the tested thresholds. The check used numerical Tables 1 and 2, with zero clinical sequences. Candidate-level clusters were unavailable.",
       "matched_text": "dRep",
       "evidence_paragraph_index": 37,
       "evidence_paragraph_sha256": "cd2254ab2c83e11956a25803b87cb569726dd70f2e2f7d91e644e68aa4f384c4",
       "evidence_section": "Methods / MAGs / MAG dereplication, curation and abundance calculations",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / MAG dereplication, curation and abundance calculations)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/drep/SOURCE-ROLES.json",
+        "role": "applied",
+        "reported_version": "2.6.2"
       }
     },
     {
@@ -54567,16 +54568,17 @@
       "tool_id": "drep",
       "version_reported": "2.6.2",
       "analysis_role": "Dereplicating environmental genome bins",
-      "use_summary": "dRep clustered similar high- and medium-quality assembled genomes. The authors used cluster identifiers in their genome-level abundance catalog.",
-      "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+      "use_summary": "Used dRep 2.6.2 at 95% secondary ANI and 40% minimum alignment coverage. The resulting secondary cluster IDs extended the GTDB R220 abundance catalog.",
+      "implementation_scope_note": "Ten Danish soil archaeal genomes formed five clusters. All nine direct and packaged tables matched exactly. Four of five selected representatives matched the published roster. All 45 pairwise assignments agreed with independent GTDB R232 species labels.",
       "matched_text": "dRep",
       "evidence_paragraph_index": 79,
       "evidence_paragraph_sha256": "a98fb44027c90fa563859ba0366a8b92645a33316a862d68a928a0300cb0037a",
       "evidence_section": "Methods / Metagenomic assembly and binning",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/drep/SOURCE-ROLES.json",
+        "role": "applied",
+        "reported_version": "2.6.2"
       }
     },
     {

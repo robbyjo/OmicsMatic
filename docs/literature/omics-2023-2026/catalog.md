@@ -1,3 +1,17 @@
+# dRep genome dereplication
+
+250 papers · 579 named tools · 338 validated families (103 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 220 missing labels.
+
+dRep groups assemblies and selects representatives. Native Java computes assembly statistics, filters quality, clusters supplied Mash or ANI tables, and scores representatives. Original dRep 2.6.2 workflows compare and dereplicate FASTAs with its installed tools. P037 All 1,000 final published quality rows passed the tested thresholds. The check used numerical Tables 1 and 2, with zero clinical sequences. Candidate-level clusters were unavailable. P054 Ten Danish soil archaeal genomes formed five clusters. All nine direct and packaged tables matched exactly. Four of five selected representatives matched the published roster. All 45 pairwise assignments agreed with independent GTDB R232 species labels.
+
+**Warnings and required actions**
+
+Preserve source genome names, quality provenance and ANI/coverage settings. Exact score ties depend on row order. SKIP3 identifies a missing input or runtime. FAIL2 identifies invalid input or an unsuccessful original comparison.
+
+[Command and comparison results](../../literature/drep/README.md)
+
+---
+
 # fineSTRUCTURE, ChromoPainter and ChromoCombine
 
 250 papers · 579 named tools · 337 validated families (102 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 221 missing labels.
@@ -3598,7 +3612,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06838-3) · [Pr
 | DAS Tool | DAS Tool merged and dereplicated the MaxBin2 and MetaBAT2 outputs separately for each participant in the childhood nutrition study. | Methods / MAGs / Short-read shotgun sequencing |
 | DESeq2 | Used DESeq2 1.34.0 variance stabilization on the unfiltered Kallisto count population before retaining 837 MAGs selected using TPM&gt;5 in more than 40% of 707 samples. Transformed abundances then entered linear mixed models relating MAGs to WLZ. | Methods / Defining the relationship between MAG abundances and WLZ |
 | DIAMOND | Aligned predicted MAG proteins and separately predicted gene fragments against a curated protein database with DIAMOND2.0.0; used the50 highest bit-score hits for subsequent domain-boundary clustering and annotation. | Methods / Subsystem-based annotation and prediction of functional capabilities (inferred metabolic phenotypes) of MAGs and cultured P. copri strains |
-| dRep | dRep dereplicated the high-quality genome bins across participants following completeness and contamination checks. | Methods / MAGs / MAG dereplication, curation and abundance calculations |
+| dRep | Used dRep 2.6.2 to compare and dereplicate metagenome-assembled genomes at 99% secondary ANI. | Methods / MAGs / MAG dereplication, curation and abundance calculations |
 | edgeR | Filtered microbial transcripts by CPM and prevalence, applied TMM, estimated dispersions, fitted treatment/week or WLZ-quartile/week interaction models and used glmQLFTest. | Methods / Microbial RNA-seq analysis of MAG gene expression |
 | FastQC | Checked microbial RNA-seq quality and adapter contamination both before and after trimming the paired reads. | Methods / Microbial RNA-seq analysis of MAG gene expression |
 | FastTree | FastTree reconstructed a phylogeny from aligned marker proteins in metagenome-assembled genomes and cultured isolates. The authors rooted and displayed the tree in R. | Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates |
@@ -4083,7 +4097,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09794-2) · [Pr
 | CoverM | CoverM calculated mean coverage of dereplicated metagenome-assembled genomes in the Danish environmental atlas. | Methods / Metagenomic assembly and binning |
 | Cutadapt | After PacBio barcode processing with Lima, Cutadapt 3.4 oriented community rRNA operon reads, removed primers and filtered by length. The authors also used it in scripts that trimmed bacterial and eukaryotic marker-gene fragments before community profiling. | Methods / Bacterial and eukaryotic rRNA gene operon library preparation, sequencing and processing |
 | DIAMOND | Searched predicted proteins against curated NarG/NxrA and AmoA/PmoA protein sets using DIAMOND2.1.8 with a reported score cutoff of100, before alignment-score-ratio selection of true-positive sequences and construction of GraftM search packages. | Methods / Gene-centric investigation of short-read metagenomes |
-| dRep | dRep clustered similar high- and medium-quality assembled genomes. The authors used cluster identifiers in their genome-level abundance catalog. | Methods / Metagenomic assembly and binning |
+| dRep | Used dRep 2.6.2 at 95% secondary ANI and 40% minimum alignment coverage. The resulting secondary cluster IDs extended the GTDB R220 abundance catalog. | Methods / Metagenomic assembly and binning |
 | fastp | Preprocessed paired-end short-read metagenomes with fastp 0.23.2, including PE adapter detection, overlap correction, right-side quality cutting, quality/length filtering and deduplication. | Methods / Short-read metagenomic library preparation, sequencing and processing |
 | ggpubr | Used ggpubr among the packages that generated analysis plots, which were subsequently composed with Illustrator and Inkscape. | Methods / Data exploration and visualization |
 | GraftM | The authors used GraftM marker packages to classify nitrogen-cycle genes in Danish environmental metagenomes and interpret the distribution of nitrifying organisms. | Methods / Gene-centric investigation of short-read metagenomes |
