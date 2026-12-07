@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "jar_sha256": "1f9b4ae9222b1a4022baa34560e6dfa96fdc497d2b2bf02a235ca020ea7f48e3",
+  "package_version": "1.16.0",
+  "cases": {
+    "missing-ctd": {
+      "status": "skipped",
+      "exit_code": 3,
+      "warning_fragment": "SKIP3",
+      "result_table_published": false
+    },
+    "missing-hits": {
+      "status": "skipped",
+      "exit_code": 3,
+      "warning_fragment": "SKIP3",
+      "result_table_published": false
+    },
+    "missing-background": {
+      "status": "skipped",
+      "exit_code": 3,
+      "warning_fragment": "SKIP3",
+      "result_table_published": false
+    },
+    "missing-rscript": {
+      "status": "skipped",
+      "exit_code": 3,
+      "warning_fragment": "SKIP3",
+      "result_table_published": false
+    },
+    "missing-library": {
+      "status": "skipped",
+      "exit_code": 3,
+      "warning_fragment": "R library",
+      "result_table_published": false
+    },
+    "empty-file": {
+      "status": "failed",
+      "exit_code": 2,
+      "warning_fragment": "Expected nonempty",
+      "result_table_published": false
+    },
+    "bad-method": {
+      "status": "failed",
+      "exit_code": 2,
+      "warning_fragment": "Unknown --method",
+      "result_table_published": false
+    },
+    "bad-adjustment": {
+      "status": "failed",
+      "exit_code": 2,
+      "warning_fragment": "Unknown --mtc-method",
+      "result_table_published": false
+    },
+    "ambiguous-control": {
+      "status": "failed",
+      "exit_code": 2,
+      "warning_fragment": "one CTD cell type",
+      "result_table_published": false
+    },
+    "unsupported-control-species": {
+      "status": "failed",
+      "exit_code": 2,
+      "warning_fragment": "requires --genes-species human",
+      "result_table_published": false
+    },
+    "original-invalid-ctd": {
+      "status": "failed",
+      "exit_code": 2,
+      "warning_fragment": "Original EWCE exited",
+      "result_table_published": false
+    },
+    "original-invalid-genes": {
+      "status": "failed",
+      "exit_code": 2,
+      "warning_fragment": "one gene symbol",
+      "result_table_published": false
+    },
+    "original-invalid-level": {
+      "status": "failed",
+      "exit_code": 2,
+      "warning_fragment": "valid annotLevel",
+      "result_table_published": false
+    },
+    "original-invalid-control": {
+      "status": "failed",
+      "exit_code": 2,
+      "warning_fragment": "invalid celltype name",
+      "result_table_published": false
+    },
+    "original-too-few-hits": {
+      "status": "failed",
+      "exit_code": 2,
+      "warning_fragment": "Original EWCE exited",
+      "result_table_published": false
+    },
+    "unadjusted-unsorted": {
+      "status": "completed-with-warnings",
+      "exit_code": 0,
+      "warning_fragment": "17 hit genes from 22",
+      "results_sha256": "08a6331cc5c8cf66dc797f3aab14b61cb1cea2b46bd95c9d55379d274fca77a8",
+      "cell_types": [
+        "Astrocyte",
+        "GABAergic",
+        "Glutamatergic",
+        "Microglia",
+        "Oligo_precursor",
+        "Oligodendrocyte"
+      ],
+      "replicates": 25,
+      "seed": 1234,
+      "original_table_byte_identical": true,
+      "original_fields_identical": [
+        "results",
+        "hit.cells",
+        "gene_data",
+        "bootstrap_data"
+      ]
+    }
+  }
+}
