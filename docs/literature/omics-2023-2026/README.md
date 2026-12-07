@@ -1,3 +1,17 @@
+# GSA-MiXeR gene-set heritability and enrichment
+
+250 papers · 579 named tools · 346 validated families (111 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 212 missing labels.
+
+GSA-MiXeR estimates partitioned gene-set heritability and enrichment from GWAS summary statistics, LD and gene annotations. The original workflow splits summary data by chromosome, packs LD, fits baseline and full models, and runs MAGMA 1.10 competitive gene-set tests. Native Java partitions SNP heritability by gene set, reconstructs the original ST5/ST7/ST9 reports and applies P131’s exploratory and MAGMA criteria. P131 Of 665 published exploratory rows, 655 match both stated criteria using the printed values. Ten report enrichment below one. The paper lists 50 conservative results and six trait–set pairs appear in both lists. The 715 displayed enrichment ratios agree with the rounded heritability fractions. Reanalysis of four factors on chromosomes 21 and 22 tested three open GOA sets. None passed either its positive-AIC or MAGMA Bonferroni screen.
+
+**Warnings and required actions**
+
+Keep the baseline JSON and its per-SNP table together, and use matching chromosome and reference SNP order. Read gene-set standard errors and the original logs. Use the actual number of MAGMA tests for multiple-testing correction. The study did not release every hypothesis-family size. Check the 10 exploratory rows with enrichment below one against the stated rule. The regional GOA memberships and regional MAGMA background define the scope of the reruns. DrugBank ATC membership requires separate access. P035 uses ordinary MiXeR for genetic overlap. SKIP3 identifies unavailable inputs or runtime dependencies. FAIL2 identifies invalid data, incomplete outputs or original-stage failures. Restore or correct the named item and use a new output directory.
+
+[Command and comparison results](../../literature/gsa-mixer/README.md)
+
+---
+
 # MiXeR genetic architecture and overlap
 
 250 papers · 579 named tools · 345 validated families (110 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 213 missing labels.

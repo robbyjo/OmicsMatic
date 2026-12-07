@@ -1,3 +1,17 @@
+# GSA-MiXeR gene-set heritability and enrichment
+
+250 papers · 579 named tools · 346 validated families (111 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 212 missing labels.
+
+GSA-MiXeR estimates partitioned gene-set heritability and enrichment from GWAS summary statistics, LD and gene annotations. The original workflow splits summary data by chromosome, packs LD, fits baseline and full models, and runs MAGMA 1.10 competitive gene-set tests. Native Java partitions SNP heritability by gene set, reconstructs the original ST5/ST7/ST9 reports and applies P131’s exploratory and MAGMA criteria. P131 Of 665 published exploratory rows, 655 match both stated criteria using the printed values. Ten report enrichment below one. The paper lists 50 conservative results and six trait–set pairs appear in both lists. The 715 displayed enrichment ratios agree with the rounded heritability fractions. Reanalysis of four factors on chromosomes 21 and 22 tested three open GOA sets. None passed either its positive-AIC or MAGMA Bonferroni screen.
+
+**Warnings and required actions**
+
+Keep the baseline JSON and its per-SNP table together, and use matching chromosome and reference SNP order. Read gene-set standard errors and the original logs. Use the actual number of MAGMA tests for multiple-testing correction. The study did not release every hypothesis-family size. Check the 10 exploratory rows with enrichment below one against the stated rule. The regional GOA memberships and regional MAGMA background define the scope of the reruns. DrugBank ATC membership requires separate access. P035 uses ordinary MiXeR for genetic overlap. SKIP3 identifies unavailable inputs or runtime dependencies. FAIL2 identifies invalid data, incomplete outputs or original-stage failures. Restore or correct the named item and use a new output directory.
+
+[Command and comparison results](../../literature/gsa-mixer/README.md)
+
+---
+
 # MiXeR genetic architecture and overlap
 
 250 papers · 579 named tools · 345 validated families (110 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 213 missing labels.
@@ -5811,7 +5825,7 @@ Nature Genetics · 2026-08-26 · [DOI](https://doi.org/10.1038/s41588-026-02735-
 | FUMA | Used FUMA 1.5.2 on multivariate genomic SEM results to clump loci with a 1000 Genomes Phase 3 European reference and the reported r-squared &gt; 0.6 and LD-block distance &gt; 250 kb rules. Later combined FUMA/MAGMA gene associations mapped with 10 kb windows at P &lt; 0.05/19154 with gsMAP expression correlations above 0.50. | Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity |
 | FUSION | Performed univariate FUSION TWAS with reported defaults and 45 European GTEx v8 tissue weights before Genomic SEM T-SEM. FUSION colocalization with the same weights was integrated with T-SEM; PP4&gt;0.80 identified colocalized genes. The reported Genomic SEM0.0.5 and ACAT0.91 versions belong to separate packages. | Methods / Biological annotations / Gene expression of second-order factors |
 | Genomic SEM | Used Genomic SEM for multivariable LDSC, latent factor and multiple-regression/mediation models, higher-order multivariate GWAS, and transcriptome-wide SEM using FUSION results. | Methods / Data selection and processing |
-| GSA-MiXeR | Used GSA-MiXeR2.1.1 for exploratory gene-set heritability/enrichment,retaining AIC-positive sets with enrichment above1 and optionally filtering by MAGMA Bonferroni significance. | Methods / Biological annotations / Gene set enrichment |
+| GSA-MiXeR | Applied GSA-MiXeR 2.1.1 to four disease–MDD factors and MDD alone. Estimated heritability and fold enrichment of GO/SynGO and ATC gene sets, screened exploratory results on positive AIC difference and enrichment above one, and compared them with a Bonferroni MAGMA screen. | Methods / Biological annotations / Gene set enrichment |
 | gsMap | The authors integrated frontal-cortex CosMx data with GWAS for four disease–depression factors and depression alone. They used Cauchy P values to test 14 cell-type annotations at 0.05/14, then used separate gene-correlation and MAGMA criteria to prioritize genes. | Methods / Biological annotations / gsMAP |
 | LCV | The authors fitted LCV to about one million common HapMap3 variants outside the MHC, with major depression as the first trait and the gastrointestinal factor second. They used the LDSC intercept for sample overlap and tested the genetic causality proportion in both directions. | Methods / Gastrointestinal factor follow-up analysis / LCV |
 | LDSC | Used Genomic SEM LDSC outputs for trait heritability filtering, genetic/sampling covariance matrices, latent-factor models and subtype genetic correlations; intercepts also supported LCV. | Methods / LD score regression |
