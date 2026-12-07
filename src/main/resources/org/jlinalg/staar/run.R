@@ -107,7 +107,8 @@ run <- function() {
         K <- num_matrix(kin[match(sid,kid),sid,drop=FALSE]); dimnames(K) <- list(sid,sid)
         if (!isSymmetric(K,tol=1e-10) || any(diag(K)<=0)) stop("Kinship must be symmetric with positive diagonal")
         K <- Matrix::forceSymmetric(Matrix::Matrix(K,sparse=TRUE))
-        null <- STAAR::fit_null_glmmkin(fixed=f,data=samples,kins=K,id="sample_id",family=family)
+        model_family <- if (family=="gaussian") stats::gaussian() else stats::binomial()
+        null <- STAAR::fit_null_glmmkin(fixed=f,data=samples,kins=K,id="sample_id",family=model_family)
     }
     if (isFALSE(null$converged)) stop("Original null model did not converge")
     dir.create("original")

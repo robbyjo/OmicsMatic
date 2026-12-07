@@ -67,6 +67,21 @@ class StaarNativeTest {
         assertEquals(0,run("correct-masks","--results",results.toString(),"--tested-genes","19388","--out",fixed.toString()));
         assertTrue(Files.readString(fixed.resolve("gene-tests.tsv")).contains("\t19388\t1.0\tfalse"));
     }
+    @Test void certifiedAlleleCountBoundsCannotDecideUnknownEligibility() throws Exception {
+        var in=file("bounds","gene\tmask\tpval\tobserved_snvs\nG\tM\t0.01\t10\n");
+        Path pass=temp.resolve("pass"),fail=temp.resolve("fail");
+        assertEquals(0,run("correct-masks","--results",in.toString(),"--eac-lower-bound-column","observed_snvs","--out",pass.toString()));
+        assertTrue(Files.readString(pass.resolve("WARNINGS.md")).contains("lower bound"));
+        Files.writeString(in,"H\tM\t0.02\t9\n",StandardOpenOption.APPEND);
+        assertEquals(2,run("correct-masks","--results",in.toString(),"--eac-lower-bound-column","observed_snvs","--out",fail.toString()));
+        assertFalse(Files.exists(fail.resolve("gene-tests.tsv")));
+    }
+    @Test void nearMeanSkatUsesTheOriginalMomentFallback() {
+        var result=StaarScoreTest.test(new double[]{1,1},new double[][]{{1,0},{0,1}},
+            new int[]{10,11},StaarScoreTest.weights(new double[]{.003,.007},null,1),0);
+        assertTrue(result.momentFallback());
+        assertEquals(Math.exp(-1),result.skat(),1e-14);
+    }
     @Test void skipsMissingInputAndRejectsIncompleteCombinationsWithoutResults() throws Exception {
         Path missing=temp.resolve("missing"), invalid=temp.resolve("invalid");
         assertEquals(3,run("correct-masks","--results",temp.resolve("no-file").toString(),"--out",missing.toString()));
