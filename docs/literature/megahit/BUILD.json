@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "a3d499cacf3729c29dbb238df838478297368160",
+  "jar_sha256": "c335effb5b858eef6e7c3d3d5e22fdf5fb799c151a20462b9ecfb49eab4eae72",
+  "jar_bytes": 251959156,
+  "implementation_files": {
+    "src/main/java/org/jlinalg/cli/MegaHitCli.java": "4a5725f714091c8fbd7d1b5ad48f57a43ac03cbe64b15db8c25b7acff8e56300",
+    "src/main/java/org/jlinalg/cli/MegaHitLibraries.java": "3bf7f5a34cf2e90c85778d8a142a94c1433d3050d6edb8e08b47373b7cf211b5",
+    "src/main/java/org/jlinalg/cli/MegaHitNative.java": "384a2965c56a802e0568e3e2d7c4f6b5b4e4385ebda2f73f051669bd473759b3",
+    "src/main/java/org/jlinalg/cli/MegaHitOriginal.java": "7860a4436b7786357252df92c162fc458260ac62fb916ed4136808b90a9f781c",
+    "src/main/java/org/jlinalg/cli/MegaHitSequences.java": "a184ca901084866ec04d592f265c1bbeb7fccb1a727e152156906ab6f763f0f6",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "f53daf082e9323588cc8aa3a0347521ced3570c054efa265dcef4cae2be4b5ee",
+    "src/test/java/org/jlinalg/cli/MegaHitCliTest.java": "133f673b1cc79ac0ad4c1f1383a44eab605c272dfe68fd78d38370b41d638316",
+    "src/test/java/org/jlinalg/cli/MegaHitNativeTest.java": "f95ddc3cccda11a52611cb5936c45e612f40225a535c83ca12a796c2d53c3cca",
+    "src/main/resources/META-INF/NOTICE-MEGAHIT.txt": "2616b8c7f91cff465f0477d6cc85276b93ed71359102d3e055d965bd6dffb356"
+  },
+  "packaged_entry_sha256": {
+    "org/jlinalg/cli/JLinAlgCli.class": "88436218e9b1dfafc3c693d49a1b1f1b66bf2aa4484a6fe4b047792276c46b45",
+    "org/jlinalg/cli/MegaHitCli.class": "81465a9fc88d92dafd9c7b9baae871e868c1938110093e5d459f6f9245ad4b0e",
+    "org/jlinalg/cli/MegaHitLibraries$FileInfo.class": "24f975b799248a1156bbc903ed047a940d73c62c50a2f3e47c968bba84af3528",
+    "org/jlinalg/cli/MegaHitLibraries$Library.class": "42f6bfe68c52133629323d9e877d3cd68570b246ef0dd118b8df8e7ef959658e",
+    "org/jlinalg/cli/MegaHitLibraries.class": "68c05050e2a1d39de16bae26891a2ea5bfdb7ce2a26ae251550c14d9549c3103",
+    "org/jlinalg/cli/MegaHitNative$Lengths.class": "84618d381eb8fd842fbdf29043deae2adc738a665e8b03236a4669785ead2647",
+    "org/jlinalg/cli/MegaHitNative.class": "4c8b2783e1a7c70b30d3b89c8f656ce1451a4a9328e6a9a0c3ec9c345c4db77b",
+    "org/jlinalg/cli/MegaHitOriginal$Release.class": "47af25f3208466966a733bf0c66df6f6d2df3f518ec1fd86c31eff672bdcc36d",
+    "org/jlinalg/cli/MegaHitOriginal.class": "60362fe9ca493360514ae935121a040e84fad7db60b6bc65cfddbce57f7fcce1",
+    "org/jlinalg/cli/MegaHitSequences$Cursor.class": "6c14537622482840dd64e7ee7a8645aa84da1c411db787501af291618be77506",
+    "org/jlinalg/cli/MegaHitSequences$Scan.class": "e882cfe9347be8ab28236eabc9c0096caf8cfa75a6753565c2f7244e2fc1d166",
+    "org/jlinalg/cli/MegaHitSequences$Visitor.class": "3dbcdfb56960fcad147552dcbb38e83ee63ac604e98c6f20ec4633a5dd9e2b2c",
+    "org/jlinalg/cli/MegaHitSequences.class": "453866d74f68518fed666d3c1196d94aa5f7587ff6934f2dcbbd7ca128394eee"
+  },
+  "packaged_notice": {
+    "META-INF/NOTICE-MEGAHIT.txt": "2616b8c7f91cff465f0477d6cc85276b93ed71359102d3e055d965bd6dffb356"
+  },
+  "packaged_commands": [
+    "filter-contigs",
+    "finalize",
+    "read-stat",
+    "assemble-original"
+  ],
+  "targeted_tests": {
+    "org.jlinalg.cli.MegaHitCliTest": [
+      "retainsDefaultsAndOriginalSortedKListRules()",
+      "transactionPreservesInputsAndDistinguishesUnavailableFromInvalid()",
+      "postflightChecksActualFastaAgainstAllFourSourceNumbers()",
+      "rejectsUnbalancedOrIncompleteLibrariesBeforeExecution()",
+      "pinsHistoricalReportedVersionToOnlyItsAuthorizedBundle()",
+      "combinesIndependentLibrariesAndChecksCompleteCompressedInputs()",
+      "distinguishesGenuineZeroFromMissingOutput()"
+    ],
+    "org.jlinalg.cli.MegaHitNativeTest": [
+      "absentCommentPreservesHistoricalBufferAcrossOrderedFiles()",
+      "releaseSpecificMeanAndN50HalfBoundary()",
+      "mergeUsesLexicalStageOrderBeforeFinalIteration()",
+      "wrappedFastqMagicGzipAndTruncatedQualityExposeCompletePrefix()",
+      "missingAndInvalidRequestsPublishWarningsAndNoDataProduct()",
+      "zeroReadsCarryTheirHistoricalSentinelAndUndefinedMean()"
+    ]
+  },
+  "total_tests": 13,
+  "windows_checks": [
+    {
+      "operation": "read-stat",
+      "exit": 0,
+      "status": "completed"
+    },
+    {
+      "operation": "assemble-original",
+      "exit": 3,
+      "status": "skipped"
+    },
+    {
+      "operation": "assemble-original",
+      "exit": 2,
+      "status": "failed"
+    }
+  ],
+  "linux_adapter_diagnostics": 12,
+  "original_source_commits": {
+    "1.1.4": "b70d24b8d719af9161e5329005bc41111110dc18",
+    "1.2.9": "d729cca1e201ca16749b67f750b0bc5465c9a990"
+  },
+  "release": "MEGAHIT v1.1.4 and v1.2.9",
+  "upstream_notice": "GPLv3 upstream releases. Packaged NOTICE-MEGAHIT.txt credits the authors.",
+  "hosted_actions_used": false,
+  "java": [
+    "openjdk version \"21.0.4\" 2024-07-16 LTS",
+    "OpenJDK Runtime Environment Temurin-21.0.4+7 (build 21.0.4+7-LTS)",
+    "OpenJDK 64-Bit Server VM Temurin-21.0.4+7 (build 21.0.4+7-LTS, mixed mode, sharing)"
+  ],
+  "rebuild": "gradlew test --tests org.jlinalg.cli.MegaHit*Test executableJar --no-daemon --offline"
+}
