@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "jar_sha256": "58b659504967bfac3615b47b9d4a9c9bfebd1bface8d5576c842e392a06ebfd3",
+  "release": "1.58.0",
+  "study": "E-GEUV-1",
+  "sample_count": 6,
+  "conditions": {
+    "AA": 2,
+    "G_carrier": 4
+  },
+  "profiles": {
+    "standard": {
+      "transcripts": 646,
+      "genes": 195,
+      "original_object_columns": 12,
+      "identical_original_result_columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj",
+        "AA",
+        "G_carrier",
+        "log2fold_G_carrier_AA",
+        "genomicData",
+        "countData"
+      ],
+      "identical_fit_assays": [
+        "counts",
+        "mu",
+        "H",
+        "cooks"
+      ],
+      "scalar_tsv_columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj",
+        "AA",
+        "G_carrier",
+        "log2fold_G_carrier_AA"
+      ],
+      "original_finite_p": 605,
+      "original_finite_padj": 605,
+      "gene_qvalues": 188,
+      "checked_tsv_numeric_cells": 5362,
+      "max_absolute_tsv_serialization_difference": 4.00177668780088e-11
+    },
+    "p201": {
+      "transcripts": 646,
+      "genes": 195,
+      "original_object_columns": 9,
+      "identical_original_result_columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj",
+        "genomicData",
+        "countData"
+      ],
+      "identical_fit_assays": [
+        "counts",
+        "mu",
+        "H",
+        "cooks"
+      ],
+      "scalar_tsv_columns": [
+        "groupID",
+        "featureID",
+        "exonBaseMean",
+        "dispersion",
+        "stat",
+        "pvalue",
+        "padj"
+      ],
+      "original_finite_p": 605,
+      "original_finite_padj": 605,
+      "gene_qvalues": 188,
+      "fraction_values": 3876,
+      "significant_switches": 1,
+      "public_anchor": [
+        {
+          "gene_id": "ERAP2",
+          "feature_id": "NM_001130140",
+          "IF1": 0.9365,
+          "IF2": 0.92625,
+          "dIF": -0.0102500000000001,
+          "isoform_switch_q_value": 1,
+          "significant_switch": false
+        },
+        {
+          "gene_id": "ERAP2",
+          "feature_id": "NM_022350",
+          "IF1": 0.0635,
+          "IF2": 0.0735,
+          "dIF": 0.01,
+          "isoform_switch_q_value": 1,
+          "significant_switch": false
+        }
+      ],
+      "robust_nonconvergence_warnings": 81,
+      "checked_tsv_numeric_cells": 11176,
+      "max_absolute_tsv_serialization_difference": 4.00177668780088e-11
+    }
+  },
+  "limitation": "Six public TSI lymphoblastoid samples, illustrative rs2248374 contrast with a predeclared gene-symbol panel and measured depth covariate; not the P201 population analysis."
+}
