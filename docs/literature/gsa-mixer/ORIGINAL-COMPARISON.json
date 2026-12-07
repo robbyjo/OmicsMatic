@@ -1,0 +1,270 @@
+{
+  "status": "PASS",
+  "source_commit": "ab28c098d5394b1c95c0f3494915da4e825e0d3e",
+  "jar_sha256": "c3bb8aee8eabf469f2794df37b0cea678702273f4b6223a0f5e5ada993f3b92f",
+  "jar_bytes": 252261050,
+  "fixture_samples": 503,
+  "traits": {
+    "trait1": {
+      "source_variants": 34958,
+      "per_chromosome": {
+        "21": 17206,
+        "22": 17752
+      },
+      "fields": 10,
+      "package_status": "completed"
+    },
+    "trait2": {
+      "source_variants": 34958,
+      "per_chromosome": {
+        "21": 17206,
+        "22": 17752
+      },
+      "fields": 10,
+      "package_status": "completed"
+    }
+  },
+  "binary_ld": {
+    "21": {
+      "bytes": 4729586,
+      "sha256": "c253f41146b5c6e952ae51489d8031bf68994c710f90c80be99da518ca7cd844"
+    },
+    "22": {
+      "bytes": 5025850,
+      "sha256": "e363674f31ee25c3dbdfd0e01294b6692e47745f35abe6eec0cadf0176179b14"
+    }
+  },
+  "ld_package_status": "completed",
+  "upstream_pruning_marker_count": 20000,
+  "upstream_test_models": {
+    "trait1base": {
+      "scientific_parameter_values": 16,
+      "scientific_model_options_equal": 57,
+      "estimated_annotation_effects": 6,
+      "estimated_gene_effect_entries": 2,
+      "tag_SNPs": 34958.0,
+      "sum_weights": 3312.632568359375,
+      "adam_epochs": 6,
+      "se_draws": 0,
+      "status": "completed-with-warnings",
+      "files": {
+        "weights": {
+          "bytes": 517350,
+          "sha256": "8c7dd9847d2a1b09396900eb5aa2e47440c76c65fbb6677603eefa9ff86ba648"
+        },
+        "snps.csv": {
+          "bytes": 1420173,
+          "sha256": "e11615734f28ae315ea34f4543dce629d1d0c22e961250625ddae901c073ca15"
+        }
+      }
+    },
+    "trait2base": {
+      "scientific_parameter_values": 16,
+      "scientific_model_options_equal": 57,
+      "estimated_annotation_effects": 6,
+      "estimated_gene_effect_entries": 2,
+      "tag_SNPs": 34958.0,
+      "sum_weights": 3312.632568359375,
+      "adam_epochs": 6,
+      "se_draws": 0,
+      "status": "completed-with-warnings",
+      "files": {
+        "weights": {
+          "bytes": 517350,
+          "sha256": "8c7dd9847d2a1b09396900eb5aa2e47440c76c65fbb6677603eefa9ff86ba648"
+        },
+        "snps.csv": {
+          "bytes": 1419190,
+          "sha256": "c41227835a1ba9e6a1cc09ea2193c22c7c738375a794f0f20eeea12fc1b5dcae"
+        }
+      }
+    },
+    "full": {
+      "scientific_parameter_values": 26,
+      "scientific_model_options_equal": 57,
+      "estimated_annotation_effects": 6,
+      "estimated_gene_effect_entries": 12,
+      "tag_SNPs": 34958.0,
+      "sum_weights": 3312.632568359375,
+      "adam_epochs": 6,
+      "se_draws": 100,
+      "status": "completed-with-warnings",
+      "files": {
+        "go_test_enrich.csv": {
+          "bytes": 55908,
+          "sha256": "44908f65e42e9d29f14e8f5441f2c23d057de6c8e551ebbbd37f00f781d28cc4"
+        }
+      }
+    },
+    "no-se": {
+      "scientific_parameter_values": 26,
+      "scientific_model_options_equal": 57,
+      "estimated_annotation_effects": 6,
+      "estimated_gene_effect_entries": 12,
+      "tag_SNPs": 34958.0,
+      "sum_weights": 3312.632568359375,
+      "adam_epochs": 6,
+      "se_draws": 0,
+      "status": "completed-with-warnings",
+      "files": {
+        "go_test_enrich.csv": {
+          "bytes": 44932,
+          "sha256": "2122aefe935bef946a82285d7f51ecac89e878dfe90cebf53b6e15be402ed342"
+        }
+      }
+    },
+    "annot": {
+      "scientific_parameter_values": 26,
+      "scientific_model_options_equal": 57,
+      "estimated_annotation_effects": 6,
+      "estimated_gene_effect_entries": 12,
+      "tag_SNPs": 34958.0,
+      "sum_weights": 3312.632568359375,
+      "adam_epochs": 6,
+      "se_draws": 100,
+      "status": "completed-with-warnings",
+      "files": {
+        "go_test_enrich.csv": {
+          "bytes": 55908,
+          "sha256": "44908f65e42e9d29f14e8f5441f2c23d057de6c8e551ebbbd37f00f781d28cc4"
+        },
+        "annot_test_enrich.csv": {
+          "bytes": 410,
+          "sha256": "49c2f0e22d97a287952d79565a912d05cd8166858faaa3c5a35aeb157be63804"
+        }
+      }
+    }
+  },
+  "default_workflow_models": {
+    "baseline": {
+      "scientific_parameter_values": 16,
+      "scientific_model_options_equal": 57,
+      "estimated_annotation_effects": 6,
+      "estimated_gene_effect_entries": 2,
+      "tag_SNPs": 34958.0,
+      "sum_weights": 4272.1539306640625,
+      "adam_epochs": 100,
+      "se_draws": 0,
+      "status": "completed-with-warnings",
+      "files": {
+        "weights": {
+          "bytes": 413383,
+          "sha256": "1b841465435fae0800f0d52500032adbcae2da0d9c4f429f5f2759da53c0d8a7"
+        },
+        "snps.csv": {
+          "bytes": 1420587,
+          "sha256": "7b75c17b753b0169cc94033251a793e1cbbe6affa4449a1d6b285195de441767"
+        }
+      }
+    },
+    "full": {
+      "scientific_parameter_values": 26,
+      "scientific_model_options_equal": 57,
+      "estimated_annotation_effects": 6,
+      "estimated_gene_effect_entries": 12,
+      "tag_SNPs": 34958.0,
+      "sum_weights": 4272.1539306640625,
+      "adam_epochs": 100,
+      "se_draws": 100,
+      "status": "completed-with-warnings",
+      "files": {
+        "go_test_enrich.csv": {
+          "bytes": 56974,
+          "sha256": "cdc2fa3e943cba546c7cf88dc1fa2c5f54a8f8217293615b63d1d79d45e50830"
+        }
+      }
+    }
+  },
+  "gene_set_algebra": {
+    "upstream": {
+      "rows": 283,
+      "source_memberships": 370,
+      "member_sets": 282,
+      "standard_errors_reported": true,
+      "blank_numeric_cells": 4,
+      "max_absolute_errors": {
+        "enrichment": 4.440892098500626e-16,
+        "normalized_standard_error": 8.881784197001252e-16,
+        "likelihood_gain": 0.0,
+        "aic_difference": 0.0
+      },
+      "coding_genes_h2": 0.0034686787985265255,
+      "coding_genes_baseline_h2": 0.002225665401851999,
+      "coding_genes_enrichment": 1.0
+    },
+    "zero_se": {
+      "rows": 283,
+      "source_memberships": 370,
+      "member_sets": 282,
+      "standard_errors_reported": false,
+      "blank_numeric_cells": 570,
+      "max_absolute_errors": {
+        "enrichment": 4.440892098500626e-16,
+        "likelihood_gain": 0.0,
+        "aic_difference": 0.0
+      },
+      "coding_genes_h2": 0.0034686787985265255,
+      "coding_genes_baseline_h2": 0.002225665401851999,
+      "coding_genes_enrichment": 1.0
+    },
+    "annot": {
+      "rows": 283,
+      "source_memberships": 370,
+      "member_sets": 282,
+      "standard_errors_reported": true,
+      "blank_numeric_cells": 4,
+      "max_absolute_errors": {
+        "enrichment": 4.440892098500626e-16,
+        "normalized_standard_error": 8.881784197001252e-16,
+        "likelihood_gain": 0.0,
+        "aic_difference": 0.0
+      },
+      "coding_genes_h2": 0.0034686787985265255,
+      "coding_genes_baseline_h2": 0.002225665401851999,
+      "coding_genes_enrichment": 1.0
+    },
+    "default": {
+      "rows": 283,
+      "source_memberships": 370,
+      "member_sets": 282,
+      "standard_errors_reported": true,
+      "blank_numeric_cells": 4,
+      "max_absolute_errors": {
+        "enrichment": 1.7763568394002505e-15,
+        "normalized_standard_error": 3.552713678800501e-15,
+        "likelihood_gain": 0.0,
+        "aic_difference": 0.0
+      },
+      "coding_genes_h2": 0.0018064261530525982,
+      "coding_genes_baseline_h2": 0.0008005266094630001,
+      "coding_genes_enrichment": 1.0
+    }
+  },
+  "annotation_rows": 6,
+  "magma": {
+    "version": "1.10",
+    "gene_rows": 10,
+    "source_sets": 271,
+    "tested_sets": 70,
+    "omitted_single_gene_sets": 201,
+    "status": "completed-with-warnings",
+    "files": {
+      "step1.genes.annot": {
+        "bytes": 4155,
+        "sha256": "ad5631a6c5b253b6037c7adcf59febc86eff2be32c61dfc975454e8421e7ad56"
+      },
+      "step2.genes.out": {
+        "bytes": 880,
+        "sha256": "eef44860d1fdcfa10fdc3bf60c50e0636d95be0704ac3cbf3131b1d469f7faf9"
+      },
+      "step2.genes.raw": {
+        "bytes": 659,
+        "sha256": "52ba6c1f6827b166d337da283b356b19fa63d0c47174475cdf4c3d8bb477979a"
+      },
+      "gsa.out": {
+        "bytes": 9968,
+        "sha256": "20711924ea1bc685c16ebe33edda14cd9039645ee2e2bf73d9bb564daf184109"
+      }
+    }
+  }
+}
