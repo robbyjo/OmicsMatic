@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "jar_sha256": "a9a4c98d7840eea5f2c8051514a87db4b34517c8595ff31d1129de74471d2cf0",
+  "source_commit": "8b8d8db6ed44ea1978173db6cdaa71a1b914ad1d",
+  "cortex_reference": {
+    "input_cells": 4261,
+    "selected_cells": 376,
+    "gene_rows": 56865,
+    "phenotypes": {
+      "tRG": 100,
+      "vRG": 97,
+      "oRG": 65,
+      "OPC": 37,
+      "MG": 77
+    },
+    "expression_fields": 21381240,
+    "all_ordered_symbols_and_source_value_text_equal": true,
+    "all_source_cell_joins_and_expression_sums_equal": true,
+    "input_sha256": {
+      "expression": "4c511bb7de4fba624ec84091072e03ff18ab62a0cec1399c04305fff2f22667d",
+      "metadata": "d1e963947af88315ee54233694c0b247cebfa397738f6295b1344a472a290a3a"
+    },
+    "scope": "Five literal UCSC annotations. This independently selected control does not reconstruct the eight historical clusters."
+  },
+  "human_whole_blood": {
+    "mixtures": 29,
+    "cell_types": 22,
+    "all_rows_retained_at_p_below_0_05": true,
+    "all_original_mixture_cells_and_diagnostics_equal": true,
+    "comparisons": {
+      "Category": {
+        "published_rows": 132,
+        "all_n_equal": true,
+        "max_mean_sd_error": 5.551115123125783e-17,
+        "contrasts_oracle": {
+          "rows": 990,
+          "all_keys_equal": true,
+          "max_error": 9.992007221626409e-16
+        },
+        "omnibus_oracle": {
+          "rows": 22,
+          "all_keys_equal": true,
+          "max_error": 6.217248937900877e-14
+        }
+      },
+      "Affected": {
+        "published_rows": 44,
+        "all_n_equal": true,
+        "max_mean_sd_error": 5.551115123125783e-17,
+        "published_tests": 22,
+        "max_p_error": 0.0,
+        "max_q_error": 1.1102230246251565e-16,
+        "contrasts_oracle": {
+          "rows": 22,
+          "all_keys_equal": true,
+          "max_error": 6.661338147750939e-16
+        },
+        "omnibus_oracle": {
+          "rows": 22,
+          "all_keys_equal": true,
+          "max_error": 6.294964549624638e-14
+        }
+      }
+    }
+  },
+  "public_blood_sources": [
+    {
+      "file": "cell_fractions.csv",
+      "url": "https://raw.githubusercontent.com/uab-cgds-worthey/mecfs-cohort-analysis/8b8d8db6ed44ea1978173db6cdaa71a1b914ad1d/dge-analysis/data/CIBERSORTx_Job2_output/CIBERSORTx_Job2_Results.csv",
+      "bytes": 8099,
+      "sha256": "6c7ad8f713ac2e912b2feef5ce3abd67b3d82ad1946891d20b7f8574170161e9"
+    },
+    {
+      "file": "summary_category.csv",
+      "url": "https://raw.githubusercontent.com/uab-cgds-worthey/mecfs-cohort-analysis/8b8d8db6ed44ea1978173db6cdaa71a1b914ad1d/dge-analysis/output/deconvolution/job2/Job2_CellTypeSummary_By_Category.csv",
+      "bytes": 6631,
+      "sha256": "af0129dddaa6d0d3d673077fc7546b0131aba6de443c53ae75e66382b136b93d"
+    },
+    {
+      "file": "summary_group.csv",
+      "url": "https://raw.githubusercontent.com/uab-cgds-worthey/mecfs-cohort-analysis/8b8d8db6ed44ea1978173db6cdaa71a1b914ad1d/dge-analysis/output/deconvolution/job2/Job2_CellTypeSummary_ByGroup.csv",
+      "bytes": 2650,
+      "sha256": "4da47264ddf38ed4f38eeb61577159a698df5d984459dfabf9d0d7e9189fbdd1"
+    },
+    {
+      "file": "group_tests.csv",
+      "url": "https://raw.githubusercontent.com/uab-cgds-worthey/mecfs-cohort-analysis/8b8d8db6ed44ea1978173db6cdaa71a1b914ad1d/dge-analysis/output/deconvolution/job2/Job2_GroupComparisonResults.csv",
+      "bytes": 1033,
+      "sha256": "40a148de33f4d754b57379327946251f435f31181e832e5ded5a08f2c567b5cc"
+    },
+    {
+      "file": "metadata.csv",
+      "url": "https://raw.githubusercontent.com/uab-cgds-worthey/mecfs-cohort-analysis/8b8d8db6ed44ea1978173db6cdaa71a1b914ad1d/dge-analysis/output/deconvolution/job2/Job2_CellTypeProportions_Merged.csv",
+      "bytes": 10691,
+      "sha256": "1723c392bd2ef44efe2298164131a6550dec3ab91609a0c0116db035f946c5bc"
+    },
+    {
+      "file": "analysis.Rmd",
+      "url": "https://raw.githubusercontent.com/uab-cgds-worthey/mecfs-cohort-analysis/8b8d8db6ed44ea1978173db6cdaa71a1b914ad1d/dge-analysis/analysis/deconvolution.Rmd",
+      "bytes": 28322,
+      "sha256": "420e66ba5671d9c820a594ec7a695e827a66f498c9940cc169fcc9564d46eefe"
+    }
+  ]
+}

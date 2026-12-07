@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "verified-public-metadata",
+  "official_image": {
+    "name": "cibersortx/fractions",
+    "manifest": "sha256:9dc06b0a3f58d12a81cc962c9d2147b2b5edb6743f44dc2ac6d3f59fe7418edc",
+    "config": "sha256:82a17fe6bf93b6a2ae98faefedf04cde66ebc4cdc2e6539a26ac77df353c768a",
+    "architecture": "amd64",
+    "os": "linux",
+    "entrypoint": [
+      "./CIBERSORTxFractions"
+    ],
+    "compressed_layer_bytes": 388286947,
+    "layers_retrieved": 0,
+    "metadata_source": "https://hub.docker.com/r/cibersortx/fractions/tags"
+  },
+  "public_sources": {
+    "lung-fractions": {
+      "url": "https://raw.githubusercontent.com/digitalcytometry/ecotyper/11408e71900e15829cf4f33e1331ce47c053472d/example_data/bulk_fractions_example.txt",
+      "sha256": "374a541b293d97d1e2d39da8cb5a9925e8d7ce8f51735a138086f7aa84f3a99e",
+      "bytes": 63699
+    },
+    "eco-batch-command": {
+      "url": "https://raw.githubusercontent.com/digitalcytometry/ecotyper/11408e71900e15829cf4f33e1331ce47c053472d/pipeline/csx_fractions_B_mode.R",
+      "sha256": "fdafe21c084976f68fff81129a47286f3d6178ecf3626ff82bfccfc7fb568d38",
+      "bytes": 1475
+    },
+    "eco-no-batch-command": {
+      "url": "https://raw.githubusercontent.com/digitalcytometry/ecotyper/11408e71900e15829cf4f33e1331ce47c053472d/pipeline/csx_fractions_no_batch_mode.R",
+      "sha256": "a1ae02befbba515c5349f6bbe12ae586e857f8f9826f9a1e9bbf1ac69434c1b6",
+      "bytes": 1439
+    },
+    "eco-readme": {
+      "url": "https://raw.githubusercontent.com/digitalcytometry/ecotyper/11408e71900e15829cf4f33e1331ce47c053472d/README.md",
+      "sha256": "70e674298f183c680af2e8b9fec4bf29fd3bed89c02bd86a6f0e11853f788124",
+      "bytes": 197764
+    },
+    "eco-terms": {
+      "url": "https://raw.githubusercontent.com/digitalcytometry/ecotyper/11408e71900e15829cf4f33e1331ce47c053472d/LICENSE.md",
+      "sha256": "2abe7673652954293ea199c4c2f7527e508ecdcecb84e2dc7c1169a7e4db9655",
+      "bytes": 2064
+    },
+    "omnideconv-interface": {
+      "url": "https://raw.githubusercontent.com/omnideconv/omnideconv/37fa19c0f31ebee9595882ef537a2364a405a92d/R/CibersortX.R",
+      "sha256": "4c670a7f39edff2c1fbb1b436c5c999c01eef00063e29f45878d9b82d749b9d0",
+      "bytes": 20611
+    },
+    "omnideconv-license": {
+      "url": "https://raw.githubusercontent.com/omnideconv/omnideconv/37fa19c0f31ebee9595882ef537a2364a405a92d/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149
+    },
+    "pbmc-fractions": {
+      "url": "https://raw.githubusercontent.com/omnideconv/omnideconv/37fa19c0f31ebee9595882ef537a2364a405a92d/inst/test_results/cibersortx_result_small.tsv",
+      "sha256": "7bf3ac533ea9ba7a5b538dcea4a9034708df0383f1fa845d43f24bc7e94f6ae2",
+      "bytes": 1143
+    },
+    "pbmc-signature": {
+      "url": "https://raw.githubusercontent.com/omnideconv/omnideconv/37fa19c0f31ebee9595882ef537a2364a405a92d/inst/test_models/cibersortx_model_small.tsv",
+      "sha256": "11272fc6cd4a64d0b58e17111556af5a836823006028c56571351e10df0f5584",
+      "bytes": 2530
+    }
+  },
+  "runtime_presence": {
+    "credential_variables_present": {
+      "CIBERSORTX_TOKEN": false,
+      "CIBERSORTX_EMAIL": false,
+      "CIBERSORTX_USERNAME": false,
+      "CIBERSORTX_FRACTIONS_IMAGE": false,
+      "CIBERSORTX_CREDENTIALS": false
+    },
+    "executable_on_path": {
+      "docker": false,
+      "podman": false,
+      "apptainer": false,
+      "singularity": false,
+      "CIBERSORTxFractions": false,
+      "CIBERSORTxHiRes": false
+    },
+    "standard_install_roots_present": 0
+  },
+  "fresh_licensed_execution": "unverified",
+  "terms": "https://cibersortx.stanford.edu/",
+  "recovery": "https://cibersortx.stanford.edu/download.php",
+  "redistribution": "Stanford source and its example are referenced at immutable upstream URLs. No vendor image, credentials or unlicensed data mirror is supplied."
+}

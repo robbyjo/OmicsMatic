@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "jar_sha256": "a9a4c98d7840eea5f2c8051514a87db4b34517c8595ff31d1129de74471d2cf0",
+  "R_oracle": "R 4.6.2 e1071 1.7.17 preprocessCore 1.74.0",
+  "scope": "Relative fractions, supplied linear signature, batch correction disabled, zero permutations.",
+  "cases": {
+    "pbmc": {
+      "samples": 8,
+      "cell_types": 3,
+      "all_selected_nu_equal_R": true,
+      "R_comparison": {
+        "values": 40,
+        "maximum_absolute_error": 6.661338147750939e-16
+      },
+      "original_CIBERSORTx_result": {
+        "values": 48,
+        "maximum_absolute_error": 9.691180080650952e-09
+      }
+    },
+    "pbmc_qn": {
+      "samples": 8,
+      "cell_types": 3,
+      "all_selected_nu_equal_R": true,
+      "R_comparison": {
+        "values": 40,
+        "maximum_absolute_error": 3.83026943495679e-15
+      }
+    },
+    "breast": {
+      "samples": 100,
+      "cell_types": 8,
+      "all_selected_nu_equal_R": true,
+      "R_comparison": {
+        "values": 1000,
+        "maximum_absolute_error": 1.3322676295501878e-14
+      },
+      "deposited_known_composition": {
+        "Endothelial": {
+          "pearson_r": 0.9487043272872643,
+          "mean_absolute_error": 0.07749326949221141
+        },
+        "CAFs": {
+          "pearson_r": 0.9802028467506234,
+          "mean_absolute_error": 0.025759489753244647
+        },
+        "PVL": {
+          "pearson_r": 0.960771746192164,
+          "mean_absolute_error": 0.02095296556773518
+        },
+        "Bcells": {
+          "pearson_r": 0.952064566697009,
+          "mean_absolute_error": 0.06673127202946892
+        },
+        "Tcells": {
+          "pearson_r": 0.9736482443178489,
+          "mean_absolute_error": 0.06825772113600753
+        },
+        "Myeloid": {
+          "pearson_r": 0.9737693532457979,
+          "mean_absolute_error": 0.06064279693122858
+        },
+        "Plasmablasts": {
+          "pearson_r": 0.9608316887041946,
+          "mean_absolute_error": 0.06933653701721294
+        },
+        "Cancer_Epithelial": {
+          "pearson_r": 0.9633680705854466,
+          "mean_absolute_error": 0.0999743384409609
+        }
+      },
+      "cells_per_mixture_range": [
+        3820,
+        5002
+      ]
+    },
+    "pure": {
+      "samples": 8,
+      "cell_types": 8,
+      "all_selected_nu_equal_R": true,
+      "R_comparison": {
+        "values": 80,
+        "maximum_absolute_error": 1.2101430968414206e-14
+      },
+      "pure_cell_diagonal_fractions": {
+        "B-cells": 0.9128657294340949,
+        "CAFs": 0.9435220706335931,
+        "CancerEpithelial": 0.9877283463844386,
+        "Endothelial": 0.9242499524395524,
+        "Myeloid": 0.9914697021231513,
+        "PVL": 0.9889734765813506,
+        "Plasmablasts": 0.9386409161651078,
+        "T-cells": 0.9232851499467895
+      },
+      "largest_fraction_is_source_type": 8
+    }
+  }
+}
