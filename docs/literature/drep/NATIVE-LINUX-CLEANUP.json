@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "root": "/tmp/omicsmatic-drep-native-20261207",
+  "items": [
+    "controls",
+    "controls.log",
+    "controls.zip",
+    "linux-linkage.json",
+    "linux-quality.json",
+    "native_linkage_checks.py",
+    "native_quality_checks.py",
+    "omicsmatic-drep.jar",
+    "quality",
+    "quality-reference.log",
+    "quality.zip"
+  ],
+  "files": 16,
+  "directories": 3,
+  "logical_bytes": 252287567,
+  "allocated_bytes": 252329984,
+  "source_commit": "7543cccd660d332ba59481cebe994f1d6cb66381",
+  "science_commit": "d99df07c47550260ea1b5d8120052ee15a084536",
+  "jar_sha256": "4d02cad7777991d5790c1a6b45065737272f558b23e8fb6155fc500556782175",
+  "canonical_aggregate_sha256": {
+    "linux-linkage.json": "d1ac86d593f6bd945bbb973ea0218cd6f54dcf8bc8e525fb497e9fd3c8acb981",
+    "linux-quality.json": "78958e3fd8a97cb1b0459cbaa772b4e27d0828f46c93921f1adbcfcef075f3a7"
+  },
+  "verifier_sha256": {
+    "native_linkage_checks.py": "693529aba1bfe3eafc9f9eb56fdfa23d9f5163abef48c6d03a60f18b16efb84f",
+    "native_quality_checks.py": "2a367f321528d7ca85a73b7b5754463cce270e86de2714774811389a24548c23"
+  },
+  "controlled_fixture_archive_sha256": {
+    "controls.zip": "040fa2c96dab98f05b261e52f405b2e1897cd1c8bfce0cf9bf2918336059bb44",
+    "quality.zip": "8846106215c99b718f48a6d22464ed808c19c63fe12f3067f2553877f8e5708a"
+  },
+  "protection": "Checked invoking-account process arguments, mappings, accessible descriptors and working directories, file ownership, mode, hard links, mount boundaries and all archived fixture members.",
+  "recovery": "Rebuild the JAR from the source commit. Restore the original dRep 2.6.2 installation using ORIGINAL-ENVIRONMENT.json. Both native verification scripts recreate their respective synthetic controls, which contain no study samples.",
+  "free_before": 1568391352320,
+  "free_after": 1568643682304,
+  "net_free_bytes": 252329984
+}
