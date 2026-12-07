@@ -85,6 +85,46 @@ class FineStructureCliTest {
         assertThrows(IOException.class,()->FineStructureOutputs.validate("extract-original",dir,LABELS,opts,new ArrayList<>()));
     }
 
+    @Test void standalonePainterUsesOriginalRostersUncompressedPathsAndBareEmNames() throws Exception {
+        Path input = Files.writeString(dir.resolve("input"),MATRIX);
+        Map<String,String> opts = new HashMap<>(Map.of("release","chromopainterv2","phase",input.toString(),
+            "ids",input.toString(),"recomb",input.toString(),"populations",input.toString(),"recipient-first","2",
+            "recipient-last","10","samples","0"));
+        FineStructureCli.validate("paint-original",opts);
+        assertEquals(List.of("ChromoPainterv2","-g",input.toString(),"-t",input.toString(),"-f",input.toString(),"2","10",
+            "-r",input.toString(),"-s","0","-o","paint"),FineStructureOriginal.prepare("paint-original",opts)
+                .arguments(Path.of("ChromoPainterv2"),dir));
+        opts.put("seed","5");
+        assertThrows(IllegalArgumentException.class,()->FineStructureCli.validate("paint-original",opts));
+        opts.remove("seed");
+        matrices("paint");
+        Files.writeString(dir.resolve("paint.priorprobs.out"),MATRIX);
+        Files.writeString(dir.resolve("paint.EMprobs.out"),"A\n0 -4 -4 15 0.01\nB\n0 -3 -5 15 0.01\n");
+        Files.writeString(dir.resolve("paint.samples.out"),"EM_iter = 0, nsamples = 0\nHAP 1 A\nHAP 2 A\nHAP 1 B\nHAP 2 B\n");
+        try (var gz = new java.util.zip.GZIPOutputStream(Files.newOutputStream(dir.resolve("paint.copyprobsperlocus.out.gz")))) {
+            gz.finish();
+        }
+        assertEquals(4L,FineStructureOutputs.validate("paint-original",dir,List.of(),opts,new ArrayList<>()).get("recorded_haplotypes"));
+        Files.writeString(dir.resolve("paint.samples.out"),"EM_iter = 0\nHAP 1 A\n");
+        assertThrows(IOException.class,()->FineStructureOutputs.validate("paint-original",dir,List.of(),opts,new ArrayList<>()));
+    }
+
+    @Test void standaloneCombinerRejectsUnsupportedIdsAndChecksItsOwnIdentity() throws Exception {
+        Path list = Files.writeString(dir.resolve("prefixes"),"chrom\n");
+        for (String ext : FineStructureOriginal.MATRIX_SUFFIXES) Files.writeString(dir.resolve("chrom"+ext),MATRIX);
+        var options = new HashMap<>(Map.of("release","chromocombine-0.0.4","paintings",list.toString()));
+        FineStructureCli.validate("combine-original",options);
+        assertEquals(List.of("chromocombine","-o",dir.resolve("combined").toString(),dir.resolve("chrom").toString()),
+            FineStructureOriginal.prepare("combine-original",options).arguments(Path.of("chromocombine"),dir));
+        options.put("ids",list.toString());
+        assertThrows(IllegalArgumentException.class,()->FineStructureCli.validate("combine-original",options));
+        String help = "Usage: chromocombine [OPTIONS] -o  Set the output file root";
+        assertEquals("qualified-executable",FineStructureStandaloneRuntime.identity("chromocombine-0.0.4",dir.resolve("bin/chromocombine"),
+            FineStructureStandaloneRuntime.COMBINE_BINARY,help,0).get("binding"));
+        assertThrows(IOException.class,()->FineStructureStandaloneRuntime.identity("chromocombine-0.0.4",dir.resolve("bin/chromocombine"),
+            "1234",help,0));
+    }
+
     private static String iteration(int state) {
         return "<Iteration><Pop>(A)(B)</Pop><Posterior>-12.6</Posterior><K>2</K><Number>"+state+"</Number></Iteration>";
     }

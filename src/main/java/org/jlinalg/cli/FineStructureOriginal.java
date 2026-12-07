@@ -41,7 +41,7 @@ final class FineStructureOriginal {
 
     static FineStructureOriginal prepare(String operation, Map<String,String> options) throws IOException {
         var inputs = new LinkedHashMap<String,Path>();
-        for (String key : List.of("phase","ids","recomb","counts","mcmc","initial-state","paintings","state"))
+        for (String key : List.of("phase","ids","recomb","counts","mcmc","initial-state","paintings","state","populations"))
             if (options.containsKey(key)) inputs.put(key,regular(Path.of(options.get(key))));
         var roots = new ArrayList<Path>();
         if (operation.equals("combine-original")) {
@@ -77,7 +77,12 @@ final class FineStructureOriginal {
                     inputs.get("state").toString(),products.resolve(coincidence ? "meancoincidence.csv" : "X2.csv").toString()));
             }
             case "paint-original" -> {
-                args.addAll(List.of("cp","-g",inputs.get("phase").toString(),"-t",inputs.get("ids").toString(),"-a","0","0"));
+                boolean standalone = FineStructureStandaloneRuntime.PAINTER.equals(options.get("release"));
+                if (!standalone) args.add("cp");
+                args.addAll(List.of("-g",inputs.get("phase").toString(),"-t",inputs.get("ids").toString()));
+                if (inputs.containsKey("populations")) args.addAll(List.of("-f",inputs.get("populations").toString()));
+                else args.add("-a");
+                args.addAll(List.of(options.getOrDefault("recipient-first","0"),options.getOrDefault("recipient-last","0")));
                 if (inputs.containsKey("recomb")) args.addAll(List.of("-r",inputs.get("recomb").toString()));
                 else args.add("-u");
                 number(args,"ne","-n");
@@ -89,10 +94,11 @@ final class FineStructureOriginal {
                 flag(args,"estimate-ne","-in");
                 flag(args,"estimate-mutation","-iM");
                 flag(args,"haploid","-j");
-                args.addAll(List.of("-o",products.resolve("paint").toString()));
+                args.addAll(List.of("-o",standalone ? "paint" : products.resolve("paint").toString()));
             }
             case "combine-original" -> {
-                args.addAll(List.of("combine","-o",products.resolve("combined").toString()));
+                if (!FineStructureStandaloneRuntime.COMBINER.equals(options.get("release"))) args.add("combine");
+                args.addAll(List.of("-o",products.resolve("combined").toString()));
                 if (inputs.containsKey("ids")) args.addAll(List.of("-i",inputs.get("ids").toString()));
                 roots.forEach(p -> args.add(p.toString()));
             }
@@ -143,8 +149,14 @@ final class FineStructureOriginal {
         if (options.containsKey("runtime-dir")) installation = Path.of(options.get("runtime-dir")).toAbsolutePath().normalize();
         else if (System.getenv("FINESTRUCTURE_RUNTIME_DIR") != null)
             installation = Path.of(System.getenv("FINESTRUCTURE_RUNTIME_DIR")).toAbsolutePath().normalize();
+        else if (release.equals(FineStructureStandaloneRuntime.PAINTER))
+            installation = Path.of(System.getProperty("user.home"),".local","opt","omicsmatic","chromopainterv2","8431f656","bin");
+        else if (release.equals(FineStructureStandaloneRuntime.COMBINER))
+            installation = Path.of(System.getProperty("user.home"),".local","opt","omicsmatic","chromocombine","0.0.4","bin");
         else installation = Path.of(System.getProperty("user.home"),".local","opt","omicsmatic","finestructure",release,"bin");
         String name = options.get("release").equals("0.0.2") ? "finestructure" : "fs";
+        if (release.equals(FineStructureStandaloneRuntime.PAINTER)) name = "ChromoPainterv2";
+        if (release.equals(FineStructureStandaloneRuntime.COMBINER)) name = "chromocombine";
         if (System.getProperty("os.name").toLowerCase(Locale.ROOT).contains("win")) name += ".exe";
         for (Path p : List.of(installation.resolve(name),installation.resolve("bin").resolve(name)))
             if (Files.isRegularFile(p) && Files.isExecutable(p)) return p;
@@ -155,12 +167,23 @@ final class FineStructureOriginal {
         Path executable = binary();
         String before = FollowupSupport.hash(executable);
         Path banner = stage.resolve("version.log");
-        String versionOption = options.get("release").equals("0.0.2") ? "-V" : "--version";
+        String release = options.get("release");
+        boolean standalonePainter = release.equals(FineStructureStandaloneRuntime.PAINTER);
+        boolean standalone = standalonePainter || release.equals(FineStructureStandaloneRuntime.COMBINER);
+        String versionOption = standalone ? "-h" : release.equals("0.0.2") ? "-V" : "--version";
         int versionExit = process(List.of(executable.toString(),versionOption),stage,banner,30);
-        if (versionExit != 0) throw new NoSuchFileException("Original version command exited " + versionExit + ". Check this installation and its shared libraries");
-        String release = readVersion(Files.readString(banner,StandardCharsets.UTF_8));
-        if (!options.get("release").equals(release))
-            throw new NoSuchFileException("Selected release " + options.get("release") + " but the installed fs reports " + release);
+        String versionText = Files.readString(banner,StandardCharsets.UTF_8);
+        Map<String,String> provenance = Map.of();
+        if (standalone) {
+            provenance = FineStructureStandaloneRuntime.identity(release,executable,before,versionText,versionExit);
+            if (standalonePainter && FollowupSupport.integer(options,"samples",10,0,Integer.MAX_VALUE) > 0)
+                warnings.add("The standalone ChromoPainterv2 original seeds its sampled donor paths from the clock. Repeated path draws can differ.");
+        } else {
+            if (versionExit != 0) throw new NoSuchFileException("Original version command exited " + versionExit + ". Check this installation and its shared libraries");
+            String detected = readVersion(versionText);
+            if (!release.equals(detected))
+                throw new NoSuchFileException("Selected release " + release + " but the installed executable reports " + detected);
+        }
         var labels = new ArrayList<String>();
         if (inputs.containsKey("counts")) {
             try (var reader = Files.newBufferedReader(inputs.get("counts"))) {
@@ -196,6 +219,7 @@ final class FineStructureOriginal {
         Map<String,Object> report = new LinkedHashMap<>();
         report.put("original_mode",operation.equals("extract-original") ? args.get(4) : operation.substring(0,operation.indexOf('-')));
         report.put("release",release);
+        if (!provenance.isEmpty()) report.put("upstream_build",provenance);
         report.put("executable_sha256",before);
         report.put("scientific_outputs",metrics);
         report.put("warnings",warnings);

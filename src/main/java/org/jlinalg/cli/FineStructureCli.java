@@ -31,6 +31,8 @@ final class FineStructureCli {
         finestructure extract-original --release 0.0.2 --counts FILE --state XML
             --extract coincidence|copying [--runtime-dir DIR --timeout-seconds N] --out NEW
         RUNTIME: --release 4.0.1|4.1.1 [--runtime-dir DIR] [--timeout-seconds N]
+        Standalone paint-original: --release chromopainterv2 [--populations FILE --recipient-first N --recipient-last N].
+        The original standalone painter seeds from the clock. Standalone combine-original uses --release chromocombine-0.0.4.
         Release 0.0.2 also supports mcmc-original and tree-original via its standalone finestructure executable.
         The separately installed original 4.x fs executable supplies cp, combine and fs.
         Paint uses the bundled ChromoPainter in all-against-all mode. LIST contains one painting
@@ -38,6 +40,7 @@ final class FineStructureCli {
         finestructure coincidence --mcmc FILE --counts FILE --out NEW
         finestructure copying-matrix --state FILE --counts FILE [--record N] --out NEW
         finestructure clade-counts --tree NEWICK --counts leaf_population_counts.tsv [--focus POPULATIONS] --out NEW
+        finestructure calibration-factor --paintings LIST --out NEW
         See docs/literature/finestructure/ADAPTER.md for formats and original runtime prerequisites.
         """;
 
@@ -46,7 +49,8 @@ final class FineStructureCli {
         List<String> additions = switch (name) {
             case "extract-original" -> List.of("counts","state","extract");
             case "paint-original" -> List.of("phase", "ids", "recomb", "unlinked", "ne", "mutation",
-                "em-iterations", "estimate-ne", "estimate-mutation", "haploid", "samples", "region-size", "seed");
+                "em-iterations", "estimate-ne", "estimate-mutation", "haploid", "samples", "region-size", "seed",
+                "populations", "recipient-first", "recipient-last");
             case "combine-original" -> List.of("paintings", "ids");
             case "mcmc-original" -> List.of("counts", "initial-state", "burnin", "iterations", "thin", "seed", "cfactor");
             case "tree-original" -> List.of("counts", "mcmc", "iterations", "comparisons", "seed", "cfactor");
@@ -62,6 +66,12 @@ final class FineStructureCli {
             if (!release.equals("0.0.2")) throw new IllegalArgumentException("Historical extraction requires release 0.0.2");
             if (!Set.of("coincidence","copying").contains(FollowupSupport.required(opts,"extract")))
                 throw new IllegalArgumentException("Select --extract coincidence or copying");
+        } else if (release.equals(FineStructureStandaloneRuntime.PAINTER)) {
+            if (!op.equals("paint-original")) throw new IllegalArgumentException("Standalone ChromoPainterv2 supports only paint-original");
+            if (opts.containsKey("seed")) throw new IllegalArgumentException("Standalone ChromoPainterv2 seeds from the clock and has no seed switch. Use --samples 0 for expected copying matrices without sampled donor paths");
+        } else if (release.equals(FineStructureStandaloneRuntime.COMBINER)) {
+            if (!op.equals("combine-original")) throw new IllegalArgumentException("Standalone ChromoCombine supports only combine-original");
+            if (opts.containsKey("ids")) throw new IllegalArgumentException("ChromoCombine 0.0.4 reads the headers from the original painting matrices and has no --ids flag");
         } else if (!Set.of("4.0.1", "4.1.1").contains(release) &&
                 !(release.equals("0.0.2") && (op.equals("mcmc-original") || op.equals("tree-original"))))
             throw new IllegalArgumentException("Select the original fineSTRUCTURE release 4.0.1 or 4.1.1");
@@ -92,6 +102,13 @@ final class FineStructureCli {
                 throw new IllegalArgumentException("Invalid " + key + " value");
         }
         if (op.equals("paint-original")) {
+            if (opts.containsKey("populations") || opts.containsKey("recipient-first") || opts.containsKey("recipient-last")) {
+                if (!release.equals(FineStructureStandaloneRuntime.PAINTER))
+                    throw new IllegalArgumentException("Donor populations and recipient subranges are available for standalone ChromoPainterv2");
+                int first = FollowupSupport.integer(opts,"recipient-first",0,0,Integer.MAX_VALUE);
+                int last = FollowupSupport.integer(opts,"recipient-last",0,0,Integer.MAX_VALUE);
+                if (last < first) throw new IllegalArgumentException("The last recipient precedes the first recipient");
+            }
             boolean unlinked = FollowupSupport.bool(opts,"unlinked",false);
             if (unlinked == opts.containsKey("recomb"))
                 throw new IllegalArgumentException("Choose a recombination map or explicit --unlinked true");
@@ -110,7 +127,7 @@ final class FineStructureCli {
             out.print(HELP);
             return 0;
         }
-        if (Set.of("coincidence","copying-matrix","clade-counts").contains(args[0]))
+        if (Set.of("coincidence","copying-matrix","clade-counts","calibration-factor").contains(args[0]))
             return FineStructureNativeCli.run(args,out,err);
         try {
             String name = args[0];

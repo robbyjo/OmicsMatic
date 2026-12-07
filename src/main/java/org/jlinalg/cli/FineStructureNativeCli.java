@@ -130,6 +130,7 @@ final class FineStructureNativeCli {
         Set<String> allowed = switch (op) {
             case "coincidence" -> Set.of("counts","mcmc","order-state","order-record","out");
             case "copying-matrix" -> Set.of("counts","state","record","out");
+            case "calibration-factor" -> Set.of("paintings","out");
             case "clade-counts" -> Set.of("counts","tree","focus","out");
             default -> throw new IllegalArgumentException("Unknown native operation " + op);
         };
@@ -140,6 +141,7 @@ final class FineStructureNativeCli {
                 String warning = null;
                 try {
                     if (op.equals("clade-counts")) FineStructureClades.calculate(options,stage,manifest);
+                    else if (op.equals("calibration-factor")) FineStructureCalibration.calculate(options,stage,manifest);
                     else calculate(op, options, stage, manifest);
                 } catch (NoSuchFileException missing) {
                     code[0] = 3;

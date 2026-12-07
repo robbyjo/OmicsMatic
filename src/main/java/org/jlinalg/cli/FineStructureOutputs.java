@@ -170,32 +170,65 @@ final class FineStructureOutputs {
                 throw new IOException("Recipient or donor order differs in " + suffix);
         }
         if (paint) {
-            Matrix proportions = matrix(required(dir,"paint.prop.out"),false);
+            boolean standalone = FineStructureStandaloneRuntime.PAINTER.equals(options.get("release"));
+            Matrix proportions = matrix(required(dir,standalone ? "paint.priorprobs.out" : "paint.prop.out"),false);
             if (!proportions.recipients.equals(base.recipients) || !proportions.donors.equals(base.donors))
                 throw new IOException("Painting proportions refer to a different roster");
             result.put("em_records",em(required(dir,"paint.EMprobs.out"),base.recipients,
-                    (long) FollowupSupport.integer(options,"em-iterations",0,0,Integer.MAX_VALUE) + 1));
-            required(dir,"paint.samples.out.gz");
+                    (long) FollowupSupport.integer(options,"em-iterations",0,0,Integer.MAX_VALUE) + 1,standalone));
+            if (standalone) {
+                result.put("recorded_haplotypes",standaloneSamples(required(dir,"paint.samples.out"),base.recipients,
+                    FollowupSupport.bool(options,"haploid",false) ? 1 : 2, FollowupSupport.integer(options,"samples",10,0,Integer.MAX_VALUE)));
+                required(dir,"paint.copyprobsperlocus.out.gz");
+            } else required(dir,"paint.samples.out.gz");
         } else {
             if (base.factor == null || base.factor <= 0)
                 throw new IOException("The original combined counts lack a usable positive #Cfactor. Check region coverage and painting inputs");
             result.put("cfactor",base.factor);
+            if (FineStructureStandaloneRuntime.COMBINER.equals(options.get("release")) && base.donors.size() > 1)
+                warnings.add("ChromoCombine 0.0.4 repeats the penultimate donor value in the final column of its two written regional matrices. The original estimates #Cfactor before writing these tables. Use the input paintings for regional donor values.");
             if (!base.donors.equals(base.recipients))
                 warnings.add("The combined matrix uses differing recipient and donor rosters. Clustering requires matching individuals in both axes.");
         }
         return result;
     }
 
-    private static long em(Path file, List<String> recipients, long recordsPerRecipient) throws IOException {
+    private static long standaloneSamples(Path file, List<String> recipients, int ploidy, int samples) throws IOException {
+        long seen = 0;
+        int paths = 0;
+        try (var reader = Files.newBufferedReader(file)) {
+            String header = reader.readLine();
+            if (header == null || !header.startsWith("EM_iter = ")) throw new IOException("Missing original painting sample header");
+            for (String line; (line = reader.readLine()) != null;) {
+                if (!line.startsWith("HAP ")) {
+                    int delimiter = line.indexOf(' ');
+                    if (seen == 0 || delimiter < 1 || integer(line.substring(0,delimiter),"sampled path index") != ++paths)
+                        throw new IOException("Missing or invalid sampled donor path in original painting output");
+                    continue;
+                }
+                if (seen > 0 && paths != samples) throw new IOException("Incorrect number of sampled donor paths");
+                paths = 0;
+                int hap = (int)(seen % ploidy) + 1;
+                int individual = Math.toIntExact(seen / ploidy);
+                if (individual >= recipients.size() || !line.strip().equals("HAP " + hap + " " + recipients.get(individual)))
+                    throw new IOException("Original painting sample and expected recipient order differ");
+                seen++;
+            }
+        }
+        if (paths != samples || seen != (long)recipients.size() * ploidy) throw new IOException("Missing source haplotypes in painting output");
+        return seen;
+    }
+
+    private static long em(Path file, List<String> recipients, long recordsPerRecipient, boolean standalone) throws IOException {
         int person = -1;
         long records = 0;
         try (var in = Files.newBufferedReader(file)) {
             for (String line; (line = in.readLine()) != null;) {
                 line = line.strip();
                 if (line.isEmpty()) continue;
-                if (line.startsWith("EMPAR for ")) {
+                if (standalone ? person < 0 || records == recordsPerRecipient : line.startsWith("EMPAR for ")) {
                     if (person >= 0 && records != recordsPerRecipient) throw new IOException("Incomplete original EM trajectory");
-                    if (++person >= recipients.size() || !recipients.get(person).equals(line.substring(10)))
+                    if (++person >= recipients.size() || !recipients.get(person).equals(standalone ? line : line.substring(10)))
                         throw new IOException("EM output has mismatched recipient order");
                     records = 0;
                 } else {
