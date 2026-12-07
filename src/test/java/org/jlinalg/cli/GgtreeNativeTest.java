@@ -78,6 +78,23 @@ class GgtreeNativeTest {
         doc=DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(dir.resolve("figure.svg").toFile());
         assertEquals("none",first.evaluate("//rect[@data-value='No finite values']/@fill",doc));
     }
+    @Test void unmatchedTextControlsSourceTypeButDoesNotBecomeAColorLevel() throws Exception {
+        Path tree=Files.writeString(dir.resolve("tree"),"(a:1,b:2);");
+        Path table=Files.writeString(dir.resolve("table"),"id\tvalue\na\t0\nb\t1\nunused\tunknown\n");
+        GgtreeNative.run(tree,Map.of("heatmap",table.toString(),"metadata",table.toString(),"tip-colour","value"),dir);
+        assertEquals("#F8766D",find(dir.resolve("heatmap.tsv"),"label","a")[7]);
+        assertEquals("#00BFC4",find(dir.resolve("heatmap.tsv"),"label","b")[7]);
+        var doc=DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(dir.resolve("figure.svg").toFile());
+        var xpath=javax.xml.xpath.XPathFactory.newInstance().newXPath();
+        assertEquals("#00BFC4",xpath.evaluate("//circle[@data-node='2']/@fill",doc));
+        assertEquals("0",xpath.evaluate("count(//rect[@data-value='unknown'])",doc));
+        Path mixed=Files.writeString(dir.resolve("mixed"),"id\twhole\tbool\tmixed\na\t01\tT\t1\nb\t02\tF\t1\nunused\t01\tT\tx\n");
+        GgtreeNative.run(tree,Map.of("heatmap",mixed.toString()),dir);
+        var tiles=Files.readAllLines(dir.resolve("heatmap.tsv"));
+        assertEquals("1",tiles.get(1).split("\t")[2]);
+        assertEquals("TRUE",tiles.get(3).split("\t")[2]);
+        assertEquals(tiles.get(1).split("\t")[7],tiles.get(5).split("\t")[7]);
+    }
     @Test void rejectsMultipleTreesAndConflictingLabelFlags() throws Exception {
         Path tree=Files.writeString(dir.resolve("tree"),"(a:1,b:2);(c:1,d:2);");
         assertThrows(IOException.class,()->GgtreeNative.run(tree,Map.of(),dir));

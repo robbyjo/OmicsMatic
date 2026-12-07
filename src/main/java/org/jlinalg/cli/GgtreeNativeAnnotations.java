@@ -3,6 +3,11 @@ package org.jlinalg.cli;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.math.BigDecimal;
+import java.math.MathContext;
+import java.math.RoundingMode;
+import java.util.Locale;
+import java.util.regex.Pattern;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -41,7 +46,7 @@ final class GgtreeNativeAnnotations {
         return a;
     }
 
-    private static boolean absent(String v) { return v==null || v.isEmpty() || v.equals("NA") || v.equals("NaN"); }
+    private static boolean absent(String v) { return v==null || v.isEmpty() || v.equals("NA") ; }
     private void attach(GgtreeNative.Layout layout,Map<String,String> opts,List<String> warnings) throws IOException {
         try (var table=new OmniPathTable(Path.of(opts.get("metadata")))) {
             List<String> header=table.header();
@@ -60,9 +65,12 @@ final class GgtreeNativeAnnotations {
             }
             names=List.copyOf(columns);
             Map<String,String[]> rows=new LinkedHashMap<>();
+            int color=optionColumn(columns,opts,"tip-colour"),label=optionColumn(columns,opts,"tip-label");
+            ColumnType sourceColour=new ColumnType();
             int duplicates=0;
             String[] r;
             while ((r=table.next())!=null) {
+                if (color>=0) sourceColour.observe(r[keep.get(color)]);
                 String id=r[key];
                 if (byNode && !absent(id)) {
                     try { id=Integer.toString(Integer.parseInt(id)); }
@@ -73,7 +81,6 @@ final class GgtreeNativeAnnotations {
             if (duplicates>0) warnings.add("Metadata has " + duplicates + " repeated join keys. The first matching row per tree node was retained.");
             HashSet<String> usedKeys=new HashSet<>();
             values=new String[layout.rows.length][columns.size()];
-            int color=optionColumn(columns,opts,"tip-colour"),label=optionColumn(columns,opts,"tip-label");
             String[] hues=new String[layout.rows.length];
             for (var n:layout.rows) {
                 int i=n.node()-1;
@@ -82,12 +89,12 @@ final class GgtreeNativeAnnotations {
                 if (raw!=null) { matched++;usedKeys.add(id==null?"NA":id); }
                 for (int j=0;j<columns.size();j++) values[i][j]=raw==null?"NA":raw[keep.get(j)];
                 if (label>=0) display[i]=values[i][label];
-                if (color>=0 && n.tip()) hues[i]=values[i][color];
+                if (color>=0 && n.tip()) hues[i]=sourceColour.encode(values[i][color],sourceColour.kind());
             }
             if (rows.size()>usedKeys.size()) warnings.add((rows.size()-usedKeys.size())+" metadata keys did not match a node.");
             if (color>=0) {
                 List<String> tipValues=Arrays.stream(layout.rows).filter(GgtreeNative.Row::tip).map(n -> hues[n.node()-1]).toList();
-                Scale scale=new Scale(tipValues,"#132B43","#56B1F7","#7F7F7F");
+                Scale scale=new Scale(tipValues,sourceColour.kind().numeric(),"#132B43","#56B1F7","#7F7F7F");
                 legends.add(new Legend("Tip colour · "+opts.get("tip-colour"),scale));
                 tipColours=new String[hues.length];
                 for (var n:layout.rows) if (n.tip()) tipColours[n.node()-1]=scale.colour(hues[n.node()-1]);
@@ -110,28 +117,37 @@ final class GgtreeNativeAnnotations {
             for (String s:header.subList(1,header.size()))
                 if (List.of("y","lab").contains(s)) throw new IOException("Rename heatmap field " + s + " reserved by gheatmap");
             Map<String,String[]> rows=new HashMap<>();
+            ColumnType[] sourceTypes=new ColumnType[header.size()];
+            Arrays.setAll(sourceTypes,i -> new ColumnType());
             String[] r;
             while ((r=source.next())!=null) {
+                for (int col=1;col<r.length;col++) sourceTypes[col].observe(r[col]);
                 if (r[0].isEmpty() || rows.putIfAbsent(r[0],r)!=null) throw new IOException("Heatmap row names must be nonempty and unique: " + r[0]);
             }
             var tips=Arrays.stream(layout.rows).filter(GgtreeNative.Row::tip).sorted(Comparator.comparingDouble(GgtreeNative.Row::y)).toList();
             double width=GgtreeNative.number(opts,"width",1)*(layout.maxX-layout.minX)/(header.size()-1);
             if (width<0 || !Double.isFinite(width)) throw new IOException("Heatmap tile width must be finite and nonnegative");
             double start=layout.tipMaxX+GgtreeNative.number(opts,"offset",0);
+            Kind gathered=Kind.LOGICAL;
+            for (int col=1;col<header.size();col++)
+                if (sourceTypes[col].kind().ordinal()>gathered.ordinal()) gathered=sourceTypes[col].kind();
             List<String> training=new ArrayList<>();
             int matchedTips=0;
             for (var tip:tips) {
                 String[] raw=rows.get(tip.label());
-                if (raw!=null) { matchedTips++;training.addAll(Arrays.asList(raw).subList(1,raw.length)); }
+                if (raw!=null) {
+                    matchedTips++;
+                    for (int col=1;col<header.size();col++) training.add(sourceTypes[col].encode(raw[col],gathered));
+                }
             }
             if (matchedTips<tips.size()) warnings.add((tips.size()-matchedTips)+" tips have no heatmap row. Their tiles retain missing values.");
             if (matchedTips<rows.size()) warnings.add((rows.size()-matchedTips)+" heatmap row names did not match tips.");
-            Scale scale=new Scale(training,"#00FF00","#FF0000","none");
+            Scale scale=new Scale(training,gathered.numeric(),"#00FF00","#FF0000","none");
             if (matchedTips<tips.size()) scale.hasMissing=true;
             legends.add(new Legend("Heatmap value",scale));
             for (int col=1;col<header.size();col++) for (var tip:tips) {
                 String[] raw=rows.get(tip.label());
-                String value=raw==null || absent(raw[col])?"NA":raw[col];
+                String value=raw==null?"NA":sourceTypes[col].encode(raw[col],gathered);
                 tiles.add(new Tile(tip.label(),header.get(col),value,start+col*width,tip.y(),width,1,scale.colour(value)));
             }
         }
@@ -145,13 +161,69 @@ final class GgtreeNativeAnnotations {
         }
     }
 
+    private enum Kind {
+        LOGICAL,INTEGER,REAL,TEXT;
+        boolean numeric() { return this==INTEGER || this==REAL; }
+    }
+
+    /** R read.delim infers each whole source column, then tidyr gathers using the common type. */
+    private static final class ColumnType {
+        private static final Pattern INTEGER=Pattern.compile("[+-]?[0-9]+");
+        private static final MathContext DIGITS=new MathContext(15,RoundingMode.HALF_EVEN);
+        boolean logical=true,integer=true,real=true;
+
+        void observe(String raw) {
+            if (absent(raw)) return;
+            String s=raw.strip();
+            logical &= s.equals("T") || s.equals("TRUE") || s.equals("F") || s.equals("FALSE");
+            if (integer) {
+                try { integer=INTEGER.matcher(s).matches() && Integer.parseInt(s)!=Integer.MIN_VALUE; }
+                catch (NumberFormatException e) { integer=false; }
+            }
+            if (real) {
+                try { GgraphGradient.value(s); }
+                catch (NumberFormatException e) { real=false; }
+            }
+        }
+        Kind kind() { return logical?Kind.LOGICAL:integer?Kind.INTEGER:real?Kind.REAL:Kind.TEXT; }
+
+        String encode(String raw,Kind gathered) {
+            if (absent(raw)) return "NA";
+            String s=raw.strip();
+            return switch (kind()) {
+                case TEXT -> raw;
+                case LOGICAL -> {
+                    boolean yes=s.equals("TRUE") || s.equals("T");
+                    yield gathered.numeric()?(yes?"1":"0"):(yes?"TRUE":"FALSE");
+                }
+                case INTEGER -> Integer.toString(Integer.parseInt(s));
+                case REAL -> {
+                    double x=GgraphGradient.value(s);
+                    if (Double.isNaN(x)) yield "NA";
+                    if (!Double.isFinite(x)) yield x>0?"Inf":"-Inf";
+                    yield gathered==Kind.TEXT?rCharacter(x):s;
+                }
+            };
+        }
+        private static String rCharacter(double x) {
+            if (x==0) return "0";
+            BigDecimal n=new BigDecimal(x,DIGITS).stripTrailingZeros();
+            int exponent=n.precision()-n.scale()-1;
+            String scientific=n.movePointLeft(exponent).toPlainString()
+                    +String.format(Locale.ROOT,"e%+03d",exponent);
+            String plain=n.toPlainString();
+            return plain.length()<=scientific.length()?plain:scientific;
+        }
+    }
+
     static final class Scale {
         final Map<String,String> levels=new LinkedHashMap<>();
         final GgraphGradient.Lab low,high;
         final String missing;
         double min=Double.POSITIVE_INFINITY,max=Double.NEGATIVE_INFINITY;
         boolean continuous=true,hasMissing;
-        Scale(List<String> values,String low,String high,String missing) {
+        Scale(List<String> values,boolean numericSource,String low,String high,String missing) {
+            continuous=numericSource;
             this.low=GgraphGradient.Lab.from(low);this.high=GgraphGradient.Lab.from(high);this.missing=missing;
             TreeSet<String> categories=new TreeSet<>();
             for (String s:values) {
