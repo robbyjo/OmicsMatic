@@ -16,6 +16,7 @@ public final class XYPlotBuilder {
     private final List<Layer> layers = new ArrayList<>();
     private PlotOptions options = PlotOptions.defaults();
     private java.util.function.Function<Double,String> xAxisFormatter;
+    private java.util.function.Function<Double,String> yAxisFormatter;
 
     public XYPlotBuilder options(PlotOptions value) {
         options = Objects.requireNonNull(value);
@@ -25,6 +26,12 @@ public final class XYPlotBuilder {
     /** Formats displayed x-axis ticks, without changing series coordinates. */
     public XYPlotBuilder xAxisFormatter(java.util.function.Function<Double,String> formatter) {
         xAxisFormatter=Objects.requireNonNull(formatter);return this;
+    }
+
+    /** Formats displayed y-axis ticks without changing the data. */
+    public XYPlotBuilder yAxisFormatter(java.util.function.Function<Double,String> formatter) {
+        yAxisFormatter = Objects.requireNonNull(formatter);
+        return this;
     }
 
     public XYPlotBuilder points(String name, double[] x, double[] y) {
@@ -99,6 +106,7 @@ public final class XYPlotBuilder {
         }
         PlotSupport.style(chart, options, layers.size() > 1);
         if(xAxisFormatter!=null)chart.setCustomXAxisTickLabelsFormatter(xAxisFormatter);
+        if (yAxisFormatter != null) chart.setCustomYAxisTickLabelsFormatter(yAxisFormatter);
         return new Plot(chart);
     }
 
