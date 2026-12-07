@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "producer_sha256": "55a077a17b7e37158a3b8aeed14735cada8830c289553774862a7513924591a9",
+  "inputs": "Anonymous method-control scalar and category logs",
+  "original_reference": "Tracer 1.7.2",
+  "cases": [
+    {
+      "case": "defaults",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "explicit-burn",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "combined",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "copied-input",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "missing",
+      "exit_code": 3,
+      "passed": true
+    },
+    {
+      "case": "excess-burn",
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "case": "irregular",
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "case": "duplicated-chain",
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "case": "preexisting-output",
+      "exit_code": 2,
+      "passed": true
+    }
+  ],
+  "complete_scalar_ess": 3.0,
+  "complete_scalar_act": 16.666666666666668,
+  "combined_conflicting_category_omitted": true,
+  "nonfinite_samples_retained_and_flagged": true,
+  "constant_ess_unavailable": true,
+  "separately_named_identical_chain_warning_verified": true,
+  "all_source_hashes_unchanged": true
+}
