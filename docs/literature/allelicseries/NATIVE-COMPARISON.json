@@ -1,0 +1,1208 @@
+{
+  "jar_sha256": "c32b255cba1dafb3f27bf6c70a7d90420ca1ee2db99949c062400ccf0f58f01f",
+  "unique_native_analyses": 31,
+  "profiles": {
+    "0.1.1.2-mouse-full": {
+      "exit": 0,
+      "effect_sha256": "1027365c1f96d2605bb589852a652506a7762b7c6484c3be3fe98511a589ee56",
+      "ld_sha256": "5207e2a7a1bc1f0bc78363d80f5154152179bb4362b97e7aefd0dc772fb6eb5d",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 2.649562899583917e-25,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 3.3914405114674135e-23,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 3.3306690738754696e-16,
+          "log10": 5.675643652836015e-07,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 3.108444753932796e-17,
+          "log10": 1.1295757751383917e-07,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 1.7763568394002505e-15
+    },
+    "0.1.1.2-mouse-independent": {
+      "exit": 0,
+      "effect_sha256": "a8a534a82ec4cd0cffb43265a427db261fc3b5609b82565317d0905461136f8f",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.5753932502818685e-29,
+          "log10": 7.105427357601002e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 4.0059342843254506e-32,
+          "log10": 1.0658141036401503e-14,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.0222264416065976e-33,
+          "log10": 0.0,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.440892098500626e-16
+    },
+    "0.1.1.2-mouse-ld_only": {
+      "exit": 0,
+      "effect_sha256": "a8a534a82ec4cd0cffb43265a427db261fc3b5609b82565317d0905461136f8f",
+      "ld_sha256": "5207e2a7a1bc1f0bc78363d80f5154152179bb4362b97e7aefd0dc772fb6eb5d",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 2.649562899583917e-25,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 3.3914405114674135e-23,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 1.1324274851176597e-14,
+          "log10": 2.090760842321515e-05,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 1.4040807702410076e-15,
+          "log10": 5.202117021596564e-06,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 1.7763568394002505e-15
+    },
+    "0.1.1.2-mouse-maf_only": {
+      "exit": 0,
+      "effect_sha256": "1027365c1f96d2605bb589852a652506a7762b7c6484c3be3fe98511a589ee56",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.5753932502818685e-29,
+          "log10": 7.105427357601002e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 3.370377402677663e-32,
+          "log10": 1.4210854715202004e-14,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 4.044452883213195e-33,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.440892098500626e-16
+    },
+    "0.1.1.2-mouse-tuned": {
+      "exit": 0,
+      "effect_sha256": "1027365c1f96d2605bb589852a652506a7762b7c6484c3be3fe98511a589ee56",
+      "ld_sha256": "5207e2a7a1bc1f0bc78363d80f5154152179bb4362b97e7aefd0dc772fb6eb5d",
+      "options": [
+        "--weights",
+        "1,3,7",
+        "--eps",
+        "0.75",
+        "--lambda",
+        "0.9,1.1,1.25",
+        "--pval-weights",
+        "0.3,0.2,0.5"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 2.649562899583917e-25,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.319868030996932e-20,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 1.0078129786229412e-13,
+          "log10": 3.4412028071528766e-07,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 5.3585018575126556e-20,
+          "log10": 1.7743495561717282e-10,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 1.7763568394002505e-15
+    },
+    "0.1.1.2-vignette-four-full": {
+      "exit": 0,
+      "effect_sha256": "911049136dd07b06fad427fe769e24fd28bc823649e53d5259afc840b55d2203",
+      "ld_sha256": "b057a855f0e96c0b897f5352841efec542e1038d9329d5f03b5d5f9e1e9ae434",
+      "options": [
+        "--weights",
+        "1,2,3,4"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 6.844026213814747e-19,
+          "log10": 5.329070518200751e-15,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.658681209898652e-20,
+          "log10": 4.440892098500626e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 2.4868995751603507e-14,
+          "log10": 2.8674396190808693e-11,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.5854833681990264e-17,
+          "log10": 6.545874953189923e-13,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 5,
+      "max_abs_effect_or_se": 6.245004513516506e-17
+    },
+    "0.1.1.2-vignette-four-independent": {
+      "exit": 0,
+      "effect_sha256": "232d703b75a77b3a4565971096fd229aa96005d820a025369200ee3b4116e54a",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3,4"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.202285662861181e-20,
+          "log10": 2.6645352591003757e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 4.107825191113079e-15,
+          "log10": 2.3592683362494427e-11,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 9.146939390809739e-17,
+          "log10": 2.4868995751603507e-12,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 5,
+      "max_abs_effect_or_se": 0
+    },
+    "0.1.1.2-vignette-four-ld_only": {
+      "exit": 0,
+      "effect_sha256": "232d703b75a77b3a4565971096fd229aa96005d820a025369200ee3b4116e54a",
+      "ld_sha256": "b057a855f0e96c0b897f5352841efec542e1038d9329d5f03b5d5f9e1e9ae434",
+      "options": [
+        "--weights",
+        "1,2,3,4"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 6.844026213814747e-19,
+          "log10": 5.329070518200751e-15,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.658681209898652e-20,
+          "log10": 4.440892098500626e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 4.884981308350689e-15,
+          "log10": 2.8182789435504674e-11,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 1.0810512099217184e-16,
+          "log10": 2.9833913117727207e-12,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 5,
+      "max_abs_effect_or_se": 6.245004513516506e-17
+    },
+    "0.1.1.2-vignette-four-maf_only": {
+      "exit": 0,
+      "effect_sha256": "911049136dd07b06fad427fe769e24fd28bc823649e53d5259afc840b55d2203",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3,4"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.202285662861181e-20,
+          "log10": 2.6645352591003757e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 2.9976021664879227e-15,
+          "log10": 3.3169023083701177e-12,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.9375102610779136e-18,
+          "log10": 7.283063041541027e-14,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 5,
+      "max_abs_effect_or_se": 0
+    },
+    "0.1.1.2-vignette-genotype-full": {
+      "exit": 0,
+      "effect_sha256": "21bcdc80b07afdaec05dfe3978e5952457bad8cfde4f6616b94135ca049dc464",
+      "ld_sha256": "d852d7c74bb5d9c71a7a1e0e7034d480c45def550d28d384e27329e66fc5b11f",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 5.551115123125783e-17,
+          "log10": 3.3306690738754696e-16,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 8.326672684688674e-16,
+          "log10": 4.6629367034256575e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 1.3322676295501878e-15,
+          "log10": 1.0436096431476471e-14,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 1.1518563880486e-15,
+          "log10": 7.327471962526033e-15,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 1.6653345369377348e-16
+    },
+    "0.1.1.2-vignette-genotype-independent": {
+      "exit": 0,
+      "effect_sha256": "7f5a96fd2acc7c837712d8709b3c4971db40ba5869447121606c5910bead0f9a",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.2551405187698492e-17,
+          "log10": 1.1102230246251565e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 2.4424906541753444e-15,
+          "log10": 2.9976021664879227e-14,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 1.6653345369377348e-16,
+          "log10": 5.995204332975845e-15,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.163336342344337e-17
+    },
+    "0.1.1.2-vignette-genotype-ld_only": {
+      "exit": 0,
+      "effect_sha256": "7f5a96fd2acc7c837712d8709b3c4971db40ba5869447121606c5910bead0f9a",
+      "ld_sha256": "d852d7c74bb5d9c71a7a1e0e7034d480c45def550d28d384e27329e66fc5b11f",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 5.551115123125783e-17,
+          "log10": 3.3306690738754696e-16,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 8.326672684688674e-16,
+          "log10": 4.6629367034256575e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 1.1102230246251565e-16,
+          "log10": 3.3306690738754696e-16,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 4.3021142204224816e-16,
+          "log10": 1.7763568394002505e-15,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 1.6653345369377348e-16
+    },
+    "0.1.1.2-vignette-genotype-maf_only": {
+      "exit": 0,
+      "effect_sha256": "21bcdc80b07afdaec05dfe3978e5952457bad8cfde4f6616b94135ca049dc464",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.2551405187698492e-17,
+          "log10": 1.1102230246251565e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 1.1102230246251565e-16,
+          "log10": 1.5543122344752192e-15,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.949029909160572e-17,
+          "log10": 1.1102230246251565e-15,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.163336342344337e-17
+    },
+    "0.1.1.2-vignette-three-full": {
+      "exit": 0,
+      "effect_sha256": "0245691e7fba14862ee00a669d9a1b4378033ca7a37803e8a070fb76b67f9257",
+      "ld_sha256": "4ca5e7d02f10158ed30917b9f63a88aa83868ad08e5c07a7776afe63b61addf8",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 6.72084247699335e-25,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.497794580757088e-24,
+          "log10": 7.105427357601002e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 6.217248937900877e-15,
+          "log10": 5.468613117898258e-09,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.950760040129788e-21,
+          "log10": 2.6645352591003757e-12,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.5102810375396984e-17
+    },
+    "0.1.1.2-vignette-three-independent": {
+      "exit": 0,
+      "effect_sha256": "9b6bd6b4e9dcca1a109ba3a41988a47e44d779f56601286964e44b29ca4a47ec",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.274746684520826e-24,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 2.3314683517128287e-15,
+          "log10": 5.446067508074748e-08,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 1.042683082409324e-18,
+          "log10": 8.145484287069849e-10,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 3.469446951953614e-18
+    },
+    "0.1.1.2-vignette-three-ld_only": {
+      "exit": 0,
+      "effect_sha256": "9b6bd6b4e9dcca1a109ba3a41988a47e44d779f56601286964e44b29ca4a47ec",
+      "ld_sha256": "4ca5e7d02f10158ed30917b9f63a88aa83868ad08e5c07a7776afe63b61addf8",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 6.72084247699335e-25,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.497794580757088e-24,
+          "log10": 7.105427357601002e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.5102810375396984e-17
+    },
+    "0.1.1.2-vignette-three-maf_only": {
+      "exit": 0,
+      "effect_sha256": "0245691e7fba14862ee00a669d9a1b4378033ca7a37803e8a070fb76b67f9257",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.274746684520826e-24,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 3.1086244689504383e-15,
+          "log10": 3.3327669513028013e-09,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 3.0140393569900946e-21,
+          "log10": 2.3216983890961274e-12,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 3.469446951953614e-18
+    },
+    "0.1.1.2-vignette-three-alternative": {
+      "exit": 0,
+      "effect_sha256": "0245691e7fba14862ee00a669d9a1b4378033ca7a37803e8a070fb76b67f9257",
+      "ld_sha256": "4ca5e7d02f10158ed30917b9f63a88aa83868ad08e5c07a7776afe63b61addf8",
+      "options": [
+        "--weights",
+        "1,4,9"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 6.72084247699335e-25,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 1.8417693326376007e-25,
+          "log10": 7.105427357601002e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 3.885780586188048e-15,
+          "log10": 4.414541265873595e-08,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.0276070894750024e-21,
+          "log10": 2.254907371934678e-11,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.5102810375396984e-17
+    },
+    "0.1.1.5-mouse-full": {
+      "exit": 0,
+      "effect_sha256": "1027365c1f96d2605bb589852a652506a7762b7c6484c3be3fe98511a589ee56",
+      "ld_sha256": "5207e2a7a1bc1f0bc78363d80f5154152179bb4362b97e7aefd0dc772fb6eb5d",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 2.649562899583917e-25,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 3.3914405114674135e-23,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 3.3306690738754696e-16,
+          "log10": 5.675643652836015e-07,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 3.108444753932796e-17,
+          "log10": 1.1295757751383917e-07,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 1.7763568394002505e-15
+    },
+    "0.1.1.5-mouse-independent": {
+      "exit": 0,
+      "effect_sha256": "a8a534a82ec4cd0cffb43265a427db261fc3b5609b82565317d0905461136f8f",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.5753932502818685e-29,
+          "log10": 7.105427357601002e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 4.0059342843254506e-32,
+          "log10": 1.0658141036401503e-14,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.0222264416065976e-33,
+          "log10": 0.0,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.440892098500626e-16
+    },
+    "0.1.1.5-mouse-ld_only": {
+      "exit": 0,
+      "effect_sha256": "a8a534a82ec4cd0cffb43265a427db261fc3b5609b82565317d0905461136f8f",
+      "ld_sha256": "5207e2a7a1bc1f0bc78363d80f5154152179bb4362b97e7aefd0dc772fb6eb5d",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 2.649562899583917e-25,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 3.3914405114674135e-23,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 1.1324274851176597e-14,
+          "log10": 2.090760842321515e-05,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 1.4040807702410076e-15,
+          "log10": 5.202117021596564e-06,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 1.7763568394002505e-15
+    },
+    "0.1.1.5-mouse-maf_only": {
+      "exit": 0,
+      "effect_sha256": "1027365c1f96d2605bb589852a652506a7762b7c6484c3be3fe98511a589ee56",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.5753932502818685e-29,
+          "log10": 7.105427357601002e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 3.370377402677663e-32,
+          "log10": 1.4210854715202004e-14,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 4.044452883213195e-33,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.440892098500626e-16
+    },
+    "0.1.1.5-mouse-tuned": {
+      "exit": 0,
+      "effect_sha256": "1027365c1f96d2605bb589852a652506a7762b7c6484c3be3fe98511a589ee56",
+      "ld_sha256": "5207e2a7a1bc1f0bc78363d80f5154152179bb4362b97e7aefd0dc772fb6eb5d",
+      "options": [
+        "--weights",
+        "1,3,7",
+        "--eps",
+        "0.75",
+        "--lambda",
+        "0.9,1.1,1.25",
+        "--pval-weights",
+        "0.3,0.2,0.5"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 2.649562899583917e-25,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.319868030996932e-20,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 1.0078129786229412e-13,
+          "log10": 3.4412028071528766e-07,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 5.3585018575126556e-20,
+          "log10": 1.7743495561717282e-10,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 1.7763568394002505e-15
+    },
+    "0.1.1.5-vignette-four-full": {
+      "exit": 0,
+      "effect_sha256": "5afe0064440e43d70012b5e22d06e3eed2d3681dee82c50d6d3eb2743957b50a",
+      "ld_sha256": "cf97d329580b1e732be952e2d42ab50f8aea9747c091a7dfe04c58d70cb5fc48",
+      "options": [
+        "--weights",
+        "1,2,3,4"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 6.844026213814747e-19,
+          "log10": 5.329070518200751e-15,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.658681209898652e-20,
+          "log10": 4.440892098500626e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 2.4868995751603507e-14,
+          "log10": 2.8674396190808693e-11,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.5854833681990264e-17,
+          "log10": 6.545874953189923e-13,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 5,
+      "max_abs_effect_or_se": 6.245004513516506e-17
+    },
+    "0.1.1.5-vignette-four-independent": {
+      "exit": 0,
+      "effect_sha256": "c7bb0de5a55b1ec253455acc0d5dd963368da060c2803b5535b89a2845d2bd8d",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3,4"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.202285662861181e-20,
+          "log10": 2.6645352591003757e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 4.107825191113079e-15,
+          "log10": 2.3592683362494427e-11,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 9.146939390809739e-17,
+          "log10": 2.4868995751603507e-12,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 5,
+      "max_abs_effect_or_se": 0
+    },
+    "0.1.1.5-vignette-four-ld_only": {
+      "exit": 0,
+      "effect_sha256": "c7bb0de5a55b1ec253455acc0d5dd963368da060c2803b5535b89a2845d2bd8d",
+      "ld_sha256": "cf97d329580b1e732be952e2d42ab50f8aea9747c091a7dfe04c58d70cb5fc48",
+      "options": [
+        "--weights",
+        "1,2,3,4"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 6.844026213814747e-19,
+          "log10": 5.329070518200751e-15,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.658681209898652e-20,
+          "log10": 4.440892098500626e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 4.884981308350689e-15,
+          "log10": 2.8182789435504674e-11,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 1.0810512099217184e-16,
+          "log10": 2.9833913117727207e-12,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 5,
+      "max_abs_effect_or_se": 6.245004513516506e-17
+    },
+    "0.1.1.5-vignette-four-maf_only": {
+      "exit": 0,
+      "effect_sha256": "5afe0064440e43d70012b5e22d06e3eed2d3681dee82c50d6d3eb2743957b50a",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3,4"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.202285662861181e-20,
+          "log10": 2.6645352591003757e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 2.9976021664879227e-15,
+          "log10": 3.3169023083701177e-12,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.9375102610779136e-18,
+          "log10": 7.283063041541027e-14,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 5,
+      "max_abs_effect_or_se": 0
+    },
+    "0.1.1.5-vignette-genotype-full": {
+      "exit": 0,
+      "effect_sha256": "68f00af749b622bce5ece22233cf0c1d5bddb65a496e7e543bd67664aeb2762d",
+      "ld_sha256": "698759e699e7441f6b3019f0ccdf655c7cd09dfb76efd641bece35ec5acd2e19",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 5.551115123125783e-17,
+          "log10": 3.3306690738754696e-16,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 8.326672684688674e-16,
+          "log10": 4.6629367034256575e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 1.3322676295501878e-15,
+          "log10": 1.0436096431476471e-14,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 1.1518563880486e-15,
+          "log10": 7.327471962526033e-15,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 1.6653345369377348e-16
+    },
+    "0.1.1.5-vignette-genotype-independent": {
+      "exit": 0,
+      "effect_sha256": "65064b4d6c16dc5600537c565f0d64e38e0007fe233da6406ae31da5186bbd0a",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.2551405187698492e-17,
+          "log10": 1.1102230246251565e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 2.4424906541753444e-15,
+          "log10": 2.9976021664879227e-14,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 1.6653345369377348e-16,
+          "log10": 5.995204332975845e-15,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.163336342344337e-17
+    },
+    "0.1.1.5-vignette-genotype-ld_only": {
+      "exit": 0,
+      "effect_sha256": "65064b4d6c16dc5600537c565f0d64e38e0007fe233da6406ae31da5186bbd0a",
+      "ld_sha256": "698759e699e7441f6b3019f0ccdf655c7cd09dfb76efd641bece35ec5acd2e19",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 5.551115123125783e-17,
+          "log10": 3.3306690738754696e-16,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 8.326672684688674e-16,
+          "log10": 4.6629367034256575e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 1.1102230246251565e-16,
+          "log10": 3.3306690738754696e-16,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 4.3021142204224816e-16,
+          "log10": 1.7763568394002505e-15,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 1.6653345369377348e-16
+    },
+    "0.1.1.5-vignette-genotype-maf_only": {
+      "exit": 0,
+      "effect_sha256": "68f00af749b622bce5ece22233cf0c1d5bddb65a496e7e543bd67664aeb2762d",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.2551405187698492e-17,
+          "log10": 1.1102230246251565e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 1.1102230246251565e-16,
+          "log10": 1.5543122344752192e-15,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.949029909160572e-17,
+          "log10": 1.1102230246251565e-15,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.163336342344337e-17
+    },
+    "0.1.1.5-vignette-three-full": {
+      "exit": 0,
+      "effect_sha256": "6772d69dc4db321315a48cdf03b6329aa9742b10068dbd3277ac5bea08efc1da",
+      "ld_sha256": "379ded26fc7bedb1f0b8891adab02e1be9728340e858b98af10f1654f021be28",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 6.72084247699335e-25,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.497794580757088e-24,
+          "log10": 7.105427357601002e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 6.217248937900877e-15,
+          "log10": 5.468613117898258e-09,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.950760040129788e-21,
+          "log10": 2.6645352591003757e-12,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.5102810375396984e-17
+    },
+    "0.1.1.5-vignette-three-independent": {
+      "exit": 0,
+      "effect_sha256": "cd699da25801039fc2650a165e7951fa4cdbff4d8c2c283a68e1be03d5175d29",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.274746684520826e-24,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 2.3314683517128287e-15,
+          "log10": 5.446067508074748e-08,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 1.042683082409324e-18,
+          "log10": 8.145484287069849e-10,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 3.469446951953614e-18
+    },
+    "0.1.1.5-vignette-three-ld_only": {
+      "exit": 0,
+      "effect_sha256": "cd699da25801039fc2650a165e7951fa4cdbff4d8c2c283a68e1be03d5175d29",
+      "ld_sha256": "379ded26fc7bedb1f0b8891adab02e1be9728340e858b98af10f1654f021be28",
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 6.72084247699335e-25,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 4.497794580757088e-24,
+          "log10": 7.105427357601002e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.5102810375396984e-17
+    },
+    "0.1.1.5-vignette-three-maf_only": {
+      "exit": 0,
+      "effect_sha256": "6772d69dc4db321315a48cdf03b6329aa9742b10068dbd3277ac5bea08efc1da",
+      "ld_sha256": null,
+      "options": [
+        "--weights",
+        "1,2,3"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 0.0,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 2.274746684520826e-24,
+          "log10": 3.552713678800501e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 3.1086244689504383e-15,
+          "log10": 3.3327669513028013e-09,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 3.0140393569900946e-21,
+          "log10": 2.3216983890961274e-12,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 3.469446951953614e-18
+    },
+    "0.1.1.5-vignette-three-alternative": {
+      "exit": 0,
+      "effect_sha256": "6772d69dc4db321315a48cdf03b6329aa9742b10068dbd3277ac5bea08efc1da",
+      "ld_sha256": "379ded26fc7bedb1f0b8891adab02e1be9728340e858b98af10f1654f021be28",
+      "options": [
+        "--weights",
+        "1,4,9"
+      ],
+      "p_values": {
+        "baseline": {
+          "absolute": 6.72084247699335e-25,
+          "log10": 0.0,
+          "matching_zero": true
+        },
+        "sum_count": {
+          "absolute": 1.8417693326376007e-25,
+          "log10": 7.105427357601002e-15,
+          "matching_zero": true
+        },
+        "allelic_skat": {
+          "absolute": 3.885780586188048e-15,
+          "log10": 4.414541265873595e-08,
+          "matching_zero": true
+        },
+        "omni": {
+          "absolute": 2.0276070894750024e-21,
+          "log10": 2.254907371934678e-11,
+          "matching_zero": true
+        }
+      },
+      "effect_rows": 4,
+      "max_abs_effect_or_se": 4.5102810375396984e-17
+    }
+  },
+  "status": "PASS",
+  "disagreements": []
+}
