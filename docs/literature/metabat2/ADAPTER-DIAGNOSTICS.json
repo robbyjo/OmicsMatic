@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "producer_sha256": "a38fd73c5c083669610a329b02ee8fdba087788e0185beb01a79557f96783c1d",
+  "release": "2.12.1",
+  "source_commit": "37db58fe3fda88f118dfdf18899d953eeac8e852",
+  "fixture_scope": "Neutral synthetic alignment and composition controls, independent of the six environmental original comparisons.",
+  "cases": [
+    {
+      "case": "missing-runtime",
+      "operation": "bin-original",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "status": "skipped",
+      "warning_checked": "SKIP3"
+    },
+    {
+      "case": "wrong-release",
+      "operation": "bin-original",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "status": "skipped",
+      "warning_checked": "authenticated"
+    },
+    {
+      "case": "missing-bam",
+      "operation": "depth-original",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "status": "skipped",
+      "warning_checked": "BAM"
+    },
+    {
+      "case": "bad-threshold",
+      "operation": "bin-original",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "status": "failed",
+      "warning_checked": "min-contig"
+    },
+    {
+      "case": "wrong-reference",
+      "operation": "depth-original",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "status": "failed",
+      "warning_checked": "reference identifiers"
+    },
+    {
+      "case": "genuine-unsorted-bam",
+      "operation": "depth-original",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "status": "failed",
+      "warning_checked": "exited",
+      "original_sort_diagnostic": true
+    },
+    {
+      "case": "real-jgi-depth",
+      "operation": "depth-original",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "status": "completed",
+      "warning_checked": null,
+      "data_rows": 2
+    },
+    {
+      "case": "genuine-zero-depth",
+      "operation": "depth-original",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "status": "completed-with-warnings",
+      "warning_checked": "no positive",
+      "all_reported_depths_zero": true
+    },
+    {
+      "case": "genuine-undefined-variance",
+      "operation": "depth-original",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "status": "completed-with-warnings",
+      "warning_checked": "undefined sample variance",
+      "original_variance_token": "-nan"
+    },
+    {
+      "case": "variance-free-bin-input",
+      "operation": "bin-original",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "status": "failed",
+      "warning_checked": "mean/variance"
+    },
+    {
+      "case": "genuine-zero-bins",
+      "operation": "bin-original",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "status": "completed-with-warnings",
+      "warning_checked": "zero bins",
+      "original_saved_membership_present": false,
+      "emitted_bins": 0
+    }
+  ],
+  "count": 11
+}

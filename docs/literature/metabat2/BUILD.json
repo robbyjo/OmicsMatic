@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "ac54688eb97bd1a4d947ce92b683d5ce7f276abc",
+  "jar_sha256": "a38fd73c5c083669610a329b02ee8fdba087788e0185beb01a79557f96783c1d",
+  "jar_bytes": 251921275,
+  "implementation_files": {
+    "src/main/java/org/jlinalg/cli/MetaBatCli.java": "bc5b85af0c9410b8ac6b3c729afb05234db41d327aad609ea30c67d15daac59d",
+    "src/main/java/org/jlinalg/cli/MetaBatDepth.java": "ebbcb9a68d314c6b9deace2f5ec9ae52356f83607cdfcde91642a58af2b6e142",
+    "src/main/java/org/jlinalg/cli/MetaBatNative.java": "87c233262f23b3e53b17dc1ce93b08e7c041e9c3b5d2cdaf404b35caf279528b",
+    "src/main/java/org/jlinalg/cli/MetaBatOriginal.java": "b32ed4eb14ce145791afd2fceb72a91730c4629e6590937e440bbab13a861d09",
+    "src/main/java/org/jlinalg/cli/MetaBatOriginalFiles.java": "902ab4a36e0c1d2177cec7813047be6a8acd552e0807b5af4caddaa018ac853c",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "8d971e329fa49768cd8be137d099e33f78ae88f84bd640d00028b9da7962c3e5",
+    "src/test/java/org/jlinalg/cli/MetaBatCliTest.java": "633ef44067c6f6835f3bb470afeb17c60d84100d1d758af0e19e4aef41a453f7",
+    "src/test/java/org/jlinalg/cli/MetaBatNativeTest.java": "5e19ffd5f5ed885c48d65ed9d3f821494f8b9077f611c71e3b722255d7a86e8e",
+    "src/main/resources/META-INF/licenses/MetaBAT-2.12.1.txt": "e9cb9902608a90e413bb4a9a7bcd19c36fa6ff9dd7db86285e0f22f6f7307c91"
+  },
+  "packaged_entry_sha256": {
+    "org/jlinalg/cli/JLinAlgCli.class": "35f174210f217b7e51dbe157349d3d3b95426b277c086ec68f33ce2bcb1b780c",
+    "org/jlinalg/cli/MetaBatCli.class": "03188a91d3fddfe54aa077826a51de911c18550d98a0ef459b5b7f020cdb02a1",
+    "org/jlinalg/cli/MetaBatDepth$1.class": "83cbc8fd60d39289e4a2e91f1f15af0b41ba9c2918682282a909d41b0de82cee",
+    "org/jlinalg/cli/MetaBatDepth$Contig.class": "693af7da183c5ee492871fcac8ebcbf158e3cfeb0182d32339c3f6e4bc8c2348",
+    "org/jlinalg/cli/MetaBatDepth$Options.class": "95b5cf618b0cd20d6c79a7b173df8a35b0bbcbd71744700366bafe1b4cf3ef6a",
+    "org/jlinalg/cli/MetaBatDepth$ReadStats.class": "f2fc47c9c4696eb2deb63a43706f7b59bc5060f27ef8b6522b6e42a263c69183",
+    "org/jlinalg/cli/MetaBatDepth$Sample.class": "19401f553a31c7b79cdaac81f9c63b18805b74b6561f29b3fb418577a4321d3d",
+    "org/jlinalg/cli/MetaBatDepth.class": "149f1abb342a42821f143b45ecbf9a1b941631aae50ea221e46ad1ae54f6922f",
+    "org/jlinalg/cli/MetaBatNative$Depth.class": "20eb2df2f35e357938e638ea0d452f668db7292696ab001a2634431a17820420",
+    "org/jlinalg/cli/MetaBatNative$Inputs.class": "5695be48ad04fe5788b2451fc157735f01fc20e959f1e97924a400d3fbb11937",
+    "org/jlinalg/cli/MetaBatNative$NamedPath.class": "32810151b5ddd384ff1a544619b2b3555ceff903c429d9d8af2269af7fdacbd6",
+    "org/jlinalg/cli/MetaBatNative.class": "86340e11f38ea5a37aa364492d7f237423acef1ef681b185ca42c61dc16288a2",
+    "org/jlinalg/cli/MetaBatOriginal.class": "f56ebb82b19d8ee58c16871d38223ef8649b81b5fe8236f0a749ee76f597052c",
+    "org/jlinalg/cli/MetaBatOriginalFiles$BamInfo.class": "c7b32ad5b47eb299ff58c7840d3f2be4098e6c169baac0d340e9c2caaa6d4168",
+    "org/jlinalg/cli/MetaBatOriginalFiles$Contig.class": "eb5abd08bc0dcfa798b4a31763f6bb8a6a9a3bbd7e288a34fe692aa7e84233b1",
+    "org/jlinalg/cli/MetaBatOriginalFiles.class": "9077b90fee88b46717e98fd65d0ac693b9be11f3bba85cd8cec11ea70afc52ff"
+  },
+  "packaged_notice": {
+    "META-INF/licenses/MetaBAT-2.12.1.txt": "e9cb9902608a90e413bb4a9a7bcd19c36fa6ff9dd7db86285e0f22f6f7307c91"
+  },
+  "packaged_commands": [
+    "depth",
+    "bin-depths",
+    "depth-original",
+    "bin-original"
+  ],
+  "targeted_tests": {
+    "org.jlinalg.cli.MetaBatCliTest": [
+      "retainsOriginalUndefinedVarianceWithoutLosingFiniteMean()",
+      "retainedFastaAndInternalAssignmentsAreDistinctAndValidated()",
+      "missingRuntimeReturnsSkipWithNoBinsAndExistingDestinationIsProtected()",
+      "reproducesStudyFlagsAndSupportsLargeUnsignedSeeds()",
+      "checksSharedLengthsAndRejectsVarianceFreeInput()",
+      "depthNeedsTheOrderedDictionaryAndVarianceColumnForEachBam()",
+      "zeroEdgesMayOmitMembershipButCannotOmitCompletion()"
+    ],
+    "org.jlinalg.cli.MetaBatNativeTest": [
+      "exactNinetySevenPercentAndMismatchHandlingMatchHistoricalPrecision()",
+      "unsortedBamFailsAndMissingBamSkipsWithoutPartialDepthOutput()",
+      "trimsEachEndAndCountsSupplementaryAlignments()",
+      "mismatchedDictionariesFailBeforePublishingTables()",
+      "missingEditDistancesCompleteWithAnActionableWarning()",
+      "aggregateUsesPrintedContigLengthsAndPopulationVariance()"
+    ]
+  },
+  "total_tests": 13,
+  "windows_checks": [
+    {
+      "operation": "bin-depths",
+      "exit": 0,
+      "status": "completed"
+    },
+    {
+      "operation": "bin-original",
+      "exit": 3,
+      "status": "skipped"
+    },
+    {
+      "operation": "bin-original",
+      "exit": 2,
+      "status": "failed"
+    }
+  ],
+  "linux_adapter_diagnostics": 11,
+  "original_source_commit": "37db58fe3fda88f118dfdf18899d953eeac8e852",
+  "release": "MetaBAT 2.12.1",
+  "upstream_notice": "Lawrence Berkeley National Laboratory, Department of Energy and contributors",
+  "native_verified_depth_fields": 541,
+  "hosted_actions_used": false,
+  "java": [
+    "openjdk version \"21.0.4\" 2024-07-16 LTS",
+    "OpenJDK Runtime Environment Temurin-21.0.4+7 (build 21.0.4+7-LTS)",
+    "OpenJDK 64-Bit Server VM Temurin-21.0.4+7 (build 21.0.4+7-LTS, mixed mode, sharing)"
+  ],
+  "rebuild": "gradlew test --tests org.jlinalg.cli.MetaBat*Test executableJar --no-daemon --offline"
+}
