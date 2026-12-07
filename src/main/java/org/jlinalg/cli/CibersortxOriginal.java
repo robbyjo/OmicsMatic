@@ -21,10 +21,10 @@ final class CibersortxOriginal {
             [--min-genes 300 --max-genes 500 --q-value 0.01 --max-condition 999
              --replicates 5 --sampling 0.5 --fraction 0.75 --filter true|false] --out NEW
         Both take [--engine docker|apptainer|singularity --runtime EXEC --timeout-seconds N].
-        Supply CIBERSORTX_EMAIL and CIBERSORTX_TOKEN privately via the environment.
+        Each user must supply their own Stanford CIBERSORTx license and licensed local Fractions image.
+        Set your personal CIBERSORTX_EMAIL and CIBERSORTX_TOKEN privately in the environment.
         Docker requires the installed official Fractions image digest. Apptainer or Singularity
         requires --sif FILE --sif-sha256 TRUSTED_DIGEST for your licensed local conversion.
-        The Stanford binary and a successful licensed study replay require a separate installation.
         """;
     static Set<String> inputs(String op) {
         return op.equals("signature-original") ? Set.of("reference","sif") : Set.of("signature","mixture","source-geps","sif");
@@ -79,7 +79,7 @@ final class CibersortxOriginal {
     }
     private static String secret(String key) throws IOException {
         String value = System.getenv(key);
-        if (value==null || value.isBlank()) throw new NoSuchFileException("Existing licensed runtime credentials unavailable. Set CIBERSORTX_EMAIL and CIBERSORTX_TOKEN through your private credential manager");
+        if (value==null || value.isBlank()) throw new NoSuchFileException("Stanford runtime credentials unavailable. Each user must supply their own CIBERSORTx license. Configure your personal CIBERSORTX_EMAIL and CIBERSORTX_TOKEN through your private credential manager");
         if (value.indexOf('\r')>=0 || value.indexOf('\n')>=0) throw new IOException("The licensed credential fields must be single-line values");
         return value;
     }

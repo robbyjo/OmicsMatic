@@ -2,6 +2,8 @@
 
 OmicsMatic can estimate relative cell-type fractions from an existing signature, prepare a single-cell reference for signature training, and analyze a table of previously estimated fractions. All three commands run locally in Java. Use a new output directory for each run. [Build and executable verification](BUILD.json)
 
+**Stanford runtime license.** Each user running `signature-original` or `fractions-original` must supply their own CIBERSORTx license, local Fractions image, and personal Stanford credentials. Set `CIBERSORTX_EMAIL` and `CIBERSORTX_TOKEN` through your private environment or credential manager. The native Java commands below run locally without these credentials. [Original runtime setup](ORIGINAL.md) · [Stanford access](https://cibersortx.stanford.edu/)
+
 ## Estimate relative fractions
 
 ```shell
