@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "release_commit": "8096f6548b112f97f0f2eb739f25c6c9dbdba8b4",
+  "overall": {
+    "curve_tables": 28,
+    "curve_rows": 54640,
+    "finite_curve_recall_statistics": 163920,
+    "fixed_tables": 87,
+    "fixed_rows": 1146,
+    "fixed_rows_at_nearest_admissible_recall": 1146,
+    "pairwise_tables": 79,
+    "pairwise_tests": 10076,
+    "insufficient_predictors_placeholders": 8
+  },
+  "resolutions": {
+    "fine": {
+      "supplementary_cell_types": 32,
+      "supplementary_tissues": 19,
+      "supplementary_matches": 64,
+      "published_matched_table_pairs": 64,
+      "supplement_only_pairings": [],
+      "published_only_pairings": [],
+      "counts": {
+        "curve_tables": 20,
+        "curve_rows": 42598,
+        "finite_curve_recall_statistics": 127794,
+        "fixed_tables": 60,
+        "fixed_rows": 869,
+        "fixed_rows_at_nearest_admissible_recall": 869,
+        "pairwise_tables": 57,
+        "pairwise_tests": 8337,
+        "insufficient_predictors_placeholders": 3
+      },
+      "fixed_table_curve_unavailable": [],
+      "nonnearest_or_outside_tolerance": [],
+      "pvalues_max_abs_error": 1.5543122344752192e-15,
+      "adjusted_pvalues_max_abs_error": 2.9976021664879227e-15,
+      "headline": {
+        "scE2G_multiome": {
+          "threshold": 0.177,
+          "enrichment": 14.9002630520936,
+          "recall.linking": 0.139354095685973
+        },
+        "ScenicPlus": {
+          "threshold": 0.003,
+          "enrichment": 10.343000961862,
+          "recall.linking": 0.013868227842027
+        },
+        "fixed_10pct_best_vs_second": {
+          "methods": [
+            "scE2G_multiome",
+            "scABC"
+          ],
+          "observed_recalls": [
+            0.0998608378521042,
+            0.098981077147016
+          ],
+          "enrichments": [
+            23.3245787287173,
+            21.0324271344558
+          ],
+          "published_adjusted_p": 6.7232698259641e-10
+        }
+      }
+    },
+    "coarse": {
+      "supplementary_cell_types": 12,
+      "supplementary_tissues": 8,
+      "supplementary_matches": 13,
+      "published_matched_table_pairs": 11,
+      "supplement_only_pairings": [
+        [
+          "BMMC5_Myeloid",
+          "myeloid"
+        ],
+        [
+          "PBMC5_Mono",
+          "myeloid"
+        ]
+      ],
+      "published_only_pairings": [],
+      "counts": {
+        "curve_tables": 8,
+        "curve_rows": 12042,
+        "finite_curve_recall_statistics": 36126,
+        "fixed_tables": 27,
+        "fixed_rows": 277,
+        "fixed_rows_at_nearest_admissible_recall": 277,
+        "pairwise_tables": 22,
+        "pairwise_tests": 1739,
+        "insufficient_predictors_placeholders": 5
+      },
+      "fixed_table_curve_unavailable": [
+        [
+          "myeloid",
+          0.03,
+          0
+        ],
+        [
+          "myeloid",
+          0.05,
+          0
+        ],
+        [
+          "myeloid",
+          0.1,
+          0
+        ]
+      ],
+      "nonnearest_or_outside_tolerance": [],
+      "pvalues_max_abs_error": 7.216449660063518e-16,
+      "adjusted_pvalues_max_abs_error": 2.4424906541753444e-15,
+      "headline": {}
+    }
+  }
+}
