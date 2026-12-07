@@ -26,13 +26,21 @@ if(sum(kind=="var")!=1L || sum(kind=="anno")!=1L || !(kind[which(kind!="var")[1]
     stop("Supply one var row and a matching anno row as the first non-var row for the selected gene")
 ids <- rows[[which(kind=="var")]][-(1:2)]; labels <- rows[[which(kind=="anno")]][-(1:2)]
 if(!length(ids) || length(ids)!=length(labels) || anyDuplicated(ids))stop("Unequal or duplicate group variant identifiers")
-ids <- ids[labels %in% c("lof","missense","synonymous")]
+classes <- c("lof","missense","synonymous")
+ids <- unlist(lapply(classes,function(label) ids[labels==label]),use.names=FALSE)
 if(!length(ids))skip("Gene contains no lof, missense or synonymous variants")
 bim <- data.table::fread(a[4],header=FALSE,select=1:2,colClasses="character")
 if(anyDuplicated(bim[[2]][bim[[2]] %in% ids]))stop("Duplicate selected variant identifiers in BIM")
 idx <- match(ids,bim[[2]])
 if(all(is.na(idx))) skip("None of the selected group variants is present in the PLINK BIM")
 if(anyNA(idx))message("WARNING. ",sum(is.na(idx))," selected group variants are absent from the BIM. Inspect original group coverage.")
+requests <- idx[!is.na(idx)]
+if (any(requests==1L) && requests[1]!=1L) {
+    product <- if (a[2]=="score") "class and total PRS" else "variant effects, uncertainty and gene variance estimates"
+    message("WARNING. Original SAIGE v1.5.2 can read an incorrect BED genotype for first BIM marker ",bim[[2]][1],
+            " because the annotation-ordered requests reach that marker after another marker. The original ",product,
+            " may be incorrect. Use native RareEffect with validated genotypes or regenerate an aligned BED/BIM/FAM trio with a real unscored leading marker and rerun in a fresh output directory.")
+}
 if(a[2]!="score"){
     if(any(sub("^chr","",bim[[1]][na.omit(idx)])!=sub("^chr","",a[8])))stop("One or more selected group variants have a different BIM chromosome from --chrom")
     e<-new.env(parent=emptyenv());load(a[7],envir=e);m<-e$modglmm
