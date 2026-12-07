@@ -1,0 +1,171 @@
+{
+  "status": "PASS",
+  "producer_sha256": "299b7b1cccf6931adcb860e02610c92323c5e78a7449c09e74a498fa32da88f9",
+  "producer_bytes": 251817864,
+  "scope": "Readback of genuine author-published saved MCMC and tree plus typed normal-entry diagnostics. One direct historical error run contrasts with its packaged status. One independently compiled, unchanged standalone ChromoPainterv2 runs for one recipient. No 4.x executable runs here.",
+  "direct_published_outputs": {
+    "tree": {
+      "newick_nodes": 279,
+      "individuals": 140,
+      "newick_tips": 140
+    },
+    "mcmc": {
+      "thin": 100,
+      "individuals": 140,
+      "burnin": 100000,
+      "last_saved_iteration": 99900,
+      "sampling_iterations": 100000,
+      "first_saved_iteration": 0,
+      "saved_iterations": 1000
+    }
+  },
+  "cases": [
+    {
+      "case": "paint-unavailable",
+      "operation": "paint-original",
+      "release": "4.1.1",
+      "exit": 3,
+      "status": "skipped",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "mcmc-unavailable",
+      "operation": "mcmc-original",
+      "release": "4.1.1",
+      "exit": 3,
+      "status": "skipped",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "tree-unavailable",
+      "operation": "tree-original",
+      "release": "4.1.1",
+      "exit": 3,
+      "status": "skipped",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "combine-missing-input",
+      "operation": "combine-original",
+      "release": "4.1.1",
+      "exit": 3,
+      "status": "skipped",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "conflicting-map",
+      "operation": "paint-original",
+      "release": "4.1.1",
+      "exit": 2,
+      "status": "failed",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "missing-em-parameter",
+      "operation": "paint-original",
+      "release": "4.1.1",
+      "exit": 2,
+      "status": "failed",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "zero-thinning",
+      "operation": "mcmc-original",
+      "release": "4.1.1",
+      "exit": 2,
+      "status": "failed",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "standalone-clock-seed",
+      "operation": "paint-original",
+      "release": "chromopainterv2",
+      "exit": 2,
+      "status": "failed",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "standalone-source-unavailable",
+      "operation": "paint-original",
+      "release": "chromopainterv2",
+      "exit": 3,
+      "status": "skipped",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "standalone-combiner-ids",
+      "operation": "combine-original",
+      "release": "chromocombine-0.0.4",
+      "exit": 2,
+      "status": "failed",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "unknown-release",
+      "operation": "tree-original",
+      "release": "3.0.0",
+      "exit": 2,
+      "status": "failed",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "historical-original-zero-exit-with-error",
+      "operation": "mcmc-original",
+      "release": "0.0.2",
+      "direct_original_exit": 0,
+      "direct_source_error": "State creation error: name not found!",
+      "exit": 2,
+      "status": "failed",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    },
+    {
+      "case": "alternate-compiler-pinned-source",
+      "operation": "paint-original",
+      "release": "chromopainterv2",
+      "exit": 0,
+      "status": "completed",
+      "binding": "local-build-receipt",
+      "recipients": 1,
+      "donors": 36,
+      "em_trajectories": 1,
+      "source_unchanged": true,
+      "source_sha256": "f5181e4827f3b9931f881bf13ae632ba7e41c664f7a24dadd079eff4ae7578d3",
+      "compiler_flag": "-O1"
+    },
+    {
+      "case": "alternate-compiler-mismatched-receipt",
+      "operation": "paint-original",
+      "release": "chromopainterv2",
+      "exit": 3,
+      "status": "skipped",
+      "recovery_text_found": true,
+      "no_scientific_products": true
+    }
+  ],
+  "source_haplotypes": {
+    "study": "P180",
+    "chromosome": 22,
+    "samples": 36,
+    "haplotypes": 72,
+    "markers": 12423,
+    "use": "one empirical recipient for independent local-build receipt qualification and other missing-runtime checks"
+  },
+  "input_checksums_stable": true,
+  "author_result_sha256": {
+    "EastAsiaSimple.EMlinked.chunkcounts.out": "82fc8f8eb9d1ced649f75b7172db5529ff13b7613f858125140c07101738e4bc",
+    "EastAsiaSimple.EMlinked.mcmc.xml": "ac49543953a1d6ebb139ebe3557b0e2db42f8f7b41c4702221d096af5f175e96",
+    "EastAsiaSimple.EMlinked.tree.xml": "dd6c40b4e5c1065176ae0c218293cd4d045ae62cbcb61dded9388d40a029d6bf"
+  }
+}

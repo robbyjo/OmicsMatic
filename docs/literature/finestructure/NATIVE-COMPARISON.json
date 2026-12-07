@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "implementation_commit": "3ca0026b88a99d0ce4b6cdb9301f8e26c14706da",
+  "jar_sha256": "299b7b1cccf6931adcb860e02610c92323c5e78a7449c09e74a498fa32da88f9",
+  "platforms_compared": [
+    "Windows",
+    "Linux"
+  ],
+  "platform_summary_identical": true,
+  "additional_posterior_controls": {
+    "status": "PASS",
+    "jar_sha256": "299b7b1cccf6931adcb860e02610c92323c5e78a7449c09e74a498fa32da88f9",
+    "individuals": 140,
+    "saved_partitions": 1000,
+    "reordered_coincidence": [
+      {
+        "order_from": "tree",
+        "cells_exact": 19600
+      },
+      {
+        "order_from": "draw500",
+        "cells_exact": 19600
+      }
+    ],
+    "selected_relative_copying": [
+      {
+        "record": 1,
+        "populations": 17,
+        "cells": 289,
+        "max_error": 6.938893903907228e-18
+      },
+      {
+        "record": 500,
+        "populations": 17,
+        "cells": 289,
+        "max_error": 6.938893903907228e-18
+      },
+      {
+        "record": 1000,
+        "populations": 17,
+        "cells": 289,
+        "max_error": 6.071532165918825e-18
+      }
+    ]
+  },
+  "published_example": {
+    "input_software": "0.0.2",
+    "original_draws": 1000,
+    "individuals": 140,
+    "native_vs_formula": {
+      "coincidence": {
+        "cells": 19600,
+        "max_absolute_error": 0,
+        "nonidentical_binary64_values": 0
+      },
+      "copying-matrix": {
+        "cells": 289,
+        "max_absolute_error": 6.938893903907228e-18,
+        "nonidentical_binary64_values": 221
+      }
+    },
+    "historical_csv_coincidence": {
+      "cells": 19600,
+      "max_absolute_error": 0,
+      "nonidentical_binary64_values": 0
+    },
+    "historical_csv_relative_copying": {
+      "cells": 289,
+      "matching_at_six_significant_digits": 1,
+      "max_absolute_error": 0.017670893462355005,
+      "nonidentical_binary64_values": 288
+    }
+  },
+  "published_tree_comparisons": {
+    "receipt": "STUDY-COMPARISON.json",
+    "receipt_sha256": "a54263cef525e9a26cf3bb05261d6ff56efaba5d1f333705a0098836771cbb48",
+    "windows_clade_totals": {
+      "P180-S10": {
+        "nodes": 171,
+        "leaves": 86,
+        "populations": 58,
+        "individuals": 915,
+        "focus_node": 21,
+        "focus_leaves": 3,
+        "focus_individuals": 36,
+        "focus_clade_individuals": 41
+      },
+      "P041-ED4A": {
+        "nodes": 45,
+        "leaves": 23,
+        "populations": 9,
+        "individuals": 78,
+        "focus_node": 26,
+        "focus_leaves": 10,
+        "focus_individuals": 34,
+        "focus_clade_individuals": 34
+      }
+    }
+  },
+  "regional_calibration": {
+    "receipt": "COMBINE-COMPARISON.json",
+    "source": "raw ChromoPainter regional moments",
+    "P180_chr22_eligible_cells": 1260,
+    "P180_chr22_c_factor": 0.3941696334402337
+  }
+}
