@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "1d654a79b766e736060f1476637027c6ad273642",
+  "jar_bytes": 252088840,
+  "jar_sha256": "b657936fbfad31554c46d967b6e7f85e986814f8c2fa25c24b17e0868429a2f4",
+  "source_git_blob_sha256": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "dbdf966243e9af8e80be8264421eacd5ff60937188ae1d0c14b6ee958349acd5",
+    "src/main/java/org/jlinalg/cli/MagmaCelltypingCli.java": "cfaa9dd7ceca1a27fca9fa82e7420b31864a3d60f068343f2f00bac17e0b27f6",
+    "src/main/java/org/jlinalg/cli/MagmaCelltypingOriginal.java": "d5185e7927c5a68b7cf412d994fdaaab666359b965ca6cb24a4c542662b9bda3",
+    "src/main/java/org/jlinalg/cli/MagmaCelltypingNative.java": "daf622716ad4c06de1b34b5c565dcc80877d8b901a4e03f2bae6a4bc0befe193",
+    "src/main/java/org/jlinalg/cli/MagmaCelltypingCovariates.java": "63e0e8ea9c41e1a766f512051be17abd70a494a2e6250da6efcdc61871b16f12",
+    "src/main/java/org/jlinalg/cli/MagmaCelltypingCombined.java": "08438a6044e7f11743e989eddcd8dee9c6ecb077270b9da5746b3920e1ed42e6",
+    "src/main/java/org/jlinalg/cli/MagmaSpecificityMatrix.java": "6773925787e74b1a4f37f6e054a6fb44ef44f4c009f7a2c0ccfdbd7a775f12ab",
+    "src/main/resources/org/jlinalg/magmacelltyping/run.R": "659f3b6221328aad2d31e2868014f0e583e22f2391c964a227940729d488b848",
+    "src/test/java/org/jlinalg/cli/MagmaCelltypingNativeTest.java": "a136c6d0e33f0ed65cf7cc4675e68da8b1341d6a88802c147230e630688cf659",
+    "src/test/java/org/jlinalg/cli/MagmaCelltypingCliTest.java": "b61ab2f9c1eb2857540becdd004704c2469633abcea8ae26845f9f3329a082f2"
+  },
+  "package_entry_sha256": {
+    "org/jlinalg/cli/JLinAlgCli.class": "ba0e423a25bbe481ace291578c0d09673c51272805b432a5422c7ae5db0c1245",
+    "org/jlinalg/cli/MagmaCelltypingCli.class": "4768947e01a51799b17a60852ef250b67d4885337c6dfbcf624ad623bb88e312",
+    "org/jlinalg/cli/MagmaCelltypingCombined.class": "3ef228f988fd0b60747d1188d7aff05c2c0d5ceca855caf2ed9082aa197532a9",
+    "org/jlinalg/cli/MagmaCelltypingCovariates$Gene.class": "981588d026375b86ebc7571c511cb0745e84688c2321907fb66fce93a228ed8a",
+    "org/jlinalg/cli/MagmaCelltypingCovariates.class": "e115740db4ec8eb5697b0a23bc4a8a581bfa050a3052d6d143f21b23d945444e",
+    "org/jlinalg/cli/MagmaCelltypingNative.class": "705caf0cbd3b94bbc97c50601e61b00f65fe9055576e23132dca25b04edf3e9a",
+    "org/jlinalg/cli/MagmaCelltypingOriginal.class": "5f030fb130c4f7663daca9dbb2fc61360b44157a8059608abda33ea466ccf527",
+    "org/jlinalg/cli/MagmaSpecificityMatrix.class": "4fc8da6d131ca9a2772690ae5f7db135cbd81015e97912cd516c8d448a2a3128",
+    "org/jlinalg/magmacelltyping/run.R": "659f3b6221328aad2d31e2868014f0e583e22f2391c964a227940729d488b848"
+  },
+  "tests": {
+    "org.jlinalg.cli.MagmaCelltypingCliTest": [
+      "helpIncludesNativeAndOriginalOperations()",
+      "missingInputsProduceDurableActionableSkip()",
+      "originalMissingProbabilityIsReportedBesideValidResult()",
+      "allRequestedModesHaveMeasuredRows()",
+      "badModeOrOccupiedOutputFailsWithoutOverwriting()",
+      "incompleteOrDuplicatedModeResultsFail()"
+    ],
+    "org.jlinalg.cli.MagmaCelltypingNativeTest": [
+      "genesFollowMappingOrderAndDuplicatesAreHandledSeparatelyForSetsAndCovariates()",
+      "reindexesPrecomputedDecileRowsWithoutRebinning()",
+      "averagesAlreadyAdjustedPValuesByBiologicalKeyAndRetainsUnmatchedCells()",
+      "rejectsUnderOneHundredMappedGenesAndSkipsMissingInputs()",
+      "rightClosedTypeSevenQuantilesCollapseTiesAndUseMiddleForConstantColumns()",
+      "duplicateOrOutOfRangeProbabilitiesCannotProduceACombinedTable()"
+    ]
+  },
+  "passed": 12,
+  "packaged_help_exit": 0,
+  "qualification": "Offline Gradle test --tests org.jlinalg.cli.MagmaCelltyping*Test executableJar; default production entry point; independent package uses in NATIVE-COMPARISON, NATIVE-STUDY, ADAPTER-DIAGNOSTICS and ORIGINAL-COMPARISON."
+}
