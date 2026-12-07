@@ -95,6 +95,12 @@ analyze <- function() {
     alt <- if (!is.null(opt[["alternative-counts"]])) integer_counts(aligned("alternative-counts",counts,ids)[,sel,drop = FALSE]) else NULL
     d <- DEXSeqDataSet(countData = x, alternativeCountData = alt, sampleData = selected, design = full,
                        featureID = counts$ids$feature_id, groupID = counts$ids$gene_id)
+    if (!is.null(opt[["exon-reference"]])) {
+        first <- opt[["exon-reference"]]
+        order <- c(first,setdiff(c("this","others"),first))
+        stopifnot(length(order)==2L)
+        SummarizedExperiment::colData(d)$exon <- factor(as.character(SummarizedExperiment::colData(d)$exon),levels=order)
+    }
     param <- BiocParallel::SerialParam()
     fit_type <- getopt("fit-type", "parametric")
     filter <- flag("independent-filtering", !p201)
@@ -122,7 +128,8 @@ analyze <- function() {
     if (!is.null(fit_used) && fit_used != fit_type) note(paste("Original dispersion fitting used", fit_used, "after requesting", fit_type, ". See runtime.log."))
     writeLines(c(paste("full",deparse1(full)),paste("reduced",deparse1(reduced)),paste("reference",ref),
                  paste("test",test),paste("fitType",fit_type),paste("independentFiltering",filter),
-                 paste("foldChanges",fold),paste("selected_samples",nrow(selected))),"model.txt")
+                 paste("foldChanges",fold),paste("exonLevels",paste(levels(SummarizedExperiment::colData(d)$exon),collapse=",")),
+                 paste("selected_samples",nrow(selected))),"model.txt")
     if (!is.null(opt$fractions) || !is.null(opt$abundance)) usage(counts, meta, covariates, mapped, fields, p201)
 }
 usage <- function(counts, meta, covariates, mapped, fields, p201) {
@@ -160,7 +167,7 @@ usage <- function(counts, meta, covariates, mapped, fields, p201) {
     ix <- match(paste(mapped$groupID,mapped$featureID,sep="\t"),paste(fields$groupID,fields$featureID,sep="\t"))
     stopifnot(!anyNA(ix))
     v$isoform_switch_q_value <- fields$padj[ix]
-    v$gene_switch_q_value <- ave(v$isoform_switch_q_value, counts$ids$gene_id, FUN=function(z) min(c(1,z),na.rm=TRUE))
+    v$gene_switch_q_value <- ave(v$isoform_switch_q_value, fields$groupID[ix], FUN=function(z) min(c(1,z),na.rm=TRUE))
     v$significant_switch <- v$isoform_switch_q_value<0.05 & abs(v$dIF)>0.1
     emit(v,"usage.tsv")
     cat(paste("fraction_source",kind,"robust_abundance_correction",correct),"\n", file="model.txt",append=TRUE)

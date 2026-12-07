@@ -54,6 +54,12 @@ class DexSeqCliTest {
                 "--test","a","--out",failed.toString()));
         assertTrue(Files.readString(failed.resolve("WARNINGS.md")).contains("distinct"));
     }
+    @Test void exonReferenceMustNameAnOriginalFactorLevel() throws Exception {
+        Path dst=dir.resolve("bad-reference");
+        assertEquals(2,run("original","--reference","a","--test","b","--counts","unneeded","--samples","unneeded",
+                "--exon-reference","invalid","--out",dst.toString()));
+        assertTrue(Files.readString(dst.resolve("WARNINGS.md")).contains("must be this or others"));
+    }
     @Test void incompatibleAbundanceOptionsFailBeforeR() throws Exception {
         Path dst=dir.resolve("both");
         assertEquals(2,run("original","--reference","a","--test","b","--counts","unneeded","--samples","unneeded",

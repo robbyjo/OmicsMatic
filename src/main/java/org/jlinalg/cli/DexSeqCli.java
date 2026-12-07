@@ -16,7 +16,7 @@ final class DexSeqCli {
     private DexSeqCli() {}
     static final String HELP = """
             dexseq original --counts TSV --samples TSV --reference LABEL --test LABEL --out NEW
-                --profile standard|p201 --covariates COLUMN,... --fit-type parametric|local|mean
+                --profile standard|p201 --covariates COLUMN,... --fit-type parametric|local|mean --exon-reference this|others
                 --alternative-counts TSV --fold-changes true|false --independent-filtering true|false
                 --abundance TSV or --fractions TSV; --correct-abundance true|false
                 --release VERSION --r-library DIR --rscript FILE --timeout-seconds N

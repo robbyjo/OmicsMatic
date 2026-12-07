@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit;
 
 final class DexSeqOriginal {
     private DexSeqOriginal() {}
-    static final Set<String> OPTIONS=Set.of("counts","samples","reference","test","profile","covariates","fit-type",
+    static final Set<String> OPTIONS=Set.of("counts","samples","reference","test","profile","covariates","fit-type","exon-reference",
             "fold-changes","independent-filtering","alternative-counts","abundance","fractions","correct-abundance",
             "release","r-library","rscript","timeout-seconds","out");
     static final List<String> PRODUCTS=List.of("results.tsv","per-gene.tsv","size-factors.tsv","usage.tsv","fractions.tsv","id-map.tsv");
@@ -27,6 +27,8 @@ final class DexSeqOriginal {
         if (!Set.of("standard","p201").contains(profile)) throw new IOException("--profile must be standard or p201");
         if (!Set.of("parametric","local","mean").contains(opts.getOrDefault("fit-type","parametric")))
             throw new IOException("--fit-type must be parametric, local or mean");
+        if (opts.containsKey("exon-reference") && !Set.of("this","others").contains(opts.get("exon-reference")))
+            throw new IOException("--exon-reference must be this or others");
         for (String k:List.of("fold-changes","independent-filtering","correct-abundance")) FollowupSupport.bool(opts,k,false);
         if (opts.containsKey("abundance") && opts.containsKey("fractions"))
             throw new IOException("Select one of --abundance and --fractions");
