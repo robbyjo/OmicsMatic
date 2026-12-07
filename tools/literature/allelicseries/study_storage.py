@@ -42,9 +42,34 @@ def reference(path,basename):
     return dict(uri=uri,generation=generation,bytes=path.stat().st_size,sha256=digest,restore=["gcloud","storage","cp",version,basename])
 
 
+def protect_originals(scratch,archive):
+    """Keep sole complete source inputs on the same host at their existing paths."""
+    source_dir=scratch/"mvp"
+    if source_dir.is_symlink() or not source_dir.is_dir():raise ValueError("Missing private original input directory")
+    source_dir.chmod(0o700)
+    traits={"Cholesterol":"TotChol","HDL":"HDLC","LDL":"LDLC","Triglycerides":"Trig"}
+    records=[]
+    for r in json.loads((scratch/"STUDY-MVP-SOURCES.json").read_text())["sources"]:
+        original=source_dir/(traits[r["trait"]]+".tsv.gz")
+        if original.is_symlink() or not original.is_file():raise ValueError("Missing complete local original")
+        before=original.stat()
+        digest=sha(original)
+        if digest!=r["complete_source_sha256"] or before.st_size!=r["complete_source_bytes"] or original.stat().st_mtime_ns!=before.st_mtime_ns:
+            raise ValueError("Changed complete local original")
+        original.chmod(0o600)
+        records.append({"path":str(original.resolve()),"bytes":before.st_size,"sha256":digest,"origin":r["upstream_summary"]})
+    if {Path(x["path"]) for x in records}!=set(source_dir.resolve().iterdir()):raise ValueError("Unexpected original input files")
+    private=archive/"complete-originals-preserved-in-place.json"
+    private.write_text(json.dumps({"originals":records,"recovery":"Read the preserved in-place originals and verify SHA-256 before use. This directory is protected study storage."},indent=2)+"\n")
+    private.chmod(0o600)
+    assert json.loads(private.read_bytes())["originals"]==records
+    return {"complete_original_files_protected_in_place":len(records),"complete_original_bytes_protected_in_place":sum(r["bytes"] for r in records),"complete_original_SHA256_readback":True}
+
+
 def main(a):
     os.umask(0o077)
     a.archive.mkdir(parents=True,exist_ok=True,mode=0o700)
+    protected=protect_originals(a.scratch,a.archive)
     refs=[reference(a.scratch/path,name) for path,name in REFERENCES.items()]
     inputs=list(p for p in (a.scratch/"study-data").rglob("*") if p.is_file())
     inputs+=list(p for p in (a.scratch/"direct-112").rglob("*") if p.name in {"fit.rds","warnings.txt","betas.tsv","pvalues.tsv"})
@@ -66,7 +91,7 @@ def main(a):
     assert json.loads((a.archive/"scientific-inventory.json").read_bytes())==inventory
     a.out.write_text(json.dumps(dict(status="PASS",reusable_public_reference_objects=len(refs),reusable_public_reference_bytes=sum(r["bytes"] for r in refs),
         full_GCS_generation_readback=True,private_scientific_files=len(results),private_scientific_bytes=sum(r["bytes"] for r in results),
-        full_private_readback=True,scope="Published article and supplement, coding annotations, GENCODE coordinates and public release metadata in GCS. Regional MVP scientific inputs, original R models, numerical outputs, per-rho results and warnings retained privately."),indent=2)+"\n")
+        full_private_readback=True,**protected,scope="Published article and supplement, coding annotations, GENCODE coordinates and public release metadata in GCS. Regional MVP scientific inputs, original R models, numerical outputs, per-rho results and warnings retained privately."),indent=2)+"\n")
 
 
 if __name__=="__main__":
