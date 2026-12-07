@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "simulator": {
+    "seed": 123,
+    "people": 10000,
+    "genotypes": 149454,
+    "ld_reference_snps": 138712,
+    "trait1_only_trait2_only_shared": [
+      50,
+      50,
+      50
+    ],
+    "shared_effect_pearson": -0.11751127877754862,
+    "shared_effect_concordant": 17,
+    "phenotype_pearson": -0.09808233349480751,
+    "chromosome21_pruned_markers": {
+      "1": 9403,
+      "2": 9529
+    },
+    "chromosome21_prune_replicate_intersection": 1979,
+    "traits": [
+      {
+        "trait": 1,
+        "simulated_nonzero_effects": 100,
+        "gwas_rows": 149454,
+        "finite_z": 149454,
+        "summary_rows_matching_ld": 127998,
+        "sample_sizes": [
+          10000
+        ],
+        "plink_tested_allele": {
+          "ALT": 149454
+        }
+      },
+      {
+        "trait": 2,
+        "simulated_nonzero_effects": 100,
+        "gwas_rows": 149454,
+        "finite_z": 149454,
+        "summary_rows_matching_ld": 127998,
+        "sample_sizes": [
+          10000
+        ],
+        "plink_tested_allele": {
+          "ALT": 149454
+        }
+      }
+    ],
+    "input_sha256": {
+      "partial.1.sumstats": "0dc50894fb1dffd3d29b2fe373333d901619281158ac2119052cb9aab7e27d6a",
+      "partial.1.trait1.glm.linear": "8c268ca6814d259b223fa0d256245b9013b428dc925a377d33ed1038468eaeba",
+      "partial.1.causals": "108aa7b0e9ce46bb0039ae149d9759b22e08f041e904effadddc4d68016cc54f",
+      "partial.2.sumstats": "90d6a703770df0e932af089527a8db84273b793cbb96c9b2fcbde151ca686d11",
+      "partial.2.trait2.glm.linear": "7008dd70f2fcb8195c8e8bc25d3ab89772fda242ecff2354863732439461031b",
+      "partial.2.causals": "5e04b00f228cef329feb44be1cb3290650ca69c13f6fb91316ade1712f746632",
+      "partial.pheno": "3d351eca8bfdb2b7e7231b3ac5a8b340d3d94c7d78b38fdb9de9e51db1551db5"
+    }
+  },
+  "published_scz_int": {
+    "source_sha256": {
+      "SCZ_and_INT.fit.csv": "8ce29c2674e34bdc162b0054c1a43fa99c7911f70a9fbef7f2dbc5e4466653ce",
+      "SCZ_vs_INT.csv": "61d959f5d790441b16f3c9e14ad7b478afd21b894c7066ff19995c74cb4c94c4"
+    },
+    "algebraic_difference": {
+      "trait1_pi": 0.0,
+      "trait1_nc@p9": 0.0,
+      "trait2_pi": 4.336808689942018e-19,
+      "trait2_nc@p9": 3.637978807091713e-12
+    },
+    "univariate": [
+      {
+        "fname": "SCZ.fit.json",
+        "pi (mean)": "0.0030418808730291644",
+        "pi (std)": "7.101376829990145e-05",
+        "sig2_beta (mean)": "6.780953374849656e-05",
+        "sig2_beta (std)": "1.2641336061649044e-06",
+        "sig2_zero (mean)": "1.2059416373241607",
+        "sig2_zero (std)": "0.004327323635632207",
+        "h2 (mean)": "0.42767700796685854",
+        "h2 (std)": "0.0037852748451248416",
+        "nc@p9 (mean)": "9700.913058127198",
+        "nc@p9 (std)": "226.47119363399483",
+        "AIC": "309.9948023406963",
+        "BIC": "300.4642593948345"
+      },
+      {
+        "fname": "INT.fit.json",
+        "pi (mean)": "0.003514990239210509",
+        "pi (std)": "0.00010977608275961452",
+        "sig2_beta (mean)": "2.623043573263119e-05",
+        "sig2_beta (std)": "7.095473228005956e-07",
+        "sig2_zero (mean)": "1.2073149585150753",
+        "sig2_zero (std)": "0.005028171475855466",
+        "h2 (mean)": "0.19109462393842827",
+        "h2 (std)": "0.0022214008777686253",
+        "nc@p9 (mean)": "11209.714033538337",
+        "nc@p9 (std)": "350.0887375817319",
+        "AIC": "339.8480761657207",
+        "BIC": "330.3516861567943"
+      }
+    ],
+    "bivariate": {
+      "fname": "SCZ_vs_INT.fit.json",
+      "trait1": "SCZ",
+      "trait2": "INT",
+      "dice (mean)": "0.9160492935094775",
+      "dice (std)": "0.017722646241325597",
+      "pi1 (mean)": "3.899938344218538e-05",
+      "pi1 (std)": "1.8300991292709452e-05",
+      "pi2 (mean)": "0.0005121087496235294",
+      "pi2 (std)": "0.00012348132494573337",
+      "pi12 (mean)": "0.0030028814895869792",
+      "pi12 (std)": "7.206607647281942e-05",
+      "nc1@p9 (mean)": "124.37358459618368",
+      "nc1@p9 (std)": "58.3639967568234",
+      "nc2@p9 (mean)": "1633.17456000732",
+      "nc2@p9 (std)": "393.7963541642703",
+      "nc12@p9 (mean)": "9576.539473531015",
+      "nc12@p9 (std)": "229.82712719021876",
+      "rho_zero (mean)": "-0.03127395575356235",
+      "rho_zero (std)": "0.001906084982615847",
+      "rho_beta (mean)": "-0.26885842428277484",
+      "rho_beta (std)": "0.007930734179325402",
+      "rg (mean)": "-0.2468994215268236",
+      "rg (std)": "0.006240807484415938",
+      "fraction_concordant_within_shared (mean)": "0.4133505920252077",
+      "fraction_concordant_within_shared (std)": "0.0026226234343919843",
+      "best_vs_min_AIC": "105.31790384680498",
+      "best_vs_min_BIC": "95.86323674209592",
+      "best_vs_max_AIC": "-0.6872314053412992",
+      "best_vs_max_BIC": "-10.141898510050362"
+    },
+    "check": "The published exclusive and shared causal-fraction and 90%-heritability count means reconstruct both source univariate totals."
+  },
+  "published_simulation_figure": {
+    "sha256": "ccfba5e948aff65b099baefd010bc358920f0c66b5201ac766e62ed3b3afa0b5",
+    "reported_mean_thousands": [
+      0.02,
+      0.02,
+      0.02
+    ],
+    "printed_standard_deviation_thousands": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "genetic_correlation": -0.17,
+    "scope": "Visually transcribed chr21 partial simulation, 20 pruning replicates, two decimal places in thousands. Output counts refer to 90% of SNP heritability."
+  },
+  "original_cli_python_files_matching_public_commit": 8
+}
