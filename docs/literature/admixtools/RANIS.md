@@ -17,7 +17,7 @@ The source deposit contains 7,293,329 autosomal sites and 294 genotype columns. 
 
 ## Reproduce the comparison
 
-With a Linux installation of ADMIXTOOLS 5.1, the OmicsMatic executable JAR, NumPy and openpyxl, run the following from a fresh working directory. Set `TOOLS` to the project’s `tools/literature/admixtools` directory and `BIN` to the directory containing the original executables. Store the linked publisher workbook as `ranisbook.xlsx`.
+With a Linux installation of ADMIXTOOLS 5.1, the OmicsMatic executable JAR, NumPy and openpyxl, run the following from a fresh working directory. Set `TOOLS` to the project’s `tools/literature/admixtools` directory and `BIN` to the directory containing the original executables. Set `JAR` to the OmicsMatic JAR and `AADR_BIM` to the v62 1240K marker file. Store the linked publisher workbook as `ranisbook.xlsx`.
 
 ```sh
 python "$TOOLS/ranis_sources.py" --out ranis-release --record ranis-sources.json
