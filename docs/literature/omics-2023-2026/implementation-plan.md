@@ -1,3 +1,17 @@
+# BEAST 2 Bayesian phylogenetic inference
+
+250 papers · 572 named tools · 330 validated families (98 native, 232 upstream) · 2,971 of 2,971 uses reviewed · 221 missing labels.
+
+BEAST 2 performs Bayesian phylogenetic inference by MCMC. The adapter runs a trusted local BEAST 2.6.0 or 2.6.7 release on a supplied XML analysis and retains its traces and sampled trees. Independent public primate controls include the original release’s relaxed-clock and skyline examples. Bibliographic method attribution only. No study data or workflow were replayed. The Methods identify BEAST 2.6.0 for mitochondrial inference. The historical inputs and posterior are unavailable for public replay. Four previously checked clade-age readings come from the published figure.
+
+**Warnings and required actions**
+
+Use the declared release and record the seed. SKIP3 identifies a missing input or compatible runtime. FAIL2 identifies an invalid configuration or failed execution. Review the sampled trace before interpreting estimates.
+
+[Command and comparison results](../../literature/beast2/README.md)
+
+---
+
 # CIBERSORTx cell-type fractions
 
 250 papers · 572 named tools · 329 validated families (98 native, 231 upstream) · 2,971 of 2,971 uses reviewed · 222 missing labels.
@@ -2937,7 +2951,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | APBS | 2 | upstream-adapter-validated | Validated development original APBS3.5.0 solver via apbs-tools in apbs-workflow-candidate-3 (SHA-256 begins b1c26fa4),plus typed original PDB2PQR3.8.0 preparation and actual PyMOL3.1.0 potential-surface. Windows x86_64 prepares/solves;Linux Java in WSL renders. Every potential node,grid and raw energy is audited;raw total energy includes self-energy and is NOT solvation/binding free energy. Source-PQR zero radii remain. Explicit units,protonation,force field,grid,model,radius policy and ramp are required. Analysis never installs;missing,changed or forbidden dependencies skip3 with recovery;input/process/audit failures return2 and quarantine partials. Native electrostatic-grid needs only Java. Original DX long-token exponent truncation is prevented by canonical short float32 delivery with a complete exact float32 field hash;raw DX retained. Read APBS_WORKFLOWS.md,PDB2PQR_WORKFLOWS.md,POTENTIAL_SURFACE_WORKFLOWS.md and APBS_SOURCE_REVIEW.md. Historical/paper-specific reconstruction remains open;canonical a104 is unchanged. |
 | Arriba | 2 | upstream-adapter-validated | Original Arriba 1.2.0 with separate chimeric STAR records and 2.3.0 with chimeric BAM input, including both passing and discarded fusion predictions. A separate native 2.3.0-compatible operation exports passing calls to paired-breakend VCF. |
 | Batchelor / FastMNN | 2 | upstream-adapter-validated | Scoped original upstream integration covering both reviewed selected roles: P040 complete prepared protein/log-expression single-matrix fastMNN using selected 1.29.0 source; P051 selected Monocle 1.3.7 align_cds/reducedMNN 1.20 integration. Complete original models/metadata and native factor checks are retained. This does not recover paper settings, implement Rphenograph/manual annotation or qualify every Batchelor function. Read BATCHELOR129_INTEGRATION.md. |
-| BEAST | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
+| BEAST 2 | 2 | upstream-adapter-validated | BEAST 2 performs Bayesian phylogenetic inference by MCMC. The adapter runs a trusted local BEAST 2.6.0 or 2.6.7 release on a supplied XML analysis and retains its traces and sampled trees. Independent public primate controls include the original release’s relaxed-clock and skyline examples. |
 | bin2cell | 2 | upstream-adapter-validated | bin2cell 0.3.2 reconstructs lung cells using H&amp;E and expression masks, volume-ratio expansion and secondary rescue. The 0.3.0 adrenal workflow supplies expanded labels to Java aggregation of the original raw UMIs and mean coordinates per sample. |
 | Bionano Access | 2 | missing | Compare a study-version Access project, applied filters and exported calls to the original reviewed output. |
 | Bionano Solve | 2 | missing | Qualify the study release on optical-map input with matching reference and mask files. |

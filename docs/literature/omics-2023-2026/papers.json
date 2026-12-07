@@ -280,23 +280,23 @@
       },
       {
         "tool_id": "beast2",
-        "tool": "BEAST",
-        "analysis_role": "Time-calibrated phylogeny of ancient genomes",
-        "evidence_section": "Methods / Molecular dating",
+        "tool": "BEAST 2",
+        "analysis_role": "Bibliographic method attribution",
+        "evidence_section": "Methods (bibliographic citation)",
         "evidence_paragraph_index": 39,
         "matched_text": "BEAST 2",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": "2.6.7",
+        "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "4c1e10540c75eec5484df906554a26ced2f38d6da311ae14a51d81832aa95bbf",
-        "use_summary": "The authors compared strict and relaxed molecular clocks in BEAST 2 and estimated a time-calibrated phylogeny from 2,104 SNPs in ancient and comparative genomes.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/ (section: Methods / Molecular dating)",
-        "implementation_scope_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+        "use_summary": "The published Methods cite BEAST. This catalog entry records that bibliographic attribution.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/",
+        "implementation_scope_note": "Bibliographic method attribution only. No study data or workflow were replayed.",
         "source_role_qualification": {
-          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/beast2/SOURCE-ROLES.json",
+          "role": "bibliographic method attribution only"
         }
       },
       {
@@ -18344,8 +18344,8 @@
       },
       {
         "tool_id": "beast2",
-        "tool": "BEAST",
-        "analysis_role": "Bayesian phylogenetic inference and divergence analysis",
+        "tool": "BEAST 2",
+        "analysis_role": "Human mitochondrial phylogenetic inference",
         "evidence_section": "Methods / Mitochondrial genetic structure and diversity",
         "evidence_paragraph_index": 87,
         "matched_text": "BEAST",
@@ -18355,9 +18355,13 @@
         "version_reported_near_name": "2.6.0",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "1a920b0e49e2aa342f2243a7d5160da254211383e4d53f1782097089d13529d0",
-        "use_summary": "Inferred mitochondrial phylogenies using BEAST before summarizing maximum clade credibility trees.",
+        "use_summary": "Inferred human mitochondrial phylogenies with BEAST 2.6.0. The original Methods name the release and Supplementary Note 7 describes the analysis.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733150/ (section: Methods / Mitochondrial genetic structure and diversity)",
-        "implementation_scope_note": "The Bayesian phylogenetic model, alignment and clock/prior settings and upstream execution remain pending; genotype calling alone does not implement phylogenetics."
+        "implementation_scope_note": "The Methods identify BEAST 2.6.0 for mitochondrial inference. The historical inputs and posterior are unavailable for public replay. Four previously checked clade-age readings come from the published figure.",
+        "source_role_qualification": {
+          "record": "docs/literature/beast2/SOURCE-ROLES.json",
+          "role": "reported human mitochondrial phylogenetic inference"
+        }
       },
       {
         "tool_id": "gatk",

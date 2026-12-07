@@ -35960,24 +35960,43 @@
   },
   {
     "id": "beast2",
-    "name": "BEAST",
+    "name": "BEAST 2",
     "pattern": "(?<![A-Za-z0-9_])(?:BEAST(?:\\s*2)?)(?![A-Za-z0-9_])",
     "role": "Bayesian phylogenetic inference and divergence analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/Beast2Cli.java",
+    "coverage_note": "BEAST 2 performs Bayesian phylogenetic inference by MCMC. The adapter runs a trusted local BEAST 2.6.0 or 2.6.7 release on a supplied XML analysis and retains its traces and sampled trees. Independent public primate controls include the original release’s relaxed-clock and skyline examples.",
     "paper_count": 2,
     "papers": [
       "P002",
       "P041"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Beast2Cli.java",
+    "implementation_scope": "BEAST 2 performs Bayesian phylogenetic inference by MCMC. The adapter runs a trusted local BEAST 2.6.0 or 2.6.7 release on a supplied XML analysis and retains its traces and sampled trees. Independent public primate controls include the original release’s relaxed-clock and skyline examples.",
+    "validation_note": "Use the declared release and record the seed. SKIP3 identifies a missing input or compatible runtime. FAIL2 identifies an invalid configuration or failed execution. Review the sampled trace before interpreting estimates.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "public_commands": [
+      "beast2 run-original"
+    ],
+    "native_commands": [],
+    "upstream_commands": [
+      "beast2 run-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/beast2/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/beast2/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P002": "Bibliographic method attribution only. No study data or workflow were replayed.",
+      "P041": "The Methods identify BEAST 2.6.0 for mitochondrial inference. The historical inputs and posterior are unavailable for public replay. Four previously checked clade-age readings come from the published figure."
+    },
+    "current_documentation": "docs/literature/beast2/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "treeannotator",

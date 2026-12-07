@@ -1,0 +1,58 @@
+{
+  "jar_sha256": "65cfd754dbde305973517f6f56eb828f5dc24dc1eedd6acb846c531ac1400a9c",
+  "jar_bytes": 251633010,
+  "source_commit": "5ab1e0293f61ee135bd821a6a5c2792440c86edd",
+  "evidence_sha256": {
+    "BUILD.json": "da73470a4d244f8da373f524f27a8c4b37c3006974f0ea04c079895398d58c93",
+    "ORIGINAL-COMPARISON.json": "ae9f6330c9b823197a27afca5bac9d34723319ec4ae1f4d1a2bff3ecaf97478c",
+    "ORIGINAL-DIAGNOSTICS.json": "289bbdc5f618b9224557bf7d8ce4af5f45ddd4b147c6617c39976ab13f7bc7a3",
+    "REFERENCES.json": "5dd244cff927155bbcc76ce16a3ecddce2a230eb1f743e97daa275a9ab29e5c2",
+    "PRIMATE-COMPARISON.json": "e628ad6fa9a0c77a9386ca2e11155ce434c72ece7cc05aefb2ac9ce33c002719",
+    "PRIMATE-REFERENCES.json": "d0534be7fffe7915480a7bb8df516afa478a5eef5305b574c909c2aef7a8476e",
+    "SOURCE-ROLES.json": "3b2dabbff9a8d30f7b73069039e9fd58ddcdd953f503ab55bc5e2584d754d15b"
+  },
+  "public_commands": [
+    "beast2 run-original"
+  ],
+  "native_commands": [],
+  "upstream_commands": [
+    "beast2 run-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2971,
+    "reviewed_uses": 2971,
+    "pending_uses": 0,
+    "scoped_families": 330,
+    "native": 98,
+    "upstream": 232,
+    "missing_labels": 221,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "71926d9ddaf505deb2d7599d57dab7ca0c991a7a",
+  "status": "upstream-adapter-validated",
+  "previous_status": "missing",
+  "reviewed_papers": [
+    "P002",
+    "P041"
+  ],
+  "new_observations": 0,
+  "study_method_only": [
+    "P041"
+  ],
+  "bibliographic_method_attribution_only": [
+    "P002"
+  ],
+  "historical_fits_replayed": [],
+  "implementation_scope": "BEAST 2 performs Bayesian phylogenetic inference by MCMC. The adapter runs a trusted local BEAST 2.6.0 or 2.6.7 release on a supplied XML analysis and retains its traces and sampled trees. Independent public primate controls include the original release’s relaxed-clock and skyline examples.",
+  "required_actions": "Use the declared release and record the seed. SKIP3 identifies a missing input or compatible runtime. FAIL2 identifies an invalid configuration or failed execution. Review the sampled trace before interpreting estimates.",
+  "paper_notes": {
+    "P002": "Bibliographic method attribution only. No study data or workflow were replayed.",
+    "P041": "The Methods identify BEAST 2.6.0 for mitochondrial inference. The historical inputs and posterior are unavailable for public replay. Four previously checked clade-age readings come from the published figure."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1
+}

@@ -1,3 +1,17 @@
+# BEAST 2 Bayesian phylogenetic inference
+
+250 papers · 572 named tools · 330 validated families (98 native, 232 upstream) · 2,971 of 2,971 uses reviewed · 221 missing labels.
+
+BEAST 2 performs Bayesian phylogenetic inference by MCMC. The adapter runs a trusted local BEAST 2.6.0 or 2.6.7 release on a supplied XML analysis and retains its traces and sampled trees. Independent public primate controls include the original release’s relaxed-clock and skyline examples. Bibliographic method attribution only. No study data or workflow were replayed. The Methods identify BEAST 2.6.0 for mitochondrial inference. The historical inputs and posterior are unavailable for public replay. Four previously checked clade-age readings come from the published figure.
+
+**Warnings and required actions**
+
+Use the declared release and record the seed. SKIP3 identifies a missing input or compatible runtime. FAIL2 identifies an invalid configuration or failed execution. Review the sampled trace before interpreting estimates.
+
+[Command and comparison results](../../literature/beast2/README.md)
+
+---
+
 # CIBERSORTx cell-type fractions
 
 250 papers · 572 named tools · 329 validated families (98 native, 231 upstream) · 2,971 of 2,971 uses reviewed · 222 missing labels.
@@ -2714,7 +2728,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08515-5) · [Pr
 | --- | --- | --- |
 | ADMIXTURE | Estimated ancestry-component proportions for ancient human individuals using continental reference populations and, separately, Indigenous American reference populations; both panel analyses selected K=5 by minimum cross-validation error. | Methods / Human ancestry analyses |
 | AdmixturePlotter | Used AdmixturePlotter alongside ADMIXTURE to compare cross-validation errors and handle ancestry-component results for continental and Indigenous-American panels, both reporting K=5. | Methods / Human ancestry analyses |
-| BEAST | The authors compared strict and relaxed molecular clocks in BEAST 2 and estimated a time-calibrated phylogeny from 2,104 SNPs in ancient and comparative genomes. | Methods / Molecular dating |
+| BEAST 2 | The published Methods cite BEAST. This catalog entry records that bibliographic attribution. | Methods (bibliographic citation) |
 | BEDTools | The authors summarized the fraction of each investigated gene covered and plotted the gene-level results. | Methods / Virulence factor analysis |
 | BWA | The human ancestry analysis mapped preprocessed reads to GRCh37 with BWA 0.7.12 and a seed length of 32. A separate historical screening workflow lists BWA 0.7.17. | Methods / Human ancestry analyses |
 | HOPS | Used the HOPS workflow to assess pathogen candidates from MALT screening and damage-related profiles. Candidates with too few reads to assess remained unassessable; this did not establish absence. | Methods / Computational screening for T. pallidum DNA |
@@ -3622,7 +3636,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06831-w) · [Pr
 | --- | --- | --- |
 | ADMIXTURE | Estimated global ancestry after merging with low-coverage 1000 Genomes and LD thinning, testing K=2..12 with CV and reporting K=6. Separately analyzed ancestry-masked data with K=2..8, with CV supporting K=4/5, and compared structure in other continental cohorts. | Methods / Ancestry inference |
 | BCFtools | Called ROH with 1.11 defaults on unmasked datasets, then counted segments longer than one megabase per individual and summed their lengths. | Methods / Runs of homozygosity |
-| BEAST | Inferred mitochondrial phylogenies using BEAST before summarizing maximum clade credibility trees. | Methods / Mitochondrial genetic structure and diversity |
+| BEAST 2 | Inferred human mitochondrial phylogenies with BEAST 2.6.0. The original Methods name the release and Supplementary Note 7 describes the analysis. | Methods / Mitochondrial genetic structure and diversity |
 | Ensembl VEP | VEP annotated nonsynonymous variants using SIFT and PolyPhen and a custom ClinVar VCF with CLNSIG, CLNREVSTAT and CLNDN, with coding-only output. SIFT below0.05 informed per-person homozygous-nonreference deleterious counts. | Methods / Genomic variation |
 | GATK | Called mitochondrial variants with HaplotypeCaller at ploidy one. The study used maternal parent–offspring concordance among its validation checks. | Methods / Mitochondrial genetic structure and diversity |
 | ggtree | Visualized the human mitochondrial maximum-clade-credibility tree using ggtree, as reported in Supplementary Note 7. | Supplementary Note 7, Mitochondrial Genetic Structure and Diversity, physical PDF page 25 (printed page 24) |
