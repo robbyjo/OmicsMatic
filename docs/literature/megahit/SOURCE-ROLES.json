@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "articles_checked": 250,
+  "xml_corpus_sha256": "343bb17f6647d54861bd7e9137046c3e0490910038b6a511c6628b13191f8eb5",
+  "original_method_dois": [
+    "10.1093/bioinformatics/btv033",
+    "10.1016/j.ymeth.2016.02.020"
+  ],
+  "applied": {
+    "P037": {
+      "pmcid": "PMC10764277",
+      "doi": "10.1038/s41586-023-06838-3",
+      "xml_sha256": "812e36432230a2cb9fdad7c98df03a2ab9131acdee41ba0847b8aa9c9aa312f7",
+      "role": "applied",
+      "reported_version": "1.1.4",
+      "original_method_reference": "CR33",
+      "matched_text": "MegaHit",
+      "evidence": [
+        {
+          "paragraph_index": 34,
+          "section": "Methods / MAGs / Short-read shotgun sequencing",
+          "paragraph_sha256": "9c74aa41a30897fde688e0148db475a7d4241169fcd2ca2501dff3dc4c52d400"
+        }
+      ],
+      "interpretation": "The authors coassembled 118 within-participant read sets, seven or eight samples each. Their release label is 1.1.4. Its official tagged release asset prints 1.1.3. The article does not identify the original executable or its digest."
+    },
+    "P054": {
+      "pmcid": "PMC12823411",
+      "doi": "10.1038/s41586-025-09794-2",
+      "xml_sha256": "36f1b5bf78bf819751b8224a4d682ab83afc0e2e87a1f6a821a53d0a531e80b2",
+      "role": "applied",
+      "reported_version": "1.2.9",
+      "original_method_reference": "CR125",
+      "matched_text": "MegaHit",
+      "evidence": [
+        {
+          "paragraph_index": 77,
+          "section": "Methods / Metagenomic assembly and binning",
+          "paragraph_sha256": "3eab353430392b5025c340a0b9daf96c42a781315117305469be54b36e9108b0"
+        }
+      ],
+      "interpretation": "The authors reported MEGAHIT 1.2.9 shallow-read assembly, with k values 27,43,71,99,127 and minimum contig length 1,000 bp. Assemblies of at least 1 Mb advanced to genome recovery (10,042).",
+      "pinned_author_example": {
+        "commit": "957591d4104462ec6e52ab58d85a69798057e582",
+        "file": "scripts/mag_recovery.md",
+        "scope": "Author command example, complementing the reported Methods.",
+        "threads": 10,
+        "memory_fraction": 0.7,
+        "k_list": [
+          27,
+          43,
+          71,
+          99,
+          127
+        ],
+        "min_contig_len": 1000,
+        "paired": true,
+        "source_url": "https://github.com/cmc-aau/mfd_sr_mags/blob/957591d4104462ec6e52ab58d85a69798057e582/scripts/mag_recovery.md"
+      }
+    }
+  },
+  "additional_citation_only": {},
+  "new_tool_observations": 0
+}
