@@ -1,3 +1,17 @@
+# ADMIXTOOLS2 population models and graph searches
+
+250 papers · 576 named tools · 334 validated families (100 native, 234 upstream) · 2,984 of 2,984 uses reviewed · 221 missing labels.
+
+ADMIXTOOLS2 fits population admixture models using allele-frequency statistics. Native Java checks admixture-event bounds for the populations in a graph. Six original R operations compute blocked f2, run qpAdm and qpWave, fit a specified graph, search topologies and compare two graphs by paired bootstrap. The verified release tag v2.0.1 installs R package version 2.0.0. P071 — All 4,536 candidate graphs matched between direct R and packaged execution across 13 independently seeded searches. Twenty-one candidates violated the published population bounds. Refitting all four printed topologies gave different scores from the paper. The historical version and seeds are unspecified. P180 — All 36 deposited Armenian whole genomes joined to the published sample table. The two reconstructions estimate 77.1% and 72.0% Iron Age Levantine ancestry by qpAdm, compared with the printed 60%. On the published fixed graph the corresponding estimates were 50.4% and 46.0%, compared with 45%.
+
+**Warnings and required actions**
+
+Record the genotype panel, population membership, common or quartet-specific SNP selection, graph constraints and random seed. P025 lists the R package without identifying an analysis. The original C ADMIXTOOLS programs have their own catalog entry. SKIP3 reports missing inputs or runtime. FAIL2 reports invalid inputs or unsuccessful analysis.
+
+[Command and comparison results](../../literature/admixtools2/README.md)
+
+---
+
 # ADMIXTOOLS population statistics and admixture models
 
 250 papers · 575 named tools · 333 validated families (99 native, 234 upstream) · 2,982 of 2,982 uses reviewed · 221 missing labels.
@@ -4385,6 +4399,7 @@ Nature · 2025-11-26 · [DOI](https://doi.org/10.1038/s41586-025-09799-x) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ADMIXTOOLS | Estimated outgroup f3, D statistics and admixture proportions, and fitted population graphs with the original qp programs. | Methods / Outgroup f3 and D statistics |
+| ADMIXTOOLS2 | Searched for population admixture graphs in R with findGraphs, using both constrained and unconstrained searches. | Methods / Demographic modelling with qpGraph |
 | ADMIXTURE | Estimated individual ancestry using selected present-day comparison populations and 597,573 LD-pruned SNPs. Tested K=2..10 with ten different-seed runs per K and chose K by the lowest CV error. | Methods / Population structure analysis |
 | ancIBD | The authors ran ancIBD on chromosome-merged GLIMPSE2 imputed data from individuals above 0.5× coverage. They counted and summed segments longer than 12 cM to check close kinship. | Methods / Relatedness analyses |
 | BWA | The bam2bam workflow used BWA to map merged reads, with treatment-specific alignment settings for samples without UDG. | Methods / Read alignment and variant calling |
@@ -6655,6 +6670,7 @@ American Journal of Human Genetics · 2024-11-25 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ADMIXTOOLS | Computed D statistics using qpDstat from ADMIXTOOLS 7.0.1 with a stated minimum of 35,000 SNPs and an absolute Z threshold of 3. | Material and methods / Population genomic analyses |
+| ADMIXTOOLS2 | Used ADMIXTOOLS2 to search and fit admixture graphs, fit two-source qpAdm models and assess source distinguishability with qpWave. | Material and methods / Population genomic analyses |
 | ADMIXTURE | Estimated ancestry proportions with ADMIXTURE 1.3 after LD pruning in Armenian-only, comparative-modern and combined-ancient/modern datasets, using 199,955, 203,863 and 289,247 SNPs respectively. Ran each analysis five times and passed membership-coefficient matrices to CLUMPP. | Material and methods / Population genomic analyses |
 | BCFtools | Counted SNPs and indels at variant positions in a VCF containing 36 Armenian samples. The authors defined variant loci by observed nonreference alleles. | Material and methods / Variant annotation |
 | BWA | BWA aligned whole-genome reads to hs37d5 before clonal-read removal with SAMBLASTER. | Material and methods / Data processing for population genomics analyses with WGS samples |

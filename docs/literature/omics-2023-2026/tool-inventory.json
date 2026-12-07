@@ -48274,5 +48274,55 @@
     "new_scoped_integration_credit": 1,
     "new_native_family_credit": 0,
     "new_upstream_family_credit": 1
+  },
+  {
+    "id": "admixtools2",
+    "name": "ADMIXTOOLS2",
+    "pattern": "(?i:(?<![a-z0-9_])admix[\\s_-]*tools[\\s_-]*2(?![a-z0-9_]))",
+    "role": "Population mixture modeling and admixture graph search",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/AdmixTools2Cli.java",
+    "coverage_note": "ADMIXTOOLS2 fits population admixture models using allele-frequency statistics. Native Java checks admixture-event bounds for the populations in a graph. Six original R operations compute blocked f2, run qpAdm and qpWave, fit a specified graph, search topologies and compare two graphs by paired bootstrap. The verified release tag v2.0.1 installs R package version 2.0.0.",
+    "papers": [
+      "P071",
+      "P180"
+    ],
+    "paper_count": 2,
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/AdmixTools2Cli.java",
+    "implementation_scope": "ADMIXTOOLS2 fits population admixture models using allele-frequency statistics. Native Java checks admixture-event bounds for the populations in a graph. Six original R operations compute blocked f2, run qpAdm and qpWave, fit a specified graph, search topologies and compare two graphs by paired bootstrap. The verified release tag v2.0.1 installs R package version 2.0.0.",
+    "validation_note": "Record the genotype panel, population membership, common or quartet-specific SNP selection, graph constraints and random seed. P025 lists the R package without identifying an analysis. The original C ADMIXTOOLS programs have their own catalog entry. SKIP3 reports missing inputs or runtime. FAIL2 reports invalid inputs or unsuccessful analysis.",
+    "public_commands": [
+      "admixtools2 graph-constraints",
+      "admixtools2 f2-original",
+      "admixtools2 qpadm-original",
+      "admixtools2 qpwave-original",
+      "admixtools2 qpgraph-original",
+      "admixtools2 find-graphs-original",
+      "admixtools2 compare-graphs-original"
+    ],
+    "native_commands": [
+      "admixtools2 graph-constraints"
+    ],
+    "upstream_commands": [
+      "admixtools2 f2-original",
+      "admixtools2 qpadm-original",
+      "admixtools2 qpwave-original",
+      "admixtools2 qpgraph-original",
+      "admixtools2 find-graphs-original",
+      "admixtools2 compare-graphs-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/admixtools2/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/admixtools2/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P071": "All 4,536 candidate graphs matched between direct R and packaged execution across 13 independently seeded searches. Twenty-one candidates violated the published population bounds. Refitting all four printed topologies gave different scores from the paper. The historical version and seeds are unspecified.",
+      "P180": "All 36 deposited Armenian whole genomes joined to the published sample table. The two reconstructions estimate 77.1% and 72.0% Iron Age Levantine ancestry by qpAdm, compared with the printed 60%. On the published fixed graph the corresponding estimates were 50.4% and 46.0%, compared with 45%."
+    },
+    "current_documentation": "docs/literature/admixtools2/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   }
 ]

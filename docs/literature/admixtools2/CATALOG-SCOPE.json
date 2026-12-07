@@ -1,0 +1,84 @@
+{
+  "jar_sha256": "b06eb09d9ef2e0137193143bc0e5b168260020d72a702250922ddc621bd32b02",
+  "jar_bytes": 251751538,
+  "source_commit": "3d645fa673842fb4746dbeae10830fe854984c77",
+  "evidence_sha256": {
+    "BUILD.json": "d3a3bce186ca9a3e6d06adc11ec23c1fc9c0151d85f318dbc7b953b034b75b16",
+    "ADAPTER-DIAGNOSTICS.json": "133e9827fe774804ea685646ff2318333504918b145d53584e271b61acbeba79",
+    "ORIGINAL-COMPARISON.json": "8199151d6e0bf08cb8de436b0cc77aa9171a06a645a22e056f17cbb0a9d268c7",
+    "REFERENCES.json": "3a5325ea6b4211439f7faf43526ce8b0f6b77d120b96f41ac30ad8f0fe65d88b",
+    "NATIVE-GRAPH-COMPARISON.json": "464c3773f9d80a8a68a1aaa49f786ef0532bc30d9b62173a61e5a034dd079578",
+    "SHIMAO-COMPARISON.json": "d700e6a5b7fa8b2e143e1cc64bb831f7bba1236fcd7993b0e526f3bfb4b135fe",
+    "P180-COMPARISON.json": "7b722f693f921bce7fcde20d5d4873a46add621ab324c90304b7cd479285a1c4",
+    "P180-REFERENCES.json": "5429b57cc15354fa34d587f5b2915da825c12eb5443f4b8e3540a8450c50a6ab",
+    "P025-ROLE.json": "6cf5ef217b0dee4c061a6b03c63b4f28bf1b216d8c698f655c387a8fd21ae9a1",
+    "SOURCE-ROLES.json": "d12d47646b5402a35997c718a270adcb7b30ef76af9f53d0152bb94bb1ad3156"
+  },
+  "public_commands": [
+    "admixtools2 graph-constraints",
+    "admixtools2 f2-original",
+    "admixtools2 qpadm-original",
+    "admixtools2 qpwave-original",
+    "admixtools2 qpgraph-original",
+    "admixtools2 find-graphs-original",
+    "admixtools2 compare-graphs-original"
+  ],
+  "native_commands": [
+    "admixtools2 graph-constraints"
+  ],
+  "upstream_commands": [
+    "admixtools2 f2-original",
+    "admixtools2 qpadm-original",
+    "admixtools2 qpwave-original",
+    "admixtools2 qpgraph-original",
+    "admixtools2 find-graphs-original",
+    "admixtools2 compare-graphs-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 576,
+    "provider_definitions": 617,
+    "observations": 2984,
+    "reviewed_uses": 2984,
+    "pending_uses": 0,
+    "scoped_families": 334,
+    "native": 100,
+    "upstream": 234,
+    "missing_labels": 221,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "bc54165ce3d99403741239a31f53b9612ad73c9e",
+  "status": "native-subset-validated",
+  "previous_status": "unlisted",
+  "reviewed_papers": [
+    "P071",
+    "P180"
+  ],
+  "new_observations": 2,
+  "biological_studies": [
+    "P071",
+    "P180"
+  ],
+  "listed_only": {
+    "P025": {
+      "reported_package_version": "2.0.0",
+      "scope": "Reporting Summary, physical page 1, lists lowercase admixtools version 2.0.0 separately from the original binary programs. An operation using the R implementation is not identified.",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11839475.1/41586_2024_8420_MOESM2_ESM.pdf",
+      "document_sha256": "97b2c21de91e37c7404a2be0bbe05e97734c43c14030b203208e5a41e02ebcbd"
+    }
+  },
+  "other_source_roles": {
+    "P041": "Version 5.1 names the original C programs. A bibliographic superscript after the package name in the supplement does not identify the R package.",
+    "P002": "Bibliographic citation of the original method article only.",
+    "P149": "Cites the original f3 method. The executable is unspecified."
+  },
+  "implementation_scope": "ADMIXTOOLS2 fits population admixture models using allele-frequency statistics. Native Java checks admixture-event bounds for the populations in a graph. Six original R operations compute blocked f2, run qpAdm and qpWave, fit a specified graph, search topologies and compare two graphs by paired bootstrap. The verified release tag v2.0.1 installs R package version 2.0.0.",
+  "required_actions": "Record the genotype panel, population membership, common or quartet-specific SNP selection, graph constraints and random seed. P025 lists the R package without identifying an analysis. The original C ADMIXTOOLS programs have their own catalog entry. SKIP3 reports missing inputs or runtime. FAIL2 reports invalid inputs or unsuccessful analysis.",
+  "paper_notes": {
+    "P071": "All 4,536 candidate graphs matched between direct R and packaged execution across 13 independently seeded searches. Twenty-one candidates violated the published population bounds. Refitting all four printed topologies gave different scores from the paper. The historical version and seeds are unspecified.",
+    "P180": "All 36 deposited Armenian whole genomes joined to the published sample table. The two reconstructions estimate 77.1% and 72.0% Iron Age Levantine ancestry by qpAdm, compared with the printed 60%. On the published fixed graph the corresponding estimates were 50.4% and 46.0%, compared with 45%."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
