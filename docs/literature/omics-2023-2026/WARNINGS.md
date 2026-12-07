@@ -1,3 +1,17 @@
+# BridgePRS cross-ancestry polygenic scores
+
+250 papers · 579 named tools · 342 validated families (107 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 216 missing labels.
+
+BridgePRS estimates cross-ancestry polygenic scores. Native Java fits a locus, transfers a fitted posterior to a target population and scores autosomal diploid PLINK genotypes with deposited weights. The Linux adapter runs the original two-population workflow using the article’s release 0.1 or the November 2023 revision. P076 The 51 deposited models produced 127,704 chromosome 22 scores in 2,504 public 1000 Genomes samples. Java scores matched the independently computed allele-count scores. The paper’s phenotype predictions use separate UK Biobank and BioMe cohorts. The 308 published figure points and 24 box medians were checked separately. P177 and P224 cite BridgePRS as background.
+
+**Warnings and required actions**
+
+Provide allele-aligned LD or matching genotypes for locus fitting and transfer. Inspect variant coverage and effect-allele mismatch counts before interpreting new scores. For the original workflow supply GWAS summaries, LD and scoring genotypes, and phenotype files for both populations. SKIP3 identifies missing inputs or software. FAIL2 identifies invalid inputs, runtime errors or incomplete products.
+
+[Command and comparison results](../../literature/bridgeprs/README.md)
+
+---
+
 # Meta-SAIGE rare-variant meta-analysis
 
 250 papers · 579 named tools · 341 validated families (106 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 217 missing labels.

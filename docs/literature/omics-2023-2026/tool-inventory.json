@@ -39231,19 +39231,48 @@
     "name": "BridgePRS",
     "pattern": "(?<![A-Za-z0-9_])(?:BridgePRS)(?![A-Za-z0-9_])",
     "role": "Cross-ancestry polygenic score transfer using shared genetic effects",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BridgePrsCli.java",
+    "coverage_note": "BridgePRS estimates cross-ancestry polygenic scores. Native Java fits a locus, transfers a fitted posterior to a target population and scores autosomal diploid PLINK genotypes with deposited weights. The Linux adapter runs the original two-population workflow using the article’s release 0.1 or the November 2023 revision.",
     "paper_count": 1,
     "papers": [
       "P076"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
-    "source_role_qualification": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 1
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BridgePrsCli.java",
+    "implementation_scope": "BridgePRS estimates cross-ancestry polygenic scores. Native Java fits a locus, transfers a fitted posterior to a target population and scores autosomal diploid PLINK genotypes with deposited weights. The Linux adapter runs the original two-population workflow using the article’s release 0.1 or the November 2023 revision.",
+    "validation_note": "Provide allele-aligned LD or matching genotypes for locus fitting and transfer. Inspect variant coverage and effect-allele mismatch counts before interpreting new scores. For the original workflow supply GWAS summaries, LD and scoring genotypes, and phenotype files for both populations. SKIP3 identifies missing inputs or software. FAIL2 identifies invalid inputs, runtime errors or incomplete products.",
+    "source_role_qualification": "docs/literature/bridgeprs/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "superseded_coverage_notes": [
+      "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending."
+    ],
+    "public_commands": [
+      "bridgeprs fit-locus",
+      "bridgeprs transfer-locus",
+      "bridgeprs score-weights",
+      "bridgeprs run"
+    ],
+    "native_commands": [
+      "bridgeprs fit-locus",
+      "bridgeprs transfer-locus",
+      "bridgeprs score-weights"
+    ],
+    "upstream_commands": [
+      "bridgeprs run"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/bridgeprs/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P076": "The 51 deposited models produced 127,704 chromosome 22 scores in 2,504 public 1000 Genomes samples. Java scores matched the independently computed allele-count scores. The paper’s phenotype predictions use separate UK Biobank and BioMe cohorts. The 308 published figure points and 24 box medians were checked separately. P177 and P224 cite BridgePRS as background."
+    },
+    "current_documentation": "docs/literature/bridgeprs/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "sprinter",

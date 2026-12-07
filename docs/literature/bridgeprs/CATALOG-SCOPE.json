@@ -1,0 +1,70 @@
+{
+  "evidence_commit": "365b444304f74b2f827857a3539257e947a80fe0",
+  "evidence_sha256": {
+    "BUILD.json": "63761f4afb8eed3fbbca1b4eac75c075ff17ebb25a629ba896ca711d0a61153e",
+    "SOURCE-ROLES.json": "c21cdb73f82ea7de2da3c967fa0949085ff8f730e9b1ccd4c0262c6059aaac80",
+    "NATIVE-LOCUS.json": "6ff789fd6d5eb35190ef5b39d2e8447883c5e4924e741ffc6d20fe37f313d8a8",
+    "NATIVE-SCORING.json": "91fdad0d9f9ac27c39bb5beea2860ccc6e8b6d3d0204b072d6ba59938b8de42d",
+    "ADAPTER-DIAGNOSTICS.json": "db85e1869143c0daa85f1d8c83999720fbee026b55f9c731cf5443d9ffaa8b4d",
+    "ORIGINAL-RUNTIME.json": "7c90e08b16ee498682e7a3a0fade7198bafd52ea4659657a4063826eefc8539a",
+    "ORIGINAL-REFERENCES.json": "e65214f960e9026838718950a7bceba0661a35e3b77339fd47a26cb599d39653",
+    "ORIGINAL-COMPARISON.json": "971a3806b5db74be343680fd92cf8847babc1117b76f78636d07cfdc72a53ace",
+    "STUDY-FIGURES.json": "722711dc8c56db38b9aeb212912c81f3e8a849114642a4a8683f128ae27ce859",
+    "STUDY-MODELS.json": "c923977ce935f0213c99c295a1f0b615d6ee7050c89e718463ea3ba0e1734716",
+    "STUDY-SCORES.json": "794240dd9d618527994594104bc31b074bd3f0970a299b9f44e21786784c60ac",
+    "STUDY-PACKAGED.json": "a11fc73c7e3241b6589d102b1948561414fb7002a27b51611c9da55dce6ee3c5",
+    "STUDY-REFERENCES.json": "31dfca27c2d1e15f6b5be1eee78d73d43a9619ec585a0edae736189733c0569c"
+  },
+  "jar_sha256": "bb5a5abaf43a32c178f426a0d70678977cdb84347c1df999fc799ea000e43b8f",
+  "jar_bytes": 252056466,
+  "source_commit": "158678d22fe690403e39ac980a1e2e7c1c202ecb",
+  "public_commands": [
+    "bridgeprs fit-locus",
+    "bridgeprs transfer-locus",
+    "bridgeprs score-weights",
+    "bridgeprs run"
+  ],
+  "native_commands": [
+    "bridgeprs fit-locus",
+    "bridgeprs transfer-locus",
+    "bridgeprs score-weights"
+  ],
+  "upstream_commands": [
+    "bridgeprs run"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 342,
+    "native": 107,
+    "upstream": 235,
+    "missing_labels": 216,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "b4b612fd80b7bbb044d66e35025f8d1f16da9271",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P076"
+  ],
+  "citation_only_papers": [
+    "P177",
+    "P224"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P076"
+  ],
+  "implementation_scope": "BridgePRS estimates cross-ancestry polygenic scores. Native Java fits a locus, transfers a fitted posterior to a target population and scores autosomal diploid PLINK genotypes with deposited weights. The Linux adapter runs the original two-population workflow using the article’s release 0.1 or the November 2023 revision.",
+  "required_actions": "Provide allele-aligned LD or matching genotypes for locus fitting and transfer. Inspect variant coverage and effect-allele mismatch counts before interpreting new scores. For the original workflow supply GWAS summaries, LD and scoring genotypes, and phenotype files for both populations. SKIP3 identifies missing inputs or software. FAIL2 identifies invalid inputs, runtime errors or incomplete products.",
+  "paper_notes": {
+    "P076": "The 51 deposited models produced 127,704 chromosome 22 scores in 2,504 public 1000 Genomes samples. Java scores matched the independently computed allele-count scores. The paper’s phenotype predictions use separate UK Biobank and BioMe cohorts. The 308 published figure points and 24 box medians were checked separately. P177 and P224 cite BridgePRS as background."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
