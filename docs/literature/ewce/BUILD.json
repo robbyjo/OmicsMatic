@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "b4c48075a1676f8e3e55bbaaa1723d9d3b6ac4b9",
+  "jar_bytes": 252128481,
+  "jar_sha256": "1f9b4ae9222b1a4022baa34560e6dfa96fdc497d2b2bf02a235ca020ea7f48e3",
+  "source_git_blob_sha256": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "dbf635f9001736b8b0ae54237665eb39b9dc106a30437985904a22b20ad75c6a",
+    "src/main/java/org/jlinalg/mrpresso/MrPressoRandom.java": "070dba4675c86e39422e42c254deb2ed41770a785a2c597a1177579aee22e4f8",
+    "src/main/java/org/jlinalg/cli/EwceCli.java": "aae77b102072e003ea00bec29cbedd25001d9f38ab905633d6357b12785888e2",
+    "src/main/java/org/jlinalg/cli/EwceEnrichment.java": "0a68784a1157ade2d330b3c44d9a040d380684871bf1174cc2d89c767bf2bea2",
+    "src/main/java/org/jlinalg/cli/EwceMatrix.java": "28383b848316f3ac90d0fb11abf929e06391e08d082d8e53e780e50af88c5a8e",
+    "src/main/java/org/jlinalg/cli/EwceNative.java": "d3b39425d9c8f7f66feff2db24ad3dc754d4dd09fb550c6582541f134a7f829d",
+    "src/main/java/org/jlinalg/cli/EwceOriginal.java": "5e2d229633da6a44872bb7e446ea9bad3d75c91827b851afd2d374b508b3036f",
+    "src/main/java/org/jlinalg/cli/EwceOriginalResults.java": "ef3821215f12bd8cca6d500633d090ec10439c416edf124bfdbd6f2ab084709f",
+    "src/main/java/org/jlinalg/cli/EwceSampler.java": "88c2772c4479362cb949b26137872c203ccabdfccbc9eb60c0c133e4f2426ec7",
+    "src/main/java/org/jlinalg/cli/EwceStudyAdjustment.java": "fe1f92359016136cee94bfef1936da6dd4ecea5789f693d189043d8178148cc4",
+    "src/main/resources/org/jlinalg/ewce/run.R": "b9312929b5bf137bdaaad061a881b9d264edfccd3ef1af30c247705d5a85e182",
+    "src/test/java/org/jlinalg/cli/EwceCliTest.java": "a1eed62b481c4badf00baa96ce21ad73a51cff4c11bc936f3221edd94f5dc9dd",
+    "src/test/java/org/jlinalg/cli/EwceNativeTest.java": "1ff322dec6a01d116e1ff53084b43d885b631368266fde4f8ca10e433011fa2e"
+  },
+  "package_entry_sha256": {
+    "org/jlinalg/cli/EwceCli.class": "bd4baeae4a9389429bbfada0c8fec3cec28e0df7da11709fae5e2335b4d6c4b5",
+    "org/jlinalg/cli/EwceEnrichment.class": "63dc283f572a613d8c78ea1523226eb60c965d91a6d02e3169ccdc9f57ef63b8",
+    "org/jlinalg/cli/EwceMatrix.class": "a5b6b4496446615bdf4df04513bd1b36847ffedd6f5dd275599b6e5b99f0503b",
+    "org/jlinalg/cli/EwceNative.class": "9e32379a04f4c870cb0bc874536dc833ca6a5c0ee9f99e1d93abc7ae7b42392a",
+    "org/jlinalg/cli/EwceOriginal.class": "0346fce2e21be55ccceab5eaaa561445276c54a2ba90620add791e52cb405611",
+    "org/jlinalg/cli/EwceOriginalResults.class": "93dbf3d289cd4d13452b293f5e5338564ae6ec90ccb2430d5d2716ed396562f6",
+    "org/jlinalg/cli/EwceSampler.class": "0eb9e487cd386ae0b164007cbb3820814daf40ae3b6df979db1d3aaeb66fb483",
+    "org/jlinalg/cli/EwceStudyAdjustment$Cell.class": "0b96c1fe74faecc7ff99b642d2ca12ea16f30dd90639b03ffb11ef008533c45f",
+    "org/jlinalg/cli/EwceStudyAdjustment$Family.class": "4a3559a39aa6260e6331dab0d669824bfe7aeba20a4b71ac743275610af83a4c",
+    "org/jlinalg/cli/EwceStudyAdjustment$Row.class": "8746fcee781fe6ae5750d27db185a5544ec3ca233668273664e0b1e705062047",
+    "org/jlinalg/cli/EwceStudyAdjustment.class": "be429c178a939e3bda9737bb5267191080da4ef533bc5f1e10934096deab27af",
+    "org/jlinalg/cli/JLinAlgCli.class": "0508e2142ecfbf792f77d7a226a1a2637831d29e9d14c712cf045f519bc239f6",
+    "org/jlinalg/mrpresso/MrPressoRandom$Sampling.class": "9b689d5cd22cadf3a4fc80a3160a22de67372f3c39f76f304c75fa7bcdbf9a27",
+    "org/jlinalg/mrpresso/MrPressoRandom.class": "0a457c89fce2268f80fdc7b5905fcbcec558fac84545163e959f7be9517003e8",
+    "org/jlinalg/ewce/run.R": "b9312929b5bf137bdaaad061a881b9d264edfccd3ef1af30c247705d5a85e182"
+  },
+  "tests": {
+    "org.jlinalg.cli.EwceCliTest": [
+      "zeroTailsAndDegenerateNullVarianceRemainVisible()",
+      "rejectsWrongControlsAndPreservesAnExistingOutput()",
+      "invalidProbabilitiesDuplicatesAndWrongLevelFail()",
+      "publicHelpIncludesNativeAndOriginalCalls()",
+      "absentInputSkipsWithDurableActionableStatus()",
+      "readsOriginalHitStatisticsWithOrWithoutCorrection()"
+    ],
+    "org.jlinalg.cli.EwceNativeTest": [
+      "skippedMissingInputAndFailedDrawPublishDiagnosticsWithoutPartialScience()",
+      "oneReplicateAndZeroExceedancesRetainUndefinedSampleSd()",
+      "savedPermutationBufferMatchesFreshRSequenceIncludingFinalSingletonDraw()",
+      "adjustsAcrossListsWithinEachRegionAndRejectsPartialFamilies()",
+      "replayDeduplicatesDrawGenesAndUsesInclusiveTailAndWithinLevelBh()"
+    ],
+    "org.jlinalg.mrpresso.MrPressoExtendedReferenceTest": [
+      "originalMultivariableDistortionAboveOneRemainsUnclampedAndUnreportable()",
+      "originalOmittedDefaultsAreActuallyAbsentAndUseTheSavedContinuationState()",
+      "fullFiniteFitsCountsBoundsAndContinuationMatchEighteenExtendedOriginalCalls()",
+      "zeroCorrectedOriginalFitKeepsZeroAndUndefinedInference()",
+      "essentiallyPerfectOriginalFitIsRetainedWithoutClaimingFiniteInferenceAgreement()"
+    ],
+    "org.jlinalg.mrpresso.MrPressoOriginalTest": [
+      "comparesWholeFiniteNativeAnalysisAndRngAgainstTwentyOriginalPublicApiReturns()"
+    ],
+    "org.jlinalg.mrpresso.MrPressoRandomTest": [
+      "matchesOriginalR461UniformNormalsSamplingAndEveryContinuationState()",
+      "explicitProfileAndStateAreRequiredAndDefensivelyCopied()"
+    ]
+  },
+  "passed": 19,
+  "packaged_help_exit": 0,
+  "qualification": "Offline Gradle EWCE and MR-PRESSO tests and executableJar; compares selected jar entries to compiled outputs, source blobs to Git and --help via the normal jar entry point."
+}
