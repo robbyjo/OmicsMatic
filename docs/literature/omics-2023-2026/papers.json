@@ -16184,12 +16184,16 @@
         "version_reported_near_name": "3.2.1",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "9109e94921274f3da8570cded4521b02d1982c45807225f8da4143df44cabda1",
-        "use_summary": "ggtree displayed the rooted marker-gene phylogeny comparing Prevotella copri metagenome-assembled genomes with cultured strains.",
+        "use_summary": "Visualized the marker-gene phylogeny of bacterial assemblies and cultured isolates using ggtree 3.2.1.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates)",
-        "implementation_scope_note": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
+        "implementation_scope_note": "The methods name ggtree 3.2.1 for the visualization. Underlying tree inference and distance calculations are attributed separately.",
         "source_role_qualification": {
-          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/ggtree/PAPERS-SOURCE-ROLES.json",
+          "role": "applied",
+          "previous_source_review": {
+            "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+            "attribution": "individually reviewed primary study"
+          }
         }
       },
       {
@@ -18375,6 +18379,60 @@
           "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
           "reported_edition": "3.8-0",
           "attribution": "study text"
+        }
+      },
+      {
+        "tool_id": "ggtree",
+        "analysis_role": "Visualization of a published human mitochondrial phylogeny",
+        "use_summary": "Visualized the human mitochondrial maximum-clade-credibility tree using ggtree, as reported in Supplementary Note 7.",
+        "evidence_source_kind": "supplementary-pdf",
+        "evidence_pdf": {
+          "source_kind": "supplementary-pdf",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf",
+          "article_version": 1,
+          "source_identity": {
+            "bytes": 2289002,
+            "sha256": "58b68e684069ca7a21fc279096d3a984120731618b427dac76b22413e9c8bfec"
+          },
+          "page_number": 25,
+          "page_count": 28,
+          "page_text_sha256": "df8c33876a5acceaac3f802d91f6f7557c5b2b753aa02a31ef3e93cb139c05c1",
+          "text_extractor": {
+            "library": "pypdf",
+            "version": "6.21.4",
+            "method": "PageObject.extract_text",
+            "extraction_mode": "plain",
+            "strict": true,
+            "normalization": "none"
+          },
+          "named_tool": "ggtree",
+          "named_occurrences": [
+            {
+              "start": 2385,
+              "end": 2391
+            }
+          ],
+          "parser_diagnostics": [
+            {
+              "level": "WARNING",
+              "message_sha256": "ed5ef4ada3bd1852e9620758ea7ae3a40f865bc80f1f8f5b4bc3b37f595fb679",
+              "count": 1
+            }
+          ]
+        },
+        "evidence_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf",
+        "evidence_section": "Supplementary Note 7, Mitochondrial Genetic Structure and Diversity, physical PDF page 25 (printed page 24)",
+        "evidence_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10733150.1/41586_2023_6831_MOESM1_ESM.pdf#page=25",
+        "evidence_selection": "individually-reviewed-supplementary-PDF-page",
+        "usage_context": "analysis-method-description",
+        "version_reported_near_name": null,
+        "tool": "ggtree",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "implementation_scope_note": "Supplementary Note 7 names ggtree and gives no package version. Two public renditions agree on four Figure 10 age markers within 13.2 years. The historical tree and per-tip plotting data remain unavailable.",
+        "source_role_qualification": {
+          "record": "docs/literature/ggtree/PAPERS-SOURCE-ROLES.json",
+          "role": "applied",
+          "previous_source_review": null
         }
       },
       {
@@ -100777,9 +100835,14 @@
         "version_reported_near_name": "3.2.1",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "603ed5ee462591bf08f64c382cfb605df41ccd5e6831097dcb15144f453e40b7",
-        "use_summary": "Constructed plotted phylogenetic trees in R from the inferred alignments/trees.",
+        "use_summary": "Used ggtree 3.2.1 to plot phylogenetic trees for the human MUC5AC and MUC5B study.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (section: Material and methods / Sequence extractions and phylogenetic analyses)",
-        "implementation_scope_note": "This phylogenetic software use has no validated integration yet; native extraction does not establish alignment/tree/visualization equivalence."
+        "implementation_scope_note": "The authors report ggtree 3.2.1 for tree visualization. Figure 5D shows 18 haplogroup–allele associations; the supplement independently supports three for rs28729516. Both plotting commands also matched direct ggtree on 88 independent MUC5B haplotypes from 44 study donors. The historical IQ-TREE trees and per-tip plotting key remain unavailable.",
+        "source_role_qualification": {
+          "record": "docs/literature/ggtree/PAPERS-SOURCE-ROLES.json",
+          "role": "applied",
+          "previous_source_review": null
+        }
       },
       {
         "tool_id": "hifiasm",

@@ -1,0 +1,69 @@
+{
+  "jar_sha256": "5e67caba42e2a1e247a5f67773b03453d88e90c99a63080435c1e31fd1d76bd8",
+  "jar_bytes": 251515577,
+  "source_commit": "8c42335e817d811a467704774e4efb10c12b184a",
+  "evidence_sha256": {
+    "BUILD.json": "5e6ffa2c7a03a9c1c90345dc399bc77cbf4bec340174a3169be4a947dec527f4",
+    "NATIVE-COMPARISON.json": "156cdc1bbd865d13ef455b782999fef0dda8c0d8713922ae743fdc0f2520addf",
+    "ORIGINAL-COMPARISON.json": "46ac71e87dd1c24108f2d4b88c25653851fded1c596a1725cff495946c4ece3f",
+    "ORIGINAL-CATEGORICAL.json": "0d14ad37b1c9d5ee08df4f25fc9ca4c4ac846f4cceb362d60ed657cda4177e64",
+    "STUDY-COMPARISON.json": "be8b4f671b8e2ff9fe19ca96e2006bc6307cb588e8f8141d731c4a773ed5c24a",
+    "PAPERS-SOURCE-ROLES.json": "500c573c2a96b6791afd8da23ea4ab66837e123438f019ab6e9ec2e4d1f1e61f",
+    "STUDY-REFERENCES.json": "8695b1e3e0ac5188a696f9bf71701c26243989e75303f2714a40fb232e2fe416",
+    "NATIVE-REFERENCES.json": "978f59d613837f28e3892b8ab0c738c7979a8803cc8e6a523e0c57eb1127153e",
+    "ORIGINAL-REFERENCES.json": "5a2dbf77af000d0643e3e28edb0df6056f47b31def548ad9b465c9650d535637",
+    "ORIGINAL-RUNTIME.json": "92a2cdcf0b0f03100a0ea1369d130e10bbef073451ef412605bac64f75c4a5ff"
+  },
+  "public_commands": [
+    "ggtree layout",
+    "ggtree render-original"
+  ],
+  "native_commands": [
+    "ggtree layout"
+  ],
+  "upstream_commands": [
+    "ggtree render-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2971,
+    "reviewed_uses": 2971,
+    "pending_uses": 0,
+    "scoped_families": 328,
+    "native": 97,
+    "upstream": 231,
+    "missing_labels": 223,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "418bd786097d29faa33f240f2f2aff76a04241a6",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P037",
+    "P041",
+    "P235"
+  ],
+  "new_observations": 1,
+  "quantitatively_checked_papers": [
+    "P041",
+    "P235"
+  ],
+  "source_attribution_only": [
+    "P037"
+  ],
+  "added_supplementary_uses": [
+    "P041"
+  ],
+  "implementation_scope": "ggtree draws rooted phylogenetic trees and aligns tip annotations with the displayed rows. The Java layout writes a rectangular SVG, branch coordinates and tip-aligned heatmap tiles. The original R command also renders circular, fan and slanted trees with ggtree 3.2.1.",
+  "required_actions": "Use unique tree labels for metadata. Record the layout, ordering and branch-length units when comparing figures. For SKIP3 restore the named input or R package. For FAIL2 check the reported label, file or argument and retry in a new directory.",
+  "paper_notes": {
+    "P037": "The methods name ggtree 3.2.1 for the visualization. Underlying tree inference and distance calculations are attributed separately.",
+    "P041": "Supplementary Note 7 names ggtree and gives no package version. Two public renditions agree on four Figure 10 age markers within 13.2 years. The historical tree and per-tip plotting data remain unavailable.",
+    "P235": "The authors report ggtree 3.2.1 for tree visualization. Figure 5D shows 18 haplogroup–allele associations; the supplement independently supports three for rs28729516. Both plotting commands also matched direct ggtree on 88 independent MUC5B haplotypes from 44 study donors. The historical IQ-TREE trees and per-tip plotting key remain unavailable."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

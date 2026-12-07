@@ -1,3 +1,17 @@
+# ggtree phylogenetic visualization
+
+250 papers · 572 named tools · 328 validated families (97 native, 231 upstream) · 2,971 of 2,971 uses reviewed · 223 missing labels.
+
+ggtree draws rooted phylogenetic trees and aligns tip annotations with the displayed rows. The Java layout writes a rectangular SVG, branch coordinates and tip-aligned heatmap tiles. The original R command also renders circular, fan and slanted trees with ggtree 3.2.1. The methods name ggtree 3.2.1 for the visualization. Underlying tree inference and distance calculations are attributed separately. Supplementary Note 7 names ggtree and gives no package version. Two public renditions agree on four Figure 10 age markers within 13.2 years. The historical tree and per-tip plotting data remain unavailable. The authors report ggtree 3.2.1 for tree visualization. Figure 5D shows 18 haplogroup–allele associations; the supplement independently supports three for rs28729516. Both plotting commands also matched direct ggtree on 88 independent MUC5B haplotypes from 44 study donors. The historical IQ-TREE trees and per-tip plotting key remain unavailable.
+
+**Warnings and required actions**
+
+Use unique tree labels for metadata. Record the layout, ordering and branch-length units when comparing figures. For SKIP3 restore the named input or R package. For FAIL2 check the reported label, file or argument and retry in a new directory.
+
+[Command and comparison results](../../literature/ggtree/README.md)
+
+---
+
 # TreeAnnotator posterior-tree summaries
 
 250 papers · 572 named tools · 327 validated families (96 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 224 missing labels.
@@ -3488,7 +3502,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06838-3) · [Pr
 | FastQC | Checked microbial RNA-seq quality and adapter contamination both before and after trimming the paired reads. | Methods / Microbial RNA-seq analysis of MAG gene expression |
 | FastTree | FastTree reconstructed a phylogeny from aligned marker proteins in metagenome-assembled genomes and cultured isolates. The authors rooted and displayed the tree in R. | Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates |
 | fgsea | Ranked WLZ-associated MAG transcripts by fold-change direction times negative log10 P and tested metabolic-pathway transcript sets of at least ten genes across treatment, response-quartile, time and interaction contrasts; used BH q below 0.1. | Methods / Microbial RNA-seq analysis of MAG gene expression |
-| ggtree | ggtree displayed the rooted marker-gene phylogeny comparing Prevotella copri metagenome-assembled genomes with cultured strains. | Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates |
+| ggtree | Visualized the marker-gene phylogeny of bacterial assemblies and cultured isolates using ggtree 3.2.1. | Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates |
 | GSEA | Used fgsea for MAG-statistic and transcript pathway analyses; the transcript ranking used direction times minus-log10 P, a minimum set size of 10 and q below 0.1. Reported provider label: fgsea 3.14. | Methods / Determining the effects of MDCF-2 supplementation on the abundances of WLZ-associated MAGs |
 | IQ-TREE | Built a maximum-likelihood nucleotide tree from 142 aligned core genes for 34 Bifidobacterium MAGs and 14 reference genomes, using B. gallicum DSM 20093 as the outgroup to refine MAG classifications. | Methods / MAGs / MAG taxonomy |
 | kallisto | Used kallisto0.43.0 for metagenomic contig/MAG abundance and metatranscriptomic transcript quantification. DNA TPM prevalence/abundance filters selected837MAGs; later RNA counts excluded rRNA and low-DNA-abundance MAGs. | Methods / Defining the relationship between MAG abundances and WLZ |
@@ -3597,6 +3611,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06831-w) · [Pr
 | BEAST | Inferred mitochondrial phylogenies using BEAST before summarizing maximum clade credibility trees. | Methods / Mitochondrial genetic structure and diversity |
 | Ensembl VEP | VEP annotated nonsynonymous variants using SIFT and PolyPhen and a custom ClinVar VCF with CLNSIG, CLNREVSTAT and CLNDN, with coding-only output. SIFT below0.05 informed per-person homozygous-nonreference deleterious counts. | Methods / Genomic variation |
 | GATK | Called mitochondrial variants with HaplotypeCaller at ploidy one. The study used maternal parent–offspring concordance among its validation checks. | Methods / Mitochondrial genetic structure and diversity |
+| ggtree | Visualized the human mitochondrial maximum-clade-credibility tree using ggtree, as reported in Supplementary Note 7. | Supplementary Note 7, Mitochondrial Genetic Structure and Diversity, physical PDF page 25 (printed page 24) |
 | KING | Uses KING --unrelated --degree 2 on unmasked NCIG plus PNG genotypes, then applies additional ancestry/outlier selections; discusses relatedness constraints for later population subsamples. | Methods / Kinship inference |
 | PLINK | Merges comparison genotypes, excludes triallelic sites, keeps specified population subsets and tabulates allele frequencies/counts; also calculates allele-frequency-corrected covariance and contributes empirical demographic summary statistics. | Methods / Genomic variation |
 | PolyPhen-2 | Requested PolyPhen scores and predictions from VEP on masked and unmasked data and compared the predicted functional burden of coding variants across populations. | Methods / Genomic variation |
@@ -7628,7 +7643,7 @@ American Journal of Human Genetics · 2024-07-10 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Flagger | Flagger helped assess regional assembly reliability and identify possible collapsed or misassembled sequence across the 160-kb mucin locus. | Material and methods / Long-read sequence assembly and QC |
-| ggtree | Constructed plotted phylogenetic trees in R from the inferred alignments/trees. | Material and methods / Sequence extractions and phylogenetic analyses |
+| ggtree | Used ggtree 3.2.1 to plot phylogenetic trees for the human MUC5AC and MUC5B study. | Material and methods / Sequence extractions and phylogenetic analyses |
 | hifiasm | Reused published HPRC trio-hifiasm assemblies, assembled 54 HGSVC samples with hifiasm 0.16.1 into pseudo-haplotypes, and assembled three HGSVC trios with hifiasm 0.15.1 and Yak 0.1 parental databases; a neighboring paragraph describes reused hifiasm 0.15.1 nonhuman-primate assemblies. | Material and methods / Long-read sequence assembly and QC |
 | IQ-TREE | Used 1.6.12 for maximum-likelihood tree inference with automatic model selection and 1,000 bootstraps. Separately used iqtree2 for coalescence-time estimation with a 6.4-million-year chimpanzee calibration. | Material and methods / Sequence extractions and phylogenetic analyses |
 | Jalview | The authors inspected MAFFT alignments of intronic and intergenic mucin sequences in Jalview, removed segments they judged misaligned, and passed the curated sequences to IQ-TREE. | Material and methods / Sequence extractions and phylogenetic analyses |

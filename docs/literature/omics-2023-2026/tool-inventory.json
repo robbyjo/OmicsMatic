@@ -36738,21 +36738,45 @@
     "name": "ggtree",
     "pattern": "(?<![A-Za-z0-9_])(?:ggtree)(?![A-Za-z0-9_])",
     "role": "Phylogenetic tree visualization",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
-    "paper_count": 2,
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/GgtreeCli.java",
+    "coverage_note": "ggtree draws rooted phylogenetic trees and aligns tip annotations with the displayed rows. The Java layout writes a rectangular SVG, branch coordinates and tip-aligned heatmap tiles. The original R command also renders circular, fan and slanted trees with ggtree 3.2.1.",
+    "paper_count": 3,
     "papers": [
       "P037",
+      "P041",
       "P235"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/GgtreeCli.java",
+    "implementation_scope": "ggtree draws rooted phylogenetic trees and aligns tip annotations with the displayed rows. The Java layout writes a rectangular SVG, branch coordinates and tip-aligned heatmap tiles. The original R command also renders circular, fan and slanted trees with ggtree 3.2.1.",
+    "validation_note": "Use unique tree labels for metadata. Record the layout, ordering and branch-length units when comparing figures. For SKIP3 restore the named input or R package. For FAIL2 check the reported label, file or argument and retry in a new directory.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "public_commands": [
+      "ggtree layout",
+      "ggtree render-original"
+    ],
+    "native_commands": [
+      "ggtree layout"
+    ],
+    "upstream_commands": [
+      "ggtree render-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/ggtree/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/ggtree/PAPERS-SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P037": "The methods name ggtree 3.2.1 for the visualization. Underlying tree inference and distance calculations are attributed separately.",
+      "P041": "Supplementary Note 7 names ggtree and gives no package version. Two public renditions agree on four Figure 10 age markers within 13.2 years. The historical tree and per-tip plotting data remain unavailable.",
+      "P235": "The authors report ggtree 3.2.1 for tree visualization. Figure 5D shows 18 haplogroup–allele associations; the supplement independently supports three for rs28729516. Both plotting commands also matched direct ggtree on 88 independent MUC5B haplotypes from 44 study donors. The historical IQ-TREE trees and per-tip plotting key remain unavailable."
+    },
+    "current_documentation": "docs/literature/ggtree/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "metabat2",
