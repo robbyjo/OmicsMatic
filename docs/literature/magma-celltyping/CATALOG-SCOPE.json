@@ -1,0 +1,77 @@
+{
+  "evidence_commit": "9d0adb7c7c943d86f93f48e4c32bbf18438f34b5",
+  "evidence_sha256": {
+    "BUILD.json": "553349fd243e7fb161539b7a07afc80c12e3f96c4f25c5022232939f09281768",
+    "SOURCE-ROLES.json": "bfe0f9d66ef30e2cfc83a585fe441e6ca6e381c6c6f8f9b666ea4c38cac1fb5f",
+    "NATIVE-COMPARISON.json": "8052e9f47c78689e3722c0083117ba6de096f4effadfc6454591622d867294ec",
+    "NATIVE-STUDY.json": "422eacffb7bfe299f5acd0e8a9a9b6efff350d89f6ab19bd74cca44f3f80f0cc",
+    "NATIVE-REFERENCES.json": "089585cbf176951d55cee5abcbeb534b66b1e5f863283e19dab4f082d358e4a3",
+    "ADAPTER-DIAGNOSTICS.json": "0ad9bd798bf570faac30ded296f2e1403687a0476505c7f73ceb24b8413c4ccf",
+    "ORIGINAL-COMPARISON.json": "c11241d5cc8e07e4284801b232941a4c61a50b4a04a19d408b6dff3a7519a248",
+    "ORIGINAL-RUNTIME.json": "d56e207f271dd8207c22288cc7aa66be43b8fd6f651da9fc973111ebf51efe65",
+    "ORIGINAL-DEPENDENCIES.json": "0e25cf292f6e010a6b7f91d820e244fb9c333503f68ab1af992772cc75716e3a",
+    "ORIGINAL-REFERENCES.json": "801dbed11fa48368120c444a1548a9f6c0254cb1441ba0b8533f5d9ec12a883f",
+    "STUDY-TABLES.json": "6d2fc68fe3d62d2b26dadce7f24a87eb87476968d404789b40c1abdafda70d9f",
+    "STUDY-REFERENCES.json": "70f4eb44596e24e478e359396657baa5c5555ffa58a4f05ed5187bc65a5169c9",
+    "STUDY-GENES.json": "45d231d9ccf1e7874ead43101c6f16d0932e4e312589fa2f1b7ab46c8a05cde2",
+    "STUDY-GENE-AUDIT.json": "bad96438cc78b58478d17dd7edc103a5b92d6dc17640783d0e596c868c03a4ed",
+    "STUDY-SILETTI.json": "074b816ded6d525041a7958e94d9624205bab9f53ace8c6a27b8acfd9423200f",
+    "STUDY-SILETTI-R.json": "8c44c705618895ad34c33a043a5374a13f4c114c78370a61e29175dd54faff64",
+    "STUDY-ASSOCIATIONS.json": "508324d399d0d4c8e162be6521e13319daeef462922b0601083e17f1f2de921e",
+    "STUDY-N-HEADER.json": "42664dc60db81fd3c70fd494b5a3f46aa0d188a3f2edf78006709a43d0e021b9",
+    "FETAL-SOURCE.json": "f2b49ab57555fdf788a77747eca05852b659905407d2c46d326abd4c7f5f38e9",
+    "FETAL-REFERENCES.json": "4786f537ced37bc11b4133b0537a943b70df0de1cd54d9bb3d6ea02be504db56"
+  },
+  "jar_sha256": "b657936fbfad31554c46d967b6e7f85e986814f8c2fa25c24b17e0868429a2f4",
+  "jar_bytes": 252088840,
+  "source_commit": "1d654a79b766e736060f1476637027c6ad273642",
+  "public_commands": [
+    "magma-celltyping prepare-covariates",
+    "magma-celltyping combine-results",
+    "magma-celltyping run"
+  ],
+  "native_commands": [
+    "magma-celltyping prepare-covariates",
+    "magma-celltyping combine-results"
+  ],
+  "upstream_commands": [
+    "magma-celltyping run"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 343,
+    "native": 108,
+    "upstream": 235,
+    "missing_labels": 215,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "087baf8ac4406d6b9133b39cdb8673704b3c5ac1",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P035"
+  ],
+  "citation_only_papers": [
+    "P055"
+  ],
+  "related_protocol_papers": [
+    "P125"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P035"
+  ],
+  "implementation_scope": "MAGMA.Celltyping tests whether genes associated with a trait have higher specificity for a cell type. Native Java prepares gene covariates and top-decile sets, and combines the paper’s separately adjusted method probabilities. The original R adapter runs linear gene-property and top-decile competitive tests on MAGMA gene statistics and an EWCE cell-type reference.",
+  "required_actions": "Use matched gene-level LD and statistics, check the organism and select the intended reference level. Review missing cell types or gene mappings and report the two original adjusted probabilities alongside their average. The average has no established false-discovery guarantee. The exact study CTDs and complete correction groups are unavailable. For the fetal Polioudakis reference, the secondary source contained 1,700 of 33,976 original barcodes. A new whole-atlas fit requires the original counts or complete cell-class means. For large samples, use the input N and inspect the MAGMA mean-N header separately. SKIP3 identifies missing software or input files. FAIL2 identifies invalid input or an analysis without reportable results.",
+  "paper_notes": {
+    "P035": "In Supplementary Tables 48 and 49, all 210 comparisons agreed on the reported average’s 0.05 cutoff (19 fetal and four adult). Recalculation from rounded method values differed by at most 0.00069. Among 30 adult Siletti comparisons, 14 were significant in the paper. The two-sided model marked 15 and shared eight with the paper. The package’s positive-direction model marked 14 and shared the same eight. P055 cites prior enrichment results. P125 uses a specificity protocol for stratified LD score regression."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

@@ -15477,9 +15477,14 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "80acd32842b360a1a64fb479f2796061059c6f8c8e7faecac7f482d09f535e70",
-        "use_summary": "Used the MAGMA.Celltyping R package for competitive gene-set enrichment with European LD and strand/window-specific gene mapping.",
+        "use_summary": "Used MAGMA.Celltyping 2.0.15 for competitive regression of genome-wide factor associations on brain cell-type specificity. Used European 1000 Genomes LD, GRCh37 and 35 kb upstream / 10 kb downstream gene windows. Averaged separately adjusted MAGMA and EWCE probabilities.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779569/ (section: Methods / Functional annotation)",
-        "implementation_scope_note": "The R wrapper and prepared expression inputs are not implemented by the standalone executable interface."
+        "implementation_scope_note": "In Supplementary Tables 48 and 49, all 210 comparisons agreed on the reported average’s 0.05 cutoff (19 fetal and four adult). Recalculation from rounded method values differed by at most 0.00069. Among 30 adult Siletti comparisons, 14 were significant in the paper. The two-sided model marked 15 and shared eight with the paper. The package’s positive-direction model marked 14 and shared the same eight. P055 cites prior enrichment results. P125 uses a specificity protocol for stratified LD score regression.",
+        "source_role_qualification": {
+          "record": "docs/literature/magma-celltyping/SOURCE-ROLES.json",
+          "role": "Tested genome-wide factor signals for enrichment in fetal and adult brain cell types and averaged the separate MAGMA and EWCE adjusted probabilities.",
+          "reported_version": "2.0.15"
+        }
       },
       {
         "tool_id": "mixer",

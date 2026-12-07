@@ -38834,17 +38834,45 @@
     "name": "MAGMA.Celltyping",
     "pattern": "(?<![A-Za-z0-9_])(?:MAGMA\\.Celltyping)(?![A-Za-z0-9_])",
     "role": "R MAGMA expression/cell-type enrichment wrapper",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Distinct source-named method/wrapper; integration and independent scientific validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MagmaCelltypingCli.java",
+    "coverage_note": "MAGMA.Celltyping tests whether genes associated with a trait have higher specificity for a cell type. Native Java prepares gene covariates and top-decile sets, and combines the paper’s separately adjusted method probabilities. The original R adapter runs linear gene-property and top-decile competitive tests on MAGMA gene statistics and an EWCE cell-type reference.",
     "paper_count": 1,
     "papers": [
       "P035"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Distinct source-named method/wrapper; integration and independent scientific validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MagmaCelltypingCli.java",
+    "implementation_scope": "MAGMA.Celltyping tests whether genes associated with a trait have higher specificity for a cell type. Native Java prepares gene covariates and top-decile sets, and combines the paper’s separately adjusted method probabilities. The original R adapter runs linear gene-property and top-decile competitive tests on MAGMA gene statistics and an EWCE cell-type reference.",
+    "validation_note": "Use matched gene-level LD and statistics, check the organism and select the intended reference level. Review missing cell types or gene mappings and report the two original adjusted probabilities alongside their average. The average has no established false-discovery guarantee. The exact study CTDs and complete correction groups are unavailable. For the fetal Polioudakis reference, the secondary source contained 1,700 of 33,976 original barcodes. A new whole-atlas fit requires the original counts or complete cell-class means. For large samples, use the input N and inspect the MAGMA mean-N header separately. SKIP3 identifies missing software or input files. FAIL2 identifies invalid input or an analysis without reportable results.",
+    "superseded_coverage_notes": [
+      "Distinct source-named method/wrapper; integration and independent scientific validation pending."
+    ],
+    "public_commands": [
+      "magma-celltyping prepare-covariates",
+      "magma-celltyping combine-results",
+      "magma-celltyping run"
+    ],
+    "native_commands": [
+      "magma-celltyping prepare-covariates",
+      "magma-celltyping combine-results"
+    ],
+    "upstream_commands": [
+      "magma-celltyping run"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/magma-celltyping/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/magma-celltyping/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P035": "In Supplementary Tables 48 and 49, all 210 comparisons agreed on the reported average’s 0.05 cutoff (19 fetal and four adult). Recalculation from rounded method values differed by at most 0.00069. Among 30 adult Siletti comparisons, 14 were significant in the paper. The two-sided model marked 15 and shared eight with the paper. The package’s positive-direction model marked 14 and shared the same eight. P055 cites prior enrichment results. P125 uses a specificity protocol for stratified LD score regression."
+    },
+    "current_documentation": "docs/literature/magma-celltyping/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "mixer",

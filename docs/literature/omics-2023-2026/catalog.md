@@ -1,3 +1,17 @@
+# MAGMA.Celltyping brain-cell enrichment
+
+250 papers · 579 named tools · 343 validated families (108 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 215 missing labels.
+
+MAGMA.Celltyping tests whether genes associated with a trait have higher specificity for a cell type. Native Java prepares gene covariates and top-decile sets, and combines the paper’s separately adjusted method probabilities. The original R adapter runs linear gene-property and top-decile competitive tests on MAGMA gene statistics and an EWCE cell-type reference. P035 In Supplementary Tables 48 and 49, all 210 comparisons agreed on the reported average’s 0.05 cutoff (19 fetal and four adult). Recalculation from rounded method values differed by at most 0.00069. Among 30 adult Siletti comparisons, 14 were significant in the paper. The two-sided model marked 15 and shared eight with the paper. The package’s positive-direction model marked 14 and shared the same eight. P055 cites prior enrichment results. P125 uses a specificity protocol for stratified LD score regression.
+
+**Warnings and required actions**
+
+Use matched gene-level LD and statistics, check the organism and select the intended reference level. Review missing cell types or gene mappings and report the two original adjusted probabilities alongside their average. The average has no established false-discovery guarantee. The exact study CTDs and complete correction groups are unavailable. For the fetal Polioudakis reference, the secondary source contained 1,700 of 33,976 original barcodes. A new whole-atlas fit requires the original counts or complete cell-class means. For large samples, use the input N and inspect the MAGMA mean-N header separately. SKIP3 identifies missing software or input files. FAIL2 identifies invalid input or an analysis without reportable results.
+
+[Command and comparison results](../../literature/magma-celltyping/README.md)
+
+---
+
 # BridgePRS cross-ancestry polygenic scores
 
 250 papers · 579 named tools · 342 validated families (107 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 216 missing labels.
@@ -3626,7 +3640,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09820-3) · [Pr
 | LAVA | After screening 1,093 loci for local SNP heritability in each disorder, the authors tested 24,273 pairs of regional signals with LAVA. They supplied bivariate LDSC intercepts to account for sample overlap. | Methods / LAVA |
 | LDSC | Used multivariable LDSC within Genomic SEM to estimate genetic/sampling covariance matrices, liability-scale heritabilities and annotation-stratified matrices; bivariate intercepts also informed LAVA. | Methods / Genomic SEM / Genome-wide models |
 | MAGMA | Used MAGMA.Celltyping in R for competitive genome-wide gene-set regression with 1000Genomes European LD,GRCh37 and35kb upstream/10kb downstream windows; averaged MAGMA and EWCE FDR-adjusted P-values for reported results. | Methods / Functional annotation |
-| MAGMA.Celltyping | Used the MAGMA.Celltyping R package for competitive gene-set enrichment with European LD and strand/window-specific gene mapping. | Methods / Functional annotation |
+| MAGMA.Celltyping | Used MAGMA.Celltyping 2.0.15 for competitive regression of genome-wide factor associations on brain cell-type specificity. Used European 1000 Genomes LD, GRCh37 and 35 kb upstream / 10 kb downstream gene windows. Averaged separately adjusted MAGMA and EWCE probabilities. | Methods / Functional annotation |
 | MiXeR | The authors fitted univariate MiXeR models and selected eight psychiatric disorders for bivariate estimates of shared causal variants, including effects with opposite directions. GWAS power and model fit guided the selection. | Methods / MiXeR |
 | PLINK | Defines CC-GWAS and genomic-SEM loci using PLINK clumping at r2 0.1 within 3000 kb, with ancestry-specific 1000 Genomes references, followed by separate merging of nearby locus windows. | Methods / Locus definition and cross-locus overlap |
 | Popcorn | Estimated genetic-impact correlations for psychiatric traits across European, East Asian and African ancestry groups using Popcorn and ancestry-specific 1000 Genomes references; comparisons included several African reference choices. | Methods / Cross-ancestry analyses |

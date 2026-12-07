@@ -1,3 +1,17 @@
+# MAGMA.Celltyping brain-cell enrichment
+
+250 papers · 579 named tools · 343 validated families (108 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 215 missing labels.
+
+MAGMA.Celltyping tests whether genes associated with a trait have higher specificity for a cell type. Native Java prepares gene covariates and top-decile sets, and combines the paper’s separately adjusted method probabilities. The original R adapter runs linear gene-property and top-decile competitive tests on MAGMA gene statistics and an EWCE cell-type reference. P035 In Supplementary Tables 48 and 49, all 210 comparisons agreed on the reported average’s 0.05 cutoff (19 fetal and four adult). Recalculation from rounded method values differed by at most 0.00069. Among 30 adult Siletti comparisons, 14 were significant in the paper. The two-sided model marked 15 and shared eight with the paper. The package’s positive-direction model marked 14 and shared the same eight. P055 cites prior enrichment results. P125 uses a specificity protocol for stratified LD score regression.
+
+**Warnings and required actions**
+
+Use matched gene-level LD and statistics, check the organism and select the intended reference level. Review missing cell types or gene mappings and report the two original adjusted probabilities alongside their average. The average has no established false-discovery guarantee. The exact study CTDs and complete correction groups are unavailable. For the fetal Polioudakis reference, the secondary source contained 1,700 of 33,976 original barcodes. A new whole-atlas fit requires the original counts or complete cell-class means. For large samples, use the input N and inspect the MAGMA mean-N header separately. SKIP3 identifies missing software or input files. FAIL2 identifies invalid input or an analysis without reportable results.
+
+[Command and comparison results](../../literature/magma-celltyping/README.md)
+
+---
+
 # BridgePRS cross-ancestry polygenic scores
 
 250 papers · 579 named tools · 342 validated families (107 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 216 missing labels.
@@ -3310,7 +3324,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | LUSH-DNASeq-pipeline | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
 | MACS iQ View | 1 | missing | Distinct imaging software; not the R iq protein-aggregation package. Exact licensed runtime and workflow remain pending. |
 | MAGIC | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
-| MAGMA.Celltyping | 1 | missing | Distinct source-named method/wrapper; integration and independent scientific validation pending. |
+| MAGMA.Celltyping | 1 | native-subset-validated | MAGMA.Celltyping tests whether genes associated with a trait have higher specificity for a cell type. Native Java prepares gene covariates and top-decile sets, and combines the paper’s separately adjusted method probabilities. The original R adapter runs linear gene-property and top-decile competitive tests on MAGMA gene statistics and an EWCE cell-type reference. |
 | MAGpurify | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | MAJIQ-CAT | 1 | native-subset-validated | Native comparison of consistent and inadequately represented splicing events across tissues, with study-specific gene filters, per-tissue denominators and any/all accessible tissue counts. |
 | MAJIQTL | 1 | missing | The complete MAJIQTL association and effect-estimation workflow is pending. |
