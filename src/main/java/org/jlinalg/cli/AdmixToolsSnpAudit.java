@@ -33,7 +33,7 @@ final class AdmixToolsSnpAudit {
         try(var lines=Files.newBufferedReader(log,StandardCharsets.ISO_8859_1)) {
             for(String raw;(raw=lines.readLine())!=null;) {
                 String line=raw.strip();
-                if(line.startsWith("##end of qpDstat") || line.startsWith("## end of qpDstat"))complete=true;
+                if(AdmixToolsReport.complete(line,"qpDstat"))complete=true;
                 if(!line.startsWith("result:"))continue;
                 var fields=List.of(line.substring(7).strip().split("\\s+"));
                 if(fields.size()<9)throw new IOException("Truncated qpDstat SNP-count verification row");

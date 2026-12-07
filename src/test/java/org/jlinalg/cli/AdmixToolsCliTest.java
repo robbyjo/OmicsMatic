@@ -48,7 +48,7 @@ class AdmixToolsCliTest {
         var request=AdmixToolsSnpAudit.ambiguous(primary,false);
         assertEquals(2,request.size());
         Path audit=dir.resolve("checked.log");
-        Files.writeString(audit,header+zero+" 10 10 408\n"+empty+" 0 0 0\n"+end);
+        Files.writeString(audit,header+zero+" 10 10 408\n"+empty+" 0 0 0\n## end of run\n");
         var counts=AdmixToolsSnpAudit.readCounts(audit,request);
         var order=List.copyOf(request.keySet());
         var warnings=new ArrayList<String>();

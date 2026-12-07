@@ -28,6 +28,10 @@ final class AdmixToolsReport {
     }
     private static String[] tail(String line,String prefix) {return line.substring(prefix.length()).trim().split("\\s+");}
 
+    static boolean complete(String line,String program) {
+        return line.startsWith("##end of "+program) || line.startsWith("## end of "+program) || line.equals("## end of run");
+    }
+
     static Map<String,Object> verify(AdmixToolsMethod m,Path log,Path work,Map<String,String> params,
                                      List<List<String>> groups,List<String> warnings) throws IOException {
         return verify(m,log,work,params,groups,warnings,Map.of());
@@ -55,7 +59,7 @@ final class AdmixToolsReport {
             for(String raw;(raw=input.readLine())!=null;) {
                 String line=raw.strip();String lower=line.toLowerCase(Locale.ROOT);
                 if(line.startsWith("## "+m.program+" version:"))program=true;
-                if(line.startsWith("##end of "+m.program) || line.startsWith("## end of "+m.program) || line.equals("## end of run"))done=true;
+                if(complete(line,m.program))done=true;
                 if(lower.contains("warning") || lower.startsWith("fatal"))warn++;
                 if((d||three) && lower.startsWith("no data")) {noData++;continue;}
                 if((d||three) && line.startsWith("result:")) {
