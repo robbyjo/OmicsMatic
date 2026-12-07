@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "jar_sha256": "c3bb8aee8eabf469f2794df37b0cea678702273f4b6223a0f5e5ada993f3b92f",
+  "source_commit": "ab28c098d5394b1c95c0f3494915da4e825e0d3e",
+  "scope": "Actual original two-chromosome tutorial data and pinned release program. Unavailable dependencies and invalid inputs produced no admitted results.",
+  "cases": {
+    "missing-trait": {
+      "exit_code": 3,
+      "status": "skipped",
+      "first_warning": "SKIP3. /tmp/omicsmatic-gsa-mixer-adapter-20261207/cases-final/missing. Restore the named input, reference or runtime, then rerun with a new --out.",
+      "partial_original_preserved": false
+    },
+    "missing-python": {
+      "exit_code": 3,
+      "status": "skipped",
+      "first_warning": "SKIP3. Cannot launch /tmp/omicsmatic-gsa-mixer-adapter-20261207/cases-final/missing. Select a working --python, --magma or --runtime-dir. Cannot run program \"/tmp/omicsmatic-gsa-mixer-adapter-20261207/cases-final/missing\" (in directory \"/tmp/omicsmatic-gsa-mixer-adapter-20261207/cases-final/.jlinalg-followup-12521543280567354797\"): Exec failed, error: 2 (No such file or directory) . Restore the named input, reference or runtime, then rerun with a new --out.",
+      "partial_original_preserved": true
+    },
+    "missing-runtime": {
+      "exit_code": 3,
+      "status": "skipped",
+      "first_warning": "SKIP3. /tmp/omicsmatic-gsa-mixer-adapter-20261207/cases-final/missing/precimed/mixer.py. Restore the named input, reference or runtime, then rerun with a new --out.",
+      "partial_original_preserved": false
+    },
+    "changed-driver": {
+      "exit_code": 3,
+      "status": "skipped",
+      "first_warning": "SKIP3. Incompatible GSA-MiXeR source at /tmp/omicsmatic-gsa-mixer-adapter-20261207/cases-final/wrong-source/mixer.py. Install release 2.1.1 (ab28c098d5394b1c95c0f3494915da4e825e0d3e). Restore the named input, reference or runtime, then rerun with a new --out.",
+      "partial_original_preserved": false
+    },
+    "missing-packed-input": {
+      "exit_code": 3,
+      "status": "skipped",
+      "first_warning": "SKIP3. /tmp/omicsmatic-gsa-mixer-adapter-20261207/cases-final/missing. Restore the named input, reference or runtime, then rerun with a new --out.",
+      "partial_original_preserved": false
+    },
+    "missing-shared-lib": {
+      "exit_code": 3,
+      "status": "skipped",
+      "first_warning": "SKIP3. /tmp/omicsmatic-gsa-mixer-original-20261207/refs/toy/g1000_eur_hm3_chr21.ld. Restore the named input, reference or runtime, then rerun with a new --out.",
+      "partial_original_preserved": false
+    },
+    "empty-trait": {
+      "exit_code": 2,
+      "status": "failed",
+      "first_warning": "FAIL2. Expected a nonempty regular file /tmp/omicsmatic-gsa-mixer-adapter-20261207/cases-final/empty. Inspect the stage logs, chromosome order, model and annotation files before rerunning with a new --out.",
+      "partial_original_preserved": false
+    },
+    "malformed-source-header": {
+      "exit_code": 2,
+      "status": "failed",
+      "first_warning": "FAIL2. runtime exited 1.     df[df['CHR'] == str(chr_label)].to_csv(fout, sep='\\t', index=False) |   File \"/home/joehanesr/.local/opt/omicsmatic/gsa-mixer/2.1.1/image/usr/local/lib/python3.10/site-packages/pandas/core/frame.py\", line 3805, in __getitem__ |     indexer = self.columns.get_loc(key) |   File \"/home/joehanesr/.local/opt/omicsmatic/gsa-mixer/2.1.1/image/usr/local/lib/python3.10/site-packages/pandas/core/indexes/base.py\", line 3802, in get_loc |     raise KeyError(key) from err | KeyError: 'CHR'. Inspect the stage logs, chromosome order, model and annotation files before rerunning with a new --out.",
+      "partial_original_preserved": true
+    },
+    "zero-matching-snp": {
+      "exit_code": 2,
+      "status": "failed",
+      "first_warning": "Chromosome 21 had no input rows. Check the GWAS CHR labels before fitting this chromosome.",
+      "partial_original_preserved": true
+    },
+    "invalid-autosome": {
+      "exit_code": 2,
+      "status": "failed",
+      "first_warning": "FAIL2. --chr2use expects autosomes 1\u201322, e.g. 1-22 or 21,22. Inspect the stage logs, chromosome order, model and annotation files before rerunning with a new --out.",
+      "partial_original_preserved": false
+    },
+    "duplicate-autosome": {
+      "exit_code": 2,
+      "status": "failed",
+      "first_warning": "FAIL2. Repeated chromosome 21. Inspect the stage logs, chromosome order, model and annotation files before rerunning with a new --out.",
+      "partial_original_preserved": false
+    },
+    "missing-setting": {
+      "exit_code": 2,
+      "status": "failed",
+      "first_warning": "FAIL2. --bim-file is required. Inspect the stage logs, chromosome order, model and annotation files before rerunning with a new --out.",
+      "partial_original_preserved": false
+    },
+    "tutorial-chromosome-split": {
+      "exit_code": 0,
+      "status": "completed",
+      "chromosomes": {
+        "21": {
+          "rows": 17206,
+          "uncompressed_sha256": "d23104dc9b9709d2e2290327550a52d2e252e0cb28975efa7608ddfe7a769920",
+          "all_columns_byte_identical": true
+        },
+        "22": {
+          "rows": 17752,
+          "uncompressed_sha256": "229139361bdf4e9bb684a237f63c71f4fcda0af2569a25e3e0a100425af75ea8",
+          "all_columns_byte_identical": true
+        }
+      },
+      "input_sha256": "ebc90b15013d5779a2836c632199cfb2a5266960d9ed114a8879bb3f9ebf60c0",
+      "existing_output_protected": true
+    }
+  }
+}

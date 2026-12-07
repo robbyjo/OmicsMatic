@@ -1,0 +1,331 @@
+{
+  "status": "PASS",
+  "jar_sha256": "c3bb8aee8eabf469f2794df37b0cea678702273f4b6223a0f5e5ada993f3b92f",
+  "original_inputs": {
+    "genes": 635,
+    "memberships": {
+      "GOCC_NEURON_PROJECTION": 41,
+      "GOCC_SOMATODENDRITIC_COMPARTMENT": 33,
+      "GOBP_TRIGLYCERIDE_METABOLIC_PROCESS": 2
+    },
+    "skipped": {
+      "GOBP_REVERSE_CHOLESTEROL_TRANSPORT": 1,
+      "GOMF_DOPAMINE_BINDING": 0,
+      "GOBP_COMMISSURAL_NEURON_AXON_GUIDANCE": 0
+    },
+    "annotation_sha256": {
+      "regional.genes.loc": "947061fd3c1732d0e610a37a2a9697f045b177d92566c275b32083958cc4c9ce",
+      "regional.set-annot": "e35e4ccd5cb42cf6c676f9692b99cf45e3f65f18c5c17a116dc8fe80d01899b9",
+      "gene-regional.tsv": "6c32c3b2f2b65efa65cb89b129d4dd76b822ba8eac09e33fdcd6aabea6b1e4a6",
+      "gene-tests.tsv": "e69e94a9475ec74ac0daa2464b0c65e55a7ec3983be2aabbf6fea07eab2244f9",
+      "STUDY-ANNOTATIONS.json": "5fc5b09dcf32a6f614b9e99a5861900fc1c8bbca72eb5da025ebe2c17b84fe3d"
+    },
+    "factor_input_sha256": {
+      "CVD": "55e47ea8e6d1ce0e0298f273860bb9c38226c55ce52dc5bbd0cb39d61def17a2",
+      "Gastro": "5527eafc3ebebe78b8865205b8bc641e9797bda118ab6b1980c28bf8f555d261",
+      "Immune": "af61557e6f97e961953241e9cf5bf3441fde2056070f4e7d032ef63c0696b2bc",
+      "Metab": "009dcab90219b094022e63b7a8ed3e43dd186d0280fe8bfd61f6e576e102e17e"
+    },
+    "bfile_sha256": {
+      ".bed": "318d3e26736d9e4672cdbcfeeb22386137db0217f7686ce3cee576109e9cd0ed",
+      ".bim": "b2564d3c70220d4050820c94b9b1b0f3426047d2c0ced1ad9c9d5afebc83fb46",
+      ".fam": "79dee21226fd04b5a889cbbeacd08079e1740e7d63b0a4dea115527e8fea4dae"
+    },
+    "magma_sha256": "77fa456229963c9fb99e9f55bff61b68302f2f989d588ffd11cdd101fc6edab4"
+  },
+  "reportable_comparison": "Four released factor GWAS on the 503-person European tutorial reference, chromosomes 21\u201322. Public GOA memberships and regional competition against every gene with a usable SNP. The paper's genome-wide hypothesis family was not rerun.",
+  "factor_results": {
+    "CVD": {
+      "gene_tests": 631,
+      "set_tests": 3,
+      "sets": [
+        {
+          "VARIABLE": "GOCC_NEURON_PROJECTION",
+          "TYPE": "SET",
+          "NGENES": "41",
+          "BETA": "0.095393",
+          "BETA_STD": "0.023531",
+          "SE": "0.15035",
+          "P": "0.26303",
+          "FULL_NAME": "GOCC_NEURON_PROJECTION"
+        },
+        {
+          "VARIABLE": "GOCC_SOMATODENDRITIC_COMPART...",
+          "TYPE": "SET",
+          "NGENES": "33",
+          "BETA": "0.11313",
+          "BETA_STD": "0.025207",
+          "SE": "0.17029",
+          "P": "0.25339",
+          "FULL_NAME": "GOCC_SOMATODENDRITIC_COMPARTMENT"
+        },
+        {
+          "VARIABLE": "GOBP_TRIGLYCERIDE_METABOLIC_...",
+          "TYPE": "SET",
+          "NGENES": "2",
+          "BETA": "0.94887",
+          "BETA_STD": "0.053378",
+          "SE": "0.69028",
+          "P": "0.084927",
+          "FULL_NAME": "GOBP_TRIGLYCERIDE_METABOLIC_PROCESS"
+        }
+      ],
+      "compared": {
+        "magma.step1.genes.annot": {
+          "direct_sha256": "334fc7afe1f6248e38721340414bad8005566312e6ff68c4a20ef516b0b0766b",
+          "packaged_sha256": "334fc7afe1f6248e38721340414bad8005566312e6ff68c4a20ef516b0b0766b",
+          "exact_file": true,
+          "noncomment_lines": 634,
+          "noncomment_bytes_exact": true
+        },
+        "magma.step2.genes.raw": {
+          "direct_sha256": "da9dda438d64fbad6681fba16c0fb13cbbdaec3df1a30e54410d28e3268a4df8",
+          "packaged_sha256": "da9dda438d64fbad6681fba16c0fb13cbbdaec3df1a30e54410d28e3268a4df8",
+          "exact_file": true,
+          "noncomment_lines": 631,
+          "noncomment_bytes_exact": true
+        },
+        "magma.step2.genes.out": {
+          "direct_sha256": "badba7fd8f26cce36e9f2bf62ee0b1612bf4d687b0bf73585e7476a260907800",
+          "packaged_sha256": "badba7fd8f26cce36e9f2bf62ee0b1612bf4d687b0bf73585e7476a260907800",
+          "exact_file": true,
+          "noncomment_lines": 632,
+          "noncomment_bytes_exact": true
+        },
+        "magma.gsa.out": {
+          "direct_sha256": "13ad1dec62f11f31b12668aceb0699aea49a89ade54dd510223ac39e7cb9d09a",
+          "packaged_sha256": "13ad1dec62f11f31b12668aceb0699aea49a89ade54dd510223ac39e7cb9d09a",
+          "exact_file": true,
+          "noncomment_lines": 4,
+          "noncomment_bytes_exact": true
+        }
+      },
+      "status": {
+        "exit_code": 0,
+        "status": "completed",
+        "operation": "magma"
+      }
+    },
+    "Gastro": {
+      "gene_tests": 630,
+      "set_tests": 3,
+      "sets": [
+        {
+          "VARIABLE": "GOCC_NEURON_PROJECTION",
+          "TYPE": "SET",
+          "NGENES": "41",
+          "BETA": "-0.074663",
+          "BETA_STD": "-0.018431",
+          "SE": "0.14828",
+          "P": "0.69259",
+          "FULL_NAME": "GOCC_NEURON_PROJECTION"
+        },
+        {
+          "VARIABLE": "GOCC_SOMATODENDRITIC_COMPART...",
+          "TYPE": "SET",
+          "NGENES": "33",
+          "BETA": "0.078177",
+          "BETA_STD": "0.017431",
+          "SE": "0.17059",
+          "P": "0.32348",
+          "FULL_NAME": "GOCC_SOMATODENDRITIC_COMPARTMENT"
+        },
+        {
+          "VARIABLE": "GOBP_TRIGLYCERIDE_METABOLIC_...",
+          "TYPE": "SET",
+          "NGENES": "2",
+          "BETA": "-0.036235",
+          "BETA_STD": "-0.00204",
+          "SE": "0.67419",
+          "P": "0.52142",
+          "FULL_NAME": "GOBP_TRIGLYCERIDE_METABOLIC_PROCESS"
+        }
+      ],
+      "compared": {
+        "magma.step1.genes.annot": {
+          "direct_sha256": "334fc7afe1f6248e38721340414bad8005566312e6ff68c4a20ef516b0b0766b",
+          "packaged_sha256": "334fc7afe1f6248e38721340414bad8005566312e6ff68c4a20ef516b0b0766b",
+          "exact_file": true,
+          "noncomment_lines": 634,
+          "noncomment_bytes_exact": true
+        },
+        "magma.step2.genes.raw": {
+          "direct_sha256": "e8faacf40cb45e194828b45f199247a0936b371a96260c795ec56195d3bf078d",
+          "packaged_sha256": "e8faacf40cb45e194828b45f199247a0936b371a96260c795ec56195d3bf078d",
+          "exact_file": true,
+          "noncomment_lines": 630,
+          "noncomment_bytes_exact": true
+        },
+        "magma.step2.genes.out": {
+          "direct_sha256": "b1d1c5bfe2c2d63fcda580abb0372c2821b2f484c4e869223e4790594fa1ce49",
+          "packaged_sha256": "b1d1c5bfe2c2d63fcda580abb0372c2821b2f484c4e869223e4790594fa1ce49",
+          "exact_file": true,
+          "noncomment_lines": 631,
+          "noncomment_bytes_exact": true
+        },
+        "magma.gsa.out": {
+          "direct_sha256": "08e5ee1f18e0aa2ebf734cacbbc3d605827c2da6b223e9393632b8f0e3fb4430",
+          "packaged_sha256": "08e5ee1f18e0aa2ebf734cacbbc3d605827c2da6b223e9393632b8f0e3fb4430",
+          "exact_file": true,
+          "noncomment_lines": 4,
+          "noncomment_bytes_exact": true
+        }
+      },
+      "status": {
+        "status": "completed",
+        "exit_code": 0,
+        "operation": "magma"
+      }
+    },
+    "Immune": {
+      "gene_tests": 624,
+      "set_tests": 3,
+      "sets": [
+        {
+          "VARIABLE": "GOCC_NEURON_PROJECTION",
+          "TYPE": "SET",
+          "NGENES": "41",
+          "BETA": "0.027053",
+          "BETA_STD": "0.0067083",
+          "SE": "0.14629",
+          "P": "0.42668",
+          "FULL_NAME": "GOCC_NEURON_PROJECTION"
+        },
+        {
+          "VARIABLE": "GOCC_SOMATODENDRITIC_COMPART...",
+          "TYPE": "SET",
+          "NGENES": "33",
+          "BETA": "0.1843",
+          "BETA_STD": "0.041279",
+          "SE": "0.15832",
+          "P": "0.12247",
+          "FULL_NAME": "GOCC_SOMATODENDRITIC_COMPARTMENT"
+        },
+        {
+          "VARIABLE": "GOBP_TRIGLYCERIDE_METABOLIC_...",
+          "TYPE": "SET",
+          "NGENES": "2",
+          "BETA": "0.10538",
+          "BETA_STD": "0.0059613",
+          "SE": "0.66026",
+          "P": "0.43663",
+          "FULL_NAME": "GOBP_TRIGLYCERIDE_METABOLIC_PROCESS"
+        }
+      ],
+      "compared": {
+        "magma.step1.genes.annot": {
+          "direct_sha256": "334fc7afe1f6248e38721340414bad8005566312e6ff68c4a20ef516b0b0766b",
+          "packaged_sha256": "334fc7afe1f6248e38721340414bad8005566312e6ff68c4a20ef516b0b0766b",
+          "exact_file": true,
+          "noncomment_lines": 634,
+          "noncomment_bytes_exact": true
+        },
+        "magma.step2.genes.raw": {
+          "direct_sha256": "58a02e320f6a8b4d6433453f13be311d9013ed2b41f0b822a30a275bf8888c8c",
+          "packaged_sha256": "58a02e320f6a8b4d6433453f13be311d9013ed2b41f0b822a30a275bf8888c8c",
+          "exact_file": true,
+          "noncomment_lines": 624,
+          "noncomment_bytes_exact": true
+        },
+        "magma.step2.genes.out": {
+          "direct_sha256": "f572ce64c49959140443b07d356a6c3edbe690b3226adc131ec3b58da7328eeb",
+          "packaged_sha256": "f572ce64c49959140443b07d356a6c3edbe690b3226adc131ec3b58da7328eeb",
+          "exact_file": true,
+          "noncomment_lines": 625,
+          "noncomment_bytes_exact": true
+        },
+        "magma.gsa.out": {
+          "direct_sha256": "1a5b6d6c158e7d28de140ce9f24b2e2655b3eb64c14ce04f6964d6459a6d227c",
+          "packaged_sha256": "1a5b6d6c158e7d28de140ce9f24b2e2655b3eb64c14ce04f6964d6459a6d227c",
+          "exact_file": true,
+          "noncomment_lines": 4,
+          "noncomment_bytes_exact": true
+        }
+      },
+      "status": {
+        "status": "completed",
+        "exit_code": 0,
+        "operation": "magma"
+      }
+    },
+    "Metab": {
+      "gene_tests": 631,
+      "set_tests": 3,
+      "sets": [
+        {
+          "VARIABLE": "GOCC_NEURON_PROJECTION",
+          "TYPE": "SET",
+          "NGENES": "41",
+          "BETA": "-0.10255",
+          "BETA_STD": "-0.025296",
+          "SE": "0.19558",
+          "P": "0.69986",
+          "FULL_NAME": "GOCC_NEURON_PROJECTION"
+        },
+        {
+          "VARIABLE": "GOCC_SOMATODENDRITIC_COMPART...",
+          "TYPE": "SET",
+          "NGENES": "33",
+          "BETA": "-0.16361",
+          "BETA_STD": "-0.036452",
+          "SE": "0.22045",
+          "P": "0.77083",
+          "FULL_NAME": "GOCC_SOMATODENDRITIC_COMPARTMENT"
+        },
+        {
+          "VARIABLE": "GOBP_TRIGLYCERIDE_METABOLIC_...",
+          "TYPE": "SET",
+          "NGENES": "2",
+          "BETA": "-0.73721",
+          "BETA_STD": "-0.041471",
+          "SE": "0.87292",
+          "P": "0.80062",
+          "FULL_NAME": "GOBP_TRIGLYCERIDE_METABOLIC_PROCESS"
+        }
+      ],
+      "compared": {
+        "magma.step1.genes.annot": {
+          "direct_sha256": "334fc7afe1f6248e38721340414bad8005566312e6ff68c4a20ef516b0b0766b",
+          "packaged_sha256": "334fc7afe1f6248e38721340414bad8005566312e6ff68c4a20ef516b0b0766b",
+          "exact_file": true,
+          "noncomment_lines": 634,
+          "noncomment_bytes_exact": true
+        },
+        "magma.step2.genes.raw": {
+          "direct_sha256": "fca00dd0e2f0cb9bb8d123457836195485cff88f1841997e9c6f18aa9db3bb25",
+          "packaged_sha256": "fca00dd0e2f0cb9bb8d123457836195485cff88f1841997e9c6f18aa9db3bb25",
+          "exact_file": true,
+          "noncomment_lines": 631,
+          "noncomment_bytes_exact": true
+        },
+        "magma.step2.genes.out": {
+          "direct_sha256": "a33860a075825b95b5dab0b0c9ec9da0d9610b10a93da6820b6a5ab713b3ccfc",
+          "packaged_sha256": "a33860a075825b95b5dab0b0c9ec9da0d9610b10a93da6820b6a5ab713b3ccfc",
+          "exact_file": true,
+          "noncomment_lines": 632,
+          "noncomment_bytes_exact": true
+        },
+        "magma.gsa.out": {
+          "direct_sha256": "3447cd0f99471f863147ae5f274d6190a09f4c6af26adb28c2397f2b560dc6e6",
+          "packaged_sha256": "3447cd0f99471f863147ae5f274d6190a09f4c6af26adb28c2397f2b560dc6e6",
+          "exact_file": true,
+          "noncomment_lines": 4,
+          "noncomment_bytes_exact": true
+        }
+      },
+      "status": {
+        "exit_code": 0,
+        "operation": "magma",
+        "status": "completed"
+      }
+    }
+  },
+  "competitive_tests": 12,
+  "gene_tests": 2516,
+  "significant_in_three_test_regional_family": {
+    "CVD": 0,
+    "Gastro": 0,
+    "Immune": 0,
+    "Metab": 0
+  }
+}
