@@ -1,3 +1,17 @@
+# CAVIAR and the P104 human brain cis-eQTL fine-mapping
+
+250 papers · 579 named tools · 352 validated families (117 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 206 missing labels.
+
+CAVIAR fine-maps a single locus from signed Z scores and LD. Java converts signed PLINK pairs into position-ordered inputs and fits the source likelihood with a specified causal-count cap. The original adapter verifies CAVIAR 2.0 and 2.2 and reports set weights, marginal causal posteriors, credible sets and causal-count probabilities. P104 The P104 supplement reports 44,185 gene–cell entries across eight classes and 80,291 across 24 subclasses. Exact per-locus posteriors and cohort LD were unavailable. Independent GTEx frontal-cortex checks at four reported loci returned three concordant sets and one excluded locus. A separate 445-person GEUVADIS LDLR analysis used 70 measured common variants, with 65 selected in the one- and two-causal models. The packaged preparation is checked against the deposited Perl converter on 2,415 signed PLINK correlations.
+
+**Warnings and required actions**
+
+Check signed dosage alleles, Z/LD order and the source model version. The original set-selection weight is normalized across variants. Marginal causal probabilities also reflect null-model mass. SKIP3 identifies a missing runtime or input, a version mismatch, or an excluded study locus. FAIL2 reports invalid LD, a failed original likelihood or inconsistent posterior outputs. Review WARNINGS.md and diagnostics, then choose a fresh destination.
+
+[Command and comparison results](../../literature/caviar/README.md)
+
+---
+
 # STAAR and the P154 rare-variant association comparison
 
 250 papers · 579 named tools · 351 validated families (116 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 207 missing labels.
@@ -3339,7 +3353,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | BWA-MEME | 1 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
 | BWA-meth | 1 | missing | Bisulfite-aware reference conversion, mapping and strand handling require a separate BWA-meth workflow. |
 | CancerVision | 1 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
-| CAVIAR | 1 | missing | No equivalent workflow identified in the current source inventory. |
+| CAVIAR | 1 | native-subset-validated | CAVIAR fine-maps a single locus from signed Z scores and LD. Java converts signed PLINK pairs into position-ordered inputs and fits the source likelihood with a specified causal-count cap. The original adapter verifies CAVIAR 2.0 and 2.2 and reports set weights, marginal causal posteriors, credible sets and causal-count probabilities. |
 | CCplotR | 1 | missing | Primary P100 names CCplotR0.99.3 for visualization. A generic plotter is not validated named-package equivalence. |
 | celldex | 1 | upstream-adapter-validated | Project availability: complete unchanged original celldex1.14.0 reference retrieval through a source-built R package and explicit managed cache. Project-selected ImmGenData, MouseRNAseqData, dated fetchReference/fetchMetadata and query controls retain full returns, labels, IDs, conditions, RNG and lazy backing files. Legacy, ontology and Ensembl modes use original semantics; mapping warnings and original gene removal are retained. Cached Hub operations require explicit original LOCAL caller options for offline success; unchanged defaults can still contact the service and fail offline. Reference networking and runtime installation have separate permission flags; no source, identifier, warning-policy or version fallback is added. The literal MouseRNAseq ImmGen wording, human-neutrophil heading and unknown exact author functions/snapshots/options/environment remain unchanged. Original biological reference records remain complete and private; software licensing does not relicense the underlying datasets. SKIP3 skips dependent retrieval for missing/forbidden requirements; FAIL2 admits no complete result, including recording failure. SingleR annotation and SPOTlight deconvolution are separate. Whole-tool validity and paper reproduction remain unqualified. |
 | CELLECT | 1 | native-subset-validated | Java maps gene identifiers and assigns cell-type specificity and the all-genes control to reference variants. CELLECT 1.3.0 and its pinned LDSC fork compute LD scores and fit stratified LD-score regressions. The WHRadjBMI comparison covers three deposited P192 adipose cohorts. |

@@ -1,3 +1,17 @@
+# CAVIAR and the P104 human brain cis-eQTL fine-mapping
+
+250 papers · 579 named tools · 352 validated families (117 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 206 missing labels.
+
+CAVIAR fine-maps a single locus from signed Z scores and LD. Java converts signed PLINK pairs into position-ordered inputs and fits the source likelihood with a specified causal-count cap. The original adapter verifies CAVIAR 2.0 and 2.2 and reports set weights, marginal causal posteriors, credible sets and causal-count probabilities. P104 The P104 supplement reports 44,185 gene–cell entries across eight classes and 80,291 across 24 subclasses. Exact per-locus posteriors and cohort LD were unavailable. Independent GTEx frontal-cortex checks at four reported loci returned three concordant sets and one excluded locus. A separate 445-person GEUVADIS LDLR analysis used 70 measured common variants, with 65 selected in the one- and two-causal models. The packaged preparation is checked against the deposited Perl converter on 2,415 signed PLINK correlations.
+
+**Warnings and required actions**
+
+Check signed dosage alleles, Z/LD order and the source model version. The original set-selection weight is normalized across variants. Marginal causal probabilities also reflect null-model mass. SKIP3 identifies a missing runtime or input, a version mismatch, or an excluded study locus. FAIL2 reports invalid LD, a failed original likelihood or inconsistent posterior outputs. Review WARNINGS.md and diagnostics, then choose a fresh destination.
+
+[Command and comparison results](../../literature/caviar/README.md)
+
+---
+
 # STAAR and the P154 rare-variant association comparison
 
 250 papers · 579 named tools · 351 validated families (116 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 207 missing labels.
@@ -5330,7 +5344,7 @@ Nature Genetics · 2026-09-23 · [DOI](https://doi.org/10.1038/s41588-026-02733-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| CAVIAR | CAVIAR used local LD from the study genotypes and a single-causal-variant model to calculate inclusion probabilities. The authors ranked variants and accumulated probabilities to 0.95 for each credible set. | Methods / Sample selection and preprocessing / Fine-mapping of cis-eQTLs |
+| CAVIAR | The authors used single-trait CAVIAR to fine-map human brain cis-eQTL loci, allowing one causal variant. Their workflow matched signed Z scores to study LD, excluded exactly zero Z, and called the executable for a peak absolute Z of at least 2. CAVIAR ranked normalized variant weights to select a set with cumulative mass of at least 0.95. | Methods / Sample selection and preprocessing / Fine-mapping of cis-eQTLs |
 | CellBender | Initially assessed ambient RNA and random barcode-swapping contamination with CellBender 0.4.0 and reported no significant ambient contamination; a separate SoupX analysis supported that assessment. | Methods / Sample selection and preprocessing |
 | coloc | Used coloc on overlapping molecular-QTL/GWAS meta-analysis regions around gene bodies without a P-value filter; normalized trait variance was set to one, other settings default, and PP4&gt;=0.8 denoted colocalization. | Methods / Sample selection and preprocessing / Colocalization of genetic signals from regulatory and disease risk variants |
 | dreamlet | Aggregated reads by individual and cell type and fitted precision-weighted expression models to generate Pearson residuals for eQTL mapping. | Methods / Sample selection and preprocessing / Normalization of gene expression |

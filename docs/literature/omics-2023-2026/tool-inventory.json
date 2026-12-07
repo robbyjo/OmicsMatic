@@ -39718,19 +39718,46 @@
     "name": "CAVIAR",
     "pattern": "(?-i:(?<![A-Za-z0-9_])(?:(?<!e)CAVIAR)(?![A-Za-z0-9_]))",
     "role": "Fine-mapping credible variants",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/CaviarCli.java",
+    "coverage_note": "CAVIAR fine-maps a single locus from signed Z scores and LD. Java converts signed PLINK pairs into position-ordered inputs and fits the source likelihood with a specified causal-count cap. The original adapter verifies CAVIAR 2.0 and 2.2 and reports set weights, marginal causal posteriors, credible sets and causal-count probabilities.",
     "paper_count": 1,
     "papers": [
       "P104"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
-    "source_role_qualification": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 1
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/CaviarCli.java",
+    "implementation_scope": "CAVIAR fine-maps a single locus from signed Z scores and LD. Java converts signed PLINK pairs into position-ordered inputs and fits the source likelihood with a specified causal-count cap. The original adapter verifies CAVIAR 2.0 and 2.2 and reports set weights, marginal causal posteriors, credible sets and causal-count probabilities.",
+    "validation_note": "Check signed dosage alleles, Z/LD order and the source model version. The original set-selection weight is normalized across variants. Marginal causal probabilities also reflect null-model mass. SKIP3 identifies a missing runtime or input, a version mismatch, or an excluded study locus. FAIL2 reports invalid LD, a failed original likelihood or inconsistent posterior outputs. Review WARNINGS.md and diagnostics, then choose a fresh destination.",
+    "source_role_qualification": "docs/literature/caviar/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "superseded_coverage_notes": [
+      "No equivalent workflow identified in the current source inventory."
+    ],
+    "public_commands": [
+      "caviar prepare-ld",
+      "caviar finemap",
+      "caviar original"
+    ],
+    "native_commands": [
+      "caviar prepare-ld",
+      "caviar finemap"
+    ],
+    "upstream_commands": [
+      "caviar original"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/caviar/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P104": "The P104 supplement reports 44,185 gene–cell entries across eight classes and 80,291 across 24 subclasses. Exact per-locus posteriors and cohort LD were unavailable. Independent GTEx frontal-cortex checks at four reported loci returned three concordant sets and one excluded locus. A separate 445-person GEUVADIS LDLR analysis used 70 measured common variants, with 65 selected in the one- and two-causal models. The packaged preparation is checked against the deposited Perl converter on 2,415 signed PLINK correlations."
+    },
+    "current_documentation": "docs/literature/caviar/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "metasaige",

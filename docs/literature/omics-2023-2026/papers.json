@@ -49032,13 +49032,23 @@
         "version_reported_near_name": "2.0.0",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "24598f56aa254a582f7435b358385d74c056e756a0c6c4d7b73859159503f1e6",
-        "use_summary": "CAVIAR used local LD from the study genotypes and a single-causal-variant model to calculate inclusion probabilities. The authors ranked variants and accumulated probabilities to 0.95 for each credible set.",
+        "use_summary": "The authors used single-trait CAVIAR to fine-map human brain cis-eQTL loci, allowing one causal variant. Their workflow matched signed Z scores to study LD, excluded exactly zero Z, and called the executable for a peak absolute Z of at least 2. CAVIAR ranked normalized variant weights to select a set with cumulative mass of at least 0.95.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing / Fine-mapping of cis-eQTLs)",
-        "implementation_scope_note": "The authors report default settings for other parameters. The CAVIAR analysis is distinct from the eCAVIAR colocalization analyses in other papers.",
+        "implementation_scope_note": "The P104 supplement reports 44,185 gene–cell entries across eight classes and 80,291 across 24 subclasses. Exact per-locus posteriors and cohort LD were unavailable. Independent GTEx frontal-cortex checks at four reported loci returned three concordant sets and one excluded locus. A separate 445-person GEUVADIS LDLR analysis used 70 measured common variants, with 65 selected in the one- and two-causal models. The packaged preparation is checked against the deposited Perl converter on 2,415 signed PLINK correlations.",
         "source_role_qualification": {
-          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
-          "attribution": "study analysis",
-          "disposition": "direct"
+          "record": "docs/literature/caviar/SOURCE-ROLES.json",
+          "role": "Standalone single-trait CAVIAR on human brain cis-eQTLs.",
+          "reported_version": "2.0.0",
+          "qualified_releases": [
+            "2.0",
+            "2.2"
+          ],
+          "methods_paragraphs": [
+            43
+          ],
+          "references": [
+            "CR63"
+          ]
         }
       },
       {

@@ -1,0 +1,75 @@
+{
+  "evidence_commit": "a3a8135e83107d82c8e7bf95e0fb923786f09411",
+  "evidence_sha256": {
+    "BUILD.json": "77d34fc52b21d7b8de62f21d5d5b214d9e5c508db6ebc0180f597f9fca16a8f1",
+    "README.md": "fcaf26c25cc3e139ccd34d9b3df897850d05ae8a272f90b4e9e5d273c128a3f9",
+    "NATIVE.md": "09326050161fc45638210a7986aa114b8b132eba4eda5f00786a9aaf176e8480",
+    "ADAPTER.md": "d2e6b4630bf4c3a1f497d8ab907ffff84b35e513c9dc6bfe14aa081a15a88fad",
+    "ORIGINAL.md": "92b596acfb7420a2f0239c054a2e5dfdd69dc5028083ceb985197dd362815e97",
+    "PAPERS.md": "0d0649d3336382eec25d060ef3a6dcb9008cad870e56eaae29556ba5264de09e",
+    "SOURCE-ROLES.json": "e785a18a49e330611a3c77be347508d73db551ecfd54d646c95e751aa878a859",
+    "ADAPTER-LOCUS.json": "7a3392504588b0288b7153bd0b7c1bad3ca9de83f4273ca5792266827ffe5d4b",
+    "ADAPTER-HUMAN.json": "1996c1fd897e8bb056220eabedc296ef27b56fc2d22ed3eb7c8569109088cef3",
+    "ADAPTER-DIAGNOSTICS.json": "64028f241f5a6262c1179b3b212f0eaed0d9c8c756750e687de40cf218b0c3a0",
+    "ADAPTER-PREPARE-LD.json": "8d7d5d5cb460aff79b61916d574631b8073cad6fcf2aada0ca2f3da012af6467",
+    "ADAPTER-RETENTION.json": "2fa1aaa124692d6eda8c31daba3c6f117c79e726132e71252b9c53ce555438bc",
+    "NATIVE-COMPARISON.json": "0d3ea31e07199254c9f0df10cb0d871dc909f1062f446e9bee9b18a0717b79ed",
+    "ORIGINAL-COMPARISON.json": "29c8725b877608749cc50581fa561df46463ff17ed296fedecf2123094345d1a",
+    "ORIGINAL-DIRECT.json": "04e2a4c0f7786bbf0de862add2c04a4357c110e7bd93308c0d34b90350f5e067",
+    "ORIGINAL-READER.json": "21e51327849ce2d7b653e4c61fe718c3855c69d593f066895ae7cc6963862169",
+    "ORIGINAL-SCIENCE.json": "c88ae69ee33921e3d30167d93e7e21169960aac55605765ccbc0d46f42fc3be3",
+    "ORIGINAL-RUNTIME.json": "9e85077decf9203ecc35eba92ef20ef01832ec3a59d3c62032d5986c327fc0d9",
+    "ORIGINAL-REFERENCES.json": "198e39042dcd0fbb9173aba2576cfd4ed4ce3fd2603d818492d360a1ad146383",
+    "STUDY-TABLES.json": "b447f9a048e74482b7bcdd572a4000dfb19dda1589719b494125d5d6d74d1049",
+    "STUDY-REFERENCES.json": "d2ec49108528a5f93c5f5c08be48f3ba8139db63ce488f7171429ae924eb4388",
+    "NATIVE-RETENTION.json": "b2df6b78936d145b523ec80e31f0bfd28f0840374e8f39ca62f45b7b56687cf8",
+    "STUDY-NATIVE.json": "a4ce8b47f00926267420462b2c4e1bb285d19a9eb482fbb130024b37abcbc908",
+    "STUDY-PRIVATE-RETENTION.json": "8546dce896814b25a8dc4ac558e8a7523f8380d81f2350d964c1d93462e0de16"
+  },
+  "jar_sha256": "025046cdd4f5fbce22cf7ebf47b86b459f658457fb9df9a2a8363c8105060fc4",
+  "jar_bytes": 252578747,
+  "source_commit": "ed23dceb740e6a0668d25d66e1d5838e4d9ac1ad",
+  "public_commands": [
+    "caviar prepare-ld",
+    "caviar finemap",
+    "caviar original"
+  ],
+  "native_commands": [
+    "caviar prepare-ld",
+    "caviar finemap"
+  ],
+  "upstream_commands": [
+    "caviar original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 352,
+    "native": 117,
+    "upstream": 235,
+    "missing_labels": 206,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "893328e097c17b7bb6c4a4071453639884b7b55d",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P104"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P104"
+  ],
+  "implementation_scope": "CAVIAR fine-maps a single locus from signed Z scores and LD. Java converts signed PLINK pairs into position-ordered inputs and fits the source likelihood with a specified causal-count cap. The original adapter verifies CAVIAR 2.0 and 2.2 and reports set weights, marginal causal posteriors, credible sets and causal-count probabilities.",
+  "required_actions": "Check signed dosage alleles, Z/LD order and the source model version. The original set-selection weight is normalized across variants. Marginal causal probabilities also reflect null-model mass. SKIP3 identifies a missing runtime or input, a version mismatch, or an excluded study locus. FAIL2 reports invalid LD, a failed original likelihood or inconsistent posterior outputs. Review WARNINGS.md and diagnostics, then choose a fresh destination.",
+  "paper_notes": {
+    "P104": "The P104 supplement reports 44,185 gene–cell entries across eight classes and 80,291 across 24 subclasses. Exact per-locus posteriors and cohort LD were unavailable. Independent GTEx frontal-cortex checks at four reported loci returned three concordant sets and one excluded locus. A separate 445-person GEUVADIS LDLR analysis used 70 measured common variants, with 65 selected in the one- and two-causal models. The packaged preparation is checked against the deposited Perl converter on 2,415 signed PLINK correlations."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
