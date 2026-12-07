@@ -130,6 +130,8 @@ public final class JLinAlgCli {
                 return RseqcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("pybigwig"))
                 return PyBigWigCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("meta-saige"))
+                return MetaSaigeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("megahit"))
                 return MegaHitCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("metabat2"))
@@ -869,6 +871,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar column-normality --help
               java -jar omicsmatic-<version>.jar rsem-tools --help
               java -jar omicsmatic-<version>.jar cell-embed --help
+              java -jar omicsmatic-<version>.jar meta-saige --help
               java -jar omicsmatic-<version>.jar megahit --help
               java -jar omicsmatic-<version>.jar metabat2 --help
               java -jar omicsmatic-<version>.jar drep --help
