@@ -8,10 +8,11 @@
 package org.jlinalg.genetics;
 
 /** Eigenvalues alone, avoiding eigenvector accumulation in PoPS's covariance adjustment. */
-final class PopsEigenvalues {
+public final class PopsEigenvalues {
     private PopsEigenvalues() { }
 
-    static double[] values(double[][] matrix) {
+    /** Sorted eigenvalues of a finite real symmetric matrix, without accumulating eigenvectors. */
+    public static double[] values(double[][] matrix) {
         int n = matrix.length;
         double[][] v = PopsMath.copy(matrix, n, "symmetric covariance");
         if (v[0].length != n) throw new IllegalArgumentException("Square covariance required");

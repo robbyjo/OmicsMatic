@@ -34,6 +34,8 @@ final class SeakNativeDavies {
     private static final double PI = 3.14159265358979;
     private static final int LIMIT = 1_000_000;
     private static final double ACCURACY = 1e-7;
+    private final int iterationLimit;
+    private final double requestedAccuracy;
     private final double[] weights;
     private final double[] ascendingMagnitude;
     private final double quantile;
@@ -46,7 +48,9 @@ final class SeakNativeDavies {
     private double absoluteIntegral;
     private int calls;
 
-    private SeakNativeDavies(double quantile, double[] weights) {
+    private SeakNativeDavies(double quantile, double[] weights, int limit, double accuracy) {
+        iterationLimit = limit;
+        requestedAccuracy = accuracy;
         this.quantile = quantile;
         this.weights = weights;
         double sum = 0, variance = 0, low = 0, high = 0;
@@ -67,11 +71,18 @@ final class SeakNativeDavies {
     }
 
     static double survival(double statistic, double[] weights) {
-        return new SeakNativeDavies(statistic, weights).evaluate();
+        return new SeakNativeDavies(statistic, weights, LIMIT, ACCURACY).evaluate();
+    }
+
+    /** Central AS 155 with caller-specified software controls, including CompQuadForm::davies. */
+    static double survival(double statistic, double[] weights, int limit, double accuracy) {
+        if (!Double.isFinite(statistic) || limit < 1 || !(accuracy > 0 && accuracy < 1))
+            throw new IllegalArgumentException("Invalid Davies quantile or controls");
+        return new SeakNativeDavies(statistic, weights, limit, accuracy).evaluate();
     }
 
     private void visit() {
-        if (++calls > LIMIT) {
+        if (++calls > iterationLimit) {
             throw new ArithmeticException("Davies AS 155 exceeded its search limit");
         }
     }
@@ -230,7 +241,7 @@ final class SeakNativeDavies {
         if (standardDeviation == 0) {
             return quantile > 0 ? 0 : 1;
         }
-        double accuracy = ACCURACY, limit = LIMIT, upper = 4.5 / standardDeviation, lower = -upper;
+        double accuracy = requestedAccuracy, limit = iterationLimit, upper = 4.5 / standardDeviation, lower = -upper;
         double trunc = truncationPoint(16 / standardDeviation, 0.5 * accuracy);
         if (quantile != 0 && Math.max(maximum, -minimum) > 0.07 * standardDeviation) {
             double smooth = 0.25 * accuracy / convergenceFactor(quantile);
@@ -275,7 +286,7 @@ final class SeakNativeDavies {
             }
             requireBudget(terms, limit);
             integrate((int) Math.floor(terms + 0.5), interval, 0);
-            if (absoluteIntegral + ACCURACY / 10 == absoluteIntegral) {
+            if (absoluteIntegral + requestedAccuracy / 10 == absoluteIntegral) {
                 throw new ArithmeticException("Davies AS 155 detected loss of precision");
             }
             return 1 - (0.5 - integral);

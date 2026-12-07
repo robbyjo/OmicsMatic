@@ -10,7 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 import jdistlib.Gamma;
 import org.apache.commons.math3.linear.Array2DRowRealMatrix;
-import org.apache.commons.math3.linear.EigenDecomposition;
+import org.apache.commons.math3.linear.CholeskyDecomposition;
+import org.apache.commons.math3.linear.NonPositiveDefiniteMatrixException;
 import org.apache.commons.math3.linear.SingularValueDecomposition;
 
 /**
@@ -70,10 +71,16 @@ public final class AllelicSeries0112 {
             for (int j = 0; j < i; j++) if (x[i][j] != x[j][i]) return false;
         }
         finiteMatrix(x);
-        double[] eigen = new EigenDecomposition(new Array2DRowRealMatrix(x, false))
-            .getRealEigenvalues();
-        for (double value : eigen) if (!(value > tau)) return false;
-        return true;
+        // All eigenvalues exceed tau exactly when x - tau*I is positive definite.
+        // Checking its Cholesky pivots also handles highly rank-deficient sample LD.
+        if (!Double.isFinite(tau)) return tau == Double.NEGATIVE_INFINITY;
+        for (int i = 0; i < x.length; i++) x[i][i] -= tau;
+        try {
+            new CholeskyDecomposition(new Array2DRowRealMatrix(x, false), 0, 0);
+            return true;
+        } catch (NonPositiveDefiniteMatrixException indefinite) {
+            return false;
+        }
     }
 
     /** BaselineSS: one coefficient per declared annotation category, df=categories. */
