@@ -15,6 +15,8 @@ java -jar omicsmatic-0.4.1.jar --help
 
 Start with [your first study](https://robbyjo.github.io/OmicsMatic/vignettes/study-getting-started.html)
 or the [command-line guide](https://robbyjo.github.io/OmicsMatic/vignettes/command-line.html).
+For the source-built toolbox, the [250-paper catalog](docs/literature/omics-2023-2026/catalog.md) lists how each study used its tools. The [implementation handoff](docs/literature/HANDOVER_CURRENT.md) tracks validated commands, required runtimes and remaining work.
+
 The [linked-variant MR tutorial](docs/vignettes/linked-variant-mr.md) explains
 exact-first matching and quality-aware LD proxy fallback.
 
