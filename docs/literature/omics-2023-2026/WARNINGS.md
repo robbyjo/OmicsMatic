@@ -1,3 +1,17 @@
+# leeHom read trimming and paired-fragment reconstruction
+
+250 papers · 595 named tools · 385 validated families (137 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 189 missing labels.
+
+Native Java trims single reads, reconstructs fragments from paired human reads and their Phred scores, and applies study overlap and length filters to merged reads. The original adapter runs the historical C++ Ranis v1.1.5 and Shimao fa36f20 releases. Both commands accept FASTQ and BAM. The original Altai Neanderthal data contain 50,000 read pairs. The historical program trimmed and merged 40,540 pairs, merged 7,376 by partial overlap, kept 1,955 as pairs and flagged 129 dimers. Independent BAM replays check read order, base qualities, tags, duplicate handling and aligned human reads. P025 Across 237 surviving read pairs from seven Ranis libraries, v1.1.5 merged 29 with its default settings and two in ancient-DNA mode. Both profiles retained all merged products at the 30 bp study threshold. Eight of ten complete screening BAMs matched their published unique-fragment counts. The full assays lack original pre-merge mates. P071 The Shimao BAM program records identify revision fa36f20. The recorded command kept all 1,880 residual pairs in five processed libraries. Three complete mapped BAMs contained 258,349 singletons at least 30 bp long. The archived data cannot reconstruct the original mates of already merged reads.
+
+**Warnings and required actions**
+
+Use adjacent, name-matched mates or single reads with the library's adapters and Phred encoding. For the Shimao protocol, select fa36f20 and request minimum overlap 11 and minimum retained length 30. The multi driver nominally counts paired FASTQ clusters twice in Total. The original counter can lose concurrent increments. Use manifest.json for the true cluster count. For SKIP3, restore the named input or configure the required historical executable. For FAIL2, read WARNINGS.md and check mate ordering, alignment status and quality encoding before retrying.
+
+[Command and comparison results](../../literature/leehom/README.md)
+
+---
+
 # hapROH intervals, length classes and population size
 
 250 papers · 595 named tools · 384 validated families (136 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 190 missing labels.

@@ -1,0 +1,77 @@
+{
+  "evidence_commit": "ab4022ac4da87a648a937c41a61527f72c34f882",
+  "evidence_sha256": {
+    "BAM-COMPARISON.json": "a666e4819ba17ee047efac42b7ae6462499039d727c1c45a8206193c939ee7ed",
+    "BAM-REFERENCES.json": "99d8a83834ff9fad4d0082a9cce59807f2c87e2e02603b621a74424d7a7e93c6",
+    "IO.md": "a75ac3acf4231459a0dd32fa62b0b6f7192f434685d80f2580c539bb2b73aa6f",
+    "NATIVE-RESULTS.json": "c0e9942a7a400c556db38f4f231ee2f7b1524b3b63064d60b352808431906f5e",
+    "NATIVE-RETENTION.json": "1b40f39d245e4650aad20caa8bb5dcf5aec633fd09c5332cd360e1ac675ff1c8",
+    "ORIGINAL-COMPARISON.json": "c395fa50ca5476096b48c09233f51e801020ae3a3a833189d73a73d364c7b5a6",
+    "ORIGINAL-REFERENCE.json": "c1ee480882643bf5bee8053db4b46efc269ed1e0731ffca485555e399ebb1ea6",
+    "ORIGINAL-RETENTION.json": "e51850aa962c8a86d3a2ae84c3ede4fe420b9ba0a302a8df0995dca2c1fd82a4",
+    "ORIGINAL-SENSITIVITY.json": "489916608268a7dc048f1c752f8d62f67440c9006dc5881b89ba1efb70f7643d",
+    "ORIGINAL-SOURCE.json": "ae20a3644d144354ee0efad76666e88618af5ca330155e6be2a8e04c7198606b",
+    "ORIGINAL.md": "fbf032134daeda27f082e1d817b799e5f960fc25d2c443aca12fc025beb3f20b",
+    "PACKAGE.json": "601804a1077deff60d07cda8047daa7c049332742eadd63f2fb75ee4fa36422f",
+    "PAPERS.md": "a31649f1be7766ea0a850b9e606bf6150fc8ea14f3de3055d238fe08c4df7dd0",
+    "README.md": "71dbcd2bca650785a7fb88f1877fe6f1ff3fd1ee5f430095a806a99eefdb6e66",
+    "SOURCE-ROLES.json": "e8f67c7c0b0d79f5c88297fd3860cc8ec9f3efbe6644302ad7d02e3e8d79820f",
+    "STUDY-EVIDENCE.json": "9e4be4170090d379aec188a8ce300ed92d4bd3615dc15757ac55c97c7709f24b",
+    "STUDY-PRIVATE-RETENTION.json": "728faad76f1e8b2ffaef4e8b35d77344cd3dc9ee3809e69d44acec4a737aef97",
+    "STUDY-REFERENCES.json": "f3fb7966350ffb04623c99a0bc75e5b348309fa3d387af9be5b7faccf0a0337b",
+    "STUDY-REPLAY.json": "d776a01a22d5480bbccf64b9bd9071f6dffa246d89926ed5e0a0f86e1e33d7e2",
+    "STUDY-WHOLE.json": "7fab53a1eceafd885b98d513d696d1689304f8f0824be0871ff8c417cc6e33cf"
+  },
+  "jar_sha256": "17c2e60e95a1e014c7342215d6188881860fa12c37f3c6447102bffaf8790935",
+  "public_commands": [
+    "leehom process",
+    "leehom original"
+  ],
+  "native_commands": [
+    "leehom process"
+  ],
+  "upstream_commands": [
+    "leehom original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 385,
+    "native": 137,
+    "upstream": 248,
+    "missing_labels": 189,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "48b0fde017eed2ca3dd763bdf82c4f01d65bb2a1",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P025",
+    "P071"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 2,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 8,
+    "1": 174
+  },
+  "implementation_scope": "Native Java trims single reads, reconstructs fragments from paired human reads and their Phred scores, and applies study overlap and length filters to merged reads. The original adapter runs the historical C++ Ranis v1.1.5 and Shimao fa36f20 releases. Both commands accept FASTQ and BAM.",
+  "required_actions": "Use adjacent, name-matched mates or single reads with the library's adapters and Phred encoding. For the Shimao protocol, select fa36f20 and request minimum overlap 11 and minimum retained length 30. The multi driver nominally counts paired FASTQ clusters twice in Total. The original counter can lose concurrent increments. Use manifest.json for the true cluster count. For SKIP3, restore the named input or configure the required historical executable. For FAIL2, read WARNINGS.md and check mate ordering, alignment status and quality encoding before retrying.",
+  "paper_notes": {
+    "P025": "Across 237 surviving read pairs from seven Ranis libraries, v1.1.5 merged 29 with its default settings and two in ancient-DNA mode. Both profiles retained all merged products at the 30 bp study threshold. Eight of ten complete screening BAMs matched their published unique-fragment counts. The full assays lack original pre-merge mates.",
+    "P071": "The Shimao BAM program records identify revision fa36f20. The recorded command kept all 1,880 residual pairs in five processed libraries. Three complete mapped BAMs contained 258,349 singletons at least 30 bp long. The archived data cannot reconstruct the original mates of already merged reads."
+  },
+  "covered_families": [
+    "leehom"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

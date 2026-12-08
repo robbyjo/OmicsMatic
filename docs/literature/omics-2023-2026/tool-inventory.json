@@ -50018,19 +50018,45 @@
     "name": "leeHom",
     "pattern": "(?i)(?<![a-zA-Z_])(?:leehom)(?![a-zA-Z_])",
     "role": "Adapter trimming and paired-end consensus",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The reported applications of leeHom await implementation and independent validation.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/LeehomCli.java",
+    "coverage_note": "Native Java trims single reads, reconstructs fragments from paired human reads and their Phred scores, and applies study overlap and length filters to merged reads. The original adapter runs the historical C++ Ranis v1.1.5 and Shimao fa36f20 releases. Both commands accept FASTQ and BAM.",
     "papers": [
       "P025",
       "P071"
     ],
     "paper_count": 2,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The reported applications of leeHom await implementation and independent validation.",
-    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
-    "validation_note": "Pending implementation and independent original-software validation."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/LeehomCli.java",
+    "implementation_scope": "Native Java trims single reads, reconstructs fragments from paired human reads and their Phred scores, and applies study overlap and length filters to merged reads. The original adapter runs the historical C++ Ranis v1.1.5 and Shimao fa36f20 releases. Both commands accept FASTQ and BAM.",
+    "source_role_qualification": "docs/literature/leehom/SOURCE-ROLES.json",
+    "validation_note": "Use adjacent, name-matched mates or single reads with the library's adapters and Phred encoding. For the Shimao protocol, select fa36f20 and request minimum overlap 11 and minimum retained length 30. The multi driver nominally counts paired FASTQ clusters twice in Total. The original counter can lose concurrent increments. Use manifest.json for the true cluster count. For SKIP3, restore the named input or configure the required historical executable. For FAIL2, read WARNINGS.md and check mate ordering, alignment status and quality encoding before retrying.",
+    "superseded_coverage_notes": [
+      "The reported applications of leeHom await implementation and independent validation."
+    ],
+    "public_commands": [
+      "leehom process",
+      "leehom original"
+    ],
+    "native_commands": [
+      "leehom process"
+    ],
+    "upstream_commands": [
+      "leehom original"
+    ],
+    "current_qualification": "docs/literature/leehom/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/leehom/README.md",
+    "paper_role_coverage": {
+      "P025": "Across 237 surviving read pairs from seven Ranis libraries, v1.1.5 merged 29 with its default settings and two in ancient-DNA mode. Both profiles retained all merged products at the 30 bp study threshold. Eight of ten complete screening BAMs matched their published unique-fragment counts. The full assays lack original pre-merge mates.",
+      "P071": "The Shimao BAM program records identify revision fa36f20. The recorded command kept all 1,880 residual pairs in five processed libraries. Three complete mapped BAMs contained 258,349 singletons at least 30 bp long. The archived data cannot reconstruct the original mates of already merged reads."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "contammix",

@@ -1,3 +1,17 @@
+# leeHom read trimming and paired-fragment reconstruction
+
+250 papers · 595 named tools · 385 validated families (137 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 189 missing labels.
+
+Native Java trims single reads, reconstructs fragments from paired human reads and their Phred scores, and applies study overlap and length filters to merged reads. The original adapter runs the historical C++ Ranis v1.1.5 and Shimao fa36f20 releases. Both commands accept FASTQ and BAM. The original Altai Neanderthal data contain 50,000 read pairs. The historical program trimmed and merged 40,540 pairs, merged 7,376 by partial overlap, kept 1,955 as pairs and flagged 129 dimers. Independent BAM replays check read order, base qualities, tags, duplicate handling and aligned human reads. P025 Across 237 surviving read pairs from seven Ranis libraries, v1.1.5 merged 29 with its default settings and two in ancient-DNA mode. Both profiles retained all merged products at the 30 bp study threshold. Eight of ten complete screening BAMs matched their published unique-fragment counts. The full assays lack original pre-merge mates. P071 The Shimao BAM program records identify revision fa36f20. The recorded command kept all 1,880 residual pairs in five processed libraries. Three complete mapped BAMs contained 258,349 singletons at least 30 bp long. The archived data cannot reconstruct the original mates of already merged reads.
+
+**Warnings and required actions**
+
+Use adjacent, name-matched mates or single reads with the library's adapters and Phred encoding. For the Shimao protocol, select fa36f20 and request minimum overlap 11 and minimum retained length 30. The multi driver nominally counts paired FASTQ clusters twice in Total. The original counter can lose concurrent increments. Use manifest.json for the true cluster count. For SKIP3, restore the named input or configure the required historical executable. For FAIL2, read WARNINGS.md and check mate ordering, alignment status and quality encoding before retrying.
+
+[Command and comparison results](../../literature/leehom/README.md)
+
+---
+
 # hapROH intervals, length classes and population size
 
 250 papers · 595 named tools · 384 validated families (136 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 190 missing labels.
@@ -3982,7 +3996,7 @@ Nature · 2024-12-12 · [DOI](https://doi.org/10.1038/s41586-024-08420-x) · [Pr
 | GATK | Realigned indels before calling ancient human genotypes from reads filtered by base quality and length. The authors used a stricter length threshold for error-sensitive analyses. | Methods / Data processing, general filters and genotyping |
 | hapROH | Detected runs of homozygosity in low- and high-coverage early modern human genomes at 1240k sites, compared length classes and estimated recent effective population size from the Ranis ROH spectrum. | Methods / Detection of biological kinship and inbreeding |
 | KIN | The authors estimated relationships between ancient individuals using KIN on 1240k capture sites above 0.05× coverage. They analyzed individual bone specimens and then combined libraries from specimens assigned to the same person. They compared all reads to a deaminated subset and tested contamination estimates. | Methods / Detection of biological kinship and inbreeding |
-| leeHom | Merged forward and reverse human sequencing reads during preparation for alignment. | Methods / DNA extraction and sequencing |
+| leeHom | Removed sequencing adapters and merged forward and reverse human reads with leeHom v1.1.5 before index assignment and alignment. Supplementary Tables S1.2–S1.5 report sequenced fragments, merged sequences and length-filtered survivors. | Methods / DNA extraction and sequencing |
 | SAMtools | The ancient human DNA libraries used a MAPQ threshold of 25 and library-specific length cutoffs obtained from a separate analysis. | Methods / Data processing, general filters and genotyping |
 | snpAD | Estimated error rates and genotype frequencies per chromosome with snpAD 0.3.11 and called diploid genotypes on two high-coverage ancient genomes. | Methods / Data processing, general filters and genotyping |
 
@@ -5068,7 +5082,7 @@ Nature · 2025-11-26 · [DOI](https://doi.org/10.1038/s41586-025-09799-x) · [Pr
 | hapROH | Called ROH in 171 ancient individuals at 29,000 or more covered SNPs, classified calls by four length ranges, plotted observed and expected ROH and designated results above 400,000 covered SNPs as high confidence. | Methods / ROH |
 | KIN | The authors applied KIN to candidate close relationships in the Huangchengtai subgroup and compared these calls with READ, lcMLkin and IBD sharing from ancIBD. Supplementary Table 3 retains calls, second guesses, likelihood ratios, IBD state fractions, lengths and segment counts. | Methods / Relatedness analyses |
 | lcMLkin | The authors called genotype likelihoods with the lcMLkin SNPbam2vcf.py script at frequency-filtered, LD-pruned variants. lcMLkin estimated k0, k1 and k2 and the coefficient k1/2 + k2 to classify related pairs. | Methods / Relatedness analyses |
-| leeHom | Trimmed adapters and merged read pairs before human mitochondrial and nuclear alignment. | Methods / Read alignment and variant calling |
+| leeHom | Trimmed adapters and merged paired-end reads before nuclear and mitochondrial alignment. The authors report a minimum 11 bp overlap and retained merged fragments at least 30 bp long. Deposited BAM program headers identify the original Shimao revision. | Methods / Read alignment and variant calling |
 | mtPhyl | Constructed a mitochondrial phylogeny to check and refine human haplogroup assignments. | Methods / Uniparental haplogroup identification |
 | PHYLIP | Used the consense program to summarize branches across 1,000 bootstrap trees from the two-migration TreeMix model. | Methods / Treemix analysis |
 | PLINK | LD-prunes SNP panels with 200-variant windows and step 25, using r2 thresholds 0.4 for population ancestry analysis and 0.5 for the reference panel used by genotype-likelihood relatedness analysis. | Methods / Population structure analysis |

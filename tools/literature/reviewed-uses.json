@@ -57738,8 +57738,8 @@
     {
       "tool_id": "leehom",
       "analysis_role": "Adapter trimming and paired-end consensus",
-      "use_summary": "Merged forward and reverse human sequencing reads during preparation for alignment.",
-      "implementation_scope_note": "The reported applications of leeHom await implementation and independent validation.",
+      "use_summary": "Removed sequencing adapters and merged forward and reverse human reads with leeHom v1.1.5 before index assignment and alignment. Supplementary Tables S1.2–S1.5 report sequenced fragments, merged sequences and length-filtered survivors.",
+      "implementation_scope_note": "Across 237 surviving read pairs from seven Ranis libraries, v1.1.5 merged 29 with its default settings and two in ancient-DNA mode. Both profiles retained all merged products at the 30 bp study threshold. Eight of ten complete screening BAMs matched their published unique-fragment counts. The full assays lack original pre-merge mates.",
       "evidence_source_kind": "primary-jats",
       "evidence_section": "Methods / DNA extraction and sequencing",
       "evidence_paragraph_index": 27,
@@ -57748,10 +57748,14 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/ (section: Methods / DNA extraction and sequencing)",
       "source_role_qualification": {
-        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "record": "docs/literature/leehom/SOURCE-ROLES.json",
         "role": "applied software",
         "paragraphs": [
           27
+        ],
+        "initial_record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "qualified_releases": [
+          "1.1.5"
         ]
       },
       "pmcid": "PMC11839475",
@@ -57761,8 +57765,8 @@
     {
       "tool_id": "leehom",
       "analysis_role": "Adapter trimming and paired-end consensus",
-      "use_summary": "Trimmed adapters and merged read pairs before human mitochondrial and nuclear alignment.",
-      "implementation_scope_note": "The reported applications of leeHom await implementation and independent validation.",
+      "use_summary": "Trimmed adapters and merged paired-end reads before nuclear and mitochondrial alignment. The authors report a minimum 11 bp overlap and retained merged fragments at least 30 bp long. Deposited BAM program headers identify the original Shimao revision.",
+      "implementation_scope_note": "The Shimao BAM program records identify revision fa36f20. The recorded command kept all 1,880 residual pairs in five processed libraries. Three complete mapped BAMs contained 258,349 singletons at least 30 bp long. The archived data cannot reconstruct the original mates of already merged reads.",
       "evidence_source_kind": "primary-jats",
       "evidence_section": "Methods / Read alignment and variant calling",
       "evidence_paragraph_index": 20,
@@ -57771,10 +57775,14 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)",
       "source_role_qualification": {
-        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "record": "docs/literature/leehom/SOURCE-ROLES.json",
         "role": "applied software",
         "paragraphs": [
           20
+        ],
+        "initial_record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "qualified_releases": [
+          "fa36f20"
         ]
       },
       "pmcid": "PMC12711557",
