@@ -21,6 +21,12 @@ Each fit aligns the reference and spatial PCA loadings through a second SVD. Bot
 
 The default native `--pca-solver auto` follows scikit-learn 0.24 and 1.2. It switches to randomized PCA when the largest matrix dimension exceeds 500 and the requested rank is below 80% of the smaller dimension. Both fits consume the same NumPy-compatible random stream, reference first. Each held-out fit starts from the supplied initial state. Set `--seed UINT32` (default 0), or supply `--rng-state FILE.json` for studies that have already consumed random draws. Export a NumPy `get_state()` tuple as JSON with `bit_generator`, `keys` (624 unsigned integers), `pos`, `has_gauss` and `cached_gaussian`. Use `--pca-solver full` for an exact SVD sensitivity check. Java orders exact ties at the neighbor cutoff by reference row. A cutoff through equal PCA singular values can also change the selected subspace. [Numerical comparison](NATIVE-COMPARISON.json) · [Original adapter](ORIGINAL.md)
 
+## What the mouse benchmarks reproduced
+
+On the authors' osmFISH tutorial, the corrected default matched 105,030 individual Python predictions across eight comparisons, with maximum absolute difference 1.29e-14. The full panels contained 3,405 spatial cells and 5,613 RNA reference cells. Replacing historical randomized PCA with full SVD changed individual 15-vector predictions by up to 2.40 expression units. [Source comparisons and full-SVD sensitivity](NATIVE-COMPARISON.json)
+
+Across two further full-size reference comparisons, all eight differences above 1e-7 among 224,730 held-out predictions occurred at flagged ties for neighbor 50. The largest difference was 0.109 expression units. Each of the three full osmFISH comparisons reproduced the published median gene-wise Spearman correlation to its reported precision. These tests measure recovery of observed genes deliberately held out. [Six benchmark designs](REVIEW.md) | [Tied-neighbor comparisons](REVIEW-FULL-PREDICTIONS.json)
+
 ## Assemble the mouse clock inputs
 
 ```sh
