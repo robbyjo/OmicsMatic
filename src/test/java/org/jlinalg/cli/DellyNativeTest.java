@@ -28,6 +28,14 @@ class DellyNativeTest {
     List<String> passed(String dest) throws IOException {
         return Files.readAllLines(dir.resolve(dest+"/calls.vcf")).stream().filter(x->!x.startsWith("#")).toList();
     }
+    @Test void ordinaryRelativeBcfPathHasIdenticalSiteDecisions() throws IOException {
+        Path input = Path.of("src/test/resources/org/jlinalg/cli/eagle-bcf/rich-bgzf.bcf");
+        String[] options = {"--tumor","T0","--normal","T1","--support-mode","delly","--panel-af-info","AF"};
+        assertEquals(0, run("p042-filter", input, "relative", options));
+        assertEquals(0, run("p042-filter", input.toAbsolutePath(), "absolute", options));
+        assertEquals(-1L, Files.mismatch(dir.resolve("absolute/evidence.tsv"), dir.resolve("relative/evidence.tsv")));
+        assertTrue(Files.readAllLines(dir.resolve("relative/evidence.tsv")).size() > 1);
+    }
     @Test void somaticUpperMedianUsesEveryCalledTumorAndInclusiveLength() throws Exception {
         Path roles=dir.resolve("roles.tsv");
         Files.writeString(roles,"T tumor\nT2 tumor\nN control\nN2 control\n");

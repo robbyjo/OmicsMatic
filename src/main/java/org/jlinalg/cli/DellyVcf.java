@@ -87,7 +87,10 @@ final class DellyVcf {
         if(binary) {
             text=work.resolve("decoded-input.vcf");
             var limits=EagleVcf.Limits.defaults();
-            var report=EagleBcf.convert(path,text,limits,1L<<30,limits.text().decodedCharacters(),()->{});
+            Path absolute = path.toAbsolutePath().normalize();
+            if (!path.toRealPath().equals(absolute))
+                throw new IOException("BCF input must resolve to the supplied path without symbolic links: " + path);
+            var report=EagleBcf.convert(absolute,text,limits,1L<<30,limits.text().decodedCharacters(),()->{});
             manifest.put("bcf_source_sha256",report.sourceSha256());
             manifest.put("bcf_decoded_variants",report.variants());
             warnings.addAll(report.warnings());
