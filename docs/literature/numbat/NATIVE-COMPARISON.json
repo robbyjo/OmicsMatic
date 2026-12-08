@@ -1,0 +1,128 @@
+{
+  "tool": "Numbat",
+  "reference_version": "1.4.2",
+  "jar_sha256": "9aa04be52bc0612310d50dae5f8cf4a77074a791144971ea83cfa1d13403f394",
+  "inputs": "Public ATC2 thyroid-tumor example in the tagged Numbat package",
+  "checks": {
+    "bulk-default": {
+      "rows": 3791,
+      "numeric_absolute_tolerance": 1e-08,
+      "max_absolute_errors": {
+        "p_s": 5.551115123125783e-17
+      },
+      "categorical_mismatches": {}
+    },
+    "bulk-depth": {
+      "rows": 116,
+      "numeric_absolute_tolerance": 1e-08,
+      "max_absolute_errors": {},
+      "categorical_mismatches": {}
+    },
+    "phase-fixed": {
+      "rows": 3791,
+      "numeric_absolute_tolerance": 1e-08,
+      "max_absolute_errors": {
+        "p_up": 1.9995338718103994e-11
+      },
+      "categorical_mismatches": {}
+    },
+    "likelihood-fixed": {
+      "rows": 1,
+      "numeric_absolute_tolerance": 1e-08,
+      "max_absolute_errors": {
+        "log_likelihood": 4.547473508864641e-13,
+        "neutral_log_likelihood": 6.184563972055912e-11,
+        "LLR": 6.230038707144558e-11
+      },
+      "categorical_mismatches": {}
+    },
+    "phase-variable": {
+      "rows": 3791,
+      "numeric_absolute_tolerance": 1e-08,
+      "max_absolute_errors": {
+        "p_up": 7.12607750585903e-12
+      },
+      "categorical_mismatches": {}
+    },
+    "likelihood-variable": {
+      "rows": 1,
+      "numeric_absolute_tolerance": 1e-08,
+      "max_absolute_errors": {
+        "neutral_log_likelihood": 6.184563972055912e-11,
+        "LLR": 6.184563972055912e-11
+      },
+      "categorical_mismatches": {}
+    },
+    "five-state-decoding": {
+      "rows": 3791,
+      "numeric_absolute_tolerance": 1e-08,
+      "max_absolute_errors": {},
+      "categorical_mismatches": {}
+    },
+    "joint-combined": {
+      "rows": 3806,
+      "numeric_absolute_tolerance": 1e-08,
+      "max_absolute_errors": {
+        "Z_amp": 2.2737367544323206e-13,
+        "Z": 2.2737367544323206e-13,
+        "p_amp": 4.998222695480331e-27,
+        "p_neu": 3.980149543281186e-14,
+        "p_del": 2.2737367544323206e-13,
+        "p_loh": 2.2737367544323206e-13,
+        "p_cnv": 2.2737367544323206e-13,
+        "p_n": 3.980149543281186e-14,
+        "p_bamp": 1.6233023488727008e-245,
+        "p_bdel": 1.6135077667840819e-229,
+        "Z_cnv": 2.842170943040401e-14,
+        "logBF": 2.842170943040401e-14
+      },
+      "categorical_mismatches": {}
+    },
+    "joint-paired": {
+      "rows": 3806,
+      "numeric_absolute_tolerance": 1e-08,
+      "max_absolute_errors": {
+        "Z_amp": 9.549694368615746e-12,
+        "Z_loh": 9.549694368615746e-12,
+        "Z_del": 1.000444171950221e-11,
+        "Z_n": 9.777068044058979e-12,
+        "Z": 1.000444171950221e-11,
+        "Z_cnv": 1.000444171950221e-11,
+        "p_amp": 2.9888361977013695e-26,
+        "p_neu": 8.129052986305396e-13,
+        "p_loh": 2.4940050025179517e-12,
+        "logBF": 1.5916157281026244e-11,
+        "p_n": 8.129052986305396e-13,
+        "p_del": 2.4976687384992147e-12,
+        "p_cnv": 7.844835892001356e-13,
+        "Z_bamp": 9.094947017729282e-13,
+        "Z_bdel": 9.094947017729282e-13,
+        "p_bamp": 6.1262614847636525e-239,
+        "p_bdel": 2.0323112597832875e-227
+      },
+      "categorical_mismatches": {}
+    },
+    "cell-calls": {
+      "rows": 173,
+      "numeric_absolute_tolerance": 1e-08,
+      "max_absolute_errors": {
+        "p_cnv_y": 1.4210854715202004e-14,
+        "p_cnv": 1.818878381243394e-12,
+        "p_cnv_x": 3.639089030116338e-12,
+        "p_opt": 1.8189894035458565e-12
+      },
+      "categorical_mismatches": {}
+    },
+    "clone-posteriors": {
+      "rows": 865,
+      "numeric_absolute_tolerance": 1e-08,
+      "max_absolute_errors": {
+        "p_y": 1.4210854715202004e-14,
+        "p_x": 3.620770350210023e-12,
+        "p": 1.8189894035458565e-12
+      },
+      "categorical_mismatches": {}
+    }
+  },
+  "passed": true
+}
