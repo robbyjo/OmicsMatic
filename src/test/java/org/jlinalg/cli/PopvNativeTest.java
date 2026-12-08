@@ -50,6 +50,19 @@ final class PopvNativeTest {
         assertEquals(0,run("predict-svm","svm","--model",m,"--expression",file("x","x\tcell_id\n0\tneg\n1000\tpos\n")));
         assertTrue(read("svm").endsWith("neg\tA\t0.5\t0.5\t0.5\npos\tB\t1.0\t0.0\t1.0\n"));
     }
+    @Test void svmScattersFoldLocalMarginsBeforeNormalizingAndAveraging() throws Exception {
+        String model="""
+            {"format":"omicsmatic.popv.classifier.v1","kind":"svm","features":["x"],"classes":["A","B","C","D"],
+            "folds":[{"class_indices":[0,2,3],"coefficients":[[0],[0],[0]],"a":[1,1,1],"b":[0,0,0],"intercept":[0,0,0]},
+                     {"class_indices":[1],"coefficients":[[0]],"a":[1],"b":[0],"intercept":[0]}]}
+            """;
+        String x=file("expr","cell_id\tx\nsample\t3\n");
+        assertEquals(0,run("predict-svm","folds","--model",file("fold.json",model),"--expression",x));
+        String[] row=read("folds").split("\n")[1].split("\t");
+        assertEquals("B",row[1]);assertEquals(0.5,Double.parseDouble(row[2]));
+        assertArrayEquals(new double[]{1d/6,.5,1d/6,1d/6},Arrays.stream(row,3,7).mapToDouble(Double::parseDouble).toArray(),1e-15);
+        assertEquals(2,run("predict-svm","unmapped","--model",file("unmapped.json",model.replace("\"class_indices\":[0,2,3],","")),"--expression",x));
+    }
     @Test void forestCastsFeaturesToFloat32AndValidatesTree() throws Exception {
         String m="{\"format\":\"omicsmatic.popv.classifier.v1\",\"kind\":\"rf\",\"features\":[\"x\"],\"classes\":[\"A\",\"B\"],\"trees\":[{\"left\":[1,-1,-1],\"right\":[2,-1,-1],\"feature\":[0,-2,-2],\"threshold\":[1,-2,-2],\"leaf\":[null,[6,2],[0,1]]}]}";
         String x=file("x","cell_id\tx\nc\t1.00000001\n");

@@ -15,7 +15,7 @@ final class PopvClassifiers {
             (override with --cell-column) and one column per model feature. Use the expression
             representation used when fitting. Export trusted trained models with export_classifier.py.
         """;
-    record Fold(double[][] coefficients,double[] intercept,double[] a,double[] b) {}
+    record Fold(double[][] coefficients,double[] intercept,double[] a,double[] b,int[] class_indices) {}
     record Tree(int[] left,int[] right,int[] feature,double[] threshold,double[][] leaf) {}
     record Model(String format,String kind,String[] features,String[] classes,Fold[] folds,Tree[] trees) {}
 
@@ -31,7 +31,7 @@ final class PopvClassifiers {
         int n=model.features().length,k=model.classes().length;
         if (svm) {
             if (model.folds()==null || model.folds().length==0) throw new IOException("Missing fitted calibrated SVM folds");
-            for (Fold fold:model.folds()) validateFold(fold,n,k==2?1:k);
+            for (Fold fold:model.folds()) validateFold(fold,n,k);
         } else {
             if (model.trees()==null || model.trees().length==0) throw new IOException("Missing fitted forest trees");
             for (Tree tree:model.trees()) validateTree(tree,n,k);
@@ -74,8 +74,18 @@ final class PopvClassifiers {
         if (values==null || values.length!=n) throw new IOException("Wrong "+what+" dimension");
         for (double v:values) if (!Double.isFinite(v)) throw new IOException("Nonfinite "+what);
     }
-    private static void validateFold(Fold f,int n,int rows) throws IOException {
-        if (f==null || f.coefficients()==null || f.coefficients().length!=rows) throw new IOException("Invalid LinearSVC coefficient rows");
+    private static void validateFold(Fold f,int n,int classes) throws IOException {
+        if (f==null || f.coefficients()==null) throw new IOException("Missing fitted LinearSVC coefficients");
+        int rows=f.coefficients().length;
+        if (rows<1 || rows>classes || (classes==2 && rows!=1)) throw new IOException("Invalid LinearSVC coefficient rows");
+        if (f.class_indices()==null) {
+            if (rows!=(classes==2?1:classes)) throw new IOException("A reduced fold requires explicit class_indices; export the fitted model again");
+        } else {
+            if (f.class_indices().length!=rows) throw new IOException("One fitted class index is required per calibrated margin");
+            var seen=new HashSet<Integer>();
+            for (int index:f.class_indices()) if (index<0 || index>=classes || !seen.add(index) || (classes==2 && index!=1))
+                throw new IOException("Invalid calibrated fold class index");
+        }
         for (double[] v:f.coefficients()) checkValues(v,n,"LinearSVC feature coefficient");
         checkValues(f.intercept(),rows,"LinearSVC intercept");checkValues(f.a(),rows,"sigmoid slope");checkValues(f.b(),rows,"sigmoid intercept");
     }
@@ -118,7 +128,8 @@ final class PopvClassifiers {
                 if (Double.isNaN(z)) throw new IOException("Undefined decision value for a calibrated SVM fold");
                 double u=Math.exp(-Math.abs(z));
                 double value=z>=0?u/(1+u):1/(1+u);
-                p[k==2?1:c]=value;sum+=value;
+                int index=f.class_indices()==null?(k==2?1:c):f.class_indices()[c];
+                p[index]=value;sum+=value;
             }
             if (k==2) p[0]=1-p[1];
             else if (sum==0) Arrays.fill(p,1d/k);
