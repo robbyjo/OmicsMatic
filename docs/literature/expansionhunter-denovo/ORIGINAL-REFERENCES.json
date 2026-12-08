@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "references": [
+    {
+      "source": "https://github.com/Illumina/ExpansionHunterDenovo/releases/download/v0.9.0/ExpansionHunterDenovo-v0.9.0-linux_x86_64.tar.gz",
+      "object": "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter-denovo/0.9.0/binary.tgz",
+      "generation": "1796719010454677",
+      "bytes": 6030941,
+      "sha256": "966d0bfef2818ad97396e9ac93ef48ced05f317c65d84c9c37f9ee0e05d0417d",
+      "crc32c": "dP323Q==",
+      "fully_reread": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter-denovo/0.9.0/binary.tgz#1796719010454677",
+        "binary.tgz"
+      ]
+    },
+    {
+      "source": "https://codeload.github.com/Illumina/ExpansionHunterDenovo/tar.gz/5a48ed8b6dceb8d772f702e239c5afede9d5108c",
+      "object": "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter-denovo/0.9.0/source.tgz",
+      "generation": "1796719013981414",
+      "bytes": 3796933,
+      "sha256": "af29bb366f4c0fd937645a3d6388e89b2b6ed8e2a93081048138acd533d0bae9",
+      "crc32c": "0ipyvw==",
+      "fully_reread": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter-denovo/0.9.0/source.tgz#1796719013981414",
+        "source.tgz"
+      ]
+    },
+    {
+      "source": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/chromosomes/chr20.fa.gz",
+      "object": "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter-denovo/0.9.0/hg19.chr20.fa.gz",
+      "generation": "1796719032735464",
+      "bytes": 19513342,
+      "sha256": "f15c27115a944c1a3cdc6fd2758daa1b12ef293a25f0cea56e899cebce9f6b82",
+      "crc32c": "RLj+/Q==",
+      "fully_reread": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter-denovo/0.9.0/hg19.chr20.fa.gz#1796719032735464",
+        "hg19.chr20.fa.gz"
+      ]
+    }
+  ],
+  "scope": "Tagged source, unmodified binary distribution and complete UCSC hg19 chr20 FASTA, whose uppercase sequence MD5 matches the selected hs37d5 BAM dictionary."
+}

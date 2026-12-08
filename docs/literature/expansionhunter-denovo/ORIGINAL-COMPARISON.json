@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "jar_sha256": "fbf2b792837cf389becf7b17c75092c74feeae8e36e8fda9260db284e60bed0f",
+  "profiles": 42,
+  "merges": 6,
+  "identical_profile_files": 139,
+  "exact_release_example_files": 86,
+  "profile_groups": {
+    "case-control": {
+      "profiles": 7,
+      "identical_files": 21,
+      "released_files": 21,
+      "profile_motifs": 12,
+      "anchored_irrs": 242,
+      "irr_pairs": 132,
+      "locus_rows": 12,
+      "motif_rows": 9
+    },
+    "outlier": {
+      "profiles": 21,
+      "identical_files": 63,
+      "released_files": 63,
+      "profile_motifs": 18,
+      "anchored_irrs": 175,
+      "irr_pairs": 5,
+      "locus_rows": 18,
+      "motif_rows": 1
+    },
+    "human": {
+      "profiles": 6,
+      "identical_files": 24,
+      "released_files": 0,
+      "profile_motifs": 36,
+      "anchored_irrs": 0,
+      "irr_pairs": 155,
+      "locus_rows": 0,
+      "motif_rows": 36
+    },
+    "sensitive": {
+      "profiles": 6,
+      "identical_files": 24,
+      "released_files": 0,
+      "profile_motifs": 292,
+      "anchored_irrs": 767,
+      "irr_pairs": 214,
+      "locus_rows": 353,
+      "motif_rows": 50
+    },
+    "mapq100": {
+      "profiles": 1,
+      "identical_files": 4,
+      "released_files": 0,
+      "profile_motifs": 0,
+      "anchored_irrs": 0,
+      "irr_pairs": 0,
+      "locus_rows": 0,
+      "motif_rows": 0
+    },
+    "empty-counts": {
+      "profiles": 1,
+      "identical_files": 3,
+      "released_files": 0,
+      "profile_motifs": 0,
+      "anchored_irrs": 0,
+      "irr_pairs": 0,
+      "locus_rows": 0,
+      "motif_rows": 0
+    }
+  },
+  "merge_results": [
+    {
+      "group": "case-control",
+      "samples": 7,
+      "motifs": 2,
+      "regions": 2,
+      "anchored": 242,
+      "pairs": 132,
+      "identical_original_json": true,
+      "identical_deposited_json": true
+    },
+    {
+      "group": "outlier",
+      "samples": 21,
+      "motifs": 1,
+      "regions": 1,
+      "anchored": 175,
+      "pairs": 5,
+      "identical_original_json": true,
+      "identical_deposited_json": true
+    },
+    {
+      "group": "human",
+      "samples": 6,
+      "motifs": 16,
+      "regions": 0,
+      "anchored": 0,
+      "pairs": 155,
+      "identical_original_json": true,
+      "identical_deposited_json": false
+    },
+    {
+      "group": "human-range",
+      "samples": 6,
+      "motifs": 16,
+      "regions": 0,
+      "anchored": 0,
+      "pairs": 155,
+      "identical_original_json": true,
+      "identical_deposited_json": false
+    },
+    {
+      "group": "human-sensitive",
+      "samples": 6,
+      "motifs": 109,
+      "regions": 140,
+      "anchored": 767,
+      "pairs": 214,
+      "identical_original_json": true,
+      "identical_deposited_json": false
+    },
+    {
+      "group": "no-evidence",
+      "samples": 1,
+      "motifs": 0,
+      "regions": 0,
+      "anchored": 0,
+      "pairs": 0,
+      "identical_original_json": true,
+      "identical_deposited_json": false
+    }
+  ],
+  "notes": [
+    "Six public GBR samples on producer-supplied hs37d5 chromosome 20 BAMs only. Case and control groups here are technical labels.",
+    "Default MAPQ thresholds 40 and 50, separately repeated at max-irr-mapq 100. Six genuine default profiles have paired IRR evidence and zero anchored IRRs.",
+    "All merge inputs were the packaged profiles reached via relative file paths containing spaces.",
+    "Raw read names and per-person measurements are retained privately."
+  ]
+}

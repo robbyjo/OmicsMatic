@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "jar_sha256": "fbf2b792837cf389becf7b17c75092c74feeae8e36e8fda9260db284e60bed0f",
+  "count": 20,
+  "controls": [
+    {
+      "case": "absent-runtime",
+      "code": 3,
+      "contains": "install ExpansionHunterDenovo",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "wrong-version",
+      "code": 3,
+      "contains": "Select the original",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "absent-input",
+      "code": 3,
+      "contains": "--reads",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "remote-input-requires-local-copy",
+      "code": 3,
+      "contains": "Restore",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "invalid-mapq",
+      "code": 2,
+      "contains": "max-irr-mapq",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "invalid-unit-range",
+      "code": 2,
+      "contains": "max-unit-len",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "missing-index-merge",
+      "code": 3,
+      "contains": "samtools faidx",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "missing-upstream-products",
+      "code": 2,
+      "contains": "omitted",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "external-failure",
+      "code": 2,
+      "contains": "exited 7",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "external-timeout",
+      "code": 2,
+      "contains": "timeout-seconds",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "duplicate-sample",
+      "code": 2,
+      "contains": "Duplicate",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "invalid-status",
+      "code": 2,
+      "contains": "case|control",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "missing-profile",
+      "code": 3,
+      "contains": "Sample profile",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "invalid-depth",
+      "code": 2,
+      "contains": "Depth must",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "invalid-json",
+      "code": 2,
+      "contains": "JSON object",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "empty-primary-records",
+      "code": 2,
+      "contains": "cannot estimate its depth",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "unshared-reference",
+      "code": 2,
+      "contains": "no shared contig",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "missing-index-cram",
+      "code": 3,
+      "contains": "samtools faidx",
+      "scientific_outputs_admitted": false
+    },
+    {
+      "case": "valid-cram",
+      "code": 0,
+      "contains": "",
+      "scientific_outputs_admitted": true
+    },
+    {
+      "case": "bam-without-fasta-index",
+      "code": 0,
+      "contains": "samtools faidx",
+      "scientific_outputs_admitted": true
+    }
+  ],
+  "cram": "CRAM 3.0 encoding of the original release example BAM, source FASTA indexed, zero alignment indices required. All three scientific products matched the direct BAM run.",
+  "scope": "CLI takes local inputs. Missing HTTP-named input is classified as an unavailable local prerequisite; fetch the alignment independently before use."
+}
