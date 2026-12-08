@@ -28,7 +28,7 @@ The default estimates both trait intercepts and the cross-trait sampling interce
 
 The native and original implementations were compared on 990,725 aligned UK Biobank height and BMI variants across all 22 autosomes. The default fit gave GCP 0.608 (posterior SD 0.247), genetic correlation −0.211 (SE 0.0329) and a two-sided P of 0.0191 for zero GCP. Swapping the traits gave GCP −0.608. Negating the BMI effects reversed the genetic correlation and preserved GCP. These results describe this specific pair of phenotype definitions and samples.
 
-All 60 summary fields across six settings agreed within 1.30 × 10⁻¹² after scaling each difference by max(1, |original|). The maximum absolute difference in log₁₀ P was 1.76 × 10⁻¹¹. Independent calls to the original moment estimator also checked every delete-one block and all 201 posterior grid values for the default fit. [Numerical comparison](NATIVE-COMPARISON.json) · [Archive recovery](NATIVE-RETENTION.json) · [Packaged validation](BUILD.json)
+All 60 summary fields across six settings agreed within 1.30 × 10⁻¹² after scaling each difference by max(1, |original|). The maximum absolute difference in log₁₀ P was 1.76 × 10⁻¹¹. After correcting quoted-field intake, the six result tables and twelve jackknife/posterior tables were byte-identical to the initial unquoted benchmark. Independent calls to the original moment estimator also checked every delete-one block and all 201 posterior grid values for the default fit. [Numerical comparison](NATIVE-COMPARISON.json) · [Archive recovery](NATIVE-RETENTION.json) · [Packaged validation](BUILD.json)
 
 ## Warnings and required action
 

@@ -1,14 +1,15 @@
 {
   "status": "PASS",
-  "implementation_commit": "b660b09866b7f978b24fb90bfda9cb1c8d34597e",
-  "jar_sha256": "0f752cbd00b74097f1e13bec03c1b664a01d1e78feca691ac2fcdcf545e1a923",
-  "jar_bytes": 253780452,
+  "implementation_commit": "bf973bff18768cf2c4c4c4c97d7f4321c0722670",
+  "jar_sha256": "1bb0343cb7b8553728e768fdc5a946cd30499f3336bf0a7125fb38b68f2c7229",
+  "jar_bytes": 253780903,
   "java": "Temurin 21.0.4",
   "gradle": "9.7.1",
-  "tests_passed": 10,
+  "tests_passed": 11,
   "tests": [
     "org.jlinalg.cli.LcvCliTest.harmonizeComplementsSwapsAndDropsAmbiguousSites()",
     "org.jlinalg.cli.LcvCliTest.failedOrSkippedFitProducesActionableBundle()",
+    "org.jlinalg.cli.LcvCliTest.readsQuotedRHeadersAllelesAndIdentifiersFromGzip()",
     "org.jlinalg.cli.LcvOriginalTest.invalidNumericalSettingsFailBeforeRuntimeResolution()",
     "org.jlinalg.cli.LcvOriginalTest.printsInputContractAndSource()",
     "org.jlinalg.cli.LcvOriginalTest.explainsMissingAndUnqualifiedSources()",
@@ -21,7 +22,7 @@
   "source_sha256": {
     "org/jlinalg/cli/JLinAlgCli": "f4239117ee0d9cbd441c9c6c8d8f7ca5967786922a7ecad06cbcb7a289072639",
     "org/jlinalg/cli/LcvCli": "a660b0e914d808664cea42018b95db43bf9eaf112e4ccf77ecb81db9adfc2e3d",
-    "org/jlinalg/cli/LcvInput": "6b74217a2e33b2e7e66bf22fa90511cc3461b4d8cc3200ccd0dbdabe87b28daa",
+    "org/jlinalg/cli/LcvInput": "b80b8bf0c02deb3c95a3e01afdffc24b720cd8a5daa1f1b3b739bfacbe72baf6",
     "org/jlinalg/cli/LcvHarmonize": "a8a6514dfff168841b66c54731da0667f0c24924130e466b4007166c3ac8698f",
     "org/jlinalg/cli/LcvOriginal": "56625d21f6117404cefdb62eb367e767c04d3a490758aa4329f92ec0d6716188",
     "org/jlinalg/xwas/LatentCausalVariable": "e0b900ca4984c46e8049b9f7a82747b1eb5b8d160a4f9d84bba8caa700154c38"
@@ -33,9 +34,9 @@
     "org/jlinalg/cli/LcvHarmonize$Region.class": "718cd442efd74c42ebeb2d324cb32c0884bd62bdfb45961ca79498b561208986",
     "org/jlinalg/cli/LcvHarmonize$Variant.class": "60ae0c9b18bf35f0b3eeb60375a466ae55b55842c8f3a89c85a3f3714fec9019",
     "org/jlinalg/cli/LcvHarmonize.class": "204ea2fc365c9d8328b7b129c993426b6e81dd3ef0a55bb5672289b302213dd4",
-    "org/jlinalg/cli/LcvInput$Panel.class": "8cc0ed739aeac8b2240611fabcf13db06ca31c0f9888343de208f2b82af5f9f3",
-    "org/jlinalg/cli/LcvInput$Table.class": "10a0eeef23c5c90a75f7b13743e0ae6a105095c3988b5ec3676880910b0a6c95",
-    "org/jlinalg/cli/LcvInput.class": "668e24fa7095a8b207315eb06818e90155c6da81c6c83e669a9c1b92a7ba813c",
+    "org/jlinalg/cli/LcvInput$Panel.class": "636a46eea70e809538974697a8d1c64fa23453729653e78ad839ac6b3933df61",
+    "org/jlinalg/cli/LcvInput$Table.class": "4974f9f6cd79036941427a560b5a80476d60c7d075da1827c8ddb8cb2e8c994c",
+    "org/jlinalg/cli/LcvInput.class": "c992454e36ed5b17f44642308a7224bc24dc49dcd0ca968ab3c35711fe3b2586",
     "org/jlinalg/cli/LcvOriginal.class": "4342999b742f2a7d6c76880233907b0d6aa415dc21fc8f3832319b96410adbc9",
     "org/jlinalg/xwas/LatentCausalVariable$Block.class": "5ec698ffc491848573d0e1acc1bb11d28d948d00ab4127714ace3e5d92b4ab6d",
     "org/jlinalg/xwas/LatentCausalVariable$Grid.class": "0ff3016d43b2e1eaa1e5a984601257ef1dae356d02e0f8e0668f5992e5cd0087",
@@ -46,7 +47,8 @@
     "org/jlinalg/xwas/LatentCausalVariable.class": "3791352cc9933483476c80a4f2163fadd7d64993a3528dc5fb54ddb56cab2dcc"
   },
   "packaged_resource_sha256": {
-    "org/jlinalg/lcv/run.R": "c6116bb596e396e90bd8fb88ca92f49cba085643bacba14beade7eddd997b0af"
+    "org/jlinalg/lcv/run.R": "49aeb989a4e77ae8d4afc9b138a442cc8b06c3a4a005756f583831efe5938d49"
   },
-  "qualification": "All listed packaged classes match compiler output and the compiled R adapter resource matches the committed source."
+  "qualification": "All listed packaged classes match compiler output and the compiled R adapter resource matches the committed source.",
+  "previous_build_commit": "57caf67ff9392316e19bb1fff1ec1df99ac17ec0"
 }
