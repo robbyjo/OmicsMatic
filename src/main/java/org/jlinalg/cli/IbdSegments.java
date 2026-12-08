@@ -84,7 +84,7 @@ final class IbdSegments {
         return p.multiply(BigDecimal.valueOf(2L*samples)).setScale(0,RoundingMode.CEILING).intValueExact();
     }
 
-    private static void validatePair(String[] f) throws IOException {
+    static void validatePair(String[] f) throws IOException {
         if (f.length < 8 || f[0].isBlank() || f[2].isBlank() || f[4].isBlank()
                 || !hap(f[1]) || !hap(f[3]) || f[0].equals(f[2]) && f[1].equals(f[3]))
             throw new IOException("Invalid pair of haplotypes in IBD table");
