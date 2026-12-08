@@ -1,0 +1,111 @@
+{
+  "comparison_purpose": "Cross-version public regression fixtures; each reported row count is the measured agreement, including divergence.",
+  "jar_sha256": "c0a73818c48b8356baac92eded65f3ae8efb3e0fa69f0835d4fb700bd5ea4338",
+  "matrix_loci": 10698,
+  "observed": {
+    "authors-bh": {
+      "actual_sha256": "7fee6d1ad711bcee6c21fd06286c22dc6adf00f674192fb2cd05f8989e0a906e",
+      "current_0.2.9_fixture": {
+        "all_rows_match": true,
+        "all_ten_printed_fields_match_rows": 102,
+        "calculated_rows": 102,
+        "overlapping_exact_coordinates": 102,
+        "released_rows": 102
+      },
+      "direct_vs_packaged": {
+        "all_rows_match": true,
+        "all_ten_printed_fields_match_rows": 102,
+        "calculated_rows": 102,
+        "overlapping_exact_coordinates": 102,
+        "released_rows": 102
+      }
+    },
+    "authors-bonferroni": {
+      "actual_sha256": "eb811367599b474ddc6f1d2fa256da3349bada4b95c26fa9fb1217a8b7fa0081",
+      "current_0.2.9_fixture": {
+        "all_rows_match": true,
+        "all_ten_printed_fields_match_rows": 102,
+        "calculated_rows": 102,
+        "overlapping_exact_coordinates": 102,
+        "released_rows": 102
+      },
+      "direct_vs_packaged": {
+        "all_rows_match": true,
+        "all_ten_printed_fields_match_rows": 102,
+        "calculated_rows": 102,
+        "overlapping_exact_coordinates": 102,
+        "released_rows": 102
+      },
+      "historical_0.2.6_fixture": {
+        "all_rows_match": false,
+        "all_ten_printed_fields_match_rows": 0,
+        "calculated_rows": 102,
+        "overlapping_exact_coordinates": 102,
+        "released_rows": 102
+      }
+    },
+    "bioconda-bh": {
+      "actual_sha256": "4c04f466c032d8d1531707dbc3ac9c083afa6c5b242b3a5289b7f4f548c48ecd",
+      "build_difference_warning_verified": true,
+      "current_0.2.9_fixture": {
+        "all_rows_match": false,
+        "all_ten_printed_fields_match_rows": 0,
+        "calculated_rows": 87,
+        "overlapping_exact_coordinates": 87,
+        "released_rows": 102
+      },
+      "direct_vs_packaged": {
+        "all_rows_match": true,
+        "all_ten_printed_fields_match_rows": 87,
+        "calculated_rows": 87,
+        "overlapping_exact_coordinates": 87,
+        "released_rows": 87
+      }
+    },
+    "bioconda-bonferroni": {
+      "actual_sha256": "77e7462ee8e9f93a017ee45faa769fa822e83f79b81f33c1f234266ef9dd5321",
+      "build_difference_warning_verified": true,
+      "current_0.2.9_fixture": {
+        "all_rows_match": false,
+        "all_ten_printed_fields_match_rows": 41,
+        "calculated_rows": 87,
+        "overlapping_exact_coordinates": 87,
+        "released_rows": 102
+      },
+      "direct_vs_packaged": {
+        "all_rows_match": true,
+        "all_ten_printed_fields_match_rows": 87,
+        "calculated_rows": 87,
+        "overlapping_exact_coordinates": 87,
+        "released_rows": 87
+      },
+      "historical_0.2.6_fixture": {
+        "all_rows_match": false,
+        "all_ten_printed_fields_match_rows": 0,
+        "calculated_rows": 87,
+        "overlapping_exact_coordinates": 87,
+        "released_rows": 102
+      }
+    }
+  },
+  "reference_bundle_sha256": "1302adb6a05ed00e8ba60eaf8373db82a469290aa6f8a70178cc0591982d97d7",
+  "reference_bytes": 567104,
+  "repository": "https://github.com/bgruening/galaxytools",
+  "samples": 8,
+  "status": "PASS",
+  "target_release": "0.2-8",
+  "wrapper_commits": {
+    "new": "f55ec1c0dce724ae54e23678d7f7929ff42fa87c",
+    "old": "a712270ae9e703969bde0dc3268b047b6aab396f"
+  },
+  "wrapper_numerical_parameters": {
+    "maxdist": "300",
+    "minMethDiff": "0.1",
+    "mincpgs": "10",
+    "valley": "0.7"
+  },
+  "wrapper_versions": {
+    "new": "0.2.9 expected metilene 0.2.9",
+    "old": "0.2.6.1 expected metilene 0.2.6"
+  }
+}
