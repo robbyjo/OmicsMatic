@@ -1,0 +1,13 @@
+args=commandArgs(TRUE)
+suppressPackageStartupMessages(library(sccomp))
+cmdstanr::set_cmdstan_path(Sys.getenv("CMDSTAN"))
+d=read.delim(args[1],check.names=FALSE)
+set.seed(582)
+fit=sccomp_estimate(d,formula_composition=~0+condition+donor,formula_variability=~0+condition,
+  .sample=sample,.cell_group=cell_group,.abundance=count,cores=2,inference_method="hmc",enable_loo=TRUE,
+  mcmc_seed=582L,max_sampling_iterations=1000L,output_directory="cmdstan",verbose=FALSE)
+saveRDS(fit,"fit.rds")
+writeLines(capture.output(sessionInfo()),"sessionInfo.txt")
+print(dim(attr(fit,"model_input")$y))
+print(head(colnames(attr(fit,"model_input")$X)))
+print(names(attr(fit,"model_input")))
