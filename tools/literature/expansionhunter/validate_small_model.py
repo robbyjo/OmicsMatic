@@ -17,11 +17,11 @@ WRAPPER = r'''
 using namespace ehunter;
 int main() {
     int p, r, a;
-    double c;
+    double c, threshold;
     std::cout << std::setprecision(17);
-    while (std::cin >> p >> c >> r >> a) {
+    while (std::cin >> p >> c >> r >> a >> threshold) {
         SmallVariantGenotyper caller(c/p, static_cast<AlleleCount>(p));
-        AlleleChecker checker(0.02, 10000);
+        AlleleChecker checker(0.02, threshold);
         auto genotype=caller.genotype(r,a);
         auto ref=checker.check(c/p,r,a), alt=checker.check(c/p,a,r);
         if (genotype) std::cout << *genotype;
@@ -50,14 +50,14 @@ def main():
     binary=root/'compare'
     subprocess.run(['g++','-O2','-std=c++14','-I',str(args.source),str(wrapper),*originals,'-o',str(binary)],check=True)
     reads=(0,1,2,4,6,10,20,40,80,130,250,500)
-    cases=list(itertools.product((1,2),(10,19.5,30,99.6486486486486,500),reads,reads))
-    cpp=subprocess.run([binary],input=''.join('%d %.17g %d %d\n'%c for c in cases),text=True,capture_output=True,check=True)
+    cases=list(itertools.product((1,2),(10,19.5,30,99.6486486486486,500),reads,reads,(10000,1,.1,0)))
+    cpp=subprocess.run([binary],input=''.join('%d %.17g %d %d %.17g\n'%c for c in cases),text=True,capture_output=True,check=True)
     expected=[row.split('\t') for row in cpp.stdout.splitlines()]
     inp=root/'model.tsv'
     with inp.open('w') as f:
-        f.write('ploidy\tcoverage\tread_length\tref_reads\talt_reads\tleft_spanning\tright_spanning\n')
-        for p,c,r,a in cases:
-            f.write(f'{p}\t{c:.17g}\t150\t{r}\t{a}\t5\t5\n')
+        f.write('ploidy\tcoverage\tread_length\tref_reads\talt_reads\tleft_spanning\tright_spanning\tlr_threshold\n')
+        for p,c,r,a,threshold in cases:
+            f.write(f'{p}\t{c:.17g}\t150\t{r}\t{a}\t5\t5\t{threshold:.17g}\n')
     out=root/'java'
     subprocess.run(['java','-jar',args.jar,'expansionhunter','small-genotype','--input',inp,'--out',out],check=True)
     with (out/'results.tsv').open() as f:
@@ -71,7 +71,7 @@ def main():
             max_error=max(max_error,abs(observed-float(value)))
             assert math.isclose(observed,float(value),rel_tol=1e-11,abs_tol=1e-10),(case,key)
     print(json.dumps(dict(status='PASS',cases=len(cases),calls_and_allele_statuses='all matched',
-        max_abs_log10_lr_error=max_error,jar_sha256=sha(args.jar),
+        thresholds=[10000,1,.1,0],max_abs_log10_lr_error=max_error,jar_sha256=sha(args.jar),
         tagged_source_sha256={p.name:sha(p) for p in originals+sorted(args.source.rglob('*.hh'))}),indent=2))
 if __name__ == '__main__':
     main()
