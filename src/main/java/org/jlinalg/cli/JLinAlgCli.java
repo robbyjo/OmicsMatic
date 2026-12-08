@@ -461,6 +461,8 @@ public final class JLinAlgCli {
             return MethylDackelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metilene"))
             return MetileneCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ciri"))
+            return CiriCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("star-fusion"))
             return StarFusionCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("isoquant"))
@@ -1004,6 +1006,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar re2c --help
               java -jar omicsmatic-<version>.jar reviewer --help
               java -jar omicsmatic-<version>.jar numbat --help
+              java -jar omicsmatic-<version>.jar ciri --help
               java -jar omicsmatic-<version>.jar star-fusion --help
               java -jar omicsmatic-<version>.jar isoquant --help
               java -jar omicsmatic-<version>.jar ribowaltz --help
