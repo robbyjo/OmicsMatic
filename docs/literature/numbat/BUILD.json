@@ -1,11 +1,11 @@
 {
   "status": "PASS",
-  "implementation_commit": "59a99075dd0f849d26d85ecb428d9f47195f5218",
-  "jar_sha256": "9aa04be52bc0612310d50dae5f8cf4a77074a791144971ea83cfa1d13403f394",
-  "jar_bytes": 253499463,
+  "implementation_commit": "7930ef83bbb139a34a30262500782f8f889809f8",
+  "jar_sha256": "34638fc4bd929ad4e4d9925d725edb431eb5573105e6f91b4a1a9dd1cab8a9f6",
+  "jar_bytes": 253500960,
   "java": "Temurin 21.0.4",
   "gradle": "9.7.1",
-  "tests_passed": 14,
+  "tests_passed": 15,
   "tests": [
     "org.jlinalg.cli.NumbatCompositionTest.aggregateUnknownAndZeroRemainDistinct()",
     "org.jlinalg.cli.NumbatCompositionTest.ambiguousAndInvalidInputsFail()",
@@ -20,7 +20,8 @@
     "org.jlinalg.cli.NumbatOriginalTest.preservesSourceDefaultsAndSeparateNniCoreCount()",
     "org.jlinalg.cli.NumbatOriginalTest.missingInterpreterSkipsWithRecoveryAndNoScientificProducts()",
     "org.jlinalg.cli.NumbatOriginalTest.rejectsAFalseSuccessAndRecognizesSourceNoResult()",
-    "org.jlinalg.cli.NumbatOriginalTest.helpNamesApplicationAndScoping()"
+    "org.jlinalg.cli.NumbatOriginalTest.helpNamesApplicationAndScoping()",
+    "org.jlinalg.cli.NumbatOriginalTest.reportsScientificBaselineAndCoverageWarningsWithoutPublishingBarcodeDetails()"
   ],
   "source_sha256": {
     "NumbatBulk": "2cc11b592de9dc20de22476b05c85511f8c01c40ee8efab573dffcca19bac5f1",
@@ -29,7 +30,7 @@
     "NumbatComposition": "8d13e7f63a83d7a3095487b3d37f4fb772299899fc16b2c86494d474d3d309c9",
     "NumbatConcordance": "627871e0143297863c66f5f62e19d819fca6b6ae08235ef69c071206a3e6b407",
     "NumbatHmm": "1dda1feea053bfafd1c9b9a9cd2257811f1d03f071bde7a0e01224c5ff84db60",
-    "NumbatOriginal": "18d11cbffb0d8cfd3c5c0321059896dd2ab8e342489b0d0669604be6ca1b488b",
+    "NumbatOriginal": "f08b20fd8dcdf694cec4a739d9137c96442d2a78892cd8a3c5bfde91f0b97eb5",
     "NumbatPosterior": "c34971d63ed90d6bb94e989e46f5955b5a64ebd18f8c892e52c1782f2fe35542",
     "NumbatTable": "b021bddadb7261995b4f651d5919122e5e197a3b3645013ea88a48b68ee5aed9",
     "JLinAlgCli": "10610457e71ac71081bfdbf0ac1bcc11778cf68eedf0f8bb47b7de0b9f19652b"
@@ -50,7 +51,7 @@
     "org/jlinalg/cli/NumbatHmm$Group.class": "29046f3307d03d3a04438ec190791cec21a34f95b0593b647f4e6b58962b4371",
     "org/jlinalg/cli/NumbatHmm$Site.class": "b824c2145df138d4c7842127f81896dda6499b27ac416273168fbc781cf686f3",
     "org/jlinalg/cli/NumbatHmm.class": "e7eb8ac3fc0b0b819099ac1ed4c22c36e5ddf3b1c23398c27fdae2f87fd355b5",
-    "org/jlinalg/cli/NumbatOriginal.class": "04f06a38705f9590518c2da1d3b6131faa066aa983960a1529d644b704b402f7",
+    "org/jlinalg/cli/NumbatOriginal.class": "af9149a37527fd1e073b36f529a7c23e19c6176b5fa21d19d2f665a541a22529",
     "org/jlinalg/cli/NumbatPosterior.class": "59f3cf3e392cef0ef0580ad0e72b5cb235d7db4d4afce3c070c5415131e3b7d0",
     "org/jlinalg/cli/NumbatTable.class": "1907a1e7f326183b76acbb552cd3e26455eac31fffc55a209972cb3edf40d32c"
   },
@@ -58,5 +59,31 @@
     "org/jlinalg/numbat/run.R": "5b0532d0fda66fab85e28e62e25eaec7dfd97f9de6f90db1b894a5b6748732a3",
     "org/jlinalg/numbat/gaps_hg38.tsv": "e1a275fc7379c903c97d4d53de83ca349425d2fd174e606fb63b16304b638810"
   },
-  "qualification": "Focused local tests and executable JAR. All listed packaged classes match the local compiler outputs."
+  "qualification": "Focused local tests and executable JAR. All listed packaged classes match the local compiler outputs.",
+  "previous_jar_sha256": "9aa04be52bc0612310d50dae5f8cf4a77074a791144971ea83cfa1d13403f394",
+  "native_class_and_worker_equivalence": "PASS",
+  "identical_entries": [
+    "org/jlinalg/cli/JLinAlgCli.class",
+    "org/jlinalg/cli/NumbatBulk$Depth.class",
+    "org/jlinalg/cli/NumbatBulk$Site.class",
+    "org/jlinalg/cli/NumbatBulk.class",
+    "org/jlinalg/cli/NumbatCli.class",
+    "org/jlinalg/cli/NumbatClones$Clone.class",
+    "org/jlinalg/cli/NumbatClones.class",
+    "org/jlinalg/cli/NumbatComposition$Cell.class",
+    "org/jlinalg/cli/NumbatComposition$Cluster.class",
+    "org/jlinalg/cli/NumbatComposition.class",
+    "org/jlinalg/cli/NumbatConcordance$Counts.class",
+    "org/jlinalg/cli/NumbatConcordance.class",
+    "org/jlinalg/cli/NumbatHmm$Group.class",
+    "org/jlinalg/cli/NumbatHmm$Site.class",
+    "org/jlinalg/cli/NumbatHmm.class",
+    "org/jlinalg/cli/NumbatPosterior.class",
+    "org/jlinalg/cli/NumbatTable.class",
+    "org/jlinalg/numbat/gaps_hg38.tsv",
+    "org/jlinalg/numbat/run.R"
+  ],
+  "changed_wrapper_classes": [
+    "org/jlinalg/cli/NumbatOriginal.class"
+  ]
 }
