@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "jar_sha256": "ecb19e3e1e16dbe24b480cca8a4d753337ab5ab8a232836acfa8c63dc262ecc6",
+  "qualification": "Actual packaged CLI on Linux",
+  "checks": [
+    {
+      "label": "r_prefix-native",
+      "operation": "prepare-reference",
+      "exit_code": 0,
+      "status": "completed",
+      "matches_source_conversion": true
+    },
+    {
+      "label": "r_prefix-index",
+      "operation": "index",
+      "exit_code": 2,
+      "status": "failed"
+    },
+    {
+      "label": "r_prefix-align",
+      "operation": "align",
+      "exit_code": 2,
+      "status": "failed"
+    },
+    {
+      "label": "f_prefix-native",
+      "operation": "prepare-reference",
+      "exit_code": 0,
+      "status": "completed",
+      "matches_source_conversion": true
+    },
+    {
+      "label": "f_prefix-index",
+      "operation": "index",
+      "exit_code": 2,
+      "status": "failed"
+    },
+    {
+      "label": "f_prefix-align",
+      "operation": "align",
+      "exit_code": 2,
+      "status": "failed"
+    },
+    {
+      "label": "region_colon-native",
+      "operation": "prepare-reference",
+      "exit_code": 0,
+      "status": "completed",
+      "matches_source_conversion": true
+    },
+    {
+      "label": "region_colon-index",
+      "operation": "index",
+      "exit_code": 2,
+      "status": "failed"
+    },
+    {
+      "label": "region_colon-align",
+      "operation": "align",
+      "exit_code": 2,
+      "status": "failed"
+    },
+    {
+      "label": "alias-native",
+      "operation": "prepare-reference",
+      "exit_code": 0,
+      "status": "completed",
+      "matches_source_conversion": true
+    },
+    {
+      "label": "alias-index",
+      "operation": "index",
+      "exit_code": 2,
+      "status": "failed"
+    },
+    {
+      "label": "alias-align",
+      "operation": "align",
+      "exit_code": 2,
+      "status": "failed"
+    },
+    {
+      "label": "missing-interpreter",
+      "operation": "index",
+      "exit_code": 3,
+      "status": "skipped"
+    },
+    {
+      "label": "runtime-failure",
+      "operation": "index",
+      "exit_code": 2,
+      "status": "failed"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "implementation_commit": "cb021c000e570b6ba77b6b09e39193e138b78c4b",
+  "jar_sha256": "ecb19e3e1e16dbe24b480cca8a4d753337ab5ab8a232836acfa8c63dc262ecc6",
+  "jar_bytes": 252915702,
+  "java": "Temurin 21.0.4",
+  "gradle": "9.7.1",
+  "tests_passed": 21,
+  "tests": [
+    "org.jlinalg.cli.BismarkFastqsTest.wholeInputIsInspectedWithoutRenamingHeadersOrRepairingSequences()",
+    "org.jlinalg.cli.BismarkFastqsTest.missingFinalRecordsCountMismatchesAndCorruptGzipNeverReturnPartialStats()",
+    "org.jlinalg.cli.BismarkFastqsTest.invalidQualityAndEncodingAreNotRepaired()",
+    "org.jlinalg.cli.BismarkFastqsTest.wholeReadDecodedByteAndRecordCapacitiesAreEnforced()",
+    "org.jlinalg.cli.BwaMethNativeTest.separateAndInterleavedLayoutsPreserveBothGenomicSequencesAndQualities()",
+    "org.jlinalg.cli.BwaMethNativeTest.unwrappedContigCrossesReaderBlockAndRetainsFinalBaseWithoutNewline()",
+    "org.jlinalg.cli.BwaMethNativeTest.invalidOrMissingReferenceProducesDiagnosticsOnly()",
+    "org.jlinalg.cli.BwaMethNativeTest.writesForwardAndReverseInSourceOrderWithHundredBaseWrapping()",
+    "org.jlinalg.cli.BwaMethNativeTest.rejectsTruncationWrongMateOrientationAndChangesInPairOrder()",
+    "org.jlinalg.cli.BwaMethNativeTest.singleEndConvertsEveryReadCtoTAndReportsShortReads()",
+    "org.jlinalg.cli.BwaMethOriginalTest.verifiesIndexCoordinatesForBothConvertedStrands()",
+    "org.jlinalg.cli.BwaMethOriginalTest.countsOriginalUnmappedReverseOrientationWithoutRewritingSequence()",
+    "org.jlinalg.cli.BwaMethOriginalTest.fastqInputLayoutChecksBothLanesAndHistoricalInterleaving()",
+    "org.jlinalg.cli.BwaMethOriginalTest.rejectsDuplicateOrEmptyContigs()",
+    "org.jlinalg.cli.BwaMethOriginalTest.missingShebangInterpreterIsSkippedButAnUpstreamExitRemainsFailure()",
+    "org.jlinalg.cli.BwaMethOriginalTest.missingPrerequisitesSkipAndExistingDestinationIsProtected()",
+    "org.jlinalg.cli.BwaMethOriginalTest.verifiesEveryOriginalReadAndConversionTag()",
+    "org.jlinalg.cli.BwaMethOriginalTest.rejectsOriginalContigAliasBeforeEitherHistoricalWorkflow()",
+    "org.jlinalg.sequence.FastqIOTest.malformedWrappedAndInvalidEncodingRecordsAreRejected()",
+    "org.jlinalg.sequence.FastqIOTest.streamingPlainAndGzipPairsPreserveIdsAndCountsIncludingEmptyReads()",
+    "org.jlinalg.sequence.FastqIOTest.mismatchedAndDuplicatedMatesAreRejected()"
+  ],
+  "packaged_entry_sha256": {
+    "org/jlinalg/cli/BwaMethAudit$Read.class": "d5568677b6f773bb29bddaff8c288212e60ab03690b277938d9dd239b1432a24",
+    "org/jlinalg/cli/BwaMethAudit$Reads.class": "612c1e559832b9aae9afe0c9316c89a2cfb95407761334db9be41458cb118f74",
+    "org/jlinalg/cli/BwaMethAudit.class": "060d512c4133d437f7078d28f0e9c0de5167d715ca205bdf8cee83f869fc2bdb",
+    "org/jlinalg/cli/BwaMethCli.class": "13ebbedd4e458eecc1da08f97ed4ba712dbef208916e571658d4e934c769e9b1",
+    "org/jlinalg/cli/BwaMethNative$FastaInput.class": "5cd910b26f735cc8053ac601fe667f48712e45babf6e2693329e414d002fe888",
+    "org/jlinalg/cli/BwaMethNative.class": "945a8603e96d69ac62f51999ca0e8bb25298fcbd8c7080195db759a4042ef76c",
+    "org/jlinalg/cli/BwaMethOriginal$Runtime.class": "229ea11c1c956f7e174813d9d0eba2b265475396e57fca569cd82787d28b47e3",
+    "org/jlinalg/cli/BwaMethOriginal.class": "ffb20e96f36241ec709e44c9da016c76f5aa33b1f67f644d88a12a471c948415",
+    "org/jlinalg/cli/JLinAlgCli.class": "08bcfb1351711015f4c90b376319bb923295847faef5bf8c8d21a8e2117d1228",
+    "META-INF/NOTICE-BWA-METH.txt": "cdf0fcfaf51de57911e36d0936c343bfe4043351fe8744056e572896ccf187a1"
+  },
+  "windows_packaged_checks": [
+    {
+      "check": "packaged help",
+      "exit_code": 0
+    },
+    {
+      "check": "portable native reference conversion",
+      "exit_code": 0
+    },
+    {
+      "check": "portable native paired read conversion",
+      "exit_code": 0
+    },
+    {
+      "check": "missing native input",
+      "exit_code": 3
+    },
+    {
+      "check": "original Windows runtime unavailable",
+      "exit_code": 3
+    },
+    {
+      "check": "invalid native mate order",
+      "exit_code": 2
+    }
+  ],
+  "linux_checksum_verified": true,
+  "github_actions_used": false,
+  "rebuild": "gradlew test --tests org.jlinalg.cli.BwaMethNativeTest --tests org.jlinalg.cli.BwaMethOriginalTest --tests org.jlinalg.cli.BismarkFastqsTest --tests org.jlinalg.sequence.FastqIOTest executableJar",
+  "original_qualification": "See ORIGINAL-COMPARISON.json for tests that require the pinned Linux runtime and real sequencing reads.",
+  "linux_local_junit": {
+    "tests": [
+      "org.jlinalg.cli.BismarkFastqsTest.invalidQualityAndEncodingAreNotRepaired()",
+      "org.jlinalg.cli.BismarkFastqsTest.missingFinalRecordsCountMismatchesAndCorruptGzipNeverReturnPartialStats()",
+      "org.jlinalg.cli.BismarkFastqsTest.wholeInputIsInspectedWithoutRenamingHeadersOrRepairingSequences()",
+      "org.jlinalg.cli.BismarkFastqsTest.wholeReadDecodedByteAndRecordCapacitiesAreEnforced()",
+      "org.jlinalg.cli.BwaMethNativeTest.invalidOrMissingReferenceProducesDiagnosticsOnly()",
+      "org.jlinalg.cli.BwaMethNativeTest.rejectsTruncationWrongMateOrientationAndChangesInPairOrder()",
+      "org.jlinalg.cli.BwaMethNativeTest.separateAndInterleavedLayoutsPreserveBothGenomicSequencesAndQualities()",
+      "org.jlinalg.cli.BwaMethNativeTest.singleEndConvertsEveryReadCtoTAndReportsShortReads()",
+      "org.jlinalg.cli.BwaMethNativeTest.unwrappedContigCrossesReaderBlockAndRetainsFinalBaseWithoutNewline()",
+      "org.jlinalg.cli.BwaMethNativeTest.writesForwardAndReverseInSourceOrderWithHundredBaseWrapping()",
+      "org.jlinalg.cli.BwaMethOriginalTest.countsOriginalUnmappedReverseOrientationWithoutRewritingSequence()",
+      "org.jlinalg.cli.BwaMethOriginalTest.fastqInputLayoutChecksBothLanesAndHistoricalInterleaving()",
+      "org.jlinalg.cli.BwaMethOriginalTest.missingPrerequisitesSkipAndExistingDestinationIsProtected()",
+      "org.jlinalg.cli.BwaMethOriginalTest.missingShebangInterpreterIsSkippedButAnUpstreamExitRemainsFailure()",
+      "org.jlinalg.cli.BwaMethOriginalTest.rejectsDuplicateOrEmptyContigs()",
+      "org.jlinalg.cli.BwaMethOriginalTest.rejectsOriginalContigAliasBeforeEitherHistoricalWorkflow()",
+      "org.jlinalg.cli.BwaMethOriginalTest.verifiesEveryOriginalReadAndConversionTag()",
+      "org.jlinalg.cli.BwaMethOriginalTest.verifiesIndexCoordinatesForBothConvertedStrands()",
+      "org.jlinalg.sequence.FastqIOTest.malformedWrappedAndInvalidEncodingRecordsAreRejected()",
+      "org.jlinalg.sequence.FastqIOTest.mismatchedAndDuplicatedMatesAreRejected()",
+      "org.jlinalg.sequence.FastqIOTest.streamingPlainAndGzipPairsPreserveIdsAndCountsIncludingEmptyReads()"
+    ],
+    "junit_console": "1.13.4",
+    "runner_sha256": "3fdfc37e29744a9a67dd5365e81467e26fbde0b7aa204e6f8bbe79eeaa7ae892",
+    "test_classes_jar_sha256": "f9763f976df986764cc3cf383853f1f6aad1f72956ff77de06997a997523499f",
+    "junit_report_sha256": "bafea19c4d787f0ad852f975e555e37563f1bd6266df483cb8652f1cac92b227"
+  },
+  "windows_tests_passed": [
+    "org.jlinalg.cli.BismarkFastqsTest.invalidQualityAndEncodingAreNotRepaired()",
+    "org.jlinalg.cli.BismarkFastqsTest.missingFinalRecordsCountMismatchesAndCorruptGzipNeverReturnPartialStats()",
+    "org.jlinalg.cli.BismarkFastqsTest.wholeInputIsInspectedWithoutRenamingHeadersOrRepairingSequences()",
+    "org.jlinalg.cli.BismarkFastqsTest.wholeReadDecodedByteAndRecordCapacitiesAreEnforced()",
+    "org.jlinalg.cli.BwaMethNativeTest.invalidOrMissingReferenceProducesDiagnosticsOnly()",
+    "org.jlinalg.cli.BwaMethNativeTest.rejectsTruncationWrongMateOrientationAndChangesInPairOrder()",
+    "org.jlinalg.cli.BwaMethNativeTest.separateAndInterleavedLayoutsPreserveBothGenomicSequencesAndQualities()",
+    "org.jlinalg.cli.BwaMethNativeTest.singleEndConvertsEveryReadCtoTAndReportsShortReads()",
+    "org.jlinalg.cli.BwaMethNativeTest.unwrappedContigCrossesReaderBlockAndRetainsFinalBaseWithoutNewline()",
+    "org.jlinalg.cli.BwaMethNativeTest.writesForwardAndReverseInSourceOrderWithHundredBaseWrapping()",
+    "org.jlinalg.cli.BwaMethOriginalTest.countsOriginalUnmappedReverseOrientationWithoutRewritingSequence()",
+    "org.jlinalg.cli.BwaMethOriginalTest.fastqInputLayoutChecksBothLanesAndHistoricalInterleaving()",
+    "org.jlinalg.cli.BwaMethOriginalTest.missingPrerequisitesSkipAndExistingDestinationIsProtected()",
+    "org.jlinalg.cli.BwaMethOriginalTest.rejectsDuplicateOrEmptyContigs()",
+    "org.jlinalg.cli.BwaMethOriginalTest.rejectsOriginalContigAliasBeforeEitherHistoricalWorkflow()",
+    "org.jlinalg.cli.BwaMethOriginalTest.verifiesEveryOriginalReadAndConversionTag()",
+    "org.jlinalg.cli.BwaMethOriginalTest.verifiesIndexCoordinatesForBothConvertedStrands()",
+    "org.jlinalg.sequence.FastqIOTest.malformedWrappedAndInvalidEncodingRecordsAreRejected()",
+    "org.jlinalg.sequence.FastqIOTest.mismatchedAndDuplicatedMatesAreRejected()",
+    "org.jlinalg.sequence.FastqIOTest.streamingPlainAndGzipPairsPreserveIdsAndCountsIncludingEmptyReads()"
+  ],
+  "windows_tests_skipped": [
+    "org.jlinalg.cli.BwaMethOriginalTest.missingShebangInterpreterIsSkippedButAnUpstreamExitRemainsFailure()"
+  ],
+  "initial_qualification_jar": "a0313e4191fd162e36e702c8b406a71a6d3fe53b58c32826529ddcdff574d48b",
+  "intermediate_validation_jar": "f6ec7e0387e8bd4dfb369da5942bee0438424031510cd2683b91a736840ecbdc",
+  "previous_attempts": "The first artifact passed its conversion and alignment comparisons. The second retained those results and added contig/quality diagnostics; it returned exit 2 for a missing interpreter on the installed Linux JVM. The final release reports exit 3 for that case. All 21 tests passed on Linux."
+}

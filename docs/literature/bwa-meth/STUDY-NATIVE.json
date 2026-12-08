@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "jar_sha256": "ecb19e3e1e16dbe24b480cca8a4d753337ab5ab8a232836acfa8c63dc262ecc6",
+  "original_version": "0.2.2",
+  "original_bwameth_sha256": "131aa4e3158b220d44d31c50f211e84d7f7b3d5e7804cd297c5f5de90c620c19",
+  "public_reference_windows": 598,
+  "input_bases": 162010,
+  "converted_records": 1196,
+  "converted_reference_bytes": 358528,
+  "converted_sha256": "8362626777fb6b219be65801c0261ab516fb0512c72d532eace0c5f6b05c9993",
+  "native_original_and_adapter_byte_identical": true,
+  "original_and_packaged_index_comparison": [
+    {
+      "extension": "amb",
+      "bytes": 14,
+      "sha256": "fb30afb47e8f3100dd0cf7352865f4e29bed84e5bc2981a1e8377b4827093f78"
+    },
+    {
+      "extension": "ann",
+      "bytes": 55250,
+      "sha256": "49fa2cdacfa4df2ac3f064dd5d461d9bd441d3d48bd8663e3fbe0e7aa0cf3b08"
+    },
+    {
+      "extension": "bwt",
+      "bytes": 324100,
+      "sha256": "c128acb4c42243f1ecfed80988556ed010c20b8a94261cd728d35c31d45305f8"
+    },
+    {
+      "extension": "pac",
+      "bytes": 81007,
+      "sha256": "741ede4f0449bf275eb8cbe7feee626b923c1dbfb6e1f81e0904ec5b258d4e47"
+    },
+    {
+      "extension": "sa",
+      "bytes": 162064,
+      "sha256": "033466913e13fbedca415405c0077d28aaf0e2338f67feb8bdfa3c8f43d36384"
+    }
+  ],
+  "samtools_version": "samtools 1.11",
+  "release_view_minimum_records": {
+    "4G": [
+      "four",
+      "five",
+      "paired_length",
+      "three_plus_softclip"
+    ],
+    "4": [
+      "four",
+      "five",
+      "paired_length",
+      "three_plus_softclip"
+    ],
+    "5": [
+      "five",
+      "paired_length"
+    ]
+  },
+  "historical_samtools_interpretation": "samtools view 1.11 parses -m with atoi. In the linked workflow view -m 4G retains query-consuming lengths of at least four, while sort -m 4G sets sort memory.",
+  "colon_guard": {
+    "original_coordinate_names": 598,
+    "final_native_direct_conversion_equal": true,
+    "converted_sha256": "4526d305669cba2ae9974877869e46fecf32be3c36678184e66e6d91ed54d9fd",
+    "packaged_index_status": "FAIL2",
+    "warning_mentions_colon": true,
+    "usable_index_published": false,
+    "safe_aliases": 598,
+    "crosswalk_sha256": "8e1257dab85a42f9e58c44c7262f8f0e66a57b3d9047453ebbe434fe09316928",
+    "converted_sequences_identical_after_relabel": true
+  }
+}

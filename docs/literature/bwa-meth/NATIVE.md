@@ -1,0 +1,14 @@
+# Native BWA-meth reference and FASTQ preparation
+
+```sh
+java -jar omicsmatic.jar bwa-meth prepare-reference --reference GRCh38.fa.gz --out converted-reference
+java -jar omicsmatic.jar bwa-meth convert-reads --read1 R1.fq.gz --read2 R2.fq.gz --out converted-reads
+```
+
+**Reference coordinates.** BWA-meth 0.2.2 writes two entries for each input contig, in the original coordinate order. The first is prefixed `r` and replaces G with A. The second is prefixed `f` and replaces C with T. Both use uppercase sequence, retain the full FASTA description, preserve ambiguity symbols and wrap at 100 bases. This representation lets the aligner test both possible converted reference strands. Java streams plain or gzip FASTA and uses temporary disk space for one forward-strand contig at a time. Use a reference with distinct contig IDs and sequence for every contig. The operation writes `reference.fa.bwameth.c2t`. Pass the original FASTA to `bwa-meth index` to produce a complete reusable index. [Upstream conversion](https://github.com/brentp/bwa-meth/blob/eb91baf0ebccf7a5b1ef17b6aae3c560a5776829/bwameth.py)
+
+**Read conversion.** Supply unwrapped four-line DNA FASTQs with original Phred+33 quality strings. Read 1 uses C-to-T, read 2 uses G-to-A. Each output header carries the uppercase original sequence in the `YS` field and the conversion direction in `YC`. The converter removes mate suffixes `/1`, `/2`, `_R1` and `_R2` from output names, pairs reads in input order and checks names, mate annotations, lengths and complete records. With one single-end input all reads use C-to-T. For paired reads already interleaved in one file, specify `--interleaved true`; the Java layout is explicit. Two separate mate files are most portable with the historical aligner because its own detection compares the first two raw header name tokens. Keep a matched pair together throughout the analysis. [Original release](https://github.com/brentp/bwa-meth/tree/eb91baf0ebccf7a5b1ef17b6aae3c560a5776829)
+
+Output is plain `converted.fastq`. Pass the original FASTQs to `bwa-meth align`, which performs the conversion internally. Its SAM output restores original bases. The native manifest records input and output checksums, layout and read totals. A run with more than 50 reads shorter than 80 bases includes a library-quality warning. Mismatched or unsynchronized mates produce exit code 2 and a diagnostic bundle. [Runtime qualification](ORIGINAL.md)
+
+The 598 regions released in P174 Supplementary Table S8 span 162,010 GRCh38 reference bases across the extracted windows. The packaged Java command and upstream BWA-meth 0.2.2 produced byte-identical reference files for these windows, with 1,196 converted entries. The index comparison also matched all five BWA sidecars. The authors did not release individual read alignments with this table. [Study comparison](PAPERS.md) · [Published study](https://doi.org/10.1016/j.ajhg.2025.12.004)

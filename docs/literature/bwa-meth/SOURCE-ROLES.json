@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "articles": 250,
+  "direct_applications": [
+    "P174"
+  ],
+  "source_roles": {
+    "P174": {
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "pmcid": "PMC12824617",
+      "xml_sha256": "3297efcf4433f0becf763eb048427d5928cc3c7d18aef51e55d7d9c5318f3a67",
+      "section": "Subjects and methods / Methylome analysis and episignature",
+      "index": 19,
+      "sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611",
+      "role": "Aligned trimmed peripheral-blood enzymatic methyl-seq reads to GRCh38.",
+      "companion_intake": [
+        {
+          "tool": "MutPred2",
+          "source_role": "Applied",
+          "previous_catalog_id": null,
+          "section": "Subjects and methods / In silico prediction",
+          "index": 6,
+          "use": "Missense effect prediction.",
+          "sha256": "e3910f3dfbc8c3db980ba371e8dbaa3d3d400344af04d32476d77a35fa9fe28a",
+          "source": "https://doi.org/10.1016/j.ajhg.2025.12.004"
+        },
+        {
+          "tool": "VEST4",
+          "source_role": "Applied",
+          "previous_catalog_id": null,
+          "section": "Subjects and methods / In silico prediction",
+          "index": 6,
+          "use": "Missense effect prediction.",
+          "sha256": "e3910f3dfbc8c3db980ba371e8dbaa3d3d400344af04d32476d77a35fa9fe28a",
+          "source": "https://doi.org/10.1016/j.ajhg.2025.12.004"
+        },
+        {
+          "tool": "BayesDel",
+          "source_role": "Applied",
+          "previous_catalog_id": null,
+          "section": "Subjects and methods / In silico prediction",
+          "index": 6,
+          "use": "Missense effect prediction.",
+          "sha256": "e3910f3dfbc8c3db980ba371e8dbaa3d3d400344af04d32476d77a35fa9fe28a",
+          "source": "https://doi.org/10.1016/j.ajhg.2025.12.004"
+        },
+        {
+          "tool": "Image Studio",
+          "source_role": "Applied",
+          "previous_catalog_id": null,
+          "section": "Subjects and methods / Western blotting / Drosophila",
+          "index": 13,
+          "use": "Western blot protein quantification.",
+          "sha256": "df32034852edc3ba2830ee0b291501a83607d820997711d175e477d50fd1816f",
+          "source": "https://doi.org/10.1016/j.ajhg.2025.12.004"
+        },
+        {
+          "tool": "MethylDackel",
+          "source_role": "Applied",
+          "previous_catalog_id": null,
+          "section": "Subjects and methods / Methylome analysis and episignature",
+          "index": 19,
+          "use": "Extracted methylation calls from marked alignments. Paragraph 20 also attributes DMR methylation rates to these outputs.",
+          "sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611",
+          "source": "https://doi.org/10.1016/j.ajhg.2025.12.004"
+        },
+        {
+          "tool": "metilene",
+          "source_role": "Applied",
+          "previous_catalog_id": null,
+          "section": "Subjects and methods / Methylome analysis and episignature",
+          "index": 19,
+          "use": "Identified case\u2013control differentially methylated regions.",
+          "sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611",
+          "source": "https://doi.org/10.1016/j.ajhg.2025.12.004"
+        },
+        {
+          "tool": "Seaborn",
+          "source_role": "Applied",
+          "previous_catalog_id": null,
+          "section": "Subjects and methods / Methylome analysis and episignature",
+          "index": 20,
+          "use": "Produced hierarchical clustering and heatmap with clustermap.",
+          "sha256": "937529a50e113c37ee9f260db6b01a7a21efb0148a3928563c1c79da41d0d207",
+          "source": "https://doi.org/10.1016/j.ajhg.2025.12.004"
+        },
+        {
+          "tool": "GeneMatcher",
+          "source_role": "Recruitment service",
+          "previous_catalog_id": null,
+          "section": "Subjects and methods / Recruitment of affected individuals and consent",
+          "index": 4,
+          "use": "Recruited additional comparable individuals.",
+          "sha256": "41fc767abca987b432e783f4a1af390966b300d55bafc1b8d2a3a24c12546e4f",
+          "source": "https://doi.org/10.1016/j.ajhg.2025.12.004"
+        },
+        {
+          "tool": "gnomAD",
+          "source_role": "Population reference",
+          "previous_catalog_id": null,
+          "section": "Subjects and methods / Variant identification",
+          "index": 5,
+          "use": "Used release 4 for population allele frequencies.",
+          "sha256": "2bcc43298cec3a0194796fac8fa0a3f4832e29a9860f8a2bcfc90c8b07238677",
+          "source": "https://doi.org/10.1016/j.ajhg.2025.12.004"
+        },
+        {
+          "tool": "ClinVar",
+          "source_role": "Deposition",
+          "previous_catalog_id": null,
+          "section": "Data and code availability",
+          "index": 43,
+          "use": "Submitted identified KDM2A variants.",
+          "sha256": "8ef50df5c816576e0b401266e0ab81c408f397094b860bd2a184393e0c27fa8b",
+          "source": "https://doi.org/10.1016/j.ajhg.2025.12.004"
+        },
+        {
+          "tool": "Trim Galore",
+          "source_role": "Cited workflow only",
+          "previous_catalog_id": null,
+          "section": "Snakefile#L57",
+          "use": "Clipped eight bases from both ends of both paired reads and invoked FastQC.",
+          "source": "https://github.com/StephanHolgerD/methylmappdedupmethyldackelsnakemake/blob/bf4280b304215de76843e9d646c92d1e1fa6d106/Snakefile#L57"
+        },
+        {
+          "tool": "SAMtools",
+          "source_role": "Cited workflow only",
+          "previous_catalog_id": "samtools",
+          "section": "Snakefile#L72",
+          "use": "Converted and sorted alignments and indexed the marked BAM in line 91.",
+          "source": "https://github.com/StephanHolgerD/methylmappdedupmethyldackelsnakemake/blob/bf4280b304215de76843e9d646c92d1e1fa6d106/Snakefile#L72"
+        },
+        {
+          "tool": "mosdepth",
+          "source_role": "Cited workflow only",
+          "previous_catalog_id": "mosdepth",
+          "section": "Snakefile#L113",
+          "use": "Calculated target coverage.",
+          "source": "https://github.com/StephanHolgerD/methylmappdedupmethyldackelsnakemake/blob/bf4280b304215de76843e9d646c92d1e1fa6d106/Snakefile#L113"
+        },
+        {
+          "tool": "Snakemake",
+          "source_role": "Cited workflow only",
+          "previous_catalog_id": "snakemake",
+          "section": "README.md",
+          "use": "Managed workflow dependencies and isolated environments.",
+          "source": "https://github.com/StephanHolgerD/methylmappdedupmethyldackelsnakemake/blob/bf4280b304215de76843e9d646c92d1e1fa6d106/README.md"
+        },
+        {
+          "tool": "BWA",
+          "source_role": "Transitive engine",
+          "previous_catalog_id": "bwa",
+          "section": "envs/nf.yaml",
+          "use": "Pinned BWA 0.7.17 engine used by the BWA-meth wrapper.",
+          "source": "https://github.com/StephanHolgerD/methylmappdedupmethyldackelsnakemake/blob/bf4280b304215de76843e9d646c92d1e1fa6d106/envs/nf.yaml"
+        }
+      ]
+    }
+  },
+  "reviewed_companion_baseline": "The original 2,990 paper\u2013tool observations before this P174 expansion.",
+  "xml_corpus_sha256": "343bb17f6647d54861bd7e9137046c3e0490910038b6a511c6628b13191f8eb5"
+}

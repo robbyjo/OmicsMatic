@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "public_reusable_references": [
+    {
+      "source": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12824617.1/mmc2.xlsx",
+        "table": "S8_KDM2A_episignature",
+        "attribution": "Anderson et al., AJHG, doi:10.1016/j.ajhg.2025.12.004. CC BY 4.0. Numeric transcription of the aggregate worksheet."
+      },
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bwa-meth/P174-v1/S8-region-statistics.tsv",
+      "generation": "1796696600674689",
+      "bytes": 44781,
+      "sha256": "df205af3bb47f8f1a93c32858c5b22ef55f4807dbf35150979eff58098fa246a",
+      "complete_generation_readback": true,
+      "crc32c": "/DgT8A==",
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/bwa-meth/P174-v1/S8-region-statistics.tsv#1796696600674689",
+        "S8-region-statistics.tsv"
+      ]
+    },
+    {
+      "source": {
+        "source": "https://storage.googleapis.com/gcp-public-data--broad-references/hg38/v0/Homo_sapiens_assembly38.fasta",
+        "source_generation": "1575676516681666",
+        "index_generation": "1575676516578189",
+        "index_sha256": "edefd93c489dc1baefad312f40388089f8db5cf6dcc3ba0955669ead274e8b6b",
+        "windows": 598,
+        "requests": 528,
+        "range_payload_bytes": 304849,
+        "retained_reference_bases": 162010,
+        "sha256": "b60a03c2b9f85ecc44a87c85cc602e66e94f5a5b559a1aa4d597adb939ec8f1e",
+        "coordinates": "0-based half-open intervals, from reported start minus two to reported stop plus two."
+      },
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bwa-meth/P174-v1/GRCh38-S8-windows.json.gz",
+      "generation": "1796696601264300",
+      "bytes": 53292,
+      "sha256": "b60a03c2b9f85ecc44a87c85cc602e66e94f5a5b559a1aa4d597adb939ec8f1e",
+      "complete_generation_readback": true,
+      "crc32c": "n2Rd0Q==",
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/bwa-meth/P174-v1/GRCh38-S8-windows.json.gz#1796696601264300",
+        "GRCh38-S8-windows.json.gz"
+      ]
+    }
+  ],
+  "source_pipeline_commit": "bf4280b304215de76843e9d646c92d1e1fa6d106",
+  "source_objects_privately_retained": [
+    {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12824617.1/mmc2.xlsx",
+      "bytes": 122378,
+      "sha256": "97ef32db7a98d80c9da5ebe045743e20f2ec3eeb73b330fe032d9cc5ec927e5b"
+    },
+    {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12824617.1/gr6.jpg",
+      "bytes": 497304,
+      "sha256": "70c11ff34cfb5815f8d7bec4d332ceb8622b80c5d0129ed6b4d09345a9d7e1bf"
+    },
+    {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12824617.1/PMC12824617.1.xml",
+      "bytes": 165299,
+      "sha256": "b695bc3adeb74805fd98a8ff9b5d7d9d14ccbe9d01cc8a6c6c256f76efdc7ec1"
+    },
+    {
+      "source": "https://github.com/StephanHolgerD/methylmappdedupmethyldackelsnakemake/blob/bf4280b304215de76843e9d646c92d1e1fa6d106/data/all_Gene_and_CpG_ID_annotations_covered_targets_Twist_Methylome_V1_TE-96341190_hg38.bed",
+      "bytes": 34882572,
+      "sha256": "5741957df8a5cbcd7242f1e12f30c3b05822bd8676f156afff9f55fd1f3de9ea"
+    },
+    {
+      "source": "https://github.com/StephanHolgerD/methylmappdedupmethyldackelsnakemake/blob/bf4280b304215de76843e9d646c92d1e1fa6d106/Snakefile",
+      "bytes": 3835,
+      "sha256": "af0fb2edc4de7f33857ad9848a15469fd993b112e5a5d465b281dc7e2e89458f"
+    },
+    {
+      "source": "https://github.com/StephanHolgerD/methylmappdedupmethyldackelsnakemake/blob/bf4280b304215de76843e9d646c92d1e1fa6d106/envs/nf.yaml",
+      "bytes": 7258,
+      "sha256": "8283ddad92ac3194bcca8c54674060475d598049e0cb5a63dfe3441d6cafe968"
+    },
+    {
+      "source": "https://github.com/StephanHolgerD/methylmappdedupmethyldackelsnakemake/blob/bf4280b304215de76843e9d646c92d1e1fa6d106/config.yaml",
+      "bytes": 152,
+      "sha256": "a83b7a16856a6fabb95ecac1197857d0e756c48a27dc71fcd110ac5965a87035"
+    },
+    {
+      "source": "https://github.com/StephanHolgerD/methylmappdedupmethyldackelsnakemake/blob/bf4280b304215de76843e9d646c92d1e1fa6d106/README.md",
+      "bytes": 1026,
+      "sha256": "df5058d53b9dd4593a1ce5c36de9a7894a24e0b882146be1851a9468527c1c10"
+    }
+  ],
+  "restoration": "Download the exact public generations with the listed commands. The original workbook contains six sheets including individual clinical records. Preserve it, the figure and the authors' original target BED in private storage. The listed public URLs and checksums identify each original."
+}
