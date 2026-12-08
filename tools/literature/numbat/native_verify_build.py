@@ -10,7 +10,8 @@ root=Path(sys.argv[1]).resolve()
 jar=Path(sys.argv[2]).resolve()
 evidence=root/"evidence"
 inp=evidence/"inputs"
-out=root/"warning-build-replay"
+out=root/sys.argv[3] if len(sys.argv)>3 else root/"warning-build-replay"
+if out.parent!=root or out.name not in ("warning-build-replay","release-build-replay"):raise ValueError("Unexpected output directory")
 out.mkdir(mode=0o700)
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()

@@ -1,8 +1,8 @@
 {
   "status": "PASS",
-  "implementation_commit": "7930ef83bbb139a34a30262500782f8f889809f8",
-  "jar_sha256": "34638fc4bd929ad4e4d9925d725edb431eb5573105e6f91b4a1a9dd1cab8a9f6",
-  "jar_bytes": 253500960,
+  "implementation_commit": "e6a2d642d3bad72f34343ddf29cabffaf3a6f89f",
+  "jar_sha256": "c296c211b8314fa7f07aa1c5de4575d50c75f9b7a1ff4734280d2ca10db77c35",
+  "jar_bytes": 253501208,
   "java": "Temurin 21.0.4",
   "gradle": "9.7.1",
   "tests_passed": 15,
@@ -56,12 +56,16 @@
     "org/jlinalg/cli/NumbatTable.class": "1907a1e7f326183b76acbb552cd3e26455eac31fffc55a209972cb3edf40d32c"
   },
   "packaged_resource_sha256": {
-    "org/jlinalg/numbat/run.R": "5b0532d0fda66fab85e28e62e25eaec7dfd97f9de6f90db1b894a5b6748732a3",
+    "org/jlinalg/numbat/run.R": "c4bc19900cc9bce6e8b4f1f5f5ebfe9b653c05748c05df4067f0eba6a41ad0b9",
     "org/jlinalg/numbat/gaps_hg38.tsv": "e1a275fc7379c903c97d4d53de83ca349425d2fd174e606fb63b16304b638810"
   },
   "qualification": "Focused local tests and executable JAR. All listed packaged classes match the local compiler outputs.",
-  "previous_jar_sha256": "9aa04be52bc0612310d50dae5f8cf4a77074a791144971ea83cfa1d13403f394",
-  "native_class_and_worker_equivalence": "PASS",
+  "identical_input_setup_and_run_numbat_call_sha256": "7c060d3d375086a716f9b15875a9904efce343a08f8804e0d24c008d20073fc0",
+  "previous_jar_sha256": "34638fc4bd929ad4e4d9925d725edb431eb5573105e6f91b4a1a9dd1cab8a9f6",
+  "native_class_equivalence": "PASS",
+  "changed_resources": [
+    "org/jlinalg/numbat/run.R"
+  ],
   "identical_entries": [
     "org/jlinalg/cli/JLinAlgCli.class",
     "org/jlinalg/cli/NumbatBulk$Depth.class",
@@ -78,12 +82,12 @@
     "org/jlinalg/cli/NumbatHmm$Group.class",
     "org/jlinalg/cli/NumbatHmm$Site.class",
     "org/jlinalg/cli/NumbatHmm.class",
+    "org/jlinalg/cli/NumbatOriginal.class",
     "org/jlinalg/cli/NumbatPosterior.class",
     "org/jlinalg/cli/NumbatTable.class",
-    "org/jlinalg/numbat/gaps_hg38.tsv",
-    "org/jlinalg/numbat/run.R"
+    "org/jlinalg/numbat/gaps_hg38.tsv"
   ],
-  "changed_wrapper_classes": [
-    "org/jlinalg/cli/NumbatOriginal.class"
-  ]
+  "changed_wrapper_classes": [],
+  "prior_numerical_run": "9aa04be52bc0612310d50dae5f8cf4a77074a791144971ea83cfa1d13403f394",
+  "change_scope": "Only post-fit validation of the original posterior sums changed. All Java classes for Numbat and the upstream inference setup and call remained identical."
 }

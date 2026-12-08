@@ -1,6 +1,5 @@
 """Recheck the three P117 reports after the original-run warning-only package change."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -8,18 +7,24 @@ import subprocess
 from study_storage import ROOT, DEST, sha, snapshot, verify, write
 
 
-def run(jar, digest):
+def run(jar, digest, release=False):
     jar = jar.resolve()
     assert sha(jar) == digest
     previous = json.loads((ROOT / "STUDY-PACKAGE.json").read_bytes())
     saved = json.loads((DEST / "scratch.json").read_bytes())
     start = snapshot()
-    assert set(start)-set(saved) == {"study_final_replay.py"}
-    assert all(start[k] == v for k,v in saved.items())
+    script="study_final_replay.py"
+    label="release-replay" if release else "final-warning-replay"
+    if release:
+        assert set(start)==set(saved) and (DEST/script).is_file()
+        assert all(start[k]==v for k,v in saved.items() if k!=script)
+    else:
+        assert set(start)-set(saved)=={script}
+        assert all(start[k]==v for k,v in saved.items())
     private = verify()
     products={}
     for profile in ["certified", "as-printed", "frequency-expanded"]:
-        fresh = ROOT / "final-warning-replay" / profile
+        fresh = ROOT / label / profile
         subprocess.run(["java","-jar",str(jar),"numbat","clone-composition",
                         "--input",str(ROOT/"private"/(profile+".tsv")),"--out",str(fresh)],check=True)
         name = "package/"+profile+"/composition.tsv"
@@ -31,14 +36,15 @@ def run(jar, digest):
     report = dict(status="PASS",previous_jar_sha256=previous["jar_sha256"],
                   final_jar_sha256=digest,byte_identical_tables=3,products=products,
                   custody="All three scientific tables have the same bytes as the previously read-back private archive. Repeated outputs are enumerated for postpublication cleanup.")
-    receipt=ROOT/"STUDY-FINAL-PACKAGE.json"
+    receipt=ROOT/("STUDY-RELEASE-PACKAGE.json" if release else "STUDY-FINAL-PACKAGE.json")
     write(receipt,report)
-    for p in [receipt, ROOT/"study_final_replay.py"]:shutil.copy2(p,DEST/p.name)
+    shutil.copy2(receipt,DEST/receipt.name)
+    shutil.copy2(ROOT/script,DEST/("study_release_replay.py" if release else script))
     final=snapshot()
     added=set(final)-set(saved)
-    assert all(k in {"STUDY-FINAL-PACKAGE.json","study_final_replay.py"} or k.startswith("final-warning-replay/") for k in added)
-    assert all(final[k]==v for k,v in saved.items())
-    shutil.copy2(DEST/"scratch.json", DEST/"scratch-before-warning.json")
+    assert all(k in {receipt.name,script} or k.startswith(label+"/") for k in added)
+    assert all(final[k]==v for k,v in start.items())
+    shutil.copy2(DEST/"scratch.json", DEST/("scratch-before-release.json" if release else "scratch-before-warning.json"))
     write(DEST/"scratch.json",final)
 
 
@@ -46,5 +52,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("jar",type=Path)
     parser.add_argument("--sha256",required=True)
+    parser.add_argument("--release",action="store_true",help="Verify a later release alongside the earlier warning build.")
     a=parser.parse_args()
-    run(a.jar,a.sha256)
+    run(a.jar,a.sha256,a.release)
