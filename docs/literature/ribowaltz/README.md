@@ -28,6 +28,12 @@ Across five mouse analyses and three yeast analyses, Java matched the original r
 
 **Deposited mouse offsets differ from a fresh fit.** The bundled mouse table and current example reads share 30 lengths. Fifteen have different corrected offsets when re-estimated from those reads. Both operations reproduced the original R behavior on their respective inputs. The measured example also contains 96 read rows absent from the transcript annotation and 18 rows with different CDS boundaries. [Result recovery](NATIVE-RETENTION.json) · [Original package guide](ORIGINAL.md)
 
+## What the paper comparison recovered
+
+Extended Data Fig. 1j in P001 shows 20 corrected offsets across four *C. elegans* libraries. The dotted library-wide guide indicates 11 nt from the 5′ end. Six of the individual corrected offsets, shown by solid lines, are 12 nt. In the first 500,000 sequenced reads per library, the automatic fit matched 15 of 20 published corrected offsets. Selecting the 5′ end matched 17 of 20. Applying the 20 printed offsets placed all 292,160 eligible observations in the four subsets as expected. Reconstructing the complete author pipeline still depends on its custom code, settings and software version. [Study audit](PAPERS.md) · [Nature paper and figures](https://doi.org/10.1038/s41586-025-10058-2)
+
+The independent audit of the 2018 methods paper also found that several cross-dataset medians in the prose differ from the published tables and plotted values. The seven published table entries yield 57.90% frame-zero occupancy for riboWaltz, while the prose gives 57.07%. The audit retains the separate source values and includes numerical comparisons on measured mouse and human reads. [Methods-paper audit](REVIEW.md)
+
 ## Warnings and recovery
 
 **Exit 3 means a required input or runtime was unavailable.** Restore the indicated file or install the pinned R package and its dependencies for the original command. **Exit 2 means the fit failed.** Inspect `WARNINGS.md`, verify transcript coordinates and the start/stop convention, then check `ribowaltz lengths` for usable observations. A sample with no passing length, no usable peak, or an ambiguous consensus cannot supply a new offset estimate. If an independent source already supplies suitable offsets, the `apply` command can place sites from that table. Completed runs can also report missing annotations and excluded lengths. Each retry requires a fresh output directory.
