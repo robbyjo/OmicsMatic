@@ -12,9 +12,12 @@ final class NumbatTable implements AutoCloseable {
     private final Set<String> fields;
 
     NumbatTable(Path path,String... fields) throws IOException {
+        this(path,CSVFormat.TDF,fields);
+    }
+    NumbatTable(Path path,CSVFormat format,String... fields) throws IOException {
         var reader=FollowupSupport.textReader(path);
         try {
-            parser=CSVFormat.TDF.builder().setHeader().setSkipHeaderRecord(true)
+            parser=format.builder().setHeader().setSkipHeaderRecord(true)
                     .setIgnoreEmptyLines(true).get().parse(reader);
             this.fields=new HashSet<>(parser.getHeaderNames());
             if (this.fields.size()!=parser.getHeaderNames().size())
