@@ -1,0 +1,73 @@
+{
+  "evidence_commit": "1a9658c1c9ff90ec5a30f2988b5c2c96f1f6a452",
+  "evidence_sha256": {
+    "BUILD.json": "777875cc2575a178cc62bb71f0fdd7363efd7b5d1e7a116b9d52b1f1866bf281",
+    "NATIVE-COMPARISON.json": "749001cb1231b13385d8beadf88c5023ff9f22e239394e2aea3ac50934858102",
+    "NATIVE-RETENTION.json": "4fb3a10d9944ec50ae81215b957967ae738f0cecab62f8b0a5e28a82528aa4fe",
+    "ORIGINAL-COMPARISON.json": "1bf502ed608ee3ae63a7a434d2dab5b4222e4a2be6bbe64a630a65b29cf1ba48",
+    "ORIGINAL-DIAGNOSTICS.json": "173dacc0bdcdf26ebe413e6058d0a50ec0fbe3dc780d49946d79e5d3ccdf7aa3",
+    "ORIGINAL-REFERENCES.json": "dac69385a7d59fa9c96405bfde5a912ee81e90cf8be117b9745b94ca50e006b0",
+    "ORIGINAL-RETENTION.json": "ea9caf5d826a30aab2a9e39db64fa13a283cdb573b2f0708efbd74f558734c21",
+    "ORIGINAL-RUNTIME.json": "20452c12f42c5dd1317be3315f878399bd6f2a6888d760ac8d514c976692b109",
+    "ORIGINAL.md": "456ca6d7e23098c8ae01bc24aac6f0dacdccf53b7fd37b351daf31fbae749b7f",
+    "PAPERS.md": "d627c985a7dfef776ffa0344ea0e0e569cc267b4bdce46f0e6886c7f99a917a3",
+    "README.md": "6cc64f074efe963e846bb95e3817e22cb03b346d317648b0ba8ff936bc92011d",
+    "REVIEW-ALIGN.json": "591dae9f2751cea49d4cf06eb653512356631b5b21e286927ca7771992fc658f",
+    "REVIEW-COMPARISON.json": "b8a4e2d6958497e36dd4fb926d1d7a6d99c67979da48197a38223575ecc89db6",
+    "REVIEW-PUBLISHED.json": "25e64c083e370bcc6d7ec58ddf6934a5024f9fdd4257dfb2ca44095d4312579a",
+    "REVIEW-REFERENCES.json": "0006ded9db718da727ee1f4958178d8dbb194d4d358ddaf349b8870d31e9d3ea",
+    "REVIEW-RETENTION.json": "61e3b04676f6764f6dca6408d1842833dc9d786eb6fccae37a1df2c047b0ae4a",
+    "REVIEW.md": "c6c24fc309cd6b8007ed662dc1f816285a73b231bc15c367462a3bc3eb775a9f",
+    "SOURCE-ROLES.json": "74f979e9c4058b8717ada0f1ee73d4e62963de0042c5ee95e7792aa287162817",
+    "STUDY-FINAL-REPLAY.json": "c880ef8c09e83b8ed5d057811bf6cdf1960f7048da5d0f8d504b626c8312c7a3",
+    "STUDY-INPUTS.json": "45dc33b0dd59cc13dfbf59c960b4dbd2283ebc06116d003f6d754c62c019ae7d",
+    "STUDY-PACKAGE.json": "15b05a12ccc9863603d56a1692b6d2ed7b44caa7b12727e82d2edc858fe34bd8",
+    "STUDY-PRIVATE-RETENTION.json": "44b3564d498147580b265fb1ff9d0a0c39edaec9c712f64079c537180983946c",
+    "STUDY-PUBLISHED.json": "49f2371b4e852ce17e84bda560f6d2239e8373db5b17ca867c9de1d569823557",
+    "STUDY-REFERENCES.json": "9d06e7377842d366bcafc6ac1ee8a50444a2e89d7bad8e2fc47f98ab44dcb568"
+  },
+  "source_commit": "bf973bff18768cf2c4c4c4c97d7f4321c0722670",
+  "jar_sha256": "1bb0343cb7b8553728e768fdc5a946cd30499f3336bf0a7125fb38b68f2c7229",
+  "jar_bytes": 253780903,
+  "public_commands": [
+    "lcv harmonize",
+    "lcv fit",
+    "lcv original"
+  ],
+  "native_commands": [
+    "lcv harmonize",
+    "lcv fit"
+  ],
+  "upstream_commands": [
+    "lcv original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3011,
+    "reviewed_uses": 3011,
+    "pending_uses": 0,
+    "scoped_families": 374,
+    "native": 130,
+    "upstream": 244,
+    "missing_labels": 191,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "4efa71f74f9a44563096fbec5a8e9af0d4d89a38",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P131"
+  ],
+  "new_observations": 0,
+  "newly_reviewed_paper_uses": [],
+  "implementation_scope": "LCV estimates the genetic causality proportion for two GWAS using mixed fourth moments, LD scores and a block jackknife. Native Java harmonizes effect alleles and fits the model. The original command runs a separately supplied R installation.",
+  "required_actions": "Use matching genome builds, trait order, effect alleles and European LD scores for the published benchmarks. Review palindromic, unmatched and duplicate variants. Check genetic correlation, trait heritability Z-scores, intercepts and block count before interpreting direction. Record the significance threshold used for regression. Morrison et al. used 30. Keep the premerged RDS and the Zenodo reconstruction distinct. GCP measures relative genetic causality under a single-latent-variable model. SKIP3 identifies missing inputs or a missing original installation. FAIL2 identifies invalid data or execution failures.",
+  "paper_notes": {
+    "P131": "P131 describes a posterior median. The public RunLCV program returns a posterior mean. The article does not release its exact first-order factor summary statistics and paired input. Six sensitivity runs used four component traits, two alternative composites and public PGC depression data excluding 23andMe. All 60 fitted statistics were compared with original R."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

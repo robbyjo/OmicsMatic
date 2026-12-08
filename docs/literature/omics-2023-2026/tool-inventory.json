@@ -40288,19 +40288,46 @@
     "name": "LCV",
     "pattern": "(?<![A-Za-z0-9_])(?:LCV)(?![A-Za-z0-9_])",
     "role": "Latent causal-variable genetic analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/LcvCli.java",
+    "coverage_note": "LCV estimates the genetic causality proportion for two GWAS using mixed fourth moments, LD scores and a block jackknife. Native Java harmonizes effect alleles and fits the model. The original command runs a separately supplied R installation.",
     "paper_count": 1,
     "papers": [
       "P131"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
-    "source_role_qualification": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 1
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/LcvCli.java",
+    "implementation_scope": "LCV estimates the genetic causality proportion for two GWAS using mixed fourth moments, LD scores and a block jackknife. Native Java harmonizes effect alleles and fits the model. The original command runs a separately supplied R installation.",
+    "validation_note": "Use matching genome builds, trait order, effect alleles and European LD scores for the published benchmarks. Review palindromic, unmatched and duplicate variants. Check genetic correlation, trait heritability Z-scores, intercepts and block count before interpreting direction. Record the significance threshold used for regression. Morrison et al. used 30. Keep the premerged RDS and the Zenodo reconstruction distinct. GCP measures relative genetic causality under a single-latent-variable model. SKIP3 identifies missing inputs or a missing original installation. FAIL2 identifies invalid data or execution failures.",
+    "source_role_qualification": "docs/literature/lcv/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "superseded_coverage_notes": [
+      "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending."
+    ],
+    "public_commands": [
+      "lcv harmonize",
+      "lcv fit",
+      "lcv original"
+    ],
+    "native_commands": [
+      "lcv harmonize",
+      "lcv fit"
+    ],
+    "upstream_commands": [
+      "lcv original"
+    ],
+    "current_qualification": "docs/literature/lcv/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/lcv/README.md",
+    "paper_role_coverage": {
+      "P131": "P131 describes a posterior median. The public RunLCV program returns a posterior mean. The article does not release its exact first-order factor summary statistics and paired input. Six sensitivity runs used four component traits, two alternative composites and public PGC depression data excluding 23andMe. All 60 fitted statistics were compared with original R."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "aracne",

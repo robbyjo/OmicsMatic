@@ -1,3 +1,17 @@
+# LCV genetic causality proportion
+
+250 papers · 586 named tools · 374 validated families (130 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 191 missing labels.
+
+LCV estimates the genetic causality proportion for two GWAS using mixed fourth moments, LD scores and a block jackknife. Native Java harmonizes effect alleles and fits the model. The original command runs a separately supplied R installation. All 100 scalar statistics from ten lipid and coronary disease runs agreed with original R. The authors’ premerged LDL data (1,037,026 SNPs) reproduce the printed GCP 0.87 and P = 3.6 × 10⁻⁵⁷. Their separate Zenodo inputs (1,028,011 SNPs) give GCP 0.86551 and P = 3.04 × 10⁻⁵⁷. Eight of the original method paper’s 30 lead pairs have P values floored at 10⁻²⁰ in Supplementary Table 12. P131 describes a posterior median. The public RunLCV program returns a posterior mean. The article does not release its exact first-order factor summary statistics and paired input. Six sensitivity runs used four component traits, two alternative composites and public PGC depression data excluding 23andMe. All 60 fitted statistics were compared with original R.
+
+**Warnings and required actions**
+
+Use matching genome builds, trait order, effect alleles and European LD scores for the published benchmarks. Review palindromic, unmatched and duplicate variants. Check genetic correlation, trait heritability Z-scores, intercepts and block count before interpreting direction. Record the significance threshold used for regression. Morrison et al. used 30. Keep the premerged RDS and the Zenodo reconstruction distinct. GCP measures relative genetic causality under a single-latent-variable model. SKIP3 identifies missing inputs or a missing original installation. FAIL2 identifies invalid data or execution failures.
+
+[Command and comparison results](../../literature/lcv/README.md) · [Published method and comparator tables](../lcv/REVIEW-PUBLISHED.json)
+
+---
+
 # TISSUE spatial prediction intervals and uncertainty-aware testing
 
 250 papers · 586 named tools · 373 validated families (129 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 192 missing labels.

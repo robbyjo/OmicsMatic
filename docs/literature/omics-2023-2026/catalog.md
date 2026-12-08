@@ -1,3 +1,17 @@
+# LCV genetic causality proportion
+
+250 papers · 586 named tools · 374 validated families (130 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 191 missing labels.
+
+LCV estimates the genetic causality proportion for two GWAS using mixed fourth moments, LD scores and a block jackknife. Native Java harmonizes effect alleles and fits the model. The original command runs a separately supplied R installation. All 100 scalar statistics from ten lipid and coronary disease runs agreed with original R. The authors’ premerged LDL data (1,037,026 SNPs) reproduce the printed GCP 0.87 and P = 3.6 × 10⁻⁵⁷. Their separate Zenodo inputs (1,028,011 SNPs) give GCP 0.86551 and P = 3.04 × 10⁻⁵⁷. Eight of the original method paper’s 30 lead pairs have P values floored at 10⁻²⁰ in Supplementary Table 12. P131 describes a posterior median. The public RunLCV program returns a posterior mean. The article does not release its exact first-order factor summary statistics and paired input. Six sensitivity runs used four component traits, two alternative composites and public PGC depression data excluding 23andMe. All 60 fitted statistics were compared with original R.
+
+**Warnings and required actions**
+
+Use matching genome builds, trait order, effect alleles and European LD scores for the published benchmarks. Review palindromic, unmatched and duplicate variants. Check genetic correlation, trait heritability Z-scores, intercepts and block count before interpreting direction. Record the significance threshold used for regression. Morrison et al. used 30. Keep the premerged RDS and the Zenodo reconstruction distinct. GCP measures relative genetic causality under a single-latent-variable model. SKIP3 identifies missing inputs or a missing original installation. FAIL2 identifies invalid data or execution failures.
+
+[Command and comparison results](../../literature/lcv/README.md) · [Published method and comparator tables](../lcv/REVIEW-PUBLISHED.json)
+
+---
+
 # TISSUE spatial prediction intervals and uncertainty-aware testing
 
 250 papers · 586 named tools · 373 validated families (129 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 192 missing labels.
@@ -6215,7 +6229,7 @@ Nature Genetics · 2026-08-26 · [DOI](https://doi.org/10.1038/s41588-026-02735-
 | Genomic SEM | Used Genomic SEM for multivariable LDSC, latent factor and multiple-regression/mediation models, higher-order multivariate GWAS, and transcriptome-wide SEM using FUSION results. | Methods / Data selection and processing |
 | GSA-MiXeR | Applied GSA-MiXeR 2.1.1 to four disease–MDD factors and MDD alone. Estimated heritability and fold enrichment of GO/SynGO and ATC gene sets, screened exploratory results on positive AIC difference and enrichment above one, and compared them with a Bonferroni MAGMA screen. | Methods / Biological annotations / Gene set enrichment |
 | gsMap | The authors integrated frontal-cortex CosMx data with GWAS for four disease–depression factors and depression alone. They used Cauchy P values to test 14 cell-type annotations at 0.05/14, then used separate gene-correlation and MAGMA criteria to prioritize genes. | Methods / Biological annotations / gsMAP |
-| LCV | The authors fitted LCV to about one million common HapMap3 variants outside the MHC, with major depression as the first trait and the gastrointestinal factor second. They used the LDSC intercept for sample overlap and tested the genetic causality proportion in both directions. | Methods / Gastrointestinal factor follow-up analysis / LCV |
+| LCV | P131 estimated the genetic causality proportion using major depressive disorder as trait one and a four-disorder gastrointestinal genetic factor as trait two. The reported GCP was +0.23 (SE 0.09, P = 0.01), below the authors’ absolute GCP threshold of 0.6. | Methods / Gastrointestinal factor follow-up analysis / LCV |
 | LDSC | Used Genomic SEM LDSC outputs for trait heritability filtering, genetic/sampling covariance matrices, latent-factor models and subtype genetic correlations; intercepts also supported LCV. | Methods / LD score regression |
 | MAGMA | Used MAGMA gene-set P-values with Bonferroni correction to conservatively prefilter exploratory GSA-MiXeR2.1.1 enrichment results,alongside an unfiltered exploratory report. | Methods / Biological annotations / Gene set enrichment |
 | PLINK | Clumps QSNP heterogeneity results using PLINK with P1 5e-8, P2 5e-4, r2 0.10 and a 1000-kb window; separately uses PLINK clumping through FUMA to define loci. | Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity |

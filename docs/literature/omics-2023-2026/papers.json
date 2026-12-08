@@ -61040,13 +61040,18 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "9c9dcdf412be16aa144c410f00b4ce88db64cd93afe09585ebc6fcef98d18689",
-        "use_summary": "The authors fitted LCV to about one million common HapMap3 variants outside the MHC, with major depression as the first trait and the gastrointestinal factor second. They used the LDSC intercept for sample overlap and tested the genetic causality proportion in both directions.",
+        "use_summary": "P131 estimated the genetic causality proportion using major depressive disorder as trait one and a four-disorder gastrointestinal genetic factor as trait two. The reported GCP was +0.23 (SE 0.09, P = 0.01), below the authors’ absolute GCP threshold of 0.6.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553304/ (section: Methods / Gastrointestinal factor follow-up analysis / LCV)",
-        "implementation_scope_note": "The study required a significantly nonzero genetic causality proportion with absolute value above 0.6. CAUSE supplied a separate model, and the paper gives no LCV version.",
+        "implementation_scope_note": "P131 describes a posterior median. The public RunLCV program returns a posterior mean. The article does not release its exact first-order factor summary statistics and paired input. Six sensitivity runs used four component traits, two alternative composites and public PGC depression data excluding 23andMe. All 60 fitted statistics were compared with original R.",
         "source_role_qualification": {
-          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "record": "docs/literature/lcv/SOURCE-ROLES.json",
           "attribution": "study analysis",
-          "disposition": "direct"
+          "disposition": "direct",
+          "role": "P131 estimated the genetic causality proportion using major depressive disorder as trait one and a four-disorder gastrointestinal genetic factor as trait two. The reported GCP was +0.23 (SE 0.09, P = 0.01), below the authors’ absolute GCP threshold of 0.6.",
+          "references": [
+            "CR34"
+          ],
+          "source_locator": "P131 ¶42"
         }
       },
       {
