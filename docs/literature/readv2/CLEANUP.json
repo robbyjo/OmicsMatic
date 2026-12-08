@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "catalog_publication": "1952880c37e2c2563e598de56c21e25e1419a721",
+  "receipts": [
+    {
+      "receipt": "CLEANUP-WINDOWS.json",
+      "sha256": "0084b1188212ca4c7d3c333690c92b6c91b74247ca3080888fb121e3c1b4cb68",
+      "free_space_change_bytes": {
+        "windows_d": 870629376,
+        "windows_c": -282624
+      },
+      "host_receipt_sha256": "602a5b571fb7e57d02f72ddab36e223de90bca1d16976809d87a408abd2876d9"
+    },
+    {
+      "receipt": "NATIVE-CLEANUP.json",
+      "sha256": "f4bd89ec6bf8cdde8f012ba4bac3dd6ce1beea8ecfef78f502f61b8047fd1f9e",
+      "free_space_change_bytes": {
+        "linux": 269139968
+      }
+    },
+    {
+      "receipt": "ORIGINAL-CLEANUP.json",
+      "sha256": "10d178373115c9aa52f9d9c285edb043ad44df9bcd157b1fd7c0eb09108234bd",
+      "free_space_change_bytes": {
+        "linux": 310484992
+      }
+    },
+    {
+      "receipt": "SUBTYPE-CLEANUP.json",
+      "sha256": "479714e41ece48d54ba2d05e98c2be5b322ead6c10d1a081c597df3c7c814e95",
+      "free_space_change_bytes": {
+        "linux": 1490944
+      }
+    },
+    {
+      "receipt": "BROWSER-CLEANUP.json",
+      "sha256": "ede3f94d90e4c0eb08e1d664fc7235da0547cb5cf6e91ea6416f87c77fc460e9",
+      "free_space_change_bytes": {
+        "windows_d": 11751424
+      },
+      "host_receipt_sha256": "c1ea7c311507e3e5e00a8fa56a736de376ba95a6dc4f994964ad14f4864bc5b2"
+    },
+    {
+      "receipt": "STUDY-CLEANUP.json",
+      "sha256": "a72aa196f425b4c0fc56bdf16d121836f2ffd0f41cde9d13d62fbd286600be7c",
+      "free_space_change_bytes": {
+        "linux": 236376064
+      }
+    }
+  ],
+  "net_free_space_change_bytes": {
+    "windows_c": -282624,
+    "windows_d": 882380800,
+    "linux": 817491968
+  },
+  "total_free_space_change_bytes": 1699590144,
+  "measurement": "Sum of separate before and after filesystem measurements. Other filesystem activity may contribute to a volume measurement.",
+  "scientific_archive_members": {
+    "NATIVE-RETENTION.json": 65,
+    "ORIGINAL-RETENTION.json": 42,
+    "SUBTYPE-RETENTION.json": 7,
+    "STUDY-PRIVATE-RETENTION.json": 59
+  },
+  "protected_primary_edits": 310,
+  "registered_worktrees": 7,
+  "receipt_digest_basis": "sha256 identifies the published Git blob. host_receipt_sha256 is included when host line endings differ.",
+  "recovery": "Rebuild implementation f39ca2eea5507e85703936b5274420d0d3eae1bf using BUILD.json and the bundled READ2.py. Follow the four scientific retention records and the generation-pinned reference restoration records for input or result recovery."
+}
