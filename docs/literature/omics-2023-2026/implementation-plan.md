@@ -1,3 +1,17 @@
+# TISSUE spatial prediction intervals and uncertainty-aware testing
+
+250 papers · 586 named tools · 373 validated families (129 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 192 missing labels.
+
+TISSUE estimates uncertainty in spatial gene predictions from held-out measured genes and a spatial neighbor graph. Java supports SpaGE cross-fitting, graph construction, calibration, prediction intervals, multiple-imputation t-tests, held-out coverage and P009 concordance. The original command invokes the selected Python source. The independent mouse benchmark tested 286,720 held-out intervals for hippocampal seqFISH and primary-cortex STARmap. At 90% nominal coverage the measured fold-weighted coverages were 85.15% and 87.84%. The authors’ Figure 2f provides 21 mouse calibration curves across seven datasets and three predictors. All 40 released numeric P009 concordance decisions matched. Reapplying the cohort criteria selected 26,209 cells versus the notebook’s 26,222. P009 used TISSUE to assess uncertainty in imputed spatial expression and test neighborhood effects in the ageing mouse brain.
+
+**Warnings and required actions**
+
+Use matched cell and gene IDs, held-out calibration predictions and the spatial coordinates or graph that generated the fit. Keep P009 and 1.0.1 release settings explicit. Original coverage excludes zero observed expression, prediction or uncertainty, uses strict interval endpoints and weights folds by the number of held-out genes. Inspect excluded values, pooled group fallbacks and missing intervals. P009’s 15 principal components exceeded the available rank in all ten reconstructed folds. Record any reduced rank and treat the resulting intervals as a sensitivity analysis. SKIP3 identifies missing prerequisites. FAIL2 identifies invalid inputs or execution failures.
+
+[Command and comparison results](../../literature/tissue/README.md) · [Published mouse calibration curves](../tissue/REVIEW-PUBLISHED.json)
+
+---
+
 # SpaGE spatial expression prediction and held-out accuracy
 
 250 papers · 586 named tools · 372 validated families (128 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 193 missing labels.
@@ -3840,7 +3854,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | SysVI | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | TEMR | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | tidygraph | 1 | missing | P100 calls as_tbl_graph on an attributed igraph before plotting. A qualified tidygraph conversion awaits implementation. |
-| TISSUE | 1 | missing | Spatial imputation workflow awaits qualification on the original software and study inputs. |
+| TISSUE | 1 | native-subset-validated | TISSUE estimates uncertainty in spatial gene predictions from held-out measured genes and a spatial neighbor graph. Java supports SpaGE cross-fitting, graph construction, calibration, prediction intervals, multiple-imputation t-tests, held-out coverage and P009 concordance. The original command invokes the selected Python source. |
 | TPMCalculator | 1 | native-subset-validated | Project availability: native Java GTF/BAM read assignment and TPM workflow using the explicit original0.0.4 GNU64 comparison profile; original executable prints0.0.3. The author version, options, exact GTF and output selection are unknown. Project controls are not recovered author settings. All original counting/model quirks, missing/present-zero state, nonfinite values, float bridge TPM and six-digit tables are retained. Complete input capture, all32 state fields, raw IEEE bits, conditions, implementation/dependency identities and worker streams are recorded. Saved verification freshly recomputes captured GTF/BAM with the matching recorded implementation; it does not need original file locations. SKIP3 skips unavailable/forbidden prerequisites; FAIL2 admits no complete result, including recording failure after a native return. Only final COMPLETED.json with operation run and result_admitted true admits an analysis. No original quantification program or installer is invoked. HTSJDK5.0.0 transports BAM using explicitly selected JDK decompression. No whole-tool, biological-accuracy or paper-reproduction claim is made. |
 | Trailmaker | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | tRNAscan-SE | 1 | missing | A tested implementation of this paper's workflow remains pending. |

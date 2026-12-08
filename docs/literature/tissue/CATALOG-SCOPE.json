@@ -1,0 +1,84 @@
+{
+  "evidence_commit": "5a58af01f80acd7bd026b948ca002115280df2c0",
+  "evidence_sha256": {
+    "BUILD.json": "aacfbb812890c7bd9a270f34baca4c3be857664eba4aa1b8e6df38deb234aa09",
+    "NATIVE-COMPARISON.json": "f601b4f9d8781cada3d418184795b65e2b40d268c416c94406d643a48be38bb7",
+    "NATIVE-RETENTION.json": "751dc86a6332815a4bb30d1f22d271773c160409bf5d1edd92b9807283b78aa9",
+    "ORIGINAL-COMPARISON.json": "88dcf64603ec151c1e1c27c75a4a6ff41ae507ab1882fb452fa710801baac17b",
+    "ORIGINAL-DIAGNOSTICS.json": "c385f1919b95d572d158821a3d31667b448d6c0427121ef176e9bd9a0cac2155",
+    "ORIGINAL-REFERENCES.json": "728f2c271543a2b6d6e3be9fadeb2b52a5d6c94bc4e0da4cf8ce8475049a62dc",
+    "ORIGINAL-RETENTION.json": "d012c45498f95689e1791e26cd837999bd6658db146008f7e90dc0b647f44081",
+    "ORIGINAL-RUNTIME.json": "2b09074b9519ef87012a0c72dff8cdf4600210bd0991157d985b7126784a94fb",
+    "ORIGINAL.md": "7fac1ce028ad2cb54257f178d4d3803b3251daff227fda6191cdf83df3569d1f",
+    "PAPERS.md": "4be62dc5ffb6d54107e94f6a0611a3ad92ea7e98754325e1e6d90e0004c667f1",
+    "README.md": "770a20a12b47bdebc79bc4d3273e299ea60f662dce14664bcf569a7d5675daa2",
+    "REVIEW-COMPARISON.json": "0f1ff6d167566fd2b0a39b644f3da44f060642a7f140b4260c60483a78689685",
+    "REVIEW-INITIAL.json": "22e31989e5fe6a574ecefb6a27a682e97b6410dfb1d3d8059e098e8d4b26790d",
+    "REVIEW-PUBLISHED.json": "561170c33aa3055c96baec4261a2eb6e864b5f89fb28802a7f0262e16a5ed658",
+    "REVIEW-REFERENCES.json": "e935c293edb35e1dbf4ef0c2965b265129e668838bc238ed7c2b70fdc303b4cf",
+    "REVIEW-RETENTION.json": "6d83b35233eae921403f047e7ce5e80845ecff4634a7a23b3b20d94252dc7384",
+    "REVIEW-VERSIONS-RETENTION.json": "83dc11693d7246e314d0fe753616d9cb7aa6b556e6a1eeb9ad14936ba5d93a34",
+    "REVIEW-VERSIONS.json": "4b8c5762e78c9f53d632792ec45b5538cf7c92ae66b8558324a33494ae3ce2c9",
+    "REVIEW.md": "e3cfcca04232d5867612b21481e04b319574055c1e330288c8e8d82de347664a",
+    "SOURCE-ROLES.json": "4fdd3e5613205eea9a6c27c928f3064dc20c8a183468a65d28b4dadf1384cace",
+    "STUDY-COHORT-CHECK.json": "0a28dca1b909c72cdadad90870778791e793f9aaef282f8a0a30ed766ba9bf9e",
+    "STUDY-COHORT.json": "e43d8f26fc1c2e6e791d3c097f19e4e3d610ba68e1910cf7a7d3d745df51f8ac",
+    "STUDY-INTERVALS.json": "6fd9a7d6643fbb5eaef650ab0623ca62535facacf03675a314eec4be73bd6933",
+    "STUDY-PACKAGE.json": "f1d30f9b2f8b7460d225a1cf73a2337c30cf01fec676c263648cd364eb5ca16a",
+    "STUDY-PRIVATE-RETENTION.json": "d7b04a93dee659ea68c8e8115ade5354427ddf86b311825fc0aec20c87c0d26a",
+    "STUDY-PUBLISHED.json": "63cf7331c50c91a05ce97bd2c2c8a00fec2582f7dc1d8be8751ff639cef7b90b",
+    "STUDY-REFERENCES.json": "ec2080dd1477a7c5f26985a550b616c2c25572b668d9777b1336792f90cf6441"
+  },
+  "source_commit": "50e668772c63482ae0bda83983b56af9bbdd0064",
+  "jar_sha256": "32218e126ca25d8450dfcf124185afd4a0df2fd4cabc6001563ed8363433618c",
+  "jar_bytes": 253739883,
+  "public_commands": [
+    "tissue graph",
+    "tissue predict-spage",
+    "tissue intervals",
+    "tissue mi-ttest",
+    "tissue evaluate",
+    "tissue concordant-de",
+    "tissue original"
+  ],
+  "native_commands": [
+    "tissue graph",
+    "tissue predict-spage",
+    "tissue intervals",
+    "tissue mi-ttest",
+    "tissue evaluate",
+    "tissue concordant-de"
+  ],
+  "upstream_commands": [
+    "tissue original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3011,
+    "reviewed_uses": 3011,
+    "pending_uses": 0,
+    "scoped_families": 373,
+    "native": 129,
+    "upstream": 244,
+    "missing_labels": 192,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "f8780886efec1283f83b4a34fc09bc888e8b2527",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P009"
+  ],
+  "new_observations": 0,
+  "newly_reviewed_paper_uses": [],
+  "implementation_scope": "TISSUE estimates uncertainty in spatial gene predictions from held-out measured genes and a spatial neighbor graph. Java supports SpaGE cross-fitting, graph construction, calibration, prediction intervals, multiple-imputation t-tests, held-out coverage and P009 concordance. The original command invokes the selected Python source.",
+  "required_actions": "Use matched cell and gene IDs, held-out calibration predictions and the spatial coordinates or graph that generated the fit. Keep P009 and 1.0.1 release settings explicit. Original coverage excludes zero observed expression, prediction or uncertainty, uses strict interval endpoints and weights folds by the number of held-out genes. Inspect excluded values, pooled group fallbacks and missing intervals. P009’s 15 principal components exceeded the available rank in all ten reconstructed folds. Record any reduced rank and treat the resulting intervals as a sensitivity analysis. SKIP3 identifies missing prerequisites. FAIL2 identifies invalid inputs or execution failures.",
+  "paper_notes": {
+    "P009": "P009 used TISSUE to assess uncertainty in imputed spatial expression and test neighborhood effects in the ageing mouse brain."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

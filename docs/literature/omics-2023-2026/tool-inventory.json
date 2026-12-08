@@ -46742,19 +46742,54 @@
     "name": "TISSUE",
     "pattern": "(?-i:\\b(?:TISSUE|tissue-sc)\\b)",
     "role": "Uncertainty-aware spatial expression imputation and differential testing",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Spatial imputation workflow awaits qualification on the original software and study inputs.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/TissueCli.java",
+    "coverage_note": "TISSUE estimates uncertainty in spatial gene predictions from held-out measured genes and a spatial neighbor graph. Java supports SpaGE cross-fitting, graph construction, calibration, prediction intervals, multiple-imputation t-tests, held-out coverage and P009 concordance. The original command invokes the selected Python source.",
     "papers": [
       "P009"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Spatial imputation workflow awaits qualification on the original software and study inputs.",
-    "validation_note": "Spatial imputation workflow awaits qualification on the original software and study inputs.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/TissueCli.java",
+    "implementation_scope": "TISSUE estimates uncertainty in spatial gene predictions from held-out measured genes and a spatial neighbor graph. Java supports SpaGE cross-fitting, graph construction, calibration, prediction intervals, multiple-imputation t-tests, held-out coverage and P009 concordance. The original command invokes the selected Python source.",
+    "validation_note": "Use matched cell and gene IDs, held-out calibration predictions and the spatial coordinates or graph that generated the fit. Keep P009 and 1.0.1 release settings explicit. Original coverage excludes zero observed expression, prediction or uncertainty, uses strict interval endpoints and weights folds by the number of held-out genes. Inspect excluded values, pooled group fallbacks and missing intervals. P009’s 15 principal components exceeded the available rank in all ten reconstructed folds. Record any reduced rank and treat the resulting intervals as a sensitivity analysis. SKIP3 identifies missing prerequisites. FAIL2 identifies invalid inputs or execution failures.",
     "source_roles_reviewed": 1,
-    "source_role_qualification": "docs/literature/spatial-imputation/SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/tissue/SOURCE-ROLES.json",
+    "superseded_coverage_notes": [
+      "Spatial imputation workflow awaits qualification on the original software and study inputs."
+    ],
+    "public_commands": [
+      "tissue graph",
+      "tissue predict-spage",
+      "tissue intervals",
+      "tissue mi-ttest",
+      "tissue evaluate",
+      "tissue concordant-de",
+      "tissue original"
+    ],
+    "native_commands": [
+      "tissue graph",
+      "tissue predict-spage",
+      "tissue intervals",
+      "tissue mi-ttest",
+      "tissue evaluate",
+      "tissue concordant-de"
+    ],
+    "upstream_commands": [
+      "tissue original"
+    ],
+    "current_qualification": "docs/literature/tissue/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/tissue/README.md",
+    "paper_role_coverage": {
+      "P009": "P009 used TISSUE to assess uncertainty in imputed spatial expression and test neighborhood effects in the ageing mouse brain."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "spage",
