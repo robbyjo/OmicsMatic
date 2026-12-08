@@ -94,7 +94,7 @@ def main(published):
     runtime = read("RUNTIME")
     for name, expected in runtime["files"].items():
         assert digest(RUNTIME/name)==expected
-    assert subprocess.check_output([RUNTIME/"bin/omicsmatic-ciriquant","--version"],text=True).strip()=="CIRIquant 1.1.3"
+    assert subprocess.check_output([RUNTIME/"bin/omicsmatic-ciriquant","--version"],stderr=subprocess.STDOUT,text=True).strip()=="CIRIquant 1.1.3"
     assert read("RESTORE")["status"] == "PASS" and read("DIAGNOSTICS")["status"] == "PASS"
     assert read("COMPARISON")["jar_sha256"] == keep["jar_sha256"]
     active_readers()
