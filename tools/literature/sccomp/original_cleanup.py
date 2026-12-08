@@ -91,11 +91,14 @@ def main(publication,execute):
     receipt=dict(status="PASS" if execute else "PREFLIGHT",publication=publication,retired_root=str(r) if execute else None,
         regular_files=files,logical_bytes=logical,symlinks=links,before_free_bytes=before,after_free_bytes=after,
         measured_free_change_bytes=after-before,private_archive=science["private_archive"],archive_sha256=science["archive_sha256"],
+        private_aggregate_reports=science["private_archive"].rsplit("/",1)[0]+"/aggregate-records/",mouse_archive=mouse["archive"],
         private_members_reread=len(members),mouse_archive_reread=len(mouse_members),gcs_generations_reread=len(refs),protected_conda_packages=len(meta),protected_stan_binaries=len(MODELS),
         temporary_upstream_clone=orig_head,protected_user_edits=0,active_readers=0,installed_symlinks_into_scratch=0,
-        top_level_inventory=sorted(actual),utc=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()))
+        retired_top_level_entries=len(actual),private_cleanup_inventory=science["private_archive"].rsplit("/",1)[0]+"/ORIGINAL-CLEANUP-INVENTORY.json",
+        utc=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()))
     if execute:
         assert not r.exists() and R.is_file() and ar.is_file()
+        save(ar.parent/"ORIGINAL-CLEANUP-INVENTORY.json",sorted(actual))
         save(ar.parent/"ORIGINAL-CLEANUP.json",receipt)
     print(json.dumps(receipt))
 if __name__=="__main__":
