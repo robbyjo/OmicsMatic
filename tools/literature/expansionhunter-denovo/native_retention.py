@@ -30,7 +30,7 @@ def main():
         if target.is_file():
             selected.append(target)
         for child in sorted(x for x in out.iterdir() if x.is_dir()):
-            for name in ("source.tsv","java/results.tsv","java/summary.tsv","java/analysis-status.json","java/manifest.json","java/WARNINGS.md"):
+            for name in ("source.tsv","java/results.tsv","java/summary.tsv","java/analysis-status.json","java/manifest.yaml","java/WARNINGS.md"):
                 p=child/name
                 if p.is_file():
                     selected.append(p)
