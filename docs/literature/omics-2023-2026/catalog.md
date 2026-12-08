@@ -1,3 +1,17 @@
+# hapROH intervals, length classes and population size
+
+250 papers · 595 named tools · 384 validated families (136 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 190 missing labels.
+
+Native Java infers autosomal ROH, calls intervals from posterior probabilities, summarizes segment counts and lengths, plots observed and expected ROH, and fits diploid effective population size. The adapter runs the unchanged hapROH 0.70 Python/C implementation. The southern Levant vignette includes nine individuals. Applying the authors’ density threshold of 50 SNPs/cM recovered 38 segments totaling 748.01 cM, with five people having zero calls. Excluding the individual with 50 cM or more of ROH longer than 20 cM reproduced the published eight-person diploid Ne estimate of 5,284 (95% interval 2,856–11,543). P025 Supplementary Fig. 7.6 reports observed and expected lengths. Supplementary Table 8.2 gives diploid Ne of 299.7 (241.9–374.0) at 4–20 cM. Table 8.1 reports pairwise IBD. The alternate Edmond genotypes recovered one of eight digitized observed classes within the 2 cM figure-reading tolerance; the largest difference was 26.55 cM. P071 Supplementary Table 14 reports individual coverage, ROH statistics and four observed length classes, with the 400,000-SNP confidence threshold. Across five prespecified genomes, the greater-than-50-SNPs/cM setting reproduced all 45 published counts, maxima and cumulative lengths at the table’s precision.
+
+**Warnings and required actions**
+
+Use autosomal genotypes, matched reference haplotypes, a genetic map in Morgans and GRCh37 physical coordinates. Include each successfully analyzed zero-call individual when summarizing or fitting Ne. Restore missing inputs or configure the hapROH 0.70 Python runtime for SKIP3. For FAIL2, check WARNINGS.md, allele orientation, file ordering and map units before retrying in a fresh directory. HapCon's male X-chromosome contamination model remains a separate pending tool.
+
+[Command and comparison results](../../literature/haproh/README.md)
+
+---
+
 # READv2 relatedness estimates in ancient human genomes
 
 250 papers · 595 named tools · 383 validated families (135 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 191 missing labels.
@@ -3966,7 +3980,7 @@ Nature · 2024-12-12 · [DOI](https://doi.org/10.1038/s41586-024-08420-x) · [Pr
 | Bowtie 2 | Aligned merged reads of at least 30 bp to an HLA reference in local mode. Investigators inspected unambiguous alignments and reconstructed haplotype consensus sequences. | Methods / Y-chromosome and phenotypes |
 | BWA | A named network-aware BWA fork aligned demultiplexed ancient reads to hg19 with study-specific mismatch, gap and seed settings. Library duplicates were handled separately. | Methods / DNA extraction and sequencing |
 | GATK | Realigned indels before calling ancient human genotypes from reads filtered by base quality and length. The authors used a stricter length threshold for error-sensitive analyses. | Methods / Data processing, general filters and genotyping |
-| hapROH | Detected runs of homozygosity at 1240k sites in both low- and high-coverage ancient human genomes. | Methods / Detection of biological kinship and inbreeding |
+| hapROH | Detected runs of homozygosity in low- and high-coverage early modern human genomes at 1240k sites, compared length classes and estimated recent effective population size from the Ranis ROH spectrum. | Methods / Detection of biological kinship and inbreeding |
 | KIN | The authors estimated relationships between ancient individuals using KIN on 1240k capture sites above 0.05× coverage. They analyzed individual bone specimens and then combined libraries from specimens assigned to the same person. They compared all reads to a deaminated subset and tested contamination estimates. | Methods / Detection of biological kinship and inbreeding |
 | leeHom | Merged forward and reverse human sequencing reads during preparation for alignment. | Methods / DNA extraction and sequencing |
 | SAMtools | The ancient human DNA libraries used a MAPQ threshold of 25 and library-specific length cutoffs obtained from a separate analysis. | Methods / Data processing, general filters and genotyping |
@@ -5051,7 +5065,7 @@ Nature · 2025-11-26 · [DOI](https://doi.org/10.1038/s41586-025-09799-x) · [Pr
 | GLIMPSE | Imputed low-coverage ancient genomes with GLIMPSE2 before separate ancIBD inference, using the 1000 Genomes Phase 3 panel and explicit mapping/base quality thresholds of 30. Genomes entering imputation had coverage above 0.5x; later IBD interpretation distinguished pairs above 1x from lower-confidence pairs involving 0.5-1x coverage. | Methods / Relatedness analyses |
 | hapCon | Checked male X-chromosome contamination estimates in low-coverage human data. | Methods / Read alignment and variant calling |
 | HaploGrep 2 | Called mitochondrial haplogroups for each individual using HaploGrep2 with PhyloTree Build 17. The authors also checked assignments by a separate method. | Methods / Uniparental haplogroup identification |
-| hapROH | Detected runs of homozygosity in 171 individuals and plotted observed and expected blocks longer than 4 cM. | Methods / ROH |
+| hapROH | Called ROH in 171 ancient individuals at 29,000 or more covered SNPs, classified calls by four length ranges, plotted observed and expected ROH and designated results above 400,000 covered SNPs as high confidence. | Methods / ROH |
 | KIN | The authors applied KIN to candidate close relationships in the Huangchengtai subgroup and compared these calls with READ, lcMLkin and IBD sharing from ancIBD. Supplementary Table 3 retains calls, second guesses, likelihood ratios, IBD state fractions, lengths and segment counts. | Methods / Relatedness analyses |
 | lcMLkin | The authors called genotype likelihoods with the lcMLkin SNPbam2vcf.py script at frequency-filtered, LD-pruned variants. lcMLkin estimated k0, k1 and k2 and the coefficient k1/2 + k2 to classify related pairs. | Methods / Relatedness analyses |
 | leeHom | Trimmed adapters and merged read pairs before human mitochondrial and nuclear alignment. | Methods / Read alignment and variant calling |

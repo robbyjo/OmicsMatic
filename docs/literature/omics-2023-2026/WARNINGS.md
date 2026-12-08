@@ -1,3 +1,17 @@
+# hapROH intervals, length classes and population size
+
+250 papers · 595 named tools · 384 validated families (136 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 190 missing labels.
+
+Native Java infers autosomal ROH, calls intervals from posterior probabilities, summarizes segment counts and lengths, plots observed and expected ROH, and fits diploid effective population size. The adapter runs the unchanged hapROH 0.70 Python/C implementation. The southern Levant vignette includes nine individuals. Applying the authors’ density threshold of 50 SNPs/cM recovered 38 segments totaling 748.01 cM, with five people having zero calls. Excluding the individual with 50 cM or more of ROH longer than 20 cM reproduced the published eight-person diploid Ne estimate of 5,284 (95% interval 2,856–11,543). P025 Supplementary Fig. 7.6 reports observed and expected lengths. Supplementary Table 8.2 gives diploid Ne of 299.7 (241.9–374.0) at 4–20 cM. Table 8.1 reports pairwise IBD. The alternate Edmond genotypes recovered one of eight digitized observed classes within the 2 cM figure-reading tolerance; the largest difference was 26.55 cM. P071 Supplementary Table 14 reports individual coverage, ROH statistics and four observed length classes, with the 400,000-SNP confidence threshold. Across five prespecified genomes, the greater-than-50-SNPs/cM setting reproduced all 45 published counts, maxima and cumulative lengths at the table’s precision.
+
+**Warnings and required actions**
+
+Use autosomal genotypes, matched reference haplotypes, a genetic map in Morgans and GRCh37 physical coordinates. Include each successfully analyzed zero-call individual when summarizing or fitting Ne. Restore missing inputs or configure the hapROH 0.70 Python runtime for SKIP3. For FAIL2, check WARNINGS.md, allele orientation, file ordering and map units before retrying in a fresh directory. HapCon's male X-chromosome contamination model remains a separate pending tool.
+
+[Command and comparison results](../../literature/haproh/README.md)
+
+---
+
 # READv2 relatedness estimates in ancient human genomes
 
 250 papers · 595 named tools · 383 validated families (135 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 191 missing labels.

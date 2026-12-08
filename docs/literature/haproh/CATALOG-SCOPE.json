@@ -1,0 +1,86 @@
+{
+  "evidence_commit": "fa9bc2ab92f62500acc8116283af53586f8b1830",
+  "evidence_sha256": {
+    "METHOD-COMPARISON.json": "ce84e4509d58dcfa82b5288a2634218a735c1c7b5410fbd6e4cb0c30b6bb3576",
+    "METHOD-REFERENCES.json": "cb063138d8850604a51d6dee9ea8547c6d558c574108580e23f4a575920fcd3c",
+    "METHOD-RETENTION.json": "4cb0d8081f583d6b695f07b79a15f019b46aea366e8095767346168d8af25e34",
+    "METHOD.md": "c0b0486f18547f628d942115598753c368efd2543e5867b4be7fd2ec182a3045",
+    "NATIVE-RESULTS.json": "0b70576e866c9c1b437187cba86df4957ea93a02133ee8037ecf8c822908c85a",
+    "NATIVE-RETENTION.json": "df485a0386f78e033bc38d67b98b29b40edefd1e1df12abcacf6634decc7e571",
+    "ORIGINAL-CHR20-REFERENCE.json": "c5c549ba529166cae81989afad3d227fa48a7abe1d377055c1af85b728d8b867",
+    "ORIGINAL-CHR22-REFERENCE.json": "ffd28baba31c9adf91bf55982de8b5629692f49c7a3be18f370fb5190622a921",
+    "ORIGINAL-COMPARISON.json": "59ef0c0d9868d88868ed800fa15d03803a333b11925bf328df56b4b3f0f21b21",
+    "ORIGINAL-FINAL-SMOKE.json": "5fb92174119d1ea0e607b09e764cddc438fee4bf4a7d3efc104b5cb88b465806",
+    "ORIGINAL-RETENTION.json": "ef4adebed46e02638ad95e002dfb24707b00c57fd6451ee6459ccb8c996b0647",
+    "ORIGINAL-SOURCE.json": "a2843ed19fff78d0fe0c977b99dffc14a4840c465cbac7170388b246c2b26442",
+    "ORIGINAL-TARGET-REFERENCE.json": "be03887e4df5280da65d1a46c7863de2ee08a5f1bba223ea9f9c425d8871e92e",
+    "ORIGINAL.md": "e0583abadfc549d7c7d0ba500f3fe45cc7545f5561b8992f8ef89ac5aaa4e63a",
+    "PACKAGE.json": "750b535f20b5a639126da5345fdc70876f5251c2094298b1ea664afc85e5cba8",
+    "PAPERS.md": "7eadce391ccedb1370c865b4554c2ee4941c7f8320424590645014995902e22a",
+    "README.md": "7d621c6e84e8800fa2245f1c9e22d801349c945a3e33528cc661cb7ec76adf86",
+    "SOURCE-ROLES.json": "69b80407cbc4306984e2afb9a8a423d9a1c960c6e917ba57337da5074817fa89",
+    "STUDY-AADR.json": "24b182da3881c0701ba5bfdc9394994f22fc7b09674660d81c33536553e4bdd2",
+    "STUDY-P025-TARGETS.json": "e2e5104b0b8a8db1528d415475ca9a0f4751ccfaeaefbd946be8de3a42158d72",
+    "STUDY-P071-TARGETS.json": "f6ccf0c907b856cdf64caa6e8de1ef8860f772e304a37075a3650fb18aa62778",
+    "STUDY-PRIMARY.json": "fba5770edd8468a9276a835e957b59837cf2e556f837d5f25444629696b5f284",
+    "STUDY-REFERENCES.json": "17d03bee6ab9f2fa9f9ee8a57901ca744fd4260f4c14220216459419cdec33bd"
+  },
+  "jar_sha256": "1ec34e79539986cb28bad204d5bacc7d21a7d880d8f404d3b66d3a99804bd43c",
+  "public_commands": [
+    "haproh infer",
+    "haproh segments",
+    "haproh summarize",
+    "haproh population-size",
+    "haproh original"
+  ],
+  "native_commands": [
+    "haproh infer",
+    "haproh segments",
+    "haproh summarize",
+    "haproh population-size"
+  ],
+  "upstream_commands": [
+    "haproh original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 384,
+    "native": 136,
+    "upstream": 248,
+    "missing_labels": 190,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "3f3ed7af808a4715a42b568d8e969da2a82b7c83",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P025",
+    "P071"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 2,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 9,
+    "1": 174
+  },
+  "implementation_scope": "Native Java infers autosomal ROH, calls intervals from posterior probabilities, summarizes segment counts and lengths, plots observed and expected ROH, and fits diploid effective population size. The adapter runs the unchanged hapROH 0.70 Python/C implementation.",
+  "required_actions": "Use autosomal genotypes, matched reference haplotypes, a genetic map in Morgans and GRCh37 physical coordinates. Include each successfully analyzed zero-call individual when summarizing or fitting Ne. Restore missing inputs or configure the hapROH 0.70 Python runtime for SKIP3. For FAIL2, check WARNINGS.md, allele orientation, file ordering and map units before retrying in a fresh directory. HapCon's male X-chromosome contamination model remains a separate pending tool.",
+  "paper_notes": {
+    "P025": "Supplementary Fig. 7.6 reports observed and expected lengths. Supplementary Table 8.2 gives diploid Ne of 299.7 (241.9–374.0) at 4–20 cM. Table 8.1 reports pairwise IBD. The alternate Edmond genotypes recovered one of eight digitized observed classes within the 2 cM figure-reading tolerance; the largest difference was 26.55 cM.",
+    "P071": "Supplementary Table 14 reports individual coverage, ROH statistics and four observed length classes, with the 400,000-SNP confidence threshold. Across five prespecified genomes, the greater-than-50-SNPs/cM setting reproduced all 45 published counts, maxima and cumulative lengths at the table’s precision."
+  },
+  "covered_families": [
+    "haproh"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

@@ -50141,19 +50141,51 @@
     "name": "hapROH",
     "pattern": "(?i)(?<![a-zA-Z_])(?:haproh)(?![a-zA-Z_])",
     "role": "Runs of homozygosity in low-coverage human genomes",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The reported applications of hapROH await implementation and independent validation.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/HaprohCli.java",
+    "coverage_note": "Native Java infers autosomal ROH, calls intervals from posterior probabilities, summarizes segment counts and lengths, plots observed and expected ROH, and fits diploid effective population size. The adapter runs the unchanged hapROH 0.70 Python/C implementation.",
     "papers": [
       "P025",
       "P071"
     ],
     "paper_count": 2,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The reported applications of hapROH await implementation and independent validation.",
-    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
-    "validation_note": "Pending implementation and independent original-software validation."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/HaprohCli.java",
+    "implementation_scope": "Native Java infers autosomal ROH, calls intervals from posterior probabilities, summarizes segment counts and lengths, plots observed and expected ROH, and fits diploid effective population size. The adapter runs the unchanged hapROH 0.70 Python/C implementation.",
+    "source_role_qualification": "docs/literature/haproh/SOURCE-ROLES.json",
+    "validation_note": "Use autosomal genotypes, matched reference haplotypes, a genetic map in Morgans and GRCh37 physical coordinates. Include each successfully analyzed zero-call individual when summarizing or fitting Ne. Restore missing inputs or configure the hapROH 0.70 Python runtime for SKIP3. For FAIL2, check WARNINGS.md, allele orientation, file ordering and map units before retrying in a fresh directory. HapCon's male X-chromosome contamination model remains a separate pending tool.",
+    "superseded_coverage_notes": [
+      "The reported applications of hapROH await implementation and independent validation."
+    ],
+    "public_commands": [
+      "haproh infer",
+      "haproh segments",
+      "haproh summarize",
+      "haproh population-size",
+      "haproh original"
+    ],
+    "native_commands": [
+      "haproh infer",
+      "haproh segments",
+      "haproh summarize",
+      "haproh population-size"
+    ],
+    "upstream_commands": [
+      "haproh original"
+    ],
+    "current_qualification": "docs/literature/haproh/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/haproh/README.md",
+    "paper_role_coverage": {
+      "P025": "Supplementary Fig. 7.6 reports observed and expected lengths. Supplementary Table 8.2 gives diploid Ne of 299.7 (241.9–374.0) at 4–20 cM. Table 8.1 reports pairwise IBD. The alternate Edmond genotypes recovered one of eight digitized observed classes within the 2 cM figure-reading tolerance; the largest difference was 26.55 cM.",
+      "P071": "Supplementary Table 14 reports individual coverage, ROH statistics and four observed length classes, with the 400,000-SNP confidence threshold. Across five prespecified genomes, the greater-than-50-SNPs/cM setting reproduced all 45 published counts, maxima and cumulative lengths at the table’s precision."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "treemix",
