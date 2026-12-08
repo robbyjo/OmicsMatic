@@ -44,7 +44,7 @@ def run(root,dest):
             if f.is_file() and f.suffix not in [".log",".pyc"] and "__pycache__" not in f.parts:
                 files.add(f)
     files.update(x for x in (root/"qualified").rglob("*") if x.is_file())
-    files.update(root.glob("P*-*.json"));files.update(root.glob("STUDY-*.json"));files.discard(packed)
+    files.update(root.glob("P*-*.json"));files.update(root.glob("STUDY-*.json"));files.discard(packed);files.discard(gwas)
     inventory=[]
     for f in sorted(files):
         rel=f.relative_to(root);out=dest/rel;out.parent.mkdir(mode=0o700,parents=True,exist_ok=True);shutil.copyfile(f,out);out.chmod(0o600)

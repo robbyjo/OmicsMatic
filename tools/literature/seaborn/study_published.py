@@ -49,7 +49,7 @@ def main(root,jar,pm):
     def read(p):return json.loads((root/p).read_bytes())
     p009=read("P009/mouse-figure.json");p009["composition_source"]=read("P009/P009-metadata.json");p009["printed_density"]=curves(next((root/"P009").glob("*.pdf")))
     out=dict(status="PASS",P009=p009,P014=read("P014/fossil-figure.json"),P072=read("P072/gwas-figure.json"),P157=read("P157/human-heatmap.json"),
-        P174=dict(regions=598,groups=2,original_sample_counts=[8,21],study_matrix_scope="Public case/control group means. Original individual-level complete clustering matrix was unavailable.",see="HEATMAP-COMPARISON.json and BWA-meth P174 archive"),
+        P174=dict(regions=598,groups=2,variant_carriers=13,control_samples=16,loss_of_function_samples=4,missense_samples=9,dendrogram_branch_leaf_counts=[8,21],study_matrix_scope="Public case/control group means. Original individual-level complete clustering matrix was unavailable.",see="HEATMAP-COMPARISON.json and BWA-meth P174 archive"),
         P250=read("P250/milton-figures.json"))
     (root/"STUDY-FIGURES.json").write_text(json.dumps(out,indent=2)+"\n")
 if __name__=="__main__":

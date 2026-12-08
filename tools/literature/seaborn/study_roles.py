@@ -10,7 +10,7 @@ ROLES={
  "P014":"Methods identify Seaborn for principal component scatters and clustering heatmaps. No release or plotting code specified.",
  "P072":"Joint Seaborn 0.11.2 and Matplotlib 3.5.1 QQ/forest attribution. Deposited notebooks also invoke relplot for principal component plots.",
  "P157":"Version 0.11.1 listed; publication-tagged source establishes use of heatmaps, KDE ridgelines and additional exploratory plots.",
- "P174":"Seaborn clustermap for clustering CpG methylation of the shared DMRs; no version provided.",
+ "P174":"Seaborn clustermap for clustering methylation of the selected 598 DMRs; no version provided.",
  "P250":"Seaborn 0.12.2 in analysis software inventory. No first-party plotting call found in the publication archive."}
 def run(cache):
     papers=json.loads((BASE/"docs/literature/omics-2023-2026/papers.json").read_bytes())

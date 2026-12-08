@@ -28,7 +28,7 @@ Figure S13a supplies 25 counts for five eQTLGen absolute-Z categories by five st
 
 ## P174 · Regional DNA methylation
 
-The authors name `clustermap` for methylation in the 598 differentially methylated regions shared across comparisons. Supplementary Table S8 exposes case and control means, giving 598 × 2 observed aggregate values. The source figure involves eight cases and 21 controls. Group averages support the two-column comparison; recovering its individual-sample dendrogram requires the original 598 × 29 matrix. The historical Seaborn version is unspecified. [Study](https://doi.org/10.1016/j.ajhg.2025.12.004) · [P174 supplement audit](../bwa-meth/PAPERS.md) · [Packaged heatmaps on aggregate values](HEATMAP-COMPARISON.json)
+The authors name `clustermap` for methylation in the 598 differentially methylated regions retained after stricter filtering of the 817 discovery regions. Supplementary Table S8 exposes case and control means, giving 598 × 2 observed aggregate values. Figure 6 includes 13 variant carriers (four pLoF and nine missense) and 16 controls. The two dendrogram branches have eight and 21 samples. The smaller branch contains four pLoF and four missense profiles. The larger includes five missense profiles and 16 controls. Group averages support the two-column comparison; recovering its individual-sample dendrogram requires the original 598 × 29 matrix. The historical Seaborn version is unspecified. [Study](https://doi.org/10.1016/j.ajhg.2025.12.004) · [P174 supplement audit](../bwa-meth/PAPERS.md) · [Packaged heatmaps on aggregate values](HEATMAP-COMPARISON.json)
 
 ## P250 · MILTON
 
