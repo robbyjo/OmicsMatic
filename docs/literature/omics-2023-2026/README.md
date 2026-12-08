@@ -1,3 +1,17 @@
+# BayesDel missense scores and two-paper benchmarks
+
+250 papers · 586 named tools · 359 validated families (123 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 206 missing labels.
+
+BayesDel supplies allele-specific scores for human missense variants. Native Java retrieves published scores, benchmarks classifiers, compares severity groups, and applies the published noAF evidence bins or P174 display rules. The original Ensembl VEP plugin adapter runs the upstream score lookup. P103 used dbNSFP 4.7 for comparison with popEVE. At 25,472 distinct GRCh37 alleles, the original noAF scores agree with all 24,630 published scores. The original table also has scores for 837 alleles left unscored in the supplement; five alleles lack an original score. The all-case benchmark reproduces published average precision at 2,982 positives. The restricted cohort definition remains unresolved. P174 used the predictions to assess 11 KDM2A variants. All 11 KDM2A missense alleles were matched across the two published genome builds. The 22 allele-specific UCSC addAF and noAF values agree within single-precision rounding. The dbNSFP ranks and predictions were checked separately. All 11 displayed S2 values use addAF, although the cited Pejaver calibration applies to noAF. Seven of the 11 evidence colors agree using the calibrated model.
+
+**Warnings and required actions**
+
+Match the genome assembly, forward REF/ALT and score model. The addAF model includes maximum allele frequency. UCSC's GRCh37 alternate-base tracks require a matching indexed FASTA. Keep missing scores separate from zero. P174 displayed addAF values against cutoffs calibrated for noAF. Select noAF for that calibration and label a literal paper replay separately. SKIP3 identifies missing files or a required runtime. FAIL2 identifies invalid inputs or failed execution. See WARNINGS.md for the affected records and corrective action.
+
+[Command and comparison results](../../literature/bayesdel/README.md)
+
+---
+
 # Seaborn statistical plots and clustered heatmaps
 
 250 papers · 586 named tools · 358 validated families (122 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 207 missing labels.
@@ -16,7 +30,7 @@ Check missing values, scaling axes and input labels before clustering. Constant 
 
 250 papers · 586 named tools · 357 validated families (121 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 208 missing labels.
 
-BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Of the seven newly identified tools, seaborn now has validated operations in the toolbox. Six remain pending: Image Studio/Lite (six papers), BayesDel and VEST4 (two each), and MethylDackel, metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
+BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Of the seven newly identified tools, seaborn and BayesDel now have validated operations in the toolbox. Five remain pending: Image Studio/Lite (six papers), VEST4 (two papers), and MethylDackel, metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
 
 **Warnings and required actions**
 

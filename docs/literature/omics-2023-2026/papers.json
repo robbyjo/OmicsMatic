@@ -49193,8 +49193,8 @@
       {
         "tool_id": "bayesdel",
         "analysis_role": "Variant deleteriousness scoring",
-        "use_summary": "Compared BayesDel scores with popEVE across variants stratified by clinical severity. The paper does not establish a fresh BayesDel run.",
-        "implementation_scope_note": "The source-reviewed applications of BayesDel have no validated operation in this toolbox.",
+        "use_summary": "Compared precomputed BayesDel scores from dbNSFP 4.7 with other missense predictors across phenotype-severity and de novo variant data.",
+        "implementation_scope_note": "At 25,472 distinct GRCh37 alleles, the original noAF scores agree with all 24,630 published scores. The original table also has scores for 837 alleles left unscored in the supplement; five alleles lack an original score. The all-case benchmark reproduces published average precision at 2,982 positives. The restricted cohort definition remains unresolved.",
         "evidence_section": "Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity",
         "evidence_paragraph_index": 8,
         "matched_text": "BayesDel",
@@ -49202,11 +49202,16 @@
         "evidence_selection": "individually-reviewed-primary-paragraph",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695638/ (section: Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity)",
         "source_role_qualification": {
-          "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-          "role": "reported score comparison",
+          "record": "docs/literature/bayesdel/SOURCE-ROLES.json",
+          "role": "Downloaded comparator scores from dbNSFP v4.7 for original performance analyses. The ancestry-bias discussion also cites a separate independent assessment.",
           "paragraphs": [
             7,
             8
+          ],
+          "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+          "reported_version": null,
+          "references": [
+            "CR33"
           ]
         },
         "tool": "BayesDel",
@@ -79203,8 +79208,8 @@
       {
         "tool_id": "bayesdel",
         "analysis_role": "Variant deleteriousness scoring",
-        "use_summary": "Used BayesDel predictions when evaluating potential deleterious effects of missense variants.",
-        "implementation_scope_note": "The source-reviewed applications of BayesDel have no validated operation in this toolbox.",
+        "use_summary": "Used precomputed BayesDel predictions in the in silico assessment of KDM2A missense variants. Table S5 reports both the addAF and noAF models and their dbNSFP rank and prediction fields.",
+        "implementation_scope_note": "All 11 KDM2A missense alleles were matched across the two published genome builds. The 22 allele-specific UCSC addAF and noAF values agree within single-precision rounding. The dbNSFP ranks and predictions were checked separately. All 11 displayed S2 values use addAF, although the cited Pejaver calibration applies to noAF. Seven of the 11 evidence colors agree using the calibrated model.",
         "evidence_section": "Subjects and methods / In silico prediction",
         "evidence_paragraph_index": 6,
         "matched_text": "BayesDel",
@@ -79212,10 +79217,15 @@
         "evidence_selection": "individually-reviewed-primary-paragraph",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / In silico prediction)",
         "source_role_qualification": {
-          "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-          "role": "applied software",
+          "record": "docs/literature/bayesdel/SOURCE-ROLES.json",
+          "role": "Retrieved missense scores from dbNSFP. Table S2 applies the Pejaver evidence cutoffs and Table S5 supplies both BayesDel score flavors.",
           "paragraphs": [
             6
+          ],
+          "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+          "reported_version": null,
+          "references": [
+            "bib21"
           ]
         },
         "tool": "BayesDel",

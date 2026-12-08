@@ -49097,19 +49097,51 @@
     "name": "BayesDel",
     "pattern": "(?i:(?<![A-Za-z0-9_])(?:BayesDel(?:[_-](?:addAF|noAF))?)(?![A-Za-z_]))",
     "role": "Variant deleteriousness scoring",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The source-reviewed applications of BayesDel have no validated operation in this toolbox.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BayesDelCli.java",
+    "coverage_note": "BayesDel supplies allele-specific scores for human missense variants. Native Java retrieves published scores, benchmarks classifiers, compares severity groups, and applies the published noAF evidence bins or P174 display rules. The original Ensembl VEP plugin adapter runs the upstream score lookup.",
     "papers": [
       "P103",
       "P174"
     ],
     "paper_count": 2,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The source-reviewed applications of BayesDel have no validated operation in this toolbox.",
-    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-    "validation_note": "Pending implementation and independent original-software validation."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BayesDelCli.java",
+    "implementation_scope": "BayesDel supplies allele-specific scores for human missense variants. Native Java retrieves published scores, benchmarks classifiers, compares severity groups, and applies the published noAF evidence bins or P174 display rules. The original Ensembl VEP plugin adapter runs the upstream score lookup.",
+    "source_role_qualification": "docs/literature/bayesdel/SOURCE-ROLES.json",
+    "validation_note": "Match the genome assembly, forward REF/ALT and score model. The addAF model includes maximum allele frequency. UCSC's GRCh37 alternate-base tracks require a matching indexed FASTA. Keep missing scores separate from zero. P174 displayed addAF values against cutoffs calibrated for noAF. Select noAF for that calibration and label a literal paper replay separately. SKIP3 identifies missing files or a required runtime. FAIL2 identifies invalid inputs or failed execution. See WARNINGS.md for the affected records and corrective action.",
+    "superseded_coverage_notes": [
+      "The source-reviewed applications of BayesDel have no validated operation in this toolbox."
+    ],
+    "public_commands": [
+      "bayesdel annotate",
+      "bayesdel benchmark",
+      "bayesdel severity-odds",
+      "bayesdel evidence",
+      "bayesdel original"
+    ],
+    "native_commands": [
+      "bayesdel annotate",
+      "bayesdel benchmark",
+      "bayesdel severity-odds",
+      "bayesdel evidence"
+    ],
+    "upstream_commands": [
+      "bayesdel original"
+    ],
+    "current_qualification": "docs/literature/bayesdel/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/bayesdel/README.md",
+    "paper_role_coverage": {
+      "P103": "At 25,472 distinct GRCh37 alleles, the original noAF scores agree with all 24,630 published scores. The original table also has scores for 837 alleles left unscored in the supplement; five alleles lack an original score. The all-case benchmark reproduces published average precision at 2,982 positives. The restricted cohort definition remains unresolved.",
+      "P174": "All 11 KDM2A missense alleles were matched across the two published genome builds. The 22 allele-specific UCSC addAF and noAF values agree within single-precision rounding. The dbNSFP ranks and predictions were checked separately. All 11 displayed S2 values use addAF, although the cited Pejaver calibration applies to noAF. Seven of the 11 evidence colors agree using the calibrated model."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "image-studio",
