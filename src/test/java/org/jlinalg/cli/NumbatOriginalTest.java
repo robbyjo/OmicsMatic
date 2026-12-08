@@ -44,4 +44,19 @@ class NumbatOriginalTest {
         assertTrue(bytes.toString().contains("phased.tsv.gz"));
         assertTrue(bytes.toString().contains("original/"));
     }
+    @Test void reportsScientificBaselineAndCoverageWarningsWithoutPublishingBarcodeDetails() throws Exception {
+        Path log=temp.resolve("log.txt");
+        Files.writeString(log,"INFO [time] Ready\n"+
+            "WARN [time] No balanced segments, using all segments as baseline\n".repeat(2)+
+            "WARN [time] High SNP contamination detected (55%)\n"+
+            "WARN [time] NAs in distance matrix, filling with 0s\n"+
+            "WARN [time] 12 cell(s) failed\nWARN [time] private-cell-barcode\nERROR [time] private-sample-id\n");
+        var result=NumbatOriginal.scientificWarnings(log);
+        assertEquals(7,result.values().stream().mapToInt(Integer::intValue).sum());
+        assertEquals(2,result.entrySet().stream().filter(e->e.getKey().contains("All segments")).findFirst().orElseThrow().getValue().intValue());
+        assertTrue(result.toString().contains("contamination"));
+        assertTrue(result.toString().contains("missing cell distances"));
+        assertFalse(result.toString().contains("private-cell-barcode"));
+        assertFalse(result.toString().contains("private-sample-id"));
+    }
 }

@@ -129,7 +129,38 @@ final class NumbatOriginal {
         if (!Files.isRegularFile(report)) throw new IOException("The original driver did not finish its warning and result checks");
         for (String line:Files.readAllLines(report)) if (!line.isBlank()) warnings.add("WARNING. "+line);
         Files.delete(report);
+        var logged=scientificWarnings(work.resolve("original/log.txt"));
+        logged.forEach((description,count)->warnings.add("WARNING. Original Numbat logged this condition "+count+
+            (count==1?" time. ":" times. ")+description+" See original/log.txt."));
+        manifest.put("original_logged_warning_counts",logged);
         manifest.put("fit_reportability",status);
+    }
+
+    static Map<String,Integer> scientificWarnings(Path log) throws IOException {
+        var counts=new LinkedHashMap<String,Integer>();
+        try (var in=Files.newBufferedReader(log)) {
+            String line;
+            while ((line=in.readLine())!=null) {
+                if (!line.startsWith("WARN [") && !line.startsWith("ERROR [")) continue;
+                String message;
+                if (line.contains("No balanced segments, using all segments as baseline"))
+                    message="No balanced segments were found. All segments supplied the baseline. Review the segment-level CNV evidence.";
+                else if (line.contains("No genes left in diploid regions"))
+                    message="No genes remained in diploid regions. All genes supplied the baseline. Check coverage and reference choice.";
+                else if (line.contains("High SNP contamination detected"))
+                    message="The original SNP-contamination check was high. Verify that the allele counts come from one individual.";
+                else if (line.contains("NAs in distance matrix"))
+                    message="The original fit replaced missing cell distances with zero. Examine low-coverage cells before interpreting clusters.";
+                else if (line.contains("cell(s) failed") || line.matches(".*job .+ failed.*"))
+                    message="One or more cell or worker calculations failed. Check coverage and compare input and reported cell counts.";
+                else if (line.contains("Plotting phylogeny failed"))
+                    message="The original phylogeny plot failed. Inspect the saved tree and graphics runtime.";
+                else
+                    message="Additional upstream warning or error detail was recorded. Inspect the private log for affected observations.";
+                counts.merge(message,1,Integer::sum);
+            }
+        }
+        return counts;
     }
 
     static String checkStatus(Path work) throws IOException {
