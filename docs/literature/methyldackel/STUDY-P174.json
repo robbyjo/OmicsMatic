@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "source_rows": 598,
+  "regions_with_unique_keys": 598,
+  "q_below_0_01": 598,
+  "greater_than_10_percentage_points": 598,
+  "at_least_ten_reported_CpGs": 598,
+  "reported_cpg_sites": 14943,
+  "case_higher": 585,
+  "case_lower": 13,
+  "median_signed_percentage_point_difference": 16.1722355,
+  "median_absolute_percentage_point_difference": 16.2379855,
+  "median_CpGs": 20.0,
+  "median_stop_minus_start": 226.5,
+  "max_case_minus_control_vs_printed_difference": 0.0009619999999941342,
+  "matched_public_aggregate_table": true,
+  "discovery_regions_reported_in_text": 817,
+  "discovery_regions_absent_from_selected_release": 219,
+  "discovery_cases_reported": 13,
+  "Figure6_pLoF_missense_control_counts": [
+    4,
+    9,
+    16
+  ],
+  "source_workflow": {
+    "commit": "bf4280b304215de76843e9d646c92d1e1fa6d106",
+    "snakefile_sha256": "af0fb2edc4de7f33857ad9848a15469fd993b112e5a5d465b281dc7e2e89458f",
+    "nf_yaml_sha256": "8283ddad92ac3194bcca8c54674060475d598049e0cb5a63dfe3441d6cafe968",
+    "pinned": "methyldackel=0.5.2=h047f149_1",
+    "picard": "MarkDuplicates REMOVE_DUPLICATES=false",
+    "extract": "MethylDackel extract -o PREFIX GENOME MARKED_BAM",
+    "mbias": "MethylDackel mbias GENOME MARKED_BAM PREFIX --txt",
+    "snakemake_declared_threads": 4,
+    "caller_thread_option_supplied": false,
+    "mergeContext_supplied": false,
+    "minDepth_supplied": false,
+    "bed_supplied": false
+  },
+  "linked_archive_records": {
+    "SRA": {
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&db=sra&id=41468891&retmode=xml",
+      "linked_records": 0
+    },
+    "GEO DataSets": {
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&db=gds&id=41468891&retmode=xml",
+      "linked_records": 0
+    },
+    "BioProject": {
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&db=bioproject&id=41468891&retmode=xml",
+      "linked_records": 0
+    }
+  },
+  "source_workbook_sha256": "97ef32db7a98d80c9da5ebe045743e20f2ec3eeb73b330fe032d9cc5ec927e5b",
+  "limitations": "The paper gives a >30x bedGraph filter but no subject-level calls, BAMs, coverage track, mbias table, heatmap matrix or formula for its regional mean. The cited Snakefile stops after extracting calls and reporting coverage. S8 contains group means, effects and test statistics for the 598 selected regions."
+}

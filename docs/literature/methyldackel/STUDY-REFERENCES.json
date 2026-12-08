@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "public_reusable_references": [
+    {
+      "source": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12824617.1/mmc2.xlsx",
+        "table": "S8_KDM2A_episignature",
+        "attribution": "Anderson et al., AJHG, doi:10.1016/j.ajhg.2025.12.004. CC BY 4.0. Numeric transcription of the aggregate worksheet."
+      },
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bwa-meth/P174-v1/S8-region-statistics.tsv",
+      "generation": "1796696600674689",
+      "bytes": 44781,
+      "sha256": "df205af3bb47f8f1a93c32858c5b22ef55f4807dbf35150979eff58098fa246a",
+      "complete_generation_readback": true,
+      "crc32c": "/DgT8A==",
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/bwa-meth/P174-v1/S8-region-statistics.tsv#1796696600674689",
+        "S8-region-statistics.tsv"
+      ]
+    },
+    {
+      "source": {
+        "source": "https://storage.googleapis.com/gcp-public-data--broad-references/hg38/v0/Homo_sapiens_assembly38.fasta",
+        "source_generation": "1575676516681666",
+        "index_generation": "1575676516578189",
+        "index_sha256": "edefd93c489dc1baefad312f40388089f8db5cf6dcc3ba0955669ead274e8b6b",
+        "windows": 598,
+        "requests": 528,
+        "range_payload_bytes": 304849,
+        "retained_reference_bases": 162010,
+        "sha256": "b60a03c2b9f85ecc44a87c85cc602e66e94f5a5b559a1aa4d597adb939ec8f1e",
+        "coordinates": "0-based half-open intervals, from reported start minus two to reported stop plus two."
+      },
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bwa-meth/P174-v1/GRCh38-S8-windows.json.gz",
+      "generation": "1796696601264300",
+      "bytes": 53292,
+      "sha256": "b60a03c2b9f85ecc44a87c85cc602e66e94f5a5b559a1aa4d597adb939ec8f1e",
+      "complete_generation_readback": true,
+      "crc32c": "n2Rd0Q==",
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/bwa-meth/P174-v1/GRCh38-S8-windows.json.gz#1796696601264300",
+        "GRCh38-S8-windows.json.gz"
+      ]
+    },
+    {
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE186nnn/GSE186458/suppl/GSE186458_blocks.s207.hg38.bed.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/methyldackel/P174-WBC-atlas-v1/atlas-blocks.hg38.bed.gz",
+      "generation": "1796706611114429",
+      "bytes": 85588741,
+      "sha256": "6a5bfb3ee00c9a8b57785bbd7beaf015cc4ad1a6822820a208e2f04e1d3e1aff",
+      "crc32c": "7dzj8Q==",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/methyldackel/P174-WBC-atlas-v1/atlas-blocks.hg38.bed.gz#1796706611114429",
+        "atlas-blocks.hg38.bed.gz"
+      ]
+    },
+    {
+      "source": "Derived solely from the public atlas segmentation, S8 coordinates and pinned GRCh38 base sequence.",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/methyldackel/P174-WBC-atlas-v1/regional-cpg-index.tsv",
+      "generation": "1796706607701369",
+      "bytes": 370652,
+      "sha256": "d7d6b80f61ae7df7674026386ed40093cea55d09167153d3c4cdf2958b188583",
+      "crc32c": "mYxy7Q==",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/methyldackel/P174-WBC-atlas-v1/regional-cpg-index.tsv#1796706607701369",
+        "regional-cpg-index.tsv"
+      ]
+    }
+  ],
+  "original_source_readbacks": {
+    "workbook": {
+      "bytes": 122378,
+      "sha256": "97ef32db7a98d80c9da5ebe045743e20f2ec3eeb73b330fe032d9cc5ec927e5b"
+    },
+    "workflow": {
+      "bytes": 3835,
+      "sha256": "af0fb2edc4de7f33857ad9848a15469fd993b112e5a5d465b281dc7e2e89458f"
+    },
+    "environment": {
+      "bytes": 7258,
+      "sha256": "8283ddad92ac3194bcca8c54674060475d598049e0cb5a63dfe3441d6cafe968"
+    },
+    "figure": {
+      "bytes": 497304,
+      "sha256": "70c11ff34cfb5815f8d7bec4d332ceb8622b80c5d0129ed6b4d09345a9d7e1bf"
+    }
+  },
+  "restoration": "Restore the exact generations listed. The 598-region TSV and sequence windows reuse the earlier BWA-meth reference objects; the full atlas segment index and its 15,986-position regional crosswalk were archived here. Public individual blood profiles were read only by bounded source requests and retained privately."
+}
