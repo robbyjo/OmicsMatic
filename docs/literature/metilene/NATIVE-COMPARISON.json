@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "jar_sha256": "f31886f8500ce21d9d40d37a8e915abeed9e5d1323ad201773aff58e2d9ed6d6",
+  "source_scripts_sha256": {
+    "metilene_input.pl": "8a7ce426e184b2891be2147ade297b194afb7771e8cd0e8d134809f620ba1bf2",
+    "metilene_output.pl": "b97050bd42f10d426c37f1f910074ea02f732a18401c07fe80ba1a3528faf19d",
+    "metilene_output.R": "5e20eb7cc1c0c22f0fcf70137c72a7e615d40066b496b084f34391edbae55616"
+  },
+  "measured_source": "bsseqData BS.cancer.ex, Hansen et al., paired colorectal tumor/normal WGBS on chromosome 22",
+  "bedtools": "bedtools v2.31.1",
+  "prepare": {
+    "sparse_human": {
+      "samples": 6,
+      "sites_or_union_intervals": 8000,
+      "missing_cells": 3043,
+      "exact_file_sha256": "b212f442f75f649bc9f2f2ba2adb7bc2dfb6cd21eaefbf61624fc286014a1b89",
+      "input_sha256": [
+        "60cd6969ec141b3437c38ef9b41a8fdc552a66b9b4590bd2ef6726e121d8da16",
+        "40883e53536b20f060191b4b9a009c23aed7779b5dce81f94d96d6b25e071334",
+        "eeedf41dd8e142e4ffbf903220fdd1b5c030a81c504b9f8a7b732390ffe95ec8",
+        "1d16e706443d99a02b9ea1a709f277c4b40593cd49d3982ae83a0beaf65e5ca4",
+        "51109792171453f9ee5e4b0f0b006e87f5a9070a1a17ffebef93dc98fec63678",
+        "b1f6c44dcd25151b5c1cd9106ba748716fd7f216a8b45100a6297515b86f816d"
+      ]
+    },
+    "interval_boundaries": {
+      "samples": 2,
+      "sites_or_union_intervals": 8,
+      "missing_cells": 6,
+      "exact_file_sha256": "0d7dd22817bdbce66e3aa993cf48c13445e2c8d653ab91f77c648aee6442c7e6",
+      "input_sha256": [
+        "3e49c31aa447958f333f6fa903f8b5fea05ea4cdbbd78ac762466a75de269c64",
+        "783c4c3e4cbe4fb8fe3f0e4c106adc2a084db242c7880cfb3937cefe36a79fbb"
+      ]
+    },
+    "complete_human": {
+      "samples": 6,
+      "sites_or_union_intervals": 1500,
+      "missing_cells": 0,
+      "exact_file_sha256": "5e1a207024b137c3014e64040c1d6ef64c6480cbe95597a187d8327ba3d5a96b",
+      "input_sha256": [
+        "c1825f5749644098ad5ac06e54e295af774f167494f5705afa283211f45e6aef",
+        "c410ecd2ea787bce3502e7c6457e103d9c7d7515de6db6cfcba48a685bd10bc7",
+        "63b88a40eba7d0ee67ec561f2c2087d3f1f9c36335ca268ae4b51d9786ec6932",
+        "7bc813d9552b720f729f37944d08fd6a1238f97a7bf87dfd9f4d9f3ab490d3ea",
+        "4a1f26dedfeaa42bf0fcbd99330c9a1cb56b869fffc5d4cb6e7b558cdf41c3c0",
+        "cbfaf66780f039cd1bc363454e0b8e6faab8ccfc21fdfab75fb1cdc16c849ed8"
+      ]
+    }
+  },
+  "filter": {
+    "discover-default": {
+      "compared": 314,
+      "retained": 22,
+      "original_wrapper_exit": 0,
+      "original_pdf_written": true,
+      "filtered_sha256": "13216e31a67d78291ecbbde67763782d3f7e6385ce0dae681e10793f278e9f34",
+      "differences_sha256": "76b9a2fc8c756d9e99f3c57fa372167a0b20214b85862a10705956f082a096af",
+      "source_calls_sha256": "6bd4c65204a7160c29bfe47e9e354a40143949ef4fa75925b96ed84ccc940e9d"
+    },
+    "discover-inclusive": {
+      "compared": 314,
+      "retained": 314,
+      "original_wrapper_exit": 0,
+      "original_pdf_written": true,
+      "filtered_sha256": "82cca44e8d71761bd705dfeb95ad32c308f42a517174e36ce611ad541973fd63",
+      "differences_sha256": "cdb9936f6fe35761934fffa01cc0bed9a35863be4a95e990c40c3d056739bc34",
+      "source_calls_sha256": "6bd4c65204a7160c29bfe47e9e354a40143949ef4fa75925b96ed84ccc940e9d"
+    },
+    "regions-default": {
+      "compared": 613,
+      "retained": 25,
+      "original_wrapper_exit": 0,
+      "original_pdf_written": true,
+      "filtered_sha256": "20b3e47f8bee7e003cbd1a7264a384d6f38bde511ffdf7cab441d885ede15c49",
+      "differences_sha256": "81d7cda79139991fb209574520987c7ceded3fc54287d4e04433c84914ce8ce6",
+      "source_calls_sha256": "2199c3cc0215be3bebeb347b73047725eb8477d654750caa939f0805798d8801"
+    },
+    "regions-inclusive": {
+      "compared": 613,
+      "retained": 613,
+      "original_wrapper_exit": 0,
+      "original_pdf_written": true,
+      "filtered_sha256": "944de11f9a32052ffe6ae9a74b58b015b87c96c251a87b794b3045c3b6dfb9f4",
+      "differences_sha256": "6555d54d49284f0500863119727fe3247c1d35dd7778bdc29a2fad9f0fdd8336",
+      "source_calls_sha256": "2199c3cc0215be3bebeb347b73047725eb8477d654750caa939f0805798d8801"
+    },
+    "cpg-default": {
+      "compared": 11150,
+      "retained": 0,
+      "original_wrapper_exit": 0,
+      "original_pdf_written": true,
+      "filtered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "differences_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_calls_sha256": "beea432540a4a55f1ad92ed026729ba1fbf691fca4e515df5be11f8b80a8c56a"
+    },
+    "cpg-inclusive": {
+      "compared": 11150,
+      "retained": 11150,
+      "original_wrapper_exit": 0,
+      "original_pdf_written": true,
+      "filtered_sha256": "8a1b8655c91bc1f7d73a8db0c694c8ead1cd1af6fbf34a15584c5e09c73fbabe",
+      "differences_sha256": "0680edc64f584ff6cdd8559e6177366d3b7c28be30c586af8a3b60cb80a281de",
+      "source_calls_sha256": "beea432540a4a55f1ad92ed026729ba1fbf691fca4e515df5be11f8b80a8c56a"
+    }
+  }
+}
