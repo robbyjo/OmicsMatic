@@ -30,6 +30,15 @@ class CiriOriginalTest {
         Files.writeString(log,"Warning: synthetic diagnostic\nCIRI finished its work.\n");var warnings=new ArrayList<String>();CiriOriginal.checkLog(log,0,true,warnings);assertEquals(1,warnings.size());
         Files.writeString(log,"ImportError: missing private runtime dependency\n");assertThrows(VariantScoreAnalysis.Unavailable.class,()->CiriOriginal.checkLog(log,1,false,new ArrayList<>()));
     }
+    @Test void callerYamlReachesOriginalCommandThroughGlobalParser() throws Exception {
+        Path yaml=dir.resolve("reference.yml"), out=dir.resolve("missing-quantifier");
+        Files.writeString(yaml,"name: biological-reference\nreference: {}\n");
+        try(var mute=new PrintStream(OutputStream.nullOutputStream())){
+            assertEquals(3,JLinAlgCli.run(new String[]{"ciri","quantify-original","--reference-config",yaml.toString(),
+                "--ciriquant",dir.resolve("absent-ciriquant").toString(),"--out",out.toString(),"--no-config"},mute,mute));
+        }
+        assertTrue(Files.exists(out.resolve("analysis-status.json")));
+    }
     @Test void missingCallerProducesRecoverableSkip() throws Exception {
         Path out=dir.resolve("result");
         try(var mute=new PrintStream(OutputStream.nullOutputStream())){

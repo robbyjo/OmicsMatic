@@ -14,7 +14,7 @@ final class CiriOriginal {
     static final String HELP = """
         ciri detect-original --sam BWA_MEM.sam --reference genome.fa [--annotation genes.gtf] --out NEW
           [--ciri2 CIRI2.pl --perl perl --stringency high|low|none --min-mapq 10 --max-span 200000 --min-ratio X]
-        ciri quantify-original --left R1.fq[.gz] --right R2.fq[.gz] --config reference.yml --out NEW
+        ciri quantify-original --left R1.fq[.gz] --right R2.fq[.gz] --reference-config reference.yml --out NEW
           [--ciriquant EXEC --prefix sample --bed candidates.bed --bam indexed.bam --rnaser treated.gtf]
           [--anchor 5 --library-type 0|1|2 --no-fsj true|false --no-gene true|false]
         Both take --threads N and --timeout-seconds N. CIRI2 2.0.6 uses original BWA-MEM SAM.
@@ -23,7 +23,7 @@ final class CiriOriginal {
         """;
     private static final Path PREFIX=Path.of(System.getProperty("user.home"),".local","opt","omicsmatic","ciri","1.1.3");
     private static final Set<String> DETECT=Set.of("sam","reference","annotation","ciri2","perl","stringency","min-mapq","max-span","min-ratio");
-    private static final Set<String> QUANT=Set.of("left","right","config","ciriquant","prefix","bed","bam","rnaser","anchor","library-type","no-fsj","no-gene");
+    private static final Set<String> QUANT=Set.of("left","right","reference-config","ciriquant","prefix","bed","bam","rnaser","anchor","library-type","no-fsj","no-gene");
     private CiriOriginal() {}
 
     static int run(String op,String[] args,PrintStream out,PrintStream err) {
@@ -144,8 +144,8 @@ final class CiriOriginal {
                 String exe=command(o,"ciriquant",PREFIX.resolve("bin/omicsmatic-ciriquant"),"CIRIquant");cmd.add(exe);
                 if(launch(List.of(exe,"--version"),stage,version,Math.min(timeout,60))!=0||Files.readAllLines(version).stream().noneMatch(x->x.strip().equals("CIRIquant 1.1.3")))
                     throw new VariantScoreAnalysis.Unavailable("Restore CIRIquant 1.1.3 with its original Python 2 environment. Inspect version.log");
-                if(!o.containsKey("config"))throw new IOException("Supply --config reference.yml");
-                Path cfg=required(Path.of(o.get("config")),"--config reference.yml");
+                if(!o.containsKey("reference-config"))throw new IOException("Supply --reference-config reference.yml");
+                Path cfg=required(Path.of(o.get("reference-config")),"--reference-config reference.yml");
                 manifest.put("config_sha256",FollowupSupport.hash(cfg));cmd.addAll(List.of("--config",config(cfg,stage).toString()));
                 for(String k:List.of("left","right")){
                     boolean gz=o.getOrDefault(k,"").toLowerCase(Locale.ROOT).endsWith(".gz");
