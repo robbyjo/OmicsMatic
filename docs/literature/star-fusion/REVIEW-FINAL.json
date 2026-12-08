@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "original": "STAR-Fusion v1.10.1",
+  "source_commit": "bd4da24434697199c980e5736665dbb1ae525f01",
+  "source_checksums": {
+    "filter_by_min_FFPM.pl": "f9c1d46b368c000a47de13a1ee2689924f69728e5d61bcdff6db7d4bde030b9d",
+    "incorporate_FFPM_into_final_report.pl": "03cac6ea0a83bec0fca0216ffa1af5921966efe84e1ef7c9f6cff13a4a818891"
+  },
+  "compared_to": "final",
+  "profiles": {
+    "1.5": {
+      "files": 60,
+      "prediction_rows": 2050,
+      "filter_profiles": 180,
+      "filters": {
+        "0.1": {
+          "passed": 2050,
+          "failed": 0,
+          "equals_threshold": 604
+        },
+        "0.5": {
+          "passed": 577,
+          "failed": 1473,
+          "equals_threshold": 33
+        },
+        "1": {
+          "passed": 300,
+          "failed": 1750,
+          "equals_threshold": 13
+        }
+      },
+      "legacy_raw_count_ffpm_differences": 0
+    },
+    "1.9.1": {
+      "files": 60,
+      "prediction_rows": 2326,
+      "filter_profiles": 180,
+      "filters": {
+        "0.1": {
+          "passed": 2114,
+          "failed": 212,
+          "equals_threshold": 703
+        },
+        "0.5": {
+          "passed": 460,
+          "failed": 1866,
+          "equals_threshold": 12
+        },
+        "1": {
+          "passed": 224,
+          "failed": 2102,
+          "equals_threshold": 9
+        }
+      },
+      "deposited_ffpm_differences": 0,
+      "fractional_estimate_rows": 680,
+      "component_differs_from_raw": 740,
+      "nominal_20million_matches": 2219,
+      "maximum_absolute_FFPM_difference_from_deposit": 0.0
+    }
+  },
+  "published_cell_line_samples": 60,
+  "library_depth_observations": [
+    {
+      "source_archive": "10.5281/zenodo.13363154",
+      "file": "KPL4.Left.fq.gz",
+      "source": "https://zenodo.org/api/records/13363154/files/KPL4.Left.fq.gz/content",
+      "bytes": 327621380,
+      "md5": "358ae5c7d42bbe4632fe9a1c1c978287",
+      "sha256": "df20ecbeb937d3a6f3f8b42f949294940a055a473dfbc1d902782c50d1cf81ad",
+      "complete_reference_readback": true,
+      "format": "One four-line FASTQ record per fragment in the first mate",
+      "gzip_members": 1,
+      "lines": 27200664,
+      "fragments": 6800166
+    },
+    {
+      "source_archive": "10.5281/zenodo.13363154",
+      "file": "MCF7.Left.fq.gz",
+      "source": "https://zenodo.org/api/records/13363154/files/MCF7.Left.fq.gz/content",
+      "bytes": 405804667,
+      "md5": "4862ea51d35790ec75e98493f04722c4",
+      "sha256": "5985110e88148a9e046eb0ea48fd8e249be4e5c53aa7185a2855c4edd3c8ed7f",
+      "complete_reference_readback": true,
+      "format": "One four-line FASTQ record per fragment in the first mate",
+      "gzip_members": 1,
+      "lines": 33649724,
+      "fragments": 8412431
+    },
+    {
+      "source_archive": "10.5281/zenodo.13363154",
+      "file": "SKBR3.Left.fq.gz",
+      "source": "https://zenodo.org/api/records/13363154/files/SKBR3.Left.fq.gz/content",
+      "bytes": 898125883,
+      "md5": "9de32865d7dce18dcd39a9057bf03193",
+      "sha256": "5ba776d2e5869cc5b195c711192e17781cec38e046e394a7a6378c73606d237a",
+      "complete_reference_readback": true,
+      "format": "One four-line FASTQ record per fragment in the first mate",
+      "gzip_members": 1,
+      "lines": 72582016,
+      "fragments": 18145504
+    },
+    {
+      "source_archive": "10.5281/zenodo.13363154",
+      "file": "G20495.786-O.2.readnames.gz",
+      "source": "https://zenodo.org/api/records/13363154/files/G20495.786-O.2.readnames.gz/content",
+      "bytes": 116791340,
+      "md5": "8adf1eb03b4dee1beda82e693ae25349",
+      "sha256": "90292fefbbbeb26c53247906cdb3c4227a15f8d017586bd66aa9ae34e0353da2",
+      "complete_reference_readback": true,
+      "format": "One fragment name per line",
+      "gzip_members": 1,
+      "lines": 20000000,
+      "fragments": 20000000
+    },
+    {
+      "source_archive": "10.5281/zenodo.13363154",
+      "file": "BT474.Left.fq.gz",
+      "source": "https://zenodo.org/api/records/13363154/files/BT474.Left.fq.gz/content",
+      "bytes": 1067370758,
+      "md5": "38c64e27de7deed75bb443e4e62153fb",
+      "sha256": "1d2425d9aba224105d5f998f964a7f7937dad25a2e0cc6bcd249f3f49e00ebf8",
+      "complete_reference_readback": true,
+      "format": "One four-line FASTQ record per fragment in the first mate",
+      "gzip_members": 1,
+      "lines": 85722056,
+      "fragments": 21430514
+    }
+  ],
+  "fragment_denominator": "One complete deposited FASTQ mate counted for each of four validation lines. A fifth complete deposited read-name list was counted independently; the other processed cell lines used the authors' 20 million paired fragments.",
+  "scored_input_table_rows": 4376,
+  "threshold_tests": 13128,
+  "per_fragment_read_identity": "Abridged tables do not supply the fragment membership needed for the EM assignment step.",
+  "jar_sha256": "d44bea47874515252a85bb3ca57e6f40a8e3a08ac1aec557375c62d4f47ac8fb",
+  "source_native_filter_profiles": 360,
+  "source_native_ffpm_profiles": 60,
+  "all_original_fields_equal": true,
+  "initial_jar_sha256": "55d5805c875425fb93ce83a1ae2f1d82e2e035c6e555afd20b5b31e6fc47d91a",
+  "all_initial_profile_results_identical": true
+}
