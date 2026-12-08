@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "objects": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/P179-ZFHX3-hg19.json",
+      "generation": "1796717033401287",
+      "bytes": 169,
+      "sha256": "a9c430e0c4617520b77a22de809ab7c3e92021f006bbd2baab133693a71cadf3",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10806739.1/mmc1.pdf#page=22",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/P179-ZFHX3-hg19.json#1796717033401287",
+        "P179-ZFHX3-hg19.json"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/P179-ZFHX3-hg38.json",
+      "generation": "1796717189338467",
+      "bytes": 169,
+      "sha256": "7f5b0ea12950edabdddc3585b03b72f1a4ee709e26a7ab48ffcde31a253e98e6",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10806739.1/mmc1.pdf#page=22",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/P179-ZFHX3-hg38.json#1796717189338467",
+        "P179-ZFHX3-hg38.json"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/GRCh38-chr16.fa.gz",
+      "generation": "1796717345346105",
+      "bytes": 24994360,
+      "sha256": "08f8f4248a5772e90ab7425d91e1b0f52580ab6cd737f39fcd39954a193155f4",
+      "source": "https://www.ebi.ac.uk/ena/cram/md5/db2d37c8b7d019caaf2dd64ba3a6f33a",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/GRCh38-chr16.fa.gz#1796717345346105",
+        "GRCh38-chr16.fa.gz"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/GRCh38-chr16.fa.fai",
+      "generation": "1796717492479246",
+      "bytes": 23,
+      "sha256": "5901be5bb03e63da17190157e4a0fabcae36a93777ca10d865faf737f1574257",
+      "source": "samtools faidx on the exact chr16 FASTA",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/GRCh38-chr16.fa.fai#1796717492479246",
+        "GRCh38-chr16.fa.fai"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/S5-distribution.tsv",
+      "generation": "1796717655450809",
+      "bytes": 935,
+      "sha256": "fb71aec7b07272d05253b1c1e000e64393a9436784ae8747dd64ffdd980e5985",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10806739.1/mmc1.pdf#page=21",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/S5-distribution.tsv#1796717655450809",
+        "S5-distribution.tsv"
+      ]
+    }
+  ],
+  "reference_fasta_sha256": "10805380266fa7ae6fc86c3b4bea99068fa36e3ca790a67318ee824533706593",
+  "reference_sequence_M5": "db2d37c8b7d019caaf2dd64ba3a6f33a",
+  "restore_fasta": "gzip -dc GRCh38-chr16.fa.gz > GRCh38-chr16.fa; restore its .fai beside it."
+}
