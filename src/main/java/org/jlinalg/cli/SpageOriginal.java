@@ -17,7 +17,7 @@ final class SpageOriginal {
     static final String HELP = """
         spage original --spatial TSV[.gz] --reference TSV[.gz] --out NEW
           [--mode predict|leave-one-out --genes LIST --n-pv 15 --release upstream|p009
-           --python EXEC --source DIR --seed 0 --cores 1 --timeout-seconds 86400]
+           --python EXEC --source DIR --seed 0 | --rng-state MT19937.json --cores 1 --timeout-seconds 86400]
           Input matrices contain cells in rows, a leading cell_id column and gene-symbol headers.
           Supply normalized expression with consistent gene names and at least 50 reference cells.
           Genes are one per line. Predict defaults to reference-only genes. Leave-one-out defaults
@@ -26,7 +26,7 @@ final class SpageOriginal {
         """;
     private static final Path PREFIX=Path.of(System.getProperty("user.home"),".local","opt","omicsmatic","spage");
     private static final Set<String> OPTIONS=Set.of("spatial","reference","genes","out","mode","release",
-        "n-pv","python","source","seed","cores","timeout-seconds");
+        "n-pv","python","source","seed","rng-state","cores","timeout-seconds");
     private SpageOriginal() {}
     static int run(String op,String[] args,PrintStream out,PrintStream err) {
         if (args.length==1 && args[0].equals("--help")) {out.print(HELP);return 0;}
@@ -41,6 +41,7 @@ final class SpageOriginal {
         String mode=o.getOrDefault("mode","predict"),release=o.getOrDefault("release","upstream");
         if (!Set.of("predict","leave-one-out").contains(mode)) throw new IOException("Use --mode predict or leave-one-out");
         if (!Set.of("upstream","p009").contains(release)) throw new IOException("Use --release upstream or p009");
+        if (o.containsKey("seed") && o.containsKey("rng-state")) throw new IOException("Choose one of --seed and --rng-state");
         int pv=FollowupSupport.integer(o,"n-pv",15,1,Integer.MAX_VALUE);
         int seed=FollowupSupport.integer(o,"seed",0,0,Integer.MAX_VALUE);
         int cores=FollowupSupport.integer(o,"cores",1,1,Integer.MAX_VALUE);
@@ -55,8 +56,8 @@ final class SpageOriginal {
         }
         var script=work.resolve("run.py");
         var cmd=new ArrayList<>(List.of(python,script.toString(),"--mode",mode,"--release",release,"--n-pv",Integer.toString(pv),"--seed",Integer.toString(seed)));
-        for (String key:List.of("spatial","reference","genes")) {
-            if (key.equals("genes") && !o.containsKey(key)) continue;
+        for (String key:List.of("spatial","reference","genes","rng-state")) {
+            if ((key.equals("genes") || key.equals("rng-state")) && !o.containsKey(key)) continue;
             Path file=Path.of(FollowupSupport.required(o,key)).toAbsolutePath().normalize();
             if (!Files.isRegularFile(file)) throw new NoSuchFileException("Restore --"+key+" or specify the correct file");
             if (Files.size(file)==0) throw new IOException("Empty --"+key+" file. Check the expression matrix or gene list");
@@ -65,7 +66,8 @@ final class SpageOriginal {
         Path source=o.containsKey("source")?Path.of(o.get("source")).toAbsolutePath().normalize():PREFIX.resolve(release);
         if (!Files.isRegularFile(source.resolve("SpaGE/main.py"))) throw new VariantScoreAnalysis.Unavailable("Restore the pinned MIT checkout containing SpaGE/main.py and select its root with --source");
         cmd.add("--source");cmd.add(source.toRealPath().toString());
-        manifest.put("release",release);manifest.put("mode",mode);manifest.put("n_pv",pv);manifest.put("seed",seed);manifest.put("cores",cores);
+        manifest.put("release",release);manifest.put("mode",mode);manifest.put("n_pv",pv);manifest.put("cores",cores);
+        if (!o.containsKey("rng-state")) manifest.put("seed",seed);
         try (var in=SpageOriginal.class.getResourceAsStream("/org/jlinalg/spage/run.py")) {
             if (in==null) throw new IOException("Restore the full OmicsMatic JAR with the SpaGE worker");
             Files.copy(in,script);
@@ -95,6 +97,22 @@ final class SpageOriginal {
         for (String file:files) if (!Files.isRegularFile(work.resolve(file))||Files.size(work.resolve(file))==0)
             throw new IOException("Original result missing "+file+". Inspect caller.log");
         for (String note:Files.readAllLines(work.resolve("warnings.txt"))) if (!note.isBlank()) warnings.add("WARNING. "+note);
+        appendRuntimeWarnings(work.getParent().resolve("caller.log"), warnings);
         Files.delete(work.resolve("warnings.txt"));
+    }
+
+    static void appendRuntimeWarnings(Path log, List<String> warnings) throws IOException {
+        int angles = 0, other = 0;
+        try (var lines = Files.newBufferedReader(log)) {
+            String line;
+            while ((line = lines.readLine()) != null) {
+                if (line.contains("principal_vectors.py:") && line.contains("RuntimeWarning: invalid value encountered in arccos")) angles++;
+                else if (line.contains("RuntimeWarning:")) other++;
+            }
+        }
+        if (angles > 0) warnings.add("WARNING. SpaGE reported " + angles + " undefined principal-vector angle calculation(s). "
+            + "The predictor selects vectors using their cosine similarities. Inspect retained_pv in run-summary.tsv and support in diagnostics.tsv.");
+        if (other > 0) warnings.add("WARNING. SpaGE emitted " + other + " additional numerical runtime warning(s). "
+            + "Inspect caller.log and diagnostics.tsv before using the predictions.");
     }
 }

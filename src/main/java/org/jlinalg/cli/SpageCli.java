@@ -14,7 +14,8 @@ final class SpageCli {
             if measured. Inputs have cell_id then gene names; FILE contains one gene per line.
         spage leave-one-out --reference RNA.tsv[.gz] --spatial SPATIAL.tsv[.gz] --n-pv N --out NEW [--genes FILE]
             Hold out each requested shared gene from both PCA panels and refit. Default: all shared genes.
-            Both native predictors use deterministic full PCA and preserve raw transferred values.
+            Both predictors accept --pca-solver auto|full (default auto, historical sklearn policy),
+            and --seed UINT32 (default 0) or --rng-state NUMPY_STATE.json. Raw predictions are preserved.
         spage assemble-clock-input --measured SPATIAL.tsv[.gz] --predictions PREDICTED.tsv[.gz] --genes FILE --out NEW
             Assemble the P009 clock features in the requested order, preferring measured values,
             and set negative values to zero across the assembled matrix.
@@ -46,7 +47,7 @@ final class SpageCli {
         if (rest.length == 1 && rest[0].equals("--help")) {out.print(HELP); return 0;}
         try {
             Set<String> keys = switch (op) {
-                case "predict", "leave-one-out" -> Set.of("reference", "spatial", "n-pv", "out", "genes");
+                case "predict", "leave-one-out" -> Set.of("reference", "spatial", "n-pv", "out", "genes", "pca-solver", "seed", "rng-state");
                 case "evaluate" -> Set.of("measured", "predictions", "out");
                 case "assemble-clock-input" -> Set.of("measured", "predictions", "genes", "out");
                 default -> throw new IllegalArgumentException("Unknown SpaGE operation " + op);

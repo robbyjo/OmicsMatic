@@ -11,7 +11,10 @@ import pandas as pd
 
 def sha(path):
     with path.open("rb") as reader:
-        return hashlib.file_digest(reader, "sha256").hexdigest()
+        digest = hashlib.sha256()
+        for block in iter(lambda: reader.read(2**20), b""):
+            digest.update(block)
+        return digest.hexdigest()
 
 
 def main():

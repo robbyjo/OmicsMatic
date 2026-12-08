@@ -11,15 +11,19 @@ final class SpageModel {
     static final int NEIGHBORS = 50;
     static final double MIN_COSINE = 0.3;
     record Fit(double[][] reference, double[][] spatial, double[] cosines, int retained,
-               boolean ambiguousPcaBoundary) {}
-    private record Basis(RealMatrix vectors, boolean ambiguous) {}
+               boolean ambiguousPcaBoundary, String referenceSolver, String spatialSolver) {}
+    private record Basis(RealMatrix vectors, boolean ambiguous, String solver) {}
 
     static Fit fit(double[][] rna, double[][] spatial, int factors) throws IOException {
+        return fit(rna, spatial, factors, false, new SpageRandomState(0));
+    }
+
+    static Fit fit(double[][] rna, double[][] spatial, int factors, boolean full, SpageRandomState random) throws IOException {
         int p = rna[0].length;
         if (factors < 1 || factors > Math.min(p, Math.min(rna.length, spatial.length)))
             throw new IOException("--n-pv must be between 1 and min(shared genes, reference cells, spatial cells) for every fit");
-        Basis source = pca(rna, factors);
-        Basis target = pca(spatial, factors);
+        Basis source = pca(rna, factors, full, random);
+        Basis target = pca(spatial, factors, full, random);
         RealMatrix cross = source.vectors.transpose().multiply(target.vectors);
         var paired = new SingularValueDecomposition(cross);
         double[] cosines = paired.getSingularValues();
@@ -30,10 +34,10 @@ final class SpageModel {
         // invariant to orthonormal basis changes in either selected PCA space.
         double[][] weights = source.vectors.multiply(paired.getU().getSubMatrix(0, factors-1, 0, retained-1)).getData();
         return new Fit(project(rna, weights), project(spatial, weights), cosines, retained,
-                source.ambiguous || target.ambiguous);
+                source.ambiguous || target.ambiguous, source.solver, target.solver);
     }
 
-    private static Basis pca(double[][] data, int k) {
+    private static Basis pca(double[][] data, int k, boolean full, SpageRandomState random) {
         // sklearn centers even a z-scored input; projections use the original z-scores.
         int n = data.length, p = data[0].length;
         double[] mean = new double[p];
@@ -41,11 +45,20 @@ final class SpageModel {
         for (int j = 0; j < p; j++) mean[j] /= n;
         double[][] centered = new double[n][p];
         for (int i = 0; i < n; i++) for (int j = 0; j < p; j++) centered[i][j] = data[i][j] - mean[j];
-        var svd = new SingularValueDecomposition(new Array2DRowRealMatrix(centered, false));
-        double[] d = svd.getSingularValues();
+        var x = new Array2DRowRealMatrix(centered, false);
+        boolean randomized = !full && SpageRandomizedPca.selected(n, p, k);
+        RealMatrix basis;
+        double[] d;
+        if (randomized) {
+            var fit = SpageRandomizedPca.fit(x, k, random);
+            basis = fit.loadings(); d = fit.singularValues();
+        } else {
+            var svd = new SingularValueDecomposition(x);
+            basis = svd.getV().getSubMatrix(0, p-1, 0, k-1); d = svd.getSingularValues();
+        }
         double tolerance = Math.ulp(d[0]) * Math.max(n, p);
         boolean ambiguous = (k < d.length && d[k-1] - d[k] <= tolerance) || (k < p && d[k-1] <= tolerance);
-        return new Basis(svd.getV().getSubMatrix(0, p-1, 0, k-1), ambiguous);
+        return new Basis(basis, ambiguous, randomized ? "randomized" : "full");
     }
 
     private static double[][] project(double[][] x, double[][] weights) {

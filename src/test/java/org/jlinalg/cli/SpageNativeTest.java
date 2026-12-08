@@ -58,6 +58,29 @@ final class SpageNativeTest {
         assertThrows(IOException.class, () -> SpageModel.fit(rna, new double[][]{{0,2},{0,-2},{1,0},{-1,0}}, 1));
     }
 
+    @Test void historicalRandomizedPcaMatchesNumpyAndSklearnInBothOrientations() {
+        SpageRandomState rng = new SpageRandomState(0);
+        assertEquals(1.764052345967664, rng.normal(), 1e-14);
+        assertEquals(.4001572083672233, rng.normal(), 1e-14);
+        assertFalse(SpageRandomizedPca.selected(500, 33, 15));
+        assertTrue(SpageRandomizedPca.selected(501, 33, 15));
+        assertFalse(SpageRandomizedPca.selected(501, 33, 30));
+        assertRandomized(51,37,8,12.327993840595372,.25267238300591927,.01822533868534874,.024351478558319158);
+        assertRandomized(37,51,3,12.415137409961309,.025433936696305264,-.012891542676185481,-.07236677505170913);
+    }
+
+    private static void assertRandomized(int n, int p, int k, double first, double p00, double p10, double p23) {
+        var rng = new SpageRandomState(5);
+        double[][] x = new double[n][p];
+        for (double[] row : x) for (int j=0; j<p; j++) row[j]=rng.normal();
+        var fit = SpageRandomizedPca.fit(new org.apache.commons.math3.linear.Array2DRowRealMatrix(x,false), k, new SpageRandomState(42));
+        var projector = fit.loadings().multiply(fit.loadings().transpose());
+        assertEquals(first, fit.singularValues()[0], 1e-11);
+        assertEquals(p00, projector.getEntry(0,0), 1e-11);
+        assertEquals(p10, projector.getEntry(1,0), 1e-11);
+        assertEquals(p23, projector.getEntry(2,3), 1e-11);
+    }
+
     private String matrix(String name, int n, boolean reference, boolean changeTarget) throws IOException {
         var s = new StringBuilder("cell_id\tZ\tA\tB\tG" + (reference ? "\tMissing" : "") + "\n");
         for (int i=0; i<n; i++) {

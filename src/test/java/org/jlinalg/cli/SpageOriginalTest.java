@@ -35,4 +35,22 @@ class SpageOriginalTest {
             assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("FAIL2"));
         }
     }
+    @Test void reportsNumericalWarningsWithoutExposingLocalLogDetails() throws Exception {
+        var log = temp.resolve("caller.log");
+        Files.writeString(log, "principal_vectors.py:165: RuntimeWarning: invalid value encountered in arccos\n"
+            + "main.py:12: RuntimeWarning: example-cell-private-detail\n"
+            + "optional.py:99: DeprecationWarning: deprecated argument\n");
+        var notes = new java.util.ArrayList<String>();
+        SpageOriginal.appendRuntimeWarnings(log, notes);
+        assertEquals(2, notes.size());
+        assertTrue(notes.get(0).contains("1 undefined"));
+        assertTrue(notes.get(1).contains("1 additional"));
+        assertFalse(notes.toString().contains("example-cell-private-detail"));
+    }
+    @Test void rejectsExplicitSeedAlongsideRandomState() throws Exception {
+        var output = temp.resolve("ambiguous-random-state");
+        assertEquals(2, SpageOriginal.run("original",new String[]{"--seed","0","--rng-state","state.json",
+            "--out",output.toString()},System.out,System.err));
+        assertTrue(Files.readString(output.resolve("WARNINGS.md")).contains("Choose one"));
+    }
 }

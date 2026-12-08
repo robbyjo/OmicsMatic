@@ -13,6 +13,17 @@ final class SpagePrediction {
                         Map<String,Object> manifest, List<String> warnings) throws IOException {
         Path ref = SpageCli.input(options, "reference", manifest), query = SpageCli.input(options, "spatial", manifest);
         int pv = Integer.parseInt(FollowupSupport.required(options, "n-pv"));
+        String solver = options.getOrDefault("pca-solver", "auto");
+        if (!Set.of("auto", "full").contains(solver)) throw new IOException("Choose --pca-solver auto or full");
+        if (options.containsKey("seed") && options.containsKey("rng-state")) throw new IOException("Supply either --seed or --rng-state");
+        SpageRandomState initial;
+        if (options.containsKey("rng-state")) {
+            initial = SpageRandomState.read(SpageCli.input(options, "rng-state", manifest));
+        } else {
+            long seed = Long.parseLong(options.getOrDefault("seed", "0"));
+            initial = new SpageRandomState(seed);
+            manifest.put("seed", seed);
+        }
         var rnaGenes = SpageMatrix.header(ref);
         var spatialSet = new HashSet<>(SpageMatrix.header(query));
         var common = rnaGenes.stream().filter(spatialSet::contains).sorted(UNICODE).toList();
@@ -35,7 +46,7 @@ final class SpagePrediction {
         double[][] results = new double[cells][targets.size()];
         int fits = holdout ? targets.size() : 1;
         long empty = 0, undefined = 0, ties = 0, missing = 0;
-        try (var alignment = VariantScoreAnalysis.output(dir, "alignment.tsv", "fit", "shared_genes", "pv", "cosine", "retained");
+        try (var alignment = VariantScoreAnalysis.output(dir, "alignment.tsv", "fit", "shared_genes", "pv", "cosine", "retained", "reference_solver", "spatial_solver");
              var diagnostics = VariantScoreAnalysis.output(dir, "neighbors-summary.tsv", "fit", "cell_id", "eligible_neighbors", "boundary_tie", "undefined_weights")) {
             for (int f = 0; f < fits; f++) {
                 String name = holdout ? targets.get(f) : "joint";
@@ -43,11 +54,11 @@ final class SpagePrediction {
                 if (pv < 1 || pv > Math.min(panel.size(), Math.min(cells, source.cells().size())))
                     throw new IOException("Invalid --n-pv for " + name + ". Choose 1 through min(shared training genes, reference cells, spatial cells)");
                 int[] cols = panel.stream().mapToInt(index::get).toArray();
-                var model = SpageModel.fit(source.standardized(cols), spatial.standardized(cols), pv);
+                var model = SpageModel.fit(source.standardized(cols), spatial.standardized(cols), pv, solver.equals("full"), initial.copy());
                 if (model.ambiguousPcaBoundary())
                     warnings.add("Fit " + name + " ends at a tied or null PCA component. The selected subspace can vary by solver.");
                 for (int k = 0; k < pv; k++)
-                    alignment.printRecord(name, panel.size(), k+1, model.cosines()[k], k < model.retained());
+                    alignment.printRecord(name, panel.size(), k+1, model.cosines()[k], k < model.retained(), model.referenceSolver(), model.spatialSolver());
                 int[] predicted = holdout ? new int[]{targetColumns[f]} : targetColumns;
                 for (int i = 0; i < cells; i++) {
                     var row = SpageModel.transfer(model.reference(), model.spatial()[i], source.values(), predicted);
@@ -65,7 +76,7 @@ final class SpagePrediction {
         if (ties != 0) warnings.add(ties + " cell-fits tied at the 50th neighbor. Native selection uses input order at exact ties; compare with spage original when tied membership matters.");
         if (missing != 0) warnings.add(missing + " nonfinite predictions are recorded as NA. Inspect reference target expression and neighbor diagnostics.");
         write(dir, "predictions.tsv", spatial.cells(), targets, results);
-        manifest.put("pca_solver", "deterministic-full-svd");
+        manifest.put("pca_solver_policy", solver.equals("full") ? "full" : "scikit-learn-0.24-and-1.2-auto");
         manifest.put("requested_principal_vectors", pv);
         manifest.put("minimum_pv_cosine_exclusive", SpageModel.MIN_COSINE);
         manifest.put("neighbors", SpageModel.NEIGHBORS);

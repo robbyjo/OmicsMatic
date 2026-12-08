@@ -4,6 +4,8 @@ import csv
 import gzip
 import hashlib
 import importlib.metadata
+import json
+import math
 import sys
 import traceback
 import warnings
@@ -19,6 +21,20 @@ class Invalid(Exception):
 
 class Unavailable(Exception):
     pass
+
+def random_state(path):
+    import numpy as np
+    try:
+        with open(path,encoding="utf-8-sig") as f:state=json.load(f)
+        keys=state["keys"];pos=state["pos"];cached=state["cached_gaussian"];has=state["has_gauss"]
+        if not (state["bit_generator"]=="MT19937" and isinstance(keys,list) and len(keys)==624
+                and all(type(k) is int and 0<=k<=4294967295 for k in keys)
+                and type(pos) is int and 0<=pos<=624 and type(has) is int and has in (0,1)
+                and type(cached) in (float,int) and math.isfinite(cached)):
+            raise ValueError
+        return ("MT19937",np.asarray(keys,dtype=np.uint32),pos,has,float(cached))
+    except (KeyError,ValueError,TypeError,OverflowError) as e:
+        raise Invalid("Use a NumPy MT19937 --rng-state JSON with 624 unsigned 32-bit keys, pos 0..624, has_gauss 0/1 and finite cached_gaussian") from e
 
 def opening(path):
     return gzip.open(path,"rt",encoding="utf-8-sig",newline="") if str(path).endswith(".gz") else open(path,encoding="utf-8-sig",newline="")
@@ -65,6 +81,7 @@ def run(a):
         raise Invalid("Select distinct reference gene symbols, one per line, with at least one target")
     if a.mode=="leave-one-out" and set(targets)-set(shared):
         raise Invalid("Leave-one-out requires each requested gene in both matrices")
+    state=random_state(a.rng_state) if a.rng_state else None
     notes=[];metrics=[];profiles=[]
     if a.mode=="predict" and set(targets)&set(shared):
         notes.append("Some prediction targets were also used to align the matrices. Use --mode leave-one-out to assess held-out accuracy.")
@@ -96,7 +113,8 @@ def run(a):
                     observed["distances"]=frame.f_locals["distances"]
                     observed["pv"]=int(frame.f_locals["Effective_n_pv"])
                 return capture
-            np.random.seed(a.seed)
+            if state is None:np.random.seed(a.seed)
+            else:np.random.set_state(state)
             prev=sys.gettrace()
             try:
                 sys.settrace(capture)
@@ -143,7 +161,7 @@ def run(a):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    for k in ("spatial","reference","genes","mode","release","source"):p.add_argument("--"+k)
+    for k in ("spatial","reference","genes","mode","release","source","rng-state"):p.add_argument("--"+k)
     p.add_argument("--seed",type=int);p.add_argument("--n-pv",type=int)
     try:run(p.parse_args())
     except (Unavailable,ImportError) as e:
