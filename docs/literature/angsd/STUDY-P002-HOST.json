@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "paper": "P002",
+  "human_pipeline": "nf-core/eager v2.3.4",
+  "human_pipeline_commit": "10bfbdff86607f816c4e1819e8ede0f5f00ea2ac",
+  "source_url": "https://raw.githubusercontent.com/nf-core/eager/10bfbdff86607f816c4e1819e8ede0f5f00ea2ac/main.nf",
+  "full_source_sha256": "3f2408284817cf1c4e81055b41bc448100d43a441ff15a4523625384e58e67ed",
+  "source_command_lines": [
+    [
+      2616,
+      "angsd -i ${input} -r ${params.contamination_chrom_name}:5000000-154900000 -doCounts 1 -iCounts 1 -minMapQ 30 -minQ 30 -out ${libraryid}.doCounts"
+    ],
+    [
+      2617,
+      "contamination -a ${libraryid}.doCounts.icnts.gz -h ${projectDir}/assets/angsd_resources/HapMapChrX.gz 2> ${libraryid}.X.contamination.out"
+    ]
+  ],
+  "human_command_excerpt_sha256": "ade9034e435b819a77d9abb32824a2f0e675d316b1568484c85f7cf2475944d2",
+  "angsd_release_reported": "0.935",
+  "human_assembly": "GRCh37 (hg19)",
+  "source_interval": "5000000-154900000",
+  "minimum_mapping_quality": 30,
+  "minimum_base_quality": 30,
+  "wrapper_sha256": "4509a88f0e8fcbd408a308ddad11439eea328c621509685c772d5722bc77350c",
+  "reported_by_eager": [
+    "Method1 MOM and ML with SE",
+    "Method2 MOM and ML with SE"
+  ],
+  "matched_panel_sha256": "ac4e7f8a3d3600662edd8b3e4de54f7d2cf854bff114bc96e534c6a50d9cabf4",
+  "host_males_reported": 4,
+  "reported_contamination": "0.0 \u00b1 0.0 for all analysed individuals",
+  "source_reported_estimator_or_informative_sites": "Not specified in the article.",
+  "archive_metadata_url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=PRJEB62879",
+  "archive_metadata_sha256": "b0fd449f70b39efba9e4ebeb3866cedc7aee22cf6c50c1be53f2a539104486ef",
+  "archive_runs": 26,
+  "human_taxonomy_rows": 0,
+  "original_file_records": 46,
+  "explicit_X_file_rows": 0,
+  "run_metadata_sha256": "a2d1e0026971568e2df1303df3f2e0bd58dcb186d1bb9b5b909e6ce1c722a06d",
+  "source_metadata": "NCBI SRA metadata for the mirrored ENA project; original submitted filenames only",
+  "replay_status": "SKIPPED",
+  "reason": "The study archive has no separately identified human chromosome-X input. Only catalog metadata were examined. Exact human intermediate counts and ANGSD report files were unavailable."
+}

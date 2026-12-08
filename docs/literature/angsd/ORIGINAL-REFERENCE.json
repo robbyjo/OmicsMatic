@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "objects": {
+    "RES/HapMapChrX.gz": {
+      "bytes": 488069,
+      "sha256": "ac4e7f8a3d3600662edd8b3e4de54f7d2cf854bff114bc96e534c6a50d9cabf4",
+      "generation": "gs://fhs-data/joehanes/omicsmatic/references/angsd/upstream/fe3546fd4a8cb1f7462799b38b0aac620ca40fe0/HapMapChrX.gz#1796769119084407",
+      "full_readback": true,
+      "source": "https://raw.githubusercontent.com/ANGSD/angsd/fe3546fd4a8cb1f7462799b38b0aac620ca40fe0/RES/HapMapChrX.gz"
+    },
+    "RES/chrX.unique.gz": {
+      "bytes": 820471,
+      "sha256": "82d3ae93a2a573e47241e24c45e044e680a84bfaed8cf4f979357c292a18117d",
+      "generation": "gs://fhs-data/joehanes/omicsmatic/references/angsd/upstream/fe3546fd4a8cb1f7462799b38b0aac620ca40fe0/chrX.unique.gz#1796769228206382",
+      "full_readback": true,
+      "source": "https://raw.githubusercontent.com/ANGSD/angsd/fe3546fd4a8cb1f7462799b38b0aac620ca40fe0/RES/chrX.unique.gz"
+    },
+    "RES/map100.chrX.gz": {
+      "bytes": 820495,
+      "sha256": "13a11164afffdfb55ba10756fbaa0334e42288f526696a216508bab53977fe30",
+      "generation": "gs://fhs-data/joehanes/omicsmatic/references/angsd/upstream/fe3546fd4a8cb1f7462799b38b0aac620ca40fe0/map100.chrX.gz#1796769397512248",
+      "full_readback": true,
+      "source": "https://raw.githubusercontent.com/ANGSD/angsd/fe3546fd4a8cb1f7462799b38b0aac620ca40fe0/RES/map100.chrX.gz"
+    },
+    "RES/hapMapCeuXlift.map.gz": {
+      "bytes": 543184,
+      "sha256": "7c064af1a0b62c29244f0ed7521ef34091f577cc110363b823c169ab5313e2b5",
+      "generation": "gs://fhs-data/joehanes/omicsmatic/references/angsd/upstream/fe3546fd4a8cb1f7462799b38b0aac620ca40fe0/hapMapCeuXlift.map.gz#1796769567396834",
+      "full_readback": true,
+      "source": "https://raw.githubusercontent.com/ANGSD/angsd/fe3546fd4a8cb1f7462799b38b0aac620ca40fe0/RES/hapMapCeuXlift.map.gz"
+    },
+    "HG00096.bam": {
+      "bytes": 2850650,
+      "sha256": "15bd745ddf27885fd577440032db9821a10df60a1d58d2898d96b4fd958732c9",
+      "generation": "gs://fhs-data/joehanes/omicsmatic/references/angsd/1000g/grch37-X-20000001-21000000/HG00096.bam#1796769640493990",
+      "full_readback": true,
+      "source": {
+        "source_bam": "https://1000genomes.s3.amazonaws.com/phase3/data/HG00096/alignment/HG00096.mapped.ILLUMINA.bwa.GBR.low_coverage.20120522.bam",
+        "source_index": "https://1000genomes.s3.amazonaws.com/phase3/data/HG00096/alignment/HG00096.mapped.ILLUMINA.bwa.GBR.low_coverage.20120522.bam.bai",
+        "source_metadata": {
+          "": {
+            "bytes": 15601108255,
+            "etag": "\"efd6d57b0f27974f6845f4e67a99c1a6-117\""
+          },
+          ".bai": {
+            "bytes": 8747040,
+            "etag": "\"5fba078730ee3090dcc1a3c794c246e9\""
+          }
+        },
+        "source_index_sha256": "4476a680a380cf3937f0e10378efdb92dc5501722bd30525bff452c442f1fb33",
+        "region": "X:20000001-21000000",
+        "panel": "https://1000genomes.s3.amazonaws.com/release/20130502/integrated_call_samples_v3.20130502.ALL.panel",
+        "extraction": "samtools view --no-PG -b -o OUT.bam -X SOURCE.bam SOURCE.bai X:20000001-21000000; samtools index OUT.bam"
+      }
+    },
+    "HG00096.bam.bai": {
+      "bytes": 11344,
+      "sha256": "265ed6c52f8aeeef6a0e9a4ee8af7b8fd090171abc2b2ca10d6cf7923e728066",
+      "generation": "gs://fhs-data/joehanes/omicsmatic/references/angsd/1000g/grch37-X-20000001-21000000/HG00096.bam.bai#1796769793606687",
+      "full_readback": true,
+      "source": {
+        "source_bam": "https://1000genomes.s3.amazonaws.com/phase3/data/HG00096/alignment/HG00096.mapped.ILLUMINA.bwa.GBR.low_coverage.20120522.bam",
+        "source_index": "https://1000genomes.s3.amazonaws.com/phase3/data/HG00096/alignment/HG00096.mapped.ILLUMINA.bwa.GBR.low_coverage.20120522.bam.bai",
+        "source_metadata": {
+          "": {
+            "bytes": 15601108255,
+            "etag": "\"efd6d57b0f27974f6845f4e67a99c1a6-117\""
+          },
+          ".bai": {
+            "bytes": 8747040,
+            "etag": "\"5fba078730ee3090dcc1a3c794c246e9\""
+          }
+        },
+        "source_index_sha256": "4476a680a380cf3937f0e10378efdb92dc5501722bd30525bff452c442f1fb33",
+        "region": "X:20000001-21000000",
+        "panel": "https://1000genomes.s3.amazonaws.com/release/20130502/integrated_call_samples_v3.20130502.ALL.panel",
+        "extraction": "samtools view --no-PG -b -o OUT.bam -X SOURCE.bam SOURCE.bai X:20000001-21000000; samtools index OUT.bam"
+      }
+    },
+    "NA12889.bam": {
+      "bytes": 4302801,
+      "sha256": "fec2e19f6dd75b9b3fdb74afa6d17c8633de27e8a1eae231825ea1d47b59aa99",
+      "generation": "gs://fhs-data/joehanes/omicsmatic/references/angsd/1000g/grch37-X-20000001-21000000/NA12889.bam#1796769858251705",
+      "full_readback": true,
+      "source": {
+        "source_bam": "https://1000genomes.s3.amazonaws.com/phase3/data/NA12889/alignment/NA12889.mapped.ILLUMINA.bwa.CEU.low_coverage.20130415.bam",
+        "source_index": "https://1000genomes.s3.amazonaws.com/phase3/data/NA12889/alignment/NA12889.mapped.ILLUMINA.bwa.CEU.low_coverage.20130415.bam.bai",
+        "source_metadata": {
+          "": {
+            "bytes": 23569211682,
+            "etag": "\"fe5778392929541efc429fed9703bcbc-176\""
+          },
+          ".bai": {
+            "bytes": 8819152,
+            "etag": "\"0a7573be7b7dfcd4a83d660027e6b3e8\""
+          }
+        },
+        "source_index_sha256": "cb6d93fa4a65b0e90ab3ab614c6488a08b3b05761c17cc63215f90b8af59c858",
+        "region": "X:20000001-21000000",
+        "panel": "https://1000genomes.s3.amazonaws.com/release/20130502/integrated_call_samples_v3.20130502.ALL.panel",
+        "extraction": "samtools view --no-PG -b -o OUT.bam -X SOURCE.bam SOURCE.bai X:20000001-21000000; samtools index OUT.bam"
+      }
+    },
+    "NA12889.bam.bai": {
+      "bytes": 12688,
+      "sha256": "e6e0e71e1e10ad384f86ba3f9a08fbad1cab948d4ebc94460cfa74ea0d27a4cd",
+      "generation": "gs://fhs-data/joehanes/omicsmatic/references/angsd/1000g/grch37-X-20000001-21000000/NA12889.bam.bai#1796770034039895",
+      "full_readback": true,
+      "source": {
+        "source_bam": "https://1000genomes.s3.amazonaws.com/phase3/data/NA12889/alignment/NA12889.mapped.ILLUMINA.bwa.CEU.low_coverage.20130415.bam",
+        "source_index": "https://1000genomes.s3.amazonaws.com/phase3/data/NA12889/alignment/NA12889.mapped.ILLUMINA.bwa.CEU.low_coverage.20130415.bam.bai",
+        "source_metadata": {
+          "": {
+            "bytes": 23569211682,
+            "etag": "\"fe5778392929541efc429fed9703bcbc-176\""
+          },
+          ".bai": {
+            "bytes": 8819152,
+            "etag": "\"0a7573be7b7dfcd4a83d660027e6b3e8\""
+          }
+        },
+        "source_index_sha256": "cb6d93fa4a65b0e90ab3ab614c6488a08b3b05761c17cc63215f90b8af59c858",
+        "region": "X:20000001-21000000",
+        "panel": "https://1000genomes.s3.amazonaws.com/release/20130502/integrated_call_samples_v3.20130502.ALL.panel",
+        "extraction": "samtools view --no-PG -b -o OUT.bam -X SOURCE.bam SOURCE.bai X:20000001-21000000; samtools index OUT.bam"
+      }
+    }
+  },
+  "restore": "Download each generation with gcloud storage cp, then verify the recorded SHA-256."
+}
