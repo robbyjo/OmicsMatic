@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "jar_sha256": "97434d5728adcff85e96e68752601c7202df1dcf61b0b62c1a9df6248581b8d1",
+  "heap_per_java_process": "512 MiB",
+  "groups": {
+    "positive_loci": {
+      "status": "PASS",
+      "counts": {
+        "histogram_bins": 1810805,
+        "read_observations": 8138461,
+        "genotypes": 146296,
+        "table_fields": 2779624,
+        "CALLED": 146282,
+        "NO_CALL": 14
+      },
+      "source_files": 293,
+      "no_call_warning": true
+    },
+    "negative_loci": {
+      "status": "PASS",
+      "counts": {
+        "histogram_bins": 859385,
+        "read_observations": 7761805,
+        "genotypes": 145379,
+        "table_fields": 2762201,
+        "CALLED": 145378,
+        "NO_CALL": 1
+      },
+      "source_files": 291,
+      "no_call_warning": true
+    },
+    "HG002": {
+      "status": "PASS",
+      "counts": {
+        "histogram_bins": 6308801,
+        "read_observations": 20923969,
+        "genotypes": 573874,
+        "table_fields": 10903606,
+        "CALLED": 570866,
+        "NO_CALL": 3008
+      },
+      "source_files": 1,
+      "no_call_warning": true
+    }
+  },
+  "paired": {
+    "status": "PASS",
+    "repeat_records": 7,
+    "small_variant_records": 6,
+    "raw_json_sha256": "704d0cd12d1a16577fe966f67ea32c8dc06d8bdb2f62bbe775ccf77aad4c135c",
+    "raw_vcf_sha256": "603a0fc60b19160a0673bd66e1632d3eea90d51941b1a289fa5d3fc7294610f3",
+    "source": "Independent original v5 run on HG002 NIST 2 x 250 paired reads. Exact repeat allele fields verified by BCFtools and both native input routes."
+  },
+  "science_scope": "Direct reconstruction of all native repeat and support tables, per-variant and per-histogram numerical comparisons to the original data, independently extracted actual VCF arithmetic on the regional HG002 experiment, and rechecked no-call reporting."
+}
