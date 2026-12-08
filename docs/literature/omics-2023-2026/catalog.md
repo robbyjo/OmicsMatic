@@ -1,3 +1,17 @@
+# READv2 relatedness estimates in ancient human genomes
+
+250 papers · 595 named tools · 383 validated families (135 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 191 missing labels.
+
+Java computes READv2 pairwise mismatch from diploid or pseudo-haploid genotypes, estimates kinship and uncertainty, and distinguishes siblings from parent–offspring among eligible first-degree pairs. The upstream adapter runs READv2 release 2.1.1 in Python. In the method paper’s Gurgy cohort, the native classifier recovered every published degree and subtype for 4,371 pairs among 94 people. The 87 first-degree pairs comprised 41 siblings, 41 parent–offspring and five unresolved pairs. P071 reports pairwise READv2 results in Supplementary Table 3 and uses lcMLkin, KIN and ancIBD for separate comparisons. The public OMIX007494 deposit contains 207 people. Its three cohorts contained 21, 146 and 40 people. The packaged and original callers matched across all 11,575 pairs at both block sizes. Of 103 uniquely named published rows, 101 agreed in degree and all eight first-degree subtypes agreed. With the published point estimates, the 5 Mb sensitivity analysis matched both published Z scores within 10⁻⁶ for 98 of 102 eligible pairs. The stated 50 Mb protocol matched zero of 102 at that tolerance. The precise historical command remains unknown. A new source audit found 13 previously missing applications of nine tools in P002, P025, P045 and P071. These observations add nine labels to the implementation backlog.
+
+**Warnings and required actions**
+
+Use a SNP-major PLINK BED, BIM and FAM with consistent marker and sample order. Estimate normalization within a comparable population. First-degree subtyping requires at least 10,000 expected mismatches. The 2.1.1 interval labelled as kinship is centered on normalized P0. Convert [lower, upper] to [1 − upper, 1 − lower] for kinship. For SKIP3, restore the PLINK input or install the documented Python dependencies and pass --python to readv2 original. For FAIL2, inspect WARNINGS.md and the caller log before retrying in a fresh directory.
+
+[Command and comparison results](../../literature/readv2/README.md)
+
+---
+
 # IBDseq on measured human pedigrees and ancient genomes
 
 250 papers · 586 named tools · 382 validated families (134 native, 248 upstream) · 3,011 of 3,011 uses reviewed · 183 missing labels.
@@ -3401,6 +3415,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08515-5) · [Pr
 | --- | --- | --- |
 | ADMIXTURE | Estimated ancestry-component proportions for ancient human individuals using continental reference populations and, separately, Indigenous American reference populations; both panel analyses selected K=5 by minimum cross-validation error. | Methods / Human ancestry analyses |
 | AdmixturePlotter | Used AdmixturePlotter alongside ADMIXTURE to compare cross-validation errors and handle ancestry-component results for continental and Indigenous-American panels, both reporting K=5. | Methods / Human ancestry analyses |
+| ANGSD | Estimated nuclear contamination in ancient human males from X-chromosome data within the nf-core/eager workflow. | Methods / Human ancestry analyses |
 | BEAST 2 | The published Methods cite BEAST. This catalog entry records that bibliographic attribution. | Methods (bibliographic citation) |
 | BEDTools | The authors summarized the fraction of each investigated gene covered and plotted the gene-level results. | Methods / Virulence factor analysis |
 | BWA | The human ancestry analysis mapped preprocessed reads to GRCh37 with BWA 0.7.12 and a seed length of 32. A separate historical screening workflow lists BWA 0.7.17. | Methods / Human ancestry analyses |
@@ -3951,7 +3966,9 @@ Nature · 2024-12-12 · [DOI](https://doi.org/10.1038/s41586-024-08420-x) · [Pr
 | Bowtie 2 | Aligned merged reads of at least 30 bp to an HLA reference in local mode. Investigators inspected unambiguous alignments and reconstructed haplotype consensus sequences. | Methods / Y-chromosome and phenotypes |
 | BWA | A named network-aware BWA fork aligned demultiplexed ancient reads to hg19 with study-specific mismatch, gap and seed settings. Library duplicates were handled separately. | Methods / DNA extraction and sequencing |
 | GATK | Realigned indels before calling ancient human genotypes from reads filtered by base quality and length. The authors used a stricter length threshold for error-sensitive analyses. | Methods / Data processing, general filters and genotyping |
+| hapROH | Detected runs of homozygosity at 1240k sites in both low- and high-coverage ancient human genomes. | Methods / Detection of biological kinship and inbreeding |
 | KIN | The authors estimated relationships between ancient individuals using KIN on 1240k capture sites above 0.05× coverage. They analyzed individual bone specimens and then combined libraries from specimens assigned to the same person. They compared all reads to a deaminated subset and tested contamination estimates. | Methods / Detection of biological kinship and inbreeding |
+| leeHom | Merged forward and reverse human sequencing reads during preparation for alignment. | Methods / DNA extraction and sequencing |
 | SAMtools | The ancient human DNA libraries used a MAPQ threshold of 25 and library-specific length cutoffs obtained from a separate analysis. | Methods / Data processing, general filters and genotyping |
 | snpAD | Estimated error rates and genotype frequencies per chromosome with snpAD 0.3.11 and called diploid genotypes on two high-coverage ancient genomes. | Methods / Data processing, general filters and genotyping |
 
@@ -4422,6 +4439,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09811-4) · [Pr
 | ADMIXTURE | Used unsupervised ADMIXTURE 1.3.0 to estimate ancestry components from pseudohaploidized data for K=2..10, reporting 25 iterations for each K. | Methods / Analysis of pseudohaploidized data |
 | BCFtools | Merged per-sample VCFs by chromosome and used annotate with dbSNP 142. Used stats to summarize variants and estimated heterozygosity from heterozygous and total genotype calls. Picard handled genome-build conversion. | Methods / Analysis of complete genomes |
 | BWA | The study used bwa aln against hs37d5. SAMtools merged resequenced libraries before PCR duplicate handling. | Methods / Data processing and authentication |
+| contamMix | Estimated mitochondrial contamination in ancient southern African individuals alongside the Green method. | Methods / Data processing and authentication |
 | HaploGrep 2 | Inferred mitochondrial haplogroups using HaploGrep with PhyloTree Build 17. The Reporting Summary specifies v2.1.16 and the tree release of 18 February 2016. | Methods / Determining sex, uniparental haplogroups |
 | Picard | Lifted per-chromosome, dbSNP-annotated human variants using LiftoverVcf and the UCSC hg19ToHg38 chain. Removed positions that changed chromosomes. | Methods / Analysis of complete genomes |
 | PLINK | Filters and LD-prunes the ancient/modern comparison dataset, uses PLINK --pca for the analysis described as PCoA, and computes ROH for complete genomes. | Methods / Analysis of pseudohaploidized data |
@@ -5027,14 +5045,23 @@ Nature · 2025-11-26 · [DOI](https://doi.org/10.1038/s41586-025-09799-x) · [Pr
 | ADMIXTOOLS2 | Searched for population admixture graphs in R with findGraphs, using both constrained and unconstrained searches. | Methods / Demographic modelling with qpGraph |
 | ADMIXTURE | Estimated individual ancestry using selected present-day comparison populations and 597,573 LD-pruned SNPs. Tested K=2..10 with ten different-seed runs per K and chose K by the lowest CV error. | Methods / Population structure analysis |
 | ancIBD | The authors ran ancIBD on chromosome-merged GLIMPSE2 imputed data from individuals above 0.5× coverage. They counted and summed segments longer than 12 cM to check close kinship. | Methods / Relatedness analyses |
+| ANGSD | Estimated nuclear contamination in male individuals using human X-chromosome data. | Methods / Read alignment and variant calling |
 | BWA | The bam2bam workflow used BWA to map merged reads, with treatment-specific alignment settings for samples without UDG. | Methods / Read alignment and variant calling |
+| contamMix | Estimated mitochondrial contamination by comparing ancient fragments with consensus and present-day human sequences. | Methods / Read alignment and variant calling |
 | GLIMPSE | Imputed low-coverage ancient genomes with GLIMPSE2 before separate ancIBD inference, using the 1000 Genomes Phase 3 panel and explicit mapping/base quality thresholds of 30. Genomes entering imputation had coverage above 0.5x; later IBD interpretation distinguished pairs above 1x from lower-confidence pairs involving 0.5-1x coverage. | Methods / Relatedness analyses |
+| hapCon | Checked male X-chromosome contamination estimates in low-coverage human data. | Methods / Read alignment and variant calling |
 | HaploGrep 2 | Called mitochondrial haplogroups for each individual using HaploGrep2 with PhyloTree Build 17. The authors also checked assignments by a separate method. | Methods / Uniparental haplogroup identification |
+| hapROH | Detected runs of homozygosity in 171 individuals and plotted observed and expected blocks longer than 4 cM. | Methods / ROH |
 | KIN | The authors applied KIN to candidate close relationships in the Huangchengtai subgroup and compared these calls with READ, lcMLkin and IBD sharing from ancIBD. Supplementary Table 3 retains calls, second guesses, likelihood ratios, IBD state fractions, lengths and segment counts. | Methods / Relatedness analyses |
 | lcMLkin | The authors called genotype likelihoods with the lcMLkin SNPbam2vcf.py script at frequency-filtered, LD-pruned variants. lcMLkin estimated k0, k1 and k2 and the coefficient k1/2 + k2 to classify related pairs. | Methods / Relatedness analyses |
+| leeHom | Trimmed adapters and merged read pairs before human mitochondrial and nuclear alignment. | Methods / Read alignment and variant calling |
+| mtPhyl | Constructed a mitochondrial phylogeny to check and refine human haplogroup assignments. | Methods / Uniparental haplogroup identification |
+| PHYLIP | Used the consense program to summarize branches across 1,000 bootstrap trees from the two-migration TreeMix model. | Methods / Treemix analysis |
 | PLINK | LD-prunes SNP panels with 200-variant windows and step 25, using r2 thresholds 0.4 for population ancestry analysis and 0.5 for the reference panel used by genotype-likelihood relatedness analysis. | Methods / Population structure analysis |
-| READ | READ v.2 estimated pairwise P0 across the genome, normalized by the median for each analysis group. The authors used a block jackknife to estimate uncertainty and a separate window width to distinguish siblings from parent–offspring pairs. | Methods / Relatedness analyses |
+| PMDtools | Selected damage-bearing human fragments for 12 individuals with estimated contamination above 5% before downstream human genetic analysis. | Methods / Read alignment and variant calling |
+| READ | P071 used READv2 to estimate relatedness across ancient Shimao genomes from the normalized pairwise mismatch rate. Median normalization within the three cohorts, a 50 Mb block jackknife and 20 Mb windows supported kinship estimates and first-degree subtyping. | Methods / Relatedness analyses |
 | smartpca | Built PCA axes from selected present-day Human Origins populations and projected ancient individuals using lsqproject YES, numoutlieriter 0 and shrinkmode YES. | Methods / Population structure analysis |
+| TreeMix | Fitted population trees with zero to seven migration events, bootstrapped the two-migration model, and visualized trees and residuals. | Methods / Treemix analysis |
 
 XML SHA-256: `0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 

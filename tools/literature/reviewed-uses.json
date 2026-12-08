@@ -52882,16 +52882,28 @@
       "doi": "10.1038/s41586-025-09799-x",
       "tool_id": "read-kinship",
       "analysis_role": "Estimate close kinship from normalized pairwise mismatches",
-      "use_summary": "READ v.2 estimated pairwise P0 across the genome, normalized by the median for each analysis group. The authors used a block jackknife to estimate uncertainty and a separate window width to distinguish siblings from parent–offspring pairs.",
-      "implementation_scope_note": "The paper separates the whole-genome estimate, 50-Mbp jackknife blocks and 20-Mbp relationship-discrimination windows. The READ runtime awaits qualification.",
+      "use_summary": "P071 used READv2 to estimate relatedness across ancient Shimao genomes from the normalized pairwise mismatch rate. Median normalization within the three cohorts, a 50 Mb block jackknife and 20 Mb windows supported kinship estimates and first-degree subtyping.",
+      "implementation_scope_note": "P071 reports pairwise READv2 results in Supplementary Table 3 and uses lcMLkin, KIN and ancIBD for separate comparisons. The public OMIX007494 deposit contains 207 people. Its three cohorts contained 21, 146 and 40 people. The packaged and original callers matched across all 11,575 pairs at both block sizes. Of 103 uniquely named published rows, 101 agreed in degree and all eight first-degree subtypes agreed. With the published point estimates, the 5 Mb sensitivity analysis matched both published Z scores within 10⁻⁶ for 98 of 102 eligible pairs. The stated 50 Mb protocol matched zero of 102 at that tolerance. The precise historical command remains unknown.",
       "evidence_paragraph_sha256": "0a2ef8e155c0dfaa0b2205ef78253c90bf04be3ff3c68754dccf5d9d0713144a",
       "evidence_paragraph_index": 23,
       "evidence_section": "Methods / Relatedness analyses",
       "matched_text": "READ v.2",
       "version_reported_near_name": "2",
       "source_role_qualification": {
-        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
-        "attribution": "study methods"
+        "record": "docs/literature/readv2/SOURCE-ROLES.json",
+        "attribution": "study methods",
+        "role": "Computed genome-wide pairwise mismatch and normalized relatedness within three cohorts, used a 50-Mb block jackknife and a 20-Mb first-degree subtype procedure, and selected unrelated genomes for later population analysis. lcMLkin, KIN and ancIBD provided separate confirmation and extension.",
+        "references": [
+          "CR66"
+        ],
+        "reported_version": "v.2",
+        "qualified_releases": [
+          "2.1.1"
+        ],
+        "methods_paragraphs": [
+          23,
+          25
+        ]
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (article body paragraph 23)",
@@ -57722,6 +57734,308 @@
         "reported_version": null,
         "comparison_version": "2.0.0"
       }
+    },
+    {
+      "tool_id": "leehom",
+      "analysis_role": "Adapter trimming and paired-end consensus",
+      "use_summary": "Merged forward and reverse human sequencing reads during preparation for alignment.",
+      "implementation_scope_note": "The reported applications of leeHom await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / DNA extraction and sequencing",
+      "evidence_paragraph_index": 27,
+      "matched_text": "leeHom",
+      "evidence_paragraph_sha256": "7bd6265f50c4cbbceab42cc9c63533f438fe4d5e228a1c2d8d7a8b8561e45d56",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/ (section: Methods / DNA extraction and sequencing)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          27
+        ]
+      },
+      "pmcid": "PMC11839475",
+      "doi": "10.1038/s41586-024-08420-x",
+      "version_reported": "1.1.5"
+    },
+    {
+      "tool_id": "leehom",
+      "analysis_role": "Adapter trimming and paired-end consensus",
+      "use_summary": "Trimmed adapters and merged read pairs before human mitochondrial and nuclear alignment.",
+      "implementation_scope_note": "The reported applications of leeHom await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / Read alignment and variant calling",
+      "evidence_paragraph_index": 20,
+      "matched_text": "leeHom",
+      "evidence_paragraph_sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          20
+        ]
+      },
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "version_reported": null
+    },
+    {
+      "tool_id": "contammix",
+      "analysis_role": "Mitochondrial contamination estimation",
+      "use_summary": "Estimated mitochondrial contamination in ancient southern African individuals alongside the Green method.",
+      "implementation_scope_note": "The reported applications of contamMix await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / Data processing and authentication",
+      "evidence_paragraph_index": 33,
+      "matched_text": "contamMix",
+      "evidence_paragraph_sha256": "919e7e6b7c1734d5e9737114fd1b24563a1ab0a350d1a9e89bd1105346990866",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872451/ (section: Methods / Data processing and authentication)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          33
+        ]
+      },
+      "pmcid": "PMC12872451",
+      "doi": "10.1038/s41586-025-09811-4",
+      "version_reported": null
+    },
+    {
+      "tool_id": "contammix",
+      "analysis_role": "Mitochondrial contamination estimation",
+      "use_summary": "Estimated mitochondrial contamination by comparing ancient fragments with consensus and present-day human sequences.",
+      "implementation_scope_note": "The reported applications of contamMix await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / Read alignment and variant calling",
+      "evidence_paragraph_index": 20,
+      "matched_text": "ContamMix",
+      "evidence_paragraph_sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          20
+        ]
+      },
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "version_reported": null
+    },
+    {
+      "tool_id": "angsd",
+      "analysis_role": "Nuclear contamination estimation from the human X chromosome",
+      "use_summary": "Estimated nuclear contamination in ancient human males from X-chromosome data within the nf-core/eager workflow.",
+      "implementation_scope_note": "The reported applications of ANGSD await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / Human ancestry analyses",
+      "evidence_paragraph_index": 32,
+      "matched_text": "ANGSD",
+      "evidence_paragraph_sha256": "99934757bff8c500683f39336ea1cce9502bf5dff7d2f2a4df69f5195d1298f1",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/ (section: Methods / Human ancestry analyses)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          32
+        ]
+      },
+      "pmcid": "PMC11964931",
+      "doi": "10.1038/s41586-024-08515-5",
+      "version_reported": "0.935"
+    },
+    {
+      "tool_id": "angsd",
+      "analysis_role": "Nuclear contamination estimation from the human X chromosome",
+      "use_summary": "Estimated nuclear contamination in male individuals using human X-chromosome data.",
+      "implementation_scope_note": "The reported applications of ANGSD await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / Read alignment and variant calling",
+      "evidence_paragraph_index": 20,
+      "matched_text": "ANGSD",
+      "evidence_paragraph_sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          20
+        ]
+      },
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "version_reported": null
+    },
+    {
+      "tool_id": "hapcon",
+      "analysis_role": "Haplotype-based contamination estimation",
+      "use_summary": "Checked male X-chromosome contamination estimates in low-coverage human data.",
+      "implementation_scope_note": "The reported applications of hapCon await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / Read alignment and variant calling",
+      "evidence_paragraph_index": 20,
+      "matched_text": "HapCon",
+      "evidence_paragraph_sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          20
+        ]
+      },
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "version_reported": null
+    },
+    {
+      "tool_id": "pmdtools",
+      "analysis_role": "Postmortem DNA damage filtering",
+      "use_summary": "Selected damage-bearing human fragments for 12 individuals with estimated contamination above 5% before downstream human genetic analysis.",
+      "implementation_scope_note": "The reported applications of PMDtools await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / Read alignment and variant calling",
+      "evidence_paragraph_index": 20,
+      "matched_text": "pmdtools",
+      "evidence_paragraph_sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          20
+        ]
+      },
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "version_reported": "0.60"
+    },
+    {
+      "tool_id": "mtphyl",
+      "analysis_role": "Mitochondrial haplogroup phylogeny",
+      "use_summary": "Constructed a mitochondrial phylogeny to check and refine human haplogroup assignments.",
+      "implementation_scope_note": "The reported applications of mtPhyl await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / Uniparental haplogroup identification",
+      "evidence_paragraph_index": 21,
+      "matched_text": "mtphyl",
+      "evidence_paragraph_sha256": "4d1639d9464d017b66db1fd76c91eef28705fc4193c73616a2394a14ab7f523e",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Uniparental haplogroup identification)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          21
+        ]
+      },
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "version_reported": "5.003"
+    },
+    {
+      "tool_id": "haproh",
+      "analysis_role": "Runs of homozygosity in low-coverage human genomes",
+      "use_summary": "Detected runs of homozygosity at 1240k sites in both low- and high-coverage ancient human genomes.",
+      "implementation_scope_note": "The reported applications of hapROH await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / Detection of biological kinship and inbreeding",
+      "evidence_paragraph_index": 31,
+      "matched_text": "hapROH",
+      "evidence_paragraph_sha256": "937274e8200f1dda5faad8f7828089e03b992e3da0257e1d070179559705106e",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/ (section: Methods / Detection of biological kinship and inbreeding)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          14,
+          31
+        ]
+      },
+      "pmcid": "PMC11839475",
+      "doi": "10.1038/s41586-024-08420-x",
+      "version_reported": null
+    },
+    {
+      "tool_id": "haproh",
+      "analysis_role": "Runs of homozygosity in low-coverage human genomes",
+      "use_summary": "Detected runs of homozygosity in 171 individuals and plotted observed and expected blocks longer than 4 cM.",
+      "implementation_scope_note": "The reported applications of hapROH await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / ROH",
+      "evidence_paragraph_index": 27,
+      "matched_text": "hapROH",
+      "evidence_paragraph_sha256": "18d461b073d6fe80f86dc71fe7c962f6da721d10b631269845342010812e9fbe",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / ROH)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          27
+        ]
+      },
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "version_reported": null
+    },
+    {
+      "tool_id": "treemix",
+      "analysis_role": "Population splits and migration graphs",
+      "use_summary": "Fitted population trees with zero to seven migration events, bootstrapped the two-migration model, and visualized trees and residuals.",
+      "implementation_scope_note": "The reported applications of TreeMix await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / Treemix analysis",
+      "evidence_paragraph_index": 37,
+      "matched_text": "Treemix",
+      "evidence_paragraph_sha256": "475dda5bd8e55d47fd9265d4887eb6a1b638f437277287329b5ec0d6fb719820",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Treemix analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          6,
+          7,
+          37
+        ]
+      },
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "version_reported": "1.13"
+    },
+    {
+      "tool_id": "phylip",
+      "analysis_role": "Consensus and support from bootstrap trees",
+      "use_summary": "Used the consense program to summarize branches across 1,000 bootstrap trees from the two-migration TreeMix model.",
+      "implementation_scope_note": "The reported applications of PHYLIP await implementation and independent validation.",
+      "evidence_source_kind": "primary-jats",
+      "evidence_section": "Methods / Treemix analysis",
+      "evidence_paragraph_index": 37,
+      "matched_text": "phylip",
+      "evidence_paragraph_sha256": "475dda5bd8e55d47fd9265d4887eb6a1b638f437277287329b5ec0d6fb719820",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Treemix analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          37
+        ]
+      },
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "version_reported": null
     }
   ]
 }

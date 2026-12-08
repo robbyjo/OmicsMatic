@@ -47293,19 +47293,44 @@
     "name": "READ",
     "pattern": "(?-i:\\bREAD\\b)(?:\\s+v\\.?\\s*2\\b)?",
     "role": "Estimate degrees of relatedness from ancient DNA mismatch rates",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/Readv2Cli.java",
+    "coverage_note": "Java computes READv2 pairwise mismatch from diploid or pseudo-haploid genotypes, estimates kinship and uncertainty, and distinguishes siblings from parent–offspring among eligible first-degree pairs. The upstream adapter runs READv2 release 2.1.1 in Python.",
     "papers": [
       "P071"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
-    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Readv2Cli.java",
+    "implementation_scope": "Java computes READv2 pairwise mismatch from diploid or pseudo-haploid genotypes, estimates kinship and uncertainty, and distinguishes siblings from parent–offspring among eligible first-degree pairs. The upstream adapter runs READv2 release 2.1.1 in Python.",
+    "validation_note": "Use a SNP-major PLINK BED, BIM and FAM with consistent marker and sample order. Estimate normalization within a comparable population. First-degree subtyping requires at least 10,000 expected mismatches. The 2.1.1 interval labelled as kinship is centered on normalized P0. Convert [lower, upper] to [1 − upper, 1 − lower] for kinship. For SKIP3, restore the PLINK input or install the documented Python dependencies and pass --python to readv2 original. For FAIL2, inspect WARNINGS.md and the caller log before retrying in a fresh directory.",
     "source_roles_reviewed": 1,
-    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/readv2/SOURCE-ROLES.json",
+    "superseded_coverage_notes": [
+      "The study operation is source-reviewed. This tool awaits runtime qualification."
+    ],
+    "public_commands": [
+      "readv2 kinship",
+      "readv2 original"
+    ],
+    "native_commands": [
+      "readv2 kinship"
+    ],
+    "upstream_commands": [
+      "readv2 original"
+    ],
+    "current_qualification": "docs/literature/readv2/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/readv2/README.md",
+    "paper_role_coverage": {
+      "P071": "P071 reports pairwise READv2 results in Supplementary Table 3 and uses lcMLkin, KIN and ancIBD for separate comparisons. The public OMIX007494 deposit contains 207 people. Its three cohorts contained 21, 146 and 40 people. The packaged and original callers matched across all 11,575 pairs at both block sizes. Of 103 uniquely named published rows, 101 agreed in degree and all eight first-degree subtypes agreed. With the published point estimates, the 5 Mb sensitivity analysis matched both published Z scores within 10⁻⁶ for 98 of 102 eligible pairs. The stated 50 Mb protocol matched zero of 102 at that tolerance. The precise historical command remains unknown."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "lcmlkin",
@@ -49987,5 +50012,189 @@
     "new_scoped_integration_credit": 1,
     "new_native_family_credit": 1,
     "new_upstream_family_credit": 0
+  },
+  {
+    "id": "leehom",
+    "name": "leeHom",
+    "pattern": "(?i)(?<![a-zA-Z_])(?:leehom)(?![a-zA-Z_])",
+    "role": "Adapter trimming and paired-end consensus",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The reported applications of leeHom await implementation and independent validation.",
+    "papers": [
+      "P025",
+      "P071"
+    ],
+    "paper_count": 2,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The reported applications of leeHom await implementation and independent validation.",
+    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "contammix",
+    "name": "contamMix",
+    "pattern": "(?i)(?<![a-zA-Z_])(?:contam[ -]?mix)(?![a-zA-Z_])",
+    "role": "Mitochondrial contamination estimation",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The reported applications of contamMix await implementation and independent validation.",
+    "aliases": [
+      "ContamMix"
+    ],
+    "papers": [
+      "P045",
+      "P071"
+    ],
+    "paper_count": 2,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The reported applications of contamMix await implementation and independent validation.",
+    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "angsd",
+    "name": "ANGSD",
+    "pattern": "(?i)(?<![a-zA-Z_])(?:angsd)(?![a-zA-Z_])",
+    "role": "Nuclear contamination estimation from the human X chromosome",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The reported applications of ANGSD await implementation and independent validation.",
+    "papers": [
+      "P002",
+      "P071"
+    ],
+    "paper_count": 2,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The reported applications of ANGSD await implementation and independent validation.",
+    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "hapcon",
+    "name": "hapCon",
+    "pattern": "(?i)(?<![a-zA-Z_])(?:hapcon)(?![a-zA-Z_])",
+    "role": "Haplotype-based contamination estimation",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The reported applications of hapCon await implementation and independent validation.",
+    "aliases": [
+      "HapCon"
+    ],
+    "papers": [
+      "P071"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The reported applications of hapCon await implementation and independent validation.",
+    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "pmdtools",
+    "name": "PMDtools",
+    "pattern": "(?i)(?<![a-zA-Z_])(?:pmd[ -]?tools)(?![a-zA-Z_])",
+    "role": "Postmortem DNA damage filtering",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The reported applications of PMDtools await implementation and independent validation.",
+    "aliases": [
+      "pmdtools"
+    ],
+    "papers": [
+      "P071"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The reported applications of PMDtools await implementation and independent validation.",
+    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "mtphyl",
+    "name": "mtPhyl",
+    "pattern": "(?i)(?<![a-zA-Z_])(?:mtphyl)(?![a-zA-Z_])",
+    "role": "Mitochondrial haplogroup phylogeny",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The reported applications of mtPhyl await implementation and independent validation.",
+    "aliases": [
+      "mtphyl"
+    ],
+    "papers": [
+      "P071"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The reported applications of mtPhyl await implementation and independent validation.",
+    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "haproh",
+    "name": "hapROH",
+    "pattern": "(?i)(?<![a-zA-Z_])(?:haproh)(?![a-zA-Z_])",
+    "role": "Runs of homozygosity in low-coverage human genomes",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The reported applications of hapROH await implementation and independent validation.",
+    "papers": [
+      "P025",
+      "P071"
+    ],
+    "paper_count": 2,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The reported applications of hapROH await implementation and independent validation.",
+    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "treemix",
+    "name": "TreeMix",
+    "pattern": "(?i)(?<![a-zA-Z_])(?:tree[ -]?mix)(?![a-zA-Z_])",
+    "role": "Population splits and migration graphs",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The reported applications of TreeMix await implementation and independent validation.",
+    "aliases": [
+      "Treemix"
+    ],
+    "papers": [
+      "P071"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The reported applications of TreeMix await implementation and independent validation.",
+    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "phylip",
+    "name": "PHYLIP",
+    "pattern": "(?i)(?<![a-zA-Z_])(?:phylip)(?![a-zA-Z_])",
+    "role": "Consensus and support from bootstrap trees",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The reported applications of PHYLIP await implementation and independent validation.",
+    "aliases": [
+      "phylip"
+    ],
+    "papers": [
+      "P071"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The reported applications of PHYLIP await implementation and independent validation.",
+    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
   }
 ]
