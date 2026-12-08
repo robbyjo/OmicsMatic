@@ -1,0 +1,18 @@
+# HapNe-IBD estimates of recent effective population size
+
+HapNe-IBD estimates how effective population size changed over recent generations using the lengths of identity-by-descent (IBD) segments. Hovhannisyan and colleagues used it for four Armenian populations in supplementary Figure S15. This toolbox integrates the published IBD method and provides Java operations for preparing inputs, predicting segment counts and fitting population histories. [Armenian study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11739871/) · [HapNe methods paper](https://www.nature.com/articles/s41467-023-43522-6) · [Historical source](https://github.com/PalamaraLab/HapNe/tree/1c0d794ff6b733823a5cfce49ebdac039a0534a1)
+
+| Starting point | Command | Result |
+|---|---|---|
+| Phased diploid genotypes and a population sample list | `hapne-ibd split-vcf` | One VCF per published chromosome arm, with cohort-specific allele-frequency filtering. |
+| Called IBD segments with lengths in cM | `hapne-ibd histogram` | Counts in the 40 published length bins for each of 39 autosomal arms. |
+| Arm histograms and a proposed haploid population history | `hapne-ibd predict` | Expected counts and fit diagnostics on the observed bins. |
+| Arm histograms and the number of diploid participants | `hapne-ibd fit-constant` | A fitted constant haploid effective size and diagnostics. |
+| Arm histograms, initial generation knots and a regularization parameter | `hapne-ibd fit-history` | A regularized history fitted at those fixed knots. |
+| Per-arm segment files or complete arm histograms, with the original Python runtime | `hapne-ibd original-hist`, `hapne-ibd original` | The original histogram procedure or the original demographic fit, including bootstrap trajectories. |
+
+Use the number of **diploid individuals analyzed**, including individuals with zero called segments, for `--sample-size`. Fitted sizes are reported on the **haploid** scale. A histogram bin edge is in Morgans. The histogram filter `--min-cm 3` and the original fit option `--u-min 0.03` describe the same length at different steps. The native demographic model also takes its length limits in cM. [Preparation and example commands](NATIVE.md) · [Native demographic model](MODEL.md) · [Original engine and setup](ORIGINAL.md)
+
+**What the study data reproduce.** The authors released 36 unphased genomes. We phased them and fitted four population histories. The original engine and packaged command produced byte-identical results at both time horizons tested. At generation 50 the reanalysis estimated a haploid effective size of 15,063 for Sasun, compared with approximately 160,844 read from the published figure. Sasun remained the lowest of the four groups throughout the 100 plotted generations. All 400 reconstructed group-by-generation intervals were disjoint from the corresponding published shaded bands. The authors' S15 participant roster, phased inputs, IBD calls and model settings would help resolve the difference. [Study evidence](PAPERS.md)
+
+**When a run skips or fails**, read the warning printed to the terminal and saved in the output directory. Exit 3 identifies an unavailable input, an unsupported data range or a missing original runtime. Supply the named input or select the installed HapNe 1.20240807 interpreter with `--python`, then choose a fresh output directory. Exit 2 identifies a failure such as invalid genotypes or a numerical fit problem. Check the reported cause and the original engine's logs before interpreting any estimates. [Original runtime checks](ORIGINAL-DIAGNOSTICS.json) · [Build and tests](BUILD.json)
