@@ -1,3 +1,17 @@
+# sccomp cell-type composition and variability
+
+250 papers · 586 named tools · 370 validated families (127 native, 243 upstream) · 3,011 of 3,011 uses reviewed · 195 missing labels.
+
+sccomp fits Bayesian models for cell-type composition and variability. The original sccomp 2.0.0 Stan workflow fits real sample counts. Native Java prepares sample-level tables, evaluates posterior effects and contrasts, calculates pointwise likelihoods and predicts fitted proportions from exported draws. Two original sccomp input profiles were tested on 1,697 spleen cells from six Tabula Muris mice across three cell groups. The qualification covers count data with outlier handling and continuous proportions. P145 and P228 report sccomp use in human samples. P145 names the sccomp test in its Figure 6 legend for two contrasts in 14 neuronal culture replicates. P228 identified cycling radial glia as the only cell group increased at a reported FDR below 0.05.
+
+**Warnings and required actions**
+
+Preserve donor, replicate, time and batch identities and supply explicit zero counts for measured absent groups. Check the model formula, priors, convergence and outlier status. Use normalized variability draws for variability inference. Distinguish Bayesian FDR from a frequentist adjusted P value. Supply the source model matrix and align parameters and cell groups by name. Original 2.0.0 prediction can cap draws at the per-chain iteration count. Match the original draw subset when comparing its summaries. Preserve blank original chain labels when draw IDs are globally unique. Mixed labels or duplicated coefficient keys require an explicit draw mapping. SKIP3 identifies unavailable inputs or runtime. FAIL2 identifies invalid inputs or an analysis failure.
+
+[Command and comparison results](../../literature/sccomp/README.md)
+
+---
+
 # Numbat single-cell copy-number and clone inference
 
 250 papers · 586 named tools · 369 validated families (127 native, 242 upstream) · 3,010 of 3,010 uses reviewed · 196 missing labels.
@@ -6443,6 +6457,7 @@ Nature Genetics · 2026-08-14 · [DOI](https://doi.org/10.1038/s41588-026-02709-
 | GraphPad Prism | R or Prism was used for statistics. Different data sources used median absolute deviations, ROUT at Q = 1%, or interquartile-range fences to identify outliers. | Methods / Statistics and reproducibility |
 | Harmony | RunHarmony corrected sample-specific variability in PCs computed from residuals for 3,000 variable genes. The analysis used the leading corrected components downstream. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
 | Louvain | Used Seurat FindClusters at 0.5 on a shared-neighbor graph of corrected components for nucleus annotation. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
+| sccomp | Used sccomp to compare cell-type proportions between genotypes in human neuronal cultures, adjusting for experiment date. | Figure 6 caption |
 | SCENIC | Used pySCENIC0.12.1/grnboost2 on20,000 sampled normalized/log-transformed nuclei and v10 cisTarget resources; computed full-dataset cell-level AUCell, then averaged by sample/cell type and compared selected regulons by Wilcoxon. | Methods / snRNA-seq of hNCs / Regulon analysis |
 | sctransform | Used Seurat 5.2.1 SCTransform with mitochondrial-percent regression, then top-3000 residual features, 20 principal components and Harmony. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
 | Seurat | Uses SCT with mitochondrial regression and PCA/SNN/clustering for brain nuclei; in hNCs applies Harmony to SCT PCs, Louvain at resolution 0.5, UMAP and cluster-guided SoupX correction. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
@@ -8109,7 +8124,7 @@ American Journal of Human Genetics · 2025-08-28 · [DOI](https://doi.org/10.101
 | HiC-Pro | Reports HiC-Pro 3.1.0 within nf-core/hic 2.1.0 for Arima Hi-C processing against GRCh38, with an Arima digestion setting, HiCExplorer TAD caller and minimum mapping quality 10. The paragraph also reports Bowtie2 alignment settings. Cooler maps, ICE, HiCExplorer, differential-contact analysis and later TAD/compartment interpretation form a broader workflow. | Material and methods / Hi-C and data analysis |
 | limma | Authors report TMMwsp pseudobulk normalization, attribute voomLmFit to limma, and describe lowercase lmfit with batch effects and BH correction, retaining adjusted P&lt;0.2. Preserve those reported names and attribution as unresolved. | Material and methods / snRNA-seq and data analysis |
 | nf-core | Used nf-core/hic 2.1.0 for Arima Hi-C processing against GRCh38, selecting HiCExplorer TAD calling and minimum mapping quality 10. The paper separately describes HiC-Pro 3.1.0/Bowtie2 mapping settings, Cooler contact maps, ICE balancing, HiCExplorer processing, diffHic/edgeR interaction tests and downstream TAD/compartment analyses. | Material and methods / Hi-C and data analysis |
-| sccomp | Used sccomp to compare cell composition after single-cell preprocessing and annotation. | Material and methods / snRNA-seq and data analysis |
+| sccomp | Used sccomp to compare cell-type proportions in day-75 cortical organoids from three control and three Smith–Magenis syndrome lines. | Material and methods / snRNA-seq and data analysis |
 | scDblFinder | Detected and removed cell doublets with the R package scDblFinder before SCTransform normalization and Harmony integration in the reported snRNA-seq workflow. | Material and methods / snRNA-seq and data analysis |
 | sctransform | Applied SCTransform and HarmonyIntegration after scDblFinder doublet handling, followed by 15-PC analysis, clustering and marker testing. | Material and methods / snRNA-seq and data analysis |
 | scVelo | Calls the R package velociraptor for scVelo-based RNA velocity and reports latent-time comparisons between SMS and control organoid neuronal states. | Material and methods / snRNA-seq and data analysis |

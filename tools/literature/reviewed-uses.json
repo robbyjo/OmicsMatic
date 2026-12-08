@@ -3972,8 +3972,17 @@
       "doi": "10.1016/j.ajhg.2025.07.020",
       "tool_id": "sccomp",
       "evidence_paragraph_sha256": "9e7193eb474ac7e80e9dc1405924648b0235a0ed40749df1113df4fde07b735c",
-      "use_summary": "Used sccomp to compare cell composition after single-cell preprocessing and annotation.",
-      "implementation_scope_note": "The composition model is separate from SCTransform and HarmonyIntegration."
+      "use_summary": "Used sccomp to compare cell-type proportions in day-75 cortical organoids from three control and three Smith–Magenis syndrome lines.",
+      "implementation_scope_note": "P228 identified cycling radial glia as the only cell group increased at a reported FDR below 0.05.",
+      "source_role_qualification": {
+        "record": "docs/literature/sccomp/SOURCE-ROLES.json",
+        "role": "Used sccomp to compare cell-type proportions in day-75 cortical organoids from three control and three Smith–Magenis syndrome lines.",
+        "references": [
+          "bib47"
+        ],
+        "reported_version": null,
+        "comparison_version": "2.0.0"
+      }
     },
     {
       "pmcid": "PMC13600940",
@@ -57608,6 +57617,30 @@
         "references": [],
         "reported_version": null,
         "comparison_version": "0.7.6"
+      }
+    },
+    {
+      "tool_id": "sccomp",
+      "analysis_role": "Differential composition in neuronal cultures with experiment-date adjustment",
+      "matched_text": "sccomp test",
+      "evidence_anchor_kind": "jats-figure-caption",
+      "evidence_caption_sha256": "a3b853c557c35989072f083a1fec42961edae82caccf059d195ec27a88bc1834",
+      "evidence_caption_locator": "Fig6/caption",
+      "evidence_section": "Figure 6 caption",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/#Fig6",
+      "pmcid": "PMC13553309",
+      "doi": "10.1038/s41588-026-02709-5",
+      "version_reported": null,
+      "use_summary": "Used sccomp to compare cell-type proportions between genotypes in human neuronal cultures, adjusting for experiment date.",
+      "implementation_scope_note": "P145 names the sccomp test in its Figure 6 legend for two contrasts in 14 neuronal culture replicates.",
+      "source_role_qualification": {
+        "record": "docs/literature/sccomp/SOURCE-ROLES.json",
+        "role": "Used sccomp to compare cell-type proportions between genotypes in human neuronal cultures, adjusting for experiment date.",
+        "references": [
+          "CR50"
+        ],
+        "reported_version": null,
+        "comparison_version": "2.0.0"
       }
     }
   ]

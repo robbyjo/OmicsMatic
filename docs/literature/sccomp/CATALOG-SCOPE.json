@@ -1,0 +1,61 @@
+{
+  "evidence_commit": "dd108938fa898dfe62784a8243cba1ebfba8725a",
+  "evidence_sha256": {
+    "PAPERS.md": "319490ce515184a3f8dba578205ccd92a8ba0c557443867b14338a5551828f1b",
+    "BUILD.json": "a8e9fad8e215bd0a10bdfb6ad72df5b7d91e3750eebad3b08c40af946f04e1b4",
+    "SOURCE-ROLES.json": "fbf0df3da044358c33f337f6625cfdb48f0b76bf75bd26e57b425bd44e38c86e",
+    "ORIGINAL-MOUSE.json": "487571b273a8542bed3c75720968396ecbd6d11a50fb3942616747962f7929ff"
+  },
+  "source_commit": "1f211b5f14986a3c27ecf37485df25a47fd84062",
+  "jar_sha256": "cf66ab21236790a2cd68c0d46f080f973d681065d42b2a5b67bf0b2c8ddcccba",
+  "jar_bytes": 253550701,
+  "public_commands": [
+    "sccomp prepare",
+    "sccomp posterior-test",
+    "sccomp likelihood",
+    "sccomp predict",
+    "sccomp original"
+  ],
+  "native_commands": [
+    "sccomp prepare",
+    "sccomp posterior-test",
+    "sccomp likelihood",
+    "sccomp predict"
+  ],
+  "upstream_commands": [
+    "sccomp original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3011,
+    "reviewed_uses": 3011,
+    "pending_uses": 0,
+    "scoped_families": 370,
+    "native": 127,
+    "upstream": 243,
+    "missing_labels": 195,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "f8d4144cf081fa16373bdf962ace82a0196cabfe",
+  "status": "upstream-adapter-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P145",
+    "P228"
+  ],
+  "new_observations": 1,
+  "newly_reviewed_paper_uses": [
+    "P145"
+  ],
+  "implementation_scope": "sccomp fits Bayesian models for cell-type composition and variability. The original sccomp 2.0.0 Stan workflow fits real sample counts. Native Java prepares sample-level tables, evaluates posterior effects and contrasts, calculates pointwise likelihoods and predicts fitted proportions from exported draws.",
+  "required_actions": "Preserve donor, replicate, time and batch identities and supply explicit zero counts for measured absent groups. Check the model formula, priors, convergence and outlier status. Use normalized variability draws for variability inference. Distinguish Bayesian FDR from a frequentist adjusted P value. Supply the source model matrix and align parameters and cell groups by name. Original 2.0.0 prediction can cap draws at the per-chain iteration count. Match the original draw subset when comparing its summaries. Preserve blank original chain labels when draw IDs are globally unique. Mixed labels or duplicated coefficient keys require an explicit draw mapping. SKIP3 identifies unavailable inputs or runtime. FAIL2 identifies invalid inputs or an analysis failure.",
+  "paper_notes": {
+    "P145": "P145 names the sccomp test in its Figure 6 legend for two contrasts in 14 neuronal culture replicates.",
+    "P228": "P228 identified cycling radial glia as the only cell group increased at a reported FDR below 0.05."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1
+}

@@ -41250,17 +41250,51 @@
     "name": "sccomp",
     "pattern": "(?<![A-Za-z0-9_])(?:sccomp)(?![A-Za-z0-9_])",
     "role": "Differential cell-composition analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No validated equivalent workflow identified in the current source inventory.",
-    "paper_count": 1,
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SccompCli.java",
+    "coverage_note": "sccomp fits Bayesian models for cell-type composition and variability. The original sccomp 2.0.0 Stan workflow fits real sample counts. Native Java prepares sample-level tables, evaluates posterior effects and contrasts, calculates pointwise likelihoods and predicts fitted proportions from exported draws.",
+    "paper_count": 2,
     "papers": [
+      "P145",
       "P228"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No validated equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SccompCli.java",
+    "implementation_scope": "sccomp fits Bayesian models for cell-type composition and variability. The original sccomp 2.0.0 Stan workflow fits real sample counts. Native Java prepares sample-level tables, evaluates posterior effects and contrasts, calculates pointwise likelihoods and predicts fitted proportions from exported draws.",
+    "validation_note": "Preserve donor, replicate, time and batch identities and supply explicit zero counts for measured absent groups. Check the model formula, priors, convergence and outlier status. Use normalized variability draws for variability inference. Distinguish Bayesian FDR from a frequentist adjusted P value. Supply the source model matrix and align parameters and cell groups by name. Original 2.0.0 prediction can cap draws at the per-chain iteration count. Match the original draw subset when comparing its summaries. Preserve blank original chain labels when draw IDs are globally unique. Mixed labels or duplicated coefficient keys require an explicit draw mapping. SKIP3 identifies unavailable inputs or runtime. FAIL2 identifies invalid inputs or an analysis failure.",
+    "superseded_coverage_notes": [
+      "No validated equivalent workflow identified in the current source inventory."
+    ],
+    "public_commands": [
+      "sccomp prepare",
+      "sccomp posterior-test",
+      "sccomp likelihood",
+      "sccomp predict",
+      "sccomp original"
+    ],
+    "native_commands": [
+      "sccomp prepare",
+      "sccomp posterior-test",
+      "sccomp likelihood",
+      "sccomp predict"
+    ],
+    "upstream_commands": [
+      "sccomp original"
+    ],
+    "current_qualification": "docs/literature/sccomp/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/sccomp/README.md",
+    "source_role_qualification": "docs/literature/sccomp/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P145": "P145 names the sccomp test in its Figure 6 legend for two contrasts in 14 neuronal culture replicates.",
+      "P228": "P228 identified cycling radial glia as the only cell group increased at a reported FDR below 0.05."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "rustybam",
