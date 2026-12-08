@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "jar_sha256": "49bdca583dcca8a29cabb5f8180e8eda52b16509d96426a5d17bbd644dc42b50",
+  "cases": [
+    {
+      "case": "missing",
+      "exit_code": 3,
+      "warning_observed": "SKIP3",
+      "outputs": false
+    },
+    {
+      "case": "size",
+      "exit_code": 2,
+      "warning_observed": "BED size",
+      "outputs": false
+    },
+    {
+      "case": "mixed-map",
+      "exit_code": 2,
+      "warning_observed": "first two",
+      "outputs": false
+    },
+    {
+      "case": "duplicate-ids",
+      "exit_code": 2,
+      "warning_observed": "Repeated sample",
+      "outputs": false
+    },
+    {
+      "case": "invalid-threshold",
+      "exit_code": 2,
+      "warning_observed": "nonnegative",
+      "outputs": false
+    },
+    {
+      "case": "large-panel",
+      "exit_code": 0,
+      "warning_observed": "sample slots 33",
+      "outputs": true
+    },
+    {
+      "case": "family-ids",
+      "exit_code": 0,
+      "warning_observed": "No between-person",
+      "outputs": true
+    },
+    {
+      "case": "existing",
+      "exit_code": 2,
+      "warning_observed": "FAIL2",
+      "outputs": false
+    }
+  ]
+}
