@@ -14,9 +14,9 @@ def digest(p):
         for block in iter(lambda:f.read(1<<20),b""):h.update(block)
     return h.hexdigest()
 
-def qualify(root,jar,sha):
+def qualify(root,jar,sha,work_name="qualified",receipt_name="BENCHMARK-COMPARISON.json"):
     assert digest(jar)==sha
-    work=root/"qualified";work.mkdir(exist_ok=True)
+    work=root/work_name;work.mkdir(exist_ok=False)
     def execute(name,op,file,*args):
         dest=work/name
         subprocess.run(["java","-jar",str(jar),"vest4",op,"--input",str(file),*args,"--out",str(dest)],check=True)
@@ -54,7 +54,7 @@ def qualify(root,jar,sha):
         max_absolute_stable_P_error=upper_error,published_zero_positive_stable=int(((merged.published==0)&(merged.upper_tail_p>0)).sum())),
         P174_evidence=dict(raw_scores_equal_published=11,directions_equal_PDF_fill=11,calibrated_categories_equal=11,transcripts=int(orig.transcript.nunique())),
         interpretation="The S1 all-case result matches on the capped positive count and boundary precision. The diagnosed-case result is unresolved.")
-    (root/"BENCHMARK-COMPARISON.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
+    (root/receipt_name).write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("root",type=Path);p.add_argument("jar",type=Path);p.add_argument("sha256")
