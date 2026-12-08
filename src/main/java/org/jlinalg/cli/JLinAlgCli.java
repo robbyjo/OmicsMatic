@@ -461,6 +461,8 @@ public final class JLinAlgCli {
             return MethylDackelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metilene"))
             return MetileneCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("sccomp"))
+            return SccompCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("numbat"))
             return NumbatCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("reviewer"))
@@ -986,6 +988,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar re2c --help
               java -jar omicsmatic-<version>.jar reviewer --help
               java -jar omicsmatic-<version>.jar numbat --help
+              java -jar omicsmatic-<version>.jar sccomp --help
               java -jar omicsmatic-<version>.jar metilene --help
               java -jar omicsmatic-<version>.jar methyldackel --help
               java -jar omicsmatic-<version>.jar seaborn --help
