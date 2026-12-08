@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "reference_objects": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bayesdel/170824/regional/bayesdel-regional-reference.tar",
+      "generation": "1796701828773104",
+      "bytes": 21155840,
+      "sha256": "53fafdf2dba194c7d51e72a1fe25fa129ac2d7aefa827e57c4041314d893cecb",
+      "crc32c": "4hxSWw==",
+      "full_generation_readback": true,
+      "source": "Reference-only exact positive-strand published score rows, UCSC track interval subsets, and contiguous UCSC hg19 chromosome prefixes",
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/bayesdel/170824/regional/bayesdel-regional-reference.tar#1796701828773104",
+        "bayesdel-regional-reference.tar"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bayesdel/170824/GRCh37/BayesDel_170824_noAF.GRCh37.gz",
+      "generation": "1796701825331551",
+      "bytes": 549233261,
+      "sha256": "a155d4b3dce22287a53eef07ca23929758a170710ce321ebfdb7331f7d4b0b58",
+      "crc32c": "XCUy8Q==",
+      "full_generation_readback": true,
+      "source": "https://drive.google.com/file/d/1WCXmNoGO6-tVZF1pqXYxcE1YFlS9rDR4/view",
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/bayesdel/170824/GRCh37/BayesDel_170824_noAF.GRCh37.gz#1796701825331551",
+        "BayesDel_170824_noAF.GRCh37.gz"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bayesdel/170824/GRCh37/BayesDel_170824_noAF.GRCh37.gz.tbi",
+      "generation": "1796701811048511",
+      "bytes": 676290,
+      "sha256": "1a2f1168fe32ddacc89353f7dcb7710fca5784a511efd956a561d46382e1cdc7",
+      "crc32c": "sMOJBQ==",
+      "full_generation_readback": true,
+      "source": "https://drive.google.com/file/d/1Kr7Pu7a8gY_Ti-aQICdV0iO51_5aPaSC/view",
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/bayesdel/170824/GRCh37/BayesDel_170824_noAF.GRCh37.gz.tbi#1796701811048511",
+        "BayesDel_170824_noAF.GRCh37.gz.tbi"
+      ]
+    }
+  ],
+  "regional_archive_members": {
+    "GRCh37-addAF.tsv.gz": "c0a8d93b34d779ccd8ec2dad559361a4f43bf8fe9eb7f085e69bf804cb9ea3a9",
+    "GRCh37-addAF.tsv.gz.tbi": "99b0cbb2380d6c75d89d58aabb50cc36ef86078dd2c21b81cbefb0644df34642",
+    "GRCh37-chr9-noAF.tsv.gz": "951c5c8d88534b6ba1ccf823f5fe3022bd81320a8e6e35b7aab0fbbe1eab190f",
+    "GRCh37-chr9-noAF.tsv.gz.tbi": "5b1f1a85b89378f5d15f7ff40b5e7fc264bcd9a76b99f760c5a58d6a8be71057",
+    "GRCh37-noAF.tsv.gz": "9c0d5208c9bb5e33410575883ae975a0fa3ca9c39e0cbaedd60305e915a7727d",
+    "GRCh37-noAF.tsv.gz.tbi": "fb6a95284d10d7c3792fa602ca27dafbf4660e41eac2821ef916859937706395",
+    "GRCh37.fa.gz": "51f69d6bc258a8760d70eee6863fa339428b05c83f2b494f66165511e416cadd",
+    "GRCh37.fa.gz.fai": "6f0ee4e561715885c53d05af2422410798433ff5f6435f3b654cddaaf4d0b483",
+    "GRCh37.fa.gz.gzi": "4254073384b7d1ef5ce05aee954b449443484a90a19ea06a04bf2587b73fadae",
+    "GRCh38-noAF.tsv.gz": "cd64fd5e9dab99e63b2ace319d420f93b72916374047a38e28180b9b4cce9679",
+    "GRCh38-noAF.tsv.gz.tbi": "4b6e8cb13ae95b25077dc639cd240a12e81d672f33221a3f70c2922b4b17adf3",
+    "tracks/MaxAFBayesDelMutA.bw": "6f5d9d4ffa49a1db87323f3dfaf4e07797e27120c3ca68faf929260975b11e11",
+    "tracks/MaxAFBayesDelMutC.bw": "36bbccf1dcc537f70f699dcf8e654235d0fe9bab80f79fcd358f59aa04822bc2",
+    "tracks/MaxAFBayesDelMutG.bw": "01680ea1b4df24b309be9ea1d6bb728e356a518933b130fb30ff167a4f6fc5f8",
+    "tracks/MaxAFBayesDelMutT.bw": "29a1d9c4605c694847f8bf71d8d218920f7cbc71da8bcbe3d1b7d093d697732c",
+    "tracks/NoAFBayesDelMutA.bw": "f96133e754bea281f57ad875d5e939828c98619c5ee4ffb8304e6038f4e3245d",
+    "tracks/NoAFBayesDelMutC.bw": "ddf76d49398f911897183de366b35bdd02298a12b844843d16fd10c8f1c5e91d",
+    "tracks/NoAFBayesDelMutG.bw": "5fc5e7e73b98c94020b4632d29ac019900ebc25bf3c6d9aa0905d97c5b98efc3",
+    "tracks/NoAFBayesDelMutT.bw": "024b6504f3bd344e249a6970970756889612a06eb0eca030bac6599b1a0714b1"
+  },
+  "scope": "Academic project reference storage. The study comparisons have private custody separately. Software licensing and study-specific source terms remain applicable."
+}

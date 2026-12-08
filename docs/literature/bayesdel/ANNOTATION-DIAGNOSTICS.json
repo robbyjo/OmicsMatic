@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "jar_sha256": "165f897bb4b3107a738a3905aeba54d626efe4f764fd3d1cdfce02045b5ae80e",
+  "cases": [
+    {
+      "case": "mixed_alleles",
+      "code": 0,
+      "status": "completed-with-warnings",
+      "diagnostic": "unscored"
+    },
+    {
+      "case": "fasta_ref_conflict",
+      "code": 0,
+      "status": "completed-with-warnings",
+      "diagnostic": "no allele matched"
+    },
+    {
+      "case": "unavailable_input",
+      "code": 3,
+      "status": "skipped",
+      "diagnostic": "restore"
+    },
+    {
+      "case": "unavailable_score",
+      "code": 3,
+      "status": "skipped",
+      "diagnostic": "restore"
+    },
+    {
+      "case": "contradictory_build",
+      "code": 2,
+      "status": "failed",
+      "diagnostic": "different genome assembly"
+    },
+    {
+      "case": "conflicting_source",
+      "code": 2,
+      "status": "failed",
+      "diagnostic": "conflicting duplicate"
+    },
+    {
+      "case": "missing_track_reference",
+      "code": 2,
+      "status": "failed",
+      "diagnostic": "supply --reference"
+    },
+    {
+      "case": "unsupported_model",
+      "code": 2,
+      "status": "failed",
+      "diagnostic": "--model must"
+    },
+    {
+      "case": "dbnsfp_build",
+      "code": 2,
+      "status": "failed",
+      "diagnostic": "primary"
+    },
+    {
+      "case": "existing_destination",
+      "code": 2,
+      "status": "destination_preserved",
+      "diagnostic": "FAIL2"
+    }
+  ],
+  "expected_allele_statuses": [
+    "scored",
+    "alt_absent",
+    "unsupported_allele",
+    "ref_equals_alt",
+    "source_ref_mismatch",
+    "no_score"
+  ],
+  "ref_disagreement_verified": true,
+  "existing_directory_byte_preserved": true
+}
