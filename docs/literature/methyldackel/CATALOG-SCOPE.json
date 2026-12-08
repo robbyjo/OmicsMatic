@@ -1,0 +1,83 @@
+{
+  "evidence_commit": "f43a27800e713003e047f71fd4964b35ee6186f3",
+  "evidence_sha256": {
+    "BUILD.json": "5c9fc6a25691f6e194f6c96110b5894eb7292fad648340fe9c196b551c63dd75",
+    "NATIVE-COMPARISON.json": "abd7c6cb659153f1571e1cb0462212ccb807f1f2a09ab6d931364deeda03fce5",
+    "NATIVE-INTEGRATED.json": "138817f220e6724467092020df5519f3195c1ef500ab2d27f103a11443f188b4",
+    "NATIVE-RETENTION.json": "616c1c83a33a03f4a87435f1f4ce0f45a534a972ce06ca4363f005dad1b3797f",
+    "NATIVE-SOURCES.json": "8f94951fbf42b543260826113df0459cb4d5d40b73e7fafa9cc51fcb2cf403aa",
+    "NATIVE.md": "4cd4b82a75387c0522013ec1e82fc66817c6f28b2d459946b5b1f0b331f245b6",
+    "ORIGINAL-COMPARISON.json": "349961f09195fc90cf64011736674005b7428d5c141c481a3eb070f39bd9ba50",
+    "ORIGINAL-DIRECT.json": "10c6c6feac3e58dc5c8ec422413098af7e27d301f58ea16649d074422fd7b333",
+    "ORIGINAL-INDEPENDENT.json": "53cc0f5f475fa56fc6babd0ab78d757a4c3105b429628252633ee5bb89428e60",
+    "ORIGINAL-INPUTS.json": "609ac10b021332deab80e99a2dd2fca39e6ebe554aaac2c1b74d210a2c200dd3",
+    "ORIGINAL-REFERENCES.json": "d75dd50c6b28e7f49d96067810705ccc9ad3386422777725995c79ec98abe2f4",
+    "ORIGINAL-RETENTION.json": "8de06519501a5ec96b12463d5af2c0fa23d0aeb978025b7a24f73e81631bdfa0",
+    "ORIGINAL-RUNTIME.json": "8cd3b087dd0d5694e3b4f3ca853a1c7ac651809c34ae8aa6a9235f61e435354b",
+    "ORIGINAL.md": "8ecbd15ab3b0efa5ed90b5c421d8795e6baf8440cf6ee314eeb173f728916a76",
+    "PAPERS.md": "6701de6a82440180e2d87577d269d0ef5cef0c14e1b898329f86040ee7a8aa0e",
+    "PER-READ-COMPARISON.json": "52531d51fe698514fa46602cd47dfe1de56ece56892387a7b8699131ecff1111",
+    "PER-READ-RETENTION.json": "887b2df59557be11261c22950e2cde531ece6afd5d507121fbc861597ce3d194",
+    "README.md": "8d4fa7a4f41c80ba8ddada4844faa37c869624087e70d7edc191107de6d34472",
+    "SOURCE-ROLES.json": "f4ceeec0e7eb7a5067cd146ab76fc1e29f87f55cc4e83b33680341cc93da7028",
+    "STUDY-ATLAS-PROFILES.json": "28f1599fc6009c26d03276d6ad20d43f69266904f4f54df3d361419084993b86",
+    "STUDY-BIGWIG.json": "070de5142cac0731b5609481a33db67a70e2f19bf292c60874bde5b77ad7a656",
+    "STUDY-INDEX.json": "171a2494ef52f417efdf53f706ab249ee0e8b3cb0d091da53d910fd7260c028b",
+    "STUDY-P174.json": "0703142a89a1ea36ea52f17e9497d5a0c7537f68b912be8fb618ee0b42ff5ff8",
+    "STUDY-PACKAGE.json": "163bd5860681d7bd8d51bbe3d30ca20ab1a4bb4dfcaaadf6292a846c0078d659",
+    "STUDY-REFERENCES.json": "69f688fd2ea35f9b597e3b78f2431878f71020a6d9b8bf4bb773eec44915ac15",
+    "STUDY-REGIONS.json": "1ea43608f67c86b8b6c1a5500ddc71697f9abbd042ee0ec9d5b28000a9106f11",
+    "STUDY-RETENTION-PUBLIC.json": "78a0c75d6398a84d408f42f16412e7e945e63aa55359d2743e0a3bc3e0ac2a71"
+  },
+  "source_commit": "f26b5c5e38847193a227a9eb68e490d9aa46d617",
+  "jar_sha256": "ef139607a12ddc09b00ed2cda69d79397a7adb558ddb97e3faa373cd5a5d9701",
+  "jar_bytes": 253125741,
+  "public_commands": [
+    "methyldackel merge-context",
+    "methyldackel regions",
+    "methyldackel per-read",
+    "methyldackel original-extract",
+    "methyldackel original-mbias",
+    "methyldackel original-merge-context",
+    "methyldackel original-per-read"
+  ],
+  "native_commands": [
+    "methyldackel merge-context",
+    "methyldackel regions",
+    "methyldackel per-read"
+  ],
+  "upstream_commands": [
+    "methyldackel original-extract",
+    "methyldackel original-mbias",
+    "methyldackel original-merge-context",
+    "methyldackel original-per-read"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3009,
+    "reviewed_uses": 3009,
+    "pending_uses": 0,
+    "scoped_families": 361,
+    "native": 125,
+    "upstream": 236,
+    "missing_labels": 204,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "07daf39a12b4e9801e8e2c1b8265a1ca1c2df950",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P174"
+  ],
+  "new_observations": 0,
+  "implementation_scope": "MethylDackel measures methylation from bisulfite alignments. The original adapter runs extraction, methylation-bias diagnostics, strand merging and per-read CpG summaries. Native Java combines strand counts, calculates three regional rate summaries, and audits per-read CpG fractions.",
+  "required_actions": "Supply assembly-matched indexed FASTA and coordinate-sorted indexed alignments for extraction. Use single-base counts for strand merging. The original standalone merger can return zero after emitting a partial file on an unknown contig. Match contig names to the FASTA. The 0.5.2 per-read path can evaluate the base after a low-quality base without retesting its quality. Use strict mode to test each aligned base and compare both modes when it matters. Pass decimal flag masks to the original commands. Version 0.5.2 treats hexadecimal masks such as 0xD00 as zero. A strict depth above 30× uses --min-depth 31. Read-pooled and site-averaged fractions use different denominators. Missing coverage produces NA. SKIP3 identifies missing inputs or software. FAIL2 identifies an invalid or unsuccessful run. Follow WARNINGS.md before retrying.",
+  "paper_notes": {
+    "P174": "The workflow pins MethylDackel 0.5.2, and invokes extract and mbias. The paper releases 598 selected regions and group summaries. Participant-level reads, processed counts and the exact regional averaging formula were unavailable."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

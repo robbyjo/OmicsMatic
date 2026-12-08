@@ -1,3 +1,17 @@
+# MethylDackel counts, bias and regional methylation
+
+250 papers · 586 named tools · 361 validated families (125 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 204 missing labels.
+
+MethylDackel measures methylation from bisulfite alignments. The original adapter runs extraction, methylation-bias diagnostics, strand merging and per-read CpG summaries. Native Java combines strand counts, calculates three regional rate summaries, and audits per-read CpG fractions. P174 used extract and mbias on deduplicated alignments. Applying the native rate calculation to independent healthy white-blood-cell data yielded 4,784 checked region rows across eight profiles. The 598 selected regions include 585 with higher methylation and 13 with lower methylation in cases. The workflow pins MethylDackel 0.5.2, and invokes extract and mbias. The paper releases 598 selected regions and group summaries. Participant-level reads, processed counts and the exact regional averaging formula were unavailable.
+
+**Warnings and required actions**
+
+Supply assembly-matched indexed FASTA and coordinate-sorted indexed alignments for extraction. Use single-base counts for strand merging. The original standalone merger can return zero after emitting a partial file on an unknown contig. Match contig names to the FASTA. The 0.5.2 per-read path can evaluate the base after a low-quality base without retesting its quality. Use strict mode to test each aligned base and compare both modes when it matters. Pass decimal flag masks to the original commands. Version 0.5.2 treats hexadecimal masks such as 0xD00 as zero. A strict depth above 30× uses --min-depth 31. Read-pooled and site-averaged fractions use different denominators. Missing coverage produces NA. SKIP3 identifies missing inputs or software. FAIL2 identifies an invalid or unsuccessful run. Follow WARNINGS.md before retrying.
+
+[Command and comparison results](../../literature/methyldackel/README.md)
+
+---
+
 # VEST4 transcript scores and two-paper benchmarks
 
 250 papers · 586 named tools · 360 validated families (124 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 205 missing labels.
@@ -44,7 +58,7 @@ Check missing values, scaling axes and input labels before clustering. Constant 
 
 250 papers · 586 named tools · 357 validated families (121 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 208 missing labels.
 
-BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Of the seven newly identified tools, seaborn, BayesDel and VEST4 now have validated operations in the toolbox. Four remain pending: Image Studio/Lite (six papers), and MethylDackel, metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
+BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Of the seven newly identified tools, seaborn, BayesDel, VEST4 and MethylDackel now have validated operations in the toolbox. Three remain pending: Image Studio/Lite (six papers), metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
 
 **Warnings and required actions**
 
@@ -3584,7 +3598,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Metascape | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | METASOFT | 1 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | metaVIPER | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
-| MethylDackel | 1 | missing | The source-reviewed applications of MethylDackel have no validated operation in this toolbox. |
+| MethylDackel | 1 | native-subset-validated | MethylDackel measures methylation from bisulfite alignments. The original adapter runs extraction, methylation-bias diagnostics, strand merging and per-read CpG summaries. Native Java combines strand counts, calculates three regional rate summaries, and audits per-read CpG fractions. |
 | metilene | 1 | missing | The source-reviewed applications of metilene have no validated operation in this toolbox. |
 | MiXeR | 1 | native-subset-validated | MiXeR estimates trait-specific and shared causal variation from GWAS summary statistics and an LD reference. Its four original commands fit and test one- and two-trait models. Native Java derives architecture from original model parameters, combines replicate estimates, screens traits on effective sample size and heritability, computes overlap from published counts and effect correlations, and estimates the sample size needed to capture a specified fraction of heritability from original power curves. |
 | Mondrian | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |

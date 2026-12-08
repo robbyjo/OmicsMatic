@@ -79265,8 +79265,8 @@
       {
         "tool_id": "methyldackel",
         "analysis_role": "Cytosine methylation calling",
-        "use_summary": "Extracted methylation calls from deduplicated alignments. Regional methylation rates from MethylDackel output were used for the heatmap.",
-        "implementation_scope_note": "The source-reviewed applications of MethylDackel have no validated operation in this toolbox.",
+        "use_summary": "Extracted single-CpG methylation from deduplicated human blood alignments and ran positional methylation-bias diagnostics. The authors used calls above 30× for regional methylation heatmaps.",
+        "implementation_scope_note": "The workflow pins MethylDackel 0.5.2, and invokes extract and mbias. The paper releases 598 selected regions and group summaries. Participant-level reads, processed counts and the exact regional averaging formula were unavailable.",
         "evidence_section": "Subjects and methods / Methylome analysis and episignature",
         "evidence_paragraph_index": 19,
         "matched_text": "MethylDackel",
@@ -79274,12 +79274,16 @@
         "evidence_selection": "individually-reviewed-primary-paragraph",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Methylome analysis and episignature)",
         "source_role_qualification": {
-          "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-          "role": "applied software",
+          "record": "docs/literature/methyldackel/SOURCE-ROLES.json",
+          "role": "Extracted single-CpG methylation from deduplicated human blood alignments and ran positional methylation-bias diagnostics. The authors used calls above 30× for regional methylation heatmaps.",
           "paragraphs": [
             19,
             20
-          ]
+          ],
+          "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+          "reported_version": null,
+          "references": [],
+          "workflow_version": "0.5.2"
         },
         "tool": "MethylDackel",
         "version_reported_near_name": null,

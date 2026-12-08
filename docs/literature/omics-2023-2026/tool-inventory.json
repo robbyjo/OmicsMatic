@@ -49203,18 +49203,53 @@
     "name": "MethylDackel",
     "pattern": "(?i:(?<![A-Za-z0-9_])(?:MethylDackel)(?![A-Za-z_]))",
     "role": "Cytosine methylation calling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The source-reviewed applications of MethylDackel have no validated operation in this toolbox.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MethylDackelCli.java",
+    "coverage_note": "MethylDackel measures methylation from bisulfite alignments. The original adapter runs extraction, methylation-bias diagnostics, strand merging and per-read CpG summaries. Native Java combines strand counts, calculates three regional rate summaries, and audits per-read CpG fractions.",
     "papers": [
       "P174"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The source-reviewed applications of MethylDackel have no validated operation in this toolbox.",
-    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-    "validation_note": "Pending implementation and independent original-software validation."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MethylDackelCli.java",
+    "implementation_scope": "MethylDackel measures methylation from bisulfite alignments. The original adapter runs extraction, methylation-bias diagnostics, strand merging and per-read CpG summaries. Native Java combines strand counts, calculates three regional rate summaries, and audits per-read CpG fractions.",
+    "source_role_qualification": "docs/literature/methyldackel/SOURCE-ROLES.json",
+    "validation_note": "Supply assembly-matched indexed FASTA and coordinate-sorted indexed alignments for extraction. Use single-base counts for strand merging. The original standalone merger can return zero after emitting a partial file on an unknown contig. Match contig names to the FASTA. The 0.5.2 per-read path can evaluate the base after a low-quality base without retesting its quality. Use strict mode to test each aligned base and compare both modes when it matters. Pass decimal flag masks to the original commands. Version 0.5.2 treats hexadecimal masks such as 0xD00 as zero. A strict depth above 30× uses --min-depth 31. Read-pooled and site-averaged fractions use different denominators. Missing coverage produces NA. SKIP3 identifies missing inputs or software. FAIL2 identifies an invalid or unsuccessful run. Follow WARNINGS.md before retrying.",
+    "superseded_coverage_notes": [
+      "The source-reviewed applications of MethylDackel have no validated operation in this toolbox."
+    ],
+    "public_commands": [
+      "methyldackel merge-context",
+      "methyldackel regions",
+      "methyldackel per-read",
+      "methyldackel original-extract",
+      "methyldackel original-mbias",
+      "methyldackel original-merge-context",
+      "methyldackel original-per-read"
+    ],
+    "native_commands": [
+      "methyldackel merge-context",
+      "methyldackel regions",
+      "methyldackel per-read"
+    ],
+    "upstream_commands": [
+      "methyldackel original-extract",
+      "methyldackel original-mbias",
+      "methyldackel original-merge-context",
+      "methyldackel original-per-read"
+    ],
+    "current_qualification": "docs/literature/methyldackel/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/methyldackel/README.md",
+    "paper_role_coverage": {
+      "P174": "The workflow pins MethylDackel 0.5.2, and invokes extract and mbias. The paper releases 598 selected regions and group summaries. Participant-level reads, processed counts and the exact regional averaging formula were unavailable."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "metilene",
