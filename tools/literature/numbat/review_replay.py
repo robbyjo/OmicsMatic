@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--stage",type=Path,required=True)
     parser.add_argument("--jar",type=Path,required=True)
     parser.add_argument("--expected-sha256",required=True)
+    parser.add_argument("--receipt",choices=["REVIEW-FINAL.json","REVIEW-RELEASE.json"],default="REVIEW-FINAL.json")
     args=parser.parse_args()
     root=args.stage.resolve(); jar=args.jar.resolve()
     primary=json.loads((root/"REVIEW-COMPARISON.json").read_bytes())
@@ -40,7 +41,7 @@ def main():
     report=dict(status="PASS",jar_sha256=args.expected_sha256,original_comparison_jar_sha256=primary["jar_sha256"],
                 profiles=len(profiles),identical_scientific_tables=comparisons,
                 scope="Final packaged output compared by full bytes with all original-R-qualified, privately retained tables.")
-    (root/"REVIEW-FINAL.json").write_text(json.dumps(report,indent=2)+"\n")
+    (root/args.receipt).write_text(json.dumps(report,indent=2)+"\n")
 
 
 if __name__=="__main__": main()
