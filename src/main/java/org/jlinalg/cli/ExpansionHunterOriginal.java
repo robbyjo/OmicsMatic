@@ -63,11 +63,14 @@ final class ExpansionHunterOriginal {
             if (!p.waitFor(Math.max(0,deadline-System.nanoTime()),TimeUnit.NANOSECONDS))
                 throw new IOException("ExpansionHunter exceeded --timeout-seconds. Increase the limit or use a smaller validated catalog");
             if (p.exitValue()!=0) {
-                var tail = new ArrayDeque<String>();
+                boolean contigError=false;
                 try (var rows=Files.newBufferedReader(log)) {
-                    for(String line;(line=rows.readLine())!=null;) {if(tail.size()==4)tail.removeFirst();tail.add(line);}
+                    for(String line;(line=rows.readLine())!=null;)
+                        if(line.contains("Invalid contig name")||line.contains("Unknown contig"))contigError=true;
                 }
-                throw new IOException("ExpansionHunter exit "+p.exitValue()+" "+String.join(" | ",tail));
+                throw new IOException("ExpansionHunter exit "+p.exitValue()+". "+
+                        (contigError?"Check the catalog contig names against both the reads and the reference. ":"")+
+                        "Read "+log.getFileName()+" for the original diagnostic");
             }
         } finally {
             if (p.isAlive()) {p.descendants().forEach(ProcessHandle::destroyForcibly);p.destroyForcibly();p.waitFor();}
@@ -127,6 +130,21 @@ final class ExpansionHunterOriginal {
         return new VcfResult(sample,filters);
     }
     private static String value(JsonObject o,String key) {return o.has(key)?o.get(key).getAsString():"";}
+    static void callerWarnings(Path log,List<String> warnings) throws IOException {
+        long mates=0,unpaired=0,unsummarized=0,hts=0;
+        try(var in=Files.newBufferedReader(log)) {
+            for(String line;(line=in.readLine())!=null;) {
+                if(line.contains(",[Could not recover the mate of "))mates++;
+                else if(line.contains(",[Skipping ")&&line.endsWith(" because it is unpaired]"))unpaired++;
+                else if(line.contains(",[Cannot summarize ")&&line.contains(" for STR on node "))unsummarized++;
+                else if(line.startsWith("[W::"))hts++;
+            }
+        }
+        if(mates+unpaired+unsummarized+hts>0)
+            warnings.add("WARNING. ExpansionHunter reported "+mates+" missing-mate, "+unpaired+" unpaired-read, "+
+                    unsummarized+" unsummarized STR alignment and "+hts+" HTSlib warnings. See caller.log for the original messages. "+
+                    "Regional BAMs can omit distant mates. Use the complete alignment when validating evidence at affected loci.");
+    }
     static void summarize(Path folder,Path work,Set<String> catalog,List<String>warnings) throws IOException {
         JsonObject data;
         try(var in=Files.newBufferedReader(folder.resolve("genotypes.json"))) {data=JsonParser.parseReader(in).getAsJsonObject();}
@@ -159,7 +177,7 @@ final class ExpansionHunterOriginal {
         Path exe=executable(o);
         int timeout=FollowupSupport.integer(o,"timeout-seconds",86400,1,Integer.MAX_VALUE);
         long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(timeout);
-        Path version=work.resolve("version.log");process(List.of(exe.toString(),"--version"),version,deadline);
+        Path version=work.getParent().resolve("version.log");process(List.of(exe.toString(),"--version"),version,deadline);
         if(!Pattern.compile("(?m)\\bExpansionHunter v5\\.0\\.0(?=[]\\s]|$)").matcher(Files.readString(version)).find())
             throw new VariantScoreAnalysis.Unavailable("Select the published ExpansionHunter v5.0.0 executable with --executable");
         Path reads=input(o,"reads"),ref=input(o,"reference"),variants=input(o,"catalog");
@@ -177,7 +195,9 @@ final class ExpansionHunterOriginal {
                 "--output-prefix",stem,"--analysis-mode",mode,"--sex",sex,"--aligner",aligner,"--threads",""+threads,
                 "--region-extension-length",""+extension,"--log-level",logLevel);
         manifest.put("caller_version","5.0.0");manifest.put("catalog_loci",ids.size());manifest.put("execution_argv",cmd);
-        process(cmd,work.resolve("caller.log"),deadline);
+        Path log=work.getParent().resolve("caller.log");
+        process(cmd,log,deadline);
+        callerWarnings(log,warnings);
         for(String name:List.of("genotypes.json","genotypes.vcf","genotypes_realigned.bam"))
             if(!Files.isRegularFile(original.resolve(name))||Files.size(original.resolve(name))==0)throw new IOException("Original runtime omitted "+name);
         summarize(original,work,ids,warnings);

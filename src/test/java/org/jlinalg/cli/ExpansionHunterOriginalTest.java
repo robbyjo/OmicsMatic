@@ -51,4 +51,12 @@ class ExpansionHunterOriginalTest {
         assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("SKIP3."));
         assertFalse(Files.exists(out.resolve("original")));
     }
+    @Test void historicalLoggerReportsReadLossWithoutPrintingReadNamesInSummary() throws Exception {
+        Path log=tmp.resolve("caller.log");
+        Files.writeString(log,"TIME,[Could not recover the mate of unique_read_name]\nTIME,[Skipping unrelated because it is unpaired]\n"+
+                "TIME,[Cannot summarize alignment clipped from left for STR on node 1]\n[W::hts] HTS warning\nTIME,[Analyzing a locus]\n");
+        var warnings=new ArrayList<String>();ExpansionHunterOriginal.callerWarnings(log,warnings);
+        assertEquals(1,warnings.size());assertTrue(warnings.get(0).contains("1 missing-mate, 1 unpaired-read, 1 unsummarized STR alignment and 1 HTSlib"));
+        assertFalse(warnings.get(0).contains("unique_read_name"));
+    }
 }
