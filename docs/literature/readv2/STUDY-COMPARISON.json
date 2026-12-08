@@ -1,0 +1,832 @@
+{
+  "status": "PASS",
+  "study": "P071",
+  "source_tag": "2.1.1",
+  "original_script_sha256": "63e8915a9887b756173547d0655611a796450cc5cef28c17f79daff4ad1e3134",
+  "reported_protocol": {
+    "cohorts": [
+      "middle-shaanxi",
+      "late-shaanxi",
+      "shanxi"
+    ],
+    "genome_wide": true,
+    "normalization": "within-group median of all pairwise raw P0",
+    "jackknife_block_bp": 50000000,
+    "first_degree_subtype_bp": 20000000
+  },
+  "published_table": {
+    "rows": 104,
+    "READ_classes": {
+      "First Degree": 8,
+      "Second Degree": 96
+    },
+    "READ_subtypes": {
+      "Parent-offspring": 7,
+      "N/A": 96,
+      "Siblings": 1
+    },
+    "lcMLkin_comparison": {
+      "first_parent_offspring": 7,
+      "second_degree": 11,
+      "unrelated": 79,
+      "second_or_third": 6,
+      "first_full_siblings": 1
+    },
+    "independent_evidence": "Study main text reports 25 high-confidence first/second-degree pairs after 22 genetically identical individuals were removed."
+  },
+  "direct_50Mb_vs_published": {
+    "resolved": {
+      "pairs": 103,
+      "same_reported_degree": 101,
+      "same_subtype_including_NA": 103,
+      "first_degree_rows": 8,
+      "same_first_degree_subtypes": 8,
+      "metrics": {
+        "OverlapNSNPs": {
+          "paired_numeric_values": 103,
+          "unavailable_estimates": 0,
+          "tolerance": 0,
+          "within_tolerance": 102,
+          "median_absolute_difference": 0.0,
+          "maximum_absolute_difference": 22527.0
+        },
+        "P0_mean": {
+          "paired_numeric_values": 103,
+          "unavailable_estimates": 0,
+          "tolerance": 1e-08,
+          "within_tolerance": 3,
+          "median_absolute_difference": 0.00037111874350714835,
+          "maximum_absolute_difference": 0.06090057924830772
+        },
+        "KinshipCoefficient": {
+          "paired_numeric_values": 103,
+          "unavailable_estimates": 0,
+          "tolerance": 1e-08,
+          "within_tolerance": 3,
+          "median_absolute_difference": 0.00037111874350714835,
+          "maximum_absolute_difference": 0.060900579248307746
+        },
+        "Zup": {
+          "paired_numeric_values": 102,
+          "unavailable_estimates": 1,
+          "tolerance": 1e-06,
+          "within_tolerance": 0,
+          "median_absolute_difference": 0.15378918677358572,
+          "maximum_absolute_difference": 3.9013564093490682
+        },
+        "Zdown": {
+          "paired_numeric_values": 103,
+          "unavailable_estimates": 0,
+          "tolerance": 1e-06,
+          "within_tolerance": 0,
+          "median_absolute_difference": 0.9764543453665091,
+          "maximum_absolute_difference": 10.718855925680693
+        }
+      }
+    },
+    "per_cohort": {
+      "middle-shaanxi": {
+        "all_pairs": 210,
+        "all_degree_counts": {
+          "Unrelated": 198,
+          "IdenticalTwins/SameIndividual": 6,
+          "First Degree": 4,
+          "Third Degree": 2
+        },
+        "computed_median_raw_P0": 0.23194257604297797,
+        "implied_normalization_from_matched_overlap_rows": {
+          "minimum": 0.23177719163851357,
+          "median": 0.23194257604297802,
+          "maximum": 0.23194257604297824
+        },
+        "published_subset": {
+          "pairs": 4,
+          "same_reported_degree": 4,
+          "same_subtype_including_NA": 4,
+          "first_degree_rows": 4,
+          "same_first_degree_subtypes": 4,
+          "metrics": {
+            "OverlapNSNPs": {
+              "paired_numeric_values": 4,
+              "unavailable_estimates": 0,
+              "tolerance": 0,
+              "within_tolerance": 4,
+              "median_absolute_difference": 0.0,
+              "maximum_absolute_difference": 0.0
+            },
+            "P0_mean": {
+              "paired_numeric_values": 4,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 3,
+              "median_absolute_difference": 6.661338147750939e-16,
+              "maximum_absolute_difference": 0.0005496944712161111
+            },
+            "KinshipCoefficient": {
+              "paired_numeric_values": 4,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 3,
+              "median_absolute_difference": 7.355227538141662e-16,
+              "maximum_absolute_difference": 0.0005496944712160556
+            },
+            "Zup": {
+              "paired_numeric_values": 4,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-06,
+              "within_tolerance": 0,
+              "median_absolute_difference": 1.3143262165402838,
+              "maximum_absolute_difference": 1.79957543023154
+            },
+            "Zdown": {
+              "paired_numeric_values": 4,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-06,
+              "within_tolerance": 0,
+              "median_absolute_difference": 3.592807114318539,
+              "maximum_absolute_difference": 5.584283086904238
+            }
+          }
+        }
+      },
+      "late-shaanxi": {
+        "all_pairs": 10585,
+        "all_degree_counts": {
+          "Unrelated": 9324,
+          "Unrelated/Consistent with Third Degree": 332,
+          "Second Degree": 189,
+          "First Degree": 26,
+          "IdenticalTwins/SameIndividual": 38,
+          "Third Degree": 676
+        },
+        "computed_median_raw_P0": 0.2301726058282312,
+        "implied_normalization_from_matched_overlap_rows": {
+          "minimum": 0.230268878285181,
+          "median": 0.23026887845639316,
+          "maximum": 0.23026887855650408
+        },
+        "published_subset": {
+          "pairs": 94,
+          "same_reported_degree": 92,
+          "same_subtype_including_NA": 94,
+          "first_degree_rows": 4,
+          "same_first_degree_subtypes": 4,
+          "metrics": {
+            "OverlapNSNPs": {
+              "paired_numeric_values": 94,
+              "unavailable_estimates": 0,
+              "tolerance": 0,
+              "within_tolerance": 93,
+              "median_absolute_difference": 0.0,
+              "maximum_absolute_difference": 22527.0
+            },
+            "P0_mean": {
+              "paired_numeric_values": 94,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.0003720392896627289,
+              "maximum_absolute_difference": 0.06090057924830772
+            },
+            "KinshipCoefficient": {
+              "paired_numeric_values": 94,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.0003720392896627081,
+              "maximum_absolute_difference": 0.060900579248307746
+            },
+            "Zup": {
+              "paired_numeric_values": 93,
+              "unavailable_estimates": 1,
+              "tolerance": 1e-06,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.1471469965641936,
+              "maximum_absolute_difference": 3.9013564093490682
+            },
+            "Zdown": {
+              "paired_numeric_values": 94,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-06,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.8862513999202069,
+              "maximum_absolute_difference": 10.718855925680693
+            }
+          }
+        }
+      },
+      "shanxi": {
+        "all_pairs": 780,
+        "all_degree_counts": {
+          "Third Degree": 22,
+          "Second Degree": 5,
+          "Unrelated": 751,
+          "Unrelated/Consistent with Third Degree": 1,
+          "IdenticalTwins/SameIndividual": 1
+        },
+        "computed_median_raw_P0": 0.2330340937580983,
+        "implied_normalization_from_matched_overlap_rows": {
+          "minimum": 0.23313023082722445,
+          "median": 0.23313023097522154,
+          "maximum": 0.23313023103917122
+        },
+        "published_subset": {
+          "pairs": 5,
+          "same_reported_degree": 5,
+          "same_subtype_including_NA": 5,
+          "first_degree_rows": 0,
+          "same_first_degree_subtypes": 0,
+          "metrics": {
+            "OverlapNSNPs": {
+              "paired_numeric_values": 5,
+              "unavailable_estimates": 0,
+              "tolerance": 0,
+              "within_tolerance": 5,
+              "median_absolute_difference": 0.0,
+              "maximum_absolute_difference": 0.0
+            },
+            "P0_mean": {
+              "paired_numeric_values": 5,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.0003660857051374089,
+              "maximum_absolute_difference": 0.0003709910600575572
+            },
+            "KinshipCoefficient": {
+              "paired_numeric_values": 5,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.0003660857051374089,
+              "maximum_absolute_difference": 0.00037099106005754334
+            },
+            "Zup": {
+              "paired_numeric_values": 5,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-06,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.7254568114696878,
+              "maximum_absolute_difference": 1.0315377392336678
+            },
+            "Zdown": {
+              "paired_numeric_values": 5,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-06,
+              "within_tolerance": 0,
+              "median_absolute_difference": 1.6442784026569166,
+              "maximum_absolute_difference": 2.712005088280991
+            }
+          }
+        }
+      }
+    },
+    "compound_label_evaluations": [
+      {
+        "supplement_row": 104,
+        "alternative_in_label_order": 1,
+        "cohort": "late-shaanxi",
+        "relationship_matches": true,
+        "subtype_matches": true,
+        "published_overlap": 10279,
+        "recomputed_overlap": 10279,
+        "published_normalized_P0": 0.904968275,
+        "recomputed_normalized_P0": 0.9053467897258944
+      },
+      {
+        "supplement_row": 104,
+        "alternative_in_label_order": 2,
+        "cohort": "late-shaanxi",
+        "relationship_matches": false,
+        "subtype_matches": true,
+        "published_overlap": 10279,
+        "recomputed_overlap": 68452,
+        "published_normalized_P0": 0.904968275,
+        "recomputed_normalized_P0": 0.9442886686168549
+      }
+    ],
+    "discrepant_unambiguous_overlap_rows": [
+      {
+        "workbook_row": 98,
+        "published_overlap": 4005,
+        "recomputed_overlap": 26532
+      }
+    ]
+  },
+  "direct_5Mb_sensitivity_vs_published": {
+    "resolved": {
+      "pairs": 103,
+      "same_reported_degree": 101,
+      "same_subtype_including_NA": 103,
+      "first_degree_rows": 8,
+      "same_first_degree_subtypes": 8,
+      "metrics": {
+        "OverlapNSNPs": {
+          "paired_numeric_values": 103,
+          "unavailable_estimates": 0,
+          "tolerance": 0,
+          "within_tolerance": 102,
+          "median_absolute_difference": 0.0,
+          "maximum_absolute_difference": 22527.0
+        },
+        "P0_mean": {
+          "paired_numeric_values": 103,
+          "unavailable_estimates": 0,
+          "tolerance": 1e-08,
+          "within_tolerance": 3,
+          "median_absolute_difference": 0.00037111874350714835,
+          "maximum_absolute_difference": 0.06090057924830772
+        },
+        "KinshipCoefficient": {
+          "paired_numeric_values": 103,
+          "unavailable_estimates": 0,
+          "tolerance": 1e-08,
+          "within_tolerance": 3,
+          "median_absolute_difference": 0.00037111874350714835,
+          "maximum_absolute_difference": 0.060900579248307746
+        },
+        "Zup": {
+          "paired_numeric_values": 102,
+          "unavailable_estimates": 1,
+          "tolerance": 1e-06,
+          "within_tolerance": 3,
+          "median_absolute_difference": 0.033485947567016505,
+          "maximum_absolute_difference": 5.334320778618599
+        },
+        "Zdown": {
+          "paired_numeric_values": 103,
+          "unavailable_estimates": 0,
+          "tolerance": 1e-06,
+          "within_tolerance": 3,
+          "median_absolute_difference": 0.029612732930100805,
+          "maximum_absolute_difference": 10.716627396306315
+        }
+      }
+    },
+    "per_cohort": {
+      "middle-shaanxi": {
+        "all_pairs": 210,
+        "all_degree_counts": {
+          "Unrelated": 198,
+          "IdenticalTwins/SameIndividual": 6,
+          "First Degree": 4,
+          "Third Degree": 2
+        },
+        "computed_median_raw_P0": 0.23194257604297797,
+        "implied_normalization_from_matched_overlap_rows": {
+          "minimum": 0.23177719163851357,
+          "median": 0.23194257604297802,
+          "maximum": 0.23194257604297824
+        },
+        "published_subset": {
+          "pairs": 4,
+          "same_reported_degree": 4,
+          "same_subtype_including_NA": 4,
+          "first_degree_rows": 4,
+          "same_first_degree_subtypes": 4,
+          "metrics": {
+            "OverlapNSNPs": {
+              "paired_numeric_values": 4,
+              "unavailable_estimates": 0,
+              "tolerance": 0,
+              "within_tolerance": 4,
+              "median_absolute_difference": 0.0,
+              "maximum_absolute_difference": 0.0
+            },
+            "P0_mean": {
+              "paired_numeric_values": 4,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 3,
+              "median_absolute_difference": 6.661338147750939e-16,
+              "maximum_absolute_difference": 0.0005496944712161111
+            },
+            "KinshipCoefficient": {
+              "paired_numeric_values": 4,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 3,
+              "median_absolute_difference": 7.355227538141662e-16,
+              "maximum_absolute_difference": 0.0005496944712160556
+            },
+            "Zup": {
+              "paired_numeric_values": 4,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-06,
+              "within_tolerance": 3,
+              "median_absolute_difference": 0.0,
+              "maximum_absolute_difference": 0.0585218497800426
+            },
+            "Zdown": {
+              "paired_numeric_values": 4,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-06,
+              "within_tolerance": 3,
+              "median_absolute_difference": 5.861977570020827e-14,
+              "maximum_absolute_difference": 0.05472120484982135
+            }
+          }
+        }
+      },
+      "late-shaanxi": {
+        "all_pairs": 10585,
+        "all_degree_counts": {
+          "Unrelated": 9324,
+          "Unrelated/Consistent with Third Degree": 332,
+          "Second Degree": 189,
+          "First Degree": 26,
+          "IdenticalTwins/SameIndividual": 38,
+          "Third Degree": 676
+        },
+        "computed_median_raw_P0": 0.2301726058282312,
+        "implied_normalization_from_matched_overlap_rows": {
+          "minimum": 0.230268878285181,
+          "median": 0.23026887845639316,
+          "maximum": 0.23026887855650408
+        },
+        "published_subset": {
+          "pairs": 94,
+          "same_reported_degree": 92,
+          "same_subtype_including_NA": 94,
+          "first_degree_rows": 4,
+          "same_first_degree_subtypes": 4,
+          "metrics": {
+            "OverlapNSNPs": {
+              "paired_numeric_values": 94,
+              "unavailable_estimates": 0,
+              "tolerance": 0,
+              "within_tolerance": 93,
+              "median_absolute_difference": 0.0,
+              "maximum_absolute_difference": 22527.0
+            },
+            "P0_mean": {
+              "paired_numeric_values": 94,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.0003720392896627289,
+              "maximum_absolute_difference": 0.06090057924830772
+            },
+            "KinshipCoefficient": {
+              "paired_numeric_values": 94,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.0003720392896627081,
+              "maximum_absolute_difference": 0.060900579248307746
+            },
+            "Zup": {
+              "paired_numeric_values": 93,
+              "unavailable_estimates": 1,
+              "tolerance": 1e-06,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.034550611215443894,
+              "maximum_absolute_difference": 5.334320778618599
+            },
+            "Zdown": {
+              "paired_numeric_values": 94,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-06,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.030021884019766798,
+              "maximum_absolute_difference": 10.716627396306315
+            }
+          }
+        }
+      },
+      "shanxi": {
+        "all_pairs": 780,
+        "all_degree_counts": {
+          "Third Degree": 22,
+          "Second Degree": 5,
+          "Unrelated": 751,
+          "Unrelated/Consistent with Third Degree": 1,
+          "IdenticalTwins/SameIndividual": 1
+        },
+        "computed_median_raw_P0": 0.2330340937580983,
+        "implied_normalization_from_matched_overlap_rows": {
+          "minimum": 0.23313023082722445,
+          "median": 0.23313023097522154,
+          "maximum": 0.23313023103917122
+        },
+        "published_subset": {
+          "pairs": 5,
+          "same_reported_degree": 5,
+          "same_subtype_including_NA": 5,
+          "first_degree_rows": 0,
+          "same_first_degree_subtypes": 0,
+          "metrics": {
+            "OverlapNSNPs": {
+              "paired_numeric_values": 5,
+              "unavailable_estimates": 0,
+              "tolerance": 0,
+              "within_tolerance": 5,
+              "median_absolute_difference": 0.0,
+              "maximum_absolute_difference": 0.0
+            },
+            "P0_mean": {
+              "paired_numeric_values": 5,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.0003660857051374089,
+              "maximum_absolute_difference": 0.0003709910600575572
+            },
+            "KinshipCoefficient": {
+              "paired_numeric_values": 5,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-08,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.0003660857051374089,
+              "maximum_absolute_difference": 0.00037099106005754334
+            },
+            "Zup": {
+              "paired_numeric_values": 5,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-06,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.0323814730670553,
+              "maximum_absolute_difference": 0.05416558341674804
+            },
+            "Zdown": {
+              "paired_numeric_values": 5,
+              "unavailable_estimates": 0,
+              "tolerance": 1e-06,
+              "within_tolerance": 0,
+              "median_absolute_difference": 0.029031665695081976,
+              "maximum_absolute_difference": 0.04305956602464178
+            }
+          }
+        }
+      }
+    },
+    "compound_label_evaluations": [
+      {
+        "supplement_row": 104,
+        "alternative_in_label_order": 1,
+        "cohort": "late-shaanxi",
+        "relationship_matches": true,
+        "subtype_matches": true,
+        "published_overlap": 10279,
+        "recomputed_overlap": 10279,
+        "published_normalized_P0": 0.904968275,
+        "recomputed_normalized_P0": 0.9053467897258944
+      },
+      {
+        "supplement_row": 104,
+        "alternative_in_label_order": 2,
+        "cohort": "late-shaanxi",
+        "relationship_matches": false,
+        "subtype_matches": true,
+        "published_overlap": 10279,
+        "recomputed_overlap": 68452,
+        "published_normalized_P0": 0.904968275,
+        "recomputed_normalized_P0": 0.9442886686168549
+      }
+    ],
+    "discrepant_unambiguous_overlap_rows": [
+      {
+        "workbook_row": 98,
+        "published_overlap": 4005,
+        "recomputed_overlap": 26532
+      }
+    ]
+  },
+  "warnings": [
+    "Two alternatives of one slash-delimited Table S3 sample are retained separately; neither was silently selected.",
+    "The paper specifies 50-Mb jackknife blocks. The separate 5-Mb condition evaluates sensitivity and does not establish which historical command was used."
+  ],
+  "jar_sha256": "fa0bebba11e11a0a1a820e7078ad7afdbfa350ac6fb1a921ccab3e8e8f8592f3",
+  "source_vs_native": {
+    "middle-shaanxi": {
+      "Read_Results.tsv": {
+        "pairs": 210,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {
+          "Rel": 210,
+          "1st_Type": 210
+        },
+        "maximum_absolute_difference": {
+          "Zup": 0.0,
+          "Zdown": 0.0,
+          "P0_mean": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "Perc_Win_1stdeg_P0": 0.0,
+          "OverlapNSNPs": 0.0,
+          "NSNPsXNorm": 0.0,
+          "KinshipCoefficient": 0.0,
+          "KinshipCoefficient_95percCI[min,max]": 0.0
+        },
+        "discrepant_fields": {}
+      },
+      "meansP0_AncientDNA_normalized_READv2": {
+        "pairs": 210,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {},
+        "maximum_absolute_difference": {
+          "Norm2AlleleDiff": 0.0,
+          "StError_2Allele_Norm": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "OverlapNSNPs": 0.0
+        },
+        "discrepant_fields": {}
+      }
+    },
+    "late-shaanxi": {
+      "Read_Results.tsv": {
+        "pairs": 10585,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {
+          "Rel": 10585,
+          "1st_Type": 10585
+        },
+        "maximum_absolute_difference": {
+          "Zup": 0.0,
+          "Zdown": 0.0,
+          "P0_mean": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "Perc_Win_1stdeg_P0": 0.0,
+          "OverlapNSNPs": 0.0,
+          "NSNPsXNorm": 0.0,
+          "KinshipCoefficient": 0.0,
+          "KinshipCoefficient_95percCI[min,max]": 0.0
+        },
+        "discrepant_fields": {}
+      },
+      "meansP0_AncientDNA_normalized_READv2": {
+        "pairs": 10585,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {},
+        "maximum_absolute_difference": {
+          "Norm2AlleleDiff": 0.0,
+          "StError_2Allele_Norm": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "OverlapNSNPs": 0.0
+        },
+        "discrepant_fields": {}
+      }
+    },
+    "shanxi": {
+      "Read_Results.tsv": {
+        "pairs": 780,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {
+          "Rel": 780,
+          "1st_Type": 780
+        },
+        "maximum_absolute_difference": {
+          "Zup": 0.0,
+          "Zdown": 0.0,
+          "P0_mean": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "Perc_Win_1stdeg_P0": 0.0,
+          "OverlapNSNPs": 0.0,
+          "NSNPsXNorm": 0.0,
+          "KinshipCoefficient": 0.0,
+          "KinshipCoefficient_95percCI[min,max]": 0.0
+        },
+        "discrepant_fields": {}
+      },
+      "meansP0_AncientDNA_normalized_READv2": {
+        "pairs": 780,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {},
+        "maximum_absolute_difference": {
+          "Norm2AlleleDiff": 0.0,
+          "StError_2Allele_Norm": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "OverlapNSNPs": 0.0
+        },
+        "discrepant_fields": {}
+      }
+    }
+  },
+  "source_vs_native_sensitivity": {
+    "middle-shaanxi": {
+      "Read_Results.tsv": {
+        "pairs": 210,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {
+          "Rel": 210,
+          "1st_Type": 210
+        },
+        "maximum_absolute_difference": {
+          "Zup": 0.0,
+          "Zdown": 0.0,
+          "P0_mean": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "Perc_Win_1stdeg_P0": 0.0,
+          "OverlapNSNPs": 0.0,
+          "NSNPsXNorm": 0.0,
+          "KinshipCoefficient": 0.0,
+          "KinshipCoefficient_95percCI[min,max]": 0.0
+        },
+        "discrepant_fields": {}
+      },
+      "meansP0_AncientDNA_normalized_READv2": {
+        "pairs": 210,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {},
+        "maximum_absolute_difference": {
+          "Norm2AlleleDiff": 0.0,
+          "StError_2Allele_Norm": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "OverlapNSNPs": 0.0
+        },
+        "discrepant_fields": {}
+      }
+    },
+    "late-shaanxi": {
+      "Read_Results.tsv": {
+        "pairs": 10585,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {
+          "Rel": 10585,
+          "1st_Type": 10585
+        },
+        "maximum_absolute_difference": {
+          "Zup": 0.0,
+          "Zdown": 0.0,
+          "P0_mean": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "Perc_Win_1stdeg_P0": 0.0,
+          "OverlapNSNPs": 0.0,
+          "NSNPsXNorm": 0.0,
+          "KinshipCoefficient": 0.0,
+          "KinshipCoefficient_95percCI[min,max]": 0.0
+        },
+        "discrepant_fields": {}
+      },
+      "meansP0_AncientDNA_normalized_READv2": {
+        "pairs": 10585,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {},
+        "maximum_absolute_difference": {
+          "Norm2AlleleDiff": 0.0,
+          "StError_2Allele_Norm": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "OverlapNSNPs": 0.0
+        },
+        "discrepant_fields": {}
+      }
+    },
+    "shanxi": {
+      "Read_Results.tsv": {
+        "pairs": 780,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {
+          "Rel": 780,
+          "1st_Type": 780
+        },
+        "maximum_absolute_difference": {
+          "Zup": 0.0,
+          "Zdown": 0.0,
+          "P0_mean": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "Perc_Win_1stdeg_P0": 0.0,
+          "OverlapNSNPs": 0.0,
+          "NSNPsXNorm": 0.0,
+          "KinshipCoefficient": 0.0,
+          "KinshipCoefficient_95percCI[min,max]": 0.0
+        },
+        "discrepant_fields": {}
+      },
+      "meansP0_AncientDNA_normalized_READv2": {
+        "pairs": 780,
+        "same_pair_set": true,
+        "same_columns": true,
+        "categorical_matches": {},
+        "maximum_absolute_difference": {
+          "Norm2AlleleDiff": 0.0,
+          "StError_2Allele_Norm": 0.0,
+          "Nonnormalized_P0": 0.0,
+          "Nonnormalized_P0_serr": 0.0,
+          "OverlapNSNPs": 0.0
+        },
+        "discrepant_fields": {}
+      }
+    }
+  }
+}

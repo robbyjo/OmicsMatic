@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "inputs": "102 uniquely named Table S3 pairs with exactly equal overlapping SNP counts.",
+  "calculation": "For each pair, rescale the recomputed raw P0 standard error by the ratio of published normalized P0 to recomputed raw P0. Compare absolute distances to the source-reported degree thresholds divided by that standard error against both published Z scores. This uses the published point estimate to isolate precision and does not independently estimate its historical normalizer.",
+  "meaning": "The comparison tests numerical compatibility with two block sizes. The stated 50-Mb protocol and the unavailability of exact historical input lists and commands remain documented.",
+  "candidate_removal": "Retain the highest-coverage member of each connected component of identical/twin predictions. This is a separate diagnostic for normalization; the original duplicate-removal manifest is unavailable.",
+  "results": {
+    "native": {
+      "compared": 102,
+      "both_Z_within_1e_minus_6": 0,
+      "median_absolute_Zup_difference": 0.14537066618290923,
+      "median_absolute_Zdown_difference": 0.961962192423415,
+      "cohorts": {
+        "middle-shaanxi": {
+          "matched_supplement_rows": 4,
+          "implied_median_normalizer": {
+            "minimum": 0.23177719163851357,
+            "median": 0.23194257604297802,
+            "maximum": 0.23194257604297824
+          },
+          "joint_Z_within_1e_minus_6": 0,
+          "observed_cohort_median": 0.23194257604297797,
+          "candidate_duplicate_components": 4,
+          "candidate_samples_removed": 5,
+          "high_coverage_representative_only_normalizer": 0.2324595026522321,
+          "normalizer_within_1e_minus_7_after_candidate_removal": 0
+        },
+        "late-shaanxi": {
+          "matched_supplement_rows": 93,
+          "implied_median_normalizer": {
+            "minimum": 0.230268878285181,
+            "median": 0.23026887845639316,
+            "maximum": 0.23026887855650408
+          },
+          "joint_Z_within_1e_minus_6": 0,
+          "observed_cohort_median": 0.2301726058282312,
+          "candidate_duplicate_components": 19,
+          "candidate_samples_removed": 31,
+          "high_coverage_representative_only_normalizer": 0.2307187222715173,
+          "normalizer_within_1e_minus_7_after_candidate_removal": 0
+        },
+        "shanxi": {
+          "matched_supplement_rows": 5,
+          "implied_median_normalizer": {
+            "minimum": 0.23313023082722445,
+            "median": 0.23313023097522154,
+            "maximum": 0.23313023103917122
+          },
+          "joint_Z_within_1e_minus_6": 0,
+          "observed_cohort_median": 0.2330340937580983,
+          "candidate_duplicate_components": 1,
+          "candidate_samples_removed": 1,
+          "high_coverage_representative_only_normalizer": 0.23312783421682556,
+          "normalizer_within_1e_minus_7_after_candidate_removal": 0
+        }
+      }
+    },
+    "native-5mb": {
+      "compared": 102,
+      "both_Z_within_1e_minus_6": 98,
+      "median_absolute_Zup_difference": 1.8298594972598892e-08,
+      "median_absolute_Zdown_difference": 1.7166966514992055e-08,
+      "cohorts": {
+        "middle-shaanxi": {
+          "matched_supplement_rows": 4,
+          "implied_median_normalizer": {
+            "minimum": 0.23177719163851357,
+            "median": 0.23194257604297802,
+            "maximum": 0.23194257604297824
+          },
+          "joint_Z_within_1e_minus_6": 3,
+          "observed_cohort_median": 0.23194257604297797,
+          "candidate_duplicate_components": 4,
+          "candidate_samples_removed": 5,
+          "high_coverage_representative_only_normalizer": 0.2324595026522321,
+          "normalizer_within_1e_minus_7_after_candidate_removal": 0
+        },
+        "late-shaanxi": {
+          "matched_supplement_rows": 93,
+          "implied_median_normalizer": {
+            "minimum": 0.230268878285181,
+            "median": 0.23026887845639316,
+            "maximum": 0.23026887855650408
+          },
+          "joint_Z_within_1e_minus_6": 91,
+          "observed_cohort_median": 0.2301726058282312,
+          "candidate_duplicate_components": 19,
+          "candidate_samples_removed": 31,
+          "high_coverage_representative_only_normalizer": 0.2307187222715173,
+          "normalizer_within_1e_minus_7_after_candidate_removal": 0
+        },
+        "shanxi": {
+          "matched_supplement_rows": 5,
+          "implied_median_normalizer": {
+            "minimum": 0.23313023082722445,
+            "median": 0.23313023097522154,
+            "maximum": 0.23313023103917122
+          },
+          "joint_Z_within_1e_minus_6": 4,
+          "observed_cohort_median": 0.2330340937580983,
+          "candidate_duplicate_components": 1,
+          "candidate_samples_removed": 1,
+          "high_coverage_representative_only_normalizer": 0.23312783421682556,
+          "normalizer_within_1e_minus_7_after_candidate_removal": 0
+        }
+      }
+    }
+  }
+}
