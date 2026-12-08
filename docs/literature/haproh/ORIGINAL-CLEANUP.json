@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "publication": "fa9bc2ab92f62500acc8116283af53586f8b1830",
+  "removed_stage": "/tmp/omicsmatic-haproh-original-20261208",
+  "removed_top_level": [
+    "ORIGINAL-COMPARISON.json",
+    "ORIGINAL-TARGET-REFERENCE.json",
+    "bridges",
+    "call_original.py",
+    "direct",
+    "original_bridge.py",
+    "original_compare.py",
+    "original_pack_reference.py",
+    "original_reference.py",
+    "original_storage.py",
+    "package",
+    "packed",
+    "runtime",
+    "source-files.json",
+    "targets"
+  ],
+  "entries": 13338,
+  "logical_bytes": 758108343,
+  "allocated_bytes": 791764992,
+  "free_before": 1489689628672,
+  "free_after": 1490480836608,
+  "free_change": 791207936,
+  "private_archive": "/home/joehanesr/.local/share/omicsmatic/haproh/0.70-levant/measured-roh-results.tar.gz",
+  "private_archive_sha256": "08d2383582c7886948c1b78a248968f13a796cbb0142cd97b99e3ecc92dc1fc2",
+  "scientific_members": 101,
+  "final_smoke_receipt": "/home/joehanesr/.local/share/omicsmatic/haproh/0.70-levant/final-release.json",
+  "references": [
+    "gs://fhs-data/joehanes/omicsmatic/references/haproh/levant/2bae0cafe34636f8ddd978c0478e509e04c13011/Levant_ChL.geno#1796762616427128",
+    "gs://fhs-data/joehanes/omicsmatic/references/haproh/levant/2bae0cafe34636f8ddd978c0478e509e04c13011/Levant_ChL.snp#1796762683370644",
+    "gs://fhs-data/joehanes/omicsmatic/references/haproh/levant/2bae0cafe34636f8ddd978c0478e509e04c13011/Levant_ChL.ind#1796762738524506",
+    "gs://fhs-data/joehanes/omicsmatic/references/haproh/gtbinary/b5b57d5f342fe98e72b7805ce61a50dc9007609867b42840980ba37bcef7eab3/chr20.hdf5#1796762831432548",
+    "gs://fhs-data/joehanes/omicsmatic/references/haproh/gtbinary/eb25059e57276de4e4530e015a1973ef2989bf2e5aa3c9f35e3b0cc4ac555c66/chr22.hdf5#1796762795357328"
+  ],
+  "restore": "Verify the private archive and member index before extracting privately. Restore each genotype file from ORIGINAL-TARGET-REFERENCE.json using the numbered GCS generation and SHA-256, restore packed chr20/chr22 from the recorded generations and the original 1000GP reference from the study archive. Rebuild the private runtime and rerun original_compare.py."
+}
