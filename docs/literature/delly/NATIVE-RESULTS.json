@@ -1,0 +1,112 @@
+{
+  "jar_sha256": "0bce364b532266bb944804c99f402a2b6fd0cd4abecc8aa8e56bf5c9e2ca2b18",
+  "original_release": "0.7.6",
+  "caller_sha256": "5648c442354b3274e0c8af330409d90d1e6d1b0cce5fed46b321169e9aa6157b",
+  "de_novo_bcf_sha256": "c8438705d361ac9b4060b5ef95659677908a020164bfdd49a55bd342b1308dd9",
+  "joint_bcf_sha256": "374cae2a1866a771e5a6415a24c291b081c51fa178e8ca2bc8dcba7a08b254c0",
+  "individual_donor_results": "retained on authorized host",
+  "reference_panel_extraction_sha256": "818c921ed33d9a10d99a2df89a0cb5f14845d8bf7fb5792a2c707cc08edfa839",
+  "p042_independent_regional_test": {
+    "sites": 35,
+    "control_allele_distribution": {
+      "AC=0,AN=40": 17,
+      "AC=14,AN=40": 1,
+      "AC=20,AN=40": 1,
+      "AC=1,AN=36": 1,
+      "AC=22,AN=40": 1,
+      "AC=1,AN=40": 1,
+      "AC=12,AN=40": 1,
+      "AC=7,AN=40": 1,
+      "AC=22,AN=36": 1,
+      "AC=20,AN=26": 1,
+      "AC=27,AN=30": 1,
+      "AC=0,AN=38": 2,
+      "AC=18,AN=34": 1,
+      "AC=0,AN=36": 1,
+      "AC=5,AN=20": 1,
+      "AC=11,AN=36": 1,
+      "AC=15,AN=34": 1,
+      "AC=17,AN=30": 1
+    },
+    "support_modes": {
+      "delly": {
+        "decisions": {
+          "REJECT": 30,
+          "PASS": 5
+        },
+        "reasons": {
+          "tumor_support": 13,
+          "normal_support": 22,
+          "panel_frequency": 13
+        },
+        "evidence_sha256": "9f72caccc1054d1bda36495b138979ce5a3dc302b261e60c7b96594a99b1b443"
+      },
+      "dv": {
+        "decisions": {
+          "REJECT": 35
+        },
+        "reasons": {
+          "tumor_support": 35,
+          "panel_frequency": 13
+        },
+        "evidence_sha256": "3466b97b6e62ea166f0588d4d3d4f5c1f965bab31f92049d8caa37680cd65c20"
+      },
+      "rv": {
+        "decisions": {
+          "REJECT": 30,
+          "PASS": 5
+        },
+        "reasons": {
+          "tumor_support": 13,
+          "normal_support": 22,
+          "panel_frequency": 13
+        },
+        "evidence_sha256": "9f72caccc1054d1bda36495b138979ce5a3dc302b261e60c7b96594a99b1b443"
+      },
+      "sum": {
+        "decisions": {
+          "REJECT": 30,
+          "PASS": 5
+        },
+        "reasons": {
+          "tumor_support": 13,
+          "normal_support": 22,
+          "panel_frequency": 13
+        },
+        "evidence_sha256": "838208abfbdccfab78e446bef5633bf5ac9aae8a66bb6279b7b9afa016d5bca6"
+      }
+    }
+  },
+  "direct_source_somatic": {
+    "defaults": {
+      "source_accepted": 0,
+      "native_accepted": 0,
+      "source_filter_options": [],
+      "native_filter_options": []
+    },
+    "regional": {
+      "source_accepted": 1,
+      "native_accepted": 1,
+      "source_filter_options": [
+        "-m",
+        "0",
+        "-a",
+        "0.1",
+        "-c",
+        "0.05",
+        "-v",
+        "5"
+      ],
+      "native_filter_options": [
+        "--min-size",
+        "0",
+        "--min-af",
+        "0.1",
+        "--max-control-af",
+        "0.05",
+        "--min-coverage",
+        "5"
+      ]
+    }
+  }
+}
