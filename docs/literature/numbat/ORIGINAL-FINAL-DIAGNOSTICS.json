@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "jar_sha256": "34638fc4bd929ad4e4d9925d725edb431eb5573105e6f91b4a1a9dd1cab8a9f6",
+  "controls": [
+    {
+      "control": "missing-r",
+      "code": 3,
+      "expected": "--rscript"
+    },
+    {
+      "control": "missing-counts",
+      "code": 3,
+      "expected": "--counts"
+    },
+    {
+      "control": "missing-library",
+      "code": 3,
+      "expected": "--r-library"
+    },
+    {
+      "control": "uninstalled-numbat",
+      "code": 3,
+      "expected": "Install numbat 1.4.2"
+    },
+    {
+      "control": "unsupported-genome",
+      "code": 2,
+      "expected": "hg19 or hg38"
+    },
+    {
+      "control": "invalid-transition",
+      "code": 2,
+      "expected": "--transition-prob"
+    },
+    {
+      "control": "fractional-umi",
+      "code": 2,
+      "expected": "integer UMI"
+    },
+    {
+      "control": "missing-required-columns",
+      "code": 2,
+      "expected": "Missing phased allele columns"
+    },
+    {
+      "control": "unphased-alleles",
+      "code": 2,
+      "expected": "prephased heterozygous"
+    },
+    {
+      "control": "wrong-barcodes",
+      "code": 2,
+      "expected": "No allele cell IDs"
+    },
+    {
+      "control": "impossible-ad",
+      "code": 2,
+      "expected": "AD <= DP"
+    },
+    {
+      "control": "silent-empty",
+      "code": 2,
+      "expected": "Missing Numbat fit-status"
+    },
+    {
+      "control": "time-limit",
+      "code": 2,
+      "expected": "timeout-seconds"
+    },
+    {
+      "control": "real-tsv",
+      "code": 0,
+      "expected": "all-segment baseline substitution and complete measured input"
+    }
+  ],
+  "tsv_cell_assignments_identical_to_RDS": 173,
+  "scope": "Actual Numbat on three compressed TSV inputs recovers the same clone and compartment for all 173 cells. Failure/skip cases withhold partial scientific output. The independent high-LLR no-final-fit result is in ORIGINAL-COMPARISON.json."
+}

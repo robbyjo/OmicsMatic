@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "jar_sha256": "9aa04be52bc0612310d50dae5f8cf4a77074a791144971ea83cfa1d13403f394",
+  "final_full_jar_sha256": "c296c211b8314fa7f07aa1c5de4575d50c75f9b7a1ff4734280d2ca10db77c35",
+  "profiles": [
+    {
+      "profile": "full",
+      "direct_cores": 1,
+      "packaged_cores": 4,
+      "packaged_nni_cores": 1,
+      "reportability": "complete",
+      "final_clone_iteration": 2,
+      "cells": 173,
+      "expression_genes": 33538,
+      "phased_observations": 130115,
+      "final_reported_cells": 173,
+      "final_reported_segments": 31,
+      "cell_segment_posteriors": 3979,
+      "tables": 20,
+      "plots": 8,
+      "graphs": 4,
+      "other_rds": 14,
+      "vertices": 700,
+      "edges": 696,
+      "clone_groups": 5,
+      "compartment_counts": {
+        "normal": 49,
+        "tumor": 124
+      },
+      "segment_state_counts": {
+        "del": 23,
+        "neu": 8
+      },
+      "packaged_jar_sha256": "c296c211b8314fa7f07aa1c5de4575d50c75f9b7a1ff4734280d2ca10db77c35"
+    },
+    {
+      "profile": "chr5",
+      "direct_cores": 1,
+      "packaged_cores": 1,
+      "packaged_nni_cores": 1,
+      "reportability": "complete",
+      "final_clone_iteration": 1,
+      "cells": 173,
+      "expression_genes": 1024,
+      "phased_observations": 10595,
+      "final_reported_cells": 173,
+      "final_reported_segments": 2,
+      "cell_segment_posteriors": 173,
+      "tables": 11,
+      "plots": 0,
+      "graphs": 2,
+      "other_rds": 8,
+      "vertices": 347,
+      "edges": 345,
+      "clone_groups": 2,
+      "compartment_counts": {
+        "normal": 85,
+        "tumor": 88
+      },
+      "segment_state_counts": {
+        "neu": 1,
+        "loh": 1
+      },
+      "packaged_jar_sha256": "9aa04be52bc0612310d50dae5f8cf4a77074a791144971ea83cfa1d13403f394"
+    },
+    {
+      "profile": "no-result",
+      "direct_cores": 1,
+      "packaged_cores": 1,
+      "packaged_nni_cores": 1,
+      "reportability": "no_final_fit",
+      "final_clone_iteration": 0,
+      "cells": 173,
+      "expression_genes": 1024,
+      "phased_observations": 10595,
+      "final_reported_cells": 0,
+      "final_reported_segments": 0,
+      "cell_segment_posteriors": 0,
+      "tables": 2,
+      "plots": 0,
+      "graphs": 0,
+      "other_rds": 2,
+      "vertices": 0,
+      "edges": 0,
+      "packaged_jar_sha256": "9aa04be52bc0612310d50dae5f8cf4a77074a791144971ea83cfa1d13403f394"
+    }
+  ],
+  "source_input_counts": {
+    "genes": 33538,
+    "cells": 173,
+    "old_allele_rows": 600845,
+    "allele_rows": 130115,
+    "distinct_snps": 54899,
+    "cm_missing": 50,
+    "matched_chr5_rows": 10595,
+    "chr5_identical_cm": 10595
+  },
+  "prior_full_replay": {
+    "jar_sha256": "9aa04be52bc0612310d50dae5f8cf4a77074a791144971ea83cfa1d13403f394",
+    "status": "FAIL2 retained",
+    "reason": "Upstream returned Success, but the prior output check rejected three original clone probability sums with excursions below 1.8e-12.",
+    "upstream_completed": true
+  },
+  "scope": "Independent direct and packaged Numbat 1.4.2 calls on whole-genome ATC2 and its release chromosome-5 panel. Original scientific tables and PNGs compare byte-for-byte (decompressed when appropriate); R scientific objects compare at zero tolerance, including graph topology and all node/edge attributes. The deliberately stringent LLR control compares the original scientific early return and named partial outputs."
+}
