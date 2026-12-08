@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "taxon": "Mus musculus",
+  "tissue": "spleen",
+  "technology": "FACS",
+  "doi": "10.1038/s41586-018-0590-4",
+  "source_commit": "dedd8352d4348150e199162f966f7442976acdd3",
+  "jar_sha256": "cf66ab21236790a2cd68c0d46f080f973d681065d42b2a5b67bf0b2c8ddcccba",
+  "sccomp_release": "2.0.0",
+  "formula_composition": "~condition (female baseline, male coefficient)",
+  "formula_variability": "~1",
+  "reference": {
+    "source": "https://raw.githubusercontent.com/czbiohub-sf/tabula-muris/dedd8352d4348150e199162f966f7442976acdd3/00_data_ingest/03_tissue_annotation_csv/Spleen_facs_annotation.csv",
+    "object": "gs://fhs-data/joehanes/omicsmatic/references/sccomp/2.0.0/Spleen_facs_annotation.csv",
+    "generation": "1796728954458521",
+    "bytes": 187754,
+    "sha256": "53b238bd90f4e8b0a0fb0e3bad73103794533468849778c23fe7aef41a7dcb70",
+    "crc32c": "d+DeOg==",
+    "fully_reread": true,
+    "restore": [
+      "gcloud",
+      "storage",
+      "cp",
+      "gs://fhs-data/joehanes/omicsmatic/references/sccomp/2.0.0/Spleen_facs_annotation.csv#1796728954458521",
+      "Spleen_facs_annotation.csv"
+    ]
+  },
+  "samples": 6,
+  "cells": 1697,
+  "groups": 3,
+  "group_labels": [
+    "B cell",
+    "T cell",
+    "macrophage"
+  ],
+  "mouse_sex_counts": {
+    "F": 2,
+    "M": 4
+  },
+  "profiles": [
+    {
+      "input": "counts",
+      "likelihood": "beta_binomial",
+      "outlier_refit": true,
+      "method": "hmc",
+      "source_table_byte_equal": true,
+      "raw_stan_csvs": 6,
+      "raw_stan_draw_values": 63000,
+      "tested_coefficient_draws": 9000,
+      "coefficient_results": 6,
+      "restored_and_retested": true,
+      "native_statistics": 45,
+      "native_max_abs_error": 8.881784197001252e-16
+    },
+    {
+      "input": "proportions",
+      "likelihood": "beta",
+      "outlier_refit": false,
+      "method": "hmc",
+      "source_table_byte_equal": true,
+      "raw_stan_csvs": 2,
+      "raw_stan_draw_values": 63000,
+      "tested_coefficient_draws": 9000,
+      "coefficient_results": 6,
+      "restored_and_retested": true,
+      "native_statistics": 45,
+      "native_max_abs_error": 8.881784197001252e-16
+    }
+  ],
+  "scope": "Public nonhuman software validation with each animal as one biological sample. Sex is an exploratory benchmark contrast."
+}
