@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "originally_reported_spage_old_opc": [
+    4.56,
+    3.69,
+    5.15
+  ],
+  "measured_negatives_before_assembly": 985502,
+  "negative_imputed_values": 0,
+  "direct_source_sensitivities": {
+    "spage_floor_complete_source_matrix": {
+      "old_cells": {
+        "LPS": 2427,
+        "AGING": 3454
+      },
+      "old_mice": {
+        "LPS": 3,
+        "AGING": 5
+      },
+      "effect_months": 4.369910142372941,
+      "bootstrap_95pct_months": [
+        3.1638958705665186,
+        5.102572861694846
+      ],
+      "bootstrap_seed": 719,
+      "bootstrap_unit": "resample donors with replacement within each condition, pool all selected cells, compute difference of medians"
+    },
+    "spage_floor_missing_only": {
+      "old_cells": {
+        "LPS": 2427,
+        "AGING": 3454
+      },
+      "old_mice": {
+        "LPS": 3,
+        "AGING": 5
+      },
+      "effect_months": 4.708832009976831,
+      "bootstrap_95pct_months": [
+        3.219168725480173,
+        5.667128091736315
+      ],
+      "bootstrap_seed": 719,
+      "bootstrap_unit": "resample donors with replacement within each condition, pool all selected cells, compute difference of medians"
+    },
+    "original_mean_branch_no_floor": {
+      "old_cells": {
+        "LPS": 2427,
+        "AGING": 3454
+      },
+      "old_mice": {
+        "LPS": 3,
+        "AGING": 5
+      },
+      "effect_months": 4.352743371475796,
+      "bootstrap_95pct_months": [
+        3.0590730963502573,
+        5.192479953164703
+      ],
+      "bootstrap_seed": 719,
+      "bootstrap_unit": "resample donors with replacement within each condition, pool all selected cells, compute difference of medians"
+    }
+  },
+  "explanation": "The clock calls pipeline[1] with standardize=False on the Allen source. Its SpaGE branch clips the entire matrix after reassembly. The published mean-imputation branch supplies training gene means and has no clipping step. Bounds resample whole public donor groups, with an explicit reproducible seed."
+}

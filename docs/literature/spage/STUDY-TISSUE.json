@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "source_notebook_sha256": "7662d6e171f4693df9d70c497c0349ae401b24b60c4dc2628ed1e7d3d21e5b04",
+  "source_pearson_histogram_png_sha256": "268250368458f8d5b42eaf667c08302fcc13dde09b81e3fab7f115b3b3f77800",
+  "source_dataset": "SVZ, Buckley et al.; TISSUE SpaGE calibration notebook",
+  "finite_pearson_genes": 206,
+  "pearson_histogram_counts_left_to_right": [
+    5,
+    9,
+    9,
+    14,
+    10,
+    10,
+    14,
+    8,
+    7,
+    11,
+    16,
+    16,
+    17,
+    4,
+    14,
+    13,
+    8,
+    11,
+    5,
+    5
+  ],
+  "readable_y_ticks": {
+    "values": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "pixels": [
+      126,
+      93,
+      61,
+      28
+    ]
+  },
+  "eligible_gene_denominator": 206,
+  "source_fraction_near_far_levene_bonferroni": {
+    "NSC": 0.2524271844660194,
+    "T_cell": 0.07766990291262135
+  },
+  "significant_genes_by_comparison": {
+    "NSC": 52,
+    "T_cell": 16
+  },
+  "test": "Median-centered Levene on imputed expression in near versus far cells, separately for NSC and T-cell neighborhoods. The notebook compares raw P with 0.05 / number of genes.",
+  "qualification": "The deposited histogram and two printed original fractions identify the denominator uniquely among integer sizes from the plotted finite genes through the 300-gene measured panel. The per-gene P values and intermediate H5AD are referenced by the notebook but absent from the audited release."
+}

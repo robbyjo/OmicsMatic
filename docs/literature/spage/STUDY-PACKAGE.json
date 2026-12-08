@@ -1,0 +1,356 @@
+{
+  "status": "PASS",
+  "profiles": {
+    "T-cell": {
+      "status": "PASS",
+      "cell_type": "T-cell",
+      "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+      "preparation": {
+        "cell_type": "T cell",
+        "reference_mice": 20,
+        "reference_cells": 1042,
+        "reference_pseudocells": 2000,
+        "query_cells": 417,
+        "query_cohorts": {
+          "AGING": 210,
+          "LPS": 207
+        },
+        "observed_genes": 75,
+        "missing_genes": 225,
+        "shared_constant_genes": [],
+        "negative_measured": 18042,
+        "reconstructed_vs_deposited_gene_mean_max_abs": 4.440892098500626e-16,
+        "reconstructed_vs_deposited_gene_mean_rmse": 6.437670773717994e-17,
+        "deposited_vs_fitted_scaler_gene_mean_max_abs": 2.220446049250313e-16,
+        "rng_state_file": "rng-state.json",
+        "sampling_rule": "Reseed 444 per mouse. Draw 100 seeds and resample 20 cells with replacement per seed, retaining the post-last-draw state."
+      },
+      "missing_gene_comparison": {
+        "pinned_numeric_core_vs_packaged_original": {
+          "values": 93825,
+          "mean_abs_difference": 4.36823370527145e-17,
+          "max_abs_difference": 8.881784197001252e-16,
+          "rmse": 6.242228487455133e-17,
+          "finite_values": 93825,
+          "flattened_pearson": 1.0
+        },
+        "pinned_numeric_core_vs_native": {
+          "values": 93825,
+          "mean_abs_difference": 5.064461598125758e-17,
+          "max_abs_difference": 2.220446049250313e-15,
+          "rmse": 1.1231793095489206e-16,
+          "finite_values": 93825,
+          "flattened_pearson": 1.0
+        },
+        "packaged_original_vs_native": {
+          "values": 93825,
+          "mean_abs_difference": 7.174977923075047e-17,
+          "max_abs_difference": 2.220446049250313e-15,
+          "rmse": 1.2027906790535701e-16,
+          "finite_values": 93825,
+          "flattened_pearson": 1.0
+        },
+        "native_vs_own_independent_assembly": {
+          "values": 125100,
+          "mean_abs_difference": 0.0,
+          "max_abs_difference": 0.0,
+          "rmse": 0.0,
+          "finite_values": 125100,
+          "flattened_pearson": 0.9999999999999998
+        },
+        "original_vs_own_independent_assembly": {
+          "values": 125100,
+          "mean_abs_difference": 0.0,
+          "max_abs_difference": 0.0,
+          "rmse": 0.0,
+          "finite_values": 125100,
+          "flattened_pearson": 0.9999999999999998
+        },
+        "native_vs_direct_clock_age_max_abs_months": 3.552713678800501e-15,
+        "original_vs_direct_clock_age_max_abs_months": 3.552713678800501e-15
+      },
+      "held_out_comparisons": {
+        "direct_vs_original": {
+          "values": 1251,
+          "mean_abs_difference": 4.268705886813392e-17,
+          "max_abs_difference": 3.3306690738754696e-16,
+          "rmse": 5.808900170410819e-17,
+          "finite_values": 1251,
+          "flattened_pearson": 0.9999999999999998
+        },
+        "direct_vs_native": {
+          "values": 1251,
+          "mean_abs_difference": 3.8757605994436905e-17,
+          "max_abs_difference": 4.440892098500626e-16,
+          "rmse": 7.253675576236427e-17,
+          "finite_values": 1251,
+          "flattened_pearson": 0.9999999999999998
+        },
+        "held_genes": {
+          "Acta2": {
+            "observed_vs_native_spearman": 0.37560932084705584,
+            "observed_vs_original_spearman": 0.37560932084705584,
+            "observed_vs_direct_spearman": 0.37560932084705584
+          },
+          "Il10": {
+            "observed_vs_native_spearman": 0.0014570678102784152,
+            "observed_vs_original_spearman": 0.0014570678102784152,
+            "observed_vs_direct_spearman": 0.0014570678102784152
+          },
+          "Vtn": {
+            "observed_vs_native_spearman": 0.3448883547692105,
+            "observed_vs_original_spearman": 0.3448883547692105,
+            "observed_vs_direct_spearman": 0.3448883547692105
+          }
+        }
+      },
+      "old_lps_versus_aging": {
+        "native": {
+          "old_cells": {
+            "LPS": 66,
+            "AGING": 131
+          },
+          "old_mice": {
+            "LPS": 3,
+            "AGING": 5
+          },
+          "effect_months": -1.6273045636559793,
+          "bootstrap_95pct_months": [
+            -3.028910547477393,
+            -0.7155224389687866
+          ],
+          "bootstrap_seed": 719,
+          "bootstrap_unit": "resample donors with replacement within each condition, pool all selected cells, compute difference of medians"
+        },
+        "original": {
+          "old_cells": {
+            "LPS": 66,
+            "AGING": 131
+          },
+          "old_mice": {
+            "LPS": 3,
+            "AGING": 5
+          },
+          "effect_months": -1.6273045636559793,
+          "bootstrap_95pct_months": [
+            -3.0289105474773965,
+            -0.7155224389687866
+          ],
+          "bootstrap_seed": 719,
+          "bootstrap_unit": "resample donors with replacement within each condition, pool all selected cells, compute difference of medians"
+        },
+        "paper_numeric_core": {
+          "old_cells": {
+            "LPS": 66,
+            "AGING": 131
+          },
+          "old_mice": {
+            "LPS": 3,
+            "AGING": 5
+          },
+          "effect_months": -1.6273045636559793,
+          "bootstrap_95pct_months": [
+            -3.028910547477393,
+            -0.7155224389687866
+          ],
+          "bootstrap_seed": 719,
+          "bootstrap_unit": "resample donors with replacement within each condition, pool all selected cells, compute difference of medians"
+        }
+      },
+      "scope": "Actual released Allen query cells and observed P009 training counts. Direct fit uses the documented numerical Python dependency versions. Java and original adapters receive the identical serialized source RNG state. Held-out genes measure predictive accuracy only for those observed features."
+    },
+    "OPC": {
+      "status": "PASS",
+      "cell_type": "OPC",
+      "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+      "preparation": {
+        "cell_type": "OPC",
+        "reference_mice": 20,
+        "reference_cells": 35452,
+        "reference_pseudocells": 2000,
+        "query_cells": 17911,
+        "query_cohorts": {
+          "AGING": 9637,
+          "LPS": 8274
+        },
+        "observed_genes": 75,
+        "missing_genes": 225,
+        "shared_constant_genes": [],
+        "negative_measured": 985502,
+        "reconstructed_vs_deposited_gene_mean_max_abs": 4.440892098500626e-16,
+        "reconstructed_vs_deposited_gene_mean_rmse": 7.06320628528994e-17,
+        "deposited_vs_fitted_scaler_gene_mean_max_abs": 4.440892098500626e-16,
+        "rng_state_file": "rng-state.json",
+        "sampling_rule": "Reseed 444 per mouse. Draw 100 seeds and resample 20 cells with replacement per seed, retaining the post-last-draw state."
+      },
+      "missing_gene_comparison": {
+        "pinned_numeric_core_vs_packaged_original": {
+          "values": 4029975,
+          "mean_abs_difference": 5.0033751444227224e-17,
+          "max_abs_difference": 1.3322676295501878e-15,
+          "rmse": 6.930962718246609e-17,
+          "finite_values": 4029975,
+          "flattened_pearson": 1.0
+        },
+        "pinned_numeric_core_vs_native": {
+          "values": 4029975,
+          "mean_abs_difference": 5.028316737898203e-17,
+          "max_abs_difference": 2.6645352591003757e-15,
+          "rmse": 1.1757110781620425e-16,
+          "finite_values": 4029975,
+          "flattened_pearson": 1.0
+        },
+        "packaged_original_vs_native": {
+          "values": 4029975,
+          "mean_abs_difference": 7.801320484411035e-17,
+          "max_abs_difference": 2.6645352591003757e-15,
+          "rmse": 1.2647978987818888e-16,
+          "finite_values": 4029975,
+          "flattened_pearson": 1.0
+        },
+        "native_vs_own_independent_assembly": {
+          "values": 5373300,
+          "mean_abs_difference": 0.0,
+          "max_abs_difference": 0.0,
+          "rmse": 0.0,
+          "finite_values": 5373300,
+          "flattened_pearson": 1.0
+        },
+        "original_vs_own_independent_assembly": {
+          "values": 5373300,
+          "mean_abs_difference": 0.0,
+          "max_abs_difference": 0.0,
+          "rmse": 0.0,
+          "finite_values": 5373300,
+          "flattened_pearson": 1.0
+        },
+        "native_vs_direct_clock_age_max_abs_months": 7.105427357601002e-15,
+        "original_vs_direct_clock_age_max_abs_months": 7.105427357601002e-15
+      },
+      "held_out_comparisons": {
+        "direct_vs_original": {
+          "values": 53733,
+          "mean_abs_difference": 5.0562800296444114e-17,
+          "max_abs_difference": 8.326672684688674e-17,
+          "rmse": 5.0875067496326066e-17,
+          "finite_values": 53733,
+          "flattened_pearson": 0.9999999999999998
+        },
+        "direct_vs_native": {
+          "values": 53733,
+          "mean_abs_difference": 4.342426129594e-18,
+          "max_abs_difference": 4.163336342344337e-17,
+          "rmse": 6.592077621859681e-18,
+          "finite_values": 53733,
+          "flattened_pearson": 0.9999999999999998
+        },
+        "held_genes": {
+          "Acta2": {
+            "observed_vs_native_spearman": -0.047609607205815196,
+            "observed_vs_original_spearman": -0.047609607205815196,
+            "observed_vs_direct_spearman": -0.047609607205815196
+          },
+          "Il10": {
+            "observed_vs_native_spearman": 0.1313585254305581,
+            "observed_vs_original_spearman": 0.1313585254305581,
+            "observed_vs_direct_spearman": 0.1313585254305581
+          },
+          "Vtn": {
+            "observed_vs_native_spearman": 0.10997189869297247,
+            "observed_vs_original_spearman": 0.10997189869297247,
+            "observed_vs_direct_spearman": 0.10997189869297247
+          }
+        }
+      },
+      "old_lps_versus_aging": {
+        "native": {
+          "old_cells": {
+            "LPS": 2427,
+            "AGING": 3454
+          },
+          "old_mice": {
+            "LPS": 3,
+            "AGING": 5
+          },
+          "effect_months": 4.3699101423729445,
+          "bootstrap_95pct_months": [
+            3.1638958705665186,
+            5.102572861694835
+          ],
+          "bootstrap_seed": 719,
+          "bootstrap_unit": "resample donors with replacement within each condition, pool all selected cells, compute difference of medians"
+        },
+        "original": {
+          "old_cells": {
+            "LPS": 2427,
+            "AGING": 3454
+          },
+          "old_mice": {
+            "LPS": 3,
+            "AGING": 5
+          },
+          "effect_months": 4.3699101423729445,
+          "bootstrap_95pct_months": [
+            3.1638958705665186,
+            5.102572861694846
+          ],
+          "bootstrap_seed": 719,
+          "bootstrap_unit": "resample donors with replacement within each condition, pool all selected cells, compute difference of medians"
+        },
+        "paper_numeric_core": {
+          "old_cells": {
+            "LPS": 2427,
+            "AGING": 3454
+          },
+          "old_mice": {
+            "LPS": 3,
+            "AGING": 5
+          },
+          "effect_months": 4.369910142372941,
+          "bootstrap_95pct_months": [
+            3.1638958705665186,
+            5.102572861694846
+          ],
+          "bootstrap_seed": 719,
+          "bootstrap_unit": "resample donors with replacement within each condition, pool all selected cells, compute difference of medians"
+        }
+      },
+      "scope": "Actual released Allen query cells and observed P009 training counts. Direct fit uses the documented numerical Python dependency versions. Java and original adapters receive the identical serialized source RNG state. Held-out genes measure predictive accuracy only for those observed features.",
+      "reported_old_lps_minus_control": [
+        4.56,
+        3.69,
+        5.15
+      ]
+    }
+  },
+  "predictions_compared": 4123800,
+  "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+  "max_abs_native_prediction_difference": 2.6645352591003757e-15,
+  "max_abs_native_age_difference_months": 7.105427357601002e-15,
+  "published_contrast": {
+    "effect_months": 4.56,
+    "interval_months": [
+      3.69,
+      5.15
+    ]
+  },
+  "reconstructed_contrast": {
+    "old_cells": {
+      "LPS": 2427,
+      "AGING": 3454
+    },
+    "old_mice": {
+      "LPS": 3,
+      "AGING": 5
+    },
+    "effect_months": 4.3699101423729445,
+    "bootstrap_95pct_months": [
+      3.1638958705665186,
+      5.102572861694835
+    ],
+    "bootstrap_seed": 719,
+    "bootstrap_unit": "resample donors with replacement within each condition, pool all selected cells, compute difference of medians"
+  },
+  "reconstructed_minus_published_effect_months": -0.1900898576270551,
+  "qualification": "Separate released aging and LPS mouse datasets were reassembled and smoothed within donor and source. The original combined input and bootstrap random state were unavailable. Original and Java numerical comparisons use identical reconstructed inputs and post-resampling RNG state."
+}

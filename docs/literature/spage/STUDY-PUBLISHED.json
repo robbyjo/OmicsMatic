@@ -1,0 +1,169 @@
+{
+  "status": "PASS",
+  "source": "Original public mouse P009 clocks, Supplementary Tables 10/12 and executed author notebooks.",
+  "source_archive_sha256": "734397fa60093a928c7728c1bfc7cf009b0e8627fc3cdffbc00f458c088a62da",
+  "coefficient_rows": 300,
+  "clock_models": 14,
+  "coefficient_fields": 4200,
+  "coefficient_profiles": {
+    "Neuron-Excitatory": {
+      "features": 300,
+      "nonzero": 279,
+      "intercept": 18.64509490316962,
+      "max_abs_difference": 8.881784197001252e-15
+    },
+    "Neuron-MSN": {
+      "features": 300,
+      "nonzero": 260,
+      "intercept": 17.808073629309522,
+      "max_abs_difference": 8.215650382226158e-15
+    },
+    "Astrocyte": {
+      "features": 300,
+      "nonzero": 292,
+      "intercept": 18.65475776364476,
+      "max_abs_difference": 6.8833827526759706e-15
+    },
+    "Microglia": {
+      "features": 300,
+      "nonzero": 284,
+      "intercept": 19.27642216377865,
+      "max_abs_difference": 8.881784197001252e-15
+    },
+    "Oligodendrocyte": {
+      "features": 300,
+      "nonzero": 277,
+      "intercept": 19.681832263278718,
+      "max_abs_difference": 8.215650382226158e-15
+    },
+    "OPC": {
+      "features": 300,
+      "nonzero": 287,
+      "intercept": 17.897551619090336,
+      "max_abs_difference": 9.325873406851315e-15
+    },
+    "Endothelial": {
+      "features": 300,
+      "nonzero": 282,
+      "intercept": 18.461336318546092,
+      "max_abs_difference": 8.881784197001252e-15
+    },
+    "Pericyte": {
+      "features": 300,
+      "nonzero": 286,
+      "intercept": 18.0677743567964,
+      "max_abs_difference": 7.993605777301127e-15
+    },
+    "VSMC": {
+      "features": 300,
+      "nonzero": 195,
+      "intercept": 17.76173344235468,
+      "max_abs_difference": 9.769962616701378e-15
+    },
+    "Ependymal": {
+      "features": 300,
+      "nonzero": 130,
+      "intercept": 18.130584826132708,
+      "max_abs_difference": 9.103828801926284e-15
+    },
+    "Neuroblast": {
+      "features": 300,
+      "nonzero": 254,
+      "intercept": 12.48061731624379,
+      "max_abs_difference": 9.325873406851315e-15
+    },
+    "NSC": {
+      "features": 300,
+      "nonzero": 126,
+      "intercept": 10.007939581719596,
+      "max_abs_difference": 4.884981308350689e-15
+    },
+    "Macrophage": {
+      "features": 300,
+      "nonzero": 173,
+      "intercept": 18.575191735795904,
+      "max_abs_difference": 6.8833827526759706e-15
+    },
+    "T cell": {
+      "features": 300,
+      "nonzero": 62,
+      "intercept": 22.673896353166988,
+      "max_abs_difference": 5.551115123125783e-15
+    }
+  },
+  "original_s12_numeric_rows_by_sheet": {
+    "Main (SpaGE imputed)": 130,
+    "Mean imputed": 56,
+    "Filtered Clocks": 56
+  },
+  "notebook_s12_comparisons": {
+    "3E_": {
+      "rows": 74,
+      "exact_rows": 74,
+      "exact_numeric_fields": 222,
+      "total_numeric_fields": 222,
+      "discrepancies": []
+    },
+    "4A_": {
+      "rows": 26,
+      "exact_rows": 26,
+      "exact_numeric_fields": 78,
+      "total_numeric_fields": 78,
+      "discrepancies": []
+    },
+    "4C_": {
+      "rows": 56,
+      "exact_rows": 56,
+      "exact_numeric_fields": 168,
+      "total_numeric_fields": 168,
+      "discrepancies": []
+    }
+  },
+  "printed_missing_genes_by_run": {
+    "3E_clocks_external_validation.ipynb#6": {
+      "228": 16
+    },
+    "3E_clocks_external_validation.ipynb#16": {
+      "5": 12
+    },
+    "3E_clocks_external_validation.ipynb#25": {
+      "36": 9
+    },
+    "4A_application_to_interventions.ipynb#32": {
+      "225": 12
+    },
+    "4A_application_to_interventions.ipynb#61": {
+      "240": 6
+    },
+    "4C_mean_imputation_alternative.ipynb#7": {
+      "225": 12
+    },
+    "4C_mean_imputation_alternative.ipynb#17": {
+      "128": 8
+    },
+    "4C_mean_imputation_alternative.ipynb#27": {
+      "240": 6
+    },
+    "4C_mean_imputation_alternative.ipynb#35": {
+      "236": 13
+    },
+    "4C_mean_imputation_alternative.ipynb#44": {
+      "5": 12
+    },
+    "4C_mean_imputation_alternative.ipynb#53": {
+      "36": 9
+    }
+  },
+  "main_vs_mean": {
+    "comparable_rows": 56,
+    "same_signed_median_differences": 53,
+    "median_absolute_difference_months": 0.125,
+    "maximum_absolute_difference_months": 3.6300000000000003
+  },
+  "published_old_opc_lps_minus_control_months": [
+    4.56,
+    3.69,
+    5.15
+  ],
+  "notes": "The main S12 sheet includes datasets with a complete gene panel. The overlapping mean-imputation rows are a sensitivity comparison, not independent observations. The external T-cell group is present in the notebook imputation log, but it is absent from the reported old LPS contrast."
+}
