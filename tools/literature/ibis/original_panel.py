@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import urllib.request
 import zipfile
 
 work = Path(sys.argv[1]).resolve()
@@ -12,7 +13,10 @@ out = work / "observed"
 out.mkdir(exist_ok=True)
 refs = work / "refs"
 checks = {"bed": "a6d80aa6eb450e11290e5c861de6b354", "bim": "7ba34e506f1b8468a1b99fd8100f58e3", "fam": "b32be4e22853c4d2821f18fbd5c3d255"}
+published_ids = {"bed": 49921797, "bim": 49921800, "fam": 49921794}
 for ext, digest in checks.items():
+    if not (refs/f"armenians.{ext}").exists():
+        urllib.request.urlretrieve(f"https://ndownloader.figshare.com/files/{published_ids[ext]}",refs/f"armenians.{ext}")
     assert hashlib.md5((refs / f"armenians.{ext}").read_bytes()).hexdigest() == digest
 # Three independent GRCh37 positions. The published array has unplaced and non-autosomal records.
 positions = {row[1]: (row[0], row[3]) for row in (line.split() for line in (refs / "armenians.bim").open()) if row[1] in ("rs7412", "rs7903146", "rs1801133")}
@@ -29,7 +33,7 @@ with zipfile.ZipFile(refs/"map-archive.zip") as archive:
                 c, _, cm, bp = rec.decode().split()
                 dest.write(f"{c}\t{bp}\t0\t{cm}\n")
 with (out/"cohort.bim").open("w") as bim, (out/"add-map.log").open("w") as log:
-    subprocess.run(["perl",str(work/"source/add-map-plink.pl"),"--cm",str(out/"autosomes.bim"),*maps],stdout=bim,stderr=log,check=True)
+    subprocess.run(["perl",str(Path.home()/".local/opt/omicsmatic/ibis/1.20.9/bin/add-map-plink.pl"),"--cm",str(out/"autosomes.bim"),*maps],stdout=bim,stderr=log,check=True)
 for ext in ("bed","fam"):
     shutil.copyfile(out/f"autosomes.{ext}",out/f"cohort.{ext}")
 rows = [line.split() for line in (out/"cohort.bim").open()]

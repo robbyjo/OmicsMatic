@@ -20,7 +20,7 @@ def argv(work,jar,panel,options,out):
         if arg in FLAGS: flags += ["--"+FLAGS[arg],"true"]
         else: flags+=["--"+NUM[arg],next(args)]
     return ["java","-jar",str(jar),"ibis","original","--bfile",str(work/panel),"--out",str(out),*flags]
-def main(work,jar,tag):
+def main(work,jar,tag,receipt=None):
     results={}
     outdir=work/tag
     outdir.mkdir()
@@ -49,5 +49,5 @@ def main(work,jar,tag):
                        "rows":{k:int(v) for k,v in summary.items()},"expected_warning":expected}
     output={"status":"PASS","jar_sha256":sha(jar),"source_release":"1.20.9","profiles":results,"genuine_inputs":["P180 published Illumina array, 23 samples (22 autosomes)","P180 published hs37d5 sequence VCF, 36 samples (chromosome 22)"],
             "scope":"Raw upstream data are compared byte-for-byte for BSEG and by complete row multiset for all text. Parallel emission order can differ. The large direct run reproduces a demonstrated upstream defect; compare ORIGINAL-LARGE-PANEL.json."}
-    (work/"ORIGINAL-COMPARISON.json").write_text(json.dumps(output,indent=2)+"\n")
+    (receipt or work/"ORIGINAL-COMPARISON.json").write_text(json.dumps(output,indent=2)+"\n")
 if __name__=="__main__": main(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve(),sys.argv[3])

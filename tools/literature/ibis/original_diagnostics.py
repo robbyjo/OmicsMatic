@@ -3,7 +3,7 @@ import json,shutil,subprocess,sys
 from pathlib import Path
 from original_install import sha
 
-def main(work,jar,tag):
+def main(work,jar,tag,receipt=None):
     base=work/(tag+"-diagnostics")
     base.mkdir()
     valid=work/"large/cohort"
@@ -35,5 +35,5 @@ def main(work,jar,tag):
             assert "some markers have non-zero genetic position" in (out/"diagnostics/external.log").read_text()
         summary[name]={"exit_code":code,"analysis_status":json.loads((out/"analysis-status.json").read_text())["status"],
                        "warning_in_stderr_and_file":True,"no_success_table":True,"diagnostics_retained":True}
-    (work/"ORIGINAL-DIAGNOSTICS.json").write_text(json.dumps({"status":"PASS","jar_sha256":sha(jar),"cases":summary},indent=2)+"\n")
+    (receipt or work/"ORIGINAL-DIAGNOSTICS.json").write_text(json.dumps({"status":"PASS","jar_sha256":sha(jar),"cases":summary},indent=2)+"\n")
 if __name__=="__main__":main(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve(),sys.argv[3])

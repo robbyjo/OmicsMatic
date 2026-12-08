@@ -23,7 +23,7 @@ def main(work, vcf):
             subprocess.run(list(map(str,args)),stdout=stream,stderr=subprocess.STDOUT,check=True)
     run(["plink2","--vcf",vcf,"--chr","22","--snps-only","just-acgt","--max-alleles","2","--make-bed","--out",prefix],out/"create.log")
     with (out/"cohort.bim").open("w") as dest,(out/"map.log").open("w") as log:
-        subprocess.run(["perl",str(work/"source/add-map-plink.pl"),"--cm",str(prefix)+".bim",str(work/"observed/map22.tsv")],stdout=dest,stderr=log,check=True)
+        subprocess.run(["perl",str(executable.parent/"add-map-plink.pl"),"--cm",str(prefix)+".bim",str(work/"observed/map22.tsv")],stdout=dest,stderr=log,check=True)
     for ext in ("bed","fam"):
         shutil.copyfile(out/f"raw.{ext}",out/f"cohort.{ext}")
     fam=[line.split()[:2] for line in (out/"cohort.fam").read_text().splitlines()]

@@ -77,13 +77,16 @@ def check_thinned(obs, prefix):
 def compare(args):
     work = args.work
     obs, direct = args.original / "observed", args.original / "direct"
-    run = work / "packaged"
+    dest = args.out or work
+    if args.out is not None:
+        dest.mkdir()
+    run = dest / "packaged"
     run.mkdir()
     def java(op, name, *flags):
         dest = run / name
         execute(["java", "-Xmx1500m", "-jar", args.jar, "ibis", op, *flags, "--out", dest, "--no-config"], run / (name + ".log"))
         return dest
-    listing = work / "map-list"
+    listing = dest / "map-list"
     listing.write_text("".join(str(obs / f"map{i}.tsv") + "\n" for i in range(1, 23)))
     comparison = {}
     mapped = java("add-map", "mapped", "--markers", obs / "autosomes.bim", "--map-list", listing, "--unit", "cm")
@@ -144,7 +147,7 @@ def compare(args):
     comparison["status"] = "PASS"
     comparison["jar_sha256"] = checksum(args.jar)
     comparison["source_tool_sha256"] = {s:checksum(args.bin_dir/s) for s in ["seg2coef","maplen.awk","add-map-plink.pl","ibis"]}
-    (work/"UTILITIES-COMPARISON.json").write_text(json.dumps(comparison,indent=2)+"\n")
+    (dest/"UTILITIES-COMPARISON.json").write_text(json.dumps(comparison,indent=2)+"\n")
 
 
 if __name__ == "__main__":
@@ -152,6 +155,7 @@ if __name__ == "__main__":
     p.add_argument("operation", choices=["thin","compare"])
     for k in ["work","original","bin-dir","jar"]:
         p.add_argument("--"+k, type=Path, required=k!="jar")
+    p.add_argument("--out", type=Path, help="New output directory for a second artifact comparison")
     args = p.parse_args()
     if args.operation == "thin":
         thin(args.work,args.original,args.bin_dir)
