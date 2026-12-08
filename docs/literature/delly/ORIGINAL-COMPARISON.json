@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "jar_sha256": "63ccf7f4aa0ce33a6491eeb7168b490fce98a4d96fe4c596d913ddde93089050",
+  "unmodified_delly_sha256": "5648c442354b3274e0c8af330409d90d1e6d1b0cce5fed46b321169e9aa6157b",
+  "dataset": "Human HCC1954 tumor and matched HCC1954BL; five hg19 chr21 intervals",
+  "profiles": [
+    {
+      "profile": "paired-del",
+      "operation": "call",
+      "source_bcf": false,
+      "records": 0,
+      "samples": [],
+      "decoded_equal": null,
+      "record_sha256": null
+    },
+    {
+      "profile": "paired-dup",
+      "operation": "call",
+      "source_bcf": false,
+      "records": 0,
+      "samples": [],
+      "decoded_equal": null,
+      "record_sha256": null
+    },
+    {
+      "profile": "paired-inv",
+      "operation": "call",
+      "source_bcf": false,
+      "records": 0,
+      "samples": [],
+      "decoded_equal": null,
+      "record_sha256": null
+    },
+    {
+      "profile": "paired-tra",
+      "operation": "call",
+      "source_bcf": false,
+      "records": 0,
+      "samples": [],
+      "decoded_equal": null,
+      "record_sha256": null
+    },
+    {
+      "profile": "paired-ins",
+      "operation": "call",
+      "source_bcf": false,
+      "records": 0,
+      "samples": [],
+      "decoded_equal": null,
+      "record_sha256": null
+    },
+    {
+      "profile": "paired-del-indels",
+      "operation": "call",
+      "source_bcf": true,
+      "records": 35,
+      "samples": [
+        "HCC1954T",
+        "HCC1954N"
+      ],
+      "decoded_equal": true,
+      "record_sha256": "12174449437f1ed9233c3a2749b4bf994ff042836d33e36462ccc5654cfd676f"
+    },
+    {
+      "profile": "paired-del-mad",
+      "operation": "call",
+      "source_bcf": false,
+      "records": 0,
+      "samples": [],
+      "decoded_equal": null,
+      "record_sha256": null
+    },
+    {
+      "profile": "tumor-del",
+      "operation": "call",
+      "source_bcf": true,
+      "records": 15,
+      "samples": [
+        "HCC1954T"
+      ],
+      "decoded_equal": true,
+      "record_sha256": "9b2f071c80dd43a105950048067e033e1cb56892a356e5304fcf897da8779bec"
+    },
+    {
+      "profile": "normal-del",
+      "operation": "call",
+      "source_bcf": true,
+      "records": 27,
+      "samples": [
+        "HCC1954N"
+      ],
+      "decoded_equal": true,
+      "record_sha256": "4bf99e15631c4b9e2a64d238fa2bddd941f84a8dc582561d129917da22faaade"
+    },
+    {
+      "profile": "somatic-default",
+      "operation": "filter",
+      "source_bcf": true,
+      "records": 0,
+      "samples": [
+        "HCC1954T",
+        "HCC1954N"
+      ],
+      "decoded_equal": true,
+      "record_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "profile": "somatic-regional",
+      "operation": "filter",
+      "source_bcf": true,
+      "records": 1,
+      "samples": [
+        "HCC1954T",
+        "HCC1954N"
+      ],
+      "decoded_equal": true,
+      "record_sha256": "24505fe5927fc85b639990fc580b12059c5a979f3c3b571120555721f79261c4"
+    },
+    {
+      "profile": "germline",
+      "operation": "filter",
+      "source_bcf": true,
+      "records": 0,
+      "samples": [
+        "HCC1954T",
+        "HCC1954N"
+      ],
+      "decoded_equal": true,
+      "record_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "profile": "two-sample-merge",
+      "operation": "merge",
+      "source_bcf": true,
+      "records": 36,
+      "samples": [],
+      "decoded_equal": true,
+      "record_sha256": "c2156916762807294943d960ab8ef40314d64d4f222dd7f59ffe24eabff8aace"
+    },
+    {
+      "profile": "joint-genotype",
+      "operation": "genotype",
+      "source_bcf": true,
+      "records": 36,
+      "samples": [
+        "HCC1954T",
+        "HCC1954N"
+      ],
+      "decoded_equal": true,
+      "record_sha256": "54cabad0240e4a7d7125359bc8d6d511180e7653982fa3346ff6d3464252315a"
+    },
+    {
+      "profile": "producer-genotype",
+      "operation": "genotype",
+      "source_bcf": true,
+      "records": 5,
+      "samples": [
+        "HCC1954T",
+        "HCC1954N"
+      ],
+      "decoded_equal": true,
+      "record_sha256": "3e4a4de3dd446e0fe1bc158084a9f8cd1f18ba6d79c36e6e4713354723c5a378"
+    }
+  ],
+  "note": "Compared complete decoded headers, INFO, FORMAT, genotypes and record order. Positive source calls are regional candidates. Empty original BCF and completed no-file outcomes are distinct."
+}

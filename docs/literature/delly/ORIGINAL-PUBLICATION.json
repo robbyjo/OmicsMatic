@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "qualified_jar_sha256": "0bce364b532266bb944804c99f402a2b6fd0cd4abecc8aa8e56bf5c9e2ca2b18",
+  "initial_jar_sha256": "63ccf7f4aa0ce33a6491eeb7168b490fce98a4d96fe4c596d913ddde93089050",
+  "identical_original_adapter_and_transaction_classes": {
+    "org/jlinalg/cli/DellyOriginal.class": "26c253fe5e10e1dff673bb8e5d024481b58b15cb8e3b9ea1b20b08eee555650b",
+    "org/jlinalg/cli/FollowupSupport$1.class": "cde0cc9cb12ebfba760a05d2cee5ff99ac9ded35557d3db684d360c9a5fcc100",
+    "org/jlinalg/cli/FollowupSupport$Job.class": "65f2bbd63714c605fc03ae32972de57d45752d54e46b75933f45cdbf9ea0f4a1",
+    "org/jlinalg/cli/FollowupSupport.class": "639ccd399a325ef4616de5488ab8023e6c3316f695de67ee66811f0929b48c23",
+    "org/jlinalg/cli/VariantScoreAnalysis$Analysis.class": "ff8143aaf5ce45972f083453e650dc1b4ec60ea969888fe1963db59ea9a62f82",
+    "org/jlinalg/cli/VariantScoreAnalysis$TableWriter.class": "ecb6c0cbb76480b4e0d1e0025121230e3cd2397a6bb2f42aba501c7da2aec0df",
+    "org/jlinalg/cli/VariantScoreAnalysis$Unavailable.class": "3f6897f8b3562c4e6eeb3f1ddb2749635b95c0a7a925a3a51a78c23b7a7c538d",
+    "org/jlinalg/cli/VariantScoreAnalysis.class": "405c6e8233e2f636b727b07a62f2ce5b36d89138038e0e744f2f2653c88b6d5c"
+  },
+  "final_jar_replays": [
+    {
+      "profile": "paired-del",
+      "operation": "call",
+      "records": 0,
+      "source_emitted_bcf": false,
+      "same_source_result": true,
+      "complete_decoded_sha256": null
+    },
+    {
+      "profile": "paired-del-indels",
+      "operation": "call",
+      "records": 35,
+      "source_emitted_bcf": true,
+      "same_source_result": true,
+      "complete_decoded_sha256": "400528d8c176c7b8a15f5509bc7aa732d7c01a0728bf0960819df1ec1a56a054"
+    },
+    {
+      "profile": "somatic-regional",
+      "operation": "filter",
+      "records": 1,
+      "source_emitted_bcf": true,
+      "same_source_result": true,
+      "complete_decoded_sha256": "1486e8badc6b719adbe7505ae3af538db132350a4c3b9df4bcd3fe9e507525cf"
+    },
+    {
+      "profile": "two-sample-merge",
+      "operation": "merge",
+      "records": 36,
+      "source_emitted_bcf": true,
+      "same_source_result": true,
+      "complete_decoded_sha256": "f80ab0306ec1bda3739a47fe18837aa51a1e81de13d7f28b04584a7c9b8a87a2"
+    },
+    {
+      "profile": "joint-genotype",
+      "operation": "genotype",
+      "records": 36,
+      "source_emitted_bcf": true,
+      "same_source_result": true,
+      "complete_decoded_sha256": "069b3196a1e779fcd36bfe568cc35ca3b52703e88b0d46e43295549dbee75116"
+    },
+    {
+      "profile": "producer-genotype",
+      "operation": "genotype",
+      "records": 5,
+      "source_emitted_bcf": true,
+      "same_source_result": true,
+      "complete_decoded_sha256": "e468acc35ade80ade6c4e7ba29b11d13629c2eb5210c4076f3c46426da999185"
+    }
+  ],
+  "initial_scientific_profiles": 15,
+  "additional_multisample_sites": 5,
+  "extended_profiles": 3
+}
