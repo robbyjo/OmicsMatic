@@ -1,0 +1,95 @@
+{
+  "status": "PASS_PUBLISHED_COUNTS_AND_SUMMARIES",
+  "paper": "P183",
+  "publication_doi": "10.1016/j.ajhg.2025.11.012",
+  "code_commit": "532bb9334753e4c753ca92c5d8afb34ec6215a97",
+  "s3a_all": {
+    "CMC": 155212,
+    "MSBB": 76584,
+    "LIBD": 12737,
+    "Mayo": 4807,
+    "HBCC": 94436,
+    "ROSMAP": 130801,
+    "BrainGVEx": 76639
+  },
+  "s3a_robust": {
+    "CMC": 19098,
+    "MSBB": 4564,
+    "LIBD": 57,
+    "Mayo": 124,
+    "HBCC": 21447,
+    "ROSMAP": 11476,
+    "BrainGVEx": 11490
+  },
+  "s3b_class_sums_match_all_seven_s3a_robust_totals": true,
+  "s3c_find_circ_confirmation": {
+    "CMC": 0.928,
+    "MSBB": 0.921,
+    "LIBD": 0.912,
+    "Mayo": 0.855,
+    "HBCC": 0.91,
+    "ROSMAP": 0.938,
+    "BrainGVEx": 0.933
+  },
+  "s3d": {
+    "exclusive_nonzero_groups": 29,
+    "five_cohort_union": 24243,
+    "in_at_least_two": 18241,
+    "in_all_five": 4386,
+    "five_marginals": {
+      "MSBB": 4564,
+      "ROSMAP": 11476,
+      "HBCC": 21447,
+      "CMC": 19098,
+      "BrainGVEx": 11490
+    },
+    "four_cohort_union_from_figure": 24215,
+    "reported_four_cohort_eqtl_input": 23548,
+    "four_union_minus_tested": 667,
+    "MSBB_only": 28
+  },
+  "s4": {
+    "tested": {
+      "CMC": 18610,
+      "HBCC": 20780,
+      "BrainGVEx": 11224,
+      "ROSMAP": 11211,
+      "meta": 23548
+    },
+    "associated": {
+      "CMC": 1122,
+      "HBCC": 42,
+      "BrainGVEx": 301,
+      "ROSMAP": 118,
+      "meta": 1312
+    },
+    "robust_minus_tested": {
+      "CMC": 488,
+      "HBCC": 667,
+      "BrainGVEx": 266,
+      "ROSMAP": 265
+    }
+  },
+  "s1": {
+    "table_rows": 10,
+    "listed_samples_sum": 2884,
+    "post_qc_samples": 2865,
+    "individuals": 2443
+  },
+  "s6": {
+    "trait_probe_rows": 10,
+    "unique_circRNA_probes": 8,
+    "traits": 6,
+    "maximum_absolute_difference": {
+      "b_SMR": 1.474932820738628e-07,
+      "se_SMR": 5.176098080358904e-08,
+      "neg_log10_p_SMR": 2.2179770647951753e-05
+    },
+    "threshold_counts": {
+      "p_heidi_gt_001": 10,
+      "p_eqtl_lt_5e_8": 10
+    },
+    "scope": "Ratios and delta-method standard errors reconstructed from rounded Table S6 inputs. P-values checked from released SMR estimates and standard errors. COLOC posteriors, raw genotypes, sample-level junctions and multiple-testing universe are not included in S6."
+  },
+  "source_limit": "The cohort matrix used to generate S3D is named by the figure script but absent from the repository. The graphic label says >20%; the caption says at least 20%. The 667 additional loci cannot be assigned to a particular filter from published marginals."
+}
