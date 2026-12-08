@@ -103,6 +103,7 @@ final class CiriOriginal {
             Path p=required(resolve(declared,k,base),"configured "+k);
             if(!Files.isExecutable(p))throw new VariantScoreAnalysis.Unavailable("Restore executable "+k);
             tools.put(k,link(stage,"tool-"+k,p).toString());
+            if(k.equals("hisat2"))linkBuilder(stage,p);
         }
         if(!tools.isEmpty())out.put("tools",tools);
         var references=new LinkedHashMap<String,String>();Path fasta=required(resolve(refs,"fasta",base),"reference FASTA");
@@ -115,6 +116,11 @@ final class CiriOriginal {
         for(int n=1;n<=8;n++)link(stage,"hisat-index."+n+ext,required(Path.of(hisat+"."+n+ext),"HISAT2 index part "+n));
         references.put("bwa_index",stage.resolve("bwa-index").toString());references.put("hisat_index",stage.resolve("hisat-index").toString());
         out.put("reference",references);return Files.writeString(stage.resolve("config.yml"),new Yaml().dump(out));
+    }
+    static void linkBuilder(Path stage,Path aligner) throws IOException {
+        Path builder=required(Path.of(aligner+"-build"),"hisat2-build alongside the configured HISAT2 aligner");
+        if(!Files.isExecutable(builder))throw new VariantScoreAnalysis.Unavailable("Restore executable hisat2-build");
+        link(stage,"tool-hisat2-build",builder);
     }
     private static void execute(boolean detect,Map<String,String> o,Path work,Map<String,Object> manifest,List<String> warnings) throws Exception {
         int threads=FollowupSupport.integer(o,"threads",2,1,Integer.MAX_VALUE),timeout=FollowupSupport.integer(o,"timeout-seconds",86400,1,Integer.MAX_VALUE);

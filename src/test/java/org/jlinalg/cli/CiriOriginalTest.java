@@ -41,4 +41,9 @@ class CiriOriginalTest {
         assertDoesNotThrow(()->CiriOriginal.requireSupportedHost("Linux"));
         assertTrue(assertThrows(VariantScoreAnalysis.Unavailable.class,()->CiriOriginal.requireSupportedHost("Windows 11")).getMessage().contains("existing Linux host"));
     }
+    @Test void taggedQuantifierDerivesItsIndexBuilderFromAlignerPath() throws Exception {
+        Path aligner=dir.resolve("hisat2");Files.writeString(aligner,"executable");
+        var missing=assertThrows(VariantScoreAnalysis.Unavailable.class,()->CiriOriginal.linkBuilder(dir,aligner));
+        assertTrue(missing.getMessage().contains("hisat2-build"));
+    }
 }
