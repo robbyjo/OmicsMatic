@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "jar_sha256": "32218e126ca25d8450dfcf124185afd4a0df2fd4cabc6001563ed8363433618c",
+  "profiles": {
+    "missing-python": {
+      "exit_code": 3,
+      "required_notice": "--python",
+      "private_log_retained": false
+    },
+    "missing-observations": {
+      "exit_code": 3,
+      "required_notice": "--observed",
+      "private_log_retained": false
+    },
+    "source-revision": {
+      "exit_code": 3,
+      "required_notice": "matching --source",
+      "private_log_retained": true
+    },
+    "graph-exclusive": {
+      "exit_code": 2,
+      "required_notice": "exactly one",
+      "private_log_retained": false
+    },
+    "unknown-release": {
+      "exit_code": 2,
+      "required_notice": "p009 or 1.0.1",
+      "private_log_retained": false
+    },
+    "release-weight-pca": {
+      "exit_code": 2,
+      "required_notice": "with --release 1.0.1",
+      "private_log_retained": false
+    },
+    "duplicate-cell": {
+      "exit_code": 2,
+      "required_notice": "unique",
+      "private_log_retained": true
+    },
+    "unmeasured-calibration": {
+      "exit_code": 2,
+      "required_notice": "in both",
+      "private_log_retained": true
+    },
+    "missing-self-edge": {
+      "exit_code": 2,
+      "required_notice": "self-edge",
+      "private_log_retained": true
+    },
+    "masked-condition": {
+      "exit_code": 2,
+      "required_notice": "two distinct conditions",
+      "private_log_retained": true
+    },
+    "invalid-alpha": {
+      "exit_code": 2,
+      "required_notice": "strictly between",
+      "private_log_retained": true
+    },
+    "paper-15pcs-on-small-gene-panel": {
+      "exit_code": 2,
+      "required_notice": "PCA dimensions",
+      "private_log_retained": true,
+      "upstream_pca_error_confirmed": true
+    },
+    "empty-score-tails": {
+      "exit_code": 0,
+      "required_notice": "nonfinite",
+      "private_log_retained": true,
+      "undefined_bounds_retained": 20480
+    }
+  }
+}

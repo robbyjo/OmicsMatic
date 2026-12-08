@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "source_module_hashes": {
+    "p009": {
+      "main.py": "2f19c70397c61db5f971613fd0cb70af6c3b14bfd0fc40e605fd20d777c19be8",
+      "downstream.py": "c21aab6326bb4cd4c1d510625448bd83b714d05fffcd5e53883a75cbc69a5d6c",
+      "__init__.py": "6930c51118315c7e291523b2bd803bf6819bbafd465eb14de8b2f8a9aa01e4f1",
+      "SpaGE/main.py": "39dbc79ecb8e62332f3029f464c979be8d0c1f9fd983fbe16988d9a845a87018",
+      "SpaGE/principal_vectors.py": "b7999b8f6c633db3725e92ffc2cb05dcd93027ebb9d907309b9a767743a4c145",
+      "SpaGE/dimensionality_reduction.py": "47f5bb301685005d3854807f0cfc8a696c2988a8fdaebf75a97988bd60fe0e1c"
+    },
+    "1.0.1": {
+      "main.py": "6ef87e6c7da45be13317839deb6e7565046b8a406c480d66118e10d5fb121322",
+      "downstream.py": "d8be79ddf2b41682adb9a74c172c8745469ccaa1a03b3061f7b731a4c339d539",
+      "__init__.py": "59b7bfeb69ab76009ec6c9b2ea3638c5c156b84a09cb6b9a41aaa79f50c13ba3",
+      "SpaGE/main.py": "39dbc79ecb8e62332f3029f464c979be8d0c1f9fd983fbe16988d9a845a87018",
+      "SpaGE/principal_vectors.py": "b7999b8f6c633db3725e92ffc2cb05dcd93027ebb9d907309b9a767743a4c145",
+      "SpaGE/dimensionality_reduction.py": "47f5bb301685005d3854807f0cfc8a696c2988a8fdaebf75a97988bd60fe0e1c"
+    }
+  },
+  "releases": {
+    "p009": {
+      "interpreter": "3.8.20",
+      "source_version": "0.0.1",
+      "versions": {
+        "numpy": "1.22.4",
+        "pandas": "1.5.1",
+        "scipy": "1.9.3",
+        "scikit-learn": "1.1.3",
+        "anndata": "0.8.0",
+        "squidpy": "1.2.3",
+        "scanpy": "1.9.1",
+        "numba": "0.55.2",
+        "dask": "2022.10.2",
+        "xarray": "2022.10.0",
+        "matplotlib": "3.6.2",
+        "statsmodels": "0.13.5",
+        "umap-learn": "0.5.3",
+        "h5py": "3.8.0"
+      }
+    },
+    "1.0.1": {
+      "interpreter": "3.8.20",
+      "source_version": "1.0.1",
+      "versions": {
+        "numpy": "1.22.4",
+        "pandas": "1.5.1",
+        "scipy": "1.9.3",
+        "scikit-learn": "1.1.3",
+        "anndata": "0.8.0",
+        "squidpy": "1.2.3",
+        "scanpy": "1.9.1",
+        "numba": "0.55.2",
+        "dask": "2022.10.2",
+        "xarray": "2022.10.0",
+        "matplotlib": "3.6.2",
+        "statsmodels": "0.13.5",
+        "umap-learn": "0.5.3",
+        "h5py": "3.8.0"
+      }
+    }
+  },
+  "study_environment_matching_numerical_versions": {
+    "numpy": "1.22.4",
+    "pandas": "1.5.1",
+    "scipy": "1.9.3",
+    "scikit-learn": "1.1.3",
+    "anndata": "0.8.0",
+    "squidpy": "1.2.3",
+    "scanpy": "1.9.1",
+    "numba": "0.55.2",
+    "dask": "2022.10.2",
+    "xarray": "2022.10.0",
+    "matplotlib": "3.6.2",
+    "statsmodels": "0.13.5",
+    "umap-learn": "0.5.3"
+  },
+  "study_requested_python": "3.8.13",
+  "actual_python": "3.8.20",
+  "method_git_commit": "ffc35998004ecf44eaf2aedf774c2f6a2292e7b9",
+  "study_git_commit": "6fc8c3fb245d52b0c5b7abcc06e9d781d950169c",
+  "source_function_comparison": {
+    "main.py": {
+      "upstream": "836902a778179b0a8ffe49f6cbefbb1451dfd9a8",
+      "equal": [
+        "build_calibration_scores",
+        "build_spatial_graph",
+        "cell_centered_variability",
+        "conformalize_prediction_interval",
+        "conformalize_spatial_uncertainty",
+        "get_best_k",
+        "get_grouping",
+        "get_spatial_uncertainty_scores",
+        "get_spatial_uncertainty_scores_from_metadata",
+        "gimvi_impute",
+        "knn_impute",
+        "load_paired_datasets",
+        "load_spatial_graph",
+        "predict_gene_expression",
+        "preprocess_data",
+        "spage_impute",
+        "tangram_impute"
+      ],
+      "different": [
+        "load_rnaseq_data",
+        "load_spatial_data"
+      ]
+    },
+    "downstream.py": {
+      "upstream": "1c2fd01c19521e06af34397eef4d33fd0afb42d6",
+      "equal": [
+        "detect_uncertain_cells",
+        "filtered_PCA",
+        "get_ttest_stats",
+        "multiple_imputation_gene_signature",
+        "multiple_imputation_spatialde",
+        "multiple_imputation_testing",
+        "multiple_imputation_ttest",
+        "multiple_imputation_wilcoxon",
+        "multiply_imputed_pvalue",
+        "pool_multiple_stats",
+        "postprocess_weights",
+        "sample_new_imputation_from_scores",
+        "two_sample_ttest",
+        "weighted_PCA"
+      ],
+      "different": []
+    }
+  },
+  "licenses": "The publication source and PyPI distribution are MIT. The separate clock repository has no declared repository-wide software license; restore its identified revisions from the authors."
+}
