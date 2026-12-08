@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "source_rows": 26658,
+  "distinct_allele_keys": 25472,
+  "tested_source_scope": "S5 published de novo variant measurements aggregated to each subject's maximum finite noAF score. AP uses weighted precision changes at complete equal-score blocks. Expected positives=2,982.",
+  "released_ddg2p_genes": 2142,
+  "released_dev_disorder_genes": 2235,
+  "cases_with_S5_flag": 6254,
+  "cases_with_S2_ddg2p_variant": 6057,
+  "missing_variant_scores": 1711,
+  "results": {
+    "all_cases": {
+      "rows": 26658,
+      "finite_observations": 24947,
+      "subjects": 17877,
+      "positive_subjects": 15356,
+      "negative_subjects": 2521,
+      "tie_blocks": 17745,
+      "AP": 0.8960972619861922,
+      "AUROC": 0.5854459683746397,
+      "AP_at_2982": 0.9370728007773534,
+      "published_comparator": 0.937072801,
+      "difference_from_published": -2.2264656784898307e-10
+    },
+    "flagged_variants": {
+      "rows": 10334,
+      "finite_observations": 8993,
+      "subjects": 7683,
+      "positive_subjects": 5162,
+      "negative_subjects": 2521,
+      "tie_blocks": 7649,
+      "AP": 0.8255257763735803,
+      "AUROC": 0.7040824144216862,
+      "AP_at_2982": 0.8818132002627745,
+      "published_comparator": 0.903738413,
+      "difference_from_published": -0.021925212737225475
+    },
+    "all_observations_from_flagged_cases": {
+      "rows": 13664,
+      "finite_observations": 12245,
+      "subjects": 8101,
+      "positive_subjects": 5580,
+      "negative_subjects": 2521,
+      "tie_blocks": 8071,
+      "AP": 0.8432007662384894,
+      "AUROC": 0.7200652511732984,
+      "AP_at_2982": 0.8987442338226527,
+      "published_comparator": 0.903738413,
+      "difference_from_published": -0.0049941791773473465
+    },
+    "ddg2p_variants": {
+      "rows": 10095,
+      "finite_observations": 8775,
+      "subjects": 7496,
+      "positive_subjects": 4975,
+      "negative_subjects": 2521,
+      "tie_blocks": 7463,
+      "AP": 0.8216861366753706,
+      "AUROC": 0.7056779733654388,
+      "AP_at_2982": 0.8770043378623059,
+      "published_comparator": 0.903738413,
+      "difference_from_published": -0.026734075137694102
+    },
+    "all_observations_from_ddg2p_cases": {
+      "rows": 13358,
+      "finite_observations": 11957,
+      "subjects": 7914,
+      "positive_subjects": 5393,
+      "negative_subjects": 2521,
+      "tie_blocks": 7885,
+      "AP": 0.8398923100616734,
+      "AUROC": 0.7214687924971864,
+      "AP_at_2982": 0.8950196307290434,
+      "published_comparator": 0.903738413,
+      "difference_from_published": -0.008718782270956571
+    }
+  },
+  "published_S1_metrics": {
+    "DMS_mean_spearman": 0.40819,
+    "ClinVar_2019_mean_gene_AUC": 0.92985,
+    "ClinVar_2020_mean_gene_AUC": 0.925776,
+    "de_novo_UKBB_50pct": 0.97345,
+    "de_novo_UKBB_100pct": 1.0,
+    "WES_UKBB_50pct": 0.616092,
+    "WES_UKBB_100pct": 0.961954
+  },
+  "limitation": "The release supplies counts for death/onset but lacks the variant-level Orphanet severity join and benign cutoff values. The source benchmark code is absent from v1.0.0. The article reports 5,625 cases in its 53% excess calculation. S5's row eligibility flag includes cases in the broader dev_disorder_known union, not exactly the DDG2P gene list."
+}
