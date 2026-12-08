@@ -9,7 +9,7 @@ omicsmatic star-fusion original --genome-lib /references/ctat_genome_lib_build_d
   --left sample_1.fq.gz --right sample_2.fq.gz --out discovery
 ```
 
-Use `--junctions` to supply a STAR `Chimeric.out.junction` file from the matching build and annotation. For FusionInspector validation, supply the matching reads and add `--inspector validate`. The run summary, original results and caller log identify which stages ran. [Original runtime guide](ORIGINAL.md)
+Use `--junctions` to supply a STAR `Chimeric.out.junction` file from the matching build and annotation. For FusionInspector validation, supply the matching reads and add `--inspector validate`. The run summary, original results and caller log identify which stages ran. The bundled FusionInspector version tested here is 2.6.0. Its inspect mode examines evidence reads, while validate uses the full supplied library. [Original runtime guide](ORIGINAL.md)
 
 ## Allocate ambiguous fragments
 
@@ -48,3 +48,5 @@ Supply every carrier for each variant and focal gene. List completed discovery a
 Java and the original Perl estimator agreed on both estimated counts for all 432 candidate rows across nine observed human tables. The tables included 1,505 instances of fragments shared between candidates, counted within each table. Re-estimating on the final reported subset changed one K562 and three SKBR3 rows from the original stored estimates. Java and Perl agreed on those changed values. Reproduce a pipeline estimate with the same candidate set used at its estimation stage. [Nine-table comparison](NATIVE-COMPARISON.json) · [Source and archive recovery](NATIVE-RETENTION.json)
 
 In 60 human cell lines, all 2,326 deposited v1.9.1 FFPM values matched after using the actual library sizes for the four exceptional libraries. The package also matched the original abundance-filter decisions across 120 historical prediction files. In P227 the authors reported 12 gene pairs, including 10 supported by FusionInspector. The original participant RNA and genome data require controlled access. The paper counts were checked against its released notebooks, and the carrier operation was tested separately on public cell-line calls. [Independent benchmark](REVIEW.md) · [Paper-specific evidence and limits](PAPERS.md) · [Build record](BUILD.json)
+
+On the 279 paired fragments in the released MCF7 example, direct and packaged STAR-Fusion found 16 candidates. Both FusionInspector modes retained 15. The validate run reproduced 512 consolidated alignments, 60 junction alignments and 354 spanning alignments, along with the HTML report. Use the pinned compatible report generator documented in the runtime guide. Optional Trinity reconstruction requires a working Trinity installation. [Original caller and separate validation results](ORIGINAL-COMPARISON.json) · [Runtime diagnostics](ORIGINAL-DIAGNOSTICS.json)
