@@ -1,0 +1,172 @@
+{
+  "status": "PASS",
+  "sources": {
+    "MDD2025": {
+      "source": "https://ndownloader.figshare.com/files/51487019",
+      "source_bytes": 232895012,
+      "source_sha256": "5d6fc5aee638e73457da703b75e0b4d4dacfb1b87578fd464b771209c0dfb22a",
+      "source_md5": "2b02d6123ecd7fdb12f82314c19c4952",
+      "local": "MDD2025.tsv.gz",
+      "local_bytes": 232895012,
+      "local_sha256": "5d6fc5aee638e73457da703b75e0b4d4dacfb1b87578fd464b771209c0dfb22a",
+      "source_already_gzipped": true
+    },
+    "GORD": {
+      "source": "https://cnsgenomics.com/data/wu_et_al_2021_nc/2_GORD_summary",
+      "source_bytes": 647177011,
+      "source_sha256": "de2027d5af7bf02cb7bfe4126be9f2b8fa973be26fc30d9c72b7c3d63a001020",
+      "source_md5": "46432120e758118226950f464cd384ab",
+      "local": "GORD.tsv.gz",
+      "local_bytes": 272651823,
+      "local_sha256": "5cb7c0c8729f7129363ac4ddad12ce1d582264d2d145c6d3d7162715ddc757af",
+      "source_already_gzipped": false
+    },
+    "GSD": {
+      "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90128001-GCST90129000/GCST90128518/GCST90128518.tsv",
+      "source_bytes": 2264568621,
+      "source_sha256": "2c33fad500cb871e1effc2a6b2ba4498bbe1ca1dfea9978df0eff17c5083b0e3",
+      "source_md5": "595e1ece05a03dad02c7b4256291c2a1",
+      "local": "GSD.tsv.gz",
+      "local_bytes": 977090835,
+      "local_sha256": "3896b1482d4424a4ec310979c2fbf44e3a364af8376b32661f73439487d9b036",
+      "source_already_gzipped": false
+    },
+    "IBS": {
+      "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90016001-GCST90017000/GCST90016564/GCST90016564_buildGRCh37.tsv",
+      "source_bytes": 668713241,
+      "source_sha256": "06537a1b466084bd68f90b680055b0f1ed44b7b1edb2476d2736cb815516a8c9",
+      "source_md5": "2e05b2951da4364b92fabddd2c818093",
+      "local": "IBS.tsv.gz",
+      "local_bytes": 233587024,
+      "local_sha256": "e13e144a3295c55aa63246a3226daffbf753151fc519f287c45219a0e52e9749",
+      "source_already_gzipped": false
+    },
+    "PUD": {
+      "source": "https://cnsgenomics.com/data/wu_et_al_2021_nc/1_PUD_summary",
+      "source_bytes": 640404089,
+      "source_sha256": "4666fb0fc6abdafb892b341437afdf8dec3d9916f8b944c1efcc550b729b1d65",
+      "source_md5": "fad31e1544e15aa1ffd47b9e1e356a3c",
+      "local": "PUD.tsv.gz",
+      "local_bytes": 270251856,
+      "local_sha256": "39499b8cff1a701000b18a15c57dae26eceaeaf6bb48ebfbd1bde0c65fec3ffb",
+      "source_already_gzipped": false
+    }
+  },
+  "study_first_order_summary_available": false,
+  "second_order_deposit_files": [
+    "MDD_Immune_Factor_withQSNP.tsv.gz",
+    "MDD_CVD_Factor.tsv.gz",
+    "MDD_CVD_Factor_withQSNP.tsv.gz",
+    "MDD_Gastro_Factor.tsv.gz",
+    "MDD_Gastro_Factor_withQSNP.tsv.gz",
+    "MDD_Immune_Factor.tsv.gz",
+    "MDD_Metab_Factor.tsv.gz",
+    "MDD_Metab_Factor_withQSNP.tsv.gz"
+  ],
+  "original_trait_sample_sizes": {
+    "IBS": {
+      "min_n": 7529,
+      "max_n": 486601,
+      "n_distinct": 738,
+      "mode_n": 486601,
+      "rows_at_mode": 3723186,
+      "rows_with_complete_n": 9885498,
+      "rows_with_missing_n": 0,
+      "catalogue_sample_size": "486601",
+      "depositor_original_md5": "2e05b2951da4364b92fabddd2c818093"
+    },
+    "GSD": {
+      "min_n": 377000,
+      "max_n": 377000,
+      "n_distinct": 1,
+      "mode_n": 377000,
+      "rows_at_mode": 14692573,
+      "rows_with_complete_n": 14692573,
+      "rows_with_missing_n": 0,
+      "catalogue_sample_size": "550437",
+      "depositor_original_md5": "595e1ece05a03dad02c7b4256291c2a1"
+    }
+  },
+  "per_trait_qc": {
+    "MDD2025": {
+      "name": "MDD2025",
+      "counts": {
+        "source_rows": 7363302,
+        "non_mhc_ld_id_rows": 1184205,
+        "non_biallelic": 0,
+        "ambiguous": 78667,
+        "info_below_or_missing": 13049,
+        "maf_below_or_missing": 194,
+        "bad_or_unsigned_p": 8710,
+        "rows_with_duplicate_rsids_removed": 0,
+        "retained": 1083585,
+        "ld_reference_autosomal_non_mhc": 1290028
+      },
+      "method": "Signed inverse-normal two-sided source P. A1 is the source effect allele. Exclude ambiguous/non-SNV, MHC chr6:25\u201334Mb inclusive, MAF<.01 and INFO<.9 when present; remove every copy of duplicate IDs."
+    },
+    "GORD": {
+      "name": "GORD",
+      "counts": {
+        "source_rows": 8546065,
+        "non_mhc_ld_id_rows": 1228234,
+        "non_biallelic": 2,
+        "ambiguous": 100371,
+        "maf_below_or_missing": 1,
+        "bad_or_unsigned_p": 0,
+        "rows_with_duplicate_rsids_removed": 0,
+        "retained": 1127860,
+        "ld_reference_autosomal_non_mhc": 1290028
+      },
+      "method": "Signed inverse-normal two-sided source P. A1 is the source effect allele. Exclude ambiguous/non-SNV, MHC chr6:25\u201334Mb inclusive, MAF<.01 and INFO<.9 when present; remove every copy of duplicate IDs."
+    },
+    "GSD": {
+      "name": "GSD",
+      "counts": {
+        "source_rows": 14692573,
+        "non_mhc_ld_id_rows": 1286432,
+        "non_biallelic": 0,
+        "ambiguous": 106454,
+        "info_below_or_missing": 9327,
+        "maf_below_or_missing": 7706,
+        "bad_or_unsigned_p": 199,
+        "rows_with_duplicate_rsids_removed": 538,
+        "retained": 1162208,
+        "ld_reference_autosomal_non_mhc": 1290028
+      },
+      "method": "Signed inverse-normal two-sided source P. A1 is the source effect allele. Exclude ambiguous/non-SNV, MHC chr6:25\u201334Mb inclusive, MAF<.01 and INFO<.9 when present; remove every copy of duplicate IDs."
+    },
+    "IBS": {
+      "name": "IBS",
+      "counts": {
+        "source_rows": 9885498,
+        "non_mhc_ld_id_rows": 1288245,
+        "non_biallelic": 2,
+        "ambiguous": 105611,
+        "maf_below_or_missing": 2756,
+        "bad_or_unsigned_p": 4687,
+        "rows_with_duplicate_rsids_removed": 0,
+        "retained": 1175189,
+        "ld_reference_autosomal_non_mhc": 1290028
+      },
+      "method": "Signed inverse-normal two-sided source P. A1 is the source effect allele. Exclude ambiguous/non-SNV, MHC chr6:25\u201334Mb inclusive, MAF<.01 and INFO<.9 when present; remove every copy of duplicate IDs."
+    },
+    "PUD": {
+      "name": "PUD",
+      "counts": {
+        "source_rows": 8546065,
+        "non_mhc_ld_id_rows": 1228234,
+        "non_biallelic": 2,
+        "ambiguous": 100371,
+        "maf_below_or_missing": 1,
+        "bad_or_unsigned_p": 0,
+        "rows_with_duplicate_rsids_removed": 0,
+        "retained": 1127860,
+        "ld_reference_autosomal_non_mhc": 1290028
+      },
+      "method": "Signed inverse-normal two-sided source P. A1 is the source effect allele. Exclude ambiguous/non-SNV, MHC chr6:25\u201334Mb inclusive, MAF<.01 and INFO<.9 when present; remove every copy of duplicate IDs."
+    }
+  },
+  "original_depression_access": "iPSYCH requires source registration and data-use agreement. No original MDD rows were retrieved.",
+  "replacement_depression": "PGC 2025 European ancestry excluding 23andMe, Figshare 27061255 v5, file 51487019.",
+  "variant_retrieval": "Contiguous public source-byte resolution and full SHA-256; sources received as uncompressed TSV were locally recompressed losslessly."
+}
