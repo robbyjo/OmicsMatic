@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "jar_sha256": "1bb0343cb7b8553728e768fdc5a946cd30499f3336bf0a7125fb38b68f2c7229",
+  "reference_source": "Neale Lab UK Biobank round 2",
+  "population": "European ancestry, both sexes",
+  "traits": [
+    "standing height (50_irnt)",
+    "body mass index (21001_irnt)"
+  ],
+  "genotyped_trait_inputs": "public signed genome-wide summary statistics",
+  "contigs": 22,
+  "input_qc": {
+    "height": 1096648,
+    "bmi": 1096648,
+    "ld": 1290028,
+    "missing": 182844,
+    "maf": 116459,
+    "mhc": 0,
+    "mismatched": 0,
+    "reversed": 0,
+    "used": 990725
+  },
+  "profiles": [
+    {
+      "name": "height-bmi",
+      "genomewide": true,
+      "fields_compared": 10,
+      "max_abs_error": 0.0,
+      "original_r_object_identical": true,
+      "options": [],
+      "input_rows": 990725
+    },
+    {
+      "name": "swapped",
+      "genomewide": true,
+      "fields_compared": 10,
+      "max_abs_error": 0.0,
+      "original_r_object_identical": true,
+      "options": [],
+      "input_rows": 990725
+    },
+    {
+      "name": "negated",
+      "genomewide": true,
+      "fields_compared": 10,
+      "max_abs_error": 0.0,
+      "original_r_object_identical": true,
+      "options": [],
+      "input_rows": 990725
+    },
+    {
+      "name": "weighted",
+      "genomewide": true,
+      "fields_compared": 10,
+      "max_abs_error": 0.0,
+      "original_r_object_identical": true,
+      "options": [
+        "--blocks",
+        "41",
+        "--sig-threshold",
+        "30"
+      ],
+      "input_rows": 990725
+    },
+    {
+      "name": "fixed",
+      "genomewide": true,
+      "fields_compared": 10,
+      "max_abs_error": 0.0,
+      "original_r_object_identical": true,
+      "options": [
+        "--blocks",
+        "27",
+        "--trait-intercept",
+        "fixed",
+        "--cross-intercept",
+        "fixed",
+        "--n1",
+        "1",
+        "--n2",
+        "1",
+        "--overlap-intercept",
+        "-0.05"
+      ],
+      "input_rows": 990725
+    },
+    {
+      "name": "fixed-cross",
+      "genomewide": true,
+      "fields_compared": 10,
+      "max_abs_error": 0.0,
+      "original_r_object_identical": true,
+      "options": [
+        "--blocks",
+        "31",
+        "--cross-intercept",
+        "fixed",
+        "--overlap-intercept",
+        "0"
+      ],
+      "input_rows": 990725
+    }
+  ],
+  "formal_scope": "Computational source parity on these independent anthropometric traits.",
+  "total_scalar_comparisons": 60,
+  "maximum_absolute_error": 0.0,
+  "trait_order_reversal_error": 4.440892098500626e-16,
+  "trait2_signed_effect_reversal_error": 0.0
+}
