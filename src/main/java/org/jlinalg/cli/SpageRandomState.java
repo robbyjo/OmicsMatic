@@ -52,7 +52,7 @@ final class SpageRandomState {
 
     SpageRandomState copy() {return new SpageRandomState(state.clone(), at, hasGaussian, cached);}
 
-    private int nextInt() {
+    int nextInt() {
         if (at == LENGTH) {
             for (int k = 0; k < LENGTH; k++) {
                 int y = (state[k] & 0x80000000) | (state[(k+1)%LENGTH] & 0x7fffffff);
