@@ -19,3 +19,22 @@ The independent HCC1954 test genotyped original DELLY sites on five GRCh37 chrom
 Across the 35 source-discovered deletions, five met all four gates using RV, the release-specific evidence choice, or the sum. None passed using DV alone. The number of observed panel alleles varied from 20 to 40 per site. Thirteen sites exceeded 5% panel AF. These operations produced identical per-site audit tables from BCF and VCF for each support mode.
 
 For the separate historical somatic filter, original DELLY and Java both retained zero of the 35 sites at release defaults. Both retained one at minimum size 0, minimum tumor depth 5, minimum tumor ALT fraction 0.10 and maximum control ALT fraction 0.05. The separate 10x genotyping benchmark kept five producer deletions with concordant anchor alleles. Six other source records had a reference-base conflict at their reported position and were recorded as exclusions. [Numerical results](NATIVE-RESULTS.json)
+
+## Reproduce the 35-site comparison
+
+Prepare the five HCC1954 windows and the chr21 FASTA from the original benchmark. Use the 35-site `paired-del-indels.bcf` from discovery with small-indel calling enabled. The private archive contains the exact discovery BCF, joint genotypes, normalized regional panel BAMs and per-site evidence. [Benchmark inputs](ORIGINAL-INPUTS.json) · [Archive and checksums](NATIVE-RETENTION.json)
+
+In Bash, set `ORIGINAL` to the public HCC1954 benchmark working directory, `PANEL` to a new private directory, `TOOLS` to the project’s `tools/literature/delly` directory, and `JAR` and `DELLY` to the absolute paths of the project JAR and DELLY 0.7.6. Panel extraction uses Python 3.11 or newer with requests and samtools. The comparison also uses bcftools and Java 21.
+
+```bash
+mkdir -p "$PANEL/joint"
+python3 "$TOOLS/native_panel.py" "$PANEL" "$ORIGINAL/references/chr21.fa"
+bams=("$ORIGINAL/human/HCC1954T_WGS_210.chr21.bam" "$ORIGINAL/human/HCC1954N_WGS_210.chr21.bam")
+while IFS= read -r id; do bams+=("$PANEL/panel/$id.bam"); done < "$PANEL/normal-panel-samples.txt"
+"$DELLY" call -t DEL -q 15 -g "$ORIGINAL/references/chr21.fa" \
+  -v "$ORIGINAL/direct/paired-del-indels.bcf" -o "$PANEL/joint/panel.bcf" "${bams[@]}"
+bcftools index -f "$PANEL/joint/panel.bcf"
+bcftools view -Ov -o "$PANEL/joint/panel.vcf" "$PANEL/joint/panel.bcf"
+python3 "$TOOLS/native_qualification.py" "$JAR" "$DELLY" \
+  "$ORIGINAL/direct/paired-del-indels.bcf" "$PANEL" "$PANEL/qualification"
+```
