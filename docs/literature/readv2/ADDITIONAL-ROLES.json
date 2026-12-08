@@ -1,0 +1,398 @@
+{
+  "status": "PASS",
+  "screened": 250,
+  "reviewed_new_observations": 13,
+  "new_named_labels": 9,
+  "corpus_sha256": "343bb17f6647d54861bd7e9137046c3e0490910038b6a511c6628b13191f8eb5",
+  "families": {
+    "leehom": {
+      "name": "leeHom",
+      "pattern": "(?i)(?<![a-zA-Z_])(?:leehom)(?![a-zA-Z_])",
+      "aliases": [],
+      "role": "Adapter trimming and paired-end consensus",
+      "papers": {
+        "P025": {
+          "pmcid": "PMC11839475",
+          "doi": "10.1038/s41586-024-08420-x",
+          "xml_sha256": "3dabca1b006902b4626ef32f25970a049a0a8db449693cab72232e96e8f80bdd",
+          "version": "1.1.5",
+          "use_summary": "Merged forward and reverse human sequencing reads during preparation for alignment.",
+          "primary": {
+            "index": 27,
+            "section": "Methods / DNA extraction and sequencing",
+            "sha256": "7bd6265f50c4cbbceab42cc9c63533f438fe4d5e228a1c2d8d7a8b8561e45d56",
+            "matched_text": "leeHom"
+          },
+          "passages": [
+            {
+              "index": 27,
+              "section": "Methods / DNA extraction and sequencing",
+              "sha256": "7bd6265f50c4cbbceab42cc9c63533f438fe4d5e228a1c2d8d7a8b8561e45d56",
+              "matched_text": "leeHom"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/ (section: Methods / DNA extraction and sequencing)"
+        },
+        "P071": {
+          "pmcid": "PMC12711557",
+          "doi": "10.1038/s41586-025-09799-x",
+          "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+          "version": null,
+          "use_summary": "Trimmed adapters and merged read pairs before human mitochondrial and nuclear alignment.",
+          "primary": {
+            "index": 20,
+            "section": "Methods / Read alignment and variant calling",
+            "sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+            "matched_text": "leeHom"
+          },
+          "passages": [
+            {
+              "index": 20,
+              "section": "Methods / Read alignment and variant calling",
+              "sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+              "matched_text": "leeHom"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)"
+        }
+      }
+    },
+    "contammix": {
+      "name": "contamMix",
+      "pattern": "(?i)(?<![a-zA-Z_])(?:contam[ -]?mix)(?![a-zA-Z_])",
+      "aliases": [
+        "ContamMix"
+      ],
+      "role": "Mitochondrial contamination estimation",
+      "papers": {
+        "P045": {
+          "pmcid": "PMC12872451",
+          "doi": "10.1038/s41586-025-09811-4",
+          "xml_sha256": "7c8702baac1241ce1024443b7ab56c6377a83c2d6469598e3ce05a1d01224609",
+          "version": null,
+          "use_summary": "Estimated mitochondrial contamination in ancient southern African individuals alongside the Green method.",
+          "primary": {
+            "index": 33,
+            "section": "Methods / Data processing and authentication",
+            "sha256": "919e7e6b7c1734d5e9737114fd1b24563a1ab0a350d1a9e89bd1105346990866",
+            "matched_text": "contamMix"
+          },
+          "passages": [
+            {
+              "index": 33,
+              "section": "Methods / Data processing and authentication",
+              "sha256": "919e7e6b7c1734d5e9737114fd1b24563a1ab0a350d1a9e89bd1105346990866",
+              "matched_text": "contamMix"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872451/ (section: Methods / Data processing and authentication)"
+        },
+        "P071": {
+          "pmcid": "PMC12711557",
+          "doi": "10.1038/s41586-025-09799-x",
+          "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+          "version": null,
+          "use_summary": "Estimated mitochondrial contamination by comparing ancient fragments with consensus and present-day human sequences.",
+          "primary": {
+            "index": 20,
+            "section": "Methods / Read alignment and variant calling",
+            "sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+            "matched_text": "ContamMix"
+          },
+          "passages": [
+            {
+              "index": 20,
+              "section": "Methods / Read alignment and variant calling",
+              "sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+              "matched_text": "ContamMix"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)"
+        }
+      }
+    },
+    "angsd": {
+      "name": "ANGSD",
+      "pattern": "(?i)(?<![a-zA-Z_])(?:angsd)(?![a-zA-Z_])",
+      "aliases": [],
+      "role": "Nuclear contamination estimation from the human X chromosome",
+      "papers": {
+        "P002": {
+          "pmcid": "PMC11964931",
+          "doi": "10.1038/s41586-024-08515-5",
+          "xml_sha256": "7970057057eb527abb957f1fb9b21306dc3c3eeb89dcdc4aa3b874df7ee15965",
+          "version": "0.935",
+          "use_summary": "Estimated nuclear contamination in ancient human males from X-chromosome data within the nf-core/eager workflow.",
+          "primary": {
+            "index": 32,
+            "section": "Methods / Human ancestry analyses",
+            "sha256": "99934757bff8c500683f39336ea1cce9502bf5dff7d2f2a4df69f5195d1298f1",
+            "matched_text": "ANGSD"
+          },
+          "passages": [
+            {
+              "index": 32,
+              "section": "Methods / Human ancestry analyses",
+              "sha256": "99934757bff8c500683f39336ea1cce9502bf5dff7d2f2a4df69f5195d1298f1",
+              "matched_text": "ANGSD"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/ (section: Methods / Human ancestry analyses)"
+        },
+        "P071": {
+          "pmcid": "PMC12711557",
+          "doi": "10.1038/s41586-025-09799-x",
+          "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+          "version": null,
+          "use_summary": "Estimated nuclear contamination in male individuals using human X-chromosome data.",
+          "primary": {
+            "index": 20,
+            "section": "Methods / Read alignment and variant calling",
+            "sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+            "matched_text": "ANGSD"
+          },
+          "passages": [
+            {
+              "index": 20,
+              "section": "Methods / Read alignment and variant calling",
+              "sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+              "matched_text": "ANGSD"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)"
+        }
+      }
+    },
+    "hapcon": {
+      "name": "hapCon",
+      "pattern": "(?i)(?<![a-zA-Z_])(?:hapcon)(?![a-zA-Z_])",
+      "aliases": [
+        "HapCon"
+      ],
+      "role": "Haplotype-based contamination estimation",
+      "papers": {
+        "P071": {
+          "pmcid": "PMC12711557",
+          "doi": "10.1038/s41586-025-09799-x",
+          "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+          "version": null,
+          "use_summary": "Checked male X-chromosome contamination estimates in low-coverage human data.",
+          "primary": {
+            "index": 20,
+            "section": "Methods / Read alignment and variant calling",
+            "sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+            "matched_text": "HapCon"
+          },
+          "passages": [
+            {
+              "index": 20,
+              "section": "Methods / Read alignment and variant calling",
+              "sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+              "matched_text": "HapCon"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)"
+        }
+      }
+    },
+    "pmdtools": {
+      "name": "PMDtools",
+      "pattern": "(?i)(?<![a-zA-Z_])(?:pmd[ -]?tools)(?![a-zA-Z_])",
+      "aliases": [
+        "pmdtools"
+      ],
+      "role": "Postmortem DNA damage filtering",
+      "papers": {
+        "P071": {
+          "pmcid": "PMC12711557",
+          "doi": "10.1038/s41586-025-09799-x",
+          "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+          "version": "0.60",
+          "use_summary": "Selected damage-bearing human fragments for 12 individuals with estimated contamination above 5% before downstream human genetic analysis.",
+          "primary": {
+            "index": 20,
+            "section": "Methods / Read alignment and variant calling",
+            "sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+            "matched_text": "pmdtools"
+          },
+          "passages": [
+            {
+              "index": 20,
+              "section": "Methods / Read alignment and variant calling",
+              "sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04",
+              "matched_text": "pmdtools"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)"
+        }
+      }
+    },
+    "mtphyl": {
+      "name": "mtPhyl",
+      "pattern": "(?i)(?<![a-zA-Z_])(?:mtphyl)(?![a-zA-Z_])",
+      "aliases": [
+        "mtphyl"
+      ],
+      "role": "Mitochondrial haplogroup phylogeny",
+      "papers": {
+        "P071": {
+          "pmcid": "PMC12711557",
+          "doi": "10.1038/s41586-025-09799-x",
+          "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+          "version": "5.003",
+          "use_summary": "Constructed a mitochondrial phylogeny to check and refine human haplogroup assignments.",
+          "primary": {
+            "index": 21,
+            "section": "Methods / Uniparental haplogroup identification",
+            "sha256": "4d1639d9464d017b66db1fd76c91eef28705fc4193c73616a2394a14ab7f523e",
+            "matched_text": "mtphyl"
+          },
+          "passages": [
+            {
+              "index": 21,
+              "section": "Methods / Uniparental haplogroup identification",
+              "sha256": "4d1639d9464d017b66db1fd76c91eef28705fc4193c73616a2394a14ab7f523e",
+              "matched_text": "mtphyl"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Uniparental haplogroup identification)"
+        }
+      }
+    },
+    "haproh": {
+      "name": "hapROH",
+      "pattern": "(?i)(?<![a-zA-Z_])(?:haproh)(?![a-zA-Z_])",
+      "aliases": [],
+      "role": "Runs of homozygosity in low-coverage human genomes",
+      "papers": {
+        "P025": {
+          "pmcid": "PMC11839475",
+          "doi": "10.1038/s41586-024-08420-x",
+          "xml_sha256": "3dabca1b006902b4626ef32f25970a049a0a8db449693cab72232e96e8f80bdd",
+          "version": null,
+          "use_summary": "Detected runs of homozygosity at 1240k sites in both low- and high-coverage ancient human genomes.",
+          "primary": {
+            "index": 31,
+            "section": "Methods / Detection of biological kinship and inbreeding",
+            "sha256": "937274e8200f1dda5faad8f7828089e03b992e3da0257e1d070179559705106e",
+            "matched_text": "hapROH"
+          },
+          "passages": [
+            {
+              "index": 14,
+              "section": "Population size",
+              "sha256": "f9345c3e0c728e65552d04fe5d0e6fc59c7c08aede89235e041dbdf034928d2e",
+              "matched_text": "hapROH"
+            },
+            {
+              "index": 31,
+              "section": "Methods / Detection of biological kinship and inbreeding",
+              "sha256": "937274e8200f1dda5faad8f7828089e03b992e3da0257e1d070179559705106e",
+              "matched_text": "hapROH"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/ (section: Methods / Detection of biological kinship and inbreeding)"
+        },
+        "P071": {
+          "pmcid": "PMC12711557",
+          "doi": "10.1038/s41586-025-09799-x",
+          "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+          "version": null,
+          "use_summary": "Detected runs of homozygosity in 171 individuals and plotted observed and expected blocks longer than 4 cM.",
+          "primary": {
+            "index": 27,
+            "section": "Methods / ROH",
+            "sha256": "18d461b073d6fe80f86dc71fe7c962f6da721d10b631269845342010812e9fbe",
+            "matched_text": "hapROH"
+          },
+          "passages": [
+            {
+              "index": 27,
+              "section": "Methods / ROH",
+              "sha256": "18d461b073d6fe80f86dc71fe7c962f6da721d10b631269845342010812e9fbe",
+              "matched_text": "hapROH"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / ROH)"
+        }
+      }
+    },
+    "treemix": {
+      "name": "TreeMix",
+      "pattern": "(?i)(?<![a-zA-Z_])(?:tree[ -]?mix)(?![a-zA-Z_])",
+      "aliases": [
+        "Treemix"
+      ],
+      "role": "Population splits and migration graphs",
+      "papers": {
+        "P071": {
+          "pmcid": "PMC12711557",
+          "doi": "10.1038/s41586-025-09799-x",
+          "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+          "version": "1.13",
+          "use_summary": "Fitted population trees with zero to seven migration events, bootstrapped the two-migration model, and visualized trees and residuals.",
+          "primary": {
+            "index": 37,
+            "section": "Methods / Treemix analysis",
+            "sha256": "475dda5bd8e55d47fd9265d4887eb6a1b638f437277287329b5ec0d6fb719820",
+            "matched_text": "Treemix"
+          },
+          "passages": [
+            {
+              "index": 6,
+              "section": "Persistent Yumin-related presence",
+              "sha256": "15505a42ef847de5236af1dc94d3af5aef30e715c5f62c864896c0a0a9317fc9",
+              "matched_text": "Treemix"
+            },
+            {
+              "index": 7,
+              "section": "Persistent Yumin-related presence",
+              "sha256": "3394c50d36c9a8916f301d5543c09d5bf203cecb6e26730bfacd1e2bd0f9bf43",
+              "matched_text": "Treemix"
+            },
+            {
+              "index": 37,
+              "section": "Methods / Treemix analysis",
+              "sha256": "475dda5bd8e55d47fd9265d4887eb6a1b638f437277287329b5ec0d6fb719820",
+              "matched_text": "Treemix"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Treemix analysis)"
+        }
+      }
+    },
+    "phylip": {
+      "name": "PHYLIP",
+      "pattern": "(?i)(?<![a-zA-Z_])(?:phylip)(?![a-zA-Z_])",
+      "aliases": [
+        "phylip"
+      ],
+      "role": "Consensus and support from bootstrap trees",
+      "papers": {
+        "P071": {
+          "pmcid": "PMC12711557",
+          "doi": "10.1038/s41586-025-09799-x",
+          "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+          "version": null,
+          "use_summary": "Used the consense program to summarize branches across 1,000 bootstrap trees from the two-migration TreeMix model.",
+          "primary": {
+            "index": 37,
+            "section": "Methods / Treemix analysis",
+            "sha256": "475dda5bd8e55d47fd9265d4887eb6a1b638f437277287329b5ec0d6fb719820",
+            "matched_text": "phylip"
+          },
+          "passages": [
+            {
+              "index": 37,
+              "section": "Methods / Treemix analysis",
+              "sha256": "475dda5bd8e55d47fd9265d4887eb6a1b638f437277287329b5ec0d6fb719820",
+              "matched_text": "phylip"
+            }
+          ],
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Treemix analysis)"
+        }
+      }
+    }
+  },
+  "scope": "Nine named analytical tools identified during P071 primary-text review. Additional occurrences were screened across the fixed corpus. P002 records host-human X chromosome contamination estimation."
+}
