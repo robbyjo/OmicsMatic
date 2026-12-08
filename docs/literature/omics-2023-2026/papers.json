@@ -19373,12 +19373,18 @@
         "version_reported_near_name": "0.7.6",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "8c8107a4b7b62968a75304f09da16c03e6f74777a6e966e557786a2bbbafc7e6",
-        "use_summary": "DELLY called somatic structural variants from breast cancer genomes. The authors filtered the calls on tumor and normal read support, mapping quality and frequency in a panel of normals before manual review.",
+        "use_summary": "Called somatic structural variants in breast cancers with DELLY 0.7.6. Tumor and normal read support, mapping quality and panel-of-normals allele frequency determined eligibility for manual review.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/ (section: Methods / Genomic analysis and interpretation)",
-        "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+        "implementation_scope_note": "The paper reports four inclusive thresholds. The released evidence does not specify how paired and split reads were combined, the full normal panel or the individual manual curation decisions.",
         "source_role_qualification": {
-          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/delly/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study",
+          "role": "Called somatic structural variants in breast cancers with DELLY 0.7.6. Tumor and normal read support, mapping quality and panel-of-normals allele frequency determined eligibility for manual review.",
+          "references": [
+            "CR63"
+          ],
+          "reported_version": "0.7.6",
+          "comparison_version": "0.7.6"
         }
       },
       {
@@ -38553,6 +38559,30 @@
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "extraction_score": null
+      },
+      {
+        "tool_id": "delly",
+        "analysis_role": "Software listed for single-cell structural-variant analysis",
+        "matched_text": "Delly2",
+        "evidence_paragraph_index": 64,
+        "evidence_paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9",
+        "evidence_section": "Code availability",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Code availability)",
+        "tool": "DELLY",
+        "extraction_score": 15,
+        "usage_context": "software-list-declaration",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "individually-reviewed-paragraph",
+        "use_summary": "The authors list Delly2 among their analysis programs. They attribute primary single-cell Strand-seq structural-variant calling to scTRIP.",
+        "implementation_scope_note": "The release number and DELLY command are unspecified. The public supplement, README and eight analysis notebooks do not identify a DELLY-specific analysis. The primary Strand-seq findings are attributed to scTRIP.",
+        "source_role_qualification": {
+          "record": "docs/literature/delly/SOURCE-ROLES.json",
+          "role": "The authors list Delly2 among their analysis programs. They attribute primary single-cell Strand-seq structural-variant calling to scTRIP.",
+          "references": [],
+          "reported_version": null,
+          "comparison_version": "0.7.6"
+        }
       }
     ],
     "status": "extracted",

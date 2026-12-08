@@ -1,3 +1,17 @@
+# DELLY structural-variant calling and somatic filtering
+
+250 papers · 586 named tools · 363 validated families (126 native, 237 upstream) · 3,010 of 3,010 uses reviewed · 202 missing labels.
+
+DELLY detects and genotypes structural variants from aligned reads. The original 0.7.6 adapter supports calling, targeted genotyping, merging and filtering. Two native Java filters implement the historical somatic evidence rule and the P042 postfilter. P042 reports 208,540 somatic structural variants in 1,364 breast cancers. Its two printed location categories sum to 208,254, leaving 286 unallocated. P082 lists Delly2 among the software used and attributes primary Strand-seq calling to scTRIP. In six independent tumor–normal cell-line pairs, 1,049 of 5,912 previously selected records passed the historical default filter. A separate GRCh38 population-frequency sensitivity matched 127 records. Seventeen met the four P042 gates with precision-dependent support and six with split-read support alone. The release number and DELLY command are unspecified. The public supplement, README and eight analysis notebooks do not identify a DELLY-specific analysis. The primary Strand-seq findings are attributed to scTRIP.
+
+**Warnings and required actions**
+
+Use the reference assembly and contig names that match the alignments. Supply the actual tumor and control sample names. For historical refiltering use discovery input with explicit interval END values. Previously populated SOMATIC or RDRATIO tags can make the original 0.7.6 filter terminate. Preserve the supplied VCF and use an explicitly prepared copy. Modern BND and historical TRA labels differ. The 0.7.6 somatic filter uses split-read support at PRECISE sites and paired-end support elsewhere. For P042 choose a support convention and supply allele frequencies from a documented panel. Missing frequencies cannot be interpreted as zero. Inspect WARNINGS.md and evidence.tsv for unavailable inputs or unassessable sites. SKIP3 identifies a missing prerequisite. FAIL2 identifies an invalid or unsuccessful analysis.
+
+[Command and comparison results](../../literature/delly/README.md)
+
+---
+
 # metilene differential methylation
 
 250 papers · 586 named tools · 362 validated families (126 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 203 missing labels.

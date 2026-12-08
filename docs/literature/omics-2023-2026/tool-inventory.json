@@ -38980,22 +38980,58 @@
   {
     "id": "delly",
     "name": "DELLY",
-    "pattern": "(?<![A-Za-z0-9_])(?:DELLY)(?![A-Za-z0-9_])",
+    "pattern": "(?<![A-Za-z0-9_])(?:DELLY2?)(?![A-Za-z0-9_])",
     "role": "Structural variant discovery",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "paper_count": 1,
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/DellyCli.java",
+    "coverage_note": "DELLY detects and genotypes structural variants from aligned reads. The original 0.7.6 adapter supports calling, targeted genotyping, merging and filtering. Two native Java filters implement the historical somatic evidence rule and the P042 postfilter.",
+    "paper_count": 2,
     "papers": [
-      "P042"
+      "P042",
+      "P082"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/DellyCli.java",
+    "implementation_scope": "DELLY detects and genotypes structural variants from aligned reads. The original 0.7.6 adapter supports calling, targeted genotyping, merging and filtering. Two native Java filters implement the historical somatic evidence rule and the P042 postfilter.",
+    "validation_note": "Use the reference assembly and contig names that match the alignments. Supply the actual tumor and control sample names. For historical refiltering use discovery input with explicit interval END values. Previously populated SOMATIC or RDRATIO tags can make the original 0.7.6 filter terminate. Preserve the supplied VCF and use an explicitly prepared copy. Modern BND and historical TRA labels differ. The 0.7.6 somatic filter uses split-read support at PRECISE sites and paired-end support elsewhere. For P042 choose a support convention and supply allele frequencies from a documented panel. Missing frequencies cannot be interpreted as zero. Inspect WARNINGS.md and evidence.tsv for unavailable inputs or unassessable sites. SKIP3 identifies a missing prerequisite. FAIL2 identifies an invalid or unsuccessful analysis.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "superseded_coverage_notes": [
+      "Additional software identified during full-text/code-link completeness review; integration and independent validation pending."
+    ],
+    "public_commands": [
+      "delly somatic-filter",
+      "delly p042-filter",
+      "delly original-call",
+      "delly original-genotype",
+      "delly original-filter",
+      "delly original-merge"
+    ],
+    "native_commands": [
+      "delly somatic-filter",
+      "delly p042-filter"
+    ],
+    "upstream_commands": [
+      "delly original-call",
+      "delly original-genotype",
+      "delly original-filter",
+      "delly original-merge"
+    ],
+    "current_qualification": "docs/literature/delly/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/delly/README.md",
+    "source_role_qualification": "docs/literature/delly/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P042": "The paper reports four inclusive thresholds. The released evidence does not specify how paired and split reads were combined, the full normal panel or the individual manual curation decisions.",
+      "P082": "The release number and DELLY command are unspecified. The public supplement, README and eight analysis notebooks do not identify a DELLY-specific analysis. The primary Strand-seq findings are attributed to scTRIP."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "fitdistrplus",

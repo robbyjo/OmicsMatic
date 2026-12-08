@@ -1,3 +1,17 @@
+# DELLY structural-variant calling and somatic filtering
+
+250 papers · 586 named tools · 363 validated families (126 native, 237 upstream) · 3,010 of 3,010 uses reviewed · 202 missing labels.
+
+DELLY detects and genotypes structural variants from aligned reads. The original 0.7.6 adapter supports calling, targeted genotyping, merging and filtering. Two native Java filters implement the historical somatic evidence rule and the P042 postfilter. P042 reports 208,540 somatic structural variants in 1,364 breast cancers. Its two printed location categories sum to 208,254, leaving 286 unallocated. P082 lists Delly2 among the software used and attributes primary Strand-seq calling to scTRIP. In six independent tumor–normal cell-line pairs, 1,049 of 5,912 previously selected records passed the historical default filter. A separate GRCh38 population-frequency sensitivity matched 127 records. Seventeen met the four P042 gates with precision-dependent support and six with split-read support alone. The release number and DELLY command are unspecified. The public supplement, README and eight analysis notebooks do not identify a DELLY-specific analysis. The primary Strand-seq findings are attributed to scTRIP.
+
+**Warnings and required actions**
+
+Use the reference assembly and contig names that match the alignments. Supply the actual tumor and control sample names. For historical refiltering use discovery input with explicit interval END values. Previously populated SOMATIC or RDRATIO tags can make the original 0.7.6 filter terminate. Preserve the supplied VCF and use an explicitly prepared copy. Modern BND and historical TRA labels differ. The 0.7.6 somatic filter uses split-read support at PRECISE sites and paired-end support elsewhere. For P042 choose a support convention and supply allele frequencies from a documented panel. Missing frequencies cannot be interpreted as zero. Inspect WARNINGS.md and evidence.tsv for unavailable inputs or unassessable sites. SKIP3 identifies a missing prerequisite. FAIL2 identifies an invalid or unsuccessful analysis.
+
+[Command and comparison results](../../literature/delly/README.md)
+
+---
+
 # metilene differential methylation
 
 250 papers · 586 named tools · 362 validated families (126 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 203 missing labels.
@@ -3394,6 +3408,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | DeepRiPe | 2 | native-subset-validated | DeepRiPe reads released human RNA-binding scores and preserves the reported alleles, strand, assay, cell line and model. Native projections agreed on all 4,446,120 chromosome 21 variant–model scores, 62,196 published study rows and 510 feature-importance values. The original CPU models reproduced the published probabilities for 174 observed P238 allele changes within 10⁻⁵. |
 | DeepRVAT | 2 | native-subset-validated | Native Java computes all thirty pretrained DeepRVAT 1.0.0 models, their source-grouped or individual scores, and ensemble means from the original padded input tensors. The upstream CPU workflow prepares annotated genotypes or scores them. Both routes were compared on the complete published simulated example. |
 | DeepSTARR | 2 | missing | Neural architecture, training/evaluation splits and exact model inference remain missing. |
+| DELLY | 2 | upstream-adapter-validated | DELLY detects and genotypes structural variants from aligned reads. The original 0.7.6 adapter supports calling, targeted genotyping, merging and filtering. Two native Java filters implement the historical somatic evidence rule and the P042 postfilter. |
 | demuxlet | 2 | upstream-adapter-validated | Original popscle demuxlet matches BAM or pileup evidence to GT, GP or PL donor genotypes. Study profiles cover candidate donors, RNA UMI filtering, read qualities, MAC and call rate. Native Java selects upstream singlets. |
 | dRep | 2 | native-subset-validated | dRep groups assemblies and selects representatives. Native Java computes assembly statistics, filters quality, clusters supplied Mash or ANI tables, and scores representatives. Original dRep 2.6.2 workflows compare and dereplicate FASTAs with its installed tools. |
 | EasyQC | 2 | upstream-adapter-validated | EasyQC 23.8 allele harmonization with GRCh37 SNP filters, native Wald P, EAF and cohort SE diagnostics, and optional signed positive controls. |
@@ -3519,7 +3534,6 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | cytomapper | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | DAS Tool | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | DeepCell/Mesmer | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
-| DELLY | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | deMULTIplex2 | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
 | DeStruct | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
 | DEXSeq | 1 | native-subset-validated | DEXSeq tests differential exon or transcript usage. The Java commands prepare feature counts and within-gene alternatives, calculate exact per-gene q-values, summarize isoform fractions and evaluate published switches. The original Bioconductor adapter fits the negative-binomial model and supports the P201 transcript workflow, including robust abundance correction when covariates are supplied. |

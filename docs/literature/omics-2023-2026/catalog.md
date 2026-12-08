@@ -1,3 +1,17 @@
+# DELLY structural-variant calling and somatic filtering
+
+250 papers · 586 named tools · 363 validated families (126 native, 237 upstream) · 3,010 of 3,010 uses reviewed · 202 missing labels.
+
+DELLY detects and genotypes structural variants from aligned reads. The original 0.7.6 adapter supports calling, targeted genotyping, merging and filtering. Two native Java filters implement the historical somatic evidence rule and the P042 postfilter. P042 reports 208,540 somatic structural variants in 1,364 breast cancers. Its two printed location categories sum to 208,254, leaving 286 unallocated. P082 lists Delly2 among the software used and attributes primary Strand-seq calling to scTRIP. In six independent tumor–normal cell-line pairs, 1,049 of 5,912 previously selected records passed the historical default filter. A separate GRCh38 population-frequency sensitivity matched 127 records. Seventeen met the four P042 gates with precision-dependent support and six with split-read support alone. The release number and DELLY command are unspecified. The public supplement, README and eight analysis notebooks do not identify a DELLY-specific analysis. The primary Strand-seq findings are attributed to scTRIP.
+
+**Warnings and required actions**
+
+Use the reference assembly and contig names that match the alignments. Supply the actual tumor and control sample names. For historical refiltering use discovery input with explicit interval END values. Previously populated SOMATIC or RDRATIO tags can make the original 0.7.6 filter terminate. Preserve the supplied VCF and use an explicitly prepared copy. Modern BND and historical TRA labels differ. The 0.7.6 somatic filter uses split-read support at PRECISE sites and paired-end support elsewhere. For P042 choose a support convention and supply allele frequencies from a documented panel. Missing frequencies cannot be interpreted as zero. Inspect WARNINGS.md and evidence.tsv for unavailable inputs or unassessable sites. SKIP3 identifies a missing prerequisite. FAIL2 identifies an invalid or unsuccessful analysis.
+
+[Command and comparison results](../../literature/delly/README.md)
+
+---
+
 # metilene differential methylation
 
 250 papers · 586 named tools · 362 validated families (126 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 203 missing labels.
@@ -4096,7 +4110,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09812-3) · [Pr
 | BCFtools | Processed breast-cancer VCF files with BCFtools 1.9. VEP supplied consequence annotations, and reviewers curated calls in the Inocras genome browser. | Methods / Genomic analysis and interpretation |
 | BWA | BWA-MEM aligned breast cancer whole-genome reads to GRCh38 for subsequent genomic analysis. | Methods / Genomic analysis and interpretation |
 | CancerVision | Ran whole-genome cancer analysis and interpretation through the CancerVision platform, including mapping, preprocessing and somatic calling. | Methods / Genomic analysis and interpretation |
-| DELLY | DELLY called somatic structural variants from breast cancer genomes. The authors filtered the calls on tumor and normal read support, mapping quality and frequency in a panel of normals before manual review. | Methods / Genomic analysis and interpretation |
+| DELLY | Called somatic structural variants in breast cancers with DELLY 0.7.6. Tumor and normal read support, mapping quality and panel-of-normals allele frequency determined eligibility for manual review. | Methods / Genomic analysis and interpretation |
 | dndscv | Used dNdSCV as one of seven components in IntOGen2023 for protein-coding driver discovery, and used its missense and nonsense selection ratios for a separate driver-role classification. | Methods / Identification of protein-coding driver genes |
 | Ensembl VEP | VEP release112 annotated germline and somatic variants before separate bcftools and manual browser review. | Methods / Genomic analysis and interpretation |
 | GATK | Combined Mutect2 and Strelka2 calls in breast tumours and matched normals, then applied the study’s read-support, VAF and population filters. | Methods / Genomic analysis and interpretation |
@@ -4985,6 +4999,7 @@ Nature Genetics · 2024-11-25 · [DOI](https://doi.org/10.1038/s41588-024-01999-
 | BWA | The Burrows–Wheeler alignment algorithm mapped paired-end Strand-seq reads to GRCh38 before duplicate marking and structural variant analysis. The code-availability section identifies BWA 0.7.15. | Methods / Strand-seq-based structural variant discovery |
 | Cell Ranger | Aligned CITE-seq reads to GRCh38, distinguished cells from background and generated a unified gene-expression/cell-surface-protein feature-barcode matrix with Cell Ranger v6.0. | Methods / CITE-seq data pre-processing and integration |
 | clusterProfiler | Used enricher hypergeometric overrepresentation to test Hallmark overlap with genes differentially expressed between subclones, controlling FDR at 0.05. | Methods / scNOVA–CITE workflow / Molecular phenotype analysis in gene sets |
+| DELLY | The authors list Delly2 among their analysis programs. They attribute primary single-cell Strand-seq structural-variant calling to scTRIP. | Code availability |
 | DESeq2 | Listed DESeq2 among software used in Code availability for the complex-karyotype AML single-cell multiomics study. The checked main-text Methods and eight retained author R Markdown scripts do not establish a particular DESeq2 analysis call. | Code availability |
 | FlowJo | Flow-cytometry data analysis; the code-availability section also lists this software. | Methods / Quantification and statistical analysis |
 | GraphPad Prism | Explicitly listed by the authors among software used in this study; the availability statement does not establish particular Prism statistical functions. | Code availability |
