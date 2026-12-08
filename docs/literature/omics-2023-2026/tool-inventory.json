@@ -47403,20 +47403,58 @@
     "name": "ExpansionHunter Denovo",
     "pattern": "(?<![A-Za-z0-9_])(?:(?:ExpansionHunter[\\s-]*De\\s*Novo|EHdn))(?![A-Za-z0-9_])",
     "role": "Discovery of previously uncataloged repeat expansions",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "A tested implementation of this paper's workflow remains pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ExpansionHunterDenovoCli.java",
+    "coverage_note": "ExpansionHunter Denovo discovers repeat expansions from short-read alignments. Its original 0.9.0 profiler and merger generate cohort profiles. Six native Java commands compare case and control locus or motif counts, score outliers, intersect approximate candidates with shared identity-by-descent intervals and match calls to assembly truth.",
     "paper_count": 1,
     "papers": [
       "P179"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "A tested implementation of this paper's workflow remains pending.",
-    "validation_note": "A tested implementation of this paper's workflow remains pending.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ExpansionHunterDenovoCli.java",
+    "implementation_scope": "ExpansionHunter Denovo discovers repeat expansions from short-read alignments. Its original 0.9.0 profiler and merger generate cohort profiles. Six native Java commands compare case and control locus or motif counts, score outliers, intersect approximate candidates with shared identity-by-descent intervals and match calls to assembly truth.",
+    "validation_note": "Use the study's 0.9.0 release and a reference matching the alignments. BAM profiling streams records without an alignment index. Supply a FASTA index for CRAM and cohort merging. Verify sample identifiers, case/control labels and depth in the cohort manifest. Counts absent for a sample contribute zero. The original profile reports 30×-normalized counts while the cohort test normalizes to 40×. Review WARNINGS.md for sparse or missing controls and excluded intervals. The source permutation test samples pooled ranks with replacement. Genome positions inferred from anchored reads are approximate. For the SynDip comparison use the same assembly, confidence regions, normalized motif and 600 bp window. Check raw and adjusted P values separately and seek orthogonal confirmation of candidate expansions. SKIP3 identifies a missing prerequisite and FAIL2 identifies invalid input or failed execution.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "superseded_coverage_notes": [
+      "A tested implementation of this paper's workflow remains pending."
+    ],
+    "public_commands": [
+      "expansionhunter-denovo original-profile",
+      "expansionhunter-denovo original-merge",
+      "expansionhunter-denovo case-control-locus",
+      "expansionhunter-denovo case-control-motif",
+      "expansionhunter-denovo outlier-locus",
+      "expansionhunter-denovo outlier-motif",
+      "expansionhunter-denovo intersect-ibd",
+      "expansionhunter-denovo match-loci"
+    ],
+    "native_commands": [
+      "expansionhunter-denovo case-control-locus",
+      "expansionhunter-denovo case-control-motif",
+      "expansionhunter-denovo outlier-locus",
+      "expansionhunter-denovo outlier-motif",
+      "expansionhunter-denovo intersect-ibd",
+      "expansionhunter-denovo match-loci"
+    ],
+    "upstream_commands": [
+      "expansionhunter-denovo original-profile",
+      "expansionhunter-denovo original-merge"
+    ],
+    "current_qualification": "docs/literature/expansionhunter-denovo/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/expansionhunter-denovo/README.md",
+    "source_role_qualification": "docs/literature/expansionhunter-denovo/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P179": "The released ZFHX3 candidate has raw P=0.07864 and Bonferroni P=1. The discovery inference used shared inheritance and manual review. The individual Swedish sequencing datasets require controlled access; the published summary does not identify the exact number of corrected tests."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "reviewer-str",

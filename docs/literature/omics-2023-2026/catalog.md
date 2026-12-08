@@ -1,3 +1,17 @@
+# ExpansionHunter Denovo repeat discovery and candidate review
+
+250 papers · 586 named tools · 366 validated families (126 native, 240 upstream) · 3,010 of 3,010 uses reviewed · 199 missing labels.
+
+ExpansionHunter Denovo discovers repeat expansions from short-read alignments. Its original 0.9.0 profiler and merger generate cohort profiles. Six native Java commands compare case and control locus or motif counts, score outliers, intersect approximate candidates with shared identity-by-descent intervals and match calls to assembly truth. The P179 candidate overlaps all five released interval rows, which represent four distinct intervals. Two were available before the discovery. In the independent SynDip benchmark, the 30× profile detected 321 of 361 pure expansions of at least 150 bp. Among 45,071 eligible call intervals, 44,158 had no matching high-confidence assembly expansion. Five WGS depths and an exome assay represent one synthetic diploid genome. The released ZFHX3 candidate has raw P=0.07864 and Bonferroni P=1. The discovery inference used shared inheritance and manual review. The individual Swedish sequencing datasets require controlled access; the published summary does not identify the exact number of corrected tests.
+
+**Warnings and required actions**
+
+Use the study's 0.9.0 release and a reference matching the alignments. BAM profiling streams records without an alignment index. Supply a FASTA index for CRAM and cohort merging. Verify sample identifiers, case/control labels and depth in the cohort manifest. Counts absent for a sample contribute zero. The original profile reports 30×-normalized counts while the cohort test normalizes to 40×. Review WARNINGS.md for sparse or missing controls and excluded intervals. The source permutation test samples pooled ranks with replacement. Genome positions inferred from anchored reads are approximate. For the SynDip comparison use the same assembly, confidence regions, normalized motif and 600 bp window. Check raw and adjusted P values separately and seek orthogonal confirmation of candidate expansions. SKIP3 identifies a missing prerequisite and FAIL2 identifies invalid input or failed execution.
+
+[Command and comparison results](../../literature/expansionhunter-denovo/README.md)
+
+---
+
 # ExpansionHunter repeat genotyping and read-support review
 
 250 papers · 586 named tools · 365 validated families (126 native, 239 upstream) · 3,010 of 3,010 uses reviewed · 200 missing labels.
@@ -7083,7 +7097,7 @@ American Journal of Human Genetics · 2023-11-29 · [DOI](https://doi.org/10.101
 | Beagle | Phased the two family VCF datasets with the 1000 Genomes reference panel before a separate hap-ibd IBD analysis. | Subjects and methods / Genetic analysis |
 | Ensembl VEP | VEP109 annotated SNVs before a reported minor-allele-frequency filter. | Subjects and methods / Genetic analysis |
 | ExpansionHunter | Used ExpansionHunter 5.0.0 to genotype known ataxia repeat loci from short-read genomes, including FGF14 and NOTCH2NLC, and examined the ZFHX3 GGC repeat in families and in a population cohort. The authors also used REViewer for visual inspection and ExpansionHunter Denovo 0.9.0 for discovery. | Subjects and methods / Genetic analysis |
-| ExpansionHunter Denovo | ExpansionHunter Denovo screened for expansions outside the known disease loci. The authors intersected candidates with shared genomic segments and manually curated them, identifying the ZFHX3 trinucleotide repeat for targeted confirmation. | Subjects and methods / Genetic analysis |
+| ExpansionHunter Denovo | Used ExpansionHunter Denovo 0.9.0 for genome-wide discovery of repeat expansions in an ataxia pedigree. The authors intersected candidates with shared identity-by-descent intervals, identified the ZFHX3 CCG-motif region and then reviewed the supporting reads. | Subjects and methods / Genetic analysis |
 | GATK | Received small-variant files from sequencing cores or called them from supplied BAMs using GATK. Also applied the Broad CNV workflow to 1-kb GRCh37 genomic intervals. | Subjects and methods / Genetic analysis |
 | hap-ibd | Called shared haplotype segments after Beagle phasing. Supplementary Table S1 gives five nested family sets with increasingly short seeds and output lengths to narrow the shared chromosome 16 interval. | Subjects and methods / Genetic analysis |
 | Integrative Genomics Viewer (IGV) | Manually curated CNVs in Integrative Genomics Viewer v2.12.2 after GATK calling and comparison with genomic segments shared by affected relatives. | Subjects and methods / Genetic analysis |

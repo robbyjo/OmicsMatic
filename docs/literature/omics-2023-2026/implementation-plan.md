@@ -1,3 +1,17 @@
+# ExpansionHunter Denovo repeat discovery and candidate review
+
+250 papers · 586 named tools · 366 validated families (126 native, 240 upstream) · 3,010 of 3,010 uses reviewed · 199 missing labels.
+
+ExpansionHunter Denovo discovers repeat expansions from short-read alignments. Its original 0.9.0 profiler and merger generate cohort profiles. Six native Java commands compare case and control locus or motif counts, score outliers, intersect approximate candidates with shared identity-by-descent intervals and match calls to assembly truth. The P179 candidate overlaps all five released interval rows, which represent four distinct intervals. Two were available before the discovery. In the independent SynDip benchmark, the 30× profile detected 321 of 361 pure expansions of at least 150 bp. Among 45,071 eligible call intervals, 44,158 had no matching high-confidence assembly expansion. Five WGS depths and an exome assay represent one synthetic diploid genome. The released ZFHX3 candidate has raw P=0.07864 and Bonferroni P=1. The discovery inference used shared inheritance and manual review. The individual Swedish sequencing datasets require controlled access; the published summary does not identify the exact number of corrected tests.
+
+**Warnings and required actions**
+
+Use the study's 0.9.0 release and a reference matching the alignments. BAM profiling streams records without an alignment index. Supply a FASTA index for CRAM and cohort merging. Verify sample identifiers, case/control labels and depth in the cohort manifest. Counts absent for a sample contribute zero. The original profile reports 30×-normalized counts while the cohort test normalizes to 40×. Review WARNINGS.md for sparse or missing controls and excluded intervals. The source permutation test samples pooled ranks with replacement. Genome positions inferred from anchored reads are approximate. For the SynDip comparison use the same assembly, confidence regions, normalized motif and 600 bp window. Check raw and adjusted P values separately and seek orthogonal confirmation of candidate expansions. SKIP3 identifies a missing prerequisite and FAIL2 identifies invalid input or failed execution.
+
+[Command and comparison results](../../literature/expansionhunter-denovo/README.md)
+
+---
+
 # ExpansionHunter repeat genotyping and read-support review
 
 250 papers · 586 named tools · 365 validated families (126 native, 239 upstream) · 3,010 of 3,010 uses reviewed · 200 missing labels.
@@ -3577,7 +3591,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | ETE3 | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | EWCE | 1 | native-subset-validated | EWCE compares the summed cell-type specificity of a target gene list with the same sum in size-matched random lists. Native Java tests a prepared specificity matrix and applies BH across factors and cell types in each stage, dataset and region. The original R adapter performs species mapping, length/GC-matched or cell-type-conditional sampling and returns its complete bootstrap object. |
 | ExpansionHunter | 1 | upstream-adapter-validated | ExpansionHunter genotypes known repeats and nearby small variants from aligned reads and a locus catalog. The original 5.0.0 release supplies graph-based genotyping. Three native Java commands review existing JSON or VCF genotypes, estimate neighboring small-variant genotypes from read counts and summarize repeat-class counts. |
-| ExpansionHunter Denovo | 1 | missing | A tested implementation of this paper's workflow remains pending. |
+| ExpansionHunter Denovo | 1 | upstream-adapter-validated | ExpansionHunter Denovo discovers repeat expansions from short-read alignments. Its original 0.9.0 profiler and merger generate cohort profiles. Six native Java commands compare case and control locus or motif counts, score outliers, intersect approximate candidates with shared identity-by-descent intervals and match calls to assembly truth. |
 | FAME | 1 | missing | The epistasis model and stochastic estimators/trace reuse require independent scientific validation; no substitute ordinary interaction regression. |
 | fastGWA | 1 | validated-family-alias | Binary fastGWA-GLMM through GCTA 1.94.1 gcta-tools / FASTGWA_BINARY. Direct and loaded association tests agreed for 4,096 variants per platform. P140’s exact historical executable is unresolved. |
 | FASTX-Toolkit | 1 | native-subset-validated | Native fixed-span FASTQ trimming with one-based inclusive positions, matching clipped qualities and synchronized paired filtering; post-adapter stage; independent actual Cutadapt reference fixtures; other FASTX programs/FASTA/Phred64 not implemented |
