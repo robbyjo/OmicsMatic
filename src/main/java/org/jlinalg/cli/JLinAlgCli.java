@@ -461,6 +461,8 @@ public final class JLinAlgCli {
             return MethylDackelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metilene"))
             return MetileneCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("lcv"))
+            return LcvCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("tissue"))
             return TissueCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("spage"))
@@ -994,6 +996,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar re2c --help
               java -jar omicsmatic-<version>.jar reviewer --help
               java -jar omicsmatic-<version>.jar numbat --help
+              java -jar omicsmatic-<version>.jar lcv --help
               java -jar omicsmatic-<version>.jar tissue --help
               java -jar omicsmatic-<version>.jar spage --help
               java -jar omicsmatic-<version>.jar popv --help
