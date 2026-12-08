@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "jar_sha256": "53083de4e9958af0e85a48b7388bc77ede3e851e76a28ce30e5741497fb7aa0c",
+  "controls": [
+    {
+      "control": "no-executable",
+      "exit_code": 3,
+      "checked_diagnostic": "v0.2.7"
+    },
+    {
+      "control": "wrong-version-rejected",
+      "exit_code": 3,
+      "checked_diagnostic": "v0.2.7"
+    },
+    {
+      "control": "no-bam",
+      "exit_code": 3,
+      "checked_diagnostic": "--reads"
+    },
+    {
+      "control": "no-index-bam",
+      "exit_code": 3,
+      "checked_diagnostic": "samtools index"
+    },
+    {
+      "control": "no-index-fasta",
+      "exit_code": 3,
+      "checked_diagnostic": "samtools faidx"
+    },
+    {
+      "control": "absent-locus",
+      "exit_code": 2,
+      "checked_diagnostic": "missing from"
+    },
+    {
+      "control": "repeated-locus",
+      "exit_code": 2,
+      "checked_diagnostic": "unique"
+    },
+    {
+      "control": "small-variant",
+      "exit_code": 2,
+      "checked_diagnostic": "repeat-only"
+    },
+    {
+      "control": "vcf-without-site",
+      "exit_code": 2,
+      "checked_diagnostic": "No ExpansionHunter VCF"
+    },
+    {
+      "control": "missing-genotype",
+      "exit_code": 2,
+      "checked_diagnostic": "REPCN"
+    },
+    {
+      "control": "multi-sample",
+      "exit_code": 2,
+      "checked_diagnostic": "exactly one sample"
+    },
+    {
+      "control": "staged-parser-fields",
+      "exit_code": 0,
+      "checked_diagnostic": "placing REPCN third"
+    },
+    {
+      "control": "index-long-csi",
+      "exit_code": 0,
+      "checked_diagnostic": "validated complete original figure"
+    },
+    {
+      "control": "index-short-csi",
+      "exit_code": 0,
+      "checked_diagnostic": "validated complete original figure"
+    },
+    {
+      "control": "index-short-bai",
+      "exit_code": 0,
+      "checked_diagnostic": "validated complete original figure"
+    },
+    {
+      "control": "wrong-graph-extension",
+      "exit_code": 2,
+      "checked_diagnostic": "region-extension-length"
+    },
+    {
+      "control": "one-unpaired",
+      "exit_code": 0,
+      "checked_diagnostic": "1 unpaired reads"
+    },
+    {
+      "control": "empty-success",
+      "exit_code": 2,
+      "checked_diagnostic": "omitted"
+    },
+    {
+      "control": "timeout",
+      "exit_code": 2,
+      "checked_diagnostic": "timeout-seconds"
+    }
+  ],
+  "total": 19,
+  "scope": "Controlled user corrections, actual graph data, original accepted BAI/CSI names, and a real removed partner. All nonzero cases withhold incomplete figures. The staged-format and three alternate-index cases reproduce the direct figure byte for byte."
+}
