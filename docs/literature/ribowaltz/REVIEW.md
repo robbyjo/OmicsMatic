@@ -1,0 +1,32 @@
+# Rechecking the original riboWaltz benchmark
+
+The seven-dataset benchmark contains two distinct results. All 162 length-specific corrected P-site offset pairs shared by the authors’ comparison and detailed tables agree. Its cross-dataset medians differ between prose and tables. An independent analysis of three measured libraries then tested whether the current original R implementation and packaged Java agree on the same footprints. The six profiles returned identical offsets, site coordinates and integer frame counts. The largest discrepancy in a frame percentage was 5.69 × 10⁻¹⁴ percentage points. [Methods paper and supplements](https://doi.org/10.1371/journal.pcbi.1006169) · [Publication comparison](REVIEW-PUBLISHED.json) · [Measured-library comparisons](REVIEW-COMPARISON.json)
+
+## What the paper reports
+
+The paper compared riboWaltz, RiboProfiling and Plastid in seven yeast, mouse and human datasets. Table 1 and supplementary tables S1–S6 give 162 length rows. Table 2 and S7–S12 give 163, including a 40-nt MCF-7 row absent from S2. Tables 3–4 give 42 dataset-by-method values. The order in the following table is riboWaltz, RiboProfiling, Plastid. Figure measurements use the center of each median line against six grid values on the original raster. The TIS score measures localization of periodicity across the translation initiation site. [Original article and Table 3](https://doi.org/10.1371/journal.pcbi.1006169) · [Figure 4](https://journals.plos.org/ploscompbiol/article/figure?id=10.1371/journal.pcbi.1006169.g004) · [Per-dataset results and figure audit](REVIEW-PUBLISHED.json)
+
+| Cross-dataset median | Article prose | Published tables | Figure 4, approximate |
+|---|---|---|---|
+| CDS frame zero (%) | 57.07 / 51.45 / 39.04 | 57.90 / 52.13 / 39.40 | 57.91 / 52.13 / 39.40 |
+| TIS accuracy | 0.84 / 0.62 / 0.71 | 0.84 / 0.65 / 0.68 | 0.84 / 0.64 / 0.68 |
+
+## Reanalysis of the deposited footprints
+
+We took the first 500,000 records from each of mouse-brain SRR5905825 and SRR5905826, and human MCF-7 SRR6838651. The libraries contain 58,227,866, 125,944,086 and 25,380,602 records respectively. The reanalysis used deterministic adapter clipping, the 20-nt minimum before trimming the first base, Bowtie 2.2.6 and transcript-endpoint duplicate removal. Reads required a forward, ungapped match to a coding transcript. The entire GENCODE transcriptome, including noncoding transcripts, served as the alignment reference. The published SILVA/GtRNAdb depletion database and the authors’ exact processed alignments were unavailable for this comparison. The replay tests the effect of defaults and checks the implementations on a common measured input. The published full-library fractions provide external reference values. [Mouse data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE102318) · [MCF-7 data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111866) · [Source and recovery inventory](REVIEW-REFERENCES.json)
+
+The code default is a six-nucleotide end exclusion in both the August 2018 v1.0.0 snapshot and the v2.0 release. The paper describes nine as its default. The table gives both settings. Each mouse row is a separate replicate compared with the same published mouse-brain result. All three analyses selected the same preferred end and distance at both exclusions. The original R code excludes length-19 mouse reads when their corrected P-site is too near an endpoint. Java gives the same exclusion. [Historical source](https://github.com/LabTranslationalArchitectomics/riboWaltz/blob/5aad01774098ed1cc5796686c9ac254d71a64e61/R/psites.R) · [Release source](https://github.com/LabTranslationalArchitectomics/riboWaltz/tree/v2.0) · [All exact results](REVIEW-COMPARISON.json)
+
+| Library | Retained unique footprints | Selected offset | CDS frame zero for 6 / 9 nt (%) | Paper CDS frame zero (%) | Corrected offset pairs matching paper for 6 / 9 nt |
+|---|---:|---|---|---:|---|
+| Mouse brain, replicate 1 | 16,075 | 16 nt from 3′ | 68.47 / 68.46 | 70.63 | 14/20 and 13/20 |
+| Mouse brain, replicate 2 | 29,410 | 16 nt from 3′ | 71.59 / 71.44 | 70.63 | 15/20 and 15/20 |
+| MCF-7 | 17,214 | 11 nt from 5′ | 53.30 / 55.05 | 57.90 | 13/24 and 14/24 |
+
+Against v2.0, v1.0.0 gave the same corrected offset pairs at all 25 observed lengths in both mouse replicates for both settings. In MCF-7, the two releases agreed at 4/32 lengths with the six-nucleotide exclusion and 10/32 with nine. Record the release, exclusion and endpoint when comparing length-specific or biological results. The authentic three-tool tables and figure were audited for all seven datasets. Independent remapping covered the three libraries above and checked the CDS frame-zero result. [Comparison details](REVIEW-COMPARISON.json)
+
+## Coordinate and denominator checks
+
+Read endpoints and CDS bounds are one-based inclusive in transcript orientation. Footprint length is `end3 − end5 + 1`. Both corrected ends must place the P-site at the same nucleotide. The A-site is three nucleotides downstream of the P-site. The E-site is three nucleotides upstream. A supplied CDS stop is the last annotated CDS nucleotide. At that coordinate the site is still in CDS. Three-nucleotide frames use `(P-site − CDS start) mod 3`, and the original frame plots require both UTRs to be positive and CDS length divisible by three. Each frame percentage uses the counts in its own region and optional length group. The canonical stop triplet occurs at the supplied inclusive coding end of 46,360/55,241 mouse and 74,003/93,650 human annotated coding transcripts in these releases. Use the transcript annotation bounds, including cases without a canonical terminal triplet. [GENCODE vM6](https://www.gencodegenes.org/mouse/release_M6.html) · [GENCODE v23](https://www.gencodegenes.org/human/release_23.html) · [Independent coordinate checks](REVIEW-COMPARISON.json)
+
+The six settings contributed 164 length-offset rows, 124,634 assigned footprint occurrences, 1,836 length-by-region frame rows and 54 region-frame rows. All 1,383,736 comparable fields were checked. Repeated footprints across the two parameter settings count twice in these totals. The private archive holds 116 fully reread members. Five immutable public reference objects include both GENCODE transcript sets for each species and the paper, original figure, historical source files and source metadata. [Reference restore commands](REVIEW-REFERENCES.json) · [Scientific archive](REVIEW-RETENTION.json) · [Replay code](../../../tools/literature/ribowaltz/review_compare.py)
