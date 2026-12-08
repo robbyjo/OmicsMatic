@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "source": {
+    "source": "https://1000genomes.s3.amazonaws.com/release/20130502/ALL.chr3.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz",
+    "etag": "60419c6126479f2a8447d95dbe52939a-9",
+    "source_bytes": 1105776520,
+    "source_sha256": "31123d852e4dce03bbd16de7cf4168d1c66aa2e7ab4db487e7f6329aa32b7256",
+    "population_source": "https://1000genomes.s3.amazonaws.com/release/20130502/integrated_call_samples_v3.20130502.ALL.panel",
+    "population_sha256": "b4023dc6ee2d62ee89c8d4d347db4d348e65518d66d346574cdae7a4bbd76858",
+    "eur_samples": 503,
+    "sites_requested": 81416,
+    "panel_sha256": "56edb13c187d0038f5aafaed5082f154888bf3751275183d846ff21269c458cd",
+    "panel_bytes": 13973059
+  },
+  "objects": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ibdseq/P078-grch37-eur503-v1/phase3.panel",
+      "generation": "1796759242769488",
+      "local": "phase3.panel",
+      "file": "phase3.panel",
+      "bytes": 55156,
+      "sha256": "b4023dc6ee2d62ee89c8d4d347db4d348e65518d66d346574cdae7a4bbd76858",
+      "source": "https://1000genomes.s3.amazonaws.com/release/20130502/integrated_call_samples_v3.20130502.ALL.panel",
+      "attribution": "1000 Genomes Project, Phase 3, 20130502; EUR subset restricted to P078 chromosome 3 study marker positions.",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ibdseq/P078-grch37-eur503-v1/phase3.panel#1796759242769488",
+        "phase3.panel"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ibdseq/P078-grch37-eur503-v1/eur-matched.vcf.gz",
+      "generation": "1796759243475323",
+      "local": "eur-matched.vcf.gz",
+      "file": "eur-matched.vcf.gz",
+      "bytes": 13973059,
+      "sha256": "56edb13c187d0038f5aafaed5082f154888bf3751275183d846ff21269c458cd",
+      "source": "https://1000genomes.s3.amazonaws.com/release/20130502/ALL.chr3.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz",
+      "attribution": "1000 Genomes Project, Phase 3, 20130502; EUR subset restricted to P078 chromosome 3 study marker positions.",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ibdseq/P078-grch37-eur503-v1/eur-matched.vcf.gz#1796759243475323",
+        "eur-matched.vcf.gz"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ibdseq/P078-grch37-eur503-v1/eur-matched.vcf.gz.tbi",
+      "generation": "1796759244066745",
+      "local": "eur-matched.vcf.gz.tbi",
+      "file": "eur-matched.vcf.gz.tbi",
+      "bytes": 115704,
+      "sha256": "2625bcf547ae5de3c58c29bd3207ce02a694c20fd476cb45bf46cecfe17fe6e5",
+      "source": "https://1000genomes.s3.amazonaws.com/release/20130502/ALL.chr3.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz",
+      "attribution": "1000 Genomes Project, Phase 3, 20130502; EUR subset restricted to P078 chromosome 3 study marker positions.",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ibdseq/P078-grch37-eur503-v1/eur-matched.vcf.gz.tbi#1796759244066745",
+        "eur-matched.vcf.gz.tbi"
+      ]
+    }
+  ],
+  "bcftools": [
+    "bcftools 1.19",
+    "Using htslib 1.19"
+  ],
+  "selection": "503 EUR samples named in the original population panel; 81,416 chromosome 3 physical positions from public P078 controls. Biallelic SNPs only.",
+  "study_input_custody": "docs/literature/ibis/STUDY-REFERENCES.json; docs/literature/ancibd/ORIGINAL-PAIR-REFERENCES.json"
+}

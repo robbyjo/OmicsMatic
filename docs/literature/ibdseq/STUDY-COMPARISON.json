@@ -1,0 +1,404 @@
+{
+  "status": "PASS",
+  "packaged_jar_sha256": "c62f5248a971f560651a17491f623ebea729f6f97368142a330781bca7c14a8f",
+  "original_jar_sha256": "6b750f46f5557e8c5e2f612449d34510c14392d427632ee850de5e96e5d0c2e1",
+  "original_version": "IBDseq r1206",
+  "chromosome": "3",
+  "reference_build": "GRCh37",
+  "parameters": {
+    "minalleles": 2,
+    "ibdlod": 3,
+    "ibdtrim": 0,
+    "errormax": 0.001,
+    "errorprop": 0.25,
+    "r2window": 500,
+    "r2max": 0.15,
+    "threads_small": 2,
+    "threads_merged": 4
+  },
+  "source_panels": {
+    "hazelton-gt": {
+      "markers": 77013,
+      "samples": 6,
+      "genotype_totals": {
+        "0/0": 262253,
+        "1/1": 79164,
+        "0/1": 120661
+      },
+      "sha256": "955b14beb1af1ab541ff0989c54544e27b4e9899ff121f450bdba90434162636"
+    },
+    "hazelton-gp99": {
+      "markers": 77013,
+      "samples": 6,
+      "genotype_totals": {
+        "0/0": 212513,
+        "./.": 99747,
+        "0/1": 89860,
+        "1/1": 59958
+      },
+      "sha256": "605a544ec635c0e05abff804e5f723ef5923cbf82eee5f0f1316cf51ed8f454c"
+    },
+    "negative-diploid": {
+      "markers": 81416,
+      "samples": 5,
+      "genotype_totals": {
+        "1/1": 69930,
+        "0/1": 98140,
+        "0/0": 232032,
+        "./.": 6978
+      },
+      "sha256": "c6791b355d4dfd264d7bd3f52e841c8030136e46cd755e0ef3486b6ffd793c3d"
+    }
+  },
+  "independent_merge": {
+    "study_records": 77345,
+    "study_samples": 6,
+    "reference_samples": 503,
+    "reference_records": 77652,
+    "filtered_study": 14156,
+    "filtered_reasons": {
+      "quality_at_or_below_cutoff": 19749,
+      "frequency_at_or_below_cutoff": 43440
+    },
+    "matched_variants": 14156,
+    "matched_transversions": 2941,
+    "allele_mismatch": 0,
+    "missing_locus": 0
+  },
+  "native_panel_preparation": {
+    "all": {
+      "identical_vcf_header_and_data_rows": true,
+      "data_sha256": "d2cd83308c2e0043ebb68bc589b1920f7ed358f4815914ac87e665a2f76ba70f",
+      "metrics": {
+        "nonbiallelic_or_non_snp": 0,
+        "transition_excluded": 0,
+        "missing_frequency": 0,
+        "missing_quality": 0,
+        "frequency_at_or_below_cutoff": 43440,
+        "quality_at_or_below_cutoff": 19749,
+        "study_variants_passing_filters": 14156,
+        "ordered_alleles_mismatched": 0,
+        "locus_absent_from_reference": 0,
+        "matched_variants": 14156,
+        "study_records": 77345,
+        "reference_records": 77652,
+        "study_samples": 6,
+        "reference_samples": 503
+      }
+    },
+    "transversions": {
+      "identical_vcf_header_and_data_rows": true,
+      "data_sha256": "c44126b9623a609fa0e50e8a4b67ce5d4a6edcda378575b3c3bfbed0accc3564",
+      "metrics": {
+        "nonbiallelic_or_non_snp": 0,
+        "transition_excluded": 61497,
+        "missing_frequency": 0,
+        "missing_quality": 0,
+        "frequency_at_or_below_cutoff": 9015,
+        "quality_at_or_below_cutoff": 3892,
+        "study_variants_passing_filters": 2941,
+        "ordered_alleles_mismatched": 0,
+        "locus_absent_from_reference": 0,
+        "matched_variants": 2941,
+        "study_records": 77345,
+        "reference_records": 77652,
+        "study_samples": 6,
+        "reference_samples": 503
+      }
+    }
+  },
+  "panels": {
+    "hazelton-gt": {
+      "caller_statistics": {
+        "samples": 6,
+        "markers": 77013,
+        "markers_passing_allele_count": 38853,
+        "ld_thinned_markers": 786
+      },
+      "outputs": {
+        "ibd": {
+          "rows": 0,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        },
+        "hbd": {
+          "rows": 0,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        },
+        "r2.filtered": {
+          "rows": 38067,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        }
+      },
+      "ibd_pair_classes": {
+        "ancient_ancient": 0,
+        "ancient_reference": 0,
+        "reference_reference": 0
+      },
+      "ancient_hbd": 0,
+      "ancibd_comparator_segments": 7,
+      "half_covered_by_single_other_segment": {
+        "5_cM": {
+          "ibdseq_queries": {
+            "eligible": 0,
+            "matched": 0
+          },
+          "ancibd_queries": {
+            "eligible": 7,
+            "matched": 0
+          }
+        },
+        "8_cM": {
+          "ibdseq_queries": {
+            "eligible": 0,
+            "matched": 0
+          },
+          "ancibd_queries": {
+            "eligible": 6,
+            "matched": 0
+          }
+        }
+      },
+      "packaged_status": {
+        "status": "completed-with-warnings",
+        "exit_code": 0
+      }
+    },
+    "hazelton-gp99": {
+      "caller_statistics": {
+        "samples": 6,
+        "markers": 77013,
+        "markers_passing_allele_count": 31756,
+        "ld_thinned_markers": 1934
+      },
+      "outputs": {
+        "ibd": {
+          "rows": 0,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        },
+        "hbd": {
+          "rows": 0,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        },
+        "r2.filtered": {
+          "rows": 29822,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        }
+      },
+      "ibd_pair_classes": {
+        "ancient_ancient": 0,
+        "ancient_reference": 0,
+        "reference_reference": 0
+      },
+      "ancient_hbd": 0,
+      "ancibd_comparator_segments": 7,
+      "half_covered_by_single_other_segment": {
+        "5_cM": {
+          "ibdseq_queries": {
+            "eligible": 0,
+            "matched": 0
+          },
+          "ancibd_queries": {
+            "eligible": 7,
+            "matched": 0
+          }
+        },
+        "8_cM": {
+          "ibdseq_queries": {
+            "eligible": 0,
+            "matched": 0
+          },
+          "ancibd_queries": {
+            "eligible": 6,
+            "matched": 0
+          }
+        }
+      },
+      "packaged_status": {
+        "status": "completed-with-warnings",
+        "exit_code": 0
+      }
+    },
+    "negative-diploid": {
+      "caller_statistics": {
+        "samples": 5,
+        "markers": 81416,
+        "markers_passing_allele_count": 39304,
+        "ld_thinned_markers": 1012
+      },
+      "outputs": {
+        "ibd": {
+          "rows": 0,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        },
+        "hbd": {
+          "rows": 0,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        },
+        "r2.filtered": {
+          "rows": 38292,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        }
+      },
+      "ibd_pair_classes": {
+        "ancient_ancient": 0,
+        "ancient_reference": 0,
+        "reference_reference": 0
+      },
+      "ancient_hbd": 0,
+      "ancibd_comparator_segments": 0,
+      "half_covered_by_single_other_segment": {
+        "5_cM": {
+          "ibdseq_queries": {
+            "eligible": 0,
+            "matched": 0
+          },
+          "ancibd_queries": {
+            "eligible": 0,
+            "matched": 0
+          }
+        },
+        "8_cM": {
+          "ibdseq_queries": {
+            "eligible": 0,
+            "matched": 0
+          },
+          "ancibd_queries": {
+            "eligible": 0,
+            "matched": 0
+          }
+        }
+      },
+      "packaged_status": {
+        "status": "completed-with-warnings",
+        "exit_code": 0
+      }
+    },
+    "eur-merged": {
+      "caller_statistics": {
+        "samples": 509,
+        "markers": 14156,
+        "markers_passing_allele_count": 14156,
+        "ld_thinned_markers": 1570
+      },
+      "outputs": {
+        "ibd": {
+          "rows": 5851,
+          "identical_row_multiset": true,
+          "identical_bytes": false
+        },
+        "hbd": {
+          "rows": 152,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        },
+        "r2.filtered": {
+          "rows": 12586,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        }
+      },
+      "ibd_pair_classes": {
+        "ancient_ancient": 13,
+        "ancient_reference": 154,
+        "reference_reference": 5684
+      },
+      "ancient_hbd": 3,
+      "ancibd_comparator_segments": 7,
+      "half_covered_by_single_other_segment": {
+        "5_cM": {
+          "ibdseq_queries": {
+            "eligible": 9,
+            "matched": 8
+          },
+          "ancibd_queries": {
+            "eligible": 7,
+            "matched": 6
+          }
+        },
+        "8_cM": {
+          "ibdseq_queries": {
+            "eligible": 8,
+            "matched": 8
+          },
+          "ancibd_queries": {
+            "eligible": 6,
+            "matched": 6
+          }
+        }
+      },
+      "packaged_status": {
+        "status": "completed",
+        "exit_code": 0
+      }
+    },
+    "eur-transversions": {
+      "caller_statistics": {
+        "samples": 509,
+        "markers": 2941,
+        "markers_passing_allele_count": 2941,
+        "ld_thinned_markers": 1040
+      },
+      "outputs": {
+        "ibd": {
+          "rows": 5665,
+          "identical_row_multiset": true,
+          "identical_bytes": false
+        },
+        "hbd": {
+          "rows": 134,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        },
+        "r2.filtered": {
+          "rows": 1901,
+          "identical_row_multiset": true,
+          "identical_bytes": true
+        }
+      },
+      "ibd_pair_classes": {
+        "ancient_ancient": 8,
+        "ancient_reference": 137,
+        "reference_reference": 5520
+      },
+      "ancient_hbd": 5,
+      "ancibd_comparator_segments": 7,
+      "half_covered_by_single_other_segment": {
+        "5_cM": {
+          "ibdseq_queries": {
+            "eligible": 7,
+            "matched": 6
+          },
+          "ancibd_queries": {
+            "eligible": 7,
+            "matched": 6
+          }
+        },
+        "8_cM": {
+          "ibdseq_queries": {
+            "eligible": 7,
+            "matched": 6
+          },
+          "ancibd_queries": {
+            "eligible": 6,
+            "matched": 6
+          }
+        }
+      },
+      "packaged_status": {
+        "status": "completed",
+        "exit_code": 0
+      }
+    }
+  },
+  "overlap_definition": "Same unordered ancient pair and chromosome. A qualifying query in cM matches when one other segment covers at least half its length. Other segments have no minimum length. Empty counts are not a performance estimate.",
+  "scope": "Measured public P078 controls; this is not the four-individual Afanasievo downsampling experiment. Source r1206 defaults are identified here, not attributed to P078."
+}
