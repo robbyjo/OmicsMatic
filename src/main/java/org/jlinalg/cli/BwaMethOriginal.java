@@ -22,7 +22,17 @@ final class BwaMethOriginal {
                     .redirectOutput(output == null ? ProcessBuilder.Redirect.appendTo(log.toFile())
                             : ProcessBuilder.Redirect.to(output.toFile()));
             builder.environment().put("PATH",path);
-            Process proc = builder.start();
+            Process proc;
+            try {
+                proc=builder.start();
+            } catch (IOException e) {
+                // POSIX execve reports ENOENT for an installed script with a missing shebang interpreter.
+                if (Files.isRegularFile(Path.of(cmd.get(0))) && Files.isDirectory(cwd) && e.getCause()!=null
+                        && e.getCause().getMessage()!=null && (e.getCause().getMessage().startsWith("error=2,")
+                        || e.getCause().getMessage().matches("(?s)Exec failed, error: 2\\b.*")))
+                    throw new NoSuchFileException("The installed " + cmd.get(0) + " could not start because its interpreter or executable loader is missing. Restore its runtime environment");
+                throw e;
+            }
             try {
                 proc.getOutputStream().close();
                 if (!proc.waitFor(timeout,TimeUnit.SECONDS)) throw new IOException("Process exceeded --timeout-seconds " + timeout);
@@ -71,7 +81,7 @@ final class BwaMethOriginal {
             rt.execute(List.of(rt.script.toString(),"--version"),work,versionFile);
         } catch (IOException e) {
             if (Files.isRegularFile(rt.log)) try (var lines=Files.lines(rt.log)) {
-                if (lines.anyMatch(line -> line.contains("No module named") || line.contains("bad interpreter")))
+                if (lines.anyMatch(line -> line.contains("No module named") || line.contains("bad interpreter") || (line.contains("env:") && line.contains("No such file or directory"))))
                     throw new NoSuchFileException("Missing BWA-meth Python or Python dependencies including toolshed. Restore its 0.2.2 environment");
             }
             throw e;
@@ -179,6 +189,11 @@ final class BwaMethOriginal {
         if (second!=null) manifest.put("read2_sha256",hash(second));
         table(work.resolve("metrics.tsv"),List.of("metric","value"),
                 metrics.entrySet().stream().map(e -> new String[]{e.getKey(),e.getValue().toString()}).toList());
+        if (!metrics.get("unmapped_reverse").equals(0L))
+            warnings.add("BWA-meth 0.2.2 emitted " + metrics.get("unmapped_reverse") + " unmapped alignments with the reverse flag (0x4 and 0x10). "
+                    + "The original executable retains input-orientation SEQ with flag-oriented qualities. "
+                    + metrics.get("unmapped_reverse_symmetric_quality") + " of these quality strings read identically in both directions. "
+                    + "Use the original FASTQ to recover these reads and their qualities.");
         if (metrics.get("mapped").equals(0L)) warnings.add("No reads mapped. Check reference build, library type and input reads.");
     }
 }

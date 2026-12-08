@@ -59,6 +59,38 @@ class BwaMethOriginalTest {
         Files.writeString(sam,header+row);
         assertThrows(IOException.class,()->BwaMethAudit.alignment(sam,Map.of("chr1",900),one,null,false,false));
     }
+    @Test void countsOriginalUnmappedReverseOrientationWithoutRewritingSequence() throws IOException {
+        Path fq=temp.resolve("one.fastq"),sam=temp.resolve("original.sam");
+        Files.writeString(fq,"@r1\nACGA\n+\nBCDE\n");
+        Files.writeString(sam,"@SQ\tSN:chr1\tLN:900\n@PG\tID:bwa-meth\tPN:bwa-meth\tVN:0.2.2\n"
+                +"r1\t20\t*\t0\t0\t*\t*\t0\t0\tACGA\tEDCB\tYC:Z:CT\n");
+        var result=BwaMethAudit.alignment(sam,Map.of("chr1",900),fq,null,false,false);
+        assertEquals(1L,result.get("unmapped_reverse"));
+        assertEquals(0L,result.get("unmapped_reverse_symmetric_quality"));
+        assertEquals(0L,result.get("mapped"));
+        Files.writeString(sam,Files.readString(sam).replace("EDCB","BCDE"));
+        assertThrows(IOException.class,()->BwaMethAudit.alignment(sam,Map.of("chr1",900),fq,null,false,false));
+    }
+    @Test void missingShebangInterpreterIsSkippedButAnUpstreamExitRemainsFailure() throws Exception {
+        org.junit.jupiter.api.Assumptions.assumeTrue(File.separatorChar=='/');
+        Path executable=temp.resolve("test-tool"),log=temp.resolve("runtime.log");
+        var runtime=new BwaMethOriginal.Runtime(executable,executable,executable,"/usr/bin:/bin",10,log);
+        Files.writeString(executable,"#!/no/such/bwameth-interpreter\n");
+        assertTrue(executable.toFile().setExecutable(true));
+        assertThrows(NoSuchFileException.class,()->runtime.execute(java.util.List.of(executable.toString()),temp,null));
+        Files.writeString(executable,"#!/bin/sh\nexit 2\n");
+        IOException failed=assertThrows(IOException.class,()->runtime.execute(java.util.List.of(executable.toString()),temp,null));
+        assertFalse(failed instanceof NoSuchFileException);
+    }
+    @Test void rejectsOriginalContigAliasBeforeEitherHistoricalWorkflow() throws IOException {
+        Path fa=temp.resolve("reference.fa");
+        Files.writeString(fa,">chr1\nACTG\n>rchr1\nCCAC\n");
+        var err=assertThrows(IOException.class,()->BwaMethAudit.reference(fa));
+        assertTrue(err.getMessage().contains("Rename these contigs consistently"));
+        assertTrue(err.getMessage().contains("rchr1"));
+        Files.writeString(fa,">chr1:101-900\nACTG\n");
+        assertTrue(assertThrows(IOException.class,()->BwaMethAudit.reference(fa)).getMessage().contains("truncates colon-containing"));
+    }
     @Test void rejectsDuplicateOrEmptyContigs() throws IOException {
         Path fa=temp.resolve("r.fa");
         Files.writeString(fa,">chr1 description\nACTG\nNN\n>chr2\nCC\n");

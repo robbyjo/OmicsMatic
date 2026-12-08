@@ -37,6 +37,12 @@ final class BwaMethAudit {
     }
 
     private static void put(Map<String,Integer> dict,String id,long length) throws IOException {
+        if (id.indexOf(':')>=0)
+            throw new IOException("Original BWA-meth 0.2.2 truncates colon-containing contig IDs in its output header (" + id
+                    + "). Rename these contigs consistently in the reference and annotations and rebuild the index");
+        if (id.startsWith("r") || id.startsWith("f"))
+            throw new IOException("Original BWA-meth 0.2.2 strips all leading lowercase r/f letters from mapped contig IDs and can assign records to another real chromosome ("
+                    + id + "). Rename these contigs consistently in the reference and annotations and rebuild the index");
         if (id.isEmpty() || length==0 || length>Integer.MAX_VALUE || dict.putIfAbsent(id,(int)length)!=null)
             throw new IOException("Reference needs nonempty contigs with distinct SAM identifiers and supported lengths: " + id);
     }
@@ -69,7 +75,7 @@ final class BwaMethAudit {
             throw new IOException("BWA packed reference size disagrees with the index dictionary");
     }
 
-    record Read(String header,String name,String sequence) {}
+    record Read(String header,String name,String sequence,String quality) {}
     private static final class Reads implements AutoCloseable {
         private final BufferedReader reader;
         Reads(Path file) throws IOException {
@@ -87,7 +93,7 @@ final class BwaMethAudit {
                 throw new IOException("Invalid or truncated four-line FASTQ record: " + header);
             String raw=header.substring(1).split(" ",2)[0];
             String name=raw.replaceFirst("(_R[12]|/[12])$","");
-            return new Read(raw,name,seq.toUpperCase(Locale.ROOT));
+            return new Read(raw,name,seq.toUpperCase(Locale.ROOT),qual);
         }
         @Override public void close() throws IOException {reader.close();}
     }
@@ -110,6 +116,7 @@ final class BwaMethAudit {
     private static void compareRead(SAMRecord row,Read read) throws IOException {
         if (read==null || !row.getReadName().equals(read.name)) throw new IOException("Input FASTQ and primary SAM names/order disagree at " + row.getReadName());
         String sequence=read.sequence;
+        String quality=row.getReadNegativeStrandFlag() ? new StringBuilder(read.quality).reverse().toString() : read.quality;
         if (!row.getReadUnmappedFlag()) {
             if (row.getReadNegativeStrandFlag()) {
                 var reversed=new StringBuilder(sequence.length());
@@ -124,7 +131,9 @@ final class BwaMethAudit {
             int right=last.getOperator()==CigarOperator.H ? last.getLength() : 0;
             if (left+right>sequence.length()) throw new IOException("Primary CIGAR clips beyond original FASTQ read length");
             sequence=sequence.substring(left,sequence.length()-right);
+            quality=quality.substring(left,quality.length()-right);
         }
+        if (!quality.equals(row.getBaseQualityString())) throw new IOException("Primary alignment quality differs from FASTQ in alignment orientation at " + row.getReadName());
         if (!sequence.equals(row.getReadString())) throw new IOException("Primary alignment lost the original pre-conversion sequence at " + row.getReadName());
     }
 
@@ -142,7 +151,7 @@ final class BwaMethAudit {
             if (header.getProgramRecords().stream().noneMatch(p -> "bwa-meth".equals(p.getProgramName()) && "0.2.2".equals(p.getProgramVersion())))
                 throw new IOException("Missing bwa-meth 0.2.2 program identity in alignment header");
             if (sorted && header.getSortOrder()!=SAMFileHeader.SortOrder.coordinate) throw new IOException("Missing BAM coordinate sort order");
-            long rows=0,primary=0,mapped=0,fwd=0,rev=0,qcfail=0;
+            long rows=0,primary=0,mapped=0,fwd=0,rev=0,qcfail=0,unmappedReverse=0,symmetricQuality=0;
             String lastName=null;
             SAMRecord lastRecord=null;
             var comparator=new SAMRecordCoordinateComparator();
@@ -162,6 +171,11 @@ final class BwaMethAudit {
                     if (length==null || row.getAlignmentStart()<1 || row.getAlignmentEnd()>length)
                         throw new IOException("Mapped alignment outside the original human reference");
                     mapped++;
+                }
+                if (row.getReadUnmappedFlag() && row.getReadNegativeStrandFlag()) {
+                    unmappedReverse++;
+                    String qualities=row.getBaseQualityString();
+                    if (new StringBuilder(qualities).reverse().toString().equals(qualities)) symmetricQuality++;
                 }
                 if (row.getReadFailsVendorQualityCheckFlag()) qcfail++;
                 if (!row.isSecondaryOrSupplementary()) {
@@ -187,6 +201,8 @@ final class BwaMethAudit {
             Map<String,Object> metrics=new LinkedHashMap<>();
             metrics.put("records",rows);metrics.put("primary",primary);metrics.put("mapped",mapped);
             metrics.put("mapped_forward_reference",fwd);metrics.put("mapped_reverse_reference",rev);metrics.put("qc_failed",qcfail);
+            metrics.put("unmapped_reverse",unmappedReverse);
+            metrics.put("unmapped_reverse_symmetric_quality",symmetricQuality);
             metrics.put("record_multiset_sha256_sum",String.format(Locale.ROOT,"%064x",checksum));
             return metrics;
         } catch(SAMException | IllegalArgumentException e) { throw new IOException("Invalid complete alignment: " + e.getMessage(),e); }
