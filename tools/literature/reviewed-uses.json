@@ -57359,8 +57359,8 @@
     {
       "tool_id": "metilene",
       "analysis_role": "Differentially methylated region detection",
-      "use_summary": "Called differentially methylated regions between cases and controls with at least 10 CpGs, absolute methylation difference of at least 0.1, and adjusted P < 0.05. The episignature used a stricter adjusted P < 0.01.",
-      "implementation_scope_note": "The source-reviewed applications of metilene have no validated operation in this toolbox.",
+      "use_summary": "Called differentially methylated regions in blood from KDM2A variant carriers and controls, then applied stricter adjusted P and methylation-difference cutoffs to define the signature.",
+      "implementation_scope_note": "The article reports 817 discovery regions and releases 598 signature regions with group means and adjusted P values. The study does not specify a metilene version or release the original sample-by-CpG matrix.",
       "evidence_section": "Subjects and methods / Methylome analysis and episignature",
       "evidence_paragraph_index": 19,
       "matched_text": "metilene",
@@ -57368,11 +57368,18 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Methylome analysis and episignature)",
       "source_role_qualification": {
-        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-        "role": "applied software",
+        "record": "docs/literature/metilene/SOURCE-ROLES.json",
+        "role": "Called differentially methylated regions in blood from KDM2A variant carriers and controls, then applied stricter adjusted P and methylation-difference cutoffs to define the signature.",
         "paragraphs": [
           19
-        ]
+        ],
+        "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "reported_version": null,
+        "references": [
+          "bib30"
+        ],
+        "workflow_version": null,
+        "comparison_version": "0.2-8"
       },
       "pmcid": "PMC12824617",
       "doi": "10.1016/j.ajhg.2025.12.004",

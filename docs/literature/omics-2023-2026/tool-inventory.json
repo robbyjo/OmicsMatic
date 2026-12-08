@@ -49256,18 +49256,53 @@
     "name": "metilene",
     "pattern": "(?i:(?<![A-Za-z0-9_])(?:metilene)(?![A-Za-z_]))",
     "role": "Differentially methylated region detection",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The source-reviewed applications of metilene have no validated operation in this toolbox.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MetileneCli.java",
+    "coverage_note": "metilene tests for differential methylation in two groups. Native Java prepares matrices from sorted bedGraphs, tests predefined regions and individual CpGs, and filters signed region calls. The original adapter runs the 0.2-8 binary for discovery, predefined regions and individual CpGs.",
     "papers": [
       "P174"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The source-reviewed applications of metilene have no validated operation in this toolbox.",
-    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-    "validation_note": "Pending implementation and independent original-software validation."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MetileneCli.java",
+    "implementation_scope": "metilene tests for differential methylation in two groups. Native Java prepares matrices from sorted bedGraphs, tests predefined regions and individual CpGs, and filters signed region calls. The original adapter runs the 0.2-8 binary for discovery, predefined regions and individual CpGs.",
+    "source_role_qualification": "docs/literature/metilene/SOURCE-ROLES.json",
+    "validation_note": "Use sorted nonoverlapping bedGraphs and declare fraction, percent or count units. Matrix positions use union segment ends. Divide the Table S8 percentage-point differences and group means by 100. P174 discovery uses q < 0.05 and absolute difference ≥ 0.10. Signature selection uses q < 0.01 and absolute difference > 0.10. Both require at least ten CpGs and positive length. Supply integer BED coordinates. The historical parser can misread scientific notation. Pin the original executable by checksum. Two 0.2-8 builds gave 314 versus 185 discovery regions on the same human panel. Native tests require complete fractions or explicit --missing drop-site. Inspect the number of excluded sites. Check coverage before comparing adjusted P values. On a 598-target blood panel the original emitted a row for an empty interval. Java used 597 covered intervals for multiplicity correction, so q values differ despite matching raw statistics. At higher depth the original emitted zero rows while Java found 15 covered intervals. Inspect WARNINGS.md for missing or malformed inputs and empty results. SKIP3 identifies an unavailable prerequisite. FAIL2 identifies an invalid or unsuccessful analysis.",
+    "superseded_coverage_notes": [
+      "The source-reviewed applications of metilene have no validated operation in this toolbox."
+    ],
+    "public_commands": [
+      "metilene prepare",
+      "metilene filter",
+      "metilene region-stats",
+      "metilene cpg-stats",
+      "metilene original-discover",
+      "metilene original-regions",
+      "metilene original-cpg"
+    ],
+    "native_commands": [
+      "metilene prepare",
+      "metilene filter",
+      "metilene region-stats",
+      "metilene cpg-stats"
+    ],
+    "upstream_commands": [
+      "metilene original-discover",
+      "metilene original-regions",
+      "metilene original-cpg"
+    ],
+    "current_qualification": "docs/literature/metilene/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/metilene/README.md",
+    "paper_role_coverage": {
+      "P174": "The article reports 817 discovery regions and releases 598 signature regions with group means and adjusted P values. The study does not specify a metilene version or release the original sample-by-CpG matrix."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "seaborn",
