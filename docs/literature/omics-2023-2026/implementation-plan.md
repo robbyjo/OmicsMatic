@@ -1,3 +1,17 @@
+# REViewer repeat pileups and manual review
+
+250 papers · 586 named tools · 368 validated families (127 native, 241 upstream) · 3,010 of 3,010 uses reviewed · 197 missing labels.
+
+REViewer renders haplotype-resolved repeat pileups. The original v0.2.7 command implements P179’s figure generation. Native Java exports displayed repeat sizes and position-specific read evidence, summarizes ExpansionHunter graph alignments by node, and compares analysts’ verdicts with PCR. An independent comparison checked 163 actual SVGs, including 133 published human review challenges and five technical settings for six HG002 loci. Eight alleles at four distinct HG002 loci matched phased assembly truth. The method paper’s 1,596 analyst verdicts yielded 98 unanimous genotypes among 133. The chosen disease-repeat band matched the worksheet’s ExpansionHunter sizes for 114 of 133 genotypes. Nineteen differed, including 16 at TBP. The paper reports 90 exomes and 60 genomes in its in-house screen and 2,000 SweGen alleles. The published figures include eight forced-model expanded totals that exceed the corresponding short-read sizes. Four unforced panels match the four reported pairs. In a separate public control cohort, 77 of 78 alleles agreed with phased assembly on repeat length and ACT interruption position under either graph. The original individual graph alignments for the 2,300 screening alleles are unavailable.
+
+**Warnings and required actions**
+
+Supply one sample’s sorted, indexed ExpansionHunter graph BAM, its genotype VCF, the same catalog, genome assembly and reference index. Match the graph’s region-extension length. The HG002 PathAligner input required 750 bp. Using the renderer’s 1,000 bp default failed. Investigate missing mates, clipping, absent bands and insufficient spanning support. A gray base can be a mismatch or soft clip. Read counts summarize displayed alignments. Review multi-node loci by motif. At ZFHX3, compare an unforced graph with the ACT-interruption model before interpreting expanded-allele length. Compare uncertain or expanded alleles with orthogonal laboratory or phased long-read evidence. Keep tied manual votes and distinguish four-class from binary concordance. SKIP3 identifies unavailable prerequisites. FAIL2 identifies invalid input or an upstream failure.
+
+[Command and comparison results](../../literature/reviewer/README.md)
+
+---
+
 # RE2C correlated GWAS meta-analysis
 
 250 papers · 586 named tools · 367 validated families (127 native, 240 upstream) · 3,010 of 3,010 uses reviewed · 198 missing labels.
@@ -3724,7 +3738,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | RE2C | 1 | native-subset-validated | RE2C combines allele-aligned GWAS estimates using their sampling-error correlation. Native Java implements the Lin–Sullivan fixed-effect analysis used by P123 with RE2C v1.0.6 and constructs correlation matrices from overlapping case/control counts. The companion original R v1.06 implementation also provides the calibrated heterogeneous-effect test. |
 | READ | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
 | RePlow | 1 | missing | A source-compatible implementation and original data comparison remain pending. |
-| REViewer | 1 | missing | A tested implementation of this paper's workflow remains pending. |
+| REViewer | 1 | upstream-adapter-validated | REViewer renders haplotype-resolved repeat pileups. The original v0.2.7 command implements P179’s figure generation. Native Java exports displayed repeat sizes and position-specific read evidence, summarizes ExpansionHunter graph alignments by node, and compares analysts’ verdicts with PCR. |
 | riboWaltz | 1 | missing | Primary-methods software recovered during citation-boundary and per-paper completeness review; implementation and upstream validation pending. |
 | Rphenograph | 1 | missing | The literal paper edition 0.1.1 remains missing. A separately selected original 0.99.1 full clustering workflow and native Java coefficient implementation are qualified as development candidates. Exact paper identity/settings, manual annotation, subclustering and biological validity remain unresolved. Read P040_SOFTWARE_REVIEW.md; do not substitute editions. |
 | rrscale | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |

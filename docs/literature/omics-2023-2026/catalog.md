@@ -1,3 +1,17 @@
+# REViewer repeat pileups and manual review
+
+250 papers · 586 named tools · 368 validated families (127 native, 241 upstream) · 3,010 of 3,010 uses reviewed · 197 missing labels.
+
+REViewer renders haplotype-resolved repeat pileups. The original v0.2.7 command implements P179’s figure generation. Native Java exports displayed repeat sizes and position-specific read evidence, summarizes ExpansionHunter graph alignments by node, and compares analysts’ verdicts with PCR. An independent comparison checked 163 actual SVGs, including 133 published human review challenges and five technical settings for six HG002 loci. Eight alleles at four distinct HG002 loci matched phased assembly truth. The method paper’s 1,596 analyst verdicts yielded 98 unanimous genotypes among 133. The chosen disease-repeat band matched the worksheet’s ExpansionHunter sizes for 114 of 133 genotypes. Nineteen differed, including 16 at TBP. The paper reports 90 exomes and 60 genomes in its in-house screen and 2,000 SweGen alleles. The published figures include eight forced-model expanded totals that exceed the corresponding short-read sizes. Four unforced panels match the four reported pairs. In a separate public control cohort, 77 of 78 alleles agreed with phased assembly on repeat length and ACT interruption position under either graph. The original individual graph alignments for the 2,300 screening alleles are unavailable.
+
+**Warnings and required actions**
+
+Supply one sample’s sorted, indexed ExpansionHunter graph BAM, its genotype VCF, the same catalog, genome assembly and reference index. Match the graph’s region-extension length. The HG002 PathAligner input required 750 bp. Using the renderer’s 1,000 bp default failed. Investigate missing mates, clipping, absent bands and insufficient spanning support. A gray base can be a mismatch or soft clip. Read counts summarize displayed alignments. Review multi-node loci by motif. At ZFHX3, compare an unforced graph with the ACT-interruption model before interpreting expanded-allele length. Compare uncertain or expanded alleles with orthogonal laboratory or phased long-read evidence. Keep tied manual votes and distinguish four-class from binary concordance. SKIP3 identifies unavailable prerequisites. FAIL2 identifies invalid input or an upstream failure.
+
+[Command and comparison results](../../literature/reviewer/README.md)
+
+---
+
 # RE2C correlated GWAS meta-analysis
 
 250 papers · 586 named tools · 367 validated families (127 native, 240 upstream) · 3,010 of 3,010 uses reviewed · 198 missing labels.
@@ -7115,7 +7129,7 @@ American Journal of Human Genetics · 2023-11-29 · [DOI](https://doi.org/10.101
 | GATK | Received small-variant files from sequencing cores or called them from supplied BAMs using GATK. Also applied the Broad CNV workflow to 1-kb GRCh37 genomic intervals. | Subjects and methods / Genetic analysis |
 | hap-ibd | Called shared haplotype segments after Beagle phasing. Supplementary Table S1 gives five nested family sets with increasingly short seeds and output lengths to narrow the shared chromosome 16 interval. | Subjects and methods / Genetic analysis |
 | Integrative Genomics Viewer (IGV) | Manually curated CNVs in Integrative Genomics Viewer v2.12.2 after GATK calling and comparison with genomic segments shared by affected relatives. | Subjects and methods / Genetic analysis |
-| REViewer | The authors inspected REViewer graphics for the newly identified ZFHX3 expansion. They also used REViewer with ExpansionHunter to examine normal repeat structure across 300 in-house alleles and 2,000 SweGen alleles. | Subjects and methods / Genetic analysis |
+| REViewer | Used REViewer v0.2.7 with ExpansionHunter to inspect the ZFHX3 repeat expansion and review its repeat structure in 300 in-house and 2,000 SweGen alleles. | Subjects and methods / Genetic analysis |
 
 XML SHA-256: `4a20c1a75c582c62907aac8dfb24fc725ae94d099bbae2ecb5461b450e27487e`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
