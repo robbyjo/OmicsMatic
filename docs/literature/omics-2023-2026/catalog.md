@@ -1,3 +1,17 @@
+# STAR-Fusion transcript evidence and FusionInspector validation
+
+250 papers · 586 named tools · 379 validated families (132 native, 247 upstream) · 3,011 of 3,011 uses reviewed · 186 missing labels.
+
+STAR-Fusion identifies junctions in RNA reads using STAR and a matching CTAT reference. The adapter runs release 1.10.1. Java estimates fragment support, calculates and filters FFPM, and compares carrier evidence. FusionInspector checks candidate transcripts against read evidence. Use star-fusion original --inspector validate or --inspector inspect with matching reads and the CTAT library. In the measured MCF7 positive control, each original FusionInspector mode retained 15 of the 16 discovery candidates. The deposited v1.5 and v1.9.1 calls recovered 40 and 42 of 53 experimentally validated gene pairs. Native expression filtering matched all 13,128 threshold decisions across 60 human cell lines, and native FFPM matched all 2,326 v1.9.1 values with the original library depths. P227's released notebooks record 12 discovery gene pairs and 10 high-evidence pairs. The individual-level INTERVAL read and call files needed for an exact cohort rerun are controlled. P227 did not report a FusionInspector version. The current workflow checks the bundled FusionInspector 2.6.0 validation products and the stage outcome.
+
+**Warnings and required actions**
+
+Supply the actual library fragment count or STAR's final # Nreads record for FFPM. A nominal 20 million fragments gave wrong values in all four experimental breast libraries. Keep the original candidate set and single-sample unabridged read lists for EM. Re-estimating on filtered subsets changed four stored support estimates in two cell lines. Match the assembly and CTAT annotation when comparing breakpoints. Check the validator outcome for empty discovery inputs and for completed assays with zero supported candidates. Use the qualified igv-reports 1.0.2 for HTML output. Supply Trinity for optional de novo reconstruction. SKIP3 identifies missing inputs or software. FAIL2 identifies invalid inputs or failed analysis.
+
+[Command and comparison results](../../literature/star-fusion/README.md) · [Experimentally validated fusions and DNA evidence](../star-fusion/REVIEW-PUBLISHED.json)
+
+---
+
 # IsoQuant transcript discovery and quantification
 
 250 papers · 586 named tools · 377 validated families (132 native, 245 upstream) · 3,011 of 3,011 uses reviewed · 188 missing labels.
@@ -8185,7 +8199,7 @@ American Journal of Human Genetics · 2024-07-24 · [DOI](https://doi.org/10.101
 | Ensembl VEP | VEP97.3 annotated structural variants by their most-severe consequence on the queried gene. Without a consequence on that gene, the authors considered regulatory/intergenic classes and a defined no-predicted-effect category. | Subjects and methods / Genetic variant enrichment calculations |
 | FastQC | Assessed sequencing quality in the whole-blood RNA-seq workflow that aligned reads with two-pass STAR. | Subjects and methods / RNA-seq alignment |
 | featureCounts | Counted exonic reads at gene level with featureCounts 2.0.0. The study reports 60,617 genes and 4,778 samples and used assigned read depth during sample QC. | Subjects and methods / RNA-seq alignment |
-| FusionInspector | FusionInspector validated the selected RNA fusion transcripts in the second STAR-Fusion run. The authors classified validated transcripts as high evidence and plotted individual coverage and junctions in Gviz. | Subjects and methods / Identification of fusion transcripts |
+| FusionInspector | P227 used FusionInspector to re-evaluate selected candidate fusions in a separate validation stage. | Subjects and methods / Identification of fusion transcripts |
 | g:Profiler | Used the gProfiler2 0.2.1 functional profiling function for under-enrichment of Human Phenotype Ontology terms in misexpressed protein-coding genes, with all 3,092 inactive protein-coding genes as custom background. | Subjects and methods / Gene-level features |
 | GATK | Called variants against HS38DH with GATK 4.0.10.1 and used variant quality score recalibration to identify likely false positives before sample and variant QC. | Subjects and methods / WGS |
 | Gviz | Gviz 1.38.4 visualized whole-blood transcript, structural variant, coverage and sashimi tracks, including FusionInspector output. Figure 5F uses a genomic inversion and public gene models. | Subjects and methods / Genome track visualization |
@@ -8193,7 +8207,7 @@ American Journal of Human Genetics · 2024-07-24 · [DOI](https://doi.org/10.101
 | QTLtools | Used QTLtools MBV 1.2 to identify RNA/genotype mismatches during QC and pair RNA-seq with WGS samples; five sample swaps were corrected, and matching sets differed between SNV/indel and structural-variant calls. | Subjects and methods / Quality control of RNA-seq samples |
 | Salmon | Built a GRCh38 cDNA Salmon 1.1.0 index and generated transcript-level RNA-seq quantifications, then obtained transcript/gene matrices with tximport 1.14.2 and annotation/cache packages. The captured linked rna_seq_interval_5591 Salmon module specifies paired ISR reads, sequence/GC/position bias corrections, --useVBOpt and 100 bootstraps. Examined ROPN1B transcript-specific misexpression in inversion carriers. | Subjects and methods / Salmon transcript quantification |
 | STAR | Aligned INTERVAL RNA-seq with the literally reported STAR 2.7.3.a using a GRCh38/Ensembl 97 index with sjdbOverhang75 and a two-pass ENCODE-style workflow that merged first-pass junctions across all samples for second-pass realignment. | Subjects and methods / RNA-seq alignment |
-| STAR-Fusion | STAR-Fusion 1.10.1 screened for fusion transcripts under maximum sensitivity with a 50-kb maximum mate distance, then reran selected events with stricter validation and coding-effect examination. | Subjects and methods / Identification of fusion transcripts |
+| STAR-Fusion | P227 screened whole-blood RNA with STAR-Fusion 1.10.1 to find candidate fusion transcripts. | Subjects and methods / Identification of fusion transcripts |
 | tximport | Used tximport1.14.2 with AnnotationHub,BiocFileCache and BiocGenerics to obtain transcript- and gene-level count matrices from Salmon1.1.0 GRCh38-cDNA quantifications. | Subjects and methods / Salmon transcript quantification |
 
 XML SHA-256: `13a02fb8730969fc33caee388001ecaad9df350a92c96439ca7db88ca49636f8`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

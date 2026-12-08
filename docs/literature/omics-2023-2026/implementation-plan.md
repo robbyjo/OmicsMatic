@@ -1,3 +1,17 @@
+# STAR-Fusion transcript evidence and FusionInspector validation
+
+250 papers · 586 named tools · 379 validated families (132 native, 247 upstream) · 3,011 of 3,011 uses reviewed · 186 missing labels.
+
+STAR-Fusion identifies junctions in RNA reads using STAR and a matching CTAT reference. The adapter runs release 1.10.1. Java estimates fragment support, calculates and filters FFPM, and compares carrier evidence. FusionInspector checks candidate transcripts against read evidence. Use star-fusion original --inspector validate or --inspector inspect with matching reads and the CTAT library. In the measured MCF7 positive control, each original FusionInspector mode retained 15 of the 16 discovery candidates. The deposited v1.5 and v1.9.1 calls recovered 40 and 42 of 53 experimentally validated gene pairs. Native expression filtering matched all 13,128 threshold decisions across 60 human cell lines, and native FFPM matched all 2,326 v1.9.1 values with the original library depths. P227's released notebooks record 12 discovery gene pairs and 10 high-evidence pairs. The individual-level INTERVAL read and call files needed for an exact cohort rerun are controlled. P227 did not report a FusionInspector version. The current workflow checks the bundled FusionInspector 2.6.0 validation products and the stage outcome.
+
+**Warnings and required actions**
+
+Supply the actual library fragment count or STAR's final # Nreads record for FFPM. A nominal 20 million fragments gave wrong values in all four experimental breast libraries. Keep the original candidate set and single-sample unabridged read lists for EM. Re-estimating on filtered subsets changed four stored support estimates in two cell lines. Match the assembly and CTAT annotation when comparing breakpoints. Check the validator outcome for empty discovery inputs and for completed assays with zero supported candidates. Use the qualified igv-reports 1.0.2 for HTML output. Supply Trinity for optional de novo reconstruction. SKIP3 identifies missing inputs or software. FAIL2 identifies invalid inputs or failed analysis.
+
+[Command and comparison results](../../literature/star-fusion/README.md) · [Experimentally validated fusions and DNA evidence](../star-fusion/REVIEW-PUBLISHED.json)
+
+---
+
 # IsoQuant transcript discovery and quantification
 
 250 papers · 586 named tools · 377 validated families (132 native, 245 upstream) · 3,011 of 3,011 uses reviewed · 188 missing labels.
@@ -3756,7 +3770,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | FitHiChIP | 1 | missing | FitHiChIP contact models, input contracts and study configuration remain missing. |
 | Flagger | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | freemuxlet | 1 | upstream-adapter-validated | Original popscle v0.1-beta generates cell/SNP pileups, detects doublets, clusters cells without external donor genotypes and emits cluster genotypes. |
-| FusionInspector | 1 | missing | Implementation and direct comparison with the original software remain pending. |
+| FusionInspector | 1 | upstream-adapter-validated | FusionInspector checks candidate transcripts against read evidence. Use star-fusion original --inspector validate or --inspector inspect with matching reads and the CTAT library. |
 | GenomicAlignments | 1 | upstream-adapter-validated | Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate. |
 | GenomicInteractions | 1 | upstream-adapter-validated | Construct and render scored cis interaction tracks with GenomicInteractions 1.36.0 using P153's score ordering, strand-aware anchors, FDR-field width transform and original colors. |
 | genomics_general | 1 | missing | A tested implementation of this paper's workflow remains pending. |
@@ -3900,7 +3914,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Spyrrow | 1 | missing | Primary P167 executes commu.cn.call from Spyrrow0.1 on spatial neighborhoods. This is separate from the CellPhoneDB and iTALK databases and from standalone CellPhoneDB permutation/DEG methods. |
 | STAAR | 1 | native-subset-validated | STAAR tests rare-variant sets for association using functional annotations. Java calculates Burden, SKAT and ACAT-V from keyed scores and covariance, combines their weighted components, and applies the P154 corrections. The original R adapter fits quantitative or binary null models, supports kinship in the standard profile, and runs each requested gene and mask. |
 | StainedGlass | 1 | missing | The exact repeat-structure visualization workflow remains missing. |
-| STAR-Fusion | 1 | missing | Implementation and direct comparison with the original software remain pending. |
+| STAR-Fusion | 1 | upstream-adapter-validated | STAR-Fusion identifies junctions in RNA reads using STAR and a matching CTAT reference. The adapter runs release 1.10.1. Java estimates fragment support, calculates and filters FFPM, and compares carrier evidence. |
 | STARE | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
 | steinbock | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | STREME | 1 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |

@@ -1,0 +1,83 @@
+{
+  "evidence_commit": "9849c2723972e4bb93afba78326dc16e752b94d2",
+  "evidence_sha256": {
+    "BUILD.json": "df827782e80d97ba0b66eeb13e59e6bb54f7da142a85ae5a8766c54177af205f",
+    "NATIVE-COMPARISON.json": "c51b2d650917882c41567d7238ae0d8b99054c419a8cdae6633d0aa477e9965f",
+    "NATIVE-RETENTION.json": "ff13dc02e3269a50cf34808cafa2918186f215622e4e5903884a5bae5b28f54b",
+    "ORIGINAL-COMPARISON.json": "3ecf88274498027e2573ba71a784efa0591fa57de5aa6cc4a8025163fa63daf0",
+    "ORIGINAL-DIAGNOSTICS.json": "53cee3026c9b7b79d872b94cf3a55435766161fa9654fe709d2ece3840d31d07",
+    "ORIGINAL-REFERENCES.json": "9cc1b34254e48307dc6faeecf44d59513921d3324de9080c1f8587d346dc242a",
+    "ORIGINAL-RESTORE.json": "7641606229326e4dee67b0e054b11aa0eae7721f9ea5c9c03fa0d432ddf41383",
+    "ORIGINAL-RETENTION.json": "44a1fbd2c4610ffc0f625387f0d827f7448e75dcd873dc16b899c149479a334d",
+    "ORIGINAL-RUNTIME.json": "87a6d214f5a4f6462a18164b4d05d50adcdff263a27a6708bbf6a1d1641ff8fc",
+    "ORIGINAL.md": "13e96c6db041efa7794246ac2d2835a322bc9ce5863d766ae47bb11ba0bb8053",
+    "PAPERS.md": "a52c19b5d40fa482607f9550f32d952ce0cc5817cd89da03b8ec7f29ef23c588",
+    "README.md": "cecd37f7b35e410d6ea8883b6881234c58865be1dad7da97cf1928e55ecfc790",
+    "REVIEW-COMPARISON.json": "d854ef8b142dc2ef28c8edd6e32c4fb03d77d6831a0afd0c037d626814bb2078",
+    "REVIEW-FINAL.json": "6d833ab5a0cdf835df03b7f78ac8468450aa56e6053e908870fb3d8964938ec4",
+    "REVIEW-ORIGINAL.json": "4ae29d670a8191fa402b21ee1ec30d6d56119c7e39a2d960e2087849599a74e9",
+    "REVIEW-PUBLISHED.json": "db35d3ba44fa826c8b49129e6dcf5eeea2b14f1d456c32e1775fed431e9158f0",
+    "REVIEW-REFERENCES.json": "a86d5035178f4627d8232c6cd23b316903d80fe629f6d104be7482b5975f1174",
+    "REVIEW-RETENTION.json": "18152dda8757f3a7611ed9436da2bea7a1dad26eb35245a00db5fb579452ed79",
+    "REVIEW.md": "23040fd7108b259d6b671d9b06d214d728823abd2d6470cae13df984bc9cb620",
+    "SOURCE-ROLES.json": "f1ad2705831b351e643f90068913c716998296f68653e779cb6db9d9fe171eea",
+    "STUDY-CARRIERS.json": "73a24bd3d002f03287b0a078c74a326741f8ca9d06dcd196f967f479da4dd7e7",
+    "STUDY-PRIVATE-RETENTION.json": "d6319382ff4cfd9f3908a10d11cd41a967c1d7a217cfc77b6094288f131d1a36",
+    "STUDY-PUBLICATION.json": "172076722445baff420eb9280f2639a13c6787a0241c90c6890c05bffd001adb",
+    "STUDY-REFERENCES.json": "540c45072f17a164c257033d2789267a039b9afec7168ad053b38b197decea8d"
+  },
+  "source_commit": "dcf98c8114f934964068c19c7fc459eca0cdc34a",
+  "jar_sha256": "d44bea47874515252a85bb3ca57e6f40a8e3a08ac1aec557375c62d4f47ac8fb",
+  "jar_bytes": 253935818,
+  "prior_jar_sha256": "55d5805c875425fb93ce83a1ae2f1d82e2e035c6e555afd20b5b31e6fc47d91a",
+  "public_commands": [
+    "star-fusion assign",
+    "star-fusion ffpm",
+    "star-fusion filter-ffpm",
+    "star-fusion carriers",
+    "star-fusion original"
+  ],
+  "native_commands": [
+    "star-fusion assign",
+    "star-fusion ffpm",
+    "star-fusion filter-ffpm",
+    "star-fusion carriers"
+  ],
+  "upstream_commands": [
+    "star-fusion original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3011,
+    "reviewed_uses": 3011,
+    "pending_uses": 0,
+    "scoped_families": 379,
+    "native": 132,
+    "upstream": 247,
+    "missing_labels": 186,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "b933025b126b4b631d847d0ebb6929f1b2821821",
+  "status": "upstream-adapter-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P227"
+  ],
+  "new_observations": 0,
+  "newly_reviewed_paper_uses": [],
+  "implementation_scope": "STAR-Fusion identifies junctions in RNA reads using STAR and a matching CTAT reference. The adapter runs release 1.10.1. Java estimates fragment support, calculates and filters FFPM, and compares carrier evidence. FusionInspector checks candidate transcripts against read evidence. Use star-fusion original --inspector validate or --inspector inspect with matching reads and the CTAT library.",
+  "required_actions": "Supply the actual library fragment count or STAR's final # Nreads record for FFPM. A nominal 20 million fragments gave wrong values in all four experimental breast libraries. Keep the original candidate set and single-sample unabridged read lists for EM. Re-estimating on filtered subsets changed four stored support estimates in two cell lines. Match the assembly and CTAT annotation when comparing breakpoints. Check the validator outcome for empty discovery inputs and for completed assays with zero supported candidates. Use the qualified igv-reports 1.0.2 for HTML output. Supply Trinity for optional de novo reconstruction. SKIP3 identifies missing inputs or software. FAIL2 identifies invalid inputs or failed analysis.",
+  "paper_notes": {
+    "star-fusion": "P227's released notebooks record 12 discovery gene pairs and 10 high-evidence pairs. The individual-level INTERVAL read and call files needed for an exact cohort rerun are controlled.",
+    "fusioninspector": "P227 did not report a FusionInspector version. The current workflow checks the bundled FusionInspector 2.6.0 validation products and the stage outcome."
+  },
+  "covered_families": [
+    "star-fusion",
+    "fusioninspector"
+  ],
+  "qualified_family_credit": 2,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 2
+}

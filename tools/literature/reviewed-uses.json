@@ -56389,18 +56389,24 @@
       "tool_id": "star-fusion",
       "version_reported": "1.10.1",
       "analysis_role": "RNA-seq fusion transcript discovery",
-      "use_summary": "STAR-Fusion 1.10.1 screened for fusion transcripts under maximum sensitivity with a 50-kb maximum mate distance, then reran selected events with stricter validation and coding-effect examination.",
+      "use_summary": "P227 screened whole-blood RNA with STAR-Fusion 1.10.1 to find candidate fusion transcripts.",
       "matched_text": "STAR fusion",
       "evidence_paragraph_index": 34,
       "evidence_paragraph_sha256": "67ac42e3b163178c904ebec1792847be6ed81e6f01603f41001234c8427d1133",
       "evidence_section": "Subjects and methods / Identification of fusion transcripts",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339615/ (Subjects and methods / Identification of fusion transcripts)",
       "source_role_qualification": {
-        "record": "docs/literature/gviz/SOURCE-ROLES.json",
-        "attribution": "primary article and verified software or study release"
+        "record": "docs/literature/star-fusion/SOURCE-ROLES.json",
+        "attribution": "primary article and verified software or study release",
+        "role": "P227 screened whole-blood RNA with STAR-Fusion 1.10.1 to find candidate fusion transcripts.",
+        "references": [
+          "bib56",
+          "bib57"
+        ],
+        "source_locator": "P227 ¶34"
       },
       "reported_version_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339615/",
-      "implementation_scope_note": "Implementation and direct comparison with the original software remain pending."
+      "implementation_scope_note": "P227's released notebooks record 12 discovery gene pairs and 10 high-evidence pairs. The individual-level INTERVAL read and call files needed for an exact cohort rerun are controlled."
     },
     {
       "pmcid": "PMC11339615",
@@ -56408,18 +56414,24 @@
       "tool_id": "fusioninspector",
       "version_reported": null,
       "analysis_role": "Fusion transcript validation and characterization",
-      "use_summary": "FusionInspector validated the selected RNA fusion transcripts in the second STAR-Fusion run. The authors classified validated transcripts as high evidence and plotted individual coverage and junctions in Gviz.",
+      "use_summary": "P227 used FusionInspector to re-evaluate selected candidate fusions in a separate validation stage.",
       "matched_text": "FusionInspector",
       "evidence_paragraph_index": 34,
       "evidence_paragraph_sha256": "67ac42e3b163178c904ebec1792847be6ed81e6f01603f41001234c8427d1133",
       "evidence_section": "Subjects and methods / Identification of fusion transcripts",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339615/ (Subjects and methods / Identification of fusion transcripts)",
       "source_role_qualification": {
-        "record": "docs/literature/gviz/SOURCE-ROLES.json",
-        "attribution": "primary article and verified software or study release"
+        "record": "docs/literature/star-fusion/SOURCE-ROLES.json",
+        "attribution": "primary article and verified software or study release",
+        "role": "P227 used FusionInspector to re-evaluate selected candidate fusions in a separate validation stage.",
+        "references": [
+          "bib56",
+          "bib57"
+        ],
+        "source_locator": "P227 ¶34"
       },
       "reported_version_locator": null,
-      "implementation_scope_note": "Implementation and direct comparison with the original software remain pending."
+      "implementation_scope_note": "P227 did not report a FusionInspector version. The current workflow checks the bundled FusionInspector 2.6.0 validation products and the stage outcome."
     },
     {
       "tool_id": "intervene",
