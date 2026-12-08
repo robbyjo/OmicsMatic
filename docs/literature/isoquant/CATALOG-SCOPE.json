@@ -1,0 +1,75 @@
+{
+  "evidence_commit": "a20f07142abc89bc43982ccb4f7900e1f36c9838",
+  "evidence_sha256": {
+    "BUILD.json": "2cff71bd71c3752077146c4b7a5a68e359553c0e5834b01e1b9f2e853e3bf58d",
+    "NATIVE-COMPARISON.json": "502bedcc5617dbbdf15c48cadf34dc7afce1fb99a043a1c2e910a6bc7a65f237",
+    "NATIVE-RETENTION.json": "f0954844093a84c4ea3b656cc433d6358832c1fa8713e44facc1bf9a81ba1e30",
+    "ORIGINAL-COMPARISON.json": "66a1992bbed00b44b1100089e6c351d2298c60b08919b3a7d666835d096d252b",
+    "ORIGINAL-DIAGNOSTICS.json": "c05055325c16d0534d57498a82b470c273bb463940aa49eeeb408845ca6f9919",
+    "ORIGINAL-REFERENCES.json": "817111e57937f5fb440d3a6acd1cd1c2780cfaef45cd315cbf866985e5d1d734",
+    "ORIGINAL-RETENTION.json": "468efc4f6d9b43b14561a4d0396f535512f61783979e73bccc2c3280d8acffbb",
+    "ORIGINAL-RUNTIME.json": "e474c44ccd7c8d03d110895161276fc057bd78f345e0eb122bf0cd4a07714e58",
+    "ORIGINAL.md": "d795ff8518710e3751fcd6021a3ba4107831941dd599edb20c7fba60fdb5e202",
+    "PAPERS.md": "88f0b9ad5beaef728214a087422d61395057a07f10ea73b42ee4c7ea3899b52f",
+    "README.md": "b8ccf8b2b27db64e706acbc0ad682306d1f7df03eb47a1b9f19d167c6619a6a8",
+    "REVIEW-COMPARISON.json": "60b075da6b3f230bbaf720dcd5b475df8f1d01adc26ad4aa68f2acc04f594b51",
+    "REVIEW-EXTERNAL.json": "b33f829c6b3477b20b96eeac1bb0a9166df8a0fca17deb5b74edfd6d385f04ba",
+    "REVIEW-PUBLISHED.json": "cca52295d8c950d2a0d0b19baf4320ef4a0952b332c09f45f61117c179a07479",
+    "REVIEW-REFERENCES.json": "83e3f390442d9875582b93e7b939ae4d821cb3c779d8f3ca93e6802e5f79fe75",
+    "REVIEW-RETENTION.json": "bf7bf863e522eea0b8f361c45093c6cb33aa62f3d853e0dcca87fca6fae639c3",
+    "REVIEW.md": "bc1e38d473996aa1884fbc623b8c0469f6c0486ca79000c45755807d4b65e0ac",
+    "SOURCE-ROLES.json": "e2c35d90bd835f4b273d032360db2ab62bd8426a1a183979b30b7088af842658",
+    "STUDY-FRACTIONAL.json": "cde51c3d6238bb71f54a846286f3c52dee56f62d2d0412d2b0b9043556c41174",
+    "STUDY-HOST.json": "3d08b746ba32af4853d3d6058733762f22b4fb5438ef76695fc561b99d31567f",
+    "STUDY-INPUTS.json": "27c4524625d32865ffd48c44613ac7ae69e25bcea2723abd999fed44a25c8187",
+    "STUDY-PACKAGE.json": "a35215b4b9a74c6d738c686b31fe31cf81eca4fdce2597221c44801461c3dfe4",
+    "STUDY-PRIVATE-RETENTION.json": "97201f02a8e91fca370012c054a094992ca999378c821fd1303f16aaa07698c1",
+    "STUDY-PUBLICATION.json": "63400c61f2aa814b8c1c8c5c5af203563396976fec449f34777feae3d8aef0d1",
+    "STUDY-REFERENCES.json": "ec76a81ce63aa9d81942d463be0db71a0df66c8017c1c956672ab5c3c63ce0ba",
+    "STUDY-SCIENCE.json": "87f854352aa0006196abc7b0ea0fd902add8b0f1970ac5ece8d9bda0c4dcea70"
+  },
+  "source_commit": "fee9f7888ee3acf08cd2ea01fda238577a5fb093",
+  "jar_sha256": "1669f71331545fcb71c314c3fdd93203463b7f5b74bafc5b834ae217cd6b63f5",
+  "jar_bytes": 253895663,
+  "public_commands": [
+    "isoquant model-counts",
+    "isoquant tpm",
+    "isoquant original"
+  ],
+  "native_commands": [
+    "isoquant model-counts",
+    "isoquant tpm"
+  ],
+  "upstream_commands": [
+    "isoquant original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3011,
+    "reviewed_uses": 3011,
+    "pending_uses": 0,
+    "scoped_families": 377,
+    "native": 132,
+    "upstream": 245,
+    "missing_labels": 188,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "cc91fdb8c624836581f66f5746576b533cf692d2",
+  "status": "upstream-adapter-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P027"
+  ],
+  "new_observations": 0,
+  "newly_reviewed_paper_uses": [],
+  "implementation_scope": "IsoQuant discovers and quantifies transcript isoforms from long RNA reads. The upstream adapter runs IsoQuant 3.5.0. Native Java computes source-compatible model counts and TPM.",
+  "required_actions": "Use the corrected Zenodo 7611877 BAM labels, keep source mapping order and use --check-counts for independent verification. Record the count strategy and TPM denominator. Inspect the caller log for low poly(A) evidence or annotation conflicts. SKIP3 identifies missing inputs or runtime and FAIL2 identifies invalid inputs or an unsuccessful run.",
+  "paper_notes": {
+    "P027": "P027 documents the software and its application. Independent comparisons use physical RNA standards, endogenous human RNA and two wild-type C. elegans technical replicates. The paper-specific analytical results remain outside this qualification."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1
+}

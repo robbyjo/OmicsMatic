@@ -1,3 +1,17 @@
+# IsoQuant transcript discovery and quantification
+
+250 papers · 586 named tools · 377 validated families (132 native, 245 upstream) · 3,011 of 3,011 uses reviewed · 188 missing labels.
+
+IsoQuant discovers and quantifies transcript isoforms from long RNA reads. The upstream adapter runs IsoQuant 3.5.0. Native Java computes source-compatible model counts and TPM. On physical R10.4 spike-ins, IsoQuant recovered 52 of 69 expressed transcripts, including 10 of 26 withheld from the annotation. Four source replays matched 44 original products. Native counts and 748 TPM entries agreed. The independent Isosceles benchmark yielded 39 of 59 true intron chains and four false positives. P027 documents the software and its application. Independent comparisons use physical RNA standards, endogenous human RNA and two wild-type C. elegans technical replicates. The paper-specific analytical results remain outside this qualification.
+
+**Warnings and required actions**
+
+Use the corrected Zenodo 7611877 BAM labels, keep source mapping order and use --check-counts for independent verification. Record the count strategy and TPM denominator. Inspect the caller log for low poly(A) evidence or annotation conflicts. SKIP3 identifies missing inputs or runtime and FAIL2 identifies invalid inputs or an unsuccessful run.
+
+[Command and comparison results](../../literature/isoquant/README.md) · [Physical RNA reference comparisons](../isoquant/REVIEW-PUBLISHED.json)
+
+---
+
 # riboWaltz P-site offsets and periodicity
 
 250 papers · 586 named tools · 376 validated families (132 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 189 missing labels.

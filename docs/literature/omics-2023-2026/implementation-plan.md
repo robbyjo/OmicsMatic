@@ -1,3 +1,17 @@
+# IsoQuant transcript discovery and quantification
+
+250 papers · 586 named tools · 377 validated families (132 native, 245 upstream) · 3,011 of 3,011 uses reviewed · 188 missing labels.
+
+IsoQuant discovers and quantifies transcript isoforms from long RNA reads. The upstream adapter runs IsoQuant 3.5.0. Native Java computes source-compatible model counts and TPM. On physical R10.4 spike-ins, IsoQuant recovered 52 of 69 expressed transcripts, including 10 of 26 withheld from the annotation. Four source replays matched 44 original products. Native counts and 748 TPM entries agreed. The independent Isosceles benchmark yielded 39 of 59 true intron chains and four false positives. P027 documents the software and its application. Independent comparisons use physical RNA standards, endogenous human RNA and two wild-type C. elegans technical replicates. The paper-specific analytical results remain outside this qualification.
+
+**Warnings and required actions**
+
+Use the corrected Zenodo 7611877 BAM labels, keep source mapping order and use --check-counts for independent verification. Record the count strategy and TPM denominator. Inspect the caller log for low poly(A) evidence or annotation conflicts. SKIP3 identifies missing inputs or runtime and FAIL2 identifies invalid inputs or an unsuccessful run.
+
+[Command and comparison results](../../literature/isoquant/README.md) · [Physical RNA reference comparisons](../isoquant/REVIEW-PUBLISHED.json)
+
+---
+
 # riboWaltz P-site offsets and periodicity
 
 250 papers · 586 named tools · 376 validated families (132 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 189 missing labels.
@@ -3774,7 +3788,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | influential | 1 | missing | P032 reports use in network visualization. The source does not specify a centrality statistic. The package awaits qualification. |
 | iq | 1 | native-subset-validated | Native Java iq2.3.0 fast_MaxLFQ aggregation of complete prepared normalized-log2 ion tables; source duplicate-cell linear sums, sample-pair medians, connected-component scaling/annotations, convergence and independent residual checks, complete rows/identities and exact-producer Windows/Linux capture/replay. One scoped native family. No raw MS search, FDR filtering, normalization, imputation, streaming iq format, complete iq package or historical paper reproduction is claimed. |
 | Isabl | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
-| IsoQuant | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
+| IsoQuant | 1 | upstream-adapter-validated | IsoQuant discovers and quantifies transcript isoforms from long RNA reads. The upstream adapter runs IsoQuant 3.5.0. Native Java computes source-compatible model counts and TPM. |
 | isotwas | 1 | native-subset-validated | Test a supplied transcript model against GWAS summary statistics and paired LD with the isoTWAS 1.0.0 burdenTest operation. Screen genes, confirm transcripts and apply the P108 FDR procedure to a complete supplied testing family. The original R backend also runs burdenTest. |
 | iTALK | 1 | missing | Primary P167 reuses iTALK interactions within a combined database and executes Spyrrow; no standalone iTALK analysis or specific database edition is established. |
 | kernelshap | 1 | missing | This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement. |

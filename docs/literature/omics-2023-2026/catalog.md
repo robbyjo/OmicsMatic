@@ -1,3 +1,17 @@
+# IsoQuant transcript discovery and quantification
+
+250 papers · 586 named tools · 377 validated families (132 native, 245 upstream) · 3,011 of 3,011 uses reviewed · 188 missing labels.
+
+IsoQuant discovers and quantifies transcript isoforms from long RNA reads. The upstream adapter runs IsoQuant 3.5.0. Native Java computes source-compatible model counts and TPM. On physical R10.4 spike-ins, IsoQuant recovered 52 of 69 expressed transcripts, including 10 of 26 withheld from the annotation. Four source replays matched 44 original products. Native counts and 748 TPM entries agreed. The independent Isosceles benchmark yielded 39 of 59 true intron chains and four false positives. P027 documents the software and its application. Independent comparisons use physical RNA standards, endogenous human RNA and two wild-type C. elegans technical replicates. The paper-specific analytical results remain outside this qualification.
+
+**Warnings and required actions**
+
+Use the corrected Zenodo 7611877 BAM labels, keep source mapping order and use --check-counts for independent verification. Record the count strategy and TPM denominator. Inspect the caller log for low poly(A) evidence or annotation conflicts. SKIP3 identifies missing inputs or runtime and FAIL2 identifies invalid inputs or an unsuccessful run.
+
+[Command and comparison results](../../literature/isoquant/README.md) · [Physical RNA reference comparisons](../isoquant/REVIEW-PUBLISHED.json)
+
+---
+
 # riboWaltz P-site offsets and periodicity
 
 250 papers · 586 named tools · 376 validated families (132 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 189 missing labels.
@@ -3938,7 +3952,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09853-8) · [Pr
 | FragPipe | Used FragPipe 18.0 to run the search and postprocess spectra from the CAAP1 co-immunoprecipitation experiment. | Methods / IP–MS |
 | GATK | Genotyped mapping SNPs and identified mutations absent from the parental mapping strains. SAMtools and BCFtools contributed to the preceding variant analysis. | Methods / EMS screening and whole-genome sequencing |
 | GraphPad Prism | Prism computed unpaired two-tailed Student t tests for two groups and two-way ANOVA with Tukey follow-up for multiple groups. Biological replicates supplied the test units. | Methods / Statistics and reproducibility |
-| IsoQuant | IsoQuant identified isoforms in mapped nanopore reads to characterize splice events in animal transcripts. The authors used an assembly input and retained the observed splice sites without splice correction. | Methods / Long-read nanopore sequencing and SOS splicing analysis |
+| IsoQuant | P027 used IsoQuant 3.5.0 to identify transcript isoforms from mapped Nanopore reads. | Methods / Long-read nanopore sequencing and SOS splicing analysis |
 | limma | Used limma 3.62.2 linear modelling with empirical Bayes on log2 normalized RIP-seq enrichment values; upstream read-depth normalization, enrichment ratios and reproducibility filters are separate preparation steps. Reported limma edition: 3.62.2. | Methods / RIP–seq |
 | minimap2 | Aligned ONT reads for splicing analyses using minimap2 2.22--r1109dirty: -ax splice -C 0 for SOS, and default -ax splice for hybrid/SOS/F19B2.5.2 UTR analyses. | Methods / Long-read nanopore sequencing and SOS splicing analysis |
 | MSFragger | Searched the human SwissProt database for proteins co-immunoprecipitating with CAAP1. The study specified 10 ppm precursor and 0.04 Da product mass tolerances and its digestion and modification rules. | Methods / IP–MS |
