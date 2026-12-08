@@ -14,7 +14,7 @@ final class IbisCli {
         ibis add-map --markers FILE.bim|FILE.map (--map HAPMAP | --map-list FILES) --out NEW
             [--unit morgan|cm] [--map-header true|false]
         ibis map-length (--markers FILE | --marker-list FILES) --out NEW [--unit auto|morgan|cm]
-        ibis evaluate --truth REFERENCE --calls INFERRED --out NEW [--overlap 0.5]
+        ibis evaluate --truth REFERENCE --calls INFERRED --out NEW [--overlap 0.5] [--fam MATCHED.fam]
         ibis coefficients --fam FILE (--segments SEG | --segment-list FILES) --map-length-cm N --out NEW [--id-mode auto|iid|family]
             Inputs may be native headered TSV, original SEG or little-endian BSEG. Gzip is supported.
             A file list contains one path per line, relative to the list. Use genome-wide map length in cM.
@@ -32,7 +32,7 @@ final class IbisCli {
         try {
             Set<String> keys = switch (op) {
                 case "add-map" -> Set.of("markers", "map", "map-list", "map-header", "unit", "out");
-                case "evaluate" -> Set.of("truth", "calls", "overlap", "out");
+                case "evaluate" -> Set.of("truth", "calls", "overlap", "fam", "out");
                 case "map-length" -> Set.of("markers", "marker-list", "unit", "out");
                 case "coefficients" -> Set.of("fam", "segments", "segment-list", "map-length-cm", "id-mode", "out");
                 default -> throw new IllegalArgumentException("Unknown IBIS command " + op);

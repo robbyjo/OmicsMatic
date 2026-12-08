@@ -57,7 +57,39 @@ final class IbisEvaluation {
                     h.indexOf("StartM"), h.indexOf("EndM"), 100);
         return null;
     }
-    private static List<Segment> read(Path p) throws IOException {
+    /** Resolve exact names through a pedigree; a repeated bare IID needs a family identifier. */
+    private static final class Names {
+        final Map<String,String> labels = new HashMap<>();
+        final Set<String> ambiguous = new HashSet<>();
+        Names(Path fam) throws IOException {
+            Set<String> fullLabels = new HashSet<>();
+            try (var reader = IbdSegments.reader(fam)) {
+                long row = 0;
+                for (String line; (line = reader.readLine()) != null;) {
+                    row++;
+                    String[] v = line.strip().split("\\s+");
+                    if (v.length != 6) throw new IOException("Expected six FAM fields on line " + row);
+                    String full = v[0] + ":" + v[1];
+                    if (!fullLabels.add(full)) throw new IOException("Ambiguous FID:IID in FAM: " + full);
+                    alias(full, full);
+                    alias(v[1], full);
+                }
+            }
+            if (fullLabels.isEmpty()) throw new IOException("Empty FAM file");
+        }
+        private void alias(String name, String canonical) {
+            String old = labels.putIfAbsent(name,canonical);
+            if (old != null && !old.equals(canonical)) ambiguous.add(name);
+        }
+        String resolve(String name) throws IOException {
+            if (ambiguous.contains(name)) throw new IOException("Ambiguous sample label " + name + " in --fam. Supply unambiguous family-qualified segment IDs");
+            String canonical = labels.get(name);
+            if (canonical == null) throw new IOException("Sample " + name + " is absent from --fam. Check the cohort and its IDs");
+            return canonical;
+        }
+    }
+
+    private static List<Segment> read(Path p, Names names) throws IOException {
         List<Segment> segments = new ArrayList<>();
         try (var r = IbdSegments.reader(p)) {
             Columns c = null;
@@ -82,6 +114,7 @@ final class IbisEvaluation {
                         !(f[5].equals("IBD1") || f[5].equals("IBD2"))))
                     throw new IOException("Unexpected segment layout at " + p + " line " + row);
                 String a = f[c.first], b = f[c.second], chrom = f[c.chrom];
+                if (names != null) { a = names.resolve(a); b = names.resolve(b); }
                 if (a.equals(b)) throw new IOException("Expected two distinct individuals at " + p + " line " + row);
                 double start = c.scale * Double.parseDouble(f[c.start]), end = c.scale * Double.parseDouble(f[c.end]);
                 if (!Double.isFinite(start) || !Double.isFinite(end) || !Double.isFinite(end-start) || start >= end)
@@ -143,13 +176,26 @@ final class IbisEvaluation {
         Path truth = Path.of(required(opts,"truth")), calls = Path.of(required(opts,"calls"));
         double threshold = number(opts,"overlap",.5);
         if (!(threshold > 0 && threshold <= 1)) throw new IOException("--overlap must be in (0,1]");
-        List<Segment> observed = read(calls), reference = read(truth);
+        Names names = null;
+        if (opts.containsKey("fam")) {
+            Path fam = Path.of(required(opts,"fam"));
+            names = new Names(fam);
+            manifest.put("fam_sha256", hash(fam));
+        }
+        List<Segment> observed = read(calls,names), reference = read(truth,names);
+        Map<Key,Index> observedIndex = index(observed), referenceIndex = index(reference);
+        long shared = referenceIndex.keySet().stream().filter(observedIndex::containsKey).count();
+        manifest.put("common_pair_chromosome_keys", shared);
+        if (shared == 0 && !observed.isEmpty() && !reference.isEmpty())
+            warnings.add("Zero common sample-pair and chromosome combinations between the two nonempty inputs. "
+                    + "Verify chromosome labels and whether one file uses IID and the other FID:IID. "
+                    + "Supply a matching --fam file to resolve both sets of labels before interpreting zero matches.");
         try (var rows = Files.newBufferedWriter(out.resolve("matches.tsv"));
              var summary = Files.newBufferedWriter(out.resolve("metrics.tsv"))) {
             rows.write("metric\tquery_line\tiid1\tiid2\tchromosome\tstart_cm\tend_cm\tbin_cm\tbest_counterpart_line\toverlap_cm\tfraction_of_query\tmatched\n");
             summary.write("metric\tbin_cm\tsegments\tmatched\tsegment_fraction\ttotal_cm\tmatched_segment_cm\tlength_weighted_fraction\n");
-            score("recall",reference,index(observed),threshold,rows,summary);
-            score("precision",observed,index(reference),threshold,rows,summary);
+            score("recall",reference,observedIndex,threshold,rows,summary);
+            score("precision",observed,referenceIndex,threshold,rows,summary);
         }
         manifest.put("truth_sha256",hash(truth)); manifest.put("calls_sha256",hash(calls));
         manifest.put("overlap_fraction_of_query",threshold); manifest.put("truth_segments",reference.size());

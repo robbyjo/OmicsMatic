@@ -30,7 +30,7 @@ Replace the example map length with the measured value for your panel. Use one p
 omicsmatic ibis evaluate --truth reference.seg --calls inferred.seg --overlap 0.5 --out comparison
 ```
 
-Inputs may be original IBIS SEG, native `segments.tsv`, or tables with `iid1 iid2 chromosome start_cm end_cm`. For ancIBD tables, `iid1 iid2 ch StartM EndM` identifies endpoints in Morgans. Chromosome and sample labels must agree between files. The order of people in a pair may differ.
+Inputs may be original IBIS SEG, native `segments.tsv`, or tables with `iid1 iid2 chromosome start_cm end_cm`. For ancIBD tables, `iid1 iid2 ch StartM EndM` identifies endpoints in Morgans. Chromosome and sample labels must agree between files. The order of people in a pair may differ. If either file uses family-qualified IDs, supply the matching PLINK pedigree via `--fam cohort.fam`. The command resolves both files against the pedigree and fails on ambiguous or unknown names. Without a pedigree, nonempty inputs with no common pair and chromosome produce a prominent warning.
 
 For recall, find the inferred segment with the largest overlap on the same chromosome and pair and divide that overlap by the reference segment length. Precision reverses the roles. Equality passes the threshold. Any length counterpart may match. Different queries may match the same counterpart. `matches.tsv` gives the source line numbers, endpoints and individual decisions.
 

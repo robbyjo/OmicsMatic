@@ -70,6 +70,23 @@ class IbisUtilitiesTest {
         assertTrue(Files.readAllLines(dir.resolve("literal/coefficients.tsv")).get(1).startsWith("B:2\tA:3\t"));
     }
 
+    @Test void warnsOnDisjointSampleKeysAndRecoversBothDirectionsUsingFam() throws Exception {
+        var fam = write("ped.fam", "F X 0 0 0 -9\nG Y 0 0 0 -9\nH X 0 0 0 -9\n");
+        var ref = write("ref.txt", "iid1 iid2 chromosome start_cm end_cm\nF:X G:Y 3 10 20\n");
+        var obs = write("calls.txt", "iid1 iid2 chromosome start_cm end_cm\nY F:X 3 10 20\n");
+        assertEquals(0,run("evaluate","unmatched","--truth",ref.toString(),"--calls",obs.toString()),diagnostic);
+        assertTrue(diagnostic.contains("Zero common sample-pair") && diagnostic.contains("--fam"));
+        assertEquals(0,run("evaluate","matched","--truth",ref.toString(),"--calls",obs.toString(),"--fam",fam.toString()),diagnostic);
+        assertFalse(diagnostic.contains("Zero common"));
+        var rows=Files.readAllLines(dir.resolve("matched/metrics.tsv"));
+        assertTrue(rows.get(3).contains("[8,12)\t1\t1\t1.0"));
+        assertTrue(rows.get(7).contains("[8,12)\t1\t1\t1.0"));
+        var ambiguous=write("ambiguous.txt","iid1 iid2 chromosome start_cm end_cm\nX Y 3 10 20\n");
+        assertEquals(2,run("evaluate","ambiguous","--truth",ref.toString(),"--calls",ambiguous.toString(),"--fam",fam.toString()));
+        assertTrue(diagnostic.contains("Ambiguous sample label X"));
+        assertFalse(Files.exists(dir.resolve("ambiguous/metrics.tsv")));
+    }
+
     @Test void overlapUsesDirectionalDenominatorsAndAnySizeCounterpart() throws Exception {
         String header = "iid1 iid2 chromosome start_cm end_cm\n";
         var truth = write("truth.tsv",header+"B A 1 10 18\nA C 1 0 12\nA B 2 10 16\n");
