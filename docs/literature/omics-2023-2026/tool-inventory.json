@@ -40031,20 +40031,58 @@
     "name": "Numbat",
     "pattern": "(?<![A-Za-z0-9_])(?:Numbat)(?![A-Za-z0-9_])",
     "role": "Single-cell copy-number inference",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/NumbatCli.java",
+    "coverage_note": "Numbat infers copy-number changes and clones from single-cell RNA measurements. The original 1.4.2 workflow performs complete fits. Seven native commands cover phased pseudobulk, allele phase and segmentation, joint genotype and clone probabilities, cluster composition and genomic concordance.",
     "paper_count": 1,
     "papers": [
       "P117"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/NumbatCli.java",
+    "implementation_scope": "Numbat infers copy-number changes and clones from single-cell RNA measurements. The original 1.4.2 workflow performs complete fits. Seven native commands cover phased pseudobulk, allele phase and segmentation, joint genotype and clone probabilities, cluster composition and genomic concordance.",
+    "validation_note": "Supply one specimen's integer counts, diploid expression reference and phased alleles with matching barcodes, chromosome labels and genome build. Inspect fit-status.tsv and the final iteration. An original R baseline fallback warning means the fit used a different expression baseline; check the reported normalization and sensitivity. A no_final_fit outcome can follow loss of all CNVs or clones. Retain that outcome and investigate the original threshold warnings. A joint probability sum can exceed one by a few parts in a trillion from floating-point accumulation. Inspect the recorded tolerance and preserve the underlying values. Retain in-memory priors or full-precision source objects when comparing exact posteriors. Reloading a very small prior from the original TSV changed amplification log evidence by 3.223 in 173 cells at segment 10a while classifications stayed the same. Keep empty-cluster fractions undefined and include Other cells in known denominators. Compare one specimen per interval table using inclusive coordinates and an appropriate gap mask. Whole-genome overlap and targeted marker agreement answer different questions. SKIP3 identifies unavailable inputs or runtime. FAIL2 identifies invalid data or an analysis failure.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "superseded_coverage_notes": [
+      "Additional software identified during full-text/code-link completeness review; integration and independent validation pending."
+    ],
+    "public_commands": [
+      "numbat allele-bulk",
+      "numbat allele-hmm",
+      "numbat allele-segment",
+      "numbat joint-posterior",
+      "numbat clone-posterior",
+      "numbat clone-composition",
+      "numbat compare-calls",
+      "numbat original"
+    ],
+    "native_commands": [
+      "numbat allele-bulk",
+      "numbat allele-hmm",
+      "numbat allele-segment",
+      "numbat joint-posterior",
+      "numbat clone-posterior",
+      "numbat clone-composition",
+      "numbat compare-calls"
+    ],
+    "upstream_commands": [
+      "numbat original"
+    ],
+    "current_qualification": "docs/literature/numbat/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/numbat/README.md",
+    "source_role_qualification": "docs/literature/numbat/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P117": "P117 reports Numbat 2.6. Its release history has no matching version, and its notebook loads an already fitted object. All 48 printed class counts and 44 defined fractions reproduced. The atlas independently confirmed the 24 cluster denominators, with 1,193 cells in the general embedding and 511 in the focused subset. The donor's original phased inputs and per-cell clone assignments were unavailable."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "mendelvar",

@@ -1,3 +1,17 @@
+# Numbat single-cell copy-number and clone inference
+
+250 papers · 586 named tools · 369 validated families (127 native, 242 upstream) · 3,010 of 3,010 uses reviewed · 196 missing labels.
+
+Numbat infers copy-number changes and clones from single-cell RNA measurements. The original 1.4.2 workflow performs complete fits. Seven native commands cover phased pseudobulk, allele phase and segmentation, joint genotype and clone probabilities, cluster composition and genomic concordance. The two-iteration genome-wide ATC2 fit reproduced 20 original tables and eight figures for 173 cells and five clones. Across 50 profiles, native genomic concordance matched Numbat and GenomicRanges for 1,804 base counts, 1,130 finite rates and 223 undefined rates. The method publication's five paired myeloma WGS and RNA tracks gave figure-derived pooled precision 0.996 and recall 0.959 at about 0.93 Mb per pixel. The archived notebook stores precision 0.992 and 0.983 for the same displayed expression. Both outputs give recall 0.954. P117 reports Numbat 2.6. Its release history has no matching version, and its notebook loads an already fitted object. All 48 printed class counts and 44 defined fractions reproduced. The atlas independently confirmed the 24 cluster denominators, with 1,193 cells in the general embedding and 511 in the focused subset. The donor's original phased inputs and per-cell clone assignments were unavailable.
+
+**Warnings and required actions**
+
+Supply one specimen's integer counts, diploid expression reference and phased alleles with matching barcodes, chromosome labels and genome build. Inspect fit-status.tsv and the final iteration. An original R baseline fallback warning means the fit used a different expression baseline; check the reported normalization and sensitivity. A no_final_fit outcome can follow loss of all CNVs or clones. Retain that outcome and investigate the original threshold warnings. A joint probability sum can exceed one by a few parts in a trillion from floating-point accumulation. Inspect the recorded tolerance and preserve the underlying values. Retain in-memory priors or full-precision source objects when comparing exact posteriors. Reloading a very small prior from the original TSV changed amplification log evidence by 3.223 in 173 cells at segment 10a while classifications stayed the same. Keep empty-cluster fractions undefined and include Other cells in known denominators. Compare one specimen per interval table using inclusive coordinates and an appropriate gap mask. Whole-genome overlap and targeted marker agreement answer different questions. SKIP3 identifies unavailable inputs or runtime. FAIL2 identifies invalid data or an analysis failure.
+
+[Command and comparison results](../../literature/numbat/README.md)
+
+---
+
 # REViewer repeat pileups and manual review
 
 250 papers · 586 named tools · 368 validated families (127 native, 241 upstream) · 3,010 of 3,010 uses reviewed · 197 missing labels.

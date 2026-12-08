@@ -55368,12 +55368,18 @@
         "version_reported_near_name": "2.6",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "469cd1a97abd41b5ca3f94ed4c335c4b7d919a8b4432607e95fadc9b4986f5f7",
-        "use_summary": "Numbat inferred somatic copy-number changes and assigned clonal identities in adrenal single-cell RNA-seq data. The authors visualized clones across UMAP coordinates and anatomical compartments.",
+        "use_summary": "Used Numbat to infer copy-number clones from expression and allelic evidence in one adult adrenal donor and mapped the clone assignments to two cell embeddings.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Somatic CNV analysis)",
-        "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+        "implementation_scope_note": "P117 reports Numbat 2.6. Its release history has no matching version, and its notebook loads an already fitted object. All 48 printed class counts and 44 defined fractions reproduced. The atlas independently confirmed the 24 cluster denominators, with 1,193 cells in the general embedding and 511 in the focused subset. The donor's original phased inputs and per-cell clone assignments were unavailable.",
         "source_role_qualification": {
-          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/numbat/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study",
+          "role": "Used Numbat to infer copy-number clones from expression and allelic evidence in one adult adrenal donor and mapped the clone assignments to two cell embeddings.",
+          "references": [
+            "CR68"
+          ],
+          "reported_version": "2.6",
+          "comparison_version": "1.4.2"
         }
       },
       {
