@@ -197,6 +197,30 @@ final class DellyOriginal {
         process(List.of(bcftools.toString(),"query","-l",bcf.toString()),out,stage.resolve("query.log"),timeout);
         return Files.readAllLines(out);
     }
+
+    /** BCFtools returns a dot for a missing INFO value, including an unpopulated flag. */
+    static void checkUnfilteredSomaticRecords(BufferedReader records) throws IOException {
+        for (String line; (line = records.readLine()) != null;) {
+            String[] fields = line.split("\t", -1);
+            if (fields.length != 4) throw new IOException("Could not inspect somatic filter annotations");
+            var populated = new ArrayList<String>();
+            if (!fields[2].equals(".")) populated.add("SOMATIC");
+            if (!fields[3].equals(".")) populated.add("RDRATIO");
+            if (!populated.isEmpty()) {
+                throw new IOException("Record " + fields[0] + ":" + fields[1] + " already carries INFO/"
+                    + String.join(" and INFO/", populated) + " written by a somatic filter. "
+                    + "DELLY 0.7.6 requires the original unfiltered discovery or genotyping BCF as --input");
+            }
+        }
+    }
+
+    private static void requireUnfilteredSomaticInput(Path input, Path bcftools, Path stage, long timeout) throws Exception {
+        Path annotation = stage.resolve("somatic-info.tsv");
+        process(List.of(bcftools.toString(), "query", "--allow-undef-tags", "-f",
+            "%CHROM\t%POS\t%INFO/SOMATIC\t%INFO/RDRATIO\n", input.toString()),
+            annotation, stage.resolve("somatic-info.log"), timeout);
+        try (var rows = Files.newBufferedReader(annotation)) { checkUnfilteredSomaticRecords(rows); }
+    }
     static boolean noDiscovery(Path log) throws IOException {
         boolean empty=false, done=false;
         try(var in=Files.newBufferedReader(log)) {
@@ -284,6 +308,7 @@ final class DellyOriginal {
                 numeric(cmd,o,"min-alt-fraction","-a",false,0,1);
                 numeric(cmd,o,"min-genotyped-fraction","-r",false,0,1);
                 if(mode.equals("somatic")) {
+                    requireUnfilteredSomaticInput(input,bcftools,stage,timeout);
                     for(String key:List.of("min-gq","deletion-ratio","duplication-ratio")) if(o.containsKey(key)) throw new IOException("--"+key+" is for germline filtering");
                     var roles=roles(file(o,"samples"));
                     if(!expected.containsAll(roles.keySet())) throw new IOException("A tumor/control ID does not occur among the BCF samples: "+expected);

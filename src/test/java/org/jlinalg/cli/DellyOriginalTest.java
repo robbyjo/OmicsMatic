@@ -11,6 +11,23 @@ import org.junit.jupiter.api.io.TempDir;
 class DellyOriginalTest {
     @TempDir Path tmp;
 
+    @Test void somaticInputAcceptsUnpopulatedAnnotations() throws Exception {
+        try (var rows = new BufferedReader(new StringReader("chr21\t100\t.\t.\nchr21\t200\t.\t.\n"))) {
+            assertDoesNotThrow(() -> DellyOriginal.checkUnfilteredSomaticRecords(rows));
+        }
+    }
+
+    @Test void somaticInputIdentifiesEachPopulatedOutputAnnotation() {
+        for (String[] example : new String[][]{{"1", ".", "INFO/SOMATIC"}, {".", "0", "INFO/RDRATIO"}, {"1", "1.05", "INFO/SOMATIC and INFO/RDRATIO"}}) {
+            try (var rows = new BufferedReader(new StringReader("chr21\t100\t.\t.\nchr21\t200\t" + example[0] + "\t" + example[1] + "\n"))) {
+                IOException error = assertThrows(IOException.class, () -> DellyOriginal.checkUnfilteredSomaticRecords(rows));
+                assertTrue(error.getMessage().contains("chr21:200"));
+                assertTrue(error.getMessage().contains(example[2]));
+                assertTrue(error.getMessage().contains("unfiltered discovery or genotyping BCF"));
+            } catch (IOException error) { throw new AssertionError(error); }
+        }
+    }
+
     @Test void multipleRoleControlsAndStrictMembership() throws Exception {
         Path p=tmp.resolve("roles.tsv");
         Files.writeString(p,"sample_id\trole\nt\ttumor\nn1\tcontrol\nn2\tcontrol\n");
