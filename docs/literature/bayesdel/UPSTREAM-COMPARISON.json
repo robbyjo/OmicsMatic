@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "jar_sha256": "165f897bb4b3107a738a3905aeba54d626efe4f764fd3d1cdfce02045b5ae80e",
+  "vep": "115.2",
+  "plugin": "45a35485281f17d39e0e86137c75a15ed85a8d8d",
+  "input_vcf_sha256": "97cdd547136584fc9926a409f6b8388e77177b1bf851ba207e0deaa20b64c34b",
+  "sources": [
+    {
+      "name": "BayesDel.pm",
+      "url": "https://raw.githubusercontent.com/Ensembl/VEP_plugins/45a35485281f17d39e0e86137c75a15ed85a8d8d/BayesDel.pm",
+      "bytes": 4501,
+      "sha256": "f953f6cddacb19cbb2a88a51034d2ced83e861c141ac9a01a7538e86f81e8baa"
+    },
+    {
+      "name": "chr13.fa.gz",
+      "url": "https://ftp.ensembl.org/pub/grch37/release-115/fasta/homo_sapiens/dna/Homo_sapiens.GRCh37.dna.chromosome.13.fa.gz",
+      "bytes": 29198006,
+      "sha256": "5b45240a317f204f6024eee59d79cbb979f93442fbaec6417d22269ed5f041f4"
+    },
+    {
+      "name": "chr13.gff3.gz",
+      "url": "https://ftp.ensembl.org/pub/grch37/release-115/gff3/homo_sapiens/Homo_sapiens.GRCh37.87.chromosome.13.gff3.gz",
+      "bytes": 603386,
+      "sha256": "5ad08fbe8fa9705071f7a27ffeed15456148b3b5c0bdceaa74aeb5170ad8a52e"
+    }
+  ],
+  "profiles": {
+    "addAF": {
+      "variant_records": 1146,
+      "unique_alternates": 3162,
+      "transcript_consequences": 6071,
+      "author_score_cells_identical": 6071,
+      "score_source_sha256": "c0a8d93b34d779ccd8ec2dad559361a4f43bf8fe9eb7f085e69bf804cb9ea3a9",
+      "annotations_sha256": "0019e62880106772a125b8eb07a27d89b65e481a1dbe20a3a027868194fab38b",
+      "original_vcf_sha256": "c36e9382154542623b50085c31b10e67716c36dc44c68444b4f4884027cb934f",
+      "packaged_vcf_sha256": "cf5b451a2a4bb3b08f30ba4f39c6a254e97ef149a09c7bbdcc589f229fc10dc1"
+    },
+    "noAF": {
+      "variant_records": 1146,
+      "unique_alternates": 3162,
+      "transcript_consequences": 6071,
+      "author_score_cells_identical": 6071,
+      "score_source_sha256": "9c0d5208c9bb5e33410575883ae975a0fa3ca9c39e0cbaedd60305e915a7727d",
+      "annotations_sha256": "282446c97a8fccb1cb5e4c926269603099ce4bd68db3647f7c3023eba98afc4d",
+      "original_vcf_sha256": "f927ef12cc5da4861784f85c6e8d70304f610f5944a8008ee9c44499293f2412",
+      "packaged_vcf_sha256": "1c9e80364af34d8f0eff39443294e0d7e7441731c21abe15741c507f402484d0"
+    }
+  },
+  "method": "Compared all records by allele number, REF/ALT, feature, consequence and exact score text, retaining duplicate entries. Source scores were independently read from original tabix-compatible text."
+}
