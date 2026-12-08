@@ -33,6 +33,8 @@ For previously harmonized data, replace the target, reference and metadata optio
 
 On chromosome 22 the Java and upstream programs agreed at every saved marker posterior for a Ranis individual (7,454 sites, one called segment) and a Shimao individual (13,168 sites, no called segments). Both used the full 5,008 phased reference haplotypes. The diploid genotype model and the read-count model each agreed at every one of the 7,454 Ranis sites in a separate 64-reference-person comparison. Those read counts represent the two called alleles per EIGENSTRAT genotype. These are chromosome-level implementation checks on the deposited genotypes.
 
+The upstream caller was also rerun across all 22 autosomes for seven individuals. For the five Shimao genomes, the original deposited genotypes reproduced all 45 published summaries within 0.000001 cM using more than 50 SNPs per cM. The two Ranis-study genomes in the alternate release reproduced one of eight plotted length classes within 2 cM. [Paper data, comparisons and limitations](PAPERS.md) · [Primary study verification](STUDY-PRIMARY.json)
+
 In the authors' independent ancient Levant vignette, both input paths reproduced the original saved posteriors and endpoints. I1178 had a 23.490897 cM segment with 64 reference individuals and a 26.098901 cM segment with all 2,504 reference individuals. I0644 had zero called segments on the comparison chromosome. The results illustrate why the reference sample count belongs with every reported interval. [Validation metrics](NATIVE-RESULTS.json) · [Postprocessing and population-size comparisons](METHOD-COMPARISON.json)
 
 ## Warnings and required actions
