@@ -2,6 +2,9 @@
 package org.jlinalg.cli;
 
 import htsjdk.tribble.readers.TabixReader;
+import htsjdk.tribble.index.tabix.TabixFormat;
+import htsjdk.tribble.index.tabix.TabixIndex;
+import htsjdk.tribble.util.LittleEndianInputStream;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -80,7 +83,7 @@ final class Vest4Table {
         try {return new BufferedReader(new InputStreamReader(new GZIPInputStream(raw),StandardCharsets.UTF_8));}
         catch (IOException ex) {raw.close();throw ex;}
     }
-    static Map<Key,Site> lookup(String spec,String build,Map<Key,Hit> hits,Map<String,String> hashes) throws IOException {
+    static Map<Key,Site> lookup(String spec,String build,Map<Key,Hit> hits,Map<String,String> hashes,List<String> warnings) throws IOException {
         boolean old=build.equals("GRCh37");
         if (old && spec.contains("{chrom}")) throw new IOException("Supply a specific dbNSFP file or a combined table for GRCh37 secondary coordinates");
         Map<Key,Site> output=new LinkedHashMap<>();
@@ -107,8 +110,13 @@ final class Vest4Table {
                 if (line==null) throw new IOException("Empty dbNSFP table: "+file);
                 Columns c=new Columns(line.split("\t",-1),old);
                 Path index=Path.of(file+".tbi");
+                boolean useIndex=false;
                 if (!old && Files.isRegularFile(index)) {
                     hashes.put(index.toString(),FollowupSupport.hash(index));
+                    useIndex=matchesAxis(index,c);
+                    if (!useIndex) warnings.add("The tabix index for "+file+" uses another column or coordinate convention. Read the full table on its GRCh38 columns. For indexed lookup rebuild the tabix index on the one-based primary chromosome and position columns.");
+                }
+                if (useIndex) {
                     indexed(file,index,c,entry.getValue(),output,slots);
                 } else {
                     while ((line=reader.readLine())!=null) {
@@ -118,6 +126,19 @@ final class Vest4Table {
             }
         }
         return output;
+    }
+    private static boolean matchesAxis(Path index,Columns c) throws IOException {
+        // Read only the TBI header. The query reader loads its full bin index separately.
+        try (var data=new LittleEndianInputStream(new GZIPInputStream(Files.newInputStream(index)))) {
+            if (data.readInt()!=TabixIndex.MAGIC_NUMBER) throw new IOException("Invalid tabix index: "+index);
+            data.readInt(); // number of reference sequences
+            int flags=data.readInt();
+            int sequenceColumn=data.readInt();
+            int startColumn=data.readInt();
+            int endColumn=data.readInt();
+            return flags==TabixFormat.GENERIC_FLAGS && sequenceColumn==c.chrom()+1
+                    && startColumn==c.pos()+1 && (endColumn==0 || endColumn==startColumn);
+        }
     }
     private static void indexed(Path file,Path index,Columns c,Map<String,Map<Integer,List<Key>>> query,
                                 Map<Key,Site> output,long[] slots) throws IOException {

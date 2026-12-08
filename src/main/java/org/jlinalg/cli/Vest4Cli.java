@@ -59,7 +59,7 @@ final class Vest4Cli {
         var input=BayesDelInputs.read(path,build,(h,f,vcf)->filters.add(Select.read(h,f,vcf)));
         Map<String,String> hashes=new TreeMap<>();
         if (opts.containsKey("reference")) BayesDelInputs.reference(Path.of(opts.get("reference")),build,input.sites(),hashes);
-        var data=Vest4Table.lookup(FollowupSupport.required(opts,"dbnsfp"),build,input.sites(),hashes);
+        var data=Vest4Table.lookup(FollowupSupport.required(opts,"dbnsfp"),build,input.sites(),hashes,warnings);
         var statuses=new TreeMap<String,Integer>();
         long[] incomplete={0,0};
         try (var detail=VariantScoreAnalysis.output(dir,"transcripts.tsv","query_row","alt_index","id","chrom","pos","ref","alt","source_record",

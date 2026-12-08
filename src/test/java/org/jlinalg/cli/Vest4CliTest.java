@@ -40,6 +40,28 @@ class Vest4CliTest {
         assertTrue(Files.readString(root.resolve("all/WARNINGS.md")).contains("lack a score"));
     }
 
+    @Test void streamsAnotherAssemblyOrZeroBasedIndexAndUsesPrimaryContigAliases() throws IOException {
+        var query=file("queries","chrom\tpos\tref\talt\nchr11\t10\tA\tG\n");
+        var formats=List.of(new htsjdk.tribble.index.tabix.TabixFormat(0,5,6,6,'#',0),
+                new htsjdk.tribble.index.tabix.TabixFormat(htsjdk.tribble.index.tabix.TabixFormat.ZERO_BASED,1,2,2,'#',0),
+                new htsjdk.tribble.index.tabix.TabixFormat(0,1,2,2,'#',0));
+        for (int i=0;i<formats.size();i++) {
+            Path source=root.resolve("data"+i+".tsv.gz");
+            var index=new htsjdk.tribble.index.tabix.TabixIndexCreator(formats.get(i));
+            try (var bg=new htsjdk.samtools.util.BlockCompressedOutputStream(source.toFile())) {
+                bg.write(HEADER.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                int pos=i==0?2:i==1?11:10;
+                index.addFeature(new htsjdk.samtools.util.Interval("11",pos,pos),bg.getFilePointer());
+                bg.write(ROW.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                index.finalizeIndex(bg.getFilePointer()).write(Path.of(source+".tbi"));
+            }
+            String label="axis"+i;
+            assertEquals(0,run(label,query,source,"GRCh38","--aggregate","max"));
+            assertEquals("0.95",read(label,"annotations").get(0).get("aggregated_score"));
+            assertEquals(i<2,Files.readString(root.resolve(label+"/WARNINGS.md")).contains("another column or coordinate convention"));
+        }
+    }
+
     @Test void computesExplicitMaxMeanOnDistinctConsequencesAndKeepsSourceRowMultiplicity() throws IOException {
         Path q=file("q","chrom\tpos\tref\talt\n11\t10\tA\tG\n");
         Path db=file("db",HEADER+ROW+ROW);
