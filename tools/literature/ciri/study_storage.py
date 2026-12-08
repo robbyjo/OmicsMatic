@@ -143,10 +143,8 @@ def cleanup(commit):
             except OSError:continue
             assert not(value==str(STAGE) or value.startswith(str(STAGE)+"/")),proc.name
     allocated=512*sum(p.lstat().st_blocks for p in [STAGE,*STAGE.rglob("*")])
-    os.sync()
     before=shutil.disk_usage(STAGE.parent).free
     shutil.rmtree(STAGE)
-    os.sync()
     after=shutil.disk_usage(STAGE.parent).free
     assert not STAGE.exists() and sha(STORE/ARCHIVE)==receipt["archive_sha256"]
     save(STORE/"STUDY-CLEANUP.json",dict(status="PASS",publication_commit=commit,removed_root=str(STAGE),
