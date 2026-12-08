@@ -38,6 +38,12 @@ The condition table has `cell_id,condition` columns. The named contrast reports 
 
 `tissue concordant-de --input TABLE --out NEW` applies P009's rule to the SpaGE and Tangram t and p columns. A gene is selected when both p-values are below the study threshold and both t statistics have the same nonzero sign. [Source observations](PAPERS.md)
 
+## Numerical validation
+
+The final JAR reproduced all 53,744 directed edges in the 3,405-cell mouse tutorial and all 5,062 edges in the 320-cell subset. Across six interval settings, the largest absolute difference across 1,537,100 group, calibration and interval entries was 2.42 × 10⁻¹³. The 10-fold expression fit agreed across all 108,960 predictions within 5.78 × 10⁻¹⁵. For 32 genes, direct upstream and Java multiple-imputation testing agreed across 320 reported fields within 3.04 × 10⁻¹³ using the same pre-imputation random state. [Native comparisons](NATIVE-COMPARISON.json) · [Original software comparisons](ORIGINAL-COMPARISON.json)
+
+Coverage on held-out genes is a separate measurement. In the P009 mouse stratum, 13,925 of 17,304 eligible entries fell inside nominal 90% intervals (80.47% pooled, 80.60% fold-weighted). Seven mouse datasets and the two independent nested holdouts are described in the benchmark review. [Study profile and limitations](PAPERS.md) · [Mouse benchmarks](REVIEW.md)
+
 ## Warnings and required action
 
 - **Missing input, Python runtime or upstream source (exit 3).** Restore the file named in `WARNINGS.md`, select the installed runtime/source described in the original guide, and retry in a fresh output directory. Native commands use the project JAR. [Original runtime setup](ORIGINAL.md)
