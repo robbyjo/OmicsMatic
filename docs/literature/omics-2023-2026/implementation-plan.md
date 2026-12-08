@@ -1,3 +1,17 @@
+# RE2C correlated GWAS meta-analysis
+
+250 papers · 586 named tools · 367 validated families (127 native, 240 upstream) · 3,010 of 3,010 uses reviewed · 198 missing labels.
+
+RE2C combines allele-aligned GWAS estimates using their sampling-error correlation. Native Java implements the Lin–Sullivan fixed-effect analysis used by P123 with RE2C v1.0.6 and constructs correlation matrices from overlapping case/control counts. The companion original R v1.06 implementation also provides the calibrated heterogeneous-effect test. In two independently recovered disease GWAS panels, all 528 native numerical fields agreed with independent covariance solves and 627 source fields agreed exactly with direct RE2C. The Alzheimer’s/Parkinson’s studies shared 5,571 controls. Accounting for overlap reduced the fixed-effect significance count from three to two at P < 2.5 × 10⁻⁸. All eight rheumatoid arthritis/type 1 diabetes decisions agreed with published participant-level results, with the largest common odds-ratio difference of 0.0552. The public study tables yielded 311 matching lead-table entries, including repeated variants and all 11 reported heterogeneity calls. The Japanese nominal count is 25 in Table S7 and 24 in the manuscript. An exact rerun of the European meta-analysis requires the unavailable full original discovery inputs and the authors’ estimated error correlation. P243 cites Lin–Sullivan in a MAOS analysis and does not document RE2C execution.
+
+**Warnings and required actions**
+
+Align effect alleles, assemblies and effect scales first. Supply sampling-error correlation in the same study order as the effects. Genetic correlation is a different parameter. Omitted correlation assumes independence. For case/control overlap, verify counts and that shared participants have consistent case/control status. Use paired NA values for a missing study. Native output reports variance and standard error separately. Original LSse contains variance rounded to two decimals and can be zero. Distinguish the original calibrated RE2C P value from its intermediate unadjusted value and the fixed-effect test. Check excluded.tsv for variants with fewer than two observed studies. SKIP3 identifies an unavailable prerequisite. FAIL2 identifies invalid input or runtime failure.
+
+[Command and comparison results](../../literature/re2c/README.md)
+
+---
+
 # ExpansionHunter Denovo repeat discovery and candidate review
 
 250 papers · 586 named tools · 366 validated families (126 native, 240 upstream) · 3,010 of 3,010 uses reviewed · 199 missing labels.
@@ -3707,7 +3721,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | QUAST | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | RANN | 1 | missing | P051 uses RANN for spatial nearest-neighbor search. This search awaits qualification. |
 | RareEffect | 1 | native-subset-validated | RareEffect estimates gene heritability and variant effects using loss-of-function, missense and synonymous variants. Java prepares allele dosages, fits quantitative or binary traits, scores participants and summarizes the released estimates. The original SAIGE v1.5.2 workflows fit genes and calculate risk scores from PLINK genotypes. |
-| RE2C | 1 | missing | Source-specific Lin-Sullivan/sample-overlap behavior requires its own implementation and validation; independent-cohort inverse-variance meta-analysis is not equivalent. |
+| RE2C | 1 | native-subset-validated | RE2C combines allele-aligned GWAS estimates using their sampling-error correlation. Native Java implements the Lin–Sullivan fixed-effect analysis used by P123 with RE2C v1.0.6 and constructs correlation matrices from overlapping case/control counts. The companion original R v1.06 implementation also provides the calibrated heterogeneous-effect test. |
 | READ | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
 | RePlow | 1 | missing | A source-compatible implementation and original data comparison remain pending. |
 | REViewer | 1 | missing | A tested implementation of this paper's workflow remains pending. |

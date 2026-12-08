@@ -1,3 +1,17 @@
+# RE2C correlated GWAS meta-analysis
+
+250 papers · 586 named tools · 367 validated families (127 native, 240 upstream) · 3,010 of 3,010 uses reviewed · 198 missing labels.
+
+RE2C combines allele-aligned GWAS estimates using their sampling-error correlation. Native Java implements the Lin–Sullivan fixed-effect analysis used by P123 with RE2C v1.0.6 and constructs correlation matrices from overlapping case/control counts. The companion original R v1.06 implementation also provides the calibrated heterogeneous-effect test. In two independently recovered disease GWAS panels, all 528 native numerical fields agreed with independent covariance solves and 627 source fields agreed exactly with direct RE2C. The Alzheimer’s/Parkinson’s studies shared 5,571 controls. Accounting for overlap reduced the fixed-effect significance count from three to two at P < 2.5 × 10⁻⁸. All eight rheumatoid arthritis/type 1 diabetes decisions agreed with published participant-level results, with the largest common odds-ratio difference of 0.0552. The public study tables yielded 311 matching lead-table entries, including repeated variants and all 11 reported heterogeneity calls. The Japanese nominal count is 25 in Table S7 and 24 in the manuscript. An exact rerun of the European meta-analysis requires the unavailable full original discovery inputs and the authors’ estimated error correlation. P243 cites Lin–Sullivan in a MAOS analysis and does not document RE2C execution.
+
+**Warnings and required actions**
+
+Align effect alleles, assemblies and effect scales first. Supply sampling-error correlation in the same study order as the effects. Genetic correlation is a different parameter. Omitted correlation assumes independence. For case/control overlap, verify counts and that shared participants have consistent case/control status. Use paired NA values for a missing study. Native output reports variance and standard error separately. Original LSse contains variance rounded to two decimals and can be zero. Distinguish the original calibrated RE2C P value from its intermediate unadjusted value and the fixed-effect test. Check excluded.tsv for variants with fewer than two observed studies. SKIP3 identifies an unavailable prerequisite. FAIL2 identifies invalid input or runtime failure.
+
+[Command and comparison results](../../literature/re2c/README.md)
+
+---
+
 # ExpansionHunter Denovo repeat discovery and candidate review
 
 250 papers · 586 named tools · 366 validated families (126 native, 240 upstream) · 3,010 of 3,010 uses reviewed · 199 missing labels.
@@ -5957,7 +5971,7 @@ Nature Genetics · 2026-09-07 · [DOI](https://doi.org/10.1038/s41588-026-02741-
 | METAL | Perform fixed-effects GWAS meta-analysis after genome-build, strand and variant QC. | Methods / GWAS meta-analysis |
 | Minimac | Estimated haplotypes using SHAPEIT4 and imputed untyped variants using Minimac4 with an in-house Japanese whole-genome reference panel of 11, 754 individuals. | Methods / QC and imputation in the Japanese datasets |
 | PLINK 2 | Calculates KING kinship in PLINK 2, excluding duplicates above 0.354 during Japanese sample QC and relatives above 0.0884 for the separate HLA analysis. | Methods / QC and imputation in the Japanese datasets |
-| RE2C | Used the Lin-Sullivan method in RE2Cv1.0.6 for GWAS meta-analysis of studies with overlapping samples. | Methods / GWAS meta-analysis |
+| RE2C | Used the Lin–Sullivan fixed-effect method in RE2C v1.0.6 to combine multiple sclerosis GWAS associations from two European studies with overlapping samples. | Methods / GWAS meta-analysis |
 | REGENIE | Ran REGENIE 3.3 MS case-control association in the selected UKB white-British cohort with age, sex and ten PCs after stated sample/variant and imputation QC. | Methods / UK Biobank |
 | SAIGE | Used SAIGE0.45 GLMMs for Japanese multiple-sclerosis GWAS and SAIGE1.0.7 for Genomics England European-ancestry analysis,adjusting for age,sex and ten PCs. | Methods / GWAS of the Japanese datasets |
 | Scanpy | Used Scanpy 1.9.8 for 10,000-count normalization/log1p, 3,000 shared HVGs, PCA, reported Harmony integration and UMAP based on 30 adjusted PCs before manual PBMC annotation. | Methods / Manual annotation of PBMC scRNA-seq data |

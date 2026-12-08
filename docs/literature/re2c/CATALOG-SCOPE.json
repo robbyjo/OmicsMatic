@@ -1,0 +1,71 @@
+{
+  "evidence_commit": "378d83f0988b4ccafbbf25cb279e0fd47cebef2d",
+  "evidence_sha256": {
+    "BUILD.json": "9d57fae05674e39de93b685830f5eea062d26bc439edce1316536469ca7a4039",
+    "NATIVE-COMPARISON.json": "70d478077182ed1ad207991e13c427ce561e1b60b7b9759f71b29884ce232ff5",
+    "ORIGINAL-COMPARISON.json": "3a7dfcfc221a323c790e28a054392e87182061a0c9b461a52c9b2669a3951718",
+    "ORIGINAL-DIAGNOSTICS.json": "69b425ca96761603bcbed6d279850e4650e52442e233f43a364af95179869618",
+    "ORIGINAL-INPUTS.json": "8d4a3eef4b06fb2dd8a831327c4188c5ed83366fe86c6e5b1daf25db7c3421f8",
+    "ORIGINAL-REFERENCES.json": "799323f254eeb8b1d58fa5dc757c0fd929519be1d53c8cc41214d422bbc11325",
+    "ORIGINAL-RETENTION.json": "22cebeb44689cf0fdd409ceb6cebd0231fa7c4d9637045b65763d72bd5873280",
+    "ORIGINAL-RUNTIME.json": "0415758b688bdfd5495725a5fc4ecfe744207406dfe5ec0522014eb10e6eacce",
+    "ORIGINAL.md": "18873e2528c9b940eff8c32bccc6bb05feac03a422582b9c80ae362e88b52ff4",
+    "PAPERS.md": "2fdf198c86c1ddb151e82a1fd8c684989da6179224d04da829c4ebece4d8b7b5",
+    "README.md": "d1f99cd4ff04a0b388e098a1e9c98897d7433be60e04327ccbafa5946875830e",
+    "REVIEW-DIRECT.json": "9ec0fd49850d56b9d04adaeb221c21045c75a04a8e214e55d3d067416f8eed62",
+    "REVIEW-PACKAGE.json": "8ddcef60705fa7d6455a9fd31764a55f1eb64c4010fc03a1da8ecf7d61028be3",
+    "REVIEW-REFERENCES.json": "c59521dcdca42e98e1ed71d6a797caa889bd66ccfdcdd8e023fd04d8f2cceb10",
+    "REVIEW-RETENTION.json": "d0d37c98bed8899b02603319e22b1432f64360ec1e2dd10a50ea31c7c7158041",
+    "REVIEW.md": "b3664e08d95c1bdb5ef8002f3d9c8e5699b5dafd324d793db7d0d4bbe5327bb5",
+    "SOURCE-ROLES.json": "102a731ef1ce062c9c58e120dd8422e47213917cf9f473a6235736cda488f3e1",
+    "STUDY-PACKAGE.json": "18b48f394bcc163b0c9640e16b51c363560c7b47487721d50f9e448335c43af0",
+    "STUDY-PRIVATE-RETENTION.json": "62c88b92580486bf59ef56fa1406869dddae1a5c8b1a996d7f0e47ed42411fb3",
+    "STUDY-PUBLISHED.json": "5f8b1d37cb9c4df3074715755da8046d405afedb15f9f09352d150f214c3bae7",
+    "STUDY-REFERENCES.json": "10ce5738c93f71218e316a42c6b7b77c56589ebaefa0a21fdcd58427eb03366f",
+    "STUDY-SOURCES.json": "2ef20e3cc12a55de7a5f791e757258c360000c1bbacc10b06168a038a0f3e4d7"
+  },
+  "source_commit": "456acbe3f5edb3b333ccedd18457c65086ba5044",
+  "jar_sha256": "8c944c3de4852f8889b208b5c0214064594aa00b795eea68b0c68de7272958be",
+  "jar_bytes": 253395160,
+  "public_commands": [
+    "re2c lin-sullivan",
+    "re2c overlap-correlation",
+    "re2c original"
+  ],
+  "native_commands": [
+    "re2c lin-sullivan",
+    "re2c overlap-correlation"
+  ],
+  "upstream_commands": [
+    "re2c original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3010,
+    "reviewed_uses": 3010,
+    "pending_uses": 0,
+    "scoped_families": 367,
+    "native": 127,
+    "upstream": 240,
+    "missing_labels": 198,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "0889db14e4b73cf07eac09cb128196625566e25b",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P123"
+  ],
+  "new_observations": 0,
+  "newly_reviewed_paper_uses": [],
+  "implementation_scope": "RE2C combines allele-aligned GWAS estimates using their sampling-error correlation. Native Java implements the Lin–Sullivan fixed-effect analysis used by P123 with RE2C v1.0.6 and constructs correlation matrices from overlapping case/control counts. The companion original R v1.06 implementation also provides the calibrated heterogeneous-effect test.",
+  "required_actions": "Align effect alleles, assemblies and effect scales first. Supply sampling-error correlation in the same study order as the effects. Genetic correlation is a different parameter. Omitted correlation assumes independence. For case/control overlap, verify counts and that shared participants have consistent case/control status. Use paired NA values for a missing study. Native output reports variance and standard error separately. Original LSse contains variance rounded to two decimals and can be zero. Distinguish the original calibrated RE2C P value from its intermediate unadjusted value and the fixed-effect test. Check excluded.tsv for variants with fewer than two observed studies. SKIP3 identifies an unavailable prerequisite. FAIL2 identifies invalid input or runtime failure.",
+  "paper_notes": {
+    "P123": "The public study tables yielded 311 matching lead-table entries, including repeated variants and all 11 reported heterogeneity calls. The Japanese nominal count is 25 in Table S7 and 24 in the manuscript. An exact rerun of the European meta-analysis requires the unavailable full original discovery inputs and the authors’ estimated error correlation. P243 cites Lin–Sullivan in a MAOS analysis and does not document RE2C execution."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
