@@ -1,0 +1,18 @@
+# Native metilene region and CpG statistics
+
+Use complete, per-sample methylation fractions to test a fixed set of genomic intervals or individual CpGs. Each command writes the headerless ten-column `calls.tsv`, test counts in `summary.tsv`, and the operation manifest. To discover new methylation regions by segmentation, use `original-discover`. [Tool and workflows](README.md)
+
+```sh
+java -jar omicsmatic.jar metilene region-stats --matrix fractions.tsv --group-a tumor --group-b normal --regions windows.bed --adjust bonferroni --min-diff 0 --out windows-out
+java -jar omicsmatic.jar metilene cpg-stats --matrix fractions.tsv --group-a tumor --group-b normal --adjust bh --min-diff 0.1 --out cpg-out
+```
+
+**Input and eligibility.** Matrix columns begin with chromosome and one-based position, followed by sample fractions in [0,1]. Group names select header prefixes. Chromosomes must form contiguous blocks, with strictly increasing positions. BED starts are zero-based and ends are exclusive. The region command preserves input interval order, supports overlaps, and records the number of intervals without eligible CpGs. It tests each nonempty interval. The CpG command tests each eligible site. Both accept plain text or gzip-compressed input with a `.gz` extension.
+
+**Output.** Columns give chromosome, BED start, BED end, adjusted p-value, mean group A minus mean group B, CpG count, Mann–Whitney p-value, two-dimensional Kolmogorov–Smirnov p-value, group A mean, and group B mean. CpG results use a period for the inapplicable two-dimensional statistic. The adjusted p-value uses the two-dimensional test for regions and the Mann–Whitney test for CpGs. Bonferroni is the default. All eligible tests enter the correction before the minimum absolute effect filter. The default effect threshold is 0.1. Use `--min-diff 0` to retain all tests.
+
+**Method.** The region calculation pools sample fractions with their genomic coordinates and compares the maximum difference in empirical quadrant probabilities about the observed points in each group. A position sweep and counts indexed by methylation rank evaluate ties on the quadrant boundaries. The Mann–Whitney calculation averages tied ranks, truncates the smaller U statistic and uses the release’s discrete lower tail for groups with at most 13 observations each. Larger tests use the release’s normal approximation. At sizes where metilene 0.2-8’s unsigned 32-bit variance product would overflow, Java computes the variance in double precision and writes a warning. Native results retain double precision. [Metilene method paper](https://genome.cshlp.org/content/26/2/256) · [Original user guide](https://legacy.bioinf.uni-leipzig.de/Software/metilene/Manual/)
+
+**Missing values.** A missing fraction in a candidate site stops the native analysis and identifies its coordinate. With `--missing drop-site`, the entire site is removed from both groups. The manifest and warning record the choice. For the original version’s beta imputation, run `original-regions` or `original-cpg`. A failed run writes a status and recovery advice. Re-run into a new output directory.
+
+**Verification.** The comparison driver runs the selected original executable and the packaged Java command on the same human methylation matrix and BED. It compares call keys, CpG counts, means, effects, raw tests and adjusted p-values at the original output precision. The focused tests additionally compare the position sweep with exhaustive boundary assignments and exercise overlapping intervals, missing sites and chromosome endpoints. [Comparison driver](../../../tools/literature/metilene/qualify_native_stats.py) · [Field comparator](../../../tools/literature/metilene/compare_native_calls.py)
