@@ -1,0 +1,106 @@
+{
+  "status": "PASS_PUBLISHED_OUTPUT_AUDIT",
+  "paper": "P227",
+  "doi": "10.1016/j.ajhg.2024.06.017",
+  "repository": "https://github.com/tvdStichele/interval_misexpression_manuscript",
+  "commit": "dbedae20b640a22c7c394a2bbc16be08505db698",
+  "study_version": "STAR-Fusion 1.10.1; a separate FusionInspector version was not stated.",
+  "notebooks": {
+    "select_rna_id_for_star_fusion": {
+      "path": "7_mech_dissect/4_tx_fusion/max_sensitivity/select_rna_id_for_star_fusion.ipynb",
+      "sha256": "3a7336847ccf70fc876676ad8c270c0075dd8920f00b13ca7f147a952c075430",
+      "counts": {
+        "Number of RNA IDs": 92
+      }
+    },
+    "filter_star_fusion_max_sensitivity": {
+      "path": "7_mech_dissect/4_tx_fusion/max_sensitivity/filter_star_fusion_max_sensitivity.ipynb",
+      "sha256": "61f0e0c1231b32fd8d0f46023b2b15e338e2dc549e5504f8bfbdf887cd5b35b3",
+      "counts": {
+        "Number of different fusion gene pairs": 15,
+        "Number of different types of fusion event": 21,
+        "Number of misexpression-associated SVs in cis to fusion event": 24,
+        "Number of misexpression-associated SVs with consistent fusion events": 22,
+        "Number of variant IDs where all carriers have a low evidence fusion": 22,
+        "Number of fusion IDs where all carriers have a low evidence fusion": 17,
+        "Number of fusion genes involving a misexpressed gene": 12,
+        "Number of fusion transcripts": 12,
+        "Number of RNA IDs for stringent STAR fusion filtering": 14
+      }
+    },
+    "filter_star_fusion_stringent": {
+      "path": "7_mech_dissect/4_tx_fusion/stringent/filter_star_fusion_stringent.ipynb",
+      "sha256": "03bcfed626d7b1a523da7769dd7160b811e98aecf8d28339171dff0e057b6ed1",
+      "counts": {
+        "Number of RNA IDs": 14,
+        "Number of misexpression-associated SVs in cis to fusion event": 16,
+        "Number of misexpression-associated SVs with consistent fusion events": 16,
+        "Number of different fusion gene pairs (stringent QC)": 10,
+        "Number of different types of fusion event (stringent QC)": 12,
+        "Number of variant IDs where all carriers have a high evidence fusion": 16,
+        "Number of fusion IDs where all carriers have a high evidence fusion": 12,
+        "Number of different fusion gene pairs (stringent QC) in cis to variant": 10,
+        "Total number of transcript fusion candidate variants": 16
+      }
+    },
+    "gas7_myh1_example": {
+      "path": "7_mech_dissect/4_tx_fusion/examples/gas7_myh1_example.ipynb",
+      "sha256": "e3360b44d3fef54e112b6d156a30a7a9394a013e3d0bcda1416dc8aace2056b4",
+      "counts": {
+        "Number of amino acids in new protein": 1664,
+        "Total residues left": 61,
+        "Total residues right": 1603
+      }
+    }
+  },
+  "published": {
+    "discovery_pairs": 12,
+    "high_pairs": 10,
+    "low_pairs": 2,
+    "high_deletion_pairs": 7,
+    "high_duplication_pairs": 3,
+    "example_predicted_residues": 1664,
+    "s14_sashimi_panels": 4,
+    "s14_deletion_panels": 2,
+    "s14_duplication_panels": 2
+  },
+  "supplemental_sheet_titles": [
+    [
+      "Table S1",
+      "List of 129 inactive genes correlated with any biological or technical covariate. "
+    ],
+    [
+      "Table S2",
+      "List of 8650 inactive genes"
+    ],
+    [
+      "Table S3",
+      "82 gene-level features used for comparing misexpressed and non-misexpressed genes "
+    ],
+    [
+      "Table S4",
+      "Protein-coding and lncRNA genes across different gene sets "
+    ],
+    [
+      "Table S5",
+      "Genetic variant enrichment results across all 700 enrichments tests"
+    ],
+    [
+      "Table S6",
+      "Enrichment results for 5 different genomic scores comparing misexpression-associated and control SVs"
+    ],
+    [
+      "Table S7",
+      "23 regulatory features used for comparison of misexpression-associated and control SVs "
+    ],
+    [
+      "Table S8",
+      "Enrichment results for 23 regulatory features comparing misexpression-associated and control SVs"
+    ]
+  ],
+  "source_keys": {
+    "discovery": "event ID across qualifying variants",
+    "validation": "variant ID with at least one qualifying exact event"
+  },
+  "data_limit": "RNA EGAD00001008015 and WGS EGAD00001008661 require access. Published figure, notebook and supplemental aggregates were checked; exact cohort call tables, RNA-carrier linkage and assayed negatives were unavailable."
+}
