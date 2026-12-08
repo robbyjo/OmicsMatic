@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "jar_sha256": "157e28c055e892e5ab7f36dde1820e55f802fe7094a1a575e17d99656ec6fccc",
+  "source_wheel": "popv 0.2.2",
+  "taxon": "Mus musculus",
+  "classifier_data": "GSE60361 measured cortex and hippocampal cells, with separate train/query splits per panel",
+  "classifier_reference": "PyPI 0.2.2 and notebook gitlink 47b42f52 CPU models, plus a sklearn 0.24.2 fold-subset check",
+  "vote_data": "Tabula Muris Senis held-out deposited calls from later models; votes freshly recomputed by popV 0.2.2",
+  "vote_classifiers": 8,
+  "graph_input_counts": {
+    "Spleen": {
+      "all_cells": 384,
+      "resolved_cells": 384,
+      "unresolved_cells": 0
+    },
+    "Lung": {
+      "all_cells": 513,
+      "resolved_cells": 407,
+      "unresolved_cells": 106
+    },
+    "Bone_Marrow": {
+      "all_cells": 1452,
+      "resolved_cells": 1452,
+      "unresolved_cells": 0
+    }
+  },
+  "cases": {
+    "binary-svm": {
+      "cells": 247,
+      "score_values": 494,
+      "exact_labels": 247,
+      "max_probability_error": 2.7755575615628914e-17,
+      "absolute_tolerance": 1e-10
+    },
+    "binary-rf": {
+      "cells": 247,
+      "score_values": 494,
+      "exact_labels": 247,
+      "max_probability_error": 0.0,
+      "absolute_tolerance": 1e-10
+    },
+    "regional-svm": {
+      "cells": 1200,
+      "score_values": 4800,
+      "exact_labels": 1200,
+      "max_probability_error": 2.220446049250313e-16,
+      "absolute_tolerance": 1e-10
+    },
+    "regional-rf": {
+      "cells": 1200,
+      "score_values": 4800,
+      "exact_labels": 1200,
+      "max_probability_error": 0.0,
+      "absolute_tolerance": 1e-10
+    },
+    "original-worker-svm": {
+      "cells": 134,
+      "score_values": 536,
+      "exact_labels": 134,
+      "max_probability_error": 2.220446049250313e-16,
+      "absolute_tolerance": 1e-10
+    },
+    "original-worker-rf": {
+      "cells": 134,
+      "score_values": 536,
+      "exact_labels": 134,
+      "max_probability_error": 0.0,
+      "absolute_tolerance": 1e-10
+    },
+    "notebook-svm": {
+      "cells": 401,
+      "score_values": 1604,
+      "exact_labels": 401,
+      "max_probability_error": 2.220446049250313e-16,
+      "absolute_tolerance": 1e-10
+    },
+    "notebook-rf": {
+      "cells": 401,
+      "score_values": 1604,
+      "exact_labels": 401,
+      "max_probability_error": 0.0,
+      "absolute_tolerance": 1e-10
+    },
+    "reduced-folds-svm": {
+      "cells": 302,
+      "score_values": 1208,
+      "exact_labels": 302,
+      "max_probability_error": 2.220446049250313e-16,
+      "absolute_tolerance": 1e-10
+    },
+    "Spleen-majority": {
+      "rows": 384,
+      "exact_fields_per_row": 2
+    },
+    "Spleen-vote": {
+      "rows": 384,
+      "exact_fields_per_row": 4
+    },
+    "Spleen-parent-0": {
+      "rows": 384,
+      "exact_fields_per_row": 1
+    },
+    "Spleen-parent-2": {
+      "rows": 384,
+      "exact_fields_per_row": 1
+    },
+    "Spleen-parent-7": {
+      "rows": 384,
+      "exact_fields_per_row": 1
+    },
+    "Lung-majority": {
+      "rows": 513,
+      "exact_fields_per_row": 2
+    },
+    "Lung-vote": {
+      "rows": 407,
+      "exact_fields_per_row": 4
+    },
+    "Lung-parent-0": {
+      "rows": 407,
+      "exact_fields_per_row": 1
+    },
+    "Lung-parent-2": {
+      "rows": 407,
+      "exact_fields_per_row": 1
+    },
+    "Lung-parent-7": {
+      "rows": 407,
+      "exact_fields_per_row": 1
+    },
+    "Bone_Marrow-majority": {
+      "rows": 1452,
+      "exact_fields_per_row": 2
+    },
+    "Bone_Marrow-vote": {
+      "rows": 1452,
+      "exact_fields_per_row": 4
+    },
+    "Bone_Marrow-parent-0": {
+      "rows": 1452,
+      "exact_fields_per_row": 1
+    },
+    "Bone_Marrow-parent-2": {
+      "rows": 1452,
+      "exact_fields_per_row": 1
+    },
+    "Bone_Marrow-parent-7": {
+      "rows": 1452,
+      "exact_fields_per_row": 1
+    }
+  }
+}
