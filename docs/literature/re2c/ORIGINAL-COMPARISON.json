@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "jar_sha256": "8c944c3de4852f8889b208b5c0214064594aa00b795eea68b0c68de7272958be",
+  "runs": 9,
+  "comparisons": [
+    {
+      "name": "published-cor",
+      "rows": 25,
+      "exact_numerical_fields": 200,
+      "threads": 1,
+      "correlation": "supplied",
+      "nonunit_RE2Cp": 12,
+      "p_star_below_5e_8": 3
+    },
+    {
+      "name": "published-id",
+      "rows": 25,
+      "exact_numerical_fields": 275,
+      "threads": 1,
+      "correlation": "identity",
+      "nonunit_RE2Cp": 12,
+      "p_star_below_5e_8": 3
+    },
+    {
+      "name": "published-parallel",
+      "rows": 25,
+      "exact_numerical_fields": 200,
+      "threads": 2,
+      "correlation": "supplied",
+      "nonunit_RE2Cp": 12,
+      "p_star_below_5e_8": 3
+    },
+    {
+      "name": "giant4",
+      "rows": 338,
+      "exact_numerical_fields": 3718,
+      "threads": 2,
+      "correlation": "identity",
+      "nonunit_RE2Cp": 30,
+      "p_star_below_5e_8": 13
+    },
+    {
+      "name": "giant4-cor",
+      "rows": 338,
+      "exact_numerical_fields": 2704,
+      "threads": 2,
+      "correlation": "supplied",
+      "nonunit_RE2Cp": 51,
+      "p_star_below_5e_8": 13
+    },
+    {
+      "name": "giant4-block",
+      "rows": 338,
+      "exact_numerical_fields": 2704,
+      "threads": 2,
+      "correlation": "supplied",
+      "nonunit_RE2Cp": 43,
+      "p_star_below_5e_8": 13
+    },
+    {
+      "name": "giant3",
+      "rows": 338,
+      "exact_numerical_fields": 2704,
+      "threads": 1,
+      "correlation": "supplied",
+      "nonunit_RE2Cp": 54,
+      "p_star_below_5e_8": 13
+    },
+    {
+      "name": "giant2",
+      "rows": 338,
+      "exact_numerical_fields": 3718,
+      "threads": 1,
+      "correlation": "identity",
+      "nonunit_RE2Cp": 20,
+      "p_star_below_5e_8": 13
+    }
+  ],
+  "missing_study_sensitivity": {
+    "rows": 80,
+    "exact_numerical_fields": 640,
+    "observed_study_subsets": 4,
+    "upstream_literal_missing_outputs_without_delimiters": 60
+  },
+  "reported_rows": 1845,
+  "identical_numerical_fields": 16863,
+  "method": "Token-exact numeric agreement at original R output precision. The packaged structured output restores caller IDs after stable input-row tokens and supplies NA for identity-only heterogeneity columns when correlation was fitted."
+}
