@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+  "profiles": {
+    "missing-matrix": {
+      "exit_code": 3,
+      "required_notice": "--reference",
+      "caller_log_present": false
+    },
+    "missing-python": {
+      "exit_code": 3,
+      "required_notice": "--python",
+      "caller_log_present": false
+    },
+    "wrong-revision": {
+      "exit_code": 3,
+      "required_notice": "Restore the three original",
+      "caller_log_present": true
+    },
+    "too-few-neighbors": {
+      "exit_code": 2,
+      "required_notice": "at least 50",
+      "caller_log_present": true
+    },
+    "constant-real-Flt1": {
+      "exit_code": 2,
+      "required_notice": "constant",
+      "caller_log_present": true
+    },
+    "too-many-pvs": {
+      "exit_code": 2,
+      "required_notice": "exceeds",
+      "caller_log_present": true
+    },
+    "duplicate-cell": {
+      "exit_code": 2,
+      "required_notice": "unique nonempty cell",
+      "caller_log_present": true
+    },
+    "novel-held-out": {
+      "exit_code": 2,
+      "required_notice": "both matrices",
+      "caller_log_present": true
+    },
+    "shared-predict": {
+      "exit_code": 0,
+      "required_notice": "also used to align",
+      "caller_log_present": true
+    },
+    "undefined-correlation": {
+      "exit_code": 0,
+      "required_notice": "Spearman correlation was undefined",
+      "caller_log_present": true
+    },
+    "numeric-mixed-support": {
+      "exit_code": 0,
+      "required_notice": "undefined original neighbor support",
+      "caller_log_present": true,
+      "supported_cells": 4,
+      "unsupported_cells": 1,
+      "literal_source_value": 0,
+      "reported_value": "NA"
+    },
+    "advanced-numpy-state": {
+      "exit_code": 0,
+      "required_notice": "",
+      "caller_log_present": true,
+      "checked_values": 17025,
+      "max_difference": 0.0,
+      "max_difference_from_zero_seed": 3.0131745627079525,
+      "has_cached_gaussian": true
+    },
+    "both-seed-and-state": {
+      "exit_code": 2,
+      "required_notice": "Choose one",
+      "caller_log_present": false
+    },
+    "invalid-state": {
+      "exit_code": 2,
+      "required_notice": "624 unsigned",
+      "caller_log_present": true
+    }
+  }
+}

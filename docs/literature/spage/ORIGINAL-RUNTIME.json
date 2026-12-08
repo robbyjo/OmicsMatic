@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "licenses": "MIT for both original source snapshots",
+  "versions": {
+    "python": "3.9.7",
+    "dependencies": {
+      "numpy": "1.24.3",
+      "scipy": "1.8.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "0.24.2",
+      "joblib": "1.3.2",
+      "threadpoolctl": "3.2.0",
+      "h5py": "3.9.0"
+    }
+  },
+  "accepted_git_pins": {
+    "upstream": "edd0fb7086eca791c6589020893eb4f034b195c7",
+    "p009": "7533cbf2275c3049561e8a17b9f7866e0e324743"
+  },
+  "file_sha256": {
+    "upstream": {
+      "main.py": "32030e441e37a5075c2682cf8b5074e9c2fc094818a4ad9b9352bfb27a253f3b",
+      "principal_vectors.py": "47f857a5d502782bc5e033091caee6c40b424a113af9ff841f62e26183a4b8fd",
+      "dimensionality_reduction.py": "47f5bb301685005d3854807f0cfc8a696c2988a8fdaebf75a97988bd60fe0e1c"
+    },
+    "p009": {
+      "main.py": "21c0c9f360f210ece08a22b6585ab05267228629d9c0786d104c419905763054",
+      "principal_vectors.py": "47f857a5d502782bc5e033091caee6c40b424a113af9ff841f62e26183a4b8fd",
+      "dimensionality_reduction.py": "47f5bb301685005d3854807f0cfc8a696c2988a8fdaebf75a97988bd60fe0e1c"
+    }
+  },
+  "p009_study_repository": "6fc8c3fb245d52b0c5b7abcc06e9d781d950169c",
+  "p009_vendored_sha256": {
+    "SpaGE/": {
+      "main.py": "21c0c9f360f210ece08a22b6585ab05267228629d9c0786d104c419905763054",
+      "principal_vectors.py": "47f857a5d502782bc5e033091caee6c40b424a113af9ff841f62e26183a4b8fd",
+      "dimensionality_reduction.py": "47f5bb301685005d3854807f0cfc8a696c2988a8fdaebf75a97988bd60fe0e1c"
+    },
+    "scripts/imputation/TISSUE/tissue/SpaGE/": {
+      "main.py": "39dbc79ecb8e62332f3029f464c979be8d0c1f9fd983fbe16988d9a845a87018",
+      "principal_vectors.py": "b7999b8f6c633db3725e92ffc2cb05dcd93027ebb9d907309b9a767743a4c145",
+      "dimensionality_reduction.py": "47f5bb301685005d3854807f0cfc8a696c2988a8fdaebf75a97988bd60fe0e1c"
+    }
+  },
+  "private_prefix": "$HOME/.local/opt/omicsmatic/spage",
+  "dependency_specs": [
+    "numpy==1.24.3",
+    "scipy==1.8.1",
+    "pandas==1.5.3",
+    "scikit-learn==0.24.2",
+    "joblib==1.3.2",
+    "threadpoolctl==3.2.0",
+    "python-dateutil==2.8.2",
+    "pytz==2023.3",
+    "six==1.15.0",
+    "h5py==3.9.0"
+  ],
+  "known_incompatible": "scikit-learn 0.24.2 eagerly imports scipy.linalg.pinv2 via PLSRegression. SciPy 1.11.1 fails; 1.8.1 imports and executes both complete revisions."
+}
