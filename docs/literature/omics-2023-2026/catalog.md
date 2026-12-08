@@ -1,3 +1,17 @@
+# BWA-meth alignment of converted human methylation reads
+
+250 papers · 586 named tools · 357 validated families (121 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 208 missing labels.
+
+BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Seven newly named tools remain pending: seaborn and Image Studio/Lite (six papers each), BayesDel and VEST4 (two each), and MethylDackel, metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
+
+**Warnings and required actions**
+
+Use the same human assembly for indexing and alignment and keep the original FASTQ mate order. For original alignment install BWA-meth 0.2.2, BWA and SAMtools. Version 0.2.2 strips leading lowercase r/f characters from mapped contig names and truncates headers at a colon. One control relabeled 388 real alignments to an all-N decoy. Rename affected contigs consistently in the reference and annotations before indexing. P174’s samtools view -m 4G applies a four-base read filter. Optional BAM sorting here retains all reads. Inspect mapped counts, strand tags and warnings before interpreting methylation rates. For unmapped records with the reverse flag, 0.2.2 keeps the original sequence and reverses qualities. This affected 277 of 50,000 measured primary reads. Recover these reads from the original FASTQ. SKIP3 identifies a missing file or runtime. FAIL2 identifies an invalid input, incomplete output or failed run.
+
+[Command and comparison results](../../literature/bwa-meth/README.md)
+
+---
+
 # IBIS shared segments in ancient and modern human genomes
 
 250 papers · 579 named tools · 356 validated families (121 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 202 missing labels.
@@ -2302,7 +2316,7 @@ BWA 0.7.17-r1188 and 0.7.19-r1273 support indexed MEM and backtrack alignment. P
 
 **Warnings and required actions**
 
-Check WARNINGS.md and select the paper’s edition, reference, algorithm and library pairing. BWA-meth for bisulfite data remains pending. Confirm the unusual release identifiers in P203 and P248 before rerunning them.
+Check WARNINGS.md and select the paper’s edition, reference, algorithm and library pairing. Use the separate BWA-meth 0.2.2 index and alignment workflow for converted methylation data. Confirm the unusual release identifiers in P203 and P248 before rerunning them.
 
 [Command and comparisons](../../bwa-pairing.md)
 
@@ -3051,6 +3065,7 @@ Nature · 2025-12-22 · [DOI](https://doi.org/10.1038/s41586-025-10058-2) · [Pr
 | FASTX-Toolkit | Removed the first 5-prime nucleotide after adapter trimming, using FASTX-Trimmer. | Methods / Data analysis / Data processing |
 | Fiji/ImageJ | Processed microscopy images of worms, including mitochondrial staining images. The Methods do not specify individual Fiji operations. | Methods / Microscopy |
 | GraphPad Prism | The authors analyzed loading-control-normalized band intensities in Prism after Image Studio densitometry. | Methods / In vitro translation in reconstituted eukaryotic system |
+| Image Studio | Quantified gel bands with Image Studio and normalized them to a loading control. | Methods / In vitro translation in reconstituted eukaryotic system |
 | riboWaltz | Estimated ribosome-profiling offsets; the analysis excluded fragment lengths without triplet periodicity. | Methods / Data analysis / Data processing |
 | STAR | Aligned membrane-fractionation RNA-seq to the study transcript reference; counts supported translation-efficiency and membrane-bound RNA comparisons. | Methods / Data analysis / Membrane fractionation and RNA-seq |
 
@@ -3241,6 +3256,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08334-8) · [Pr
 | QuPath | Segmented DAPI nuclei, expanded cells by2 micrometers, applied manual marker thresholds and measured cell/nuclear intensities. Centroid distances defined T-cell proximity and nearest-NSC comparisons. | Methods / Immunofluorescence quantification of T cell proximity effect via interferon response |
 | Scanpy | Scaled log-normalized MERFISH expression with max_value=10, used Leiden and BBKNN/UMAP, and used 20 PCs/15 neighbors for the single-batch reprogramming branch. Trajectories first divided counts by segmentation volume, then used normalize_total defaults. | Methods / Cell-type clustering and identification |
 | Scrublet | Applied Scrublet separately per MERFISH experiment with a score cutoff of 0.18, before segmentation-volume and expression filters and volume/total-count normalization. | Methods / Cell segmentation and MERFISH data preprocessing |
+| seaborn | Used regplot for cell-type proportion against age with 95% confidence intervals and kdeplot for predicted-age distributions. | Methods / Cell-type composition analysis |
 | SpaGE | SpaGE supplied missing clock genes using the training expression reference and 15 principal vectors. Negative predictions were clipped for that clock-transfer step. SpaGE also served as a separate predictor alongside Tangram in TISSUE. | Methods / TISSUE imputation |
 | Squidpy | Built per-sample centroid Delaunay graphs with Squidpy spatial_neighbors. Broader software provenance reports Squidpy1.1.2 and Python3.8.13. | Methods / Cell proximity effects of ageing and rejuvenation |
 | Tangram | TISSUE ran Tangram and SpaGE as separate expression predictors with single-cell RNA references. For differential genes the authors required P &lt; 0.05 and the same effect direction with both imputations. | Methods / TISSUE imputation |
@@ -3360,6 +3376,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09843-w) · [Pr
 | Andromeda | Uses the Andromeda engine bundled with the reported MaxQuant2.5.1.0 workflow for rodent-protein DDA spectral search. | Methods / Proteomics analysis |
 | MaxDIA | Uses MaxDIA embedded in MaxQuant2.5.1.0 to search DIA files against spectral libraries derived from the DDA experiment. | Methods / Proteomics analysis |
 | MaxQuant | Uses MaxQuant2.5.1.0 and Andromeda for DDA search of rodent proteins/contaminants, then searches DIA data with the embedded MaxDIA module using DDA-derived spectral libraries. | Methods / Proteomics analysis |
+| seaborn | Used seaborn to create PCA scatter plots and hierarchically clustered heatmaps. | Methods / Statistical tests and data visualization |
 
 XML SHA-256: `3113c865c0d28488d22c790f0a412262f0f14d1492d46e5c9a5bbf898eb64b76`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -3435,6 +3452,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09770-w) · [Pr
 | GraphPad Prism | Most experiments used Prism. The authors evaluated normality and used two-sided tests, Tukey or Šidák comparisons after two-way ANOVA, Tukey comparisons for a nested design, and Dunn comparisons for nonparametric analyses. | Methods / Statistical analysis and reproducibility |
 | GSEA | Used clusterProfiler GSEA on log2-fold-change-ranked differential-expression genes for pathway analysis, separately from overrepresentation analysis. Reported provider label: clusterProfiler 4.10.0. | Methods / Bulk RNA sequencing / Processing and analysis / Pathway analysis |
 | Harmony | Seurat IntegrateLayers used Harmony with the SCT assay to integrate runs before dimensional reduction and clustering. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
+| Image Studio | Analyzed Western blot images with ImageStudio using background-lane fluorescence for normalization. | Methods / Western blot / Imaging and analysis |
 | MapMyCells | The authors submitted a visual-cortex single-nucleus RNA count matrix to Allen's hierarchical mapper with the 10x Whole Mouse Brain taxonomy CCN20230722. They used class, subclass and supertype annotations for cortical cell selection, then mapped the selected cells again. | Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells |
 | sctransform | Used Seurat 5.1 SCTransform defaults for clustering and visualization after CellRanger 8.0.1 aggregation; differential expression and other analyses used a separately NormalizeData-processed RNA layer. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
 | Seurat | Uses SCTransform for clustering visualization and a separate NormalizeData RNA layer for DE/other analyses; integrates SCT layers with Harmony, attaches MapMyCells labels and runs Wilcoxon FindMarkers with min.pct 0.01 and logFC threshold zero. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
@@ -3490,6 +3508,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09869-0) · [Pr
 | GSVA | Estimated single-sample pathway activities with GSVA, compared paired post- and pretreatment tumors with Wilcoxon tests, and correlated glucocorticoid-receptor and Hallmark signatures across samples. | Methods / RNA-seq analyses |
 | HISAT2 | Mapped paired 51-bp MCF7 xenograft RNA-seq reads to hg38/GRCh38 using HISAT2 2.1.0 before HTSeq count 0.5.3 and DESeq2 1.22.2 differential expression. | Methods / RNA-seq analyses |
 | HTSeq | Used HTSeq count 0.5.3 to calculate gene-level read counts after HISAT2 alignment to human hg38/GRCh38. DESeq2 and downstream gene-set analyses were separate. | Methods / RNA-seq analyses |
+| Image Studio | Used ImageStudio Lite 5.2.5 with the Odyssey CLx system to scan and visualize immunoblots. | Methods / Immunoblotting |
 | MACS | Used MACS2 2.1.2 in the ChIP_Zwart 0.1.2 workflow to call peaks over input ChIP-seq controls and retain q-values below 0.01, before differential binding and annotation. | Methods / ChIP–seq |
 | msigdbr | The study obtained Hallmark gene sets with msigdbr 7.5.1 for clusterProfiler GSEA on ranked human MCF7 xenograft expression changes. The GR and PR activity signatures came from separate sources. | Methods / RNA-seq analyses |
 | Picard | Marked duplicates with MarkDuplicates after BWA alignment and a MAPQ threshold of 20, before peak calling. | Methods / ChIP–seq |
@@ -4420,6 +4439,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10937-2) · [Pr
 | AlphaFold | The virology study explicitly reports using AlphaFold 3. The article and figure captions use the abbreviation AF3. | Article body |
 | ChimeraX | Named UCSF Chimera X alongside PyMOL for preparation of structure figures. | Methods / Model building, refinement and figure generation |
 | GraphPad Prism | Prism produced figures and statistical summaries of biochemical assay measurements. | Methods / Helicase activity assay |
+| Image Studio | Used Image Studio Lite 5.2 to quantify product bands in gel images from the reported assays. | Methods / Helicase activity assay |
 | PyMOL | Generated replisome structural figures with PyMOL v2.5.4 alongside UCSF ChimeraX. | Methods / Model building, refinement and figure generation |
 
 XML SHA-256: `675976b3e545a787dc4b1e4fc4680056a08534b9a45ab494b7fa826dc26bac6a`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -4712,6 +4732,7 @@ Nature Genetics · 2023-12-28 · [DOI](https://doi.org/10.1038/s41588-023-01584-
 | Minimac | The 23andMe data pipeline phased array genotypes using Finch or Eagle2, then imputed with Minimac3 using a combined 1000 Genomes Phase III/UK10K reference described on GRCh38 before ancestry-stratified Parkinson disease association. | Methods / 23andMe diverse ancestry data |
 | MR-MEGA | Used MR-MEGA0.2 with three ancestry axes for multi-ancestry Parkinson disease meta-regression across seven cohorts, distinguished ancestry-related from residual heterogeneity, and used reported per-variant lnBF values for downstream locus fine-mapping. | Methods / MAMA |
 | PLINK | Performs random-effect GWAS meta-analysis alongside MR-MEGA meta-regression for the multi-ancestry analysis. | Methods / MAMA |
+| seaborn | Used seaborn 0.11.2 with matplotlib to produce analytical plots, including quantile–quantile plots. | Methods / MAMA |
 | SMR | Used previously completed European-only multi-SNP SMR results for44 selected genes near novel Parkinson disease loci, restricting tissues and applying FDR0.05 plus removal of signals with reported HEIDI P&lt;0.05. | Methods / Functional annotation and GSEA |
 
 XML SHA-256: `0f0a5a3bcb3a832a58367b749f5899e7dccab771e3a51cb2ead7cf8170e2e138`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5386,11 +5407,13 @@ Nature Genetics · 2025-11-24 · [DOI](https://doi.org/10.1038/s41588-025-02400-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AlphaMissense | Benchmarked AlphaMissense against popEVE in severity comparisons and case recall. At 50% recall of diagnosed developmental-disorder cases, the corresponding AlphaMissense cutoff flagged 44% of the UK Biobank comparison population. | Results / popEVE captures variant severity and pathogenicity / Recovering cases without overpredicting severity |
+| BayesDel | Compared BayesDel scores with popEVE across variants stratified by clinical severity. The paper does not establish a fresh BayesDel run. | Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity |
 | DAVID | The authors used DAVID to identify molecular-function and biological-process terms enriched in known developmental-disorder genes relative to other genes. They retained terms with adjusted P &lt; 0.05 present in at least 10% of known genes and compared 123 novel candidates against them. | Methods / Structural and functional analysis of deleterious mutations / Functional similarity of novel and known DD genes |
 | Ensembl VEP | UK Biobank human variants used GRCh38 RefSeq and a custom NCBI GenBank annotation; SDD/SPARK/SCC/DDD branches used GRCh37 RefSeq and custom assembly mapping. | Methods / Human variation data |
 | popEVE | The authors calibrated EVE and ESM-1v missense scores against human population variation to compare variant severity across proteins. They used popEVE scores in per-variant and gene-level analyses of de novo variants in severe developmental disorders and reported 123 novel candidate genes. | Methods / Model building / Overview of modeling strategy |
 | PyMOL | Calculated listed distances with the PyMOL distance function during manual inspection of resolved experimental structures for highly deleterious popEVE mutations. | Methods / Structural and functional analysis of deleterious mutations / Manual structure analysis |
 | REVEL | Compared REVEL with popEVE for distinguishing variants associated with severe early clinical outcomes from variants associated with milder outcomes. | Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity |
+| VEST4 | Compared VEST4 scores with popEVE for distinguishing variants linked to severe versus moderate clinical outcomes. The paper does not establish a fresh VEST4 run. | Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity |
 
 XML SHA-256: `5995c0b15ea643adfbc7123beb9a9017aca518e4052c92088a5b5ae26e7781be`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -6226,6 +6249,7 @@ Nature Genetics · 2025-11-03 · [DOI](https://doi.org/10.1038/s41588-025-02374-
 | Cell Ranger | Aligned joint single-cell RNA and ATAC reads to human GRCh38 using CellRanger-Arc v2.0.2. | Methods / Analysis of single-cell RNA sequencing and ATAC-seq and calculation of heteroplasmy |
 | fgsea | Ranked genes by decreasing Spearman correlation between expression and m.1227G&gt;A heteroplasmy, then ran fgsea with the C5 GO collection to identify enriched or downregulated pathways. | Methods / Gene set enrichment analysis |
 | GSEA | Applied ranked enrichment using Spearman/Fisher-Z correlation rankings and separate adjusted-OLS heteroplasmy association statistics. | Methods / Correlation of gene expression and heteroplasmy |
+| Image Studio | Analyzed immunoblots using the Odyssey CLx imager and Image Studio Lite. | Methods / Immunoblotting |
 | MaxQuant | Uses MaxQuant1.6.14.0/Andromeda to search human spectra and quantify TMT10plex MS2 reporter ions with manufacturer correction factors and PIF filtering before Perseus analysis. | Methods / Analysis of proteomic data |
 | Mutect2 | Called mitochondrial variants with Mutect2 mitochondrial mode, intersected them with an in-house tumour/normal SAMtools-mpileup caller, and excluded hypermutated regions 513-525 and 3105-3109. Retained variants had tumour heteroplasmy strictly above5%, normal heteroplasmy strictly below1%, and at least two supporting tumour reads on each strand. A separately examined1% tumour threshold showed artifacts; the reported final threshold was5%. | Methods / Somatic mitochondrial mutation calling |
 | SAMtools | An in-house paired tumor–normal caller used SAMtools mpileup. The authors intersected its calls with mitochondrial-mode Mutect2 results. | Methods / Somatic mitochondrial mutation calling |
@@ -6497,6 +6521,7 @@ Nature Genetics · 2024-09-24 · [DOI](https://doi.org/10.1038/s41588-024-01896-
 | LeafCutter | Quantified splicing levels using LeafCutter0.2.7 for an sQTL calling/fine-mapping pipeline that included15 PEER factors. | Methods / eQTL and sQTL fine-mapping |
 | PEER | Used 60 PEER factors with sex and five genotype PCs for blood eQTL mapping, 15 factors for sQTL mapping, and recalculated 60 factors from the protein/genotype matrices for pQTL mapping. Retained factor terms in COVID-19 severity interaction-QTL models. | Methods / eQTL and sQTL fine-mapping |
 | RSEM | Quantified transcripts with RSEM 1.3.0 after STAR 2.5.3a alignment to hg38 in a GTEx-based expression/eQTL workflow. | Methods / eQTL and sQTL fine-mapping |
+| seaborn | Listed seaborn 0.11.1 among the software used for analysis and visualization. The software statement does not attribute an individual plot. | Code availability |
 | STAR | Aligned RNA-seq to hg38 with STAR 2.5.3a before RSEM 1.3.0 transcript quantification, sample QC, TMM normalization and separate fastQTL association testing. | Methods / eQTL and sQTL fine-mapping |
 | SuSiE | Used susieR 0.11.43 with summary statistics and in-sample covariate-adjusted LD, five effects, and no minimum-P screening of genes. Reported the minimum FINEMAP/SuSiE PIP and used pure credible-set combinations for SuSiE-coloc comparisons. | Methods / eQTL and sQTL fine-mapping |
 | tensorQTL | Used tensorQTL 1.0.5 for targeted genome-wide effects of lead cis-pQTL variants and imputed four-digit HLA alleles on protein and mRNA expression, with the original cis-model covariates. Also reported COVID-19-severity interaction eQTL/pQTL tests with retained PCs/PEER factors in the 998 overlapping samples. | Methods / Targeted trans-eQTL and trans-pQTL calling |
@@ -6862,13 +6887,20 @@ American Journal of Human Genetics · 2025-12-29 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BWA-meth | BWA-meth mapped trimmed blood methylome reads to GRCh38. Picard marked duplicates and MethylDackel subsequently extracted methylation calls. | Subjects and methods / Methylome analysis and episignature |
+| BayesDel | Used BayesDel predictions when evaluating potential deleterious effects of missense variants. | Subjects and methods / In silico prediction |
+| BWA-meth | Used BWA-meth to align trimmed, paired-end enzymatic methyl-sequencing reads from peripheral blood to GRCh38 before duplicate marking and methylation calling. | Subjects and methods / Methylome analysis and episignature |
 | CADD | CADD1.6 assessed missense variants with REVEL, MutPred2, VEST4 and BayesDel using literature-derived deleterious-prediction cutoffs. | Subjects and methods / In silico prediction |
 | Cutadapt | Following FastQC, Cutadapt trimmed raw reads from enzymatic methyl-seq capture libraries. BWA-meth aligned the resulting reads to GRCh38 before duplicate marking and methylation calling. | Subjects and methods / Methylome analysis and episignature |
 | FastQC | Inspected raw methylome sequencing reads before cutadapt trimming and bisulfite-aware alignment. | Subjects and methods / Methylome analysis and episignature |
 | GraphPad Prism | Prism analyzed movement velocities and other experimental measurements, computed Kaplan–Meier curves and survival comparisons, and used one-way ANOVA for severity scores. | Subjects and methods / Climbing assay |
+| Image Studio | Quantified protein levels in Western blots with Image Studio before statistical analysis. | Subjects and methods / Western blotting / Drosophila |
+| MethylDackel | Extracted methylation calls from deduplicated alignments. Regional methylation rates from MethylDackel output were used for the heatmap. | Subjects and methods / Methylome analysis and episignature |
+| metilene | Called differentially methylated regions between cases and controls with at least 10 CpGs, absolute methylation difference of at least 0.1, and adjusted P &lt; 0.05. The episignature used a stricter adjusted P &lt; 0.01. | Subjects and methods / Methylome analysis and episignature |
+| MutPred2 | Used MutPred2 scores and the specified deleteriousness cutoff when assessing missense variants. | Subjects and methods / In silico prediction |
 | Picard | Marked duplicates using MarkDuplicates on human bisulfite alignments before methylation calling. | Subjects and methods / Methylome analysis and episignature |
 | REVEL | Assessed missense variants with REVEL as one of five prediction tools, using published deleteriousness cutoffs and reporting the results in Table S2. | Subjects and methods / In silico prediction |
+| seaborn | Used seaborn.clustermap for hierarchical clustering and heatmap visualization of regional methylation. | Subjects and methods / Methylome analysis and episignature |
+| VEST4 | Used VEST4 scores alongside other predictors to assess missense variants. | Subjects and methods / In silico prediction |
 
 XML SHA-256: `3297efcf4433f0becf763eb048427d5928cc3c7d18aef51e55d7d9c5318f3a67`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -8276,5 +8308,6 @@ Nature Genetics · 2024-09-11 · [DOI](https://doi.org/10.1038/s41588-024-01898-
 | PLINK 2 | LD-prunes the high-quality genotyped marker set used for REGENIE step 1, with reported r2 below 0.8, a 1-Mb window and 100-kb step. | Methods / GWAS analysis on case–control cohorts |
 | PyArrow | Lists PyArrow 14.0.2 among the Python packages used for MILTON development; this requirements paragraph does not establish a specific analysis operation, input format or Arrow API call. | Methods / Package requirements |
 | REGENIE | Ran REGENIE 3.1 binary GWAS for 20 phenotypes across baseline and MILTON-defined cohorts, using QCed LD-pruned array markers for step 1 and imputed SNPs with INFO &gt;0.7/MAC &gt;=400 in step 2; approximate Firth controlled imbalance. | Methods / GWAS analysis on case–control cohorts |
+| seaborn | Reported using seaborn 0.12.2 in its Python visualization environment. The package statement does not identify an individual plot. | Methods / Package requirements |
 
 XML SHA-256: `82d090d17841f2642bebd8890f39681ec9ce41c4710f53bcd44ada946fc418c9`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

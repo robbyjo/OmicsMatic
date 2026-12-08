@@ -42565,9 +42565,15 @@
       "doi": "10.1016/j.ajhg.2025.12.004",
       "tool_id": "bwa-meth",
       "evidence_paragraph_sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611",
-      "use_summary": "BWA-meth mapped trimmed blood methylome reads to GRCh38. Picard marked duplicates and MethylDackel subsequently extracted methylation calls.",
-      "implementation_scope_note": "Use a bisulfite-aware BWA-meth workflow. Ordinary BWA-MEM alone does not reproduce the conversion and strand handling.",
-      "supporting_evidence": []
+      "use_summary": "Used BWA-meth to align trimmed, paired-end enzymatic methyl-sequencing reads from peripheral blood to GRCh38 before duplicate marking and methylation calling.",
+      "implementation_scope_note": "The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls.",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/SOURCE-ROLES.json",
+        "role": "Aligned trimmed peripheral-blood enzymatic methyl-seq reads to GRCh38.",
+        "reported_executable_version": null,
+        "pipeline_environment_version": "0.2.2"
+      }
     },
     {
       "pmcid": "PMC11739871",
@@ -57058,6 +57064,432 @@
       "pmcid": "PMC11739871",
       "doi": "10.1016/j.ajhg.2024.10.022",
       "version_reported": null
+    },
+    {
+      "tool_id": "mutpred2",
+      "analysis_role": "Missense-variant effect prediction",
+      "use_summary": "Used MutPred2 scores and the specified deleteriousness cutoff when assessing missense variants.",
+      "implementation_scope_note": "The source-reviewed applications of MutPred2 have no validated operation in this toolbox.",
+      "evidence_section": "Subjects and methods / In silico prediction",
+      "evidence_paragraph_index": 6,
+      "matched_text": "MutPred2",
+      "evidence_paragraph_sha256": "e3910f3dfbc8c3db980ba371e8dbaa3d3d400344af04d32476d77a35fa9fe28a",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / In silico prediction)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          6
+        ]
+      },
+      "pmcid": "PMC12824617",
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "version_reported": null
+    },
+    {
+      "tool_id": "vest4",
+      "analysis_role": "Missense-variant scoring",
+      "use_summary": "Compared VEST4 scores with popEVE for distinguishing variants linked to severe versus moderate clinical outcomes. The paper does not establish a fresh VEST4 run.",
+      "implementation_scope_note": "The source-reviewed applications of VEST4 have no validated operation in this toolbox.",
+      "evidence_section": "Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity",
+      "evidence_paragraph_index": 8,
+      "matched_text": "Vest4",
+      "evidence_paragraph_sha256": "259ddfaafcf58ad8b8598a09e69c4cbd9812c3360c1201900c1397d003cb359e",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695638/ (section: Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "reported score comparison",
+        "paragraphs": [
+          8
+        ]
+      },
+      "pmcid": "PMC12695638",
+      "doi": "10.1038/s41588-025-02400-1",
+      "version_reported": null
+    },
+    {
+      "tool_id": "vest4",
+      "analysis_role": "Missense-variant scoring",
+      "use_summary": "Used VEST4 scores alongside other predictors to assess missense variants.",
+      "implementation_scope_note": "The source-reviewed applications of VEST4 have no validated operation in this toolbox.",
+      "evidence_section": "Subjects and methods / In silico prediction",
+      "evidence_paragraph_index": 6,
+      "matched_text": "VEST4",
+      "evidence_paragraph_sha256": "e3910f3dfbc8c3db980ba371e8dbaa3d3d400344af04d32476d77a35fa9fe28a",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / In silico prediction)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          6
+        ]
+      },
+      "pmcid": "PMC12824617",
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "version_reported": null
+    },
+    {
+      "tool_id": "bayesdel",
+      "analysis_role": "Variant deleteriousness scoring",
+      "use_summary": "Compared BayesDel scores with popEVE across variants stratified by clinical severity. The paper does not establish a fresh BayesDel run.",
+      "implementation_scope_note": "The source-reviewed applications of BayesDel have no validated operation in this toolbox.",
+      "evidence_section": "Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity",
+      "evidence_paragraph_index": 8,
+      "matched_text": "BayesDel",
+      "evidence_paragraph_sha256": "259ddfaafcf58ad8b8598a09e69c4cbd9812c3360c1201900c1397d003cb359e",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695638/ (section: Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "reported score comparison",
+        "paragraphs": [
+          7,
+          8
+        ]
+      },
+      "pmcid": "PMC12695638",
+      "doi": "10.1038/s41588-025-02400-1",
+      "version_reported": null
+    },
+    {
+      "tool_id": "bayesdel",
+      "analysis_role": "Variant deleteriousness scoring",
+      "use_summary": "Used BayesDel predictions when evaluating potential deleterious effects of missense variants.",
+      "implementation_scope_note": "The source-reviewed applications of BayesDel have no validated operation in this toolbox.",
+      "evidence_section": "Subjects and methods / In silico prediction",
+      "evidence_paragraph_index": 6,
+      "matched_text": "BayesDel",
+      "evidence_paragraph_sha256": "e3910f3dfbc8c3db980ba371e8dbaa3d3d400344af04d32476d77a35fa9fe28a",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / In silico prediction)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          6
+        ]
+      },
+      "pmcid": "PMC12824617",
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "version_reported": null
+    },
+    {
+      "tool_id": "image-studio",
+      "analysis_role": "Gel and immunoblot image analysis",
+      "use_summary": "Quantified gel bands with Image Studio and normalized them to a loading control.",
+      "implementation_scope_note": "The source-reviewed applications of Image Studio have no validated operation in this toolbox.",
+      "evidence_section": "Methods / In vitro translation in reconstituted eukaryotic system",
+      "evidence_paragraph_index": 32,
+      "matched_text": "Image Studio",
+      "evidence_paragraph_sha256": "e104873905a2f73581e17143a3af73cfa55536cc76117a537db52c6bdf6ccf4e",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13043293/ (section: Methods / In vitro translation in reconstituted eukaryotic system)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          32
+        ]
+      },
+      "pmcid": "PMC13043293",
+      "doi": "10.1038/s41586-025-10058-2",
+      "version_reported": null
+    },
+    {
+      "tool_id": "image-studio",
+      "analysis_role": "Gel and immunoblot image analysis",
+      "use_summary": "Analyzed Western blot images with ImageStudio using background-lane fluorescence for normalization.",
+      "implementation_scope_note": "The source-reviewed applications of Image Studio have no validated operation in this toolbox.",
+      "evidence_section": "Methods / Western blot / Imaging and analysis",
+      "evidence_paragraph_index": 84,
+      "matched_text": "ImageStudio",
+      "evidence_paragraph_sha256": "db7cf2b69bee1ccbe4246e9f367889cf4931126b2daef65cffce51c6f64525a4",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Western blot / Imaging and analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          84
+        ]
+      },
+      "pmcid": "PMC12823447",
+      "doi": "10.1038/s41586-025-09770-w",
+      "version_reported": null
+    },
+    {
+      "tool_id": "image-studio",
+      "analysis_role": "Gel and immunoblot image analysis",
+      "use_summary": "Used ImageStudio Lite 5.2.5 with the Odyssey CLx system to scan and visualize immunoblots.",
+      "implementation_scope_note": "The source-reviewed applications of Image Studio have no validated operation in this toolbox.",
+      "evidence_section": "Methods / Immunoblotting",
+      "evidence_paragraph_index": 31,
+      "matched_text": "ImageStudio Lite",
+      "evidence_paragraph_sha256": "4d2c7532219dd9e3941328a97b0538cc4e2eeb7f33b55e40ae7da6e3e0df068a",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/ (section: Methods / Immunoblotting)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          31
+        ]
+      },
+      "pmcid": "PMC12823405",
+      "doi": "10.1038/s41586-025-09869-0",
+      "version_reported": "5.2.5"
+    },
+    {
+      "tool_id": "image-studio",
+      "analysis_role": "Gel and immunoblot image analysis",
+      "use_summary": "Used Image Studio Lite 5.2 to quantify product bands in gel images from the reported assays.",
+      "implementation_scope_note": "The source-reviewed applications of Image Studio have no validated operation in this toolbox.",
+      "evidence_section": "Methods / Helicase activity assay",
+      "evidence_paragraph_index": 53,
+      "matched_text": "Image Studio Lite",
+      "evidence_paragraph_sha256": "b181648ab24898253b665b0c319d0ca8f0366e9e5dcc4231feb449541e453ad5",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645618/ (section: Methods / Helicase activity assay)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          53,
+          54,
+          55,
+          56
+        ]
+      },
+      "pmcid": "PMC13645618",
+      "doi": "10.1038/s41586-026-10937-2",
+      "version_reported": "5.2"
+    },
+    {
+      "tool_id": "image-studio",
+      "analysis_role": "Gel and immunoblot image analysis",
+      "use_summary": "Analyzed immunoblots using the Odyssey CLx imager and Image Studio Lite.",
+      "implementation_scope_note": "The source-reviewed applications of Image Studio have no validated operation in this toolbox.",
+      "evidence_section": "Methods / Immunoblotting",
+      "evidence_paragraph_index": 34,
+      "matched_text": "Image Studio Lite",
+      "evidence_paragraph_sha256": "94556466dff8be8f335a06d1af498fec6b69ce73f8ba4db1e313d52fdb6cb595",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597822/ (section: Methods / Immunoblotting)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          34
+        ]
+      },
+      "pmcid": "PMC12597822",
+      "doi": "10.1038/s41588-025-02374-0",
+      "version_reported": null
+    },
+    {
+      "tool_id": "image-studio",
+      "analysis_role": "Gel and immunoblot image analysis",
+      "use_summary": "Quantified protein levels in Western blots with Image Studio before statistical analysis.",
+      "implementation_scope_note": "The source-reviewed applications of Image Studio have no validated operation in this toolbox.",
+      "evidence_section": "Subjects and methods / Western blotting / Drosophila",
+      "evidence_paragraph_index": 13,
+      "matched_text": "Image Studio",
+      "evidence_paragraph_sha256": "df32034852edc3ba2830ee0b291501a83607d820997711d175e477d50fd1816f",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Western blotting / Drosophila)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          13
+        ]
+      },
+      "pmcid": "PMC12824617",
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "version_reported": null
+    },
+    {
+      "tool_id": "methyldackel",
+      "analysis_role": "Cytosine methylation calling",
+      "use_summary": "Extracted methylation calls from deduplicated alignments. Regional methylation rates from MethylDackel output were used for the heatmap.",
+      "implementation_scope_note": "The source-reviewed applications of MethylDackel have no validated operation in this toolbox.",
+      "evidence_section": "Subjects and methods / Methylome analysis and episignature",
+      "evidence_paragraph_index": 19,
+      "matched_text": "MethylDackel",
+      "evidence_paragraph_sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Methylome analysis and episignature)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          19,
+          20
+        ]
+      },
+      "pmcid": "PMC12824617",
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "version_reported": null
+    },
+    {
+      "tool_id": "metilene",
+      "analysis_role": "Differentially methylated region detection",
+      "use_summary": "Called differentially methylated regions between cases and controls with at least 10 CpGs, absolute methylation difference of at least 0.1, and adjusted P < 0.05. The episignature used a stricter adjusted P < 0.01.",
+      "implementation_scope_note": "The source-reviewed applications of metilene have no validated operation in this toolbox.",
+      "evidence_section": "Subjects and methods / Methylome analysis and episignature",
+      "evidence_paragraph_index": 19,
+      "matched_text": "metilene",
+      "evidence_paragraph_sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Methylome analysis and episignature)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          19
+        ]
+      },
+      "pmcid": "PMC12824617",
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "version_reported": null
+    },
+    {
+      "tool_id": "seaborn",
+      "analysis_role": "Statistical visualization and clustering",
+      "use_summary": "Used regplot for cell-type proportion against age with 95% confidence intervals and kdeplot for predicted-age distributions.",
+      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "evidence_section": "Methods / Cell-type composition analysis",
+      "evidence_paragraph_index": 68,
+      "matched_text": "seaborn",
+      "evidence_paragraph_sha256": "4a9521979e39fde30de308607e37c516b5a28829f3e5a9d28b2acb8cd52e71a8",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798877/ (section: Methods / Cell-type composition analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          68,
+          80,
+          118
+        ]
+      },
+      "pmcid": "PMC11798877",
+      "doi": "10.1038/s41586-024-08334-8",
+      "version_reported": "0.12.2"
+    },
+    {
+      "tool_id": "seaborn",
+      "analysis_role": "Statistical visualization and clustering",
+      "use_summary": "Used seaborn to create PCA scatter plots and hierarchically clustered heatmaps.",
+      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "evidence_section": "Methods / Statistical tests and data visualization",
+      "evidence_paragraph_index": 76,
+      "matched_text": "Seaborn",
+      "evidence_paragraph_sha256": "1ceaacbd1d860eab6f799b005cb828a4aaddc1eba4cc55bc7fe1ba0865027b03",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851940/ (section: Methods / Statistical tests and data visualization)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          76
+        ]
+      },
+      "pmcid": "PMC12851940",
+      "doi": "10.1038/s41586-025-09843-w",
+      "version_reported": null
+    },
+    {
+      "tool_id": "seaborn",
+      "analysis_role": "Statistical visualization and clustering",
+      "use_summary": "Used seaborn 0.11.2 with matplotlib to produce analytical plots, including quantile–quantile plots.",
+      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "evidence_section": "Methods / MAMA",
+      "evidence_paragraph_index": 21,
+      "matched_text": "seaborn",
+      "evidence_paragraph_sha256": "5e32abe887106d0775a9c65f68870f8292ebc328d33b5a595f665702e3d11249",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786718/ (section: Methods / MAMA)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          21
+        ]
+      },
+      "pmcid": "PMC10786718",
+      "doi": "10.1038/s41588-023-01584-8",
+      "version_reported": "0.11.2"
+    },
+    {
+      "tool_id": "seaborn",
+      "analysis_role": "Statistical visualization and clustering",
+      "use_summary": "Listed seaborn 0.11.1 among the software used for analysis and visualization. The software statement does not attribute an individual plot.",
+      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "evidence_section": "Code availability",
+      "evidence_paragraph_index": 71,
+      "matched_text": "seaborn",
+      "evidence_paragraph_sha256": "0b0cc3122806c5d4f9a36985a6f22667adb18baa3db9827cf03f6a7476bedc98",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525184/ (section: Code availability)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          71,
+          79
+        ]
+      },
+      "pmcid": "PMC11525184",
+      "doi": "10.1038/s41588-024-01896-3",
+      "version_reported": "0.11.1"
+    },
+    {
+      "tool_id": "seaborn",
+      "analysis_role": "Statistical visualization and clustering",
+      "use_summary": "Used seaborn.clustermap for hierarchical clustering and heatmap visualization of regional methylation.",
+      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "evidence_section": "Subjects and methods / Methylome analysis and episignature",
+      "evidence_paragraph_index": 20,
+      "matched_text": "Seaborn",
+      "evidence_paragraph_sha256": "937529a50e113c37ee9f260db6b01a7a21efb0148a3928563c1c79da41d0d207",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Methylome analysis and episignature)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          20
+        ]
+      },
+      "pmcid": "PMC12824617",
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "version_reported": null
+    },
+    {
+      "tool_id": "seaborn",
+      "analysis_role": "Statistical visualization and clustering",
+      "use_summary": "Reported using seaborn 0.12.2 in its Python visualization environment. The package statement does not identify an individual plot.",
+      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "evidence_section": "Methods / Package requirements",
+      "evidence_paragraph_index": 52,
+      "matched_text": "seaborn",
+      "evidence_paragraph_sha256": "c4b42e49395604c8adf919d12d34f9831ae6a1d9e34a3a1ac598010eb84d66fa",
+      "evidence_selection": "individually-reviewed-primary-paragraph",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11390475/ (section: Methods / Package requirements)",
+      "source_role_qualification": {
+        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "role": "applied software",
+        "paragraphs": [
+          52
+        ]
+      },
+      "pmcid": "PMC11390475",
+      "doi": "10.1038/s41588-024-01898-1",
+      "version_reported": "0.12.2"
     }
   ]
 }

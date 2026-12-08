@@ -1,3 +1,17 @@
+# BWA-meth alignment of converted human methylation reads
+
+250 papers · 586 named tools · 357 validated families (121 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 208 missing labels.
+
+BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Seven newly named tools remain pending: seaborn and Image Studio/Lite (six papers each), BayesDel and VEST4 (two each), and MethylDackel, metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
+
+**Warnings and required actions**
+
+Use the same human assembly for indexing and alignment and keep the original FASTQ mate order. For original alignment install BWA-meth 0.2.2, BWA and SAMtools. Version 0.2.2 strips leading lowercase r/f characters from mapped contig names and truncates headers at a colon. One control relabeled 388 real alignments to an all-N decoy. Rename affected contigs consistently in the reference and annotations before indexing. P174’s samtools view -m 4G applies a four-base read filter. Optional BAM sorting here retains all reads. Inspect mapped counts, strand tags and warnings before interpreting methylation rates. For unmapped records with the reverse flag, 0.2.2 keeps the original sequence and reverses qualities. This affected 277 of 50,000 measured primary reads. Recover these reads from the original FASTQ. SKIP3 identifies a missing file or runtime. FAIL2 identifies an invalid input, incomplete output or failed run.
+
+[Command and comparison results](../../literature/bwa-meth/README.md)
+
+---
+
 # IBIS shared segments in ancient and modern human genomes
 
 250 papers · 579 named tools · 356 validated families (121 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 202 missing labels.
@@ -2302,7 +2316,7 @@ BWA 0.7.17-r1188 and 0.7.19-r1273 support indexed MEM and backtrack alignment. P
 
 **Warnings and required actions**
 
-Check WARNINGS.md and select the paper’s edition, reference, algorithm and library pairing. BWA-meth for bisulfite data remains pending. Confirm the unusual release identifiers in P203 and P248 before rerunning them.
+Check WARNINGS.md and select the paper’s edition, reference, algorithm and library pairing. Use the separate BWA-meth 0.2.2 index and alignment workflow for converted methylation data. Confirm the unusual release identifiers in P203 and P248 before rerunning them.
 
 [Command and comparisons](../../bwa-pairing.md)
 

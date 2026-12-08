@@ -1,0 +1,111 @@
+{
+  "evidence_commit": "b9823ddc7aeca389692599cc94298e50cb81c44b",
+  "evidence_sha256": {
+    "ADDITIONAL-ROLES.json": "b8d515159d965e7f2f88a2703112cd4846244862df3a3d05d56f2f5c8ee27ba1",
+    "BUILD.json": "f6c9150acc37bd4925a9b45f073a972eca2e5c103432fac749678308588b8468",
+    "NATIVE.md": "57e0db1dbb10195c6c2660efda68947b0d878345bdc744070cf7c24b63e82e23",
+    "ORIGINAL-COMPARISON.json": "facb9feda0fa2e98ba0bdbc5df8baf6479ef4778ec47b8bbd228d41a76cb4316",
+    "ORIGINAL-CONTIG-GUARDS.json": "fa53966c038d1bc22b48a6aafba8bb7f1d18862896699ec3f8e85a3328703545",
+    "ORIGINAL-CONTIG-NAMES.json": "1f6563192c7b59304b0d023adc4090913bb9d8f2ca6730a05550ee2d62b3be89",
+    "ORIGINAL-DIAGNOSTICS.json": "dd8238afc36a451d23943d45f7138dfff2e588b381759a16ca6bf1fc741399cb",
+    "ORIGINAL-DIRECT.json": "b6543030162ff4e4b2a5e50734e35ce1c1d6253bfc75ea9728b7ee2b7da04c30",
+    "ORIGINAL-HUMAN.json": "036a91de3e8bbd52880c93f1e553f4611d082cc69ef391e817fbc0c0aad455ef",
+    "ORIGINAL-INDEPENDENT.json": "d905c4ebf2908976ab6e113582b0f4844767a8533ba3ec77206a66096053d8cc",
+    "ORIGINAL-LOCUS-REFERENCE.json": "8d284129368fbe9fa6c6f1ed91aa73d00802204520831c78b776fb7262a260e0",
+    "ORIGINAL-PACKAGES.json": "ca824709855a9a3cc1d9b2647b0f9326fbee92fefce171fd7fd37776f219ec72",
+    "ORIGINAL-REFERENCES.json": "470db8df4ca502165fd42531d6141a059e94fc173ad88e5d72925358e4aee0ec",
+    "ORIGINAL-RETENTION.json": "ce6e4109cde9f6d6e1a97ab1f7562008eff65ab0c432e626c20db36d468a94e5",
+    "ORIGINAL-RUNTIME.json": "5dd45d4cabc6e120e8d25c99ddd62b6ce74b9610cc39db7c1727354b05ad296a",
+    "ORIGINAL-SOURCE.json": "3fcbc3402d05db5860d8ff0c66c9934420cdede646f3fb03da693d9ec4718655",
+    "ORIGINAL.md": "3c8d7dc06b478df557a9e8c6c2526860795a9e336783b3a257eef48d7f1c294f",
+    "PAPERS.md": "9ad08da32c61a700a51e2c82b73f9d1110e1f70c1a0b87d48545735269cc305f",
+    "README.md": "0f8590c07d0235d6718259979859c4e20edeb20a77bac91edfcc5d45f1eb34bd",
+    "SOURCE-ROLES.json": "0f7413763f9c5371d3e4483b91d2a9e9828c874b9d32a903252c61875726bae4",
+    "STUDY-ACCESS.json": "006366e68a09a43e2b1cc95ad1bafcd88f003c28026d3030dfe34df45a3a52d6",
+    "STUDY-COMPANION-TOOLS.tsv": "635543aa3abf677600a53a30c40bcf2d84dd859e7476f3b900eaadc74dc79d18",
+    "STUDY-DMR.json": "2eb054a387b84113caf84d2015c4f94ad21d3d733bde119f57748d28e1aef6b2",
+    "STUDY-FIGURE.json": "81ca3b891cc9e5ea66896a62d916fceb5ff98fdd5383e80900890ff68f898ed4",
+    "STUDY-NATIVE.json": "68cc3a1011803a5264b2baef8a0ec1dfdd234f56fdc7ce1a62eec7ec248a6614",
+    "STUDY-PRIVATE-RETENTION.json": "320f41bc8600ca264a6892066fb1e53f9561b521e1ea49e17d65df81d916d977",
+    "STUDY-REFERENCES.json": "b813d90fb1812e903cb1d10fee88e73d4080b78849467b151838a66a68dc523e"
+  },
+  "jar_sha256": "ecb19e3e1e16dbe24b480cca8a4d753337ab5ab8a232836acfa8c63dc262ecc6",
+  "public_commands": [
+    "bwa-meth prepare-reference",
+    "bwa-meth convert-reads",
+    "bwa-meth index",
+    "bwa-meth align"
+  ],
+  "native_commands": [
+    "bwa-meth prepare-reference",
+    "bwa-meth convert-reads"
+  ],
+  "upstream_commands": [
+    "bwa-meth index",
+    "bwa-meth align"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3009,
+    "reviewed_uses": 3009,
+    "pending_uses": 0,
+    "scoped_families": 357,
+    "native": 121,
+    "upstream": 236,
+    "missing_labels": 208,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "78d5be16ca93a71c59ea8e97b2da6279f293ac12",
+  "status": "upstream-adapter-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P174"
+  ],
+  "implementation_scope": "BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM.",
+  "required_actions": "Use the same human assembly for indexing and alignment and keep the original FASTQ mate order. For original alignment install BWA-meth 0.2.2, BWA and SAMtools. Version 0.2.2 strips leading lowercase r/f characters from mapped contig names and truncates headers at a colon. One control relabeled 388 real alignments to an all-N decoy. Rename affected contigs consistently in the reference and annotations before indexing. P174’s samtools view -m 4G applies a four-base read filter. Optional BAM sorting here retains all reads. Inspect mapped counts, strand tags and warnings before interpreting methylation rates. For unmapped records with the reverse flag, 0.2.2 keeps the original sequence and reverses qualities. This affected 277 of 50,000 measured primary reads. Recover these reads from the original FASTQ. SKIP3 identifies a missing file or runtime. FAIL2 identifies an invalid input, incomplete output or failed run.",
+  "paper_notes": {
+    "P174": "The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls."
+  },
+  "new_observations": 19,
+  "new_named_tools": {
+    "mutpred2": [
+      "P174"
+    ],
+    "vest4": [
+      "P103",
+      "P174"
+    ],
+    "bayesdel": [
+      "P103",
+      "P174"
+    ],
+    "image-studio": [
+      "P001",
+      "P018",
+      "P020",
+      "P057",
+      "P144",
+      "P174"
+    ],
+    "methyldackel": [
+      "P174"
+    ],
+    "metilene": [
+      "P174"
+    ],
+    "seaborn": [
+      "P009",
+      "P014",
+      "P072",
+      "P157",
+      "P174",
+      "P250"
+    ]
+  },
+  "new_pending_labels": 7,
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1
+}

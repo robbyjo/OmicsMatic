@@ -45652,18 +45652,44 @@
     "name": "BWA-meth",
     "pattern": "(?<![A-Za-z0-9_])BWA[-_ ‐‑–—]?meth(?![A-Za-z0-9_])",
     "role": "Bisulfite-aware read alignment",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Bisulfite-aware reference conversion, mapping and strand handling require a separate BWA-meth workflow.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BwaMethCli.java",
+    "coverage_note": "BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM.",
     "paper_count": 1,
     "papers": [
       "P174"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Bisulfite-aware reference conversion, mapping and strand handling require a separate BWA-meth workflow.",
-    "source_role_qualification": "docs/literature/bwa-pairing/SOURCE-ROLES.json",
-    "validation_note": "P174 explicitly names BWA-meth. Its runtime and methylation alignment remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BwaMethCli.java",
+    "implementation_scope": "BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM.",
+    "source_role_qualification": "docs/literature/bwa-meth/SOURCE-ROLES.json",
+    "validation_note": "Use the same human assembly for indexing and alignment and keep the original FASTQ mate order. For original alignment install BWA-meth 0.2.2, BWA and SAMtools. Version 0.2.2 strips leading lowercase r/f characters from mapped contig names and truncates headers at a colon. One control relabeled 388 real alignments to an all-N decoy. Rename affected contigs consistently in the reference and annotations before indexing. P174’s samtools view -m 4G applies a four-base read filter. Optional BAM sorting here retains all reads. Inspect mapped counts, strand tags and warnings before interpreting methylation rates. For unmapped records with the reverse flag, 0.2.2 keeps the original sequence and reverses qualities. This affected 277 of 50,000 measured primary reads. Recover these reads from the original FASTQ. SKIP3 identifies a missing file or runtime. FAIL2 identifies an invalid input, incomplete output or failed run.",
+    "public_commands": [
+      "bwa-meth prepare-reference",
+      "bwa-meth convert-reads",
+      "bwa-meth index",
+      "bwa-meth align"
+    ],
+    "native_commands": [
+      "bwa-meth prepare-reference",
+      "bwa-meth convert-reads"
+    ],
+    "upstream_commands": [
+      "bwa-meth index",
+      "bwa-meth align"
+    ],
+    "current_qualification": "docs/literature/bwa-meth/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/bwa-meth/README.md",
+    "paper_role_coverage": {
+      "P174": "The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "harmony-imaging",
@@ -49028,5 +49054,143 @@
     "new_scoped_integration_credit": 1,
     "new_native_family_credit": 1,
     "new_upstream_family_credit": 0
+  },
+  {
+    "id": "mutpred2",
+    "name": "MutPred2",
+    "pattern": "(?i:(?<![A-Za-z0-9_])(?:MutPred[- ]?2)(?![A-Za-z_]))",
+    "role": "Missense-variant effect prediction",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The source-reviewed applications of MutPred2 have no validated operation in this toolbox.",
+    "papers": [
+      "P174"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The source-reviewed applications of MutPred2 have no validated operation in this toolbox.",
+    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "vest4",
+    "name": "VEST4",
+    "pattern": "(?i:(?<![A-Za-z0-9_])(?:VEST[- ]?4)(?![A-Za-z_]))",
+    "role": "Missense-variant scoring",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The source-reviewed applications of VEST4 have no validated operation in this toolbox.",
+    "papers": [
+      "P103",
+      "P174"
+    ],
+    "paper_count": 2,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The source-reviewed applications of VEST4 have no validated operation in this toolbox.",
+    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "bayesdel",
+    "name": "BayesDel",
+    "pattern": "(?i:(?<![A-Za-z0-9_])(?:BayesDel(?:[_-](?:addAF|noAF))?)(?![A-Za-z_]))",
+    "role": "Variant deleteriousness scoring",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The source-reviewed applications of BayesDel have no validated operation in this toolbox.",
+    "papers": [
+      "P103",
+      "P174"
+    ],
+    "paper_count": 2,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The source-reviewed applications of BayesDel have no validated operation in this toolbox.",
+    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "image-studio",
+    "name": "Image Studio",
+    "pattern": "(?i:(?<![A-Za-z0-9_])(?:Image\\s*Studio(?:\\s+Lite)?)(?![A-Za-z_]))",
+    "role": "Gel and immunoblot image analysis",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The source-reviewed applications of Image Studio have no validated operation in this toolbox.",
+    "papers": [
+      "P001",
+      "P018",
+      "P020",
+      "P057",
+      "P144",
+      "P174"
+    ],
+    "paper_count": 6,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The source-reviewed applications of Image Studio have no validated operation in this toolbox.",
+    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "methyldackel",
+    "name": "MethylDackel",
+    "pattern": "(?i:(?<![A-Za-z0-9_])(?:MethylDackel)(?![A-Za-z_]))",
+    "role": "Cytosine methylation calling",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The source-reviewed applications of MethylDackel have no validated operation in this toolbox.",
+    "papers": [
+      "P174"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The source-reviewed applications of MethylDackel have no validated operation in this toolbox.",
+    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "metilene",
+    "name": "metilene",
+    "pattern": "(?i:(?<![A-Za-z0-9_])(?:metilene)(?![A-Za-z_]))",
+    "role": "Differentially methylated region detection",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The source-reviewed applications of metilene have no validated operation in this toolbox.",
+    "papers": [
+      "P174"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The source-reviewed applications of metilene have no validated operation in this toolbox.",
+    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "seaborn",
+    "name": "seaborn",
+    "pattern": "(?i:(?<![A-Za-z0-9_])(?:seaborn)(?![A-Za-z_]))",
+    "role": "Statistical visualization and clustering",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+    "papers": [
+      "P009",
+      "P014",
+      "P072",
+      "P157",
+      "P174",
+      "P250"
+    ],
+    "paper_count": 6,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+    "validation_note": "Pending implementation and independent original-software validation."
   }
 ]
