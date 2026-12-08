@@ -9,6 +9,7 @@ from importlib import import_module
 audit = import_module("ibis.study_roles").audit
 from catalog_count_invariants import validate
 from catalog_current_coverage import reconcile_named_coverage
+from cibersortx_catalog import refresh_product_notices, SCOPE as CIBERSORTX_SCOPE
 from catalog_fixed_cohort import verify_fixed_cohort
 from illumina_study_catalog import ROOT, META, DATA, SUMS, update_checksums
 from popcorn_catalog import encoded as encode
@@ -121,7 +122,7 @@ def qualify():
 
 
 def transition(cache):
-    before = {p: raw_git(BASE, p) for p in [*META, SUMS, HANDOVER, PREVIOUS_REGISTRY]}
+    before = {p: raw_git(BASE, p) for p in [*META, SUMS, HANDOVER, PREVIOUS_REGISTRY, CIBERSORTX_SCOPE]}
     papers, tools, summary, ledger, registry = [json.loads(before[p]) for p in [*META[:3], META[7], PREVIOUS_REGISTRY]]
     require(validate(papers, tools, summary, ledger, registry) == PREVIOUS_TOTALS, "Previous snapshot differs")
     verify_fixed_cohort(ROOT, ROOT / DATA, papers)
@@ -181,6 +182,8 @@ def transition(cache):
               f'({n["native"]} native, {n["upstream"]} upstream) · {n["reviewed_uses"]:,} of {n["observations"]:,} uses reviewed · {n["missing_labels"]} missing labels')
     notice = ("IBIS shared segments in ancient and modern human genomes", counts, DETAIL + " P078 " + NOTES["P078"], ACTION, GUIDE, NOTICE, PREVIOUS_NOTICE)
     after.update(publish_review_views(before, META, papers, tools, summary, [(item, METHODS)], "ibis", notice))
+    after[CIBERSORTX_SCOPE] = before[CIBERSORTX_SCOPE]
+    refresh_product_notices(after)
     update_checksums(before, after)
     return before, after
 

@@ -43,10 +43,22 @@ async function check(executablePath, root, profile) {
     for (const name of ["literature-review.html", "literature-warnings.html"]) {
       await page.goto(site(name));
       const notice = page.locator("#cibersortx-notice");
+      // Newly published notices nest earlier ones in collapsed details.
+      await notice.evaluate(element => {
+        for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+          if (parent.tagName === "DETAILS") parent.open = true;
+        }
+      });
       const text = await notice.innerText();
       for (const value of ["329 validated families", "98 native", "231 upstream", "222 missing labels", "2,971 of 2,971", "B-mode", "9999", "112 displayed fractions", "SKIP3", "FAIL2"]) {
         assert.ok(text.includes(value), name + " missing " + value);
       }
+      for (const setup of ["your own Stanford CIBERSORTx license", "licensed local Fractions image", "CIBERSORTX_EMAIL", "CIBERSORTX_TOKEN"]) {
+        assert.ok(text.includes(setup), name + " missing " + setup);
+      }
+      const earlier = await page.locator("#sccoda-compositional-model-notice").textContent();
+      assert.ok(earlier.includes("Fresh licensed B-mode runs were skipped."));
+      assert.ok(!earlier.includes("CIBERSORTx bulk deconvolution in P046 and P148 remains pending."));
       assert.ok((await notice.getByRole("link").getAttribute("href")).endsWith("literature/cibersortx/README.md"));
     }
     assert.deepEqual(errors, []);

@@ -356,7 +356,7 @@ CIBERSORTx estimates cell-type abundances in bulk human gene expression. The Jav
 
 **Warnings and required actions**
 
-Use unlogged nonnegative expression and a matching signature. Native fitting uses zero permutations and reports the original uncomputed P-value sentinel 9999. The strict P < 0.05 filter requires a computed fit P-value. SKIP3 identifies a missing prerequisite. FAIL2 identifies an input or execution error.
+To run signature-original or fractions-original, supply your own Stanford CIBERSORTx license and a licensed local Fractions image. Set your personal CIBERSORTX_EMAIL and CIBERSORTX_TOKEN in a private environment or credential manager. The native Java commands run without Stanford credentials. Use unlogged nonnegative expression and a matching signature. Native fitting uses zero permutations and reports the original uncomputed P-value sentinel 9999. The strict P < 0.05 filter requires a computed fit P-value. SKIP3 identifies a missing prerequisite. FAIL2 identifies an input or execution error.
 
 [Command and comparison results](../../literature/cibersortx/README.md)
 
@@ -1028,7 +1028,7 @@ Fit scCODA 0.1.9 models to sample-by-cell-type counts with the original CPU HMC 
 
 **Warnings and required actions**
 
-Use the pinned runtime for HMC fits. Inspect reference cell type, model design, divergences and posterior uncertainty. CIBERSORTx bulk deconvolution in P046 and P148 remains pending.
+Use the pinned runtime for HMC fits. Inspect reference cell type, model design, divergences and posterior uncertainty. The public CIBERSORTx analyses for P046 and P148 were checked. Fresh licensed B-mode runs were skipped.
 
 [Command and comparison results](../../literature/sccoda/WORKFLOW.md)
 

@@ -34,7 +34,10 @@ NOTES = {
 DETAIL = ("CIBERSORTx estimates cell-type abundances in bulk human gene expression. The Java workflow prepares a labelled single-cell reference, "
           "fits relative fractions from a supplied signature without batch correction, and applies optional quality filters and group comparisons to reported abundances. "
           "Licensed signature fitting and B-mode inference have separate adapter commands. Fresh licensed execution was skipped.")
-ACTION = ("Use unlogged nonnegative expression and a matching signature. Native fitting uses zero permutations and reports the original uncomputed P-value sentinel 9999. "
+LICENSE_SETUP = ("To run signature-original or fractions-original, supply your own Stanford CIBERSORTx license and a licensed local Fractions image. "
+                 "Set your personal CIBERSORTX_EMAIL and CIBERSORTX_TOKEN in a private environment or credential manager. "
+                 "The native Java commands run without Stanford credentials.")
+ACTION = (LICENSE_SETUP + " Use unlogged nonnegative expression and a matching signature. Native fitting uses zero permutations and reports the original uncomputed P-value sentinel 9999. "
           "The strict P < 0.05 filter requires a computed fit P-value. SKIP3 identifies a missing prerequisite. FAIL2 identifies an input or execution error.")
 PRIORITY = ("**Next multi-paper opportunity is BEAST 2.** P041 names BEAST 2.6.0 for human mitochondrial inference, and P002 names 2.6.7. "
             "The TreeAnnotator work already restored both releases. A short original MCMC run on public primate mitochondrial data can test the sampler separately "
@@ -55,6 +58,19 @@ def read(name):
 def totals():
     old=prior.totals()
     return dict(old,scoped_families=old["scoped_families"]+1,native=old["native"]+1,missing_labels=old["missing_labels"]-1)
+
+
+def refresh_product_notices(outputs):
+    """Apply current license and execution wording to product views restored from older catalog snapshots."""
+    legacy = b"CIBERSORTx bulk deconvolution in P046 and P148 remains pending."
+    current = b"The public CIBERSORTx analyses for P046 and P148 were checked. Fresh licensed B-mode runs were skipped."
+    intro = b"Use unlogged nonnegative expression and a matching signature."
+    replacement = LICENSE_SETUP.encode() + b" " + intro
+    for name in [*META[3:7], *META[8:], META[1], HANDOVER, SCOPE]:
+        if name in outputs:
+            # The scientific values and each view's formatting are already verified by its generator.
+            data = outputs[name].replace(legacy, current).replace(b"P046 and P148 also used CIBERSORTx for bulk deconvolution.", current)
+            outputs[name] = data.replace(replacement, intro).replace(intro, replacement)
 
 
 def handover(raw):
@@ -173,6 +189,7 @@ def transition(cache):
             f'({n["native"]} native, {n["upstream"]} upstream) · {n["reviewed_uses"]:,} of {n["observations"]:,} uses reviewed · {n["missing_labels"]} missing labels')
     notice=("CIBERSORTx cell-type fractions",counts,DETAIL+" "+" ".join(NOTES.values()),ACTION,GUIDE,NOTICE,prior.NOTICE)
     after.update(publish_review_views(base,META,papers,inventory,summary,[(item,METHODS)],"CIBERSORT",notice))
+    refresh_product_notices(after)
     update_checksums(base,after)
     return base,after
 

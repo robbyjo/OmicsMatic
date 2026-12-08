@@ -171,7 +171,7 @@ def handover(raw):
     new = ("scCODA 0.1.9 fits compositional models from sample counts. Java aggregates cell labels and recalculates credible effects and expected counts from a saved posterior. "
            "P046 reported the release and published both Condition contrasts. P225 released donor counts but omitted the original model design and reference cell type. "
            "One simulation fit accepted zero draws and flagged all 15,000 as divergent. Its credible calls are unreportable. Inspect divergences and compare independent chains before interpreting other fits. "
-           "CIBERSORTx bulk deconvolution in P046 and P148 remains pending. "
+           "P046 and P148 also used CIBERSORTx for bulk deconvolution. "
            "[Commands and prerequisites](sccoda/WORKFLOW.md) · [Study comparisons](sccoda/STUDIES.md) · [Posterior checks](sccoda/EFFECTS.md) · [Paper roles](sccoda/STUDY-ROLES.md)\n\n"
            "The next cross-study GWAS priority is DeepRVAT gene impairment scoring in P141 and P154. P141 averaged 30 pretrained models using 34 annotations. "
            "Benchmark score generation on public inputs. The studies’ individual-level UK Biobank cohort analyses require controlled access. "
@@ -199,7 +199,7 @@ def transition(cache):
               f"({expected['native']} native, {expected['upstream']} upstream) · {expected['reviewed_uses']:,} of "
               f"{expected['observations']:,} observations reviewed · {expected['pending_uses']} pending · {expected['missing_labels']} missing labels",
               SCOPE, "Use the pinned runtime for HMC fits. Inspect reference cell type, model design, divergences and posterior uncertainty. "
-                     "CIBERSORTx bulk deconvolution in P046 and P148 remains pending.", GUIDE, NOTICE, previous.NOTICE)
+                     "P046 and P148 also used CIBERSORTx for bulk deconvolution.", GUIDE, NOTICE, previous.NOTICE)
     after.update(publish_review_views(before,META,papers,tools,summary,groups,None,notice))
     after[HANDOVER] = handover(before[HANDOVER])
     update_checksums(before,after)
