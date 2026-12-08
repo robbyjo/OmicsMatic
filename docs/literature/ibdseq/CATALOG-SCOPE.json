@@ -1,0 +1,73 @@
+{
+  "evidence_commit": "6135a301822ab4bb61e6b9e55acba2b064dcd0a5",
+  "evidence_sha256": {
+    "BUILD.json": "da5ae1af3ddbf603ebe0b8c41c37cf3edcb2c2044ec33420506159b87ae72e10",
+    "NATIVE-COMPARISON.json": "2f0b13e8ad3d15cf76df69187d1d02195c42d8baa82260b68c609fda6906faec",
+    "NATIVE-RETENTION.json": "c4a290a82a367711d9da3e0c7c9780d757a20a079e5892eee0b0193156ce0fcf",
+    "NATIVE.md": "72765dc36289b059052807c7b5904529a2b82f9d3e4fc454d04ee934a78eddf2",
+    "ORIGINAL-COMPARISON.json": "46b33a23b4f5b582ed712162dd293b96eafaf3145479642fa74917807ee42c42",
+    "ORIGINAL-RETENTION.json": "a4ecac8993864288af05f46094e4440b1fbe55b6dea4da53fdc4a5b633dd1539",
+    "ORIGINAL-SOURCE.json": "09304577d3e22479dd8de27be1cdc3355085d6876cf7ea2e22e4ef18ca434281",
+    "ORIGINAL.md": "3142ba14c162871594bbae88ecdc2e904aebc1646161a17b8585c19c94284a1f",
+    "PAPERS.md": "15a5a17937b804c4c7a6340797fe69d5f1e8ab65a8a8e907198258570b7048b3",
+    "README.md": "1af545dadbc84ac2e59b7e0b1b25f801413adf896f1178976fe0cbc6e41e7f89",
+    "REVIEW-COMPARISON.json": "de7f9f6c28ab36f5130ddc7f643d2156ad79943fd71e2e2faa8bc9a802d15b53",
+    "REVIEW-PUBLICATION.json": "6a9643a2365930b30031dbc3fa02e8de064c1d457d93ec3f11091d36e71f1b2d",
+    "REVIEW-REFERENCES.json": "97e624cc0196c3411a6ff5d3ee26b8c7cc91f88bf52736d358283e43429b6d50",
+    "REVIEW-RETENTION.json": "c366b27b908d8d9f914fe9c375b58ca4a5d6f30b55f0337f62e9377f4061b52e",
+    "REVIEW.md": "cd2535153b7ebe8465c4797dadd22ef9f698d74a5dbc2235ccb97e35859fa7d3",
+    "SOURCE-ROLES.json": "2c5f33ba5b10a327f21101fb188d903c38f65bfa7c556b1788df10e9223a0fbc",
+    "STUDY-AUTHOR-CODE.json": "7712ae17b2863dd5afaafa4ce85a207905d76ddf7fe0f7ef38597e5d7187ef89",
+    "STUDY-COMPARISON.json": "056f2aaaad98218f98615eb9cad8dab5137a1cd80e5511d28c962c5dff5a9578",
+    "STUDY-FIGURES.json": "357a0f8086d03681da7fd8d647dd8e56c6d43737d55a01a1ba813f67bb3d08d1",
+    "STUDY-FIGURES.tsv": "6372095f8b40c5f852102eb8659b85d9b88ccaf6a508687ccfb4ec6130e64a3c",
+    "STUDY-PRIVATE-RETENTION.json": "5606760fe18802e8d36d10f37b96180552620fc5cd99e7bc757d49f63246127b",
+    "STUDY-REFERENCES.json": "a7f3947991b241d1fccd4b9f83d2abd723ac8c1e5e8569274c0e941fad149012"
+  },
+  "jar_sha256": "c62f5248a971f560651a17491f623ebea729f6f97368142a330781bca7c14a8f",
+  "jar_bytes": 254179053,
+  "source_commit": "e443e90ab69b9d5b796b8480f8baf2dae8f6d095",
+  "public_commands": [
+    "ibdseq score",
+    "ibdseq prepare-panel",
+    "ibdseq detect"
+  ],
+  "native_commands": [
+    "ibdseq score",
+    "ibdseq prepare-panel"
+  ],
+  "upstream_commands": [
+    "ibdseq detect"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3011,
+    "reviewed_uses": 3011,
+    "pending_uses": 0,
+    "scoped_families": 382,
+    "native": 134,
+    "upstream": 248,
+    "missing_labels": 183,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "f9fd7e5cd4ac6af97dad1cdce40cec239acc78f9",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P078"
+  ],
+  "new_observations": 0,
+  "implementation_scope": "Java computes IBDseq marker LODs, LD exclusions and segments for selected sample pairs and prepares diploid genotype panels. The bundled source-built r1206 caller detects IBD between all sample pairs and HBD within individuals.",
+  "required_actions": "Supply a diploid VCF on one chromosome and a fresh output directory. Score selected pairs with sample1 and sample2 columns and use a self-pair for HBD. The original detector reads GT and ignores GQ. Apply quality filters to genotype calls before detection when needed. Preserve chromosome names, allele order and coordinate system across inputs. A successful run can have zero segments. SKIP3 reports missing prerequisites. FAIL2 reports invalid data or failed execution.",
+  "paper_notes": {
+    "P078": "P078 reports precision and recall across 50 replicates per condition. Its figures retain plotted means and standard errors. The individual IBDseq replicates remain unavailable. P041 cites the IBDseq method paper in a passage about RefinedIBD and contributes no additional IBDseq use."
+  },
+  "covered_families": [
+    "ibdseq"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

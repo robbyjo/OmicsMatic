@@ -1,3 +1,17 @@
+# IBDseq on measured human pedigrees and ancient genomes
+
+250 papers · 586 named tools · 382 validated families (134 native, 248 upstream) · 3,011 of 3,011 uses reviewed · 183 missing labels.
+
+Java computes IBDseq marker LODs, LD exclusions and segments for selected sample pairs and prepares diploid genotype panels. The bundled source-built r1206 caller detects IBD between all sample pairs and HBD within individuals. In the independent chromosome 22 panel, 22 trios supplied 44 known parent–child pairs. Default settings produced 26 IBD segments and none for HBD. Masking measured GQ below 20 increased the number of parent–child pairs with a call from 21 to 31. A maximum LD r² of 0.5 yielded 368 IBD and 25 HBD segments. P078 reports precision and recall across 50 replicates per condition. Its figures retain plotted means and standard errors. The individual IBDseq replicates remain unavailable. P041 cites the IBDseq method paper in a passage about RefinedIBD and contributes no additional IBDseq use.
+
+**Warnings and required actions**
+
+Supply a diploid VCF on one chromosome and a fresh output directory. Score selected pairs with sample1 and sample2 columns and use a self-pair for HBD. The original detector reads GT and ignores GQ. Apply quality filters to genotype calls before detection when needed. Preserve chromosome names, allele order and coordinate system across inputs. A successful run can have zero segments. SKIP3 reports missing prerequisites. FAIL2 reports invalid data or failed execution.
+
+[Command and comparison results](../../literature/ibdseq/README.md)
+
+---
+
 # CIRI2 discovery and CIRIquant junction quantification
 
 250 papers · 586 named tools · 381 validated families (133 native, 248 upstream) · 3,011 of 3,011 uses reviewed · 184 missing labels.
@@ -5162,7 +5176,7 @@ Nature Genetics · 2023-12-20 · [DOI](https://doi.org/10.1038/s41588-023-01582-
 | GERMLINE 2 | The authors separately tested GERMLINE 2 on phased data in their segment-detection comparison. The Supplementary Notes report its results alongside the original GERMLINE. | Discussion |
 | GLIMPSE | Used GLIMPSE imputation/phasing of low-coverage ancient DNA against modern 1000 Genomes haplotypes to supply phased GT and unphased GP to ancIBD. The primary code-availability section explicitly lists GLIMPSE 1.1.1. Separate downstream work approximated haplotype dosages from GT/GP and converted VCF to HDF5 with scikit-allel 1.2.1. | Methods / The HMM |
 | hap-ibd | Benchmarked hapIBD on downsampled, imputed ancient genotypes against ancIBD. Supplementary Note 10 reports relaxed seed, extension and gap settings and fragmented calls. | Discussion |
-| IBDseq | The authors ran IBDseq on downsampled empirical ancient genomes. They compared the precision and recall of its cumulative marker-likelihood segment calls across coverage settings. | Results / Evaluating ancIBD / Comparing to other methods |
+| IBDseq | P078 benchmarked IBDseq on imputed, downsampled ancient human genotypes, comparing precision and recall across coverage and segment-length settings and repeating the analysis with transversions. | Results / Evaluating ancIBD / Comparing to other methods |
 | IBIS | The authors used IBIS 1.20.9 to call shared segments in high-coverage ancient genomes for visual review and benchmarked its precision and recall when the genotypes were downsampled. The detector tests for opposing homozygotes in unphased genotypes. | Results / Evaluating ancIBD / Comparing to other methods |
 | ped-sim | ped-sim produced 100 replicates per relationship class for Figure 3b. The authors compared simulated counts and summed genetic lengths with the empirical ancIBD summaries in Figure 3a. | Results / Detecting close and distant relatives with ancIBD |
 

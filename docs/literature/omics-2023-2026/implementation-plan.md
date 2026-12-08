@@ -1,3 +1,17 @@
+# IBDseq on measured human pedigrees and ancient genomes
+
+250 papers · 586 named tools · 382 validated families (134 native, 248 upstream) · 3,011 of 3,011 uses reviewed · 183 missing labels.
+
+Java computes IBDseq marker LODs, LD exclusions and segments for selected sample pairs and prepares diploid genotype panels. The bundled source-built r1206 caller detects IBD between all sample pairs and HBD within individuals. In the independent chromosome 22 panel, 22 trios supplied 44 known parent–child pairs. Default settings produced 26 IBD segments and none for HBD. Masking measured GQ below 20 increased the number of parent–child pairs with a call from 21 to 31. A maximum LD r² of 0.5 yielded 368 IBD and 25 HBD segments. P078 reports precision and recall across 50 replicates per condition. Its figures retain plotted means and standard errors. The individual IBDseq replicates remain unavailable. P041 cites the IBDseq method paper in a passage about RefinedIBD and contributes no additional IBDseq use.
+
+**Warnings and required actions**
+
+Supply a diploid VCF on one chromosome and a fresh output directory. Score selected pairs with sample1 and sample2 columns and use a self-pair for HBD. The original detector reads GT and ignores GQ. Apply quality filters to genotype calls before detection when needed. Preserve chromosome names, allele order and coordinate system across inputs. A successful run can have zero segments. SKIP3 reports missing prerequisites. FAIL2 reports invalid data or failed execution.
+
+[Command and comparison results](../../literature/ibdseq/README.md)
+
+---
+
 # CIRI2 discovery and CIRIquant junction quantification
 
 250 papers · 586 named tools · 381 validated families (133 native, 248 upstream) · 3,011 of 3,011 uses reviewed · 184 missing labels.
@@ -3807,7 +3821,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Hornet | 1 | missing | Study-specific modified WASP pipeline remains missing; source/version, allele swaps and species-specific variants require separate integration. |
 | HPRep | 1 | missing | The specific contact-reproducibility metric and sampling/normalization contracts remain missing. |
 | ibd-ends | 1 | upstream-adapter-validated | Original ibd-ends quantile and sampled endpoint estimation, cohort-specific mismatch rates, error diagnostics and source-tested effective population size. |
-| IBDseq | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
+| IBDseq | 1 | native-subset-validated | Java computes IBDseq marker LODs, LD exclusions and segments for selected sample pairs and prepares diploid genotype panels. The bundled source-built r1206 caller detects IBD between all sample pairs and HBD within individuals. |
 | IBIS | 1 | native-subset-validated | IBIS calls long identity-by-descent segments from unphased diploid genotypes. Java detects IBD1, IBD2 and individual HBD, prepares genetic maps, estimates pairwise kinship and evaluates segment overlap. The original IBIS 1.20.9 executable is also available through a validated adapter. |
 | ICE Analysis | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
 | iDEP | 1 | missing | Source-reviewed iDEP web-interface use only; no iDEP installation, runtime or implementation credit. Preserve the literal iDEP.96 without normalizing it to a release or inferring a source commit, deployed snapshot, DESeq2 version or complete defaults. Assess that exact edition, its license and permitted runtime before dependent analysis. SKIP3 skips unavailable/forbidden prerequisites; FAIL2 admits no complete result. |

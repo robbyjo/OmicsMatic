@@ -47190,19 +47190,46 @@
     "name": "IBDseq",
     "pattern": "\\bIBDseq\\b",
     "role": "Detect IBD segments through marker likelihood ratios",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/IbdseqCli.java",
+    "coverage_note": "Java computes IBDseq marker LODs, LD exclusions and segments for selected sample pairs and prepares diploid genotype panels. The bundled source-built r1206 caller detects IBD between all sample pairs and HBD within individuals.",
     "papers": [
       "P078"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
-    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/IbdseqCli.java",
+    "implementation_scope": "Java computes IBDseq marker LODs, LD exclusions and segments for selected sample pairs and prepares diploid genotype panels. The bundled source-built r1206 caller detects IBD between all sample pairs and HBD within individuals.",
+    "validation_note": "Supply a diploid VCF on one chromosome and a fresh output directory. Score selected pairs with sample1 and sample2 columns and use a self-pair for HBD. The original detector reads GT and ignores GQ. Apply quality filters to genotype calls before detection when needed. Preserve chromosome names, allele order and coordinate system across inputs. A successful run can have zero segments. SKIP3 reports missing prerequisites. FAIL2 reports invalid data or failed execution.",
     "source_roles_reviewed": 1,
-    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/ibdseq/SOURCE-ROLES.json",
+    "superseded_coverage_notes": [
+      "The study operation is source-reviewed. This tool awaits runtime qualification."
+    ],
+    "public_commands": [
+      "ibdseq score",
+      "ibdseq prepare-panel",
+      "ibdseq detect"
+    ],
+    "native_commands": [
+      "ibdseq score",
+      "ibdseq prepare-panel"
+    ],
+    "upstream_commands": [
+      "ibdseq detect"
+    ],
+    "current_qualification": "docs/literature/ibdseq/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/ibdseq/README.md",
+    "paper_role_coverage": {
+      "P078": "P078 reports precision and recall across 50 replicates per condition. Its figures retain plotted means and standard errors. The individual IBDseq replicates remain unavailable. P041 cites the IBDseq method paper in a passage about RefinedIBD and contributes no additional IBDseq use."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "ped-sim",

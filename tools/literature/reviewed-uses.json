@@ -52788,16 +52788,27 @@
       "doi": "10.1038/s41588-023-01582-w",
       "tool_id": "ibdseq",
       "analysis_role": "Benchmark a likelihood-based IBD caller",
-      "use_summary": "The authors ran IBDseq on downsampled empirical ancient genomes. They compared the precision and recall of its cumulative marker-likelihood segment calls across coverage settings.",
-      "implementation_scope_note": "Measured comparator in the source study. The IBDseq runtime awaits qualification.",
+      "use_summary": "P078 benchmarked IBDseq on imputed, downsampled ancient human genotypes, comparing precision and recall across coverage and segment-length settings and repeating the analysis with transversions.",
+      "implementation_scope_note": "P078 reports precision and recall across 50 replicates per condition. Its figures retain plotted means and standard errors. The individual IBDseq replicates remain unavailable. P041 cites the IBDseq method paper in a passage about RefinedIBD and contributes no additional IBDseq use.",
       "evidence_paragraph_sha256": "c4a21cb4ca4a23fe1f10c328def93321d482ed5148ee552a216390c328f42f8a",
       "evidence_paragraph_index": 13,
       "evidence_section": "Results / Evaluating ancIBD / Comparing to other methods",
       "matched_text": "IBDseq",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
-        "attribution": "study methods"
+        "record": "docs/literature/ibdseq/SOURCE-ROLES.json",
+        "attribution": "study methods",
+        "role": "Direct empirical benchmark of unphased IBDseq on imputed downsampled ancient human genomes, with a transversion sensitivity analysis.",
+        "references": [
+          "CR24"
+        ],
+        "reported_version": null,
+        "qualified_releases": [
+          "r1206"
+        ],
+        "methods_paragraphs": [
+          13
+        ]
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786714/ (article body paragraph 13)",
