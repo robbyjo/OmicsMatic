@@ -199,6 +199,54 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += ['-Xlint:all', '-Werror']
 }
 
+// Keep the original IBDseq command and its legacy dependencies in their own process.
+def ibdseqDir = layout.projectDirectory.dir('third-party/ibdseq')
+def ibdseqSource = ibdseqDir.file('ibdseq.r1206.zip').asFile
+def ibdseqArchive = zipTree(ibdseqSource)
+def ibdseqScorer = ibdseqArchive.matching { include 'src/ibdseq/IbdScorer.java' }
+
+def compileIbdseq = tasks.register('compileIbdseq', JavaCompile) {
+    inputs.file(ibdseqSource)
+    doFirst {
+        def digest = MessageDigest.getInstance('SHA-256').digest(ibdseqSource.bytes).encodeHex().toString()
+        if (digest != 'a835c7282444d8920109362ca012f9a9ac1eb54665d34fb0ca0380a3e0fed8ec')
+            throw new GradleException('IBDseq r1206 source archive checksum mismatch')
+    }
+    source ibdseqArchive.matching { include 'src/**/*.java' }
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('classes/ibdseq')
+    // Compile the intact historical source without enforcing the main project's lint policy.
+    options.release = 8
+    options.compilerArgs = ['-Xlint:none']
+}
+
+def bundledIbdseq = tasks.register('ibdseqJar', Jar) {
+    archiveFileName = 'ibdseq-r1206.jar'
+    destinationDirectory = layout.buildDirectory.dir('upstream/ibdseq')
+    from(compileIbdseq.flatMap { it.destinationDirectory })
+    manifest { attributes 'Main-Class': 'ibdseq.IbdSeqMain', 'Implementation-Version': 'r1206' }
+    from(ibdseqArchive) { include 'src/LICENSE-2.0.txt'; eachFile { path = 'META-INF/LICENSE-2.0.txt' }; includeEmptyDirs = false }
+    from(ibdseqDir.file('NOTICE.txt')) { into 'META-INF' }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+// IbdScorer is standalone and is shared with the native per-marker calculations.
+tasks.named('compileJava') { source ibdseqScorer }
+tasks.named('sourcesJar') {
+    from(ibdseqScorer) { eachFile { path = 'ibdseq/IbdScorer.java' }; includeEmptyDirs = false }
+    from(ibdseqDir) { into 'third-party/ibdseq' }
+}
+tasks.named('processResources') {
+    from(bundledIbdseq.flatMap { it.archiveFile }) { into 'org/jlinalg/omics/ibdseq' }
+    from(ibdseqDir.file('NOTICE.txt')) { into 'META-INF/licenses/ibdseq-r1206' }
+    from(ibdseqArchive) {
+        include 'src/LICENSE-2.0.txt'
+        eachFile { path = 'META-INF/licenses/ibdseq-r1206/LICENSE-2.0.txt' }
+        includeEmptyDirs = false
+    }
+}
+
 tasks.withType(Javadoc).configureEach {
     dependsOn tasks.named('fetchJdistlib')
     options.encoding = 'UTF-8'
