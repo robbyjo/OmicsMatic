@@ -1,3 +1,17 @@
+# CIRI2 discovery and CIRIquant junction quantification
+
+250 papers · 586 named tools · 381 validated families (133 native, 248 upstream) · 3,011 of 3,011 uses reviewed · 184 missing labels.
+
+The original CIRI2 2.0.6 caller detects circular RNA junctions from alignments. Java applies the cortex study’s separate candidate filter to the resulting calls. Java reproduces CIRIquant 1.1.3 junction counting from the genomic and pseudo-circular alignments and combines per-library GTFs into BSJ and junction-ratio matrices. The original paired-read workflow also runs through the adapter. The independent 40-library heart dataset contains 134,712 observed junctions. Requiring five supporting reads in at least 20 libraries recovered the published 1,500 circles. All 16 native matrices and metadata tables matched the original helper byte for byte. The methods paper’s quantitative RT-PCR comparison reported a correlation of −0.79 across six fetal tissues. P183 used CIRI2 counts for the single-end MSBB cohort. The other cohorts with paired-end reads could use CIRIquant. The published exclusive cortex counts give 24,243 circles across five cohorts and 18,241 in at least two. Removing the MSBB-only category gives 24,215. The paper reports 23,548 tested circles. The release does not identify the 667 individual exclusions.
+
+**Warnings and required actions**
+
+Supply matching candidate, genome and circular-junction alignments with original identifiers and 1-based inclusive coordinates. Keep paired-end CIRIquant and single-end CIRI2 evidence separate. Preserve candidate order for overlapping forward-junction assignments. For recurrence, include every assayed library and state the minimum read count and inclusive or strict prevalence threshold. Missing GTF circle rows become zero in the combined matrices. SKIP3 identifies unavailable inputs or tools. FAIL2 identifies invalid inputs or a failed analysis.
+
+[Command and comparison results](../../literature/ciri/README.md) · [Cardiac abundance and prevalence filter](../ciri/REVIEW-HEART-PUBLISHED.json)
+
+---
+
 # STAR-Fusion transcript evidence and FusionInspector validation
 
 250 papers · 586 named tools · 379 validated families (132 native, 247 upstream) · 3,011 of 3,011 uses reviewed · 186 missing labels.

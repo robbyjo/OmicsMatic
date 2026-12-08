@@ -3539,16 +3539,32 @@
       "doi": "10.1016/j.ajhg.2025.11.012",
       "tool_id": "ciriquant",
       "evidence_paragraph_sha256": "e552834017f9f221ca47403d4ba3342f45bc7009d63cd6f698c1f99fd7282b47",
-      "use_summary": "Constructed pseudo-circular circRNA references and realigned RNA-seq through HISAT2 for CIRIquant circRNA expression and circular-to-linear ratios.",
-      "implementation_scope_note": "The pseudoreference, junction counting, CPM denominator and junc_ratio model remain unimplemented by standalone HISAT2."
+      "use_summary": "P183 used CIRIquant to quantify circular RNA in paired-end cohorts by realigning reads to pseudo-circular references and estimating junction expression and circular-to-linear ratios.",
+      "implementation_scope_note": "The published exclusive cortex counts give 24,243 circles across five cohorts and 18,241 in at least two. Removing the MSBB-only category gives 24,215. The paper reports 23,548 tested circles. The release does not identify the 667 individual exclusions.",
+      "source_role_qualification": {
+        "record": "docs/literature/ciri/SOURCE-ROLES.json",
+        "role": "P183 used CIRIquant to quantify circular RNA in paired-end cohorts by realigning reads to pseudo-circular references and estimating junction expression and circular-to-linear ratios.",
+        "references": [
+          "bib30"
+        ],
+        "source_locator": "P183 ¶10"
+      }
     },
     {
       "pmcid": "PMC12824624",
       "doi": "10.1016/j.ajhg.2025.11.012",
       "tool_id": "ciri2",
       "evidence_paragraph_sha256": "e552834017f9f221ca47403d4ba3342f45bc7009d63cd6f698c1f99fd7282b47",
-      "use_summary": "Used CIRI2-reported back-splice junction counts for circRNA quantification in the single-end MSBB cohort.",
-      "implementation_scope_note": "The source explicitly distinguishes this subset from CIRIquant pseudo-reference realignment; not a generic HISAT2 feature."
+      "use_summary": "P183 used CIRI2 to detect candidate back-splice junctions in cortical RNA and to count junction reads in the single-end MSBB cohort.",
+      "implementation_scope_note": "P183 used CIRI2 counts for the single-end MSBB cohort. The other cohorts with paired-end reads could use CIRIquant.",
+      "source_role_qualification": {
+        "record": "docs/literature/ciri/SOURCE-ROLES.json",
+        "role": "P183 used CIRI2 to detect candidate back-splice junctions in cortical RNA and to count junction reads in the single-end MSBB cohort.",
+        "references": [
+          "bib28"
+        ],
+        "source_locator": "P183 ¶9–10"
+      }
     },
     {
       "pmcid": "PMC12823418",
