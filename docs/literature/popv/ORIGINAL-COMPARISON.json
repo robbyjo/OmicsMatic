@@ -1,0 +1,597 @@
+{
+  "status": "PASS",
+  "source_release": "0.2.2",
+  "jar_sha256": "975bf8f16d9d3e15b2c2128385627f4493aeb65a94903a861d2cd982b8d2ec78",
+  "species": "Mus musculus",
+  "accession": "GSE60361",
+  "reference_tissue": "somatosensory cortex",
+  "query_tissue": "hippocampal CA1",
+  "reference_cells": 320,
+  "query_cells": 134,
+  "unique_genes": 19968,
+  "excluded_duplicate_gene_rows": 4,
+  "profiles": {
+    "classical": {
+      "mode": "retrain",
+      "samples": 134,
+      "methods": [
+        {
+          "order": "1",
+          "method": "rf",
+          "prediction_key": "popv_rf_prediction",
+          "seen_prediction_key": "popv_rf_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "2",
+          "method": "svm",
+          "prediction_key": "popv_svm_prediction",
+          "seen_prediction_key": "popv_svm_prediction",
+          "status": "completed"
+        }
+      ],
+      "comparison_columns": 8,
+      "maximum_numeric_delta": 0,
+      "labels": {
+        "popv_rf_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 121
+        },
+        "popv_svm_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        },
+        "popv_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        },
+        "popv_majority_vote_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        }
+      },
+      "completed_methods": [
+        "rf",
+        "svm"
+      ],
+      "skipped_methods": []
+    },
+    "seven": {
+      "mode": "retrain",
+      "samples": 134,
+      "methods": [
+        {
+          "order": "1",
+          "method": "knn_on_scvi",
+          "prediction_key": "popv_knn_on_scvi_prediction",
+          "seen_prediction_key": "popv_knn_on_scvi_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "2",
+          "method": "scanvi",
+          "prediction_key": "popv_scanvi_prediction",
+          "seen_prediction_key": "popv_scanvi_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "3",
+          "method": "rf",
+          "prediction_key": "popv_rf_prediction",
+          "seen_prediction_key": "popv_rf_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "4",
+          "method": "svm",
+          "prediction_key": "popv_svm_prediction",
+          "seen_prediction_key": "popv_svm_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "5",
+          "method": "knn_on_scanorama",
+          "prediction_key": "popv_knn_on_scanorama_prediction",
+          "seen_prediction_key": "popv_knn_on_scanorama_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "6",
+          "method": "knn_on_bbknn",
+          "prediction_key": "popv_knn_on_bbknn_prediction",
+          "seen_prediction_key": "popv_knn_on_bbknn_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "7",
+          "method": "celltypist",
+          "prediction_key": "popv_celltypist_prediction",
+          "seen_prediction_key": "popv_celltypist_prediction",
+          "status": "completed"
+        }
+      ],
+      "comparison_columns": 18,
+      "maximum_numeric_delta": 0,
+      "labels": {
+        "popv_knn_on_scvi_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 122
+        },
+        "popv_scanvi_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 125
+        },
+        "popv_rf_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 122
+        },
+        "popv_svm_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        },
+        "popv_knn_on_scanorama_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 128
+        },
+        "popv_knn_on_bbknn_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 126
+        },
+        "popv_celltypist_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 118
+        },
+        "popv_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 129
+        },
+        "popv_majority_vote_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 129
+        }
+      },
+      "completed_methods": [
+        "knn_on_scvi",
+        "scanvi",
+        "rf",
+        "svm",
+        "knn_on_scanorama",
+        "knn_on_bbknn",
+        "celltypist"
+      ],
+      "skipped_methods": []
+    },
+    "fast": {
+      "mode": "fast",
+      "samples": 134,
+      "methods": [
+        {
+          "order": "1",
+          "method": "knn_on_scvi",
+          "prediction_key": "popv_knn_on_scvi_prediction",
+          "seen_prediction_key": "popv_knn_on_scvi_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "2",
+          "method": "scanvi",
+          "prediction_key": "popv_scanvi_prediction",
+          "seen_prediction_key": "popv_scanvi_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "3",
+          "method": "svm",
+          "prediction_key": "popv_svm_prediction",
+          "seen_prediction_key": "popv_svm_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "4",
+          "method": "rf",
+          "prediction_key": "popv_rf_prediction",
+          "seen_prediction_key": "popv_rf_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "5",
+          "method": "celltypist",
+          "prediction_key": "popv_celltypist_prediction",
+          "seen_prediction_key": "popv_celltypist_prediction",
+          "status": "completed"
+        }
+      ],
+      "comparison_columns": 14,
+      "maximum_numeric_delta": 0,
+      "labels": {
+        "popv_knn_on_scvi_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 122
+        },
+        "popv_scanvi_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 125
+        },
+        "popv_svm_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        },
+        "popv_rf_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 122
+        },
+        "popv_celltypist_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 122
+        },
+        "popv_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 126
+        },
+        "popv_majority_vote_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 126
+        }
+      },
+      "completed_methods": [
+        "knn_on_scvi",
+        "scanvi",
+        "svm",
+        "rf",
+        "celltypist"
+      ],
+      "skipped_methods": []
+    },
+    "inference": {
+      "mode": "inference",
+      "samples": 134,
+      "methods": [
+        {
+          "order": "1",
+          "method": "rf",
+          "prediction_key": "popv_rf_prediction",
+          "seen_prediction_key": "popv_rf_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "2",
+          "method": "svm",
+          "prediction_key": "popv_svm_prediction",
+          "seen_prediction_key": "popv_svm_prediction",
+          "status": "completed"
+        }
+      ],
+      "comparison_columns": 8,
+      "maximum_numeric_delta": 0,
+      "labels": {
+        "popv_rf_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 122
+        },
+        "popv_svm_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        },
+        "popv_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        },
+        "popv_majority_vote_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        }
+      },
+      "completed_methods": [
+        "rf",
+        "svm"
+      ],
+      "skipped_methods": []
+    },
+    "ontology": {
+      "mode": "retrain",
+      "samples": 134,
+      "methods": [
+        {
+          "order": "1",
+          "method": "rf",
+          "prediction_key": "popv_rf_prediction",
+          "seen_prediction_key": "popv_rf_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "2",
+          "method": "svm",
+          "prediction_key": "popv_svm_prediction",
+          "seen_prediction_key": "popv_svm_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "3",
+          "method": "onclass",
+          "prediction_key": "popv_onclass_prediction",
+          "seen_prediction_key": "popv_onclass_seen",
+          "status": "completed"
+        }
+      ],
+      "comparison_columns": 15,
+      "maximum_numeric_delta": 0,
+      "labels": {
+        "popv_rf_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 121
+        },
+        "popv_svm_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        },
+        "popv_onclass_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 0
+        },
+        "popv_onclass_seen": {
+          "identical": 134,
+          "matched_original_cell_class": 114
+        },
+        "popv_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 126
+        },
+        "popv_majority_vote_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 125
+        },
+        "popv_parent": {
+          "identical": 134,
+          "matched_original_cell_class": 90
+        }
+      },
+      "completed_methods": [
+        "rf",
+        "svm",
+        "onclass"
+      ],
+      "skipped_methods": [],
+      "onclass_regular_seen_disagreements": 134
+    },
+    "all": {
+      "mode": "retrain",
+      "samples": 134,
+      "methods": [
+        {
+          "order": "1",
+          "method": "celltypist",
+          "prediction_key": "popv_celltypist_prediction",
+          "seen_prediction_key": "popv_celltypist_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "2",
+          "method": "knn_on_bbknn",
+          "prediction_key": "popv_knn_on_bbknn_prediction",
+          "seen_prediction_key": "popv_knn_on_bbknn_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "3",
+          "method": "knn_on_scanorama",
+          "prediction_key": "popv_knn_on_scanorama_prediction",
+          "seen_prediction_key": "popv_knn_on_scanorama_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "4",
+          "method": "knn_on_scvi",
+          "prediction_key": "popv_knn_on_scvi_prediction",
+          "seen_prediction_key": "popv_knn_on_scvi_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "5",
+          "method": "onclass",
+          "prediction_key": "popv_onclass_prediction",
+          "seen_prediction_key": "popv_onclass_seen",
+          "status": "completed"
+        },
+        {
+          "order": "6",
+          "method": "rf",
+          "prediction_key": "popv_rf_prediction",
+          "seen_prediction_key": "popv_rf_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "7",
+          "method": "scanvi",
+          "prediction_key": "popv_scanvi_prediction",
+          "seen_prediction_key": "popv_scanvi_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "8",
+          "method": "svm",
+          "prediction_key": "popv_svm_prediction",
+          "seen_prediction_key": "popv_svm_prediction",
+          "status": "completed"
+        }
+      ],
+      "comparison_columns": 25,
+      "maximum_numeric_delta": 0,
+      "labels": {
+        "popv_celltypist_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 118
+        },
+        "popv_knn_on_bbknn_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 126
+        },
+        "popv_knn_on_scanorama_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 128
+        },
+        "popv_knn_on_scvi_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 122
+        },
+        "popv_onclass_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 0
+        },
+        "popv_rf_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 122
+        },
+        "popv_scanvi_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        },
+        "popv_svm_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        },
+        "popv_onclass_seen": {
+          "identical": 134,
+          "matched_original_cell_class": 114
+        },
+        "popv_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 129
+        },
+        "popv_majority_vote_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 130
+        },
+        "popv_parent": {
+          "identical": 134,
+          "matched_original_cell_class": 116
+        }
+      },
+      "completed_methods": [
+        "celltypist",
+        "knn_on_bbknn",
+        "knn_on_scanorama",
+        "knn_on_scvi",
+        "onclass",
+        "rf",
+        "scanvi",
+        "svm"
+      ],
+      "skipped_methods": [],
+      "onclass_regular_seen_disagreements": 134
+    },
+    "plain-default": {
+      "mode": "retrain",
+      "samples": 134,
+      "methods": [
+        {
+          "order": "1",
+          "method": "celltypist",
+          "prediction_key": "popv_celltypist_prediction",
+          "seen_prediction_key": "popv_celltypist_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "2",
+          "method": "knn_on_bbknn",
+          "prediction_key": "popv_knn_on_bbknn_prediction",
+          "seen_prediction_key": "popv_knn_on_bbknn_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "3",
+          "method": "knn_on_scanorama",
+          "prediction_key": "popv_knn_on_scanorama_prediction",
+          "seen_prediction_key": "popv_knn_on_scanorama_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "4",
+          "method": "knn_on_scvi",
+          "prediction_key": "popv_knn_on_scvi_prediction",
+          "seen_prediction_key": "popv_knn_on_scvi_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "5",
+          "method": "rf",
+          "prediction_key": "popv_rf_prediction",
+          "seen_prediction_key": "popv_rf_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "6",
+          "method": "scanvi",
+          "prediction_key": "popv_scanvi_prediction",
+          "seen_prediction_key": "popv_scanvi_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "7",
+          "method": "svm",
+          "prediction_key": "popv_svm_prediction",
+          "seen_prediction_key": "popv_svm_prediction",
+          "status": "completed"
+        },
+        {
+          "order": "",
+          "method": "onclass",
+          "prediction_key": "",
+          "seen_prediction_key": "",
+          "status": "skipped-ontology-disabled"
+        }
+      ],
+      "comparison_columns": 18,
+      "maximum_numeric_delta": 0,
+      "labels": {
+        "popv_celltypist_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 118
+        },
+        "popv_knn_on_bbknn_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 126
+        },
+        "popv_knn_on_scanorama_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 128
+        },
+        "popv_knn_on_scvi_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 122
+        },
+        "popv_rf_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        },
+        "popv_scanvi_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 101
+        },
+        "popv_svm_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 123
+        },
+        "popv_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 128
+        },
+        "popv_majority_vote_prediction": {
+          "identical": 134,
+          "matched_original_cell_class": 128
+        }
+      },
+      "completed_methods": [
+        "celltypist",
+        "knn_on_bbknn",
+        "knn_on_scanorama",
+        "knn_on_scvi",
+        "rf",
+        "scanvi",
+        "svm"
+      ],
+      "skipped_methods": [
+        "onclass"
+      ]
+    }
+  }
+}
