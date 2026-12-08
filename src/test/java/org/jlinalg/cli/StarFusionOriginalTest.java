@@ -31,6 +31,8 @@ class StarFusionOriginalTest {
         StarFusionOriginal.checkLog(f,0,warnings);assertFalse(warnings.isEmpty());
         Files.writeString(f,"STAR-Fusion complete.\nModuleNotFoundError: module\n");
         assertThrows(VariantScoreAnalysis.Unavailable.class,()->StarFusionOriginal.checkLog(f,1,warnings));
+        Files.writeString(f,"Before running FusionInspector, you must set the environment variable TRINITY_HOME\n");
+        assertThrows(VariantScoreAnalysis.Unavailable.class,()->StarFusionOriginal.checkLog(f,2,warnings));
     }
     @Test void missingAndInvalidInputs() throws Exception {
         assertEquals(3,run("prereq","--genome-lib",temp.resolve("absent").toString(),"--left","reads"));

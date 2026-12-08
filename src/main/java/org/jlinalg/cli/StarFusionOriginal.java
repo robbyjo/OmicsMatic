@@ -159,7 +159,7 @@ final class StarFusionOriginal {
                 if(line.contains("STAR-Fusion complete."))complete=true;
                 if(line.toLowerCase(Locale.ROOT).contains("warning"))notes++;
                 if(line.contains("Can't locate ")&&line.contains(".pm")||line.contains("ModuleNotFoundError:")||
-                    line.contains("cannot locate STAR")||line.contains("command not found")||line.contains("TRINITY_HOME")&&line.contains("Error"))missing=true;
+                    line.contains("cannot locate STAR")||line.contains("command not found")||line.contains("must set the environment variable TRINITY_HOME"))missing=true;
             }
         }
         if(notes>0)warnings.add("WARNING. The upstream pipeline reported "+notes+" warning lines. Inspect caller.log.");
