@@ -4024,15 +4024,20 @@
         "evidence_source_kind": "primary-jats",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798877/ (section: Methods / TISSUE imputation)",
         "analysis_role": "Impute expression for external clock transfer and for uncertainty-aware analysis",
-        "use_summary": "SpaGE supplied missing clock genes using the training expression reference and 15 principal vectors. Negative predictions were clipped for that clock-transfer step. SpaGE also served as a separate predictor alongside Tangram in TISSUE.",
-        "implementation_scope_note": "The authors date their SpaGE source access to September 1, 2022. The external-clock and TISSUE analyses have different reference and preprocessing choices.",
+        "use_summary": "SpaGE supplied missing clock genes using the training expression reference and 15 principal vectors. The authors floored the entire assembled clock matrix at zero after combining measured and predicted genes. SpaGE also served as a separate predictor alongside Tangram in TISSUE.",
+        "implementation_scope_note": "P009 used SpaGE to transfer external mouse spatial clock features. Native and original agreed across 4,123,800 T-cell and OPC predictions. The reconstructed old-OPC difference was +4.37 months and the paper reports +4.56 months. Its uncertainty-aware differential analysis used TISSUE with SpaGE and Tangram predictions.",
         "evidence_paragraph_index": 106,
         "evidence_section": "Methods / TISSUE imputation",
         "matched_text": "SpaGE",
         "version_reported_near_name": null,
         "source_role_qualification": {
-          "record": "docs/literature/spatial-imputation/SOURCE-ROLES.json",
-          "attribution": "study methods"
+          "record": "docs/literature/spage/SOURCE-ROLES.json",
+          "attribution": "study methods",
+          "role": "SpaGE supplied missing clock genes using the training expression reference and 15 principal vectors. The authors floored the entire assembled clock matrix at zero after combining measured and predicted genes. SpaGE also served as a separate predictor alongside Tangram in TISSUE.",
+          "references": [
+            "R104"
+          ],
+          "source_locator": "P009 ¶106"
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",

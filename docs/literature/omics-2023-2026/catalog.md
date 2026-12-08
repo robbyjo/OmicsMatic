@@ -1,3 +1,17 @@
+# SpaGE spatial expression prediction and held-out accuracy
+
+250 papers · 586 named tools · 372 validated families (128 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 193 missing labels.
+
+SpaGE predicts the expression of unmeasured genes in spatial cells from a normalized single-cell RNA reference. Java supports principal-vector prediction, leave-one-gene-out refits, clock-matrix assembly and per-gene evaluation. The original command runs upstream Python. The original SpaGE paper reports six mouse benchmark pairings. Three pairings use 3,405 osmFISH cells with different RNA references. All three published osmFISH medians were recovered. Across two full reference comparisons, 8 of 224,730 predictions differed above 1e-7, all within the 14 flagged neighbor ties. Per-gene Spearman agreement measures prediction across spatial cells. P009 used SpaGE to transfer external mouse spatial clock features. Native and original agreed across 4,123,800 T-cell and OPC predictions. The reconstructed old-OPC difference was +4.37 months and the paper reports +4.56 months. Its uncertainty-aware differential analysis used TISSUE with SpaGE and Tangram predictions.
+
+**Warnings and required actions**
+
+Use consistently normalized matrices and distinct gene and cell identifiers. Hold the target gene out of the shared alignment to measure predictive accuracy. Preserve the original 50-neighbor choice, positive-cosine eligibility and principal-vector settings. Use the historical auto PCA solver and restore the original NumPy RNG state when prior draws changed it. Inspect zero or one eligible neighbor, ties and undefined weights. Preserve raw predictions and floor the entire P009 clock matrix after assembly, including measured features. Reproduce cutoff-tied membership with the matching upstream implementation. Inspect constant or incomplete genes and the reported denominator before interpreting a median. SKIP3 identifies missing prerequisites. FAIL2 identifies invalid inputs or execution failures.
+
+[Command and comparison results](../../literature/spage/README.md) · [Full prediction and neighbor-tie results](../spage/REVIEW-FULL-PREDICTIONS.json)
+
+---
+
 # popV cell-type annotation and ontology evaluation
 
 250 papers · 586 named tools · 371 validated families (127 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 194 missing labels.
@@ -3453,7 +3467,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08334-8) · [Pr
 | Scanpy | Scaled log-normalized MERFISH expression with max_value=10, used Leiden and BBKNN/UMAP, and used 20 PCs/15 neighbors for the single-batch reprogramming branch. Trajectories first divided counts by segmentation volume, then used normalize_total defaults. | Methods / Cell-type clustering and identification |
 | Scrublet | Applied Scrublet separately per MERFISH experiment with a score cutoff of 0.18, before segmentation-volume and expression filters and volume/total-count normalization. | Methods / Cell segmentation and MERFISH data preprocessing |
 | seaborn | Used regression plots with 95% confidence intervals for cell-type proportions against age and kernel-density plots for age predictions. | Methods / Cell-type composition analysis |
-| SpaGE | SpaGE supplied missing clock genes using the training expression reference and 15 principal vectors. Negative predictions were clipped for that clock-transfer step. SpaGE also served as a separate predictor alongside Tangram in TISSUE. | Methods / TISSUE imputation |
+| SpaGE | SpaGE supplied missing clock genes using the training expression reference and 15 principal vectors. The authors floored the entire assembled clock matrix at zero after combining measured and predicted genes. SpaGE also served as a separate predictor alongside Tangram in TISSUE. | Methods / TISSUE imputation |
 | Squidpy | Built per-sample centroid Delaunay graphs with Squidpy spatial_neighbors. Broader software provenance reports Squidpy1.1.2 and Python3.8.13. | Methods / Cell proximity effects of ageing and rejuvenation |
 | Tangram | TISSUE ran Tangram and SpaGE as separate expression predictors with single-cell RNA references. For differential genes the authors required P &lt; 0.05 and the same effect direction with both imputations. | Methods / TISSUE imputation |
 | TISSUE | TISSUE wrapped SpaGE and Tangram, used 10-fold cross-validation and four gene groups, and used 100 multiple imputations for tests. Targeted signature comparisons report the SpaGE-based P values. | Methods / TISSUE imputation |

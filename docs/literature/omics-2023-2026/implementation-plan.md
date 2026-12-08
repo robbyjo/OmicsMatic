@@ -1,3 +1,17 @@
+# SpaGE spatial expression prediction and held-out accuracy
+
+250 papers · 586 named tools · 372 validated families (128 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 193 missing labels.
+
+SpaGE predicts the expression of unmeasured genes in spatial cells from a normalized single-cell RNA reference. Java supports principal-vector prediction, leave-one-gene-out refits, clock-matrix assembly and per-gene evaluation. The original command runs upstream Python. The original SpaGE paper reports six mouse benchmark pairings. Three pairings use 3,405 osmFISH cells with different RNA references. All three published osmFISH medians were recovered. Across two full reference comparisons, 8 of 224,730 predictions differed above 1e-7, all within the 14 flagged neighbor ties. Per-gene Spearman agreement measures prediction across spatial cells. P009 used SpaGE to transfer external mouse spatial clock features. Native and original agreed across 4,123,800 T-cell and OPC predictions. The reconstructed old-OPC difference was +4.37 months and the paper reports +4.56 months. Its uncertainty-aware differential analysis used TISSUE with SpaGE and Tangram predictions.
+
+**Warnings and required actions**
+
+Use consistently normalized matrices and distinct gene and cell identifiers. Hold the target gene out of the shared alignment to measure predictive accuracy. Preserve the original 50-neighbor choice, positive-cosine eligibility and principal-vector settings. Use the historical auto PCA solver and restore the original NumPy RNG state when prior draws changed it. Inspect zero or one eligible neighbor, ties and undefined weights. Preserve raw predictions and floor the entire P009 clock matrix after assembly, including measured features. Reproduce cutoff-tied membership with the matching upstream implementation. Inspect constant or incomplete genes and the reported denominator before interpreting a median. SKIP3 identifies missing prerequisites. FAIL2 identifies invalid inputs or execution failures.
+
+[Command and comparison results](../../literature/spage/README.md) · [Full prediction and neighbor-tie results](../spage/REVIEW-FULL-PREDICTIONS.json)
+
+---
+
 # popV cell-type annotation and ontology evaluation
 
 250 papers · 586 named tools · 371 validated families (127 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 194 missing labels.
@@ -3807,7 +3821,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | SingleM | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | SkyPilot | 1 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
 | SNPTEST | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
-| SpaGE | 1 | missing | Spatial imputation workflow awaits qualification on the original software and study inputs. |
+| SpaGE | 1 | native-subset-validated | SpaGE predicts the expression of unmeasured genes in spatial cells from a normalized single-cell RNA reference. Java supports principal-vector prediction, leave-one-gene-out refits, clock-matrix assembly and per-gene evaluation. The original command runs upstream Python. |
 | Sparse marginal epistasis (SME) | 1 | missing | Annotation mask, variance-component model, stochastic traces/shared random vectors and one-sided test require distinct implementation and calibration. |
 | Spectronaut | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | splitpipe | 1 | missing | No validated equivalent workflow identified in the current source inventory. |

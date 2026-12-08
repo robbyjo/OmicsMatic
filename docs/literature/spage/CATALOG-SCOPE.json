@@ -1,0 +1,81 @@
+{
+  "evidence_commit": "28f170eed63eba61be837f05261ea0ae04ace412",
+  "evidence_sha256": {
+    "BUILD-FULL-SVD.json": "7d2b8d6daea7554883a41c2faf99961e23af2af25790ab48b4ccd3295759775e",
+    "BUILD.json": "34fc99966cc5edd892c2b603eebede67117b3946b8bdbfa72c1fdb4787f710be",
+    "NATIVE-COMPARISON.json": "2b35c17c27ef36b1d6371e2edfbbd8df48068ac712651f0ac44f58f447120a74",
+    "NATIVE-RETENTION.json": "ab4446e3d03119ff5b90172a388c8cebcf5060169fbb02aea050abbe335865f4",
+    "ORIGINAL-COMPARISON.json": "0ef09e78c7cf0b80adea930a3e146794399b969b0f3f5cfb80fe2791f63d655a",
+    "ORIGINAL-DIAGNOSTICS.json": "1bc14be2d85aa11c8f0386b4189fbaf0009c095f5dcb309bf11902e21348647e",
+    "ORIGINAL-PILOT.json": "1994fd69ff1cb232669bf640fd7b4ec4ad055e038758b6d73b255632a9fcbafa",
+    "ORIGINAL-REFERENCES.json": "40f21751797f0756dd5be62ef80915b60bc4d6e437868d3e51022df5091a5b76",
+    "ORIGINAL-RETENTION.json": "0e1e5bb4cef2f2ea5a05d7f9b19d43dd8207a1390530fc782dfd7a910dc51000",
+    "ORIGINAL-RUNTIME.json": "55ca36a39b1b9afe55260990126674396d6dbce25718bab82fac7a7dd347ce2c",
+    "ORIGINAL-TUTORIAL.json": "681307a0c5eb3efe8bffc8089d549956aa45dfe5dcd92951a6efa829d26334a9",
+    "ORIGINAL.md": "7b2bb727e06ac8334371a914d23ee969c85be8bb83bf89370b139890f34f5288",
+    "PAPERS.md": "5b568749ab29436627d0e838dd041f2d4c4225f8b726c1752114e6446ab6fed6",
+    "README.md": "a4b64ea498691750a9ce6dc2a5b490919e5f094ae51f17f1adbf7581f382ac88",
+    "REVIEW-COMPARISON.json": "4f9818154a19bc18794c0a8c1601299ce8a7e40b311ef980d6f453769815bc10",
+    "REVIEW-FULL-PREDICTIONS.json": "2070c3b3b669c6949e7df5b53706c1d81136b1b2f73ee975eee13d971908e22c",
+    "REVIEW-PUBLISHED.json": "90ae170f431796cc7735f52c108ce2028d1c23da1664fe740aa968cca245c5c6",
+    "REVIEW-REFERENCES.json": "807069f557fc702d971b1db39e33450c1f4f22b8abde4ecc889e378868ae1c22",
+    "REVIEW-RELEASE.json": "57cb11c89ebba99ef5898efc43fd9d57597395605dac3c7d8c56550ba15ba179",
+    "REVIEW-RETENTION.json": "67f0f1605a3b7d769aa2aa8035a809f2c1b13ab7977f91bba54fefd33204ef0c",
+    "REVIEW.md": "c72697b39b6b3e800093f5253b1a33be9b0ba1c9ba3b7546d0d8bbfb064ea523",
+    "SOURCE-ROLES.json": "511abeffd4fbfb78c74ea072eb34bdd179c6a4250d87a1a21af3958240042951",
+    "STUDY-PACKAGE.json": "3790962d38b0089d97963b11d3cb8b89a642fb0d6dc1f80f869f7d868c4aa951",
+    "STUDY-PRIVATE-RETENTION.json": "511f774bc1b4869dc5e676e1f11e714add6ce74bd71391291932f8009558374f",
+    "STUDY-PUBLISHED.json": "e0f73a47831491e64ecf1c193805f0346d41146280a8ba2386448868b804b632",
+    "STUDY-REFERENCES.json": "aed33c986f02072d6dc6cea2833fa90f1c07f2802bbe3443656497757d8f1594",
+    "STUDY-SENSITIVITY.json": "364aa1dac20abcf4ad387db71dd5dee0e08f929c88b43520cf17bff7ef81f6c8",
+    "STUDY-TISSUE.json": "75f537634f4a245033ac118a6413129df0d81c1eb2f23b9969c6ade8104d7b8d"
+  },
+  "source_commit": "a02f845adbdc6b3520088b4fe607ad88751966c9",
+  "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+  "jar_bytes": 253647732,
+  "public_commands": [
+    "spage predict",
+    "spage leave-one-out",
+    "spage assemble-clock-input",
+    "spage evaluate",
+    "spage original"
+  ],
+  "native_commands": [
+    "spage predict",
+    "spage leave-one-out",
+    "spage assemble-clock-input",
+    "spage evaluate"
+  ],
+  "upstream_commands": [
+    "spage original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3011,
+    "reviewed_uses": 3011,
+    "pending_uses": 0,
+    "scoped_families": 372,
+    "native": 128,
+    "upstream": 244,
+    "missing_labels": 193,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "cfb541685aff1cf8250771913c34dd1f1354433f",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P009"
+  ],
+  "new_observations": 0,
+  "newly_reviewed_paper_uses": [],
+  "implementation_scope": "SpaGE predicts the expression of unmeasured genes in spatial cells from a normalized single-cell RNA reference. Java supports principal-vector prediction, leave-one-gene-out refits, clock-matrix assembly and per-gene evaluation. The original command runs upstream Python.",
+  "required_actions": "Use consistently normalized matrices and distinct gene and cell identifiers. Hold the target gene out of the shared alignment to measure predictive accuracy. Preserve the original 50-neighbor choice, positive-cosine eligibility and principal-vector settings. Use the historical auto PCA solver and restore the original NumPy RNG state when prior draws changed it. Inspect zero or one eligible neighbor, ties and undefined weights. Preserve raw predictions and floor the entire P009 clock matrix after assembly, including measured features. Reproduce cutoff-tied membership with the matching upstream implementation. Inspect constant or incomplete genes and the reported denominator before interpreting a median. SKIP3 identifies missing prerequisites. FAIL2 identifies invalid inputs or execution failures.",
+  "paper_notes": {
+    "P009": "P009 used SpaGE to transfer external mouse spatial clock features. Native and original agreed across 4,123,800 T-cell and OPC predictions. The reconstructed old-OPC difference was +4.37 months and the paper reports +4.56 months. Its uncertainty-aware differential analysis used TISSUE with SpaGE and Tangram predictions."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
