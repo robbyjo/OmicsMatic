@@ -1,0 +1,195 @@
+{
+  "status": "PASS",
+  "workbook_tables": {
+    "2": {
+      "ancestry": "European",
+      "rows": 153,
+      "labels": {
+        "known": 136,
+        "novel": 17
+      },
+      "comparisons": {
+        "matched_hg19_and_both_alleles": 153,
+        "OR_compatible_two_decimals": 153,
+        "lower_CI_compatible_two_decimals": 153,
+        "upper_CI_compatible_two_decimals": 153,
+        "P_matches_rel_1e-8": 153,
+        "both_genome_wide_significant": 153
+      }
+    },
+    "3": {
+      "ancestry": "African",
+      "rows": 2,
+      "labels": {
+        "novel": 2
+      },
+      "comparisons": {
+        "matched_hg19_and_both_alleles": 2,
+        "OR_compatible_two_decimals": 2,
+        "lower_CI_compatible_two_decimals": 2,
+        "upper_CI_compatible_two_decimals": 2,
+        "P_matches_rel_1e-8": 2,
+        "both_genome_wide_significant": 2
+      }
+    },
+    "4": {
+      "ancestry": "CrossPop",
+      "rows": 156,
+      "labels": {
+        "known": 136,
+        "novel (European)": 16,
+        "novel (cross-population)": 3,
+        "novel (African)": 1
+      },
+      "comparisons": {
+        "matched_hg19_and_both_alleles": 156,
+        "OR_compatible_two_decimals": 156,
+        "lower_CI_compatible_two_decimals": 156,
+        "upper_CI_compatible_two_decimals": 156,
+        "P_matches_rel_1e-8": 156,
+        "both_genome_wide_significant": 156
+      }
+    },
+    "6": {
+      "rows": 22,
+      "prior_nonmissing": 20,
+      "novel_eur_total": 17,
+      "novel_eur_concordant_prior": 17,
+      "directions": {
+        "flipped": 16,
+        "as_deposited": 4
+      },
+      "exclusions": {
+        "missing_prior_OR_CI_or_P": 2
+      },
+      "reconstructed_rows": {
+        "ci": 20,
+        "p": 20
+      },
+      "eur_component_sum": [
+        28526,
+        1438741
+      ],
+      "eur_paper_unique": [
+        27572,
+        1436801
+      ],
+      "conditional_shared": [
+        954,
+        1940
+      ],
+      "conditional_rho": 0.11351864357045917
+    },
+    "7": {
+      "source_rows": 125,
+      "allele_matched": 125,
+      "source_nominal_JPN": 25,
+      "release_nominal_JPN": 25,
+      "nominal_JPN_and_direction_concordant": 25,
+      "paper_prose_nominal_JPN": 24,
+      "source_nominal_Q": 11,
+      "derived_nominal_Q": 11,
+      "Q_call_agreement": 125,
+      "max_Q_error": 0.004896473314821792,
+      "max_Q_p_error": 0.000496880029831781,
+      "spearman_rho_release_logOR": 0.6747067163953963,
+      "spearman_p": 6.310703324323579e-18
+    }
+  },
+  "cross_population_reconstruction": {
+    "ancestry_Japanese_European_African": {
+      "rows": 19,
+      "max_beta_difference": 9.067731534129209e-05,
+      "max_se_difference": 7.509594319899879e-05,
+      "genome_wide_call_agreement": 19
+    },
+    "ancestry_Japanese_African": {
+      "rows": 2,
+      "max_beta_difference": 4.6441879048397805e-05,
+      "max_se_difference": 6.73000553919334e-05,
+      "genome_wide_call_agreement": 2
+    },
+    "ancestry_European_African": {
+      "rows": 5,
+      "max_beta_difference": 5.8216360906179765e-05,
+      "max_se_difference": 3.208625452763396e-05,
+      "genome_wide_call_agreement": 5
+    },
+    "ancestry_Japanese_European": {
+      "rows": 2,
+      "max_beta_difference": 2.8411278149675923e-05,
+      "max_se_difference": 9.284045141878111e-06,
+      "genome_wide_call_agreement": 2
+    }
+  },
+  "excluded_cross_population": {
+    "AMR_contributes_without_separate_summary": 463,
+    "incomplete_or_fewer_than_two_subgroup_summaries": 328
+  },
+  "profiles": {
+    "overlap_ci_inferred": {
+      "studies": [
+        "Andlauer2016",
+        "IMSGC2019-rounded"
+      ],
+      "rows": 20
+    },
+    "overlap_ci_zero": {
+      "studies": [
+        "Andlauer2016",
+        "IMSGC2019-rounded"
+      ],
+      "rows": 20
+    },
+    "overlap_p_inferred": {
+      "studies": [
+        "Andlauer2016",
+        "IMSGC2019-rounded"
+      ],
+      "rows": 20
+    },
+    "overlap_p_zero": {
+      "studies": [
+        "Andlauer2016",
+        "IMSGC2019-rounded"
+      ],
+      "rows": 20
+    },
+    "S7_EUR_JPN": {
+      "studies": [
+        "European",
+        "Japanese"
+      ],
+      "rows": 125
+    },
+    "ancestry_Japanese_European_African": {
+      "studies": [
+        "Japanese",
+        "European",
+        "African"
+      ],
+      "rows": 19
+    },
+    "ancestry_Japanese_African": {
+      "studies": [
+        "Japanese",
+        "African"
+      ],
+      "rows": 2
+    },
+    "ancestry_European_African": {
+      "studies": [
+        "European",
+        "African"
+      ],
+      "rows": 5
+    },
+    "ancestry_Japanese_European": {
+      "studies": [
+        "Japanese",
+        "European"
+      ],
+      "rows": 2
+    }
+  }
+}
