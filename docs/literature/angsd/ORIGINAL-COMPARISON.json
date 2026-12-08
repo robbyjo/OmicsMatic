@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "package_sha256": "b9ecece081ee7939dc38fc9b2145e41451cbfed5d2f262cd3625b5c177a33d3e",
+  "versions": [
+    "0.935",
+    "0.944"
+  ],
+  "profiles": 6,
+  "estimator_rows": 24,
+  "byte_matched_count_vectors": 3,
+  "byte_matched_debug_exports": 6,
+  "threaded_ml_profiles": 5,
+  "checked_fields": [
+    "MoM",
+    "SE(MoM)",
+    "ML",
+    "SE(ML) for the threaded jackknife"
+  ],
+  "source_observations": [
+    "The unmodified single-thread ML jackknife returned different standard errors from the threaded branch.",
+    "Seeded Method 2 and both likelihood versions were compared, including an expressly constructed measured-read mixture.",
+    "All four rows were retained in the unreportable control, and the truncated count input unit test rejects malformed records.",
+    "The skip-ML switch returned its original Method 1 sentinel and still produced Method 2 ML."
+  ]
+}

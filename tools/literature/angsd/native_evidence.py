@@ -62,14 +62,15 @@ def idle():
         except (PermissionError,FileNotFoundError,ProcessLookupError):continue
 
 
-def retire(commit,published_hash):
+def retire(commit,published_hash,analytic_hash):
     assert len(commit)==40 and all(c in "0123456789abcdef" for c in commit)
     report=BASE/"comparison.json"
     full=summary()
     private=BASE/"detailed-comparisons.json"
     assert json.loads(private.read_bytes())==full
     assert sha(report)==published_hash and json.loads(report.read_bytes())==public_summary(full)
-    allowed={"dev","final","end-to-end","native_end_to_end.py","native_compare.py","native_evidence.py","transport","early-HG00096","early-NA12889","early-measured-mix"}
+    assert sha(ROOT/"analytic-verification.json")==analytic_hash
+    allowed={"dev","final","native_analytic.py","analytic-verification.json","end-to-end","native_end_to_end.py","native_compare.py","native_evidence.py","transport","early-HG00096","early-NA12889","early-measured-mix"}
     assert {p.name for p in ROOT.iterdir()}==allowed
     assert {p.name for p in (ROOT/"final").iterdir()}==set(CASES)
     assert {p.name for p in (ROOT/"transport").iterdir()}=={"delta.zip","base.json.z","target.sha256","verified.jar","transfer.py"}
@@ -89,13 +90,13 @@ def retire(commit,published_hash):
     assert not ROOT.exists()
     save(BASE/"cleanup.json",dict(publication=commit,utc=datetime.now(timezone.utc).isoformat(),status="PASS",
          removed_root=str(ROOT),removed_top_level=sorted(allowed),regular_files=files,logical_bytes=size,allocated_bytes=allocated,
-         before=before,after=after,measured_free_change=after-before,active_consumers=0,scientific_summary_sha256=published_hash,private_comparisons_sha256=sha(private),
+         before=before,after=after,measured_free_change=after-before,active_consumers=0,scientific_summary_sha256=published_hash,private_comparisons_sha256=sha(private),analytic_verification_sha256=analytic_hash,
          recovery="Use the generation-pinned public references and the source and package hashes identified in the published original and native receipts. These stages contain reproducible software checks; primary actual study material is handled in separate study receipts."))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=("summarize","retire"));p.add_argument("--commit");p.add_argument("--published-sha256")
+    p.add_argument("action",choices=("summarize","retire"));p.add_argument("--commit");p.add_argument("--published-sha256");p.add_argument("--analytic-sha256")
     a=p.parse_args();os.umask(0o077)
     if a.action=="summarize":
         BASE.mkdir(parents=True,exist_ok=True,mode=0o700)
@@ -104,4 +105,4 @@ if __name__=="__main__":
         assert json.loads((BASE/"detailed-comparisons.json").read_bytes())==full
         save(BASE/"comparison.json",public_summary(full))
         print("Qualified",len(CASES),"source comparison profiles")
-    else:retire(a.commit,a.published_sha256)
+    else:retire(a.commit,a.published_sha256,a.analytic_sha256)

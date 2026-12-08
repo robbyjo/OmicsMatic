@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "releases": {
+    "0.935": {
+      "revision": "fe3546fd4a8cb1f7462799b38b0aac620ca40fe0",
+      "source": "https://github.com/ANGSD/angsd/tree/fe3546fd4a8cb1f7462799b38b0aac620ca40fe0",
+      "direct": {
+        "revision": "0.935",
+        "angsd.sha256": "e52d268fb5931e9622939b635e6e121dfd20a44474df7f786fa4ac6b5fd775cb",
+        "contamination.sha256": "97bebdeb6fa0fc3d89aab8058864ea31e490f96c39d0ee1a1adb0cecac0a6689"
+      },
+      "rebuilt": {
+        "revision": "0.935",
+        "angsd.sha256": "20d0eb88552047324b79b1bebe95cf736ab4f4cd3789fc385b230b3710d11e96",
+        "contamination.sha256": "97bebdeb6fa0fc3d89aab8058864ea31e490f96c39d0ee1a1adb0cecac0a6689"
+      },
+      "source_files": {
+        "abcCounts.cpp": "e752942a53c723445dcdf596c21a019f1575b4a889be2854b75aeaf309e613c6",
+        "misc/contamination.cpp": "870fa7f1208b488dbe203d4af1f30026b6ca5e3708ff4be03210d357fef0a297",
+        "misc/kmath.c": "fcf5cd30cbdc42b74d354aca7295a28ab2c3fb7fa2128f1248d9b9a85272e357",
+        "fet.c": "e52ade132ae78fa5c59b5e71c4aee69394067ebcb4645096cbab95e553f0b27c",
+        "R/contamination.R": "5a3091c1dd01f2f55a3ef0ec802f1b28b8f80ed4e78c3ca616f644a2ce3d08fd"
+      },
+      "installer_exit": 0
+    },
+    "0.944": {
+      "revision": "32460d5932208f9bab12b26ba2bb1b0e8b4050d3",
+      "source": "https://github.com/ANGSD/angsd/tree/32460d5932208f9bab12b26ba2bb1b0e8b4050d3",
+      "direct": {
+        "revision": "0.944",
+        "angsd.sha256": "fb9ce7f4b0d12a5380216430ba8e2df48a4126f7093643977bdf33730840d609",
+        "contamination.sha256": "4887307536e52f4b4bbe8ee6a90c495ed16854560435f9b29e52fb845ef80912"
+      },
+      "rebuilt": {
+        "revision": "0.944",
+        "angsd.sha256": "88cf4a7151b73c226f0ba720f38d8fa353811c1850ba435ed93bf18efade4244",
+        "contamination.sha256": "4887307536e52f4b4bbe8ee6a90c495ed16854560435f9b29e52fb845ef80912"
+      },
+      "source_files": {
+        "abcCounts.cpp": "e5825565b6a940ae994a06b0cbd6cd0c8aab94894740cfc6816effd033c9d280",
+        "misc/contamination.cpp": "30c0c058477b7fc2233ea1822503126eb4e312d4ab8e63e6023ae546f5525800",
+        "misc/kmath.c": "fcf5cd30cbdc42b74d354aca7295a28ab2c3fb7fa2128f1248d9b9a85272e357",
+        "fet.c": "e52ade132ae78fa5c59b5e71c4aee69394067ebcb4645096cbab95e553f0b27c",
+        "R/contamination.R": "5a3091c1dd01f2f55a3ef0ec802f1b28b8f80ed4e78c3ca616f644a2ce3d08fd"
+      },
+      "installer_exit": 0
+    }
+  },
+  "htslib": {
+    "release": "1.20",
+    "revision": "0cadce238af0c6398751999bad703d4b19615860",
+    "htscodecs": "ffda7310c4b3292955561d6c3b1743cb82bfe26b"
+  },
+  "source_availability": "Public source. Neither qualified ANGSD tag has a top-level license file; AUTHORS identifies third-party contributions. The project ships a private source-fetch/build recipe. HTSlib includes upstream license notices.",
+  "toolchain": {
+    "gcc": "13.3.0 (Ubuntu 24.04)",
+    "samtools": "1.19.2",
+    "host": "Linux x86_64"
+  },
+  "procedure": "Compile pinned HTSlib without optional libdeflate, then build angsd HTSSRC=<pinned tree> and make -C misc contamination. Read angsd-runtime.properties for hashes of your particular build."
+}
