@@ -1,0 +1,27 @@
+# Run an independent, unmodified sccomp 2.0.0 analysis with the published sum-constrained model.
+args <- commandArgs(TRUE)
+stopifnot(length(args) == 7L)
+library(sccomp)
+cmdstanr::set_cmdstan_path(Sys.getenv("CMDSTAN"))
+d <- read.delim(args[1], check.names=FALSE, stringsAsFactors=FALSE)
+out <- normalizePath(args[2], mustWork=FALSE)
+dir.create(out, recursive=TRUE)
+setwd(out)
+ncores <- as.integer(args[7])
+set.seed(719)
+abundance <- if ("proportion" %in% names(d)) quote(proportion) else quote(count)
+fit <- do.call(sccomp_estimate,list(.data=d, formula_composition=as.formula(args[3]), formula_variability=as.formula(args[4]),
+  .sample=quote(sample), .cell_group=quote(cell_group), .abundance=abundance, cores=ncores, inference_method=args[5],
+  mcmc_seed=719L, max_sampling_iterations=1000L, output_directory="estimate", verbose=FALSE))
+if (as.logical(args[6]))
+  fit <- sccomp_remove_outliers(fit, cores=ncores, inference_method=args[5], mcmc_seed=719L,
+    max_sampling_iterations=1000L, output_directory="outliers", verbose=FALSE)
+test <- sccomp_test(fit, percent_false_positive=5, test_composition_above_logit_fold_change=.1)
+write.table(test[vapply(test, is.atomic, logical(1))], "source-test.tsv", sep="\t", quote=FALSE, row.names=FALSE)
+saveRDS(test, "test.rds")
+f <- attr(test,"fit")
+print(class(f))
+print(names(attr(test,"model_input")))
+print(colnames(sccomp:::get_abundance_contrast_draws(test,NULL)))
+print(colnames(sccomp:::get_variability_contrast_draws(test,NULL)))
+cat("ORIGINAL COMPLETED\n")
