@@ -1,0 +1,77 @@
+{
+  "evidence_commit": "55afee07b5413cf1ec9047e587422c7ffe45483c",
+  "evidence_sha256": {
+    "BUILD.json": "0fecf95f79ba3f90b5ae50eb88685e4beecb59d5eff1e775aafcb003f54b179e",
+    "NATIVE-DEMO.json": "0515c22ae0203b24ba63236aa153a26b43e258be27081ed71c4650816448198c",
+    "NATIVE-JOINT.json": "bc37bf9ca19e0110147bfbddea7596df6a84be428b73df01f29c72c35f9f0e62",
+    "NATIVE-RETENTION.json": "530e05eef42b6a82893a3a79b6c4920f69520e65aafb596ec7c7a1a404b3e6e1",
+    "NATIVE.md": "ca51927fcdc3af3f7b9bd744446da916c45b943f8bf2967a0787993c289f012d",
+    "ORIGINAL-COMPARISON.json": "6abe4bd15f2bfddf8b08392454d1cbc2008406c1034b759eb640ff3ddf246f3b",
+    "ORIGINAL-DIAGNOSTICS.json": "6bc5ea4e0959493f69d49348ae4942f2660b4fc39053676f239b2837496d37e7",
+    "ORIGINAL-REFERENCES.json": "06e49ef0cabd7a5088f6110c5fc3d71df592f81cc9dcdb467dbb155563f0b5a2",
+    "ORIGINAL-REGIONAL.json": "867adc80c2894431012ca30e22bb1ebff2b98b4a99d0e8d15bd6eebf36434224",
+    "ORIGINAL-RETENTION.json": "1468ce4d8a968022eeb00df911dfec0c4f7d5144e9906725f04a2eab7a6abc35",
+    "ORIGINAL-RUNTIME.json": "a12b00ef32e0f70fce3bb763b716fcd413503faad59fb582931c92e4fc06eebc",
+    "ORIGINAL.md": "d6c2acda256b5c3c29caeba28b85eadf8c641823998b9c3d71a3226dcb092d53",
+    "PAPERS.md": "6c21731ea049f5192fc89c56f2efde69e0993bb0382ad51f4be2bf2836cf9fba",
+    "README.md": "15e5017513e605ab814c05ada5dab2938192dd7bf13d6c22a62bcb5a084c464b",
+    "REVIEW-INDEPENDENT.json": "e49eb203ff44ab1314825902fad85e2640cb92fea9638d886de73092079443ab",
+    "REVIEW-PACKAGE.json": "d1d424454ead6692b7ea17f3feefca5d004081182d249a01b4da404e7c067c16",
+    "REVIEW-REFERENCES.json": "66c35d10a7a250c1d428b0e1eba0570a9140dbca51a3df0555100892a638e783",
+    "REVIEW-RETENTION.json": "fcc2945fc4bb7c197ab574773542fffd720f3d0da473ff1f622a5de995c1960b",
+    "REVIEW-SOURCES.json": "8022580dfa2be17a0917f14db70924eafe85b9c996dc4fc1ed58d6b93554f92d",
+    "REVIEW.md": "fabffe56d6fd5e39d90bb1d4b2379df4a59e8fcc5ef7d541bb4bbb4ec7d99aff",
+    "SOURCE-ROLES.json": "62431c8ff426d33e12e7d0e441d66bb1a9c7255a5cb3cd7fedebabf530f205f5",
+    "STUDY-NATIVE.json": "189eb5ea16fe9912aad1f0dea17dd708687d4212ac6a33dea3f9580e7e5dc521",
+    "STUDY-PRIVATE-RETENTION.json": "e31cd46b733ec4c04091dee4fb63d12b691e179e58a441e4bbc9e1ff2bbf7c03",
+    "STUDY-PUBLISHED.json": "4f19aacf52b9c8d5c8362275f026ab1154cd9fa62ee6363698b9b296c45c302f",
+    "STUDY-REFERENCES.json": "c473b85502842b0b750da353724d19f8238a0b43bf3d74441dd5e3852367b5f6",
+    "STUDY-SOURCES.json": "5348f44ba00807827b77c1be1e2f128653797ab08e955a47122e766d436f6350"
+  },
+  "source_commit": "2b73bc04ae5815754811eb9d81f8810d9bfe19d7",
+  "jar_sha256": "34b54c3e5b4c62aa73fcec451ba4910b7215f2bcd2ac3e4bd20c210ff6ea3b07",
+  "jar_bytes": 253267626,
+  "public_commands": [
+    "manta original-call",
+    "manta review-loci",
+    "manta review-bedpe",
+    "manta read-frequency"
+  ],
+  "native_commands": [
+    "manta review-loci",
+    "manta review-bedpe",
+    "manta read-frequency"
+  ],
+  "upstream_commands": [
+    "manta original-call"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3010,
+    "reviewed_uses": 3010,
+    "pending_uses": 0,
+    "scoped_families": 364,
+    "native": 126,
+    "upstream": 238,
+    "missing_labels": 201,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "21062c40e6df5cc3b69d8d67322cc436b9a95d1a",
+  "status": "upstream-adapter-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P089"
+  ],
+  "new_observations": 0,
+  "newly_reviewed_paper_uses": [],
+  "implementation_scope": "Manta detects structural variants from paired-end alignments. The original 1.4.0 workflow runs somatic and germline calling. Three native Java commands review VCF junctions, intersect published BEDPE endpoints and calculate frequencies from explicit junction and reference read counts.",
+  "required_actions": "Use the pinned 1.4.0 release and a private Python 2.7 interpreter for original calling. The upstream Manta repository was archived in 2025. Match the indexed reference, alignments and target BED to the same assembly. Supply verified VCF sample labels or an explicit eight-column site-only copy. Use both records of a reciprocal MATEID pair and inspect UNRESOLVED junctions in evidence.tsv. Point, confidence and span overlap answer different questions. Review selected alignments in IGV. For the paper’s frequency calculation, supply the reported junction and two reference counts. SKIP3 identifies a missing prerequisite. FAIL2 identifies invalid input or an unsuccessful analysis. Inspect WARNINGS.md for the affected path and recovery action.",
+  "paper_notes": {
+    "P089": "The figure used eight paired cases. The released BEDPE contains 18 rows across nine case labels. Controlled patient alignments and the original visual review decisions remain unavailable for an independent caller replay."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1
+}

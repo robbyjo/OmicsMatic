@@ -39467,20 +39467,50 @@
     "name": "Manta",
     "pattern": "(?<![A-Za-z0-9_])(?:(?-i:Manta|manta))(?![A-Za-z0-9_])",
     "role": "Structural variant detection",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MantaCli.java",
+    "coverage_note": "Manta detects structural variants from paired-end alignments. The original 1.4.0 workflow runs somatic and germline calling. Three native Java commands review VCF junctions, intersect published BEDPE endpoints and calculate frequencies from explicit junction and reference read counts.",
     "paper_count": 1,
     "papers": [
       "P089"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MantaCli.java",
+    "implementation_scope": "Manta detects structural variants from paired-end alignments. The original 1.4.0 workflow runs somatic and germline calling. Three native Java commands review VCF junctions, intersect published BEDPE endpoints and calculate frequencies from explicit junction and reference read counts.",
+    "validation_note": "Use the pinned 1.4.0 release and a private Python 2.7 interpreter for original calling. The upstream Manta repository was archived in 2025. Match the indexed reference, alignments and target BED to the same assembly. Supply verified VCF sample labels or an explicit eight-column site-only copy. Use both records of a reciprocal MATEID pair and inspect UNRESOLVED junctions in evidence.tsv. Point, confidence and span overlap answer different questions. Review selected alignments in IGV. For the paper’s frequency calculation, supply the reported junction and two reference counts. SKIP3 identifies a missing prerequisite. FAIL2 identifies invalid input or an unsuccessful analysis. Inspect WARNINGS.md for the affected path and recovery action.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "superseded_coverage_notes": [
+      "Additional software identified during full-text/code-link completeness review; integration and independent validation pending."
+    ],
+    "public_commands": [
+      "manta original-call",
+      "manta review-loci",
+      "manta review-bedpe",
+      "manta read-frequency"
+    ],
+    "native_commands": [
+      "manta review-loci",
+      "manta review-bedpe",
+      "manta read-frequency"
+    ],
+    "upstream_commands": [
+      "manta original-call"
+    ],
+    "current_qualification": "docs/literature/manta/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/manta/README.md",
+    "source_role_qualification": "docs/literature/manta/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P089": "The figure used eight paired cases. The released BEDPE contains 18 rows across nine case labels. Controlled patient alignments and the original visual review decisions remain unavailable for an independent caller replay."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "proteinpaint",

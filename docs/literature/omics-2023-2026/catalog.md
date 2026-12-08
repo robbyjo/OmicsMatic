@@ -1,3 +1,17 @@
+# Manta structural-variant calling and junction review
+
+250 papers · 586 named tools · 364 validated families (126 native, 238 upstream) · 3,010 of 3,010 uses reviewed · 201 missing labels.
+
+Manta detects structural variants from paired-end alignments. The original 1.4.0 workflow runs somatic and germline calling. Three native Java commands review VCF junctions, intersect published BEDPE endpoints and calculate frequencies from explicit junction and reference read counts. In P089, native Java reproduced all 55 released frequency rows, the 38 figure-workbook observations and five comparisons of the published BEDPE. In an independent SEQC2 tumor–normal pair, eleven technical replicates contained 13,135 adjacencies. BCFtools and BEDTools comparisons verified 210,160 submitted decisions, including 1,129 distinct breakend pairs resolved using mate confidence intervals. The figure used eight paired cases. The released BEDPE contains 18 rows across nine case labels. Controlled patient alignments and the original visual review decisions remain unavailable for an independent caller replay.
+
+**Warnings and required actions**
+
+Use the pinned 1.4.0 release and a private Python 2.7 interpreter for original calling. The upstream Manta repository was archived in 2025. Match the indexed reference, alignments and target BED to the same assembly. Supply verified VCF sample labels or an explicit eight-column site-only copy. Use both records of a reciprocal MATEID pair and inspect UNRESOLVED junctions in evidence.tsv. Point, confidence and span overlap answer different questions. Review selected alignments in IGV. For the paper’s frequency calculation, supply the reported junction and two reference counts. SKIP3 identifies a missing prerequisite. FAIL2 identifies invalid input or an unsuccessful analysis. Inspect WARNINGS.md for the affected path and recovery action.
+
+[Command and comparison results](../../literature/manta/README.md)
+
+---
+
 # DELLY structural-variant calling and somatic filtering
 
 250 papers · 586 named tools · 363 validated families (126 native, 237 upstream) · 3,010 of 3,010 uses reviewed · 202 missing labels.
@@ -5163,7 +5177,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01561-
 | Fiji/ImageJ | Generated maximum projections of immunofluorescence Z stacks. Photoshop performed separate figure cropping/adjustment, with matched acquisition/adjustment across comparable panels. | Methods / Indirect IF |
 | GISTIC | Figure 3a and b show the follicular and double-hit tumor groups, respectively. Source data provide separate genomic score tracks and annotation rows. | Methods / Copy number variant (CNV) detection |
 | Integrative Genomics Viewer (IGV) | Manually screened default-filtered Manta structural-variant calls involving BCL2 and MYC using Integrative Genomics Viewer v2.7.2. | Methods / Structural variant (SV) identification |
-| Manta | Manta identified somatic rearrangements involving BCL2 and MYC. The authors filtered the calls with the defaults, inspected them in IGV and estimated allele frequencies from breakpoint-supporting reads and coverage. | Methods / Structural variant (SV) identification |
+| Manta | Identified somatic BCL2 and MYC rearrangements with Manta 1.4.0 in longitudinal lymphoma genomes. The authors applied default filters, inspected candidate junctions in IGV 2.7.2 and estimated their frequencies from junction and reference reads. | Methods / Structural variant (SV) identification |
 | Picard | Marked duplicates in coordinate-sorted, human-aligned reads to prepare BAMs for mutation identification. | Methods / Preprocessing of WGS data |
 | PROMO | The lymphoma study used PROMO to analyze transcription factor binding motifs. | Methods / Additional software used |
 | ProteinPaint | ProteinPaint drew the study's lollipop mutation diagrams for the lymphoma analysis. | Methods / Additional software used |

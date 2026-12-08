@@ -1,3 +1,17 @@
+# Manta structural-variant calling and junction review
+
+250 papers · 586 named tools · 364 validated families (126 native, 238 upstream) · 3,010 of 3,010 uses reviewed · 201 missing labels.
+
+Manta detects structural variants from paired-end alignments. The original 1.4.0 workflow runs somatic and germline calling. Three native Java commands review VCF junctions, intersect published BEDPE endpoints and calculate frequencies from explicit junction and reference read counts. In P089, native Java reproduced all 55 released frequency rows, the 38 figure-workbook observations and five comparisons of the published BEDPE. In an independent SEQC2 tumor–normal pair, eleven technical replicates contained 13,135 adjacencies. BCFtools and BEDTools comparisons verified 210,160 submitted decisions, including 1,129 distinct breakend pairs resolved using mate confidence intervals. The figure used eight paired cases. The released BEDPE contains 18 rows across nine case labels. Controlled patient alignments and the original visual review decisions remain unavailable for an independent caller replay.
+
+**Warnings and required actions**
+
+Use the pinned 1.4.0 release and a private Python 2.7 interpreter for original calling. The upstream Manta repository was archived in 2025. Match the indexed reference, alignments and target BED to the same assembly. Supply verified VCF sample labels or an explicit eight-column site-only copy. Use both records of a reciprocal MATEID pair and inspect UNRESOLVED junctions in evidence.tsv. Point, confidence and span overlap answer different questions. Review selected alignments in IGV. For the paper’s frequency calculation, supply the reported junction and two reference counts. SKIP3 identifies a missing prerequisite. FAIL2 identifies invalid input or an unsuccessful analysis. Inspect WARNINGS.md for the affected path and recovery action.
+
+[Command and comparison results](../../literature/manta/README.md)
+
+---
+
 # DELLY structural-variant calling and somatic filtering
 
 250 papers · 586 named tools · 363 validated families (126 native, 237 upstream) · 3,010 of 3,010 uses reviewed · 202 missing labels.
@@ -3614,7 +3628,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MAJIQTL | 1 | missing | The complete MAJIQTL association and effect-estimation workflow is pending. |
 | MALT | 1 | upstream-adapter-validated | Owned complete DNA FASTA/index-build to original MALT0.5.2 BlastN workflow with explicit native-accession-alternative mapping. Retains unclassified original and separately mapped indexes; captures every reference, mapping and query, enforces identical complete index handoff and checks original SAM/RMA/aligned FASTA geometry and naive/readCount classification. Explicit CUSTOM052/ STANDALONE profiles and original resource/process receipts. CUSTOM052 represents the supplement-reported SemiGlobal/90%/25-alignments/100000-per-reference screen; the main pipeline version is unreported. Read MALT052_INTEGRATION.md. Historical database/query reproduction, original0.5.2 accession-map path, full MALT/HOPS/nf-core equivalence and biological authentication remain separate. |
 | MaltExtract | 1 | upstream-adapter-validated | Supervised unchanged original MaltExtract1.7 from the GPL HOPS0.35 distribution, with exact Linux OpenJDK8.0.144 runtime, literal target-name lookup, source-specific descendant selection, complete RMA6 snapshots, original target FASTA/BLAST extraction and all original summary/damage/coverage/distribution tables. Explicit source-default, complete-default and complete-def-anc profiles; complete profiles deliberately disable destacking, duplicate removal and downsampling. Native Java audits complete stored classes/counts and complete-profile read multisets. Manual candidate assessment remains a human task. Author version/settings/resources are unreported; the historical91-spirochete and7508-genome screening analyses and whole MALT/HOPS remain separate. Read MALTEXTRACT_INTEGRATION.md. |
-| Manta | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| Manta | 1 | upstream-adapter-validated | Manta detects structural variants from paired-end alignments. The original 1.4.0 workflow runs somatic and germline calling. Three native Java commands review VCF junctions, intersect published BEDPE endpoints and calculate frequencies from explicit junction and reference read counts. |
 | MashMap | 1 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | MatchIt | 1 | missing | The complete source workflow requires separate implementation and validation. |
 | MaxBin 2 | 1 | missing | A tested implementation of this paper's workflow remains pending. |
