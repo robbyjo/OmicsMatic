@@ -60,6 +60,12 @@ class ExpansionHunterNativeTest {
         var smn=ExpansionHunterSmall.call(1,25,150,0,22,.02,10000,10,5,null,null,true);
         assertEquals("1",smn.gt());assertEquals("PASS",smn.filter());
     }
+    @Test void presenceThresholdUsesStrictComparisonsAndRequiresPositiveHaplotypeDepth() {
+        var result=ExpansionHunterSmall.call(2,20,150,0,0,.02,0,10,5,5,5,false);
+        assertEquals("Absent",result.refStatus());
+        assertThrows(IllegalArgumentException.class,() ->
+            ExpansionHunterSmall.call(2,0,150,0,0,.02,10000,0,5,5,5,false));
+    }
     @Test void classSpectrumWeightsCopiesAndCarriersSeparately() throws Exception {
         Path p=dir.resolve("a.tsv");Path o=dir.resolve("out");
         Files.writeString(p,"variation\tcount\treported_percent\tlength\tggt\tgac\tagt\tcgc\nA\t2\t66.67\t21\t2\t0\t1\t0\nB\t1\t33.33\t20\t0\t0\t1\t0\n");

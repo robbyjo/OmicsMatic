@@ -87,15 +87,16 @@ final class ExpansionHunterOriginal {
         if(ids.isEmpty())throw new IOException("The variant catalog contains zero loci");
         return ids;
     }
+    static void requireSeekingIndex(Path reads) throws IOException {
+        String suffix=reads.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".cram")?".crai":".bai";
+        if(!Files.isRegularFile(Path.of(reads+suffix))&&!Files.isRegularFile(Path.of(reads+".csi")))
+            throw new VariantScoreAnalysis.Unavailable("Create the adjacent index "+reads.getFileName()+suffix+
+                    " with samtools index, or use --analysis-mode streaming. ExpansionHunter v5.0.0 appends the index suffix to the complete alignment filename");
+    }
     private static void alignment(Path reads,Path ref,String mode,List<String> warnings) throws IOException {
         String file=reads.getFileName().toString(), low=file.toLowerCase(Locale.ROOT);
         if (!low.endsWith(".bam") && !low.endsWith(".cram")) throw new IOException("Supply aligned reads as BAM or CRAM");
-        if (mode.equals("seeking")) {
-            String suffix=low.endsWith(".cram")?".crai":".bai";
-            Path base=reads.resolveSibling(file.substring(0,file.lastIndexOf('.'))+suffix);
-            if (!Files.isRegularFile(Path.of(reads+suffix))&&!Files.isRegularFile(base)&&!Files.isRegularFile(Path.of(reads+".csi")))
-                throw new VariantScoreAnalysis.Unavailable("Index coordinate-sorted --reads with samtools index or select --analysis-mode streaming");
-        }
+        if (mode.equals("seeking")) requireSeekingIndex(reads);
         try (var sam=SamReaderFactory.makeDefault().validationStringency(ValidationStringency.SILENT).referenceSequence(ref.toFile()).open(reads)) {
             var header=sam.getFileHeader();
             if(header.getSequenceDictionary().isEmpty())throw new IOException("Input alignment has no sequence dictionary");

@@ -23,18 +23,19 @@ final class ExpansionHunterSmall {
         return (poissonLog(depth,target)-absent)/Math.log(10);
     }
     private static String status(double value,double threshold) {
-        if(value>Math.log10(threshold)) return "Present";
         if(value< -Math.log10(threshold)) return "Absent";
+        if(value>Math.log10(threshold)) return "Present";
         return "Uncertain";
     }
     static Result call(int ploidy,double coverage,double readLength,int ref,int alt,double error,double threshold,
                        double minDepth,int minSpanning,Integer left,Integer right,boolean smn) {
         if((ploidy!=1 && ploidy!=2) || !Double.isFinite(coverage) || coverage<0 || !Double.isFinite(readLength) || readLength<0
-            || ref<0 || alt<0 || !(error>0 && error<1) || !(threshold>1 && Double.isFinite(threshold))
+            || ref<0 || alt<0 || !(error>0 && error<1) || !(threshold>=0 && Double.isFinite(threshold))
             || !Double.isFinite(minDepth) || minDepth<0 || minSpanning<0)
             throw new IllegalArgumentException("Invalid ploidy, depth, read count or model parameters");
         String gt=ploidy==1?".":"./.";
-        if(readLength==0 || coverage<minDepth || coverage==0) return new Result(gt,0,0,"Uncertain","Uncertain","LowDepth");
+        if(readLength==0 || coverage<minDepth) return new Result(gt,0,0,"Uncertain","Uncertain","LowDepth");
+        if(coverage==0) throw new IllegalArgumentException("The allele-presence model requires positive depth when the coverage filter is disabled");
         double hapDepth=coverage/ploidy;
         if(ref!=0 || alt!=0) {
             String[] calls=ploidy==1?new String[]{"0","1"}:new String[]{"0/0","0/1","1/1"};

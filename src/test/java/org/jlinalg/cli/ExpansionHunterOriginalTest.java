@@ -36,6 +36,14 @@ class ExpansionHunterOriginalTest {
         Files.writeString(dir.resolve("genotypes.json"),json.replace("\"S\":","\"wrong\":"));
         assertThrows(IOException.class,()->ExpansionHunterOriginal.summarize(dir,tmp,Set.of("A"),new ArrayList<>()));
     }
+    @Test void v5SeekingRequiresAppendedIndexSuffix() throws Exception {
+        Path bam=tmp.resolve("sample.bam");
+        Files.createFile(tmp.resolve("sample.bai"));
+        var ex=assertThrows(VariantScoreAnalysis.Unavailable.class,()->ExpansionHunterOriginal.requireSeekingIndex(bam));
+        assertTrue(ex.getMessage().contains("sample.bam.bai"));
+        Files.createFile(tmp.resolve("sample.bam.bai"));
+        ExpansionHunterOriginal.requireSeekingIndex(bam);
+    }
     @Test void missingCallerProducesActionableSkip() throws Exception {
         Path out=tmp.resolve("skip");var err=new ByteArrayOutputStream();
         int code=ExpansionHunterOriginal.run("original-genotype",new String[]{"--executable",tmp.resolve("absent").toString(),"--out",out.toString()},System.out,new PrintStream(err));
