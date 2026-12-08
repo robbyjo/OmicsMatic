@@ -4,19 +4,21 @@
   "receipts": [
     {
       "receipt": "CLEANUP-WINDOWS.json",
-      "sha256": "62c77ec03c116c12d59f90f14b8951e189212319f5f250f14f245a751233131b",
+      "sha256": "4c420a5d2beff41e4861383dc5fc82fe545d652a2d6bd2b38deee2f62878c578",
       "free_space_change_bytes": {
         "windows_d": 875462656,
         "windows_c": -688128
-      }
+      },
+      "host_receipt_sha256": "62c77ec03c116c12d59f90f14b8951e189212319f5f250f14f245a751233131b"
     },
     {
       "receipt": "ORIGINAL-WINDOWS-CLEANUP.json",
-      "sha256": "40acbece72fd0b73bc78395dedbbe75d236f8db6cadfeb26511ffb5328af81ef",
+      "sha256": "c4f32622961084aae6acf4dca02105b5abeb5b3f4065018fa814760a946e5e5e",
       "free_space_change_bytes": {
         "windows_d": 511045632,
         "windows_c": 319488
-      }
+      },
+      "host_receipt_sha256": "40acbece72fd0b73bc78395dedbbe75d236f8db6cadfeb26511ffb5328af81ef"
     },
     {
       "receipt": "NATIVE-CLEANUP.json",
@@ -55,10 +57,11 @@
     },
     {
       "receipt": "BROWSER-CLEANUP.json",
-      "sha256": "1872c00d47fe31e3e6ee4a73e456c31022f989ac6c8021cedde1155432a2b614",
+      "sha256": "6a1bd044e40ec665cee89f9eaf669ee55916413b5d0c3f30784dab40bfce07f4",
       "free_space_change_bytes": {
         "windows_d": 11653120
-      }
+      },
+      "host_receipt_sha256": "1872c00d47fe31e3e6ee4a73e456c31022f989ac6c8021cedde1155432a2b614"
     }
   ],
   "net_free_space_change_bytes": {
@@ -76,5 +79,6 @@
   },
   "protected_primary_edits": 310,
   "protected_worktrees": 7,
-  "recovery": "Build the Java implementation at e443e90ab69b9d5b796b8480f8baf2dae8f6d095. Follow the linked private retention and GCS reference receipts in the command and paper guides for data restoration."
+  "recovery": "Build the Java implementation at e443e90ab69b9d5b796b8480f8baf2dae8f6d095. Follow the linked private retention and GCS reference receipts in the command and paper guides for data restoration.",
+  "receipt_digest_basis": "sha256 identifies the committed Git file. When Git normalizes host line endings, host_receipt_sha256 identifies the original host file."
 }
