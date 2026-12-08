@@ -34,6 +34,8 @@ python3 tools/literature/nichenet/original_restore.py \
   docs/literature/nichenet/ORIGINAL-RUNTIME.json ./archive-cache --library ./R-library
 ```
 
+Run the restore command from the repository root. With the example destination, add `--r-library ./R-library` to the original analysis command. The default private installation is `$HOME/.local/opt/omicsmatic/nichenet/2.2.0/R-library`.
+
 The first command verifies the official package and all 85 exact dependencies. The second installs them into an empty directory on a compatible host, compiles the source dependency, installs the tagged NicheNet package and checks the resulting namespaces. The source installation used the system's existing base and shared R packages. Match those versions against the runtime lock, along with the Linux R build and platform libraries. [Original installation script](../../../tools/literature/nichenet/original_install.py)
 
 ## Healthy-donor comparison
