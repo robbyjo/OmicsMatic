@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.zip.GZIPInputStream;
 
@@ -19,6 +20,7 @@ final class GwasE2gTsv implements AutoCloseable {
     private final Path path;
     private final BufferedReader input;
     private final Map<String, Integer> columns = new HashMap<>();
+    private final List<String> headers;
     private final int width;
     private long line = 1;
     private String[] values;
@@ -44,6 +46,7 @@ final class GwasE2gTsv implements AutoCloseable {
             String first = input.readLine();
             if (first == null) throw new IOException(path + " is empty; expected a TSV header");
             String[] header = first.split("\t", -1);
+            headers = List.of(header);
             width = header.length;
             for (int i = 0; i < width; i++) {
                 if (columns.putIfAbsent(header[i], i) != null) {
@@ -70,6 +73,8 @@ final class GwasE2gTsv implements AutoCloseable {
         return true;
     }
 
+    List<String> headers() { return headers; }
+    List<String> fields() { return List.of(values); }
     String get(String column) { return values[columns.get(column)]; }
     long line() { return line; }
     @Override public void close() throws IOException { input.close(); }
