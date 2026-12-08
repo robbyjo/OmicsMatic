@@ -37221,15 +37221,25 @@
         "evidence_source_kind": "primary-jats",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786714/ (article body paragraph 12)",
         "analysis_role": "Benchmark an unphased IBD caller against ancIBD",
-        "use_summary": "IBIS screened for few opposing homozygotes in downsampled ancient diploid data. The authors evaluated its segment recall and precision as coverage decreased.",
-        "implementation_scope_note": "Measured comparator in the source study. The IBIS runtime awaits qualification.",
+        "use_summary": "The authors used IBIS 1.20.9 to call shared segments in high-coverage ancient genomes for visual review and benchmarked its precision and recall when the genotypes were downsampled. The detector tests for opposing homozygotes in unphased genotypes.",
+        "implementation_scope_note": "The authors released 8,000 benchmark replicates. The IBIS results include 500 positive precision values in the 5–6 cM bin, below the documented 7 cM default. The exact original downsampled calls and 134 curated segments were unavailable. Separate chromosome 3 checks used six Hazelton individuals and five study negative controls.",
         "evidence_paragraph_index": 12,
         "evidence_section": "Results / Evaluating ancIBD / Comparing to other methods",
         "matched_text": "IBIS",
         "version_reported_near_name": null,
         "source_role_qualification": {
-          "record": "docs/literature/ancibd/SOURCE-ROLES.json",
-          "attribution": "study methods"
+          "record": "docs/literature/ibis/SOURCE-ROLES.json",
+          "role": "Direct benchmark comparator on downsampled ancient human genomes and high-coverage truth caller before visual curation.",
+          "reported_version": "1.20.9",
+          "qualified_releases": [
+            "1.20.9"
+          ],
+          "methods_paragraphs": [
+            12
+          ],
+          "references": [
+            "CR23"
+          ]
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",

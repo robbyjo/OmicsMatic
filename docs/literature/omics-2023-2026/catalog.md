@@ -1,3 +1,17 @@
+# IBIS shared segments in ancient and modern human genomes
+
+250 papers · 579 named tools · 356 validated families (121 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 202 missing labels.
+
+IBIS calls long identity-by-descent segments from unphased diploid genotypes. Java detects IBD1, IBD2 and individual HBD, prepares genetic maps, estimates pairwise kinship and evaluates segment overlap. The original IBIS 1.20.9 executable is also available through a validated adapter. P078 The authors released 8,000 benchmark replicates. The IBIS results include 500 positive precision values in the 5–6 cM bin, below the documented 7 cM default. The exact original downsampled calls and 134 curated segments were unavailable. Separate chromosome 3 checks used six Hazelton individuals and five study negative controls.
+
+**Warnings and required actions**
+
+Check the genetic map units and the PLINK FAM order. The qualified original IBIS 1.20.9 build misreads sample slots 33–64 in each 64-person block. In each of two 99-person panels it reported 595 false whole-chromosome IBD2 calls. Use native ibis detect or the documented original panel-union script, which checks all pairs with at most 32 people per run. SKIP3 reports an unavailable input or runtime. FAIL2 reports an invalid input or failed analysis. When evaluating calls, use --fam to reconcile FID:IID and IID labels and verify that the truth and call sets share sample pairs. Read the run warnings before using results.
+
+[Command and comparison results](../../literature/ibis/README.md)
+
+---
+
 # HapNe-IBD demographic history from shared genomic segments
 
 250 papers · 579 named tools · 355 validated families (120 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 203 missing labels.
@@ -4820,7 +4834,7 @@ Nature Genetics · 2023-12-20 · [DOI](https://doi.org/10.1038/s41588-023-01582-
 | GLIMPSE | Used GLIMPSE imputation/phasing of low-coverage ancient DNA against modern 1000 Genomes haplotypes to supply phased GT and unphased GP to ancIBD. The primary code-availability section explicitly lists GLIMPSE 1.1.1. Separate downstream work approximated haplotype dosages from GT/GP and converted VCF to HDF5 with scikit-allel 1.2.1. | Methods / The HMM |
 | hap-ibd | Benchmarked hapIBD on downsampled, imputed ancient genotypes against ancIBD. Supplementary Note 10 reports relaxed seed, extension and gap settings and fragmented calls. | Discussion |
 | IBDseq | The authors ran IBDseq on downsampled empirical ancient genomes. They compared the precision and recall of its cumulative marker-likelihood segment calls across coverage settings. | Results / Evaluating ancIBD / Comparing to other methods |
-| IBIS | IBIS screened for few opposing homozygotes in downsampled ancient diploid data. The authors evaluated its segment recall and precision as coverage decreased. | Results / Evaluating ancIBD / Comparing to other methods |
+| IBIS | The authors used IBIS 1.20.9 to call shared segments in high-coverage ancient genomes for visual review and benchmarked its precision and recall when the genotypes were downsampled. The detector tests for opposing homozygotes in unphased genotypes. | Results / Evaluating ancIBD / Comparing to other methods |
 | ped-sim | ped-sim produced 100 replicates per relationship class for Figure 3b. The authors compared simulated counts and summed genetic lengths with the empirical ancIBD summaries in Figure 3a. | Results / Detecting close and distant relatives with ancIBD |
 
 XML SHA-256: `3761b24b51f04ecdc046d46240880739507e092ac4d54fd813ea0b50fbe9e0bc`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
