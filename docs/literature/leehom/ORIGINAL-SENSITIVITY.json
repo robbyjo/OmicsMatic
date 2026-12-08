@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "current_revision": "1828beb05548ccc4eb6766ac04b13b61f2cd3e6d",
+  "current_tag": "1.3.1",
+  "current_bin_sha256": "a4d5a8a4c97e700dd176eff537d7b0d4cdbe6895f0541f3528e48edbf9774dfc",
+  "build": "git clone --recursive --branch 1.3.1 https://github.com/grenaud/leeHom.git; make -j2",
+  "submodules": [
+    " c1f35d67dd5ff1e226d94abe7b850f28c60f5910 htslib (c1f35d6)",
+    " de42211c744ac67d263bfa4200a7cf6af1192d8c htslib/htscodecs (de42211)",
+    " 4a917baa1677a1aa21974a0e139a3e6fa901d222 libgab (4a917ba)"
+  ],
+  "matched_cluster_summary": {
+    "Total reads": 50000,
+    "Merged (trimming)": 40540,
+    "Merged (overlap)": 7376,
+    "Kept PE/SR": 1955,
+    "Trimmed SR": 0,
+    "Adapter dimers/chimeras": 129,
+    "Failed Key": 0,
+    "UMI problems": 0
+  },
+  "profile": "The authors' paired benchmark settings; 50,000 Altai clusters.",
+  "comparison": "All six FASTQ outputs, in cluster order, relative to the historical fixed-clock control. Every changed ordinary-clock base was one of the two observed bases at an equal-quality disagreement.",
+  "comparisons": {
+    "v115_ordinary_clock": {
+      "reads.fq.gz": {
+        "records": 47916,
+        "different_sequences": 199,
+        "different_qualities": 0,
+        "different_bases": 220
+      },
+      "reads.fail.fq.gz": {
+        "records": 0,
+        "different_sequences": 0,
+        "different_qualities": 0,
+        "different_bases": 0
+      },
+      "reads_r1.fq.gz": {
+        "records": 1955,
+        "different_sequences": 0,
+        "different_qualities": 0,
+        "different_bases": 0
+      },
+      "reads_r2.fq.gz": {
+        "records": 1955,
+        "different_sequences": 0,
+        "different_qualities": 0,
+        "different_bases": 0
+      },
+      "reads_r1.fail.fq.gz": {
+        "records": 129,
+        "different_sequences": 0,
+        "different_qualities": 0,
+        "different_bases": 0
+      },
+      "reads_r2.fail.fq.gz": {
+        "records": 129,
+        "different_sequences": 0,
+        "different_qualities": 0,
+        "different_bases": 0
+      }
+    },
+    "v131_fixed_clock": {
+      "reads.fq.gz": {
+        "records": 47916,
+        "different_sequences": 194,
+        "different_qualities": 61,
+        "different_bases": 219
+      },
+      "reads.fail.fq.gz": {
+        "records": 0,
+        "different_sequences": 0,
+        "different_qualities": 0,
+        "different_bases": 0
+      },
+      "reads_r1.fq.gz": {
+        "records": 1955,
+        "different_sequences": 0,
+        "different_qualities": 0,
+        "different_bases": 0
+      },
+      "reads_r2.fq.gz": {
+        "records": 1955,
+        "different_sequences": 0,
+        "different_qualities": 0,
+        "different_bases": 0
+      },
+      "reads_r1.fail.fq.gz": {
+        "records": 129,
+        "different_sequences": 0,
+        "different_qualities": 0,
+        "different_bases": 0
+      },
+      "reads_r2.fail.fq.gz": {
+        "records": 129,
+        "different_sequences": 0,
+        "different_qualities": 0,
+        "different_bases": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "reverse-order-with-tags": {
+    "records": 4096,
+    "bytes": 411103,
+    "sha256": "72302d117a3f48903468b408064baee1b62aa61490d6ce60d0b0bd16cb64b607"
+  },
+  "single-read-1": {
+    "records": 50000,
+    "bytes": 5255471,
+    "sha256": "31531c407831404d6eda819807927b9c9e8a075e8e9069086eacbe4b5ad6951e"
+  },
+  "1000-genomes-mapped": {
+    "records": 2324,
+    "bytes": 253968,
+    "sha256": "4418dc48185a349428982c42e6666485a8cb7cd99bcb8647e045f156a417de36",
+    "source_bam": "https://1000genomes.s3.amazonaws.com/phase3/data/HG00096/alignment/HG00096.chrom20.ILLUMINA.bwa.GBR.low_coverage.20120522.bam",
+    "source_index": "https://1000genomes.s3.amazonaws.com/phase3/data/HG00096/alignment/HG00096.chrom20.ILLUMINA.bwa.GBR.low_coverage.20120522.bam.bai",
+    "locus": "20:10000000-10050000",
+    "extraction": "Samtools view excludes secondary/supplementary alignments. Include properly matched complete primary mates whose two records are present within the window, in first/second order. Preserve bases, qualities, tags and alignment fields.",
+    "source_objects": {
+      "HG00096.chrom20.ILLUMINA.bwa.GBR.low_coverage.20120522.bam": {
+        "etag": "\"84d4c26b4717a359b0e0bc4a07ad5031-3\"",
+        "bytes": 318238352
+      },
+      "HG00096.chrom20.ILLUMINA.bwa.GBR.low_coverage.20120522.bam.bai": {
+        "etag": "\"9457cdafa8ca4c3e700f2f50a5b70c9e\"",
+        "bytes": 179904
+      }
+    },
+    "generation": "gs://fhs-data/joehanes/omicsmatic/references/leehom/HG00096-chr20-10Mb/4418dc48185a349428982c42e6666485a8cb7cd99bcb8647e045f156a417de36/mapped.bam#1796767143785399",
+    "full_readback_sha256": "4418dc48185a349428982c42e6666485a8cb7cd99bcb8647e045f156a417de36"
+  },
+  "altai_source": "ORIGINAL-REFERENCE.json, rawAncientDNA.bam",
+  "restore": "gcloud storage cp '<generation>' mapped.bam; verify its SHA-256. Restore the linked Altai BAM and run bam_inputs.py to regenerate the single-ended and reverse-ordered inputs."
+}

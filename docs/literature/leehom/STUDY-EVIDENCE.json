@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "P025": {
+    "ENA_runs": 120,
+    "all_submitted_BAM_BAI": 120,
+    "ENA_single_fastq": 106,
+    "ENA_three_fastqs": 8,
+    "ENA_no_fastq": 6,
+    "inspected_primary_BAMs": 8,
+    "control_runs_with_eligible_pairs": 7,
+    "complete_screening_BAMs": 10,
+    "matched_published_unique_counts": 8
+  },
+  "P071": {
+    "archive_inventory": 396,
+    "all_attempted": 396,
+    "readable": 163,
+    "unavailable": 233,
+    "counts": {
+      "direct_BAMs": 156,
+      "legacy_BAMs": 7,
+      "mapped_dictionary": 98,
+      "unmapped_dictionary": 65,
+      "with_complete_mate_names": 65
+    },
+    "direct_program_versions": {
+      "fa36f20cd8720ebb596c155a8ea1bdd716a7e69e": 157
+    },
+    "header_options": {
+      "allowMissing": 153,
+      "no_allowMissing": 4
+    },
+    "chimera_counts": [
+      13
+    ],
+    "legacy_run_accessions": [
+      "HRR1941466",
+      "HRR1941496",
+      "HRR1941592",
+      "HRR1941633",
+      "HRR1941650",
+      "HRR1941657",
+      "HRR1941668"
+    ],
+    "retained_control_scope": "Processed unmapped BAMs preserve original residual paired sequences and merged singletons. The original mates underlying merged singletons cannot be reconstructed from those outputs."
+  },
+  "historical_comparisons": [
+    {
+      "paper": "P025",
+      "profile": "paper-default",
+      "libraries": 7,
+      "pairs": 237,
+      "merged": 29,
+      "retained_as_pairs": 208,
+      "merged_ge30": 29,
+      "equal_quality_conflicting_consensus_calls": 34,
+      "channel_membership_and_phred_agree": true
+    },
+    {
+      "paper": "P025",
+      "profile": "ancient",
+      "libraries": 7,
+      "pairs": 237,
+      "merged": 2,
+      "retained_as_pairs": 235,
+      "merged_ge30": 2,
+      "equal_quality_conflicting_consensus_calls": 1,
+      "channel_membership_and_phred_agree": true
+    },
+    {
+      "paper": "P071",
+      "profile": "reported-command",
+      "libraries": 5,
+      "pairs": 1880,
+      "merged": 0,
+      "retained_as_pairs": 1880,
+      "merged_ge30": 0,
+      "equal_quality_conflicting_consensus_calls": 0,
+      "channel_membership_and_phred_agree": true
+    }
+  ],
+  "source_prefix_inventory_sha256": {
+    "P025": "174f65f5b692042a4e962ada986031827871014177ff5d3cdc12f0e0e2859f83",
+    "P071": "c313f884d5d3e2072193636d168f18af8bf4ce5309387e5275ac937b6e3c70fb"
+  },
+  "original_BAM_vs_FASTQ_check": "Every channel-member and Phred score agreed. Every observed discordant consensus base was one of the two equally scored conflicting mate bases."
+}

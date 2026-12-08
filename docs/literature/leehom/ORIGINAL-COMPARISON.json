@@ -1,0 +1,355 @@
+{
+  "status": "PASS",
+  "package_sha256": "17c2e60e95a1e014c7342215d6188881860fa12c37f3c6447102bffaf8790935",
+  "reference_sha256": "c1ee480882643bf5bee8053db4b46efc269ed1e0731ffca485555e399ebb1ea6",
+  "physical_clusters": 50000,
+  "seed": 0,
+  "libc": "glibc 2.39",
+  "profiles": {
+    "p025-paired": {
+      "original": [
+        "/tmp/omicsmatic-leehom-original-20261208/runtime/source/src/leeHom",
+        "-f",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "-s",
+        "GGAAGAGCGTCGTGTAGGGAAAGAGTGTAG",
+        "--ancientdna",
+        "--log",
+        "summary.txt",
+        "-fq1",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f1.gz",
+        "-fq2",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f2.gz",
+        "-fqo",
+        "reads"
+      ],
+      "adapter": [
+        "--revision",
+        "p025",
+        "--runtime",
+        "/tmp/omicsmatic-leehom-original-20261208/installer-tests/1.1.5",
+        "--driver",
+        "single",
+        "--adapter-forward",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "--adapter-reverse",
+        "GGAAGAGCGTCGTGTAGGGAAAGAGTGTAG",
+        "--ancient-dna",
+        "true",
+        "--r1",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f1.gz",
+        "--r2",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f2.gz"
+      ],
+      "agreement": {
+        "summary.txt": "013b13fdcdfef63cc9593480d0337ca5661941f252c5264958606fa9f882d8e2",
+        "reads.fq.gz": "725c2e3964f94bdaa0b7136fb5f835727cb6a0bd9f9c8372c47b27a4db4b8ef7",
+        "reads.fail.fq.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reads_r1.fq.gz": "6ea79fbd9b5b4c3a705e68e01e12499d906c548ec3f1c4f0f293e5b418ae3de1",
+        "reads_r2.fq.gz": "1e3a6c8e6993fd0996d637474ecf4a2937282411a500bb2934af3a4056fcc659",
+        "reads_r1.fail.fq.gz": "96be3e998ab008a2671f6a788459b62d5f80d4dc1de2c1ed0537a98b11dde13a",
+        "reads_r2.fail.fq.gz": "e95ce28288b48bbf06e7ec7b9e5b1eb73ee4a9fd18110143135350a1a9e4efb6"
+      },
+      "summary": [
+        "Total reads :50000\t100%",
+        "Merged (trimming) 40540\t81.08%",
+        "Merged (overlap) 7376\t14.752%",
+        "Kept PE/SR 1955\t3.91%",
+        "Trimmed SR 0\t0%",
+        "Adapter dimers/chimeras 129\t0.258%",
+        "Failed Key 0\t0%"
+      ],
+      "scope": "decompressed FASTQ bytes, complete SAM alignment records including tags, and caller tally"
+    },
+    "p025-single": {
+      "original": [
+        "/tmp/omicsmatic-leehom-original-20261208/runtime/source/src/leeHom",
+        "-f",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "--log",
+        "summary.txt",
+        "-fq1",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f1.gz",
+        "-fqo",
+        "reads"
+      ],
+      "adapter": [
+        "--revision",
+        "p025",
+        "--runtime",
+        "/tmp/omicsmatic-leehom-original-20261208/installer-tests/1.1.5",
+        "--driver",
+        "single",
+        "--adapter-forward",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "--r1",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f1.gz"
+      ],
+      "agreement": {
+        "summary.txt": "0574df19c322816a8870f0073763ee71e5da478d0699714ca5fbb24a794becde",
+        "reads.fq.gz": "43b8775287f17655e415e422d824e618207eb91eb5967314de47d0b81329d1f5",
+        "reads.fail.fq.gz": "4a7359b5edcce4feb3c24d39e96f155d9040ac64af0e1ae1bce8392cf87b982e"
+      },
+      "summary": [
+        "Total reads :50000\t100%",
+        "Merged (trimming) 0\t0%",
+        "Merged (overlap) 0\t0%",
+        "Kept PE/SR 10276\t20.552%",
+        "Trimmed SR 39588\t79.176%",
+        "Adapter dimers/chimeras 136\t0.272%",
+        "Failed Key 0\t0%"
+      ],
+      "scope": "decompressed FASTQ bytes, complete SAM alignment records including tags, and caller tally"
+    },
+    "p025-bam": {
+      "original": [
+        "/tmp/omicsmatic-leehom-original-20261208/runtime/source/src/leeHom",
+        "-f",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "-s",
+        "GGAAGAGCGTCGTGTAGGGAAAGAGTGTAG",
+        "--ancientdna",
+        "--log",
+        "summary.txt",
+        "-o",
+        "reads.bam",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.bam"
+      ],
+      "adapter": [
+        "--revision",
+        "p025",
+        "--runtime",
+        "/tmp/omicsmatic-leehom-original-20261208/installer-tests/1.1.5",
+        "--driver",
+        "single",
+        "--adapter-forward",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "--adapter-reverse",
+        "GGAAGAGCGTCGTGTAGGGAAAGAGTGTAG",
+        "--ancient-dna",
+        "true",
+        "--bam",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.bam"
+      ],
+      "agreement": {
+        "summary.txt": "013b13fdcdfef63cc9593480d0337ca5661941f252c5264958606fa9f882d8e2",
+        "reads.bam": "86a6a1fa9914934e43bb3d03ce850496e3a71ffa6a6842a79bde76ee37e4353b"
+      },
+      "summary": [
+        "Total reads :50000\t100%",
+        "Merged (trimming) 40540\t81.08%",
+        "Merged (overlap) 7376\t14.752%",
+        "Kept PE/SR 1955\t3.91%",
+        "Trimmed SR 0\t0%",
+        "Adapter dimers/chimeras 129\t0.258%",
+        "Failed Key 0\t0%"
+      ],
+      "scope": "decompressed FASTQ bytes, complete SAM alignment records including tags, and caller tally"
+    },
+    "p025-prior": {
+      "original": [
+        "/tmp/omicsmatic-leehom-original-20261208/runtime/source/src/leeHom",
+        "-f",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "-s",
+        "GGAAGAGCGTCGTGTAGGGAAAGAGTGTAG",
+        "--loc",
+        "5.1444983185",
+        "--scale",
+        "0.2885764766",
+        "--log",
+        "summary.txt",
+        "-fq1",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f1.gz",
+        "-fq2",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f2.gz",
+        "-fqo",
+        "reads"
+      ],
+      "adapter": [
+        "--revision",
+        "p025",
+        "--runtime",
+        "/tmp/omicsmatic-leehom-original-20261208/installer-tests/1.1.5",
+        "--driver",
+        "single",
+        "--adapter-forward",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "--adapter-reverse",
+        "GGAAGAGCGTCGTGTAGGGAAAGAGTGTAG",
+        "--location",
+        "5.1444983185",
+        "--scale",
+        "0.2885764766",
+        "--r1",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f1.gz",
+        "--r2",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f2.gz"
+      ],
+      "agreement": {
+        "summary.txt": "be2446f732b30baaa7f722fb559e91f78bf272334fa52fdb3454ead03f42b1fc",
+        "reads.fq.gz": "2182887c4d76c251929681994ccd60a302d55989a8e4a90482be4507310acb6e",
+        "reads.fail.fq.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reads_r1.fq.gz": "ac5e372c8b2e5b13f0af1af37ace568c291056ed03f2bedbf385304cd2aa676e",
+        "reads_r2.fq.gz": "f657b9aacef3381660803141a8a432f6e7db4b0788d06167214864fb5219d8cd",
+        "reads_r1.fail.fq.gz": "96be3e998ab008a2671f6a788459b62d5f80d4dc1de2c1ed0537a98b11dde13a",
+        "reads_r2.fail.fq.gz": "e95ce28288b48bbf06e7ec7b9e5b1eb73ee4a9fd18110143135350a1a9e4efb6"
+      },
+      "summary": [
+        "Total reads :50000\t100%",
+        "Merged (trimming) 40367\t80.734%",
+        "Merged (overlap) 7471\t14.942%",
+        "Kept PE/SR 2033\t4.066%",
+        "Trimmed SR 0\t0%",
+        "Adapter dimers/chimeras 129\t0.258%",
+        "Failed Key 0\t0%"
+      ],
+      "scope": "decompressed FASTQ bytes, complete SAM alignment records including tags, and caller tally"
+    },
+    "p071-paired": {
+      "original": [
+        "/tmp/omicsmatic-leehom-original-20261208/runtime/shimao/src/leeHomMulti",
+        "-t",
+        "1",
+        "-f",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "-s",
+        "GGAAGAGCGTCGTGTAGGGAAAGAGTGTAG",
+        "--ancientdna",
+        "--log",
+        "summary.txt",
+        "-fq1",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f1.gz",
+        "-fq2",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f2.gz",
+        "-fqo",
+        "reads"
+      ],
+      "adapter": [
+        "--revision",
+        "p071",
+        "--runtime",
+        "/tmp/omicsmatic-leehom-original-20261208/installer-tests/fa36f20",
+        "--driver",
+        "multi",
+        "--adapter-forward",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "--adapter-reverse",
+        "GGAAGAGCGTCGTGTAGGGAAAGAGTGTAG",
+        "--ancient-dna",
+        "true",
+        "--r1",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f1.gz",
+        "--r2",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.f2.gz",
+        "--min-overlap",
+        "11",
+        "--min-length",
+        "30"
+      ],
+      "agreement": {
+        "reads.fq.gz": "90b08c0921c7593c38095b2bd3bd1161371cbbe60ba64cfddef85dd7c876e558",
+        "reads.fail.fq.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reads_r1.fq.gz": "fef02870ed00f2cf269e92484c34858b3d50110dc9185b992828cbc24abc8c85",
+        "reads_r2.fq.gz": "82a297f97bf48fb7b3f07726413b9cc8a455b919a5b9779e3facf4e0cb3de516",
+        "reads_r1.fail.fq.gz": "da30e771c49844b12b139eb307f4889b8740ff1cf8a3279422f343839d13740f",
+        "reads_r2.fail.fq.gz": "ab2a88b7c5ccd466c3a91da4ad6c544110d2bcc73e5c9c1af590e5e87e082fb4"
+      },
+      "summary": [
+        "Total reads :99983\t100%",
+        "Merged (trimming) 40540\t40.5469%",
+        "Merged (overlap) 7376\t7.37725%",
+        "Kept PE/SR 1955\t1.95533%",
+        "Trimmed SR 0\t0%",
+        "Adapter dimers/chimeras 129\t0.129022%",
+        "Failed Key 0\t0%"
+      ],
+      "scope": "decompressed FASTQ bytes, complete SAM alignment records including tags, and caller tally",
+      "historical_tally": {
+        "direct_total": 99983,
+        "packaged_total": 99985,
+        "physical_clusters": 50000,
+        "exact_biological_counts": {
+          "Merged (trimming)": 40540,
+          "Merged (overlap)": 7376,
+          "Kept PE/SR": 1955,
+          "Trimmed SR": 0,
+          "Adapter dimers/chimeras": 129,
+          "Failed Key": 0
+        },
+        "nominal_double_total": 100000,
+        "note": "Concurrent increments by the source worker and writer can be lost; percentage denominators follow each run's total."
+      },
+      "physical_selection": {
+        "minimum_overlap": 11,
+        "minimum_length": 30,
+        "merged_clusters": 47916,
+        "eligible_merged": 46493,
+        "below_overlap": 250,
+        "below_length": 1423,
+        "below_both": 250
+      }
+    },
+    "p071-bam": {
+      "original": [
+        "/tmp/omicsmatic-leehom-original-20261208/runtime/shimao/src/leeHomMulti",
+        "-t",
+        "1",
+        "-f",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "-s",
+        "GGAAGAGCGTCGTGTAGGGAAAGAGTGTAG",
+        "--ancientdna",
+        "--log",
+        "summary.txt",
+        "-o",
+        "reads.bam",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.bam"
+      ],
+      "adapter": [
+        "--revision",
+        "p071",
+        "--runtime",
+        "/tmp/omicsmatic-leehom-original-20261208/installer-tests/fa36f20",
+        "--driver",
+        "multi",
+        "--adapter-forward",
+        "AGATCGGAAGAGCACACGTCTGAACTCCAG",
+        "--adapter-reverse",
+        "GGAAGAGCGTCGTGTAGGGAAAGAGTGTAG",
+        "--ancient-dna",
+        "true",
+        "--bam",
+        "/tmp/omicsmatic-leehom-original-20261208/references/rawAncientDNA.bam",
+        "--min-overlap",
+        "11",
+        "--min-length",
+        "30"
+      ],
+      "agreement": {
+        "summary.txt": "013b13fdcdfef63cc9593480d0337ca5661941f252c5264958606fa9f882d8e2",
+        "reads.bam": "ffaa69a100d7488a093f1717a3b01adcc8839fd9b601d17e5938dee62f8ec832"
+      },
+      "summary": [
+        "Total reads :50000\t100%",
+        "Merged (trimming) 40540\t81.08%",
+        "Merged (overlap) 7376\t14.752%",
+        "Kept PE/SR 1955\t3.91%",
+        "Trimmed SR 0\t0%",
+        "Adapter dimers/chimeras 129\t0.258%",
+        "Failed Key 0\t0%"
+      ],
+      "scope": "decompressed FASTQ bytes, complete SAM alignment records including tags, and caller tally",
+      "physical_selection": {
+        "minimum_overlap": 11,
+        "minimum_length": 30,
+        "merged_clusters": 47916,
+        "eligible_merged": 46493,
+        "below_overlap": 250,
+        "below_length": 1423,
+        "below_both": 250
+      }
+    }
+  },
+  "clock_check": "946684800.000000"
+}
