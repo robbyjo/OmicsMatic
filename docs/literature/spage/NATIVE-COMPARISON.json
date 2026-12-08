@@ -1,0 +1,836 @@
+{
+  "status": "PASS",
+  "dataset": "Authors' mouse osmFISH and Allen SSp RNA benchmark",
+  "cases": [
+    {
+      "case": "p009-15-full-leave-one-out",
+      "release": "p009",
+      "principal_vectors_requested": 15,
+      "spatial_cells": 3405,
+      "reference_cells": 5613,
+      "genes": [
+        "Lamp5",
+        "Kcnip2",
+        "Rorb",
+        "Tbr1",
+        "Syt6"
+      ],
+      "predictions_compared": 17025,
+      "max_absolute_difference": 1.2878587085651816e-14,
+      "mean_absolute_difference": 8.689241608830073e-16,
+      "per_gene_max_absolute_difference": {
+        "Lamp5": 1.2878587085651816e-14,
+        "Kcnip2": 6.661338147750939e-15,
+        "Rorb": 8.881784197001252e-15,
+        "Tbr1": 7.993605777301127e-15,
+        "Syt6": 5.551115123125783e-15
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "spatial.tsv.gz": "8f8a8cd2b9b851051dec99b5ea4b0d9f85874c0485b8874a168a4fdb29be6b19",
+        "reference.tsv.gz": "7c0ef9a22cf85d59871d9c19e0fd07766e22181a8ab4163da7bacc8c91561e16",
+        "held.txt": "28ce092477fada328d1803892f7a5ac205fba6e0ff85f23354ea9a10d63e0236"
+      },
+      "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+      "original_output_sha256": "6406bcf31e666a783614ec5b82430e29eda03d19242bb1f0338d0647c2f94257",
+      "java_output_sha256": "ece8fc4c790870680339ef92e20f6a27b654d92881b2c20d9e42cae69b797119",
+      "raw_prediction_pass": true,
+      "rank_correlations": {
+        "Lamp5": {
+          "java": 0.3520834996664284,
+          "upstream": 0.3520834996664284
+        },
+        "Kcnip2": {
+          "java": 0.3479560495081388,
+          "upstream": 0.3479560495081399
+        },
+        "Rorb": {
+          "java": 0.4159864077512279,
+          "upstream": 0.4159864077512327
+        },
+        "Tbr1": {
+          "java": 0.4923811242541105,
+          "upstream": 0.4923811242541096
+        },
+        "Syt6": {
+          "java": 0.272046115164226,
+          "upstream": 0.2720461151642262
+        }
+      },
+      "max_absolute_rho_difference": 4.773959005888173e-15,
+      "status": "PASS"
+    },
+    {
+      "case": "p009-15-full-predict",
+      "release": "p009",
+      "principal_vectors_requested": 15,
+      "spatial_cells": 3405,
+      "reference_cells": 5613,
+      "genes": [
+        "Cux2",
+        "Tmem215",
+        "Pvrl3",
+        "Wfs1",
+        "Adam33",
+        "Rspo1",
+        "Tesc",
+        "Tox",
+        "Foxp2",
+        "Tle4"
+      ],
+      "predictions_compared": 34050,
+      "max_absolute_difference": 7.549516567451064e-15,
+      "mean_absolute_difference": 5.30987724217367e-16,
+      "per_gene_max_absolute_difference": {
+        "Cux2": 4.773959005888173e-15,
+        "Tmem215": 6.8833827526759706e-15,
+        "Pvrl3": 4.884981308350689e-15,
+        "Wfs1": 6.661338147750939e-15,
+        "Adam33": 4.884981308350689e-15,
+        "Rspo1": 6.661338147750939e-15,
+        "Tesc": 7.549516567451064e-15,
+        "Tox": 4.884981308350689e-15,
+        "Foxp2": 6.661338147750939e-15,
+        "Tle4": 5.329070518200751e-15
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "spatial.tsv.gz": "8f8a8cd2b9b851051dec99b5ea4b0d9f85874c0485b8874a168a4fdb29be6b19",
+        "reference.tsv.gz": "7c0ef9a22cf85d59871d9c19e0fd07766e22181a8ab4163da7bacc8c91561e16",
+        "novel.txt": "498c73db75eb8e191c0019cff0e38e5214f610b8459f6afdfd27150921065dd9"
+      },
+      "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+      "original_output_sha256": "d1fc66705ac9c3b229621140f7059789732fab8b340f32c29d23d9844437f9b0",
+      "java_output_sha256": "02987ad1677b38e72d7c504233b563ab8bf645aa76a11bb7c898a72f7558b72c",
+      "raw_prediction_pass": true,
+      "status": "PASS"
+    },
+    {
+      "case": "p009-15-small-leave-one-out",
+      "release": "p009",
+      "principal_vectors_requested": 15,
+      "spatial_cells": 96,
+      "reference_cells": 192,
+      "genes": [
+        "Lamp5",
+        "Kcnip2",
+        "Rorb",
+        "Tbr1",
+        "Syt6"
+      ],
+      "predictions_compared": 480,
+      "max_absolute_difference": 3.552713678800501e-15,
+      "mean_absolute_difference": 3.3578464083324395e-16,
+      "per_gene_max_absolute_difference": {
+        "Lamp5": 3.552713678800501e-15,
+        "Kcnip2": 1.7763568394002505e-15,
+        "Rorb": 8.881784197001252e-16,
+        "Tbr1": 1.7763568394002505e-15,
+        "Syt6": 4.440892098500626e-16
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "small-spatial.tsv.gz": "151d0e6004dc2a0d519ed22843da0d8a866ee7c755d6b5adcee01e3a275f83d7",
+        "small-reference.tsv.gz": "ae911792b5522a2573290e0e05d749770716f43e218d2f15a41598a517493e33",
+        "held.txt": "28ce092477fada328d1803892f7a5ac205fba6e0ff85f23354ea9a10d63e0236"
+      },
+      "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+      "original_output_sha256": "4e9615e28e50dd34240e7497fec829f7f214a3dacfde2666ef3b2f57cb90c823",
+      "java_output_sha256": "fdac0f61cce3f3be500ad3828916f2ef6f9f4c2656cf5de51745cf91ab143364",
+      "raw_prediction_pass": true,
+      "rank_correlations": {
+        "Lamp5": {
+          "java": 0.5263040173482195,
+          "upstream": 0.5263040173482193
+        },
+        "Kcnip2": {
+          "java": 0.2797407310196133,
+          "upstream": 0.2797407310196132
+        },
+        "Rorb": {
+          "java": 0.289205514189332,
+          "upstream": 0.289205514189332
+        },
+        "Tbr1": {
+          "java": 0.5454218656824128,
+          "upstream": 0.5454218656824128
+        },
+        "Syt6": {
+          "java": 0.405074250816378,
+          "upstream": 0.405074250816378
+        }
+      },
+      "max_absolute_rho_difference": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "case": "p009-15-small-predict",
+      "release": "p009",
+      "principal_vectors_requested": 15,
+      "spatial_cells": 96,
+      "reference_cells": 192,
+      "genes": [
+        "Cux2",
+        "Tmem215",
+        "Pvrl3",
+        "Wfs1",
+        "Adam33",
+        "Rspo1",
+        "Tesc",
+        "Tox",
+        "Foxp2",
+        "Tle4"
+      ],
+      "predictions_compared": 960,
+      "max_absolute_difference": 2.6645352591003757e-15,
+      "mean_absolute_difference": 2.0661279400332097e-16,
+      "per_gene_max_absolute_difference": {
+        "Cux2": 8.881784197001252e-16,
+        "Tmem215": 1.3322676295501878e-15,
+        "Pvrl3": 1.7763568394002505e-15,
+        "Wfs1": 8.881784197001252e-16,
+        "Adam33": 6.661338147750939e-16,
+        "Rspo1": 8.881784197001252e-16,
+        "Tesc": 2.6645352591003757e-15,
+        "Tox": 6.661338147750939e-16,
+        "Foxp2": 1.7763568394002505e-15,
+        "Tle4": 2.6645352591003757e-15
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "small-spatial.tsv.gz": "151d0e6004dc2a0d519ed22843da0d8a866ee7c755d6b5adcee01e3a275f83d7",
+        "small-reference.tsv.gz": "ae911792b5522a2573290e0e05d749770716f43e218d2f15a41598a517493e33",
+        "novel.txt": "498c73db75eb8e191c0019cff0e38e5214f610b8459f6afdfd27150921065dd9"
+      },
+      "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+      "original_output_sha256": "3ea9b9d9af65657beee0c00f73ccb889947caa6314d7028550c0b4ced632f88f",
+      "java_output_sha256": "a971a13ae7a10449fea3ebb35ba63ed5b48bfb0f2bc76134cb016a0e42d90248",
+      "raw_prediction_pass": true,
+      "status": "PASS"
+    },
+    {
+      "case": "upstream-30-full-leave-one-out",
+      "release": "upstream",
+      "principal_vectors_requested": 30,
+      "spatial_cells": 3405,
+      "reference_cells": 5613,
+      "genes": [
+        "Lamp5",
+        "Kcnip2",
+        "Rorb",
+        "Tbr1",
+        "Syt6"
+      ],
+      "predictions_compared": 17025,
+      "max_absolute_difference": 4.440892098500626e-15,
+      "mean_absolute_difference": 3.3558401407705023e-16,
+      "per_gene_max_absolute_difference": {
+        "Lamp5": 4.440892098500626e-15,
+        "Kcnip2": 3.552713678800501e-15,
+        "Rorb": 2.6645352591003757e-15,
+        "Tbr1": 3.552713678800501e-15,
+        "Syt6": 1.3322676295501878e-15
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "spatial.tsv.gz": "8f8a8cd2b9b851051dec99b5ea4b0d9f85874c0485b8874a168a4fdb29be6b19",
+        "reference.tsv.gz": "7c0ef9a22cf85d59871d9c19e0fd07766e22181a8ab4163da7bacc8c91561e16",
+        "held.txt": "28ce092477fada328d1803892f7a5ac205fba6e0ff85f23354ea9a10d63e0236"
+      },
+      "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+      "original_output_sha256": "6961345341794b59f553aa5ab37b89d63756e19cab7f6a4946bb67dc9e3885a1",
+      "java_output_sha256": "e50e5feb87d016ff010fa1808ac6435116b4495d4112dbfb1537994a5375c551",
+      "raw_prediction_pass": true,
+      "rank_correlations": {
+        "Lamp5": {
+          "java": 0.4129150842662968,
+          "upstream": 0.4129150842662961
+        },
+        "Kcnip2": {
+          "java": 0.4195235234153415,
+          "upstream": 0.4195235234153426
+        },
+        "Rorb": {
+          "java": 0.4977917518278639,
+          "upstream": 0.4977917518278674
+        },
+        "Tbr1": {
+          "java": 0.5435735388232273,
+          "upstream": 0.5435735388232256
+        },
+        "Syt6": {
+          "java": 0.3809565229013326,
+          "upstream": 0.3809565229013327
+        }
+      },
+      "max_absolute_rho_difference": 3.497202527569243e-15,
+      "status": "PASS"
+    },
+    {
+      "case": "upstream-30-full-predict",
+      "release": "upstream",
+      "principal_vectors_requested": 30,
+      "spatial_cells": 3405,
+      "reference_cells": 5613,
+      "genes": [
+        "Cux2",
+        "Tmem215",
+        "Pvrl3",
+        "Wfs1",
+        "Adam33",
+        "Rspo1",
+        "Tesc",
+        "Tox",
+        "Foxp2",
+        "Tle4"
+      ],
+      "predictions_compared": 34050,
+      "max_absolute_difference": 4.440892098500626e-15,
+      "mean_absolute_difference": 2.131258846187765e-16,
+      "per_gene_max_absolute_difference": {
+        "Cux2": 2.220446049250313e-15,
+        "Tmem215": 2.6645352591003757e-15,
+        "Pvrl3": 2.6645352591003757e-15,
+        "Wfs1": 1.7763568394002505e-15,
+        "Adam33": 1.7763568394002505e-15,
+        "Rspo1": 2.6645352591003757e-15,
+        "Tesc": 4.440892098500626e-15,
+        "Tox": 1.7763568394002505e-15,
+        "Foxp2": 3.552713678800501e-15,
+        "Tle4": 3.552713678800501e-15
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "spatial.tsv.gz": "8f8a8cd2b9b851051dec99b5ea4b0d9f85874c0485b8874a168a4fdb29be6b19",
+        "reference.tsv.gz": "7c0ef9a22cf85d59871d9c19e0fd07766e22181a8ab4163da7bacc8c91561e16",
+        "novel.txt": "498c73db75eb8e191c0019cff0e38e5214f610b8459f6afdfd27150921065dd9"
+      },
+      "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+      "original_output_sha256": "fa8989208f05b67e288d7e2e00d40ceca59e19189a82be7642e2f2e5bbb4f459",
+      "java_output_sha256": "3c803ce788f3444ec14e74e30f87cc986fcaf754b32338d06c597ec97ae057c2",
+      "raw_prediction_pass": true,
+      "status": "PASS"
+    },
+    {
+      "case": "upstream-30-small-leave-one-out",
+      "release": "upstream",
+      "principal_vectors_requested": 30,
+      "spatial_cells": 96,
+      "reference_cells": 192,
+      "genes": [
+        "Lamp5",
+        "Kcnip2",
+        "Rorb",
+        "Tbr1",
+        "Syt6"
+      ],
+      "predictions_compared": 480,
+      "max_absolute_difference": 1.7763568394002505e-15,
+      "mean_absolute_difference": 2.8669196646310034e-16,
+      "per_gene_max_absolute_difference": {
+        "Lamp5": 1.7763568394002505e-15,
+        "Kcnip2": 1.3322676295501878e-15,
+        "Rorb": 1.3322676295501878e-15,
+        "Tbr1": 1.7763568394002505e-15,
+        "Syt6": 4.440892098500626e-16
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "small-spatial.tsv.gz": "151d0e6004dc2a0d519ed22843da0d8a866ee7c755d6b5adcee01e3a275f83d7",
+        "small-reference.tsv.gz": "ae911792b5522a2573290e0e05d749770716f43e218d2f15a41598a517493e33",
+        "held.txt": "28ce092477fada328d1803892f7a5ac205fba6e0ff85f23354ea9a10d63e0236"
+      },
+      "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+      "original_output_sha256": "c583e4b162aa702d74395faa13fa3730e504b9a2985324f37c13ad3fc657ded0",
+      "java_output_sha256": "19f960dc943fd34926197c70826d0f58462df42b1351b49517072e7f13089372",
+      "raw_prediction_pass": true,
+      "rank_correlations": {
+        "Lamp5": {
+          "java": 0.5134216677491544,
+          "upstream": 0.5134216677491542
+        },
+        "Kcnip2": {
+          "java": 0.2965101149971208,
+          "upstream": 0.2965101149971209
+        },
+        "Rorb": {
+          "java": 0.4245607209017382,
+          "upstream": 0.4245607209017382
+        },
+        "Tbr1": {
+          "java": 0.5801627167285653,
+          "upstream": 0.5801627167285655
+        },
+        "Syt6": {
+          "java": 0.3783942889641155,
+          "upstream": 0.3783942889641155
+        }
+      },
+      "max_absolute_rho_difference": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "case": "upstream-30-small-predict",
+      "release": "upstream",
+      "principal_vectors_requested": 30,
+      "spatial_cells": 96,
+      "reference_cells": 192,
+      "genes": [
+        "Cux2",
+        "Tmem215",
+        "Pvrl3",
+        "Wfs1",
+        "Adam33",
+        "Rspo1",
+        "Tesc",
+        "Tox",
+        "Foxp2",
+        "Tle4"
+      ],
+      "predictions_compared": 960,
+      "max_absolute_difference": 2.6645352591003757e-15,
+      "mean_absolute_difference": 2.0666339010470363e-16,
+      "per_gene_max_absolute_difference": {
+        "Cux2": 1.3322676295501878e-15,
+        "Tmem215": 1.7763568394002505e-15,
+        "Pvrl3": 1.7763568394002505e-15,
+        "Wfs1": 8.881784197001252e-16,
+        "Adam33": 8.881784197001252e-16,
+        "Rspo1": 8.881784197001252e-16,
+        "Tesc": 2.6645352591003757e-15,
+        "Tox": 4.440892098500626e-16,
+        "Foxp2": 1.7763568394002505e-15,
+        "Tle4": 1.7763568394002505e-15
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "small-spatial.tsv.gz": "151d0e6004dc2a0d519ed22843da0d8a866ee7c755d6b5adcee01e3a275f83d7",
+        "small-reference.tsv.gz": "ae911792b5522a2573290e0e05d749770716f43e218d2f15a41598a517493e33",
+        "novel.txt": "498c73db75eb8e191c0019cff0e38e5214f610b8459f6afdfd27150921065dd9"
+      },
+      "jar_sha256": "8aa0756fa5e37cc7fcfddd3012453e2064a1e59ac84536d0b038556b8c26d03f",
+      "original_output_sha256": "39d9b710e70f29a557b5a4da6f8d69e904a770939f9838badf527f917136b15d",
+      "java_output_sha256": "43cb9668c20bab1fe1ab968c230d972f202d2236bd194e5b41e6d7c431916a35",
+      "raw_prediction_pass": true,
+      "status": "PASS"
+    }
+  ],
+  "predictions_compared_across_cases": 105030,
+  "max_absolute_difference": 1.2878587085651816e-14,
+  "max_absolute_rho_difference": 4.773959005888173e-15,
+  "full_svd_sensitivity": [
+    {
+      "case": "p009-15-full-leave-one-out",
+      "release": "p009",
+      "principal_vectors_requested": 15,
+      "spatial_cells": 3405,
+      "reference_cells": 5613,
+      "genes": [
+        "Lamp5",
+        "Kcnip2",
+        "Rorb",
+        "Tbr1",
+        "Syt6"
+      ],
+      "predictions_compared": 17025,
+      "max_absolute_difference": 1.4692189441602335,
+      "mean_absolute_difference": 0.09131428912697852,
+      "per_gene_max_absolute_difference": {
+        "Lamp5": 0.7906142270799155,
+        "Kcnip2": 0.5678490124152047,
+        "Rorb": 1.4425532958468716,
+        "Tbr1": 1.4692189441602335,
+        "Syt6": 1.265282467597899
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "spatial.tsv.gz": "8f8a8cd2b9b851051dec99b5ea4b0d9f85874c0485b8874a168a4fdb29be6b19",
+        "reference.tsv.gz": "7c0ef9a22cf85d59871d9c19e0fd07766e22181a8ab4163da7bacc8c91561e16",
+        "held.txt": "28ce092477fada328d1803892f7a5ac205fba6e0ff85f23354ea9a10d63e0236"
+      },
+      "jar_sha256": "df2fd516d41fecc357b2cfc41795d3d8ed6b3ba5b296f0e54f01d2e1404f161d",
+      "original_output_sha256": "6406bcf31e666a783614ec5b82430e29eda03d19242bb1f0338d0647c2f94257",
+      "java_output_sha256": "882800aaaec0d57707f2117323c44bd902e54ebfb3e31b25307780aa3ce9029c",
+      "raw_prediction_pass": false,
+      "rank_correlations": {
+        "Lamp5": {
+          "java": 0.3532574477844401,
+          "upstream": 0.3520834996664284
+        },
+        "Kcnip2": {
+          "java": 0.3468349259293945,
+          "upstream": 0.3479560495081399
+        },
+        "Rorb": {
+          "java": 0.4173659244376261,
+          "upstream": 0.4159864077512327
+        },
+        "Tbr1": {
+          "java": 0.490241196523784,
+          "upstream": 0.4923811242541096
+        },
+        "Syt6": {
+          "java": 0.2700011231653949,
+          "upstream": 0.2720461151642262
+        }
+      },
+      "max_absolute_rho_difference": 0.0021399277303256192,
+      "status": "DISCREPANCY"
+    },
+    {
+      "case": "p009-15-full-predict",
+      "release": "p009",
+      "principal_vectors_requested": 15,
+      "spatial_cells": 3405,
+      "reference_cells": 5613,
+      "genes": [
+        "Cux2",
+        "Tmem215",
+        "Pvrl3",
+        "Wfs1",
+        "Adam33",
+        "Rspo1",
+        "Tesc",
+        "Tox",
+        "Foxp2",
+        "Tle4"
+      ],
+      "predictions_compared": 34050,
+      "max_absolute_difference": 2.3957382344515583,
+      "mean_absolute_difference": 0.09783157572216925,
+      "per_gene_max_absolute_difference": {
+        "Cux2": 0.8730462127212764,
+        "Tmem215": 1.725942075810838,
+        "Pvrl3": 1.3346073095795201,
+        "Wfs1": 1.3053128732379515,
+        "Adam33": 0.8000025258301185,
+        "Rspo1": 1.075743246358205,
+        "Tesc": 2.3957382344515583,
+        "Tox": 1.039544994326469,
+        "Foxp2": 0.9794607256181576,
+        "Tle4": 0.9997572692185042
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "spatial.tsv.gz": "8f8a8cd2b9b851051dec99b5ea4b0d9f85874c0485b8874a168a4fdb29be6b19",
+        "reference.tsv.gz": "7c0ef9a22cf85d59871d9c19e0fd07766e22181a8ab4163da7bacc8c91561e16",
+        "novel.txt": "498c73db75eb8e191c0019cff0e38e5214f610b8459f6afdfd27150921065dd9"
+      },
+      "jar_sha256": "df2fd516d41fecc357b2cfc41795d3d8ed6b3ba5b296f0e54f01d2e1404f161d",
+      "original_output_sha256": "d1fc66705ac9c3b229621140f7059789732fab8b340f32c29d23d9844437f9b0",
+      "java_output_sha256": "a8ecacc4b18a0be18c5893d7dd4e3e7199a6771fd064e6bac75eb42a5d9e709f",
+      "raw_prediction_pass": false,
+      "status": "DISCREPANCY"
+    },
+    {
+      "case": "p009-15-small-leave-one-out",
+      "release": "p009",
+      "principal_vectors_requested": 15,
+      "spatial_cells": 96,
+      "reference_cells": 192,
+      "genes": [
+        "Lamp5",
+        "Kcnip2",
+        "Rorb",
+        "Tbr1",
+        "Syt6"
+      ],
+      "predictions_compared": 480,
+      "max_absolute_difference": 3.552713678800501e-15,
+      "mean_absolute_difference": 3.3578464083324395e-16,
+      "per_gene_max_absolute_difference": {
+        "Lamp5": 3.552713678800501e-15,
+        "Kcnip2": 1.7763568394002505e-15,
+        "Rorb": 8.881784197001252e-16,
+        "Tbr1": 1.7763568394002505e-15,
+        "Syt6": 4.440892098500626e-16
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "small-spatial.tsv.gz": "151d0e6004dc2a0d519ed22843da0d8a866ee7c755d6b5adcee01e3a275f83d7",
+        "small-reference.tsv.gz": "ae911792b5522a2573290e0e05d749770716f43e218d2f15a41598a517493e33",
+        "held.txt": "28ce092477fada328d1803892f7a5ac205fba6e0ff85f23354ea9a10d63e0236"
+      },
+      "jar_sha256": "df2fd516d41fecc357b2cfc41795d3d8ed6b3ba5b296f0e54f01d2e1404f161d",
+      "original_output_sha256": "4e9615e28e50dd34240e7497fec829f7f214a3dacfde2666ef3b2f57cb90c823",
+      "java_output_sha256": "fdac0f61cce3f3be500ad3828916f2ef6f9f4c2656cf5de51745cf91ab143364",
+      "raw_prediction_pass": true,
+      "rank_correlations": {
+        "Lamp5": {
+          "java": 0.5263040173482195,
+          "upstream": 0.5263040173482193
+        },
+        "Kcnip2": {
+          "java": 0.2797407310196133,
+          "upstream": 0.2797407310196132
+        },
+        "Rorb": {
+          "java": 0.289205514189332,
+          "upstream": 0.289205514189332
+        },
+        "Tbr1": {
+          "java": 0.5454218656824128,
+          "upstream": 0.5454218656824128
+        },
+        "Syt6": {
+          "java": 0.405074250816378,
+          "upstream": 0.405074250816378
+        }
+      },
+      "max_absolute_rho_difference": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "case": "p009-15-small-predict",
+      "release": "p009",
+      "principal_vectors_requested": 15,
+      "spatial_cells": 96,
+      "reference_cells": 192,
+      "genes": [
+        "Cux2",
+        "Tmem215",
+        "Pvrl3",
+        "Wfs1",
+        "Adam33",
+        "Rspo1",
+        "Tesc",
+        "Tox",
+        "Foxp2",
+        "Tle4"
+      ],
+      "predictions_compared": 960,
+      "max_absolute_difference": 2.6645352591003757e-15,
+      "mean_absolute_difference": 2.0661279400332097e-16,
+      "per_gene_max_absolute_difference": {
+        "Cux2": 8.881784197001252e-16,
+        "Tmem215": 1.3322676295501878e-15,
+        "Pvrl3": 1.7763568394002505e-15,
+        "Wfs1": 8.881784197001252e-16,
+        "Adam33": 6.661338147750939e-16,
+        "Rspo1": 8.881784197001252e-16,
+        "Tesc": 2.6645352591003757e-15,
+        "Tox": 6.661338147750939e-16,
+        "Foxp2": 1.7763568394002505e-15,
+        "Tle4": 2.6645352591003757e-15
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "small-spatial.tsv.gz": "151d0e6004dc2a0d519ed22843da0d8a866ee7c755d6b5adcee01e3a275f83d7",
+        "small-reference.tsv.gz": "ae911792b5522a2573290e0e05d749770716f43e218d2f15a41598a517493e33",
+        "novel.txt": "498c73db75eb8e191c0019cff0e38e5214f610b8459f6afdfd27150921065dd9"
+      },
+      "jar_sha256": "df2fd516d41fecc357b2cfc41795d3d8ed6b3ba5b296f0e54f01d2e1404f161d",
+      "original_output_sha256": "3ea9b9d9af65657beee0c00f73ccb889947caa6314d7028550c0b4ced632f88f",
+      "java_output_sha256": "a971a13ae7a10449fea3ebb35ba63ed5b48bfb0f2bc76134cb016a0e42d90248",
+      "raw_prediction_pass": true,
+      "status": "PASS"
+    },
+    {
+      "case": "upstream-30-full-leave-one-out",
+      "release": "upstream",
+      "principal_vectors_requested": 30,
+      "spatial_cells": 3405,
+      "reference_cells": 5613,
+      "genes": [
+        "Lamp5",
+        "Kcnip2",
+        "Rorb",
+        "Tbr1",
+        "Syt6"
+      ],
+      "predictions_compared": 17025,
+      "max_absolute_difference": 4.440892098500626e-15,
+      "mean_absolute_difference": 3.3558401407705023e-16,
+      "per_gene_max_absolute_difference": {
+        "Lamp5": 4.440892098500626e-15,
+        "Kcnip2": 3.552713678800501e-15,
+        "Rorb": 2.6645352591003757e-15,
+        "Tbr1": 3.552713678800501e-15,
+        "Syt6": 1.3322676295501878e-15
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "spatial.tsv.gz": "8f8a8cd2b9b851051dec99b5ea4b0d9f85874c0485b8874a168a4fdb29be6b19",
+        "reference.tsv.gz": "7c0ef9a22cf85d59871d9c19e0fd07766e22181a8ab4163da7bacc8c91561e16",
+        "held.txt": "28ce092477fada328d1803892f7a5ac205fba6e0ff85f23354ea9a10d63e0236"
+      },
+      "jar_sha256": "df2fd516d41fecc357b2cfc41795d3d8ed6b3ba5b296f0e54f01d2e1404f161d",
+      "original_output_sha256": "6961345341794b59f553aa5ab37b89d63756e19cab7f6a4946bb67dc9e3885a1",
+      "java_output_sha256": "e50e5feb87d016ff010fa1808ac6435116b4495d4112dbfb1537994a5375c551",
+      "raw_prediction_pass": true,
+      "rank_correlations": {
+        "Lamp5": {
+          "java": 0.4129150842662968,
+          "upstream": 0.4129150842662961
+        },
+        "Kcnip2": {
+          "java": 0.4195235234153415,
+          "upstream": 0.4195235234153426
+        },
+        "Rorb": {
+          "java": 0.4977917518278639,
+          "upstream": 0.4977917518278674
+        },
+        "Tbr1": {
+          "java": 0.5435735388232273,
+          "upstream": 0.5435735388232256
+        },
+        "Syt6": {
+          "java": 0.3809565229013326,
+          "upstream": 0.3809565229013327
+        }
+      },
+      "max_absolute_rho_difference": 3.497202527569243e-15,
+      "status": "PASS"
+    },
+    {
+      "case": "upstream-30-full-predict",
+      "release": "upstream",
+      "principal_vectors_requested": 30,
+      "spatial_cells": 3405,
+      "reference_cells": 5613,
+      "genes": [
+        "Cux2",
+        "Tmem215",
+        "Pvrl3",
+        "Wfs1",
+        "Adam33",
+        "Rspo1",
+        "Tesc",
+        "Tox",
+        "Foxp2",
+        "Tle4"
+      ],
+      "predictions_compared": 34050,
+      "max_absolute_difference": 4.440892098500626e-15,
+      "mean_absolute_difference": 2.131258846187765e-16,
+      "per_gene_max_absolute_difference": {
+        "Cux2": 2.220446049250313e-15,
+        "Tmem215": 2.6645352591003757e-15,
+        "Pvrl3": 2.6645352591003757e-15,
+        "Wfs1": 1.7763568394002505e-15,
+        "Adam33": 1.7763568394002505e-15,
+        "Rspo1": 2.6645352591003757e-15,
+        "Tesc": 4.440892098500626e-15,
+        "Tox": 1.7763568394002505e-15,
+        "Foxp2": 3.552713678800501e-15,
+        "Tle4": 3.552713678800501e-15
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "spatial.tsv.gz": "8f8a8cd2b9b851051dec99b5ea4b0d9f85874c0485b8874a168a4fdb29be6b19",
+        "reference.tsv.gz": "7c0ef9a22cf85d59871d9c19e0fd07766e22181a8ab4163da7bacc8c91561e16",
+        "novel.txt": "498c73db75eb8e191c0019cff0e38e5214f610b8459f6afdfd27150921065dd9"
+      },
+      "jar_sha256": "df2fd516d41fecc357b2cfc41795d3d8ed6b3ba5b296f0e54f01d2e1404f161d",
+      "original_output_sha256": "fa8989208f05b67e288d7e2e00d40ceca59e19189a82be7642e2f2e5bbb4f459",
+      "java_output_sha256": "3c803ce788f3444ec14e74e30f87cc986fcaf754b32338d06c597ec97ae057c2",
+      "raw_prediction_pass": true,
+      "status": "PASS"
+    },
+    {
+      "case": "upstream-30-small-leave-one-out",
+      "release": "upstream",
+      "principal_vectors_requested": 30,
+      "spatial_cells": 96,
+      "reference_cells": 192,
+      "genes": [
+        "Lamp5",
+        "Kcnip2",
+        "Rorb",
+        "Tbr1",
+        "Syt6"
+      ],
+      "predictions_compared": 480,
+      "max_absolute_difference": 1.7763568394002505e-15,
+      "mean_absolute_difference": 2.8669196646310034e-16,
+      "per_gene_max_absolute_difference": {
+        "Lamp5": 1.7763568394002505e-15,
+        "Kcnip2": 1.3322676295501878e-15,
+        "Rorb": 1.3322676295501878e-15,
+        "Tbr1": 1.7763568394002505e-15,
+        "Syt6": 4.440892098500626e-16
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "small-spatial.tsv.gz": "151d0e6004dc2a0d519ed22843da0d8a866ee7c755d6b5adcee01e3a275f83d7",
+        "small-reference.tsv.gz": "ae911792b5522a2573290e0e05d749770716f43e218d2f15a41598a517493e33",
+        "held.txt": "28ce092477fada328d1803892f7a5ac205fba6e0ff85f23354ea9a10d63e0236"
+      },
+      "jar_sha256": "df2fd516d41fecc357b2cfc41795d3d8ed6b3ba5b296f0e54f01d2e1404f161d",
+      "original_output_sha256": "c583e4b162aa702d74395faa13fa3730e504b9a2985324f37c13ad3fc657ded0",
+      "java_output_sha256": "19f960dc943fd34926197c70826d0f58462df42b1351b49517072e7f13089372",
+      "raw_prediction_pass": true,
+      "rank_correlations": {
+        "Lamp5": {
+          "java": 0.5134216677491544,
+          "upstream": 0.5134216677491542
+        },
+        "Kcnip2": {
+          "java": 0.2965101149971208,
+          "upstream": 0.2965101149971209
+        },
+        "Rorb": {
+          "java": 0.4245607209017382,
+          "upstream": 0.4245607209017382
+        },
+        "Tbr1": {
+          "java": 0.5801627167285653,
+          "upstream": 0.5801627167285655
+        },
+        "Syt6": {
+          "java": 0.3783942889641155,
+          "upstream": 0.3783942889641155
+        }
+      },
+      "max_absolute_rho_difference": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "case": "upstream-30-small-predict",
+      "release": "upstream",
+      "principal_vectors_requested": 30,
+      "spatial_cells": 96,
+      "reference_cells": 192,
+      "genes": [
+        "Cux2",
+        "Tmem215",
+        "Pvrl3",
+        "Wfs1",
+        "Adam33",
+        "Rspo1",
+        "Tesc",
+        "Tox",
+        "Foxp2",
+        "Tle4"
+      ],
+      "predictions_compared": 960,
+      "max_absolute_difference": 2.6645352591003757e-15,
+      "mean_absolute_difference": 2.0666339010470363e-16,
+      "per_gene_max_absolute_difference": {
+        "Cux2": 1.3322676295501878e-15,
+        "Tmem215": 1.7763568394002505e-15,
+        "Pvrl3": 1.7763568394002505e-15,
+        "Wfs1": 8.881784197001252e-16,
+        "Adam33": 8.881784197001252e-16,
+        "Rspo1": 8.881784197001252e-16,
+        "Tesc": 2.6645352591003757e-15,
+        "Tox": 4.440892098500626e-16,
+        "Foxp2": 1.7763568394002505e-15,
+        "Tle4": 1.7763568394002505e-15
+      },
+      "raw_prediction_tolerance": 1e-08,
+      "input_sha256": {
+        "small-spatial.tsv.gz": "151d0e6004dc2a0d519ed22843da0d8a866ee7c755d6b5adcee01e3a275f83d7",
+        "small-reference.tsv.gz": "ae911792b5522a2573290e0e05d749770716f43e218d2f15a41598a517493e33",
+        "novel.txt": "498c73db75eb8e191c0019cff0e38e5214f610b8459f6afdfd27150921065dd9"
+      },
+      "jar_sha256": "df2fd516d41fecc357b2cfc41795d3d8ed6b3ba5b296f0e54f01d2e1404f161d",
+      "original_output_sha256": "39d9b710e70f29a557b5a4da6f8d69e904a770939f9838badf527f917136b15d",
+      "java_output_sha256": "43cb9668c20bab1fe1ab968c230d972f202d2236bd194e5b41e6d7c431916a35",
+      "raw_prediction_pass": true,
+      "status": "PASS"
+    }
+  ],
+  "sensitivity_note": "The initial JAR used full PCA for every shape. Both full-size 15-vector profiles differed from the historical randomized solver; the corrected defaults above use the original solver policy."
+}
