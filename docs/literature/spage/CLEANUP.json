@@ -1,0 +1,76 @@
+{
+  "status": "complete",
+  "catalog_main_commit": "403e8d77aa3efb00af9c6352c88cf746ba4f42e9",
+  "utc": "2026-12-08T12:53:46.618432+00:00",
+  "measurements": [
+    {
+      "receipt": "CLEANUP-WINDOWS.json",
+      "volume": "Windows D:",
+      "measured_free_change_bytes": 795316224,
+      "attributed_file_bytes": 762376885,
+      "file_measure": "logical",
+      "receipt_git_sha256": "c059c6d621b2c18ff469ecbc09176a815869d351d5cdce2746d1d590080baaa6"
+    },
+    {
+      "receipt": "CLEANUP-WINDOWS.json",
+      "volume": "Windows C:",
+      "measured_free_change_bytes": 53248,
+      "attributed_file_bytes": 125641,
+      "file_measure": "logical",
+      "receipt_git_sha256": "c059c6d621b2c18ff469ecbc09176a815869d351d5cdce2746d1d590080baaa6"
+    },
+    {
+      "receipt": "BROWSER-CLEANUP.json",
+      "volume": "Windows D:",
+      "measured_free_change_bytes": 11481088,
+      "attributed_file_bytes": 11483782,
+      "file_measure": "logical",
+      "receipt_git_sha256": "e56d0fc6eda8bbc0f1dc1d3898fdf276425dbc7b6eefea89f87a0ed6657d8143"
+    },
+    {
+      "receipt": "NATIVE-CLEANUP.json",
+      "volume": "Authorized Linux host",
+      "measured_free_change_bytes": 514318336,
+      "attributed_file_bytes": 513633881,
+      "file_measure": "logical",
+      "receipt_git_sha256": "a797a514c84bcca3c31991f566bc2b3c5f12a12ff9e55ed0fa4cf9da30de1980"
+    },
+    {
+      "receipt": "STUDY-CLEANUP.json",
+      "volume": "Authorized Linux host",
+      "measured_free_change_bytes": 865574912,
+      "attributed_file_bytes": 865644544,
+      "file_measure": "allocated",
+      "receipt_git_sha256": "0ff8cd946445570b41b2e77ec33703db4f9c132d1cd642217f85a6a9d846072d"
+    },
+    {
+      "receipt": "ORIGINAL-CLEANUP.json",
+      "volume": "Authorized Linux host",
+      "measured_free_change_bytes": 1915518976,
+      "attributed_file_bytes": 1913444167,
+      "file_measure": "logical",
+      "receipt_git_sha256": "d77e41ea24ac8d2647d9eb8153fecb8d6619a7aac65fa08f675188d40035da25"
+    },
+    {
+      "receipt": "REVIEW-CLEANUP.json",
+      "volume": "Authorized Linux host",
+      "measured_free_change_bytes": 24260608,
+      "attributed_file_bytes": 22803784,
+      "file_measure": "logical",
+      "receipt_git_sha256": "c8d1c29d12b92a625a0e3cf730801128bcfc507c61924c920aac435e0b923481"
+    }
+  ],
+  "net_measured_free_change_by_volume": {
+    "Windows D:": 806797312,
+    "Windows C:": 53248,
+    "Authorized Linux host": 3319672832
+  },
+  "total_net_measured_free_change_bytes": 4126523392,
+  "note": "Measurements on the same volume used separate cleanup intervals. Other activity on shared volumes affects the net free-space delta. File sizes and allocated sizes follow the individual receipts.",
+  "preserved": [
+    "Seven registered worktrees, pre-existing primary and paper edits, and unrelated jobs.",
+    "Retained original SpaGE Python environment and both pinned source trees. Eleven study reference generations, three original inputs and the independent benchmark references have restore instructions.",
+    "Verified private mouse study and benchmark archives, including the initial full-SVD sensitivity. The host-wide pip cache retains 19 wheels and 19 index entries (81,761,270 bytes) for dependency versions also installed in other environments."
+  ],
+  "recovery": "The original, study, native and review guides and receipts give the restoration instructions. The implementation commit and JAR identity are in BUILD.json."
+}
