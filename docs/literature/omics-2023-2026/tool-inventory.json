@@ -38373,20 +38373,48 @@
     "name": "NicheNet",
     "pattern": "(?<![A-Za-z0-9_])(?:NicheNet)(?![A-Za-z0-9_])",
     "role": "Ligand-target communication modelling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The original ligand-activity analysis, its prior network and the authors' sender/receiver selections require qualification.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/NichenetCli.java",
+    "coverage_note": "NicheNet ranks ligand activities against an observed receiver gene set. Native Java detects expressed genes, intersects sender and receiver lists with ligand–receptor pairs, computes four activity measures and exports weighted target and receptor links. An adapter also runs the original R package.",
     "paper_count": 1,
     "papers": [
       "P005"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The original ligand-activity analysis, its prior network and the authors' sender/receiver selections require qualification.",
-    "validation_note": "The original ligand-activity analysis, its prior network and the authors' sender/receiver selections require qualification.",
-    "source_role_qualification": "docs/literature/cellex/SOURCE-ROLES.json",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/NichenetCli.java",
+    "implementation_scope": "NicheNet ranks ligand activities against an observed receiver gene set. Native Java detects expressed genes, intersects sender and receiver lists with ligand–receptor pairs, computes four activity measures and exports weighted target and receptor links. An adapter also runs the original R package.",
+    "validation_note": "Use matching, case-sensitive gene identifiers across the expression data, model and network. Record the species, prior release, ligand rank metric, receiver background and aliases. Keep AUROC, trapezoidal AUPR and prevalence-corrected AUPR separate. Inspect ties, NA target rows and nondetectable receptors. Treat retrospective rankings as associations. SKIP3 identifies unavailable required inputs or an unavailable original runtime. FAIL2 identifies invalid data or a failed run.",
+    "source_role_qualification": "docs/literature/nichenet/SOURCE-ROLES.json",
     "source_roles_reviewed": 1,
-    "current_documentation": "docs/literature/cellex/STUDY-ROLES.md"
+    "current_documentation": "docs/literature/nichenet/README.md",
+    "superseded_coverage_notes": [
+      "The original ligand-activity analysis, its prior network and the authors' sender/receiver selections require qualification."
+    ],
+    "public_commands": [
+      "nichenet expressed",
+      "nichenet candidates",
+      "nichenet activity",
+      "nichenet original"
+    ],
+    "native_commands": [
+      "nichenet expressed",
+      "nichenet candidates",
+      "nichenet activity"
+    ],
+    "upstream_commands": [
+      "nichenet original"
+    ],
+    "current_qualification": "docs/literature/nichenet/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "paper_role_coverage": {
+      "P005": "The four P005 source tables contain 85 ligand rows. Six Figure 2h Pearson entries are tenfold larger in the worksheet than in the printed figure. The Extended Data 4s worksheet names vGM3 while its title and caption name vGM2. The historical prior recovers all eight Figure 2h candidates when Cyr61 is mapped to Ccn1. Two workbooks permute three sender-expression labels. Both assignments retain all eight printed ligands. Exact historical priors and receiver backgrounds remain unresolved."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "autodock",

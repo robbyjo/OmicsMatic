@@ -1,3 +1,17 @@
+# NicheNet ligand activity
+
+250 papers · 586 named tools · 375 validated families (131 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 190 missing labels.
+
+NicheNet ranks ligand activities against an observed receiver gene set. Native Java detects expressed genes, intersects sender and receiver lists with ligand–receptor pairs, computes four activity measures and exports weighted target and receptor links. An adapter also runs the original R package. Across 15 independent profiles, native and original software agreed on 845 ranked ligands and 3,380 activity values. The original methods paper’s tumor analysis reproduced 524 published activity values and 310 tumor-by-gene means. In 14 separate validation contrasts, the released model differed from the printed target AUROCs by 0.000776 to 0.0476. The four P005 source tables contain 85 ligand rows. Six Figure 2h Pearson entries are tenfold larger in the worksheet than in the printed figure. The Extended Data 4s worksheet names vGM3 while its title and caption name vGM2. The historical prior recovers all eight Figure 2h candidates when Cyr61 is mapped to Ccn1. Two workbooks permute three sender-expression labels. Both assignments retain all eight printed ligands. Exact historical priors and receiver backgrounds remain unresolved.
+
+**Warnings and required actions**
+
+Use matching, case-sensitive gene identifiers across the expression data, model and network. Record the species, prior release, ligand rank metric, receiver background and aliases. Keep AUROC, trapezoidal AUPR and prevalence-corrected AUPR separate. Inspect ties, NA target rows and nondetectable receptors. Treat retrospective rankings as associations. SKIP3 identifies unavailable required inputs or an unavailable original runtime. FAIL2 identifies invalid data or a failed run.
+
+[Command and comparison results](../../literature/nichenet/README.md) · [Published activities and figure sources](../nichenet/REVIEW-PUBLISHED.json)
+
+---
+
 # LCV genetic causality proportion
 
 250 papers · 586 named tools · 374 validated families (130 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 191 missing labels.
@@ -3793,7 +3807,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Nascent RNA Sequencing Analysis (NRSA) | 1 | missing | The specific nascent RNA pipeline, normalization, gene-body and pause models require upstream workflow integration. |
 | nf-core/eager | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
 | NGCHM | 1 | missing | Generate and open an original .ngchm export with a matched viewer to validate this workflow. |
-| NicheNet | 1 | missing | The original ligand-activity analysis, its prior network and the authors' sender/receiver selections require qualification. |
+| NicheNet | 1 | native-subset-validated | NicheNet ranks ligand activities against an observed receiver gene set. Native Java detects expressed genes, intersects sender and receiver lists with ligand–receptor pairs, computes four activity measures and exports weighted target and receptor links. An adapter also runs the original R package. |
 | NS-Forest | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | NucFreq | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | Numbat | 1 | upstream-adapter-validated | Numbat infers copy-number changes and clones from single-cell RNA measurements. The original 1.4.2 workflow performs complete fits. Seven native commands cover phased pseudobulk, allele phase and segmentation, joint genotype and clone probabilities, cluster composition and genomic concordance. |

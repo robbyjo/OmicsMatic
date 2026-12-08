@@ -1,3 +1,17 @@
+# NicheNet ligand activity
+
+250 papers · 586 named tools · 375 validated families (131 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 190 missing labels.
+
+NicheNet ranks ligand activities against an observed receiver gene set. Native Java detects expressed genes, intersects sender and receiver lists with ligand–receptor pairs, computes four activity measures and exports weighted target and receptor links. An adapter also runs the original R package. Across 15 independent profiles, native and original software agreed on 845 ranked ligands and 3,380 activity values. The original methods paper’s tumor analysis reproduced 524 published activity values and 310 tumor-by-gene means. In 14 separate validation contrasts, the released model differed from the printed target AUROCs by 0.000776 to 0.0476. The four P005 source tables contain 85 ligand rows. Six Figure 2h Pearson entries are tenfold larger in the worksheet than in the printed figure. The Extended Data 4s worksheet names vGM3 while its title and caption name vGM2. The historical prior recovers all eight Figure 2h candidates when Cyr61 is mapped to Ccn1. Two workbooks permute three sender-expression labels. Both assignments retain all eight printed ligands. Exact historical priors and receiver backgrounds remain unresolved.
+
+**Warnings and required actions**
+
+Use matching, case-sensitive gene identifiers across the expression data, model and network. Record the species, prior release, ligand rank metric, receiver background and aliases. Keep AUROC, trapezoidal AUPR and prevalence-corrected AUPR separate. Inspect ties, NA target rows and nondetectable receptors. Treat retrospective rankings as associations. SKIP3 identifies unavailable required inputs or an unavailable original runtime. FAIL2 identifies invalid data or a failed run.
+
+[Command and comparison results](../../literature/nichenet/README.md) · [Published activities and figure sources](../nichenet/REVIEW-PUBLISHED.json)
+
+---
+
 # LCV genetic causality proportion
 
 250 papers · 586 named tools · 374 validated families (130 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 191 missing labels.
@@ -3398,7 +3412,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09887-y) · [Pr
 | HTSeq | Used HT-seq 0.6.0 to determine RNA-seq read counts after STAR alignment to mouse mm10. Subsequent gene filtering and differential expression used separate expression criteria and edgeR. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
 | Loupe Browser | Used Loupe to annotate spots lying on tissue before Space Ranger processing. | Methods / Spatial transcriptomics analysis |
 | MetaboAnalyst | Compared DIA-NN protein groups from CCN1 and control co-immunoprecipitates with unadjusted two-sided t-tests in MetaboAnalyst 6.0. The two reported significance thresholds select different proteins in Supplementary Data 5. | Methods / CCN1 co-immunoprecipitation / Proteomic data analysis |
-| NicheNet | The authors ranked candidate ligands in mouse spinal-cord single-nucleus RNA data. They restricted ligands to enriched astrocyte subclusters, selected microglial receiver subtypes using NMF and compared receiver-enriched targets with all expressed receiver genes. | Methods / snRNA-seq data analysis |
+| NicheNet | P005 ranked candidate astrocyte ligands using receiver signatures from mouse spinal cord after injury. The four panels in Figure 2h and Extended Data Figure 4k,l,s report Pearson correlation, AUROC and AUPR for microglial, neuronal and endothelial receiver populations. | Methods / snRNA-seq data analysis |
 | Scrublet | Removed predicted doublets independently per sample, after mitochondrial/count and gene-prevalence QC; concatenation, normalization to 10000, logarithm and Harmony followed. | Methods / snRNA-seq data analysis |
 | Space Ranger | Processed manually annotated tissue spots and aligned mouse spinal-cord reads against mm10-2020-A. Loupe supplied the initial spot annotation. | Methods / Spatial transcriptomics analysis |
 | STAR | Aligned astrocyte ribosome-associated RNA reads to mm10 with STAR 2.4.0j; a separate microglial bulk RNA workflow used STAR 2.7.11b against mm39. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |

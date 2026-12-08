@@ -53425,16 +53425,21 @@
       "doi": "10.1038/s41586-025-09887-y",
       "tool_id": "nichenet",
       "analysis_role": "Rank candidate astrocyte ligands for microglial receiver populations",
-      "use_summary": "The authors ranked candidate ligands in mouse spinal-cord single-nucleus RNA data. They restricted ligands to enriched astrocyte subclusters, selected microglial receiver subtypes using NMF and compared receiver-enriched targets with all expressed receiver genes.",
-      "implementation_scope_note": "The original ligand-activity analysis, its prior network and the authors' sender/receiver selections require qualification.",
+      "use_summary": "P005 ranked candidate astrocyte ligands using receiver signatures from mouse spinal cord after injury. The four panels in Figure 2h and Extended Data Figure 4k,l,s report Pearson correlation, AUROC and AUPR for microglial, neuronal and endothelial receiver populations.",
+      "implementation_scope_note": "The four P005 source tables contain 85 ligand rows. Six Figure 2h Pearson entries are tenfold larger in the worksheet than in the printed figure. The Extended Data 4s worksheet names vGM3 while its title and caption name vGM2. The historical prior recovers all eight Figure 2h candidates when Cyr61 is mapped to Ccn1. Two workbooks permute three sender-expression labels. Both assignments retain all eight printed ligands. Exact historical priors and receiver backgrounds remain unresolved.",
       "evidence_paragraph_sha256": "7ac5f6a26cce7418153e9a7403abfdf334f35322d4e7eff88683c015cdd32779",
       "evidence_paragraph_index": 58,
       "evidence_section": "Methods / snRNA-seq data analysis",
       "matched_text": "Nichenet",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/cellex/SOURCE-ROLES.json",
-        "attribution": "study methods"
+        "record": "docs/literature/nichenet/SOURCE-ROLES.json",
+        "attribution": "study methods",
+        "role": "P005 ranked candidate astrocyte ligands using receiver signatures from mouse spinal cord after injury. The four panels in Figure 2h and Extended Data Figure 4k,l,s report Pearson correlation, AUROC and AUPR for microglial, neuronal and endothelial receiver populations.",
+        "references": [
+          "CR30"
+        ],
+        "source_locator": "P005 ¶58"
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / snRNA-seq data analysis)",

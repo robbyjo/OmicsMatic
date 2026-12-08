@@ -1,0 +1,77 @@
+{
+  "evidence_commit": "084f764bce60c61fcd60a49b708eba45bfe70115",
+  "evidence_sha256": {
+    "BUILD.json": "7d138fc62e870c5e2a78b67f0fa4465496ec71c23ff3998b4af9b23c06f18870",
+    "NATIVE-COMPARISON.json": "8a5a5e95b3412f64e1fb10d9e7039700511735d1852dd86b766f50a271c792d3",
+    "NATIVE-RETENTION.json": "1d388c4e07b73962bd761b3f6251ea9d1d3ffe0966b1332db6051c7021598f00",
+    "ORIGINAL-COMPARISON.json": "a47603036dbf14c02736b80ce84847b2c184b4bf8d9fcc6069c3c2614d9f3515",
+    "ORIGINAL-DIAGNOSTICS.json": "810dded158e08bcd166efdaca0b0d480026388d8f9383e506e14ccb081299c8e",
+    "ORIGINAL-REFERENCES.json": "70ba592b449b64cf47487e15e947a0cb49844de4908730ae2924a6f96f667adc",
+    "ORIGINAL-RETENTION.json": "d6ad4b203c3bf3a846773394be895f56702c06a785b66491ee13dd579106b96a",
+    "ORIGINAL-RUNTIME.json": "7ce88f4b1e47b549dbdbdd99edd7b687c2cc09f39973fc9cfa16a8b33f76f390",
+    "ORIGINAL.md": "f053af3b483fc480741cfbd78691f92a8e7af23f72874f7a2bac8bf5870d3882",
+    "PAPERS.md": "9c99dd595c9a53a9d74e23c26b5c9e45cc51e132058f50f32f9250bb3cce639d",
+    "README.md": "e8d9f4af753a9379ae14058b89de08095c7a4eedf9dde55f92b95512b77efa2c",
+    "REVIEW-COMPARISON.json": "d47e42c6fcb98255c61cd8d4ff2cdc5f70cbdd233710c0565d60ef6613c35812",
+    "REVIEW-PUBLICATION-SOURCES.json": "ddabb9c5c79781a0dcd877a2a507e1511437d7c5b4360ee522e2041b35c6742c",
+    "REVIEW-PUBLISHED.json": "3f2bac75e626257ff94f3e87189380131d94d4b96026a157f1dd434e33285b80",
+    "REVIEW-REFERENCES.json": "60feb5feef35f18b2c781be6439a6224afe93c66d9bae80cba670d9f9c4dec1f",
+    "REVIEW-RETENTION.json": "38ad1874c7f35dabbd4f6ef3227c28558b415ea7a438eebcb351687f5f629341",
+    "REVIEW.md": "23cc1cb27fa5c9b930d9bd2d5c0ae63e2ed3337aefef915c8cee415890d92c38",
+    "SOURCE-ROLES.json": "75f0c03beb684656974afc6f9fecb1efe947840c8d290dda9e8d8f691d103e8a",
+    "STUDY-FIGURE.json": "76ab817c563687a65ae6f47a5e1b34f58dac2783aa671694556edf16862ac5e9",
+    "STUDY-MICROGLIA.json": "fa1baf6ac407625d40ae5de30804862435fc7f2aea79cb85ac844360f359a684",
+    "STUDY-PACKAGE.json": "ccddd8a009fec798746f69c7f8ca816c75a7b272f063bda2d1ad4836f505707d",
+    "STUDY-PRIVATE-RETENTION.json": "3a3abc3b964d616b7c4188ec93511a7defcdcca7ab0b83160c452f141230308f",
+    "STUDY-PUBLISHED.json": "e53678e45cb47389a0b720623f72866516aeb7dbc967f79faa905c81795436f4",
+    "STUDY-REFERENCES.json": "c354f0d2e5a09bfeaa287af9af56d480ed9c8a747e80808038ab47df851c7de6",
+    "STUDY-SENDERS.json": "0aa181e029c88864e356bf119194bd11ce7866b96b95f98d0197aa7690435dee",
+    "STUDY-SOURCE.json": "30c8bb827308514ab39773842e2da1e5ccd931446c37dbb191d738a75a5e3b72"
+  },
+  "source_commit": "1aea88bd1a0ff09fc863dccdaece699d610d32eb",
+  "jar_sha256": "e50f1a152342d5a673ae9fe81e39bf2ecfcddd79528aed0e3679216725718fa8",
+  "jar_bytes": 253820699,
+  "public_commands": [
+    "nichenet expressed",
+    "nichenet candidates",
+    "nichenet activity",
+    "nichenet original"
+  ],
+  "native_commands": [
+    "nichenet expressed",
+    "nichenet candidates",
+    "nichenet activity"
+  ],
+  "upstream_commands": [
+    "nichenet original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3011,
+    "reviewed_uses": 3011,
+    "pending_uses": 0,
+    "scoped_families": 375,
+    "native": 131,
+    "upstream": 244,
+    "missing_labels": 190,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "0a530dc7abb96d03bd6c74e25240a71ec895b180",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P005"
+  ],
+  "new_observations": 0,
+  "newly_reviewed_paper_uses": [],
+  "implementation_scope": "NicheNet ranks ligand activities against an observed receiver gene set. Native Java detects expressed genes, intersects sender and receiver lists with ligand–receptor pairs, computes four activity measures and exports weighted target and receptor links. An adapter also runs the original R package.",
+  "required_actions": "Use matching, case-sensitive gene identifiers across the expression data, model and network. Record the species, prior release, ligand rank metric, receiver background and aliases. Keep AUROC, trapezoidal AUPR and prevalence-corrected AUPR separate. Inspect ties, NA target rows and nondetectable receptors. Treat retrospective rankings as associations. SKIP3 identifies unavailable required inputs or an unavailable original runtime. FAIL2 identifies invalid data or a failed run.",
+  "paper_notes": {
+    "P005": "The four P005 source tables contain 85 ligand rows. Six Figure 2h Pearson entries are tenfold larger in the worksheet than in the printed figure. The Extended Data 4s worksheet names vGM3 while its title and caption name vGM2. The historical prior recovers all eight Figure 2h candidates when Cyr61 is mapped to Ccn1. Two workbooks permute three sender-expression labels. Both assignments retain all eight printed ligands. Exact historical priors and receiver backgrounds remain unresolved."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
