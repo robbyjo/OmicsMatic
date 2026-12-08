@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "objects": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/suppa2/P201/Homo_sapiens.GRCh38.110.gtf.gz",
+      "generation": "1796682029846231",
+      "bytes": 54325732,
+      "sha256": "5d3c363835bda4cf8ba025f728b190f69d454e894514bb3c81123efdb15ef1b9",
+      "source": "https://ftp.ensembl.org/pub/release-110/gtf/homo_sapiens/Homo_sapiens.GRCh38.110.gtf.gz",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/suppa2/P201/Homo_sapiens.GRCh38.110.gtf.gz#1796682029846231",
+        "Homo_sapiens.GRCh38.110.gtf.gz"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/manta/P089/Ensembl-110-BCL2-MYC-gene-bodies.bed",
+      "generation": "1796714762315427",
+      "bytes": 58,
+      "sha256": "1f658cffe25a353c543e6a6fdd5513fd652747f9a6a20f125a134c651956d8d8",
+      "source": "Extracted gene features from the verified Ensembl release 110 GTF. Converted one-based closed GTF positions to zero-based half-open BED; prefixed canonical autosome names with chr.",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/manta/P089/Ensembl-110-BCL2-MYC-gene-bodies.bed#1796714762315427",
+        "Ensembl-110-BCL2-MYC-gene-bodies.bed"
+      ]
+    }
+  ],
+  "genes": {
+    "MYC": [
+      "chr8",
+      127735433,
+      127742951,
+      "MYC"
+    ],
+    "BCL2": [
+      "chr18",
+      63123345,
+      63320128,
+      "BCL2"
+    ]
+  }
+}
