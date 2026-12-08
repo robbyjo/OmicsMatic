@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "reference_objects": [
+    {
+      "name": "SEQC2-S4.xlsx",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/delly/HCC1395-SEQC2-v1/13059_2022_2816_MOESM4_ESM.xlsx",
+      "generation": "1796712799356194",
+      "sha256": "11e8d6393b83f0e0b7fdb0b13a57376663fc9662116d78c89a0d5fa530df096b",
+      "bytes": 156417,
+      "complete_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/delly/HCC1395-SEQC2-v1/13059_2022_2816_MOESM4_ESM.xlsx#1796712799356194",
+        "SEQC2-S4.xlsx"
+      ]
+    },
+    {
+      "name": "truth-w0.bed",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/manta/HCC1395-SEQC2-v1/truth-w0.bed",
+      "generation": "1796715049697845",
+      "sha256": "2518fa067d355044ea8980dfb9f218f164dbb50e4b8af6f490ae1f33612aa3f7",
+      "bytes": 207559,
+      "complete_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/manta/HCC1395-SEQC2-v1/truth-w0.bed#1796715049697845",
+        "truth-w0.bed"
+      ]
+    },
+    {
+      "name": "truth-w500.bed",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/manta/HCC1395-SEQC2-v1/truth-w500.bed",
+      "generation": "1796715172394329",
+      "sha256": "167e64e53464e103978aaed3425581737aa7fc5585068ff8a72c2943ab08f4e0",
+      "bytes": 207557,
+      "complete_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/manta/HCC1395-SEQC2-v1/truth-w500.bed#1796715172394329",
+        "truth-w500.bed"
+      ]
+    }
+  ],
+  "source_doi": "10.1186/s13059-022-02816-6",
+  "derivation": "One BED4 interval per published S4 breakpoint, exact point and a 500-base flank on both sides."
+}
