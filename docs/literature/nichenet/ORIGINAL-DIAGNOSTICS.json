@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "jar_sha256": "e50f1a152342d5a673ae9fe81e39bf2ecfcddd79528aed0e3679216725718fa8",
+  "cases": [
+    {
+      "name": "missing-input",
+      "exit_code": 3,
+      "diagnostic": "Restore --model"
+    },
+    {
+      "name": "missing-rscript",
+      "exit_code": 3,
+      "diagnostic": "--rscript"
+    },
+    {
+      "name": "missing-lib",
+      "exit_code": 3,
+      "diagnostic": "--r-library"
+    },
+    {
+      "name": "partial-edges",
+      "exit_code": 2,
+      "diagnostic": "together"
+    },
+    {
+      "name": "unmatched-ligand",
+      "exit_code": 2,
+      "diagnostic": "absent from the model"
+    },
+    {
+      "name": "duplicate-ligand",
+      "exit_code": 2,
+      "diagnostic": "duplicate candidate"
+    },
+    {
+      "name": "one-class",
+      "exit_code": 2,
+      "diagnostic": "one positive"
+    },
+    {
+      "name": "nonfinite",
+      "exit_code": 2,
+      "diagnostic": "nonfinite"
+    },
+    {
+      "name": "zero-targets",
+      "exit_code": 0,
+      "diagnostic": "no qualifying target"
+    },
+    {
+      "name": "zero-receptors",
+      "exit_code": 0,
+      "diagnostic": "No weighted receptor"
+    },
+    {
+      "name": "duplicated-response",
+      "exit_code": 0,
+      "diagnostic": "multiplicity"
+    },
+    {
+      "name": "constant",
+      "exit_code": 0,
+      "diagnostic": "constant"
+    }
+  ],
+  "duplicated_response_matches_original": true
+}
