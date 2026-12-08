@@ -461,6 +461,8 @@ public final class JLinAlgCli {
             return MethylDackelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metilene"))
             return MetileneCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("re2c"))
+            return Re2cCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("expansionhunter-denovo"))
             return ExpansionHunterDenovoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("expansionhunter"))
@@ -977,6 +979,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar manta --help
               java -jar omicsmatic-<version>.jar expansionhunter --help
               java -jar omicsmatic-<version>.jar expansionhunter-denovo --help
+              java -jar omicsmatic-<version>.jar re2c --help
               java -jar omicsmatic-<version>.jar metilene --help
               java -jar omicsmatic-<version>.jar methyldackel --help
               java -jar omicsmatic-<version>.jar seaborn --help
