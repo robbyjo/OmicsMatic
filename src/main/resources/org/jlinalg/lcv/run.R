@@ -10,11 +10,17 @@ run <- function() {
     con <- if (grepl("\\.gz$", input, ignore.case=TRUE)) gzfile(input, "rt") else file(input, "rt")
     on.exit(close(con), add=TRUE)
     first <- sub(paste0("^",intToUtf8(65279L)), "", readLines(con,n=1))
-    header <- toupper(trimws(strsplit(first,"\t",fixed=TRUE)[[1]]))
+    header <- toupper(trimws(scan(text=first,what=character(),sep="\t",quote='"',quiet=TRUE,comment.char="")))
     required <- c("CHR","BP","SNP","L2","Z1","Z2")
     if (any(!nzchar(header)) || anyDuplicated(header) || !all(required %in% header)) stop("Expected columns CHR BP SNP L2 Z1 Z2 with optional WEIGHT")
-    classes <- ifelse(header %in% c("SNP","CHR"), "character", ifelse(header %in% c(required,"WEIGHT"), "numeric", "NULL"))
-    x <- read.table(con, header=FALSE, col.names=header, colClasses=classes, sep="\t", quote="", comment.char="", fill=FALSE)
+    # Character columns let base R interpret the same quoting rule for IDs and numeric values.
+    classes <- ifelse(header %in% c(required,"WEIGHT"), "character", "NULL")
+    x <- read.table(con, header=FALSE, col.names=header, colClasses=classes, sep="\t", quote='"', comment.char="", fill=FALSE)
+    for (field in intersect(c("BP","L2","Z1","Z2","WEIGHT"),names(x))) {
+        value <- suppressWarnings(as.numeric(x[[field]]))
+        if (anyNA(value)) stop(paste("Missing or nonnumeric values in",field))
+        x[[field]] <- value
+    }
     chr <- sub("^chr", "", trimws(x$CHR), ignore.case=TRUE)
     if (anyNA(chr) || any(!grepl("^[0-9]+$",chr))) stop("Use autosomes 1 through 22")
     x$CHR <- as.integer(chr)

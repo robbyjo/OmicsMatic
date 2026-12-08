@@ -4,39 +4,45 @@ package org.jlinalg.cli;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVParser;
+import org.apache.commons.csv.CSVRecord;
 
 /** Header-aware, plain or gzip-delimited LCV input. */
 final class LcvInput {
     private LcvInput() {}
     static final class Table implements AutoCloseable {
-        final BufferedReader reader;
+        final CSVParser parser;
+        final Iterator<CSVRecord> records;
         final Path path;
         final Map<String,Integer> columns=new HashMap<>();
-        String[] fields;
-        int line=1;
+        CSVRecord fields;
+        long line;
         Table(Path path,String... required) throws IOException {
             this.path=path;
-            reader=FollowupSupport.textReader(path);
+            BufferedReader reader=FollowupSupport.textReader(path);
             try {
-                String header=reader.readLine();
-                if (header==null) throw new IOException("Empty table "+path);
-                String[] names=header.replaceFirst("^\uFEFF","").split("\\t",-1);
-                for (int i=0;i<names.length;i++) {
-                    String name=names[i].strip().toUpperCase(Locale.ROOT);
+                reader.mark(1);
+                if (reader.read()!=0xfeff) reader.reset();
+                parser=CSVFormat.TDF.builder().setIgnoreEmptyLines(false).get().parse(reader);
+                records=parser.iterator();
+                if (!records.hasNext()) throw new IOException("Empty table "+path);
+                CSVRecord header=records.next();
+                for (int i=0;i<header.size();i++) {
+                    String name=header.get(i).strip().toUpperCase(Locale.ROOT);
                     if (name.isEmpty() || columns.putIfAbsent(name,i)!=null) throw new IOException("Empty or repeated header in "+path);
                 }
                 for (String name:required) if (!columns.containsKey(name)) throw new IOException("Missing "+name+" column in "+path);
             } catch (IOException | RuntimeException ex) {reader.close();throw ex;}
         }
         boolean next() throws IOException {
-            String row=reader.readLine();
-            if(row==null) return false;
-            line++;
-            fields=row.split("\\t",-1);
-            if(fields.length!=columns.size()) throw invalid("Unexpected number of fields");
+            if (!records.hasNext()) return false;
+            fields=records.next();
+            line=parser.getCurrentLineNumber();
+            if(fields.size()!=columns.size()) throw invalid("Unexpected number of fields");
             return true;
         }
-        String get(String name){return fields[columns.get(name)].strip();}
+        String get(String name){return fields.get(columns.get(name)).strip();}
         boolean has(String name){return columns.containsKey(name);}
         IOException invalid(String why){return new IOException(why+" at "+path+" line "+line);}
         String snp() throws IOException {
@@ -56,7 +62,7 @@ final class LcvInput {
             catch(NumberFormatException ignored){}
             throw invalid("Invalid "+name+" (use positive positions and autosomes 1–22)");
         }
-        public void close() throws IOException {reader.close();}
+        public void close() throws IOException {parser.close();}
     }
     static final class Panel {
         int size;

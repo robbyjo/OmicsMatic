@@ -13,7 +13,7 @@ java -jar omicsmatic.jar lcv harmonize \
 java -jar omicsmatic.jar lcv fit --input harmonized/aligned.tsv --out lcv-result
 ```
 
-The example uses an inclusive MHC exclusion in GRCh37. Supply tab-delimited GWAS files with `SNP A1 A2 Z` and an LD table with `CHR BP SNP L2`. When GWAS chromosome or position fields are present, the harmonizer checks them against the reference. It sorts retained variants by chromosome and position and aligns trait 2 to the effect allele of trait 1. It records a decision for every reference SNP and the counts of input rows outside the reference. The default excludes strand-ambiguous A/T and C/G pairs. Use `--palindromic same-strand` only when both studies document a common strand. `fit` also accepts a prepared file with `CHR BP SNP L2 Z1 Z2` and optional `WEIGHT`.
+The example uses an inclusive MHC exclusion in GRCh37. Plain and gzip-compressed TSVs accept standard double-quoted fields from R, including quoted headers and doubled quotes inside identifiers. Supply GWAS files with `SNP A1 A2 Z` and an LD table with `CHR BP SNP L2`. When GWAS chromosome or position fields are present, the harmonizer checks them against the reference. It sorts retained variants by chromosome and position and aligns trait 2 to the effect allele of trait 1. It records a decision for every reference SNP and the counts of input rows outside the reference. The default excludes strand-ambiguous A/T and C/G pairs. Use `--palindromic same-strand` only when both studies document a common strand. `fit` also accepts a prepared file with `CHR BP SNP L2 Z1 Z2` and optional `WEIGHT`.
 
 ## Fit and interpret
 
