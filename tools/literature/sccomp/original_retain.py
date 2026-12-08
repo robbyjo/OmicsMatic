@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import sys
 import tarfile
 from original_runtime import save,sha
@@ -49,4 +50,12 @@ def main(root):
          private_archive="$HOME/"+str(archive.relative_to(Path.home())),archive_sha256=sha(archive),
          member_inventory_sha256=sha(index),fully_reread_members=len(inventory),complete_human_source_fits=len(comparison["profiles"]),
          scope="GEO deposited donor and cell data, paper count/proportion sensitivities, original and packaged fitted R objects with raw CSV, tested effects, generated prediction oracle, and numeric native comparisons. Software caches and disposable validation controls excluded."))
+    summaries=DEST/"aggregate-records"
+    summaries.mkdir(mode=0o700,exist_ok=True)
+    for name in ["ORIGINAL-COMPARISON.json","ORIGINAL-DIAGNOSTICS.json","ORIGINAL-INITIAL.json","ORIGINAL-RETENTION.json"]:
+        target=summaries/name
+        if not target.exists():
+            shutil.copyfile(root/name,target)
+            target.chmod(0o600)
+        assert sha(target)==sha(root/name)
 if __name__=="__main__":main(Path(sys.argv[1]))

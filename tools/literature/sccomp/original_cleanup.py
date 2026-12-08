@@ -29,6 +29,9 @@ def main(publication,execute):
     assert sha(ar)==science["archive_sha256"] and sha(idx)==science["member_inventory_sha256"]
     members=json.loads(idx.read_text());verify(ar,members)
     assert all(sha(r/k)==v for k,v in members.items())
+    for k in ["COMPARISON","DIAGNOSTICS","INITIAL","RETENTION"]:
+        filename="ORIGINAL-"+k+".json"
+        assert sha(ar.parent/"aggregate-records"/filename)==sha(r/filename)
     mouse=facts["MOUSE-RETENTION"];mar=Path(os.path.expandvars(mouse["archive"]));mix=mar.with_name(mar.name+".inventory.json")
     assert sha(mar)==mouse["archive_sha256"] and sha(mix)==mouse["inventory_sha256"]
     mouse_members=json.loads(mix.read_text());verify(mar,mouse_members)

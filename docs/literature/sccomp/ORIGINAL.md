@@ -38,7 +38,9 @@ The public validation uses the mouse spleen FACS annotations from Tabula Muris. 
 
 Both packaged mouse fits reproduced the direct original effect tables byte-for-byte and recovered the same results after relocation. All 126,000 raw values from the two final Stan fits agreed. The native posterior test reproduced all 90 reported statistics to within 8.89 × 10⁻¹⁶. The count fit included the original outlier refit. [Mouse validation and reference restoration](ORIGINAL-MOUSE.json) · [Mouse scientific archive](ORIGINAL-MOUSE-RETENTION.json)
 
-P228 describes testing the relative abundance of organoid cell classes with a sum-constrained beta-binomial model. P145 reports a group-effect analysis of neural cultures adjusted for experimental date. The public mouse validation exercises model behavior independently of these reported human-study results. [P228](https://doi.org/10.1016/j.ajhg.2025.07.020)
+Seventeen mouse-only controls checked prerequisite skips, design errors, abundance units, timeout recovery and boundary behavior. Direct and packaged HMC both failed to produce draws when an observation contained an exact unit proportion. A separate zero-proportion control completed and surfaced the original minimum-positive replacement. [Mouse diagnostic results](ORIGINAL-MOUSE-DIAGNOSTICS.json)
+
+P228 describes testing the relative abundance of organoid cell classes with a sum-constrained beta-binomial model. P145 reports a group-effect analysis of neural cultures adjusted for experimental date. The public mouse validation exercises model behavior independently of these reported human-study results. [P228](https://doi.org/10.1016/j.ajhg.2025.07.020) · [P145](https://doi.org/10.1038/s41588-026-02709-5)
 
 ## Software restoration
 
