@@ -1,0 +1,213 @@
+{
+  "status": "PASS",
+  "jar_sha256": "37651b8c8a10113381214e52fc6fcbf2ba3b8491e5477d7023595ce84e91c20b",
+  "seaborn": "0.12.2",
+  "numpy": "1.23.5",
+  "profiles": {
+    "P009-composition": {
+      "source_sha256": "5eb0313c6d71e0a58eda34cbf9cc9b7b07514bc8de5f245f715c72c3c4065e38",
+      "input_rows": 360,
+      "complete_rows": 360,
+      "groups": 18,
+      "checks": {
+        "point_coordinates": {
+          "values": 720,
+          "max_absolute_error": 9.90960785651751e-17
+        },
+        "regression_grid": {
+          "values": 1800,
+          "max_absolute_error": 3.552713678800501e-15
+        },
+        "fitted_line": {
+          "values": 1800,
+          "max_absolute_error": 3.3306690738754696e-16
+        },
+        "bootstrap_lower": {
+          "values": 1800,
+          "max_absolute_error": 1.942890293094024e-16
+        },
+        "bootstrap_upper": {
+          "values": 1800,
+          "max_absolute_error": 1.942890293094024e-16
+        }
+      },
+      "figure_size": [
+        960,
+        640
+      ],
+      "distinct_rendered_colors": 10916,
+      "native_products": {
+        "curve.tsv": "3d73f356dc47a27678795249ccdb3f8be99d1c3e1c8357109102be7d7eeae521",
+        "figure.png": "3f52c15436214b8ad0c8c911c3130411cb32b521f5665617b02828a9df301daa",
+        "points.tsv": "0e43adabfde897814ff6d7add0a2b31ab8613b768e230d38011efdb5f7fbd97d",
+        "band.tsv": "a244e82bfbafb710bc8bd336998b97f9f337b4c32691c6314111729fa76063de"
+      }
+    },
+    "P014-PCA": {
+      "source_sha256": "28c327cf55f04cc9813a470ece819834a39e3162622f0b8c851e2849836a54a4",
+      "input_rows": 24,
+      "complete_rows": 24,
+      "groups": 5,
+      "checks": {
+        "point_coordinates": {
+          "values": 48,
+          "max_absolute_error": 0.0
+        }
+      },
+      "figure_size": [
+        960,
+        640
+      ],
+      "distinct_rendered_colors": 692,
+      "native_products": {
+        "figure.png": "d6bd1e67a78b0d2407bc10f7fc4612ef736b66abe9a79a0749835d246e44438e",
+        "points.tsv": "6e227c47252f39b03574d9dd59643bfdf6851e467f37acd6900a8d9d401ab9f4"
+      }
+    },
+    "penguin-regression": {
+      "source_sha256": "cda75e6d5943231ef1c59bb6829013e4925941e65e6e77b08c5cc7a36e5b698c",
+      "input_rows": 344,
+      "complete_rows": 342,
+      "groups": 3,
+      "checks": {
+        "point_coordinates": {
+          "values": 684,
+          "max_absolute_error": 0.0
+        },
+        "regression_grid": {
+          "values": 300,
+          "max_absolute_error": 5.684341886080802e-14
+        },
+        "fitted_line": {
+          "values": 300,
+          "max_absolute_error": 1.2732925824820995e-11
+        },
+        "bootstrap_lower": {
+          "values": 300,
+          "max_absolute_error": 1.6370904631912708e-11
+        },
+        "bootstrap_upper": {
+          "values": 300,
+          "max_absolute_error": 1.2732925824820995e-11
+        }
+      },
+      "figure_size": [
+        960,
+        640
+      ],
+      "distinct_rendered_colors": 4251,
+      "native_products": {
+        "curve.tsv": "a8cd06fccd12f9d4fc5bd00b7148e401c0572906ad28e3b35b21102384d8ef78",
+        "figure.png": "931db794905f1ae92504db9320de2912cfd3c6bae2b25185bddd4ae6b7d4768e",
+        "points.tsv": "7620700d77896bc9fa171f4297621660ee3b9d2fdc81d3da846a590baf283a4f",
+        "band.tsv": "8d6f3f0fe9e0b7a8449c63e5283102bac7213e96a995fe9365560bd366accc24"
+      }
+    },
+    "penguin-density": {
+      "source_sha256": "cda75e6d5943231ef1c59bb6829013e4925941e65e6e77b08c5cc7a36e5b698c",
+      "input_rows": 344,
+      "complete_rows": 342,
+      "groups": 3,
+      "checks": {
+        "density_grid": {
+          "values": 600,
+          "max_absolute_error": 2.1316282072803006e-14
+        },
+        "density": {
+          "values": 600,
+          "max_absolute_error": 2.914335439641036e-16
+        }
+      },
+      "figure_size": [
+        960,
+        640
+      ],
+      "distinct_rendered_colors": 3004,
+      "native_products": {
+        "curve.tsv": "cde69d254f9f157c087fa21ad9b4241837069c5ce989cb2e45f9f7533c35dff5",
+        "figure.png": "39c207ac798592df554361e38f09f051aada4703ebbc485011e2ed60c25b94ae"
+      }
+    },
+    "penguin-weighted-density": {
+      "source_sha256": "cda75e6d5943231ef1c59bb6829013e4925941e65e6e77b08c5cc7a36e5b698c",
+      "input_rows": 344,
+      "complete_rows": 342,
+      "groups": 3,
+      "checks": {
+        "density_grid": {
+          "values": 393,
+          "max_absolute_error": 2.1316282072803006e-14
+        },
+        "density": {
+          "values": 393,
+          "max_absolute_error": 1.8388068845354155e-16
+        }
+      },
+      "figure_size": [
+        960,
+        640
+      ],
+      "distinct_rendered_colors": 1694,
+      "native_products": {
+        "curve.tsv": "acb255160b3bb163dd375b0832e3450c875be0db724ac02f4012b824967b98a7",
+        "figure.png": "d34d1115d8a0c503292823642f520d7058b85997b08568149e8752b779d07335"
+      }
+    },
+    "pasilla-quantiles": {
+      "source_sha256": "130fcb8ad786964749faa950a1d087721fd7bb59ac90ff7e4090249a0062db3c",
+      "input_rows": 99,
+      "complete_rows": 99,
+      "groups": 1,
+      "checks": {
+        "point_coordinates": {
+          "values": 198,
+          "max_absolute_error": 1.7763568394002505e-15
+        },
+        "quantile_identity_line": {
+          "values": 4,
+          "max_absolute_error": 0.0
+        }
+      },
+      "figure_size": [
+        960,
+        640
+      ],
+      "distinct_rendered_colors": 685,
+      "native_products": {
+        "curve.tsv": "73c6c5fd2fcdb94e24b3d09e355c9fc424482389d6d8dfd2806643123c32e75e",
+        "figure.png": "027411e78f0b5fe023d5153b614cdfbcd2d20eb472aca37ce398a34a2b94e422",
+        "points.tsv": "e80e5a6b342696fc52d028277295a9d2b492fa421079be3c36aa64bdec728434"
+      }
+    },
+    "penguin-faceted": {
+      "source_sha256": "cda75e6d5943231ef1c59bb6829013e4925941e65e6e77b08c5cc7a36e5b698c",
+      "panels": [
+        "Adelie",
+        "Gentoo",
+        "Chinstrap"
+      ],
+      "hues": [
+        "male",
+        "female"
+      ],
+      "complete_rows": 333,
+      "checks": {
+        "facet_coordinates": {
+          "values": 2400,
+          "max_absolute_error": 1.4210854715202004e-14
+        }
+      },
+      "native_products": {
+        "panel-0001/curve.tsv": "fdc2730316d48d8211070c111aa42b42684a5c49c2c9915735654fe2af3762f1",
+        "panel-0001/figure.png": "d549b6f562989c20c903bc46abef1d5e7e624b1d67f0a45c08e75e4ae505370c",
+        "panel-0002/curve.tsv": "79e7d0bdb6d12dcc7db46297612243e99c01581471ab3dc5124e9a274929fc4d",
+        "panel-0002/figure.png": "aa99589fc216ca1e07df7d1529340157521c6bc3ff16cc4e6dfb899498d693d9",
+        "panel-0003/curve.tsv": "4fa770148f7908201ce09c6f1347a38d5824494ec09fecfd9569652fa39a2788",
+        "panel-0003/figure.png": "15f18b6d26483d6fd0dad1a5ea1660001902925a1e8173bdc2a094919c363adf",
+        "figure.png": "e5e3a88039b2f36e47d47daf2da176021ddc80e2f0ea39c19cc19c6c4322b6cb",
+        "panels.tsv": "ca048fa9c7769d8e927159a9908ee2d223d49c37f4913228ee250e236fdbf5dd"
+      }
+    }
+  },
+  "interpretation": "Each P009 cell type was given the recorded seed for comparison with seaborn. Original publication bootstrap draws are not available. P014 PCA scores come from the documented public-table reconstruction. Palmer penguin profiles test plotting behavior independently. Pasilla Q\u2013Q uses supplied treated and untreated empirical quantiles."
+}
