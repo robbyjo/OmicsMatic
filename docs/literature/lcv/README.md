@@ -24,6 +24,12 @@ The default estimates both trait intercepts and the cross-trait sampling interce
 - **`posterior.tsv`** gives the signed statistic, likelihood and normalized posterior mass at each grid point. `--sig-threshold X` limits high-signal SNPs during intercept estimation in each deletion. Those SNPs still enter the subsequent regressions and moment estimates.
 - **Fixed intercepts** require the units used by the caller. For Z statistics, a fixed marginal null variance of 1 corresponds to `--trait-intercept fixed --n1 1 --n2 1`. For signed effects on normalized genotypes, use the corresponding sampling variance 1/N. To fix the cross-trait sampling covariance, pass `--cross-intercept fixed --overlap-intercept X`. Account for overlapping samples when choosing X.
 
+## Genome-wide numerical checks
+
+The native and original implementations were compared on 990,725 aligned UK Biobank height and BMI variants across all 22 autosomes. The default fit gave GCP 0.608 (posterior SD 0.247), genetic correlation −0.211 (SE 0.0329) and a two-sided P of 0.0191 for zero GCP. Swapping the traits gave GCP −0.608. Negating the BMI effects reversed the genetic correlation and preserved GCP. These results describe this specific pair of phenotype definitions and samples.
+
+All 60 summary fields across six settings agreed within 1.30 × 10⁻¹² after scaling each difference by max(1, |original|). The maximum absolute difference in log₁₀ P was 1.76 × 10⁻¹¹. Independent calls to the original moment estimator also checked every delete-one block and all 201 posterior grid values for the default fit. [Numerical comparison](NATIVE-COMPARISON.json) · [Archive recovery](NATIVE-RETENTION.json) · [Packaged validation](BUILD.json)
+
 ## Warnings and required action
 
 **Weak heritability or correlation.** A heritability Z below 4 produces a very-noisy warning and a value from 4 to below 7 produces a borderline warning. Check both GWAS and the LD panel before interpreting the direction. When |rho/SE| is below 2, uncertainty in genetic correlation can make the GCP test conservative. Warnings appear on the console and in `WARNINGS.md`.
