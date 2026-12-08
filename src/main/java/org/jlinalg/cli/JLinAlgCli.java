@@ -461,6 +461,8 @@ public final class JLinAlgCli {
             return MethylDackelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metilene"))
             return MetileneCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("delly"))
+            return DellyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("vest4"))
             return Vest4Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bayesdel"))
@@ -965,6 +967,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar lava --help
               java -jar omicsmatic-<version>.jar bayesdel --help
               java -jar omicsmatic-<version>.jar vest4 --help
+              java -jar omicsmatic-<version>.jar delly --help
               java -jar omicsmatic-<version>.jar metilene --help
               java -jar omicsmatic-<version>.jar methyldackel --help
               java -jar omicsmatic-<version>.jar seaborn --help
