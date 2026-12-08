@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "tutorial": {
+    "published_in_example_readme": {
+      "records": 92791,
+      "mapped": 92723,
+      "proper": 92276
+    },
+    "observed_with_locked_0_2_2_BWA_0_7_17": {
+      "records": 92801,
+      "mapped": 92759,
+      "proper": 91775
+    },
+    "observed_minus_documented": {
+      "records": 10,
+      "mapped": 36,
+      "proper": -501
+    },
+    "assessment": "The release README reports a different flagstat snapshot. Its BWA version and generating environment are unspecified. The independent direct run using the study lock is the adapter comparator."
+  },
+  "GEM_comparison": {
+    "source": "ENCFF205TUV",
+    "input_queries": 512,
+    "counts": {
+      "mapped": 388,
+      "same_chromosome_and_strand": 387,
+      "within_10_bp_same_strand": 371,
+      "exact_start_and_strand": 363,
+      "exact_start_strand_and_cigar": 347,
+      "upstream_MAPQ_ge_30": 302,
+      "upstream_MAPQ_ge_30_exact_start_and_strand": 294,
+      "unmapped": 124
+    },
+    "scope": "Selected by confidence in the deposited GEM alignment; BWA-meth aligned within the first 300 kb of chromosome 1. An exact location requires the same reference start, strand and chromosome."
+  },
+  "source_orientation_warning": "For unmapped alignments with 0x10, v0.2.2 writes the as-sequenced bases while retaining the reverse flag and already reoriented QUAL. Use original FASTQ to recover those reads.",
+  "original_read_and_base_quality_recovery": {
+    "human-paired": {
+      "primary_without_hard_clip_or_missing_fields": 50000,
+      "original_sequence_restored": 49723,
+      "quality_in_correct_orientation": 50000,
+      "qc_pass_mapped_MAPQ_ge_30": 3885,
+      "unmapped_reverse_records": 277,
+      "unmapped_reverse_original_orientation_instead_of_flag_orientation": 277,
+      "hard_clipped": 0,
+      "missing_read_fields": 0
+    },
+    "tutorial-paired": {
+      "primary_without_hard_clip_or_missing_fields": 92726,
+      "original_sequence_restored": 92700,
+      "quality_in_correct_orientation": 92726,
+      "qc_pass_mapped_MAPQ_ge_30": 91768,
+      "unmapped_reverse_records": 26,
+      "unmapped_reverse_original_orientation_instead_of_flag_orientation": 26,
+      "hard_clipped": 0,
+      "missing_read_fields": 0
+    },
+    "published-GEM-locus": {
+      "primary_without_hard_clip_or_missing_fields": 512,
+      "original_sequence_restored": 512,
+      "quality_in_correct_orientation": 512,
+      "qc_pass_mapped_MAPQ_ge_30": 302,
+      "unmapped_reverse_records": 0,
+      "unmapped_reverse_original_orientation_instead_of_flag_orientation": 0,
+      "hard_clipped": 0,
+      "missing_read_fields": 0
+    }
+  }
+}

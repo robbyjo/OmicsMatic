@@ -1,0 +1,454 @@
+{
+  "lock": "https://raw.githubusercontent.com/StephanHolgerD/methylmappdedupmethyldackelsnakemake/bf4280b304215de76843e9d646c92d1e1fa6d106/envs/nf.yaml",
+  "lock_sha256": "8283ddad92ac3194bcca8c54674060475d598049e0cb5a63dfe3441d6cafe968",
+  "packages": [
+    {
+      "name": "_libgcc_mutex",
+      "version": "0.1",
+      "build": "conda_forge",
+      "file": "_libgcc_mutex-0.1-conda_forge.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/_libgcc_mutex-0.1-conda_forge.tar.bz2",
+      "sha256": "fe51de6107f9edc7aa4f786a70f4a883943bc9d39b3bb7307c04c41410990726",
+      "md5": "d7c89558ba9fa0495403155b64376d81",
+      "bytes": 2562,
+      "dependencies": []
+    },
+    {
+      "name": "_openmp_mutex",
+      "version": "4.5",
+      "build": "1_gnu",
+      "file": "_openmp_mutex-4.5-1_gnu.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-1_gnu.tar.bz2",
+      "sha256": "81c74d38c80345e195106dc3a5b4063b61f2209402bf9f6c7e2abadef4f544a3",
+      "md5": "561e277319a41d4f24f5c05a9ef63c04",
+      "bytes": 22334,
+      "dependencies": [
+        "_libgcc_mutex 0.1 conda_forge",
+        "libgomp >=7.5.0"
+      ]
+    },
+    {
+      "name": "bwa",
+      "version": "0.7.17",
+      "build": "h5bf99c6_8",
+      "file": "bwa-0.7.17-h5bf99c6_8.tar.bz2",
+      "url": "https://conda.anaconda.org/bioconda/linux-64/bwa-0.7.17-h5bf99c6_8.tar.bz2",
+      "sha256": "4fbe3d98be10e162a7fd6a39c14d9e9014ac20d2f147af9b3ea2d54b2b773f5d",
+      "md5": "296699e49a5c7d784cbe9dd788848fb5",
+      "bytes": 622868,
+      "dependencies": [
+        "libgcc-ng >=9.3.0",
+        "perl",
+        "zlib >=1.2.11,<1.3.0a0"
+      ]
+    },
+    {
+      "name": "bwameth",
+      "version": "0.2.2",
+      "build": "pyh3252c3a_4",
+      "file": "bwameth-0.2.2-pyh3252c3a_4.tar.bz2",
+      "url": "https://conda.anaconda.org/bioconda/noarch/bwameth-0.2.2-pyh3252c3a_4.tar.bz2",
+      "sha256": "1350a78077609cf0aef256e7dbc3576e86d68f6d92a6d305300fad378712e4b3",
+      "md5": "ab362a7e291139f4504a7b014aeb7616",
+      "bytes": 17631,
+      "dependencies": [
+        "bwa",
+        "python",
+        "samtools",
+        "toolshed >=0.3.9"
+      ]
+    },
+    {
+      "name": "bzip2",
+      "version": "1.0.8",
+      "build": "h7f98852_4",
+      "file": "bzip2-1.0.8-h7f98852_4.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-h7f98852_4.tar.bz2",
+      "sha256": "cb521319804640ff2ad6a9f118d972ed76d86bea44e5626c09a13d38f562e1fa",
+      "md5": "a1fd65c7ccbf10880423d82bca54eb54",
+      "bytes": 495686,
+      "dependencies": [
+        "libgcc-ng >=9.3.0"
+      ]
+    },
+    {
+      "name": "c-ares",
+      "version": "1.17.1",
+      "build": "h7f98852_1",
+      "file": "c-ares-1.17.1-h7f98852_1.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.17.1-h7f98852_1.tar.bz2",
+      "sha256": "7276c14d281c68721bce7ade01c7b810ef5898183ef44c9b76ec04c5c6d129ce",
+      "md5": "ed1dc233ed5e3eaa9bfbaac64d130c5e",
+      "bytes": 112038,
+      "dependencies": [
+        "libgcc-ng >=9.3.0"
+      ]
+    },
+    {
+      "name": "ca-certificates",
+      "version": "2020.12.5",
+      "build": "ha878542_0",
+      "file": "ca-certificates-2020.12.5-ha878542_0.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/ca-certificates-2020.12.5-ha878542_0.tar.bz2",
+      "sha256": "20a5490c4401334698aa6947fd3a257fe1bd2f941f149a07c7a1d01939430513",
+      "md5": "7eb5d4ffeee663caa1635cd67071bc1b",
+      "bytes": 140678,
+      "dependencies": []
+    },
+    {
+      "name": "htslib",
+      "version": "1.11",
+      "build": "hd3b49d5_2",
+      "file": "htslib-1.11-hd3b49d5_2.tar.bz2",
+      "url": "https://conda.anaconda.org/bioconda/linux-64/htslib-1.11-hd3b49d5_2.tar.bz2",
+      "sha256": "30cbdc2ec15908430356d1758a135c56855cf33b160ba45e164493a8cf712b99",
+      "md5": "b4410e42efa4958ee651589572a82abb",
+      "bytes": 1854948,
+      "dependencies": [
+        "bzip2 >=1.0.8,<2.0a0",
+        "libcurl >=7.71.1,<8.0a0",
+        "libdeflate >=1.7,<1.8.0a0",
+        "libgcc-ng >=7.5.0",
+        "openssl >=1.1.1i,<1.1.2a",
+        "xz >=5.2.5,<5.3.0a0",
+        "zlib >=1.2.11,<1.3.0a0"
+      ]
+    },
+    {
+      "name": "krb5",
+      "version": "1.17.2",
+      "build": "h926e7f8_0",
+      "file": "krb5-1.17.2-h926e7f8_0.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/krb5-1.17.2-h926e7f8_0.tar.bz2",
+      "sha256": "abc0215ea012b0e55d5fac452901fec4073e067452620cba8d8c684330b4eaee",
+      "md5": "926325c11478d6e781e76072c117763b",
+      "bytes": 1506662,
+      "dependencies": [
+        "libedit >=3.1.20191231,<3.2.0a0",
+        "libedit >=3.1.20191231,<4.0a0",
+        "libgcc-ng >=7.5.0",
+        "libstdcxx-ng >=7.5.0",
+        "openssl >=1.1.1h,<1.1.2a",
+        "tk >=8.6.10,<8.7.0a0"
+      ]
+    },
+    {
+      "name": "ld_impl_linux-64",
+      "version": "2.35.1",
+      "build": "hea4e1c9_2",
+      "file": "ld_impl_linux-64-2.35.1-hea4e1c9_2.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.35.1-hea4e1c9_2.tar.bz2",
+      "sha256": "fb6cc9b601980cbb20890f0c912f2b46ca46d6f9e4b88a684446b5e1d472fd5c",
+      "md5": "83610dba766a186bdc7a116053b782a4",
+      "bytes": 632608,
+      "dependencies": []
+    },
+    {
+      "name": "libcurl",
+      "version": "7.76.1",
+      "build": "hc4aaa36_1",
+      "file": "libcurl-7.76.1-hc4aaa36_1.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libcurl-7.76.1-hc4aaa36_1.tar.bz2",
+      "sha256": "726620c21ef889a491db471b8e24481b5a6ec324136c57c0fc0acdd5d9f180ee",
+      "md5": "349a288d04af695b639e5f947df3c2d0",
+      "bytes": 336203,
+      "dependencies": [
+        "krb5 >=1.17.1,<1.18.0a0",
+        "libgcc-ng >=9.3.0",
+        "libnghttp2 >=1.43.0,<2.0a0",
+        "libssh2 >=1.9.0,<2.0a0",
+        "openssl >=1.1.1k,<1.1.2a",
+        "zlib >=1.2.11,<1.3.0a0"
+      ]
+    },
+    {
+      "name": "libdeflate",
+      "version": "1.7",
+      "build": "h7f98852_5",
+      "file": "libdeflate-1.7-h7f98852_5.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libdeflate-1.7-h7f98852_5.tar.bz2",
+      "sha256": "e3438011640a3f0d720d0f2039a02cfce4a6ed6eb1ab0a758bc9f1e5645f5468",
+      "md5": "10e242842cd30c59c12d79371dc0f583",
+      "bytes": 68502,
+      "dependencies": [
+        "libgcc-ng >=9.3.0"
+      ]
+    },
+    {
+      "name": "libedit",
+      "version": "3.1.20191231",
+      "build": "he28a2e2_2",
+      "file": "libedit-3.1.20191231-he28a2e2_2.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libedit-3.1.20191231-he28a2e2_2.tar.bz2",
+      "sha256": "a57d37c236d8f7c886e01656f4949d9dcca131d2a0728609c6f7fa338b65f1cf",
+      "md5": "4d331e44109e3f0e19b4cb8f9b82f3e1",
+      "bytes": 123878,
+      "dependencies": [
+        "libgcc-ng >=7.5.0",
+        "ncurses >=6.2,<6.3.0a0"
+      ]
+    },
+    {
+      "name": "libev",
+      "version": "4.33",
+      "build": "h516909a_1",
+      "file": "libev-4.33-h516909a_1.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libev-4.33-h516909a_1.tar.bz2",
+      "sha256": "8c9635aa0ea28922877dc96358f9547f6a55fc7e2eb75a556b05f1725496baf9",
+      "md5": "6f8720dff19e17ce5d48cfe7f3d2f0a3",
+      "bytes": 106190,
+      "dependencies": [
+        "libgcc-ng >=7.5.0"
+      ]
+    },
+    {
+      "name": "libffi",
+      "version": "3.3",
+      "build": "h58526e2_2",
+      "file": "libffi-3.3-h58526e2_2.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libffi-3.3-h58526e2_2.tar.bz2",
+      "sha256": "bfa80758d38a4f50089c38340b4577d476daaf10967ab2dfc2de9650854705f0",
+      "md5": "665369991d8dd290ac5ee92fce3e6bf5",
+      "bytes": 52624,
+      "dependencies": [
+        "libgcc-ng >=7.5.0",
+        "libstdcxx-ng >=7.5.0"
+      ]
+    },
+    {
+      "name": "libgcc-ng",
+      "version": "9.3.0",
+      "build": "h2828fa1_19",
+      "file": "libgcc-ng-9.3.0-h2828fa1_19.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libgcc-ng-9.3.0-h2828fa1_19.tar.bz2",
+      "sha256": "a386710b3388430411d4f242c5bd612cf4595eba053f165c09ae07d453e77c27",
+      "md5": "9d5cdfc51476ee4dcdd96ed2dca3f943",
+      "bytes": 8171369,
+      "dependencies": [
+        "_libgcc_mutex 0.1 conda_forge",
+        "_openmp_mutex >=4.5"
+      ]
+    },
+    {
+      "name": "libgomp",
+      "version": "9.3.0",
+      "build": "h2828fa1_19",
+      "file": "libgomp-9.3.0-h2828fa1_19.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libgomp-9.3.0-h2828fa1_19.tar.bz2",
+      "sha256": "4ff3e69e3cc148c7f00091ea139134f0fc0c7d6ff7866528747d958f083671bd",
+      "md5": "ab0a307912033126da02507b59e79ec9",
+      "bytes": 384982,
+      "dependencies": [
+        "_libgcc_mutex 0.1 conda_forge"
+      ]
+    },
+    {
+      "name": "libnghttp2",
+      "version": "1.43.0",
+      "build": "h812cca2_0",
+      "file": "libnghttp2-1.43.0-h812cca2_0.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.43.0-h812cca2_0.tar.bz2",
+      "sha256": "c371a45a73a7bf923938c3e9d471b6b8b53d1dc4a4bdf9487f9e0aafb5610afe",
+      "md5": "1867d1e9658596b3fac8847a7702eef4",
+      "bytes": 827247,
+      "dependencies": [
+        "c-ares >=1.17.1,<2.0a0",
+        "c-ares >=1.7.5",
+        "libev >=4.11",
+        "libev >=4.33,<4.34.0a0",
+        "libgcc-ng >=9.3.0",
+        "libstdcxx-ng >=9.3.0",
+        "openssl >=1.1.1i,<1.1.2a",
+        "zlib >=1.2.11,<1.3.0a0"
+      ]
+    },
+    {
+      "name": "libssh2",
+      "version": "1.9.0",
+      "build": "ha56f1ee_6",
+      "file": "libssh2-1.9.0-ha56f1ee_6.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libssh2-1.9.0-ha56f1ee_6.tar.bz2",
+      "sha256": "f9521197df9643b82dcc40150779c48492b8656a09df514fccf7a37ae3687f40",
+      "md5": "f0dfb86444df325e599dbc3f4c0a3f5b",
+      "bytes": 231212,
+      "dependencies": [
+        "libgcc-ng >=9.3.0",
+        "openssl >=1.1.1j,<1.1.2a",
+        "zlib >=1.2.11,<1.3.0a0"
+      ]
+    },
+    {
+      "name": "libstdcxx-ng",
+      "version": "9.3.0",
+      "build": "h6de172a_19",
+      "file": "libstdcxx-ng-9.3.0-h6de172a_19.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-ng-9.3.0-h6de172a_19.tar.bz2",
+      "sha256": "da1b43b1aa8f56da7ad6054ccf71c8ab19f050742651e163f9f7dd8e6ed55260",
+      "md5": "cd9a24a8dde03ec0cf0e603b0bea85a1",
+      "bytes": 4240058,
+      "dependencies": []
+    },
+    {
+      "name": "ncurses",
+      "version": "6.2",
+      "build": "h58526e2_4",
+      "file": "ncurses-6.2-h58526e2_4.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.2-h58526e2_4.tar.bz2",
+      "sha256": "e88a81d9e27eabe306ab9cfbf708b9895a0df46445c1ae67b0f845b9ec599664",
+      "md5": "509f2a21c4a09214cd737a480dfd80c9",
+      "bytes": 1009027,
+      "dependencies": [
+        "libgcc-ng >=7.5.0"
+      ]
+    },
+    {
+      "name": "openssl",
+      "version": "1.1.1k",
+      "build": "h7f98852_0",
+      "file": "openssl-1.1.1k-h7f98852_0.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/openssl-1.1.1k-h7f98852_0.tar.bz2",
+      "sha256": "fab459def10172482eab3062e645928552bb3ea01329db577de12581775e98a8",
+      "md5": "07fae2cb088379c8441e0f3ffa1f4025",
+      "bytes": 2217898,
+      "dependencies": [
+        "ca-certificates",
+        "libgcc-ng >=9.3.0"
+      ]
+    },
+    {
+      "name": "perl",
+      "version": "5.32.0",
+      "build": "h36c2ea0_0",
+      "file": "perl-5.32.0-h36c2ea0_0.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/perl-5.32.0-h36c2ea0_0.tar.bz2",
+      "sha256": "497b6fd7e688e80ce60d36d14845e09fe8bd1f74970660bd1bc215cf4d5f1d64",
+      "md5": "79bf76d543579f7644ff59e01ed482d4",
+      "bytes": 17589640,
+      "dependencies": [
+        "libgcc-ng >=7.5.0"
+      ]
+    },
+    {
+      "name": "python",
+      "version": "3.8.8",
+      "build": "hffdb5ce_0_cpython",
+      "file": "python-3.8.8-hffdb5ce_0_cpython.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.8.8-hffdb5ce_0_cpython.tar.bz2",
+      "sha256": "40c90465e6daea88f8fd3c54d63f839a6942a59b8f2012ef99e21b65c0e674cb",
+      "md5": "da5f00968a732f5da324fff565909a05",
+      "bytes": 27368158,
+      "dependencies": [
+        "ld_impl_linux-64 >=2.34",
+        "libffi >=3.3,<3.4.0a0",
+        "libgcc-ng >=9.3.0",
+        "libstdcxx-ng >=9.3.0",
+        "ncurses >=6.2,<6.3.0a0",
+        "openssl >=1.1.1j,<1.1.2a",
+        "readline >=8.0,<9.0a0",
+        "sqlite >=3.34.0,<4.0a0",
+        "tk >=8.6.10,<8.7.0a0",
+        "xz >=5.2.5,<5.3.0a0",
+        "zlib >=1.2.11,<1.3.0a0"
+      ]
+    },
+    {
+      "name": "readline",
+      "version": "8.1",
+      "build": "h46c0cb4_0",
+      "file": "readline-8.1-h46c0cb4_0.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/readline-8.1-h46c0cb4_0.tar.bz2",
+      "sha256": "30464670b3c81ac739e8df6b2c3c57b56d1e1408572540dec63bf4b8713163e4",
+      "md5": "5788de3c8d7a7d64ac56c784c4ef48e6",
+      "bytes": 301611,
+      "dependencies": [
+        "libgcc-ng >=9.3.0",
+        "ncurses >=6.2,<6.3.0a0"
+      ]
+    },
+    {
+      "name": "samtools",
+      "version": "1.11",
+      "build": "h6270b1f_0",
+      "file": "samtools-1.11-h6270b1f_0.tar.bz2",
+      "url": "https://conda.anaconda.org/bioconda/linux-64/samtools-1.11-h6270b1f_0.tar.bz2",
+      "sha256": "4f5efec7d2cc03e62b998d0c2977a504ce86f64c432788095e805dd06f537d1c",
+      "md5": "185503bd7a14eadbc088a301784b22d1",
+      "bytes": 391954,
+      "dependencies": [
+        "htslib >=1.11,<1.12.0a0",
+        "libgcc-ng >=7.5.0",
+        "ncurses >=6.2,<6.3.0a0",
+        "zlib >=1.2.11,<1.3.0a0"
+      ]
+    },
+    {
+      "name": "sqlite",
+      "version": "3.35.5",
+      "build": "h74cdb3f_0",
+      "file": "sqlite-3.35.5-h74cdb3f_0.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/sqlite-3.35.5-h74cdb3f_0.tar.bz2",
+      "sha256": "219a11d175475d5d8e15ba378ec7eb93fd17a66e9ca674a1767cefab9ab7a15b",
+      "md5": "e876c82c21e7074d299e13762d02466c",
+      "bytes": 1500633,
+      "dependencies": [
+        "libgcc-ng >=9.3.0",
+        "ncurses >=6.2,<6.3.0a0",
+        "readline >=8.0,<9.0a0",
+        "zlib >=1.2.11,<1.3.0a0"
+      ]
+    },
+    {
+      "name": "tk",
+      "version": "8.6.10",
+      "build": "h21135ba_1",
+      "file": "tk-8.6.10-h21135ba_1.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.10-h21135ba_1.tar.bz2",
+      "sha256": "e5c853d8583a947a1bfc108bf353dbe20ac7bc499ef78ecc77c4efc828b137a0",
+      "md5": "c647f70aa7e3d4cc4e029cc1c9a99953",
+      "bytes": 3382615,
+      "dependencies": [
+        "libgcc-ng >=7.5.0",
+        "zlib >=1.2.11,<1.3.0a0"
+      ]
+    },
+    {
+      "name": "toolshed",
+      "version": "0.4.6",
+      "build": "pyh864c0ab_3",
+      "file": "toolshed-0.4.6-pyh864c0ab_3.tar.bz2",
+      "url": "https://conda.anaconda.org/bioconda/noarch/toolshed-0.4.6-pyh864c0ab_3.tar.bz2",
+      "sha256": "cc3cd71198d4acba1bba296f65baf33f327be566077e76c06376804760e852b0",
+      "md5": "61065996a8b60a54d5350427f51a54f3",
+      "bytes": 13590,
+      "dependencies": [
+        "python"
+      ]
+    },
+    {
+      "name": "xz",
+      "version": "5.2.5",
+      "build": "h516909a_1",
+      "file": "xz-5.2.5-h516909a_1.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/xz-5.2.5-h516909a_1.tar.bz2",
+      "sha256": "1e2823cb2a526bc3a7031ad5dbfb992891f9ff9740d1c17cb6dbb8ebdfd33b27",
+      "md5": "33f601066901f3e1a85af3522a8113f9",
+      "bytes": 351618,
+      "dependencies": [
+        "libgcc-ng >=7.5.0"
+      ]
+    },
+    {
+      "name": "zlib",
+      "version": "1.2.11",
+      "build": "h516909a_1010",
+      "file": "zlib-1.2.11-h516909a_1010.tar.bz2",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/zlib-1.2.11-h516909a_1010.tar.bz2",
+      "sha256": "6c9a12053937ba2abfec94ee2c9e71a7a8cbca0e4093a1aea34afa9282110a94",
+      "md5": "339cc5584e6d26bc73a875ba900028c3",
+      "bytes": 108192,
+      "dependencies": [
+        "libgcc-ng >=7.5.0"
+      ]
+    }
+  ]
+}
