@@ -38,6 +38,12 @@ On public healthy human blood data, two cell-type comparisons supplied 41 and 35
 
 Independent counts from the measured 2,638-cell matrix confirmed detection frequencies for 11,505 genes. With a 10% threshold, 1,573 genes qualified in 342 B cells, 1,923 in 480 CD14-positive monocytes, and 1,798 when both populations were pooled. The dense and sparse B-cell inputs gave identical classifications. [Observed-data checks](NATIVE-COMPARISON.json) · [Result recovery](NATIVE-RETENTION.json)
 
+## Interpreting the published figures
+
+The P005 spinal-cord study releases 85 ligand rows across four comparisons. It names NicheNet without its version and omits the exact receiver-expression lists. Six of eight literal Pearson values in the Figure 2h workbook are about ten times the value suggested by the figure’s color scale. An independent comparison across 7,191 genes also found conflicting white-matter sender labels in two workbooks. Both label readings recover all eight published candidates but yield different candidate pools. The paper-specific record preserves both readings and identifies the inputs and settings for each reconstruction. [Paper audit](PAPERS.md) · [Figure 2h checks](STUDY-FIGURE.json) · [Sender-label comparison](STUDY-SENDERS.json)
+
+For the original NicheNet methods paper, all 524 published head-and-neck tumor activity scores agreed with the historical source at numerical precision. Fourteen other public benchmark contrasts gave recomputed target AUROCs 0.000776–0.0476 away from the published values. The matching tumor analysis and the outstanding benchmark differences are documented separately. [Methods-paper comparison](REVIEW.md)
+
 ## Warnings and recovery
 
 **Exit 3 means the analysis was skipped.** Restore the named input file or install the required R runtime and select its location. **Exit 2 means the analysis failed.** Check the reported input, flags, model dimensions and identifier matches. Activity requires both classes and at least three modeled observations. Inspect `WARNINGS.md` and `analysis-status.json` in the run directory and retry in a new directory. Completed runs can also carry warnings for unmapped genes, undefined Pearson values or empty link sets.
