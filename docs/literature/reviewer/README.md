@@ -23,6 +23,12 @@ java -jar omicsmatic.jar reviewer review-verdicts --input study-table.tsv --out 
 - **Graph evidence before haplotype assignment.** `nodes.tsv` counts reads, node visits and bases consumed by each graph CIGAR operation. `events.tsv` locates mismatches, insertions, deletions and soft clips by record, read, mate, graph node, visit and zero-based query and node offset. Sequence is in BAM storage orientation. A read may visit a repeat node several times. Use the matching catalog to identify the node. [Graph-alignment reader](https://github.com/Illumina/REViewer/blob/v0.2.7/reviewer/app/Aligns.cpp)
 - **Analyst concordance.** Supply the original sample, locus, PCR, ExpansionHunter and analyst verdict columns. Outputs cover cross-analyst disagreement and agreement with PCR under the grouping rules in the methods study. [Independent study and clinical comparison](REVIEW.md)
 
+## What the frozen examples reproduce
+
+The original v0.2.7 executable regenerated all 13 human examples distributed with its source. Java recovered all 26 reported repeat lengths and all 26 allele depths to the original output precision. A separate SVG reader agreed on every displayed repeat band, and an independent SAMtools readback checked 4,982 graph alignments and 9,488 nonmatch events. [Aggregate comparisons](NATIVE-COMPARISON.json) · [Comparison script](../../../tools/literature/reviewer/native_compare.py)
+
+All 13 archived SVGs differed in file bytes from the regenerated plots. All 13 unordered genotypes agreed. In one JPH3 example the two haplotypes exchanged display order. Even after matching alleles by motif and size, displayed mean depth differed by up to 3.72 reads per base. Use the underlying genotypes and quantitative evidence when comparing figures across runs. [Tagged examples](https://github.com/Illumina/REViewer/tree/v0.2.7/reviewer/tests) · [Verified scientific retention](NATIVE-RETENTION.json)
+
 ## Warnings and recovery
 
 **Exit 3 means a prerequisite is missing.** Restore the named input, matching index or original executable and run again in a fresh directory. **Exit 2 means invalid input or a failed analysis.** Read the named error in `WARNINGS.md`. For SVG geometry errors, use the unscaled original v0.2.7 plot. For graph input errors, use a graph-realigned BAMlet from the matching catalog. The study record documents ambiguous read placement and the effect of forcing an interruption in the catalog. [Study evidence](PAPERS.md) · [Original setup](ORIGINAL.md)
