@@ -1,3 +1,17 @@
+# VEST4 transcript scores and two-paper benchmarks
+
+250 papers · 586 named tools · 360 validated families (124 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 205 missing labels.
+
+VEST4 retrieves transcript-specific scores for human missense variants. Native Java retains transcript and protein identifiers, records missing slots, and optionally aggregates matched scores. The toolbox also computes the study benchmarks and published evidence categories. The original OpenCRAVAT adapter runs the VEST module. P103 used dbNSFP 4.7 for predictor comparisons. The published workbook assigns multiple finite scores to 127 distinct alleles. On chromosomes 11 and 19, all 53 distinct reported values for 26 such alleles occur among the original dbNSFP 4.7a transcript scores; only 26 values are allele maxima. The all-case capped average precision reproduces the paper’s 0.923651345. P174 reported the raw score for each study transcript. P091 mentioned unversioned VEST as a component of REVEL. The 11 published scores match the selected transcripts across 37 original dbNSFP transcript slots. None of the 11 allele maxima matches the reported score. Substituting the variant-level rankscore preserves the 11 broad color directions but changes six evidence strengths.
+
+**Warnings and required actions**
+
+Match genome assembly, forward alleles, transcript, protein and amino-acid change. Keep VEST4_score distinct from the variant-level VEST4_rankscore. Use explicit max or mean aggregation only for the intended question. Missing slots retain their positions. A GRCh38 query with an index on hg19 columns or zero-based coordinates scans the primary columns and issues a warning. The restricted P103 case-group benchmark remains unresolved. SKIP3 identifies missing inputs or software. FAIL2 identifies an invalid or unsuccessful run. Read WARNINGS.md for corrective action.
+
+[Command and comparison results](../../literature/vest4/README.md)
+
+---
+
 # BayesDel missense scores and two-paper benchmarks
 
 250 papers · 586 named tools · 359 validated families (123 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 206 missing labels.
@@ -30,7 +44,7 @@ Check missing values, scaling axes and input labels before clustering. Constant 
 
 250 papers · 586 named tools · 357 validated families (121 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 208 missing labels.
 
-BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Of the seven newly identified tools, seaborn and BayesDel now have validated operations in the toolbox. Five remain pending: Image Studio/Lite (six papers), VEST4 (two papers), and MethylDackel, metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
+BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Of the seven newly identified tools, seaborn, BayesDel and VEST4 now have validated operations in the toolbox. Four remain pending: Image Studio/Lite (six papers), and MethylDackel, metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
 
 **Warnings and required actions**
 

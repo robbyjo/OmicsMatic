@@ -57090,8 +57090,8 @@
     {
       "tool_id": "vest4",
       "analysis_role": "Missense-variant scoring",
-      "use_summary": "Compared VEST4 scores with popEVE for distinguishing variants linked to severe versus moderate clinical outcomes. The paper does not establish a fresh VEST4 run.",
-      "implementation_scope_note": "The source-reviewed applications of VEST4 have no validated operation in this toolbox.",
+      "use_summary": "Compared dbNSFP 4.7 VEST4 missense scores with popEVE and other predictors across disease severity and de novo observations.",
+      "implementation_scope_note": "The published workbook assigns multiple finite scores to 127 distinct alleles. On chromosomes 11 and 19, all 53 distinct reported values for 26 such alleles occur among the original dbNSFP 4.7a transcript scores; only 26 values are allele maxima. The all-case capped average precision reproduces the paper’s 0.923651345.",
       "evidence_section": "Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity",
       "evidence_paragraph_index": 8,
       "matched_text": "Vest4",
@@ -57099,11 +57099,14 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695638/ (section: Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity)",
       "source_role_qualification": {
-        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-        "role": "reported score comparison",
+        "record": "docs/literature/vest4/SOURCE-ROLES.json",
+        "role": "Applied VEST4 comparator scores to phenotype severity and case-versus-control tasks. Released S1, S4 and S5 contain actual VEST4 results or inputs.",
         "paragraphs": [
           8
-        ]
+        ],
+        "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "reported_version": null,
+        "references": []
       },
       "pmcid": "PMC12695638",
       "doi": "10.1038/s41588-025-02400-1",
@@ -57112,8 +57115,8 @@
     {
       "tool_id": "vest4",
       "analysis_role": "Missense-variant scoring",
-      "use_summary": "Used VEST4 scores alongside other predictors to assess missense variants.",
-      "implementation_scope_note": "The source-reviewed applications of VEST4 have no validated operation in this toolbox.",
+      "use_summary": "Retrieved VEST4 scores from dbNSFP for KDM2A missense variants. The supplement identifies the Ensembl transcript and protein for each score.",
+      "implementation_scope_note": "The 11 published scores match the selected transcripts across 37 original dbNSFP transcript slots. None of the 11 allele maxima matches the reported score. Substituting the variant-level rankscore preserves the 11 broad color directions but changes six evidence strengths.",
       "evidence_section": "Subjects and methods / In silico prediction",
       "evidence_paragraph_index": 6,
       "matched_text": "VEST4",
@@ -57121,10 +57124,15 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / In silico prediction)",
       "source_role_qualification": {
-        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-        "role": "applied software",
+        "record": "docs/literature/vest4/SOURCE-ROLES.json",
+        "role": "Applied a dbNSFP VEST4 raw score to 11 missense variants. S2 gives the actual values and colors and S5 supplies the transcript scores and rank values.",
         "paragraphs": [
           6
+        ],
+        "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "reported_version": null,
+        "references": [
+          "bib20"
         ]
       },
       "pmcid": "PMC12824617",

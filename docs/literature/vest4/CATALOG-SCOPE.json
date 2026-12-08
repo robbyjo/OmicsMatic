@@ -1,0 +1,81 @@
+{
+  "evidence_commit": "c3033cbc7c4e9f48dfa20c8b7c92694a139e6db1",
+  "evidence_sha256": {
+    "ANNOTATION-COMPARISON.json": "c92505466c5e02364ac50549b2bf23bbada3d9ea53c5182781595aff9e2cc732",
+    "ANNOTATION-DIAGNOSTICS.json": "d472132c531bdbada0dd41f3e28945121dfb9658141822aa4b5db15a52d4ac8f",
+    "ANNOTATION-P103.json": "e2ae0572e0f37fb3ee1d4b3fc9eddf7b8f881046d47f87ae04392e62932866a4",
+    "ANNOTATION-REFERENCES.json": "22fca45c9be79cc5b7152d23677748da2ea1fee515febbd589648eb5ae7734a9",
+    "ANNOTATION-RETENTION.json": "5bb2420fe849c3c09748c1162970bbe7cf1bdb593de4e8ae04f16c7f1bfca77d",
+    "ANNOTATION.md": "693f11baa9c7186c54f8396e4fb7e991ac223172031e907795199f58096eaf42",
+    "BENCHMARK-COMPARISON.json": "ca551dc14c767cd5968ab13abfe5392fad600f26f61c9b53206a52bb40d9ae23",
+    "BUILD.json": "2fe86b7c88c51183ebdd9e2f6bc75ba967ddb9b7b63f4262122defbea4260f3b",
+    "CLINVAR-COMPARISON.json": "3579a4e015e7b3cb316d7765214134589db0fb38ac42813909456d7e0e8f294f",
+    "CLINVAR-REFERENCES.json": "c086aab16bad7f11a2c7e6248333e925597eefe52ea6314080a0091e9451c3ab",
+    "ORIGINAL-COMPARISON.json": "8d2a5b81cb502d99d4c6c4444e2da11c464cb93a7c6045d3047e86b1856f7839",
+    "ORIGINAL-INSTALL-CHECK.json": "b2c4b8bef25f94fc0ec5abd78573ae89af5ee170108f919052a617cb51971bc0",
+    "ORIGINAL-REFERENCES.json": "b77baa02d9b2f7df22fb0feed9a77991421ed152a91cefc90bd2cfda5d6dba8a",
+    "ORIGINAL-RELEASE.json": "0df0dbcdbbaa139341c00a6029ea60f1a28b8745b2577d81fab0a232198f163d",
+    "ORIGINAL-RETENTION.json": "ba74de4a7baca6def2ed8739d13f4e03e1a255f919893f55e8d67d442111dd87",
+    "ORIGINAL-RUNTIME.json": "c5be2eea9bb4ae8c9d0f26688273d837d3635de098c4f3f912c0f3b5b7247661",
+    "ORIGINAL-SOURCE-COMPARISON.json": "45d2fad4a76d7d4049469525d29bae9957762d4ba204819bcc71b4f4e74cfddf",
+    "ORIGINAL.md": "443a7722c2f0c4a350fa39984e2f4ef54a162c48f13605d30b360187502f18f4",
+    "PAPERS.md": "a8b3be2b5a06d9413aac81a0c101db589a8e20ed4e6b4de74ccd41b2a33fc9c5",
+    "README.md": "2776af45d2c5f15097dbca67c3402f64a2b3bbbf85270518034e5783a5d668be",
+    "SOURCE-ROLES.json": "8be8ea73c864a02e99fedd72adfa763703e2845ae622cf74c80df39135d8a42c",
+    "STUDY-P103-RANK.json": "bf55f11ae7dd5e3e1170b56278b6840f6401519b0c8f735c6d84df0074daf560",
+    "STUDY-P103-SEVERITY.json": "f625f6a5315825cd81c86db1279bd14fb4f08f1ac7de12a31b820169c9d277d3",
+    "STUDY-P174.json": "3f2ce58f79e9e76d906fd9e6f65ed053d95692c33a0a5ebaf1c3d8c65ba6e2fc",
+    "STUDY-PRIVATE-RETENTION.json": "d5d21dbaf0f02ec64e995584c9cedb18757d88537734608576dd0c963240182e",
+    "STUDY-RECOVERY-SENSITIVITY.json": "19d1bd47ab945018730c421d86a9672f11653f650093115edd0ae632b7956ae9",
+    "STUDY-REFERENCES.json": "de44ef090a0fa272184c73e3ccb1c650b693e6674a32ed1c88bb1c2ab0da6e7f"
+  },
+  "source_commit": "61a236ae3002bb13e2213d4276de40fba8f6b6eb",
+  "jar_sha256": "aea8fc67dd05a38101e799ccae1345c098d44d6b54172a1f257ceadc054feec5",
+  "jar_bytes": 253082820,
+  "public_commands": [
+    "vest4 annotate",
+    "vest4 benchmark",
+    "vest4 severity-odds",
+    "vest4 evidence",
+    "vest4 original"
+  ],
+  "native_commands": [
+    "vest4 annotate",
+    "vest4 benchmark",
+    "vest4 severity-odds",
+    "vest4 evidence"
+  ],
+  "upstream_commands": [
+    "vest4 original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3009,
+    "reviewed_uses": 3009,
+    "pending_uses": 0,
+    "scoped_families": 360,
+    "native": 124,
+    "upstream": 236,
+    "missing_labels": 205,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "aefd16426baea73bee6962ce97104afb63a6a52a",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P103",
+    "P174"
+  ],
+  "new_observations": 0,
+  "implementation_scope": "VEST4 retrieves transcript-specific scores for human missense variants. Native Java retains transcript and protein identifiers, records missing slots, and optionally aggregates matched scores. The toolbox also computes the study benchmarks and published evidence categories. The original OpenCRAVAT adapter runs the VEST module.",
+  "required_actions": "Match genome assembly, forward alleles, transcript, protein and amino-acid change. Keep VEST4_score distinct from the variant-level VEST4_rankscore. Use explicit max or mean aggregation only for the intended question. Missing slots retain their positions. A GRCh38 query with an index on hg19 columns or zero-based coordinates scans the primary columns and issues a warning. The restricted P103 case-group benchmark remains unresolved. SKIP3 identifies missing inputs or software. FAIL2 identifies an invalid or unsuccessful run. Read WARNINGS.md for corrective action.",
+  "paper_notes": {
+    "P103": "The published workbook assigns multiple finite scores to 127 distinct alleles. On chromosomes 11 and 19, all 53 distinct reported values for 26 such alleles occur among the original dbNSFP 4.7a transcript scores; only 26 values are allele maxima. The all-case capped average precision reproduces the paper’s 0.923651345.",
+    "P174": "The 11 published scores match the selected transcripts across 37 original dbNSFP transcript slots. None of the 11 allele maxima matches the reported score. Substituting the variant-level rankscore preserves the 11 broad color directions but changes six evidence strengths."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
