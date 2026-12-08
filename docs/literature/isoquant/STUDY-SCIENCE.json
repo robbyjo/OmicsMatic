@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "published_whole_genome": {
+    "technical_replicates": [
+      {
+        "run": "ERR3245472",
+        "technical_replicate": 1,
+        "passing_basecalled_reads": 957639,
+        "genome_aligned": 870697,
+        "quality_alignment": 782843
+      },
+      {
+        "run": "ERR3245473",
+        "technical_replicate": 2,
+        "passing_basecalled_reads": 82283,
+        "genome_aligned": 76089,
+        "quality_alignment": 71284
+      }
+    ],
+    "splice_isoforms": 13905,
+    "genes": 10179,
+    "previously_annotated_isoforms": 12721,
+    "novel_isoforms": 1184,
+    "full_length_isoforms": 16857
+  },
+  "external_host_panel": [
+    {
+      "run": "ERR3245472",
+      "reads": 312,
+      "annotation_assignment_rows_by_type": {
+        "unique_minor_difference": 2,
+        "unique": 212,
+        "ambiguous": 235,
+        "inconsistent_ambiguous": 10,
+        "inconsistent": 4,
+        "noninformative": 8
+      },
+      "model_count": 10,
+      "model_ids_in_annotation": 9,
+      "full_model_chains_in_annotation": 9,
+      "singularly_attributed_reads": 270,
+      "multiple_model_reads": 11,
+      "unassigned_model_reads": 31,
+      "raw_spliced": 307,
+      "corrected_bed_spliced": 307,
+      "reads_with_unchanged_intron_chain": 305,
+      "reads_with_changed_intron_chain": 7,
+      "control_usable_reads": 312,
+      "direct_tpm_max_printing_error": 4.444445949047804e-07
+    },
+    {
+      "run": "ERR3245473",
+      "reads": 288,
+      "annotation_assignment_rows_by_type": {
+        "unique": 215,
+        "ambiguous": 168,
+        "inconsistent_ambiguous": 7,
+        "inconsistent": 6,
+        "noninformative": 6,
+        "unique_minor_difference": 3
+      },
+      "model_count": 11,
+      "model_ids_in_annotation": 10,
+      "full_model_chains_in_annotation": 10,
+      "singularly_attributed_reads": 273,
+      "multiple_model_reads": 13,
+      "unassigned_model_reads": 2,
+      "raw_spliced": 278,
+      "corrected_bed_spliced": 278,
+      "reads_with_unchanged_intron_chain": 280,
+      "reads_with_changed_intron_chain": 8,
+      "control_usable_reads": 288,
+      "direct_tpm_max_printing_error": 4.212488420307636e-07
+    }
+  ],
+  "replicate_comparison": {
+    "shared_model_ids": 9,
+    "shared_model_ids_with_identical_outer_ends_and_exons": 8,
+    "shared_model_ids_with_identical_intron_chain": 9,
+    "distinct_coordinate_chains": [
+      10,
+      11
+    ],
+    "shared_coordinate_chains": 9
+  },
+  "interpretation": "The full published young-adult totals use whole-transcriptome reads and author criteria. The external IsoQuant panel uses thirteen exact ordinary host gene symbols from fifteen prespecified names; chain conservation is evaluated by genomic coordinates and strand. Technical replicates do not support independent biological variability estimates."
+}
