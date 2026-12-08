@@ -457,6 +457,8 @@ public final class JLinAlgCli {
             return SequenceUtilsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("lava"))
             return LavaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("bayesdel"))
+            return BayesDelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("seaborn"))
             return SeabornCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bwa-meth"))
@@ -955,6 +957,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar syri --help
               java -jar omicsmatic-<version>.jar stardist --help
               java -jar omicsmatic-<version>.jar lava --help
+              java -jar omicsmatic-<version>.jar bayesdel --help
               java -jar omicsmatic-<version>.jar seaborn --help
               java -jar omicsmatic-<version>.jar bwa-meth --help
               java -jar omicsmatic-<version>.jar ibis --help
