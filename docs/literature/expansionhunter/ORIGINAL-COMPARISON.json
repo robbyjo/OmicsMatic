@@ -1,0 +1,216 @@
+{
+  "status": "PASS",
+  "jar_sha256": "75c4ab46f711414ec1bfa8c6d6532ffaf62b7b9ab403a1adf6de0e740035305b",
+  "profiles": {
+    "release-example": {
+      "loci": 1,
+      "variants": 2,
+      "called": 2,
+      "no_call": 0,
+      "vcf_filters": {
+        "PASS": 2
+      },
+      "vcf_all_headers_fields_order_identical": true,
+      "original_json_identical": true,
+      "graph_bam_header_identical": true,
+      "graph_bam_sam_records": 1098,
+      "graph_bam_all_fields_and_multiplicities_identical": true,
+      "source_warnings": {
+        "missing_mates": 0,
+        "unpaired_reads": 0,
+        "clipped_alignment": 0,
+        "htslib": 0
+      },
+      "packaged_status": "completed-with-warnings"
+    },
+    "HG002-seeking": {
+      "loci": 12,
+      "variants": 13,
+      "called": 13,
+      "no_call": 0,
+      "vcf_filters": {
+        "PASS": 13
+      },
+      "vcf_all_headers_fields_order_identical": true,
+      "original_json_identical": true,
+      "graph_bam_header_identical": true,
+      "graph_bam_sam_records": 4852,
+      "graph_bam_all_fields_and_multiplicities_identical": true,
+      "source_warnings": {
+        "missing_mates": 10,
+        "unpaired_reads": 0,
+        "clipped_alignment": 0,
+        "htslib": 0
+      },
+      "packaged_status": "completed-with-warnings"
+    },
+    "HG002-streaming": {
+      "loci": 12,
+      "variants": 13,
+      "called": 13,
+      "no_call": 0,
+      "vcf_filters": {
+        "PASS": 13
+      },
+      "vcf_all_headers_fields_order_identical": true,
+      "original_json_identical": true,
+      "graph_bam_header_identical": true,
+      "graph_bam_sam_records": 4852,
+      "graph_bam_all_fields_and_multiplicities_identical": true,
+      "source_warnings": {
+        "missing_mates": 0,
+        "unpaired_reads": 0,
+        "clipped_alignment": 0,
+        "htslib": 0
+      },
+      "packaged_status": "completed"
+    },
+    "HG002-cram": {
+      "loci": 12,
+      "variants": 13,
+      "called": 13,
+      "no_call": 0,
+      "vcf_filters": {
+        "PASS": 13
+      },
+      "vcf_all_headers_fields_order_identical": true,
+      "original_json_identical": true,
+      "graph_bam_header_identical": true,
+      "graph_bam_sam_records": 4852,
+      "graph_bam_all_fields_and_multiplicities_identical": true,
+      "source_warnings": {
+        "missing_mates": 10,
+        "unpaired_reads": 0,
+        "clipped_alignment": 0,
+        "htslib": 0
+      },
+      "packaged_status": "completed-with-warnings"
+    },
+    "HG002-path": {
+      "loci": 12,
+      "variants": 13,
+      "called": 13,
+      "no_call": 0,
+      "vcf_filters": {
+        "PASS": 13
+      },
+      "vcf_all_headers_fields_order_identical": true,
+      "original_json_identical": true,
+      "graph_bam_header_identical": true,
+      "graph_bam_sam_records": 3326,
+      "graph_bam_all_fields_and_multiplicities_identical": true,
+      "source_warnings": {
+        "missing_mates": 9,
+        "unpaired_reads": 0,
+        "clipped_alignment": 0,
+        "htslib": 0
+      },
+      "packaged_status": "completed-with-warnings"
+    },
+    "HG002-sex-default-control": {
+      "loci": 12,
+      "variants": 13,
+      "called": 13,
+      "no_call": 0,
+      "vcf_filters": {
+        "PASS": 13
+      },
+      "vcf_all_headers_fields_order_identical": true,
+      "original_json_identical": true,
+      "graph_bam_header_identical": true,
+      "graph_bam_sam_records": 4852,
+      "graph_bam_all_fields_and_multiplicities_identical": true,
+      "source_warnings": {
+        "missing_mates": 10,
+        "unpaired_reads": 0,
+        "clipped_alignment": 0,
+        "htslib": 0
+      },
+      "packaged_status": "completed-with-warnings"
+    },
+    "empty-alignment-control": {
+      "loci": 12,
+      "variants": 13,
+      "called": 0,
+      "no_call": 13,
+      "vcf_filters": {
+        "LowDepth": 13
+      },
+      "vcf_all_headers_fields_order_identical": true,
+      "original_json_identical": true,
+      "graph_bam_header_identical": true,
+      "graph_bam_sam_records": 0,
+      "graph_bam_all_fields_and_multiplicities_identical": true,
+      "source_warnings": {
+        "missing_mates": 0,
+        "unpaired_reads": 0,
+        "clipped_alignment": 0,
+        "htslib": 0
+      },
+      "packaged_status": "completed-with-warnings"
+    }
+  },
+  "independent_checks": {
+    "giab_small_variant_v421_counts": {
+      "matched": 6
+    },
+    "assembly_tier1_repeat_concordance": {
+      "loci": [
+        {
+          "locus": "CACNA1A",
+          "concordant": true,
+          "alleles_compared": 2
+        },
+        {
+          "locus": "CSTB",
+          "concordant": true,
+          "alleles_compared": 2
+        },
+        {
+          "locus": "DMPK",
+          "concordant": true,
+          "alleles_compared": 2
+        },
+        {
+          "locus": "GIPC1",
+          "concordant": true,
+          "alleles_compared": 2
+        }
+      ],
+      "excluded": [
+        {
+          "locus": "AR",
+          "reason": "The repeat and 20-bp flanks lack complete Tier 1 coverage."
+        },
+        {
+          "locus": "HTT",
+          "reason": "Compound repeat graph; its full span lacks a single Tier 1 interval."
+        }
+      ],
+      "method": "Complete Tier 1 single-repeat intervals with 20 bp flanks. Apply phased PASS HG002 v1.0.1 edits on each GRCh38 haplotype, then count the longest contiguous run of the catalog motif independent of the original caller."
+    },
+    "panel_records": 13,
+    "official_example_deposited_genotype_matches": 2,
+    "official_example_shipped_coverage_and_evidence_revisited": true,
+    "official_example_variant_fields_completely_equal": false,
+    "assay_mode_sensitivities": {
+      "HG002-streaming": {
+        "genotypes_matched": 13,
+        "variants": 13
+      },
+      "HG002-cram": {
+        "genotypes_matched": 13,
+        "variants": 13
+      },
+      "HG002-path": {
+        "genotypes_matched": 13,
+        "variants": 13
+      },
+      "HG002-sex-default-control": {
+        "genotypes_matched": 12,
+        "variants": 13
+      }
+    }
+  },
+  "scope": "Shipped release synthetic SNV/repeat positive, one independently measured HG002 human 2x250 assay and deliberate sex, aligner and zero-depth controls. Regional tests do not estimate clinical performance."
+}
