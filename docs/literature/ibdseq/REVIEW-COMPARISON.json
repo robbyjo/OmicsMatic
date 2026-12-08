@@ -1,0 +1,280 @@
+{
+  "status": "PASS",
+  "lane": "package",
+  "jar_sha256": "c62f5248a971f560651a17491f623ebea729f6f97368142a330781bca7c14a8f",
+  "panel": {
+    "vcf_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr22.recalibrated_variants.vcf.gz",
+    "pedigree_url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/1kGP.3202_samples.pedigree_info.txt",
+    "source_metadata": {
+      "Content-Length": "27944653807",
+      "Last-Modified": "Sun, 23 Jan 2022 13:59:18 GMT",
+      "ETag": "\"f53980672e9b495fd19d071859702d17-1777\""
+    },
+    "region": "chr22:20000001-20250000",
+    "build": "GRCh38",
+    "upstream_samples": 3202,
+    "selected_trios": 22,
+    "selected_samples": 66,
+    "counts": {
+      "records": 12057,
+      "multiallelic_sites": 1045,
+      "carried_multiallelic_sites": 161,
+      "genotypes": 795762,
+      "missing_or_partial": 6545,
+      "called_GQ_below_20": 34158
+    },
+    "panel_sha256": "1579d5755b46042fb69ae1f65eb1114075c79f2f4dab258227a90bac7b85433b",
+    "genotypes_only_sha256": "363de41cd07d9177c76024b762b2a77717b706322156111344640b2e7d1d120e",
+    "pedigree_sha256": "0f9cfcbadf85fc10a39af88a969c1ae46c8c8efa15f7d5288ef59be82a7a20f9",
+    "selected_pedigrees_sha256": "aa8fd534ffd77054a92d0b8927eb804c2029f2e1ce5fbdd42de2614b86a090ed",
+    "bcftools": "bcftools 1.19"
+  },
+  "profiles": {
+    "default": {
+      "source": "1579d5755b46042fb69ae1f65eb1114075c79f2f4dab258227a90bac7b85433b",
+      "log_statistics": {
+        "samples": "66",
+        "markers": "12057",
+        ">= minalleles": "1864",
+        "LD-thinned": "172  (1% of markers)",
+        "segments/sample": "0.4",
+        "mean IBD length": "0.15 Mb",
+        "mean IBD depth": "0.5"
+      },
+      "ibd": {
+        "segments": 26,
+        "pairs": 24,
+        "lod_min": 3.02,
+        "lod_max": 6.81,
+        "expected_parent_child_pairs": 44,
+        "parent_child_pairs_called": 21,
+        "parent_child_segments": 23,
+        "parental_couples_with_calls": 0,
+        "other_pairs_with_calls": 3
+      },
+      "hbd": {
+        "segments": 0,
+        "pairs": 0,
+        "lod_min": null,
+        "lod_max": null
+      },
+      "r2_lines": 1692,
+      "scientific_sha256": {
+        "ibd": "b23f190b8d30daef0ff341f45f3a97369906251b14ff95f16422aa9177c97a21",
+        "hbd": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r2.filtered": "b23d5f5f08ce7c8d3cc03824c8fde70344e485be94e71e49c2e61cd9db02fc14"
+      },
+      "equal_scientific_rows_and_log_metrics": true,
+      "byte_identical": {
+        "ibd": true,
+        "hbd": true,
+        "r2.filtered": true
+      }
+    },
+    "gt-only": {
+      "source": "363de41cd07d9177c76024b762b2a77717b706322156111344640b2e7d1d120e",
+      "log_statistics": {
+        "samples": "66",
+        "markers": "12057",
+        ">= minalleles": "1864",
+        "LD-thinned": "172  (1% of markers)",
+        "segments/sample": "0.4",
+        "mean IBD length": "0.15 Mb",
+        "mean IBD depth": "0.5"
+      },
+      "ibd": {
+        "segments": 26,
+        "pairs": 24,
+        "lod_min": 3.02,
+        "lod_max": 6.81,
+        "expected_parent_child_pairs": 44,
+        "parent_child_pairs_called": 21,
+        "parent_child_segments": 23,
+        "parental_couples_with_calls": 0,
+        "other_pairs_with_calls": 3
+      },
+      "hbd": {
+        "segments": 0,
+        "pairs": 0,
+        "lod_min": null,
+        "lod_max": null
+      },
+      "r2_lines": 1692,
+      "scientific_sha256": {
+        "ibd": "b23f190b8d30daef0ff341f45f3a97369906251b14ff95f16422aa9177c97a21",
+        "hbd": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r2.filtered": "b23d5f5f08ce7c8d3cc03824c8fde70344e485be94e71e49c2e61cd9db02fc14"
+      },
+      "equal_scientific_rows_and_log_metrics": true,
+      "byte_identical": {
+        "ibd": true,
+        "hbd": true,
+        "r2.filtered": true
+      }
+    },
+    "mask-gq20": {
+      "source": "154db8dc5b47d206815b3c028d71949565fb97c803f6f6885cc6771741b0e9f5",
+      "log_statistics": {
+        "samples": "66",
+        "markers": "12057",
+        ">= minalleles": "1774",
+        "LD-thinned": "151  (1% of markers)",
+        "segments/sample": "0.5",
+        "mean IBD length": "0.21 Mb",
+        "mean IBD depth": "0.9"
+      },
+      "ibd": {
+        "segments": 35,
+        "pairs": 35,
+        "lod_min": 3.08,
+        "lod_max": 7.08,
+        "expected_parent_child_pairs": 44,
+        "parent_child_pairs_called": 31,
+        "parent_child_segments": 31,
+        "parental_couples_with_calls": 0,
+        "other_pairs_with_calls": 4
+      },
+      "hbd": {
+        "segments": 0,
+        "pairs": 0,
+        "lod_min": null,
+        "lod_max": null
+      },
+      "r2_lines": 1623,
+      "scientific_sha256": {
+        "ibd": "c82a636f9fda8a77003ef5979748ab2e46dfffe2d224f79d2a3e0b5b8e726fe2",
+        "hbd": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r2.filtered": "aba1ac24c7102316156de543ca92fee1b0fc797211dec5649a4fbf5006c3531d"
+      },
+      "equal_scientific_rows_and_log_metrics": true,
+      "byte_identical": {
+        "ibd": true,
+        "hbd": true,
+        "r2.filtered": true
+      }
+    },
+    "ld-r2-05": {
+      "source": "1579d5755b46042fb69ae1f65eb1114075c79f2f4dab258227a90bac7b85433b",
+      "log_statistics": {
+        "samples": "66",
+        "markers": "12057",
+        ">= minalleles": "1864",
+        "LD-thinned": "465  (4% of markers)",
+        "segments/sample": "6.0",
+        "mean IBD length": "0.08 Mb",
+        "mean IBD depth": "3.6"
+      },
+      "ibd": {
+        "segments": 368,
+        "pairs": 329,
+        "lod_min": 3.0,
+        "lod_max": 24.11,
+        "expected_parent_child_pairs": 44,
+        "parent_child_pairs_called": 44,
+        "parent_child_segments": 63,
+        "parental_couples_with_calls": 6,
+        "other_pairs_with_calls": 279
+      },
+      "hbd": {
+        "segments": 25,
+        "pairs": 20,
+        "lod_min": 3.11,
+        "lod_max": 15.78
+      },
+      "r2_lines": 1399,
+      "scientific_sha256": {
+        "ibd": "0038ee2f34e074951056626461bbfa10329efc490d3dde3b39374aceadcacd7d",
+        "hbd": "36a727b0fca60d1e2707c3e023e11c72d86f6cbf21fd607141ef94d292557989",
+        "r2.filtered": "2fbdb3ea8b31a58109f1c0643eab403e10d2ab74a7ddecfb90dc116aab6ddaac"
+      },
+      "equal_scientific_rows_and_log_metrics": true,
+      "byte_identical": {
+        "ibd": true,
+        "hbd": true,
+        "r2.filtered": true
+      }
+    },
+    "lod-1": {
+      "source": "1579d5755b46042fb69ae1f65eb1114075c79f2f4dab258227a90bac7b85433b",
+      "log_statistics": {
+        "samples": "66",
+        "markers": "12057",
+        ">= minalleles": "1864",
+        "LD-thinned": "172  (1% of markers)",
+        "segments/sample": "4.0",
+        "mean IBD length": "0.05 Mb",
+        "mean IBD depth": "1.7"
+      },
+      "ibd": {
+        "segments": 249,
+        "pairs": 206,
+        "lod_min": 1.01,
+        "lod_max": 6.81,
+        "expected_parent_child_pairs": 44,
+        "parent_child_pairs_called": 42,
+        "parent_child_segments": 77,
+        "parental_couples_with_calls": 3,
+        "other_pairs_with_calls": 161
+      },
+      "hbd": {
+        "segments": 15,
+        "pairs": 13,
+        "lod_min": 1.14,
+        "lod_max": 2.22
+      },
+      "r2_lines": 1692,
+      "scientific_sha256": {
+        "ibd": "149925d9d94d1797d5bd5c2525d4def34dc7bed62a7c5d3167d15e4aaf8c7c23",
+        "hbd": "88f6a96ef7533dacb53bd83198da27616039e9a95de7a72d25942975da97935a",
+        "r2.filtered": "b23d5f5f08ce7c8d3cc03824c8fde70344e485be94e71e49c2e61cd9db02fc14"
+      },
+      "equal_scientific_rows_and_log_metrics": true,
+      "byte_identical": {
+        "ibd": true,
+        "hbd": true,
+        "r2.filtered": true
+      }
+    },
+    "error-001": {
+      "source": "1579d5755b46042fb69ae1f65eb1114075c79f2f4dab258227a90bac7b85433b",
+      "log_statistics": {
+        "samples": "66",
+        "markers": "12057",
+        ">= minalleles": "1864",
+        "LD-thinned": "172  (1% of markers)",
+        "segments/sample": "0.4",
+        "mean IBD length": "0.16 Mb",
+        "mean IBD depth": "0.5"
+      },
+      "ibd": {
+        "segments": 26,
+        "pairs": 24,
+        "lod_min": 3.02,
+        "lod_max": 6.38,
+        "expected_parent_child_pairs": 44,
+        "parent_child_pairs_called": 22,
+        "parent_child_segments": 24,
+        "parental_couples_with_calls": 0,
+        "other_pairs_with_calls": 2
+      },
+      "hbd": {
+        "segments": 0,
+        "pairs": 0,
+        "lod_min": null,
+        "lod_max": null
+      },
+      "r2_lines": 1692,
+      "scientific_sha256": {
+        "ibd": "73a4127c58cd5ee4e37f93aa5296add0c971064703a013f9dbdcd7f77e880496",
+        "hbd": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "r2.filtered": "b23d5f5f08ce7c8d3cc03824c8fde70344e485be94e71e49c2e61cd9db02fc14"
+      },
+      "equal_scientific_rows_and_log_metrics": true,
+      "byte_identical": {
+        "ibd": true,
+        "hbd": true,
+        "r2.filtered": true
+      }
+    }
+  }
+}

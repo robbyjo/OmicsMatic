@@ -1,0 +1,219 @@
+{
+  "status": "PASS",
+  "real_samples": 99,
+  "real_sites": 110940,
+  "build": "GRCh37",
+  "scope": "Released unmodified 1000 Genomes CEU genotypes, chromosome 22:20-24 Mb",
+  "reference_generation": "gs://fhs-data/joehanes/omicsmatic/references/ibd/47c93e09309fe0c6/ceu.vcf.gz#1796343290039445",
+  "genotype_sha256": "47c93e09309fe0c6c77ad4de9ebb1bd2584a7f510d3ff80f8a5618befeac0374",
+  "publisher_jar_sha256": "6b750f46f5557e8c5e2f612449d34510c14392d427632ee850de5e96e5d0c2e1",
+  "final_package_sha256": "c62f5248a971f560651a17491f623ebea729f6f97368142a330781bca7c14a8f",
+  "cases": {
+    "default": {
+      "options": {},
+      "upstream": {
+        "ibd": {
+          "rows": 304,
+          "sha256": "bda7feff8ab8c7c9317abef4b5f02d17edb7ceee4afe21b894b23da8378ca888",
+          "sorted_rows_sha256": "bda7feff8ab8c7c9317abef4b5f02d17edb7ceee4afe21b894b23da8378ca888"
+        },
+        "hbd": {
+          "rows": 21,
+          "sha256": "45b2b3740c0b613ac86ecf3676159a0b1a3a5b4004148d53579deeff4e7aaf8c",
+          "sorted_rows_sha256": "45b2b3740c0b613ac86ecf3676159a0b1a3a5b4004148d53579deeff4e7aaf8c"
+        },
+        "r2.filtered": {
+          "rows": 13025,
+          "sha256": "a162edf60c33e3be6f88eff3fa44460d758053198ed5f40777c6de6bcbfe410f",
+          "sorted_rows_sha256": "a162edf60c33e3be6f88eff3fa44460d758053198ed5f40777c6de6bcbfe410f"
+        }
+      },
+      "bundled": {
+        "ibd": {
+          "rows": 304,
+          "sha256": "bda7feff8ab8c7c9317abef4b5f02d17edb7ceee4afe21b894b23da8378ca888",
+          "sorted_rows_sha256": "bda7feff8ab8c7c9317abef4b5f02d17edb7ceee4afe21b894b23da8378ca888"
+        },
+        "hbd": {
+          "rows": 21,
+          "sha256": "45b2b3740c0b613ac86ecf3676159a0b1a3a5b4004148d53579deeff4e7aaf8c",
+          "sorted_rows_sha256": "45b2b3740c0b613ac86ecf3676159a0b1a3a5b4004148d53579deeff4e7aaf8c"
+        },
+        "r2.filtered": {
+          "rows": 13025,
+          "sha256": "a162edf60c33e3be6f88eff3fa44460d758053198ed5f40777c6de6bcbfe410f",
+          "sorted_rows_sha256": "a162edf60c33e3be6f88eff3fa44460d758053198ed5f40777c6de6bcbfe410f"
+        }
+      },
+      "data_and_ibd_statistics": [
+        "samples         :  99",
+        "  markers         :  110940",
+        "   >= minalleles  :  14445",
+        "   LD-thinned     :  1420  (1% of markers)",
+        "  segments/sample :  3.3",
+        "  mean IBD length :  0.31 Mb",
+        "  mean IBD depth  :  0.5"
+      ]
+    },
+    "exclude-strict": {
+      "options": {
+        "chrom": "22:20000000-21000000",
+        "threads": "2",
+        "ibd-lod": "2.5",
+        "ibd-trim": "0.25",
+        "exclude-samples": "samples.txt",
+        "exclude-markers": "markers.txt",
+        "error-max": "0.002",
+        "error-prop": "0.1",
+        "r2-window": "125",
+        "r2-max": "0.1",
+        "min-alleles": "4",
+        "debug": "true"
+      },
+      "upstream": {
+        "ibd": {
+          "rows": 367,
+          "sha256": "af745225b0b74e70bf0c6b070d492f03f74f9e52c95fba2889de552a80f3dc15",
+          "sorted_rows_sha256": "380aa3edceeebd54cc5e451ea94174702fe668584e0a89dd5a402526d0a61cad"
+        },
+        "hbd": {
+          "rows": 11,
+          "sha256": "5636abc6ed048f571363bbc3b67c3aeab4e6cf4cd8c42961dc5fbe89ceaa013b",
+          "sorted_rows_sha256": "5636abc6ed048f571363bbc3b67c3aeab4e6cf4cd8c42961dc5fbe89ceaa013b"
+        },
+        "r2.filtered": {
+          "rows": 1983,
+          "sha256": "88269f46f3c6c2662aa0b79f58b90df38800864dec0a73b7d91d42a04c410a11",
+          "sorted_rows_sha256": "88269f46f3c6c2662aa0b79f58b90df38800864dec0a73b7d91d42a04c410a11"
+        }
+      },
+      "bundled": {
+        "ibd": {
+          "rows": 367,
+          "sha256": "2af6e0c336945ab6ba1548f0425a2e3276e33ac195ad257605dd57ccc301d0f6",
+          "sorted_rows_sha256": "380aa3edceeebd54cc5e451ea94174702fe668584e0a89dd5a402526d0a61cad"
+        },
+        "hbd": {
+          "rows": 11,
+          "sha256": "5636abc6ed048f571363bbc3b67c3aeab4e6cf4cd8c42961dc5fbe89ceaa013b",
+          "sorted_rows_sha256": "5636abc6ed048f571363bbc3b67c3aeab4e6cf4cd8c42961dc5fbe89ceaa013b"
+        },
+        "r2.filtered": {
+          "rows": 1983,
+          "sha256": "88269f46f3c6c2662aa0b79f58b90df38800864dec0a73b7d91d42a04c410a11",
+          "sorted_rows_sha256": "88269f46f3c6c2662aa0b79f58b90df38800864dec0a73b7d91d42a04c410a11"
+        }
+      },
+      "data_and_ibd_statistics": [
+        "samples         :  97",
+        "  markers         :  21416",
+        "   >= minalleles  :  2288",
+        "   LD-thinned     :  305  (1% of markers)",
+        "  segments/sample :  3.9",
+        "  mean IBD length :  0.15 Mb",
+        "  mean IBD depth  :  1.6"
+      ]
+    },
+    "unpruned": {
+      "options": {
+        "chrom": "22:23000000-",
+        "threads": "2",
+        "r2-window": "0",
+        "r2-max": "1",
+        "min-alleles": "3"
+      },
+      "upstream": {
+        "ibd": {
+          "rows": 28120,
+          "sha256": "25c80731c8bbdb03a8fe668cf8391c57115280c6e8ce36813766569ebd942d45",
+          "sorted_rows_sha256": "d34c0f22a6fa29f1fe22ff02d10724b68e10c0a147dc82acf814d7337bc6b112"
+        },
+        "hbd": {
+          "rows": 998,
+          "sha256": "eb2d2c40cae4ecf2f1ed68eaf50ed8fe7b2a2fbb206b83fba7574be22ca405b6",
+          "sorted_rows_sha256": "eb2d2c40cae4ecf2f1ed68eaf50ed8fe7b2a2fbb206b83fba7574be22ca405b6"
+        },
+        "r2.filtered": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sorted_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "bundled": {
+        "ibd": {
+          "rows": 28120,
+          "sha256": "ff2b3d19998d3845288a5da7040d15da3614c98f78d1ba042d3839a3cba40bed",
+          "sorted_rows_sha256": "d34c0f22a6fa29f1fe22ff02d10724b68e10c0a147dc82acf814d7337bc6b112"
+        },
+        "hbd": {
+          "rows": 998,
+          "sha256": "eb2d2c40cae4ecf2f1ed68eaf50ed8fe7b2a2fbb206b83fba7574be22ca405b6",
+          "sorted_rows_sha256": "eb2d2c40cae4ecf2f1ed68eaf50ed8fe7b2a2fbb206b83fba7574be22ca405b6"
+        },
+        "r2.filtered": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sorted_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "data_and_ibd_statistics": [
+        "samples         :  99",
+        "  markers         :  36667",
+        "   >= minalleles  :  4180",
+        "   LD-thinned     :  4180  (11% of markers)",
+        "  segments/sample :  294.1",
+        "  mean IBD length :  0.06 Mb",
+        "  mean IBD depth  :  36.4"
+      ]
+    },
+    "null": {
+      "options": {
+        "chrom": "22:-21000000",
+        "ibd-lod": "1000000"
+      },
+      "upstream": {
+        "ibd": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sorted_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hbd": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sorted_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "r2.filtered": {
+          "rows": 2317,
+          "sha256": "a347df66d006558697ff5a72523a667e5d1023429c8bef0513f6558658e5f66f",
+          "sorted_rows_sha256": "a347df66d006558697ff5a72523a667e5d1023429c8bef0513f6558658e5f66f"
+        }
+      },
+      "bundled": {
+        "ibd": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sorted_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hbd": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sorted_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "r2.filtered": {
+          "rows": 2317,
+          "sha256": "a347df66d006558697ff5a72523a667e5d1023429c8bef0513f6558658e5f66f",
+          "sorted_rows_sha256": "a347df66d006558697ff5a72523a667e5d1023429c8bef0513f6558658e5f66f"
+        }
+      },
+      "data_and_ibd_statistics": [
+        "samples         :  99",
+        "  markers         :  21418",
+        "   >= minalleles  :  2642",
+        "   LD-thinned     :  325  (2% of markers)",
+        "  segments/sample :  0.0",
+        "  mean IBD length :  0.00 Mb",
+        "  mean IBD depth  :  0.0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "reusable_public_references": [
+    {
+      "source": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/1kGP.3202_samples.pedigree_info.txt",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ibdseq/validation-1000g/pedigree.txt",
+      "generation": "1796759031407903",
+      "bytes": 52119,
+      "sha256": "0f9cfcbadf85fc10a39af88a969c1ae46c8c8efa15f7d5288ef59be82a7a20f9",
+      "full_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ibdseq/validation-1000g/pedigree.txt#1796759031407903",
+        "pedigree.txt"
+      ]
+    },
+    {
+      "source": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/working/20201028_3202_raw_GT_with_annot/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr22.recalibrated_variants.vcf.gz.tbi",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ibdseq/validation-1000g/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr22.recalibrated_variants.vcf.gz.tbi",
+      "generation": "1796759031534198",
+      "bytes": 42621,
+      "sha256": "9c85ec973e178019979c6c8788889cb711adaf66913d79dcb050bda568357817",
+      "full_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ibdseq/validation-1000g/20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr22.recalibrated_variants.vcf.gz.tbi#1796759031534198",
+        "20201028_CCDG_14151_B01_GRM_WGS_2020-08-05_chr22.recalibrated_variants.vcf.gz.tbi"
+      ]
+    }
+  ],
+  "measured_genotype_recovery": "Restore the participant-level panel and scientific comparison files from the private verified archive in REVIEW-RETENTION.json."
+}
