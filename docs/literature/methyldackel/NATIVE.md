@@ -40,6 +40,8 @@ In an upstream 0.5.2 control, one valid human CpG followed by an unknown contig 
 
 ## Comparison using measured human WGBS
 
-Across two BWA-meth human WGBS inputs, 103,708 distinct single-cytosine calls were submitted separately by context and again as a combined file. The eight native merged bedGraphs reproduced every byte of 205,980 original MethylDackel data rows. Both mixed-context files had genomic positions emitted out of order and the native command warned in each case. [Eight original comparisons](NATIVE-COMPARISON.json) · [Human alignment provenance](../bwa-meth/ORIGINAL.md)
+Across two BWA-meth human WGBS inputs, 103,708 distinct single-cytosine calls were submitted separately by context and again as a combined file. The eight native merged bedGraphs reproduced every byte of 205,980 original MethylDackel data rows. A separate comparison against the original alignment-based `extract --mergeContext` command reproduced all 102,990 CpG, CHG and CHH data rows across six context-specific files. The two operations supply different track description headers. [Integrated extraction comparison](NATIVE-INTEGRATED.json)
+
+Both mixed-context files had genomic positions emitted out of order and the native command warned in each case. [Eight original comparisons](NATIVE-COMPARISON.json) · [Human alignment provenance](../bwa-meth/ORIGINAL.md)
 
 BEDTools 2.31.1 supplied independent interval overlaps for both single-cytosine and merged inputs. At minimum depths 1, 3 and 31, twelve profiles covered 156 intervals. The native output matched the reference counts for all of them, including 94 intervals with zero eligible depth. All 186 defined rate cells agreed to 2.23 × 10⁻¹⁶. The original and merged counts, interval definitions and verified regional results are retained on the authorized results host. [Rate comparisons](NATIVE-COMPARISON.json) · [Verified private archive](NATIVE-RETENTION.json)
