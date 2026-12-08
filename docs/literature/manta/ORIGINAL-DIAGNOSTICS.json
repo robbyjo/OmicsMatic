@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "jar_sha256": "34b54c3e5b4c62aa73fcec451ba4910b7215f2bcd2ac3e4bd20c210ff6ea3b07",
+  "profiles": [
+    {
+      "profile": "absent-source",
+      "exit": 3,
+      "action": "set --config-manta",
+      "no_partial_results": true
+    },
+    {
+      "profile": "python3",
+      "exit": 3,
+      "action": "Python 2.7 interpreter",
+      "no_partial_results": true
+    },
+    {
+      "profile": "missing-bai",
+      "exit": 3,
+      "action": "samtools index",
+      "no_partial_results": true
+    },
+    {
+      "profile": "missing-tabix",
+      "exit": 3,
+      "action": "tabix -p bed",
+      "no_partial_results": true
+    },
+    {
+      "profile": "out-of-range",
+      "exit": 2,
+      "action": "Out-of-bounds",
+      "no_partial_results": true
+    },
+    {
+      "profile": "incomplete-dictionary",
+      "exit": 2,
+      "action": "complete matching alignment dictionary and FASTA",
+      "no_partial_results": true
+    },
+    {
+      "profile": "timeout",
+      "exit": 2,
+      "action": "exceeded --timeout-seconds",
+      "no_partial_results": true
+    }
+  ],
+  "remaining_owned_analysis_processes": 0
+}
