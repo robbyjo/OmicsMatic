@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "catalog_publication": "23e36a639968f318b8fb02a5c90e1661ad572b5f",
+  "receipts": [
+    {
+      "receipt": "CLEANUP-WINDOWS.json",
+      "sha256": "62c77ec03c116c12d59f90f14b8951e189212319f5f250f14f245a751233131b",
+      "free_space_change_bytes": {
+        "windows_d": 875462656,
+        "windows_c": -688128
+      }
+    },
+    {
+      "receipt": "ORIGINAL-WINDOWS-CLEANUP.json",
+      "sha256": "40acbece72fd0b73bc78395dedbbe75d236f8db6cadfeb26511ffb5328af81ef",
+      "free_space_change_bytes": {
+        "windows_d": 511045632,
+        "windows_c": 319488
+      }
+    },
+    {
+      "receipt": "NATIVE-CLEANUP.json",
+      "sha256": "077498d648ea16eac07c5fee46038b0a804936edae63d04ebe84b4c19bdf295d",
+      "free_space_change_bytes": {
+        "linux": 491352064
+      }
+    },
+    {
+      "receipt": "ORIGINAL-CLEANUP.json",
+      "sha256": "f830f95b942db01d70a8c7cde177de064346e983c4765d787a161a29472c1a56",
+      "free_space_change_bytes": {
+        "linux": 7458816
+      }
+    },
+    {
+      "receipt": "REVIEW-CLEANUP.json",
+      "sha256": "67ed4fdc7f4ac8cdbe96969486efb00b920cd568d5f61c537310636b978aa6a4",
+      "free_space_change_bytes": {
+        "linux": 8077312
+      }
+    },
+    {
+      "receipt": "STUDY-CLEANUP.json",
+      "sha256": "fb82bdb98cca3b65fde7673e00c208a477d07bcb95f12cbe0c00114c1df3a4ae",
+      "free_space_change_bytes": {
+        "linux": 169230336
+      }
+    },
+    {
+      "receipt": "STUDY-WINDOWS-CLEANUP.json",
+      "sha256": "931e317ff7d5a0b1356a4bf397cb1164cc504e0c7a84ee14da7fcb7309f3f20b",
+      "free_space_change_bytes": {
+        "windows_d": 73728
+      }
+    },
+    {
+      "receipt": "BROWSER-CLEANUP.json",
+      "sha256": "1872c00d47fe31e3e6ee4a73e456c31022f989ac6c8021cedde1155432a2b614",
+      "free_space_change_bytes": {
+        "windows_d": 11653120
+      }
+    }
+  ],
+  "net_free_space_change_bytes": {
+    "windows_c": -368640,
+    "windows_d": 1398235136,
+    "linux": 676118528
+  },
+  "total_free_space_change_bytes": 2073985024,
+  "measurement": "Sum of separate before/after filesystem observations. Concurrent unrelated filesystem changes can affect individual observations.",
+  "scientific_archive_members": {
+    "NATIVE-RETENTION.json": 61,
+    "ORIGINAL-RETENTION.json": 50,
+    "REVIEW-RETENTION.json": 63,
+    "STUDY-PRIVATE-RETENTION.json": 46
+  },
+  "protected_primary_edits": 310,
+  "protected_worktrees": 7,
+  "recovery": "Build the Java implementation at e443e90ab69b9d5b796b8480f8baf2dae8f6d095. Follow the linked private retention and GCS reference receipts in the command and paper guides for data restoration."
+}
