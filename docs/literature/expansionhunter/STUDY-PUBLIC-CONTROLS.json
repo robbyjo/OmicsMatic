@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "public_samples": 91,
+  "IGSR_stratified_samples": 52,
+  "stratified_populations": 26,
+  "complete_HPRC_alleles": 87,
+  "HPRC_donors_with_any_haplotype": 44,
+  "HPRC_donors_with_both_haplotypes": 43,
+  "HPRC_donors_absent_from_IGSR_indices": 5,
+  "matched_diploid_donors": 39,
+  "matched_diploid_both_lengths_exact": 38,
+  "matched_alleles_multiset": 77,
+  "matched_allele_denominator": 78,
+  "public_panel_genotypes": {
+    "14/21": 1,
+    "15/21": 1,
+    "18/21": 2,
+    "19/20": 1,
+    "19/21": 1,
+    "19/23": 1,
+    "20/20": 3,
+    "20/21": 12,
+    "20/22": 1,
+    "21/21": 53,
+    "21/22": 8,
+    "21/23": 6,
+    "21/24": 1
+  },
+  "HPRC_haplotype_lengths": {
+    "20": 12,
+    "21": 72,
+    "22": 1,
+    "23": 2
+  },
+  "HPRC_alleles_with_non_GGC": 87,
+  "coverage_range": [
+    30.64864864864865,
+    51.729729729729726
+  ],
+  "anchored_supported_alleles_per_sample": {
+    "1": 2,
+    "2": 89
+  },
+  "source_QC_totals": {
+    "retained_alignments": 461178,
+    "excluded_other_chromosome_mates": 4598,
+    "reads": 912,
+    "fragments": 911,
+    "conflicting": 0
+  },
+  "discordances": [
+    {
+      "caller": "18/21",
+      "assembly": "21/21",
+      "ci": "18-18/21-21",
+      "caller_spanning": "(18, 16), (21, 14)",
+      "anchored_fragment_lengths": {
+        "18": 10,
+        "21": 8
+      }
+    }
+  ],
+  "assembly_source": {
+    "url": "https://hgdownload.soe.ucsc.edu/gbdb/hg38/hprc/cactus90way/chr16.maf",
+    "range_start": 5798875796,
+    "range_end": 5799041612,
+    "total_source_bytes": 7469828748,
+    "bytes": 165817,
+    "sha256": "28e9abad9152c68dfe6e28503bebe7de9fccd34d80a4ae9bc928f9f9610b14bb",
+    "downloaded_search_bytes": 8912897,
+    "search_ranges": 16,
+    "alignment_blocks": 2,
+    "source_contigs_in_union": 90,
+    "source_contigs_in_all_blocks": 90,
+    "discontinuous_haplotypes": 1,
+    "retrieved_contig_rows": 89,
+    "eligible_distinct_labels": 89,
+    "duplicate_eligible_labels": 0,
+    "excluded": [],
+    "reference_start": 72787039,
+    "reference_end": 72788666,
+    "p179_left": 72787694,
+    "p179_right": 72787757,
+    "label_source": "https://raw.githubusercontent.com/ucscGenomeBrowser/kent/85c13aa7f060fc28a602ad4bc49bae817317bea0/src/hg/makeDb/trackDb/human/hg38/trackDb.hprc90way.ra",
+    "label_sha256": "cb554bfde8adfba63592fb40d4785bdf52b014b4595af923eb05a8468ed8ca3c"
+  },
+  "scope": "External concordance only. The publication reports 27 HPRC controls in aggregate without a donor list. This analysis includes no known expanded case.",
+  "S5_interruption_count_signature_comparison": {
+    "published_classes": 27,
+    "unique_count_signatures": 23,
+    "assembly_alleles_tested": 87,
+    "present_in_S5": 86,
+    "absent_from_S5": 1,
+    "scope": "Counts the same length and four interruption-copy columns. Different positions can have identical count signatures; this establishes no sequence identity."
+  }
+}
