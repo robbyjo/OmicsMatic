@@ -1,3 +1,17 @@
+# ExpansionHunter repeat genotyping and read-support review
+
+250 papers · 586 named tools · 365 validated families (126 native, 239 upstream) · 3,010 of 3,010 uses reviewed · 200 missing labels.
+
+ExpansionHunter genotypes known repeats and nearby small variants from aligned reads and a locus catalog. The original 5.0.0 release supplies graph-based genotyping. Three native Java commands review existing JSON or VCF genotypes, estimate neighboring small-variant genotypes from read counts and summarize repeat-class counts. The P179 Table S5 analysis reproduces all 27 printed percentages with its caption denominator. Using the study catalog on 91 public samples reproduced all original JSON and VCF genotype records. Both allele lengths matched the independent haplotype assemblies in 38 of 39 directly comparable donors. In independent public human data, all 865,549 repeat genotypes and 8,978,991 read-support histogram bins matched the original ExpansionHunter JSON. The records included 18,499 haploid calls and 3,023 no-calls. Among comparable genotypes, exact agreement with independent assemblies ranged from 80.9% to 96.9% across the three benchmarks. The supplement provides the study catalogs. Access to individual sequencing data usually requires Swedish ethical approval. Table S5 lists 2,299 alleles in 27 repeat classes although its caption reports 2,300 alleles.
+
+**Warnings and required actions**
+
+For original genotyping, supply the 5.0.0 executable, matching catalog and indexed FASTA, and alignments from the same assembly. Seeking mode needs coordinate-sorted alignments and an index named alongside the full alignment filename. Streaming accepts unindexed reads. Select the sample sex explicitly. Check caller.log for missing mates, unpaired reads, unsummarized STR alignments and HTSlib warnings. Regional alignments can omit distant mates. Use the complete alignment and inspect affected loci and reference coordinates. Use the source JSON for read-support histograms and reported ploidy. Use the VCF for the site FILTER and inspect no-calls, incomplete genotypes and low depth before interpretation. For ZFHX3 size estimates, use the published catalog without a forced AGT interruption. The study showed that forcing an interruption can mis-size uninterrupted expanded alleles. For Table S5 use the reported denominator of 2,300 and retain the one-allele shortfall. SKIP3 identifies a missing prerequisite. FAIL2 identifies invalid input or an unsuccessful operation. Follow the named corrective action in WARNINGS.md.
+
+[Command and comparison results](../../literature/expansionhunter/README.md)
+
+---
+
 # Manta structural-variant calling and junction review
 
 250 papers · 586 named tools · 364 validated families (126 native, 238 upstream) · 3,010 of 3,010 uses reviewed · 201 missing labels.
@@ -7068,7 +7082,7 @@ American Journal of Human Genetics · 2023-11-29 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | Beagle | Phased the two family VCF datasets with the 1000 Genomes reference panel before a separate hap-ibd IBD analysis. | Subjects and methods / Genetic analysis |
 | Ensembl VEP | VEP109 annotated SNVs before a reported minor-allele-frequency filter. | Subjects and methods / Genetic analysis |
-| ExpansionHunter | ExpansionHunter tested known ataxia repeats. After the de novo search identified a ZFHX3 candidate, the authors added it to the targeted catalog, reran ExpansionHunter, and examined repeat structure in additional clinical and Swedish reference datasets. | Subjects and methods / Genetic analysis |
+| ExpansionHunter | Used ExpansionHunter 5.0.0 to genotype known ataxia repeat loci from short-read genomes, including FGF14 and NOTCH2NLC, and examined the ZFHX3 GGC repeat in families and in a population cohort. The authors also used REViewer for visual inspection and ExpansionHunter Denovo 0.9.0 for discovery. | Subjects and methods / Genetic analysis |
 | ExpansionHunter Denovo | ExpansionHunter Denovo screened for expansions outside the known disease loci. The authors intersected candidates with shared genomic segments and manually curated them, identifying the ZFHX3 trinucleotide repeat for targeted confirmation. | Subjects and methods / Genetic analysis |
 | GATK | Received small-variant files from sequencing cores or called them from supplied BAMs using GATK. Also applied the Broad CNV workflow to 1-kb GRCh37 genomic intervals. | Subjects and methods / Genetic analysis |
 | hap-ibd | Called shared haplotype segments after Beagle phasing. Supplementary Table S1 gives five nested family sets with increasingly short seeds and output lengths to narrow the shared chromosome 16 interval. | Subjects and methods / Genetic analysis |

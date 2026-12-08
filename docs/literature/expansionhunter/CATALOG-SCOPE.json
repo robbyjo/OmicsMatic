@@ -1,0 +1,77 @@
+{
+  "evidence_commit": "aa7cb2e41e9e8a53ffdf2607e65591d986d2ab9c",
+  "evidence_sha256": {
+    "BUILD.json": "bd30bf8288ff336b8a28a11f2ac1505bd440cf0e8d44b39f7dbfd68a84b0a650",
+    "MODEL-RECOVERY.json": "ddbbdfff0766e87e2d45ee7a1e641161adedb0600ff511a45605bfcf4f8716d4",
+    "MODEL-VALIDATION.json": "cb1fcdbf766707aa5f04ae51c61ce9cf5fb122afb14c37fe83f86d71b27dc2d8",
+    "NATIVE.md": "b787a4c1b4032386c0d99795e2741c80a65783596cac9ef6dd3f45e31df3bc6b",
+    "ORIGINAL-COMPARISON.json": "3ffefdf21432dca7bb539933b9d8dcb4bf1ba7c2536a9fe488ba2e855b55c822",
+    "ORIGINAL-DIAGNOSTICS.json": "fc4e4671774f00e8772e92216ec3d2d6ce8e40ab074104bcb83d92a2a2d60f4f",
+    "ORIGINAL-NATIVE-SMALL.json": "e7189e798ce24baa7c45e5898deaf43e50dd03754d82db4b6dc20d5eb1dc2cac",
+    "ORIGINAL-REFERENCES.json": "7df934d1cd6f6cc7b0b380d138728f6e343c09edcf17ac72e5d7af47fba6c107",
+    "ORIGINAL-RETENTION.json": "d5830292dcc7983832b80859cf50aed272a629fe3aadb82542b4d7cd931a668f",
+    "ORIGINAL-RUNTIME.json": "ad7ea81b8a32081501d2421e222c419722b2e6cda2a80ed8b011c55551db4528",
+    "ORIGINAL.md": "f3833c82e7ede79265677d9d66f00aec64bd29e8c823945069776b89e9d1b0d1",
+    "PAPERS.md": "c95d8d9d2524804a4fa6b0a533f321438625558925349970f028f1fb501511ed",
+    "README.md": "77b67d0393cf2fb326fd507bc5ba0c66cf9edfac4d580e428c1945838d44722b",
+    "REVIEW-PACKAGE.json": "9e8aac477df220ecfa40d4a61033015c32f2b27e28e2db6864ccbe300f371957",
+    "REVIEW-REFERENCES.json": "8f2244863bb2365626d3b255a7a22b96bd24251d63c202c6b3d3e79987bd4679",
+    "REVIEW-RETENTION.json": "2e5b9ca7fe2391c08a802606e2b8dac4bd00d4d2b46f8b00936be5ee7bba1f2a",
+    "REVIEW-SOURCE.json": "8e08b9aa1e92de6aa82b567b7088a15ce99fae7c8a7e2f0341c16f5abcfb069f",
+    "REVIEW-SOURCES.json": "bd45283c55ec83de9bd2e665b56680d1a686607533576650b09352d29b639f75",
+    "REVIEW-TRUTH.json": "8169edfb241dbfd1c946e178f234c29167b6de0bcacf7b8acc16c706c64969db",
+    "REVIEW.md": "ff9339f1dd8c5c10a1675cfa4a832850a3a5cbed249df534fe9e8eaa041ba126",
+    "SOURCE-ROLES.json": "da9c49e20b0fee2b9def8a0f240a46942a34c094d276947dfd54d6017d1d749c",
+    "STUDY-NATIVE.json": "edc25e6da4a415818acd759c773bd010c522579567e957d17187b190d09c6f5d",
+    "STUDY-PRIVATE-RETENTION.json": "2cf00228f33c1e86b874f1bcf04d1e44e6b4408418bcd89d2ed860e4850bbc61",
+    "STUDY-PUBLIC-CONTROLS.json": "0e011c21e7c9489703ef006d68688dfdd42e5cfb896aca13dc92ae8206d2b038",
+    "STUDY-PUBLISHED.json": "b4be6636a511dc33402b06b374a663ef668c9e378c054394a79d18673d8b24fc",
+    "STUDY-REFERENCES.json": "0af1a3064e15e8ed02fd011282c9923f7e1b4cbb973483cada92a9d1a4105176"
+  },
+  "source_commit": "21a9d0fd86c618aae7b616284c229d62a9e24637",
+  "jar_sha256": "75c4ab46f711414ec1bfa8c6d6532ffaf62b7b9ab403a1adf6de0e740035305b",
+  "jar_bytes": 253312134,
+  "public_commands": [
+    "expansionhunter original-genotype",
+    "expansionhunter review-genotypes",
+    "expansionhunter small-genotype",
+    "expansionhunter repeat-spectrum"
+  ],
+  "native_commands": [
+    "expansionhunter review-genotypes",
+    "expansionhunter small-genotype",
+    "expansionhunter repeat-spectrum"
+  ],
+  "upstream_commands": [
+    "expansionhunter original-genotype"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3010,
+    "reviewed_uses": 3010,
+    "pending_uses": 0,
+    "scoped_families": 365,
+    "native": 126,
+    "upstream": 239,
+    "missing_labels": 200,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "425aec1f4551318905025b91d4f2ef944a19efd0",
+  "status": "upstream-adapter-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P179"
+  ],
+  "new_observations": 0,
+  "newly_reviewed_paper_uses": [],
+  "implementation_scope": "ExpansionHunter genotypes known repeats and nearby small variants from aligned reads and a locus catalog. The original 5.0.0 release supplies graph-based genotyping. Three native Java commands review existing JSON or VCF genotypes, estimate neighboring small-variant genotypes from read counts and summarize repeat-class counts.",
+  "required_actions": "For original genotyping, supply the 5.0.0 executable, matching catalog and indexed FASTA, and alignments from the same assembly. Seeking mode needs coordinate-sorted alignments and an index named alongside the full alignment filename. Streaming accepts unindexed reads. Select the sample sex explicitly. Check caller.log for missing mates, unpaired reads, unsummarized STR alignments and HTSlib warnings. Regional alignments can omit distant mates. Use the complete alignment and inspect affected loci and reference coordinates. Use the source JSON for read-support histograms and reported ploidy. Use the VCF for the site FILTER and inspect no-calls, incomplete genotypes and low depth before interpretation. For ZFHX3 size estimates, use the published catalog without a forced AGT interruption. The study showed that forcing an interruption can mis-size uninterrupted expanded alleles. For Table S5 use the reported denominator of 2,300 and retain the one-allele shortfall. SKIP3 identifies a missing prerequisite. FAIL2 identifies invalid input or an unsuccessful operation. Follow the named corrective action in WARNINGS.md.",
+  "paper_notes": {
+    "P179": "The supplement provides the study catalogs. Access to individual sequencing data usually requires Swedish ethical approval. Table S5 lists 2,299 alleles in 27 repeat classes although its caption reports 2,300 alleles."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1
+}
