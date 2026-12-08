@@ -1,6 +1,6 @@
 # metilene methylation analysis
 
-OmicsMatic supports seven metilene operations for differential methylation in two sample groups. The KDM2A paper used metilene on whole-genome bisulfite sequencing to discover regions with differential CpG methylation. Its supplement provides 598 selected regions. [KDM2A study analysis and evidence](PAPERS.md)
+OmicsMatic supports seven metilene operations for differential methylation in two sample groups. The KDM2A paper used metilene on targeted enzymatic methylation sequencing of blood to discover regions with differential CpG methylation. Its supplement provides 598 selected regions. [KDM2A study analysis and evidence](PAPERS.md)
 
 | Command after `metilene` | What it does | Requirements |
 |---|---|---|
