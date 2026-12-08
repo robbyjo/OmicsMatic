@@ -13,7 +13,28 @@ final class SpageRandomizedPca {
 
     record Result(RealMatrix loadings, double[] singularValues) {}
 
+    private record Factors(RealMatrix q, SingularValueDecomposition svd, boolean transposed) {}
+
     static Result fit(RealMatrix centered, int k, SpageRandomState random) {
+        Factors f = decompose(centered, k, random);
+        RealMatrix basis = f.transposed ? f.q.multiply(f.svd.getU()) : f.svd.getV();
+        return new Result(basis.getSubMatrix(0, basis.getRowDimension()-1, 0, k-1), f.svd.getSingularValues());
+    }
+
+    /** sklearn PCA.fit_transform returns U times S, including for approximate SVDs. */
+    static double[][] scores(RealMatrix centered, int k, SpageRandomState random) {
+        Factors f = decompose(centered, k, random);
+        RealMatrix u = f.transposed ? f.svd.getV() : f.q.multiply(f.svd.getU());
+        return scaledScores(u, f.svd.getSingularValues(), k);
+    }
+
+    static double[][] scaledScores(RealMatrix u, double[] singular, int k) {
+        double[][] result = u.getSubMatrix(0, u.getRowDimension()-1, 0, k-1).getData();
+        for (double[] row : result) for (int j=0; j<k; j++) row[j] *= singular[j];
+        return result;
+    }
+
+    private static Factors decompose(RealMatrix centered, int k, SpageRandomState random) {
         boolean transpose = centered.getRowDimension() < centered.getColumnDimension();
         RealMatrix a = transpose ? centered.transpose() : centered;
         RealMatrix at = a.transpose();
@@ -28,8 +49,7 @@ final class SpageRandomizedPca {
         }
         q = thinQ(a.multiply(q));
         var svd = new SingularValueDecomposition(q.transpose().multiply(a));
-        RealMatrix basis = transpose ? q.multiply(svd.getU()) : svd.getV();
-        return new Result(basis.getSubMatrix(0, basis.getRowDimension()-1, 0, k-1), svd.getSingularValues());
+        return new Factors(q, svd, transpose);
     }
 
     /** P L from partial-pivot LU, including scipy's rectangular shapes. */

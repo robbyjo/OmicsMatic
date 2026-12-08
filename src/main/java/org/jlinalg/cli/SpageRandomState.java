@@ -67,7 +67,16 @@ final class SpageRandomState {
         return y ^ (y >>> 18);
     }
 
-    private double uniform() {
+    /** NumPy RandomState.randint(upper), using masked interval sampling. */
+    int below(int upper) {
+        if (upper < 1) throw new IllegalArgumentException("Empty random index range");
+        if (upper == 1) return 0;
+        int mask = -1 >>> Integer.numberOfLeadingZeros(upper-1), value;
+        do {value = nextInt() & mask;} while (value >= upper);
+        return value;
+    }
+
+    double uniform() {
         long a = nextInt() >>> 5, b = nextInt() >>> 6;
         return (a * 67108864.0 + b) / 9007199254740992.0;
     }
