@@ -1,0 +1,265 @@
+{
+  "status": "PASS",
+  "publication": "10.1038/s41467-024-51584-3",
+  "input_data": "10.5281/zenodo.8180604",
+  "authors_code": "e91a408d7c9994241dc96040edb228ca8659028d",
+  "observed_metrics": {
+    "SIRV": {
+      "correct_SIRVs": 68,
+      "reduced_SIRVs": 44,
+      "over_SIRVs": 100,
+      "correct_total_ids": 160,
+      "correct_multi_exon_chains": 59,
+      "reduced_multi_exon_chains": 37,
+      "prediction_chains": 43,
+      "classes": {
+        "TP": 39,
+        "TP_KNOWN": 32,
+        "TP_NOVEL": 7,
+        "FP": 4,
+        "FN": 20,
+        "FN_KNOWN": 5,
+        "FN_NOVEL": 15
+      },
+      "using_correct_and_ERCC_ids_weighted_TPM": 0.9861620048310138
+    },
+    "sequin": {
+      "known_concentrations": 160,
+      "scores": {
+        "mix_A": {
+          "corr_spearman": 0.968196073791566,
+          "mean_rel_diff": 0.7428685675932742,
+          "positive_calls": 147
+        },
+        "mix_B": {
+          "corr_spearman": 0.9774797896427324,
+          "mean_rel_diff": 0.7829530705411567,
+          "positive_calls": 142
+        },
+        "both": {
+          "corr_spearman": 0.9728282054983918,
+          "mean_rel_diff": 0.7629108190672155
+        }
+      }
+    },
+    "GM12878": {
+      "original_universe": 99624,
+      "illumina_TPM_strictly_above_one": 20531,
+      "pacbio_positive": 12047,
+      "ONT_positive": 16807,
+      "correlations": {
+        "pacbio_illumina": 0.458161670074709,
+        "ont_illumina": 0.5701698485531185,
+        "pacbio_ont": 0.6501201846492337
+      },
+      "interpretation": "Cross-platform concordance on the same cell line; Illumina abundances are an experimental comparator."
+    }
+  },
+  "comparisons": [
+    {
+      "field": "S3c-Precision",
+      "value": 0.9069767441860465,
+      "published": 0.9069767441860465,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3c-Recall",
+      "value": 0.6610169491525424,
+      "published": 0.6610169491525424,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3c-F1",
+      "value": 0.7647058823529411,
+      "published": 0.7647058823529411,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3d-TP_KNOWN",
+      "value": 32,
+      "published": 32.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3d-TP_NOVEL",
+      "value": 7,
+      "published": 7.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3d-FN_KNOWN",
+      "value": 5,
+      "published": 5.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3d-FN_NOVEL",
+      "value": 15,
+      "published": 15.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3d-FP",
+      "value": 4,
+      "published": 4.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "SIRV-rendered-TP",
+      "value": 39,
+      "published": 39.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "SIRV-rendered-TP_KNOWN",
+      "value": 32,
+      "published": 32.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "SIRV-rendered-TP_NOVEL",
+      "value": 7,
+      "published": 7.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "SIRV-rendered-FN",
+      "value": 20,
+      "published": 20.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "SIRV-rendered-FN_KNOWN",
+      "value": 5,
+      "published": 5.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "SIRV-rendered-FN_NOVEL",
+      "value": 15,
+      "published": 15.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "SIRV-rendered-FP",
+      "value": 4,
+      "published": 4.0,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3e-correct-annotation-TPM-fraction",
+      "value": 0.9861620048310138,
+      "published": 0.9861620048310138,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3b-mix_A-corr_spearman",
+      "value": 0.968196073791566,
+      "published": 0.9681960737915659,
+      "difference": 1.1102230246251565e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3b-mix_A-mean_rel_diff",
+      "value": 0.7428685675932742,
+      "published": 0.7428685675932742,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3b-mix_B-corr_spearman",
+      "value": 0.9774797896427324,
+      "published": 0.9774797896427321,
+      "difference": 3.3306690738754696e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "S3b-mix_B-mean_rel_diff",
+      "value": 0.7829530705411567,
+      "published": 0.7829530705411567,
+      "difference": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "field": "sequin-rendered-mix_A-corr_spearman",
+      "value": 0.968196073791566,
+      "published": 0.9681961,
+      "difference": 2.620843397860284e-08,
+      "tolerance": 5.1e-08
+    },
+    {
+      "field": "sequin-rendered-mix_B-corr_spearman",
+      "value": 0.9774797896427324,
+      "published": 0.9774798,
+      "difference": 1.0357267599125919e-08,
+      "tolerance": 5.1e-08
+    },
+    {
+      "field": "sequin-rendered-both-corr_spearman",
+      "value": 0.9728282054983918,
+      "published": 0.9728282,
+      "difference": 5.498391741909359e-09,
+      "tolerance": 5.1e-08
+    },
+    {
+      "field": "sequin-rendered-mix_A-mean_rel_diff",
+      "value": 0.7428685675932742,
+      "published": 0.7428686,
+      "difference": 3.240672574733594e-08,
+      "tolerance": 5.1e-08
+    },
+    {
+      "field": "sequin-rendered-mix_B-mean_rel_diff",
+      "value": 0.7829530705411567,
+      "published": 0.7829531,
+      "difference": 2.945884325367132e-08,
+      "tolerance": 5.1e-08
+    },
+    {
+      "field": "sequin-rendered-both-mean_rel_diff",
+      "value": 0.7629108190672155,
+      "published": 0.7629108,
+      "difference": 1.9067215473178578e-08,
+      "tolerance": 5.1e-08
+    },
+    {
+      "field": "GM12878-rendered-pacbio_illumina",
+      "value": 0.458161670074709,
+      "published": 0.4581617,
+      "difference": 2.99252910229697e-08,
+      "tolerance": 5.1e-08
+    },
+    {
+      "field": "GM12878-rendered-ont_illumina",
+      "value": 0.5701698485531185,
+      "published": 0.5701698,
+      "difference": 4.855311852569599e-08,
+      "tolerance": 5.1e-08
+    },
+    {
+      "field": "GM12878-rendered-pacbio_ont",
+      "value": 0.6501201846492337,
+      "published": 0.6501202,
+      "difference": 1.5350766324750964e-08,
+      "tolerance": 5.1e-08
+    }
+  ],
+  "total_published_comparisons": 29,
+  "all_within_reported_precision": true
+}
