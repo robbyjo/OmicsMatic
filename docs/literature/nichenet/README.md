@@ -32,6 +32,12 @@ omicsmatic nichenet activity --model ligand-target.tsv.gz --geneset receiver-mar
 
 `omicsmatic nichenet original --help` lists the options for the upstream nichenetr 2.2.0 package. Supply the same gene set, background and ligand list. This command also accepts the original model and network RDS files. Use `--rscript` and `--r-library` for a separately installed R and package library. [Original runtime and validation](ORIGINAL.md)
 
+## What was verified
+
+On public healthy human blood data, two cell-type comparisons supplied 41 and 35 candidate ligands. Across four choices of ranking metric, native Java reproduced every upstream rank, 485 target-link rows and 116 receptor-link rows. The largest absolute difference in any activity score was 1.34 × 10⁻¹⁵. The direct R analysis used a human model with 33,354 target genes and 1,226 ligands. The native benchmark retained every target and the union of 51 measured candidate ligand columns. [Numerical comparisons](NATIVE-COMPARISON.json) · [Tested Java and R sources](BUILD.json)
+
+Independent counts from the measured 2,638-cell matrix confirmed detection frequencies for 11,505 genes. With a 10% threshold, 1,573 genes qualified in 342 B cells, 1,923 in 480 CD14-positive monocytes, and 1,798 when both populations were pooled. The dense and sparse B-cell inputs gave identical classifications. [Observed-data checks](NATIVE-COMPARISON.json) · [Result recovery](NATIVE-RETENTION.json)
+
 ## Warnings and recovery
 
 **Exit 3 means the analysis was skipped.** Restore the named input file or install the required R runtime and select its location. **Exit 2 means the analysis failed.** Check the reported input, flags, model dimensions and identifier matches. Activity requires both classes and at least three modeled observations. Inspect `WARNINGS.md` and `analysis-status.json` in the run directory and retry in a new directory. Completed runs can also carry warnings for unmapped genes, undefined Pearson values or empty link sets.

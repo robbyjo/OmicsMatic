@@ -1,0 +1,202 @@
+{
+  "status": "PASS",
+  "jar_sha256": "e50f1a152342d5a673ae9fe81e39bf2ecfcddd79528aed0e3679216725718fa8",
+  "dataset": "Healthy human peripheral blood (PBMC3k), measured B-cell, monocyte and T-cell populations",
+  "expression": {
+    "status": "PASS",
+    "jar_sha256": "e50f1a152342d5a673ae9fe81e39bf2ecfcddd79528aed0e3679216725718fa8",
+    "source_sha256": "40d18d8800af05091aaeabde523e5fd93efa77e6399149ea063960396f5048b9",
+    "source": "Healthy human PBMC3k, layers/raw, supplied Louvain cell-type annotations",
+    "shape": [
+      2638,
+      11505
+    ],
+    "nonzero_cells_by_genes": 2076576,
+    "threshold": 0.1,
+    "checks": [
+      {
+        "cell_types": [
+          "B cells"
+        ],
+        "format": "sparse",
+        "selected_cells": 342,
+        "genes": 11505,
+        "expressed": 1573
+      },
+      {
+        "cell_types": [
+          "B cells"
+        ],
+        "format": "dense",
+        "selected_cells": 342,
+        "genes": 11505,
+        "expressed": 1573
+      },
+      {
+        "cell_types": [
+          "CD14+ Monocytes"
+        ],
+        "format": "sparse",
+        "selected_cells": 480,
+        "genes": 11505,
+        "expressed": 1923
+      },
+      {
+        "cell_types": [
+          "B cells",
+          "CD14+ Monocytes"
+        ],
+        "format": "sparse",
+        "selected_cells": 822,
+        "genes": 11505,
+        "expressed": 1798
+      }
+    ]
+  },
+  "candidate_checks": {
+    "monocytes-candidates": {
+      "status": "PASS",
+      "jar_sha256": "e50f1a152342d5a673ae9fe81e39bf2ecfcddd79528aed0e3679216725718fa8",
+      "ligands": 41,
+      "edges": 61,
+      "observed_sender_genes": 1573,
+      "observed_receiver_genes": 1923,
+      "model_columns": 51
+    },
+    "t-cells-candidates": {
+      "status": "PASS",
+      "jar_sha256": "e50f1a152342d5a673ae9fe81e39bf2ecfcddd79528aed0e3679216725718fa8",
+      "ligands": 35,
+      "edges": 50,
+      "observed_sender_genes": 1923,
+      "observed_receiver_genes": 1812,
+      "model_columns": 51
+    }
+  },
+  "native_vs_original": {
+    "monocytes-aupr_corrected": {
+      "status": "PASS",
+      "jar_sha256": "e50f1a152342d5a673ae9fe81e39bf2ecfcddd79528aed0e3679216725718fa8",
+      "rank": "aupr_corrected",
+      "ligands": 41,
+      "maximum_absolute_difference": {
+        "auroc": 1.3322676295501878e-15,
+        "aupr": 0.0,
+        "aupr_corrected": 0.0,
+        "pearson": 1.249000902703301e-16
+      },
+      "missing_scores": {
+        "auroc": 0,
+        "aupr": 0,
+        "aupr_corrected": 0,
+        "pearson": 0
+      },
+      "exact_min_ranks": true,
+      "links": {
+        "target-links.tsv": {
+          "rows": 203,
+          "max_abs_weight_difference": 0.0
+        },
+        "receptor-links.tsv": {
+          "rows": 25,
+          "max_abs_weight_difference": 0.0
+        }
+      },
+      "native_activities_sha256": "29479db0305e23154ec3244d9d2fad5803f61bed6b3a59b4776d100564919195",
+      "original_activities_sha256": "439186ee4fefb2a49268858bb3c1e1a1780d36a70a5e050089fbc6c354873e0d"
+    },
+    "monocytes-pearson": {
+      "status": "PASS",
+      "jar_sha256": "e50f1a152342d5a673ae9fe81e39bf2ecfcddd79528aed0e3679216725718fa8",
+      "rank": "pearson",
+      "ligands": 41,
+      "maximum_absolute_difference": {
+        "auroc": 1.3322676295501878e-15,
+        "aupr": 0.0,
+        "aupr_corrected": 0.0,
+        "pearson": 1.249000902703301e-16
+      },
+      "missing_scores": {
+        "auroc": 0,
+        "aupr": 0,
+        "aupr_corrected": 0,
+        "pearson": 0
+      },
+      "exact_min_ranks": true,
+      "links": {
+        "target-links.tsv": {
+          "rows": 83,
+          "max_abs_weight_difference": 0.0
+        },
+        "receptor-links.tsv": {
+          "rows": 19,
+          "max_abs_weight_difference": 0.0
+        }
+      },
+      "native_activities_sha256": "d24bb96b0faff410ce80476aa73eef4c28031bed0300cd9a22c7c71b5e2109ba",
+      "original_activities_sha256": "cd329af961baff0f22b5dbebddea55172fc1e406e3a0e15aee5b40c5442663a9"
+    },
+    "t-cells-aupr": {
+      "status": "PASS",
+      "jar_sha256": "e50f1a152342d5a673ae9fe81e39bf2ecfcddd79528aed0e3679216725718fa8",
+      "rank": "aupr",
+      "ligands": 35,
+      "maximum_absolute_difference": {
+        "auroc": 4.440892098500626e-16,
+        "aupr": 0.0,
+        "aupr_corrected": 0.0,
+        "pearson": 1.249000902703301e-16
+      },
+      "missing_scores": {
+        "auroc": 0,
+        "aupr": 0,
+        "aupr_corrected": 0,
+        "pearson": 0
+      },
+      "exact_min_ranks": true,
+      "links": {
+        "target-links.tsv": {
+          "rows": 67,
+          "max_abs_weight_difference": 0.0
+        },
+        "receptor-links.tsv": {
+          "rows": 50,
+          "max_abs_weight_difference": 0.0
+        }
+      },
+      "native_activities_sha256": "755dbabb6b0813e557941b2d93f1a56595e787afa3af2df5bef5a07288864cdd",
+      "original_activities_sha256": "8b95915762daa2bb2cda5b79bf92b0e88dba6238f8bcdba56d0556e437d0e7de"
+    },
+    "t-cells-auroc": {
+      "status": "PASS",
+      "jar_sha256": "e50f1a152342d5a673ae9fe81e39bf2ecfcddd79528aed0e3679216725718fa8",
+      "rank": "auroc",
+      "ligands": 35,
+      "maximum_absolute_difference": {
+        "auroc": 4.440892098500626e-16,
+        "aupr": 0.0,
+        "aupr_corrected": 0.0,
+        "pearson": 1.249000902703301e-16
+      },
+      "missing_scores": {
+        "auroc": 0,
+        "aupr": 0,
+        "aupr_corrected": 0,
+        "pearson": 0
+      },
+      "exact_min_ranks": true,
+      "links": {
+        "target-links.tsv": {
+          "rows": 132,
+          "max_abs_weight_difference": 0.0
+        },
+        "receptor-links.tsv": {
+          "rows": 22,
+          "max_abs_weight_difference": 0.0
+        }
+      },
+      "native_activities_sha256": "fee29efcc15ee75205ee88e156a64cbba1a79e517c80c1b3d8f28139427b4196",
+      "original_activities_sha256": "a132d4a0bd1be3cae43d5c49e16737f08fb77765cc6008e6bfdce5b7e8c2dbe6"
+    }
+  }
+}
