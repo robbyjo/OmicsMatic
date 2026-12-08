@@ -1,0 +1,21 @@
+# True direct source evaluation independent of either the Java wrapper or its native code.
+args=commandArgs(trailingOnly=TRUE);setwd(normalizePath(args[1]))
+suppressPackageStartupMessages({library(nichenetr);library(data.table)})
+stopifnot(packageVersion("nichenetr")=="2.2.0")
+m=readRDS("refs/ligand_target_matrix.rds")
+d=fread("analysis/profiles.tsv")
+metric=c("auroc","aupr","aupr_corrected","pearson")
+scores=parallel::mclapply(d$profile,function(name){
+ path=file.path("analysis",name);positive=readLines(file.path(path,"geneset"));background=readLines(file.path(path,"background"));ligands=readLines(file.path(path,"ligands"))
+ a=as.data.table(predict_ligand_activities(positive,background,m,ligands));a[,rank:=rank(-pearson,ties.method="min")]
+ s=fread(file.path(path,"original-activities.tsv"));ix=match(a$test_ligand,s$test_ligand)
+ stopifnot(!anyNA(ix),identical(as.integer(a$rank),as.integer(s$rank[ix])))
+ dif=sapply(metric,function(k)max(abs(a[[k]]-s[[k]][ix])))
+ fwrite(a,file.path(path,"release-activities.tsv"),sep="\t",na="NA")
+ best=a[rank<=d[profile==name,top_ligands],test_ligand]
+ links=rbindlist(lapply(best,get_weighted_ligand_target_links,geneset=positive,ligand_target_matrix=m,n=250))
+ fwrite(links,file.path(path,"release-target-links.tsv"),sep="\t",na="NA")
+ data.table(profile=name,t(dif))
+},mc.cores=3L,mc.preschedule=FALSE)
+stopifnot(!any(vapply(scores,inherits,logical(1),"try-error")))
+fwrite(rbindlist(scores),"analysis/release-comparison.tsv",sep="\t")
