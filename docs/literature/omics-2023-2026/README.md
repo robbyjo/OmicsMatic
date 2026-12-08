@@ -1,8 +1,22 @@
+# Seaborn statistical plots and clustered heatmaps
+
+250 papers · 586 named tools · 358 validated families (122 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 207 missing labels.
+
+Seaborn plots labelled measurements, fitted regression lines, kernel densities and clustered matrices. Native Java exports the displayed coordinates or matrix and the row and column linkage trees. The original Python adapter supports the documented upstream plot operations. P009 uses regression lines and kernel densities for brain aging. P014 uses PCA and clustered heatmaps of metabolites from archaeological sites. P072 reports joint seaborn/Matplotlib visualization of GWAS results. P157’s released code identifies heatmaps and density plots. P174 used a methylation clustermap. P250 reported the package version without attributing a figure panel to it. The released table has case and control means for each of 598 regions. The published dendrogram has four predicted loss-of-function carriers, nine missense carriers and 16 controls. The two main branches contain eight and 21 participants. Their individual regional values were unavailable.
+
+**Warnings and required actions**
+
+Check missing values, scaling axes and input labels before clustering. Constant profiles can produce undefined scaled values or distances. Keep the random seed and bootstrap count with regression intervals. QQ plots need quantiles on the intended scale. P174's public case and control means cannot recover individual methylation profiles. SKIP3 identifies a missing input or runtime. FAIL2 identifies invalid data, options or an unsuccessful run. Review WARNINGS.md before interpreting a plot.
+
+[Command and comparison results](../../literature/seaborn/README.md)
+
+---
+
 # BWA-meth alignment of converted human methylation reads
 
 250 papers · 586 named tools · 357 validated families (121 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 208 missing labels.
 
-BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Seven newly named tools remain pending: seaborn and Image Studio/Lite (six papers each), BayesDel and VEST4 (two each), and MethylDackel, metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
+BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Of the seven newly identified tools, seaborn now has validated operations in the toolbox. Six remain pending: Image Studio/Lite (six papers), BayesDel and VEST4 (two each), and MethylDackel, metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
 
 **Warnings and required actions**
 

@@ -57359,8 +57359,8 @@
     {
       "tool_id": "seaborn",
       "analysis_role": "Statistical visualization and clustering",
-      "use_summary": "Used regplot for cell-type proportion against age with 95% confidence intervals and kdeplot for predicted-age distributions.",
-      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "use_summary": "Used regression plots with 95% confidence intervals for cell-type proportions against age and kernel-density plots for age predictions.",
+      "implementation_scope_note": "Age–cell-type correlations and the bounds printed in the study agree for all 18 comparisons. The numerical plot output exposes fitted lines, bootstrap bands and density grids.",
       "evidence_section": "Methods / Cell-type composition analysis",
       "evidence_paragraph_index": 68,
       "matched_text": "seaborn",
@@ -57368,13 +57368,16 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798877/ (section: Methods / Cell-type composition analysis)",
       "source_role_qualification": {
-        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-        "role": "applied software",
+        "record": "docs/literature/seaborn/SOURCE-ROLES.json",
+        "role": "Direct methods and deposited regplot and figure-level KDE calls; v0.12.2.",
         "paragraphs": [
           68,
           80,
           118
-        ]
+        ],
+        "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "reported_version": "0.12.2",
+        "references": []
       },
       "pmcid": "PMC11798877",
       "doi": "10.1038/s41586-024-08334-8",
@@ -57383,8 +57386,8 @@
     {
       "tool_id": "seaborn",
       "analysis_role": "Statistical visualization and clustering",
-      "use_summary": "Used seaborn to create PCA scatter plots and hierarchically clustered heatmaps.",
-      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "use_summary": "Used seaborn for PCA scatter plots and hierarchically clustered heatmaps of metabolomics measurements.",
+      "implementation_scope_note": "The heatmaps were checked on 24 archaeological sites using the 25 printed S10 feature labels and two sensitivity panels. All 25 printed labels fall outside the reconstructed top 100 by raw variance. The figure’s exact normalization and clustering options remain undocumented.",
       "evidence_section": "Methods / Statistical tests and data visualization",
       "evidence_paragraph_index": 76,
       "matched_text": "Seaborn",
@@ -57392,10 +57395,15 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851940/ (section: Methods / Statistical tests and data visualization)",
       "source_role_qualification": {
-        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-        "role": "applied software",
+        "record": "docs/literature/seaborn/SOURCE-ROLES.json",
+        "role": "Methods identify Seaborn for principal component scatters and clustering heatmaps. No release or plotting code specified.",
         "paragraphs": [
           76
+        ],
+        "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "reported_version": null,
+        "references": [
+          "CR99"
         ]
       },
       "pmcid": "PMC12851940",
@@ -57405,8 +57413,8 @@
     {
       "tool_id": "seaborn",
       "analysis_role": "Statistical visualization and clustering",
-      "use_summary": "Used seaborn 0.11.2 with matplotlib to produce analytical plots, including quantile–quantile plots.",
-      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "use_summary": "Attributed QQ and forest plots jointly to seaborn 0.11.2 and Matplotlib 3.5.1. Released notebooks also use seaborn relplot for principal component scores.",
+      "implementation_scope_note": "A public GWAS supplied 8,938,152 association rows for an independent QQ check. The command plots supplied quantiles and an identity line. Published cohort-level forest plots also credit Matplotlib.",
       "evidence_section": "Methods / MAMA",
       "evidence_paragraph_index": 21,
       "matched_text": "seaborn",
@@ -57414,11 +57422,14 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786718/ (section: Methods / MAMA)",
       "source_role_qualification": {
-        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-        "role": "applied software",
+        "record": "docs/literature/seaborn/SOURCE-ROLES.json",
+        "role": "Joint Seaborn 0.11.2 and Matplotlib 3.5.1 QQ/forest attribution. Deposited notebooks also invoke relplot for principal component plots.",
         "paragraphs": [
           21
-        ]
+        ],
+        "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "reported_version": "0.11.2",
+        "references": []
       },
       "pmcid": "PMC10786718",
       "doi": "10.1038/s41588-023-01584-8",
@@ -57427,8 +57438,8 @@
     {
       "tool_id": "seaborn",
       "analysis_role": "Statistical visualization and clustering",
-      "use_summary": "Listed seaborn 0.11.1 among the software used for analysis and visualization. The software statement does not attribute an individual plot.",
-      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "use_summary": "Reported seaborn 0.11.1. Released eQTL and pQTL analyses call seaborn for heatmaps and kernel-density ridgeline plots.",
+      "implementation_scope_note": "The 25 Fig. S13 count cells sum to 150,585. All 25 column percentages agree to the printed precision. Native heatmaps display the supplied color matrix; the study comparison separately audits printed cell annotations.",
       "evidence_section": "Code availability",
       "evidence_paragraph_index": 71,
       "matched_text": "seaborn",
@@ -57436,12 +57447,15 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525184/ (section: Code availability)",
       "source_role_qualification": {
-        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-        "role": "applied software",
+        "record": "docs/literature/seaborn/SOURCE-ROLES.json",
+        "role": "Version 0.11.1 listed; publication-tagged source establishes use of heatmaps, KDE ridgelines and additional exploratory plots.",
         "paragraphs": [
           71,
           79
-        ]
+        ],
+        "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "reported_version": "0.11.1",
+        "references": []
       },
       "pmcid": "PMC11525184",
       "doi": "10.1038/s41588-024-01896-3",
@@ -57450,8 +57464,8 @@
     {
       "tool_id": "seaborn",
       "analysis_role": "Statistical visualization and clustering",
-      "use_summary": "Used seaborn.clustermap for hierarchical clustering and heatmap visualization of regional methylation.",
-      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "use_summary": "Used seaborn.clustermap to visualize regional methylation across cases and controls.",
+      "implementation_scope_note": "The released table has case and control means for each of 598 regions. The published dendrogram has four predicted loss-of-function carriers, nine missense carriers and 16 controls. The two main branches contain eight and 21 participants. Their individual regional values were unavailable.",
       "evidence_section": "Subjects and methods / Methylome analysis and episignature",
       "evidence_paragraph_index": 20,
       "matched_text": "Seaborn",
@@ -57459,10 +57473,15 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Methylome analysis and episignature)",
       "source_role_qualification": {
-        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-        "role": "applied software",
+        "record": "docs/literature/seaborn/SOURCE-ROLES.json",
+        "role": "Seaborn clustermap for clustering methylation of the selected 598 DMRs; no version provided.",
         "paragraphs": [
           20
+        ],
+        "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "reported_version": null,
+        "references": [
+          "bib31"
         ]
       },
       "pmcid": "PMC12824617",
@@ -57472,8 +57491,8 @@
     {
       "tool_id": "seaborn",
       "analysis_role": "Statistical visualization and clustering",
-      "use_summary": "Reported using seaborn 0.12.2 in its Python visualization environment. The package statement does not identify an individual plot.",
-      "implementation_scope_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+      "use_summary": "Reported seaborn 0.12.2 in the Python analysis environment.",
+      "implementation_scope_note": "The paper names the package and version. The archived first-party code contains no seaborn plotting call. A separate source-data plot checks the operation without attributing the paper’s figure to seaborn.",
       "evidence_section": "Methods / Package requirements",
       "evidence_paragraph_index": 52,
       "matched_text": "seaborn",
@@ -57481,11 +57500,14 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11390475/ (section: Methods / Package requirements)",
       "source_role_qualification": {
-        "record": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-        "role": "applied software",
+        "record": "docs/literature/seaborn/SOURCE-ROLES.json",
+        "role": "Seaborn 0.12.2 in analysis software inventory. No first-party plotting call found in the publication archive.",
         "paragraphs": [
           52
-        ]
+        ],
+        "article_evidence": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
+        "reported_version": "0.12.2",
+        "references": []
       },
       "pmcid": "PMC11390475",
       "doi": "10.1038/s41588-024-01898-1",

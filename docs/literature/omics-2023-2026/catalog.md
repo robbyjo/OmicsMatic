@@ -1,8 +1,22 @@
+# Seaborn statistical plots and clustered heatmaps
+
+250 papers · 586 named tools · 358 validated families (122 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 207 missing labels.
+
+Seaborn plots labelled measurements, fitted regression lines, kernel densities and clustered matrices. Native Java exports the displayed coordinates or matrix and the row and column linkage trees. The original Python adapter supports the documented upstream plot operations. P009 uses regression lines and kernel densities for brain aging. P014 uses PCA and clustered heatmaps of metabolites from archaeological sites. P072 reports joint seaborn/Matplotlib visualization of GWAS results. P157’s released code identifies heatmaps and density plots. P174 used a methylation clustermap. P250 reported the package version without attributing a figure panel to it. The released table has case and control means for each of 598 regions. The published dendrogram has four predicted loss-of-function carriers, nine missense carriers and 16 controls. The two main branches contain eight and 21 participants. Their individual regional values were unavailable.
+
+**Warnings and required actions**
+
+Check missing values, scaling axes and input labels before clustering. Constant profiles can produce undefined scaled values or distances. Keep the random seed and bootstrap count with regression intervals. QQ plots need quantiles on the intended scale. P174's public case and control means cannot recover individual methylation profiles. SKIP3 identifies a missing input or runtime. FAIL2 identifies invalid data, options or an unsuccessful run. Review WARNINGS.md before interpreting a plot.
+
+[Command and comparison results](../../literature/seaborn/README.md)
+
+---
+
 # BWA-meth alignment of converted human methylation reads
 
 250 papers · 586 named tools · 357 validated families (121 native, 236 upstream) · 3,009 of 3,009 uses reviewed · 208 missing labels.
 
-BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Seven newly named tools remain pending: seaborn and Image Studio/Lite (six papers each), BayesDel and VEST4 (two each), and MethylDackel, metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
+BWA-meth aligns bisulfite or enzymatically converted reads while preserving their original sequence and cytosine-conversion strand. The original BWA-meth 0.2.2 workflow indexes references and aligns single-end, paired or interleaved FASTQ with BWA MEM. Native Java prepares the converted reference and reads. SAMtools can also create a coordinate-sorted BAM. P174 The P174 study workflow pins BWA-meth 0.2.2, BWA 0.7.17 and SAMtools 1.11. The study’s raw participant reads and deduplicated alignments were unavailable for an exact alignment replay. Independent human methylation reads were used to check the aligner. Among the 598 selected regions in the supplement, 585 had higher methylation in cases and 13 had lower methylation. MethylDackel supplied the methylation calls. The source review added 19 reported software uses across 12 papers. Of the seven newly identified tools, seaborn now has validated operations in the toolbox. Six remain pending: Image Studio/Lite (six papers), BayesDel and VEST4 (two each), and MethylDackel, metilene and MutPred2 (one each). The P174 audit records recruitment, database and deposition roles separately from analysis software. Tools present only in the linked pipeline and BWA-meth’s internal aligner are identified in the source record.
 
 **Warnings and required actions**
 
@@ -3256,7 +3270,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08334-8) · [Pr
 | QuPath | Segmented DAPI nuclei, expanded cells by2 micrometers, applied manual marker thresholds and measured cell/nuclear intensities. Centroid distances defined T-cell proximity and nearest-NSC comparisons. | Methods / Immunofluorescence quantification of T cell proximity effect via interferon response |
 | Scanpy | Scaled log-normalized MERFISH expression with max_value=10, used Leiden and BBKNN/UMAP, and used 20 PCs/15 neighbors for the single-batch reprogramming branch. Trajectories first divided counts by segmentation volume, then used normalize_total defaults. | Methods / Cell-type clustering and identification |
 | Scrublet | Applied Scrublet separately per MERFISH experiment with a score cutoff of 0.18, before segmentation-volume and expression filters and volume/total-count normalization. | Methods / Cell segmentation and MERFISH data preprocessing |
-| seaborn | Used regplot for cell-type proportion against age with 95% confidence intervals and kdeplot for predicted-age distributions. | Methods / Cell-type composition analysis |
+| seaborn | Used regression plots with 95% confidence intervals for cell-type proportions against age and kernel-density plots for age predictions. | Methods / Cell-type composition analysis |
 | SpaGE | SpaGE supplied missing clock genes using the training expression reference and 15 principal vectors. Negative predictions were clipped for that clock-transfer step. SpaGE also served as a separate predictor alongside Tangram in TISSUE. | Methods / TISSUE imputation |
 | Squidpy | Built per-sample centroid Delaunay graphs with Squidpy spatial_neighbors. Broader software provenance reports Squidpy1.1.2 and Python3.8.13. | Methods / Cell proximity effects of ageing and rejuvenation |
 | Tangram | TISSUE ran Tangram and SpaGE as separate expression predictors with single-cell RNA references. For differential genes the authors required P &lt; 0.05 and the same effect direction with both imputations. | Methods / TISSUE imputation |
@@ -3376,7 +3390,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09843-w) · [Pr
 | Andromeda | Uses the Andromeda engine bundled with the reported MaxQuant2.5.1.0 workflow for rodent-protein DDA spectral search. | Methods / Proteomics analysis |
 | MaxDIA | Uses MaxDIA embedded in MaxQuant2.5.1.0 to search DIA files against spectral libraries derived from the DDA experiment. | Methods / Proteomics analysis |
 | MaxQuant | Uses MaxQuant2.5.1.0 and Andromeda for DDA search of rodent proteins/contaminants, then searches DIA data with the embedded MaxDIA module using DDA-derived spectral libraries. | Methods / Proteomics analysis |
-| seaborn | Used seaborn to create PCA scatter plots and hierarchically clustered heatmaps. | Methods / Statistical tests and data visualization |
+| seaborn | Used seaborn for PCA scatter plots and hierarchically clustered heatmaps of metabolomics measurements. | Methods / Statistical tests and data visualization |
 
 XML SHA-256: `3113c865c0d28488d22c790f0a412262f0f14d1492d46e5c9a5bbf898eb64b76`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -4732,7 +4746,7 @@ Nature Genetics · 2023-12-28 · [DOI](https://doi.org/10.1038/s41588-023-01584-
 | Minimac | The 23andMe data pipeline phased array genotypes using Finch or Eagle2, then imputed with Minimac3 using a combined 1000 Genomes Phase III/UK10K reference described on GRCh38 before ancestry-stratified Parkinson disease association. | Methods / 23andMe diverse ancestry data |
 | MR-MEGA | Used MR-MEGA0.2 with three ancestry axes for multi-ancestry Parkinson disease meta-regression across seven cohorts, distinguished ancestry-related from residual heterogeneity, and used reported per-variant lnBF values for downstream locus fine-mapping. | Methods / MAMA |
 | PLINK | Performs random-effect GWAS meta-analysis alongside MR-MEGA meta-regression for the multi-ancestry analysis. | Methods / MAMA |
-| seaborn | Used seaborn 0.11.2 with matplotlib to produce analytical plots, including quantile–quantile plots. | Methods / MAMA |
+| seaborn | Attributed QQ and forest plots jointly to seaborn 0.11.2 and Matplotlib 3.5.1. Released notebooks also use seaborn relplot for principal component scores. | Methods / MAMA |
 | SMR | Used previously completed European-only multi-SNP SMR results for44 selected genes near novel Parkinson disease loci, restricting tissues and applying FDR0.05 plus removal of signals with reported HEIDI P&lt;0.05. | Methods / Functional annotation and GSEA |
 
 XML SHA-256: `0f0a5a3bcb3a832a58367b749f5899e7dccab771e3a51cb2ead7cf8170e2e138`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -6521,7 +6535,7 @@ Nature Genetics · 2024-09-24 · [DOI](https://doi.org/10.1038/s41588-024-01896-
 | LeafCutter | Quantified splicing levels using LeafCutter0.2.7 for an sQTL calling/fine-mapping pipeline that included15 PEER factors. | Methods / eQTL and sQTL fine-mapping |
 | PEER | Used 60 PEER factors with sex and five genotype PCs for blood eQTL mapping, 15 factors for sQTL mapping, and recalculated 60 factors from the protein/genotype matrices for pQTL mapping. Retained factor terms in COVID-19 severity interaction-QTL models. | Methods / eQTL and sQTL fine-mapping |
 | RSEM | Quantified transcripts with RSEM 1.3.0 after STAR 2.5.3a alignment to hg38 in a GTEx-based expression/eQTL workflow. | Methods / eQTL and sQTL fine-mapping |
-| seaborn | Listed seaborn 0.11.1 among the software used for analysis and visualization. The software statement does not attribute an individual plot. | Code availability |
+| seaborn | Reported seaborn 0.11.1. Released eQTL and pQTL analyses call seaborn for heatmaps and kernel-density ridgeline plots. | Code availability |
 | STAR | Aligned RNA-seq to hg38 with STAR 2.5.3a before RSEM 1.3.0 transcript quantification, sample QC, TMM normalization and separate fastQTL association testing. | Methods / eQTL and sQTL fine-mapping |
 | SuSiE | Used susieR 0.11.43 with summary statistics and in-sample covariate-adjusted LD, five effects, and no minimum-P screening of genes. Reported the minimum FINEMAP/SuSiE PIP and used pure credible-set combinations for SuSiE-coloc comparisons. | Methods / eQTL and sQTL fine-mapping |
 | tensorQTL | Used tensorQTL 1.0.5 for targeted genome-wide effects of lead cis-pQTL variants and imputed four-digit HLA alleles on protein and mRNA expression, with the original cis-model covariates. Also reported COVID-19-severity interaction eQTL/pQTL tests with retained PCs/PEER factors in the 998 overlapping samples. | Methods / Targeted trans-eQTL and trans-pQTL calling |
@@ -6899,7 +6913,7 @@ American Journal of Human Genetics · 2025-12-29 · [DOI](https://doi.org/10.101
 | MutPred2 | Used MutPred2 scores and the specified deleteriousness cutoff when assessing missense variants. | Subjects and methods / In silico prediction |
 | Picard | Marked duplicates using MarkDuplicates on human bisulfite alignments before methylation calling. | Subjects and methods / Methylome analysis and episignature |
 | REVEL | Assessed missense variants with REVEL as one of five prediction tools, using published deleteriousness cutoffs and reporting the results in Table S2. | Subjects and methods / In silico prediction |
-| seaborn | Used seaborn.clustermap for hierarchical clustering and heatmap visualization of regional methylation. | Subjects and methods / Methylome analysis and episignature |
+| seaborn | Used seaborn.clustermap to visualize regional methylation across cases and controls. | Subjects and methods / Methylome analysis and episignature |
 | VEST4 | Used VEST4 scores alongside other predictors to assess missense variants. | Subjects and methods / In silico prediction |
 
 XML SHA-256: `3297efcf4433f0becf763eb048427d5928cc3c7d18aef51e55d7d9c5318f3a67`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -8308,6 +8322,6 @@ Nature Genetics · 2024-09-11 · [DOI](https://doi.org/10.1038/s41588-024-01898-
 | PLINK 2 | LD-prunes the high-quality genotyped marker set used for REGENIE step 1, with reported r2 below 0.8, a 1-Mb window and 100-kb step. | Methods / GWAS analysis on case–control cohorts |
 | PyArrow | Lists PyArrow 14.0.2 among the Python packages used for MILTON development; this requirements paragraph does not establish a specific analysis operation, input format or Arrow API call. | Methods / Package requirements |
 | REGENIE | Ran REGENIE 3.1 binary GWAS for 20 phenotypes across baseline and MILTON-defined cohorts, using QCed LD-pruned array markers for step 1 and imputed SNPs with INFO &gt;0.7/MAC &gt;=400 in step 2; approximate Firth controlled imbalance. | Methods / GWAS analysis on case–control cohorts |
-| seaborn | Reported using seaborn 0.12.2 in its Python visualization environment. The package statement does not identify an individual plot. | Methods / Package requirements |
+| seaborn | Reported seaborn 0.12.2 in the Python analysis environment. | Methods / Package requirements |
 
 XML SHA-256: `82d090d17841f2642bebd8890f39681ec9ce41c4710f53bcd44ada946fc418c9`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

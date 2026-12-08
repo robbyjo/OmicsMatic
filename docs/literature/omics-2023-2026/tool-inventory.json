@@ -49175,9 +49175,9 @@
     "name": "seaborn",
     "pattern": "(?i:(?<![A-Za-z0-9_])(?:seaborn)(?![A-Za-z_]))",
     "role": "Statistical visualization and clustering",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SeabornCli.java",
+    "coverage_note": "Seaborn plots labelled measurements, fitted regression lines, kernel densities and clustered matrices. Native Java exports the displayed coordinates or matrix and the row and column linkage trees. The original Python adapter supports the documented upstream plot operations.",
     "papers": [
       "P009",
       "P014",
@@ -49187,10 +49187,50 @@
       "P250"
     ],
     "paper_count": 6,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The source-reviewed applications of seaborn have no validated operation in this toolbox.",
-    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-    "validation_note": "Pending implementation and independent original-software validation."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SeabornCli.java",
+    "implementation_scope": "Seaborn plots labelled measurements, fitted regression lines, kernel densities and clustered matrices. Native Java exports the displayed coordinates or matrix and the row and column linkage trees. The original Python adapter supports the documented upstream plot operations.",
+    "source_role_qualification": "docs/literature/seaborn/SOURCE-ROLES.json",
+    "validation_note": "Check missing values, scaling axes and input labels before clustering. Constant profiles can produce undefined scaled values or distances. Keep the random seed and bootstrap count with regression intervals. QQ plots need quantiles on the intended scale. P174's public case and control means cannot recover individual methylation profiles. SKIP3 identifies a missing input or runtime. FAIL2 identifies invalid data, options or an unsuccessful run. Review WARNINGS.md before interpreting a plot.",
+    "superseded_coverage_notes": [
+      "The source-reviewed applications of seaborn have no validated operation in this toolbox."
+    ],
+    "public_commands": [
+      "seaborn scatterplot",
+      "seaborn regplot",
+      "seaborn kdeplot",
+      "seaborn qqplot",
+      "seaborn heatmap",
+      "seaborn clustermap",
+      "seaborn original"
+    ],
+    "native_commands": [
+      "seaborn scatterplot",
+      "seaborn regplot",
+      "seaborn kdeplot",
+      "seaborn qqplot",
+      "seaborn heatmap",
+      "seaborn clustermap"
+    ],
+    "upstream_commands": [
+      "seaborn original"
+    ],
+    "current_qualification": "docs/literature/seaborn/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/seaborn/README.md",
+    "paper_role_coverage": {
+      "P009": "Age–cell-type correlations and the bounds printed in the study agree for all 18 comparisons. The numerical plot output exposes fitted lines, bootstrap bands and density grids.",
+      "P014": "The heatmaps were checked on 24 archaeological sites using the 25 printed S10 feature labels and two sensitivity panels. All 25 printed labels fall outside the reconstructed top 100 by raw variance. The figure’s exact normalization and clustering options remain undocumented.",
+      "P072": "A public GWAS supplied 8,938,152 association rows for an independent QQ check. The command plots supplied quantiles and an identity line. Published cohort-level forest plots also credit Matplotlib.",
+      "P157": "The 25 Fig. S13 count cells sum to 150,585. All 25 column percentages agree to the printed precision. Native heatmaps display the supplied color matrix; the study comparison separately audits printed cell annotations.",
+      "P174": "The released table has case and control means for each of 598 regions. The published dendrogram has four predicted loss-of-function carriers, nine missense carriers and 16 controls. The two main branches contain eight and 21 participants. Their individual regional values were unavailable.",
+      "P250": "The paper names the package and version. The archived first-party code contains no seaborn plotting call. A separate source-data plot checks the operation without attributing the paper’s figure to seaborn."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   }
 ]

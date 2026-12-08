@@ -1,0 +1,87 @@
+{
+  "evidence_commit": "fdca882b2d7d84d0ca072ff459b9994f716f8697",
+  "evidence_sha256": {
+    "BUILD.json": "52872e0d71b5c114ea07be24f3765a4d4e57f0704447d88236216e3fb953d12c",
+    "HEATMAP-COMPARISON.json": "0cbfc4084a8d0c61f3c070260d790d019cdb948d52e3d8d03159e2a2924f2dac",
+    "HEATMAP-RETENTION.json": "ed1cdf462dd662ba33654a279a609b64489922d781373a95f65475986b7987a1",
+    "HEATMAP.md": "76f79bc5fe4f24312fde4f036d30df7ac11b975840c2ca2681b9f4a7ffd89de1",
+    "NATIVE-XY-COMPARISON.json": "b7a07ecbc78d6ad2c04961bef494069b709277aa2f490b27f259fdaa47cc9a66",
+    "NATIVE-XY-RETENTION.json": "52bc426cb56cb40e80679c7387d6378cecc81f3b4f0f7b309400fa1715b48c20",
+    "NATIVE-XY.md": "bf1c8b849466df9bad6480177fc0e3c7c4a776ef9c74809e157c677b0ab0a504",
+    "ORIGINAL-COMPARISON.json": "aef251e0249f42879d53c805e64309d03c7c7a086a1ac1bd1e2fe3fc1451f42c",
+    "ORIGINAL-REFERENCES.json": "275490fe8796363ab0811d19372e44db1c2c767186268785b13a71cf214c2d55",
+    "ORIGINAL-RETENTION.json": "3d52328b2d80720d3375a6cfe64d39b9e5e9627f9976763ebc647c0f7b1e7c3d",
+    "ORIGINAL-RUNTIME.json": "c0e176e7114dec7c3ed65523a738ad9446ab8c6236b310e8734919a49c73511a",
+    "ORIGINAL-SOURCE.json": "f4083f79aaa5c2dc074491a4da4a10f337af3da7ddf7ac58a577a31b41547889",
+    "ORIGINAL.md": "57b51b2df09927ea476e857a4810f9b186afc9dc590da2a85cf85bd93b4e50e7",
+    "PAPERS.md": "a989c137d4981016904cdcaec2c67a486451944e1125d3e7a98668bc0b63cdf5",
+    "README.md": "558e8f9c4b717d289259d7a2cc50f0b0ba300e8b89f3f960e92072fdb6d3812d",
+    "SOURCE-ROLES.json": "4686160564d6fbad1d47178602949e52e9321ea71ba870ca202c876ca827234d",
+    "STUDY-FIGURES.json": "75fa078dc5797216d27facb60e2dce739ffa89767b975a30d599b81f9c680dc6",
+    "STUDY-PACKAGE.json": "482bd0d118d383606a4d2cf46ceca34ceae67f554b4763b0d8374e633e159789",
+    "STUDY-PRIVATE-RETENTION.json": "63dd505a26b0d5a23eceb3c69a3e0bfd6e575f47e09dd19d680f2fd9a8df7dcb",
+    "STUDY-REFERENCES.json": "f8a1c3d55e6c73175b298b0447c8d328d0a514868279916a804c664a6e1dd761",
+    "STUDY-SOURCES.json": "73557d36fda19c3d3033f68cf1a89f19a5cfa3554510f06eab4ac107b463c010"
+  },
+  "source_commit": "b9ee5a95a6b9bbca989114f45fed9f924e68cc59",
+  "jar_sha256": "37651b8c8a10113381214e52fc6fcbf2ba3b8491e5477d7023595ce84e91c20b",
+  "jar_bytes": 252990246,
+  "public_commands": [
+    "seaborn scatterplot",
+    "seaborn regplot",
+    "seaborn kdeplot",
+    "seaborn qqplot",
+    "seaborn heatmap",
+    "seaborn clustermap",
+    "seaborn original"
+  ],
+  "native_commands": [
+    "seaborn scatterplot",
+    "seaborn regplot",
+    "seaborn kdeplot",
+    "seaborn qqplot",
+    "seaborn heatmap",
+    "seaborn clustermap"
+  ],
+  "upstream_commands": [
+    "seaborn original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3009,
+    "reviewed_uses": 3009,
+    "pending_uses": 0,
+    "scoped_families": 358,
+    "native": 122,
+    "upstream": 236,
+    "missing_labels": 207,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "458c1f1d4fd781c053577be7fc4a1b795a1bdf02",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P009",
+    "P014",
+    "P072",
+    "P157",
+    "P174",
+    "P250"
+  ],
+  "new_observations": 0,
+  "implementation_scope": "Seaborn plots labelled measurements, fitted regression lines, kernel densities and clustered matrices. Native Java exports the displayed coordinates or matrix and the row and column linkage trees. The original Python adapter supports the documented upstream plot operations.",
+  "required_actions": "Check missing values, scaling axes and input labels before clustering. Constant profiles can produce undefined scaled values or distances. Keep the random seed and bootstrap count with regression intervals. QQ plots need quantiles on the intended scale. P174's public case and control means cannot recover individual methylation profiles. SKIP3 identifies a missing input or runtime. FAIL2 identifies invalid data, options or an unsuccessful run. Review WARNINGS.md before interpreting a plot.",
+  "paper_notes": {
+    "P009": "Age–cell-type correlations and the bounds printed in the study agree for all 18 comparisons. The numerical plot output exposes fitted lines, bootstrap bands and density grids.",
+    "P014": "The heatmaps were checked on 24 archaeological sites using the 25 printed S10 feature labels and two sensitivity panels. All 25 printed labels fall outside the reconstructed top 100 by raw variance. The figure’s exact normalization and clustering options remain undocumented.",
+    "P072": "A public GWAS supplied 8,938,152 association rows for an independent QQ check. The command plots supplied quantiles and an identity line. Published cohort-level forest plots also credit Matplotlib.",
+    "P157": "The 25 Fig. S13 count cells sum to 150,585. All 25 column percentages agree to the printed precision. Native heatmaps display the supplied color matrix; the study comparison separately audits printed cell annotations.",
+    "P174": "The released table has case and control means for each of 598 regions. The published dendrogram has four predicted loss-of-function carriers, nine missense carriers and 16 controls. The two main branches contain eight and 21 participants. Their individual regional values were unavailable.",
+    "P250": "The paper names the package and version. The archived first-party code contains no seaborn plotting call. A separate source-data plot checks the operation without attributing the paper’s figure to seaborn."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
