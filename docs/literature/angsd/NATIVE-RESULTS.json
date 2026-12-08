@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "package_sha256": "b9ecece081ee7939dc38fc9b2145e41451cbfed5d2f262cd3625b5c177a33d3e",
+  "comparison_profiles": 9,
+  "matched_numeric_fields": 144,
+  "matched_position_count_records_across_profiles": 16254,
+  "matched_site_windows_across_profiles": 1806,
+  "native_bam_to_estimate": {
+    "status": "PASS",
+    "package_sha256": "b9ecece081ee7939dc38fc9b2145e41451cbfed5d2f262cd3625b5c177a33d3e",
+    "decompressed_counts_equal": true,
+    "all_site_and_estimator_tables_equal": true,
+    "matched_tables": [
+      "sites.tsv",
+      "results.tsv",
+      "selected-counts.tsv"
+    ]
+  },
+  "models_per_profile": 4,
+  "numeric_fields_per_model": 4,
+  "checks": "Exact informative positions, all four observed base counts, panel frequency orientation, both point estimators and both jackknife uncertainties. Repeated configurations use some of the same public inputs.",
+  "profiles": "Two individual human X controls and a controlled read mixture; both releases, alternate sampling seed, transversions, depth thresholds, full jackknife and requested ML skipping.",
+  "source_display_tolerance": "Compared every MoM, ML and site-jackknife SE using the source print precision and a 5e-13 absolute floor at numerical zero. Compared every accepted coordinate and all four observed base depths exactly.",
+  "private_recovery": "The authorized host retains all per-case scientific comparison records in ~/.local/share/omicsmatic/angsd/native-verification/detailed-comparisons.json. Original individual measurements stay private."
+}
