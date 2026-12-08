@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "qualified_jar_sha256": "0c9f4844168e81c699e18d430f0863df2a1eced07097b642845b1ebcc6ca8590",
+  "earlier_scientific_jar_sha256": "0bce364b532266bb944804c99f402a2b6fd0cd4abecc8aa8e56bf5c9e2ca2b18",
+  "guarded_inputs": [
+    {
+      "input": "hcc-both",
+      "source_records": 1,
+      "first_record": "chr21:40442699",
+      "populated": [
+        "SOMATIC",
+        "RDRATIO"
+      ],
+      "exit": 2,
+      "source_filter_invocations": 0,
+      "partial_bcf": false
+    },
+    {
+      "input": "hcc-somatic",
+      "source_records": 1,
+      "first_record": "chr21:40442699",
+      "populated": [
+        "SOMATIC"
+      ],
+      "exit": 2,
+      "source_filter_invocations": 0,
+      "partial_bcf": false
+    },
+    {
+      "input": "hcc-ratio",
+      "source_records": 1,
+      "first_record": "chr21:40442699",
+      "populated": [
+        "RDRATIO"
+      ],
+      "exit": 2,
+      "source_filter_invocations": 0,
+      "partial_bcf": false
+    },
+    {
+      "input": "colo829-producer",
+      "source_records": 103,
+      "first_record": "chr1:143231220",
+      "populated": [
+        "SOMATIC",
+        "RDRATIO"
+      ],
+      "exit": 2,
+      "source_filter_invocations": 0,
+      "partial_bcf": false
+    }
+  ],
+  "positive_predeclared_empty_tags": {
+    "populated_source_records": 0,
+    "all_input_records": 35,
+    "preflight_accepted": true,
+    "deliberate_sentinel_exit": 77,
+    "original_filter_invocations": 0
+  },
+  "fresh_original_comparisons": [
+    {
+      "profile": "paired-del",
+      "operation": "call",
+      "records": 0,
+      "source_emitted_bcf": false,
+      "complete_decoded_match": false,
+      "identical_summary": true
+    },
+    {
+      "profile": "paired-del-indels",
+      "operation": "call",
+      "records": 35,
+      "source_emitted_bcf": true,
+      "complete_decoded_match": true,
+      "identical_summary": true
+    },
+    {
+      "profile": "somatic-default",
+      "operation": "filter",
+      "records": 0,
+      "source_emitted_bcf": true,
+      "complete_decoded_match": true,
+      "identical_summary": true
+    },
+    {
+      "profile": "somatic-regional",
+      "operation": "filter",
+      "records": 1,
+      "source_emitted_bcf": true,
+      "complete_decoded_match": true,
+      "identical_summary": true
+    },
+    {
+      "profile": "germline",
+      "operation": "filter",
+      "records": 0,
+      "source_emitted_bcf": true,
+      "complete_decoded_match": true,
+      "identical_summary": true
+    },
+    {
+      "profile": "two-sample-merge",
+      "operation": "merge",
+      "records": 36,
+      "source_emitted_bcf": true,
+      "complete_decoded_match": true,
+      "identical_summary": true
+    },
+    {
+      "profile": "joint-genotype",
+      "operation": "genotype",
+      "records": 36,
+      "source_emitted_bcf": true,
+      "complete_decoded_match": true,
+      "identical_summary": true
+    },
+    {
+      "profile": "producer-genotype",
+      "operation": "genotype",
+      "records": 5,
+      "source_emitted_bcf": true,
+      "complete_decoded_match": true,
+      "identical_summary": true
+    }
+  ],
+  "input_colo829_sha256": "b35ebd5dc38069bdc384897cdac55eed555a36abef7ea6756646789c2a9ad0f4",
+  "observations": "The guard read the real producer file and genuine DELLY output using BCFtools. Negative checks used a sentinel which permits DELLY --version only; the sentinel recorded zero attempts to invoke filter. Positive comparisons use the unmodified DELLY executable."
+}
