@@ -1,0 +1,284 @@
+{
+  "status": "PASS",
+  "jar_sha256": "49bdca583dcca8a29cabb5f8180e8eda52b16509d96426a5d17bbd644dc42b50",
+  "source_release": "1.20.9",
+  "profiles": {
+    "default": {
+      "status": "completed-with-warnings",
+      "product_comparisons": {
+        "ibis.seg": {
+          "lines_including_headers": 56,
+          "content": "identical row multiset",
+          "same_row_order": true
+        }
+      },
+      "original_status_zero": true,
+      "rows": {
+        "IBD1": 56,
+        "IBD2": 0
+      },
+      "expected_warning": null
+    },
+    "extended": {
+      "status": "completed-with-warnings",
+      "product_comparisons": {
+        "ibis.coef": {
+          "lines_including_headers": 254,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.hbd": {
+          "lines_including_headers": 26,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.incoef": {
+          "lines_including_headers": 24,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.seg": {
+          "lines_including_headers": 56,
+          "content": "identical row multiset",
+          "same_row_order": true
+        }
+      },
+      "original_status_zero": true,
+      "rows": {
+        "IBD1": 56,
+        "IBD2": 0,
+        "HBD": 26,
+        "kinship_pairs": 253,
+        "inbreeding_samples": 23
+      },
+      "expected_warning": null
+    },
+    "binary": {
+      "status": "completed-with-warnings",
+      "product_comparisons": {
+        "ibis.bseg": {
+          "uncompressed_bytes": 2023,
+          "content": "identical binary bytes"
+        },
+        "ibis.coef": {
+          "lines_including_headers": 254,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.hbd": {
+          "lines_including_headers": 26,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.incoef": {
+          "lines_including_headers": 24,
+          "content": "identical row multiset",
+          "same_row_order": true
+        }
+      },
+      "original_status_zero": true,
+      "rows": {
+        "IBD1": 56,
+        "IBD2": 0,
+        "HBD": 26,
+        "kinship_pairs": 253,
+        "inbreeding_samples": 23
+      },
+      "expected_warning": null
+    },
+    "parallel": {
+      "status": "completed-with-warnings",
+      "product_comparisons": {
+        "ibis.coef.gz": {
+          "lines_including_headers": 254,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.hbd.gz": {
+          "lines_including_headers": 26,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.incoef.gz": {
+          "lines_including_headers": 24,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.seg.gz": {
+          "lines_including_headers": 56,
+          "content": "identical row multiset",
+          "same_row_order": true
+        }
+      },
+      "original_status_zero": true,
+      "rows": {
+        "IBD1": 56,
+        "IBD2": 0,
+        "HBD": 26,
+        "kinship_pairs": 253,
+        "inbreeding_samples": 23
+      },
+      "expected_warning": null
+    },
+    "four-cm": {
+      "status": "completed-with-warnings",
+      "product_comparisons": {
+        "ibis.hbd": {
+          "lines_including_headers": 2,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.seg": {
+          "lines_including_headers": 116,
+          "content": "identical row multiset",
+          "same_row_order": true
+        }
+      },
+      "original_status_zero": true,
+      "rows": {
+        "IBD1": 116,
+        "IBD2": 0,
+        "HBD": 2
+      },
+      "expected_warning": null
+    },
+    "empty": {
+      "status": "completed-with-warnings",
+      "product_comparisons": {
+        "ibis.seg": {
+          "lines_including_headers": 0,
+          "content": "identical row multiset",
+          "same_row_order": true
+        }
+      },
+      "original_status_zero": true,
+      "rows": {
+        "IBD1": 0,
+        "IBD2": 0
+      },
+      "expected_warning": "zero pairwise segments"
+    },
+    "sensitive": {
+      "status": "completed-with-warnings",
+      "product_comparisons": {
+        "ibis.coef": {
+          "lines_including_headers": 254,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.hbd": {
+          "lines_including_headers": 26,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.incoef": {
+          "lines_including_headers": 24,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.seg": {
+          "lines_including_headers": 4136,
+          "content": "identical row multiset",
+          "same_row_order": true
+        }
+      },
+      "original_status_zero": true,
+      "rows": {
+        "IBD1": 4087,
+        "IBD2": 49,
+        "HBD": 26,
+        "kinship_pairs": 253,
+        "inbreeding_samples": 23
+      },
+      "expected_warning": null
+    },
+    "sensitive-binary": {
+      "status": "completed-with-warnings",
+      "product_comparisons": {
+        "ibis.bseg": {
+          "uncompressed_bytes": 144823,
+          "content": "identical binary bytes"
+        },
+        "ibis.coef": {
+          "lines_including_headers": 254,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.hbd": {
+          "lines_including_headers": 26,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.incoef": {
+          "lines_including_headers": 24,
+          "content": "identical row multiset",
+          "same_row_order": true
+        }
+      },
+      "original_status_zero": true,
+      "rows": {
+        "IBD1": 4087,
+        "IBD2": 49,
+        "HBD": 26,
+        "kinship_pairs": 253,
+        "inbreeding_samples": 23
+      },
+      "expected_warning": null
+    },
+    "physical-fallback": {
+      "status": "completed-with-warnings",
+      "product_comparisons": {
+        "ibis.seg": {
+          "lines_including_headers": 412,
+          "content": "identical row multiset",
+          "same_row_order": true
+        }
+      },
+      "original_status_zero": true,
+      "rows": {
+        "IBD1": 412,
+        "IBD2": 0
+      },
+      "expected_warning": "derived its genetic distances from physical"
+    },
+    "large-source": {
+      "status": "completed-with-warnings",
+      "product_comparisons": {
+        "ibis.coef": {
+          "lines_including_headers": 631,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.hbd": {
+          "lines_including_headers": 6,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.incoef": {
+          "lines_including_headers": 37,
+          "content": "identical row multiset",
+          "same_row_order": true
+        },
+        "ibis.seg": {
+          "lines_including_headers": 10,
+          "content": "identical row multiset",
+          "same_row_order": true
+        }
+      },
+      "original_status_zero": true,
+      "rows": {
+        "IBD1": 4,
+        "IBD2": 6,
+        "HBD": 6,
+        "kinship_pairs": 630,
+        "inbreeding_samples": 36
+      },
+      "expected_warning": "at most 32"
+    }
+  },
+  "genuine_inputs": [
+    "P180 published Illumina array, 23 samples (22 autosomes)",
+    "P180 published hs37d5 sequence VCF, 36 samples (chromosome 22)"
+  ],
+  "scope": "Raw upstream data are compared byte-for-byte for BSEG and by complete row multiset for all text. Parallel emission order can differ. The large direct run reproduces a demonstrated upstream defect; compare ORIGINAL-LARGE-PANEL.json."
+}
