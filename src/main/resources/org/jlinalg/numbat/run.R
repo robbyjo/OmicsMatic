@@ -48,6 +48,15 @@ load_alleles <- function(path,count_cells) {
     if (anyNA(x$cM)) warn(sprintf("%d allele observations have missing cM. Original Numbat received those missing values unchanged. Examine the genetic map and usable SNP coverage.",sum(is.na(x$cM))))
     x
 }
+check_posterior <- function(v,kind) {
+    # The original sums exponentiated log-likelihood differences for clone
+    # groups. Cancellation can put that sum a few parts per trillion above one.
+    roundoff <- sqrt(.Machine$double.eps)
+    if (any(is.infinite(v)) || any(v< -roundoff | v>1+roundoff,na.rm=TRUE) || all(is.na(v))) stop("Original posterior probabilities cannot be used.")
+    excess <- pmax(-v,v-1,0)
+    if (any(excess>0,na.rm=TRUE)) warn(sprintf("%d original %s posterior values fall just outside [0,1] within floating-point roundoff (maximum excursion %.5g). The tables retain the original values. Inspect them before using a strict probability threshold.",sum(excess>0,na.rm=TRUE),kind,max(excess,na.rm=TRUE)))
+    if (anyNA(v)) warn("The original posterior table contains missing values. See coverage and allele counts for the affected cells and segments.")
+}
 run <- function() {
     counts <- matrix_input(getarg("--counts"),"Counts")
     ref <- matrix_input(getarg("--reference"),"Reference")
@@ -83,10 +92,8 @@ run <- function() {
         if (!all(c("cell","clone_opt","p_cnv") %in% names(cp)) || !nrow(cp) || anyDuplicated(cp$cell) ||
             !all(as.character(cp$cell) %in% colnames(counts))) stop("Invalid cell identifiers or schema in final clone assignments.")
         if (!nrow(seg) || !nrow(joint) || !all(c("cell","seg","p_cnv") %in% names(joint))) stop("Incomplete original per-cell segment posterior results.")
-        for (v in list(cp$p_cnv,joint$p_cnv)) {
-            if (any(is.infinite(v)) || any(v< -1e-12 | v>1+1e-12,na.rm=TRUE) || all(is.na(v))) stop("Original posterior probabilities cannot be used.")
-            if (anyNA(v)) warn("The original posterior table contains missing values. See coverage and allele counts for the affected cells and segments.")
-        }
+        check_posterior(cp$p_cnv,"clone")
+        check_posterior(joint$p_cnv,"cell-segment")
         if (is.null(readRDS(file.path(out,files[4])))) stop("Original final phylogeny is empty.")
         nc <- nrow(cp);ns <- nrow(seg);nj <- nrow(joint)
     } else {
