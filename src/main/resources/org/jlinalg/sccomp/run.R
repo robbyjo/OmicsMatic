@@ -23,21 +23,31 @@ if (is.null(tryCatch(cmdstanr::cmdstan_version(error_on_NA=TRUE),error=function(
     diagnose("Install CmdStan and its C++ toolchain, then select --cmdstan", 3L)
 
 d <- read.delim(input, stringsAsFactors=FALSE, check.names=FALSE, colClasses="character", na.strings=character())
-required <- c("sample","cell_group","count")
+proportions <- identical(opt[["input-scale"]],"proportions")
+abundance <- if (proportions) "proportion" else "count"
+required <- c("sample","cell_group",abundance)
 if (!all(required %in% names(d)) || anyDuplicated(names(d)) || !nrow(d))
-    diagnose("Supply a nonempty count table with unique sample,cell_group,count column headers and design fields")
+    diagnose(paste0("Supply a nonempty table with unique sample,cell_group,",abundance," column headers and design fields"))
 if (any(!nzchar(trimws(d$sample))) || any(!nzchar(trimws(d$cell_group))) || anyDuplicated(d[c("sample","cell_group")]))
     diagnose("Supply unique, nonempty sample and cell_group pairs. Sum duplicate categories before fitting")
-n <- suppressWarnings(as.numeric(d$count))
-if (any(!is.finite(n) | n<0 | n!=floor(n) | n>.Machine$integer.max))
-    diagnose("Counts must be nonnegative integers within the original Stan integer range")
-d$count <- as.integer(n)
+n <- suppressWarnings(as.numeric(d[[abundance]]))
+if (proportions) {
+    if (any(!is.finite(n) | n<0 | n>1)) diagnose("Supply finite proportions between zero and one")
+    d[[abundance]] <- n
+} else {
+    if (any(!is.finite(n) | n<0 | n!=floor(n) | n>.Machine$integer.max))
+        diagnose("Counts must be nonnegative integers within the original Stan integer range")
+    if (max(n)<=1) diagnose("sccomp 2.0.0 would treat these zero/one counts as continuous proportions. Supply original multi-cell abundance counts to use the count likelihood")
+    d[[abundance]] <- as.integer(n)
+}
 if (length(unique(d$sample))<2L || length(unique(d$cell_group))<2L ||
     nrow(d)!=length(unique(d$sample))*length(unique(d$cell_group)))
     diagnose("Use at least two samples and groups and supply every sample-group pair. Add zero only when the measured group was genuinely absent")
-by_sample <- tapply(as.double(d$count),d$sample,sum)
-if (any(by_sample<=0 | by_sample>.Machine$integer.max) || any(tapply(as.double(d$count),d$cell_group,sum)==0))
-    diagnose("Check sample totals and group totals. Every sample and group needs positive observed cell count, and each sample total must fit a Stan integer")
+by_sample <- tapply(n,d$sample,sum)
+if (proportions && any(abs(by_sample-1)>sqrt(.Machine$double.eps)))
+    diagnose("Proportions must sum to one per sample. Verify denominators and supply all groups from the same sample")
+if (any(by_sample<=0 | by_sample>.Machine$integer.max) || any(tapply(n,d$cell_group,sum)==0))
+    diagnose("Check totals. Each sample and group needs positive observed abundance, and each count total must fit a Stan integer")
 
 allowed <- c("~","+","-","*",":","/","|","(")
 check_term <- function(term, fields) {
@@ -70,12 +80,13 @@ settings <- list(cores=as.integer(opt[["cores"]]), mcmc_seed=as.integer(opt[["se
     percent_false_positive=100*as.numeric(opt[["false-positive-rate"]]), verbose=FALSE)
 set.seed(settings$mcmc_seed)
 dir.create("original")
+if (proportions && any(n==1)) writeLines("The original beta analysis received exact unit proportions and did not finish. Inspect caller.log for sampler initialization or boundary conditions. Supply actual counts when they are available.","diagnosis.txt")
 warning_total <- 0L
 capture_warnings <- function(expr) withCallingHandlers(expr,warning=function(w) {
     warning_total <<- warning_total+1L
 })
 estimate <- capture_warnings(do.call(sccomp_estimate,c(list(.data=d,formula_composition=composition,
-    formula_variability=variability,.sample=quote(sample),.cell_group=quote(cell_group),.abundance=quote(count),
+    formula_variability=variability,.sample=quote(sample),.cell_group=quote(cell_group),.abundance=as.name(abundance),
     output_directory="original/estimate"),settings)))
 remove <- identical(opt[["remove-outliers"]],"true")
 if (remove) estimate <- capture_warnings(do.call(sccomp_remove_outliers,
@@ -98,8 +109,14 @@ draws <- rbind(draw_table(sccomp:::get_abundance_contrast_draws(result,NULL),"co
                draw_table(sccomp:::get_variability_contrast_draws(result,NULL),"variability"))
 if (is.null(draws) || !nrow(draws) || any(!is.finite(draws$value)))
     diagnose("The original model provided missing or nonfinite coefficient draws. Inspect private caller.log before interpreting effects")
-write_tsv(draws,"posterior-draws.tsv.gz")
 stan <- attr(result,"fit")
+raw_ids <- as.data.frame(posterior::as_draws_df(stan$draws(variables="beta[1,1]")))[c(".draw",".chain",".iteration")]
+indices <- match(draws$draw,raw_ids$.draw)
+if (anyDuplicated(raw_ids$.draw) || anyNA(indices) || anyNA(raw_ids))
+    diagnose("Original coefficient draws could not be matched to unique raw Stan chains and iterations. Retain the raw fit and inspect the sampler output")
+draws$chain <- raw_ids$.chain[indices]
+draws$iteration <- raw_ids$.iteration[indices]
+write_tsv(draws,"posterior-draws.tsv.gz")
 csv <- normalizePath(stan$output_files(),mustWork=TRUE)
 base <- paste0(normalizePath("original"),.Platform$file.sep)
 if (any(!startsWith(csv,base))) diagnose("Expected original Stan CSVs are missing from the analysis directory")
@@ -113,6 +130,8 @@ writeLines(c("restore_sccomp <- function(directory) {",
     "  attr(x,'fit') <- cmdstanr::as_cmdstan_fit(file.path(directory,files))",
     "  x","}"), "original/restore.R")
 notes <- character()
+if (proportions && any(n==0)) notes <- c(notes,sprintf("The original continuous beta fit replaced %d zero input proportions with the smallest positive proportion (%.12g). observations.tsv retains the input values. Review the model at this boundary.",sum(n==0),min(n[n>0])))
+if (proportions && any(n==1)) notes <- c(notes,sprintf("The original beta likelihood received %d exact unit proportions. Inspect convergence and read caller.log before interpreting boundary estimates.",sum(n==1)))
 if (warning_total>0L) notes <- c(notes,sprintf("The original R workflow raised %d warning conditions. Inspect private caller.log for package and inference diagnostics.",warning_total))
 if (settings$inference_method!="hmc") notes <- c(notes,
     paste("The fitted posterior uses the original",settings$inference_method,"approximation. Inspect tail diagnostics and use HMC for sensitivity where needed."))
@@ -127,8 +146,9 @@ if (inherits(stan,"CmdStanMCMC")) {
 }
 if (remove && "outlier" %in% names(obs)) notes <- c(notes,sprintf("The original outlier refit flagged %d of %d sample-group observations. Inspect observations.tsv and compare with the initial fit.",sum(obs$outlier,na.rm=TRUE),nrow(obs)))
 writeLines(notes,"warnings.txt")
+if (file.exists("diagnosis.txt")) unlink("diagnosis.txt")
 write_tsv(data.frame(samples=length(unique(d$sample)),cell_groups=length(unique(d$cell_group)),observations=nrow(d),
-    tested_rows=nrow(result),draws=length(unique(draws$draw)),method=settings$inference_method,outlier_refit=remove,
+    tested_rows=nrow(result),draws=length(unique(draws$draw)),method=settings$inference_method,likelihood=if(proportions)"beta" else "beta_binomial",outlier_refit=remove,
     flagged=if (remove) sum(obs$outlier,na.rm=TRUE) else NA_integer_), "fit-status.tsv")
 write_tsv(data.frame(component=c("R","sccomp","cmdstanr","CmdStan"),version=c(as.character(getRversion()),"2.0.0",
     as.character(packageVersion("cmdstanr")),as.character(cmdstanr::cmdstan_version()))),"runtime.tsv")

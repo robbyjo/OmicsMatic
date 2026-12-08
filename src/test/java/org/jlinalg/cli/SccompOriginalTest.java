@@ -51,5 +51,13 @@ class SccompOriginalTest {
         assertEquals(0,SccompOriginal.run("original",new String[]{"--help"},new PrintStream(text),System.err));
         assertTrue(text.toString().contains("sample,cell_group,count"));
         assertTrue(text.toString().contains("posterior-draws.tsv.gz"));
+        assertTrue(text.toString().contains("--proportions"));
+    }
+
+    @Test void ambiguousAbundanceUnitsCannotSelectTheWrongLikelihood() throws Exception {
+        var out=temp.resolve("both");
+        assertEquals(2,SccompOriginal.run("original",new String[]{"--counts","a.tsv","--proportions","b.tsv","--out",out.toString()},System.out,System.err));
+        assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("exactly one"));
+        assertFalse(Files.exists(out.resolve("results.tsv")));
     }
 }

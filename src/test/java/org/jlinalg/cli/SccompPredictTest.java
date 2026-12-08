@@ -44,8 +44,20 @@ class SccompPredictTest {
         opt.put("observed", input("zero","sample\tcell_group\tcount\ns\tA\t0\ns\tB\t0\n").toString());
         var warnings=new ArrayList<String>();
         SccompPredict.run(opt,dir,new HashMap<>(),warnings);
-        assertEquals(2,warnings.size());
+        assertEquals(3,warnings.size());
         assertTrue(Files.readString(dir.resolve("residuals.tsv")).contains("NaN\t0.0"));
+    }
+
+    @Test void preservesBlankOriginalChainAndRejectsMixedIdentifiers() throws IOException {
+        String header="chain\tdraw\tparameter\tcell_group\tbeta\n";
+        var opts=options(header+"\t1\ti\tA\t0\n\t1\ti\tB\t0\n","sample\ti\ns\t1\n");
+        var warnings=new ArrayList<String>();
+        SccompPredict.run(opts,dir,new HashMap<>(),warnings);
+        assertTrue(warnings.get(0).contains("unlabelled"));
+        assertTrue(Files.readString(dir.resolve("prediction-draws.tsv")).contains("s\tA\t\t1\t0.5"));
+        opts=options(header+"1\t1\ti\tA\t0\n\t1\ti\tB\t0\n","sample\ti\ns\t1\n");
+        var mixed=opts;
+        assertThrows(IOException.class,()->SccompPredict.run(mixed,dir,new HashMap<>(),new ArrayList<>()));
     }
 
     @Test void rejectsMissingAndDuplicateCoefficientKeys() throws IOException {

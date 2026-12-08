@@ -16,17 +16,17 @@ import java.util.concurrent.TimeUnit;
 /** Runs the released sccomp model and retains its original Stan draws. */
 final class SccompOriginal {
     static final String HELP = """
-        sccomp original --counts TSV[.gz] --out NEW [--composition '~condition' --variability '~1']
+        sccomp original (--counts TSV[.gz] | --proportions TSV[.gz]) --out NEW [--composition '~condition' --variability '~1']
           [--method pathfinder|hmc|variational --remove-outliers false --threshold 0.1
            --false-positive-rate 0.05 --max-sampling-iterations 20000 --cores 1 --seed 719
            --rscript FILE --r-library DIR --cmdstan DIR --timeout-seconds 86400]
-          Counts require sample,cell_group,count and covariates, one explicit integer count
-          per sample and group. Use counts from independent samples or model paired donors.
+          Counts require sample,cell_group,count and covariates. Proportions use a proportion
+          column and the original continuous beta likelihood. Supply every sample-group pair.
           Read results.tsv, observations.tsv and WARNINGS.md. Original fit and Stan CSVs are
           under original/. posterior-draws.tsv.gz contains the two tested coefficient scales.
         """;
     private static final Path PREFIX = Path.of(System.getProperty("user.home"),".local","opt","omicsmatic","sccomp","2.0.0");
-    private static final Set<String> OPTIONS = Set.of("counts","out","composition","variability","method","remove-outliers",
+    private static final Set<String> OPTIONS = Set.of("counts","proportions","out","composition","variability","method","remove-outliers",
         "threshold","false-positive-rate","max-sampling-iterations","cores","seed","rscript","r-library","cmdstan","timeout-seconds");
     private SccompOriginal() {}
 
@@ -65,9 +65,13 @@ final class SccompOriginal {
 
     private static void analyze(Map<String,String> o,Path work,Map<String,Object> manifest,List<String> warnings) throws Exception {
         var params=settings(o);
-        Path table=Path.of(FollowupSupport.required(o,"counts")).toAbsolutePath().normalize();
-        if (!Files.isRegularFile(table)) throw new NoSuchFileException("Restore --counts TSV with sample,cell_group,count and design covariates");
-        if (Files.size(table)==0) throw new IOException("Empty count table. Restore the sample-by-group counts");
+        if (o.containsKey("counts")==o.containsKey("proportions")) throw new IOException("Supply exactly one of --counts and --proportions");
+        String scale=o.containsKey("counts")?"counts":"proportions";
+        Path table=Path.of(FollowupSupport.required(o,scale)).toAbsolutePath().normalize();
+        if (!Files.isRegularFile(table)) throw new NoSuchFileException("Restore --"+scale+" TSV with sample,cell_group,"+(scale.equals("counts")?"count":"proportion")+" and design covariates");
+        if (Files.size(table)==0) throw new IOException("Empty abundance table. Restore the sample-by-group input");
+        params.put("input-scale",scale);
+        manifest.put("abundance_sha256",FollowupSupport.hash(table));
         int timeout=FollowupSupport.integer(o,"timeout-seconds",86400,1,Integer.MAX_VALUE);
         Path preferred=PREFIX.resolve("bin/Rscript");
         String exe=o.getOrDefault("rscript",Files.isExecutable(preferred)?preferred.toString():"Rscript");

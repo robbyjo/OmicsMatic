@@ -49,6 +49,14 @@ final class SccompNativeTest {
                 "A\tdifference\tcomposition\t2\t1\t2.0"),Files.readAllLines(dir.resolve("contrast/contrast-draws.tsv")));
         assertEquals(2,run("posterior-test","bad","--draws",file("missing",h+"A\tcase\t1\t1\t3\n"),"--contrasts",contrast));
     }
+    @Test void blankSourceChainUsesUniqueGlobalDrawWithoutGuessingChain() throws Exception {
+        String h="cell_group\tparameter\tchain\tdraw\tbeta\n";
+        String rows="A\tcoef\t\t1\t0.3\nA\tcoef\t\t2\t0.5\n";
+        assertEquals(0,run("posterior-test","global","--draws",file("valid",h+rows)));
+        assertTrue(Files.readString(dir.resolve("global/WARNINGS.md")).contains("globally unique"));
+        assertEquals(2,run("posterior-test","dup","--draws",file("dup.tsv",h+rows+rows)));
+        assertEquals(2,run("posterior-test","mixed","--draws",file("mixed.tsv",h+rows+"A\tcoef\t1\t3\t0.5\n")));
+    }
     @Test void betaBinomialAndMask() throws Exception {
         String in=file("obs","sample\tcell_group\tdraw\tcount\texposure\tmu\tprecision\tincluded\n"+
                 "s\tA\t1\t2\t4\t0.5\t2\ttrue\ns\tB\t1\t2\t4\tNA\tNA\tfalse\n");

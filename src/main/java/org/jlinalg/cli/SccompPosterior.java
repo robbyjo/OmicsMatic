@@ -23,7 +23,7 @@ final class SccompPosterior {
         double threshold = NumbatTable.numeric(options.getOrDefault("threshold","0.1"),"threshold",false);
         double alpha = NumbatTable.numeric(options.getOrDefault("false-positive-rate","0.05"),"false-positive-rate",false);
         if (threshold < 0 || alpha <= 0 || alpha >= 1) throw new IOException("Use a nonnegative effect threshold and a tail probability strictly between zero and one");
-        var effects = readDraws(ExpansionHunterCli.input(options,"draws",manifest));
+        var effects = readDraws(ExpansionHunterCli.input(options,"draws",manifest),warnings);
         if (options.containsKey("contrasts")) {
             var contrasts = readContrasts(ExpansionHunterCli.input(options,"contrasts",manifest));
             effects = contrastDraws(effects,contrasts,work);
@@ -72,7 +72,8 @@ final class SccompPosterior {
             throw new IOException("Use composition or variability in column component");
         return component;
     }
-    private static TreeMap<Effect,Map<Long,Double>> readDraws(Path path) throws IOException {
+    private static TreeMap<Effect,Map<Long,Double>> readDraws(Path path,List<String> warnings) throws IOException {
+        boolean sawGlobalIds = false, sawChainIds = false;
         var effects = new TreeMap<Effect,Map<Long,Double>>(ORDER);
         try (var in = new NumbatTable(path,"parameter","cell_group","draw")) {
             boolean longFormat = in.has("value");
@@ -80,7 +81,13 @@ final class SccompPosterior {
             boolean chains = in.has("chain");
             for (CSVRecord row; (row=in.next())!=null;) {
                 var effect = new Effect(longFormat?component(row):"composition",SccompCli.label(row,"parameter"),SccompCli.label(row,"cell_group"));
-                long draw = ((chains ? index(row,"chain") : 1) << 32) | index(row,"draw");
+                // The original 2.0.0 accessor can return a blank .chain while
+                // retaining globally unique .draw values from the underlying Stan fit.
+                boolean suppliedChain = chains && !NumbatTable.missing(row.get("chain"));
+                sawChainIds |= suppliedChain;
+                sawGlobalIds |= !suppliedChain;
+                if (sawChainIds && sawGlobalIds) throw new IOException("Mixed present and missing chain identifiers; restore either a complete chain mapping or globally unique draw IDs");
+                long draw = ((suppliedChain ? index(row,"chain") : 0L) << 32) | index(row,"draw");
                 String field = longFormat ? "value" : "beta";
                 double value = NumbatTable.numeric(row.get(field),field,false);
                 if (effects.computeIfAbsent(effect,k -> new LinkedHashMap<>()).putIfAbsent(draw,value) != null)
@@ -88,6 +95,7 @@ final class SccompPosterior {
             }
         }
         if (effects.isEmpty()) throw new IOException("No posterior draws found");
+        if (sawGlobalIds) warnings.add("Used globally unique draw IDs within each effect. For chain-specific diagnostics supply the original Stan chain mapping.");
         return effects;
     }
     private static Map<Test,Map<String,Double>> readContrasts(Path path) throws IOException {
@@ -126,7 +134,7 @@ final class SccompPosterior {
                     for (var draw : combined.entrySet()) {
                         if (!Double.isFinite(draw.getValue())) throw new IOException("Nonfinite linear contrast for " + effect.parameter);
                         long id = draw.getKey();
-                        out.printRecord(group,effect.parameter,effect.component,id>>>32,id&0xffffffffL,draw.getValue());
+                        out.printRecord(group,effect.parameter,effect.component,(id>>>32)==0?"":Long.toString(id>>>32),id&0xffffffffL,draw.getValue());
                     }
                     result.put(effect,combined);
                 }

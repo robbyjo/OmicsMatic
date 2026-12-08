@@ -65,6 +65,7 @@ final class SccompPredict {
         var unused = new LinkedHashSet<String>();
         var index = index(terms);
         long estimatedBytes = 0;
+        Boolean chainLabelsPresent = null;
         try (var table = new NumbatTable(path, "draw", "parameter", "cell_group")) {
             boolean longFormat = table.has("component") && table.has("value");
             if (!longFormat) table.require("beta");
@@ -79,7 +80,12 @@ final class SccompPredict {
                 }
                 String group = key(row.get("cell_group"), "cell_group");
                 groups.add(group);
-                String chain = table.has("chain") ? key(row.get("chain"), "chain") : "1";
+                String chain = table.has("chain") ? row.get("chain") : "";
+                boolean labeled = !chain.isEmpty();
+                if (labeled && chain.isBlank()) throw new IOException("Whitespace-only chain identifier");
+                if (chainLabelsPresent != null && chainLabelsPresent != labeled)
+                    throw new IOException("Mixed blank and explicit chain identifiers. Supply the original chain IDs throughout, or use globally unique draw IDs throughout");
+                chainLabelsPresent = labeled;
                 Draw id = new Draw(chain, key(row.get("draw"), "draw"));
                 var block = draws.computeIfAbsent(id, ignored -> new LinkedHashMap<>());
                 double[] beta = block.get(group);
@@ -107,6 +113,7 @@ final class SccompPredict {
                     if (Double.isNaN(b.getValue()[j]))
                         throw new IOException("Missing coefficient " + terms.get(j) + " in " + entry.getKey() + " for " + b.getKey());
         }
+        if (Boolean.FALSE.equals(chainLabelsPresent)) warnings.add("Chain labels were unavailable. Source draw IDs are used in one unlabelled namespace; supply original chain IDs when iteration numbers repeat across chains.");
         if (!unused.isEmpty()) warnings.add("The design omits fitted composition terms " + unused
                 + ". This prediction uses the supplied subdesign. Include all fitted terms to reproduce the full model.");
         return new Posterior(draws, groups);
