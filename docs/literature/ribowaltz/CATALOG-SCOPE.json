@@ -1,0 +1,78 @@
+{
+  "evidence_commit": "8eff44e4bc28631382a4fe825a7b2130e7719778",
+  "evidence_sha256": {
+    "BUILD.json": "288ed06c4a446e3b640d1bff325dfa07b88459fff1ebce9b928c04a775c657e3",
+    "NATIVE-COMPARISON.json": "7859121fa08411591152a2b9d070b986219bd17732191b209e53a68fd3abae6c",
+    "NATIVE-RETENTION.json": "1a8295852ca6611b5184bc6c91e957fe2454d9482b6367112123663830167e6e",
+    "ORIGINAL-COMPARISON.json": "903efd68d5d96a36a62e15d642406d4b78b78466a3d35ba17c915d801b39d889",
+    "ORIGINAL-DIAGNOSTICS.json": "5eff0df2a5890ae66fc6bfd1f2f2028db101e19a20bdc469233ac1e8c3322d7a",
+    "ORIGINAL-REFERENCES.json": "d0a0275c5c96b2c94cf3d79815988989425482ba8d4407a0ec8198377b8e665d",
+    "ORIGINAL-RETENTION.json": "81df3048d626551a28510ddaf73500db22305d8d6fe37b29015e6627e78b3ce5",
+    "ORIGINAL-RUNTIME.json": "7c0b7cdba417ab64d727d64afcaa7bbaa2671f9346a7bffa329337b8a522da40",
+    "ORIGINAL.md": "23db5f1456d10c9898af28bd89af0f76a7d8eb94a79251ef49f66bda08f5eb67",
+    "PAPERS.md": "eef56df0d64c217f67c68a2bcdbf20ce98f437f3c16f3a47595dff9768abdebb",
+    "README.md": "c967c7f09cfb584c783b58c6dec0a0ce2115ba437bcdd964e15d01a9990afbf2",
+    "REVIEW-COMPARISON.json": "381498818aa92338099414d639f14d1dce35c784d1e444843e21691d3ea845ef",
+    "REVIEW-PUBLISHED.json": "c3b9ed3405a3c064d751de7ae4fca7150d690a0e2853e6647b501de640e9f9fb",
+    "REVIEW-REFERENCES.json": "ed1f8b4102df9e2b0e36ecf0d23606c09d2c94cb8b94ecd4a1e438f2b4fcbfd4",
+    "REVIEW-RETENTION.json": "b96d8560ba19c19be0b25176dd2c8aeb185803547a5cbc9655160be4a992888e",
+    "REVIEW.md": "b37729e19c899873452a3fa6e42b5def45b0fdbbe7cbe0311c167366ce74f33e",
+    "SOURCE-ROLES.json": "4573bf1a3624ecc285b652a8c3e69b5b08e65a3ac7889ce2b9541af618909bcd",
+    "STUDY-ALIGNMENTS.json": "5aa855742924d7073f0fc954b305943bce49c213078024e9cd79e0635ca02202",
+    "STUDY-CODONS.json": "afef0b8325dc2a33d28506401f72e72d827ebe040fc577cfa36767b736c06b6d",
+    "STUDY-CORRELATIONS.json": "2c6cd70605801f4c48a53d8a97c2a13aa271bb2d4253f7af05f867fd81a59870",
+    "STUDY-FIGURE.json": "36d1e0cfef9633a32aa49d9f04c4c0b32e6f4d58120b1d9b96d514ffa81cfd76",
+    "STUDY-PACKAGE.json": "e356d71311af916df190ffd092cd6d5de82e63573d2886a33e1837307f55b293",
+    "STUDY-PRIVATE-RETENTION.json": "50a2bec15bfd263c2c24031d5ac45871fcfd51457a7473510c4a70cc150cf487",
+    "STUDY-REFERENCES.json": "6bdccd36d1c6705dea85a972dbdba4ded9f3a14501e9800ef9b151b981ed3aff",
+    "STUDY-RUN-SOURCES.json": "8e07702fbb5a429de219f45f9a484197f0e01d0a8aba4d1d9b81ec3b04f7c79e"
+  },
+  "source_commit": "320507de26afc217eff9f52c1456e529ff0c9024",
+  "jar_sha256": "ab68a05061a51b0312fc7f8c964b5e39ec38df15fdf773e73c4df493c8df2cbc",
+  "jar_bytes": 253868792,
+  "public_commands": [
+    "ribowaltz lengths",
+    "ribowaltz offsets",
+    "ribowaltz apply",
+    "ribowaltz profile",
+    "ribowaltz original"
+  ],
+  "native_commands": [
+    "ribowaltz lengths",
+    "ribowaltz offsets",
+    "ribowaltz apply",
+    "ribowaltz profile"
+  ],
+  "upstream_commands": [
+    "ribowaltz original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3011,
+    "reviewed_uses": 3011,
+    "pending_uses": 0,
+    "scoped_families": 376,
+    "native": 132,
+    "upstream": 244,
+    "missing_labels": 189,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "8b1fbb462b21432061320a13036eb6eaafba1a53",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P001"
+  ],
+  "new_observations": 0,
+  "newly_reviewed_paper_uses": [],
+  "implementation_scope": "riboWaltz estimates length-specific P-site offsets and applies them to sense-strand transcriptome footprints. Native Java reads transcript BAMs or keyed reads, checks endpoint periodicity, estimates or accepts supplied offsets, and reports P-sites, A-sites, E-sites and frame counts. An adapter runs original R 2.0.",
+  "required_actions": "Use 1-based inclusive transcript coordinates, record the transcript release, read-length and stop-codon conventions, and distinguish P-sites from A-sites. Set --flanking explicitly when reproducing the paper (prose 9 nucleotides, R releases 1.0.0 and 2.0 default 6). Inspect empty length filters, offset bins without anchor reads and offsets too near an endpoint. SKIP3 identifies missing inputs or runtime. FAIL2 identifies invalid data, an empty required selection or an unsuccessful fit.",
+  "paper_notes": {
+    "P001": "P001 Extended Data Figure 1j labels P-sites. The downstream codon counts use A-sites, three nucleotides downstream in transcript orientation. The authentic four-replicate reanalysis recovers 15 of 20 printed offsets under automatic end selection, 17 with the 5′ end forced and 13 with the 3′ end forced. Applying the published offsets returns 292,160 verified placements in these samples. Of four Pearson correlations recalculated from the deposited counts, three match the printed rounding and the fourth is 0.92186 versus 0.921. The reporting summary offers custom code on request. The riboWaltz release, selected end and numerical periodicity cutoff were unspecified."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

@@ -38183,17 +38183,49 @@
     "name": "riboWaltz",
     "pattern": "\\briboWaltz\\b",
     "role": "Ribosome-profiling offset estimation and periodicity assessment",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Primary-methods software recovered during citation-boundary and per-paper completeness review; implementation and upstream validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/RibowaltzCli.java",
+    "coverage_note": "riboWaltz estimates length-specific P-site offsets and applies them to sense-strand transcriptome footprints. Native Java reads transcript BAMs or keyed reads, checks endpoint periodicity, estimates or accepts supplied offsets, and reports P-sites, A-sites, E-sites and frame counts. An adapter runs original R 2.0.",
     "paper_count": 1,
     "papers": [
       "P001"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Primary-methods software recovered during citation-boundary and per-paper completeness review; implementation and upstream validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/RibowaltzCli.java",
+    "implementation_scope": "riboWaltz estimates length-specific P-site offsets and applies them to sense-strand transcriptome footprints. Native Java reads transcript BAMs or keyed reads, checks endpoint periodicity, estimates or accepts supplied offsets, and reports P-sites, A-sites, E-sites and frame counts. An adapter runs original R 2.0.",
+    "validation_note": "Use 1-based inclusive transcript coordinates, record the transcript release, read-length and stop-codon conventions, and distinguish P-sites from A-sites. Set --flanking explicitly when reproducing the paper (prose 9 nucleotides, R releases 1.0.0 and 2.0 default 6). Inspect empty length filters, offset bins without anchor reads and offsets too near an endpoint. SKIP3 identifies missing inputs or runtime. FAIL2 identifies invalid data, an empty required selection or an unsuccessful fit.",
+    "superseded_coverage_notes": [
+      "Primary-methods software recovered during citation-boundary and per-paper completeness review; implementation and upstream validation pending."
+    ],
+    "public_commands": [
+      "ribowaltz lengths",
+      "ribowaltz offsets",
+      "ribowaltz apply",
+      "ribowaltz profile",
+      "ribowaltz original"
+    ],
+    "native_commands": [
+      "ribowaltz lengths",
+      "ribowaltz offsets",
+      "ribowaltz apply",
+      "ribowaltz profile"
+    ],
+    "upstream_commands": [
+      "ribowaltz original"
+    ],
+    "current_qualification": "docs/literature/ribowaltz/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/ribowaltz/README.md",
+    "source_role_qualification": "docs/literature/ribowaltz/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P001": "P001 Extended Data Figure 1j labels P-sites. The downstream codon counts use A-sites, three nucleotides downstream in transcript orientation. The authentic four-replicate reanalysis recovers 15 of 20 printed offsets under automatic end selection, 17 with the 5′ end forced and 13 with the 3′ end forced. Applying the published offsets returns 292,160 verified placements in these samples. Of four Pearson correlations recalculated from the deposited counts, three match the printed rounding and the fourth is 0.92186 versus 0.921. The reporting summary offers custom code on request. The riboWaltz release, selected end and numerical periodicity cutoff were unspecified."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "admixtureplotter",

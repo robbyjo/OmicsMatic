@@ -1,3 +1,17 @@
+# riboWaltz P-site offsets and periodicity
+
+250 papers · 586 named tools · 376 validated families (132 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 189 missing labels.
+
+riboWaltz estimates length-specific P-site offsets and applies them to sense-strand transcriptome footprints. Native Java reads transcript BAMs or keyed reads, checks endpoint periodicity, estimates or accepts supplied offsets, and reports P-sites, A-sites, E-sites and frame counts. An adapter runs original R 2.0. Three independent source libraries gave exact original and Java offsets across 164 length rows and 124,634 assigned footprint occurrences at two flanking settings. All 162 corrected offset pairs shared between the original methods paper’s tables agree. Its table frame-zero medians are 57.90%, 52.13% and 39.40% across three tools. The prose gives 57.07%, 51.45% and 39.04%. P001 Extended Data Figure 1j labels P-sites. The downstream codon counts use A-sites, three nucleotides downstream in transcript orientation. The authentic four-replicate reanalysis recovers 15 of 20 printed offsets under automatic end selection, 17 with the 5′ end forced and 13 with the 3′ end forced. Applying the published offsets returns 292,160 verified placements in these samples. Of four Pearson correlations recalculated from the deposited counts, three match the printed rounding and the fourth is 0.92186 versus 0.921. The reporting summary offers custom code on request. The riboWaltz release, selected end and numerical periodicity cutoff were unspecified.
+
+**Warnings and required actions**
+
+Use 1-based inclusive transcript coordinates, record the transcript release, read-length and stop-codon conventions, and distinguish P-sites from A-sites. Set --flanking explicitly when reproducing the paper (prose 9 nucleotides, R releases 1.0.0 and 2.0 default 6). Inspect empty length filters, offset bins without anchor reads and offsets too near an endpoint. SKIP3 identifies missing inputs or runtime. FAIL2 identifies invalid data, an empty required selection or an unsuccessful fit.
+
+[Command and comparison results](../../literature/ribowaltz/README.md) · [Published offset tables and Figure 4](../ribowaltz/REVIEW-PUBLISHED.json)
+
+---
+
 # NicheNet ligand activity
 
 250 papers · 586 named tools · 375 validated families (131 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 190 missing labels.
@@ -3318,7 +3332,7 @@ Nature · 2025-12-22 · [DOI](https://doi.org/10.1038/s41586-025-10058-2) · [Pr
 | Fiji/ImageJ | Processed microscopy images of worms, including mitochondrial staining images. The Methods do not specify individual Fiji operations. | Methods / Microscopy |
 | GraphPad Prism | The authors analyzed loading-control-normalized band intensities in Prism after Image Studio densitometry. | Methods / In vitro translation in reconstituted eukaryotic system |
 | Image Studio | Quantified gel bands with Image Studio and normalized them to a loading control. | Methods / In vitro translation in reconstituted eukaryotic system |
-| riboWaltz | Estimated ribosome-profiling offsets; the analysis excluded fragment lengths without triplet periodicity. | Methods / Data analysis / Data processing |
+| riboWaltz | P001 used riboWaltz to estimate ribosome footprint offsets and excluded read lengths that lacked triplet periodicity. The Methods and GEO processing record describe assigning A-sites before aggregating reads by codon in C. elegans. | Methods / Data analysis / Data processing |
 | STAR | Aligned membrane-fractionation RNA-seq to the study transcript reference; counts supported translation-efficiency and membrane-bound RNA comparisons. | Methods / Data analysis / Membrane fractionation and RNA-seq |
 
 XML SHA-256: `645d5c15b9ceea344d5be2d58a19ccbc7466093b40c8fdfef9d4ac9ebad1f076`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

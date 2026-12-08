@@ -79,8 +79,16 @@
       "doi": "10.1038/s41586-025-10058-2",
       "tool_id": "ribowaltz",
       "evidence_paragraph_sha256": "df3d72bc2d6e44af77f188c72cd7596bbd36b4b82ef9f6c48136b516b9454bbd",
-      "use_summary": "Estimated ribosome-profiling offsets; the analysis excluded fragment lengths without triplet periodicity.",
-      "implementation_scope_note": "Offset estimation and fragment-periodicity filtering require a dedicated ribosome-profiling workflow; integration is pending."
+      "use_summary": "P001 used riboWaltz to estimate ribosome footprint offsets and excluded read lengths that lacked triplet periodicity. The Methods and GEO processing record describe assigning A-sites before aggregating reads by codon in C. elegans.",
+      "implementation_scope_note": "P001 Extended Data Figure 1j labels P-sites. The downstream codon counts use A-sites, three nucleotides downstream in transcript orientation. The authentic four-replicate reanalysis recovers 15 of 20 printed offsets under automatic end selection, 17 with the 5′ end forced and 13 with the 3′ end forced. Applying the published offsets returns 292,160 verified placements in these samples. Of four Pearson correlations recalculated from the deposited counts, three match the printed rounding and the fourth is 0.92186 versus 0.921. The reporting summary offers custom code on request. The riboWaltz release, selected end and numerical periodicity cutoff were unspecified.",
+      "source_role_qualification": {
+        "record": "docs/literature/ribowaltz/SOURCE-ROLES.json",
+        "role": "P001 used riboWaltz to estimate ribosome footprint offsets and excluded read lengths that lacked triplet periodicity. The Methods and GEO processing record describe assigning A-sites before aggregating reads by codon in C. elegans.",
+        "references": [
+          "CR77"
+        ],
+        "source_locator": "P001 ¶37"
+      }
     },
     {
       "pmcid": "PMC13043293",
