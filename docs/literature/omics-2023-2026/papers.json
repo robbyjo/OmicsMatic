@@ -80245,16 +80245,26 @@
         "tool_id": "hapne-ibd",
         "tool": "HapNe-IBD",
         "analysis_role": "Demographic history inference from shared-segment lengths",
-        "use_summary": "Inferred changes in population size from the distribution of retained identity-by-descent segments of at least 3 cM.",
-        "implementation_scope_note": "Requires the HapNe-IBD demographic inference engine and the study’s region-specific input summaries. The thresholded segment file is available as an upstream input.",
+        "use_summary": "The authors used HapNe-IBD to estimate recent effective population sizes in four modern Armenian groups from within-group hap-IBD segments at least 3 cM long. Figure S15 presents the haploid population histories.",
+        "implementation_scope_note": "Four measured Armenian groups were reanalyzed from 36 public genomes. The 39-arm analysis found 33 Central, 10 Eastern, 123 Western and 141 Sasun segments at least 3 cM long before truncation by the histogram length range. Sasun had the lowest estimate in both analyses for all 100 comparable generations, but none of the 400 new uncertainty intervals overlapped the digitized published bands. The authors did not specify the HapNe release or deposit the exact phased inputs used for Figure S15.",
         "evidence_paragraph_sha256": "7d9a855f96d5b8c9ad28a5b2cbe32d403dd52b682d705b514b5266742ec3abb2",
         "evidence_paragraph_index": 22,
         "evidence_section": "Material and methods / Population genomic analyses",
         "matched_text": "HapNe-IBD",
         "supporting_evidence": [],
         "source_role_qualification": {
-          "attribution": "reviewed study text",
-          "record": "docs/literature/ibd-tools/SOURCE-ROLES.json"
+          "record": "docs/literature/hapne-ibd/SOURCE-ROLES.json",
+          "role": "Used HapNe-IBD on within-population hap-IBD segments of at least 3 cM to estimate recent haploid effective population size in four modern Armenian groups (Figure S15).",
+          "reported_version": "not specified",
+          "qualified_releases": [
+            "1.20240807"
+          ],
+          "methods_paragraphs": [
+            22
+          ],
+          "references": [
+            "bib61"
+          ]
         },
         "usage_context": "analysis-method-description",
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",

@@ -46035,21 +46035,53 @@
     "name": "HapNe-IBD",
     "role": "Demographic history inference from shared-segment lengths",
     "pattern": "(?<!\\w)hapne[\\s_-]*ibd(?!\\w)",
-    "current_coverage": "missing",
-    "coverage_note": "Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available.",
-    "existing_source": null,
+    "current_coverage": "native-subset-validated",
+    "coverage_note": "HapNe-IBD estimates recent effective population sizes from shared genomic segment lengths. Java prepares phased chromosome-arm genotypes and histograms, predicts segment counts and fits constant or fixed-knot demographic histories. The original Python workflow performs regularized inference, arm resampling and uncertainty estimation.",
+    "existing_source": "src/main/java/org/jlinalg/cli/HapNeCli.java",
     "papers": [
       "P180"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_scope": "Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available.",
-    "implementation_source": null,
-    "validation_note": "Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available.",
-    "source_role_qualification": "docs/literature/ibd-tools/SOURCE-ROLES.json",
+    "implementation_status": "native-subset-validated",
+    "implementation_scope": "HapNe-IBD estimates recent effective population sizes from shared genomic segment lengths. Java prepares phased chromosome-arm genotypes and histograms, predicts segment counts and fits constant or fixed-knot demographic histories. The original Python workflow performs regularized inference, arm resampling and uncertainty estimation.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/HapNeCli.java",
+    "validation_note": "Supply the full diploid sample count, including people without a retained segment, the matching genetic map and a histogram for every analyzed chromosome arm. HapNe-IBD assumes contemporaneous samples. Check region filtering and sparse or near-boundary fits before interpreting the trajectory. SKIP3 reports an unavailable input or runtime. FAIL2 reports invalid input or a failed analysis. Read WARNINGS.txt and retry with a fresh output directory.",
+    "source_role_qualification": "docs/literature/hapne-ibd/SOURCE-ROLES.json",
     "paper_role_coverage": {
-      "P180": "Requires the HapNe-IBD demographic inference engine and the study’s region-specific input summaries. The thresholded segment file is available as an upstream input."
-    }
+      "P180": "Four measured Armenian groups were reanalyzed from 36 public genomes. The 39-arm analysis found 33 Central, 10 Eastern, 123 Western and 141 Sasun segments at least 3 cM long before truncation by the histogram length range. Sasun had the lowest estimate in both analyses for all 100 comparable generations, but none of the 400 new uncertainty intervals overlapped the digitized published bands. The authors did not specify the HapNe release or deposit the exact phased inputs used for Figure S15."
+    },
+    "superseded_coverage_notes": [
+      "Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available."
+    ],
+    "public_commands": [
+      "hapne-ibd split-vcf",
+      "hapne-ibd histogram",
+      "hapne-ibd predict",
+      "hapne-ibd fit-constant",
+      "hapne-ibd fit-history",
+      "hapne-ibd original",
+      "hapne-ibd original-hist"
+    ],
+    "native_commands": [
+      "hapne-ibd split-vcf",
+      "hapne-ibd histogram",
+      "hapne-ibd predict",
+      "hapne-ibd fit-constant",
+      "hapne-ibd fit-history"
+    ],
+    "upstream_commands": [
+      "hapne-ibd original",
+      "hapne-ibd original-hist"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/hapne-ibd/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/hapne-ibd/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "freemuxlet",

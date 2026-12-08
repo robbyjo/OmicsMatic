@@ -1,0 +1,85 @@
+{
+  "evidence_commit": "3453e592962754ffb5c0369b91bcfde7f4f08d31",
+  "evidence_sha256": {
+    "BUILD.json": "10d4fd84221e3d49a7e0bc000c2510503bac74972c461e230f6faf721a76f835",
+    "MODEL-COMPARISON.json": "27bdbc0bfe1b3962f0e654c4e7faec4c0752cf643e723b9bb827e62949e5f164",
+    "MODEL-DIAGNOSTICS.json": "c6453e41664748a693835ce4515957c9a419c365d912a8ec17f177a23a04db79",
+    "MODEL-REFERENCES.json": "c804b091b577afbbe3f9ddfd9afa057310356e61e1d4f369ffbcf25275b764ea",
+    "MODEL-RETENTION.json": "d9cf190eda7def2a14bfd43b1876a3d0538a5e047b610f34328a0a7c244def10",
+    "MODEL.md": "190571284276a49bb59149c5ac1179c2f74f16e4a9e4d31ce5871f0d4179aa68",
+    "NATIVE-COMPARISON.json": "87922aee147753de57ecabfb16b8b6ba5f65e393a73840892cf860e9498e0c8e",
+    "NATIVE-RETENTION.json": "e36f8dd5fc92cb23767b5b93ca8f988ac68721b1d4bff76e164958a32fde3ca3",
+    "NATIVE.md": "d8d06ea689ef595e7ba6700ca138934d6b07970ee347440ec7af6183c6c2a7b5",
+    "ORIGINAL-COMPARISON.json": "190b335ddb7aba0cbb50491175b2e2583d7f5ae425ace4f8a3ca8489f13f54f1",
+    "ORIGINAL-DIAGNOSTICS.json": "2bef6fc4746220f95cba854aad075dd02df3f809c4afaf5b7deb4ff99b840c0d",
+    "ORIGINAL-REFERENCES.json": "37aaaa35dcc9e80ab5208308740afb3614bf5d0107a71be1f8aa352e40e61477",
+    "ORIGINAL-RETENTION.json": "c359d7a837ecaab6dbec392e0c86b61f7f92bc7303849db2f04167cc763f8c14",
+    "ORIGINAL-RUNTIME.json": "5b61cd576a3dec86cdcde32853ffe7a6a81f8eb5b646e0bdfbf2485f6364ce96",
+    "ORIGINAL-TRUTH.json": "c6c445c4b961a49fd339ab0956e59e8ec6ab1dac9624ab3725be8e6df64f4896",
+    "ORIGINAL.md": "3fc7d6b09afa1bee63b4651277045c38e831f918f78906059015674b94ca9018",
+    "PAPERS.md": "a08726760ec766161db71c5450cdb7bd1bf0e5cdb2de0dc2fd205f7dc777b2a2",
+    "README.md": "ea48167d4459a82605679177be5c9838f1e7d31b67aadad2513bb59b86c4629c",
+    "SOURCE-ROLES.json": "c95d5731dd8d3769bb403e781f7f2a4d3bdddb9b8030f758e3eb138d2817bda4",
+    "STUDY-COMPARISON.json": "3e488c96f9bc9f35e734eed3f8c0f54669efedde4f758af70b4651412e43fae8",
+    "STUDY-COMPARISON.tsv": "f43bfccb00689cfe07eeb688ac57ba3c64e0e27afda2bd4c098c7eff3fcfa0e2",
+    "STUDY-FIGURE-S15.tsv": "60fb1ffee097d9f1a3c088a1dc5424800f344caabd2cd5d28a29a1f9d0525854",
+    "STUDY-FIGURES.json": "01c26a7411d49dd196a09eddf1942641374b4a7090a97a75733c4f96e811f639",
+    "STUDY-PACKAGE-PREP.json": "549dde131489560afd9892eeea61235b77f735a2718d2c8fbf1aa1c6d8b17cd0",
+    "STUDY-PRIVATE-RETENTION.json": "b58320da285f2866051aee715c34f2c515602b2ac276b26050c1b9470851c30e",
+    "STUDY-REFERENCES.json": "0b747c615a146610b48e513e8f0508f3e7ac8b2b8bc576afc848e93942dfdbba"
+  },
+  "jar_sha256": "93380a9155d594258c4c250d31c3fced268f3cc564c67498100ffc8a7bd5a1e9",
+  "jar_bytes": 252802185,
+  "source_commit": "f16bf21fef2718ad374b3bdaefa22bbbc662bc06",
+  "public_commands": [
+    "hapne-ibd split-vcf",
+    "hapne-ibd histogram",
+    "hapne-ibd predict",
+    "hapne-ibd fit-constant",
+    "hapne-ibd fit-history",
+    "hapne-ibd original",
+    "hapne-ibd original-hist"
+  ],
+  "native_commands": [
+    "hapne-ibd split-vcf",
+    "hapne-ibd histogram",
+    "hapne-ibd predict",
+    "hapne-ibd fit-constant",
+    "hapne-ibd fit-history"
+  ],
+  "upstream_commands": [
+    "hapne-ibd original",
+    "hapne-ibd original-hist"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 579,
+    "provider_definitions": 620,
+    "observations": 2990,
+    "reviewed_uses": 2990,
+    "pending_uses": 0,
+    "scoped_families": 355,
+    "native": 120,
+    "upstream": 235,
+    "missing_labels": 203,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "52b0c79308edda8bedc888b9cfc0d169e9599ba7",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P180"
+  ],
+  "new_observations": 0,
+  "quantitatively_checked_papers": [
+    "P180"
+  ],
+  "implementation_scope": "HapNe-IBD estimates recent effective population sizes from shared genomic segment lengths. Java prepares phased chromosome-arm genotypes and histograms, predicts segment counts and fits constant or fixed-knot demographic histories. The original Python workflow performs regularized inference, arm resampling and uncertainty estimation.",
+  "required_actions": "Supply the full diploid sample count, including people without a retained segment, the matching genetic map and a histogram for every analyzed chromosome arm. HapNe-IBD assumes contemporaneous samples. Check region filtering and sparse or near-boundary fits before interpreting the trajectory. SKIP3 reports an unavailable input or runtime. FAIL2 reports invalid input or a failed analysis. Read WARNINGS.txt and retry with a fresh output directory.",
+  "paper_notes": {
+    "P180": "Four measured Armenian groups were reanalyzed from 36 public genomes. The 39-arm analysis found 33 Central, 10 Eastern, 123 Western and 141 Sasun segments at least 3 cM long before truncation by the histogram length range. Sasun had the lowest estimate in both analyses for all 100 comparable generations, but none of the 400 new uncertainty intervals overlapped the digitized published bands. The authors did not specify the HapNe release or deposit the exact phased inputs used for Figure S15."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

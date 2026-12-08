@@ -1,3 +1,17 @@
+# HapNe-IBD demographic history from shared genomic segments
+
+250 papers · 579 named tools · 355 validated families (120 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 203 missing labels.
+
+HapNe-IBD estimates recent effective population sizes from shared genomic segment lengths. Java prepares phased chromosome-arm genotypes and histograms, predicts segment counts and fits constant or fixed-knot demographic histories. The original Python workflow performs regularized inference, arm resampling and uncertainty estimation. P180 Four measured Armenian groups were reanalyzed from 36 public genomes. The 39-arm analysis found 33 Central, 10 Eastern, 123 Western and 141 Sasun segments at least 3 cM long before truncation by the histogram length range. Sasun had the lowest estimate in both analyses for all 100 comparable generations, but none of the 400 new uncertainty intervals overlapped the digitized published bands. The authors did not specify the HapNe release or deposit the exact phased inputs used for Figure S15.
+
+**Warnings and required actions**
+
+Supply the full diploid sample count, including people without a retained segment, the matching genetic map and a histogram for every analyzed chromosome arm. HapNe-IBD assumes contemporaneous samples. Check region filtering and sparse or near-boundary fits before interpreting the trajectory. SKIP3 reports an unavailable input or runtime. FAIL2 reports invalid input or a failed analysis. Read WARNINGS.txt and retry with a fresh output directory.
+
+[Command and comparison results](../../literature/hapne-ibd/README.md)
+
+---
+
 # RareEffect gene heritability and rare-variant effects
 
 250 papers · 579 named tools · 354 validated families (119 native, 235 upstream) · 2,990 of 2,990 uses reviewed · 204 missing labels.
@@ -6937,7 +6951,7 @@ American Journal of Human Genetics · 2024-11-25 · [DOI](https://doi.org/10.101
 | GATK | Calibrated bases, called per-person gVCFs, imported them into GenomicsDB and used GenotypeGVCFs for joint calls. Separate SNP and indel recalibration and SelectVariants filtering followed. Syrian comparisons used a distinct Long Ranger workflow. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | hap-ibd | Called IBD segments and discarded reported segments shorter than 3 cM before inferring population size histories with HapNe-IBD. | Material and methods / Population genomic analyses |
 | HaploGrep 2 | Assigned mitochondrial haplogroups using HaploGrep2 and reported individual assignments in Supplementary Table S1. | Material and methods / Population genomic analyses |
-| HapNe-IBD | Inferred changes in population size from the distribution of retained identity-by-descent segments of at least 3 cM. | Material and methods / Population genomic analyses |
+| HapNe-IBD | The authors used HapNe-IBD to estimate recent effective population sizes in four modern Armenian groups from within-group hap-IBD segments at least 3 cM long. Figure S15 presents the haploid population histories. | Material and methods / Population genomic analyses |
 | IMPUTE | An Armenian genome is masked at Illumina1M SNPs and imputed with IMPUTE5 using either 1000GP Phase3 or that panel augmented by 35 phased Armenian genomes. Squared Pearson correlation compares imputed dosage with CG genotypes. | Material and methods / Imputation |
 | KING | Checks newly generated WGS and chip samples for relatedness with KING, using a coefficient cutoff of 0.0884 described as filtering second-degree or closer relatives. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | Picard | Marked duplicates with Picard after BWA alignment and clonal-read removal with samblaster. | Material and methods / Data processing for population genomics analyses with WGS samples |
