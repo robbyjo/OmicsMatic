@@ -39617,20 +39617,54 @@
     "name": "popV",
     "pattern": "(?<![A-Za-z0-9_])(?:popV)(?![A-Za-z0-9_])",
     "role": "Consensus single-cell type annotation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Original predictors, integration, ontology aggregation and agreement scoring remain pending. Human lung and thymus benchmarks and the authors' analysis code are public.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/PopvCli.java",
+    "coverage_note": "popV transfers cell-type labels from a reference and reports agreement across predictors. The original command invokes the 0.2.2 workflow, which completed all eight classifiers on a mouse cortex-to-hippocampus comparison. Six native operations cover majority and ontology voting, agreement with manual annotations and scoring exported SVM and random-forest models.",
     "paper_count": 1,
     "papers": [
       "P093"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Original predictors, integration, ontology aggregation and agreement scoring remain pending. Human lung and thymus benchmarks and the authors' analysis code are public.",
-    "validation_note": "Original predictors, integration, ontology aggregation and agreement scoring remain pending. Human lung and thymus benchmarks and the authors' analysis code are public.",
-    "source_role_qualification": "docs/literature/cellex/SOURCE-ROLES.json",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/PopvCli.java",
+    "implementation_scope": "popV transfers cell-type labels from a reference and reports agreement across predictors. The original command invokes the 0.2.2 workflow, which completed all eight classifiers on a mouse cortex-to-hippocampus comparison. Six native operations cover majority and ontology voting, agreement with manual annotations and scoring exported SVM and random-forest models.",
+    "validation_note": "Match genes, expression scaling and fitted model features before prediction. For fast plain annotation, specify supported --methods and omit OnClass. Use retrain or inference for ontology-aware OnClass. Inspect methods.tsv for completed methods and query-status.tsv for filtered cells. Preserve original method names and missing predictions. Treat predictor agreement as a vote count. Review low agreement. Where tied ontology ancestors depend on Python set iteration, supply --ancestor-order exported by the original environment with the same hash seed. Match Cell Ontology names and version exactly. Direct parent and child calls both have fine distance zero in 0.2.2. Equal names outside the graph receive an exact label. Unequal unknowns require an explicit decision to keep unresolved rows. SKIP3 identifies missing prerequisites and FAIL2 identifies invalid or failed analysis.",
+    "source_role_qualification": "docs/literature/popv/SOURCE-ROLES.json",
     "source_roles_reviewed": 1,
-    "current_documentation": "docs/literature/cellex/STUDY-ROLES.md"
+    "current_documentation": "docs/literature/popv/README.md",
+    "superseded_coverage_notes": [
+      "Original predictors, integration, ontology aggregation and agreement scoring remain pending. Human lung and thymus benchmarks and the authors' analysis code are public."
+    ],
+    "public_commands": [
+      "popv consensus",
+      "popv ontology-vote",
+      "popv ontology-parent",
+      "popv evaluate-ontology",
+      "popv predict-svm",
+      "popv predict-forest",
+      "popv original"
+    ],
+    "native_commands": [
+      "popv consensus",
+      "popv ontology-vote",
+      "popv ontology-parent",
+      "popv evaluate-ontology",
+      "popv predict-svm",
+      "popv predict-forest"
+    ],
+    "upstream_commands": [
+      "popv original"
+    ],
+    "current_qualification": "docs/literature/popv/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "paper_role_coverage": {
+      "P093": "The P093 environment specifies popV 0.2.2. Its annotation notebook imports a checkout labeled 0.3.2. The paper’s comparisons include reference-guided cell annotation, ontology-aware and ordinary consensus, and evaluation against manual labels."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "scfates",

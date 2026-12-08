@@ -1,3 +1,17 @@
+# popV cell-type annotation and ontology evaluation
+
+250 papers · 586 named tools · 371 validated families (127 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 194 missing labels.
+
+popV transfers cell-type labels from a reference and reports agreement across predictors. The original command invokes the 0.2.2 workflow, which completed all eight classifiers on a mouse cortex-to-hippocampus comparison. Six native operations cover majority and ontology voting, agreement with manual annotations and scoring exported SVM and random-forest models. Three Tabula Muris Senis mouse deposits supplied 2,349 held-out cells and 25,839 cell-by-method comparisons. The models were trained with 0.6.0. The unmodified 0.2.2 evaluator checked the labels, including 214 equal names outside the historical graph and 135 unresolved pairs. The P093 environment specifies popV 0.2.2. Its annotation notebook imports a checkout labeled 0.3.2. The paper’s comparisons include reference-guided cell annotation, ontology-aware and ordinary consensus, and evaluation against manual labels.
+
+**Warnings and required actions**
+
+Match genes, expression scaling and fitted model features before prediction. For fast plain annotation, specify supported --methods and omit OnClass. Use retrain or inference for ontology-aware OnClass. Inspect methods.tsv for completed methods and query-status.tsv for filtered cells. Preserve original method names and missing predictions. Treat predictor agreement as a vote count. Review low agreement. Where tied ontology ancestors depend on Python set iteration, supply --ancestor-order exported by the original environment with the same hash seed. Match Cell Ontology names and version exactly. Direct parent and child calls both have fine distance zero in 0.2.2. Equal names outside the graph receive an exact label. Unequal unknowns require an explicit decision to keep unresolved rows. SKIP3 identifies missing prerequisites and FAIL2 identifies invalid or failed analysis.
+
+[Command and comparison results](../../literature/popv/README.md)
+
+---
+
 # sccomp cell-type composition and variability
 
 250 papers · 586 named tools · 370 validated families (127 native, 243 upstream) · 3,011 of 3,011 uses reviewed · 195 missing labels.
@@ -3748,7 +3762,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | ped-sim | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
 | Pisces | 1 | missing | A source-compatible implementation and original data comparison remain pending. |
 | popEVE | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
-| popV | 1 | missing | Original predictors, integration, ontology aggregation and agreement scoring remain pending. Human lung and thymus benchmarks and the authors' analysis code are public. |
+| popV | 1 | upstream-adapter-validated | popV transfers cell-type labels from a reference and reports agreement across predictors. The original command invokes the 0.2.2 workflow, which completed all eight classifiers on a mouse cortex-to-hippocampus comparison. Six native operations cover majority and ontology voting, agreement with manual annotations and scoring exported SVM and random-forest models. |
 | PREASCAT | 1 | missing | SKIP3: ConstructASCATFiles/PREASCAT runtime analyses are skipped pending applicable license or permission from their own analysis-code rights holders. Obtain that permission before preparing and validating a private runtime, or retain the skip. Neither was installed, executed or redistributed. A bundled third-party license does not cover the authors' own code. Paper versions are unreported; inspected repository commits are not asserted author versions. The PDF parser reports a cross-reference table correction; original PDF bytes are unchanged, and the diagnostic identities/counts are retained. Raw PDFs/page text remain private. Missing permitted PDF/XML/parser prerequisites skip source validation (exit 3); changed evidence fails (exit 2). Restore the exact source/parser or correct a new reviewed locator in NEW paths; do not refresh old seals. Cell Ranger remains excluded; MaxQuant runtime remains skipped/pending. Literature HTMLs remain withheld from Pages. |
 | PretextMap | 1 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | PretextView | 1 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |

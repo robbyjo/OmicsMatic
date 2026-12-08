@@ -1,3 +1,17 @@
+# popV cell-type annotation and ontology evaluation
+
+250 papers · 586 named tools · 371 validated families (127 native, 244 upstream) · 3,011 of 3,011 uses reviewed · 194 missing labels.
+
+popV transfers cell-type labels from a reference and reports agreement across predictors. The original command invokes the 0.2.2 workflow, which completed all eight classifiers on a mouse cortex-to-hippocampus comparison. Six native operations cover majority and ontology voting, agreement with manual annotations and scoring exported SVM and random-forest models. Three Tabula Muris Senis mouse deposits supplied 2,349 held-out cells and 25,839 cell-by-method comparisons. The models were trained with 0.6.0. The unmodified 0.2.2 evaluator checked the labels, including 214 equal names outside the historical graph and 135 unresolved pairs. The P093 environment specifies popV 0.2.2. Its annotation notebook imports a checkout labeled 0.3.2. The paper’s comparisons include reference-guided cell annotation, ontology-aware and ordinary consensus, and evaluation against manual labels.
+
+**Warnings and required actions**
+
+Match genes, expression scaling and fitted model features before prediction. For fast plain annotation, specify supported --methods and omit OnClass. Use retrain or inference for ontology-aware OnClass. Inspect methods.tsv for completed methods and query-status.tsv for filtered cells. Preserve original method names and missing predictions. Treat predictor agreement as a vote count. Review low agreement. Where tied ontology ancestors depend on Python set iteration, supply --ancestor-order exported by the original environment with the same hash seed. Match Cell Ontology names and version exactly. Direct parent and child calls both have fine distance zero in 0.2.2. Equal names outside the graph receive an exact label. Unequal unknowns require an explicit decision to keep unresolved rows. SKIP3 identifies missing prerequisites and FAIL2 identifies invalid or failed analysis.
+
+[Command and comparison results](../../literature/popv/README.md)
+
+---
+
 # sccomp cell-type composition and variability
 
 250 papers · 586 named tools · 370 validated families (127 native, 243 upstream) · 3,011 of 3,011 uses reviewed · 195 missing labels.
@@ -5352,7 +5366,7 @@ Nature Genetics · 2024-11-20 · [DOI](https://doi.org/10.1038/s41588-024-01993-
 | --- | --- | --- |
 | CellTypist | Used Celltypist 1.6.0 as an expert in popV 0.2.2; trained with check_expression=False and max_iter=500, enabled majority voting in ordinary mode and disabled it in fast mode. | Methods |
 | Harmony-PyTorch | The authors used harmony.harmonize to embed query and reference cells jointly, followed by a kNN label classifier. They describe this GPU-enabled option as an addition to popV and explicitly limit its use across the manuscript. | Methods |
-| popV | The authors mapped queries to reference labels with eight predictors, including three harmonized nearest-neighbor methods. They compared majority voting with Cell Ontology aggregation of OnClass predictions and used the agreement score to flag uncertain annotations. | Methods |
+| popV | Mapped query cell types to a labeled reference with eight predictors. Compared majority voting with ontology-aware OnClass aggregation and used agreement across methods to flag uncertain annotations. | Methods |
 | Scanpy | Used Scanpy 1.9.3 in popV 0.2.2: seurat_v3 HVGs (default 4,000), 10K normalization, separate log1p layer, scaling/PCA, BBKNN/UMAP, default marker ranking and marker dotplots. UMAP min_dist was 0.3. | Methods / Model parameters / Preprocessing |
 | scArches | popV mapped new cells to pretrained scVI and scANVI references. The scVI embedding fed a kNN classifier. The scANVI branch used its trained classifier. The paper reports scvi-tools 1.0.3 and popV 0.2.2. | Methods / Model parameters / scVI |
 | scVI | Used scvi-tools 1.0.3 in popV: scVI embeddings for downstream kNN and scANVI reference/query label prediction, with pretrained reference mappings through scArches. Reported scVI settings include dropout 0.05, three layers,20 latent variables, NB likelihood, encoded covariates, layer normalization on both networks and 20 KL-warmup epochs. | Methods |

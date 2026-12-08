@@ -1,0 +1,85 @@
+{
+  "evidence_commit": "f3a01a5dc44b16caeb886c2f4a69488d92109f9f",
+  "evidence_sha256": {
+    "BUILD-PREVIOUS.json": "6f89094ba78abb34c12ef5327cdc3059d9ab57e8617b005736b4e49c9d033542",
+    "BUILD.json": "b2e0f159c1a6ab3409356153d5ec7354159bfa2e03abf625eefafa26ff67ea70",
+    "NATIVE-COMPARISON.json": "45683d787a54f28a96c761768e4f63dcc178a80753a685e1beefa2a4af60e469",
+    "NATIVE-FOLD-RETENTION.json": "27681fe9a136e2f1e8d34fa924ab2e20955a8211ad0a37e46db85b8f1d292e28",
+    "NATIVE-INITIAL.json": "00c907602bdffac4bbcc770fc824eef4eb577fb169bc243cccafc83a35b62936",
+    "NATIVE-REFERENCES.json": "b7ad0ba2049554db2ed671446e57780c433f357482df0371057639428917dd20",
+    "NATIVE-RETENTION.json": "c0096bfd76e689fb5f55119381fc7436ce93a58680247e462118c1da545ab561",
+    "NOTEBOOK-CLASSIFIERS.json": "c2c0773bbd0ffcd489e678a52d43328bbc16c353bf115e8a053b6be847fefcd3",
+    "ORIGINAL-COMPARISON.json": "e1fda3d5d1230e58c3377cd55ce5458d6a7b9dbea072cf360e0ce5854704c077",
+    "ORIGINAL-DIAGNOSTICS.json": "7660354cf5594be501cb92e6107e5f3cb4375fa3bdbcce5ac32e4885ea0472bd",
+    "ORIGINAL-PUBLICATION-DIAGNOSTICS.json": "1ae8db382ad5cfeedfe1c979617ee90261cb85303cd6a8e16d72889335aaa0bc",
+    "ORIGINAL-PUBLICATION.json": "ab320bd2f67bafbe5dd44d0a33aace724bdabdd0715be57c0224baca5493ea03",
+    "ORIGINAL-REFERENCES.json": "fcef31f6f6c650969486fde1ac9400b7757818d275cf4fef89a267ac62687420",
+    "ORIGINAL-RESTORE.json": "22fd0b7008bef5f8b52f499279a9fa45b7e9b2aaadcf0349e58dea1ff2751c2a",
+    "ORIGINAL-RETENTION.json": "79121d25061387196494110fc20509d625c64beaec1b94dff88ba31996e078c3",
+    "ORIGINAL-RUNTIME.json": "5e1bb75008eb823b0e52b750c115a8fe8c38b69e09e9d701705a459512b94958",
+    "ORIGINAL.md": "da0f7c61563d154b61f14e1a9b3df682e53b7dd2b615eb5c101bbf6c537daad4",
+    "PAPERS.md": "5cc05e667845baaa95bd72cd8f9a4446962c6611d1e163e53128f3c8ee20ca43",
+    "README.md": "fec2a160e241fe8b1f26ebdfb31afa7762a08c4c60ded92d91569277836b6098",
+    "REVIEW-COMPARISON.json": "6e06f7068cff5562ea1340e674b8ca2f4c005a3d1aea558d747f45a15dcb4b42",
+    "REVIEW-REFERENCES.json": "f876c1405ba5c80ee538b59c51060ca6f277a47f936ea6eeca97f412a031ebae",
+    "REVIEW-RELEASE.json": "17701471ccba016b4e42527809fb4ee09598c4420e1fa5cc051ea24a2a04a751",
+    "REVIEW-RETENTION.json": "f12bbfe4bda0a2bf9ec3fd41999b00c59da864fdc573077c9142f38feaaf43db",
+    "REVIEW.md": "ad1ee645498a3814d556237a47b2520519a970a4fff359b669bfcac00dd462dc",
+    "SOURCE-ROLES.json": "6b949ee618697eb074bfaa9ac641d14660726db58fd0ace53ab74bc2a3a044a2",
+    "STUDY-PRIVATE-RETENTION.json": "873ace00bf6347a9d94bdf0bdb531be593bb3bcd9aaaacca13f3f0b53fdfe22f",
+    "STUDY-REFERENCES.json": "0b4b67de07651cf727d08c605da0d20025dfc640f05dfad8cef2019f25aab6b1",
+    "STUDY-SOURCES.json": "e91ebed3968adc23024d7ffdb6d65ed9b4b8d34403dce5a9bbbec80b8a6b921a"
+  },
+  "source_commit": "6feac1ba294daa90b5a3c58a23e7de0453e22ee0",
+  "jar_sha256": "157e28c055e892e5ab7f36dde1820e55f802fe7094a1a575e17d99656ec6fccc",
+  "jar_bytes": 253598944,
+  "public_commands": [
+    "popv consensus",
+    "popv ontology-vote",
+    "popv ontology-parent",
+    "popv evaluate-ontology",
+    "popv predict-svm",
+    "popv predict-forest",
+    "popv original"
+  ],
+  "native_commands": [
+    "popv consensus",
+    "popv ontology-vote",
+    "popv ontology-parent",
+    "popv evaluate-ontology",
+    "popv predict-svm",
+    "popv predict-forest"
+  ],
+  "upstream_commands": [
+    "popv original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 586,
+    "provider_definitions": 627,
+    "observations": 3011,
+    "reviewed_uses": 3011,
+    "pending_uses": 0,
+    "scoped_families": 371,
+    "native": 127,
+    "upstream": 244,
+    "missing_labels": 194,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "f694838e524b1fb11845ada990001edda36847bd",
+  "status": "upstream-adapter-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P093"
+  ],
+  "new_observations": 0,
+  "newly_reviewed_paper_uses": [],
+  "implementation_scope": "popV transfers cell-type labels from a reference and reports agreement across predictors. The original command invokes the 0.2.2 workflow, which completed all eight classifiers on a mouse cortex-to-hippocampus comparison. Six native operations cover majority and ontology voting, agreement with manual annotations and scoring exported SVM and random-forest models.",
+  "required_actions": "Match genes, expression scaling and fitted model features before prediction. For fast plain annotation, specify supported --methods and omit OnClass. Use retrain or inference for ontology-aware OnClass. Inspect methods.tsv for completed methods and query-status.tsv for filtered cells. Preserve original method names and missing predictions. Treat predictor agreement as a vote count. Review low agreement. Where tied ontology ancestors depend on Python set iteration, supply --ancestor-order exported by the original environment with the same hash seed. Match Cell Ontology names and version exactly. Direct parent and child calls both have fine distance zero in 0.2.2. Equal names outside the graph receive an exact label. Unequal unknowns require an explicit decision to keep unresolved rows. SKIP3 identifies missing prerequisites and FAIL2 identifies invalid or failed analysis.",
+  "paper_notes": {
+    "P093": "The P093 environment specifies popV 0.2.2. Its annotation notebook imports a checkout labeled 0.3.2. The paper’s comparisons include reference-guided cell annotation, ontology-aware and ordinary consensus, and evaluation against manual labels."
+  },
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1
+}

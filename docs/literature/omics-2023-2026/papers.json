@@ -43909,12 +43909,20 @@
         "version_reported_near_name": "0.2.2",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "86543236edfda9f9de24c5710da403bb099314e8a899b6d2c5788517ed87e3ed",
-        "use_summary": "The authors mapped queries to reference labels with eight predictors, including three harmonized nearest-neighbor methods. They compared majority voting with Cell Ontology aggregation of OnClass predictions and used the agreement score to flag uncertain annotations.",
+        "use_summary": "Mapped query cell types to a labeled reference with eight predictors. Compared majority voting with ontology-aware OnClass aggregation and used agreement across methods to flag uncertain annotations.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631762/ (section: Methods)",
-        "implementation_scope_note": "Original predictors, integration, ontology aggregation and agreement scoring remain pending. Human lung and thymus benchmarks and the authors' analysis code are public.",
+        "implementation_scope_note": "The P093 environment specifies popV 0.2.2. Its annotation notebook imports a checkout labeled 0.3.2. The paper’s comparisons include reference-guided cell annotation, ontology-aware and ordinary consensus, and evaluation against manual labels.",
         "source_role_qualification": {
-          "record": "docs/literature/cellex/SOURCE-ROLES.json",
-          "attribution": "study methods"
+          "record": "docs/literature/popv/SOURCE-ROLES.json",
+          "attribution": "study methods",
+          "role": "Mapped query cell types to a labeled reference with eight predictors. Compared majority voting with ontology-aware OnClass aggregation and used agreement across methods to flag uncertain annotations.",
+          "references": [
+            "CR18",
+            "CR33",
+            "CR34"
+          ],
+          "reported_version": "0.2.2",
+          "comparison_version": "0.2.2"
         },
         "evidence_source_kind": "primary-jats",
         "version_reported": "0.2.2",
