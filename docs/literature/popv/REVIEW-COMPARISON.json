@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "organ_metrics": {
+    "Bone_Marrow": {
+      "heldout_cells": 1452,
+      "labels": 16,
+      "methods": [
+        "popv_celltypist_prediction",
+        "popv_knn_bbknn_prediction",
+        "popv_knn_harmony_prediction",
+        "popv_knn_on_scvi_prediction",
+        "popv_onclass_prediction",
+        "popv_scanvi_prediction",
+        "popv_svm_prediction",
+        "popv_xgboost_prediction",
+        "popv_prediction",
+        "popv_majority_vote_prediction",
+        "popv_parent"
+      ],
+      "source_model_card_f1_fields": 153
+    },
+    "Lung": {
+      "heldout_cells": 513,
+      "labels": 30,
+      "methods": [
+        "popv_celltypist_prediction",
+        "popv_knn_bbknn_prediction",
+        "popv_knn_harmony_prediction",
+        "popv_knn_on_scvi_prediction",
+        "popv_onclass_prediction",
+        "popv_scanvi_prediction",
+        "popv_svm_prediction",
+        "popv_xgboost_prediction",
+        "popv_prediction",
+        "popv_majority_vote_prediction",
+        "popv_parent"
+      ],
+      "source_model_card_f1_fields": 288
+    },
+    "Spleen": {
+      "heldout_cells": 384,
+      "labels": 6,
+      "methods": [
+        "popv_celltypist_prediction",
+        "popv_knn_bbknn_prediction",
+        "popv_knn_harmony_prediction",
+        "popv_knn_on_scvi_prediction",
+        "popv_onclass_prediction",
+        "popv_scanvi_prediction",
+        "popv_svm_prediction",
+        "popv_xgboost_prediction",
+        "popv_prediction",
+        "popv_majority_vote_prediction",
+        "popv_parent"
+      ],
+      "source_model_card_f1_fields": 54
+    }
+  },
+  "ontology": {
+    "nodes": 2659,
+    "isa_edges": 3726
+  },
+  "version": "0.2.2",
+  "model_release": "0.6.0",
+  "rows": 25839,
+  "pair_classes": {
+    "exact": 22013,
+    "child": 1428,
+    "no match": 1031,
+    "parent": 952,
+    "sibling": 280,
+    "NA": 135
+  },
+  "fine_distances": {
+    "0": 24393,
+    "2_sib": 301,
+    "1": 295,
+    "3_sib": 183,
+    "NA": 135,
+    "4_sib": 112,
+    "7_sib": 96,
+    "6_sib": 94,
+    "8_sib": 88,
+    "5_sib": 71,
+    "2": 18,
+    "9_sib": 15,
+    "-2": 11,
+    "13_sib": 9,
+    "5": 3,
+    "3": 3,
+    "12_sib": 2,
+    "7": 2,
+    "4": 2,
+    "-1": 2,
+    "6": 1,
+    "-3": 1,
+    "10_sib": 1,
+    "8": 1
+  },
+  "status_counts": {
+    "OK": 25490,
+    "EXACT_OUTSIDE_ONTOLOGY": 214,
+    "UNKNOWN": 135
+  },
+  "hierarchy": {
+    "multiparent_terms": 925,
+    "unmatched_or_missing": 135
+  },
+  "jar_sha256": "975bf8f16d9d3e15b2c2128385627f4493aeb65a94903a861d2cd982b8d2ec78",
+  "profiles": {
+    "all": {
+      "exit": 0,
+      "records": 25839,
+      "source_measurements_per_record": 3,
+      "all_three_measurements_equal": true,
+      "all_row_ids_labels_status_and_summaries_equal": true
+    },
+    "source-domain": {
+      "exit": 0,
+      "records": 25704,
+      "source_measurements_per_record": 3,
+      "all_three_measurements_equal": true,
+      "all_row_ids_labels_status_and_summaries_equal": true
+    },
+    "strict-unknown": {
+      "exit": 2,
+      "actionable_unknown_diagnostic": true,
+      "partial_tables": false
+    }
+  },
+  "source_scope": "All measured query cells from open popV 0.6.0 mouse releases, evaluated by the three unmodified 0.2.2 accuracy functions and native Java. Equal labels outside historical ontology follow the original equality shortcut. Unequal unknowns produce a strict failure and a separate opt-in report."
+}
