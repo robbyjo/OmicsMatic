@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "published_main": "d1d0eff0732348c1d35f3086f678e74ad6c6c9cd",
+  "removed": "/tmp/omicsmatic-leehom-io-20261208",
+  "top_level_entries": [
+    ".feature-owner",
+    "BAM-COMPARISON.json",
+    "BAM-F9A917DC.json",
+    "BAM-INPUTS.json",
+    "BAM-REFERENCES.json",
+    "ORIGINAL-REFERENCE.json",
+    "bam_compare.py",
+    "bam_inputs.py",
+    "bam_reference.py",
+    "bam_run.py",
+    "classes",
+    "direct",
+    "input",
+    "native-17c2e60e",
+    "native-f9a917dc",
+    "patch-multi-reversed-tags",
+    "patch-multi-reversed-tags.log",
+    "patch-reversed-tags",
+    "patch-reversed-tags.log"
+  ],
+  "regular_files": 164,
+  "logical_bytes": 66323960,
+  "allocated_bytes": 67010560,
+  "measurement_start_utc": "2026-12-08T22:20:49.938188+00:00",
+  "measurement_end_utc": "2026-12-08T22:20:49.971505+00:00",
+  "free_before": 1492158783488,
+  "free_after": 1492225794048,
+  "observed_free_space_change": 67010560,
+  "full_generation_readback_preflight": true,
+  "readback": [
+    {
+      "generation": "gs://fhs-data/joehanes/omicsmatic/references/leehom/altai/31f16ec94400ffc6c2fdd8879b0b0c09fa8a12e0/rawAncientDNA.bam#1796766159142359",
+      "sha256": "98032f02dfede800ff6b4a3f9b10b7f257710c28a615049cef11f7cc29aafd4b",
+      "bytes": 10118976
+    },
+    {
+      "generation": "gs://fhs-data/joehanes/omicsmatic/references/leehom/HG00096-chr20-10Mb/4418dc48185a349428982c42e6666485a8cb7cd99bcb8647e045f156a417de36/mapped.bam#1796767143785399",
+      "sha256": "4418dc48185a349428982c42e6666485a8cb7cd99bcb8647e045f156a417de36",
+      "bytes": 253968
+    }
+  ],
+  "checks": "All 212,287 public-human BAM output records and 96,797 eligible records matched, including FF wire types. Two reusable human reference generations had a full second readback before cleanup. The 50,000 per-mate input was derived from the protected Altai source. Regenerable comparison BAMs, prior diagnostic run, compiled patch and run logs were discarded. The stage had no active file users, nested repositories, mounts or symlinks.",
+  "restore": "Restore the two pinned public references using BAM-REFERENCES.json and ORIGINAL-REFERENCE.json. Reproduce benchmark outputs by running bam_inputs.py, bam_run.py and bam_compare.py against the published package and original source pins."
+}

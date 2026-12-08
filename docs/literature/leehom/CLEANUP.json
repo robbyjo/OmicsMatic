@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "scientific_commit": "ab4022ac4da87a648a937c41a61527f72c34f882",
+  "catalog_commit": "d1d0eff0732348c1d35f3086f678e74ad6c6c9cd",
+  "per_measurement_net_free_bytes": {
+    "BAM-CLEANUP.json": {
+      "observed_free_space_change": 67010560
+    },
+    "BROWSER-CLEANUP.json": {
+      "observed_recovered_bytes": 12279808
+    },
+    "CLEANUP-WINDOWS.json": {
+      "D_free_change": 1144430592,
+      "C_free_change": -4501504
+    },
+    "NATIVE-CLEANUP.json": {
+      "free_change": 574820352
+    },
+    "ORIGINAL-CLEANUP.json": {
+      "free_change": 323371008
+    },
+    "ORIGINAL-WINDOWS-CLEANUP.json": {
+      "free_change": 184320
+    },
+    "STUDY-CLEANUP.json": {
+      "measured_free_change_bytes": 233447424
+    }
+  },
+  "overall_measured_net_free_bytes": 2351042560,
+  "private_archive_members_verified_by_receipt": {
+    "NATIVE-RETENTION.json": 53,
+    "ORIGINAL-RETENTION.json": 113,
+    "STUDY-PRIVATE-RETENTION.json": 659
+  },
+  "note": "Free-space changes include other activity on each volume. The dedicated Windows build on D: was removed. During that same interval free space on C: declined even though five verified stopped-daemon logs were deleted. Study products and exact restore locations are in the private-retention receipts. Reusable GCS objects remain in the reference receipts. Software build and regenerated comparison outputs were removed.",
+  "primary_checkout_edits_preserved": 310,
+  "registered_worktrees_preserved": 7
+}
