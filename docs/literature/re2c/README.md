@@ -40,6 +40,8 @@ java -jar omicsmatic.jar re2c lin-sullivan --input effects.tsv --correlation ove
 
 Across 1,920 software-control variants, the native effect and variance matched the two original rounded fields in all 1,920 cases. Checks covered independent studies, positive correlation, mixed-sign correlations, near-collinearity and incomplete study sets. The largest absolute difference in pooled beta against a separate dense R solve was 3.98 × 10⁻¹³. The original R and Java association tails both reached zero for 301 large test statistics in the near-collinear scenario. [Comparison and bounds](NATIVE-COMPARISON.json) · [Reproducible R script](../../../tools/literature/re2c/native_compare.R)
 
+P123 supplied enough public information to reconstruct two overlapping-cohort estimates for 20 of 22 novel signals, using the published rounded estimates and an inferred overlap correlation of 0.113519. Accounting for overlap increased the standard error at all 20. The exact input correlation and unrounded cohort effects used by the authors remain necessary for an exact replay. Independent checks used published Alzheimer’s/Parkinson’s and rheumatoid arthritis/type 1 diabetes analyses with shared controls. [P123 public data and reconstruction](PAPERS.md) · [Independent GWAS comparisons](REVIEW.md)
+
 ## Warnings and recovery
 
 - **Overlapping cohorts need a correlation matrix.** Omitting `--correlation` assumes independence and produces a warning. Supply your sampling-error matrix and rerun in a fresh output directory.
