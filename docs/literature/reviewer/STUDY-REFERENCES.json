@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "objects": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/P179-ZFHX3-hg38.json",
+      "generation": "1796717189338467",
+      "bytes": 169,
+      "sha256": "7f5b0ea12950edabdddc3585b03b72f1a4ee709e26a7ab48ffcde31a253e98e6",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10806739.1/mmc1.pdf#page=22",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/P179-ZFHX3-hg38.json#1796717189338467",
+        "P179-ZFHX3-hg38.json"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/GRCh38-chr16.fa.gz",
+      "generation": "1796717345346105",
+      "bytes": 24994360,
+      "sha256": "08f8f4248a5772e90ab7425d91e1b0f52580ab6cd737f39fcd39954a193155f4",
+      "source": "https://www.ebi.ac.uk/ena/cram/md5/db2d37c8b7d019caaf2dd64ba3a6f33a",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/GRCh38-chr16.fa.gz#1796717345346105",
+        "GRCh38-chr16.fa.gz"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/GRCh38-chr16.fa.fai",
+      "generation": "1796717492479246",
+      "bytes": 23,
+      "sha256": "5901be5bb03e63da17190157e4a0fabcae36a93777ca10d865faf737f1574257",
+      "source": "samtools faidx on the exact chr16 FASTA",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/expansionhunter/P179-v1/GRCh38-chr16.fa.fai#1796717492479246",
+        "GRCh38-chr16.fa.fai"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/reviewer/P179-v1/ZFHX3-fixed-interruption.json",
+      "generation": "1796722623052846",
+      "bytes": 292,
+      "sha256": "62292589bac5f0813094facfcac4546458ce9ddf3305bf69ed50a5786a5353a3",
+      "source": "Independent GRCh38 graph inferred from the P179 supplementary fixed-interruption model and the observed reference ACT. The authors released their single-block catalog as an image.",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/reviewer/P179-v1/ZFHX3-fixed-interruption.json#1796722623052846",
+        "ZFHX3-fixed-interruption.json"
+      ]
+    }
+  ],
+  "reference_fasta_sha256": "10805380266fa7ae6fc86c3b4bea99068fa36e3ca790a67318ee824533706593",
+  "prior_archive_sha256": "9c98f0d9e2be6ac48978452e93663f9be25e8a5c50670f1cf28685be4f54b57c",
+  "prior_inventory_sha256": "f83af6853384ec095eafc2440ba16b9c3a78f7d14f4149860b2d57ad04152835",
+  "public_genomes": 91,
+  "restored_members": 281,
+  "source_pdf_sha256": "74fdbaa405b0fe0a096ece76212539f4b74eedf64395fdc282d3a95a9dc1707d",
+  "primary_xml_sha256": "7acc5ba90342e271420963c17ca836578c271f7505bb7db257c9982ba49377e1",
+  "restore": "Decompress GRCh38-chr16.fa.gz as GRCh38-chr16.fa, with its .fai alongside it."
+}

@@ -29,6 +29,10 @@ The original v0.2.7 executable regenerated all 13 human examples distributed wit
 
 All 13 archived SVGs differed in file bytes from the regenerated plots. All 13 unordered genotypes agreed. In one JPH3 example the two haplotypes exchanged display order. Even after matching alleles by motif and size, displayed mean depth differed by up to 3.72 reads per base. Use the underlying genotypes and quantitative evidence when comparing figures across runs. [Tagged examples](https://github.com/Illumina/REViewer/tree/v0.2.7/reviewer/tests) · [Verified scientific retention](NATIVE-RETENTION.json)
 
+## SCA4 study results
+
+The authors' four figures made without a forced interruption reproduce the reported short-read genotypes. In eight figures made with a compulsory interruption, the apparent expanded allele was larger than the reported short-read call. The patients' graph-alignment BAMlets require controlled access. The published figures could be inspected directly. A separate run used both graph designs on 91 public control genomes. All 182 pileup SVGs and all 364 metrics and phasing tables matched direct execution of the original binary byte for byte. [Paper, figures and limitations](PAPERS.md)
+
 ## Warnings and recovery
 
 **Exit 3 means a prerequisite is missing.** Restore the named input, matching index or original executable and run again in a fresh directory. **Exit 2 means invalid input or a failed analysis.** Read the named error in `WARNINGS.md`. For SVG geometry errors, use the unscaled original v0.2.7 plot. For graph input errors, use a graph-realigned BAMlet from the matching catalog. The study record documents ambiguous read placement and the effect of forcing an interruption in the catalog. [Study evidence](PAPERS.md) · [Original setup](ORIGINAL.md)

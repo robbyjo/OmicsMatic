@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "version": "0.2.7",
+  "public_controls": 91,
+  "original_single_graph_runs": 91,
+  "original_reconstructed_fixed_interruption_graph_runs": 91,
+  "observations": {
+    "same_total_lengths_across_designs": 89,
+    "unforced_haplotypes_with_T_signal": 182,
+    "unforced_unique_peak_at_least_two_T": 181,
+    "matched_donors": 39,
+    "assembly_alleles_with_ACT": 78,
+    "unforced_allele_lengths_match": 77,
+    "unforced_diploid_lengths_match": 38,
+    "unforced_allele_length_and_ACT_position_match": 77,
+    "unforced_diploid_lengths_and_positions_match": 38,
+    "forced_allele_lengths_match": 77,
+    "forced_diploid_lengths_match": 38,
+    "forced_allele_length_and_ACT_position_match": 77,
+    "forced_diploid_lengths_and_positions_match": 38
+  },
+  "method": "Count T read glyphs on codon base 3 (positive genomic strand) within each unforced RCC panel. A unique maximum designates a candidate interruption position; a tie or absence remains unresolved. A T alone does not establish an ACT codon. Fixed graph localizes its obligatory ACT by the left-block length. Independently aligned HPRC genomic sequence establishes complete ACTs. Compare unordered diploid multisets of (length, 1-based genomic ACT position).",
+  "discordant_public_control_designs": [
+    {
+      "unforced": [
+        19,
+        20
+      ],
+      "fixed_interruption": [
+        20,
+        33
+      ],
+      "matched_assembly_alleles": 0
+    },
+    {
+      "unforced": [
+        21,
+        23
+      ],
+      "fixed_interruption": [
+        21,
+        48
+      ],
+      "matched_assembly_alleles": 0
+    }
+  ]
+}
