@@ -20,12 +20,12 @@ final class BayesDelOriginal {
     static int run(String[] args,PrintStream out,PrintStream err) {
         try {
             var o=options(args,Set.of("input","out","build","model","scores","reference","gff","cache-dir","vep","plugin-dir","timeout-seconds"));
-            return BayesDelAnalysis.execute("original",o,out,err,(work,manifest,warnings)->analyze(o,work,manifest,warnings));
+            return VariantScoreAnalysis.execute("BayesDel","original",o,out,err,(work,manifest,warnings)->analyze(o,work,manifest,warnings));
         } catch (IllegalArgumentException e) { err.println("FAIL2. "+e.getMessage()+". See bayesdel --help."); return 2; }
     }
     private static Path existing(String file) throws IOException {
         Path p=Path.of(file).toAbsolutePath().normalize();
-        if (!Files.isRegularFile(p)) throw new BayesDelAnalysis.Unavailable("Missing file "+p);
+        if (!Files.isRegularFile(p)) throw new VariantScoreAnalysis.Unavailable("Missing file "+p);
         return p;
     }
     private static void call(List<String> args,Path work,String log,int timeout) throws Exception {
@@ -55,15 +55,15 @@ final class BayesDelOriginal {
         if (o.containsKey("gff")==o.containsKey("cache-dir")) throw new IOException("Supply either --gff or --cache-dir");
         int timeout=integer(o,"timeout-seconds",3600,1,86400);
         Path input=existing(required(o,"input")), scores=existing(required(o,"scores")), reference=existing(required(o,"reference"));
-        if (!System.getProperty("os.name").equals("Linux")) throw new BayesDelAnalysis.Unavailable("Run the original VEP adapter on Linux");
+        if (!System.getProperty("os.name").equals("Linux")) throw new VariantScoreAnalysis.Unavailable("Run the original VEP adapter on Linux");
         Path vep=existing(o.getOrDefault("vep",DEFAULT.resolve("bin/vep").toString()));
-        if (!Files.isExecutable(vep)) throw new BayesDelAnalysis.Unavailable("Make the VEP launcher executable at "+vep);
+        if (!Files.isExecutable(vep)) throw new VariantScoreAnalysis.Unavailable("Make the VEP launcher executable at "+vep);
         Path plugin=existing(Path.of(o.getOrDefault("plugin-dir",DEFAULT.resolve("Plugins").toString())).resolve("BayesDel.pm").toString());
-        if (!hash(plugin).equals(PLUGIN_SHA)) throw new BayesDelAnalysis.Unavailable("Restore Ensembl's release-115 BayesDel.pm documented in ORIGINAL.md");
+        if (!hash(plugin).equals(PLUGIN_SHA)) throw new VariantScoreAnalysis.Unavailable("Restore Ensembl's release-115 BayesDel.pm documented in ORIGINAL.md");
         Path runtime=Files.createDirectory(work.resolve("runtime"));
         call(List.of(vep.toString(),"--help"),runtime,"version.log",Math.min(60,timeout));
         if (!Files.readString(runtime.resolve("version.log")).matches("(?s).*ensembl-vep\\s*:\\s*115\\.2(?:\\s|$).*"))
-            throw new BayesDelAnalysis.Unavailable("Configure Ensembl VEP 115.2 with --vep");
+            throw new VariantScoreAnalysis.Unavailable("Configure Ensembl VEP 115.2 with --vep");
         // The unmodified plugin invokes tabix through a shell. Pass it a fixed local filename.
         alias(runtime,"scores.gz",scores); alias(runtime,"scores.gz.tbi",existing(scores+".tbi"));
         try (var reader=IntogenTables.reader(scores)) {
@@ -89,7 +89,7 @@ final class BayesDelOriginal {
             cmd.addAll(List.of("--gff","genes.gff.gz")); manifest.put("gff_sha256",hash(gff));
         } else {
             Path cache=Path.of(required(o,"cache-dir")).toAbsolutePath().normalize();
-            if (!Files.isDirectory(cache)) throw new BayesDelAnalysis.Unavailable("Restore VEP's human cache at "+cache);
+            if (!Files.isDirectory(cache)) throw new VariantScoreAnalysis.Unavailable("Restore VEP's human cache at "+cache);
             cmd.addAll(List.of("--offline","--cache","--dir_cache",cache.toString(),"--cache_version","115"));
         }
         call(cmd,runtime,"execution.log",timeout);
@@ -106,7 +106,7 @@ final class BayesDelOriginal {
     static void summarize(Path annotated,Path work,Map<String,Object> manifest,List<String> warnings) throws IOException {
         long records=0,rows=0,scored=0,missing=0;
         boolean format=false;
-        try(var input=Files.newBufferedReader(annotated); var tab=BayesDelAnalysis.output(work,"annotations.tsv",
+        try(var input=Files.newBufferedReader(annotated); var tab=VariantScoreAnalysis.output(work,"annotations.tsv",
                 "chrom","pos","id","ref","alt","alt_index","vep_allele","feature","consequence","score")) {
             String line;
             while((line=input.readLine())!=null) {

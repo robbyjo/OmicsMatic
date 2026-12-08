@@ -7,8 +7,8 @@ import java.nio.file.*;
 import java.util.*;
 import org.apache.commons.csv.*;
 
-final class BayesDelAnalysis {
-    private BayesDelAnalysis() {}
+final class VariantScoreAnalysis {
+    private VariantScoreAnalysis() {}
 
     static final class Unavailable extends IOException {
         private static final long serialVersionUID = 1L;
@@ -19,11 +19,11 @@ final class BayesDelAnalysis {
         void run(Path products, Map<String,Object> manifest, List<String> warnings) throws Exception;
     }
 
-    static int execute(String operation, Map<String,String> options, PrintStream out, PrintStream err, Analysis analysis) {
+    static int execute(String tool, String operation, Map<String,String> options, PrintStream out, PrintStream err, Analysis analysis) {
         try {
             var warnings = new ArrayList<String>();
             int[] code = {0};
-            FollowupSupport.externalTransaction(options, "bayesdel " + operation, (root, manifest) -> {
+            FollowupSupport.externalTransaction(options, tool.toLowerCase(Locale.ROOT) + " " + operation, (root, manifest) -> {
                 Path work = Files.createDirectory(root.resolve("work"));
                 try {
                     analysis.run(work, manifest, warnings);
@@ -53,13 +53,13 @@ final class BayesDelAnalysis {
                 Files.writeString(root.resolve("analysis-status.json"),
                         "{\"status\":\"" + status + "\",\"exit_code\":" + code[0] + "}\n");
                 if (!warnings.isEmpty()) Files.writeString(root.resolve("WARNINGS.md"),
-                        "# BayesDel " + status + "\n\n" + String.join("\n\n", warnings) + "\n");
+                        "# " + tool + " " + status + "\n\n" + String.join("\n\n", warnings) + "\n");
             });
             warnings.forEach(err::println);
-            if (code[0] == 0) out.println("Wrote BayesDel " + operation + " to " + options.get("out"));
+            if (code[0] == 0) out.println("Wrote " + tool + " " + operation + " to " + options.get("out"));
             return code[0];
         } catch (Exception ex) {
-            err.println("FAIL2. " + ex.getMessage() + ". See bayesdel --help.");
+            err.println("FAIL2. " + ex.getMessage() + ". See " + tool.toLowerCase(Locale.ROOT) + " --help.");
             return 2;
         }
     }
@@ -81,8 +81,8 @@ final class BayesDelAnalysis {
     }
 
     static double score(String text) throws IOException {
-        double value = text.equals(".") ? Double.NaN : IntogenTables.numeric(text);
-        if (Double.isInfinite(value)) throw new IOException("Infinite BayesDel score: " + text);
+        double value = text.strip().equals(".") ? Double.NaN : IntogenTables.numeric(text);
+        if (Double.isInfinite(value)) throw new IOException("Infinite score: " + text);
         return value;
     }
 }

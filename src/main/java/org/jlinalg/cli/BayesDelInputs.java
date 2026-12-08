@@ -59,7 +59,16 @@ final class BayesDelInputs {
         return i;
     }
 
+    @FunctionalInterface
+    interface RowFields {
+        void accept(String[] header,String[] fields,boolean vcf) throws IOException;
+    }
+
     static Input read(Path path,String build) throws IOException {
+        return read(path,build,null);
+    }
+
+    static Input read(Path path,String build,RowFields extra) throws IOException {
         if (!Files.exists(path)) throw new NoSuchFileException(path.toString());
         List<Query> queries=new ArrayList<>();Map<Key,Hit> sites=new LinkedHashMap<>();
         try (var in=FollowupSupport.textReader(path)) {
@@ -70,6 +79,7 @@ final class BayesDelInputs {
             }
             if (line==null) throw new IOException("The variant table is empty.");
             String[] fields=line.split("\t",-1);
+            String[] header=fields;
             boolean vcf=line.startsWith("#CHROM\tPOS\tID\tREF\tALT\t");
             int c=requireColumn(fields,"chrom","chr","chromosome"),p=requireColumn(fields,"pos","pos(1-based)","position"),
                     ref=requireColumn(fields,"ref"),alt=requireColumn(fields,"alt"),id=column(fields,"id");
@@ -81,6 +91,7 @@ final class BayesDelInputs {
                     throw new IOException("Short variant row "+row+".");
                 String chr=chromosome(fields[c]), reference=fields[ref].toUpperCase(Locale.ROOT);
                 if (reference.isBlank() || fields[alt].isBlank()) throw new IOException("Empty REF/ALT on input row "+row+".");
+                if (extra!=null) extra.accept(header,fields,vcf);
                 int position=position(fields[p]),n=0;
                 for (String alternate:fields[alt].split(",",-1)) {
                     if (alternate.isBlank()) throw new IOException("Empty alternate on input row "+row+".");
