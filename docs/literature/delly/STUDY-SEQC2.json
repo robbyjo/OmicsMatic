@@ -1,0 +1,808 @@
+{
+  "status": "PASS",
+  "raw_call_version": "DELLY 0.7.8",
+  "sources": {
+    "tumor.illumina.delly.EA_T_1.vcf.gz": "20543de07aef812ea3615729283af8e70add3cfdcbaf883a0d644f51b927e2c9",
+    "tumor.illumina.delly.FD_T_1.vcf.gz": "377386176d78edf807007f9a46343263b90139dbee7b5b824be9df2f3d4d3d26",
+    "tumor.illumina.delly.FD_T_2.vcf.gz": "65c450077520242b7bb7bd15d7a768b7c51f3a612479ee169ce87188ba6a88e6",
+    "tumor.illumina.delly.FD_T_3.vcf.gz": "f61fed211142c76aadac0df6a27a4f721f9fd99f9bc697110a455be549c8f6d2",
+    "tumor.illumina.delly.IL_T_1.vcf.gz": "0e682e2863834a9d045502c36900422b6055b9482820c17d2a3c46bfa84b44bd",
+    "tumor.illumina.delly.IL_T_2.vcf.gz": "0de02d806bc5180c62f90e49d5a51a48edcbe26f2e0935aa69a90a594be0d281",
+    "tumor.illumina.delly.IL_T_3.vcf.gz": "b14fa499540a8056a373522b3dec6038c8c35bad728cb72c2f5a8506932350ae",
+    "tumor.illumina.delly.NC_T_1.vcf.gz": "16ff808752eb41daffd0f902b36a1044914cb7f600c5f19bbc442d0238cd203c",
+    "tumor.illumina.delly.NV_T_1.vcf.gz": "4e7c3b269a43c56e06f1b65af6ae047263021abb3b279929bab9d4ef981c32ca",
+    "tumor.illumina.delly.NV_T_2.vcf.gz": "1dc5eda7fb8687d21e06489d40f4de033c984f0b1cc20b1e855aabe2eacc83df",
+    "tumor.illumina.delly.NV_T_3.vcf.gz": "1a1d9e00a8f8c6f17f9e518161bcb33480eaaa3d7a097d9352e42726b7fe29a4"
+  },
+  "table_s4_truth": 1788,
+  "truth_by_type": {
+    "INS": 551,
+    "DEL": 717,
+    "TRA": 146,
+    "DUP": 230,
+    "INV": 133,
+    "BND": 11
+  },
+  "truth_subsets": {
+    "all": 1788,
+    "non_Illumina_only": 948,
+    "multi_external": 1506
+  },
+  "replicate_counts": {
+    "EA_T_1": {
+      "unique": 784,
+      "raw": 1087,
+      "genotypes_0/1_0/0": 680,
+      "filter_LowQual": 39,
+      "filter_PASS": 745,
+      "genotypes_1/1_0/0": 103,
+      "exact_duplicate": 303,
+      "genotypes_0/0_0/0": 1
+    },
+    "FD_T_1": {
+      "unique": 781,
+      "raw": 1135,
+      "genotypes_1/1_0/0": 96,
+      "filter_PASS": 726,
+      "genotypes_0/1_0/0": 684,
+      "filter_LowQual": 55,
+      "exact_duplicate": 354,
+      "genotypes_0/0_0/0": 1
+    },
+    "FD_T_2": {
+      "unique": 827,
+      "raw": 1187,
+      "genotypes_0/1_0/0": 725,
+      "filter_PASS": 769,
+      "genotypes_1/1_0/0": 100,
+      "exact_duplicate": 360,
+      "filter_LowQual": 58,
+      "genotypes_0/0_0/0": 2
+    },
+    "FD_T_3": {
+      "unique": 821,
+      "raw": 1184,
+      "genotypes_1/1_0/0": 104,
+      "filter_PASS": 772,
+      "genotypes_0/1_0/0": 716,
+      "exact_duplicate": 363,
+      "filter_LowQual": 49,
+      "genotypes_0/0_0/0": 1
+    },
+    "IL_T_1": {
+      "unique": 818,
+      "raw": 1154,
+      "genotypes_1/1_0/0": 108,
+      "filter_PASS": 783,
+      "genotypes_0/1_0/0": 707,
+      "filter_LowQual": 35,
+      "exact_duplicate": 336,
+      "genotypes_0/0_0/0": 3
+    },
+    "IL_T_2": {
+      "unique": 805,
+      "raw": 1096,
+      "genotypes_0/1_0/0": 696,
+      "filter_PASS": 779,
+      "genotypes_1/1_0/0": 109,
+      "filter_LowQual": 26,
+      "exact_duplicate": 291
+    },
+    "IL_T_3": {
+      "unique": 789,
+      "raw": 1083,
+      "genotypes_1/1_0/0": 105,
+      "filter_PASS": 759,
+      "genotypes_0/1_0/0": 684,
+      "filter_LowQual": 30,
+      "exact_duplicate": 294
+    },
+    "NC_T_1": {
+      "unique": 781,
+      "raw": 1090,
+      "genotypes_1/1_0/0": 102,
+      "filter_PASS": 746,
+      "genotypes_0/1_0/0": 678,
+      "exact_duplicate": 309,
+      "filter_LowQual": 35,
+      "genotypes_0/0_0/0": 1
+    },
+    "NV_T_1": {
+      "unique": 793,
+      "raw": 1066,
+      "genotypes_1/1_0/0": 111,
+      "filter_PASS": 772,
+      "genotypes_0/1_0/0": 681,
+      "filter_LowQual": 21,
+      "exact_duplicate": 273,
+      "genotypes_0/0_0/0": 1
+    },
+    "NV_T_2": {
+      "unique": 798,
+      "raw": 1074,
+      "genotypes_0/1_0/0": 685,
+      "filter_PASS": 784,
+      "genotypes_1/1_0/0": 112,
+      "exact_duplicate": 276,
+      "filter_LowQual": 14,
+      "genotypes_0/0_0/0": 1
+    },
+    "NV_T_3": {
+      "unique": 793,
+      "raw": 1060,
+      "genotypes_1/1_0/0": 104,
+      "filter_PASS": 775,
+      "genotypes_0/1_0/0": 689,
+      "exact_duplicate": 267,
+      "filter_LowQual": 18
+    }
+  },
+  "profiles": [
+    {
+      "profile": "PASS",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 726,
+        "median": 772,
+        "max": 784
+      },
+      "matched": {
+        "min": 460,
+        "median": 486,
+        "max": 495
+      },
+      "call_match_fraction": {
+        "min": 0.6174496644295302,
+        "median": 0.6310935441370223,
+        "max": 0.6473829201101928
+      },
+      "truth_coverage": {
+        "min": 0.25727069351230425,
+        "median": 0.27181208053691275,
+        "max": 0.27684563758389263
+      }
+    },
+    {
+      "profile": "all",
+      "truth": "all",
+      "tolerance_bp": 100,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 781,
+        "median": 793,
+        "max": 827
+      },
+      "matched": {
+        "min": 458,
+        "median": 483,
+        "max": 492
+      },
+      "call_match_fraction": {
+        "min": 0.582216808769793,
+        "median": 0.6037267080745342,
+        "max": 0.617906683480454
+      },
+      "truth_coverage": {
+        "min": 0.25615212527964204,
+        "median": 0.2701342281879195,
+        "max": 0.2751677852348993
+      }
+    },
+    {
+      "profile": "all",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 781,
+        "median": 793,
+        "max": 827
+      },
+      "matched": {
+        "min": 460,
+        "median": 487,
+        "max": 495
+      },
+      "call_match_fraction": {
+        "min": 0.5858708891595615,
+        "median": 0.6083650190114068,
+        "max": 0.6203007518796992
+      },
+      "truth_coverage": {
+        "min": 0.25727069351230425,
+        "median": 0.27237136465324385,
+        "max": 0.27684563758389263
+      }
+    },
+    {
+      "profile": "all",
+      "truth": "all",
+      "tolerance_bp": 1000,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 781,
+        "median": 793,
+        "max": 827
+      },
+      "matched": {
+        "min": 464,
+        "median": 487,
+        "max": 496
+      },
+      "call_match_fraction": {
+        "min": 0.5858708891595615,
+        "median": 0.6096324461343473,
+        "max": 0.6216897856242118
+      },
+      "truth_coverage": {
+        "min": 0.2595078299776286,
+        "median": 0.27237136465324385,
+        "max": 0.27740492170022374
+      }
+    },
+    {
+      "profile": "delly",
+      "truth": "all",
+      "tolerance_bp": 100,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 781,
+        "median": 793,
+        "max": 827
+      },
+      "matched": {
+        "min": 458,
+        "median": 483,
+        "max": 492
+      },
+      "call_match_fraction": {
+        "min": 0.582216808769793,
+        "median": 0.6037267080745342,
+        "max": 0.617906683480454
+      },
+      "truth_coverage": {
+        "min": 0.25615212527964204,
+        "median": 0.2701342281879195,
+        "max": 0.2751677852348993
+      }
+    },
+    {
+      "profile": "delly",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 781,
+        "median": 793,
+        "max": 827
+      },
+      "matched": {
+        "min": 460,
+        "median": 487,
+        "max": 495
+      },
+      "call_match_fraction": {
+        "min": 0.5858708891595615,
+        "median": 0.6083650190114068,
+        "max": 0.6203007518796992
+      },
+      "truth_coverage": {
+        "min": 0.25727069351230425,
+        "median": 0.27237136465324385,
+        "max": 0.27684563758389263
+      }
+    },
+    {
+      "profile": "delly",
+      "truth": "all",
+      "tolerance_bp": 1000,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 781,
+        "median": 793,
+        "max": 827
+      },
+      "matched": {
+        "min": 464,
+        "median": 487,
+        "max": 496
+      },
+      "call_match_fraction": {
+        "min": 0.5858708891595615,
+        "median": 0.6096324461343473,
+        "max": 0.6216897856242118
+      },
+      "truth_coverage": {
+        "min": 0.2595078299776286,
+        "median": 0.27237136465324385,
+        "max": 0.27740492170022374
+      }
+    },
+    {
+      "profile": "delly_PASS",
+      "truth": "all",
+      "tolerance_bp": 100,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 726,
+        "median": 772,
+        "max": 784
+      },
+      "matched": {
+        "min": 458,
+        "median": 483,
+        "max": 492
+      },
+      "call_match_fraction": {
+        "min": 0.614765100671141,
+        "median": 0.6275510204081632,
+        "max": 0.6460055096418733
+      },
+      "truth_coverage": {
+        "min": 0.25615212527964204,
+        "median": 0.2701342281879195,
+        "max": 0.2751677852348993
+      }
+    },
+    {
+      "profile": "delly_PASS",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 726,
+        "median": 772,
+        "max": 784
+      },
+      "matched": {
+        "min": 460,
+        "median": 486,
+        "max": 495
+      },
+      "call_match_fraction": {
+        "min": 0.6174496644295302,
+        "median": 0.6310935441370223,
+        "max": 0.6473829201101928
+      },
+      "truth_coverage": {
+        "min": 0.25727069351230425,
+        "median": 0.27181208053691275,
+        "max": 0.27684563758389263
+      }
+    },
+    {
+      "profile": "delly_PASS",
+      "truth": "all",
+      "tolerance_bp": 1000,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 726,
+        "median": 772,
+        "max": 784
+      },
+      "matched": {
+        "min": 464,
+        "median": 487,
+        "max": 496
+      },
+      "call_match_fraction": {
+        "min": 0.6204663212435233,
+        "median": 0.6324110671936759,
+        "max": 0.6487603305785123
+      },
+      "truth_coverage": {
+        "min": 0.2595078299776286,
+        "median": 0.27237136465324385,
+        "max": 0.27740492170022374
+      }
+    },
+    {
+      "profile": "delly_reverse",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "matched": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "call_match_fraction": null,
+      "truth_coverage": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "profile": "dv",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 468,
+        "median": 480,
+        "max": 509
+      },
+      "matched": {
+        "min": 298,
+        "median": 315,
+        "max": 321
+      },
+      "call_match_fraction": {
+        "min": 0.6220472440944882,
+        "median": 0.6479166666666667,
+        "max": 0.6772823779193206
+      },
+      "truth_coverage": {
+        "min": 0.16666666666666666,
+        "median": 0.1761744966442953,
+        "max": 0.17953020134228187
+      }
+    },
+    {
+      "profile": "dv_PASS",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 431,
+        "median": 455,
+        "max": 466
+      },
+      "matched": {
+        "min": 298,
+        "median": 314,
+        "max": 319
+      },
+      "call_match_fraction": {
+        "min": 0.6759656652360515,
+        "median": 0.691415313225058,
+        "max": 0.7060185185185185
+      },
+      "truth_coverage": {
+        "min": 0.16666666666666666,
+        "median": 0.1756152125279642,
+        "max": 0.1784116331096197
+      }
+    },
+    {
+      "profile": "dv_reverse",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 0,
+        "median": 1,
+        "max": 3
+      },
+      "matched": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "call_match_fraction": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "truth_coverage": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "profile": "rv",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 697,
+        "median": 715,
+        "max": 738
+      },
+      "matched": {
+        "min": 446,
+        "median": 468,
+        "max": 480
+      },
+      "call_match_fraction": {
+        "min": 0.6353276353276354,
+        "median": 0.6521739130434783,
+        "max": 0.6642754662840746
+      },
+      "truth_coverage": {
+        "min": 0.2494407158836689,
+        "median": 0.26174496644295303,
+        "max": 0.2684563758389262
+      }
+    },
+    {
+      "profile": "rv_PASS",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 680,
+        "median": 711,
+        "max": 730
+      },
+      "matched": {
+        "min": 446,
+        "median": 466,
+        "max": 480
+      },
+      "call_match_fraction": {
+        "min": 0.6454413892908828,
+        "median": 0.659217877094972,
+        "max": 0.6764705882352942
+      },
+      "truth_coverage": {
+        "min": 0.2494407158836689,
+        "median": 0.2606263982102908,
+        "max": 0.2684563758389262
+      }
+    },
+    {
+      "profile": "rv_reverse",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "matched": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "call_match_fraction": null,
+      "truth_coverage": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "profile": "sum",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 769,
+        "median": 783,
+        "max": 819
+      },
+      "matched": {
+        "min": 458,
+        "median": 483,
+        "max": 493
+      },
+      "call_match_fraction": {
+        "min": 0.5917312661498708,
+        "median": 0.6114649681528662,
+        "max": 0.6296296296296297
+      },
+      "truth_coverage": {
+        "min": 0.25615212527964204,
+        "median": 0.2701342281879195,
+        "max": 0.2757270693512304
+      }
+    },
+    {
+      "profile": "sum_PASS",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 720,
+        "median": 763,
+        "max": 777
+      },
+      "matched": {
+        "min": 458,
+        "median": 483,
+        "max": 493
+      },
+      "call_match_fraction": {
+        "min": 0.621438263229308,
+        "median": 0.6355263157894737,
+        "max": 0.6513888888888889
+      },
+      "truth_coverage": {
+        "min": 0.25615212527964204,
+        "median": 0.2701342281879195,
+        "max": 0.2757270693512304
+      }
+    },
+    {
+      "profile": "sum_reverse",
+      "truth": "all",
+      "tolerance_bp": 500,
+      "truth_sites": 1788,
+      "calls": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "matched": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "call_match_fraction": null,
+      "truth_coverage": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "profile": "all",
+      "truth": "non_Illumina_only",
+      "tolerance_bp": 500,
+      "truth_sites": 948,
+      "calls": {
+        "min": 781,
+        "median": 793,
+        "max": 827
+      },
+      "matched": {
+        "min": 1,
+        "median": 2,
+        "max": 3
+      },
+      "call_match_fraction": {
+        "min": 0.0012531328320802004,
+        "median": 0.0024449877750611247,
+        "max": 0.0036540803897685747
+      },
+      "truth_coverage": {
+        "min": 0.0010548523206751054,
+        "median": 0.002109704641350211,
+        "max": 0.0031645569620253164
+      }
+    },
+    {
+      "profile": "delly",
+      "truth": "non_Illumina_only",
+      "tolerance_bp": 500,
+      "truth_sites": 948,
+      "calls": {
+        "min": 781,
+        "median": 793,
+        "max": 827
+      },
+      "matched": {
+        "min": 1,
+        "median": 2,
+        "max": 3
+      },
+      "call_match_fraction": {
+        "min": 0.0012531328320802004,
+        "median": 0.0024449877750611247,
+        "max": 0.0036540803897685747
+      },
+      "truth_coverage": {
+        "min": 0.0010548523206751054,
+        "median": 0.002109704641350211,
+        "max": 0.0031645569620253164
+      }
+    },
+    {
+      "profile": "delly_PASS",
+      "truth": "non_Illumina_only",
+      "tolerance_bp": 500,
+      "truth_sites": 948,
+      "calls": {
+        "min": 726,
+        "median": 772,
+        "max": 784
+      },
+      "matched": {
+        "min": 1,
+        "median": 1,
+        "max": 2
+      },
+      "call_match_fraction": {
+        "min": 0.0012755102040816326,
+        "median": 0.0013175230566534915,
+        "max": 0.0027548209366391185
+      },
+      "truth_coverage": {
+        "min": 0.0010548523206751054,
+        "median": 0.0010548523206751054,
+        "max": 0.002109704641350211
+      }
+    },
+    {
+      "profile": "all",
+      "truth": "multi_external",
+      "tolerance_bp": 500,
+      "truth_sites": 1506,
+      "calls": {
+        "min": 781,
+        "median": 793,
+        "max": 827
+      },
+      "matched": {
+        "min": 393,
+        "median": 415,
+        "max": 421
+      },
+      "call_match_fraction": {
+        "min": 0.5012755102040817,
+        "median": 0.5211267605633803,
+        "max": 0.5300896286811779
+      },
+      "truth_coverage": {
+        "min": 0.26095617529880477,
+        "median": 0.27556440903054447,
+        "max": 0.2795484727755644
+      }
+    },
+    {
+      "profile": "delly",
+      "truth": "multi_external",
+      "tolerance_bp": 500,
+      "truth_sites": 1506,
+      "calls": {
+        "min": 781,
+        "median": 793,
+        "max": 827
+      },
+      "matched": {
+        "min": 393,
+        "median": 415,
+        "max": 421
+      },
+      "call_match_fraction": {
+        "min": 0.5012755102040817,
+        "median": 0.5211267605633803,
+        "max": 0.5300896286811779
+      },
+      "truth_coverage": {
+        "min": 0.26095617529880477,
+        "median": 0.27556440903054447,
+        "max": 0.2795484727755644
+      }
+    },
+    {
+      "profile": "delly_PASS",
+      "truth": "multi_external",
+      "tolerance_bp": 500,
+      "truth_sites": 1506,
+      "calls": {
+        "min": 726,
+        "median": 772,
+        "max": 784
+      },
+      "matched": {
+        "min": 393,
+        "median": 414,
+        "max": 421
+      },
+      "call_match_fraction": {
+        "min": 0.5275167785234899,
+        "median": 0.5370611183355006,
+        "max": 0.559228650137741
+      },
+      "truth_coverage": {
+        "min": 0.26095617529880477,
+        "median": 0.2749003984063745,
+        "max": 0.2795484727755644
+      }
+    }
+  ],
+  "assumption": "The original VCF header names the first genotype only. The matched normal is assigned column 2 explicitly. Duplicates are removed only after verifying identical full rows. The three support+mapping-quality gates omit the unmeasured P042 normal-panel gate.",
+  "matching": "Maximum-cardinality one-to-one matching by SV class and chromosome pair; both inclusive breakpoints must meet tolerance. Complex BND and single interchromosomal translocation are kept separate. Source truth includes calls supported by Illumina."
+}

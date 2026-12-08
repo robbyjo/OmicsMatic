@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "objects": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/delly/HCC1395-SEQC2-v1/13059_2022_2816_MOESM4_ESM.xlsx",
+      "generation": "1796712799356194",
+      "bytes": 156417,
+      "sha256": "11e8d6393b83f0e0b7fdb0b13a57376663fc9662116d78c89a0d5fa530df096b",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9746098.1/13059_2022_2816_MOESM4_ESM.xlsx",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/delly/HCC1395-SEQC2-v1/13059_2022_2816_MOESM4_ESM.xlsx#1796712799356194",
+        "13059_2022_2816_MOESM4_ESM.xlsx"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/delly/HCC1395-SEQC2-v1/SEQC2-GRCh38.d1.vd1.chr21.fa.gz",
+      "generation": "1796713254404207",
+      "bytes": 11020600,
+      "sha256": "3ff3b76750fbeff0903dad17df00bfba9995eb3df20e00280ab76ccdff55211b",
+      "source": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/seqc/Somatic_Mutation_WG/technical/reference_genome/GRCh38/GRCh38.d1.vd1.fa",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/delly/HCC1395-SEQC2-v1/SEQC2-GRCh38.d1.vd1.chr21.fa.gz#1796713254404207",
+        "SEQC2-GRCh38.d1.vd1.chr21.fa.gz"
+      ],
+      "bases": 46709983,
+      "uppercase_sequence_md5": "974dc7aec0b755b19f031418fdedf293",
+      "reference_used_for_genotyping": true
+    }
+  ],
+  "compared_existing_reference": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/metilene/P174-healthy-atlas-v1/chr21.fa.gz",
+    "generation": "1796709589064504",
+    "bytes": 12709705,
+    "sha256": "c979ca1e5065c2521a50773473e0d0cc018fd6f3e9bb3aa90493fe7b45d57d1b",
+    "source": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/chromosomes/chr21.fa.gz",
+    "complete_generation_readback": true,
+    "restore": [
+      "gcloud",
+      "storage",
+      "cp",
+      "gs://fhs-data/joehanes/omicsmatic/references/metilene/P174-healthy-atlas-v1/chr21.fa.gz#1796709589064504",
+      "chr21.fa.gz"
+    ],
+    "bases": 46709983,
+    "uppercase_sequence_md5": "2f45a3455007b7e271509161e52954a9",
+    "matches_official_seqc2_GRCh38_d1_vd1_chr21": false,
+    "differing_bases": 2050051,
+    "reference_used_for_genotyping": false
+  },
+  "retention": "Participant clinical workbooks, the original VCFs and all derived genotypes remain private on the authorized research host. The shared objects are the open reference-result table for the HCC1395 cell line and the public assembly chromosome."
+}
