@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class ExpansionHunterOriginalTest {
+    @TempDir Path tmp;
+
+    @Test void catalogAcceptsCompoundVariantsAndPreservesCoordinates() throws Exception {
+        Path p=tmp.resolve("catalog.json");
+        String locus="{\"LocusId\":\"HTT\",\"LocusStructure\":\"(CAG)*CAACAG(CCG)*\",\"ReferenceRegion\":[\"4:12-18\",\"4:24-30\"],\"VariantType\":[\"Repeat\",\"Repeat\"]}";
+        Files.writeString(p,"["+locus+"]");
+        assertEquals(Set.of("HTT"),ExpansionHunterOriginal.catalog(p));
+        Files.writeString(p,"["+locus+","+locus+"]");
+        assertThrows(IOException.class,()->ExpansionHunterOriginal.catalog(p));
+    }
+    @Test void summaryRetainsSourceGenotypesIncompleteEvidenceAndMixedVariants() throws Exception {
+        Path dir=Files.createDirectory(tmp.resolve("original"));
+        var json="""
+            {"SampleParameters":{"SampleId":"one"},"LocusResults":{"A":{"LocusId":"A","AlleleCount":2,"Coverage":7.2,
+              "Variants":{"R":{"VariantId":"R","VariantType":"Repeat","ReferenceRegion":"1:12-18","Genotype":"4|7","GenotypeConfidenceInterval":"4-4|7-7"},
+              "S":{"VariantId":"S","VariantType":"SmallVariant","ReferenceRegion":"1:19-20"}}}}}
+            """;
+        Files.writeString(dir.resolve("genotypes.json"),json);
+        Files.writeString(dir.resolve("genotypes.vcf"),"#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tone\n"+
+                "1\t12\t.\tA\t<STR4>,<STR7>\t.\tPASS\tVARID=R\tGT:REPCN\t1|2:4|7\n"+
+                "1\t20\t.\tG\tA\t.\tLowDepth\tVARID=S\tGT\t.\n");
+        var warnings=new ArrayList<String>();ExpansionHunterOriginal.summarize(dir,tmp,Set.of("A"),warnings);
+        assertTrue(Files.readString(tmp.resolve("summary.tsv")).contains("4|7\t4-4|7-7\tPASS"));
+        assertTrue(warnings.get(0).contains("1 uncalled genotypes, 1 filtered VCF records"));
+        Files.writeString(dir.resolve("genotypes.json"),json.replace("\"S\":","\"wrong\":"));
+        assertThrows(IOException.class,()->ExpansionHunterOriginal.summarize(dir,tmp,Set.of("A"),new ArrayList<>()));
+    }
+    @Test void missingCallerProducesActionableSkip() throws Exception {
+        Path out=tmp.resolve("skip");var err=new ByteArrayOutputStream();
+        int code=ExpansionHunterOriginal.run("original-genotype",new String[]{"--executable",tmp.resolve("absent").toString(),"--out",out.toString()},System.out,new PrintStream(err));
+        assertEquals(3,code);assertTrue(err.toString().contains("--executable"));
+        assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("SKIP3."));
+        assertFalse(Files.exists(out.resolve("original")));
+    }
+}
