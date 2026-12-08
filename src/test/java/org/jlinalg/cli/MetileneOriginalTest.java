@@ -44,6 +44,16 @@ class MetileneOriginalTest {
         var t=write("bed","# control\nchr1\t0\t100\tlabel\nchr1\t40\t110\n");
         assertEquals(2,MetileneOriginal.stageRegions(t,dir.resolve("bed3"),d));assertEquals(1,d.overlappingBed);
         assertTrue(Files.readString(dir.resolve("bed3")).replace("\r\n","\n").startsWith("chr1\t0\t100\n"));
-        assertThrows(IOException.class,()->MetileneOriginal.stageRegions(write("absent","chr2\t1\t5\n"),dir.resolve("bad"),d));
+        assertThrows(IOException.class,()->MetileneOriginal.stageRegions(write("numeral","chr1\t1e6\t5\n"),dir.resolve("bad"),d));
+    }
+    @Test void forwardsAbsentBedContigsAndRejectsRevisitedContigs() throws Exception {
+        var d=new MetileneOriginal.Input();d.order.put("chr1",0);d.order.put("chr4",1);
+        String intervals="chr1\t0\t10\nchr2\t0\t4\nchr2\t5\t8\nchr4\t0\t50\n";
+        Path stage=dir.resolve("bed3");
+        assertEquals(4,MetileneOriginal.stageRegions(write("mixed",intervals),stage,d));
+        assertEquals(2,d.absentBedRows);
+        assertTrue(d.absentBedContigs.contains("chr2"));
+        assertEquals(intervals,Files.readString(stage).replace("\r\n","\n"));
+        assertThrows(IOException.class,()->MetileneOriginal.stageRegions(write("repeat",intervals+"chr2\t20\t30\n"),dir.resolve("invalid"),d));
     }
 }

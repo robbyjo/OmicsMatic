@@ -38,6 +38,8 @@ final class MetileneOriginal {
     static final class Input {
         final Map<String,Integer> order=new LinkedHashMap<>();
         int a,b,unmatched;
+        final Set<String> absentBedContigs=new LinkedHashSet<>();
+        long absentBedRows;
         long rows,missing,exponential,fullyObserved,groupWithoutValues,overlappingBed;
     }
 
@@ -90,19 +92,34 @@ final class MetileneOriginal {
     }
 
     static long stageRegions(Path path,Path stage,Input input) throws IOException {
-        int lastChr=-1,lastStart=-1,lastEnd=-1;long rows=0;
+        int lastRepresented=-1,lastStart=-1,lastEnd=-1;
+        String current=null;
+        Set<String> seen=new HashSet<>();
+        long rows=0;
         try(var in=FollowupSupport.textReader(path);var out=Files.newBufferedWriter(stage)) {
             for(String line;(line=in.readLine())!=null;) {
                 if(line.isBlank()||line.startsWith("#")||line.startsWith("track ")||line.startsWith("browser ")) continue;
                 String[] f=line.split("\t",-1);
                 if(f.length<3 || f[0].isBlank()) throw new IOException("Expected tab-delimited BED coordinates");
-                Integer chr=input.order.get(f[0]);if(chr==null) throw new IOException("BED contig absent from the methylation matrix: "+f[0]);
-                int start=Integer.parseInt(f[1]),end=Integer.parseInt(f[2]);
-                if(start<0||end<=start||chr<lastChr||chr==lastChr&&start<lastStart)
-                    throw new IOException("BED must contain nonempty intervals sorted by matrix chromosome order and start");
-                if(chr==lastChr && start<lastEnd) input.overlappingBed++;
-                lastEnd=chr==lastChr?Math.max(lastEnd,end):end;lastChr=chr;lastStart=start;
-                out.write(f[0]+"\t"+start+"\t"+end);out.newLine();rows++;
+                Integer ordinal=input.order.get(f[0]);
+                if(!f[0].equals(current)) {
+                    if(!seen.add(f[0]) || ordinal!=null && ordinal<=lastRepresented)
+                        throw new IOException("BED contigs must stay in one block each and follow matrix order where represented");
+                    if(ordinal!=null) lastRepresented=ordinal;
+                    current=f[0];lastStart=-1;lastEnd=-1;
+                }
+                int start,end;
+                try {
+                    start=Integer.parseInt(f[1]);end=Integer.parseInt(f[2]);
+                } catch(NumberFormatException ex) {
+                    throw new IOException("BED start and end must be ordinary decimal integers at interval "+(rows+1)+". Write 18000000 instead of 1.8e+07.");
+                }
+                if(start<0||end<=start||start<lastStart)
+                    throw new IOException("BED must contain nonempty intervals sorted by start within each chromosome");
+                if(start<lastEnd) input.overlappingBed++;
+                if(ordinal==null) {input.absentBedContigs.add(f[0]);input.absentBedRows++;}
+                lastEnd=Math.max(lastEnd,end);lastStart=start;
+                out.write(f[0]+"\t"+f[1]+"\t"+f[2]);out.newLine();rows++;
             }
         }
         if(rows==0) throw new IOException("No regions below the BED header");
@@ -166,6 +183,9 @@ final class MetileneOriginal {
         if(mode==2) {
             bed=file(opt.get("regions"));manifest.put("region_count",stageRegions(bed,work.resolve("source-regions.bed"),data));
             manifest.put("regions_sha256",FollowupSupport.hash(bed));
+            manifest.put("bed_intervals_on_absent_contigs",data.absentBedRows);
+            manifest.put("bed_contigs_absent_from_matrix",new ArrayList<>(data.absentBedContigs));
+            if(data.absentBedRows>0) warnings.add("WARNING. "+data.absentBedRows+" BED intervals span "+data.absentBedContigs.size()+" contigs absent from the matrix. All original intervals were passed through. Check coverage and the source test count before interpreting these targets.");
             if(data.overlappingBed>0) warnings.add("WARNING. "+data.overlappingBed+" BED regions overlap an earlier interval. metilene scans sites sequentially; test overlapping sets separately to include all their CpGs.");
         }
         Path exe=executable(opt);
