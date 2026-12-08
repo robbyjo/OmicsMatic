@@ -1,3 +1,17 @@
+# ANGSD human X-chromosome counting and nuclear contamination
+
+250 papers · 595 named tools · 386 validated families (138 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 188 missing labels.
+
+Native Java counts A/C/G/T bases from one human BAM into the ANGSD binary counts format and estimates contamination on the male X chromosome using both likelihood and method-of-moments models. The original adapter runs ANGSD 0.935 or 0.944 with its matched reference panel. Across seven measured profiles, all 4,828,022 original coordinate and count records matched Java byte for byte. An independent SAMtools pileup matched all 2,521,728 records across four profiles. The Java estimates matched 144 numerical fields across nine comparisons at the original program’s display precision. P002 The paper identifies four males and reports 0.0 ± 0.0 contamination. Its nf-core/eager v2.3.4 workflow pins ANGSD 0.935 and sets both mapping and base quality to 30. None of the 26 archive records provided a separately identified human X-chromosome input or the original ANGSD report. The human method was validated with independent human data. P071 Supplementary Table 1 covers 207 people, including 95 reported males. It contains 44 ANGSD values and 91 HapCon values, with both estimates for 41 people. Three complete deposited BAMs yielded zero or one informative SNP window, which precluded reliable jackknife uncertainty.
+
+**Warnings and required actions**
+
+Use the exact BAM chromosome name and a matching human X allele-frequency reference. Apply the study's mapping/base quality thresholds and check the count of informative SNPs before interpreting estimates. For SKIP3, restore the named sample, panel or runtime. For FAIL2, inspect WARNINGS.md, reference build, covered flanks and the historical release. Report low-information results with their uncertainty.
+
+[Command and comparison results](../../literature/angsd/README.md)
+
+---
+
 # leeHom read trimming and paired-fragment reconstruction
 
 250 papers · 595 named tools · 385 validated families (137 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 189 missing labels.
@@ -3443,7 +3457,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08515-5) · [Pr
 | --- | --- | --- |
 | ADMIXTURE | Estimated ancestry-component proportions for ancient human individuals using continental reference populations and, separately, Indigenous American reference populations; both panel analyses selected K=5 by minimum cross-validation error. | Methods / Human ancestry analyses |
 | AdmixturePlotter | Used AdmixturePlotter alongside ADMIXTURE to compare cross-validation errors and handle ancestry-component results for continental and Indigenous-American panels, both reporting K=5. | Methods / Human ancestry analyses |
-| ANGSD | Estimated nuclear contamination in ancient human males from X-chromosome data within the nf-core/eager workflow. | Methods / Human ancestry analyses |
+| ANGSD | Estimated nuclear contamination on the male human X chromosome with ANGSD 0.935 in nf-core/eager 2.3.4. The workflow required mapping and base quality of at least 30 and counted sites from X:5,000,000 to 154,900,000 before estimating contamination with its HapMap panel. | Methods / Human ancestry analyses |
 | BEAST 2 | The published Methods cite BEAST. This catalog entry records that bibliographic attribution. | Methods (bibliographic citation) |
 | BEDTools | The authors summarized the fraction of each investigated gene covered and plotted the gene-level results. | Methods / Virulence factor analysis |
 | BWA | The human ancestry analysis mapped preprocessed reads to GRCh37 with BWA 0.7.12 and a seed length of 32. A separate historical screening workflow lists BWA 0.7.17. | Methods / Human ancestry analyses |
@@ -5073,7 +5087,7 @@ Nature · 2025-11-26 · [DOI](https://doi.org/10.1038/s41586-025-09799-x) · [Pr
 | ADMIXTOOLS2 | Searched for population admixture graphs in R with findGraphs, using both constrained and unconstrained searches. | Methods / Demographic modelling with qpGraph |
 | ADMIXTURE | Estimated individual ancestry using selected present-day comparison populations and 597,573 LD-pruned SNPs. Tested K=2..10 with ten different-seed runs per K and chose K by the lowest CV error. | Methods / Population structure analysis |
 | ancIBD | The authors ran ancIBD on chromosome-merged GLIMPSE2 imputed data from individuals above 0.5× coverage. They counted and summed segments longer than 12 cM to check close kinship. | Methods / Relatedness analyses |
-| ANGSD | Estimated nuclear contamination in male individuals using human X-chromosome data. | Methods / Read alignment and variant calling |
+| ANGSD | Estimated nuclear contamination in male Shimao individuals using X-chromosome data. The study also checked contamination with HapCon and reported separate mitochondrial estimates. | Methods / Read alignment and variant calling |
 | BWA | The bam2bam workflow used BWA to map merged reads, with treatment-specific alignment settings for samples without UDG. | Methods / Read alignment and variant calling |
 | contamMix | Estimated mitochondrial contamination by comparing ancient fragments with consensus and present-day human sequences. | Methods / Read alignment and variant calling |
 | GLIMPSE | Imputed low-coverage ancient genomes with GLIMPSE2 before separate ancIBD inference, using the 1000 Genomes Phase 3 panel and explicit mapping/base quality thresholds of 30. Genomes entering imputation had coverage above 0.5x; later IBD interpretation distinguished pairs above 1x from lower-confidence pairs involving 0.5-1x coverage. | Methods / Relatedness analyses |

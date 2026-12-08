@@ -1,0 +1,76 @@
+{
+  "evidence_commit": "87b1da06285e3e169d66b3d00b8e09aafbd83cb9",
+  "evidence_sha256": {
+    "COUNT-COMPARISON.json": "78a8702adcdf94ea9208c5d83dfdb5e89afb4b895702629670a60705c633eb64",
+    "COUNTS.md": "7ff8b1ff3d8cf1cbbe68cde3b5415937d0066fcc82c6d040ba53fae70b18f6dd",
+    "NATIVE-INDEPENDENT.json": "cd1444a64b7149447f96e9769a5ced867d621791368c580c458a5ec74becbc54",
+    "NATIVE-RESULTS.json": "df418f714b217fc24dadcac584f89fb9911dec68e06c6b68b7c701aaf88707ab",
+    "ORIGINAL-COMPARISON.json": "b02beda1f371c02a27d1b24f56145f04c2ed32700b1c0567a7133e7918361254",
+    "ORIGINAL-REFERENCE.json": "8b3099a630f0e6c7d6624feaa0fa5595537e6af26a23465640cbe5b67398ea57",
+    "ORIGINAL-RETENTION.json": "1f01e9c6ae18fdbf50416db2dbc48960dc804dd2fcd74347edbfca5421e34e02",
+    "ORIGINAL-SOURCE.json": "f4829c540fe7fe8c3bf6c32e396a6327796d697eeb4d1df17f4b97f5fa6748ac",
+    "ORIGINAL.md": "b6870d0eb9cb7e32ba3b35fb7dec368ce70e9f698b60b1d8a9e1e431b0bfd9c0",
+    "PACKAGE.json": "20e0c26c2b28dff82a2f4124bd4c0311e25700e1f2c3e401d853e7afeab6cc0e",
+    "PAPERS.md": "a226e2bc2640d8c5cd93fe6d78c53dbb633bb0b7496e889c1a1f3708c7f1d34a",
+    "README.md": "4b2b25f561085619fc348bffc948fa92ab56cb5ce899109d60a5881e7ee7c67b",
+    "SOURCE-ROLES.json": "935cd2b0f2b5c7bc54a3ad9787057c37f503345de2db0006b541316fbdd5b56b",
+    "STUDY-P002-HOST.json": "4984251febef3599f79f4c27f7cd96c2dbf6800448a3575c483c3a5e93e0e75c",
+    "STUDY-P071-SPARSE.json": "29acacbed89059860934d693a36b83c9f648c0c6612279a9365be1a87e4e50e3",
+    "STUDY-P071-TABLE.json": "b98d2aa565e52a7cac21277727739bd07f141758ba7eb4695e9e5bd6c0b0e68e",
+    "STUDY-REFERENCES.json": "40f28b4680466eb9ceb915a134c4d39b5ec1621656487a433db959d0758249b7"
+  },
+  "jar_sha256": "b9ecece081ee7939dc38fc9b2145e41451cbfed5d2f262cd3625b5c177a33d3e",
+  "public_commands": [
+    "angsd counts",
+    "angsd estimate",
+    "angsd original"
+  ],
+  "native_commands": [
+    "angsd counts",
+    "angsd estimate"
+  ],
+  "upstream_commands": [
+    "angsd original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 386,
+    "native": 138,
+    "upstream": 248,
+    "missing_labels": 188,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "807f65062ccccf8e5374b3c8282aab9c14b702f7",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P002",
+    "P071"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 2,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 7,
+    "1": 174
+  },
+  "implementation_scope": "Native Java counts A/C/G/T bases from one human BAM into the ANGSD binary counts format and estimates contamination on the male X chromosome using both likelihood and method-of-moments models. The original adapter runs ANGSD 0.935 or 0.944 with its matched reference panel.",
+  "required_actions": "Use the exact BAM chromosome name and a matching human X allele-frequency reference. Apply the study's mapping/base quality thresholds and check the count of informative SNPs before interpreting estimates. For SKIP3, restore the named sample, panel or runtime. For FAIL2, inspect WARNINGS.md, reference build, covered flanks and the historical release. Report low-information results with their uncertainty.",
+  "paper_notes": {
+    "P002": "The paper identifies four males and reports 0.0 ± 0.0 contamination. Its nf-core/eager v2.3.4 workflow pins ANGSD 0.935 and sets both mapping and base quality to 30. None of the 26 archive records provided a separately identified human X-chromosome input or the original ANGSD report. The human method was validated with independent human data.",
+    "P071": "Supplementary Table 1 covers 207 people, including 95 reported males. It contains 44 ANGSD values and 91 HapCon values, with both estimates for 41 people. Three complete deposited BAMs yielded zero or one informative SNP window, which precluded reliable jackknife uncertainty."
+  },
+  "covered_families": [
+    "angsd"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

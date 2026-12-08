@@ -57838,8 +57838,8 @@
     {
       "tool_id": "angsd",
       "analysis_role": "Nuclear contamination estimation from the human X chromosome",
-      "use_summary": "Estimated nuclear contamination in ancient human males from X-chromosome data within the nf-core/eager workflow.",
-      "implementation_scope_note": "The reported applications of ANGSD await implementation and independent validation.",
+      "use_summary": "Estimated nuclear contamination on the male human X chromosome with ANGSD 0.935 in nf-core/eager 2.3.4. The workflow required mapping and base quality of at least 30 and counted sites from X:5,000,000 to 154,900,000 before estimating contamination with its HapMap panel.",
+      "implementation_scope_note": "The paper identifies four males and reports 0.0 ± 0.0 contamination. Its nf-core/eager v2.3.4 workflow pins ANGSD 0.935 and sets both mapping and base quality to 30. None of the 26 archive records provided a separately identified human X-chromosome input or the original ANGSD report. The human method was validated with independent human data.",
       "evidence_source_kind": "primary-jats",
       "evidence_section": "Methods / Human ancestry analyses",
       "evidence_paragraph_index": 32,
@@ -57848,11 +57848,16 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/ (section: Methods / Human ancestry analyses)",
       "source_role_qualification": {
-        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "record": "docs/literature/angsd/SOURCE-ROLES.json",
         "role": "applied software",
         "paragraphs": [
           32
-        ]
+        ],
+        "initial_record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "qualified_releases": [
+          "0.935"
+        ],
+        "historical_release_reported": true
       },
       "pmcid": "PMC11964931",
       "doi": "10.1038/s41586-024-08515-5",
@@ -57861,8 +57866,8 @@
     {
       "tool_id": "angsd",
       "analysis_role": "Nuclear contamination estimation from the human X chromosome",
-      "use_summary": "Estimated nuclear contamination in male individuals using human X-chromosome data.",
-      "implementation_scope_note": "The reported applications of ANGSD await implementation and independent validation.",
+      "use_summary": "Estimated nuclear contamination in male Shimao individuals using X-chromosome data. The study also checked contamination with HapCon and reported separate mitochondrial estimates.",
+      "implementation_scope_note": "Supplementary Table 1 covers 207 people, including 95 reported males. It contains 44 ANGSD values and 91 HapCon values, with both estimates for 41 people. Three complete deposited BAMs yielded zero or one informative SNP window, which precluded reliable jackknife uncertainty.",
       "evidence_source_kind": "primary-jats",
       "evidence_section": "Methods / Read alignment and variant calling",
       "evidence_paragraph_index": 20,
@@ -57871,11 +57876,17 @@
       "evidence_selection": "individually-reviewed-primary-paragraph",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (section: Methods / Read alignment and variant calling)",
       "source_role_qualification": {
-        "record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "record": "docs/literature/angsd/SOURCE-ROLES.json",
         "role": "applied software",
         "paragraphs": [
           20
-        ]
+        ],
+        "initial_record": "docs/literature/readv2/ADDITIONAL-ROLES.json",
+        "qualified_releases": [
+          "0.935",
+          "0.944"
+        ],
+        "historical_release_reported": false
       },
       "pmcid": "PMC12711557",
       "doi": "10.1038/s41586-025-09799-x",
