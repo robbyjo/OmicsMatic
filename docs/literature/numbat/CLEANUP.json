@@ -1,0 +1,76 @@
+{
+  "status": "complete",
+  "catalog_main_commit": "7dd51cdb1b68f8adf60b2e63b3a60b77827b714c",
+  "utc": "2026-12-08T10:48:31.710667+00:00",
+  "measurements": [
+    {
+      "receipt": "CLEANUP-WINDOWS.json",
+      "volume": "Windows D:",
+      "measured_free_change_bytes": 795451392,
+      "attributed_file_bytes": 762442645,
+      "file_measure": "logical",
+      "receipt_git_sha256": "5ee2b0d891bd756f44fb22a08bb41edbd81565d79421176b78dbd8b2dcaf139f"
+    },
+    {
+      "receipt": "CLEANUP-WINDOWS.json",
+      "volume": "Windows C:",
+      "measured_free_change_bytes": 258048,
+      "attributed_file_bytes": 250505,
+      "file_measure": "logical",
+      "receipt_git_sha256": "5ee2b0d891bd756f44fb22a08bb41edbd81565d79421176b78dbd8b2dcaf139f"
+    },
+    {
+      "receipt": "BROWSER-CLEANUP.json",
+      "volume": "Windows D:",
+      "measured_free_change_bytes": 11616256,
+      "attributed_file_bytes": 11553694,
+      "file_measure": "logical",
+      "receipt_git_sha256": "64890da8e4b2919c81217b5c3d6eb3f9c196c0513a28fd8e006d005a8aa79b09"
+    },
+    {
+      "receipt": "NATIVE-CLEANUP.json",
+      "volume": "Authorized Linux host",
+      "measured_free_change_bytes": 761253888,
+      "attributed_file_bytes": 758497933,
+      "file_measure": "logical",
+      "receipt_git_sha256": "6c86fd93e72882fd558f4c221c8f9a590f6094e2a957f049a398e83dd0ad6e7e"
+    },
+    {
+      "receipt": "STUDY-CLEANUP.json",
+      "volume": "Authorized Linux host",
+      "measured_free_change_bytes": 61587456,
+      "attributed_file_bytes": 61595648,
+      "file_measure": "allocated",
+      "receipt_git_sha256": "d0f04c8abef365c529395aa1cf35c782a492991a9e5d1d614aa53d7fdfc9b09c"
+    },
+    {
+      "receipt": "ORIGINAL-CLEANUP.json",
+      "volume": "Authorized Linux host",
+      "measured_free_change_bytes": 2613522432,
+      "attributed_file_bytes": 4257402561,
+      "file_measure": "logical",
+      "receipt_git_sha256": "790ff7fa0781298e64d3b9e4f2cca0e9a336c46c93d435785efbe745499d5d42"
+    },
+    {
+      "receipt": "REVIEW-CLEANUP.json",
+      "volume": "Authorized Linux host",
+      "measured_free_change_bytes": 83202048,
+      "attributed_file_bytes": 79360791,
+      "file_measure": "logical",
+      "receipt_git_sha256": "da6ff5b865f3c2d548b584cf14f419fc0ae7b025e8352a927fa84e0eb18f5e77"
+    }
+  ],
+  "net_measured_free_change_by_volume": {
+    "Windows D:": 807067648,
+    "Windows C:": 258048,
+    "Authorized Linux host": 3519565824
+  },
+  "total_net_measured_free_change_bytes": 4326891520,
+  "note": "Measurements on the same volume used separate cleanup intervals. Other activity on shared volumes affects the net free-space delta. File sizes and allocated sizes follow the individual receipts.",
+  "preserved": [
+    "Seven registered worktrees, pre-existing primary and paper edits, and unrelated jobs.",
+    "Original Numbat runtime and pinned GCS reference generations.",
+    "Detailed scientific inputs and results in verified private archives on the authorized Linux host."
+  ],
+  "recovery": "The original, study, native and review guides and receipts give the restoration instructions. The implementation commit and JAR identity are in BUILD.json."
+}
