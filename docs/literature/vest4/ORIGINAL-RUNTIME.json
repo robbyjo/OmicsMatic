@@ -1,0 +1,603 @@
+{
+  "status": "PASS",
+  "framework": "OpenCRAVAT 3.2.4",
+  "vest_module": "4.5.2",
+  "vest_data_release": "4.0.0",
+  "modules": [
+    {
+      "module": "vest",
+      "type": "annotators",
+      "version": "4.5.2",
+      "data_version": "4.0.0",
+      "archives": [
+        {
+          "type": "code",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/vest/4.5.2/vest.code.zip",
+          "archive_sha256": "4e45eafa00e7b285cc1f17b7e26e00234362e2276275a19d6004f0f5c75146aa",
+          "archive_bytes": 1360863,
+          "members": [
+            {
+              "name": "vest_screenshot_1.png",
+              "bytes": 22860,
+              "sha256": "8d1f2b8fcd2f3ad3fc8bdd31469882d4e6435d5776d828e544d73b58b7f21325"
+            },
+            {
+              "name": "vest.yml",
+              "bytes": 2999,
+              "sha256": "4c065e862dffa4b17f177ce922da7e416469c2896925ce7a959837352ad78d70"
+            },
+            {
+              "name": "logo.png",
+              "bytes": 1327602,
+              "sha256": "34011dd5cbf159c7349a4a7d9ff545bda325d85894b8c23f89ba8143cd2b3447"
+            },
+            {
+              "name": "vest.md",
+              "bytes": 2214,
+              "sha256": "97f7bf36c65c9b5256b06bf70a6597dd867cd4d41c5c0d29d177290850f4c31d"
+            },
+            {
+              "name": "test/input",
+              "bytes": 750,
+              "sha256": "575c98e6edf485de4b645d5cfb0187aa079b0160c24952eef1241d8f71170709"
+            },
+            {
+              "name": "test/key",
+              "bytes": 6366,
+              "sha256": "8bf0393a601fbfd8eb8c8da2f01b747d0c8a75e4d50b8b1120e9fe4021ef57e2"
+            },
+            {
+              "name": "stouffer.py",
+              "bytes": 5092,
+              "sha256": "91c5125fea41a3b094ea1c3299f493f62ab5497df6abf9fadac4beaaf7450348"
+            },
+            {
+              "name": "vest.py",
+              "bytes": 6297,
+              "sha256": "2d2d2c62b46ebbfa2ab46978f4e85499f188c44ec711285ee6f9e67ceb5e4e34"
+            },
+            {
+              "name": "test_gene/secondary_vest",
+              "bytes": 2467,
+              "sha256": "afc241f2918f2b7af9ca4fc6e786cc025b89272908c78e122b3894633d3d118d"
+            },
+            {
+              "name": "test_gene/input",
+              "bytes": 470,
+              "sha256": "d59165ba2687a6e89c38dfd475e9b499ee417cbae8c57f6d609144dfae96b0d8"
+            },
+            {
+              "name": "test_gene/key",
+              "bytes": 439,
+              "sha256": "9ebfe1f12917948ad60d0bb6c23812dcf3e587b3b396c81ad47ae99e33555b28"
+            }
+          ]
+        },
+        {
+          "type": "data",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/vest/4.0.0/vest.data.zip",
+          "archive_sha256": "47f4060532562b33b34d7fb59eff0e70edb1a5f08f1244069f3852ff27bc41f2",
+          "archive_bytes": 2128535480,
+          "members": [
+            {
+              "name": "data/vest.sqlite",
+              "bytes": 9748271104,
+              "sha256": "0b0019cae8613434a1e7ced3122293ecc03ce34c6f34c580dfd409ef013afd2a"
+            },
+            {
+              "name": "data/VESTpvalue/frameshift_hg38.pval.csv",
+              "bytes": 16784,
+              "sha256": "a2a918f9076ec1825c780a96edc08b9531bf0b871bf97a710c3585cedeab1bb7"
+            },
+            {
+              "name": "data/VESTpvalue/inframe_hg38.pval.csv",
+              "bytes": 1592,
+              "sha256": "e8a6651951e6ab84a3fd55f6bc67fb0c1a8e71a8b5a5777179b4e4f6f867bbe3"
+            },
+            {
+              "name": "data/VESTpvalue/missense_hg38.pval.csv",
+              "bytes": 16801,
+              "sha256": "42d1f25205432dfd7790099e08921fb6fed5ab5efa0fafe925726d8036212b72"
+            },
+            {
+              "name": "data/VESTpvalue/splicesite_hg38.pval.csv",
+              "bytes": 16800,
+              "sha256": "1ab54785b31aa8589acf427300600de752a55d1f90615291c27d331cbaa1d00d"
+            },
+            {
+              "name": "data/VESTpvalue/stopgain_hg38.pval.csv",
+              "bytes": 16779,
+              "sha256": "5651915ee1d1ca16e6929c545d40fdb9ccf3b02170e3914e775c744698693519"
+            },
+            {
+              "name": "data/VESTpvalue/stoploss_hg38.pval.csv",
+              "bytes": 16833,
+              "sha256": "ddc1fb7c47c9c9a4c523b75322930f7c9f74411caa8cc5515da1d7c4b5b6bf23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "hg38",
+      "type": "mappers",
+      "version": "1.47.1",
+      "data_version": "1.47.1",
+      "archives": [
+        {
+          "type": "code",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/hg38/1.47.1/hg38.code.zip",
+          "archive_sha256": "3c20a80828a92f96561a6b10dd584ae7d92170d10af3940e900b73f66401debd",
+          "archive_bytes": 1191014,
+          "members": [
+            {
+              "name": "MANE.GRCh38.v1.4.summary.txt",
+              "bytes": 3662105,
+              "sha256": "136ea4ba432958be32d09cf0b1db36c1ef85ef79ba3ee47ab3eae4249f37e2be"
+            },
+            {
+              "name": "test/key",
+              "bytes": 209712,
+              "sha256": "1d2320fb118a4b056fd3e34220e2898b5680afb886ab05721d3fc3d93255f945"
+            },
+            {
+              "name": "test/input",
+              "bytes": 18461,
+              "sha256": "472ebc813dec092ea2b6ecb5b52b760534adb0f1203f8dfd4e34da95496c3022"
+            },
+            {
+              "name": "hg38.yml",
+              "bytes": 7151,
+              "sha256": "48402f29236e1a1df1c07335c66fe48aad8b02d1bb960e41d278935bafbb7f88"
+            },
+            {
+              "name": "hg38.py",
+              "bytes": 234370,
+              "sha256": "4518a9b481952767f7d22cac5a7859934bd780994bba56c0d0a00fffd765f70f"
+            },
+            {
+              "name": "hg38.md",
+              "bytes": 80,
+              "sha256": "38b29e32a5afb1d21b89fc7522b7d4185c5a18f5ebab478130b7550a3c75526b"
+            }
+          ]
+        },
+        {
+          "type": "data",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/hg38/1.47.1/hg38.data.zip",
+          "archive_sha256": "1179c866f9157d384e9590edcb652b6b2dcaeda69a184f8b365005b3affd3439",
+          "archive_bytes": 177175491,
+          "members": [
+            {
+              "name": "data/gene_47_10000.sqlite",
+              "bytes": 533897216,
+              "sha256": "12775c3c1024b6d8a96fcacd0c22effdb7c1e943ead678e9420ed1d5ef1a7771"
+            },
+            {
+              "name": "data/mrnas_47.pickle",
+              "bytes": 193999717,
+              "sha256": "5818f341ae7d2d14b781123d7ea3c314898c45959748b486cfac8d7f334e13f2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "hg38wgs",
+      "type": "wgs",
+      "version": "1.0.0",
+      "data_version": "1.0.0",
+      "archives": [
+        {
+          "type": "code",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/hg38wgs/1.0.0/hg38wgs.code.zip",
+          "archive_sha256": "9f0c23ece8b767bcfd0319a0899ee8b90d5879063fad9fdae03183d9a29ad1fb",
+          "archive_bytes": 1178,
+          "members": [
+            {
+              "name": "hg38wgs.md",
+              "bytes": 72,
+              "sha256": "4e5bdcce49bafcf0fc8982a3e5d7912d71cc6b75eed9aeec58656737a5467a7d"
+            },
+            {
+              "name": "hg38wgs.py",
+              "bytes": 1749,
+              "sha256": "c2b2480c623b309298eebf7dca8b098196c15d38e0953d9f62dc457fce2f92fe"
+            },
+            {
+              "name": "hg38wgs.yml",
+              "bytes": 419,
+              "sha256": "186a9f4cd7fc7743d17acd11cef4662ca45e8a9b5457c5ef85b2eeb699271ff9"
+            }
+          ]
+        },
+        {
+          "type": "data",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/hg38wgs/1.0.0/hg38wgs.data.zip",
+          "archive_sha256": "5b6f4faf1c522e7f73fe5ae4c2e80f4ddfaf85c37c41bfed34ab3ab0a1fb524e",
+          "archive_bytes": 732488074,
+          "members": [
+            {
+              "name": "data/hg38.2bit",
+              "bytes": 835393456,
+              "sha256": "1f67aaa17a77b327738fe750ab37430a85dddf73c7d9189385ad1839259acec0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "cravat-converter",
+      "type": "converters",
+      "version": "1.1.2",
+      "data_version": null,
+      "archives": [
+        {
+          "type": "code",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/cravat-converter/1.1.2/cravat-converter.code.zip",
+          "archive_sha256": "877cacc10e2c10cf31f7c8455d4d7e49cdff3cc2e74f451f5bda2f0ed8de5767",
+          "archive_bytes": 4036,
+          "members": [
+            {
+              "name": "test/input",
+              "bytes": 336,
+              "sha256": "45cf9ab55a82a10755e8e62be351c497547c42ec8bec1010125611fb902e2615"
+            },
+            {
+              "name": "test/input.status.json",
+              "bytes": 63,
+              "sha256": "da0b7047056c52198cdcdcea3591f8758f55cac6656e7ae9ab1eed48f02b9868"
+            },
+            {
+              "name": "test/key",
+              "bytes": 6402,
+              "sha256": "e6bdbae848d2d2f4042d8d7f7ca1aa9570ef90158782a6fa9a8d08c112a1efcc"
+            },
+            {
+              "name": "cravat-converter.md",
+              "bytes": 62,
+              "sha256": "4eddfffbeab223b95fd0b21b2cd20dc08ff10246baa7dd5187031678a0fae60a"
+            },
+            {
+              "name": "cravat-converter.yml",
+              "bytes": 621,
+              "sha256": "06a02a527204fe2e1e85264aa4c2058725b4d4026c2448afb767948fe81c61de"
+            },
+            {
+              "name": "cravat-converter.py",
+              "bytes": 3652,
+              "sha256": "7d21fbd7cdbea2014c4711f37052bfafa3da9381cdd1b8d98342c7e50c0a3153"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "vcf-converter",
+      "type": "converters",
+      "version": "2.2.1",
+      "data_version": null,
+      "archives": [
+        {
+          "type": "code",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/vcf-converter/2.2.1/vcf-converter.code.zip",
+          "archive_sha256": "52a6704c630a108c224bd8ccd7e0347ad2d6f1071081866e5967528bb9565a91",
+          "archive_bytes": 9854,
+          "members": [
+            {
+              "name": "vcf-converter.md",
+              "bytes": 36,
+              "sha256": "2ca31d13f274e5c85ad1a98292b7744306a47fdc63553da76edcfc49eef70988"
+            },
+            {
+              "name": "vcf-converter.py",
+              "bytes": 14746,
+              "sha256": "4840dd20a18293650f67f69b6091a53b03ad02337a26c4c1bc5daf60db8675a9"
+            },
+            {
+              "name": ".DS_Store",
+              "bytes": 6148,
+              "sha256": "5b09cc62bce725ddf2ed6747ba40d81b4a2354e6f94840401451564d918ef552"
+            },
+            {
+              "name": "vcf-converter.yml",
+              "bytes": 3067,
+              "sha256": "fff71f1228f6c3e72df9a703bec126af856a7e1d5755e0e29c21821ca7b6fb52"
+            },
+            {
+              "name": "test/input",
+              "bytes": 2516,
+              "sha256": "e990dd696335c807497a16e5970e7d7709614959b9022c5a73fb67c44999dc16"
+            },
+            {
+              "name": "test/key",
+              "bytes": 13013,
+              "sha256": "4301e6eac79924787cf3a8f231f51243d94113dcc961aaa7cdeabcb34b43e71e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "hg19",
+      "type": "annotators",
+      "version": "1.0.6",
+      "data_version": "1.0.4",
+      "archives": [
+        {
+          "type": "code",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/hg19/1.0.6/hg19.code.zip",
+          "archive_sha256": "46fd32a9bcfb776785ead6333eac51111e7751989418b8c976f53342b8d93ad4",
+          "archive_bytes": 24286,
+          "members": [
+            {
+              "name": "hg19.md",
+              "bytes": 154,
+              "sha256": "cb68e9e1930cff83c8959346d2ff05594e414d9136676b3b36d6836ce3850633"
+            },
+            {
+              "name": "hg19.py",
+              "bytes": 784,
+              "sha256": "2ce4b1674cf76ece3cc61266f0b00f4d4fdaab607576ac434f67057eb9df09cf"
+            },
+            {
+              "name": "hg19.yml",
+              "bytes": 622,
+              "sha256": "ee97dd66565c6db7400fa5a684cde034e7e711d7d51d2c21ae606fad8d8c1dde"
+            },
+            {
+              "name": "logo.png",
+              "bytes": 22165,
+              "sha256": "26f2a781cfb892c62dc6c9c324609ba37b7000de3ccfa091ee2d7f565c96bb82"
+            },
+            {
+              "name": "test/input",
+              "bytes": 71,
+              "sha256": "6d75ed1eb0f5113dc63096dc381151fb2d3138197ffdfe3f0c6feb55e333acc6"
+            },
+            {
+              "name": "test/key",
+              "bytes": 1778,
+              "sha256": "7ea4b23a4c709cfcc16a98a5e7a6d8f33f61c3d50e5356e7c614007c04df4894"
+            }
+          ]
+        },
+        {
+          "type": "data",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/hg19/1.0.4/hg19.data.zip",
+          "archive_sha256": "8c58381e3e96b4ffd377d2cc7e8e3393dd4a0ef1b188fe998dda87e4c7b482d8",
+          "archive_bytes": 1244901,
+          "members": [
+            {
+              "name": "data/hg38ToHg19.over.chain",
+              "bytes": 3915120,
+              "sha256": "e3a42338508eee1fa55ab8d0f70054079a3e84ed8c41984ffbf87b5b584d0838"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "wgvest",
+      "type": "webviewerwidgets",
+      "version": "1.3.0",
+      "data_version": null,
+      "archives": [
+        {
+          "type": "code",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/wgvest/1.3.0/wgvest.code.zip",
+          "archive_sha256": "868936b9802974ce6fb561690d052eda75a5ad0c8d2aa880423677a0be534cf5",
+          "archive_bytes": 162403,
+          "members": [
+            {
+              "name": "logo.png",
+              "bytes": 160711,
+              "sha256": "146e8c9499954d149272cf3d06f5c04f6dfdcc52a6aa22ad13252962f8110295"
+            },
+            {
+              "name": "wgvest.js",
+              "bytes": 4002,
+              "sha256": "15e96ecc1958bebb34dc0a07f6504a7fb42fad4fc6a1ed62a81032ea38f47c4c"
+            },
+            {
+              "name": "wgvest.yml",
+              "bytes": 465,
+              "sha256": "a1b3c68bcd4f94f21675e35524510d2e13f5a8109afbbb96acafd4cd4d7b56ec"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "tagsampler",
+      "type": "postaggregators",
+      "version": "1.1.6",
+      "data_version": null,
+      "archives": [
+        {
+          "type": "code",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/tagsampler/1.1.6/tagsampler.code.zip",
+          "archive_sha256": "b0d16ddd14837bf58c4642082fa65e318a3e39a755cefd9882040d6ae39d7078",
+          "archive_bytes": 1460,
+          "members": [
+            {
+              "name": "tagsampler.yml",
+              "bytes": 1410,
+              "sha256": "9ec439cdf39024f4d1756ed9793affc6b9ecf3f220847a11c3e533d29c6a4196"
+            },
+            {
+              "name": "tagsampler.py",
+              "bytes": 1700,
+              "sha256": "55df31fe390df4494b1900ec1730f03e98190048d684d158c7cf3b1faa449503"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "casecontrol",
+      "type": "postaggregators",
+      "version": "1.2.0",
+      "data_version": null,
+      "archives": [
+        {
+          "type": "code",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/casecontrol/1.2.0/casecontrol.code.zip",
+          "archive_sha256": "b261a5245cbcc078730b7342063583497014b9a69c6ac232ae81c0eec1e3e04a",
+          "archive_bytes": 21356,
+          "members": [
+            {
+              "name": "requirements.txt",
+              "bytes": 5,
+              "sha256": "b91780636b12da5ea37add0c8d2e659d47184fa8e70242f8d20b86e429afd6e2"
+            },
+            {
+              "name": "casecontrol.yml",
+              "bytes": 1793,
+              "sha256": "12c43794350990af8a642bdcbfbb8181f337d8197c92fc57e155058c994307a2"
+            },
+            {
+              "name": "casecontrol.py",
+              "bytes": 4300,
+              "sha256": "aee4381555997de5395df7ce174e70ff96bae4a6a8841c3743410e554ad32ca1"
+            },
+            {
+              "name": "casecontrol.md",
+              "bytes": 3999,
+              "sha256": "f43d93d84246d61720b34063d72d856f7ba661cfcd6c41911c719ca582776088"
+            },
+            {
+              "name": "logo.png",
+              "bytes": 20952,
+              "sha256": "fd2876267a169d5ab21a19141edcdc660471ca2f7138f9fe70c84ccc2deaa057"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "varmeta",
+      "type": "postaggregators",
+      "version": "1.0.0",
+      "data_version": null,
+      "archives": [
+        {
+          "type": "code",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/varmeta/1.0.0/varmeta.code.zip",
+          "archive_sha256": "99bc753c4937d6c7f3d0afafd8898130896ced873f4f22b73385b222da88dc39",
+          "archive_bytes": 921,
+          "members": [
+            {
+              "name": "varmeta.py",
+              "bytes": 1004,
+              "sha256": "8531c52ee9aca06a3845c1badda8eae403f6b6de27565199c4fb4290b3dcc584"
+            },
+            {
+              "name": "varmeta.yml",
+              "bytes": 444,
+              "sha256": "6e9cfcef9eba038ed96d1b3c5e38a4382aa4a57c083121e760ea805a751dca5b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "vcfinfo",
+      "type": "postaggregators",
+      "version": "3.2.0",
+      "data_version": null,
+      "archives": [
+        {
+          "type": "code",
+          "url": "https://opencravat-store-aws.s3.amazonaws.com/modules/vcfinfo/3.2.0/vcfinfo.code.zip",
+          "archive_sha256": "a8e2b552e4a3031e9f764d85a285c6bc72bd701a22f063653b41867602e9c1e3",
+          "archive_bytes": 2389,
+          "members": [
+            {
+              "name": "vcfinfo.yml",
+              "bytes": 1592,
+              "sha256": "f0e0ce0ea7737d9d8583569a1926ac5ea2ee533034e733c563a4d76bb705d021"
+            },
+            {
+              "name": "vcfinfo.py",
+              "bytes": 5821,
+              "sha256": "74328a6f5f6c70f1efe2e5fa34b5067b5f073cecf686f116115da53b506100d4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "packages": [
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.5",
+    "aiosignal==1.4.0",
+    "aiosqlite==0.22.1",
+    "amqp==5.4.2",
+    "attrs==26.1.0",
+    "billiard==4.3.2",
+    "blinker==1.9.0",
+    "cachelib==0.17.2",
+    "celery==5.7.0",
+    "certifi==2026.11.20",
+    "cffi==2.1.1",
+    "chardet==5.2.0",
+    "charset-normalizer==3.5.3",
+    "click==8.5.1",
+    "click-didyoumean==0.3.1",
+    "click-plugins==1.1.1.2",
+    "click-repl==0.4.1",
+    "cryptography==51.0.1",
+    "et_xmlfile==2.0.0",
+    "Flask==3.1.3",
+    "Flask-Caching==2.5.1",
+    "frozenlist==1.8.0",
+    "idna==3.21",
+    "intervaltree==3.2.1",
+    "itsdangerous==2.2.0",
+    "Jinja2==3.1.6",
+    "kombu==5.7.0",
+    "looseversion==1.3.0",
+    "Markdown==3.11.4",
+    "MarkupSafe==3.0.4",
+    "mpmath==1.4.1",
+    "multidict==7.2.1",
+    "nest-asyncio==1.6.0",
+    "numpy==2.4.6",
+    "open-cravat==3.2.4",
+    "openpyxl==3.1.5",
+    "oyaml==1.0",
+    "packaging==26.4",
+    "pandas==3.1.2",
+    "Paste==3.11.0",
+    "prompt_toolkit==3.0.53",
+    "propcache==0.5.4",
+    "psutil==7.2.2",
+    "pycparser==3.12",
+    "pyliftover==0.4.1",
+    "python-dateutil==2.9.0.post0",
+    "PyVCF3==1.0.4",
+    "PyYAML==6.0.4",
+    "requests==2.34.2",
+    "requests-toolbelt==1.0.0",
+    "scipy==1.15.3",
+    "setuptools==84.2.1",
+    "six==1.17.0",
+    "sortedcontainers==2.4.0",
+    "twobitreader==4.0.2",
+    "typing_extensions==4.16.0",
+    "tzlocal==5.4.5",
+    "urllib3==2.8.0",
+    "vine==5.1.0",
+    "waitress==3.0.2",
+    "wcwidth==0.9.6",
+    "websockets==17.4",
+    "Werkzeug==3.1.9",
+    "whitenoise==6.12.0",
+    "xlsxwriter==3.3.5",
+    "yarl==1.25.1"
+  ],
+  "private_prefix": "$HOME/.local/opt/omicsmatic/vest4/4.5.2",
+  "framework_license": "MIT",
+  "scope": "VEST reference data and installed module are held only in the private academic runtime. Consult the Karchin Lab and Johns Hopkins Technology Ventures for commercial use."
+}
