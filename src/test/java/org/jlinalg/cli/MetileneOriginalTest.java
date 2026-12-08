@@ -56,4 +56,19 @@ class MetileneOriginalTest {
         assertEquals(intervals,Files.readString(stage).replace("\r\n","\n"));
         assertThrows(IOException.class,()->MetileneOriginal.stageRegions(write("repeat",intervals+"chr2\t20\t30\n"),dir.resolve("invalid"),d));
     }
+    @Test void separatesOriginalEmptyRegionArtifactsFromReportableRows() throws Exception {
+        Path matrix=write("matrix","chrom\tpos\ta\tb\nchr1\t12\t0\t1\nchr1\t20\t1\t0\n");
+        var d=MetileneOriginal.stageMatrix(matrix,dir.resolve("staged"),"a","b");
+        Path bed=dir.resolve("bed3");
+        MetileneOriginal.stageRegions(write("targets","chr0\t0\t5\nchr1\t0\t4\nchr1\t10\t18\n"),bed,d);
+        MetileneOriginal.findEmptyRegions(matrix,bed,d);
+        assertEquals(2,d.emptyBed.size());
+        String good="chr1\t10\t18\t1\t-1.0\t1\t0.3\t0.5\t0\t1\n";
+        String empty="chr0\t0\t5\t1\t0\t0\t2\t2\t-nan\t-nan\n";
+        String borrowed="chr1\t0\t4\t1\t-1\t1\t0.3\t1\t0\t1\n";
+        Path raw=write("raw",empty+borrowed+good),labeled=dir.resolve("results.tsv");
+        assertArrayEquals(new long[]{3,1,2},MetileneOriginal.export(2,raw,labeled,d));
+        assertEquals(2,Files.readAllLines(labeled).size());assertEquals(3,Files.readAllLines(raw).size());
+        assertEquals(2,Files.readAllLines(dir.resolve("region-eligibility.tsv")).stream().filter(x->x.contains("unreportable")).count());
+    }
 }

@@ -15,7 +15,7 @@ final class MetileneOriginal {
           --min-a N --min-b N --seed N --valley 0..1 --threads N --executable FILE --timeout-seconds N
           Matrix: chromosome, one-based CpG position, observed methylation fractions in [0,1].
           Original 0.2-8 selects sample columns by case-sensitive prefix. Supply a different prefix for each group.
-          Output: original.tsv (unaltered source stdout), results.tsv (labeled original columns), source.log.
+          Output: original.tsv (all source rows), results.tsv (eligible rows), source.log. Region mode also writes region-eligibility.tsv.
         """;
     private static final Set<String> OPTIONS=Set.of("out","matrix","group-a","group-b","adjust","min-cpgs","min-diff","max-distance","max-segment",
             "min-a","min-b","seed","valley","threads","executable","timeout-seconds","regions");
@@ -39,6 +39,7 @@ final class MetileneOriginal {
         final Map<String,Integer> order=new LinkedHashMap<>();
         int a,b,unmatched;
         final Set<String> absentBedContigs=new LinkedHashSet<>();
+        final Set<String> emptyBed=new HashSet<>();
         long absentBedRows;
         long rows,missing,exponential,fullyObserved,groupWithoutValues,overlappingBed;
     }
@@ -126,6 +127,28 @@ final class MetileneOriginal {
         return rows;
     }
 
+    static void findEmptyRegions(Path matrix,Path regions,Input input) throws IOException {
+        try(var data=Files.newBufferedReader(matrix);var bed=Files.newBufferedReader(regions)) {
+            data.readLine();
+            String line=data.readLine();
+            String[] site=line==null ? null : line.split("\t",3);
+            for(String region;(region=bed.readLine())!=null;) {
+                String[] f=region.split("\t");
+                int start=Integer.parseInt(f[1]),end=Integer.parseInt(f[2]);
+                Integer target=input.order.get(f[0]);
+                if(target!=null) {
+                    // Monotone BED starts permit one forward scan, including overlapping targets.
+                    while(site!=null && (input.order.get(site[0])<target ||
+                            site[0].equals(f[0]) && Integer.parseInt(site[1])<=start)) {
+                        line=data.readLine();site=line==null ? null : line.split("\t",3);
+                    }
+                }
+                if(target==null || site==null || !site[0].equals(f[0]) || Integer.parseInt(site[1])>end)
+                    input.emptyBed.add(f[0]+"\t"+start+"\t"+end);
+            }
+        }
+    }
+
     private static Path file(String value) throws IOException {
         Path p=Path.of(value).toAbsolutePath().normalize();if(!Files.isRegularFile(p)) throw new NoSuchFileException(p.toString()); return p;
     }
@@ -182,6 +205,8 @@ final class MetileneOriginal {
         Path bed=null;
         if(mode==2) {
             bed=file(opt.get("regions"));manifest.put("region_count",stageRegions(bed,work.resolve("source-regions.bed"),data));
+            findEmptyRegions(staged,work.resolve("source-regions.bed"),data);
+            manifest.put("distinct_bed_intervals_without_matrix_cpg",data.emptyBed.size());
             manifest.put("regions_sha256",FollowupSupport.hash(bed));
             manifest.put("bed_intervals_on_absent_contigs",data.absentBedRows);
             manifest.put("bed_contigs_absent_from_matrix",new ArrayList<>(data.absentBedContigs));
@@ -218,7 +243,8 @@ final class MetileneOriginal {
         if(tests<0) throw new IOException("The source did not report a completed test family; review the input and parameters");
         long[] stats=export(mode,raw,work.resolve("results.tsv"),data);
         if(stats[0]==0) warnings.add("WARNING. metilene reported no results after "+tests+" tests. Inspect group coverage, region boundaries and effect threshold.");
-        if(stats[1]>0) warnings.add("WARNING. "+stats[1]+" rows contain original nonfinite values. Inspect results.tsv before reporting significance.");
+        if(stats[2]>0) warnings.add("WARNING. "+stats[2]+" original region rows are unreportable. Inspect region-eligibility.tsv for the source row and reason. Use results.tsv for eligible findings; original.tsv retains every source row, including empty-region sentinels.");
+        if(stats[1]>0) warnings.add("WARNING. "+stats[1]+" rows contain original nonfinite values. Inspect original.tsv before reporting significance.");
         Files.delete(staged);if(bed!=null) Files.delete(work.resolve("source-regions.bed"));
         manifest.put("source_version","0.2-8");manifest.put("executable_sha256",executableSha);manifest.put("matrix_sha256",FollowupSupport.hash(matrix));
         manifest.put("source_argv",cmd);manifest.put("group_a_samples",data.a);manifest.put("group_b_samples",data.b);manifest.put("input_sites",data.rows);
@@ -226,29 +252,44 @@ final class MetileneOriginal {
         manifest.put("complete_group_rows",data.fullyObserved);manifest.put("rows_lacking_a_group",data.groupWithoutValues);
         manifest.put("adjustment",adjust);manifest.put("corrected_test",mode==3?"Mann-Whitney U":"two-dimensional KS");
         manifest.put("source_number_of_tests",tests);manifest.put("reported_rows",stats[0]);
+        manifest.put("eligible_scientific_rows",stats[0]-stats[2]);manifest.put("unreportable_region_rows",stats[2]);
     }
 
     static long[] export(int mode,Path source,Path target,Input data) throws IOException {
-        long rows=0,nonfinite=0;
-        try(var in=Files.newBufferedReader(source);var out=Files.newBufferedWriter(target)) {
+        long rows=0,nonfinite=0,unreportable=0;
+        try(var in=Files.newBufferedReader(source);var out=Files.newBufferedWriter(target);
+            var eligibility=mode==2 ? Files.newBufferedWriter(target.resolveSibling("region-eligibility.tsv")) : null) {
             out.write(HEADER);out.newLine();
+            if(eligibility!=null) {eligibility.write("source_row\tchrom\tstart\tend\treported_cpgs\tstatus\treason");eligibility.newLine();}
             for(String line;(line=in.readLine())!=null;) {
                 String[] f=line.split("\t",-1);
-                if(f.length!=10 || !data.order.containsKey(f[0])) throw new IOException("Invalid source output contig or column count");
+                if(f.length!=10 || !data.order.containsKey(f[0]) && !(mode==2 && data.absentBedContigs.contains(f[0])))
+                    throw new IOException("Invalid source output contig or column count");
                 int start=Integer.parseInt(f[1]),end=Integer.parseInt(f[2]),count=Integer.parseInt(f[5]);
-                if(start<0||end<=start||count<1||mode==3 && (end!=start+1 || count!=1 || !f[7].equals(".")))
+                if(start<0||end<=start||count<0||count==0 && mode!=2||mode==3 && (end!=start+1||count!=1||!f[7].equals(".")))
                     throw new IOException("Invalid source coordinate, CpG count or DMC layout");
                 boolean missing=false;
                 for(int j:new int[]{3,4,6,7,8,9}) {
                     if(mode==3&&j==7) continue;
                     if(Set.of("nan","+nan","-nan","inf","+inf","-inf").contains(f[j].toLowerCase(Locale.ROOT))) {missing=true;continue;}
                     double n=Double.parseDouble(f[j]);
+                    if(mode==2 && count==0 && (j==6||j==7) && n==2) continue;
                     if(!Double.isFinite(n)||n<(j==4?-1:0)||n>1) throw new IOException("Out-of-range value in source results, field "+(j+1));
                 }
-                if(missing) nonfinite++;
-                out.write(line);out.newLine();rows++;
+                rows++;if(missing) nonfinite++;
+                String reason="";
+                if(eligibility!=null) {
+                    if(data.emptyBed.contains(f[0]+"\t"+start+"\t"+end)) reason="no_input_cpg_in_bed_interval";
+                    else if(count==0) reason="source_reported_zero_cpgs";
+                    else if(missing) reason="nonfinite_source_statistic";
+                    eligibility.write(rows+"\t"+f[0]+"\t"+start+"\t"+end+"\t"+count+"\t"+
+                            (reason.isEmpty()?"eligible":"unreportable")+"\t"+reason);
+                    eligibility.newLine();
+                }
+                if(!reason.isEmpty()) {unreportable++;continue;}
+                out.write(line);out.newLine();
             }
         }
-        return new long[]{rows,nonfinite};
+        return new long[]{rows,nonfinite,unreportable};
     }
 }
