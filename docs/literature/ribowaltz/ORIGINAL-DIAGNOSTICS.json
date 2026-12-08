@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "jar_sha256": "ab68a05061a51b0312fc7f8c964b5e39ec38df15fdf773e73c4df493c8df2cbc",
+  "cases": [
+    {
+      "case": "missing-reads",
+      "exit_code": 3,
+      "diagnosis": "--reads"
+    },
+    {
+      "case": "missing-runtime",
+      "exit_code": 3,
+      "diagnosis": "--rscript"
+    },
+    {
+      "case": "missing-package-library",
+      "exit_code": 3,
+      "diagnosis": "--r-library"
+    },
+    {
+      "case": "missing-bam",
+      "exit_code": 3,
+      "diagnosis": "relative paths"
+    },
+    {
+      "case": "unusable-coordinates",
+      "exit_code": 2,
+      "diagnosis": "end3 - end5"
+    },
+    {
+      "case": "unknown-transcripts",
+      "exit_code": 2,
+      "diagnosis": "absent from the annotation"
+    },
+    {
+      "case": "empty-filter-one-sample",
+      "exit_code": 2,
+      "diagnosis": "zero retained"
+    },
+    {
+      "case": "no-admitted-length",
+      "exit_code": 2,
+      "diagnosis": "zero footprints"
+    },
+    {
+      "case": "no-anchor",
+      "exit_code": 2,
+      "diagnosis": "anchor"
+    }
+  ],
+  "upstream_zero_filter_returned_unfiltered_rows": true
+}
