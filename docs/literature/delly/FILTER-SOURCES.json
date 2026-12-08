@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "source_doi": "10.5281/zenodo.20086366",
+  "source_bytes": 9843313361,
+  "source_md5": "20577d97570cc9001a50fa1b0033671c",
+  "source_sha256": "df7c4bad3fdfb5dd01c9b13dd117f6dffe333413d15e9a633bf69ce13b8de8d3",
+  "release_evidence": "GRCh38 Illumina somatic-selected cell-line files contain original tumor and matched normal genotypes and allele-support counts from EMBL.DELLYv1.2.9.",
+  "source_filter_compatibility": "The historical 0.7.6 executable terminated before producing a valid result when given the pre-annotated public COLO829 callset. Its previous SOMATIC and RDRATIO result annotations are removed from each prepared copy.",
+  "coordinates": "For sequence-resolved DEL and INS records lacking INFO/END, the prepared copy sets END=POS+length(REF)-1 after checking the supplied SVLEN against the REF/ALT length difference. BND retains its original representation.",
+  "cohorts": {
+    "colo829": {
+      "source_member": "raw_calls/delly/grch38_colo829_ill_combine_tumourSpec.vcf.gz",
+      "source_sha256": "b35ebd5dc38069bdc384897cdac55eed555a36abef7ea6756646789c2a9ad0f4",
+      "prepared_sha256": "b3a8484763e9d23c353b2f8b9e834b6fdd4fec25dce3577820a2247dcb1798b9",
+      "counts": {
+        "records": 103,
+        "removed_SOMATIC": 103,
+        "removed_RDRATIO": 103
+      },
+      "types": {
+        "DUP": 11,
+        "BND": 46,
+        "DEL": 33,
+        "INV": 13
+      }
+    },
+    "h1437": {
+      "source_member": "raw_calls/delly/grch38_h1437_ill_combine_tumourSpec.vcf.gz",
+      "source_sha256": "3f249adcaa0d68772939ca5fbbdf2f95019e07c8edbecbf78d360251f40dc55c",
+      "prepared_sha256": "a2749b2f96f0e3ba4f056629a0be1e9888dbeaebe2919fd6720dc3775ce5b660",
+      "counts": {
+        "records": 775,
+        "removed_SOMATIC": 775,
+        "removed_RDRATIO": 775,
+        "end_from_explicit_DEL": 286
+      },
+      "types": {
+        "DEL": 469,
+        "BND": 150,
+        "INV": 78,
+        "DUP": 78
+      }
+    },
+    "h2009": {
+      "source_member": "raw_calls/delly/grch38_h2009_ill_combine_tumourSpec.vcf.gz",
+      "source_sha256": "cd0851957acfc62f076e44e1a8a749d20edd2ec9312cfba2200f3541be35c326",
+      "prepared_sha256": "734d0e01ab7dff68d020cd9d82f2a31e69fe91e3193f85c095c718d02f5d2160",
+      "counts": {
+        "records": 1600,
+        "removed_SOMATIC": 1600,
+        "removed_RDRATIO": 1600,
+        "end_from_explicit_DEL": 465,
+        "end_from_explicit_INS": 2
+      },
+      "types": {
+        "BND": 640,
+        "DUP": 64,
+        "DEL": 771,
+        "INV": 123,
+        "INS": 2
+      }
+    },
+    "hcc1937": {
+      "source_member": "raw_calls/delly/grch38_hcc1937_ill_combine_tumourSpec.vcf.gz",
+      "source_sha256": "cc921b4e5c76a5f698fc255d99e304a94d2004d3d4fd7e1c59ef37858514b0c8",
+      "prepared_sha256": "42d7fec98a71aa09710474c9b51c1e8e4dbbedc137624326db71891d6d673a34",
+      "counts": {
+        "records": 1837,
+        "removed_SOMATIC": 1837,
+        "removed_RDRATIO": 1837,
+        "end_from_explicit_DEL": 672,
+        "end_from_explicit_INS": 1
+      },
+      "types": {
+        "DEL": 1118,
+        "BND": 432,
+        "DUP": 144,
+        "INV": 142,
+        "INS": 1
+      }
+    },
+    "hcc1954": {
+      "source_member": "raw_calls/delly/grch38_hcc1954_ill_combine_tumourSpec.vcf.gz",
+      "source_sha256": "dcc98f5c27ad8279763baf597b1a10c8b0e5bf4ea5fecb1e9643a82f8943e203",
+      "prepared_sha256": "af01426728e60ac116547412768beffe32babd488a9759adabfb983271d80dcd",
+      "counts": {
+        "records": 1384,
+        "removed_SOMATIC": 1384,
+        "removed_RDRATIO": 1384,
+        "end_from_explicit_DEL": 81
+      },
+      "types": {
+        "BND": 478,
+        "DEL": 350,
+        "DUP": 198,
+        "INV": 358
+      }
+    },
+    "hg008": {
+      "source_member": "raw_calls/delly/grch38_hg008_ill_combine_tumourSpec.vcf.gz",
+      "source_sha256": "03dd6d2bb727b2ad4189b48bf49e22e70195820cc8ee49246e102af0fdf13f68",
+      "prepared_sha256": "2543706e07b68effd3dc65681912d3de730717de693146186a067f6407440ff5",
+      "counts": {
+        "records": 213,
+        "removed_SOMATIC": 213,
+        "removed_RDRATIO": 213,
+        "end_from_explicit_DEL": 33
+      },
+      "types": {
+        "DEL": 72,
+        "BND": 62,
+        "DUP": 59,
+        "INV": 20
+      }
+    }
+  }
+}
