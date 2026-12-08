@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "original_version": "0.5.2 (using HTSlib version 1.11)",
+  "study_source_commit": "bf4280b304215de76843e9d646c92d1e1fa6d106",
+  "tag": "0.5.2",
+  "commit": "8d1a77e2200807e4f8306fd89f70b2367d5789f1",
+  "license": "MIT",
+  "original_bioconda_package": {
+    "arch": "x86_64",
+    "build": "h047f149_1",
+    "build_number": 1,
+    "depends": [
+      "htslib >=1.11,<1.12.0a0",
+      "libgcc-ng >=9.3.0",
+      "zlib >=1.2.11,<1.3.0a0"
+    ],
+    "license": "MIT",
+    "name": "methyldackel",
+    "platform": "linux",
+    "subdir": "linux-64",
+    "timestamp": 1616888365727,
+    "version": "0.5.2"
+  },
+  "upstream_test_profiles": 9,
+  "all_original_assertions_passed": true,
+  "binary_sha256": "14f87e7a0adb11d81b0f8e1a329a57b6f1cf0bd5bcbcce603d500c8210ab4cc5",
+  "libhts_sha256": "463325928243a5536fe79256531682be3614da56c42ded2dc5e0a247ccbb92fc",
+  "source_license_sha256": "37fccd75437049628f819f999beff619613308a76b61b79e64df24b88095b5e6",
+  "source_archives": {
+    "MethylDackel-0.5.2.tar.gz": {
+      "source": "https://codeload.github.com/dpryan79/MethylDackel/tar.gz/8d1a77e2200807e4f8306fd89f70b2367d5789f1",
+      "sha256": "78b94e8cf6d36df6b392d6eae45b4a4e755f5a885907cadc020b215e844252cf",
+      "bytes": 92320
+    },
+    "methyldackel-0.5.2-h047f149_1.tar.bz2": {
+      "source": "https://conda.anaconda.org/bioconda/linux-64/methyldackel-0.5.2-h047f149_1.tar.bz2",
+      "sha256": "bf9290caca91c0391702e03cb782a8b802e7b94108ac9a43cbcf8d6bf9bd54cf",
+      "bytes": 140928
+    }
+  },
+  "reference_prefix": "$HOME/.local/opt/omicsmatic/methyldackel/0.5.2",
+  "shared_htslib": "$HOME/.local/opt/omicsmatic/bwa-meth/0.2.2/lib",
+  "study_methyldackel_commands": [
+    "extract -o PREFIX reference.fa marked.bam",
+    "mbias reference.fa marked.bam PREFIX --txt"
+  ]
+}
