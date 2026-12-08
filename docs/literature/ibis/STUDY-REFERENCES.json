@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "all_new_generations_read_back": true,
+  "new_public_references": [
+    {
+      "name": "41588_2023_1582_MOESM9_ESM.xlsx",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10786714.1/41588_2023_1582_MOESM9_ESM.xlsx",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ibis/P078-v1/41588_2023_1582_MOESM9_ESM.xlsx",
+      "generation": "1796694456180466",
+      "bytes": 49477,
+      "sha256": "13782df6778ac0116aaa46e95b9806598c2ab3a6f9f20876694caec70f7191ae",
+      "crc32c": "gp4r8Q==",
+      "complete_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ibis/P078-v1/41588_2023_1582_MOESM9_ESM.xlsx#1796694456180466",
+        "41588_2023_1582_MOESM9_ESM.xlsx"
+      ]
+    },
+    {
+      "name": "load_funcs.py",
+      "source": "https://raw.githubusercontent.com/hringbauer/ancIBD/96cba990b29fde5b0e2a8275a05463a34e86e898/notebook/simulate/python/load_funcs.py",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ibis/P078-v1/load_funcs.py",
+      "generation": "1796694453878038",
+      "bytes": 11624,
+      "sha256": "831f23c3d0e419f057a151ca48bf42d6fed7b1852f4ce8d2a4a8c90208782113",
+      "crc32c": "dRqWNw==",
+      "complete_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ibis/P078-v1/load_funcs.py#1796694453878038",
+        "load_funcs.py"
+      ]
+    }
+  ],
+  "existing_verified_references": [
+    {
+      "receipt": "docs/literature/ancibd/ORIGINAL-PAIR-REFERENCES.json",
+      "role": "Verified original release VCF, chromosome 3 positions and AFs, and the 1240K map."
+    },
+    {
+      "receipt": "docs/literature/ancibd/P071-P078-PUBLIC-REFERENCES.json",
+      "role": "Verified published ancIBD call archive and P078 supplementary tables."
+    },
+    {
+      "receipt": "docs/literature/admixtools/AADR-REFERENCES.json",
+      "role": "Generation-pinned public Poseidon AADR v62 target metadata and two negative-cohort PLINK shards, with a shared 1240K BIM."
+    }
+  ],
+  "publisher_supplement": {
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10786714.1/41588_2023_1582_MOESM1_ESM.pdf",
+    "bytes": 6844152,
+    "sha256": "c2099178eba1002870df19d4e15e21ae0ddd4fb5710ae9de431fa6a3366dac34",
+    "retention": "Original source PDF retained privately with the measured study evidence."
+  },
+  "source_commit": "96cba990b29fde5b0e2a8275a05463a34e86e898",
+  "simulation_scorer": "Examines a best-overlapping call by division by the true segment length. The deposited simulation code and its thresholds have a separate role from the undocumented empirical calls.",
+  "restoration": "Restore the two new references by the exact generation commands above. For the earlier files use the commands in their cited receipts. Use the public publisher supplement URL and verify its SHA-256. Prepare participant-bearing files in private storage."
+}
