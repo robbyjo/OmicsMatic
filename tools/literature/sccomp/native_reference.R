@@ -3,7 +3,10 @@ suppressPackageStartupMessages({library(sccomp);library(dplyr);library(data.tabl
 stopifnot(as.character(packageVersion("sccomp"))=="2.0.0")
 cmdstanr::set_cmdstan_path(Sys.getenv("CMDSTAN"))
 fit=readRDS("fit.rds")
-model=attr(fit,"model_input");engine=attr(fit,"fit")
+model=attr(fit,"model_input")
+# Serialized CmdStan objects can retain absolute paths from the original host.
+engine=cmdstanr::as_cmdstan_fit(sort(list.files("cmdstan",pattern="[.]csv$",full.names=TRUE)))
+attr(fit,"fit")=engine
 write_tsv=function(x,path) {
     x=as.data.frame(x)
     for (nm in names(x)) if (is.double(x[[nm]])) x[[nm]]=sprintf("%.17g",x[[nm]])
