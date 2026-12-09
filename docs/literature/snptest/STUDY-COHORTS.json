@@ -1,0 +1,919 @@
+{
+  "paper": "P107",
+  "cohort_roles": {
+    "EADB-TOPMed": {
+      "source_row": 6,
+      "microarray": "Illumina GSA",
+      "imputation_panel": "TOPMed Freeze5",
+      "gwas": "SNPTEST 2.5.6 / PLINK2**",
+      "additional_covariates": "PC1 to PC20 + genotyping center",
+      "carrier_interaction": "SNPTEST 2.5.6"
+    },
+    "FinnGen R11": {
+      "source_row": 7,
+      "microarray": "ThermoFisher Axiom custom array v2*",
+      "imputation_panel": "SISu v4",
+      "gwas": "REGENIE 2.4.1",
+      "additional_covariates": "PC1 to PC10 + genotyping batch",
+      "carrier_interaction": "REGENIE 3.3"
+    },
+    "UK Biobank": {
+      "source_row": 8,
+      "microarray": "Affymetrix UK BilEVE Axiom array",
+      "imputation_panel": "TOPMed",
+      "gwas": "PLINK2",
+      "additional_covariates": "PC1 to PC5 + townsend score",
+      "carrier_interaction": "REGENIE"
+    },
+    "Gr@ce": {
+      "source_row": 9,
+      "microarray": "Affymetrix Axiom 815K",
+      "imputation_panel": "TOPMed",
+      "gwas": "PLINK2",
+      "additional_covariates": "PC1 to PC4",
+      "carrier_interaction": "PLINK2"
+    },
+    "GERAD": {
+      "source_row": 10,
+      "microarray": "Illumina Human Hap300,500 and 610-quad",
+      "imputation_panel": "TOPMed",
+      "gwas": "PLINK2",
+      "additional_covariates": "PC2, PC3",
+      "carrier_interaction": "-"
+    },
+    "EADI": {
+      "source_row": 11,
+      "microarray": "Illumina Human Hap 610-quad",
+      "imputation_panel": "TOPMed Freeze5",
+      "gwas": "SNPTEST 2.5.6",
+      "additional_covariates": "PC1 to PC3",
+      "carrier_interaction": "-"
+    },
+    "ADSP": {
+      "source_row": 12,
+      "microarray": "Illumina HiSeqX, HiSeq2000, HiSeq2500, and NovaSeq",
+      "imputation_panel": "-",
+      "gwas": "PLINK2",
+      "additional_covariates": "PC1 to PC5",
+      "carrier_interaction": "REGENIE"
+    },
+    "Bonn": {
+      "source_row": 13,
+      "microarray": "Human Infinium Omni-Express-Exome-8 v1.6 and HumanOmni1-Quad",
+      "imputation_panel": "TOPMed Freeze5",
+      "gwas": "SNPTEST 2.5.6",
+      "additional_covariates": "PC1, PC2 + genotyping center",
+      "carrier_interaction": "-"
+    }
+  },
+  "table2_footnotes": {
+    "17": "* most samples by ThermoFisher arrays rest by Illumina arrays",
+    "18": "** PLINK2 for APOE2 strata",
+    "19": "*** all cohorts adjuested for age and sex"
+  },
+  "table1_reported_counts": {
+    "e33": {
+      "EADB-TOPMed": {
+        "source_cohort": "EADB-TOPMed",
+        "total": 18711,
+        "cases": 8082,
+        "controls": 10629
+      },
+      "FinnGen R11": {
+        "source_cohort": "FinnGen R11",
+        "total": 147360,
+        "cases": 7364,
+        "controls": 139996
+      },
+      "UK Biobank": {
+        "source_cohort": "UK Biobank",
+        "total": 70668,
+        "cases": 1072,
+        "controls": 69596
+      },
+      "Gr@ce": {
+        "source_cohort": "Gr@ce",
+        "total": 5835,
+        "cases": 3445,
+        "controls": 2390
+      },
+      "GERAD": {
+        "source_cohort": "GERAD",
+        "total": 1640,
+        "cases": 890,
+        "controls": 750
+      },
+      "EADI": {
+        "source_cohort": "EADI",
+        "total": 5167,
+        "cases": 1034,
+        "controls": 4133
+      },
+      "ADSP": {
+        "source_cohort": "ADSP-EUR",
+        "total": 3895,
+        "cases": 1822,
+        "controls": 2073
+      },
+      "Bonn": {
+        "source_cohort": "Bonn",
+        "total": 840,
+        "cases": 256,
+        "controls": 584
+      }
+    },
+    "e44+e43": {
+      "EADB-TOPMed": {
+        "source_cohort": "EADB-TOPMed",
+        "total": 13802,
+        "cases": 10034,
+        "controls": 3768
+      },
+      "FinnGen R11": {
+        "source_cohort": "FinnGen R11",
+        "total": 75672,
+        "cases": 8269,
+        "controls": 67403
+      },
+      "UK Biobank": {
+        "source_cohort": "UK Biobank",
+        "total": 92012,
+        "cases": 2150,
+        "controls": 89862
+      },
+      "Gr@ce": {
+        "source_cohort": "Gr@ce",
+        "total": 3324,
+        "cases": 2666,
+        "controls": 658
+      },
+      "GERAD": {
+        "source_cohort": "GERAD",
+        "total": 1952,
+        "cases": 1632,
+        "controls": 320
+      },
+      "EADI": {
+        "source_cohort": "EADI",
+        "total": 2127,
+        "cases": 1047,
+        "controls": 1080
+      },
+      "ADSP": {
+        "source_cohort": "ADSP-EUR",
+        "total": 3947,
+        "cases": 3030,
+        "controls": 917
+      },
+      "Bonn": {
+        "source_cohort": "Bonn",
+        "total": 492,
+        "cases": 294,
+        "controls": 198
+      }
+    },
+    "e43": {
+      "EADB-TOPMed": {
+        "source_cohort": "EADB-TOPMed",
+        "total": 11314,
+        "cases": 7831,
+        "controls": 3483
+      },
+      "FinnGen R11": {
+        "source_cohort": "FinnGen R11",
+        "total": 68164,
+        "cases": 6744,
+        "controls": 68164
+      },
+      "UK Biobank": {
+        "source_cohort": "UK Biobank",
+        "total": 26688,
+        "cases": 1592,
+        "controls": 25096
+      },
+      "Gr@ce": {
+        "source_cohort": "Gr@ce",
+        "total": 2930,
+        "cases": 2307,
+        "controls": 623
+      },
+      "GERAD": {
+        "source_cohort": "GERAD",
+        "total": 1600,
+        "cases": 1308,
+        "controls": 292
+      },
+      "EADI": {
+        "source_cohort": "EADI",
+        "total": 1857,
+        "cases": 830,
+        "controls": 1027
+      },
+      "ADSP": {
+        "source_cohort": "ADSP-EUR",
+        "total": 3174,
+        "cases": 2345,
+        "controls": 829
+      },
+      "Bonn": {
+        "source_cohort": "Bonn",
+        "total": 411,
+        "cases": 227,
+        "controls": 184
+      }
+    },
+    "e44": {
+      "EADB-TOPMed": {
+        "source_cohort": "EADB-TOPMed",
+        "total": 2488,
+        "cases": 2203,
+        "controls": 285
+      },
+      "FinnGen R11": {
+        "source_cohort": "FinnGen R11",
+        "total": 7508,
+        "cases": 1525,
+        "controls": 5983
+      },
+      "UK Biobank": {
+        "source_cohort": "UK Biobank",
+        "total": 2554,
+        "cases": 487,
+        "controls": 2067
+      },
+      "Gr@ce": {
+        "source_cohort": "Gr@ce",
+        "total": 394,
+        "cases": 359,
+        "controls": 35
+      },
+      "GERAD": {
+        "source_cohort": "GERAD",
+        "total": 352,
+        "cases": 324,
+        "controls": 28
+      },
+      "EADI": {
+        "source_cohort": "EADI",
+        "total": 270,
+        "cases": 217,
+        "controls": 53
+      },
+      "ADSP": {
+        "source_cohort": "ADSP-EUR",
+        "total": 773,
+        "cases": 685,
+        "controls": 88
+      },
+      "Bonn": {
+        "source_cohort": "Bonn",
+        "total": "-",
+        "cases": "-",
+        "controls": "-"
+      }
+    },
+    "e22+e32": {
+      "EADB-TOPMed": {
+        "source_cohort": "EADB-TOPMed",
+        "total": 2873,
+        "cases": 923,
+        "controls": 1950
+      },
+      "FinnGen R11": {
+        "source_cohort": "FinnGen R11",
+        "total": 21493,
+        "cases": 832,
+        "controls": 20661
+      },
+      "UK Biobank": {
+        "source_cohort": "UK Biobank",
+        "total": 46445,
+        "cases": 184,
+        "controls": 46261
+      },
+      "Gr@ce": {
+        "source_cohort": "Gr@ce",
+        "total": 766,
+        "cases": 377,
+        "controls": 389
+      },
+      "GERAD": {
+        "source_cohort": "GERAD",
+        "total": "-",
+        "cases": "-",
+        "controls": "-"
+      },
+      "EADI": {
+        "source_cohort": "EADI",
+        "total": 1814,
+        "cases": 256,
+        "controls": 1558
+      },
+      "ADSP": {
+        "source_cohort": "ADSP-EUR",
+        "total": 510,
+        "cases": 162,
+        "controls": 348
+      },
+      "Bonn": {
+        "source_cohort": "Bonn",
+        "total": "-",
+        "cases": "-",
+        "controls": "-"
+      }
+    }
+  },
+  "published_cohort_QC": {
+    "e22+e32": {
+      "sheet": "Supp Table 3 QC e22+e32",
+      "adjustment": "Age + sex + cohort specific",
+      "cohorts": {
+        "EADB-TOPMed": {
+          "sheet_row": 8,
+          "cases": 923,
+          "controls": 1950,
+          "lambda_mac_info": 1.021,
+          "lambda_maf_above_1pct": 1.02,
+          "variants": 10479511
+        },
+        "FinnGen R11": {
+          "sheet_row": 9,
+          "cases": 832,
+          "controls": 20661,
+          "lambda_mac_info": 1.05,
+          "lambda_maf_above_1pct": 1.048,
+          "variants": 11948012
+        },
+        "UK Biobank": {
+          "sheet_row": 10,
+          "cases": 184,
+          "controls": 46261,
+          "lambda_mac_info": 0.943,
+          "lambda_maf_above_1pct": 0.943,
+          "variants": 7387210
+        },
+        "Gr@ce": {
+          "sheet_row": 11,
+          "cases": 377,
+          "controls": 389,
+          "lambda_mac_info": 0.987,
+          "lambda_maf_above_1pct": 0.987,
+          "variants": 9591272
+        },
+        "GERAD": {
+          "sheet_row": 12,
+          "cases": "-",
+          "controls": "-",
+          "lambda_mac_info": "-",
+          "lambda_maf_above_1pct": "-",
+          "variants": "-"
+        },
+        "EADI": {
+          "sheet_row": 13,
+          "cases": 128,
+          "controls": 779,
+          "lambda_mac_info": 1.031,
+          "lambda_maf_above_1pct": 1.032,
+          "variants": 7241613
+        },
+        "ADSP": {
+          "sheet_row": 14,
+          "cases": 162,
+          "controls": 348,
+          "lambda_mac_info": 1.019,
+          "lambda_maf_above_1pct": 1.019,
+          "variants": 6337648
+        },
+        "Bonn": {
+          "sheet_row": 15,
+          "cases": "-",
+          "controls": "-",
+          "lambda_mac_info": "-",
+          "lambda_maf_above_1pct": "-",
+          "variants": "-"
+        }
+      },
+      "source_total_row": [
+        2606,
+        70388,
+        1002,
+        1005,
+        10336311
+      ]
+    },
+    "e33": {
+      "sheet": "Supp Table 4 QC e33",
+      "adjustment": "Age + sex + cohort specific",
+      "cohorts": {
+        "EADB-TOPMed": {
+          "sheet_row": 8,
+          "cases": 8082,
+          "controls": 10629,
+          "lambda_mac_info": 1.048,
+          "lambda_maf_above_1pct": 1.052,
+          "variants": 19099473
+        },
+        "FinnGen R11": {
+          "sheet_row": 9,
+          "cases": 7364,
+          "controls": 139996,
+          "lambda_mac_info": 1.081,
+          "lambda_maf_above_1pct": 1.082,
+          "variants": 18808813
+        },
+        "UK Biobank": {
+          "sheet_row": 10,
+          "cases": 1140,
+          "controls": 202606,
+          "lambda_mac_info": 0.976,
+          "lambda_maf_above_1pct": 0.984,
+          "variants": 9238699
+        },
+        "Gr@ce": {
+          "sheet_row": 11,
+          "cases": 3445,
+          "controls": 2390,
+          "lambda_mac_info": 1.012,
+          "lambda_maf_above_1pct": 1.019,
+          "variants": 15431697
+        },
+        "GERAD": {
+          "sheet_row": 12,
+          "cases": 890,
+          "controls": 750,
+          "lambda_mac_info": 1.006,
+          "lambda_maf_above_1pct": 1.006,
+          "variants": 10042847
+        },
+        "EADI": {
+          "sheet_row": 13,
+          "cases": 1034,
+          "controls": 4133,
+          "lambda_mac_info": 0.963,
+          "lambda_maf_above_1pct": 0.964,
+          "variants": 10704058
+        },
+        "ADSP": {
+          "sheet_row": 14,
+          "cases": 1822,
+          "controls": 2073,
+          "lambda_mac_info": 1.059,
+          "lambda_maf_above_1pct": 1.059,
+          "variants": 10240877
+        },
+        "Bonn": {
+          "sheet_row": 15,
+          "cases": 256,
+          "controls": 584,
+          "lambda_mac_info": 0.998,
+          "lambda_maf_above_1pct": 0.998,
+          "variants": 8368744
+        }
+      },
+      "source_total_row": [
+        24033,
+        363161,
+        1.109,
+        1.117,
+        17127662
+      ]
+    },
+    "e44+e43": {
+      "sheet": "Supp Table 5 QC e44+e43",
+      "adjustment": "Age + sex + APOE4_alleles + cohort specific",
+      "cohorts": {
+        "EADB-TOPMed": {
+          "sheet_row": 8,
+          "cases": 10034,
+          "controls": 3768,
+          "lambda_mac_info": 1.049,
+          "lambda_maf_above_1pct": 1.041,
+          "variants": 14938608
+        },
+        "FinnGen R11": {
+          "sheet_row": 9,
+          "cases": 8269,
+          "controls": 67403,
+          "lambda_mac_info": 1.075,
+          "lambda_maf_above_1pct": 1.076,
+          "variants": 17086682
+        },
+        "UK Biobank": {
+          "sheet_row": 10,
+          "cases": 2150,
+          "controls": 89862,
+          "lambda_mac_info": 1.016,
+          "lambda_maf_above_1pct": 1.023,
+          "variants": 12667124
+        },
+        "Gr@ce": {
+          "sheet_row": 11,
+          "cases": 2666,
+          "controls": 658,
+          "lambda_mac_info": 1.021,
+          "lambda_maf_above_1pct": 1.018,
+          "variants": 10836469
+        },
+        "GERAD": {
+          "sheet_row": 12,
+          "cases": 1632,
+          "controls": 320,
+          "lambda_mac_info": 1.009,
+          "lambda_maf_above_1pct": 1.009,
+          "variants": 8618804
+        },
+        "EADI": {
+          "sheet_row": 13,
+          "cases": 1047,
+          "controls": 1080,
+          "lambda_mac_info": 1.025,
+          "lambda_maf_above_1pct": 1.025,
+          "variants": 10734117
+        },
+        "ADSP": {
+          "sheet_row": 14,
+          "cases": 3030,
+          "controls": 917,
+          "lambda_mac_info": 1.046,
+          "lambda_maf_above_1pct": 1.037,
+          "variants": 9021235
+        },
+        "Bonn": {
+          "sheet_row": 15,
+          "cases": 294,
+          "controls": 198,
+          "lambda_mac_info": 1.047,
+          "lambda_maf_above_1pct": 1.047,
+          "variants": 7974036
+        }
+      },
+      "source_total_row": [
+        29122,
+        164206,
+        1.137,
+        1.148,
+        14672059
+      ]
+    },
+    "e44": {
+      "sheet": "Supp Table 6 QC e44",
+      "adjustment": "Age + sex + cohort specific",
+      "cohorts": {
+        "EADB-TOPMed": {
+          "sheet_row": 8,
+          "cases": 2203,
+          "controls": 285,
+          "lambda_mac_info": 1.002,
+          "lambda_maf_above_1pct": 1.002,
+          "variants": 8538173
+        },
+        "FinnGen R11": {
+          "sheet_row": 9,
+          "cases": 1525,
+          "controls": 5983,
+          "lambda_mac_info": 1.036,
+          "lambda_maf_above_1pct": 1.038,
+          "variants": 12659132
+        },
+        "UK Biobank": {
+          "sheet_row": 10,
+          "cases": 501,
+          "controls": 7943,
+          "lambda_mac_info": 1.017,
+          "lambda_maf_above_1pct": 1.014,
+          "variants": 9295014
+        },
+        "Gr@ce": {
+          "sheet_row": 11,
+          "cases": 359,
+          "controls": 35,
+          "lambda_mac_info": 0.97,
+          "lambda_maf_above_1pct": 0.97,
+          "variants": 5540614
+        },
+        "GERAD": {
+          "sheet_row": 12,
+          "cases": 324,
+          "controls": 28,
+          "lambda_mac_info": 0.993,
+          "lambda_maf_above_1pct": 0.993,
+          "variants": 4840302
+        },
+        "EADI": {
+          "sheet_row": 13,
+          "cases": 217,
+          "controls": 53,
+          "lambda_mac_info": 1.03,
+          "lambda_maf_above_1pct": 1.03,
+          "variants": 5931453
+        },
+        "ADSP": {
+          "sheet_row": 14,
+          "cases": 685,
+          "controls": 88,
+          "lambda_mac_info": 1.084,
+          "lambda_maf_above_1pct": 1.084,
+          "variants": 5524089
+        },
+        "Bonn": {
+          "sheet_row": 15,
+          "cases": "-",
+          "controls": "-",
+          "lambda_mac_info": "-",
+          "lambda_maf_above_1pct": "-",
+          "variants": "-"
+        }
+      },
+      "source_total_row": [
+        5814,
+        14415,
+        1.081,
+        1.086,
+        9723486
+      ]
+    }
+  },
+  "published_age_sensitivity_QC": {
+    "e33": {
+      "adjustment": "Sex + cohort specific",
+      "printed_header": "APOE e44+e43",
+      "cohorts": {
+        "EADB-TOPMed": {
+          "sheet_row": 26,
+          "cases": 8082,
+          "controls": 10629,
+          "lambda_mac_info": 1.05,
+          "lambda_maf_above_1pct": 1.053,
+          "variants": 19417376
+        },
+        "Gr@ce": {
+          "sheet_row": 27,
+          "cases": 3445,
+          "controls": 2390,
+          "lambda_mac_info": 0.972,
+          "lambda_maf_above_1pct": 0.974,
+          "variants": 15431704
+        },
+        "GERAD": {
+          "sheet_row": 28,
+          "cases": 890,
+          "controls": 750,
+          "lambda_mac_info": 1.026,
+          "lambda_maf_above_1pct": 1.02,
+          "variants": 10042847
+        },
+        "EADI": {
+          "sheet_row": 29,
+          "cases": 1034,
+          "controls": 4133,
+          "lambda_mac_info": 0.983,
+          "lambda_maf_above_1pct": 0.985,
+          "variants": 10703837
+        },
+        "Bonn": {
+          "sheet_row": 30,
+          "cases": 256,
+          "controls": 584,
+          "lambda_mac_info": 1.019,
+          "lambda_maf_above_1pct": 1.019,
+          "variants": 8368647
+        }
+      }
+    },
+    "e44+e43": {
+      "adjustment": "Sex + APOE4_alleles + cohort specific",
+      "printed_header": "APOE e44+e43",
+      "cohorts": {
+        "EADB-TOPMed": {
+          "sheet_row": 26,
+          "cases": 3768,
+          "controls": 10034,
+          "lambda_mac_info": 1.041,
+          "lambda_maf_above_1pct": 1.037,
+          "variants": 14938554
+        },
+        "Gr@ce": {
+          "sheet_row": 27,
+          "cases": "-",
+          "controls": "-",
+          "lambda_mac_info": null,
+          "lambda_maf_above_1pct": null,
+          "variants": "-"
+        },
+        "GERAD": {
+          "sheet_row": 28,
+          "cases": 1632,
+          "controls": 320,
+          "lambda_mac_info": 0.991,
+          "lambda_maf_above_1pct": 0.991,
+          "variants": 8618804
+        },
+        "EADI": {
+          "sheet_row": 29,
+          "cases": 1047,
+          "controls": 1080,
+          "lambda_mac_info": 0.995,
+          "lambda_maf_above_1pct": 0.997,
+          "variants": 10733927
+        },
+        "Bonn": {
+          "sheet_row": 30,
+          "cases": 294,
+          "controls": 198,
+          "lambda_mac_info": 1.032,
+          "lambda_maf_above_1pct": 1.032,
+          "variants": 7974026
+        }
+      }
+    },
+    "e44": {
+      "adjustment": "Sex + cohort specific",
+      "printed_header": "APOE e44+e43",
+      "cohorts": {
+        "EADB-TOPMed": {
+          "sheet_row": 26,
+          "cases": 2203,
+          "controls": 285,
+          "lambda_mac_info": 0.997,
+          "lambda_maf_above_1pct": 0.997,
+          "variants": 8538175
+        },
+        "Gr@ce": {
+          "sheet_row": 27,
+          "cases": "-",
+          "controls": "-",
+          "lambda_mac_info": "-",
+          "lambda_maf_above_1pct": "-",
+          "variants": "-"
+        },
+        "GERAD": {
+          "sheet_row": 28,
+          "cases": 324,
+          "controls": 28,
+          "lambda_mac_info": 0.991,
+          "lambda_maf_above_1pct": 0.991,
+          "variants": 4840302
+        },
+        "EADI": {
+          "sheet_row": 29,
+          "cases": 217,
+          "controls": 53,
+          "lambda_mac_info": 1.007,
+          "lambda_maf_above_1pct": 1.007,
+          "variants": 5931452
+        }
+      }
+    }
+  },
+  "table1_vs_QC_differences_where_both_numeric": [
+    {
+      "stratum": "e22+e32",
+      "cohort": "EADI",
+      "table1": [
+        256,
+        1558
+      ],
+      "qc_table": [
+        128,
+        779
+      ]
+    },
+    {
+      "stratum": "e33",
+      "cohort": "UK Biobank",
+      "table1": [
+        1072,
+        69596
+      ],
+      "qc_table": [
+        1140,
+        202606
+      ]
+    },
+    {
+      "stratum": "e44",
+      "cohort": "UK Biobank",
+      "table1": [
+        487,
+        2067
+      ],
+      "qc_table": [
+        501,
+        7943
+      ]
+    }
+  ],
+  "author_examples": {
+    "1_GWAS_ANALYSIS": {
+      "sha256": "528922d903a0b4f30d052593b8a651884909e7de5f95164e7ca4ac42fb90ca25",
+      "snptest_commands": [
+        [
+          "snptest_v2.5.6",
+          "-data",
+          "$Datafile",
+          "$Samplefile",
+          "-frequentist",
+          "1",
+          "-method",
+          "newml",
+          "-genotype_field",
+          "GP",
+          "-o",
+          "$OutputALZe44",
+          "-exclude_samples",
+          "$ExcludefileALZ",
+          "$Exclude_e44",
+          "-minimum_predictor_count",
+          "1",
+          "-pheno",
+          "$PhenotypeALZ",
+          "-cov_names",
+          "age",
+          "sex",
+          "genotyping_center",
+          "PC1",
+          "PC2",
+          "PC3",
+          "PC4",
+          "PC5",
+          "PC6",
+          "PC7",
+          "PC8",
+          "PC9",
+          "PC10",
+          "PC11",
+          "PC12",
+          "PC13",
+          "PC14",
+          "PC15",
+          "PC16",
+          "PC17",
+          "PC18",
+          "PC19",
+          "PC20",
+          "-hwe"
+        ]
+      ]
+    },
+    "2_APOE_STRATA_ANALYSIS": {
+      "sha256": "dcd33a0e7a8fcfc04f6421539fc1f7c7fc5b5bdf51079a83026864b67a822517",
+      "snptest_commands": []
+    },
+    "3_INTERACTION_GWAS_ANALYSIS": {
+      "sha256": "b09499ca409e8fb72bd934e5d5d489451e6bcfe31530e228df759a716b646679",
+      "snptest_commands": [
+        [
+          "snptest_v2.5.6",
+          "-data",
+          "$Datafile",
+          "$Samplefile",
+          "-frequentist",
+          "1",
+          "-method",
+          "newml",
+          "-genotype_field",
+          "GP",
+          "-o",
+          "$OutputALZinteract",
+          "-exclude_samples",
+          "$ExcludefileALZ",
+          "$Exclude_interact",
+          "-minimum_predictor_count",
+          "1",
+          "-pheno",
+          "$PhenotypeALZ",
+          "-cov_names",
+          "age",
+          "sex",
+          "genotyping_center",
+          "PC1...PC20",
+          "-hwe",
+          "-interaction",
+          "e4_interact"
+        ]
+      ]
+    },
+    "README.md": {
+      "sha256": "b705dc57432e7b80a2c56879683c240e5c98731294990498bba29ff308604310",
+      "snptest_commands": []
+    }
+  },
+  "case_definition": "Clinical Alzheimer disease. Exclude controls younger than 60; retain all cases.",
+  "APOE_grouping": "Imputed rs7412 and rs429358; exclude discordant APOE calls when typed data available.",
+  "study_QC": {
+    "absolute_beta_max": 5,
+    "info_min": 0.3,
+    "require_finite_beta_se_p": true,
+    "unbalanced_MAC_info_strictly_above": 5,
+    "unbalanced_MAC_info": "2*min(cases,controls)*MAF*INFO",
+    "meta_heterogeneity_p_min": 5e-08,
+    "min_passing_among_EADB_FinnGen_UKB": 2
+  },
+  "label_checks": [
+    "The e33/e44 age-sensitivity worksheet headers display e44+e43.",
+    "The e44+e43 EADB age-sensitivity row reverses the main case/control counts.",
+    "The e22+e32 total row prints inflation values 1002 and 1005; retained as printed.",
+    "Bonn has no reported numbers in e22+e32 or e44 QC.",
+    "The combined e44+e43 primary and sensitivity tables explicitly add APOE4 allele count."
+  ]
+}
