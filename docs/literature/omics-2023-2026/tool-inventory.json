@@ -49265,18 +49265,44 @@
     "name": "MatchIt",
     "pattern": "\\bMatchIt\\b",
     "role": "Propensity-score and covariate matching",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The complete source workflow requires separate implementation and validation.",
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The complete source workflow requires separate implementation and validation.",
-    "validation_note": "The complete source workflow requires separate implementation and validation.",
-    "source_role_qualification": "docs/literature/mosdepth/SOURCE-ROLES.json",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MatchItCli.java",
+    "coverage_note": "Native Java fits binomial propensity scores and greedily matches controls to treated units without replacement. The study used exon GC fraction and length, named calipers, common-support trimming and up to 100 controls per Y exon. The R adapter runs MatchIt 4.5.5, 4.6.0 or 4.7.2.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MatchItCli.java",
+    "implementation_scope": "Native Java fits binomial propensity scores and greedily matches controls to treated units without replacement. The study used exon GC fraction and length, named calipers, common-support trimming and up to 100 controls per Y exon. The R adapter runs MatchIt 4.5.5, 4.6.0 or 4.7.2.",
+    "validation_note": "Preserve the source input order and rounded GC, check common support, caliper units and unmatched exons. MatchIt 4.6.0 reproduced the archived exon pairs. Its exported subclass labels and weights can disagree with those pairs. Inspect the consistency warning before using 4.6.0 weights, or rerun with 4.7.2. For SKIP3, supply the missing data or install the requested R release. For FAIL2, correct the listed columns, treatment groups or model and retry in a fresh directory.",
+    "source_role_qualification": "docs/literature/matchit/SOURCE-ROLES.json",
     "papers": [
       "P216"
     ],
-    "paper_count": 1
+    "paper_count": 1,
+    "superseded_coverage_notes": [
+      "The complete source workflow requires separate implementation and validation."
+    ],
+    "previous_source_role_qualification": "docs/literature/mosdepth/SOURCE-ROLES.json",
+    "public_commands": [
+      "matchit nearest",
+      "matchit original"
+    ],
+    "native_commands": [
+      "matchit nearest"
+    ],
+    "upstream_commands": [
+      "matchit original"
+    ],
+    "current_qualification": "docs/literature/matchit/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/matchit/README.md",
+    "paper_role_coverage": {
+      "P216": "The authors' archived v1 R script matches autosomal exons to selected Y exons using GC and length. The code keeps controls with up to ten copy gains and losses; the text describes fewer than ten. The paper leaves the MatchIt version unspecified."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "ldheatmap",

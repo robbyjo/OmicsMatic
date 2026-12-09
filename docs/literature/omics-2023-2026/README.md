@@ -1,3 +1,17 @@
+# Exon propensity matching with MatchIt
+
+250 papers · 595 named tools · 391 validated families (143 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 183 missing labels.
+
+Native Java fits binomial propensity scores and greedily matches controls to treated units without replacement. The study used exon GC fraction and length, named calipers, common-support trimming and up to 100 controls per Y exon. The R adapter runs MatchIt 4.5.5, 4.6.0 or 4.7.2. The released P216 analysis contains 46,169 exons. Java and original MatchIt 4.7.2 agreed on all 18,114 ordered control matches. The final xGen panel has 17,031 published control assignments. All were reproduced with the 173 published Y exons and a sensitivity analysis retaining missing copy-number counts. The archived fit shared 12,827 of those pairs.
+
+**Warnings and required actions**
+
+Preserve the source input order and rounded GC, check common support, caliper units and unmatched exons. MatchIt 4.6.0 reproduced the archived exon pairs. Its exported subclass labels and weights can disagree with those pairs. Inspect the consistency warning before using 4.6.0 weights, or rerun with 4.7.2. For SKIP3, supply the missing data or install the requested R release. For FAIL2, correct the listed columns, treatment groups or model and retry in a fresh directory.
+
+[Command and comparison results](../../literature/matchit/README.md)
+
+---
+
 # GWAS Catalog summary-statistics harmonisation
 
 250 papers · 595 named tools · 390 validated families (142 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 184 missing labels.

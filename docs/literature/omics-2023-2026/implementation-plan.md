@@ -1,3 +1,17 @@
+# Exon propensity matching with MatchIt
+
+250 papers · 595 named tools · 391 validated families (143 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 183 missing labels.
+
+Native Java fits binomial propensity scores and greedily matches controls to treated units without replacement. The study used exon GC fraction and length, named calipers, common-support trimming and up to 100 controls per Y exon. The R adapter runs MatchIt 4.5.5, 4.6.0 or 4.7.2. The released P216 analysis contains 46,169 exons. Java and original MatchIt 4.7.2 agreed on all 18,114 ordered control matches. The final xGen panel has 17,031 published control assignments. All were reproduced with the 173 published Y exons and a sensitivity analysis retaining missing copy-number counts. The archived fit shared 12,827 of those pairs.
+
+**Warnings and required actions**
+
+Preserve the source input order and rounded GC, check common support, caliper units and unmatched exons. MatchIt 4.6.0 reproduced the archived exon pairs. Its exported subclass labels and weights can disagree with those pairs. Inspect the consistency warning before using 4.6.0 weights, or rerun with 4.7.2. For SKIP3, supply the missing data or install the requested R release. For FAIL2, correct the listed columns, treatment groups or model and retry in a fresh directory.
+
+[Command and comparison results](../../literature/matchit/README.md)
+
+---
+
 # GWAS Catalog summary-statistics harmonisation
 
 250 papers · 595 named tools · 390 validated families (142 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 184 missing labels.
@@ -3972,7 +3986,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MaltExtract | 1 | upstream-adapter-validated | Supervised unchanged original MaltExtract1.7 from the GPL HOPS0.35 distribution, with exact Linux OpenJDK8.0.144 runtime, literal target-name lookup, source-specific descendant selection, complete RMA6 snapshots, original target FASTA/BLAST extraction and all original summary/damage/coverage/distribution tables. Explicit source-default, complete-default and complete-def-anc profiles; complete profiles deliberately disable destacking, duplicate removal and downsampling. Native Java audits complete stored classes/counts and complete-profile read multisets. Manual candidate assessment remains a human task. Author version/settings/resources are unreported; the historical91-spirochete and7508-genome screening analyses and whole MALT/HOPS remain separate. Read MALTEXTRACT_INTEGRATION.md. |
 | Manta | 1 | upstream-adapter-validated | Manta detects structural variants from paired-end alignments. The original 1.4.0 workflow runs somatic and germline calling. Three native Java commands review VCF junctions, intersect published BEDPE endpoints and calculate frequencies from explicit junction and reference read counts. |
 | MashMap | 1 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
-| MatchIt | 1 | missing | The complete source workflow requires separate implementation and validation. |
+| MatchIt | 1 | native-subset-validated | Native Java fits binomial propensity scores and greedily matches controls to treated units without replacement. The study used exon GC fraction and length, named calipers, common-support trimming and up to 100 controls per Y exon. The R adapter runs MatchIt 4.5.5, 4.6.0 or 4.7.2. |
 | MaxBin 2 | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | MaxDIA | 1 | missing | Embedded module of pending MaxQuant workflow; parent version is not an independently reported module edition; no extra family credit. |
 | MELODI Presto | 1 | upstream-adapter-validated | Project availability: standalone Java adapter to the live MELODI Presto service, with complete original request/payload/HTTP/response bytes, exact numeric lexemes and unknown fields retained. This is the literature-triple service, not the unrelated presto single-cell Wilcoxon/AUC R package. Live requests require explicit network permission and server_snapshot live-unversioned. Deployed source and database identities remain unknown; no current response replaces the paper access date3April2024. Exact sentence count metadata is retained; lower-bound, capped, inconsistent or Error-bearing responses admit no complete result. Saved-record verification checks all bytes and revalidates the full recorded response without sending another query or proving server authorship. SKIP3 skips missing/forbidden runtime/network/service prerequisites; FAIL2 admits no complete result, including recording failure after a server return. No native analytical, Wilcoxon, local SemMedDB, biological-novelty or paper-reproduction claim is made. |

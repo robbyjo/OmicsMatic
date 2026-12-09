@@ -1,0 +1,75 @@
+{
+  "evidence_commit": "67dbf102b19daa9ffbff085892f7eff29c920364",
+  "evidence_sha256": {
+    "BUILD.json": "18ed5cee667db26a6f263724af246e8854185c770a69f6aa5552408e9c15ad8d",
+    "NATIVE.md": "eff32abd58329b95347589f9391e329731b9b907021241f7a527f3030cf0b2e6"
+  },
+  "package_sha256": "460f9e058eed33691dde2623d13892138dbefd67ada13df45b550c7a1e97b229",
+  "public_commands": [
+    "matchit nearest",
+    "matchit original"
+  ],
+  "native_commands": [
+    "matchit nearest"
+  ],
+  "upstream_commands": [
+    "matchit original"
+  ],
+  "study_evidence": {
+    "evidence_commit": "9afa6677596a6a7f151557cb66e56499ee8f89ce",
+    "evidence_sha256": {
+      "PAPERS.md": "2556a3b0010c41bbd723b6cac53bfc0d5e362d3640ea91093ff6d69d5fa3620e",
+      "ORIGINAL.md": "b9fcfb01c34affcd1f4c51d9df02d0b7261f9ab8b0b250cb56e7f35cafa9d07b",
+      "NEIGHBOURS.md": "679957e203912c956d84308070da72bfb5b9e01e8f8678d2f6a7d712d2b57bdd",
+      "README.md": "8197b211ec7d642de2f26fb015d7f11d28d96da3f15168a870237e11f1d438c7",
+      "SOURCE-ROLES.json": "e9de909150371862c0fbbd6b2ee6bfb78617b4c023752e6944441b968aa34a38",
+      "STUDY-GC.json": "15e315b958423d6c566841f2a7850023d7770191efba1cbebe0f209b0344f5db",
+      "NEIGHBOURS-COMPARISON.json": "8a5f86da4d99089a05e2ffd7b54114e566559e9a4cb6dfa6429e0f5372d28680",
+      "STUDY-REFERENCES.json": "ba241ee8c06aec1eb589b1278b084a0cebf6a76b7ba2e273612116ae32e496bc",
+      "ORIGINAL-REFERENCES.json": "b84790d1415f1b63f64079561677bc820909c2257a802c208333751c49a9aa5b",
+      "STUDY-PANELS.json": "07eb0eab8ec0300c6d507eb1816703d5d83d7619625485bbe35df9e427177227",
+      "STUDY-COMPARISON.json": "49a76ccf33f35fe6602f78026074280a99e4881f79e47ca945223efec11fb5a5",
+      "ORIGINAL-COMPARISON.json": "adb84c61a2c4bed252b80d511fd9b6c3e7c96e62429d85dfe54a4524bd8196ad"
+    },
+    "package_sha256": "460f9e058eed33691dde2623d13892138dbefd67ada13df45b550c7a1e97b229"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 391,
+    "native": 143,
+    "upstream": 248,
+    "missing_labels": 183,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "ad3eaf5e71f78fc55e65588291032f8b62325e8f",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P216"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 171
+  },
+  "implementation_scope": "Native Java fits binomial propensity scores and greedily matches controls to treated units without replacement. The study used exon GC fraction and length, named calipers, common-support trimming and up to 100 controls per Y exon. The R adapter runs MatchIt 4.5.5, 4.6.0 or 4.7.2.",
+  "required_actions": "Preserve the source input order and rounded GC, check common support, caliper units and unmatched exons. MatchIt 4.6.0 reproduced the archived exon pairs. Its exported subclass labels and weights can disagree with those pairs. Inspect the consistency warning before using 4.6.0 weights, or rerun with 4.7.2. For SKIP3, supply the missing data or install the requested R release. For FAIL2, correct the listed columns, treatment groups or model and retry in a fresh directory.",
+  "paper_notes": {
+    "P216": "The authors' archived v1 R script matches autosomal exons to selected Y exons using GC and length. The code keeps controls with up to ten copy gains and losses; the text describes fewer than ten. The paper leaves the MatchIt version unspecified."
+  },
+  "covered_families": [
+    "matchit"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
