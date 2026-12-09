@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+from http.client import HTTPException
 import json
 from pathlib import Path
 import subprocess
@@ -33,7 +34,7 @@ def recover(record, root):
                         raise ValueError("Unexpected ENA index range")
                 chunks.append(data)
                 break
-            except (OSError, ValueError):
+            except (OSError, ValueError, HTTPException):
                 if attempt == 4:
                     raise
                 time.sleep(2 ** attempt)
