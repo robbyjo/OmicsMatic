@@ -1,3 +1,17 @@
+# Image Studio band measurement and normalization
+
+250 papers · 595 named tools · 387 validated families (139 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 187 missing labels.
+
+Native Java measures saved Image Studio Shapes from their acquisition TIFFs, measures specified rectangle or labeled regions in grayscale channels, and normalizes exported Western band signals by a singleton reference band in each lane. All 49 fields from seven saved manufacturer shapes agreed within the vendor’s numerical precision. Thirty-two published Western Bands table rows were checked, including nine undefined marker rows. Independent calculations matched 767 numerical fields across 93 band measurements on five published renderings of three human-cell study panels. These measurements use analyst-selected regions and display intensities.
+
+**Warnings and required actions**
+
+For SKIP3, restore the requested acquisition or input file. For a fitted lane background, supply the signal table exported by Image Studio. For FAIL2, check region coordinates, image dimensions, channel names and pixel encoding. Missing or multiple reference bands leave the lane’s normalization undefined. Use the original acquisition for quantitative detector units.
+
+[Command and comparison results](../../literature/image-studio/README.md)
+
+---
+
 # ANGSD human X-chromosome counting and nuclear contamination
 
 250 papers · 595 named tools · 386 validated families (138 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 188 missing labels.

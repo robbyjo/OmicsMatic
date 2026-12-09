@@ -1,0 +1,78 @@
+{
+  "evidence_commit": "faa428949723563e57f92ca453698f72807b8634",
+  "evidence_sha256": {
+    "BUILD.json": "f333293c9e4340d2759d064940f1b743f0e9064c2a3194a03175b84b26362dfa",
+    "PAPERS.md": "c4d28d23b0af91ab4acf24041c3ad9adad7a13e85df0bfcc204ddc4cc1c6e4f7",
+    "README.md": "33ac72aea77ed7f9243436a397ad1687d231fc17ecaf00401a8615df24be16fa",
+    "SOURCE-ROLES.json": "004dc24eaa24974acd180dcd291f0b4bf217b8457405286bbf1b686a97ff1948",
+    "STUDY-PIXELS.json": "d23d7e23a2476307d5ce73981f302867212830f08244a5f1625f0d353c5a5728",
+    "STUDY-REFERENCES.json": "dfb12d0af00f3c9a7afd3d6b228a2048984d23b1f5febd68038ac3f90b915baa",
+    "STUDY-RETENTION.json": "512bf3500c5387ea0822b5678dd36e5a56f6b5006b661083ec04dc3b623fe105",
+    "STUDY.md": "2f653bcd1f67f098fba2bfe634d8ddb7d56c0605a3314ddee5b1bf4e328532e8",
+    "VENDOR-COMPARISON.json": "c830a1228915bdda0bdc234b8dd1de7b1988e219c8a88813da879fba72ff63fa",
+    "VENDOR-NORMALIZATION.tsv": "80f37958294d84f7e3e8485995a727486ff6d6286a088c9e2f63348eba17194d",
+    "VENDOR-REFERENCES.json": "0b93abbd7240841131bd363c6b8297be537338ecbbf39c3d1d8e8c81d2eba051",
+    "VENDOR.md": "16d3e6f3594d81dcb28cd8108410d02a1214deae6966f63e8e046611e15eeb40"
+  },
+  "package_sha256": "66cd70770ba365068c8aa86b6a236bb45104264f1f94a9459a749c73c5881e4e",
+  "public_commands": [
+    "image-studio acquisition",
+    "image-studio measure",
+    "image-studio normalize"
+  ],
+  "native_commands": [
+    "image-studio acquisition",
+    "image-studio measure",
+    "image-studio normalize"
+  ],
+  "upstream_commands": [],
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 387,
+    "native": 139,
+    "upstream": 248,
+    "missing_labels": 187,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "0d8c99d5de586cd414f08aeffbb33ca3e9651a08",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P001",
+    "P018",
+    "P020",
+    "P057",
+    "P144",
+    "P174"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 7,
+    "1": 174
+  },
+  "implementation_scope": "Native Java measures saved Image Studio Shapes from their acquisition TIFFs, measures specified rectangle or labeled regions in grayscale channels, and normalizes exported Western band signals by a singleton reference band in each lane.",
+  "required_actions": "For SKIP3, restore the requested acquisition or input file. For a fitted lane background, supply the signal table exported by Image Studio. For FAIL2, check region coordinates, image dimensions, channel names and pixel encoding. Missing or multiple reference bands leave the lane’s normalization undefined. Use the original acquisition for quantitative detector units.",
+  "paper_notes": {
+    "P001": "The paper reports gel-band measurement and loading-control normalization. A matching raw image, region definitions and loading-control signals are needed to reproduce its values.",
+    "P018": "The authors report normalization using background-lane fluorescence, actin within each blot, and a membrane-specific control group. They do not identify the exact background algorithm. The native command can normalize exported signals; the final group comparison depends on the paper’s membrane assignments.",
+    "P020": "The paper reports Odyssey CLx scanning and visualization with Image Studio Lite 5.2.5. The native commands read saved images and signals. Acquiring another scan requires the instrument and its software.",
+    "P057": "The article reports Image Studio Lite 5.2 for gel-band quantification. The catalog records the software role; its individual measurements have not been reproduced.",
+    "P144": "The paper reports immunoblot analysis. An independent check uses manually specified regions on a published figure image. The original detector pixels, analysis regions and background settings are needed to reproduce the authors’ measurements.",
+    "P174": "The explicit Image Studio attribution is in the Drosophila methods. The human-cell figure measurements are independent display-image checks from the same paper. The authors’ original calibration, regions and background settings were unavailable."
+  },
+  "covered_families": [
+    "image-studio"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

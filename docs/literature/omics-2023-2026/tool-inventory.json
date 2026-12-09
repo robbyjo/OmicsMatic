@@ -49826,9 +49826,9 @@
     "name": "Image Studio",
     "pattern": "(?i:(?<![A-Za-z0-9_])(?:Image\\s*Studio(?:\\s+Lite)?)(?![A-Za-z_]))",
     "role": "Gel and immunoblot image analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The source-reviewed applications of Image Studio have no validated operation in this toolbox.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ImageStudioCli.java",
+    "coverage_note": "Native Java measures saved Image Studio Shapes from their acquisition TIFFs, measures specified rectangle or labeled regions in grayscale channels, and normalizes exported Western band signals by a singleton reference band in each lane.",
     "papers": [
       "P001",
       "P018",
@@ -49838,11 +49838,42 @@
       "P174"
     ],
     "paper_count": 6,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The source-reviewed applications of Image Studio have no validated operation in this toolbox.",
-    "source_role_qualification": "docs/literature/bwa-meth/ADDITIONAL-ROLES.json",
-    "validation_note": "Pending implementation and independent original-software validation."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ImageStudioCli.java",
+    "implementation_scope": "Native Java measures saved Image Studio Shapes from their acquisition TIFFs, measures specified rectangle or labeled regions in grayscale channels, and normalizes exported Western band signals by a singleton reference band in each lane.",
+    "source_role_qualification": "docs/literature/image-studio/SOURCE-ROLES.json",
+    "validation_note": "For SKIP3, restore the requested acquisition or input file. For a fitted lane background, supply the signal table exported by Image Studio. For FAIL2, check region coordinates, image dimensions, channel names and pixel encoding. Missing or multiple reference bands leave the lane’s normalization undefined. Use the original acquisition for quantitative detector units.",
+    "superseded_coverage_notes": [
+      "The source-reviewed applications of Image Studio have no validated operation in this toolbox."
+    ],
+    "public_commands": [
+      "image-studio acquisition",
+      "image-studio measure",
+      "image-studio normalize"
+    ],
+    "native_commands": [
+      "image-studio acquisition",
+      "image-studio measure",
+      "image-studio normalize"
+    ],
+    "upstream_commands": [],
+    "current_qualification": "docs/literature/image-studio/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/image-studio/README.md",
+    "paper_role_coverage": {
+      "P001": "The paper reports gel-band measurement and loading-control normalization. A matching raw image, region definitions and loading-control signals are needed to reproduce its values.",
+      "P018": "The authors report normalization using background-lane fluorescence, actin within each blot, and a membrane-specific control group. They do not identify the exact background algorithm. The native command can normalize exported signals; the final group comparison depends on the paper’s membrane assignments.",
+      "P020": "The paper reports Odyssey CLx scanning and visualization with Image Studio Lite 5.2.5. The native commands read saved images and signals. Acquiring another scan requires the instrument and its software.",
+      "P057": "The article reports Image Studio Lite 5.2 for gel-band quantification. The catalog records the software role; its individual measurements have not been reproduced.",
+      "P144": "The paper reports immunoblot analysis. An independent check uses manually specified regions on a published figure image. The original detector pixels, analysis regions and background settings are needed to reproduce the authors’ measurements.",
+      "P174": "The explicit Image Studio attribution is in the Drosophila methods. The human-cell figure measurements are independent display-image checks from the same paper. The authors’ original calibration, regions and background settings were unavailable."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "methyldackel",
