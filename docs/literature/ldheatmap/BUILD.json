@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "jar_sha256": "b43d3e2c003cbc65a5c2254f8ba0500459ced9f80b4651f4387f799f4fcc4192",
+  "jar_bytes": 254568794,
+  "jdk": "Eclipse Adoptium 21.0.4+7",
+  "java_release": 17,
+  "gradle": "9.7.1",
+  "hosted_actions_used": false,
+  "focused_tests": {
+    "org.jlinalg.cli.LdHeatmapNativeTest": 8,
+    "org.jlinalg.cli.LdHeatmapOriginalTest": 3
+  },
+  "total_tests": 11,
+  "public_commands": [
+    "ldheatmap plot",
+    "ldheatmap genotypes",
+    "ldheatmap original"
+  ],
+  "packaged_entry_checks": [
+    "matrix with supplied physical map and default 20-color key",
+    "flipped matrix with supplied five-color palette",
+    "genotype r-squared",
+    "genotype absolute D-prime",
+    "top-level help",
+    "original-runtime help",
+    "missing matrix returns SKIP3"
+  ],
+  "compared_layouts": [
+    "unflipped square cells",
+    "flipped diamond cells and horizontal map"
+  ],
+  "render_verification": "Both exported SVGs rendered in offline Edge. The color key, orientation, transparent missing cell, physical span and marker connectors were checked.",
+  "source_compatibility": {
+    "authors_ldheatmap": "sfustatgen/LDheatmap@510c60056c371127c4a2fc63c0d1b032717bde62",
+    "qualified_original": "cran/LDheatmap@d65416cb9839252cd8bdcc72e47d465d7736e755",
+    "genotype_likelihood": "cran/genetics@b96215a2ce0d9bac40f63d5747fb5f0efca2ce80",
+    "identical_active_R_statements_between_LDheatmap_releases": {
+      "R/LDheatmap.R": 136,
+      "R/LDheatmapHelpers.R": 118
+    }
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "799fbcd3bca6bc3bab05f5be8a9a1de373091fe76a845b4a75e669404c11e3b5",
+    "src/main/java/org/jlinalg/cli/LdHeatmapCli.java": "c88f5f5176207c8915e757dc20a3972a1865b32343e7539c6dffd914960c678e",
+    "src/main/java/org/jlinalg/cli/LdHeatmapData.java": "a9ca0a295c3eada3a2f66c97b77bf63beffe90f6bebed93c193090447626f989",
+    "src/main/java/org/jlinalg/cli/LdHeatmapLikelihood.java": "ba7e9866af6bdda3230f3a1c52296e7e17d96d3c79b8a809af60e50304bf59e5",
+    "src/main/java/org/jlinalg/cli/LdHeatmapOriginal.java": "5ada41e152f7b66f2428d6fccb5cc548d924ca27cccaca0f8157462e0ef19987",
+    "src/main/java/org/jlinalg/cli/LdHeatmapSvg.java": "c161c95d27ec340c20fffeb5e56b506dfe2c90c1df13f56d64860d6f035f2c5e",
+    "src/main/resources/org/jlinalg/cli/ldheatmap-original.R": "4654f6b0ffc9ab59394e9585432b73868ea2d655de0d8d76bd2fd1c45753158e",
+    "src/test/java/org/jlinalg/cli/LdHeatmapNativeTest.java": "63a2d4bd06ca23c4ec0d14488ea272aebd684708a24cba9b2f160a707b4b6dfb",
+    "src/test/java/org/jlinalg/cli/LdHeatmapOriginalTest.java": "949635054cb29e7966b2dc4394354ebfd12dedb85c3f8975d071fd27d2b79305"
+  },
+  "packaged_class_and_driver_sha256": {
+    "org/jlinalg/cli/JLinAlgCli.class": "6e4b26e1ca759c4c81fe4e7fb05e099cd96b215ac4391972a9a931b0122ad291",
+    "org/jlinalg/cli/LdHeatmapCli.class": "b1927231f9b7ba66fab3534ff34e97698165661cee9b136d106f0001fd0c08fd",
+    "org/jlinalg/cli/LdHeatmapData$Marker.class": "792c15a8682ce149a81124851234b9fae29ec5eb287ab3f70ed3bb321d40e3fc",
+    "org/jlinalg/cli/LdHeatmapData.class": "f03b65b555593463336eda6d265065ce0f7e36733d12f25138a7665ac5afa713",
+    "org/jlinalg/cli/LdHeatmapLikelihood$Pair.class": "54731f6a506523868c98d8b4d657680b56978c2f8a5f6ee5251a5776a374d23e",
+    "org/jlinalg/cli/LdHeatmapLikelihood.class": "b6c9dc7637741965a26a06cab2215af52341be62a2814ab8858eebef16696eae",
+    "org/jlinalg/cli/LdHeatmapOriginal.class": "b02737cfe24a37e49d768fafa72562fc340564c858af2ae4742f7a765e36810f",
+    "org/jlinalg/cli/LdHeatmapSvg.class": "f5d50f0a22743ae2696260074997cb9c55b47be15320bbd07fa72e34939deed0",
+    "org/jlinalg/cli/ldheatmap-original.R": "4654f6b0ffc9ab59394e9585432b73868ea2d655de0d8d76bd2fd1c45753158e"
+  },
+  "regenerate": "Run Gradle executableJar and test --tests org.jlinalg.cli.LdHeatmap*Test. Use the paper and original comparison guides to reproduce the study and HapMap checks."
+}
