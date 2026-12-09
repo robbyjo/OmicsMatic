@@ -1,3 +1,17 @@
+# GWAS Catalog summary-statistics harmonisation
+
+250 papers · 595 named tools · 390 validated families (142 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 184 missing labels.
+
+Native Java calculates cohort reference-strand consensus from matched nonpalindromic variants. It harmonises effect estimates, confidence intervals and frequencies to the reference VCF ALT allele. The original adapter runs the pinned v1.1.12 harmoniser on aligned data or invokes its Nextflow workflow. In four released P123 analyses, 41,700,006 informative nonpalindromic records aligned to the forward reference among 50,881,151 aggregate rows. All 313 published leads matched the released tables. Separate human genotype controls from nine multiple sclerosis variants validated 410 strand and effect decisions in each implementation.
+
+**Warnings and required actions**
+
+Use one cohort and a forward-strand VCF on the same assembly with matching contigs. Supply a tabix index for a genome-wide reference. Review unresolved codes and warnings about zero frequencies, zero estimates and incomplete confidence intervals before meta-analysis. For SKIP3, restore the indicated input or runtime. For FAIL2, correct the indicated fields, reference or options and retry in a fresh directory.
+
+[Command and comparison results](../../literature/gwas-sumstats-harmoniser/README.md)
+
+---
+
 # LDheatmap regional linkage disequilibrium
 
 250 papers · 595 named tools · 389 validated families (141 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 185 missing labels.
@@ -3913,7 +3927,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | GoodpeakAnalysis | 1 | missing | Study-specific R workflow/source and statistical contracts require separate integration. |
 | GraftM | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | GSA-MiXeR | 1 | native-subset-validated | GSA-MiXeR estimates partitioned gene-set heritability and enrichment from GWAS summary statistics, LD and gene annotations. The original workflow splits summary data by chromosome, packs LD, fits baseline and full models, and runs MAGMA 1.10 competitive gene-set tests. Native Java partitions SNP heritability by gene set, reconstructs the original ST5/ST7/ST9 reports and applies P131’s exploratory and MAGMA criteria. |
-| gwas-sumstats-harmoniser | 1 | missing | Named procedure/code execution and reference-consensus rules must be distinguished; genomic coordinate conversion alone is insufficient. |
+| gwas-sumstats-harmoniser | 1 | native-subset-validated | Native Java calculates cohort reference-strand consensus from matched nonpalindromic variants. It harmonises effect estimates, confidence intervals and frequencies to the reference VCF ALT allele. The original adapter runs the pinned v1.1.12 harmoniser on aligned data or invokes its Nextflow workflow. |
 | GWAS_E2G_benchmarking | 1 | native-subset-validated | Native Java takes the benchmark's variant–prediction intersections, silver-standard gene table and matched strata as inputs. It computes variant enrichment and recall, score-threshold curves, credible-set gene linking, PoPS and distance baselines, and pooled statistics. |
 | hapCon | 1 | missing | The reported applications of hapCon await implementation and independent validation. |
 | HapNe-IBD | 1 | native-subset-validated | HapNe-IBD estimates recent effective population sizes from shared genomic segment lengths. Java prepares phased chromosome-arm genotypes and histograms, predicts segment counts and fits constant or fixed-knot demographic histories. The original Python workflow performs regularized inference, arm resampling and uncertainty estimation. |

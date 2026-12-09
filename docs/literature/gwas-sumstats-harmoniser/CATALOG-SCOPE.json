@@ -1,0 +1,79 @@
+{
+  "evidence_commit": "25f5da6855bdaa5feab0d682a5b9bb0b012b817a",
+  "evidence_sha256": {
+    "BUILD.json": "d487042a1eca0adada0b53d1f8f7a69947d0739099db43fc01126e3c4c2c9650",
+    "NATIVE.md": "a8246754acd4f51d9d5dd5d986091757fcf99df63e321a6d6097783c12e651ef"
+  },
+  "package_sha256": "a9a38e625a7d1d8362b999138f2eb1c5c6fa88238688682250a107c714454bf3",
+  "public_commands": [
+    "gwas-sumstats-harmoniser consensus",
+    "gwas-sumstats-harmoniser harmonise",
+    "gwas-sumstats-harmoniser original"
+  ],
+  "native_commands": [
+    "gwas-sumstats-harmoniser consensus",
+    "gwas-sumstats-harmoniser harmonise"
+  ],
+  "upstream_commands": [
+    "gwas-sumstats-harmoniser original"
+  ],
+  "study_evidence": {
+    "evidence_commit": "2ad0f6209084082da6afdfd949e40e0593d4c5e6",
+    "evidence_sha256": {
+      "PAPERS.md": "4040d32872928cfc79e5271416ffa59c4771428a1abf4e45d05ad7117e8ff7d5",
+      "ORIGINAL.md": "86b5c7102c08c6d0e596bef51fdf4b1bdc2f8ff7596a424d2d2a8236ba4ab307",
+      "ALLELES.md": "0227a2169101ef146618f85e5c9f2b344b05d74cbc8998066ff1633a78a638be",
+      "README.md": "38cbc8dc1f986119b4d059994903dd25d9bba35d4a6a461553c6217e9227edec",
+      "SOURCE-ROLES.json": "c904007b35812ebb290428254cd68933ba9f78a200f338437154573290bac642",
+      "ALLELE-COMPARISON.json": "cacebd465ad1d60aa7e23c76b41a1c3ac722a285b735d7c5544e4fb7b7450038",
+      "ALLELE-REFERENCES.json": "a01643628f922949cc1d5759ad6e6479a844013a9f3a97cc4c0e0d5ccae2bc59",
+      "ORIGINAL-REFERENCES.json": "71eb4e89b18ffcc957cfdf79ec48da45cdccbc2a3a9e62c4ab8119991f5fcd95",
+      "ORIGINAL-COMPARISON.json": "7b54a2c6ea27a62971b24b83bc48c95e99ed0b0cbf6fe466d60e07b6c71c8657",
+      "STUDY-REFERENCES.json": "2d20edb8bdacd344e9bf9e3edb96d3c8a2abdf6992ab4b8ff39300ac7de6b7f0",
+      "STUDY-JAPANESE-PAIR.json": "81dca3b7f14e2994fff80e8fa43238ab848734ab68d3c4ee2c4c95d4c95bfabe",
+      "STUDY-GENOMEWIDE.json": "05595f9ef710af9b747c4baf741ebdf5e5f2a263e7fa118dd972044abcd1e282",
+      "STUDY-COMPARISON.json": "941274b2b635c1ce29a7052e44b45e213c7cc9006284b95be7a279ff32d3414f",
+      "STUDY-LEADS.json": "9b7b1aadd1dbf4a71494530654a892209f535ff4358c37ae64279e52a38c5e5f"
+    },
+    "package_sha256": "a9a38e625a7d1d8362b999138f2eb1c5c6fa88238688682250a107c714454bf3"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 390,
+    "native": 142,
+    "upstream": 248,
+    "missing_labels": 184,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "6f04c3f030d92a28693a664da151f5cc87cf62d0",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P123"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 172
+  },
+  "implementation_scope": "Native Java calculates cohort reference-strand consensus from matched nonpalindromic variants. It harmonises effect estimates, confidence intervals and frequencies to the reference VCF ALT allele. The original adapter runs the pinned v1.1.12 harmoniser on aligned data or invokes its Nextflow workflow.",
+  "required_actions": "Use one cohort and a forward-strand VCF on the same assembly with matching contigs. Supply a tabix index for a genome-wide reference. Review unresolved codes and warnings about zero frequencies, zero estimates and incomplete confidence intervals before meta-analysis. For SKIP3, restore the indicated input or runtime. For FAIL2, correct the indicated fields, reference or options and retry in a fresh directory.",
+  "paper_notes": {
+    "P123": "The authors followed the GWAS Catalog reference-strand consensus procedure after lifting coordinates to hg19. They did not give the executable invocation, software version, vote threshold or initial cohort strand counts. Their public post-meta-analysis tables permit an independent check of the released allele orientations."
+  },
+  "covered_families": [
+    "gwas-sumstats-harmoniser"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

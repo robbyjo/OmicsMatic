@@ -1,3 +1,17 @@
+# GWAS Catalog summary-statistics harmonisation
+
+250 papers · 595 named tools · 390 validated families (142 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 184 missing labels.
+
+Native Java calculates cohort reference-strand consensus from matched nonpalindromic variants. It harmonises effect estimates, confidence intervals and frequencies to the reference VCF ALT allele. The original adapter runs the pinned v1.1.12 harmoniser on aligned data or invokes its Nextflow workflow. In four released P123 analyses, 41,700,006 informative nonpalindromic records aligned to the forward reference among 50,881,151 aggregate rows. All 313 published leads matched the released tables. Separate human genotype controls from nine multiple sclerosis variants validated 410 strand and effect decisions in each implementation.
+
+**Warnings and required actions**
+
+Use one cohort and a forward-strand VCF on the same assembly with matching contigs. Supply a tabix index for a genome-wide reference. Review unresolved codes and warnings about zero frequencies, zero estimates and incomplete confidence intervals before meta-analysis. For SKIP3, restore the indicated input or runtime. For FAIL2, correct the indicated fields, reference or options and retry in a fresh directory.
+
+[Command and comparison results](../../literature/gwas-sumstats-harmoniser/README.md)
+
+---
+
 # LDheatmap regional linkage disequilibrium
 
 250 papers · 595 named tools · 389 validated families (141 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 185 missing labels.

@@ -40228,17 +40228,45 @@
     "name": "gwas-sumstats-harmoniser",
     "pattern": "(?<![A-Za-z0-9_])gwas[- ]sumstats[- ]harmoni[sz]er(?![A-Za-z0-9_])",
     "role": "GWAS Catalog reference-strand and allele harmonization",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Named procedure/code execution and reference-consensus rules must be distinguished; genomic coordinate conversion alone is insufficient.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/GwasHarmoniserCli.java",
+    "coverage_note": "Native Java calculates cohort reference-strand consensus from matched nonpalindromic variants. It harmonises effect estimates, confidence intervals and frequencies to the reference VCF ALT allele. The original adapter runs the pinned v1.1.12 harmoniser on aligned data or invokes its Nextflow workflow.",
     "paper_count": 1,
     "papers": [
       "P123"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Named procedure/code execution and reference-consensus rules must be distinguished; genomic coordinate conversion alone is insufficient.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/GwasHarmoniserCli.java",
+    "implementation_scope": "Native Java calculates cohort reference-strand consensus from matched nonpalindromic variants. It harmonises effect estimates, confidence intervals and frequencies to the reference VCF ALT allele. The original adapter runs the pinned v1.1.12 harmoniser on aligned data or invokes its Nextflow workflow.",
+    "validation_note": "Use one cohort and a forward-strand VCF on the same assembly with matching contigs. Supply a tabix index for a genome-wide reference. Review unresolved codes and warnings about zero frequencies, zero estimates and incomplete confidence intervals before meta-analysis. For SKIP3, restore the indicated input or runtime. For FAIL2, correct the indicated fields, reference or options and retry in a fresh directory.",
+    "superseded_coverage_notes": [
+      "Named procedure/code execution and reference-consensus rules must be distinguished; genomic coordinate conversion alone is insufficient."
+    ],
+    "public_commands": [
+      "gwas-sumstats-harmoniser consensus",
+      "gwas-sumstats-harmoniser harmonise",
+      "gwas-sumstats-harmoniser original"
+    ],
+    "native_commands": [
+      "gwas-sumstats-harmoniser consensus",
+      "gwas-sumstats-harmoniser harmonise"
+    ],
+    "upstream_commands": [
+      "gwas-sumstats-harmoniser original"
+    ],
+    "current_qualification": "docs/literature/gwas-sumstats-harmoniser/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/gwas-sumstats-harmoniser/README.md",
+    "source_role_qualification": "docs/literature/gwas-sumstats-harmoniser/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P123": "The authors followed the GWAS Catalog reference-strand consensus procedure after lifting coordinates to hg19. They did not give the executable invocation, software version, vote threshold or initial cohort strand counts. Their public post-meta-analysis tables permit an independent check of the released allele orientations."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "re2c",
