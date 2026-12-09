@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "jar_sha256": "5c6bfc07fec233ebd2228c395a7783fd4b8eb30832e10d55b3bece61f081151c",
+  "jar_bytes": 254689656,
+  "jdk": "Eclipse Adoptium 21.0.4+7",
+  "java_release": 17,
+  "gradle": "9.7.1",
+  "hosted_actions_used": false,
+  "focused_tests": {
+    "org.jlinalg.cli.ClassicGermlineNativeTest": 8,
+    "org.jlinalg.cli.ClassicGermlineOriginalTest": 4
+  },
+  "total_tests": 12,
+  "public_commands": [
+    "germline-ibd call",
+    "germline-ibd original"
+  ],
+  "packaged_entry_checks": [
+    "Global, scoped and original help",
+    "Exact 15-column positive call including preserved padded marker count and warning",
+    "Missing PED or original executable SKIP3 and malformed phased PED FAIL2 without partial result"
+  ],
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "fac4f0ef078d80c95b2e05dae9258a8d59525a4be5ee2ac4078251728c38bf31",
+    "src/main/java/org/jlinalg/cli/ClassicGermlineCaller.java": "c12aaef06fa49307d2b3385d43e0023b9b1f2bc6465f5aeda0dd8f68884ff444",
+    "src/main/java/org/jlinalg/cli/ClassicGermlineCli.java": "c537d3e323a3a2cc4f738b3081e16d1216e6dde61cc1818593f602dea2fca7aa",
+    "src/main/java/org/jlinalg/cli/ClassicGermlineInput.java": "fab1ca0c560601907dcbbe07187f77271734b7dd5f9e70b1de28e863a91d42d8",
+    "src/main/java/org/jlinalg/cli/ClassicGermlineOriginal.java": "66935f3f15777def27ae7fa6cf9c7f9f053364d349ec611526974db8375b8922",
+    "src/test/java/org/jlinalg/cli/ClassicGermlineNativeTest.java": "3c7584d1509e8ca7f2ec8c91a86b6fda05ccef37d1c6b536554b4ce9302201bb",
+    "src/test/java/org/jlinalg/cli/ClassicGermlineOriginalTest.java": "14428086302a01a6b42e6de8b07995e088029af9ded7e22bc3bbc4f1e711bb46"
+  },
+  "packaged_class_and_driver_sha256": {
+    "org/jlinalg/cli/ClassicGermlineCaller$Settings.class": "167a4b0beb3c893c82ecbcf41c332237bea48ad37b6405a18ac80cbb68840847",
+    "org/jlinalg/cli/ClassicGermlineCaller$Slice.class": "4fd13e8b512d09b2c2181559da3cfeeda1f8808fd37b1ee4a16a318db33e7c84",
+    "org/jlinalg/cli/ClassicGermlineCaller$Unit.class": "8a6962675c7d38d928fc78f580385d89b97886dcdbfc729b1a0f59c85af87994",
+    "org/jlinalg/cli/ClassicGermlineCaller.class": "05b7d3e5852fd0fa6158c98e14f4ee109b83014a207b1d71a8459cdbb01bbf11",
+    "org/jlinalg/cli/ClassicGermlineCli.class": "5735d79d74e90b73028d58273c65d3fcca3e58a2628ec5000a50c314a017db8a",
+    "org/jlinalg/cli/ClassicGermlineInput$Marker.class": "94859a2cff3518c172bfbabc89b9dc376e952d4cef5f477f6629de248986bd0f",
+    "org/jlinalg/cli/ClassicGermlineInput$Person.class": "be1b667dc1ac71f93b70bff7bafdb842283bdb21bcd8dd27ba20adc91bf5b658",
+    "org/jlinalg/cli/ClassicGermlineInput.class": "ed3bcbf8a4dc689d9caa5b0d9fff24bc573033a41dd3e3b9f7fcc92cbe66056c",
+    "org/jlinalg/cli/ClassicGermlineOriginal.class": "58f7169336a9a727424ba879686ab6e513ba717d9a49e2f990d85a4ae2ced9f1",
+    "org/jlinalg/cli/JLinAlgCli.class": "cbc9aab86fe0d1e17cb0546388287185d17f8238102ede5b70299b854622312f"
+  },
+  "regenerate": "Gradle test --tests org.jlinalg.cli.ClassicGermline*Test executableJar; the study and upstream scripts qualify the packaged commands."
+}
