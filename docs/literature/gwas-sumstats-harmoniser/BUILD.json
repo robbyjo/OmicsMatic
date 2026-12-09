@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "jar_sha256": "a9a38e625a7d1d8362b999138f2eb1c5c6fa88238688682250a107c714454bf3",
+  "jar_bytes": 254608518,
+  "jdk": "Eclipse Adoptium 21.0.4+7",
+  "java_release": 17,
+  "gradle": "9.7.1",
+  "hosted_actions_used": false,
+  "focused_tests": {
+    "org.jlinalg.cli.GwasHarmoniserNativeTest": 8,
+    "org.jlinalg.cli.GwasHarmoniserOriginalTest": 3
+  },
+  "total_tests": 11,
+  "public_commands": [
+    "gwas-sumstats-harmoniser consensus",
+    "gwas-sumstats-harmoniser harmonise",
+    "gwas-sumstats-harmoniser original"
+  ],
+  "packaged_entry_checks": [
+    "Global CLI help, harmoniser help and original runtime help",
+    "Full consensus and row-level forward/reverse decisions",
+    "Allele-frequency inference, source IDs and transformed effects",
+    "SKIP3 missing input and FAIL2 invalid threshold with warnings"
+  ],
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/GwasHarmoniserCli.java": "218f31e3cbccf1776dfc0b2d0c1eaec9846f27d5f3fe0da383df20f3aa13a39e",
+    "src/main/java/org/jlinalg/cli/GwasHarmoniserOriginal.java": "ff2dd5876ff350feb412b561cb13b1d165d3c1c1b40c7b2898890b8a11944ca5",
+    "src/main/java/org/jlinalg/cli/GwasHarmoniserPolicy.java": "222921a8158aebda0e13d7a90e721da20533b1a60b9e09895d567c7756c069eb",
+    "src/main/java/org/jlinalg/cli/GwasHarmoniserReference.java": "5667c89e1daa3fafd7a07f364edaeb5968e739493313fcfc39d7f7f8d793d88a",
+    "src/main/java/org/jlinalg/cli/GwasHarmoniserTable.java": "8664c186bf3c8ff157381d030e4e0395f56f77477088ecdc992bb1f02b9547da",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "6439f8b4ce2875e929e7e73e18ed58ddba250ce26582df3ab305665068d70161",
+    "src/main/resources/org/jlinalg/cli/gwas-harmoniser-original.py": "11a1caa512d33e2a73cf1827a871bfa284153052b71ee69254b562f0d1628100",
+    "src/test/java/org/jlinalg/cli/GwasHarmoniserNativeTest.java": "3e6e66117dd59ce193900a39f460d5bdde547160ac92796404349a684d6bc021",
+    "src/test/java/org/jlinalg/cli/GwasHarmoniserOriginalTest.java": "7dddbbf9cea708e4e369dcc76e299a0bde23049be6c3670961681aa9e35b752f"
+  },
+  "packaged_class_and_driver_sha256": {
+    "org/jlinalg/cli/GwasHarmoniserCli.class": "2d37ea2503caa7c07756c2a6c733776064f3263a553a5542304f78da7935b367",
+    "org/jlinalg/cli/GwasHarmoniserOriginal.class": "935817e30dd92f7608e5444e50add68020ea5d8cca0c2363eb3748e1551bdcf1",
+    "org/jlinalg/cli/GwasHarmoniserPolicy$Counts.class": "96ff760bd0564684b5444794b1945974337dc51449933c81a9a07f7e9625b3cd",
+    "org/jlinalg/cli/GwasHarmoniserPolicy$Outcome.class": "12b2dddec71081d6dffa0599a21c84fb98e8170bd0eb0648984e1bbfcce7b762",
+    "org/jlinalg/cli/GwasHarmoniserPolicy.class": "f8ef823fea39432b91bb5949017bc55eb7ad516827e6612f4f9e97cc907f8e16",
+    "org/jlinalg/cli/GwasHarmoniserReference$Contig.class": "6b5d9f404a42087cec4ecea703da51fd07b2b90ab40bf2d5c7d3ddeff404f3cc",
+    "org/jlinalg/cli/GwasHarmoniserReference$Match.class": "610f1512dd8e42423dcbb5264bb3dc811e62aa081f1c54a7d897f5e326b01a76",
+    "org/jlinalg/cli/GwasHarmoniserReference$Record.class": "36199dc6e708ef5f6e9ea360e6611520bdbd45e26afc037ea271721afb758f22",
+    "org/jlinalg/cli/GwasHarmoniserReference$Variant.class": "8cd8f04b277990c953fb6716ba56940591c45f6e420eaf203b6c3c57f345fbf1",
+    "org/jlinalg/cli/GwasHarmoniserReference.class": "5e636ce353a5c362d10c506af65ef7b8a0e9c7060e8849eb73b2af1996b27e28",
+    "org/jlinalg/cli/GwasHarmoniserTable$Sample.class": "9df3a71f3b07f05e3e7732216cb8a7ffb02714099d5eb6894a96d4b0156da943",
+    "org/jlinalg/cli/GwasHarmoniserTable$Visitor.class": "99187ad20eee1100879c39542dbdfa33936ae938edb883081c17bc0ef6ed8d5d",
+    "org/jlinalg/cli/GwasHarmoniserTable.class": "c2b768fc604aab436e26286f4906d877ea2664a0d96d2b28c6d13550cd724cfc",
+    "org/jlinalg/cli/JLinAlgCli.class": "dc52c9e411518be615316de1f204652a036ecb445463b67d2739116caf804203",
+    "org/jlinalg/cli/gwas-harmoniser-original.py": "11a1caa512d33e2a73cf1827a871bfa284153052b71ee69254b562f0d1628100"
+  },
+  "regenerate": "Run Gradle test --tests org.jlinalg.cli.GwasHarmoniser*Test and executableJar. Reproduce the source and study-data comparisons using the family guides."
+}
