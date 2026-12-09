@@ -1,3 +1,17 @@
+# SNPTEST genotype-probability association in Alzheimer’s disease
+
+250 papers · 595 named tools · 398 validated families (149 native, 249 upstream) · 3,024 of 3,024 uses reviewed · 176 missing labels.
+
+Native Java fits additive case/control association using all three genotype probabilities and the observed likelihood. It reports per-B-allele effects, standard errors and likelihood-ratio tests for the common effect, a binary-carrier interaction and the joint model, with per-variant complete-case and rank checks. Java agreed with independent R fits on 128 observed human variants in 503 public 1000 Genomes samples using a synthetic outcome. Direct probability-mixture optimization checked additive and interaction terms on 955 complete simulated samples. All 60 published lead-stratum associations were matched in the public summary comparison. Individual-level Alzheimer cohort replay remains unavailable.
+
+**Warnings and required actions**
+
+Check genotype and phenotype coding, allele order, exclusions and carrier counts in sample-qc.tsv. A nonregular null score, separation or rank deficiency can leave genetic estimates unavailable. Read WARNINGS.md and preserve NA rows. The original Oxford launcher requires a user-supplied authorized SNPTEST 2.5.6 installation. Original execution remains skipped pending license acceptance. Restore absent inputs or runtime for SKIP3 and correct malformed inputs for FAIL2.
+
+[Command and comparison results](../../literature/snptest/NATIVE.md)
+
+---
+
 # ARACNe pancreatic regulatory-network inference
 
 250 papers · 595 named tools · 397 validated families (148 native, 249 upstream) · 3,024 of 3,024 uses reviewed · 177 missing labels.
@@ -4122,7 +4136,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | ShortRead | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
 | SingleM | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | SkyPilot | 1 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
-| SNPTEST | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| SNPTEST | 1 | native-subset-validated | Native Java fits additive case/control association using all three genotype probabilities and the observed likelihood. It reports per-B-allele effects, standard errors and likelihood-ratio tests for the common effect, a binary-carrier interaction and the joint model, with per-variant complete-case and rank checks. |
 | SpaGE | 1 | native-subset-validated | SpaGE predicts the expression of unmeasured genes in spatial cells from a normalized single-cell RNA reference. Java supports principal-vector prediction, leave-one-gene-out refits, clock-matrix assembly and per-gene evaluation. The original command runs upstream Python. |
 | Sparse marginal epistasis (SME) | 1 | missing | Annotation mask, variance-component model, stochastic traces/shared random vectors and one-sided test require distinct implementation and calibration. |
 | Spectronaut | 1 | missing | No equivalent workflow identified in the current source inventory. |

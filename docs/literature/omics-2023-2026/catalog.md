@@ -1,3 +1,17 @@
+# SNPTEST genotype-probability association in Alzheimer’s disease
+
+250 papers · 595 named tools · 398 validated families (149 native, 249 upstream) · 3,024 of 3,024 uses reviewed · 176 missing labels.
+
+Native Java fits additive case/control association using all three genotype probabilities and the observed likelihood. It reports per-B-allele effects, standard errors and likelihood-ratio tests for the common effect, a binary-carrier interaction and the joint model, with per-variant complete-case and rank checks. Java agreed with independent R fits on 128 observed human variants in 503 public 1000 Genomes samples using a synthetic outcome. Direct probability-mixture optimization checked additive and interaction terms on 955 complete simulated samples. All 60 published lead-stratum associations were matched in the public summary comparison. Individual-level Alzheimer cohort replay remains unavailable.
+
+**Warnings and required actions**
+
+Check genotype and phenotype coding, allele order, exclusions and carrier counts in sample-qc.tsv. A nonregular null score, separation or rank deficiency can leave genetic estimates unavailable. Read WARNINGS.md and preserve NA rows. The original Oxford launcher requires a user-supplied authorized SNPTEST 2.5.6 installation. Original execution remains skipped pending license acceptance. Restore absent inputs or runtime for SKIP3 and correct malformed inputs for FAIL2.
+
+[Command and comparison results](../../literature/snptest/NATIVE.md)
+
+---
+
 # ARACNe pancreatic regulatory-network inference
 
 250 papers · 595 named tools · 397 validated families (148 native, 249 upstream) · 3,024 of 3,024 uses reviewed · 177 missing labels.

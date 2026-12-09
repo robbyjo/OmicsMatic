@@ -1,0 +1,86 @@
+{
+  "evidence_commit": "337c0a2480e156f9cd50eb3ed92e3f0a21d29fa3",
+  "evidence_sha256": {
+    "BUILD.json": "7738d2fe413af379c57fba5bbef84624eca98ff43ef5ee65fa9bcd5640ff15a2"
+  },
+  "package_sha256": "277d2304a0502a6f2bfe0612fb9822f74ac0bce8dd2d55935eb1e111474dc6f6",
+  "public_commands": [
+    "snptest newml",
+    "snptest newml-original",
+    "snptest expected-original",
+    "snptest score-original",
+    "snptest ml-original"
+  ],
+  "native_commands": [
+    "snptest newml"
+  ],
+  "upstream_commands": [
+    "snptest newml-original",
+    "snptest expected-original",
+    "snptest score-original",
+    "snptest ml-original"
+  ],
+  "study_evidence": {
+    "evidence_commit": "337c0a2480e156f9cd50eb3ed92e3f0a21d29fa3",
+    "evidence_sha256": {
+      "NATIVE.md": "dc0968534047e22b532965f0fbb28746c78924fbc97e38bc17ba6c428ee4c1bf",
+      "ORIGINAL.md": "2751a15e488a64761dfa3a27e70b366367c699910b1a792515d20ff21d76ffa8",
+      "PAPERS.md": "ca93b20db5df6f9fa3c4c4f6ff1ab169947e4633a9a4cc668a346f7f5fb7a1f3",
+      "STUDY-ANALYSIS.md": "928f9c176567b3c422f79a3fd1da7dcc6949db79b3d4396f499574c8ad09dfc3",
+      "PUBLIC-SUMMARIES.md": "54df8ea71dcb8bbaf563daa5b7928a0f1fdf5c8629d6a883327bbe3001de24e0",
+      "PROBABILITY.md": "cc66a0d36494b8359a5c0fdd83a51b378dcbda1a1131203cb210490c5f5386a2",
+      "SOURCE-ROLES.json": "cd24511b59665f659d94e481d6105111dd7a77d213a1bcfe9988c4ef2769e326",
+      "STUDY-COHORTS.json": "3789156604b5945b6de8921d63314c4c674272cbe6620182f782152ed221637f",
+      "STUDY-REFERENCES.json": "3ac5d50dea86bc70135f83df93730c24e165d6743d4de54a434078333fe24a2c",
+      "SUMMARY-REFERENCES.json": "7890084813cf2c98661ce443cb2b6d9e55054088f7a4bba6cfd23b835bd6c37b",
+      "STUDY-FORESTS.json": "ea62a8adf3600d3a2e0a1be564f04f2654f311a1c00a6bdbbc58c7ba7018cac6",
+      "SUMMARY-COMPARISON.json": "1837e4d849b5509928fc6e68b34a78be5ada4a51cd505ef18505ffe7c7b42a0b",
+      "HUMAN-NATIVE.json": "c09d4785910c9bc5d9231c375b0980dea4c59db08e9c859011ead4d10ddf7eda",
+      "PROBABILITY-COMPARISON.json": "31bd23e3c564ea01d48493965b9a4e182c6126bb2497cb8853a185e28fe11042"
+    },
+    "package_sha256": "277d2304a0502a6f2bfe0612fb9822f74ac0bce8dd2d55935eb1e111474dc6f6",
+    "paper_role_commit": "b2564670ca7f1bab0314b937dbeb587f06352231",
+    "public_summary_commit": "7c2bd344ccab7483cee12b5ffe1420d935bf80c3"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 398,
+    "native": 149,
+    "upstream": 249,
+    "missing_labels": 176,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "11caa9dcd07dd355d5d5fed1899d362f6e231fbf",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P107"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 164
+  },
+  "implementation_scope": "Native Java fits additive case/control association using all three genotype probabilities and the observed likelihood. It reports per-B-allele effects, standard errors and likelihood-ratio tests for the common effect, a binary-carrier interaction and the joint model, with per-variant complete-case and rank checks.",
+  "original_execution_status": "skipped pending private Oxford license acceptance; no original numerical execution credited",
+  "historical_participant_level_replay": false,
+  "required_actions": "Check genotype and phenotype coding, allele order, exclusions and carrier counts in sample-qc.tsv. A nonregular null score, separation or rank deficiency can leave genetic estimates unavailable. Read WARNINGS.md and preserve NA rows. The original Oxford launcher requires a user-supplied authorized SNPTEST 2.5.6 installation. Original execution remains skipped pending license acceptance. Restore absent inputs or runtime for SKIP3 and correct malformed inputs for FAIL2.",
+  "paper_notes": {
+    "P107": "SNPTEST 2.5.6 used newml genotype probabilities in EADI and Bonn and in selected EADB-TOPMed strata. EADB-TOPMed used PLINK2 for APOE2 strata and SNPTEST for the APOE4 carrier interaction. Its deposited command requests age, sex, genotyping center and 20 PCs. Other cohorts have separate engines and covariates."
+  },
+  "covered_families": [
+    "snptest"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

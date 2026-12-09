@@ -40003,19 +40003,51 @@
     "name": "SNPTEST",
     "pattern": "(?<![A-Za-z0-9_])(?:SNPTEST)(?![A-Za-z0-9_])",
     "role": "Genotype association testing",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SnptestCli.java",
+    "coverage_note": "Native Java fits additive case/control association using all three genotype probabilities and the observed likelihood. It reports per-B-allele effects, standard errors and likelihood-ratio tests for the common effect, a binary-carrier interaction and the joint model, with per-variant complete-case and rank checks.",
     "paper_count": 1,
     "papers": [
       "P107"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
-    "source_role_qualification": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 1
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SnptestCli.java",
+    "implementation_scope": "Native Java fits additive case/control association using all three genotype probabilities and the observed likelihood. It reports per-B-allele effects, standard errors and likelihood-ratio tests for the common effect, a binary-carrier interaction and the joint model, with per-variant complete-case and rank checks.",
+    "validation_note": "Check genotype and phenotype coding, allele order, exclusions and carrier counts in sample-qc.tsv. A nonregular null score, separation or rank deficiency can leave genetic estimates unavailable. Read WARNINGS.md and preserve NA rows. The original Oxford launcher requires a user-supplied authorized SNPTEST 2.5.6 installation. Original execution remains skipped pending license acceptance. Restore absent inputs or runtime for SKIP3 and correct malformed inputs for FAIL2.",
+    "source_role_qualification": "docs/literature/snptest/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "superseded_coverage_notes": [
+      "Additional software identified during full-text/code-link completeness review; integration and independent validation pending."
+    ],
+    "public_commands": [
+      "snptest newml",
+      "snptest newml-original",
+      "snptest expected-original",
+      "snptest score-original",
+      "snptest ml-original"
+    ],
+    "native_commands": [
+      "snptest newml"
+    ],
+    "upstream_commands": [
+      "snptest newml-original",
+      "snptest expected-original",
+      "snptest score-original",
+      "snptest ml-original"
+    ],
+    "current_qualification": "docs/literature/snptest/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/snptest/NATIVE.md",
+    "paper_role_coverage": {
+      "P107": "SNPTEST 2.5.6 used newml genotype probabilities in EADI and Bonn and in selected EADB-TOPMed strata. EADB-TOPMed used PLINK2 for APOE2 strata and SNPTEST for the APOE4 carrier interaction. Its deposited command requests age, sex, genotyping center and 20 PCs. Other cohorts have separate engines and covariates."
+    },
+    "new_scoped_integration_credit": 1,
+    "original_execution_status": "skipped pending private Oxford license acceptance; no original numerical execution credited",
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "isotwas",
