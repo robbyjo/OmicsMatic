@@ -1,0 +1,261 @@
+{
+  "status": "Original adapter comparisons passed; native AP shows different scores on these inputs.",
+  "preparation": {
+    "source_rows": 31228,
+    "excluded_nonunique_or_blank_rows": 0,
+    "epithelial_sample_columns": 242,
+    "batch_sheet_samples": 366,
+    "all_series_samples": 401,
+    "all_series_subjects": 232,
+    "epithelial_subjects": 232,
+    "epithelial_profiles_by_group": {
+      "IPMN": 19,
+      "PanIN": 26,
+      "Primary": 197
+    },
+    "minimum_library_size": 6185833.9629539093,
+    "maximum_library_size": 31982667.388635363,
+    "after_detection": 16218,
+    "distinct_rank_eligible": 6414,
+    "eligible_table1_regulators": 613,
+    "tested_regulators": 64,
+    "tested_genes": 2112,
+    "ordered_nonself_pairs": 135104,
+    "selected_regulators_in_deposit": 60,
+    "selected_gene_targets_in_deposit": 2112,
+    "deposited_regulators": 2211,
+    "deposited_distinct_targets": 21754,
+    "deposited_edges": 263085,
+    "deposited_regulons_over50": 2209,
+    "minimum_selected_gap": 1.0235525031987436e-06,
+    "R": "4.6.2",
+    "DESeq2": "1.52.0",
+    "method": ">=10 estimated counts in >=25% of at least one epithelial group; round to integer, DESeq2 default ratio size factors, blind VST. Require minimum within-gene rank gap >1e-6. First 64 eligible regulators in ST1, next 2,048 eligible genes by descending MAD with radix symbol tie breaking. All 242 public epithelial profiles used. Clinical treatment history unavailable."
+  },
+  "original": {
+    "jar_sha256": "7fefa7ff7b908decfba46a0c1517f709cb1a7494b287afab85d7da758f2da5d1",
+    "java_version": "openjdk version \"1.8.0_514\"\nOpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)\nOpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)",
+    "expression_sha256": "718d618737ed50d260b6456e4aaf37d0d7dbe915c65f2225a13558b9ce94d2e1",
+    "regulators_sha256": "2bf8816e4edd6fbddbfdb084cabb9883d4cefca67bbeb5abe48360e1cbed1e9a",
+    "mi_pvalue": 1e-08,
+    "calibration_seed": 1,
+    "mi_threshold_nats": 0.11836691341803966,
+    "threshold_file": "miThreshold_p1E-8_samples242.txt",
+    "threshold_sha256": "a19a27fbbaf697bdfa0fc97d198245ca3248ab857b7477397a257d98bcbcdd01",
+    "single_networks": [
+      {
+        "mode": "dpi",
+        "network_sha256": "e2485eaf799930375742490ee7aa1290d33bbc46f77a778c1b00c880290c6e3a"
+      },
+      {
+        "mode": "no-dpi",
+        "network_sha256": "e2485eaf799930375742490ee7aa1290d33bbc46f77a778c1b00c880290c6e3a"
+      }
+    ],
+    "seed_start": 1,
+    "seed_end": 100,
+    "bootstraps": 100,
+    "threads_per_process": 1,
+    "bootstrap_workers": 4,
+    "consolidation": "original default Poisson threshold 0.05 with Bonferroni",
+    "consensus_sha256": "855be642c0a0a2fc23e6ffb973509168df52bd4e8f1eb3ae0c3bf17a1cde67e0"
+  },
+  "packaged": {
+    "candidate_sha256": "40440e1467d5faa997b645f33bbd0e3ad8d292de7a4de8caeab6050c2980c37d",
+    "calibration_sha256": "a19a27fbbaf697bdfa0fc97d198245ca3248ab857b7477397a257d98bcbcdd01",
+    "modes": {
+      "native-dpi": "b565eea23462ae0f36a4c9a6816ea1415d2af225c3a3184c7f6f1d94692343ed",
+      "native-no-dpi": "b565eea23462ae0f36a4c9a6816ea1415d2af225c3a3184c7f6f1d94692343ed",
+      "native-prune-original": "ee38fb9911db3a07c002454249d0255fea0a57ffb81626a98e0b6a12f1e016f8",
+      "original-dpi": "e2485eaf799930375742490ee7aa1290d33bbc46f77a778c1b00c880290c6e3a",
+      "original-no-dpi": "e2485eaf799930375742490ee7aa1290d33bbc46f77a778c1b00c880290c6e3a",
+      "original-consensus": "855be642c0a0a2fc23e6ffb973509168df52bd4e8f1eb3ae0c3bf17a1cde67e0"
+    }
+  },
+  "comparisons": {
+    "original_single_vs_adapter": {
+      "reference_edges": 8,
+      "comparison_edges": 8,
+      "shared_edges": 8,
+      "comparison_only": 0,
+      "reference_only": 0,
+      "max_abs_mi": 0
+    },
+    "original_unpruned_vs_adapter": {
+      "reference_edges": 8,
+      "comparison_edges": 8,
+      "shared_edges": 8,
+      "comparison_only": 0,
+      "reference_only": 0,
+      "max_abs_mi": 0
+    },
+    "original_consensus_vs_adapter": {
+      "reference_edges": 2930,
+      "comparison_edges": 2930,
+      "shared_edges": 2930,
+      "comparison_only": 0,
+      "reference_only": 0,
+      "max_abs_mi": 0,
+      "max_abs_pvalue": 0
+    },
+    "primary_original_vs_native": {
+      "reference_edges": 8,
+      "comparison_edges": 0,
+      "shared_edges": 0,
+      "comparison_only": 0,
+      "reference_only": 8,
+      "max_abs_mi": null
+    },
+    "primary_original_unpruned_vs_native": {
+      "reference_edges": 8,
+      "comparison_edges": 0,
+      "shared_edges": 0,
+      "comparison_only": 0,
+      "reference_only": 8,
+      "max_abs_mi": null
+    },
+    "primary_native_pruning_of_original_candidates": {
+      "reference_edges": 8,
+      "comparison_edges": 8,
+      "shared_edges": 8,
+      "comparison_only": 0,
+      "reference_only": 0,
+      "max_abs_mi": 0
+    },
+    "diagnostic_original_vs_native": {
+      "reference_edges": 1706,
+      "comparison_edges": 630,
+      "shared_edges": 437,
+      "comparison_only": 193,
+      "reference_only": 1269,
+      "max_abs_mi": 0.071571571186731575
+    },
+    "diagnostic_original_unpruned_vs_native": {
+      "reference_edges": 1722,
+      "comparison_edges": 633,
+      "shared_edges": 442,
+      "comparison_only": 191,
+      "reference_only": 1280,
+      "max_abs_mi": 0.071571571186731575
+    },
+    "diagnostic_native_pruning_of_original_candidates": {
+      "reference_edges": 1706,
+      "comparison_edges": 1706,
+      "shared_edges": 1706,
+      "comparison_only": 0,
+      "reference_only": 0,
+      "max_abs_mi": 0
+    }
+  },
+  "published_regulon_membership": {
+    "primary_direct_single": {
+      "possible_pairs": 135104,
+      "published_edges": 894,
+      "returned_edges": 8,
+      "shared": 8,
+      "fraction_of_published": 0.008948545861297539,
+      "fraction_of_returned": 1,
+      "regulators_with_published_edges": 60,
+      "regulators_with_returned_edges": 4,
+      "expected_shared_given_returned_degree": 0.15490288962576979,
+      "randomization_draws": 9999,
+      "randomization_seed": 2714,
+      "randomization_mean": 0.14791479147914791,
+      "randomization_95pct": [0, 1],
+      "randomization_one_sided_p": 0.0001
+    },
+    "primary_direct_consensus": {
+      "possible_pairs": 135104,
+      "published_edges": 894,
+      "returned_edges": 2930,
+      "shared": 770,
+      "fraction_of_published": 0.86129753914988816,
+      "fraction_of_returned": 0.26279863481228671,
+      "regulators_with_published_edges": 60,
+      "regulators_with_returned_edges": 64,
+      "expected_shared_given_returned_degree": 28.32591189009948,
+      "randomization_draws": 9999,
+      "randomization_seed": 2714,
+      "randomization_mean": 28.277527752775278,
+      "randomization_95pct": [19, 39],
+      "randomization_one_sided_p": 0.0001
+    },
+    "primary_native_single": {
+      "possible_pairs": 135104,
+      "published_edges": 894,
+      "returned_edges": 0,
+      "shared": 0,
+      "fraction_of_published": 0,
+      "fraction_of_returned": null,
+      "regulators_with_published_edges": 60,
+      "regulators_with_returned_edges": 0,
+      "expected_shared_given_returned_degree": 0,
+      "randomization_draws": 9999,
+      "randomization_seed": 2714,
+      "randomization_mean": 0,
+      "randomization_95pct": [0, 0],
+      "randomization_one_sided_p": 1
+    },
+    "diagnostic_direct_single": {
+      "possible_pairs": 135104,
+      "published_edges": 894,
+      "returned_edges": 1706,
+      "shared": 363,
+      "fraction_of_published": 0.40604026845637586,
+      "fraction_of_returned": 0.21277842907385697,
+      "regulators_with_published_edges": 60,
+      "regulators_with_returned_edges": 64,
+      "expected_shared_given_returned_degree": 17.197063003315964,
+      "randomization_draws": 9999,
+      "randomization_seed": 2714,
+      "randomization_mean": 17.176317631763176,
+      "randomization_95pct": [10, 25],
+      "randomization_one_sided_p": 0.0001
+    },
+    "diagnostic_native_single": {
+      "possible_pairs": 135104,
+      "published_edges": 894,
+      "returned_edges": 630,
+      "shared": 126,
+      "fraction_of_published": 0.14093959731543623,
+      "fraction_of_returned": 0.20000000000000001,
+      "regulators_with_published_edges": 60,
+      "regulators_with_returned_edges": 62,
+      "expected_shared_given_returned_degree": 7.2515395547134061,
+      "randomization_draws": 9999,
+      "randomization_seed": 2714,
+      "randomization_mean": 7.2197219721972195,
+      "randomization_95pct": [3, 13],
+      "randomization_one_sided_p": 0.0001
+    }
+  },
+  "diagnostic_absolute_cutoffs_nats": [0, 0.040000000000000001],
+  "diagnostic_raw_original": 1722,
+  "diagnostic_raw_native": 633,
+  "diagnostic_zero_cutoff_scores": {
+    "pairs": 135104,
+    "pearson": 0.73088391287854748,
+    "spearman": 0.90912227522110045,
+    "max_abs_diff": 0.12605609446018312,
+    "median_abs_diff": 2.8449465006019636e-16,
+    "original_range": [3.4151061535148131e-05, 0.15818074099211454],
+    "native_range": [3.4151061535025833e-05, 0.11760053429805181],
+    "original_against_published": {
+      "roc_auc": 0.89812239141737038,
+      "average_precision": 0.25233160403083127,
+      "null_prevalence": 0.0066171245855045002
+    },
+    "native_against_published": {
+      "roc_auc": 0.75973166447386953,
+      "average_precision": 0.092410676402848863,
+      "null_prevalence": 0.0066171245855045002
+    }
+  },
+  "diagnostic_unpruned_original_reciprocals": {
+    "pairs": 25,
+    "distinct": 4,
+    "max_abs_diff": 1.7763568394002505e-15
+  },
+  "published_panel_sha256": "3111f1fbdec35379b0f8850b2fa1e304be8a5fe297187d36b9bddaad86cc5cf2",
+  "interpretation": "Published edge membership is based on the version-2 processed regulon; no raw original MI or bootstrap edge files are deposited. The remaining potential pairs are unlabeled. No individual-patient predictions."
+}

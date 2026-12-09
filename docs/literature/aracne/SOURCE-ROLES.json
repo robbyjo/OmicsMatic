@@ -1,0 +1,86 @@
+{
+  "papers": {
+    "P134": {
+      "primary": {
+        "paragraph": 43,
+        "section": "Methods / Single-cell analysis",
+        "sha256": "597ca34ec0420567f98969bbfd3711b528ebde384343b37aadc4b3b0dc3a7d22",
+        "index": 43
+      }
+    }
+  },
+  "screened": 250,
+  "pattern": "\\bARACNe\\b|\\bARACNe[-\u2013\u2010 ]AP\\b|algorithm for (?:the )?reconstruction of accurate (?:cellular|regulatory) networks",
+  "includes_reference_sections": true,
+  "fixed_xml_set_sha256": "83edef8adbcc8b2b996bf7a1d45e508c38b868713dae9b8073faaf958f61d55f",
+  "full_text_candidates": [
+    "P134"
+  ],
+  "indexed_paragraphs": {
+    "P134": [
+      {
+        "paragraph": 6,
+        "section": "Main",
+        "sha256": "e033ab4b0282e72d45d91f0ec99295048593eda9e8111411c24377c2a37620a5"
+      },
+      {
+        "paragraph": 9,
+        "section": "Results / The transcriptional states of PDA",
+        "sha256": "f611ddb56a59c10309d9a6bc4f6e360cec632debf47d211fab7ac1bd397574b2"
+      },
+      {
+        "paragraph": 43,
+        "section": "Methods / Single-cell analysis",
+        "sha256": "597ca34ec0420567f98969bbfd3711b528ebde384343b37aadc4b3b0dc3a7d22"
+      }
+    ]
+  },
+  "ledger_sha256": {
+    "P134": [
+      "597ca34ec0420567f98969bbfd3711b528ebde384343b37aadc4b3b0dc3a7d22"
+    ]
+  },
+  "direct_use": [
+    "P134"
+  ],
+  "pmcid": "PMC13553295",
+  "doi": "10.1038/s41588-026-02714-8",
+  "reported_software_build": null,
+  "roles": {
+    "new_bulk": [
+      "CUMC",
+      "ICGC",
+      "UNC"
+    ],
+    "reused_bulk": [
+      "TCGA"
+    ],
+    "new_single_cell": "Elyada, 500 random malignant cells of 1,856 from 6 patients",
+    "separate_single_nucleus": "A Hwang-specific ARACNe network was built for snRNA-seq",
+    "bulk_parameters": {
+      "bootstraps": 100,
+      "mi_pvalue": 1e-08,
+      "adjustment": "multiple hypotheses; exact bulk correction stage unspecified"
+    },
+    "scNET_parameters": {
+      "bootstraps": 100,
+      "mi_pvalue": 1e-08,
+      "adjustment": "Bonferroni",
+      "expression": "log2CPM",
+      "sampled_cell_ids": null
+    },
+    "activity_step": "506 of 1,835 regulators had >50 scNET targets. Other activities used four bulk networks; prune regulons to 50 before metaVIPER."
+  },
+  "source_roles": {
+    "paper_XML": "Main Results and Methods and ref. 30 identify the CUMC source.",
+    "MOESM1_pp2_4": "Direct bulk inference, TCGA re-use, Elyada parameter details, and separate Hwang snRNA analysis.",
+    "MOESM2_p1": "Reporting Summary confirms CUMC/ICGC/UNC direct and TCGA re-use.",
+    "ref30": "Curiel-Garcia et al., bioRxiv 2025 revision, DOI 10.1101/2023.03.19.533333; explicitly identifies Figshare v2 for the CUMC-E interactome.",
+    "method_refs": [
+      "10.1038/ng1532",
+      "10.1186/1471-2105-7-S1-S7",
+      "10.1093/bioinformatics/btw216"
+    ],
+    "TCGA": "aracne.networks data 1.14.0; the package version does not identify the ARACNe-AP executable."
+  }
+}
