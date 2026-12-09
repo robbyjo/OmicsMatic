@@ -1,0 +1,84 @@
+{
+  "evidence_commit": "04c02151e9172afdfac50e8bdd27d04de1359d3a",
+  "evidence_sha256": {
+    "README.md": "7fc9e04dc4c01d89ee62ef40828e40472d95117f9342fe7d58c27f0291b91e9b",
+    "NATIVE.md": "56a2354144bd5597f8e347f28cadb2ee6a3f07820deab3c7bb4403e0fc7c8e8d",
+    "ORIGINAL.md": "c238fa0e6e6cc7860c277bf744ae4e7a4fd6e258b31471783487910314ee00db",
+    "POSTERIOR.md": "5435addde685089cc6693186b5fa1e5ba83d9d0a2d15ffc832902684d5f461d4",
+    "BUILD.json": "64d09358bb3b7ca79a50ec37bb9d0739cabcb360e260ef67e58a366026cfcd2d",
+    "ORIGINAL-COMPARISON.json": "c7cb1e3348fbf51099063c6a464661e20cc6658261e1af9f818a2523ab693695",
+    "POSTERIOR-COMPARISON.json": "9b8cb1300d608ae4f8e3379c2b13474c7c800d4cd3c16d725bda067c10bc85c0",
+    "SOURCE-ROLES.json": "ed87018ff96dfbf13c7128a8d26bc01330e0d5e5a516b92a66a0d78a88f41b56"
+  },
+  "package_sha256": "7cea6a841e059c6bdc9ea10c0d4b4e08b832f177c6096de71cbe2fd1616f8bca",
+  "public_commands": [
+    "contammix counts",
+    "contammix estimate",
+    "contammix original"
+  ],
+  "native_commands": [
+    "contammix counts",
+    "contammix estimate"
+  ],
+  "upstream_commands": [
+    "contammix original"
+  ],
+  "verified_releases": {
+    "1.0-10": "1aaa48d26d3b8382b72c856091f7da4292e04c0f",
+    "1.0-11": "46c2b9c9fa82c2507f2b084f0b37d862a0825f4b"
+  },
+  "study_evidence": {
+    "evidence_commit": "386a5789d6a62e61c7111b1975d1c5ff0049e6d4",
+    "evidence_sha256": {
+      "PAPERS.md": "0a55b6403a547c56a2c5c2379f8e4c245ec5f8259c45a8a89eba08b4b8f01041",
+      "ORIGINAL.md": "e5648b7b30b522a08a4f95d51972306d23547f35460938c0048a007a8eba27a6",
+      "STUDY-AUTHOR-AGGREGATES.json": "8a6042029ab6c81064da4a03c070cf10f7eb683a969ecfd29c11786596cdfddd",
+      "STUDY-REFERENCES.json": "82d2ac3cedc323c117179d58b1ba20322cc912e22230bfae48fe23662fe55e45",
+      "P045-ORIGINAL-CONTROL.json": "6e7b87fcac3671413d60799416942d5149462bf68b04ccd02fdf0afb776db596",
+      "STUDY-EMPIRICAL.json": "c1d4e58dc9d7c05a8126d2bae4efac3f9318204b55bb28d7167f7fd14dc7d896",
+      "STUDY-RETENTION.json": "c7361916e4855c0861a95a23eb557260d6947416861b73cfa3ec1e04692fd786"
+    },
+    "package_sha256": "7cea6a841e059c6bdc9ea10c0d4b4e08b832f177c6096de71cbe2fd1616f8bca"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 388,
+    "native": 140,
+    "upstream": 248,
+    "missing_labels": 186,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "ae4094e5ea19ecd71362d0223b03af3589fc49de",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P045",
+    "P071"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 174
+  },
+  "implementation_scope": "Native Java compares each mitochondrial read with the aligned sample consensus and candidate genomes, estimates error at invariant sites, and samples authentic and contaminating read fractions with credible intervals and convergence diagnostics. The original adapter runs contamMix 1.0-10 or 1.0-11.",
+  "required_actions": "For SKIP3, restore the mitochondrial SAM/BAM and aligned FASTA panel or saved per-read counts. For original execution, install the selected compatible R runtime. For FAIL2, check the consensus, contig, error calibration and read filtering. Inspect WARNINGS.md, informative reads and chain diagnostics before interpreting a contamination interval. Recover the authors' exact inputs and settings for a historical replay.",
+  "paper_notes": {
+    "P045": "The authors estimated mitochondrial contamination with contamMix and the Green method. The supplement contains 28 published contamMix estimates. Six specimen-linked public-read controls tested the mitochondrial workflow with reconstructed inputs. Five passed the prespecified upper Gelman cutoff of 1.05. Across those five, the median absolute difference from the published estimates was 0.713 percentage points. Exact historical consensus, panel and settings are needed to reproduce the published estimates.",
+    "P071": "The authors compared ancient fragments with consensus and present-day human sequences. Of 207 supplement rows, 47 report original estimates and 172 report filtered estimates. One public mitochondrial read control lacked a verified participant linkage and missed the convergence criterion. Recover that mapping and the original consensus, panel and filtering settings for a historical replay."
+  },
+  "covered_families": [
+    "contammix"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

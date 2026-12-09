@@ -1,3 +1,17 @@
+# contamMix mitochondrial contamination estimates
+
+250 papers · 595 named tools · 388 validated families (140 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 186 missing labels.
+
+Native Java compares each mitochondrial read with the aligned sample consensus and candidate genomes, estimates error at invariant sites, and samples authentic and contaminating read fractions with credible intervals and convergence diagnostics. The original adapter runs contamMix 1.0-10 or 1.0-11. The packaged and upstream samplers passed independent posterior checks on three technical profiles each, including all 360,000 recorded likelihoods. Published tables report 28 P045 estimates and, among 207 P071 rows, 47 original and 172 filtered estimates. Seven public-read controls produced byte-identical count files containing 12,012 read rows. Authenticity and log likelihood agreed within tolerance for all 28,000 paired draws.
+
+**Warnings and required actions**
+
+For SKIP3, restore the mitochondrial SAM/BAM and aligned FASTA panel or saved per-read counts. For original execution, install the selected compatible R runtime. For FAIL2, check the consensus, contig, error calibration and read filtering. Inspect WARNINGS.md, informative reads and chain diagnostics before interpreting a contamination interval. Recover the authors' exact inputs and settings for a historical replay.
+
+[Command and comparison results](../../literature/contammix/README.md)
+
+---
+
 # Image Studio band measurement and normalization
 
 250 papers · 595 named tools · 387 validated families (139 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 187 missing labels.
@@ -3712,7 +3726,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | CIBERSORTx | 2 | native-subset-validated | CIBERSORTx estimates cell-type abundances in bulk human gene expression. The Java workflow prepares a labelled single-cell reference, fits relative fractions from a supplied signature without batch correction, and applies optional quality filters and group comparisons to reported abundances. Licensed signature fitting and B-mode inference have separate adapter commands. Fresh licensed execution was skipped. |
 | Cicero | 2 | upstream-adapter-validated | Separate development original Cicero-Monocle3 1.3.9 co-accessibility workflow from explicit raw counts, prepared coordinates and genome lengths: aggregation, distance calibration, complete glasso models/connections and native axes/counts/nearest/covariance/penalty/reconciliation audits. Java-only supplied-prediction reuse applies explicit coordinate/overlap/endpoint choices and accessibility membership without a gene-expression filter or score repair. Original NA, window dispositions and WI asymmetry remain visible. No historical paper environment, author-specific shuffle/filter direction, TSS annotation, CCAN, gene activity or biological calibration is inferred. Read CICERO_COACCESSIBILITY_DEVELOPMENT.md and CICERO_PREDICTION_SUBSET_DEVELOPMENT.md. |
 | COMMOT | 2 | upstream-adapter-validated | Original COMMOT 0.0.3 collective optimal transport on spatial AnnData with filtered human CellChat or explicit ligand–receptor tables, pathway transport, spot-level sent and received scores, and direction vectors. |
-| contamMix | 2 | missing | The reported applications of contamMix await implementation and independent validation. |
+| contamMix | 2 | native-subset-validated | Native Java compares each mitochondrial read with the aligned sample consensus and candidate genomes, estimates error at invariant sites, and samples authentic and contaminating read fractions with credible intervals and convergence diagnostics. The original adapter runs contamMix 1.0-10 or 1.0-11. |
 | crumblr | 2 | native-subset-validated | Native historical and modern centered log ratios, precision weights and variance stabilization, with upstream weighted models and covariate-adjusted age trends. |
 | DAVID | 2 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | DeepRiPe | 2 | native-subset-validated | DeepRiPe reads released human RNA-binding scores and preserves the reported alleles, strand, assay, cell line and model. Native projections agreed on all 4,446,120 chromosome 21 variant–model scores, 62,196 published study rows and 510 feature-importance values. The original CPU models reproduced the published probabilities for 174 observed P238 allele changes within 10⁻⁵. |

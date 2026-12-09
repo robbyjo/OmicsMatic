@@ -1,3 +1,17 @@
+# contamMix mitochondrial contamination estimates
+
+250 papers · 595 named tools · 388 validated families (140 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 186 missing labels.
+
+Native Java compares each mitochondrial read with the aligned sample consensus and candidate genomes, estimates error at invariant sites, and samples authentic and contaminating read fractions with credible intervals and convergence diagnostics. The original adapter runs contamMix 1.0-10 or 1.0-11. The packaged and upstream samplers passed independent posterior checks on three technical profiles each, including all 360,000 recorded likelihoods. Published tables report 28 P045 estimates and, among 207 P071 rows, 47 original and 172 filtered estimates. Seven public-read controls produced byte-identical count files containing 12,012 read rows. Authenticity and log likelihood agreed within tolerance for all 28,000 paired draws.
+
+**Warnings and required actions**
+
+For SKIP3, restore the mitochondrial SAM/BAM and aligned FASTA panel or saved per-read counts. For original execution, install the selected compatible R runtime. For FAIL2, check the consensus, contig, error calibration and read filtering. Inspect WARNINGS.md, informative reads and chain diagnostics before interpreting a contamination interval. Recover the authors' exact inputs and settings for a historical replay.
+
+[Command and comparison results](../../literature/contammix/README.md)
+
+---
+
 # Image Studio band measurement and normalization
 
 250 papers · 595 named tools · 387 validated families (139 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 187 missing labels.

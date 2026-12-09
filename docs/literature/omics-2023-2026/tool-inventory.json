@@ -50094,9 +50094,9 @@
     "name": "contamMix",
     "pattern": "(?i)(?<![a-zA-Z_])(?:contam[ -]?mix)(?![a-zA-Z_])",
     "role": "Mitochondrial contamination estimation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The reported applications of contamMix await implementation and independent validation.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ContamMixCli.java",
+    "coverage_note": "Native Java compares each mitochondrial read with the aligned sample consensus and candidate genomes, estimates error at invariant sites, and samples authentic and contaminating read fractions with credible intervals and convergence diagnostics. The original adapter runs contamMix 1.0-10 or 1.0-11.",
     "aliases": [
       "ContamMix"
     ],
@@ -50105,11 +50105,39 @@
       "P071"
     ],
     "paper_count": 2,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The reported applications of contamMix await implementation and independent validation.",
-    "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
-    "validation_note": "Pending implementation and independent original-software validation."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ContamMixCli.java",
+    "implementation_scope": "Native Java compares each mitochondrial read with the aligned sample consensus and candidate genomes, estimates error at invariant sites, and samples authentic and contaminating read fractions with credible intervals and convergence diagnostics. The original adapter runs contamMix 1.0-10 or 1.0-11.",
+    "source_role_qualification": "docs/literature/contammix/SOURCE-ROLES.json",
+    "validation_note": "For SKIP3, restore the mitochondrial SAM/BAM and aligned FASTA panel or saved per-read counts. For original execution, install the selected compatible R runtime. For FAIL2, check the consensus, contig, error calibration and read filtering. Inspect WARNINGS.md, informative reads and chain diagnostics before interpreting a contamination interval. Recover the authors' exact inputs and settings for a historical replay.",
+    "superseded_coverage_notes": [
+      "The reported applications of contamMix await implementation and independent validation."
+    ],
+    "public_commands": [
+      "contammix counts",
+      "contammix estimate",
+      "contammix original"
+    ],
+    "native_commands": [
+      "contammix counts",
+      "contammix estimate"
+    ],
+    "upstream_commands": [
+      "contammix original"
+    ],
+    "current_qualification": "docs/literature/contammix/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/contammix/README.md",
+    "paper_role_coverage": {
+      "P045": "The authors estimated mitochondrial contamination with contamMix and the Green method. The supplement contains 28 published contamMix estimates. Six specimen-linked public-read controls tested the mitochondrial workflow with reconstructed inputs. Five passed the prespecified upper Gelman cutoff of 1.05. Across those five, the median absolute difference from the published estimates was 0.713 percentage points. Exact historical consensus, panel and settings are needed to reproduce the published estimates.",
+      "P071": "The authors compared ancient fragments with consensus and present-day human sequences. Of 207 supplement rows, 47 report original estimates and 172 report filtered estimates. One public mitochondrial read control lacked a verified participant linkage and missed the convergence criterion. Recover that mapping and the original consensus, panel and filtering settings for a historical replay."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "angsd",
