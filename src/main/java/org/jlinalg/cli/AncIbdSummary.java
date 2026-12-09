@@ -23,8 +23,8 @@ import static org.jlinalg.cli.FollowupSupport.required;
 final class AncIbdSummary {
     private AncIbdSummary() {}
     private record Pair(String first, String second) {}
-    private record Threshold(String label, double morgan) {}
-    private static final class Stats {
+    record Threshold(String label, double morgan) {}
+    static final class Stats {
         final double[] sums;
         final long[] counts;
         double maximum;
@@ -124,7 +124,7 @@ final class AncIbdSummary {
         return col;
     }
 
-    private static List<Threshold> thresholds(String text) {
+    static List<Threshold> thresholds(String text) {
         var thresholds = new LinkedHashMap<String, Threshold>();
         for (String t : text.split(",", -1)) {
             String label = t.trim();

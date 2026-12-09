@@ -503,6 +503,8 @@ public final class JLinAlgCli {
             return SeabornCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bwa-meth"))
             return BwaMethCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ped-sim"))
+            return PedSimCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("dorothea"))
             return DorotheaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("snptest"))
@@ -1053,6 +1055,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar seaborn --help
               java -jar omicsmatic-<version>.jar bwa-meth --help
               java -jar omicsmatic-<version>.jar gwas-sumstats-harmoniser --help
+              java -jar omicsmatic-<version>.jar ped-sim --help
               java -jar omicsmatic-<version>.jar dorothea --help
               java -jar omicsmatic-<version>.jar snptest --help
               java -jar omicsmatic-<version>.jar aracne-ap --help

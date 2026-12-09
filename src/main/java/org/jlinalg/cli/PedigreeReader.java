@@ -123,7 +123,7 @@ final class PedigreeReader {
                 + " is ambiguous across pedigree families");
     }
 
-    private static double[] inbreeding(
+    static int[] ancestryOrder(
             List<PedigreeIndividual> entries,
             Map<String, Integer> index) {
         int size = entries.size();
@@ -150,11 +150,9 @@ final class PedigreeReader {
         for (int member = 0; member < size; member++)
             if (pending[member] == 0) ready.add(member);
         int[] order = new int[size];
-        int[] rank = new int[size];
         int count = 0;
         while (!ready.isEmpty()) {
             int parent = ready.remove();
-            rank[parent] = count;
             order[count++] = parent;
             for (int child : children.get(parent))
                 if (--pending[child] == 0) ready.add(child);
@@ -163,6 +161,15 @@ final class PedigreeReader {
             throw new IllegalArgumentException(
                 "pedigree contains an ancestry cycle");
 
+        return order;
+    }
+
+    private static double[] inbreeding(
+            List<PedigreeIndividual> entries,
+            Map<String, Integer> index) {
+        int size=entries.size();
+        int[] order=ancestryOrder(entries,index), rank=new int[size];
+        for (int i=0;i<size;i++) rank[order[i]]=i;
         double[] result = new double[size];
         Map<Long, Double> relationships = new HashMap<>();
         for (int position = 0; position < size; position++) {
@@ -218,7 +225,7 @@ final class PedigreeReader {
         return result;
     }
 
-    private static String parent(String value) {
+    static String parent(String value) {
         if (value == null) return null;
         String result = value.trim();
         String lower = result.toLowerCase(Locale.ROOT);
