@@ -1,0 +1,20 @@
+# Image Studio in the paper catalog
+
+The 250-paper source audit identified six papers with a named Image Studio or Image Studio Lite use in indexed article paragraphs. P020 and P057 specified a release. Each locator records the deposited XML checksum, paragraph index and paragraph checksum. [Source audit](SOURCE-ROLES.json)
+
+| Paper | Reported use | Interpretation for reanalysis |
+|---|---|---|
+| P001 | The authors measured gel-band intensities, normalized to a loading control, then used Prism. | The paper identifies the control. Its band boundaries, background settings and numerical Image Studio export would be needed to reproduce the authors’ exact readings. [Nature](https://doi.org/10.1038/s41586-025-10058-2) |
+| P018 | The authors used background-lane fluorescence, then normalized CCN1 band intensity to actin within each blot and to the tdT comparison group for each membrane. | These operations require membrane and group membership. The software’s built-in singleton reference-channel calculation covers a narrower operation. [Nature](https://doi.org/10.1038/s41586-025-09770-w) |
+| P020 | The authors used the Odyssey CLx and ImageStudio Lite 5.2.5 to scan and visualize immunoblots. | Imaging and display are the documented roles. The named passage gives no quantitative band settings. [Nature](https://doi.org/10.1038/s41586-025-09869-0) |
+| P057 | The paper reports gel-band quantification with Image Studio Lite 5.2. | This entry records the existing bibliographic observation. [Nature](https://doi.org/10.1038/s41586-026-10937-2) |
+| P144 | The authors identified an Odyssey CLx imager and Image Studio Lite for immunoblot analysis. | The named passage leaves the measurement geometry, background correction and normalization unspecified. [Nature Genetics](https://doi.org/10.1038/s41588-025-02374-0) |
+| P174 | In the Drosophila Western-blot methods, the authors say that Image Studio measured protein levels before statistical analysis in Prism 6. | The source attribution applies to that methods passage. Other figures require their own evidence to establish the software used. [AJHG](https://doi.org/10.1016/j.ajhg.2025.12.004) |
+
+## Vendor calculation rules
+
+Area counts enclosed pixels. Total, mean, minimum and maximum describe the original pixel intensities. With a selected background, the software subtracts area times background intensity from the total. Its user-defined method averages the mean of each assigned background shape with equal weight per shape. Local mean and median use a configurable border. For Western analysis, selecting no background leaves signal uncalculated and exposes the total for downstream work. [Calculation reference](https://www.licorbio.com/support/contents/software/image-studio/reference.html) · [Blot background methods](https://www.licorbio.com/support/contents/software/image-studio/analysis/gel-and-blot-background.html)
+
+A lane with a single reference-channel band receives a normalization factor equal to its reference signal divided by the largest eligible reference signal in that image. Each band in the lane is divided by that factor. A lane with multiple reference-channel bands has an undefined factor. The vendor describes a separate lane-background procedure with a slope threshold and handling of manually selected bands. Reproducing that procedure requires further information and validation. [Normalization](https://www.licorbio.com/support/contents/software/image-studio/reference.html) · [Lane algorithm](https://www.licorbio.com/support/contents/software/image-studio/analysis/gel-and-blot-background.html)
+
+Odyssey fluorescence and chemiluminescence TIFF acquisitions can contain IEEE binary16 values. Unsigned-integer TIFFs and rendered figures have different pixel semantics. For quantitative reanalysis, retain the raw channel data, coordinates, corrected-versus-uncorrected signal definition, and normalization settings. [LI-COR image formats](https://www.licorbio.com/support/contents/software/image-studio/images.html)

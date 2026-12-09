@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "objects": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/image-studio/tutorial-v1/tutorial-images.zip",
+      "generation": "1796830959422837",
+      "local": "tutorial-images.zip",
+      "file": "tutorial-images.zip",
+      "bytes": 7670888,
+      "sha256": "6e80581c66449c9d604341fe2e9de009a9c1cd9b03944dde1295610ab2e2eee0",
+      "source": "https://app.box.com/shared/static/n5ajzrp1maop1812ib2outjlk3enhjqa.zip",
+      "attribution": "LI-COR Image Studio 5.x CLX tutorial image files, public support resource 320.",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/image-studio/tutorial-v1/tutorial-images.zip#1796830959422837",
+        "tutorial-images.zip"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/image-studio/tutorial-v1/western-bands-table.gif",
+      "generation": "1796830959987019",
+      "local": "western-bands-table.gif",
+      "file": "western-bands-table.gif",
+      "bytes": 33032,
+      "sha256": "acead0dc02a51bb48de35b4f978f2d845e9de297b184ab90ac96ca7cae648fb8",
+      "source": "https://www.licorbio.com/support/Resources/Images/software/image_studio/western_bands_data_table.gif",
+      "attribution": "LI-COR Image Studio help, Reference, Band Normalization, Western Bands table.",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/image-studio/tutorial-v1/western-bands-table.gif#1796830959987019",
+        "western-bands-table.gif"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/image-studio/tutorial-v1/manual.pdf",
+      "generation": "1796830960522685",
+      "local": "manual.pdf",
+      "file": "manual.pdf",
+      "bytes": 3580681,
+      "sha256": "5ceb521d949f3c0a39e6fbe99ba25ca75a57c00d087925cb61bfa8799631bc2f",
+      "source": "https://newcore.nhri.edu.tw/en/wp-content/uploads/2023/05/LI-COR-Odyssey-Classic-IS-5-%E4%B8%AD%E6%96%87%E6%93%8D%E4%BD%9C%E8%AA%AA%E6%98%8E.pdf",
+      "attribution": "Odyssey Classic Image Studio V5.x user guide hosted by the National Health Research Institutes. PDF page 25, printed page 24.",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/image-studio/tutorial-v1/manual.pdf#1796830960522685",
+        "manual.pdf"
+      ]
+    }
+  ],
+  "reference_type": "Private unchanged vendor tutorial and worked published examples.",
+  "vendor_listing": "https://www.licorbio.com/api/resources?name=image-studio-5.x-clx",
+  "restore": "Run each generation-specific gcloud storage cp command and verify byte count and SHA-256. The tutorial TIFF and saved .txt files can then be extracted from the 0010000_01 directory of tutorial-images.zip."
+}

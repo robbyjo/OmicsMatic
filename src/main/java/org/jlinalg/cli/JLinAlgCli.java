@@ -503,6 +503,8 @@ public final class JLinAlgCli {
             return SeabornCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bwa-meth"))
             return BwaMethCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("image-studio"))
+            return ImageStudioCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("angsd"))
             return AngsdCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("leehom"))
@@ -1030,6 +1032,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar methyldackel --help
               java -jar omicsmatic-<version>.jar seaborn --help
               java -jar omicsmatic-<version>.jar bwa-meth --help
+              java -jar omicsmatic-<version>.jar image-studio --help
               java -jar omicsmatic-<version>.jar angsd --help
               java -jar omicsmatic-<version>.jar leehom --help
               java -jar omicsmatic-<version>.jar haproh --help
