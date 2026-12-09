@@ -1,6 +1,8 @@
 """Rerun the qualified human benchmark profiles after changing the ANGSD likelihood arithmetic."""
 import argparse
 import csv
+import fcntl
+from contextlib import ExitStack
 import json
 import os
 import shutil
@@ -123,20 +125,33 @@ def retire(commit, digest):
         try:
             if proc.name == str(os.getpid()) or proc.stat().st_uid != os.getuid():
                 continue
-            links = [proc / "cwd", proc / "exe", *(proc / "fd").iterdir()]
+            if str(SCRATCH).encode() in (proc / "cmdline").read_bytes():
+                raise RuntimeError("A process references the benchmark stage")
+            links = [proc / "cwd", proc / "exe"]
+            try:
+                links.extend((proc / "fd").iterdir())
+            except PermissionError:
+                pass  # Non-dumpable processes still participate in the kernel file-lease check below.
         except FileNotFoundError:
             continue
         for link in links:
             try:
                 target = os.readlink(link)
-            except FileNotFoundError:
+            except (FileNotFoundError, PermissionError):
                 continue
             if target == str(SCRATCH) or target.startswith(str(SCRATCH) + "/"):
                 raise RuntimeError("Benchmark stage is in use")
     logical = sum(p.stat().st_size for p in SCRATCH.rglob("*") if p.is_file())
     allocated = sum(p.stat().st_blocks * 512 for p in [SCRATCH, *SCRATCH.rglob("*")])
-    before = shutil.disk_usage(SCRATCH).free
-    shutil.rmtree(SCRATCH)
+    with ExitStack() as stack:
+        # The kernel refuses a write lease when any other process has the file open,
+        # including processes whose descriptors are hidden by procfs.
+        for path in SCRATCH.rglob("*"):
+            if path.is_file():
+                file = stack.enter_context(path.open("rb"))
+                fcntl.fcntl(file, fcntl.F_SETLEASE, fcntl.F_WRLCK)
+        before = shutil.disk_usage(SCRATCH).free
+        shutil.rmtree(SCRATCH)
     after = shutil.disk_usage(SCRATCH.parent).free
     write_new(PRIVATE / "cleanup.json", dict(status="PASS", published_commit=commit, removed=str(SCRATCH),
               logical_bytes=logical, allocated_bytes=allocated, free_before=before, free_after=after,
