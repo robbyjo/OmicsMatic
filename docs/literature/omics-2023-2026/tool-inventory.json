@@ -40467,34 +40467,86 @@
     "name": "aREA",
     "pattern": "(?<![A-Za-z0-9_])(?-i:aREA)(?![A-Za-z0-9_])",
     "role": "Analytic rank-based enrichment of signed molecular signatures",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Distinct named analytic method; ordinary area and GSEA running scores are excluded. Original VIPER/aREA runtime eligibility is pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ViperActivityCli.java",
+    "coverage_note": "Native Java computes signed and unsigned weighted analytic rank enrichment (ES and NES) from a supplied expression signature and regulon.",
     "paper_count": 1,
     "papers": [
       "P134"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Distinct named analytic method; ordinary area and GSEA running scores are excluded. Original VIPER/aREA runtime eligibility is pending.",
-    "validation_note": "Explicit P134 source use is reviewed. No restricted VIPER runtime was installed or run;applicable noncommercial/nonprofit eligibility remains pending. metaVIPER is a separate ensemble and aREA is not the native GSEA running score. See ENRICHMENT_WORKFLOWS.md."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ViperActivityCli.java",
+    "implementation_scope": "Native Java computes signed and unsigned weighted analytic rank enrichment (ES and NES) from a supplied expression signature and regulon.",
+    "validation_note": "Match gene and sample identifiers, review target overlap and nonfinite scores, and record the signature transform, minimum regulon size and network weights. A missing runtime or input gives SKIP3 with setup steps. For FAIL2, correct the indicated expression, regulon or group columns and use a new output directory.",
+    "superseded_coverage_notes": [
+      "Distinct named analytic method; ordinary area and GSEA running scores are excluded. Original VIPER/aREA runtime eligibility is pending."
+    ],
+    "public_commands": [
+      "viper-activity area",
+      "viper-activity area-original"
+    ],
+    "native_commands": [
+      "viper-activity area"
+    ],
+    "upstream_commands": [
+      "viper-activity area-original"
+    ],
+    "current_qualification": "docs/literature/viper-activity/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/viper-activity/README.md",
+    "source_role_qualification": "docs/literature/viper-activity/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P134": "Two-sided rank enrichment of directionally active or inactive proteins in independent human pancreatic cancer profiles."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "metaviper",
     "name": "metaVIPER",
     "pattern": "(?<![A-Za-z0-9_])(?:metaVIPER)(?![A-Za-z0-9_])",
     "role": "Protein/regulator activity inference across multiple regulatory networks",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ViperActivityCli.java",
+    "coverage_note": "Native Java integrates per-network normalized enrichment scores for each regulator and sample using absolute-activity or sigmoid weights.",
     "paper_count": 1,
     "papers": [
       "P134"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ViperActivityCli.java",
+    "implementation_scope": "Native Java integrates per-network normalized enrichment scores for each regulator and sample using absolute-activity or sigmoid weights.",
+    "validation_note": "Match gene and sample identifiers, review target overlap and nonfinite scores, and record the signature transform, minimum regulon size and network weights. A missing runtime or input gives SKIP3 with setup steps. For FAIL2, correct the indicated expression, regulon or group columns and use a new output directory.",
+    "superseded_coverage_notes": [
+      "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending."
+    ],
+    "public_commands": [
+      "viper-activity meta",
+      "viper-activity meta-original"
+    ],
+    "native_commands": [
+      "viper-activity meta"
+    ],
+    "upstream_commands": [
+      "viper-activity meta-original"
+    ],
+    "current_qualification": "docs/literature/viper-activity/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/viper-activity/README.md",
+    "source_role_qualification": "docs/literature/viper-activity/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P134": "Inference of protein activity across pancreatic cancer profiles using cohort-specific regulatory networks."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "shortread",
@@ -40518,17 +40570,47 @@
     "name": "VIPER",
     "pattern": "(?<![A-Za-z0-9_])(?-i:VIPER)(?![A-Za-z0-9_])",
     "role": "VIPER regulatory/protein-activity package and expression-signature routines",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Separate from metaVIPER and msVIPER. Original runtime held pending applicable restricted-license eligibility confirmation; no installation or original-engine numerical validation claimed.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ViperActivityCli.java",
+    "coverage_note": "Native Java computes the two-group pooled Student t statistic and two-sided p-value used for a differential signature. It also estimates single-network protein activity from supplied expression and regulons.",
     "paper_count": 1,
     "papers": [
       "P134"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Separate from metaVIPER and msVIPER. Original runtime held pending applicable restricted-license eligibility confirmation; no installation or original-engine numerical validation claimed.",
-    "validation_note": "Explicit P134 source use is reviewed. No restricted VIPER runtime was installed or run;applicable noncommercial/nonprofit eligibility remains pending. metaVIPER is a separate ensemble and aREA is not the native GSEA running score. See ENRICHMENT_WORKFLOWS.md."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ViperActivityCli.java",
+    "implementation_scope": "Native Java computes the two-group pooled Student t statistic and two-sided p-value used for a differential signature. It also estimates single-network protein activity from supplied expression and regulons.",
+    "validation_note": "Match gene and sample identifiers, review target overlap and nonfinite scores, and record the signature transform, minimum regulon size and network weights. A missing runtime or input gives SKIP3 with setup steps. For FAIL2, correct the indicated expression, regulon or group columns and use a new output directory.",
+    "superseded_coverage_notes": [
+      "Separate from metaVIPER and msVIPER. Original runtime held pending applicable restricted-license eligibility confirmation; no installation or original-engine numerical validation claimed."
+    ],
+    "public_commands": [
+      "viper-activity ttest",
+      "viper-activity viper",
+      "viper-activity ttest-original",
+      "viper-activity viper-original"
+    ],
+    "native_commands": [
+      "viper-activity ttest",
+      "viper-activity viper"
+    ],
+    "upstream_commands": [
+      "viper-activity ttest-original",
+      "viper-activity viper-original"
+    ],
+    "current_qualification": "docs/literature/viper-activity/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/viper-activity/README.md",
+    "source_role_qualification": "docs/literature/viper-activity/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P134": "The R package supplied the Student t statistic used for baseline GLS and MOS expression contrasts; its protein-activity analyses are recorded separately."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "fastgwa",

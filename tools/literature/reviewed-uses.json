@@ -4800,7 +4800,12 @@
       "tool_id": "metaviper",
       "evidence_paragraph_sha256": "597ca34ec0420567f98969bbfd3711b528ebde384343b37aadc4b3b0dc3a7d22",
       "use_summary": "Transformed gene-expression profiles into protein activities with metaVIPER using four bulk PDA regulatory networks and one single-cell PDA network,then analyzed malignant-cell states.",
-      "implementation_scope_note": "Network construction,metaVIPER integration and supplied network provenance are distinct from transcript import or a generic enrichment score; exact metaVIPER settings remain to be recovered."
+      "implementation_scope_note": "Inference of protein activity across pancreatic cancer profiles using cohort-specific regulatory networks.",
+      "source_role_qualification": {
+        "record": "docs/literature/viper-activity/SOURCE-ROLES.json",
+        "reported_version": null,
+        "source_role": "Inference of protein activity across pancreatic cancer profiles using cohort-specific regulatory networks."
+      }
     },
     {
       "pmcid": "PMC13553295",
@@ -5229,8 +5234,13 @@
       "tool_id": "viper",
       "evidence_paragraph_sha256": "7f19e8b94c5f7ad8b290f4c0c21fd721d1143a2fda3bbe3063c006def0884d3c",
       "use_summary": "Used Student’s t-test implemented in the VIPER package on normalized unperturbed GLS-versus-MOS cell-line expression profiles to construct a differential-expression signature; metaVIPER then converted that signature to protein activities.",
-      "implementation_scope_note": "The named VIPER package t-test is distinct from the metaVIPER network integration and two-sided aREA comparison. No VIPER runtime was installed or executed: its restricted noncommercial/nonprofit license requires eligibility confirmation before original-engine validation.",
-      "version_reported_near_name": null
+      "implementation_scope_note": "The R package supplied the Student t statistic used for baseline GLS and MOS expression contrasts; its protein-activity analyses are recorded separately.",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/viper-activity/SOURCE-ROLES.json",
+        "reported_version": null,
+        "source_role": "The R package supplied the Student t statistic used for baseline GLS and MOS expression contrasts; its protein-activity analyses are recorded separately."
+      }
     },
     {
       "pmcid": "PMC13553295",
@@ -5238,7 +5248,7 @@
       "tool_id": "area",
       "evidence_paragraph_sha256": "597ca34ec0420567f98969bbfd3711b528ebde384343b37aadc4b3b0dc3a7d22",
       "use_summary": "Used analytic rank-based enrichment analysis to assess conservation of Elyada-derived cell-state signatures across independent malignant-cell cohorts, cell lines and a PDX model. Also compared the 50 most activated and 50 most inactivated patient-signature proteins with cell-line protein-activity ranks using a two-sided aREA test.",
-      "implementation_scope_note": "aREA is a named analytic rank-based method, separate from GSEA running scores and the metaVIPER network ensemble. Native GSEA scores are not its implementation. Original VIPER/aREA engine validation remains held pending applicable license eligibility; signatures, signed targets and reference ranks must be explicit.",
+      "implementation_scope_note": "Two-sided rank enrichment of directionally active or inactive proteins in independent human pancreatic cancer profiles.",
       "version_reported_near_name": null,
       "supporting_evidence": [
         {
@@ -5246,7 +5256,12 @@
           "section": "Methods / TF overexpression assay (PLATE-seq)",
           "paragraph_sha256": "7f19e8b94c5f7ad8b290f4c0c21fd721d1143a2fda3bbe3063c006def0884d3c"
         }
-      ]
+      ],
+      "source_role_qualification": {
+        "record": "docs/literature/viper-activity/SOURCE-ROLES.json",
+        "reported_version": null,
+        "source_role": "Two-sided rank enrichment of directionally active or inactive proteins in independent human pancreatic cancer profiles."
+      }
     },
     {
       "pmcid": "PMC12597822",

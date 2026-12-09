@@ -1,3 +1,17 @@
+# Protein activity and expression signatures in pancreatic cancer
+
+250 papers · 595 named tools · 396 validated families (148 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 178 missing labels.
+
+One software suite provides three independently tested operations for human expression analysis, including aREA weighted enrichment, VIPER single-network activity and row-wise Student tests, and metaVIPER multi-network activity. In P134's unperturbed cell-line data, each engine matched 101,792 gene-level two-group results. Across published activity tables and a pancreatic network, Java and GPL R agreed on 3,507 normalized and 37 raw enrichment scores. Figure 1g's analytic NES was 11.97 using the released tables. The figure reports 6.02 for its permutation analysis. On independent B-cell data the native multi-network scores matched 1,440 finite historical MIT pyVIPER scores. The full five-network P134 patient replay remains unavailable.
+
+**Warnings and required actions**
+
+Match gene and sample identifiers, review target overlap and nonfinite scores, and record the signature transform, minimum regulon size and network weights. A missing runtime or input gives SKIP3 with setup steps. For FAIL2, correct the indicated expression, regulon or group columns and use a new output directory.
+
+[Command and comparison results](../../literature/viper-activity/README.md)
+
+---
+
 # Classic GERMLINE identity-by-descent segment calls
 
 250 papers · 595 named tools · 393 validated families (145 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 181 missing labels.

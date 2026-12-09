@@ -1,0 +1,150 @@
+{
+  "evidence_commit": "ca280faa096cc45fc4f386b2ac7e856f7f9a7432",
+  "evidence_sha256": {
+    "BUILD.json": "616c7f618d64fd7e230cd7ff20ff0c9c6d2bf0c32e56f865bc3ffac6ff6aa344",
+    "NATIVE.md": "dab7dbf5e8cc1d7095611c4d27f0ee3ae0160331c5f2fe994d3a37ebe0848c3c"
+  },
+  "package_sha256": "dd591fdcfd52d5a6de8743d945fb5c5a549e1e0f177078d29e049111bf3870a4",
+  "public_commands": [
+    "viper-activity area",
+    "viper-activity viper",
+    "viper-activity meta",
+    "viper-activity ttest",
+    "viper-activity area-original",
+    "viper-activity viper-original",
+    "viper-activity meta-original",
+    "viper-activity ttest-original"
+  ],
+  "native_commands": [
+    "viper-activity area",
+    "viper-activity viper",
+    "viper-activity meta",
+    "viper-activity ttest"
+  ],
+  "upstream_commands": [
+    "viper-activity area-original",
+    "viper-activity viper-original",
+    "viper-activity meta-original",
+    "viper-activity ttest-original"
+  ],
+  "study_evidence": {
+    "evidence_commit": "8c2f9f9129cbed5f34bec079ab9250b96099edbf",
+    "evidence_sha256": {
+      "README.md": "d6edf6e3c2beaf5926c2c6dac64cc38264637487b736e8e336dd2d67f06e56cc",
+      "PAPERS.md": "3f898d472c7a2fa349b55979b1c099307776ffca963c25aa2e63bb5c65193c70",
+      "ORIGINAL.md": "919a55293977c005234cf79af9c4edd64a85e70194bf364d1f64e2e524988963",
+      "NATIVE.md": "dab7dbf5e8cc1d7095611c4d27f0ee3ae0160331c5f2fe994d3a37ebe0848c3c",
+      "CONTRAST.md": "b2b2c8c93a186f47ae75117d46d6a3bd3f250829b87354d71dd7843083fd9006",
+      "SOURCE-ROLES.json": "c39ff9ad71662310d8cba6c28f5804aa4939a75fb4431998c78862ffdcdb0ac9",
+      "ORIGINAL-COMPARISON.json": "fa63cbb4cd6ac1687e1038d0342b93802a0731be1d7d27add8cf92be13f5db84",
+      "PYTHON-COMPARISON.json": "2c68af0110bc25ffa036fb427a05f17dd29f7de1bd5967cec1e72d83393874b8",
+      "STUDY-COMPARISON.json": "70d5b7c4f62fcdb1cb94afe8d57db3777490ccf7fd540d291c3db4375e8e2cce",
+      "CONTRAST-COMPARISON.json": "11950f0f2761dfd02e1dcae52ebf90a4a5484c201e693932cdde875fc21e8c99",
+      "CONTRAST-SENSITIVITY.json": "0c9e202961db787af189b5d926fe4a122bb088b779b113abdb2bf5cecff9a046",
+      "CONTRAST-REFERENCES.json": "02efc5ffc55558b6ae3c5ff2d36a680c72e0a327709a66ce937a848b81f22c9e",
+      "STUDY-REFERENCES.json": "80e7977bb0cdca34356d0a35e458f2a766c7581ce15286e911599340d05f64f6",
+      "ORIGINAL-REFERENCES.json": "e5c99c10c5badb745c119f483b54c5eb8ca8342745aa94416fdd1ea9464ce037",
+      "STUDY-XREF.json": "22b8209821b11f264da39884c086ca59c74ff019f48e832d2ad7e5d88b307c55"
+    },
+    "package_sha256": "dd591fdcfd52d5a6de8743d945fb5c5a549e1e0f177078d29e049111bf3870a4"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 396,
+    "native": 148,
+    "upstream": 248,
+    "missing_labels": 178,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "764b94859cf3d5f65056f1950a11456486c3dcf6",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P134"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 166
+  },
+  "implementation_scope": "One software suite provides three independently tested operations for human expression analysis, including aREA weighted enrichment, VIPER single-network activity and row-wise Student tests, and metaVIPER multi-network activity.",
+  "required_actions": "Match gene and sample identifiers, review target overlap and nonfinite scores, and record the signature transform, minimum regulon size and network weights. A missing runtime or input gives SKIP3 with setup steps. For FAIL2, correct the indicated expression, regulon or group columns and use a new output directory.",
+  "family_qualifications": {
+    "area": {
+      "applied_papers": [
+        "P134"
+      ],
+      "status": "native-subset-validated",
+      "native_commands": [
+        "viper-activity area"
+      ],
+      "upstream_commands": [
+        "viper-activity area-original"
+      ],
+      "public_commands": [
+        "viper-activity area",
+        "viper-activity area-original"
+      ],
+      "qualified_family_credit": 1,
+      "implementation_scope": "Native Java computes signed and unsigned weighted analytic rank enrichment (ES and NES) from a supplied expression signature and regulon."
+    },
+    "viper": {
+      "applied_papers": [
+        "P134"
+      ],
+      "status": "native-subset-validated",
+      "native_commands": [
+        "viper-activity ttest",
+        "viper-activity viper"
+      ],
+      "upstream_commands": [
+        "viper-activity ttest-original",
+        "viper-activity viper-original"
+      ],
+      "public_commands": [
+        "viper-activity ttest",
+        "viper-activity viper",
+        "viper-activity ttest-original",
+        "viper-activity viper-original"
+      ],
+      "qualified_family_credit": 1,
+      "implementation_scope": "Native Java computes the two-group pooled Student t statistic and two-sided p-value used for a differential signature. It also estimates single-network protein activity from supplied expression and regulons."
+    },
+    "metaviper": {
+      "applied_papers": [
+        "P134"
+      ],
+      "status": "native-subset-validated",
+      "native_commands": [
+        "viper-activity meta"
+      ],
+      "upstream_commands": [
+        "viper-activity meta-original"
+      ],
+      "public_commands": [
+        "viper-activity meta",
+        "viper-activity meta-original"
+      ],
+      "qualified_family_credit": 1,
+      "implementation_scope": "Native Java integrates per-network normalized enrichment scores for each regulator and sample using absolute-activity or sigmoid weights."
+    }
+  },
+  "software_suite": "VIPER",
+  "covered_families": [
+    "area",
+    "viper",
+    "metaviper"
+  ],
+  "qualified_family_credit": 3,
+  "new_native_family_credit": 3,
+  "new_upstream_family_credit": 0
+}
