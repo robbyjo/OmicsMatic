@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "package_sha256": "66cd70770ba365068c8aa86b6a236bb45104264f1f94a9459a749c73c5881e4e",
+  "cases": {
+    "P144-3g": {
+      "bands": 35,
+      "numerical_fields_matched": 245,
+      "negative_background_corrected_signals": 0,
+      "input_plane_sha256": {
+        "display.tiff": "6a71dca170dce0a3b5d5ef356d2106bbe6e1c5910eab7076f1749d1c4216b35f"
+      },
+      "region_table_sha256": "539deffd0039c0429c1b58c995f1da0cd954396dd1543082d9ec39f0e5ceeaad",
+      "background_method": "unweighted mean of the means of the explicit background rectangles"
+    },
+    "P174-2g": {
+      "bands": 9,
+      "numerical_fields_matched": 81,
+      "negative_background_corrected_signals": 0,
+      "input_plane_sha256": {
+        "endogenous.tiff": "54926e14ee246af283b4ab733c0fdd2061fb36960e68d8ef225b69e5b092f3a4",
+        "exogenous.tiff": "580e80565c44e687c3c62aec745b01e692493305ec57d64368ecde2128be5e02",
+        "tubulin.tiff": "249a32d5e64804e8541ac7cfd98c788d0e61847f4bfeed6de9774a157da5e68c"
+      },
+      "region_table_sha256": "85469b6630dc5fc7573b5b40041f326e7af5745c31e16c26e840b1a97f0e05b6",
+      "background_method": "unweighted mean of the means of the explicit background rectangles"
+    },
+    "P174-3b": {
+      "bands": 20,
+      "numerical_fields_matched": 180,
+      "negative_background_corrected_signals": 3,
+      "input_plane_sha256": {
+        "KDM2A.tiff": "de2e2f9228ea809d3cd0a6848f52761871ceef6063785c205d752e4f4b796b5b",
+        "tubulin.tiff": "f427a44d43e7ca90e8108b4c40231c988c727f07dd7c87fd0d5c530d5f6aefb9"
+      },
+      "region_table_sha256": "789d3ca0b5f22ccbf1d6b1396649b04655e89ad04221c49266e26295292e6941",
+      "background_method": "unweighted mean of the means of the explicit background rectangles"
+    },
+    "P174-2g-pdf": {
+      "bands": 9,
+      "numerical_fields_matched": 81,
+      "negative_background_corrected_signals": 0,
+      "input_plane_sha256": {
+        "endogenous.tiff": "a85f8b117c8fc3cc9a6ab8fd7e7a773c88214d0e7edb6729fa8c086d52e5e44e",
+        "exogenous.tiff": "2044ee9f97b8ec1a6de4ddb297c3dbd9fcc860a64ad0565edd893add4fecb6f4",
+        "tubulin.tiff": "0423dde7017ead62eecdd316fc2581ef8b14a114018aac7ff39f0b9b4396d0b9"
+      },
+      "region_table_sha256": "b4e76dcb37a0fade93d4abe79afed12a73a3bad6b2e35fd49917d8ee9b9da08c",
+      "background_method": "unweighted mean of the means of the explicit background rectangles"
+    },
+    "P174-3b-pdf": {
+      "bands": 20,
+      "numerical_fields_matched": 180,
+      "negative_background_corrected_signals": 3,
+      "input_plane_sha256": {
+        "KDM2A.tiff": "6390d713e47093ac11e496636e95d7534b6a7dcfaccf39f685f3b1f66f6f7d2f",
+        "tubulin.tiff": "7979ec3a6ef081f16becf5ad4f4818896a1d2224031cc580d11dd8f20acbd523"
+      },
+      "region_table_sha256": "3f1bdd3a4d85463634d860b38ecd2f04cdc4f6bc6a45eaab724674aaeeae8d72",
+      "background_method": "unweighted mean of the means of the explicit background rectangles"
+    }
+  },
+  "P144_Fig3g_treated_to_WT_displayed_signal": {
+    "target_comparisons": 4,
+    "target_comparisons_below_WT": 4,
+    "MT_CO2_and_NDUFB8_range": [
+      0.405238129580259,
+      0.6138942315267414
+    ],
+    "other_three_markers_range": [
+      0.8245770111791001,
+      1.071705730003128
+    ],
+    "scope": "Uncropped display image; compare the first and last two lanes outlined in the original PDF. Values are ratios of background-corrected displayed signals."
+  },
+  "display_intensity": "8-bit publication display raster converted to Pillow L and inverted. Three human-cell panels, fixed analyst-selected rectangles, and explicit regional backgrounds. The study files have no acquisition calibration or author ROI coordinates.",
+  "P174_display_sensitivity": {
+    "public_jpeg": {
+      "figure_2g_both_P235L_target_to_tubulin_ratios_below_WT": true,
+      "figure_3b_negative_postbaseline_variant_measurements": 3,
+      "figure_3b_postbaseline_times_with_variant_below_WT": 3
+    },
+    "article_pdf_flate": {
+      "figure_2g_both_P235L_target_to_tubulin_ratios_below_WT": true,
+      "figure_3b_negative_postbaseline_variant_measurements": 3,
+      "figure_3b_postbaseline_times_with_variant_below_WT": 3
+    }
+  },
+  "P174_interpretation": "The paper names Image Studio under Drosophila blotting. Figures 2g and 3b provide independent representative HEK293T image examples from the same paper; published panels 2h/i and 3c summarize three independent lysates. Display-based ratios are measurements of the shown replicate. Some weak bands in the representative P235L chase fall below the chosen display background. These pixels cannot estimate a reliable half-life. The authors reported half-lives of 7.04 h and 4.35 h from their three replicates.",
+  "P144_interpretation": "Figure 3g provides an uncropped OXPHOS antibody cocktail raster. The six workbook sheets report other Fig. 3 assays and contain no original numerical band table for panels g/h."
+}
