@@ -41,3 +41,9 @@ MIA's `misc/mt311.fa` at commit 5a7fb5afad735da7b8297381648049985c599874 contain
 gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/contammix/mia-5a7fb5afad735da7b8297381648049985c599874/mt311.fa#1796832516786555' mt311.fa
 echo 'd606dd8a817b63f5630faeb743a79dd363b54f50d9887115045eb3e9a3d2eced  mt311.fa' | sha256sum -c -
 ```
+
+## Packaged checks
+
+On a generated 25-read alignment, both qualified source tags produced identical count bytes, source-formatted summaries and all 768 matched serial trace rows across the two runs. The precomputed-counts path reproduced the BAM/SAM-path results. Empty input failed with an explicit warning and no estimate. [Direct source comparator](ORIGINAL-COMPARISON.json)
+
+The packaged v1.0-11 adapter also processed a public-derived P045 mitochondrial BAM against its consensus and the 311 comparison genomes. Its counts matched the direct Perl counts byte for byte. The 64-iteration, two-chain engineering control produced 128 trace records. Individual measurements and diagnostics are retained privately. [P045 original control](P045-ORIGINAL-CONTROL.json)
