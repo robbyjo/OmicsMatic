@@ -1,3 +1,17 @@
+# GERMLINE2 identity-by-descent segment calls
+
+250 papers · 595 named tools · 392 validated families (144 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 182 missing labels.
+
+Native Java calls identity-by-descent segments from phased human genotypes with the GERMLINE2 v1.0 64-marker word algorithm in diploid and haplotype modes. The original adapter runs the tagged C++ caller and decodes its optional binary output with the original parser. The published example produced 72,699 calls. All seven output fields matched the C++ release across 297,940 calls in six parameter settings. On the P078 authors' released Hazleton examples, Java, the original adapter and the direct executable agreed in 20 settings. At 4 cM with one allowed gap they found 20 and 54 calls on chromosome 3, and 24 and 9 on chromosome 20, using the target panel and high-INFO panel, respectively. Counts include within-person calls. The authors reported zero inter-individual GERMLINE2 calls in their separate Afanasievo comparison. Its per-run settings and phased inputs were unavailable for an exact replay.
+
+**Warnings and required actions**
+
+Supply sorted, single-chromosome Oxford HAPS, its sample file and a matching genetic map. Review the warning for incomplete terminal words and unsigned end-of-chromosome gap counts before summarizing segments. For SKIP3, restore the indicated inputs or configure the named executable. For FAIL2, correct the reported input format, map order or threshold and retry in a fresh output directory.
+
+[Command and comparison results](../../literature/germline2/README.md)
+
+---
+
 # Exon propensity matching with MatchIt
 
 250 papers · 595 named tools · 391 validated families (143 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 183 missing labels.
@@ -3936,7 +3950,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | GeomxTools | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | GEPIA2 | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | GERMLINE | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
-| GERMLINE 2 | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
+| GERMLINE 2 | 1 | native-subset-validated | Native Java calls identity-by-descent segments from phased human genotypes with the GERMLINE2 v1.0 64-marker word algorithm in diploid and haplotype modes. The original adapter runs the tagged C++ caller and decodes its optional binary output with the original parser. |
 | ggdist | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
 | GoodpeakAnalysis | 1 | missing | Study-specific R workflow/source and statistical contracts require separate integration. |
 | GraftM | 1 | missing | A tested implementation of this paper's workflow remains pending. |

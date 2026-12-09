@@ -52868,15 +52868,24 @@
       "tool_id": "germline2",
       "analysis_role": "Benchmark the GERMLINE 2 segment caller",
       "use_summary": "The authors separately tested GERMLINE 2 on phased data in their segment-detection comparison. The Supplementary Notes report its results alongside the original GERMLINE.",
-      "implementation_scope_note": "The number 2 identifies the comparator. The GERMLINE 2 runtime awaits qualification.",
+      "implementation_scope_note": "Supplementary Note 10 benchmarks GERMLINE2 v1.0 in four downsampled Afanasievo individuals with 134 reference IBD segments. The separate classic GERMLINE comparator used version 1.5.3.",
       "evidence_paragraph_sha256": "65edb6690f68e550390918924928311a3d973fbbfe4ae04f9394a6ace79dbb75",
       "evidence_paragraph_index": 21,
       "evidence_section": "Discussion",
       "matched_text": "Germline2",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
-        "attribution": "study methods"
+        "record": "docs/literature/germline2/SOURCE-ROLES.json",
+        "attribution": "study methods",
+        "previous_record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "reported_version": "1.0",
+        "source_release": "1.0",
+        "source_commit": "502d2bde29a0f747ecee86d667cfa24c423043a1",
+        "classic_comparator": {
+          "label": "germline-ibd",
+          "version": "1.5.3",
+          "scope": "Separate caller. Its mismatch and extension switches are discussed separately in Supplementary Note 10."
+        }
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786714/ (article body paragraph 21)",
