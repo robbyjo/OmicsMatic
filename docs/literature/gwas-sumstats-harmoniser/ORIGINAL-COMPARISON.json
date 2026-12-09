@@ -1,0 +1,120 @@
+{
+  "codes": {
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1
+  },
+  "coordinates": {
+    "lo": 2,
+    "rs": 2
+  },
+  "decompressed_table_sha256": "a9907ebb168f9d21c6c3f9839f9ce384c3865ca1777c65eadc9957b7903f0770",
+  "direct_and_packaged_qc": "SUCCESS_HARMONIZATION",
+  "equal_bytes": true,
+  "equal_metadata_excluding_update_date": true,
+  "equal_report_excluding_date": true,
+  "fixture": "Original four-row GCST1 test dataset",
+  "input_assembly": "GRCh37",
+  "jar_sha256": "a9a38e625a7d1d8362b999138f2eb1c5c6fa88238688682250a107c714454bf3",
+  "nextflow": [
+    "N E X T F L O W",
+    "      version 22.10.6 build 5844",
+    "      created 23-01-2023 23:25 UTC ",
+    "      cite doi:10.1038/nbt.3820",
+    "      http://nextflow.io"
+  ],
+  "original_release": "v1.1.12",
+  "palindrome_mode": "drop",
+  "ref": "Ensembl 95, dbSNP 151",
+  "runtime": {
+    "chromosomes": [
+      "1",
+      "22"
+    ],
+    "input_sha256": {
+      "homo_sapiens-chr1.parquet": "bc976266a8187dc406f3893e927498928eabc79fefb7ff799715c9e2c7cd1599",
+      "homo_sapiens-chr1.vcf.gz": "87927969d7155fef4e04ee82c7e952810177448fdd22e2fc6fd7398e53504522",
+      "homo_sapiens-chr1.vcf.gz.tbi": "c23a0e440d0d4e3a23e97efcc633f8da1b319868a648c6068c6c88d7b5aed2bb",
+      "homo_sapiens-chr22.parquet": "6728077b88911950dd5c27d7ad7a555776aa819a4d4f1af6d5e8744f3d8c59fa",
+      "homo_sapiens-chr22.vcf.gz": "011e5a3ee73660b046171e74ec6729ffb80e8fd80c2f8063a767b99bfcb9c8c0",
+      "homo_sapiens-chr22.vcf.gz.tbi": "aab55589ce088dea9079a219b3f09a153e6e2e5c7fa1a88b207b30cb7b7b00d3",
+      "metadata": "e2a16cb5cbbd6ae86bf991fdde15d8d6899840f76a723782d8582f143200ad9d",
+      "sumstats": "2f169a3dc1a05859004e61a2a22703a3d952ac503519294c8d9bb23b88a77c49"
+    },
+    "output_assembly": "GRCh38",
+    "qc": "SUCCESS_HARMONIZATION",
+    "release": "v1.1.12",
+    "source_commit": "9151eef7e99cba7b30393ba98a2b0781979e3876",
+    "source_digest": "f0b8b2621de9b3b8740fc7c835c1064484caa8a11524c1fb735b0badc3df2170",
+    "stage": "workflow",
+    "tasks": 10,
+    "threshold": 0.99,
+    "versions": {
+      "duckdb": "0.9.2",
+      "gwas-sumstats-tools": "1.0.6",
+      "pandas": "2.1.4",
+      "pyarrow": "14.0.2",
+      "pyliftover": "0.4",
+      "pysam": "0.18.0",
+      "python": "3.10.22",
+      "pyyaml": "6.0.4"
+    }
+  },
+  "scope": "Release control only. The P123 release and independent genotype-count controls have separate study receipts.",
+  "source": "https://github.com/gwas-catalog/sumstats-harmoniser/tree/9151eef7e99cba7b30393ba98a2b0781979e3876",
+  "tabix_recovered_rows": 4,
+  "target_assembly": "GRCh38",
+  "tasks": [
+    [
+      "NFCORE_GWASCATALOGHARM:GWASCATALOGHARM:main_harm:concatenate_chr_splits (GCST1)",
+      "COMPLETED",
+      "0"
+    ],
+    [
+      "NFCORE_GWASCATALOGHARM:GWASCATALOGHARM:main_harm:harmonization (GCST1_chr1)",
+      "COMPLETED",
+      "0"
+    ],
+    [
+      "NFCORE_GWASCATALOGHARM:GWASCATALOGHARM:main_harm:harmonization (GCST1_chr22)",
+      "COMPLETED",
+      "0"
+    ],
+    [
+      "NFCORE_GWASCATALOGHARM:GWASCATALOGHARM:major_direction:map_to_build (GCST1)",
+      "COMPLETED",
+      "0"
+    ],
+    [
+      "NFCORE_GWASCATALOGHARM:GWASCATALOGHARM:major_direction:ten_percent_counts (GCST1_chr1)",
+      "COMPLETED",
+      "0"
+    ],
+    [
+      "NFCORE_GWASCATALOGHARM:GWASCATALOGHARM:major_direction:ten_percent_counts (GCST1_chr22)",
+      "COMPLETED",
+      "0"
+    ],
+    [
+      "NFCORE_GWASCATALOGHARM:GWASCATALOGHARM:major_direction:ten_percent_counts_sum (GCST1)",
+      "COMPLETED",
+      "0"
+    ],
+    [
+      "NFCORE_GWASCATALOGHARM:GWASCATALOGHARM:quality_control:harmonization_log (GCST1)",
+      "COMPLETED",
+      "0"
+    ],
+    [
+      "NFCORE_GWASCATALOGHARM:GWASCATALOGHARM:quality_control:qc (GCST1)",
+      "COMPLETED",
+      "0"
+    ],
+    [
+      "NFCORE_GWASCATALOGHARM:GWASCATALOGHARM:quality_control:update_meta_yaml (GCST1)",
+      "COMPLETED",
+      "0"
+    ]
+  ]
+}
