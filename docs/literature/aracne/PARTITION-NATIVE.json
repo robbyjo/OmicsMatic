@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "python": "3.12.3",
+  "package_sha256": "40440e1467d5faa997b645f33bbd0e3ad8d292de7a4de8caeab6050c2980c37d",
+  "generator_sha256": "f3eac9ff2c656d213dd788dcb1c23fb82ee469032b162f51efcf043c4e87cf2f",
+  "profiles": [
+    {
+      "samples": 128,
+      "expression_sha256": "f04a2f8de185b2ee14456974716219810029e6258d4f942130f6762e32751cc3",
+      "rank_partitions": [
+        {
+          "blocks": 1,
+          "expected_nats": 0.0,
+          "observed_nats": 0.0
+        },
+        {
+          "blocks": 2,
+          "expected_nats": 0.6931471805599453,
+          "observed_nats": 0.6931471805599453
+        },
+        {
+          "blocks": 4,
+          "expected_nats": 1.3862943611198906,
+          "observed_nats": 1.3862943611198906
+        },
+        {
+          "blocks": 8,
+          "expected_nats": 2.0794415416798357,
+          "observed_nats": 2.0794415416798357
+        }
+      ],
+      "calibration_permutations": 512,
+      "heldout_permutations": 512,
+      "calibration_empirical_q99_nats": 0.04554558026351528,
+      "heldout_strict_exceedances": 8,
+      "heldout_equal_to_cutoff": 0,
+      "heldout_median_nats": 0.00195439855674452,
+      "heldout_max_nats": 0.09399197412163982,
+      "positive_blocks_above_cutoff": 3
+    },
+    {
+      "samples": 256,
+      "expression_sha256": "e6211ea75abd358d5970e6070972e3af58bb263de63dac50185cbfacd88bfdd6",
+      "rank_partitions": [
+        {
+          "blocks": 1,
+          "expected_nats": 0.0,
+          "observed_nats": 0.0
+        },
+        {
+          "blocks": 2,
+          "expected_nats": 0.6931471805599453,
+          "observed_nats": 0.6931471805599453
+        },
+        {
+          "blocks": 4,
+          "expected_nats": 1.3862943611198906,
+          "observed_nats": 1.3862943611198906
+        },
+        {
+          "blocks": 8,
+          "expected_nats": 2.0794415416798357,
+          "observed_nats": 2.0794415416798357
+        }
+      ],
+      "calibration_permutations": 512,
+      "heldout_permutations": 512,
+      "calibration_empirical_q99_nats": 0.022828304911549004,
+      "heldout_strict_exceedances": 8,
+      "heldout_equal_to_cutoff": 0,
+      "heldout_median_nats": 0.0010990354978805822,
+      "heldout_max_nats": 0.035180043972912176,
+      "positive_blocks_above_cutoff": 3
+    },
+    {
+      "samples": 512,
+      "expression_sha256": "4c0058d46bb1334df610eeb81eb2a437cef7b251d51184617b977f43c4274cb8",
+      "rank_partitions": [
+        {
+          "blocks": 1,
+          "expected_nats": 0.0,
+          "observed_nats": 0.0
+        },
+        {
+          "blocks": 2,
+          "expected_nats": 0.6931471805599453,
+          "observed_nats": 0.6931471805599453
+        },
+        {
+          "blocks": 4,
+          "expected_nats": 1.3862943611198906,
+          "observed_nats": 1.3862943611198906
+        },
+        {
+          "blocks": 8,
+          "expected_nats": 2.0794415416798357,
+          "observed_nats": 2.0794415416798357
+        }
+      ],
+      "calibration_permutations": 512,
+      "heldout_permutations": 512,
+      "calibration_empirical_q99_nats": 0.009920544699847308,
+      "heldout_strict_exceedances": 6,
+      "heldout_equal_to_cutoff": 0,
+      "heldout_median_nats": 0.0004883607539200377,
+      "heldout_max_nats": 0.02501829211733575,
+      "positive_blocks_above_cutoff": 3
+    }
+  ],
+  "gaussian_chain": {
+    "samples": 1024,
+    "expression_sha256": "83d7ae6fff3dd173057ca7a3f77b8134351e15cbf52626a3f8b0e22366aeae3b",
+    "adjacent_population_rho": 0.85,
+    "adjacent_population_mi_nats": 0.6409671728978238,
+    "indirect_population_mi_nats": 0.3690788109449855,
+    "edges": [
+      {
+        "regulator": "X",
+        "target": "M",
+        "estimated_nats": 0.391122513669975,
+        "retained_after_dpi": true
+      },
+      {
+        "regulator": "M",
+        "target": "Y",
+        "estimated_nats": 0.3614430232906344,
+        "retained_after_dpi": true
+      },
+      {
+        "regulator": "X",
+        "target": "Y",
+        "estimated_nats": 0.21404930959254476,
+        "retained_after_dpi": false
+      }
+    ]
+  }
+}
