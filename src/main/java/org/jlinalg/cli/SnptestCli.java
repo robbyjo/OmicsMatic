@@ -86,7 +86,7 @@ final class SnptestCli {
         long lowMass = 0, partialMass = 0;
         try (var reader = FollowupSupport.textReader(gen);
              var table = VariantScoreAnalysis.output(dir,"results.tsv",HEADER.split(" "));
-             var qc = VariantScoreAnalysis.output(dir,"sample-qc.tsv","chromosome","snpid","rsid","position",
+             var qc = VariantScoreAnalysis.output(dir,"sample-qc.tsv","chromosome","snpid","rsid","position","allele_A","allele_B",
                      "eligible_low_mass","eligible_partial_mass","noncarrier_cases","noncarrier_controls",
                      "carrier_cases","carrier_controls","smallest_outcome_cell")) {
             String line;
@@ -98,16 +98,16 @@ final class SnptestCli {
                 lowMass += v.lowMass();
                 partialMass += v.partialMass();
                 int smallest = Math.min(v.cases(),v.indices().length-v.cases());
-                Object[] qcRow = {v.chromosome(),v.snpid(),v.rsid(),v.position(),v.lowMass(),v.partialMass(),"NA","NA","NA","NA",smallest};
+                Object[] qcRow = {v.chromosome(),v.snpid(),v.rsid(),v.position(),v.a(),v.b(),v.lowMass(),v.partialMass(),"NA","NA","NA","NA",smallest};
                 if (v.data().carrier()!=null) {
                     int[] cells = new int[4];
                     for (int i=0;i<v.indices().length;i++) {
                         int cell = 2*(int)v.data().carrier()[i]+(v.data().outcome()[i]==1 ? 0 : 1);
                         cells[cell]++;
                     }
-                    for (int c=0;c<4;c++) qcRow[6+c]=cells[c];
+                    for (int c=0;c<4;c++) qcRow[8+c]=cells[c];
                     smallest=Arrays.stream(cells).min().orElseThrow();
-                    qcRow[10]=smallest;
+                    qcRow[12]=smallest;
                 }
                 if (smallest<5) sparseStrata++;
                 qc.printRecord(qcRow);
@@ -144,6 +144,7 @@ final class SnptestCli {
         if (status.equals("LOW_MINOR_COUNT")) return "Review the expected minor allele count and --minimum-predictor-count.";
         if (status.equals("ONE_OUTCOME_CLASS")) return "Check case/control coding and complete-case counts.";
         if (status.equals("CONSTANT_GENOTYPE")) return "Check allele coding and genotype variation among included samples.";
+        if (status.contains("NONREGULAR")) return "The null genetic score design is rank deficient after covariate adjustment. Check dosage variation within carrier groups and collinearity. Regular likelihood-ratio inference is unavailable.";
         return "Review small or separated strata, covariate collinearity, genotype support and convergence before inference. Unavailable estimates are NA.";
     }
 
@@ -186,6 +187,10 @@ final class SnptestCli {
             double additive = SnptestLikelihood.likelihoodRatio(baseline,add);
             fields[14]=additive; fields[15]=SnptestLikelihood.tail(additive,1);
             if (v.data().carrier()!=null) {
+                stage = "JOINT";
+                if (!SnptestLikelihood.fullExpectedRank(v.data(),baseline,true,backend)) {
+                    throw new SnptestLikelihood.FitFailure("NONREGULAR_NULL_DOSAGE_RANK");
+                }
                 stage = "INTERACTION";
                 var full = SnptestLikelihood.extend(v.data(),add,true,backend);
                 fields[16]=full.logLikelihood(); fields[17]=full.coefficients()[g]; fields[18]=full.se(g);

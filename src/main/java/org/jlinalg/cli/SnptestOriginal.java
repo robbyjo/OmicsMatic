@@ -136,7 +136,14 @@ final class SnptestOriginal {
         }
         if (!Files.isRegularFile(result) || Files.size(result) == 0)
             throw new IOException("SNPTEST returned without an association table. Check genotype format, selected columns and options");
-        int rows = 0;
+        inspectTable(result, m, warnings);
+        for (var entry : inputs.entrySet())
+            if (!entry.getValue().equals(FollowupSupport.hash(entry.getKey()))) throw new IOException("Input changed during association analysis: " + entry.getKey());
+        if (!SHA.equals(FollowupSupport.hash(exe))) throw new IOException("Original executable changed during analysis");
+    }
+    /** Preserve Oxford's rows while surfacing variant-level no-result records. */
+    static void inspectTable(Path result, Map<String,Object> manifest, List<String> warnings) throws IOException {
+        int rows = 0, missing = 0, pvalue = -1;
         boolean header = false;
         try (var reader = Files.newBufferedReader(result)) {
             String line;
@@ -146,15 +153,31 @@ final class SnptestOriginal {
                     var names = List.of(line.strip().split("\\s+"));
                     if (!names.contains("rsid") || !names.contains("alleleA") || !names.contains("alleleB"))
                         throw new IOException("Unexpected column header in original association table");
+                    pvalue = names.indexOf("frequentist_add_pvalue");
                     header = true;
-                } else rows++;
+                    continue;
+                }
+                rows++;
+                if (pvalue >= 0) {
+                    String[] fields = line.strip().split("\\s+", pvalue+2);
+                    double value = Double.NaN;
+                    if (pvalue < fields.length) {
+                        try { value = Double.parseDouble(fields[pvalue]); }
+                        catch (NumberFormatException ignored) { /* Preserve an upstream missing token in the raw table. */ }
+                    }
+                    if (!(value >= 0 && value <= 1)) missing++;
+                }
             }
         }
         if (!header) throw new IOException("Original association table has no header");
+        manifest.put("original_rows", rows);
         if (rows == 0) warnings.add("SNPTEST emitted an empty association table. Check the selected samples and predictors.");
-        m.put("original_rows",rows);
-        for (var entry : inputs.entrySet())
-            if (!entry.getValue().equals(FollowupSupport.hash(entry.getKey()))) throw new IOException("Input changed during association analysis: " + entry.getKey());
-        if (!SHA.equals(FollowupSupport.hash(exe))) throw new IOException("Original executable changed during analysis");
+        if (pvalue < 0) {
+            warnings.add("SNPTEST omitted the frequentist_add_pvalue field. Inspect associations.out and the model log before interpreting the analysis.");
+        } else {
+            manifest.put("rows_without_valid_additive_test_pvalue", missing);
+            if (missing > 0) warnings.add(missing + " of " + rows + " original variant rows lack a valid additive-test p-value. Inspect original comments, case/control counts, predictor counts and convergence before using these results.");
+        }
     }
+
 }

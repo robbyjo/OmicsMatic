@@ -1,0 +1,50 @@
+{
+  "scope": "Observed human genotypes with synthetic outcome and modifier",
+  "source_panel": {
+    "reference_inputs_sha256": {
+      "vcf": "56edb13c187d0038f5aafaed5082f154888bf3751275183d846ff21269c458cd",
+      "panel": "b4023dc6ee2d62ee89c8d4d347db4d348e65518d66d346574cdae7a4bbd76858"
+    },
+    "reference_manifest": "docs/literature/ibdseq/STUDY-REFERENCES.json",
+    "samples": 503,
+    "variants": 128,
+    "synthetic_cases": 189,
+    "synthetic_controls": 314,
+    "first_variant": "rs13072188",
+    "first_variant_position": "63411",
+    "seed": 260912,
+    "model": "logit(p) = -1 + 0.55*first_variant_ALT_dosage + 0.30*recorded_female + 0.45*synthetic_modifier - 0.9*dosage*modifier; modifier drawn Bernoulli(0.30) before outcomes",
+    "genotype_encoding": "observed diploid GT represented by exact one-hot GP",
+    "files_sha256": {
+      "cohort.gen": "4ed2b330fb2ae9eb2fd59ac9699605d0892e76ffae25a1d994c4db74cd559025",
+      "cohort.sample": "c4fcc317c2b032044b9ef930fffba3bb28a70819dabe3e461fd64c580dea24c7",
+      "cohort.vcf": "21d25f50020de1da70b655f1d5191529815b266f21ffb24dbaf13823095e39c7",
+      "exclude-a.txt": "ab7f6b6ce1166bfa534ae011eedd790214b21067156175917626ffb43096daef",
+      "exclude-b.txt": "0848c384ea3d55294a5a4f099c239a77dd2fea738168432360ccf4bc5fbac20d"
+    }
+  },
+  "r_reference_sha256": "b893e7b6f8e85c75711eb19c3b4e3e285c20439cc878b452f4c51e1cbb3a9412",
+  "omicsmatic_jar_sha256": "277d2304a0502a6f2bfe0612fb9822f74ac0bce8dd2d55935eb1e111474dc6f6",
+  "comparisons": {
+    "additive": {
+      "variants": 128,
+      "max_abs_native_vs_r_glm": {
+        "beta_add": 1.0364816645236363e-07,
+        "se_add": 9.488995844630921e-08,
+        "p_add": 9.412914891981927e-11
+      }
+    },
+    "hierarchical": {
+      "variants": 128,
+      "max_abs_native_vs_r_glm": {
+        "beta_g_ref": 1.745024469368417e-08,
+        "se_g_ref": 1.1472459282568792e-07,
+        "beta_gxe": 1.9116134375440907e-07,
+        "se_gxe": 2.911455277976316e-07,
+        "p_joint": 1.877054067733752e-12,
+        "p_interaction": 2.5189406116510327e-11
+      }
+    }
+  },
+  "within_tolerance_1e-4": true
+}

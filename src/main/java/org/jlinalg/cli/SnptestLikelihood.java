@@ -51,6 +51,7 @@ final class SnptestLikelihood {
     }
 
     static Fit extend(Data data, Fit reduced, boolean interaction, ComputeBackend backend) throws FitFailure {
+        if (!fullExpectedRank(data,reduced,interaction,backend)) throw new FitFailure("NONREGULAR_NULL_DOSAGE_RANK");
         int p = data.design()[0].length + (interaction ? 2 : 1);
         double[] beta = Arrays.copyOf(reduced.coefficients(), p);
         // The first start is the exact nested fit. Extra starts check for a better solution
@@ -65,6 +66,42 @@ final class SnptestLikelihood {
         if (best == null) throw new FitFailure("NONCONVERGED_OR_UNIDENTIFIABLE");
         if (best.logLikelihood() < reduced.logLikelihood() - 1e-7) throw new FitFailure("NESTED_FIT_DECREASED");
         return best;
+    }
+
+    /**
+     * For a Bernoulli genotype mixture the expected Fisher information is the outer
+     * product of the derivative of marginal P(case) divided by P(case)P(control).
+     * Rank of the stacked weighted derivatives tests regularity at the reduced fit.
+     */
+    static boolean fullExpectedRank(Data data, Fit reduced, boolean interaction, ComputeBackend backend) {
+        int n=data.design().length, base=data.design()[0].length, p=base+(interaction ? 2 : 1);
+        if (n<p) return false;
+        double[] beta=reduced.coefficients(), rows=new double[Math.multiplyExact(n,p)], scales=new double[p];
+        double genetic=beta.length>base ? beta[base] : 0;
+        for (int i=0;i<n;i++) {
+            double eta=0;
+            for (int j=0;j<base;j++) eta+=data.design()[i][j]*beta[j];
+            double success=0, failure=0, weight=0, genotypeWeight=0;
+            for (int g=0;g<3;g++) {
+                double linear=eta+g*genetic, small=Math.exp(-Math.abs(linear));
+                double pp=(linear<0 ? small : 1)/(1+small), qq=(linear<0 ? 1 : small)/(1+small);
+                double gp=data.probability()[i][g];
+                success+=gp*pp; failure+=gp*qq;
+                double curvature=gp*pp*qq;
+                weight+=curvature; genotypeWeight+=g*curvature;
+            }
+            if (!(success>0 && failure>0 && weight>0)) return false;
+            double denom=Math.sqrt(success)*Math.sqrt(failure);
+            for (int j=0;j<p;j++) {
+                double derivative=j<base ? weight*data.design()[i][j] : genotypeWeight;
+                if (j>base) derivative*=data.carrier()[i];
+                rows[i*p+j]=derivative/denom;
+                scales[j]=Math.max(scales[j],Math.abs(rows[i*p+j]));
+            }
+        }
+        for (double scale:scales) if (!(scale>0 && Double.isFinite(scale))) return false;
+        for (int i=0;i<n;i++) for (int j=0;j<p;j++) rows[i*p+j]/=scales[j];
+        return backend.dgeqp3(rows,n,p).rank()==p;
     }
 
     static double likelihoodRatio(Fit reduced, Fit full) {

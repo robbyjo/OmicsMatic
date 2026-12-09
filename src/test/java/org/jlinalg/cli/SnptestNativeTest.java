@@ -114,6 +114,36 @@ class SnptestNativeTest {
         assertThrows(java.io.IOException.class,()->SnptestInputs.variant("id bad 2 A G 1 0 0",s,null));
     }
 
+    @Test void differentGenotypeDistributionsWithConstantDosageCannotGiveRegularSignedInference() throws Exception {
+        double[][] x=new double[200][1], gp=new double[200][3];
+        double[] y=new double[200];
+        for (int i=0;i<200;i++) {
+            x[i][0]=1;
+            gp[i]=i<100 ? new double[]{0,1,0} : new double[]{0.5,0,0.5};
+            y[i]=i%100 < (i<100 ? 20 : 35) ? 1 : 0;
+        }
+        var d=new SnptestLikelihood.Data(x,y,gp,null);
+        var base=SnptestLikelihood.baseline(d,cpu);
+        assertFalse(SnptestLikelihood.fullExpectedRank(d,base,false,cpu));
+        assertEquals("NONREGULAR_NULL_DOSAGE_RANK",assertThrows(SnptestLikelihood.FitFailure.class,
+                ()->SnptestLikelihood.extend(d,base,false,cpu)).getMessage());
+        // Reflecting the slope and shifting the intercept gives identical probabilities in both groups.
+        assertEquals(SnptestLikelihood.evaluate(d,new double[]{-2.2,1.4},false).value(),
+                SnptestLikelihood.evaluate(d,new double[]{0.6,-1.4},false).value(),1e-11);
+    }
+
+    @Test void interactionRegularityUsesDerivativesAtTheFittedAdditiveModel() {
+        double[][] x={{1,0},{1,0},{1,0},{1,1},{1,1},{1,1}};
+        double[][] gp={{1,0,0},{0,1,0},{0,0,1},{0,1,0},{16.0/41,0,25.0/41},{0,1,0}};
+        var d=new SnptestLikelihood.Data(x,new double[]{0,1,0,1,0,1},gp,new double[]{0,0,0,1,1,1});
+        var baseline=new SnptestLikelihood.Fit(0,new double[]{0,0},null);
+        var additive=new SnptestLikelihood.Fit(0,new double[]{0,0,Math.log(2)},null);
+        assertTrue(SnptestLikelihood.fullExpectedRank(d,baseline,true,cpu));
+        // At this additive fit, w(AA)=1/4 and w(BB)=4/25. The mixture's curvature-weighted
+        // dosage is exactly 1 in every carrier, so the interaction aliases the carrier main effect.
+        assertFalse(SnptestLikelihood.fullExpectedRank(d,additive,true,cpu));
+    }
+
     private int run(String prefix, String sample, String gen, String... extra) {
         var args=new ArrayList<>(List.of("newml","--out",directory.resolve(prefix).toString(),"--sample",sample,
                 "--gen",gen,"--pheno","case","--chromosome","2"));
@@ -137,7 +167,22 @@ class SnptestNativeTest {
         List<String> lines=Files.readAllLines(directory.resolve("good/results.tsv"));
         assertEquals(3,lines.size()); assertEquals(27,lines.get(0).split("\t").length);
         assertEquals("OK",lines.get(1).split("\t")[26]); assertEquals("CONSTANT_GENOTYPE",lines.get(2).split("\t")[26]);
+        var quality=Files.readAllLines(directory.resolve("good/sample-qc.tsv"));
+        assertEquals(List.of("allele_A","allele_B"),List.of(quality.get(0).split("\t")).subList(4,6));
+        assertEquals(List.of("A","C"),List.of(quality.get(1).split("\t")).subList(4,6));
+        assertEquals(List.of("C","G"),List.of(quality.get(2).split("\t")).subList(4,6));
         assertEquals("NA",lines.get(2).split("\t")[25]); assertTrue(Files.exists(directory.resolve("good/WARNINGS.md")));
+        var aliased=new StringBuilder("partial rsAlias 101 G T");
+        for(int i=0;i<d.outcome().length;i++) {
+            if (d.carrier()[i]==1) aliased.append(i%3==0 ? " 0.5 0 0.5" : " 0 1 0");
+            else for(double prob:d.probability()[i]) aliased.append(' ').append((int)prob);
+        }
+        Path aliasedGen=Files.writeString(directory.resolve("partial.gen"),aliased+"\n");
+        assertEquals(0,run("partial",sample,aliasedGen.toString(),"--interaction","c"));
+        String[] partial=Files.readAllLines(directory.resolve("partial/results.tsv")).get(1).split("\t");
+        assertEquals("JOINT_NONREGULAR_NULL_DOSAGE_RANK",partial[26]);
+        assertTrue(Double.isFinite(Double.parseDouble(partial[12])));
+        assertEquals("NA",partial[19]); assertEquals("NA",partial[23]); assertEquals("NA",partial[25]);
         Path first=Files.writeString(directory.resolve("first.exclude"),"s0\ns1\n");
         Path second=Files.writeString(directory.resolve("second.exclude"),"s1\ns2\n");
         assertEquals(0,run("filtered",sample,gen.toString(),"--exclude-samples",first.toString(),"--exclude-samples",second.toString()));

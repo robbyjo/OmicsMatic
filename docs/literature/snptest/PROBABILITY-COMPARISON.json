@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "package_sha256": "277d2304a0502a6f2bfe0612fb9822f74ac0bce8dd2d55935eb1e111474dc6f6",
+  "samples_generated": 960,
+  "complete_samples": 955,
+  "cases": 399,
+  "controls": 556,
+  "comparison": {
+    "additive": {
+      "comparisons": 24,
+      "max_abs_error_by_field": {
+        "beta_add": 5.617578646699428e-08,
+        "se_add": 7.726126266538458e-10,
+        "loglik_null": 5.684341886080801e-13,
+        "loglik_additive": 2.5693225325085223e-11,
+        "lrt_add": 5.3447024583874736e-11,
+        "p_add": 2.674482857401017e-11
+      },
+      "p_error_metric": "absolute difference of natural log p-values",
+      "estimates": {
+        "GP_A": {
+          "beta_add": 0.9010791564496153,
+          "se_add": 0.14800820823201835,
+          "loglik_null": -607.2033711436326,
+          "loglik_additive": -584.7621665120473,
+          "lrt_add": 44.88240926317053,
+          "p_add": 2.0922904998319955e-11
+        },
+        "GP_B": {
+          "beta_add": 0.8928827854477491,
+          "se_add": 0.15143399403763075,
+          "loglik_null": -607.2033711436326,
+          "loglik_additive": -585.1861582830217,
+          "lrt_add": 44.03442572122185,
+          "p_add": 3.2265092247965554e-11
+        },
+        "GP_A_FLIP": {
+          "beta_add": -0.9010791564496152,
+          "se_add": 0.14800820823201935,
+          "loglik_null": -607.2033711436326,
+          "loglik_additive": -584.7621665120472,
+          "lrt_add": 44.88240926317076,
+          "p_add": 2.092290499831752e-11
+        },
+        "CERTAIN": {
+          "beta_add": 0.9631100485907864,
+          "se_add": 0.10089655814931163,
+          "loglik_null": -607.2033711436326,
+          "loglik_additive": -556.0242660676784,
+          "lrt_add": 102.35821015190845,
+          "p_add": 4.633742143033368e-24
+        }
+      },
+      "output_sha256": "dad9922b7df84250b30239649ee4e9f2ed04c4b8b03cf3319e69db0bedb2def2"
+    },
+    "interaction": {
+      "comparisons": 40,
+      "max_abs_error_by_field": {
+        "beta_g_ref": 3.7953020981529306e-07,
+        "se_g_ref": 2.7102675909107532e-08,
+        "beta_gxe": 2.1824201428266576e-06,
+        "se_gxe": 3.04890571511951e-07,
+        "cov_g_gxe": 9.010391367053616e-09,
+        "loglik_full": 1.9667822925839573e-11,
+        "lrt_interaction": 5.183409257369931e-11,
+        "p_interaction": 2.6991742174686806e-11,
+        "lrt_joint": 3.9328540424321545e-11,
+        "p_joint": 1.9667822925839573e-11
+      },
+      "p_error_metric": "absolute difference of natural log p-values",
+      "estimates": {
+        "GP_A": {
+          "beta_g_ref": 0.6665500461626115,
+          "se_g_ref": 0.1660682485619986,
+          "beta_gxe": 0.8469969265706752,
+          "se_gxe": 0.36677887526934766,
+          "cov_g_gxe": -0.027300493629981045,
+          "loglik_full": -581.6312206824673,
+          "lrt_interaction": 6.261891659160028,
+          "p_interaction": 0.012336241266291174,
+          "lrt_joint": 51.14430092233033,
+          "p_joint": 7.837114003259523e-12
+        },
+        "GP_B": {
+          "beta_g_ref": 0.6539566213062508,
+          "se_g_ref": 0.1667993091368802,
+          "beta_gxe": 0.8648044607193102,
+          "se_gxe": 0.3900747738661927,
+          "cov_g_gxe": -0.027635778975257763,
+          "loglik_full": -582.1006396218048,
+          "lrt_interaction": 6.171037322433676,
+          "p_interaction": 0.012985844445279131,
+          "lrt_joint": 50.2054630436553,
+          "p_joint": 1.2532052897820904e-11
+        },
+        "GP_A_FLIP": {
+          "beta_g_ref": -0.6665500465148289,
+          "se_g_ref": 0.1660682486238989,
+          "beta_gxe": -0.8469970571161092,
+          "se_gxe": 0.3667788975673545,
+          "cov_g_gxe": -0.027300493610736866,
+          "loglik_full": -581.6312206824673,
+          "lrt_interaction": 6.261891659159801,
+          "p_interaction": 0.012336241266292758,
+          "lrt_joint": 51.14430092233033,
+          "p_joint": 7.837114003259523e-12
+        },
+        "CERTAIN": {
+          "beta_g_ref": 0.6836124155093628,
+          "se_g_ref": 0.11382872111076621,
+          "beta_gxe": 1.147737909149765,
+          "se_gxe": 0.2607920050363239,
+          "cov_g_gxe": -0.012862295617921219,
+          "loglik_full": -544.8558902196568,
+          "lrt_interaction": 22.336751696043166,
+          "p_interaction": 2.2878592761098473e-06,
+          "lrt_joint": 124.69496184795139,
+          "p_joint": 8.372074304122245e-28
+        }
+      },
+      "output_sha256": "b6d6b66d47338371c18ef3555ded5f81be33ee474837e0193607cf1cd7ed63c4"
+    }
+  },
+  "inputs": {
+    "challenge.gen": "3b201ab77f87a151ef6106b084fd1d8d758987e59f4290cc1e3bd0ecc56801c6",
+    "challenge.sample": "564859eb1d25f4af9691a398250ac6510bc26e6fc3ebe4b9505db5e8bf80986a",
+    "reference.tsv": "19283536e300e371677dbf2e3c1d4481b0d47eaa49ae11d63cc829c34e7240fc"
+  },
+  "scripts": {
+    "probability_reference.R": "9d14db07e06287ff128fa084c6ef5d93ae8092ce8328b565269efb4d83f3f909",
+    "probability_compare.py": "2a0ad26a0ee090c943124b04f4a80ae7b8b1b0eacf5a1f3c38d8c9ee4455dbed"
+  },
+  "equal_dosage_check": {
+    "GP_A": {
+      "reference_interaction": 0.846997063590525,
+      "dosage_interaction": 0.770471153086219
+    },
+    "GP_B": {
+      "reference_interaction": 0.864804528259656,
+      "dosage_interaction": 0.770471153086219
+    },
+    "GP_A_FLIP": {
+      "reference_interaction": -0.846999239536252,
+      "dosage_interaction": -0.77047115308622
+    },
+    "CERTAIN": {
+      "reference_interaction": 1.1477378970473,
+      "dosage_interaction": 1.14773789619997
+    }
+  },
+  "null_rank_regression": {
+    "singular_status": "ADDITIVE_NONREGULAR_NULL_DOSAGE_RANK",
+    "singular_beta": "NA",
+    "singular_p": "NA",
+    "regular_p": 0.9572620836258497,
+    "included_per_split_allele": {
+      "C": 200,
+      "T": 199
+    },
+    "results_sha256": "2c61ab337d114994a353993bc328838610afe76e79b18d29d6e91842d28251ef",
+    "qc_sha256": "5c88dc025f07f730d6217c7e691c365f0f8975ee7a7815922d2eb3b6b1f96b30"
+  }
+}

@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.file.*;
+import java.util.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -43,4 +44,17 @@ class SnptestOriginalTest {
         assertEquals(2, run("newml-original","--exclude-samples"));
         assertEquals(2, run("unknown-original","--help"));
     }
+    @Test void recordsUnfittableRowsWithoutChangingOriginalFile() throws Exception {
+        Path p = root.resolve("associations.out");
+        String table = "# Oxford run metadata\nrsid alleleA alleleB frequentist_add_pvalue comment\n"
+                + "rs1 A G 0.25 passed\nrs2 G T NA model_not_fit:number_of_samples_below_limit\n";
+        Files.writeString(p, table);
+        var manifest = new HashMap<String,Object>(); var warnings = new ArrayList<String>();
+        SnptestOriginal.inspectTable(p, manifest, warnings);
+        assertEquals(2, manifest.get("original_rows"));
+        assertEquals(1, manifest.get("rows_without_valid_additive_test_pvalue"));
+        assertTrue(warnings.get(0).contains("1 of 2"));
+        assertEquals(table, Files.readString(p));
+    }
+
 }

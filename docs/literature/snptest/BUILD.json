@@ -1,16 +1,16 @@
 {
   "status": "PASS",
-  "jar_sha256": "88b5b0a5a0ec3933acdc3035b748af4f55941aaa82c7404c6d5a2ce47ea64801",
-  "jar_bytes": 254788186,
+  "jar_sha256": "277d2304a0502a6f2bfe0612fb9822f74ac0bce8dd2d55935eb1e111474dc6f6",
+  "jar_bytes": 254790022,
   "jdk": "Eclipse Adoptium 21.0.4+7",
   "java_release": 17,
   "gradle": "9.7.1",
   "hosted_actions_used": false,
   "focused_tests": {
-    "org.jlinalg.cli.SnptestNativeTest": 6,
-    "org.jlinalg.cli.SnptestOriginalTest": 4
+    "org.jlinalg.cli.SnptestNativeTest": 8,
+    "org.jlinalg.cli.SnptestOriginalTest": 5
   },
-  "total_tests": 10,
+  "total_tests": 13,
   "public_commands": [
     "snptest newml",
     "snptest newml-original",
@@ -28,6 +28,7 @@
     "expected-original-help": 0,
     "carrier-fit": 0,
     "union-exclusions": 0,
+    "nonregular-mixture": 0,
     "existing-output": 2,
     "absent-gen": 3,
     "bad-phenotype": 2,
@@ -38,17 +39,17 @@
   },
   "source_sha256_lf": {
     "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "5da2195210db7af8db62f76dbd80f98c731e6723ede87f21443aa8fab086630d",
-    "src/main/java/org/jlinalg/cli/SnptestCli.java": "476250775c2c630486c990de86a05871d6e5440ccb15f8e165bcf445c8876c70",
+    "src/main/java/org/jlinalg/cli/SnptestCli.java": "2f55665d95a49ed3fbe74858ac7e67bcc0767406c5913311f6cb7b1e897c7876",
     "src/main/java/org/jlinalg/cli/SnptestInputs.java": "456e746c8200856daa9b5b8e7186eeacd01ef5ed90af060ab676d914f3954f55",
-    "src/main/java/org/jlinalg/cli/SnptestLikelihood.java": "de08bf5bb3c7f19bc68a4b909d2e4fc1570f8d06caf5abca2db2d8fa530ccde8",
-    "src/main/java/org/jlinalg/cli/SnptestOriginal.java": "df30e7884361076971077b05af335bf95812bd3b1e3618cf080055da803f4922",
-    "src/test/java/org/jlinalg/cli/SnptestNativeTest.java": "0a96ed1cdeb42edd2dbbdde9b392a35334bb8c94d4d99f6c0769beb0049504f3",
-    "src/test/java/org/jlinalg/cli/SnptestOriginalTest.java": "41effb21fa1ea79db77413127fc293cff9576a2c7c523427c926f11f7ce12323"
+    "src/main/java/org/jlinalg/cli/SnptestLikelihood.java": "b5ed08036facd4c96db9b2a92cd4d95a3b66f7d3ea3c25f88b04ffd78edab782",
+    "src/main/java/org/jlinalg/cli/SnptestOriginal.java": "3be23fc10c146d50ab2a87f029aecde1bfa8c8c377f71303cec03c89e2f101c5",
+    "src/test/java/org/jlinalg/cli/SnptestNativeTest.java": "63472d5c1477b69b25b49f9d8800a8a6ac020583525133920b0f380a13668c86",
+    "src/test/java/org/jlinalg/cli/SnptestOriginalTest.java": "798e3832ba313b91d392312a892cdc9377eb81a2b71ca7aa465ce0fbbf33905d"
   },
   "packaged_class_sha256": {
     "org/jlinalg/cli/JLinAlgCli.class": "488f793a470d70e94f9cb5e250c45262f8caae52983fc6741cdf33ec25416ee9",
-    "org/jlinalg/cli/SnptestCli$NullCache.class": "5a1541480adcd43f3edaefde0844debf7ca878ebe2b7a5b84078d5da0fb4fc82",
-    "org/jlinalg/cli/SnptestCli.class": "00e1f2055007685ac5eb52586a53f7c401c56b609c13f33b7b4c7b5c60533386",
+    "org/jlinalg/cli/SnptestCli$NullCache.class": "adef8966efe8fc3ec1b9a07c11bc2a9697253a1d16f12515c727a222e142052a",
+    "org/jlinalg/cli/SnptestCli.class": "4129f02492ef6c135ae1437917d3a933895b9b2d6c3da178c787633b0a42eb5f",
     "org/jlinalg/cli/SnptestInputs$Samples.class": "2f03867d77b16bcfe62b487e7a501c1fb532d7195ab33cde1f6f36cf3647dc62",
     "org/jlinalg/cli/SnptestInputs$Variant.class": "17454e3ec7415a4721e13a148f3f53ffcf0ec6bf7f305dad2a146302da29eebd",
     "org/jlinalg/cli/SnptestInputs.class": "67740246ac80fef598ae995880ca92494fb44356bc8653e3a4fc0fe81f2c506c",
@@ -56,8 +57,8 @@
     "org/jlinalg/cli/SnptestLikelihood$Evaluation.class": "b3325b5a29875db27ca0be4df99585f921b783ac4318e01f53561b625fe3a8c4",
     "org/jlinalg/cli/SnptestLikelihood$Fit.class": "f991d938546e6212a4d97b9615809900a04d073c9caddbb2e5d979c13a6b8ea8",
     "org/jlinalg/cli/SnptestLikelihood$FitFailure.class": "4a344787097d6879a75031f59ccafa1127dbf14ca913c9f8eab10c5e15fde74d",
-    "org/jlinalg/cli/SnptestLikelihood.class": "24f5899dda6a8632170392ef149b3fd546b265656d5f4c64a0962f2c48abb9ad",
-    "org/jlinalg/cli/SnptestOriginal.class": "bc7f39ac91130dd52e8d06ed70c86335ef5d4211878ca91c00173f5e5244a572"
+    "org/jlinalg/cli/SnptestLikelihood.class": "945a4ef31d764e426eb33ee916a76670c578ff5f3ae51c7b26c8f6cea725a06a",
+    "org/jlinalg/cli/SnptestOriginal.class": "e4804932e6df21267a43093572488034398a9200c1c93aab1ee3a0e3578800e1"
   },
   "original_binary_bundled": false,
   "regenerate": "Run Gradle test --tests org.jlinalg.cli.SnptestNativeTest --tests org.jlinalg.cli.SnptestOriginalTest executableJar. To repeat original-runtime comparisons, supply your own authorized Oxford SNPTEST 2.5.6 installation."
