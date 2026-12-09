@@ -40963,19 +40963,20 @@
     "name": "DoRothEA",
     "pattern": "\\bDoRothEA\\b",
     "role": "TF-target regulatory evidence resource",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "P169 reused DoRothEA and OmniPath regulatory evidence. Use omnipath tf-target for reporting and graph tables from the matched oncoEnrichR collections. A separate DoRothEA regulon import would require source-specific edges, identifiers and grades. The paper describes regulatory evidence retrieval.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/DorotheaCli.java",
+    "coverage_note": "Native Java imports human-global and pan-cancer DoRothEA regulon TSVs, selects cumulative confidence grades A–E and annotates exact query symbols at the TF or target endpoint. It preserves direction, signed mode, source order and repeated records and reports per-gene coverage.",
     "paper_count": 1,
     "papers": [
       "P169"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "P169 reused DoRothEA and OmniPath regulatory evidence. Use omnipath tf-target for reporting and graph tables from the matched oncoEnrichR collections. A separate DoRothEA regulon import would require source-specific edges, identifiers and grades. The paper describes regulatory evidence retrieval.",
-    "validation_note": "See the P169 TF-target comparison for the shared operation.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/DorotheaCli.java",
+    "implementation_scope": "Native Java imports human-global and pan-cancer DoRothEA regulon TSVs, selects cumulative confidence grades A–E and annotates exact query symbols at the TF or target endpoint. It preserves direction, signed mode, source order and repeated records and reports per-gene coverage.",
+    "validation_note": "Obtain the full signed human resource under its academic-use terms and declare its tissue context. Check symbols and the confidence threshold when genes are absent or below threshold. For P169’s historical combined oncoEnrichR reports, use omnipath tf-target and the archived collection. Missing source files give SKIP3. Correct unsupported grades, missing modes, or a mismatched known collection for FAIL2 and rerun in a new directory.",
     "superseded_coverage_notes": [
-      "P169 reuses regulatory evidence alongside OmniPath. It does not demonstrate a DoRothEA/VIPER activity fit; the resource snapshot and confidence selection remain unspecified."
+      "P169 reuses regulatory evidence alongside OmniPath. It does not demonstrate a DoRothEA/VIPER activity fit; the resource snapshot and confidence selection remain unspecified.",
+      "P169 reused DoRothEA and OmniPath regulatory evidence. Use omnipath tf-target for reporting and graph tables from the matched oncoEnrichR collections. A separate DoRothEA regulon import would require source-specific edges, identifiers and grades. The paper describes regulatory evidence retrieval."
     ],
     "shared_validated_operation": {
       "family": "omnipath",
@@ -40984,7 +40985,27 @@
       "evidence": "docs/literature/omnipath/P169-COMPARISON.json",
       "guide": "docs/literature/omnipath/WORKFLOW.md",
       "new_family_credit": 0
-    }
+    },
+    "public_commands": [
+      "dorothea annotate"
+    ],
+    "native_commands": [
+      "dorothea annotate"
+    ],
+    "upstream_commands": [],
+    "current_qualification": "docs/literature/dorothea/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/dorothea/NATIVE.md",
+    "source_role_qualification": "docs/literature/dorothea/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P169": "P169 annotated colorectal-cancer GWAS genes using prior DoRothEA/OmniPath TF-target evidence through oncoEnrichR 1.4.2.1. The study reports neither a DoRothEA version nor a confidence cutoff. D is the verified wrapper default. Its publication describes observational annotation and separately reports motif enrichment."
+    },
+    "new_scoped_integration_credit": 1,
+    "original_reference_check": "official signed human R objects; both sources and all five cutoffs",
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "lush-dnaseq",

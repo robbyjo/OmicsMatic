@@ -1,0 +1,75 @@
+{
+  "evidence_commit": "5998c776fd459dd38df4de2cf9f5cd07e9f7fb7d",
+  "evidence_sha256": {
+    "BUILD.json": "2187feda8d84f41b3f56198f4af35fa8a597385867627d4b343cce37910cdfc5"
+  },
+  "package_sha256": "53bfde0a11a8ca9433e52be82f2d37dfb41586d8b6e913a806d8fe6b641c4641",
+  "public_commands": [
+    "dorothea annotate"
+  ],
+  "native_commands": [
+    "dorothea annotate"
+  ],
+  "upstream_commands": [],
+  "study_evidence": {
+    "evidence_commit": "f22f1621081d4dbac4b4d11d9542230af3978383",
+    "evidence_sha256": {
+      "NATIVE.md": "78ba9c210a5f8c22f7d30a715a9c80cea5bf6862bb669ad9ce82fb671d2f5e9e",
+      "PAPERS.md": "41f356a37ec47d003387858ae0fa70f580406237634f5b9b2952fe7413d8f8ec",
+      "CONFIDENCE-SENSITIVITY.md": "8659e0366e11216f2bb9c4fb97a128dd4d3a5b82c1b4b1a36376b8beac63e3e7",
+      "P169-FIGURE-ARROWS.tsv": "005506c2c8de156cdf8c6aef0f0c1bccfd002fd0a02657168b9d52628642190b",
+      "SOURCE-ROLES.json": "abc05c3882c7155bc57f7adac1769305c392c82145f5d17dba99d8c6f51c3c53",
+      "P169-REFERENCE-CHECK.json": "c4d4081ac36d89e107a9cd88aa1e169998eaaa477438bc4002ba775ef278211a",
+      "P169-CROSSWALK.json": "2779e155b8983d1449225506d109179203c355e57e2c3cddb085dd9822d0f95d",
+      "CONFIDENCE-SENSITIVITY.json": "57af10587928f2d0bda12ffbe5335a349ae55da28bda75823442fbecd80f8548",
+      "FULL-IMPORT.json": "caf1de89cf2562de88698db7a2b4b81ce182bd475063d758bfcc61397a1eb095",
+      "REFERENCES.md": "256d9119723a6ff855277409898a73fa94c3a81520dd64c6ce959bcdcf22e6f1",
+      "REFERENCES.json": "49ff0ee692f9d43156b5dc65a8a06f2b7b049809ea48d893614f7dcfd3f17cfa",
+      "REFERENCES-QUALIFICATION.json": "baae789e15c129321c6c4d50d9b70f26abda0c4ae6221c2dcdf96cb135fc180a"
+    },
+    "package_sha256": "53bfde0a11a8ca9433e52be82f2d37dfb41586d8b6e913a806d8fe6b641c4641",
+    "paper_role_commit": "6ba9217def1a4527de5d44ad2a76bed74b5c4d15",
+    "study_confidence_commit": "6b5ce61e3775cd4684a8c02012747d729ebfdc71"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 399,
+    "native": 150,
+    "upstream": 249,
+    "missing_labels": 175,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "636a403cd3c8fe5e7d5187c905983112826f2c4a",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P169"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 163
+  },
+  "implementation_scope": "Native Java imports human-global and pan-cancer DoRothEA regulon TSVs, selects cumulative confidence grades A–E and annotates exact query symbols at the TF or target endpoint. It preserves direction, signed mode, source order and repeated records and reports per-gene coverage.",
+  "original_reference_check": "official signed human R objects; both sources and all five cutoffs",
+  "existing_historical_report_command": "omnipath tf-target",
+  "required_actions": "Obtain the full signed human resource under its academic-use terms and declare its tissue context. Check symbols and the confidence threshold when genes are absent or below threshold. For P169’s historical combined oncoEnrichR reports, use omnipath tf-target and the archived collection. Missing source files give SKIP3. Correct unsupported grades, missing modes, or a mismatched known collection for FAIL2 and rerun in a new directory.",
+  "paper_notes": {
+    "P169": "P169 annotated colorectal-cancer GWAS genes using prior DoRothEA/OmniPath TF-target evidence through oncoEnrichR 1.4.2.1. The study reports neither a DoRothEA version nor a confidence cutoff. D is the verified wrapper default. Its publication describes observational annotation and separately reports motif enrichment."
+  },
+  "covered_families": [
+    "dorothea"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

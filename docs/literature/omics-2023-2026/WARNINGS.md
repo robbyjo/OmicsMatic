@@ -1,3 +1,17 @@
+# DoRothEA annotation of colorectal-cancer risk genes
+
+250 papers · 595 named tools · 399 validated families (150 native, 249 upstream) · 3,024 of 3,024 uses reviewed · 175 missing labels.
+
+Native Java imports human-global and pan-cancer DoRothEA regulon TSVs, selects cumulative confidence grades A–E and annotates exact query symbols at the TF or target endpoint. It preserves direction, signed mode, source order and repeated records and reports per-gene coverage. All 667,734 records from the two official R objects matched in source order; independent R also matched the annotation, query-coverage and confidence tables at every cutoff in both collections. All 213,230 pan-cancer study pairs matched the raw resource in confidence and sign. The unsigned historical global table shared 27,596 directed pairs with the signed global R table.
+
+**Warnings and required actions**
+
+Obtain the full signed human resource under its academic-use terms and declare its tissue context. Check symbols and the confidence threshold when genes are absent or below threshold. For P169’s historical combined oncoEnrichR reports, use omnipath tf-target and the archived collection. Missing source files give SKIP3. Correct unsupported grades, missing modes, or a mismatched known collection for FAIL2 and rerun in a new directory.
+
+[Command and comparison results](../../literature/dorothea/NATIVE.md)
+
+---
+
 # SNPTEST genotype-probability association in Alzheimer’s disease
 
 250 papers · 595 named tools · 398 validated families (149 native, 249 upstream) · 3,024 of 3,024 uses reviewed · 176 missing labels.

@@ -12554,7 +12554,7 @@
       "tool_id": "dorothea",
       "evidence_paragraph_sha256": "23eafa4ba6db3f74dc7d7546cea631ce8377f3f22ede4e3be2431aacd14d8da9",
       "use_summary": "Obtained transcription-factor–target regulatory interactions from the DoRothEA and OmniPath resources, using evidence from curated literature, ChIP-seq peaks, binding-site motifs and expression-inferred interactions. The expression evidence derives from TCGA tumors or GTEx normal tissues.",
-      "implementation_scope_note": "P169 reused DoRothEA and OmniPath regulatory evidence. Use omnipath tf-target for reporting and graph tables from the matched oncoEnrichR collections. A separate DoRothEA regulon import would require source-specific edges, identifiers and grades. The paper describes regulatory evidence retrieval.",
+      "implementation_scope_note": "P169 annotated colorectal-cancer GWAS genes using prior DoRothEA/OmniPath TF-target evidence through oncoEnrichR 1.4.2.1. The study reports neither a DoRothEA version nor a confidence cutoff. D is the verified wrapper default. Its publication describes observational annotation and separately reports motif enrichment.",
       "usage_context": "tf-target-regulatory-evidence-resource",
       "version_reported_near_name": null,
       "supporting_evidence": [],
@@ -12565,6 +12565,12 @@
         "evidence": "docs/literature/omnipath/P169-COMPARISON.json",
         "guide": "docs/literature/omnipath/WORKFLOW.md",
         "new_family_credit": 0
+      },
+      "source_role_qualification": {
+        "record": "docs/literature/dorothea/SOURCE-ROLES.json",
+        "reported_version": null,
+        "software": "DoRothEA",
+        "source_role": "P169 annotated colorectal-cancer GWAS genes using prior DoRothEA/OmniPath TF-target evidence through oncoEnrichR 1.4.2.1. The study reports neither a DoRothEA version nor a confidence cutoff. D is the verified wrapper default. Its publication describes observational annotation and separately reports motif enrichment."
       }
     },
     {

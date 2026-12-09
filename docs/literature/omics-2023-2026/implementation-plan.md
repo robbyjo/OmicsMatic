@@ -1,3 +1,17 @@
+# DoRothEA annotation of colorectal-cancer risk genes
+
+250 papers · 595 named tools · 399 validated families (150 native, 249 upstream) · 3,024 of 3,024 uses reviewed · 175 missing labels.
+
+Native Java imports human-global and pan-cancer DoRothEA regulon TSVs, selects cumulative confidence grades A–E and annotates exact query symbols at the TF or target endpoint. It preserves direction, signed mode, source order and repeated records and reports per-gene coverage. All 667,734 records from the two official R objects matched in source order; independent R also matched the annotation, query-coverage and confidence tables at every cutoff in both collections. All 213,230 pan-cancer study pairs matched the raw resource in confidence and sign. The unsigned historical global table shared 27,596 directed pairs with the signed global R table.
+
+**Warnings and required actions**
+
+Obtain the full signed human resource under its academic-use terms and declare its tissue context. Check symbols and the confidence threshold when genes are absent or below threshold. For P169’s historical combined oncoEnrichR reports, use omnipath tf-target and the archived collection. Missing source files give SKIP3. Correct unsupported grades, missing modes, or a mismatched known collection for FAIL2 and rerun in a new directory.
+
+[Command and comparison results](../../literature/dorothea/NATIVE.md)
+
+---
+
 # SNPTEST genotype-probability association in Alzheimer’s disease
 
 250 papers · 595 named tools · 398 validated families (149 native, 249 upstream) · 3,024 of 3,024 uses reviewed · 176 missing labels.
@@ -3978,7 +3992,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | DEXSeq | 1 | native-subset-validated | DEXSeq tests differential exon or transcript usage. The Java commands prepare feature counts and within-gene alternatives, calculate exact per-gene q-values, summarize isoform fractions and evaluate published switches. The original Bioconductor adapter fits the negative-binomial model and supports the P201 transcript workflow, including robust abundance correction when covariates are supplied. |
 | DIRECT-NET | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
 | DiscoDivas | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
-| DoRothEA | 1 | missing | P169 reused DoRothEA and OmniPath regulatory evidence. Use omnipath tf-target for reporting and graph tables from the matched oncoEnrichR collections. A separate DoRothEA regulon import would require source-specific edges, identifiers and grades. The paper describes regulatory evidence retrieval. |
+| DoRothEA | 1 | native-subset-validated | Native Java imports human-global and pan-cancer DoRothEA regulon TSVs, selects cumulative confidence grades A–E and annotates exact query symbols at the TF or target endpoint. It preserves direction, signed mode, source order and repeated records and reports per-gene coverage. |
 | DOSE | 1 | upstream-adapter-validated | Explicit original legacy DOSE4.5.0 generic ORA/GSEA in a separate sealed library;the main current4.6.0 dependency profile is unchanged. Multilevel/simple/DOSE permutation choices,annotated-query denominator and exact original core-enrichment helper audited. A negative first-hit boundary can exclude the first hit,and ES0 can retain a nonempty raw-helper core. No silent downgrade,DOSE3.24.2 parity,online annotation or full-paper reconstruction. See ENRICHMENT_WORKFLOWS.md |
 | DREME | 1 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
 | DropEst | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
