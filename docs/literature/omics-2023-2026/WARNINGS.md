@@ -1,3 +1,17 @@
+# ARACNe pancreatic regulatory-network inference
+
+250 papers · 595 named tools · 397 validated families (148 native, 249 upstream) · 3,024 of 3,024 uses reviewed · 177 missing labels.
+
+The upstream adapter runs the April 2016 ARACNe-AP release to calibrate mutual information, reconstruct regulator–target networks and consolidate seeded bootstrap runs. The native implementation estimates mutual information independently and provides a separate DPI operation for supplied candidate edges. On 242 CUMC epithelial expression profiles, the upstream adapter reproduced all 2,930 consensus edges from the original 100-bootstrap run, including MI and p-values. Native DPI reproduced all 1,706 retained edges at a cutoff of 0.04 nats using the original candidates. On the 6,249-gene B-cell panel, native and original MI selected 384 and 869 candidates, with 94 shared. These are panel reconstructions. Exact inputs for the five historical patient networks remain incomplete.
+
+**Warnings and required actions**
+
+For release-specific scores, use infer-original or network-original with your own authorized JAR and Java 8. Native mutual-information scores differ materially on real expression data. For SKIP3, restore the specified runtime or input. For FAIL2, correct the expression or regulator IDs, cutoff or input format and use a new output directory.
+
+[Command and comparison results](../../literature/aracne/README.md)
+
+---
+
 # Protein activity and expression signatures in pancreatic cancer
 
 250 papers · 595 named tools · 396 validated families (148 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 178 missing labels.

@@ -1,0 +1,79 @@
+{
+  "evidence_commit": "bcdeada0d781c1e76e7a1051f525886a2dbd28d9",
+  "evidence_sha256": {
+    "BUILD.json": "eb94027005e3242f543131be07f39dd8a401576adf46b07f7a5526368b311afb"
+  },
+  "package_sha256": "40440e1467d5faa997b645f33bbd0e3ad8d292de7a4de8caeab6050c2980c37d",
+  "public_commands": [
+    "aracne-ap infer",
+    "aracne-ap dpi",
+    "aracne-ap infer-original",
+    "aracne-ap network-original"
+  ],
+  "native_commands": [
+    "aracne-ap infer",
+    "aracne-ap dpi"
+  ],
+  "upstream_commands": [
+    "aracne-ap infer-original",
+    "aracne-ap network-original"
+  ],
+  "study_evidence": {
+    "evidence_commit": "d0fbf93d46152894c570c892c6f4743c7fd0c5a9",
+    "evidence_sha256": {
+      "PAPERS.md": "ae047e7928ead1f6e5105c81463156dcafff70e3f7b912ca892a02636d90dbb3",
+      "README.md": "0d7411a21db64b504a26cc5d8ab3fc28b0cf6a57893203a9040f1aa4a9d6bd15",
+      "ORIGINAL.md": "2ff8fbeb73ba32306f3cd90bd1ba15281d3946e2d717ced09b5092795c5bbbae",
+      "NATIVE.md": "8187f59409d16745ba6c9dc2c76a142e10fa36e2c3adb01762b37d352812e743",
+      "PARTITION-CONTROLS.md": "f9125f4fb8fabb536aa1646ade45dd1d15d1d125c84814eaa78587ae74cd0525",
+      "SOURCE-ROLES.json": "59acced126317a8220a8e5cfcae7148f46e119034007283ea799d6709f55b0ee",
+      "STUDY-REFERENCES.json": "4e9c3de6086c358a0fc729b64dca8ac37fd6eb2af26cc87da4e29b14ddbf6c15",
+      "PARTITION-ORIGINAL.json": "55d8c74cdd8f476c534b6c4bb91970adeb50a41d626458447b5aba280fe1fd55",
+      "PARTITION-NATIVE.json": "9fe4ff84f45b6efbd7d17a8769d2ce65c56f83502ceb51bfb08e8e5fcea258fa",
+      "ORIGINAL-RESULTS.json": "6f29badc461154a0e141e8bfc981866101185de76344cf78a611b90a2eaad919",
+      "ORIGINAL-NATIVE-ESTIMATOR.json": "b87148b84828d57281d043434c2837473be831b251d6638c7b37459db2f27298",
+      "STUDY-COMPARISON.json": "3b875f637df260f4f23e1806c3ef65b255c35953e6c8f8a8ff322b5f96ca4949"
+    },
+    "package_sha256": "40440e1467d5faa997b645f33bbd0e3ad8d292de7a4de8caeab6050c2980c37d"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 397,
+    "native": 148,
+    "upstream": 249,
+    "missing_labels": 177,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "0929a0bcb7bc30baf4425a19e68c6c32a8e5f675",
+  "status": "upstream-adapter-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P134"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 165
+  },
+  "implementation_scope": "The upstream adapter runs the April 2016 ARACNe-AP release to calibrate mutual information, reconstruct regulator–target networks and consolidate seeded bootstrap runs. The native implementation estimates mutual information independently and provides a separate DPI operation for supplied candidate edges.",
+  "independent_native_mi_matches_original": false,
+  "required_actions": "For release-specific scores, use infer-original or network-original with your own authorized JAR and Java 8. Native mutual-information scores differ materially on real expression data. For SKIP3, restore the specified runtime or input. For FAIL2, correct the expression or regulator IDs, cutoff or input format and use a new output directory.",
+  "paper_notes": {
+    "P134": "ARACNe-AP inferred CUMC, ICGC and UNC bulk pancreatic regulatory networks. The authors reused a TCGA network and separately constructed single-cell and single-nucleus networks. They report 100 bootstraps and an MI p-value of 10⁻⁸. The exact software build and sampled single-cell identifiers are unreported."
+  },
+  "covered_families": [
+    "aracne"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1
+}
