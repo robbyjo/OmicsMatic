@@ -6,7 +6,6 @@ import hashlib
 import json
 import math
 import re
-import resource
 import subprocess
 from pathlib import Path
 
@@ -28,6 +27,7 @@ def command(args, log, check=True):
 
 def audit(bam, stage, upstream, jar):
     import pysam
+    import resource
     resource.setrlimit(resource.RLIMIT_CORE, (0,0))
     assert digest(jar) == JAR_SHA
     folder = stage / "qualification" / bam.stem
@@ -53,11 +53,13 @@ def audit(bam, stage, upstream, jar):
     review(folder)
 
 
-def review(folder):
-    """Compare retained output with the same tolerances used during execution."""
-    exits=json.loads((folder/"execution-status.json").read_bytes())
+def review(folder, source_folder=None, exits=None):
+    """Compare output against a retained source run, or against its corresponding local run."""
+    source_folder=source_folder or folder
+    if exits is None:
+        exits=json.loads((folder/"execution-status.json").read_bytes())
     exact=exits["source_default_exit"];fixed=exits["source_fixed_exit"]
-    original=folder/"chrX.icnts.gz";native=folder/"counts/counts.icnts.gz"
+    original=source_folder/"chrX.icnts.gz";native=folder/"counts/counts.icnts.gz"
     counts_sha=digest(original,True)
     assert digest(native,True)==counts_sha
     discordant=[]
@@ -65,7 +67,7 @@ def review(folder):
         rows=list(csv.DictReader(stream,delimiter="\t"))
     with (folder/"estimate/sites.tsv").open() as stream:
         sites=sum(1 for _ in csv.DictReader(stream,delimiter="\t"))
-    log=(folder/"fixed.log").read_text()
+    log=(source_folder/"fixed.log").read_text()
     expected=int(re.search(r"We have nSNP sites: (\d+)",log).group(1))
     assert expected==sites and len(rows)==4
     warns=(folder/"estimate/WARNINGS.md").read_text() if (folder/"estimate/WARNINGS.md").exists() else ""
