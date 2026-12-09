@@ -1,3 +1,17 @@
+# LDheatmap regional linkage disequilibrium
+
+250 papers · 595 named tools · 389 validated families (141 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 185 missing labels.
+
+Native Java draws regional linkage-disequilibrium heatmaps from supplied marker matrices or estimates r² and |D′| from unphased biallelic hard calls using the genetics genotype-likelihood convention. The original adapter runs the LDheatmap R package. The Taiwan Biobank study released eight square matrices for BRCA1, BRCA2 and MLH1. Their upper triangles contain 314,324 finite r² values and 130 missing entries. Java and R agreed on all 314,454 displayed cells and 1,537 physical map connectors. On two public HapMap examples, all 366 native r² and |D′| values matched the full-precision R export.
+
+**Warnings and required actions**
+
+For SKIP3, restore the requested inputs or install the original R dependencies. For FAIL2, check square-matrix labels, marker order, hard-call encoding and physical positions. Supply known positions to replace assumed 1 kb spacing. Exclude genotype pairs with zero jointly called samples. Specify whether the supplied matrix contains r² or |D′|.
+
+[Command and comparison results](../../literature/ldheatmap/README.md)
+
+---
+
 # contamMix mitochondrial contamination estimates
 
 250 papers · 595 named tools · 388 validated families (140 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 186 missing labels.
@@ -3928,7 +3942,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | LaDDR | 1 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | lcMLkin | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
 | LCV | 1 | native-subset-validated | LCV estimates the genetic causality proportion for two GWAS using mixed fourth moments, LD scores and a block jackknife. Native Java harmonizes effect alleles and fits the model. The original command runs a separately supplied R installation. |
-| LDheatmap | 1 | missing | Implementation and direct comparison with the original software remain pending. |
+| LDheatmap | 1 | native-subset-validated | Native Java draws regional linkage-disequilibrium heatmaps from supplied marker matrices or estimates r² and &#124;D′&#124; from unphased biallelic hard calls using the genetics genotype-likelihood convention. The original adapter runs the LDheatmap R package. |
 | liftOver R workflow (rtracklayer interface) | 1 | missing | Named workflow is distinct from the UCSC executable and from the general rtracklayer package. Primary paper/citation identifies the R interface; versions remain explicit. |
 | LoupeR | 1 | missing | Loupe file creation. Original software comparison pending. |
 | LS-GKM | 1 | missing | LS-GKM training/prediction and deltaSVM sequence-scoring workflows remain missing. |

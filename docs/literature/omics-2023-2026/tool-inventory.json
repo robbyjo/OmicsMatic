@@ -49255,18 +49255,45 @@
     "name": "LDheatmap",
     "pattern": "\\bLDheatmap\\b",
     "role": "Pairwise linkage disequilibrium heatmaps in R",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Implementation and direct comparison with the original software remain pending.",
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Implementation and direct comparison with the original software remain pending.",
-    "validation_note": "Implementation and direct comparison with the original software remain pending.",
-    "source_role_qualification": "docs/literature/gviz/SOURCE-ROLES.json",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/LdHeatmapCli.java",
+    "coverage_note": "Native Java draws regional linkage-disequilibrium heatmaps from supplied marker matrices or estimates r² and |D′| from unphased biallelic hard calls using the genetics genotype-likelihood convention. The original adapter runs the LDheatmap R package.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/LdHeatmapCli.java",
+    "implementation_scope": "Native Java draws regional linkage-disequilibrium heatmaps from supplied marker matrices or estimates r² and |D′| from unphased biallelic hard calls using the genetics genotype-likelihood convention. The original adapter runs the LDheatmap R package.",
+    "validation_note": "For SKIP3, restore the requested inputs or install the original R dependencies. For FAIL2, check square-matrix labels, marker order, hard-call encoding and physical positions. Supply known positions to replace assumed 1 kb spacing. Exclude genotype pairs with zero jointly called samples. Specify whether the supplied matrix contains r² or |D′|.",
+    "source_role_qualification": "docs/literature/ldheatmap/SOURCE-ROLES.json",
     "papers": [
       "P175"
     ],
-    "paper_count": 1
+    "paper_count": 1,
+    "superseded_coverage_notes": [
+      "Implementation and direct comparison with the original software remain pending."
+    ],
+    "public_commands": [
+      "ldheatmap plot",
+      "ldheatmap genotypes",
+      "ldheatmap original"
+    ],
+    "native_commands": [
+      "ldheatmap plot",
+      "ldheatmap genotypes"
+    ],
+    "upstream_commands": [
+      "ldheatmap original"
+    ],
+    "current_qualification": "docs/literature/ldheatmap/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/ldheatmap/README.md",
+    "paper_role_coverage": {
+      "P175": "The paper used LDheatmap in R for pairwise r² of selected variants. Its eight released square matrices retain marker order, including markers at tied positions. The figure reconstruction uses released LD and map coordinates. Individual Taiwan Biobank genotypes and the historical figure palette were unavailable."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "star-fusion",
