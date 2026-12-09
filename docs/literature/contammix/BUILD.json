@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "jar_sha256": "7cea6a841e059c6bdc9ea10c0d4b4e08b832f177c6096de71cbe2fd1616f8bca",
+  "jar_bytes": 254538526,
+  "jdk": "Eclipse Temurin 21.0.4+7",
+  "java_release": 17,
+  "gradle": "9.7.1",
+  "jdistlib": "0.10.2",
+  "hosted_actions_used": false,
+  "focused_tests": {
+    "org.jlinalg.cli.ContamMixNativeTest": 8,
+    "org.jlinalg.cli.ContamMixOriginalTest": 3
+  },
+  "total_tests": 11,
+  "fixture_summary": {
+    "error_rate": "0.02",
+    "burn_in": "12",
+    "first_chain_samples": "52",
+    "authentic_map": "0.38305691236880335",
+    "authentic_q025": "0.11421410623234171",
+    "authentic_q975": "0.9312705523425746",
+    "contamination_map": "0.6169430876311967",
+    "contamination_q025": "0.06872944765742539",
+    "contamination_q975": "0.8857858937676583",
+    "gelman_point": "1.1054863507988049",
+    "gelman_upper_95": "1.3881920868913564"
+  },
+  "maximum_absolute_difference_against_serial_R": {
+    "log_likelihood": 4.618527782440651e-14,
+    "authentic": 4.996003610813204e-16,
+    "contaminant_1": 4.996003610813204e-16,
+    "contaminant_2": 4.996003610813204e-16
+  },
+  "compared_trace_rows": 128,
+  "perl_counts_match_bytes": true,
+  "reference": "Upstream sam2mn.pl and runChains.R at 46c2b9c9fa82c2507f2b084f0b37d862a0825f4b; R 4.6.1 with independent read-allocation step, coda 0.19-4.1. Original 1.0-10 and 1.0-11 independently checked on Linux.",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/ContamMixCli.java": "d130f6243b1ece18b2e645ffc4e39fc836a7c12db08e44fb618d68c760f9ac2d",
+    "src/main/java/org/jlinalg/cli/ContamMixCounts.java": "68027fc4c0533489c64541ca03e040b9e3713e886f9d446e8441a61a1030030c",
+    "src/main/java/org/jlinalg/cli/ContamMixOriginal.java": "e4545e9bc0fbc3c2e91c7edd6ea40e4ec4ad63aec059f1789d11f4e691437f96",
+    "src/main/java/org/jlinalg/cli/ContamMixSampler.java": "36ce24a3e6590cc6e014a14fcb2ab9d6870f8b77f8541d0ca729437d38d9681c",
+    "src/main/java/org/jlinalg/cli/ContamMixSummary.java": "93d1c747f5e3a646be27ac89f81da649cbaa43c6a885db5a497a6e80d9b8ea53",
+    "src/test/java/org/jlinalg/cli/ContamMixNativeTest.java": "f6ecdc798d9c4b9c25e7c32cba66b4cf36b43d6f18275017f0e3225f2c59534f",
+    "src/test/java/org/jlinalg/cli/ContamMixOriginalTest.java": "1ca3e83eca9ba25a03e626703b7ecab3a082929ecaa3f85925cb6ebb20862382",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "5deb2e5c5c48e0ba35a6e91f5a00d73747601c9539850762341923881c7a8dba",
+    "src/main/resources/org/jlinalg/cli/contammix-original.R": "545a4decd5f2f175f7e3784c216ebd8c1e593aff710cd9292bafe1d59b25b00f"
+  },
+  "packaged_class_and_driver_sha256": {
+    "org/jlinalg/cli/ContamMixCli.class": "ad3eb45397f50b77c5ad64ac1b33ecc8b9554c5f7f4ed4464fc030fb92f87892",
+    "org/jlinalg/cli/ContamMixCounts$1.class": "f0f1a74c4a776f6a5c5877cee9c47bac88565721f119748efca3de5983662d88",
+    "org/jlinalg/cli/ContamMixCounts$Genome.class": "7ae4f10a058110b519e92a69f14ed43bac46e707d180d78412609a81901b349d",
+    "org/jlinalg/cli/ContamMixCounts$Metrics.class": "8e59a091fcff4ef9d660edfd50b2e47348161d006f5c055dbf13f055a3ff1e7b",
+    "org/jlinalg/cli/ContamMixCounts$Panel.class": "16a9cf6145cad5a24343bb762f189a77135489c1deaf98959dda21938ade06ac",
+    "org/jlinalg/cli/ContamMixCounts.class": "6ab019dac4c37b7e104b6f50742e16450086627befb9b4e6e99ec3fc8c51819b",
+    "org/jlinalg/cli/ContamMixOriginal.class": "b515110233db97a614306e1cce4928c74170828bf82798d3f6f245406321dddd",
+    "org/jlinalg/cli/ContamMixSampler$Data.class": "1dcd518939e8a1172cae2d709f5524b9057bd25734db373af4b62fa84b3f9ac7",
+    "org/jlinalg/cli/ContamMixSampler$RStream.class": "6985ab54a3120e6cd8c17b90fe0345b0b946f201b068c96b2c97b5ecc8434210",
+    "org/jlinalg/cli/ContamMixSampler.class": "9f494b28098e99b82412ed9a79a296dee3d742768ebf81f89a1191b40806bd2b",
+    "org/jlinalg/cli/ContamMixSummary.class": "8ceaab49940522bf2569a7ac991a8434d658bc3d4d2cf4ebb0110d91bc696b45",
+    "org/jlinalg/cli/contammix-original.R": "545a4decd5f2f175f7e3784c216ebd8c1e593aff710cd9292bafe1d59b25b00f"
+  },
+  "regenerate": "Run Gradle executableJar and test --tests org.jlinalg.cli.ContamMix*Test, then run the package and upstream checks."
+}

@@ -1,0 +1,165 @@
+{
+  "comparison": "Deterministic finite-mixture integration with 64 decimal digits. Test the posterior mean and empirical CDF at the exact 2.5%, 50%, and 97.5% quantiles. Allow six batch standard errors plus two over the number of draws used. Recompute every pre-update likelihood at its recorded weights.",
+  "engines": {
+    "native": {
+      "executor": "java",
+      "jar_sha256": "7cea6a841e059c6bdc9ea10c0d4b4e08b832f177c6096de71cbe2fd1616f8bca",
+      "status": "PASS",
+      "technical_profiles": [
+        {
+          "alpha": "0.1",
+          "candidate_templates": 1,
+          "chains": 3,
+          "engine": "java",
+          "input_reads": 32,
+          "iterations_per_chain": 20000,
+          "likelihoods_checked": 60000,
+          "maximum_scaled_log_likelihood_error": 2.5680255606967823e-15,
+          "posterior_tests_passed": {
+            "mean": true,
+            "median_cdf": true,
+            "q025_cdf": true,
+            "q975_cdf": true
+          },
+          "profile": "one-default",
+          "seed": 41021,
+          "status": "PASS"
+        },
+        {
+          "alpha": "0.1",
+          "candidate_templates": 2,
+          "chains": 3,
+          "engine": "java",
+          "input_reads": 32,
+          "iterations_per_chain": 20000,
+          "likelihoods_checked": 60000,
+          "maximum_scaled_log_likelihood_error": 2.3968192623889247e-15,
+          "posterior_tests_passed": {
+            "mean": true,
+            "median_cdf": true,
+            "q025_cdf": true,
+            "q975_cdf": true
+          },
+          "profile": "two-default",
+          "seed": 41022,
+          "status": "PASS"
+        },
+        {
+          "alpha": "2",
+          "candidate_templates": 2,
+          "chains": 3,
+          "engine": "java",
+          "input_reads": 32,
+          "iterations_per_chain": 20000,
+          "likelihoods_checked": 60000,
+          "maximum_scaled_log_likelihood_error": 2.5516069564202216e-15,
+          "posterior_tests_passed": {
+            "mean": true,
+            "median_cdf": true,
+            "q025_cdf": true,
+            "q975_cdf": true
+          },
+          "profile": "two-alternate-prior",
+          "seed": 41023,
+          "status": "PASS"
+        }
+      ],
+      "verifier_sha256": {
+        "posterior_oracle.py": "80f36186ab0b8a4d70d5a3fa095c5a7dcf2a8d806a298c8e5e0eb23c15c10f0b",
+        "posterior_original.R": "8b95cc9ee3d1b2f6800b2d5457fb3adc3342a81a50c8a29629765d5b27aee8a7",
+        "posterior_run.py": "f37497f17d0b6cf5fea8ca22ee9ad7a87d476ed74da7df4d105087216889806f"
+      }
+    },
+    "upstream-qualified": {
+      "executor": "original",
+      "installed_source_sha256": {
+        "contamMix.rdb": "6f68c0dbb77948105bda0b2b3e6adc5300f4b41cd569b008eabd0427487c1df4",
+        "contamMix.so": "48004d04cdc0ee69b07d13e7061d7ef96c40e88e19f54263678a700136582e7a",
+        "estimate.R": "9bf136799d78ddf762b353dc1f7c489e90f2cbf79bb202625215623e1c6c9f13",
+        "sam2mn.pl": "2c784c4d15dc195793638d5e8988b1b1b6e5788257de03d3809e8dcd2bc1eb13"
+      },
+      "r_version": "Rscript (R) version 4.4.3 (2025-02-28)",
+      "status": "PASS",
+      "technical_profiles": [
+        {
+          "alpha": "0.1",
+          "candidate_templates": 1,
+          "chains": 3,
+          "engine": "original",
+          "input_reads": 32,
+          "iterations_per_chain": 20000,
+          "likelihoods_checked": 60000,
+          "maximum_scaled_log_likelihood_error": 2.2256233121787027e-15,
+          "posterior_tests_passed": {
+            "mean": true,
+            "median_cdf": true,
+            "q025_cdf": true,
+            "q975_cdf": true
+          },
+          "profile": "one-default",
+          "seed": 41021,
+          "status": "PASS"
+        },
+        {
+          "alpha": "0.1",
+          "candidate_templates": 2,
+          "chains": 3,
+          "engine": "original",
+          "input_reads": 32,
+          "iterations_per_chain": 20000,
+          "likelihoods_checked": 60000,
+          "maximum_scaled_log_likelihood_error": 2.2256233094956744e-15,
+          "posterior_tests_passed": {
+            "mean": true,
+            "median_cdf": true,
+            "q025_cdf": true,
+            "q975_cdf": true
+          },
+          "profile": "two-default",
+          "seed": 41022,
+          "status": "PASS"
+        },
+        {
+          "alpha": "2",
+          "candidate_templates": 2,
+          "chains": 3,
+          "engine": "original",
+          "input_reads": 32,
+          "iterations_per_chain": 20000,
+          "likelihoods_checked": 60000,
+          "maximum_scaled_log_likelihood_error": 2.2255213652122857e-15,
+          "posterior_tests_passed": {
+            "mean": true,
+            "median_cdf": true,
+            "q025_cdf": true,
+            "q975_cdf": true
+          },
+          "profile": "two-alternate-prior",
+          "seed": 41023,
+          "status": "PASS"
+        }
+      ],
+      "verifier_sha256": {
+        "posterior_oracle.py": "80f36186ab0b8a4d70d5a3fa095c5a7dcf2a8d806a298c8e5e0eb23c15c10f0b",
+        "posterior_original.R": "8b95cc9ee3d1b2f6800b2d5457fb3adc3342a81a50c8a29629765d5b27aee8a7",
+        "posterior_run.py": "f37497f17d0b6cf5fea8ca22ee9ad7a87d476ed74da7df4d105087216889806f"
+      }
+    }
+  },
+  "input": "P045, accession ERR15669200, public human mitochondrial reads. These small technical controls measure sampler behavior.",
+  "likelihood_tolerance_scaled": 2e-12,
+  "posterior_prior": "Uniform authenticity and symmetric conditional Dirichlet contaminant proportions.",
+  "private_retention": {
+    "archive": "~/.local/share/omicsmatic/contammix/independent-v1/technical-posterior.tar.gz",
+    "archive_sha256": "7424717f376093a4a57fd5166a2dc5602d2a265c37d7f8b4317a93fdb199205f",
+    "bytes": 13014781,
+    "complete_member_readback": true,
+    "manifest_sha256": "8ad7642cbd7c314ad53f1722e0df797ffa06d52e9f191c4bbbea03aa59467c1d",
+    "member_count": 32,
+    "selection": "First 32 measured M/N rows from the deterministic P045 public-read control and the first two distinct alternative M/N profiles. The full-matrix invariant-site error is held fixed."
+  },
+  "selection_rule": "First 32 measured M/N rows from the deterministic P045 public-read control and the first two distinct alternative M/N profiles. The full-matrix invariant-site error is held fixed.",
+  "status": "PASS",
+  "upstream_commit": "46c2b9c9fa82c2507f2b084f0b37d862a0825f4b",
+  "upstream_tag": "v1.0-11"
+}
