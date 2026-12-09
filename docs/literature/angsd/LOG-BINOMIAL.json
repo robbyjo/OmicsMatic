@@ -1,0 +1,13 @@
+{
+  "package_sha256": "89a06aa1910dd1cf4dcdaf22b31a123f5cfe4b57f9058f535584504dd13c2c16",
+  "oracle": "glibc 2.39",
+  "libm_sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+  "default_cases": 20301,
+  "default_exact": 20301,
+  "higher_cases": 261545,
+  "higher_exact": 261532,
+  "higher_max_absolute_error": 3.814697265625e-06,
+  "higher_max_error_over_sum_input_ulps": 0.5714285714285714,
+  "high_depth_design": "Depths 201 through 65536 at k=1, floor(n/2), n-1; then 65536 seeded larger depth/error pairs and a near-INT_MAX case.",
+  "scope": "Default depths were exhaustive. Higher depths were sampled. A higher-depth libm rounding difference can change the final digits of an ML jackknife."
+}

@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
-import org.apache.commons.math3.special.Gamma;
 
 /** The two site- and read-weighted estimators printed by ANGSD misc/contamination. */
 final class AngsdXModel {
@@ -23,7 +22,7 @@ final class AngsdXModel {
             var site=input.get(i);
             int d=sampled ? 1 : site.depth(), e=sampled ? site.sampledError() : site.errors();
             int fd=sampled ? 8 : site.flankDepth(), fe=sampled ? site.sampledFlankErrors() : site.flankErrors();
-            double coefficient=e==0 || e==d ? 0 : Gamma.logGamma(d+1.0)-Gamma.logGamma(e+1.0)-Gamma.logGamma(d-e+1.0);
+            double coefficient=AngsdLogBinomial.logChoose(d,e);
             sites[i]=new Observation(d,e,site.nonMajorFrequency(),fd,fe,coefficient);
             flankErrors+=fe;flankDepth+=fd;snpErrors+=e;snpDepth+=d;
             sumFrequencies+=site.nonMajorFrequency();

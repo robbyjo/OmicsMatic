@@ -3,8 +3,11 @@ package org.jlinalg.cli;
 
 import static org.junit.jupiter.api.Assertions.*;
 import java.io.DataOutputStream;
+import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.zip.GZIPOutputStream;
 import org.junit.jupiter.api.Test;
@@ -58,6 +61,29 @@ class AngsdXEstimateTest {
         assertEquals(expected,r.estimates().get(0).momentsSe(),1e-12);
         assertEquals(-1,r.estimates().get(0).mlSe());
         assertEquals(4,r.estimates().size());
+    }
+
+    @Test void logBinomialsMatchTheLinuxAngsdOracleForEveryDefaultDepthAndErrorCount() throws Exception {
+        // SHA-256 of big-endian binary64 values from fet.c's expression with glibc 2.39 lgamma.
+        var digest=MessageDigest.getInstance("SHA-256");
+        var bytes=ByteBuffer.allocate(Double.BYTES);
+        for (int depth=0;depth<=200;depth++) {
+            for (int errors=0;errors<=depth;errors++) {
+                bytes.putDouble(0,AngsdLogBinomial.logChoose(depth,errors));
+                digest.update(bytes.array());
+            }
+        }
+        assertEquals("da848ca067ec7e1e3ae0ac899156d04fef5867fd21b3ed8e36b5daa8d9065873",
+                HexFormat.of().formatHex(digest.digest()));
+    }
+
+    @Test void logBinomialSupportsHigherDepthsAndSparseOrBalancedErrors() {
+        assertEquals(0x1.4f28f8ec44900p+6,AngsdLogBinomial.logChoose(1000,17));
+        assertEquals(0x1.b0f5578424c68p+12,AngsdLogBinomial.logChoose(10001,5000));
+        assertEquals(0x1.ba18a99900000p+3,AngsdLogBinomial.logChoose(1000000,1));
+        assertEquals(0x1.0cfe601162000p+12,AngsdLogBinomial.logChoose(1000000,501));
+        assertEquals(0x1.4a84b10fc7ba0p+29,AngsdLogBinomial.logChoose(1000000000,500000000));
+        assertEquals(0x1.0beeeb59d0000p+20,AngsdLogBinomial.logChoose(2147483646,100000));
     }
 
     @Test void optimizerCanReachAValidNegativeEstimateAndEmptyDataAreExplicit() throws Exception {

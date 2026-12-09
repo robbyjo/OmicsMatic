@@ -35,9 +35,10 @@ final class AngsdXEstimate {
                 var cfg=new AngsdXInput.Filters(FollowupSupport.integer(opts,"start",5_000_000,0,Integer.MAX_VALUE),
                         FollowupSupport.integer(opts,"end",154_900_000,0,Integer.MAX_VALUE),FollowupSupport.number(opts,"min-maf",0.05),
                         FollowupSupport.integer(opts,"min-depth",2,1,Integer.MAX_VALUE),
-                        FollowupSupport.integer(opts,"max-depth",200,1,Integer.MAX_VALUE),FollowupSupport.bool(opts,"skip-transitions",false));
+                        FollowupSupport.integer(opts,"max-depth",AngsdLogBinomial.VERIFIED_DEFAULT_DEPTH,1,Integer.MAX_VALUE),FollowupSupport.bool(opts,"skip-transitions",false));
                 int jack=FollowupSupport.integer(opts,"max-jackknife",-1,-1,Integer.MAX_VALUE);
                 int threads=FollowupSupport.integer(opts,"threads",2,1,1024);
+                boolean skipFirstMl=FollowupSupport.bool(opts,"skip-method1-ml",false);
                 long requested=Long.parseLong(opts.getOrDefault("seed","0"));
                 long seed=requested==0 ? Instant.now().getEpochSecond() : requested;
                 String countHash=FollowupSupport.hash(counts), panelHash=FollowupSupport.hash(panel);
@@ -54,7 +55,7 @@ final class AngsdXEstimate {
                     for (var s:data.sites()) table.printRecord(s.position(),"ACGT".charAt(s.major()),s.depth(),s.errors(),
                             s.flankDepth(),s.flankErrors(),s.sampledError(),s.sampledFlankErrors(),s.nonMajorFrequency());
                 }
-                var fit=AngsdXModel.fit(data.sites(),jack,threads,FollowupSupport.bool(opts,"skip-method1-ml",false));
+                var fit=AngsdXModel.fit(data.sites(),jack,threads,skipFirstMl);
                 try (var table=VariantScoreAnalysis.output(dir,"results.tsv","method","likelihood","MoM","SE_MoM","ML","SE_ML")) {
                     for (var row:fit.estimates()) table.printRecord(row.method(),row.likelihood(),row.moments(),
                             row.momentsSe(),row.ml(),row.mlSe());
@@ -63,8 +64,11 @@ final class AngsdXEstimate {
                 else if (data.sites().size()==1) warnings.add("Only one informative window. Leave-one-site-out uncertainty cannot be estimated. Use additional independent covered sites.");
                 if (fit.estimates().stream().anyMatch(r->r.moments()<0 || r.moments()>1 || r.ml()>1 ||
                         r.ml()<0 && r.ml()!=-1)) warnings.add("The original unbounded estimator produced a fraction outside [0,1]. Inspect coverage, mismatch counts and the selected population panel before interpreting it.");
-                if (jack==0 || FollowupSupport.bool(opts,"skip-method1-ml",false))
+                if (jack==0 || skipFirstMl)
                     warnings.add("A requested skipped estimate or ML jackknife is marked -1 using the source reporting convention.");
+                if (!skipFirstMl
+                        && data.sites().stream().anyMatch(s -> s.depth() > AngsdLogBinomial.VERIFIED_DEFAULT_DEPTH))
+                    warnings.add("Some retained SNP depths exceed 200. At higher read depths the native log-binomial can round differently from ANGSD on Linux. Use angsd original to check source-sensitive Method 1 ML estimates and jackknife errors.");
                 var meta=new LinkedHashMap<String,Object>();
                 meta.put("counts_sha256",countHash);meta.put("panel_sha256",panelHash);meta.put("seed",seed);
                 meta.put("eligible_panel_sites",data.panelSize());meta.put("raw_count_rows",data.countRows());
