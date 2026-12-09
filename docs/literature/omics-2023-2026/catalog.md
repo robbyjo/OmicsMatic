@@ -1,3 +1,17 @@
+# Classic GERMLINE identity-by-descent segment calls
+
+250 papers · 595 named tools · 393 validated families (145 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 181 missing labels.
+
+Native Java finds pairs of phased individuals sharing long segments with classic GERMLINE 1.5.3. It supports exact slice seeds, haplotype and genotype extension, and separate-haplotype calling. The original adapter runs the authors' archived binary on phased PLINK PED and MAP files. The release example contained 55 reported segments. Native and original callers agreed on all 15 fields for 2,217 release fixture rows and 970 ancient Hazleton panel rows. P078 reported zero inter-individual calls among four downsampled Afanasievo individuals. Its phased replicates and full argument grid were unavailable for a historical replay.
+
+**Warnings and required actions**
+
+Check phase, marker order, cM or MB units, terminal padding and last-slice homozygosity flags. For SKIP3, restore the indicated file or install the original executable. For FAIL2, correct the listed alleles, MAP or parameters and retry with a fresh output directory.
+
+[Command and comparison results](../../literature/germline-ibd/README.md)
+
+---
+
 # GERMLINE2 identity-by-descent segment calls
 
 250 papers · 595 named tools · 392 validated families (144 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 182 missing labels.

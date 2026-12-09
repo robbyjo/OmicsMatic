@@ -37875,14 +37875,22 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786714/ (article body paragraph 21)",
         "analysis_role": "Benchmark the original GERMLINE segment caller",
         "use_summary": "The authors compared GERMLINE on phased data in their coverage and segment-length benchmark. The Supplementary Notes distinguish its runs and performance from GERMLINE 2.",
-        "implementation_scope_note": "The primary supplement documents execution and includes settings yielding few or no calls. The GERMLINE runtime awaits qualification.",
+        "implementation_scope_note": "Supplementary Note 10 describes testing classic GERMLINE 1.5.3 with genotype extension, and up to ten homozygous and heterozygous mismatches per slice. GERMLINE2 was assessed separately.",
         "evidence_paragraph_index": 21,
         "evidence_section": "Discussion",
         "matched_text": "Germline",
         "version_reported_near_name": null,
         "source_role_qualification": {
-          "record": "docs/literature/ancibd/SOURCE-ROLES.json",
-          "attribution": "study methods"
+          "record": "docs/literature/germline-ibd/SOURCE-ROLES.json",
+          "attribution": "study methods",
+          "previous_record": "docs/literature/ancibd/SOURCE-ROLES.json",
+          "reported_version": "1.5.3",
+          "source_release": "1.5.3",
+          "source_archive_sha256": "fd54d81ddcf2c20a5ad1741d8ccd87c23b440070b2dbff13fee2b7bd4b873378",
+          "distinct_comparator": {
+            "tool_id": "germline2",
+            "reported_version": "1.0"
+          }
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",

@@ -47283,19 +47283,45 @@
     "name": "GERMLINE",
     "pattern": "(?-i:\\b(?:GERMLINE|Germline)\\b)(?![ -]*2\\b)",
     "role": "Detect shared haplotype segments",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ClassicGermlineCli.java",
+    "coverage_note": "Native Java finds pairs of phased individuals sharing long segments with classic GERMLINE 1.5.3. It supports exact slice seeds, haplotype and genotype extension, and separate-haplotype calling. The original adapter runs the authors' archived binary on phased PLINK PED and MAP files.",
     "papers": [
       "P078"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
-    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ClassicGermlineCli.java",
+    "implementation_scope": "Native Java finds pairs of phased individuals sharing long segments with classic GERMLINE 1.5.3. It supports exact slice seeds, haplotype and genotype extension, and separate-haplotype calling. The original adapter runs the authors' archived binary on phased PLINK PED and MAP files.",
+    "validation_note": "Check phase, marker order, cM or MB units, terminal padding and last-slice homozygosity flags. For SKIP3, restore the indicated file or install the original executable. For FAIL2, correct the listed alleles, MAP or parameters and retry with a fresh output directory.",
     "source_roles_reviewed": 1,
-    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/germline-ibd/SOURCE-ROLES.json",
+    "superseded_coverage_notes": [
+      "The study operation is source-reviewed. This tool awaits runtime qualification."
+    ],
+    "previous_source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json",
+    "public_commands": [
+      "germline-ibd call",
+      "germline-ibd original"
+    ],
+    "native_commands": [
+      "germline-ibd call"
+    ],
+    "upstream_commands": [
+      "germline-ibd original"
+    ],
+    "current_qualification": "docs/literature/germline-ibd/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "canonical_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/germline-ibd/README.md",
+    "paper_role_coverage": {
+      "P078": "Supplementary Note 10 describes testing classic GERMLINE 1.5.3 with genotype extension, and up to ten homozygous and heterozygous mismatches per slice. GERMLINE2 was assessed separately."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "germline2",

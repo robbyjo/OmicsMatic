@@ -1,0 +1,74 @@
+{
+  "evidence_commit": "99ff22f52999ebcf797d5e727276231662f889e6",
+  "evidence_sha256": {
+    "BUILD.json": "99f04e98df169e73416d6ad82e74a1f1b930b3e200bbf3ebc25f73085bd61195",
+    "NATIVE.md": "34ff93b9db4949d268eecd095aed24fe3dce23fb4d9d830cf08c6505d63982bb"
+  },
+  "package_sha256": "5c6bfc07fec233ebd2228c395a7783fd4b8eb30832e10d55b3bece61f081151c",
+  "public_commands": [
+    "germline-ibd call",
+    "germline-ibd original"
+  ],
+  "native_commands": [
+    "germline-ibd call"
+  ],
+  "upstream_commands": [
+    "germline-ibd original"
+  ],
+  "study_evidence": {
+    "evidence_commit": "044a81e2fa3276fcad4c78bb171dd4f548417816",
+    "evidence_sha256": {
+      "PAPERS.md": "301138cc935ab99892476098531df33b79e42235b27d7eb82b6240b4f9e1f073",
+      "ORIGINAL.md": "2a467e0ca3715df30d0c6fc2c09d1c41d33074977cfe4e461f9ad7894e83bc34",
+      "CEU.md": "67368a88547a655fd802f7afbed22f691670e1add298db3eded89f84fdc095fb",
+      "README.md": "d7a9f6b2f1df83c600a94daabcec85aabf4709ccb9fb40065193c737d2674829",
+      "SOURCE-ROLES.json": "b4ad56bcb99aa09d0a1bbd0eb8e8b8159de24cf11b991f8c7242863b27c05e85",
+      "ORIGINAL-REFERENCES.json": "026ea32ed990e16bcb71b8e7b58430bedd371fdd139d7a8e3e28bcd4898b37c5",
+      "ORIGINAL-COMPARISON.json": "d92ee46b9d0f96b770c056bf5c1311e897c5c2c5b865c0f8f862edfb5b3cb6f7",
+      "CEU-COMPARISON.json": "562245b826394683538e6ba39fbfb807d1fd1502682b1cc5eea95f7c412e9b61",
+      "STUDY-INPUTS.json": "7fa617a7393d5dacaccaf6c99cdc3e6808cdbbc5a6d5d0ffcbf50e615d6ec799",
+      "STUDY-COMPARISON.json": "0924fcfea76c58ae791e85a45ed5a6e64195df35a8bfd2eadea8720c9ac3351d",
+      "STUDY-REFERENCES.json": "0667ba6b67190be11ddd24705aed9e8853822be889cbf268bdd0fd4154e66c62"
+    },
+    "package_sha256": "5c6bfc07fec233ebd2228c395a7783fd4b8eb30832e10d55b3bece61f081151c"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3024,
+    "reviewed_uses": 3024,
+    "pending_uses": 0,
+    "scoped_families": 393,
+    "native": 145,
+    "upstream": 248,
+    "missing_labels": 181,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "db2ebdcef3afed0b7b50e43012e4a1e5c6bb5f36",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P078"
+  ],
+  "new_observations": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 169
+  },
+  "implementation_scope": "Native Java finds pairs of phased individuals sharing long segments with classic GERMLINE 1.5.3. It supports exact slice seeds, haplotype and genotype extension, and separate-haplotype calling. The original adapter runs the authors' archived binary on phased PLINK PED and MAP files.",
+  "required_actions": "Check phase, marker order, cM or MB units, terminal padding and last-slice homozygosity flags. For SKIP3, restore the indicated file or install the original executable. For FAIL2, correct the listed alleles, MAP or parameters and retry with a fresh output directory.",
+  "paper_notes": {
+    "P078": "Supplementary Note 10 describes testing classic GERMLINE 1.5.3 with genotype extension, and up to ten homozygous and heterozygous mismatches per slice. GERMLINE2 was assessed separately."
+  },
+  "covered_families": [
+    "germline-ibd"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

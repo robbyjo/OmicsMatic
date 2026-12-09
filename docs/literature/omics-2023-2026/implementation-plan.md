@@ -1,3 +1,17 @@
+# Classic GERMLINE identity-by-descent segment calls
+
+250 papers · 595 named tools · 393 validated families (145 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 181 missing labels.
+
+Native Java finds pairs of phased individuals sharing long segments with classic GERMLINE 1.5.3. It supports exact slice seeds, haplotype and genotype extension, and separate-haplotype calling. The original adapter runs the authors' archived binary on phased PLINK PED and MAP files. The release example contained 55 reported segments. Native and original callers agreed on all 15 fields for 2,217 release fixture rows and 970 ancient Hazleton panel rows. P078 reported zero inter-individual calls among four downsampled Afanasievo individuals. Its phased replicates and full argument grid were unavailable for a historical replay.
+
+**Warnings and required actions**
+
+Check phase, marker order, cM or MB units, terminal padding and last-slice homozygosity flags. For SKIP3, restore the indicated file or install the original executable. For FAIL2, correct the listed alleles, MAP or parameters and retry with a fresh output directory.
+
+[Command and comparison results](../../literature/germline-ibd/README.md)
+
+---
+
 # GERMLINE2 identity-by-descent segment calls
 
 250 papers · 595 named tools · 392 validated families (144 native, 248 upstream) · 3,024 of 3,024 uses reviewed · 182 missing labels.
@@ -3949,7 +3963,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | geNorm | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | GeomxTools | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | GEPIA2 | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
-| GERMLINE | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
+| GERMLINE | 1 | native-subset-validated | Native Java finds pairs of phased individuals sharing long segments with classic GERMLINE 1.5.3. It supports exact slice seeds, haplotype and genotype extension, and separate-haplotype calling. The original adapter runs the authors' archived binary on phased PLINK PED and MAP files. |
 | GERMLINE 2 | 1 | native-subset-validated | Native Java calls identity-by-descent segments from phased human genotypes with the GERMLINE2 v1.0 64-marker word algorithm in diploid and haplotype modes. The original adapter runs the tagged C++ caller and decodes its optional binary output with the original parser. |
 | ggdist | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
 | GoodpeakAnalysis | 1 | missing | Study-specific R workflow/source and statistical contracts require separate integration. |
