@@ -1,0 +1,468 @@
+{
+  "status": "PASS",
+  "common_models": [
+    "pooled"
+  ],
+  "expected_model": "pooled",
+  "jar_sha256": "dd591fdcfd52d5a6de8743d945fb5c5a549e1e0f177078d29e049111bf3870a4",
+  "engines_tested": [
+    "ttest",
+    "ttest-original"
+  ],
+  "original_adapter_executed": true,
+  "direct_R_release": "1.6.1",
+  "comparison": {
+    "cpm": {
+      "ttest": {
+        "rows": 25448,
+        "undefined_statistics": 7844,
+        "matched_models": [
+          "pooled"
+        ],
+        "models": {
+          "pooled": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 1.8474111129762605e-13,
+              "p_value": 2.3203661214665772e-14
+            }
+          },
+          "Welch": {
+            "disagreements": {
+              "statistic": 17604,
+              "p_value": 17604
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 32.40568420795644,
+              "p_value": 0.2522442137188603
+            }
+          },
+          "separate-fixed-df": {
+            "disagreements": {
+              "statistic": 17604,
+              "p_value": 17604
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 32.40568420795644,
+              "p_value": 0.18666478339228829
+            }
+          }
+        },
+        "output_sha256": "896a8790baf587323e06785aa3307c0b71d182f4b6a2015e2ed84b15d7769793",
+        "reference_sha256": "1d4c1fea6b994b6a4d52ebe5c165e89eb33c55234c931c28b019467b8a020503",
+        "direct_original": {
+          "genes": 25448,
+          "max_finite_absolute_difference": {
+            "statistic": 1.8474111129762605e-13,
+            "p_value": 2.3203661214665772e-14
+          },
+          "direct_sha256": "739af43138a74587400977ac70bacb9a2178efec4f62ad5b2be66f2a996e4d0a"
+        },
+        "finite_signature": {
+          "genes": 17604,
+          "omitted": 7844,
+          "sha256": "00e50cd095951b5eb361c5d3e9f86f80ab6ce22e9ab8c89e2a53c9f187fcbaf4"
+        }
+      },
+      "ttest-original": {
+        "rows": 25448,
+        "undefined_statistics": 7844,
+        "matched_models": [
+          "pooled"
+        ],
+        "models": {
+          "pooled": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 5.3290705182007514e-14,
+              "p_value": 8.881784197001252e-16
+            }
+          },
+          "Welch": {
+            "disagreements": {
+              "statistic": 17604,
+              "p_value": 17604
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 32.40568420795648,
+              "p_value": 0.2522442137188603
+            }
+          },
+          "separate-fixed-df": {
+            "disagreements": {
+              "statistic": 17604,
+              "p_value": 17604
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 32.40568420795648,
+              "p_value": 0.18666478339228837
+            }
+          }
+        },
+        "output_sha256": "f146652539cf9a0891a19d37fda9213a6b1a5ecff110587bc33e8e37630a9ee9",
+        "reference_sha256": "1d4c1fea6b994b6a4d52ebe5c165e89eb33c55234c931c28b019467b8a020503",
+        "direct_original": {
+          "genes": 25448,
+          "max_finite_absolute_difference": {
+            "statistic": 4.973799150320701e-14,
+            "p_value": 4.996003610813204e-16
+          },
+          "direct_sha256": "739af43138a74587400977ac70bacb9a2178efec4f62ad5b2be66f2a996e4d0a"
+        },
+        "finite_signature": {
+          "genes": 17604,
+          "omitted": 7844,
+          "sha256": "46c6a0db3d5f8b481cdfd5074cb3e4a1e2989c2f4d8a2721df2930f29d29cfbc"
+        }
+      }
+    },
+    "median-ratio": {
+      "ttest": {
+        "rows": 25448,
+        "undefined_statistics": 7844,
+        "matched_models": [
+          "pooled"
+        ],
+        "models": {
+          "pooled": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 2.5579538487363607e-13,
+              "p_value": 3.3306690738754696e-14
+            }
+          },
+          "Welch": {
+            "disagreements": {
+              "statistic": 17604,
+              "p_value": 17604
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 44.81214516906357,
+              "p_value": 0.252248205054897
+            }
+          },
+          "separate-fixed-df": {
+            "disagreements": {
+              "statistic": 17604,
+              "p_value": 17604
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 44.81214516906357,
+              "p_value": 0.18789376511744743
+            }
+          }
+        },
+        "output_sha256": "cd090d1c8eaf1ab03fbb8b3ec29ea57545cac1fd5eab3d40980906eb971874da",
+        "reference_sha256": "78d759d64229bfece04eba8e3ef14c4feb8f098859afa1820784ea4f81f5ac0a",
+        "direct_original": {
+          "genes": 25448,
+          "max_finite_absolute_difference": {
+            "statistic": 2.5579538487363607e-13,
+            "p_value": 3.3306690738754696e-14
+          },
+          "direct_sha256": "fa0882a435e9e94852d22049821fac18c513c44f03f22c735df52832c5d7d6b8"
+        },
+        "finite_signature": {
+          "genes": 17604,
+          "omitted": 7844,
+          "sha256": "3ee1fc2683f7fea6401aae38fe0a1c35e0478279739dd7eccbe0ef75d5d75469"
+        }
+      },
+      "ttest-original": {
+        "rows": 25448,
+        "undefined_statistics": 7844,
+        "matched_models": [
+          "pooled"
+        ],
+        "models": {
+          "pooled": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 7.105427357601002e-14,
+              "p_value": 8.881784197001252e-16
+            }
+          },
+          "Welch": {
+            "disagreements": {
+              "statistic": 17604,
+              "p_value": 17604
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 44.812145169063584,
+              "p_value": 0.252248205054897
+            }
+          },
+          "separate-fixed-df": {
+            "disagreements": {
+              "statistic": 17604,
+              "p_value": 17604
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 44.812145169063584,
+              "p_value": 0.18789376511744704
+            }
+          }
+        },
+        "output_sha256": "13f3718743430d0ff0fa35f91beb7ed8eff385207864859e3ea71634439f1bad",
+        "reference_sha256": "78d759d64229bfece04eba8e3ef14c4feb8f098859afa1820784ea4f81f5ac0a",
+        "direct_original": {
+          "genes": 25448,
+          "max_finite_absolute_difference": {
+            "statistic": 4.973799150320701e-14,
+            "p_value": 5.551115123125783e-16
+          },
+          "direct_sha256": "fa0882a435e9e94852d22049821fac18c513c44f03f22c735df52832c5d7d6b8"
+        },
+        "finite_signature": {
+          "genes": 17604,
+          "omitted": 7844,
+          "sha256": "86e864b843834b4d7eee8522ae628d788bc1b43adc3211a7ce7ce4e16a53bd60"
+        }
+      }
+    },
+    "hpaf-vs-kp4": {
+      "ttest": {
+        "rows": 25448,
+        "undefined_statistics": 8340,
+        "matched_models": [
+          "pooled",
+          "separate-fixed-df"
+        ],
+        "models": {
+          "pooled": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 3.524291969370097e-12,
+              "p_value": 2.398081733190338e-14
+            }
+          },
+          "Welch": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 17108
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 3.524291969370097e-12,
+              "p_value": 0.06758133522116438
+            }
+          },
+          "separate-fixed-df": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 3.524291969370097e-12,
+              "p_value": 2.398081733190338e-14
+            }
+          }
+        },
+        "output_sha256": "ad07e2fb0c03337e865fee11808879ac64293c49486014b2071374b8793acf01",
+        "reference_sha256": "1448dfd5d8a296885b2179c3606cec72af420556e6f62dfce2942d577c7db512",
+        "direct_original": {
+          "genes": 25448,
+          "max_finite_absolute_difference": {
+            "statistic": 3.524291969370097e-12,
+            "p_value": 2.398081733190338e-14
+          },
+          "direct_sha256": "79820c27b86ba0b67f698a2899d3494f4bce4bb5d9bd06544e382405294af4ba"
+        },
+        "finite_signature": {
+          "genes": 17108,
+          "omitted": 8340,
+          "sha256": "041ffcd148e7d917a3ee2708464cee357702804e1b96567936f464d69e4912bd"
+        }
+      },
+      "ttest-original": {
+        "rows": 25448,
+        "undefined_statistics": 8340,
+        "matched_models": [
+          "pooled",
+          "separate-fixed-df"
+        ],
+        "models": {
+          "pooled": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 4.547473508864641e-13,
+              "p_value": 9.992007221626409e-16
+            }
+          },
+          "Welch": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 17108
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 4.547473508864641e-13,
+              "p_value": 0.06758133522116444
+            }
+          },
+          "separate-fixed-df": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 4.547473508864641e-13,
+              "p_value": 9.992007221626409e-16
+            }
+          }
+        },
+        "output_sha256": "1cdde85a2398ceea9cae3a7d8e9f9862d16badf97f6e14d3b7981cf83e295475",
+        "reference_sha256": "1448dfd5d8a296885b2179c3606cec72af420556e6f62dfce2942d577c7db512",
+        "direct_original": {
+          "genes": 25448,
+          "max_finite_absolute_difference": {
+            "statistic": 4.547473508864641e-13,
+            "p_value": 5.551115123125783e-16
+          },
+          "direct_sha256": "79820c27b86ba0b67f698a2899d3494f4bce4bb5d9bd06544e382405294af4ba"
+        },
+        "finite_signature": {
+          "genes": 17108,
+          "omitted": 8340,
+          "sha256": "0d9d6d0d2c442d61f4a2ed4c6fbd4905401e2280f23aac96b107bb74753d83d3"
+        }
+      }
+    },
+    "patu-vs-kp4": {
+      "ttest": {
+        "rows": 25448,
+        "undefined_statistics": 8418,
+        "matched_models": [
+          "pooled",
+          "separate-fixed-df"
+        ],
+        "models": {
+          "pooled": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 9.094947017729282e-13,
+              "p_value": 1.2878587085651816e-14
+            }
+          },
+          "Welch": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 17029
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 9.094947017729282e-13,
+              "p_value": 0.06758165647572778
+            }
+          },
+          "separate-fixed-df": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 9.094947017729282e-13,
+              "p_value": 1.2878587085651816e-14
+            }
+          }
+        },
+        "output_sha256": "58b2b051d865591ab370c6d672561d913f1107c8d263726daff079c619e68955",
+        "reference_sha256": "b655609171e88e7ede356d70667df1d116db5e409027070143225c7d27a75074",
+        "direct_original": {
+          "genes": 25448,
+          "max_finite_absolute_difference": {
+            "statistic": 9.094947017729282e-13,
+            "p_value": 1.2878587085651816e-14
+          },
+          "direct_sha256": "f2e58af21bd6dcada88b47201560b6063baace036f25683f803d2690a8ec9b58"
+        },
+        "finite_signature": {
+          "genes": 17030,
+          "omitted": 8418,
+          "sha256": "dcea794ddd3a335ae5b6d52f7566c4e734ded29473eff2461c216b4252a5db2a"
+        }
+      },
+      "ttest-original": {
+        "rows": 25448,
+        "undefined_statistics": 8418,
+        "matched_models": [
+          "pooled",
+          "separate-fixed-df"
+        ],
+        "models": {
+          "pooled": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 4.263256414560601e-13,
+              "p_value": 8.326672684688674e-16
+            }
+          },
+          "Welch": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 17029
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 4.263256414560601e-13,
+              "p_value": 0.06758165647572781
+            }
+          },
+          "separate-fixed-df": {
+            "disagreements": {
+              "statistic": 0,
+              "p_value": 0
+            },
+            "max_finite_absolute_difference": {
+              "statistic": 4.263256414560601e-13,
+              "p_value": 8.326672684688674e-16
+            }
+          }
+        },
+        "output_sha256": "4146d507c9a00b0bca893e3a209dccef4a6cdc0da238a9354b77a1cb280a6cc4",
+        "reference_sha256": "b655609171e88e7ede356d70667df1d116db5e409027070143225c7d27a75074",
+        "direct_original": {
+          "genes": 25448,
+          "max_finite_absolute_difference": {
+            "statistic": 4.263256414560601e-13,
+            "p_value": 5.551115123125783e-16
+          },
+          "direct_sha256": "f2e58af21bd6dcada88b47201560b6063baace036f25683f803d2690a8ec9b58"
+        },
+        "finite_signature": {
+          "genes": 17030,
+          "omitted": 8418,
+          "sha256": "592c0dae34ee7776faca89813c0e7e1aeb07ef99865b1e006c2b01f97bce98b3"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "contrast_direct.R": "0665ddc507bb279671f1ba90dce6b35d1603086018f6ea0e2c5a8911393f1ec7",
+    "contrast_prepare.R": "2c6c0d662691c0c7b533f62cfa650f4203d7f1d373477b5642fbb0e4dd35d205",
+    "contrast_qualify.py": "afbe4f357facaeb678d187ec218615a9989f37edb89fb846d9dcd6a35d6b08d4",
+    "contrast_references.py": "6d049226ba213142ad3f21beb84fc50fc40dadedc88add40a3e0ef3c499dc06b",
+    "contrast_sensitivity.R": "b445c7242db07a1cab5cbcbd381c86666112dbd33f8d20559ccae29e2b626e9e",
+    "signature_matrix.py": "c3aa202e0873197d17abbc7fe802bd3353f2ac92f8e1c0fa639d9e80b200760a"
+  }
+}

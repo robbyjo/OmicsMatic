@@ -1,0 +1,66 @@
+{
+  "profiles": {
+    "cpm": {
+      "genes": 25448,
+      "finite_both": 17604,
+      "undefined_both": 7844,
+      "BH_below_0_05_pooled": 3054,
+      "BH_below_0_05_Welch": 3213,
+      "BH_decisions_differ": 1319,
+      "pooled_Welch_spearman": 0.99231840800301796,
+      "shared_top50_up": 36,
+      "shared_top50_down": 24
+    },
+    "median-ratio": {
+      "genes": 25448,
+      "finite_both": 17604,
+      "undefined_both": 7844,
+      "BH_below_0_05_pooled": 2817,
+      "BH_below_0_05_Welch": 2877,
+      "BH_decisions_differ": 1232,
+      "pooled_Welch_spearman": 0.99309414025817555,
+      "shared_top50_up": 37,
+      "shared_top50_down": 24
+    },
+    "hpaf-vs-kp4": {
+      "genes": 25448,
+      "finite_both": 17108,
+      "undefined_both": 8340,
+      "BH_below_0_05_pooled": 3552,
+      "BH_below_0_05_Welch": 1545,
+      "BH_decisions_differ": 2007,
+      "pooled_Welch_spearman": 1,
+      "shared_top50_up": 50,
+      "shared_top50_down": 50
+    },
+    "patu-vs-kp4": {
+      "genes": 25448,
+      "finite_both": 17030,
+      "undefined_both": 8418,
+      "BH_below_0_05_pooled": 3835,
+      "BH_below_0_05_Welch": 1753,
+      "BH_decisions_differ": 2082,
+      "pooled_Welch_spearman": 1,
+      "shared_top50_up": 50,
+      "shared_top50_down": 50
+    }
+  },
+  "normalization": {
+    "finite_in_both": 17604,
+    "same_nonzero_direction": 16547,
+    "opposite_direction": 1057,
+    "spearman": 0.98512980048856313,
+    "shared_top50_up": 46,
+    "shared_top50_down": 43
+  },
+  "separate_cell_lines": {
+    "finite_in_both": 16534,
+    "same_nonzero_direction": 12276,
+    "opposite_direction": 4258,
+    "spearman": 0.63266622642131221,
+    "shared_top50_up": 9,
+    "shared_top50_down": 6
+  },
+  "multiple_testing": "Benjamini-Hochberg adjustment within each profile over finite p-values.",
+  "independent_units": "Three distinct cell lines. Replicates are retained within each line."
+}
