@@ -17,6 +17,9 @@ async function check(executablePath, root, profile) {
     const handover=await fs.readFile(path.resolve(root,"docs/literature/HANDOVER_CURRENT.md"),"utf8");
     assert.ok(handover.includes("Next native priority is Image Studio band quantification (six papers)"));
     assert.ok(handover.includes("Next genetics-specific priority is ContamMix"));
+    const warningMarkers = ["14 of 16 fitted fields", "all eight point estimates", "Method 1 maximum-likelihood jackknife standard errors",
+                            "use original ANGSD 0.935", "published participant estimates", "matched all 16 fitted fields", "Above the default depth limit"];
+    for (const marker of warningMarkers) assert.ok(handover.includes(marker), "handover study warning: "+marker);
     await page.goto(site("literature-review.html"));
     const data = JSON.parse(await page.locator("#review-data").textContent());
     for (const [key, file] of Object.entries({papers:"papers.json",tools:"tool-inventory.json",summary:"summary.json"}))
@@ -37,6 +40,10 @@ async function check(executablePath, root, profile) {
     assert.deepEqual(family.native_commands,["angsd counts","angsd estimate"]);
     assert.deepEqual(family.upstream_commands,["angsd original"]);
     assert.equal(scope.qualified_family_credit,1);
+    assert.equal(scope.study_addendum.status,"PARTIAL");
+    assert.equal(scope.corrected_study.status,"PASS");
+    assert.ok(scope.study_addendum.user_action.includes("original ANGSD 0.935"));
+    assert.ok(family.paper_role_coverage.P071.includes("14 of 16 fitted fields"));
     assert.equal(scope.counts.missing_labels,188);
     assert.equal(scope.missing_labels_by_paper_count["2"],7);
     assert.equal(registry.find(r=>r.id==="image-studio").current_coverage,"missing");
@@ -46,6 +53,10 @@ async function check(executablePath, root, profile) {
       assert.equal(use.evidence_paragraph_sha256,digest);
       const reviewed=ledger.reviews.find(r=>r.pmcid===paper.pmcid && r.tool_id==="angsd");
       assert.equal(reviewed.use_summary,use.use_summary);
+      if (id==="P071") {
+        assert.equal(reviewed.implementation_scope_note,use.implementation_scope_note);
+        assert.equal(use.implementation_scope_note,family.paper_role_coverage.P071);
+      }
       const row=page.locator("#"+id).locator("xpath=.//tbody/tr[td[1]/text()[1]='ANGSD']");
       assert.equal(await row.count(),1);
       assert.ok((await row.locator("details").first().textContent()).includes(digest));
@@ -67,6 +78,7 @@ async function check(executablePath, root, profile) {
       for (const marker of ["250 papers","595 named tools","386 validated families","138 native","248 upstream","3,024 of 3,024","188 missing labels",
                             "P002","P071","0.935","0.944","4,828,022","2,521,728","SKIP3","FAIL2"])
         assert.ok(text.includes(marker),name+" missing "+marker);
+      for (const marker of warningMarkers) assert.ok(text.includes(marker),name+" missing study warning: "+marker);
       assert.ok((await notice.getByRole("link",{name:"Command and study roles"}).getAttribute("href")).endsWith("literature/angsd/README.md"));
     }
     assert.deepEqual(errors,[]);

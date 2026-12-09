@@ -19,6 +19,50 @@
     "STUDY-P071-TABLE.json": "b98d2aa565e52a7cac21277727739bd07f141758ba7eb4695e9e5bd6c0b0e68e",
     "STUDY-REFERENCES.json": "40f28b4680466eb9ceb915a134c4d39b5ec1621656487a433db959d0758249b7"
   },
+  "study_addendum": {
+    "commit": "938b77c69f3f5c24a31a027f4a924b17dd40fdea",
+    "evidence_sha256": {
+      "PAPERS.md": "14c288728f1998bb7971262132d644d79f0363af17781295658850a865d05495",
+      "STUDY-P071-EMPIRICAL.json": "6a289f32e551db3cfea9289453f1f3ad459864167ac633154e57069cc3f63ce5"
+    },
+    "status": "PARTIAL",
+    "user_action": "Use original ANGSD 0.935 for fields outside the source-display tolerance."
+  },
+  "corrected_study": {
+    "commit": "87d000e25ffead216bfff512d4121c5af2196356",
+    "package_sha256": "89a06aa1910dd1cf4dcdaf22b31a123f5cfe4b57f9058f535584504dd13c2c16",
+    "status": "PASS",
+    "evidence": {
+      "STUDY-P071-JACKKNIFE.json": {
+        "commit": "8a5184976e1b14cb60a25fc5767c9de9b76beff2",
+        "sha256": "380164ef3231c8691adb6764e62609fac149a6ace033753a336b46a8f04db641"
+      },
+      "NATIVE-CORRECTED-PROFILES.json": {
+        "commit": "8345b2519002026677a6eba25ae4e9f3d546fae7",
+        "sha256": "34ecb4f706f4fbc5c676a9cde2de54ce2e0eae8006b9f527f96232d36381ac1a"
+      },
+      "LOG-BINOMIAL.json": {
+        "commit": "8345b2519002026677a6eba25ae4e9f3d546fae7",
+        "sha256": "6d7ef07edcead575c8575f7c9f6a23beda8d9b86288b80ba1cc35f5a695ad668"
+      },
+      "STUDY-P071-CORRECTED.json": {
+        "commit": "87d000e25ffead216bfff512d4121c5af2196356",
+        "sha256": "bb6cc1c1305680ac1df775e555b9fa195d68f1f9cfbd8b62d467c7ef1c439617"
+      },
+      "STUDY-CORRECTED-RETENTION.json": {
+        "commit": "87d000e25ffead216bfff512d4121c5af2196356",
+        "sha256": "c067b4341a9aefe04983c84f3a6e3bc53f9ce660f2c07501ad4318d140fadffc"
+      },
+      "STUDY-PRIVATE-RETENTION.json": {
+        "commit": "ab7557e943f7f9a341f78f5025e72bc4c69322ef",
+        "sha256": "11c517d36037e0cf09a4614ebeb93487c1aa0fb2375ed6f2330613e4bac7d393"
+      },
+      "PAPERS.md": {
+        "commit": "87d000e25ffead216bfff512d4121c5af2196356",
+        "sha256": "4e3192962b5135856bc6c8aa7007a4a5e78915568e2688e6a5d24d4d607f937d"
+      }
+    }
+  },
   "jar_sha256": "b9ecece081ee7939dc38fc9b2145e41451cbfed5d2f262cd3625b5c177a33d3e",
   "public_commands": [
     "angsd counts",
@@ -62,10 +106,10 @@
     "1": 174
   },
   "implementation_scope": "Native Java counts A/C/G/T bases from one human BAM into the ANGSD binary counts format and estimates contamination on the male X chromosome using both likelihood and method-of-moments models. The original adapter runs ANGSD 0.935 or 0.944 with its matched reference panel.",
-  "required_actions": "Use the exact BAM chromosome name and a matching human X allele-frequency reference. Apply the study's mapping/base quality thresholds and check the count of informative SNPs before interpreting estimates. For SKIP3, restore the named sample, panel or runtime. For FAIL2, inspect WARNINGS.md, reference build, covered flanks and the historical release. Report low-information results with their uncertainty.",
+  "required_actions": "Use the exact BAM chromosome name and a matching human X allele-frequency reference. Apply the study's mapping/base quality thresholds and check the count of informative SNPs before interpreting estimates. For SKIP3, restore the named sample, panel or runtime. For FAIL2, inspect WARNINGS.md, reference build, covered flanks and the historical release. Report low-information results with their uncertainty. Use the corrected package for the multi-window comparison. Above the default depth limit of 200, use original ANGSD 0.935 when you need its jackknife output at the exact printed precision.",
   "paper_notes": {
     "P002": "The paper identifies four males and reports 0.0 ± 0.0 contamination. Its nf-core/eager v2.3.4 workflow pins ANGSD 0.935 and sets both mapping and base quality to 30. None of the 26 archive records provided a separately identified human X-chromosome input or the original ANGSD report. The human method was validated with independent human data.",
-    "P071": "Supplementary Table 1 covers 207 people, including 95 reported males. It contains 44 ANGSD values and 91 HapCon values, with both estimates for 41 people. Three complete deposited BAMs yielded zero or one informative SNP window, which precluded reliable jackknife uncertainty."
+    "P071": "Supplementary Table 1 covers 207 people, including 95 reported males. It contains 44 ANGSD values and 91 HapCon values, with both estimates for 41 people. Three complete deposited BAMs yielded zero or one informative SNP window, which precluded reliable jackknife uncertainty. Count records matched in all four coded technical controls. On the fourth BAM, the initial package matched 14 of 16 fitted fields at the precision printed by ANGSD 0.935, including all eight point estimates. The finite Method 1 maximum-likelihood jackknife standard errors differed for both the old and new likelihoods. The corrected package matched all 16 fitted fields under the original tolerance. The correspondence between these controls and the published participant estimates is unknown."
   },
   "covered_families": [
     "angsd"
