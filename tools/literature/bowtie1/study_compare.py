@@ -1,5 +1,6 @@
 """Compare complete direct and packaged read-level outputs by original ENA read ordinal."""
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import csv
 import hashlib
 import json
@@ -55,16 +56,19 @@ def compare_all(stage,jar):
     public_sha=hashlib.file_digest(jar.open("rb"),"sha256").hexdigest()
     direct=stage/"direct";package=stage/"packaged"
     tables={}
-    for label,old,new,fmt in [
+    cases = [
         ("rRNA_alignments","rrna.sam","rrna/alignments.sam",aligned),
         ("depleted_FASTQ","nonrrna.fastq","rrna/unaligned.fastq",fastq),
         ("unique_transcript_alignments","transcript.sam","transcript/alignments.sam",aligned),
         ("suppressed_FASTQ","transcript-suppressed.fastq","transcript/suppressed.fastq",fastq),
         ("unmapped_FASTQ","transcript-unmapped.fastq","transcript/unaligned.fastq",fastq),
         ("unique_transcript_BAM","transcript.sam","transcriptome.bam",semantic_sam)
-    ]:
-        tables[label]=compare(direct/old,package/new,fmt,bam=label=="unique_transcript_BAM")
-        print(label,tables[label]["records"],flush=True)
+    ]
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        results = [(name,pool.submit(compare,direct/old,package/new,fmt,name=="unique_transcript_BAM")) for name,old,new,fmt in cases]
+        for name,future in results:
+            tables[name]=future.result()
+            print(name,tables[name]["records"],flush=True)
     with (package/"read-accounting.tsv").open() as stream:
         counts={k:int(v) for k,v in next(csv.DictReader(stream,delimiter="\t")).items()}
     trim=json.loads((stage/"STUDY-TRIMMING.json").read_bytes())

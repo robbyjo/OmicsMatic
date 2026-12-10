@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "jar_sha256": "4f7385fbee747158ac9c2bc2912e37d44c338e8def3405f8716d15307f0c75e8",
+  "complete_sequencing_lane": "SRR28617935",
+  "raw_records": 41341666,
+  "complete_counts": {
+    "input_reads": 38129384,
+    "rrna_aligned": 29369024,
+    "after_rrna": 8760360,
+    "transcript_unique_best": 4804455,
+    "transcript_multiple_best": 636050,
+    "transcript_unaligned": 3319855
+  },
+  "compared_read_streams": {
+    "rRNA_alignments": {
+      "records": 29369024,
+      "reference": "179ee3f32fb30a138d7c7d0dff3c4b2da623d7a374208e03fbb1bd1c6a43eb7e",
+      "matching_by_input_read_ID": true
+    },
+    "depleted_FASTQ": {
+      "records": 8760360,
+      "reference": "0b9df7e444ab797c6ceb5e4784fcb87946838c25745228a9ae04b54bd35896e5",
+      "matching_by_input_read_ID": true
+    },
+    "unique_transcript_alignments": {
+      "records": 4804455,
+      "reference": "07834ae361efd8d99ceff2ed1efd420b09bfd15f87c28bee05338b58bc5e9b07",
+      "matching_by_input_read_ID": true
+    },
+    "suppressed_FASTQ": {
+      "records": 636050,
+      "reference": "5d3598c6355989964c4ce1f3648717c318b9927d85d241876690960ea85f6396",
+      "matching_by_input_read_ID": true
+    },
+    "unmapped_FASTQ": {
+      "records": 3319855,
+      "reference": "5441af821cf92b95fe93c24d81e81834d96092b9a2a57a0e81a05f310b787421",
+      "matching_by_input_read_ID": true
+    },
+    "unique_transcript_BAM": {
+      "records": 4804455,
+      "reference": "c2ab2ad01e362550e04bb173c187de8c4e491871f26c25bca0f81347f10c55d9",
+      "matching_by_input_read_ID": true
+    }
+  },
+  "compared_footprint_length_classes": 26,
+  "scope": "For every read, SAM fields including tags, bases and qualities were compared by original ENA read ordinal. Each FASTQ comparison covers the entire four-line record. BAM was separately decoded with samtools, with optional tags sorted by name for the BAM comparison. Header program paths and multithread emission order differ between independent invocations."
+}
