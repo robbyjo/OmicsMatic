@@ -41524,19 +41524,55 @@
     "name": "APEX",
     "pattern": "(?<![A-Za-z0-9_])(?:(?-i:APEX|apex))(?![A-Za-z0-9_])",
     "role": "Molecular QTL analysis and meta-analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ApexQtlCli.java",
+    "coverage_note": "Native Java fits fixed-effect cis-eQTL meta-analysis and homogeneous stepwise models from allele-aligned scores and genotype covariances. The source-format adapters decode original cohort stores and run upstream cohort and meta-analysis operations.",
     "paper_count": 1,
     "papers": [
       "P212"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
-    "source_role_qualification": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 1
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ApexQtlCli.java",
+    "implementation_scope": "Native Java fits fixed-effect cis-eQTL meta-analysis and homogeneous stepwise models from allele-aligned scores and genotype covariances. The source-format adapters decode original cohort stores and run upstream cohort and meta-analysis operations.",
+    "validation_note": "For native analysis, provide matching genome builds, ALT-oriented scores, residual units and a complete covariance triangle. Check covariance-qc.tsv and WARNINGS.md for precision issues on decoded original stores. For Apex2R, restore the pinned R sources, R packages, compiler and liblzma, then supply complete cohort stores and the selected variants. Restore missing prerequisites for SKIP3 and correct invalid inputs or alleles for FAIL2. P212's individual-level records and complete cohort stores are unavailable for replay.",
+    "source_role_qualification": "docs/literature/apex/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "superseded_coverage_notes": [
+      "Additional software identified during full-text/code-link completeness review; integration and independent validation pending."
+    ],
+    "public_commands": [
+      "apex-qtl marginal",
+      "apex-qtl stepwise",
+      "apex-qtl import-original",
+      "apex-qtl cohort-original",
+      "apex-qtl store-original",
+      "apex-qtl cis-original",
+      "apex-qtl marginal-original",
+      "apex-qtl stepwise-original"
+    ],
+    "native_commands": [
+      "apex-qtl marginal",
+      "apex-qtl stepwise"
+    ],
+    "upstream_commands": [
+      "apex-qtl import-original",
+      "apex-qtl cohort-original",
+      "apex-qtl store-original",
+      "apex-qtl cis-original",
+      "apex-qtl marginal-original",
+      "apex-qtl stepwise-original"
+    ],
+    "current_qualification": "docs/literature/apex/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/apex/NATIVE.md",
+    "paper_role_coverage": {
+      "P212": "APEX mapped cis-eQTLs in two skeletal-muscle cohorts, combined cohort results by fixed effects and selected conditionally distinct signals."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "pumice",
@@ -50667,5 +50703,42 @@
     "implementation_scope": "The reported applications of PHYLIP await implementation and independent validation.",
     "source_role_qualification": "docs/literature/readv2/ADDITIONAL-ROLES.json",
     "validation_note": "Pending implementation and independent original-software validation."
+  },
+  {
+    "id": "apex2r",
+    "name": "Apex2R",
+    "pattern": "(?<![A-Za-z0-9_])Apex2R(?![A-Za-z0-9_])",
+    "role": "Conditionally isolated cis-eQTL summary statistics from cohort covariance stores",
+    "paper_count": 1,
+    "papers": [
+      "P212"
+    ],
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/Apex2rCli.java",
+    "coverage_note": "The adapter runs the study-cited Apex2R helper to isolate signals using all-but-one conditioning in a homogeneous or heterogeneous model, preserving its singular and nonfinite results.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Apex2rCli.java",
+    "implementation_scope": "The adapter runs the study-cited Apex2R helper to isolate signals using all-but-one conditioning in a homogeneous or heterogeneous model, preserving its singular and nonfinite results.",
+    "validation_note": "For native analysis, provide matching genome builds, ALT-oriented scores, residual units and a complete covariance triangle. Check covariance-qc.tsv and WARNINGS.md for precision issues on decoded original stores. For Apex2R, restore the pinned R sources, R packages, compiler and liblzma, then supply complete cohort stores and the selected variants. Restore missing prerequisites for SKIP3 and correct invalid inputs or alleles for FAIL2. P212's individual-level records and complete cohort stores are unavailable for replay.",
+    "public_commands": [
+      "apex2r isolate-original"
+    ],
+    "native_commands": [],
+    "upstream_commands": [
+      "apex2r isolate-original"
+    ],
+    "current_qualification": "docs/literature/apex/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/apex/APEX2R.md",
+    "source_role_qualification": "docs/literature/apex/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P212": "Apex2R produced conditionally isolated statistics for each lead in multisignal genes by conditioning on every other selected lead. The paper did not report the helper model or release."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   }
 ]

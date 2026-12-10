@@ -33,6 +33,7 @@ async function verify(executablePath, root, profile, family) {
     assert.equal(data.tools.filter(t => t.implementation_status === "missing").length, totals.missing_labels);
     const operations = scope.family_qualifications ?? {[family]:scope};
     assert.equal(Object.keys(operations).length, scope.qualified_family_credit);
+    if (scope.covered_families) assert.deepEqual(Object.keys(operations).sort(), [...scope.covered_families].sort());
     for (const [toolId, operation] of Object.entries(operations)) {
       await page.goto(site("literature-review.html"));
       const item = data.tools.find(t => t.id === toolId);
@@ -45,7 +46,16 @@ async function verify(executablePath, root, profile, family) {
         const use = paper.tools.find(t => t.tool_id === toolId);
         const review = ledger.reviews.find(t => t.tool_id === toolId && t.pmcid === paper.pmcid);
         const paperRoles = roles.papers[id];
-        const hash = (paperRoles.roles ? paperRoles.roles[toolId] : paperRoles).primary.sha256;
+        const rolePath = operation.paper_role_paths?.[id];
+        const role = rolePath === undefined
+          ? (paperRoles.roles ? paperRoles.roles[toolId] : paperRoles)
+          : rolePath.reduce((node, key) => node[key], paperRoles);
+        const hash = role.primary.sha256;
+        assert.match(hash, /^[a-f0-9]{64}$/);
+        if (role.primary.index != null) {
+          assert.equal(use.evidence_paragraph_index, role.primary.index);
+          assert.equal(review.evidence_paragraph_index, role.primary.index);
+        }
         assert.equal(use.evidence_paragraph_sha256, hash);
         assert.equal(review.evidence_paragraph_sha256, hash);
         assert.equal(use.implementation_scope_note, item.paper_role_coverage[id]);
@@ -60,9 +70,11 @@ async function verify(executablePath, root, profile, family) {
       await page.locator("#tools-tab").click();
       await page.locator("#query").fill(item.name);
       await page.locator("#coverage").selectOption(operation.status);
-      assert.ok((await page.locator("#results h2").allTextContents()).some(s => s.startsWith(item.name)));
+      const exactHeadings = () => page.locator("#results h2").evaluateAll((headers, label) =>
+        headers.filter(h => h.firstChild?.textContent.trim() === label).length, item.name);
+      assert.equal(await exactHeadings(), 1, item.name + " current coverage filter");
       await page.locator("#coverage").selectOption("missing");
-      assert.ok(!(await page.locator("#results h2").allTextContents()).some(s => s.startsWith(item.name)));
+      assert.equal(await exactHeadings(), 0, item.name + " missing coverage filter");
       for (const name of ["literature-review.html", "literature-warnings.html"]) {
         await page.goto(site(name));
         const notice = page.locator('[id$="-notice"]').first();
@@ -73,7 +85,10 @@ async function verify(executablePath, root, profile, family) {
                             totals.upstream + " upstream", totals.missing_labels + " missing labels",
                             "Warnings and required actions", item.validation_note])
           assert.ok(text.includes(mark), name + " " + mark);
-        assert.ok((await notice.getByRole("link").getAttribute("href")).endsWith(item.current_documentation));
+        const expected = "https://github.com/robbyjo/OmicsMatic/blob/main/" + item.current_documentation;
+        const targets = await notice.getByRole("link").evaluateAll(links => links.map(link => link.href));
+        assert.equal(targets.filter(url => url === expected).length, 1, name + " " + item.current_documentation);
+        assert.ok((await fs.stat(path.join(root, item.current_documentation))).isFile());
       }
     }
     assert.deepEqual(errors, []);

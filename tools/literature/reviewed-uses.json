@@ -54248,17 +54248,20 @@
       "tool_id": "apex",
       "version_reported": null,
       "analysis_role": "Skeletal-muscle eQTL mapping and conditional meta-analysis",
-      "use_summary": "APEX mapped eQTLs separately in GTEx and FUSION muscle, using eGene counts to select 40 and 20 PEER factors, respectively. It combined the studies and identified distinct signals using fixed-effect stepwise conditional analysis at P ≤ 10⁻⁵. Apex2R supplied isolated signal statistics for multi-signal genes.",
-      "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+      "use_summary": "APEX mapped eQTLs separately in GTEx and FUSION muscle, using eGene counts to select 40 and 20 PEER factors, respectively. It combined the studies and identified distinct signals using fixed-effect stepwise conditional analysis at P ≤ 10⁻⁵.",
+      "implementation_scope_note": "APEX mapped cis-eQTLs in two skeletal-muscle cohorts, combined cohort results by fixed effects and selected conditionally distinct signals.",
       "matched_text": "APEX",
       "evidence_paragraph_index": 12,
       "evidence_paragraph_sha256": "1ef04c91da4e55fe4f79dbae256900aae409c1d011cf5e3cb405ba602ba104dd",
       "evidence_section": "Methods / Meta-analyses",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12614742/ (section: Methods / Meta-analyses)",
       "source_role_qualification": {
-        "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
-      }
+        "record": "docs/literature/apex/SOURCE-ROLES.json",
+        "source_role": "APEX mapped cis-eQTLs in two skeletal-muscle cohorts, combined cohort results by fixed effects and selected conditionally distinct signals.",
+        "article_reported_version": null,
+        "release_arguments_reported": false
+      },
+      "previous_use_summary": "APEX mapped eQTLs separately in GTEx and FUSION muscle, using eGene counts to select 40 and 20 PEER factors, respectively. It combined the studies and identified distinct signals using fixed-effect stepwise conditional analysis at P ≤ 10⁻⁵. Apex2R supplied isolated signal statistics for multi-signal genes."
     },
     {
       "pmcid": "PMC11964931",
@@ -58154,6 +58157,27 @@
         "saved_notebook_version": null,
         "supplementary_version": null,
         "independent_run_documented": false
+      }
+    },
+    {
+      "tool_id": "apex2r",
+      "analysis_role": "Conditionally isolated cis-eQTL summary statistics from cohort covariance stores",
+      "use_summary": "Apex2R produced conditionally isolated statistics for each lead in multisignal genes by conditioning on every other selected lead. The paper did not report the helper model or release.",
+      "evidence_paragraph_index": 15,
+      "evidence_paragraph_sha256": "6753def5145ef285aed613dc5b06667e690501a7b7dd33bfefa7daabe3fe7a49",
+      "evidence_section": "Methods / eQTL signal characterization",
+      "matched_text": "Apex2R",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12614742/ (section: Methods / eQTL signal characterization)",
+      "version_reported_near_name": null,
+      "usage_context": "analysis-method-description",
+      "pmcid": "PMC12614742",
+      "doi": "10.1016/j.ajhg.2025.09.003",
+      "implementation_scope_note": "Apex2R produced conditionally isolated statistics for each lead in multisignal genes by conditioning on every other selected lead. The paper did not report the helper model or release.",
+      "source_role_qualification": {
+        "record": "docs/literature/apex/SOURCE-ROLES.json",
+        "source_role": "Apex2R produced conditionally isolated statistics for each lead in multisignal genes by conditioning on every other selected lead. The paper did not report the helper model or release.",
+        "article_reported_version": null,
+        "release_arguments_reported": false
       }
     }
   ]

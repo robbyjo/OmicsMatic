@@ -1,3 +1,17 @@
+# Skeletal-muscle cis-eQTL meta-analysis and conditional signal isolation
+
+250 papers · 596 named tools · 402 validated families (152 native, 250 upstream) · 3,026 of 3,026 uses reviewed · 173 missing labels.
+
+Native Java fits fixed-effect cis-eQTL meta-analysis and homogeneous stepwise models from allele-aligned scores and genotype covariances. The source-format adapters decode original cohort stores and run upstream cohort and meta-analysis operations. The adapter runs the study-cited Apex2R helper to isolate signals using all-but-one conditioning in a homogeneous or heterogeneous model, preserving its singular and nonfinite results. On 445 public GEUVADIS donors, Java matched individual-level regressions for all 797 marginal tests and 13 ordered signals in both raw and standardized expression units. With the original compressed stores, Java retained eight terminal markers omitted by upstream meta-analysis and matched all 789 shared rows and 13 ordered signals. Both Apex2R models matched all seven returned fields for each of 680 conditional rows. P212 released 18,818 lead records for 12,283 skeletal-muscle eGenes. Twelve final joint P-values were missing and three exceeded the entry threshold.
+
+**Warnings and required actions**
+
+For native analysis, provide matching genome builds, ALT-oriented scores, residual units and a complete covariance triangle. Check covariance-qc.tsv and WARNINGS.md for precision issues on decoded original stores. For Apex2R, restore the pinned R sources, R packages, compiler and liblzma, then supply complete cohort stores and the selected variants. Restore missing prerequisites for SKIP3 and correct invalid inputs or alleles for FAIL2. P212's individual-level records and complete cohort stores are unavailable for replay.
+
+[APEX commands and comparison](../../literature/apex/NATIVE.md) · [Apex2R commands and comparison](../../literature/apex/APEX2R.md)
+
+---
+
 # Simulated IBD sharing in ancient human relatives
 
 250 papers · 595 named tools · 400 validated families (151 native, 249 upstream) · 3,025 of 3,025 uses reviewed · 174 missing labels.

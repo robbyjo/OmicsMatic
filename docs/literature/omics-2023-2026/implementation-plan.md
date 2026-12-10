@@ -1,3 +1,17 @@
+# Skeletal-muscle cis-eQTL meta-analysis and conditional signal isolation
+
+250 papers · 596 named tools · 402 validated families (152 native, 250 upstream) · 3,026 of 3,026 uses reviewed · 173 missing labels.
+
+Native Java fits fixed-effect cis-eQTL meta-analysis and homogeneous stepwise models from allele-aligned scores and genotype covariances. The source-format adapters decode original cohort stores and run upstream cohort and meta-analysis operations. The adapter runs the study-cited Apex2R helper to isolate signals using all-but-one conditioning in a homogeneous or heterogeneous model, preserving its singular and nonfinite results. On 445 public GEUVADIS donors, Java matched individual-level regressions for all 797 marginal tests and 13 ordered signals in both raw and standardized expression units. With the original compressed stores, Java retained eight terminal markers omitted by upstream meta-analysis and matched all 789 shared rows and 13 ordered signals. Both Apex2R models matched all seven returned fields for each of 680 conditional rows. P212 released 18,818 lead records for 12,283 skeletal-muscle eGenes. Twelve final joint P-values were missing and three exceeded the entry threshold.
+
+**Warnings and required actions**
+
+For native analysis, provide matching genome builds, ALT-oriented scores, residual units and a complete covariance triangle. Check covariance-qc.tsv and WARNINGS.md for precision issues on decoded original stores. For Apex2R, restore the pinned R sources, R packages, compiler and liblzma, then supply complete cohort stores and the selected variants. Restore missing prerequisites for SKIP3 and correct invalid inputs or alleles for FAIL2. P212's individual-level records and complete cohort stores are unavailable for replay.
+
+[APEX commands and comparison](../../literature/apex/NATIVE.md) · [Apex2R commands and comparison](../../literature/apex/APEX2R.md)
+
+---
+
 # Simulated IBD sharing in ancient human relatives
 
 250 papers · 595 named tools · 400 validated families (151 native, 249 upstream) · 3,025 of 3,025 uses reviewed · 174 missing labels.
@@ -3950,7 +3964,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | AllelicSeries / COAST-SS | 1 | native-subset-validated | AllelicSeries tests whether the effects of rare coding variants within a gene vary across functional classes. Java runs the COAST-SS burden, allelic SKAT and omnibus summary tests. The original R adapters run COAST-SS and individual-level COAST and produce marginal statistics and LD from individual data. The qualified CRAN releases are 0.1.1.2 and 0.1.1.5. |
 | AmpliconClassifier | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | AnnotationHub | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
-| APEX | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| APEX | 1 | native-subset-validated | Native Java fits fixed-effect cis-eQTL meta-analysis and homogeneous stepwise models from allele-aligned scores and genotype covariances. The source-format adapters decode original cohort stores and run upstream cohort and meta-analysis operations. |
+| Apex2R | 1 | upstream-adapter-validated | The adapter runs the study-cited Apex2R helper to isolate signals using all-but-one conditioning in a homogeneous or heterogeneous model, preserving its singular and nonfinite results. |
 | ARACNe | 1 | upstream-adapter-validated | The upstream adapter runs the April 2016 ARACNe-AP release to calibrate mutual information, reconstruct regulator–target networks and consolidate seeded bootstrap runs. The native implementation estimates mutual information independently and provides a separate DPI operation for supplied candidate edges. |
 | ArchMap | 1 | missing | The archived ArchMap interface and worker are version 1.0.0. The deployed service build is unspecified. Original model-backed query mapping and uncertainty calculations remain pending. |
 | aREA | 1 | native-subset-validated | Native Java computes signed and unsigned weighted analytic rank enrichment (ES and NES) from a supplied expression signature and regulon. |
