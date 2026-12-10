@@ -47,3 +47,17 @@ python3 "$src/study_package.py" --stage "$WORK" --out "$WORK/package" --jar "$JA
 ```
 
 The packaged checks cover 42 runs on five P135 inputs and one input from each of the seven P177 scripts. Native Java supplies 18 of the runs and the original R adapter supplies 24. [Packaged study comparisons](STUDY-PACKAGE.json)
+
+### Study-era R releases
+
+To repeat the historical comparison, set `R421` and `R432` to the respective Rscript executables and `LIB421` and `LIB432` to libraries containing MendelianRandomization 0.7.0 and 0.9.0. The P135 comparison uses both versions reported in the paper. The P177 comparison uses the paper's R version with a compatible package release. Preparing the five workbook sheets once avoids installing the spreadsheet reader in R 4.2.1. The historical check reads the same cells from a serialized copy after verifying the original workbook digest. [Historical comparison](STUDY-HISTORICAL.json)
+
+```bash
+: "${R421:?R 4.2.1 Rscript}" "${R432:?R 4.3.2 Rscript}" "${LIB421:?0.7.0 library}" "${LIB432:?0.9.0 library}"
+mkdir "$WORK/historical"
+"$RSCRIPT" --vanilla "$src/study_sheet_cache.R" "$WORK/fracture.xlsx" "$WORK/historical/workbook.rds"
+"$R421" --vanilla "$src/study_fracture.R" "$WORK/historical/workbook.rds" "$WORK/fracture-lookup.tsv" "$WORK/forearm-significant.tsv" "$LIB421" "$WORK/historical/fracture-070"
+"$R432" --vanilla "$src/study_simulation.R" "$WORK/sources" "$LIB432" "$WORK/historical/simulations-090"
+python3 "$src/study_package.py" --stage "$WORK/historical" --out "$WORK/historical/package" --jar "$JAR" --rscript "$R432" --rscript070 "$R421" --v070 "$LIB421" --v090 "$LIB432"
+python3 "$src/study_runtime_report.py" --package "$WORK/historical/package" --draws "$WORK/historical/simulations-090/simulations.tsv" --baseline-draws "$WORK/simulations-090/simulations.tsv" --output "$WORK/historical-comparison.json"
+```

@@ -6,7 +6,14 @@ suppressPackageStartupMessages(library(MendelianRandomization))
 out <- args[5]
 dir.create(out, recursive=TRUE, showWarnings=FALSE)
 options(digits=17)
-read_sheet <- function(i) as.data.frame(readxl::read_excel(args[1],sheet=i,col_names=FALSE,.name_repair="minimal"))
+if (grepl("[.]rds$",args[1])) {
+    # Reuse the same workbook cells when historical R lacks the optional spreadsheet reader.
+    cache <- readRDS(args[1])
+    stopifnot(identical(cache$workbook_sha256,"2870dc5668869ce6f42ea7a511e29ba8bd8c559b4273baa8795674e33231498f"))
+    read_sheet <- function(i) cache$sheets[[as.character(i)]]
+} else {
+    read_sheet <- function(i) as.data.frame(readxl::read_excel(args[1],sheet=i,col_names=FALSE,.name_repair="minimal"))
+}
 write_tsv <- function(x,file) write.table(x,file.path(out,file),sep="\t",quote=FALSE,row.names=FALSE,na="NA")
 s6 <- read_sheet(6)
 s19 <- read_sheet(19)

@@ -59,3 +59,18 @@ gcloud storage cp "gs://fhs-data/joehanes/omicsmatic/references/mendelianrandomi
 ```
 
 Run `tools/literature/mendelianrandomization/original_qualification.py --jar FILE --library DIR --release VERSION --rscript PATH --work NEW` to compare 16 packaged fits against complete original S4 result slots and user-facing numerical tables. Controls include model choice, linked and unlinked instruments, independently permuted LD axes, consistent allele flips, median bootstrap seeds, multivariable adjustment, lasso selection, singular-matrix failure and missing-runtime diagnosis.
+
+## Paper-era R and numerical results
+
+The 28-variant LDL–coronary heart disease IVW result was 2.834214 (SE 0.529799) on the supplied log-odds scale. The six-variant calcium–glucose IVW result was 2.244615 (SE 0.643196). Nine of the 15 signed correlations were negative. Flipping the coding of two variants and the corresponding LD signs preserved the linked slopes. The automatic three-exposure lasso retained 25 of 28 lipid variants. The fixed-penalty control retained 26. Results, including separate Egger intercepts and bootstrap standard errors, are in [the four-platform-and-package comparisons](ORIGINAL-QUALIFICATION.json).
+
+Two additional runs restored the exact **interpreters** named in P135 and P177. The P135 comparison used the reported R 4.2.1 and MendelianRandomization 0.7.0. For P177, R 4.3.2 was paired with available package 0.9.0, since its authors did not identify an edition. Both reproduced all 16 reference fits. Across all six runs the adapter matched 96 direct R fits, 162 exported effect rows and 1,506 complete S4 result slots. Each run also checked singular LD (FAIL2) and an absent Rscript (SKIP3). [Historical versions, dependency inventories and exact results](ORIGINAL-PAPER-R.json)
+
+On compatible Ubuntu 24.04 x86-64, the following commands restore the P135 pairing. The helper verifies a Posit DEB checksum, extracts it privately and relocates its shell front ends.
+
+```text
+python tools/literature/mendelianrandomization/original_study_r.py --r 4.2.1 --directory /private/new-r421
+python tools/literature/mendelianrandomization/install_original.py --rscript /private/new-r421/Rscript --release 0.7.0 --library /private/new-mr070 --repository https://packagemanager.posit.co/cran/__linux__/jammy/2023-06-01
+```
+
+For the P177 pairing, use `--r 4.3.2`, `--release 0.9.0`, a separate R library and the 2024-03-01 snapshot at the same repository. These dated dependency snapshots were selected for qualification. The study publications do not provide dependency lockfiles. The installer validates the final package in a fresh R process so an already loaded older Matrix namespace cannot mask the installed version.
