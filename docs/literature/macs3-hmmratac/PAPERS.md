@@ -73,3 +73,7 @@ After the pooled Jurkat verifier passes, the queued Jurkat reference check reval
 The live RPE1 result is `$RPE/study-calls/STUDY-RESULTS.json`. The postprocessing step writes `STUDY-SIGNAL.json`, `STUDY-SENSITIVITY.json` and `STUDY-LDSC-RPE1.json` for eligible outputs, and identifies skipped comparisons in `study-postprocess-summary.json`. Treat the two trim receipts and K562 source check as completed evidence. Report human whole-genome calls only once the result receipts and input digests have been checked. The authors' own RPE1 and Jurkat narrowPeak files remain unavailable.
 
 The pooled Jurkat default duplicate filter parsed 32,871,037 paired fragments. Its automatic cap of two retained 17,269,332 and removed 15,601,705. Native Java matched every retained fragment after independent per-chromosome sorting. The peak call is tracked separately. [Whole-library duplicate filtering](JURKAT-FILTER.json)
+
+The RPE1 alignment retained 166,969,988 trimmed pairs from 167,915,227 starting pairs. Bowtie2 2.3.4.1 produced 333,939,976 primary mate records, with 329,039,892 mapped (98.53%). The complete BAM and its index passed checksum verification. [Whole RPE1 alignment](RPE1-ALIGNMENT.json)
+
+The direct original MACS3 Jurkat call produced 37,402 accessible regions from the pooled filtered fragments. Four original output hashes were verified. Comparison with the independently launched packaged call is pending. [Original Jurkat outputs](JURKAT-ORIGINAL-PEAKS.json)

@@ -42062,17 +42062,44 @@
     "name": "mvMAPIT",
     "pattern": "(?<![A-Za-z0-9_])mvMAPIT(?![A-Za-z0-9_])",
     "role": "R implementation of MAPIT tests",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Marginal epistasis scientific model, covariance/trace estimates and test calibration require separate implementation and validation.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MvmapitCli.java",
+    "coverage_note": "Estimate each selected marker's aggregate pairwise interaction component with the remaining markers for one quantitative trait. The background uses all retained variants.",
     "paper_count": 1,
     "papers": [
       "P242"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Marginal epistasis scientific model, covariance/trace estimates and test calibration require separate implementation and validation.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MvmapitCli.java",
+    "implementation_scope": "Estimate each selected marker's aggregate pairwise interaction component with the remaining markers for one quantitative trait. The background uses all retained variants.",
+    "validation_note": "Align dosage and phenotype sample identifiers, supply finite observations and check nonvariable variants and covariate rank. Use the full intended marker background even for a short focal list. Use a varying quantitative phenotype. For SKIP3, install the indicated R release in a private library. For FAIL2, correct the inputs or inspect the run log. Review numerical status before interpreting a P value.",
+    "superseded_coverage_notes": [
+      "Marginal epistasis scientific model, covariance/trace estimates and test calibration require separate implementation and validation."
+    ],
+    "public_commands": [
+      "mvmapit univariate",
+      "mvmapit univariate-original"
+    ],
+    "native_commands": [
+      "mvmapit univariate"
+    ],
+    "upstream_commands": [
+      "mvmapit univariate-original"
+    ],
+    "current_qualification": "docs/literature/mvmapit/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/mvmapit/PAPERS.md",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/mvmapit/STUDY-SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P242": "P242 used the R mvMAPIT package to run the original univariate MAPIT comparator. The authors report default software settings unless specified and give no mvMAPIT version. For real hematology traits they tested SME-selected SNPs in a 10,000-person UK Biobank subset."
+    },
+    "study_validation_note": "The study publishes selected comparator P values. The public simulation from its software archive provides an independent quantitative check on 200 samples and 100 markers. Rerunning its individual-level UK Biobank models requires authorized genotypes, phenotypes and the original sample selection.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "sme",

@@ -1,0 +1,71 @@
+{
+  "study": "574a0dface3d3e188c09dc55247cca5d5aaed54f",
+  "jar_sha256": "974e9c700fda9d4a163de1a606cf4316562d977d6f81e043c2703f504800c069",
+  "evidence_sha256": {
+    "docs/literature/mvmapit/BUILD-FINAL.json": "7daae98fc439e7d7553552f785fb788eefe77cc85e2ce34b99ac61b766c801be",
+    "docs/literature/mvmapit/STUDY-SOURCE-ROLES.json": "d234b63098e349eba6732cc1f6d59f2b684252849db8b557d2a0206ccddab45a",
+    "docs/literature/mvmapit/STUDY-INPUTS.json": "ba2613901a048fafffce73f8bd8fd677466694d709ecd61cafd407fcd7305cd4",
+    "docs/literature/mvmapit/STUDY-REPORTED.json": "3c82cb529d9f9fea0004e25db34045b0fcfdda1d537b3a794c2c999435115761",
+    "docs/literature/mvmapit/STUDY-REFERENCES.json": "3c821d85dd60eb5f4f48125783cac78529994e6d3d4fcef220ffb2935d54c73d",
+    "docs/literature/mvmapit/ORIGINAL-QUALIFICATION.json": "687ae171d7d4bf6a83453b3ed82c9aba70ab7871d416ce1a75b11fba3aeea161",
+    "docs/literature/mvmapit/ORIGINAL-REFERENCES.json": "18399ea0b2317d6364e389ad98619d850b6673e1a5c52bb2281de15a51698c21",
+    "docs/literature/mvmapit/ORIGINAL-INSTALLER.json": "3eb60184e296a6985558bb2b78c7a3a9ccd3c24ac259bd52d56b7a4100a6decf",
+    "docs/literature/mvmapit/ORIGINAL-NATIVE.json": "cf3909ae2bf81ece551382c596eab0f3ce43dd2e2b173f0976777b009bd8f3dd",
+    "docs/literature/mvmapit/STUDY-QUALIFICATION-BASELINE.json": "d4453ae300a74a726b15a1e8a12d15c5c2c8073ddead9a01f1e53dfe2d3a80a1",
+    "docs/literature/mvmapit/STUDY-QUALIFICATION.json": "f8967516eb85e272e31b8a4c6e33e1d22fff007bb147724ca366ede6aabb4715"
+  },
+  "paper_reported_version": null,
+  "historical_ukb_rerun": false,
+  "study_variant_results": 824,
+  "validated_runtime_versions": [
+    "2.0.3",
+    "2.0.4"
+  ],
+  "scientific_scope": "Univariate marginal epistasis on the authors' 200-person simulated software panel; normal, Davies and hybrid tests with 100 background variants. Counts include repeated test settings. The UK Biobank comparator was author-reported for a random 10,000-person subset at selected loci. The deposited genome-wide values are from SME.",
+  "study_unique_variants": 100,
+  "published_MAPIT_comparator_rows": 11,
+  "status": "PASS",
+  "previous_catalog": "766a0312a009acc4acd51599eae4c4f144dd0bd7",
+  "counts": {
+    "papers": 250,
+    "named_labels": 601,
+    "provider_definitions": 642,
+    "observations": 3077,
+    "reviewed_uses": 3077,
+    "pending_uses": 0,
+    "scoped_families": 415,
+    "native": 165,
+    "upstream": 250,
+    "missing_labels": 163,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P242"
+  ],
+  "new_observations": 0,
+  "native_commands": [
+    "mvmapit univariate"
+  ],
+  "upstream_commands": [
+    "mvmapit univariate-original"
+  ],
+  "public_commands": [
+    "mvmapit univariate",
+    "mvmapit univariate-original"
+  ],
+  "previous_status": "missing",
+  "implementation_status": "native-subset-validated",
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "implementation_scope": "Estimate each selected marker's aggregate pairwise interaction component with the remaining markers for one quantitative trait. The background uses all retained variants.",
+  "required_actions": "Align dosage and phenotype sample identifiers, supply finite observations and check nonvariable variants and covariate rank. Use the full intended marker background even for a short focal list. Use a varying quantitative phenotype. For SKIP3, install the indicated R release in a private library. For FAIL2, correct the inputs or inspect the run log. Review numerical status before interpreting a P value.",
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 151
+  }
+}

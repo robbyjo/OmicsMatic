@@ -1,3 +1,17 @@
+# mvMAPIT and the P242 marginal epistasis comparison
+
+250 papers · 601 named tools · 415 validated families (165 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 163 missing labels.
+
+P242 used the R mvMAPIT package to run the original univariate MAPIT comparator. The authors report default software settings unless specified and give no mvMAPIT version. For real hematology traits they tested SME-selected SNPs in a 10,000-person UK Biobank subset. Estimate each selected marker's aggregate pairwise interaction component with the remaining markers for one quantitative trait. The background uses all retained variants. The study publishes selected comparator P values. The public simulation from its software archive provides an independent quantitative check on 200 samples and 100 markers. Rerunning its individual-level UK Biobank models requires authorized genotypes, phenotypes and the original sample selection.
+
+**Warnings and required actions**
+
+Align dosage and phenotype sample identifiers, supply finite observations and check nonvariable variants and covariate rank. Use the full intended marker background even for a short focal list. Use a varying quantitative phenotype. For SKIP3, install the indicated R release in a private library. For FAIL2, correct the inputs or inspect the run log. Review numerical status before interpreting a P value.
+
+[Command and comparison results](../../literature/mvmapit/PAPERS.md)
+
+---
+
 # UCSC bigWigMerge and the P113 EU-seq tracks
 
 250 papers · 601 named tools · 414 validated families (164 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 164 missing labels.
@@ -4319,7 +4333,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | mtPhyl | 1 | missing | The reported applications of mtPhyl await implementation and independent validation. |
 | MultiXcan | 1 | validated-family-alias | Native Java S-PrediXcan and S-MulTiXcan summary association from complete PredictDB SQLite, GWAS, covariance and explicit joint model-product inputs. Source-compatible float32 GWAS Z, exact/swap alleles, used-SNP variance, explicit key/first-row b38 policy, optional additional statistics and phi calibration, all four explicit joint cutoffs, complete exclusion ledgers and exact-producer numerical replay on Windows/Linux. One scoped native family; PrediXcan and MultiXcan are aliases without extra family credit. No model training, individual prediction/association adapter, unreported author setting inference, complete package equivalence or historical study reproduction is claimed. |
 | MutPred2 | 1 | missing | The source-reviewed applications of MutPred2 have no validated operation in this toolbox. |
-| mvMAPIT | 1 | missing | Marginal epistasis scientific model, covariance/trace estimates and test calibration require separate implementation and validation. |
+| mvMAPIT | 1 | native-subset-validated | Estimate each selected marker's aggregate pairwise interaction component with the remaining markers for one quantitative trait. The background uses all retained variants. |
 | Nascent RNA Sequencing Analysis (NRSA) | 1 | missing | The specific nascent RNA pipeline, normalization, gene-body and pause models require upstream workflow integration. |
 | nf-core/eager | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
 | NGCHM | 1 | missing | Generate and open an original .ngchm export with a matched viewer to validate this workflow. |
