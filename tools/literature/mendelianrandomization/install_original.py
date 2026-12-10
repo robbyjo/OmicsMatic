@@ -32,8 +32,17 @@ for (entry in deps) {
 if (length(missing)) install.packages(unique(missing),repos=repo,lib=a[1],Ncpus=2,
                                       dependencies=c("Depends","Imports","LinkingTo"))
 install.packages(a[2],repos=NULL,type="source",lib=a[1])
+if (!file.exists(file.path(a[1],"MendelianRandomization","DESCRIPTION"))) stop("The original R package did not install")
+"""
+
+VERIFY = r"""
+a <- commandArgs(TRUE)
+.libPaths(c(a[1],.libPaths()))
 stopifnot(normalizePath(find.package("MendelianRandomization"))==normalizePath(file.path(a[1],"MendelianRandomization")))
 stopifnot(requireNamespace("MendelianRandomization"),as.character(packageVersion("MendelianRandomization"))==a[3])
+d <- read.dcf(file.path(a[1],"MendelianRandomization","DESCRIPTION"))
+spec <- paste(d[1,intersect(c("Imports","LinkingTo"),colnames(d))],collapse=",")
+deps <- trimws(strsplit(spec,",",fixed=TRUE)[[1]])
 pkgs <- sort(unique(c("MendelianRandomization",sub("\\s*\\(.*","",deps))))
 versions <- vapply(pkgs,function(p) as.character(packageVersion(p)),character(1))
 write.table(data.frame(package=pkgs,version=versions),file.path(a[1],"mr-versions.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
@@ -71,6 +80,11 @@ def main():
         env=dict(os.environ)
         # Users can supply existing private dependency libraries through R_LIBS_USER.
         env["R_LIBS_USER"]=str(dest)+(os.pathsep+env["R_LIBS_USER"] if env.get("R_LIBS_USER") else "")
-        subprocess.run([a.rscript,"--vanilla",str(driver),str(dest),str(archive),a.release,a.repository],env=env,check=True)
+        command=[a.rscript,"--vanilla",str(driver),str(dest),str(archive),a.release,a.repository]
+        subprocess.run(command,env=env,check=True)
+        # An installer may already have loaded an older recommended namespace such as
+        # Matrix. Qualify the new library in a fresh, independent R process.
+        driver.write_text(VERIFY,encoding="utf8")
+        subprocess.run(command,env=env,check=True)
     print("Installed",a.release,"in",dest)
 if __name__=="__main__":main()
