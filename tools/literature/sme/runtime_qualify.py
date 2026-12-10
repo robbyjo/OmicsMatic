@@ -85,6 +85,16 @@ def main():
     with h5py.File(work/"empty.h5","w") as h:
         for index in focal:
             h[f"annotation/{index-1}"]=np.array([],dtype="int32")
+    alias_prefix=work/"ambiguous-panel"
+    for suffix in (".bed",".bim"):
+        os.link(Path(str(prefix)+suffix),Path(str(alias_prefix)+suffix))
+    fam_lines=Path(str(prefix)+".fam").read_text().splitlines()
+    fields=fam_lines[1].split()
+    fields[0]="1.0"
+    fam_lines[1]=" ".join(fields)
+    Path(str(alias_prefix)+".fam").write_text("\n".join(fam_lines)+"\n")
+    alias_y=work/"ambiguous.pheno"
+    alias_y.write_text("FID IID trait\n"+"".join(f"{'1.00' if k==1 else f} {i} {y}\n" for k,(f,i,y) in enumerate(pairs)))
     parent=[1,4,5,50,51,92,100]
     (work/"parent.txt").write_text("".join(f"rs{i}\n" for i in parent))
     group=np.array([*range(30),*range(60,90)],dtype="int32")
@@ -160,6 +170,13 @@ def main():
             observed=run(cmd+extra+["--out",str(dst)],env,base/(label+".log"))
             assert observed==rc and (dst/"WARNINGS.md").is_file() and not (dst/"results.tsv").exists(),(label,observed)
             failures[label]=rc
+        ambiguous=base/"ambiguous-family-alias"
+        alias_cmd=["java","-jar",str(a.jar.resolve()),"sme","fit-original","--bfile",str(alias_prefix),
+                   "--phenotypes",str(alias_y),"--sample-key","fid","--blocks","10","--seed","123",
+                   "--r-library",str(lib.resolve()),"--version",version,"--out",str(ambiguous)]
+        assert run(alias_cmd,env,base/"ambiguous.log")==2
+        assert "ambiguous" in (ambiguous/"WARNINGS.md").read_text().lower() and not (ambiguous/"results.tsv").exists()
+        failures["ambiguous-family-alias"]=2
         res["versions"][version]["recovery"]=failures
         print(version,"PASS",flush=True)
     a.out.write_text(json.dumps(res,indent=2,allow_nan=False)+"\n")

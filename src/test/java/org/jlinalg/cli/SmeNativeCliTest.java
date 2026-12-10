@@ -126,4 +126,19 @@ class SmeNativeCliTest {
         assertEquals("NO_ACTIVE_PARTNERS",new SmeMoments(panel.x(),panel.y(),null)
                 .fit(0,new SmePartnerMask.Selection(new BitSet(),1,0)).status());
     }
+    @Test void literalFidsTakePrecedenceAndNumericAliasesMustBeUnique() throws Exception {
+        var participants = List.of(
+                new org.jlinalg.genetics.PlinkBedDataset.Sample("1", "a", true, 0),
+                new org.jlinalg.genetics.PlinkBedDataset.Sample("1.0", "b", true, 0),
+                new org.jlinalg.genetics.PlinkBedDataset.Sample("2", "c", true, 0));
+        Path table = directory.resolve("sample-keys.tsv");
+        Files.writeString(table, "FID IID trait\n2.00 c 30\n1.0 b 20\n1 a 10\n");
+        var data = SmeInputs.readSamples(table, participants, "fid", false, "trait");
+        assertArrayEquals(new double[]{10, 20, 30}, data.rows()[0], 0);
+        assertEquals(1, data.matchedAliasCount());
+        Files.writeString(table, "FID IID trait\n1.00 b 20\n1 a 10\n2 c 30\n");
+        var failure = assertThrows(java.io.IOException.class,
+                () -> SmeInputs.readSamples(table, participants, "fid", false, "trait"));
+        assertTrue(failure.getMessage().contains("ambiguous"));
+    }
 }

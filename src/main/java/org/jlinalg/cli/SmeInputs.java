@@ -19,7 +19,7 @@ final class SmeInputs {
 
     record Panel(List<PlinkBedDataset.Variant> variants, List<PlinkBedDataset.Sample> samples,
                  double[][] x, double[] y, int[] included, long missingGenotypes, int zeroPhenotypes) {}
-    record Matrix(double[][] rows, String[] valueNames) {}
+    record Matrix(double[][] rows, String[] valueNames, int matchedAliasCount) {}
 
     static Panel read(Path prefix, Path traitPath, String traitName, String sampleKey) throws IOException {
         if (!Set.of("fid", "fid-iid").contains(sampleKey)) throw new IOException("Choose --sample-key fid or fid-iid");
@@ -107,7 +107,7 @@ final class SmeInputs {
     }
 
     /** Match FID/IID before reading the chosen numeric columns. FID aliases require a unique FAM match. */
-    private static Matrix readSamples(Path path, List<PlinkBedDataset.Sample> samples, String sampleKey,
+    static Matrix readSamples(Path path, List<PlinkBedDataset.Sample> samples, String sampleKey,
                                       boolean traces, String trait) throws IOException {
         Map<String,Integer> index = new HashMap<>();
         Map<String,Integer> aliases = new HashMap<>();
@@ -135,14 +135,17 @@ final class SmeInputs {
             double[][] values = new double[labels.length][samples.size()];
             boolean[] seen = new boolean[samples.size()];
             int found = 0;
+            int matchedAliases = 0;
             for (String line; (line = f.readLine()) != null;) {
                 String[] row = fields(line);
                 if (row.length != names.length) throw new IOException("Unexpected sample table width in " + path);
                 String key = fidOnly ? row[0] : row[0] + "\t" + row[1];
                 Integer offset = index.get(key);
-                if (offset == null && fidOnly) offset = aliases.get(numericId(key));
+                boolean numericAlias = offset == null && fidOnly;
+                if (numericAlias) offset = aliases.get(numericId(key));
                 if (offset == null || offset < 0 || seen[offset])
                     throw new IOException("Unknown, ambiguous or duplicate sample " + key + " in " + path);
+                if (numericAlias) matchedAliases++;
                 seen[offset] = true;
                 found++;
                 for (int j = 0; j < values.length; j++) {
@@ -158,7 +161,7 @@ final class SmeInputs {
                 }
             }
             if (found != samples.size()) throw new IOException("Supply exactly one sample record per FAM row in " + path);
-            return new Matrix(values, labels);
+            return new Matrix(values, labels, matchedAliases);
         }
     }
 

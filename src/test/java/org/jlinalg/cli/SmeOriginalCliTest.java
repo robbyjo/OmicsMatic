@@ -50,6 +50,23 @@ class SmeOriginalCliTest {
         assertTrue(ex.getMessage().contains("--trait"));
     }
 
+    @Test void literalFamilyIdsWinAndAmbiguousNumericAliasesFail() throws Exception {
+        Path prefix=panel(),fam=root.resolve("study.fam"),y=root.resolve("trait.txt");
+        var famRows=new ArrayList<>(Files.readAllLines(fam));
+        famRows.set(1,"1.0 1 0 0 0 -9");
+        Files.write(fam,famRows);
+        var rows=new ArrayList<>(Files.readAllLines(y));
+        rows.set(30,"1 1.0 1 20");
+        rows.set(29,"1.0 2.0 2 20");
+        Files.write(y,rows);
+        SmeOriginalInputs.write(prefix,y,"height","fid",null,Files.createDirectory(root.resolve("exact")),new ArrayList<>());
+        rows.set(29,"1.00 2.0 2 20");
+        Files.write(y,rows);
+        var ex=assertThrows(IOException.class,()->SmeOriginalInputs.write(prefix,y,"height","fid",null,
+                Files.createDirectory(root.resolve("ambiguous")),new ArrayList<>()));
+        assertTrue(ex.getMessage().toLowerCase().contains("ambiguous"));
+    }
+
     @Test void missingRLibraryReturnsActionableSkip() throws Exception {
         Path p=panel(),out=root.resolve("out");
         try (var stream=new PrintStream(new ByteArrayOutputStream())) {
