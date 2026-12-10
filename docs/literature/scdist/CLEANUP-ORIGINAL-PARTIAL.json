@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "phase": "published technical qualification partial cleanup",
+  "published_commit": "f7c9521fdc8680d9afae4cddc0f6362bb6b5961a",
+  "stage": "/tmp/omicsmatic-scdist-original-20261210",
+  "removed": [
+    "ORIGINAL-INSTALLER.json",
+    "ORIGINAL-QUALIFICATION.json",
+    "ORIGINAL-REFERENCES.json",
+    "bad-bundle.log",
+    "bad-source.log",
+    "compile.log",
+    "dependencies.log",
+    "deps.json",
+    "downloads",
+    "final-bad-bundle.log",
+    "final-bad-source.log",
+    "final-signature.txt",
+    "final-verified",
+    "install",
+    "installer-bundle.log",
+    "installer-final.log",
+    "installer.log",
+    "invalid.tar.gz",
+    "localrepo",
+    "qualification",
+    "qualification.log",
+    "r4.6-noble-support.zip",
+    "ready.txt",
+    "runtime_install.py",
+    "runtime_install_final.py",
+    "runtime_install_locked.py",
+    "runtime_qualify.py",
+    "runtime_reference.R",
+    "scDist-1.1.5.tar.gz",
+    "scDist-a198d22a2121474f5b0ebe53f2bd3c7d56fabb84"
+  ],
+  "retained": [
+    "/tmp/omicsmatic-scdist-original-20261210/lib"
+  ],
+  "retained_library_tree_sha256": "9a4ee651c2ee4ec969112f460ee80d4d363d7a91beab742c8d614ae86789af82",
+  "retained_library_unchanged": true,
+  "retention_reason": "P046 study fits still require the working R package and its dependencies.",
+  "active_target_users": [],
+  "all_owned": true,
+  "nested_git": false,
+  "external_symlinks": false,
+  "retained_evidence_sha256": {
+    "ORIGINAL-INSTALLER.json": "42d2b9e084d3643d07e474165e4f24dc54ec59cff88c2962d606365f4a3f592c",
+    "ORIGINAL-QUALIFICATION.json": "846c6e1a0fd68b99ef29078bf7834a9c656c6b1160f31451b850dd5bd140172c",
+    "ORIGINAL-REFERENCES.json": "496dc0bb2b65c613aa988637a51e72b06f529dd5221fd8bb0febcaf67ba1fec3"
+  },
+  "fully_read_back": [
+    {
+      "file": "scDist-1.1.5.tar.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/scdist/1.1.5/scDist-1.1.5.tar.gz",
+      "generation": "1796932672571612",
+      "bytes": 4847160,
+      "sha256": "ceeabd863b1f5f3546ffb5d3e43322a2e9faf01090a70fa847544c06177923c8",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/scdist/1.1.5/scDist-1.1.5.tar.gz#1796932672571612' 'scDist-1.1.5.tar.gz'"
+    },
+    {
+      "file": "r4.6-noble-support.zip",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/scdist/1.1.5/r4.6-noble-support.zip",
+      "generation": "1796932673910970",
+      "bytes": 75725465,
+      "sha256": "f8a89bd089f993433e61334a2e383eb3b5e09de17d73b467b9e0207e40fe7fc9",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/scdist/1.1.5/r4.6-noble-support.zip#1796932673910970' 'r4.6-noble-support.zip'"
+    }
+  ],
+  "removed_allocated_unique_inode_bytes": 170110976,
+  "free_before": 1103202181120,
+  "free_after": 1103372259328,
+  "measured_free_space_change": 170078208,
+  "measurement_note": "Host-wide free space includes concurrent P046 writes. Removed inode allocation is reported independently.",
+  "finished_utc": "2026-12-10T20:20:55.205088+00:00",
+  "recovery": "Restore both exact GCS generations using ORIGINAL-REFERENCES.json, then use runtime_install.py and runtime_qualify.py."
+}

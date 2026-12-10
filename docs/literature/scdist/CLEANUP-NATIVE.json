@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "released_scientific_evidence": "f7c9521fdc8680d9afae4cddc0f6362bb6b5961a",
+  "root": "/tmp/omicsmatic-scdist-native-20261210",
+  "removed_top_level": [
+    ".owner",
+    "candidate-preflight",
+    "expanded-preflight",
+    "final",
+    "native_qualify.py",
+    "native_reference.R",
+    "preflight",
+    "preflight2",
+    "reference"
+  ],
+  "utc_before": "2026-12-10T20:18:45.105826+00:00",
+  "utc_after": "2026-12-10T20:18:45.117923+00:00",
+  "files": 257,
+  "directories": 52,
+  "symlinks": [],
+  "logical_bytes": 5251835,
+  "allocated_bytes": 6361088,
+  "free_bytes_before": 1105587384320,
+  "free_bytes_after": 1105593745408,
+  "measured_free_bytes_recovered": 6361088,
+  "checks": [
+    "Matched stage identity and exact top-level allowlist",
+    "Two identical recursive device/inode, size, block, mode, link count and mtime snapshots",
+    "No task path in observable process cwd, descriptors, maps or command line",
+    "No nested Git checkouts, filesystem mounts or external hard/symbolic links",
+    "Final output and numerical verifiers matched retained SHA-256 digests",
+    "Only the named Linux numerical stage removed"
+  ],
+  "source_recovery": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/scdist/1.1.5/scDist-1.1.5.tar.gz#1796932672571612",
+      "bytes": 4847160,
+      "sha256": "ceeabd863b1f5f3546ffb5d3e43322a2e9faf01090a70fa847544c06177923c8",
+      "complete_generation_readback": true
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/scdist/1.1.5/r4.6-noble-support.zip#1796932673910970",
+      "bytes": 75725465,
+      "sha256": "f8a89bd089f993433e61334a2e383eb3b5e09de17d73b467b9e0207e40fe7fc9",
+      "complete_generation_readback": true
+    }
+  ],
+  "final_qualification_sha256": "06a0ca46d26c7cf0853f5f5a81f793696e7dcc795751e67d68ee015223c6cee6",
+  "main_checkout_before": {
+    "main_status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+    "entries": 310,
+    "registered_worktrees": 7,
+    "root_merge_in_progress": false
+  },
+  "main_checkout_after": {
+    "main_status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+    "entries": 310,
+    "registered_worktrees": 7,
+    "root_merge_in_progress": false
+  },
+  "recovery_note": "Both upstream archives have full-generation readback in docs/literature/scdist/ORIGINAL-REFERENCES.json. The published native_reference.R and native_qualify.py regenerate these software controls. The private study inputs, shared distribution and upstream runtime are in separate stages."
+}
