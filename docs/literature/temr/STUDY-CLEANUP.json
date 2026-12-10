@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "removed": "/tmp/omicsmatic-temr-study-20261210",
+  "top_level": [
+    "STUDY-COMPARISON.json",
+    "STUDY-PAGE-COMPARISON.json",
+    "STUDY-PAGE-REFERENCES.json",
+    "STUDY-PAGE-SOURCES.json",
+    "STUDY-REFERENCES.json",
+    "page",
+    "page-selected",
+    "publisher-and-page.zip",
+    "scripts",
+    "selected-summaries.zip",
+    "sources"
+  ],
+  "files": 157,
+  "logical_bytes": 2098452035,
+  "allocated_bytes": 2099056640,
+  "fully_read_back_reference_objects": {
+    "gs://fhs-data/joehanes/omicsmatic/references/temr/P177-study-v1/publisher-and-page.zip#1796864950105052": {
+      "bytes": 2694709,
+      "sha256": "ad293e43d563f9af60574534993a7f9064080d3c94fc61193eb46011849c4e21"
+    },
+    "gs://fhs-data/joehanes/omicsmatic/references/temr/P177-PAGE-trait-check-v1/selected-summaries.zip#1796865866610293": {
+      "bytes": 73603,
+      "sha256": "8744bb831bb2e9573208497a99d2e3dbf30d3c34928b69729e9074b6ac4bf659"
+    }
+  },
+  "original_full_sources": {
+    "GCST008039": {
+      "bytes": 1110625591,
+      "sha256": "006357430a0c8f4fd02664580dbb7ef8d8a8cd5f132fab855e272e76e25f3cba",
+      "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST008001-GCST009000/GCST008039/WojcikG_PMID_platelets.gz",
+      "gzip_crc_and_eof_verified": true
+    },
+    "GCST008048": {
+      "bytes": 982210020,
+      "sha256": "e11529ab60d391ab0e7689d84892134881e43aedf1c7d768e12fda20d62e766d",
+      "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST008001-GCST009000/GCST008048/WojcikG_PMID_T2D_bmi.gz",
+      "gzip_crc_and_eof_verified": true
+    }
+  },
+  "recovery": "The GCS bundles contain unmodified publisher/metadata sources and the exact selected source rows. The original consortium files can be restored from their official URLs, recorded sizes and full SHA-256 values. Recreate the scan using study_page_fetch.py and study_page_check.py.",
+  "preservation": "Directory ownership, mounts, links, Git metadata and same-user process commands, working directories and file descriptors checked before removal. All other analysis stages, source, data and credentials remain outside the removed directory.",
+  "available_before": 1485458395136,
+  "available_after": 1487557451776,
+  "measured_delta_bytes": 2099056640,
+  "published_commit": "297758224db72ea2b779c4ce4156684a805e6b53",
+  "published_study_files_verified": 14,
+  "byte_identical_published_files": 13,
+  "newline_normalization_only": [
+    "docs/literature/temr/SOURCE-ROLES.json"
+  ],
+  "primary_worktree_entries": 310,
+  "primary_worktree_status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+  "protected_p181_sha256": "6d7b1c397186fd971b495979fe3e7a12fe2ea55a51c92b062a13f12b39dc8d4d"
+}
