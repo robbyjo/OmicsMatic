@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_commit": "b1ac69d01c709aee3a1b262ea333153091943234",
+  "script_sha256": "b203aa33435c5e9095e5b58fc0172a5ddbe82a30e51bc86de952f173e5f4216c",
+  "releases": {
+    "2.36.0": {
+      "status": "PASS",
+      "source_mode": "existing authenticated archive",
+      "sha256": "3b4965a6e33830631a07df7bc8a1508b84d716844cb8afc159f546e0f0da6a74",
+      "library_probe": "PASS | 2.36.0 | R version 4.6.2 (2026-10-29) | 100 transcripts in two upstream examples"
+    },
+    "2.46.0": {
+      "status": "PASS",
+      "source_mode": "explicit network download",
+      "sha256": "21cea4e1c73a119584ed5cc8d3e498bc970e976f7aa7f7542cdacabbfee17bda",
+      "library_probe": "PASS | 2.46.0 | R version 4.6.2 (2026-10-29) | 100 transcripts in two upstream examples"
+    }
+  },
+  "controls": {
+    "unavailable-r": {
+      "exit": 3,
+      "prefix_created": false,
+      "diagnostic": "SKIP3. Supply an installed Rscript using --rscript."
+    },
+    "wrong-archive": {
+      "exit": 2,
+      "prefix_created": false,
+      "diagnostic": "FAIL2. Restore the exact ballgown_2.36.0.tar.gz with SHA-256 3b4965a6e33830631a07df7bc8a1508b84d716844cb8afc159f546e0f0da6a74."
+    }
+  },
+  "system_interpreter": "/usr/bin/Rscript",
+  "scope": "Both original releases installed into new user libraries with the dependencies already available on R 4.6.2."
+}
