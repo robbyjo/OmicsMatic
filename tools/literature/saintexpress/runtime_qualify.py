@@ -61,11 +61,13 @@ def qualify(args):
                 "--prey",src/"prey.dat","--bait",src/"bait.dat","--binary",engine,"--out",outdir,*extra]
     cases = {}
     default_rows = []
+    topology_rows = []
     configs = [
         ("default",sample,{},None), ("target-top1",sample,{"ncounts":1},None),
         ("control-top2",sample,{"ncontrols":2},None), ("frequency-0.15",sample,{"frequency":0.15},None),
         ("combined",sample,{"frequency":0.2,"ncounts":2,"ncontrols":3},None),
-        ("known-terms",sample,{},topology), ("controlled",fixture,{},None),
+        ("known-terms",sample,{},topology), ("known-terms-f015",sample,{"frequency":0.15},topology),
+        ("controlled",fixture,{},None),
     ]
     for key, src, options, network in configs:
         direct = output / (key+"-direct")
@@ -101,8 +103,15 @@ def qualify(args):
             check("Repeated" in (packed/"WARNINGS.md").read_text(),"Lost duplicate-count diagnostic")
         else:
             score["differing_rows_from_default"]=sum(x!=y for x,y in zip(default_rows,rows,strict=True))
-            check(score["differing_rows_from_default"]>0,f"{key} ineffective")
+            if key == "frequency-0.15":
+                check(score["differing_rows_from_default"]==0,"Unexpected frequency effect without topology")
+            else:
+                check(score["differing_rows_from_default"]>0,f"{key} ineffective")
+        if key == "known-terms-f015":
+            score["differing_rows_from_default_frequency_with_same_topology"]=sum(x!=y for x,y in zip(topology_rows,rows,strict=True))
+            check(score["differing_rows_from_default_frequency_with_same_topology"]==0,"Unexpected frequency effect in 3.6.1 topology scoring")
         if key == "known-terms":
+            topology_rows = rows
             check(score["topo_avgp_changed"]>0 and score["nonempty_boosted_by"]>0,"Topology had no effect")
         cases[key]=score
     outcomes = {}
