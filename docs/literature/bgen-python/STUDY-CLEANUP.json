@@ -1,0 +1,177 @@
+{
+  "scope": "/tmp/omicsmatic-bgen-python-study-20261210",
+  "owner_marker": "bgen-python-study-20261210",
+  "owner": "joehanesr",
+  "nested_worktrees": [],
+  "other_process_readers": [],
+  "separate_shared_runtimes_untouched": true,
+  "removed_top_level": [
+    ".owner",
+    "STUDY-DIRECT.json",
+    "STUDY-FINAL-PACKAGE.json",
+    "STUDY-FIXTURE.json",
+    "STUDY-INPUTS.json",
+    "STUDY-PACKAGE.json",
+    "STUDY-REFERENCES.json",
+    "STUDY-SUPPLEMENT.json",
+    "associate.py",
+    "build.log",
+    "checked-fixture",
+    "checked-fixture.log",
+    "control",
+    "deeprvat_conversion.py",
+    "direct-cases.tsv",
+    "env",
+    "fixture-audit",
+    "fixture.log",
+    "gencode.v38.annotation.gtf.gz",
+    "genes-and-sites.zip",
+    "index",
+    "inputs.log",
+    "install.log",
+    "july-smoke",
+    "measured",
+    "measured.log",
+    "original-july-1.11.0",
+    "original-july-1.11.0.log",
+    "original-july-1.6.1",
+    "original-july-1.6.1.log",
+    "original-july-1.6.3",
+    "original-july-1.6.3.log",
+    "original-september-1.11.0",
+    "original-september-1.11.0.log",
+    "original-september-1.6.1",
+    "original-september-1.6.1.log",
+    "original-september-1.6.3",
+    "original-september-1.6.3.log",
+    "packaged-final",
+    "packaged-final-6f7bd5d5",
+    "packaged.log",
+    "release.zip",
+    "released-chunks.zip",
+    "released-control.zip",
+    "repeat.log",
+    "restore.log",
+    "study_archive.py",
+    "study_fixture.py",
+    "study_inputs.py",
+    "study_original.py",
+    "study_package.py",
+    "study_supplement.py",
+    "study_validate.py",
+    "supplement.log",
+    "supplement.xlsx",
+    "test_associate.py",
+    "zenodo-associate.py"
+  ],
+  "source_and_reference_recovery": {
+    "aggregate_genes_and_sites": {
+      "scope": "Public panel-level allele counts, GENCODE intervals and original VCF provenance. Private control BGENs, burdens, samples, genotypes and phenotype/covariate companions remain outside this archive.",
+      "source_freeze": "GENCODE v38, IGSR 20220422 high-coverage phased 3202-sample release",
+      "exact_object": "gs://fhs-data/joehanes/omicsmatic/references/bgen-python/p154-1000g-v1/genes-and-sites.zip#1796876834995841",
+      "bytes": 15483,
+      "sha256": "ab297c02692a5a78c924db7e5c8b6bca6131aa28533857595a180bbe755a0ab9",
+      "crc32c": "5BYZ+A==",
+      "members": {
+        "genes.gtf": {
+          "bytes": 142022,
+          "sha256": "e564038b7accc44f7f9252fdcc655bf76f50addbcb454ceb63285171522a5252"
+        },
+        "rare-sites.tsv": {
+          "bytes": 52066,
+          "sha256": "08dac949bc2ba12da40a8bdab4c258e717e10f84e225d4ce7f7e3685892f51f7"
+        },
+        "source.json": {
+          "bytes": 8211,
+          "sha256": "942ce056481d6f73c5e5380d926cec3193ec47819e50e7e3fc16620d051bd1ff"
+        }
+      },
+      "complete_generation_and_all_members_reread": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/bgen-python/p154-1000g-v1/genes-and-sites.zip#1796876834995841",
+        "genes-and-sites.zip"
+      ],
+      "unpack": [
+        "python3",
+        "-m",
+        "zipfile",
+        "-e",
+        "genes-and-sites.zip",
+        "restored"
+      ],
+      "original_sources": {
+        "paper_software_archive": "../deeprvat/REFERENCES.json",
+        "public_association_summaries": "../deeprvat/STUDIES-REFERENCES.json",
+        "regeneration": "Use study_inputs.py, the GENCODE release SHA and chromosome-specific VCF/TBI URLs and hashes in source.json. The 8 queried VCF region SHA-256 digests cover all variant and participant fields read from the original public files."
+      }
+    },
+    "paper_archive": {
+      "original": "gs://fhs-data/joehanes/omicsmatic/references/deeprvat/zenodo-12742874/deeprvat.zip#1796482379996267",
+      "sha256": "00727de93729bc4b1caf03552a74b38d38d05d20120f557b642c81f99de4a18b",
+      "bytes": 233941914
+    },
+    "original_1000g_IGSR_region_digests": "STUDY-INPUTS.json",
+    "official_original_supplement": "../deeprvat/STUDIES-REFERENCES.json",
+    "later_source_pin": "f0a2e2535e32128b67c97b48b48082e6f344a173"
+  },
+  "fresh_aggregate_reference_readback_all_members": true,
+  "regular_files": 8935,
+  "directory_count": 913,
+  "allocated_bytes_before": 813363200,
+  "symbolic_links": 4,
+  "temporary_windows_files_created": false,
+  "publication": "81b7f9f37624e37d869f08ec72a28fb5d48084d2",
+  "final_study_receipt_sha256": "d28880bfe61587f368563d45da3a4019863f525b2a98e00b2745e6e9e1bd7592",
+  "before": {
+    "utc": "2026-12-10T04:45:00.831819+00:00",
+    "free_bytes": 1485317697536
+  },
+  "after": {
+    "utc": "2026-12-10T04:45:01.188724+00:00",
+    "free_bytes": 1486131056640
+  },
+  "delta_free_bytes": 813359104,
+  "scope_absent": true,
+  "status": "PASS",
+  "protected_checkouts": {
+    "before": {
+      "main": {
+        "HEAD": "653afaa99f6a64b59206791aea20592a89e90729",
+        "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+        "merge_in_progress": false,
+        "worktrees": 7,
+        "protected_file_sha256": "74ccd197b6f9d89ff980c553a286dd50683c5716d6df58f656090c1da911f73f"
+      },
+      "feature": {
+        "HEAD": "81b7f9f37624e37d869f08ec72a28fb5d48084d2",
+        "status_sha256": "8aa711c1cc57fb30f03fe5467207a1cb01cccabecc226800cfa836cc5c351544",
+        "merge_in_progress": false,
+        "worktrees": 7,
+        "protected_file_sha256": "6d7b1c397186fd971b495979fe3e7a12fe2ea55a51c92b062a13f12b39dc8d4d"
+      }
+    },
+    "after": {
+      "main": {
+        "HEAD": "653afaa99f6a64b59206791aea20592a89e90729",
+        "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+        "merge_in_progress": false,
+        "worktrees": 7,
+        "protected_file_sha256": "74ccd197b6f9d89ff980c553a286dd50683c5716d6df58f656090c1da911f73f"
+      },
+      "feature": {
+        "HEAD": "0af21b6ac640f1cf1709404059c12b997b4fbb85",
+        "status_sha256": "b800c81c31869f0b42d0683cd0d4432a952a0432f4629b21e78d9a880d53ea38",
+        "merge_in_progress": false,
+        "worktrees": 7,
+        "protected_file_sha256": "6d7b1c397186fd971b495979fe3e7a12fe2ea55a51c92b062a13f12b39dc8d4d"
+      }
+    },
+    "other_worktree_inputs_preserved": true,
+    "P181_preserved": true,
+    "AGENTS_preserved": true,
+    "worktrees_removed": 0
+  }
+}
