@@ -1,3 +1,17 @@
+# Peakachu for human chromatin loop detection
+
+250 papers · 600 named tools · 406 validated families (156 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 173 missing labels.
+
+Java scores intrachromosomal contacts from fixed-bin Cooler maps with a portable random forest, pools scored pixels and reproduces the paper's downstream cross-platform loop union. The Peakachu 2.3 adapter runs original training, scoring, pooling and depth. These operations count as one native family. P003 used Peakachu with human Hi-C, Micro-C, ChIA-PET and PLAC-seq. Java pooling matched all eight fields for 12,200 calls across 21 human runs. The study's ordered merge reproduced all 287,505 published H1 and HFFc6 union records.
+
+**Warnings and required actions**
+
+Use the correct genome build, bin size, weighting, model and depth. Authenticate upstream pickle models by SHA-256. Keep the original file order for study-union. Read WARNINGS.md for empty or skipped outputs. Restore missing data or the Peakachu 2.3 environment for SKIP3. Correct malformed inputs or unsupported formats for FAIL2 and rerun in a fresh directory.
+
+[Command and comparison results](../../literature/peakachu/NATIVE.md)
+
+---
+
 # MendelianRandomization for human GWAS summary associations
 
 250 papers · 600 named tools · 405 validated families (155 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 174 missing labels.
@@ -4189,7 +4203,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | oncoEnrichR | 1 | missing | Use omnipath tf-target for the TF-target reports and display networks from the validated global and pan-cancer collections. P169 also used oncoEnrichR v1.4.2.1 for cancer and drug associations, synthetic lethality, gene fitness and protein interactions. Those analyses remain pending for this package. |
 | OncoScore | 1 | missing | Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred. |
 | PADLOC | 1 | missing | A tested implementation of this paper's workflow remains pending. |
-| Peakachu | 1 | missing | A tested implementation of this paper's workflow remains pending. |
+| Peakachu | 1 | native-subset-validated | Java scores intrachromosomal contacts from fixed-bin Cooler maps with a portable random forest, pools scored pixels and reproduces the paper's downstream cross-platform loop union. The Peakachu 2.3 adapter runs original training, scoring, pooling and depth. These operations count as one native family. |
 | PHYLIP | 1 | missing | The reported applications of PHYLIP await implementation and independent validation. |
 | Pisces | 1 | missing | A source-compatible implementation and original data comparison remain pending. |
 | plinkbinr | 1 | missing | P177 states that the package was used but leaves its exact invocation and inputs unspecified. |

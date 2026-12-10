@@ -1,3 +1,17 @@
+# Peakachu for human chromatin loop detection
+
+250 papers · 600 named tools · 406 validated families (156 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 173 missing labels.
+
+Java scores intrachromosomal contacts from fixed-bin Cooler maps with a portable random forest, pools scored pixels and reproduces the paper's downstream cross-platform loop union. The Peakachu 2.3 adapter runs original training, scoring, pooling and depth. These operations count as one native family. P003 used Peakachu with human Hi-C, Micro-C, ChIA-PET and PLAC-seq. Java pooling matched all eight fields for 12,200 calls across 21 human runs. The study's ordered merge reproduced all 287,505 published H1 and HFFc6 union records.
+
+**Warnings and required actions**
+
+Use the correct genome build, bin size, weighting, model and depth. Authenticate upstream pickle models by SHA-256. Keep the original file order for study-union. Read WARNINGS.md for empty or skipped outputs. Restore missing data or the Peakachu 2.3 environment for SKIP3. Correct malformed inputs or unsupported formats for FAIL2 and rerun in a fresh directory.
+
+[Command and comparison results](../../literature/peakachu/NATIVE.md)
+
+---
+
 # MendelianRandomization for human GWAS summary associations
 
 250 papers · 600 named tools · 405 validated families (155 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 174 missing labels.

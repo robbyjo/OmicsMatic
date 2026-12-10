@@ -1,0 +1,93 @@
+{
+  "evidence_commit": "805970b43ad6b4eec03085fab8ab54d7131e0ddd",
+  "evidence_sha256": {
+    "BUILD.json": "c7e3db7d30509851ab3fd0e1a79e8e45a22ab0b928463bdc2abc200ad87909cd"
+  },
+  "package_sha256": "e3ea162e11c12ae1149dcef40ec5e81a9572ac758f4223f273dfe1f1f3c16ce7",
+  "study_evidence": {
+    "evidence_commit": "fb728c2c20dceeb0310573cb090d5c9605f820d9",
+    "evidence_sha256": {
+      "SOURCE-ROLES.json": "9b7b8a1b1cb213c188b781d255094ee8609effed7b1398c90d85fb13ac92789a",
+      "NATIVE-POOL.json": "f1679a70e990f4a25063e21db89398a16bd154c631321a895bdc9b311f3e6cd1",
+      "STUDY-UNION.json": "d564f39a14c312a488c31762d19d0957155d4fb7567612e83125ee9794e5512b",
+      "STUDY-DEPOSIT.json": "48fdd921dd01b5e39d19718cde93f7e1e9baed3b79fa6f0c48177e73f47649f0",
+      "STUDY-REFERENCES.json": "709feb7ffcf5d9a3309330a69050d1b5ceb4abc72580a27e68fe1a7fbfddd21f",
+      "ORIGINAL-REFERENCES.json": "b8c984a2108512de00a333a641f8e7240b1b20d8d98af5b8aab60ddb4e6e4608",
+      "NATIVE.md": "83799acc65c9250807e92fc9676aabebd8641e035f2715697000aa18354f106e",
+      "ORIGINAL.md": "27f4063c1208f6c36c0ab8f61368cfe616fed9c160fbeb484f1c6c9538079016",
+      "PAPERS.md": "d6eaeb80c8c1cad1fe40289dce1d9dfadc0a2ef62ac6234f716715070ad6013a",
+      "POOL-AND-UNION.md": "56caac0f597ae4a12436f2a5f068b44bb5ceb4df7b719d4221229dcae9aa93e6",
+      "STUDY-CALLS.tsv": "0070411dc8e8174894dcff876e679c810896f37aeb08477c4f0307cc26294c97",
+      "STUDY-ROLES.json": "5ddf98a30caa110ac6612e9c3bb40856d5c0a657ef9a623a12c5a260c224b418",
+      "NATIVE-COMPARISON.json": "69a6802aed7428077fbb73acbb943c8d1c74adf69dd0a00f852ec63aa76b7494",
+      "STUDY-DIRECT.json": "a4fff60043613d251c8dc41e05bee46f524fea78b12a559b6ef020cffb736f62",
+      "STUDY-PACKAGE.json": "3a6a64f705bd6195cdc978311584da9e4bf512e2e61ec2bce0d009737845e3c4",
+      "STUDY-HOLDOUT.json": "1db850f35472f87635d0a557ecbcb831a52dcdf71302fe9811017dff4fba8157",
+      "STUDY-HELDOUT-LABELS.json": "ad2329040f0bc5d2276f222d052448d9c422e452a3c6783030df686fb0821aa7",
+      "PORTABLE-REFERENCES.json": "48753be4d3bbb9bfe008b526072e493d6111879a30d24ecb5c7301468c9f0f59",
+      "STUDY-HOLDOUT-PACKAGE.json": "4d44b06a1b7e4cecc05191b05a95886d06f2ba4da7eef1cc22a0f8e9fe0fb4af",
+      "ORIGINAL-QUALIFICATION.json": "71990db6ae93841f6efc0e9c247b9802f5422ece6b9de19c10fdb5e47f42e62f"
+    }
+  },
+  "public_commands": [
+    "peakachu score-chromosome",
+    "peakachu pool",
+    "peakachu study-union",
+    "peakachu score-original",
+    "peakachu pool-original",
+    "peakachu train-original",
+    "peakachu depth-original"
+  ],
+  "native_commands": [
+    "peakachu score-chromosome",
+    "peakachu pool",
+    "peakachu study-union"
+  ],
+  "upstream_commands": [
+    "peakachu score-original",
+    "peakachu pool-original",
+    "peakachu train-original",
+    "peakachu depth-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 600,
+    "provider_definitions": 641,
+    "observations": 3072,
+    "reviewed_uses": 3072,
+    "pending_uses": 0,
+    "scoped_families": 406,
+    "native": 156,
+    "upstream": 250,
+    "missing_labels": 173,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "b4e6b8417b4d4ba1caea4d392aa10ccef85f6f8e",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P003"
+  ],
+  "new_observations": 0,
+  "direct_uses": 1,
+  "resource_only_uncredited": [],
+  "paper_notes": {
+    "P003": "The authors trained and applied loop classifiers by assay, resolution and depth. Measured chromosome 21 contact maps qualify scoring and pooling with available models. The original study-specific forests and hand-selected cutoffs remain unavailable. Both full-genome unions can be reproduced from released component calls."
+  },
+  "implementation_scope": "Java scores intrachromosomal contacts from fixed-bin Cooler maps with a portable random forest, pools scored pixels and reproduces the paper's downstream cross-platform loop union. The Peakachu 2.3 adapter runs original training, scoring, pooling and depth. These operations count as one native family.",
+  "required_actions": "Use the correct genome build, bin size, weighting, model and depth. Authenticate upstream pickle models by SHA-256. Keep the original file order for study-union. Read WARNINGS.md for empty or skipped outputs. Restore missing data or the Peakachu 2.3 environment for SKIP3. Correct malformed inputs or unsupported formats for FAIL2 and rerun in a fresh directory.",
+  "covered_families": [
+    "peakachu"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 161
+  }
+}

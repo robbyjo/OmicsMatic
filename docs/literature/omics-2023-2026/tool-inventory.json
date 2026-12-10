@@ -48101,20 +48101,57 @@
     "name": "Peakachu",
     "pattern": "(?<![A-Za-z0-9_])(?:Peakachu)(?![A-Za-z0-9_])",
     "role": "Supervised prediction of chromatin loops",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "A tested implementation of this paper's workflow remains pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/PeakachuCli.java",
+    "coverage_note": "Java scores intrachromosomal contacts from fixed-bin Cooler maps with a portable random forest, pools scored pixels and reproduces the paper's downstream cross-platform loop union. The Peakachu 2.3 adapter runs original training, scoring, pooling and depth. These operations count as one native family.",
     "paper_count": 1,
     "papers": [
       "P003"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "A tested implementation of this paper's workflow remains pending.",
-    "validation_note": "A tested implementation of this paper's workflow remains pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/PeakachuCli.java",
+    "implementation_scope": "Java scores intrachromosomal contacts from fixed-bin Cooler maps with a portable random forest, pools scored pixels and reproduces the paper's downstream cross-platform loop union. The Peakachu 2.3 adapter runs original training, scoring, pooling and depth. These operations count as one native family.",
+    "validation_note": "Use the correct genome build, bin size, weighting, model and depth. Authenticate upstream pickle models by SHA-256. Keep the original file order for study-union. Read WARNINGS.md for empty or skipped outputs. Restore missing data or the Peakachu 2.3 environment for SKIP3. Correct malformed inputs or unsupported formats for FAIL2 and rerun in a fresh directory.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "superseded_coverage_notes": [
+      "A tested implementation of this paper's workflow remains pending."
+    ],
+    "study_validation_note": "P003 used Peakachu with human Hi-C, Micro-C, ChIA-PET and PLAC-seq. Java pooling matched all eight fields for 12,200 calls across 21 human runs. The study's ordered merge reproduced all 287,505 published H1 and HFFc6 union records.",
+    "current_documentation": "docs/literature/peakachu/NATIVE.md",
+    "public_commands": [
+      "peakachu score-chromosome",
+      "peakachu pool",
+      "peakachu study-union",
+      "peakachu score-original",
+      "peakachu pool-original",
+      "peakachu train-original",
+      "peakachu depth-original"
+    ],
+    "native_commands": [
+      "peakachu score-chromosome",
+      "peakachu pool",
+      "peakachu study-union"
+    ],
+    "upstream_commands": [
+      "peakachu score-original",
+      "peakachu pool-original",
+      "peakachu train-original",
+      "peakachu depth-original"
+    ],
+    "current_qualification": "docs/literature/peakachu/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/peakachu/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P003": "The authors trained and applied loop classifiers by assay, resolution and depth. Measured chromosome 21 contact maps qualify scoring and pooling with available models. The original study-specific forests and hand-selected cutoffs remain unavailable. Both full-genome unions can be reproduced from released component calls."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "saintexpress",

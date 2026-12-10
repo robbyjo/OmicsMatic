@@ -1391,7 +1391,7 @@
         "evidence_source_kind": "primary-jats",
         "analysis_role": "Supervised prediction of chromatin loops",
         "use_summary": "Peakachu learned chromatin contact patterns from GM12878 loops and predicted loops in H1 and HFFc6 Hi-C and Micro-C maps at 2, 5 and 10 kb. The ChIA-PET analysis trained chromosome-held-out models on ChiaSig loops at 2 and 5 kb, and the PLAC-seq analysis used 5-kb predictions.",
-        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "implementation_scope_note": "The authors trained and applied loop classifiers by assay, resolution and depth. Measured chromosome 21 contact maps qualify scoring and pooling with available models. The original study-specific forests and hand-selected cutoffs remain unavailable. Both full-genome unions can be reproduced from released component calls.",
         "matched_text": "Peakachu",
         "evidence_paragraph_index": 87,
         "evidence_paragraph_sha256": "749703c873ebddc4504aa468b63cd61dfd9314ee851f0bb1b3761dd387182982",
@@ -1399,7 +1399,9 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / Identification of chromatin loops in different platforms)",
         "source_role_qualification": {
           "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "attribution": "individually reviewed primary study",
+          "method_review": "docs/literature/peakachu/SOURCE-ROLES.json",
+          "source_method": "Peakachu learned chromatin contact patterns from GM12878 loops and predicted loops in H1 and HFFc6 Hi-C and Micro-C maps at 2, 5 and 10 kb. The ChIA-PET analysis trained chromosome-held-out models on ChiaSig loops at 2 and 5 kb, and the PLAC-seq analysis used 5-kb predictions."
         },
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "evidence_selection": "individually-reviewed-paragraph",
