@@ -51,6 +51,31 @@ public final class PlinkBedLdClumper {
         @Override public double[][] correlation() { return Arrays.stream(correlation).map(double[]::clone).toArray(double[][]::new); }
     }
 
+    /** Diploid BED genotype counts among FAM founders for a reference variant. */
+    public record FounderCounts(String variantId, String allele1, String allele2,
+            int homozygous1, int heterozygous, int homozygous2, int missing) {
+        /** Number of founders with a called genotype. */
+        public int called() { return homozygous1 + heterozygous + homozygous2; }
+        /** Copies of BIM allele 1 on the BED diploid dosage scale. */
+        public long allele1Copies() { return 2L * homozygous1 + heterozygous; }
+        /** Copies of BIM allele 2 on the BED diploid dosage scale. */
+        public long allele2Copies() { return 2L * homozygous2 + heterozygous; }
+        /** Whether both alleles are observed among called founders. */
+        public boolean polymorphic() { return allele1Copies() > 0 && allele2Copies() > 0; }
+    }
+
+    /** The ordinary clumping result plus counts for retained markers present in the reference. */
+    public record ClumpWithFounderCounts(LdClumpResult result, Map<String,FounderCounts> counts) {
+        public ClumpWithFounderCounts { counts = Map.copyOf(counts); }
+    }
+
+    /** Runs the same clump and summarizes retained reference variants from its BED reads. */
+    public static ClumpWithFounderCounts clumpWithFounderCounts(Path prefix, List<LdClumpCandidate> candidates,
+            LdClumpOptions options) throws IOException {
+        Map<String,FounderCounts> counts = new HashMap<>();
+        return new ClumpWithFounderCounts(clump(prefix, candidates, options, counts), counts);
+    }
+
     /** Extracts signed genotype correlation, not haplotype r-squared used by clump. */
     public static SignedLd signedCorrelation(Path prefix, List<String> variants) throws IOException {
         if (variants.isEmpty() || variants.size() > 5000 || new HashSet<>(variants).size() != variants.size())
@@ -109,6 +134,11 @@ public final class PlinkBedLdClumper {
     public static LdClumpResult clump(Path plinkPrefix,
             List<LdClumpCandidate> candidates, LdClumpOptions options)
             throws IOException {
+        return clump(plinkPrefix, candidates, options, null);
+    }
+
+    private static LdClumpResult clump(Path plinkPrefix, List<LdClumpCandidate> candidates,
+            LdClumpOptions options, Map<String,FounderCounts> counts) throws IOException {
         if (plinkPrefix == null) throw new NullPointerException("plinkPrefix");
         if (candidates == null) throw new NullPointerException("candidates");
         if (options == null) throw new NullPointerException("options");
@@ -130,6 +160,20 @@ public final class PlinkBedLdClumper {
             for (List<IndexedCandidate> group : groups.values())
                 clumpGroup(group, reference, bed, genotypes, options,
                     retainedIndexes, exclusions);
+            if (counts != null) {
+                for (int index : retainedIndexes) {
+                    String id = candidates.get(index).variantId();
+                    Variant marker = reference.variants().get(id);
+                    // A single-candidate group can be retained without consulting the reference.
+                    if (marker == null || counts.containsKey(id)) continue;
+                    byte[] calls = genotypes.get(marker.bedIndex());
+                    if (calls == null) calls = reference.readGenotypes(bed, marker.bedIndex());
+                    int[] n = new int[4]; // missing, A2/A2, heterozygous, A1/A1
+                    for (int i = 0; i < calls.length; i++)
+                        if (reference.founders()[i]) n[calls[i] + 1]++;
+                    counts.put(id, new FounderCounts(id, marker.effectAllele(), marker.otherAllele(), n[3], n[2], n[1], n[0]));
+                }
+            }
         }
 
         List<LdClumpCandidate> retained = new ArrayList<>();

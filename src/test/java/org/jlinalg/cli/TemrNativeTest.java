@@ -59,6 +59,34 @@ class TemrNativeTest {
             assertEquals(r[0].scale()*Math.sqrt(1-a*h1-b*h2),m.contributions[0][i].sd(),1e-12);
         }
     }
+    @Test void paperStandardizesAuxiliaryResidualsBeforeRankTestingWithUnequalWaldScales() throws Exception {
+        Path input=fixture(14,0),correlation=rho(.45,-.2,.3);
+        var baseline=new TemrModel(read(input,correlation),TemrModel.Convention.PAPER,false);
+        var rows=Files.readAllLines(input);
+        double factor=1e9;
+        for (int i=1;i<rows.size();i++) {
+            String[] fields=rows.get(i).split("\t");
+            if (fields[1].equals("T2")) {
+                fields[6]=Double.toString(Double.parseDouble(fields[6])*factor);
+                fields[7]=Double.toString(Double.parseDouble(fields[7])*factor);
+                rows.set(i,String.join("\t",fields));
+            }
+        }
+        Files.write(input,rows);
+        var data=read(input,correlation);
+        var paper=new TemrModel(data,TemrModel.Convention.PAPER,false);
+        var release=new TemrModel(data,TemrModel.Convention.PACKAGE,false);
+        for (int j=0;j<2;j++) {
+            double unit=j==1 ? factor : 1;
+            assertEquals("OK",paper.fits[j].status());
+            assertEquals(baseline.fits[j].beta(),paper.fits[j].beta()/unit,1e-12);
+            assertEquals(baseline.fits[j].se(),paper.fits[j].se()/unit,1e-12);
+            assertEquals(baseline.fits[j].lr(),paper.fits[j].lr(),1e-9);
+        }
+        assertEquals(2,paper.contributions[0][0].rank());
+        assertEquals(1,release.contributions[0][0].rank());
+    }
+
     @Test void estimatedPearsonUsesDeclaredDenominator() throws Exception {
         var d=read(fixture(15,0),null);
         double[] values=new double[2];int k=0;

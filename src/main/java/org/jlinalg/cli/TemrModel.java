@@ -145,14 +145,20 @@ final class TemrModel {
             if (!(scale[j]>0) || !Double.isFinite(scale[j])) throw new ArithmeticException("INVALID_WALD_SCALE");
             max=Math.max(max,scale[j]);
         }
-        // A common scale leaves the conditional projection and pseudoinverse rank rule unchanged.
-        for (int j=0;j<k;j++) scale[j]/=max;
+        // Paper: factor the covariance as D R D. Standardizing the auxiliary residuals
+        // makes the numerical rank depend only on the correlations. The original package
+        // instead applies MASS::ginv to the scaled covariance with a relative cutoff.
+        boolean paper = convention==Convention.PAPER;
+        if (!paper) for (int j=0;j<k;j++) scale[j]/=max;
         double[][] aux=new double[m][m];double[] cross=new double[m],diff=new double[m];
         for (int a=0;a<m;a++) {
-            int j=index[a];cross[a]=scale[j]*rho[j][target];
+            int j=index[a];
+            cross[a]=paper ? rho[j][target] : scale[j]*rho[j][target];
             diff[a]=ratios[i][j].value()-populations[j].effect();
+            if (paper) diff[a]/=scale[j];
             for (int b=0;b<m;b++) {
-                int h=index[b];aux[a][b]=scale[j]*scale[h]*rho[j][h];
+                int h=index[b];
+                aux[a][b]=paper ? rho[j][h] : scale[j]*scale[h]*rho[j][h];
             }
         }
         var svd=new SingularValueDecomposition(new Array2DRowRealMatrix(aux,false));

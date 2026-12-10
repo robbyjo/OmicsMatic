@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "jar_sha256": "3f48b157e392fb11f722959b83aab3ab1ed2059236d9f93e970ee4d445fee523",
-  "jar_bytes": 254962995,
+  "jar_sha256": "b31baa4e2b631dceb6cc08f55506514b67e0c6b901b578827b98bede11137970",
+  "jar_bytes": 254967809,
   "jdk": "Eclipse Adoptium 21.0.4+7",
   "java_release": 17,
   "gradle": "9.7.1",
@@ -11,11 +11,14 @@
     "temr select-instruments",
     "temr fit-original"
   ],
-  "total_tests": 17,
+  "total_tests": 29,
   "focused_tests": {
-    "org.jlinalg.cli.TemrNativeTest": 9,
+    "org.jlinalg.cli.TemrNativeTest": 10,
     "org.jlinalg.cli.TemrOriginalTest": 5,
-    "org.jlinalg.cli.TemrInstrumentCliTest": 3
+    "org.jlinalg.cli.TemrInstrumentCliTest": 4,
+    "org.jlinalg.genetics.PlinkBedLdClumperTest": 6,
+    "org.jlinalg.cli.LdClumpCliTest": 2,
+    "org.jlinalg.cli.LdClumpDispatchTest": 2
   },
   "packaged_entry_checks": {
     "global-help": 0,
@@ -32,19 +35,25 @@
     "missing-rho": 3,
     "no-install": 3,
     "unknown": 2,
-    "existing-out": 2
+    "existing-out": 2,
+    "reference-founder-qc": 0,
+    "paper-original-units": 0,
+    "paper-extreme-units": 0
   },
   "source_sha256_lf": {
-    "src/test/java/org/jlinalg/cli/TemrNativeTest.java": "9623014fe3e863b05315047b4827e40d877b1101052ac763075d9fb5559e8442",
+    "src/test/java/org/jlinalg/cli/TemrNativeTest.java": "2670e42a4ad8438dfad7004aadb69ff42e9677225a1245386aeb43e7a7ea0661",
     "src/test/java/org/jlinalg/cli/TemrOriginalTest.java": "264c0a57dacadf4511eb5631c0d93448c34e05f9594c7afd4eb6426578ee88bd",
-    "src/test/java/org/jlinalg/cli/TemrInstrumentCliTest.java": "d15c1cd3f4c63688156a0d374ce1a403d100a9b1d80a01f630dac7d9e6aac775",
+    "src/test/java/org/jlinalg/cli/TemrInstrumentCliTest.java": "17868007f89673c348cb378d5426c82525f2c0dd16e888d061aee0157f80e743",
+    "src/test/java/org/jlinalg/genetics/PlinkBedLdClumperTest.java": "d592150cbb0b603f9bf528783dea9f013ac804e10456b8c6bdff58e2ad8fba4c",
+    "src/test/java/org/jlinalg/cli/LdClumpCliTest.java": "215bde1b8fcf8fe70199fc5b0563ed4366363c20c01bd8b1d0b76c83220166ea",
+    "src/test/java/org/jlinalg/cli/LdClumpDispatchTest.java": "35edec8223324f9e3fd8b0c52ae9012bd514fd0e384cdcd972ce2275bdfd2097",
     "src/main/java/org/jlinalg/cli/TemrCli.java": "07ca70f90f0bdd6c18e60074d4b11a461e14d066dc3b704e3cb64af716f12907",
     "src/main/java/org/jlinalg/cli/TemrData.java": "7c18ef4e01f32fb7e4c7ab63555489538c971bd220c7c1b63037847f0b9f7012",
-    "src/main/java/org/jlinalg/cli/TemrModel.java": "da11656e1cce3fc72f22452d9fc85a4a99773588e0f99d32b0b9eae452062863",
+    "src/main/java/org/jlinalg/cli/TemrModel.java": "9e6eeb13d35e76bdcf35b5603df6b398abe5dffe10cfbfcb0a38f584243807b0",
     "src/main/java/org/jlinalg/cli/TemrOriginal.java": "8063ac79d79e462d14a3413281cfbbe9323fd510948a779929874beb15e371ed",
-    "src/main/java/org/jlinalg/cli/TemrInstrumentCli.java": "1a54c3f048bd7d583432d46c831021039be17a3574f58a9ddca03a552f09d1b5",
+    "src/main/java/org/jlinalg/cli/TemrInstrumentCli.java": "432099895424b8cfcdf8d8a667d244aa4c30a197ce3071ed8365891afd0de33e",
     "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "960bfd6bf9fa724a91681adaa3248ef6812a37d69f77ab3973968273df40bff4",
-    "src/main/java/org/jlinalg/genetics/PlinkBedLdClumper.java": "1c1da1028a8efa18900918beadbf74f1e64a7abcc6aa9747bc557a7d6e8a4f25",
+    "src/main/java/org/jlinalg/genetics/PlinkBedLdClumper.java": "626e8ce23cef4a9b1f913c02751fe8329d6802aa1e49763b5eb4ea68cf06ed91",
     "src/main/resources/org/jlinalg/cli/temr/original.R": "ef6f3f8e1ae692e4ac4bfa4208852af7ac6073a4d669d1ba7d1af9502ab4bc44"
   },
   "packaged_class_sha256": {
@@ -53,26 +62,66 @@
     "org/jlinalg/cli/TemrData$Row.class": "91d2d21986b5f677f4ec03373c168d3a538e13a7e368d9ccf7293e98d9efa74d",
     "org/jlinalg/cli/TemrData.class": "0016ee28b238b1357523684c5beae316e21c6c1f442eda465f78b354a9ec76b8",
     "org/jlinalg/cli/TemrInstrumentCli$Hit.class": "05f8f359d7060ff35408c8b9c7c7afd6b4fccd74c942c7f4af5ff32620ac3c3a",
-    "org/jlinalg/cli/TemrInstrumentCli.class": "82dffba5f53e53d159e73571339da13903049850aac71f9c1aa72cef2f2d3087",
+    "org/jlinalg/cli/TemrInstrumentCli.class": "2912fbb186cfa149ba2d407418c42e5dd55d93b66c2b2c1e44868636c54c8483",
     "org/jlinalg/cli/TemrModel$Conditional.class": "55a9e4085afc0fc4afab94a5cb08b114c816f8c07f1f6f8a061ba5559fe4fdb3",
     "org/jlinalg/cli/TemrModel$Convention.class": "3425fd81e41066effaf582881399cff3a9bdec9297094bdfb5a3d7ce5ea81866",
     "org/jlinalg/cli/TemrModel$Estimate.class": "7cceca348c11efc597b96f49073726dd993f3347a3dc1c1d61eee6cf5e4fba93",
     "org/jlinalg/cli/TemrModel$Fit.class": "7af4626c00e7caad360e8fc4d8687b49c2a92df508b17c66c1fe701d2df4ca49",
     "org/jlinalg/cli/TemrModel$Population.class": "0abef6afdd788f3f81bcc8841d8a6dbc04f34f45d06abce00f1c01d6c39deddb",
     "org/jlinalg/cli/TemrModel$Ratio.class": "c31a1dac9373e14970d9dc4ee54a69dc1c4d4bfeba147fc4a5f1c693a4d51cec",
-    "org/jlinalg/cli/TemrModel.class": "d145061b398191f1aacd71e768fe4b74c0765d912b59c1fd29609a21ad7504e5",
+    "org/jlinalg/cli/TemrModel.class": "6978b7a14d75c67ce28edfc603659ee834514b4d4d217f3a927acf9c5443f2ab",
     "org/jlinalg/cli/TemrOriginal.class": "e0a7292512da32dc150669ef9b61a44b0556ebd1af1e4650d06ff462555fda03",
-    "org/jlinalg/genetics/PlinkBedLdClumper$GenotypeReadFailure.class": "f428417cce118cd0718a1cb20988e3191e135a23fcb32750445496d673f55435",
-    "org/jlinalg/genetics/PlinkBedLdClumper$IndexedCandidate.class": "3811a31d6e7c09c95d0adb6538af7723faeb4204923b5790744fe663a2ab56e9",
-    "org/jlinalg/genetics/PlinkBedLdClumper$IndexedExclusion.class": "94077d4ca86fc2e72023f0baad8816ed8da17baa6649be7182669fb3689b812e",
-    "org/jlinalg/genetics/PlinkBedLdClumper$Reference.class": "dc84717a801968ef6b82498c878ab93304af0478236c1718bd3ef2df4d280ed2",
+    "org/jlinalg/genetics/PlinkBedLdClumper$ClumpWithFounderCounts.class": "f2423d8a4159b77ca1951e92869e743a3dc5ccc032553b48de389ed0a00d8d00",
+    "org/jlinalg/genetics/PlinkBedLdClumper$FounderCounts.class": "87b6b25cc4e02c746c7549b2c1167981b9e34e7f70ee4fe0232b7485ea7d84dc",
+    "org/jlinalg/genetics/PlinkBedLdClumper$GenotypeReadFailure.class": "828d5f17af1dd072ed836853ab63fd085618ed37411714514da5e1e9ac9971c9",
+    "org/jlinalg/genetics/PlinkBedLdClumper$IndexedCandidate.class": "2fb1cd80fc0628fc3f49ef8eed0facca6946eed112b8308a1188a7ad8c23f545",
+    "org/jlinalg/genetics/PlinkBedLdClumper$IndexedExclusion.class": "4e95c7d7994a4c63191edbff6d2f220e13cf9617ac49dac0d3a0be790ea1559c",
+    "org/jlinalg/genetics/PlinkBedLdClumper$Reference.class": "a49c2686aca12dd177e3c2d36fa51fc90da0bd03097b681098b0e26323ccb9e4",
     "org/jlinalg/genetics/PlinkBedLdClumper$SignedLd.class": "61111c4f33d1b489d45c51ce1f726bee8fb87ff8e1d497b6fadb826b753018df",
-    "org/jlinalg/genetics/PlinkBedLdClumper$Variant.class": "d4db2e4e717e8dc01e119d2c84f9f0d4f613c03ddb3dfbcc356fddca7bd73e93",
-    "org/jlinalg/genetics/PlinkBedLdClumper.class": "c9b51223f91c0532d9f0607ba1f87fae7dd4d1947289952f290fdcb03f4c88dc"
+    "org/jlinalg/genetics/PlinkBedLdClumper$Variant.class": "e67a2b38ae95682dd46f51e6cb19cd4c05900397645548ef099d4e4e1a843e0e",
+    "org/jlinalg/genetics/PlinkBedLdClumper.class": "1c42bd4bf0ff44fc113cb0aa4f466bce0a17e440965bc5d3eeaa51deab2af417"
   },
   "packaged_resource_sha256": {
     "org/jlinalg/cli/temr/original.R": "ef6f3f8e1ae692e4ac4bfa4208852af7ac6073a4d669d1ba7d1af9502ab4bc44"
   },
   "upstream_software_bundled": false,
-  "rebuild": "Run Gradle test for the listed classes and executableJar. Restore the source and public references for original, study and native comparisons as documented in this directory."
+  "rebuild": "Run Gradle test for the listed classes and executableJar. Restore the source and public references for original, study and native comparisons as documented in this directory.",
+  "previous_qualification": {
+    "commit": "288d0cec590217e8c6437b786cade2f7e512624f",
+    "jar_sha256": "3f48b157e392fb11f722959b83aab3ab1ed2059236d9f93e970ee4d445fee523",
+    "build_sha256": "22d379333293e96e57413d7434bb4730e0e3cc468c6b85178c94cfb8c3d48bdf",
+    "unchanged_class_sha256": {
+      "org/jlinalg/cli/JLinAlgCli.class": "a1f8609ffabc159592593a6cd3b37937544c8d4d15a66d4a41826629f7801fa6",
+      "org/jlinalg/cli/TemrCli.class": "de940e4ff8fb8bdb0479030615054bc7f070fea9f58019a0369029f2419acd0f",
+      "org/jlinalg/cli/TemrData$Row.class": "91d2d21986b5f677f4ec03373c168d3a538e13a7e368d9ccf7293e98d9efa74d",
+      "org/jlinalg/cli/TemrData.class": "0016ee28b238b1357523684c5beae316e21c6c1f442eda465f78b354a9ec76b8",
+      "org/jlinalg/cli/TemrInstrumentCli$Hit.class": "05f8f359d7060ff35408c8b9c7c7afd6b4fccd74c942c7f4af5ff32620ac3c3a",
+      "org/jlinalg/cli/TemrModel$Conditional.class": "55a9e4085afc0fc4afab94a5cb08b114c816f8c07f1f6f8a061ba5559fe4fdb3",
+      "org/jlinalg/cli/TemrModel$Convention.class": "3425fd81e41066effaf582881399cff3a9bdec9297094bdfb5a3d7ce5ea81866",
+      "org/jlinalg/cli/TemrModel$Estimate.class": "7cceca348c11efc597b96f49073726dd993f3347a3dc1c1d61eee6cf5e4fba93",
+      "org/jlinalg/cli/TemrModel$Fit.class": "7af4626c00e7caad360e8fc4d8687b49c2a92df508b17c66c1fe701d2df4ca49",
+      "org/jlinalg/cli/TemrModel$Population.class": "0abef6afdd788f3f81bcc8841d8a6dbc04f34f45d06abce00f1c01d6c39deddb",
+      "org/jlinalg/cli/TemrModel$Ratio.class": "c31a1dac9373e14970d9dc4ee54a69dc1c4d4bfeba147fc4a5f1c693a4d51cec",
+      "org/jlinalg/cli/TemrOriginal.class": "e0a7292512da32dc150669ef9b61a44b0556ebd1af1e4650d06ff462555fda03",
+      "org/jlinalg/genetics/PlinkBedLdClumper$SignedLd.class": "61111c4f33d1b489d45c51ce1f726bee8fb87ff8e1d497b6fadb826b753018df"
+    },
+    "changed_classes": [
+      "org/jlinalg/cli/TemrInstrumentCli.class",
+      "org/jlinalg/cli/TemrModel.class",
+      "org/jlinalg/genetics/PlinkBedLdClumper$GenotypeReadFailure.class",
+      "org/jlinalg/genetics/PlinkBedLdClumper$IndexedCandidate.class",
+      "org/jlinalg/genetics/PlinkBedLdClumper$IndexedExclusion.class",
+      "org/jlinalg/genetics/PlinkBedLdClumper$Reference.class",
+      "org/jlinalg/genetics/PlinkBedLdClumper$Variant.class",
+      "org/jlinalg/genetics/PlinkBedLdClumper.class"
+    ],
+    "new_classes": [
+      "org/jlinalg/genetics/PlinkBedLdClumper$ClumpWithFounderCounts.class",
+      "org/jlinalg/genetics/PlinkBedLdClumper$FounderCounts.class"
+    ],
+    "identical_original_r_resource_sha256": {
+      "org/jlinalg/cli/temr/original.R": "ef6f3f8e1ae692e4ac4bfa4208852af7ac6073a4d669d1ba7d1af9502ab4bc44"
+    },
+    "changes": "Paper-convention Gaussian conditioning uses standardized auxiliary residuals and the correlation matrix; package-convention retains its covariance pseudoinverse. Target-panel clumping additionally summarizes the same FAM founder genotypes for retained variants."
+  }
 }

@@ -52,6 +52,28 @@ class TemrInstrumentCliTest {
         assertTrue(Files.isRegularFile(dir.resolve("fit/WARNINGS.md")));
     }
 
+    @Test void retainedReferenceQcCountsFoundersAndDistinguishesMissingFromMonomorphic() throws Exception {
+        Files.writeString(dir.resolve("ref.fam"),"F A 0 0 1 -9\nF B 0 0 2 -9\nF C 0 0 1 -9\nF D A B 2 -9\n");
+        Files.writeString(dir.resolve("ref.bim"),"1 mono 0 10 A C\n2 poly 0 10 G T\n"
+                +"3 missing 0 10 C G\n4 het 0 10 T A\n5 lone 0 10 A G\n");
+        Files.write(dir.resolve("ref.bed"),new byte[]{0x6c,0x1b,1,(byte)0xd0,0x78,0x15,(byte)0xea,0x16});
+        String[] ids={"mono","poly","missing","het","lone"};
+        StringBuilder input=new StringBuilder();
+        for (int i=0;i<ids.length;i++)
+            input.append(i+1).append("\t10\t").append(ids[i]).append("\t1e-").append(20-i).append("\t1\n");
+        assertEquals(0,run(input.toString(),"p","qc"));
+        var kept=Files.readAllLines(dir.resolve("qc/instruments.tsv"));
+        assertEquals(java.util.List.of(ids),kept.stream().skip(1).map(s->s.split("\t")[0]).toList());
+        var qc=Files.readAllLines(dir.resolve("qc/reference-qc.tsv"));
+        assertEquals(6,qc.size());
+        assertEquals("mono\t1\t10\tA\t3\t2\t1\tA\tC\t4\t0\t2\t0\t0\tfalse\tMONOMORPHIC",qc.get(1));
+        assertEquals("poly\t2\t10\tA\t3\t3\t0\tG\tT\t3\t3\t1\t1\t1\ttrue\tPOLYMORPHIC",qc.get(2));
+        assertEquals("missing\t3\t10\tA\t3\t0\t3\tC\tG\t0\t0\t0\t0\t0\tNA\tNO_CALLS",qc.get(3));
+        assertEquals("het\t4\t10\tA\t3\t3\t0\tT\tA\t3\t3\t0\t3\t0\ttrue\tCONSTANT_HETEROZYGOUS",qc.get(4));
+        assertEquals("lone\t5\t10\tA\t3\t1\t2\tA\tG\t1\t1\t0\t1\t0\ttrue\tSINGLE_CALLED_FOUNDER",qc.get(5));
+        assertTrue(Files.readString(dir.resolve("qc/WARNINGS.md")).contains("1 are monomorphic"));
+    }
+
     @Test void logScaleOrdersTwoUnderflowedProbabilities() throws Exception {
         panel();
         assertEquals(0,run("1\t10\tone\t130\t130\n1\t20\ttwo\t125\t125\n","neglog10","extreme"));

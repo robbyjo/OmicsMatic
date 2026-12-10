@@ -29,7 +29,7 @@ final class TemrInstrumentCli {
             The hit union uses P < 5e-8 in any population. Rank complete hits by the sum of
             unsigned normal quantiles. Clump with target reference LD (retained r2 < 0.01).
             Supply your LD window; the study did not report one. See ranking.tsv, instruments.tsv,
-            exclusions.tsv and any WARNINGS.md.
+            exclusions.tsv, founder allele counts in reference-qc.tsv and any WARNINGS.md.
             """;
     private TemrInstrumentCli() { }
 
@@ -93,12 +93,14 @@ final class TemrInstrumentCli {
             if (present.contains(hit.snp()))
                 ordered.add(new LdClumpCandidate(hit.snp(), (i + 1.0) / (complete.size() + 1.0), target));
         }
-        var clumps = PlinkBedLdClumper.clump(prefix, ordered, thresholds);
+        var annotated = PlinkBedLdClumper.clumpWithFounderCounts(prefix, ordered, thresholds);
+        var clumps = annotated.result();
         Map<String,LdClumpExclusion> excluded = new HashMap<>();
         for (var row : clumps.exclusions()) excluded.put(row.candidate().variantId(), row);
         Set<String> retained = new HashSet<>();
         for (var row : clumps.retained()) retained.add(row.variantId());
         writeResults(dir, hits, complete, present, retained, excluded);
+        writeReferenceQc(dir, target, hits, annotated, manifest, warnings);
         manifest.put("variant_rows", total);
         manifest.put("significant_union", hits.size());
         manifest.put("complete_ranked", complete.size());
@@ -108,6 +110,44 @@ final class TemrInstrumentCli {
         if (complete.size() > ordered.size()) warnings.add((complete.size()-ordered.size())
                 + " ranked variants are absent from the target panel. Check genome build, SNP IDs and panel coverage.");
         if (retained.size() < 2) warnings.add("Fewer than two instruments remain. Check the exposure scan and target LD panel before fitting TEMR.");
+    }
+
+    private static void writeReferenceQc(Path dir, String target, Map<String,Hit> hits,
+            PlinkBedLdClumper.ClumpWithFounderCounts annotated, Map<String,Object> manifest,
+            List<String> warnings) throws IOException {
+        int mono = 0, uncalled = 0, constantHet = 0, singleHet = 0;
+        try (var report = VariantScoreAnalysis.output(dir, "reference-qc.tsv", "snp","chrom","pos","target",
+                "founders","called_founders","missing_founders","allele1","allele2","allele1_count",
+                "allele2_count","hom_allele1","heterozygous","hom_allele2","polymorphic","ld_reference_status")) {
+            for (var lead : annotated.result().retained()) {
+                String id = lead.variantId();
+                var counts = annotated.counts().get(id);
+                if (counts == null) throw new IOException("Missing target reference genotype counts for " + id);
+                var hit = hits.get(id);
+                String status;
+                if (counts.called() == 0) { status = "NO_CALLS"; uncalled++; }
+                else if (!counts.polymorphic()) { status = "MONOMORPHIC"; mono++; }
+                else if (counts.called() == 1) { status = "SINGLE_CALLED_FOUNDER"; singleHet++; }
+                else if (counts.heterozygous() == counts.called()) { status = "CONSTANT_HETEROZYGOUS"; constantHet++; }
+                else status = "POLYMORPHIC";
+                report.printRecord(id,hit.chrom(),hit.pos(),target,counts.called()+counts.missing(),
+                        counts.called(),counts.missing(),counts.allele1(),counts.allele2(),
+                        counts.allele1Copies(),counts.allele2Copies(),counts.homozygous1(),
+                        counts.heterozygous(),counts.homozygous2(),
+                        counts.called() == 0 ? "NA" : Boolean.toString(counts.polymorphic()),status);
+            }
+        }
+        manifest.put("reference_monomorphic",mono);
+        manifest.put("reference_no_calls",uncalled);
+        manifest.put("reference_constant_heterozygous",constantHet);
+        manifest.put("reference_single_called_heterozygote",singleHet);
+        manifest.put("reference_allele_count_units","Diploid-coded BED copies among FAM founders");
+        if (mono + uncalled + constantHet + singleHet > 0)
+            warnings.add("Target reference LD is uninformative for some retained instruments. "
+                    + mono + " are monomorphic, " + uncalled + " have no founder calls, "
+                    + constantHet + " have only heterozygous founder calls, and " + singleHet
+                    + " have a single called heterozygote. Review reference-qc.tsv and check target-panel ancestry, "
+                    + "allele frequency, ploidy and call coverage before interpreting these leads as independent.");
     }
 
     private static void writeResults(Path dir, Map<String,Hit> hits, List<Hit> complete,
