@@ -35,7 +35,7 @@ The native upstream-mode and author-mode implementations also passed 12 whole-in
 
 ## Whole-library handover
 
-Trimmomatic retained 40,611,200 of the 47,856,302 reads in SRR39990697. The whole-library job aligns these reads, verifies that the BAM and independently filtered BED6 stream agree, and compares both strands across the reported chr8 locus. It uses the whole-library RPM denominator. These steps use the same scripts as the bounded benchmark. [Whole-library trimming](STUDY-WHOLE-TRIM.json)
+Trimmomatic retained 40,611,200 of the 47,856,302 reads in SRR39990697. Bowtie2 mapped 37,419,700 reads (92.14%). Independent BAM and BED6 filters agreed on all 33,631,753 retained alignments, including 16,820,720 on the positive strand and 16,811,033 on the negative strand. The resulting whole-library RPM factor is 0.0297338. The track comparison uses this denominator across the reported chromosome 8 locus. [Trimming](STUDY-WHOLE-TRIM.json) · [Alignment](STUDY-WHOLE-ALIGN.json) · [Independent filters](STUDY-WHOLE-FILTER.json)
 
 On the authorized Linux host, set `STAGE` to the P011 BAMscale study directory. Alignment and filter receipts appear at `$STAGE/whole/{align,filter}.json`. The numerical result is `$STAGE/whole-qualified/comparison.json`; consult `whole-prepare.log` or `whole-qualified.log` if a receipt is missing. A published numerical result requires a successful comparison of both strand tracks and their retained-read denominator.
 

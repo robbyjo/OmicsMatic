@@ -77,3 +77,5 @@ The pooled Jurkat default duplicate filter parsed 32,871,037 paired fragments. I
 The RPE1 alignment retained 166,969,988 trimmed pairs from 167,915,227 starting pairs. Bowtie2 2.3.4.1 produced 333,939,976 primary mate records, with 329,039,892 mapped (98.53%). The complete BAM and its index passed checksum verification. [Whole RPE1 alignment](RPE1-ALIGNMENT.json)
 
 The direct original MACS3 Jurkat call produced 37,402 accessible regions from the pooled filtered fragments. Four original output hashes were verified. Comparison with the independently launched packaged call is pending. [Original Jurkat outputs](JURKAT-ORIGINAL-PEAKS.json)
+
+The two full-library RPE1 duplicate filters each read 162,016,586 fragments. The automatic cap of three retained 132,372,918. A cap of one retained 109,609,111. The Java and original filters agreed on the retained rows and counts for every chromosome. Their genome-wide output files enumerate chromosomes in different orders. [Whole RPE1 duplicate filtering](RPE1-FILTER.json)
