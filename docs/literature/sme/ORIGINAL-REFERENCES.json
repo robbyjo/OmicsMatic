@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "study_doi": "10.1016/j.ajhg.2025.07.004",
+  "historical_source": {
+    "record": "10.5281/zenodo.15733563",
+    "generation": "gs://fhs-data/joehanes/omicsmatic/references/mvmapit/P242-v1/supplement-v0.0.2.zip#1796906811173572",
+    "bytes": 130924533,
+    "sha256": "09fa64d25c2a52fe1cc1267b6bb0ec9370a9f692b7a150c2bec6b78d9036cb36",
+    "member": "jdstamp-sme-supplementary-38d6b5d/sme_0.0.1.tar.gz",
+    "member_bytes": 876690,
+    "member_sha256": "b0efbd0e7091e304e73eea1787732281dc57d3bb4ea447fb840fb93ce87386e8",
+    "license": "MIT + file LICENSE. Historical vendored HighFive 2.8.0 uses the Boost Software License 1.0."
+  },
+  "shared_mvmapit_dependency": {
+    "manifest": "../mvmapit/ORIGINAL-REFERENCES.json",
+    "generation": "gs://fhs-data/joehanes/omicsmatic/references/mvmapit/original-cran-203-204-20261210.tar.gz#1796906638289486",
+    "bytes": 3871201,
+    "sha256": "5823db3d8e4dff8c69c71fc7b19104978295548bb295a44e395b78dc00c89cb0",
+    "used": "mvMAPIT 2.0.3"
+  },
+  "additional_sources": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/sme/p242/smer003-genio-highfive-vroom-20261210.tar.gz",
+    "generation": "1796913794834403",
+    "bytes": 2614422,
+    "sha256": "3a4e7e6ff8ce95dcd624c816920d4e22cc7e8f5c1ce4d7bd17b0836742d54d00",
+    "full_generation_readback": true,
+    "members": [
+      {
+        "member": "packages/HighFive_3.3.0.tar.gz",
+        "source": "https://cran.r-project.org/src/contrib/HighFive_3.3.0.tar.gz",
+        "archive": "https://cran.r-project.org/src/contrib/Archive/HighFive/HighFive_3.3.0.tar.gz",
+        "bytes": 78574,
+        "sha256": "15b8c3b3788c27d75923167c3c7e9995415dbc962c7839128ef2c759a084fadb"
+      },
+      {
+        "member": "packages/genio_1.1.2.tar.gz",
+        "source": "https://cran.r-project.org/src/contrib/genio_1.1.2.tar.gz",
+        "archive": "https://cran.r-project.org/src/contrib/Archive/genio/genio_1.1.2.tar.gz",
+        "bytes": 583370,
+        "sha256": "f4ad6737a9f5cdfea8ac4f9ed8df33fac3c01b15d75e6c71ebceee8ab647fd47"
+      },
+      {
+        "member": "packages/smer_0.0.3.tar.gz",
+        "source": "https://cran.r-project.org/src/contrib/smer_0.0.3.tar.gz",
+        "archive": "https://cran.r-project.org/src/contrib/Archive/smer/smer_0.0.3.tar.gz",
+        "bytes": 1334778,
+        "sha256": "446d07925ab4b095976ea147df8a3ea073e02147643f3dcdd2d2d23e0c89cc26"
+      },
+      {
+        "member": "packages/vroom_1.7.1.tar.gz",
+        "source": "https://cran.r-project.org/src/contrib/vroom_1.7.1.tar.gz",
+        "archive": "https://cran.r-project.org/src/contrib/Archive/vroom/vroom_1.7.1.tar.gz",
+        "bytes": 619728,
+        "sha256": "7d64f6227fdac3ee64c506654bb1d919e407f92fc2d0d5a2398dbb83001e8790"
+      }
+    ]
+  },
+  "restore": "Use gcloud storage cp with each exact generation. Extract the archived sme_0.0.1.tar.gz from the P242 ZIP. Verify the separate additional_sources SHA-256 and extract its four source tarballs alongside the historical source. Restore mvMAPIT dependencies from their linked manifest. Use runtime_install.R with that private source directory."
+}
