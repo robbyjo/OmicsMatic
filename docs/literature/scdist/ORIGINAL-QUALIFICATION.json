@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "source_release": "1.1.5",
+  "source_commit": "a198d22a2121474f5b0ebe53f2bd3c7d56fabb84",
+  "jar_sha256": "fb50bb6a1292da563a5cd7bd86433d8a8110702b47fff2b99dc8816ca27e0251",
+  "reference_script_sha256": "8695aecf86e5641afd9108e747ecf410362a64a33e6e0df6ef6caf869249fe41",
+  "seed": 123,
+  "input": "Author simCellType model, 64 genes and 92 simulated cells across 3 clusters",
+  "oracle": "Unmodified installed scDist, direct R fit, complete retained PC and gene arrays",
+  "cases": {
+    "fixed": {
+      "pc_rows": 8,
+      "gene_rows": 128,
+      "loading_rows": 512,
+      "max_absolute_difference": 4.263256414560601e-14,
+      "fitted_clusters": 2,
+      "below_minimum_clusters": 1,
+      "fit_rds_compared": true,
+      "rows_sha256": "945a81bbab419f5dacd241ece9af512c450bad60fc753ff4ed342590d37b9991",
+      "mixed": false,
+      "weights": false
+    },
+    "mixed": {
+      "pc_rows": 8,
+      "gene_rows": 128,
+      "loading_rows": 512,
+      "max_absolute_difference": 3.730349362740526e-14,
+      "fitted_clusters": 2,
+      "below_minimum_clusters": 1,
+      "fit_rds_compared": true,
+      "rows_sha256": "4f2d466fa75b732d82c27d9b7b422cdf8e574ef7f8d0d16ac012f0c0fb1c979c",
+      "mixed": true,
+      "weights": false
+    },
+    "weighted": {
+      "pc_rows": 8,
+      "gene_rows": 128,
+      "loading_rows": 512,
+      "max_absolute_difference": 4.796163466380676e-14,
+      "fitted_clusters": 2,
+      "below_minimum_clusters": 1,
+      "fit_rds_compared": true,
+      "rows_sha256": "8383797a1cbad63ac19e8f0edee3f8b7bc27fb36d30eb3fe6e99264b06de431b",
+      "mixed": true,
+      "weights": true
+    },
+    "multi": {
+      "pc_rows": 8,
+      "gene_rows": 128,
+      "loading_rows": 512,
+      "max_absolute_difference": 4.218847493575595e-15,
+      "fitted_clusters": 2,
+      "below_minimum_clusters": 1,
+      "fit_rds_compared": true,
+      "rows_sha256": "e9a86122966609cc173dfc87cf5efefd3161d03e7d54f387ae30cfaba2c4fbb4",
+      "mixed": false,
+      "weights": false
+    },
+    "continuous": {
+      "pc_rows": 8,
+      "gene_rows": 128,
+      "loading_rows": 512,
+      "max_absolute_difference": 3.694822225952521e-13,
+      "fitted_clusters": 2,
+      "below_minimum_clusters": 1,
+      "fit_rds_compared": true,
+      "rows_sha256": "cf312210410da6a5fd6b8eac1590f048caa615e1b0f6263304dd7e65697e7ce6",
+      "mixed": false,
+      "weights": false
+    },
+    "dense": {
+      "pc_rows": 8,
+      "gene_rows": 128,
+      "loading_rows": 512,
+      "max_absolute_difference": 4.973799150320701e-14,
+      "fitted_clusters": 2,
+      "below_minimum_clusters": 1,
+      "fit_rds_compared": true,
+      "rows_sha256": "bfd00da5baa51833ba732b34ac58abb901a0010832c395ba22b0c8c36b8e8776",
+      "mixed": false,
+      "weights": false
+    },
+    "sparse": {
+      "pc_rows": 8,
+      "gene_rows": 128,
+      "loading_rows": 512,
+      "max_absolute_difference": 4.973799150320701e-14,
+      "fitted_clusters": 2,
+      "below_minimum_clusters": 1,
+      "fit_rds_compared": true,
+      "rows_sha256": "bfd00da5baa51833ba732b34ac58abb901a0010832c395ba22b0c8c36b8e8776",
+      "mixed": false,
+      "weights": false
+    }
+  },
+  "boundaries": {
+    "unmatched-cells": {
+      "exit_code": 2,
+      "action_confirmed": true,
+      "fit_withheld": true
+    },
+    "unnamed-rds": {
+      "exit_code": 2,
+      "action_confirmed": true,
+      "fit_withheld": true
+    },
+    "nonmatrix-rds": {
+      "exit_code": 2,
+      "action_confirmed": true,
+      "fit_withheld": true
+    },
+    "unknown-reference": {
+      "exit_code": 2,
+      "action_confirmed": true,
+      "fit_withheld": true
+    },
+    "missing-library": {
+      "exit_code": 3,
+      "action_confirmed": true,
+      "fit_withheld": true
+    },
+    "missing-interpreter": {
+      "exit_code": 3,
+      "action_confirmed": true,
+      "fit_withheld": true
+    }
+  }
+}

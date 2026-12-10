@@ -36,7 +36,7 @@ def audit(cache):
     return dict(status="PASS",frozen_papers=250,direct_uses=1,papers=hits,full_xml_hits=all_xml,
                 ordered_corpus_sha256=sha(json.dumps(digests,sort_keys=True).encode()),
                 roles={"figure_3d":"Estimate a distance and interval for each cell class and comparison.",
-                       "extended_data_5c":"Display cell-class feature effects. The deposited code calls distGenes; 1.1.5 uses signed beta.hat.",
+                       "extended_data_5c":"The caption attributes a feature-importance scatterplot to scDist. On PDF page 20 the panel displays twelve expression UMAPs. The deposited scripts call distGenes on signed beta.hat. How those signed results determined the displayed UMAPs is unverified.",
                        "separate_methods":"SCTransform normalization; cell proportions and gene-level differential expression use separately attributed tools."},
                 package_version="1.1.5",normalization_version="0.4.3")
 
