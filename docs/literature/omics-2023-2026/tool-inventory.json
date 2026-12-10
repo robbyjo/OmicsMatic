@@ -48043,19 +48043,52 @@
     "name": "bgen (Python)",
     "pattern": "(?i)\\bbgen(?: Python)? (?:package|library)|\\bbgen\\s*\\(v?1\\.6\\.1\\)",
     "role": "Write gene impairment scores as BGEN pseudovariants",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The Python bgen writer remains pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BgenWriterCli.java",
+    "coverage_note": "Java writes BGEN Layout 2 for unphased diploid biallelic probabilities and DeepRVAT impairment scores. The Python adapter reads and writes original BGEN files and runs the authenticated July and September DeepRVAT conversions. These operations count as one native family.",
     "papers": [
       "P154"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_scope": "The Python bgen writer remains pending.",
-    "implementation_source": null,
-    "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+    "implementation_status": "native-subset-validated",
+    "implementation_scope": "Java writes BGEN Layout 2 for unphased diploid biallelic probabilities and DeepRVAT impairment scores. The Python adapter reads and writes original BGEN files and runs the authenticated July and September DeepRVAT conversions. These operations count as one native family.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BgenWriterCli.java",
+    "source_role_qualification": "docs/literature/bgen-python/SOURCE-ROLES.json",
     "source_roles_reviewed": 1,
-    "validation_note": "The paper role is reviewed. The software operation is pending."
+    "validation_note": "Check the effect allele, sample IDs, GTF edition and repeat selection. Review WARNINGS.md before consuming output. Restore missing inputs or install the documented Python runtime for SKIP3. For FAIL2 correct invalid probability triples, source hashes or input layouts and rerun in a fresh directory. Use a reader verified for BGEN free metadata and check whether explicit imputation INFO filtering removes pseudovariants.",
+    "superseded_coverage_notes": [
+      "The Python bgen writer remains pending."
+    ],
+    "study_validation_note": "P154 used Python bgen for per-gene pseudovariants. Three further papers describe BGEN input files. Checks include released numerical fixtures, measured human genotypes and an independent PLINK 2 and REGENIE 3.4.1 comparison.",
+    "current_documentation": "docs/literature/bgen-python/NATIVE.md",
+    "public_commands": [
+      "bgen-writer write",
+      "bgen-writer impairment",
+      "bgen-writer write-original",
+      "bgen-writer read-original",
+      "bgen-writer impairment-original",
+      "bgen-writer deeprvat-original"
+    ],
+    "native_commands": [
+      "bgen-writer write",
+      "bgen-writer impairment"
+    ],
+    "upstream_commands": [
+      "bgen-writer write-original",
+      "bgen-writer read-original",
+      "bgen-writer impairment-original",
+      "bgen-writer deeprvat-original"
+    ],
+    "current_qualification": "docs/literature/bgen-python/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "paper_role_coverage": {
+      "P154": "The paper cites bgen 1.6.1. The tagged environment pins 1.6.3. The authors encode (score,0,1-score) for AA, AC and CC with 16-bit precision, and store the GTF interval length as the site position. The A dosage equals twice the score. In the authors' REGENIE --ref-first analysis, C is the effect allele. The original UK Biobank score matrix requires approved access."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "kipoi-veff2",

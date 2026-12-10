@@ -1,0 +1,96 @@
+{
+  "evidence_commit": "e107219633e9691a5227116155d933d941ee59a4",
+  "evidence_sha256": {
+    "BUILD.json": "9e1c283b83036ce947f8fc544f49e34441549d96982a765c69ed9a6bc117f7be"
+  },
+  "package_sha256": "6f7bd5d5d8ab242686694a81e2b653216a4c03e83b38e55ba729153de9444e49",
+  "study_evidence": {
+    "evidence_commit": "6056e6425f53adda8829e3264536825fefdcd8b8",
+    "evidence_sha256": {
+      "SOURCE-ROLES.json": "4820cd0b017d2cf1cc339fb6c7a47ed5b63f613e0f99ca3b638e42c737ed5290",
+      "STUDY-DIRECT.json": "8858131bab36f8bbe2557012cac330848125298f65de6fb7f2f9c0619f4fa86e",
+      "STUDY-FIXTURE.json": "b42129bbcd457fe951f96aa3de74e56c441d9e99da7ca639eea20c8c4fa3a85b",
+      "STUDY-INPUTS.json": "942ce056481d6f73c5e5380d926cec3193ec47819e50e7e3fc16620d051bd1ff",
+      "STUDY-SUPPLEMENT.json": "8aeba6da69790be093dbfc2655cc752f6918c828d22b703d8c4f948c0751b751",
+      "STUDY-REFERENCES.json": "d19cd7b45a12ddf8c9a7c6a504ef6aa5c2508b922c626233a40808c432153aa5",
+      "ORIGINAL-REFERENCES.json": "d81a2ab9a741ff157c212ea29ec806afc2cab000b913c7626f4edf2380c1d545",
+      "ZARR-DOWNSTREAM.json": "03f4080e96964e74b18df35ee49f6fea30957a7d26025de795b103657683818e",
+      "ZARR-DOWNSTREAM-FINAL.json": "c5f9a0e9225059ffecbb3d5d4125db76bb7ba02b03d43c212b186de9a769a1b1",
+      "NATIVE.md": "cf644f75bd1408ce9b74068a7061e793f7b6a355e8dbe74d385fe7321ac001b4",
+      "ORIGINAL.md": "eef03064e0ae59f3e3b20e0715e20fec628a2062cc229b57aa43df8db185e85f",
+      "ZARR.md": "dbf18549f82531a231fe78a35951182098df1679fb32b33474faf7e650d4d2eb",
+      "PAPERS.md": "c5fe8908de6db2ecf0c791babcb67f1922edd4069d968ef370bdefedb1d030b9",
+      "STUDY-PACKAGE.json": "ca765748ebc256dba0dde9ab32a5594690e55848d7b78dfa0eb42639def306db",
+      "STUDY-FINAL-PACKAGE.json": "d28880bfe61587f368563d45da3a4019863f525b2a98e00b2745e6e9e1bd7592",
+      "NATIVE-LAYOUT.json": "bdf369857a9808cf4129dee121d69fc319492cd67e2582ef88b3faf9abfd5133",
+      "NATIVE-REPEATS.json": "980b50a83891a6dfa0279de4ae23254309f73d6ef6407a22fbb705cc8ccdbd46",
+      "NATIVE-LAYOUT-FINAL.json": "5fd7e086a9265a083dbd84e293753566cde84ebc87bc8777d6e2d95bd3a53628",
+      "NATIVE-REPEATS-FINAL.json": "1a8ff1477ec8b3edc31313694894a5f0d463825ef72ae0891b2638a89a93aef8",
+      "ORIGINAL-WINDOWS.json": "625d6889e2ed696c0d691b8cefef0043a1221102bae5305a5a2920d47a30d7e0",
+      "ORIGINAL-LINUX.json": "40b2743bb1768cf01705f794f6ad1ec4ec53def9a9276590573a144cfb78d48c"
+    }
+  },
+  "public_commands": [
+    "bgen-writer write",
+    "bgen-writer impairment",
+    "bgen-writer write-original",
+    "bgen-writer read-original",
+    "bgen-writer impairment-original",
+    "bgen-writer deeprvat-original"
+  ],
+  "native_commands": [
+    "bgen-writer write",
+    "bgen-writer impairment"
+  ],
+  "upstream_commands": [
+    "bgen-writer write-original",
+    "bgen-writer read-original",
+    "bgen-writer impairment-original",
+    "bgen-writer deeprvat-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 600,
+    "provider_definitions": 641,
+    "observations": 3072,
+    "reviewed_uses": 3072,
+    "pending_uses": 0,
+    "scoped_families": 407,
+    "native": 157,
+    "upstream": 250,
+    "missing_labels": 172,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "3fbe4ce44fe24c654353a2d0fc753d84aed4aa95",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P154"
+  ],
+  "new_observations": 0,
+  "direct_uses": 1,
+  "format_only_uncredited": [
+    "P106",
+    "P136",
+    "P191"
+  ],
+  "paper_notes": {
+    "P154": "The paper cites bgen 1.6.1. The tagged environment pins 1.6.3. The authors encode (score,0,1-score) for AA, AC and CC with 16-bit precision, and store the GTF interval length as the site position. The A dosage equals twice the score. In the authors' REGENIE --ref-first analysis, C is the effect allele. The original UK Biobank score matrix requires approved access."
+  },
+  "implementation_scope": "Java writes BGEN Layout 2 for unphased diploid biallelic probabilities and DeepRVAT impairment scores. The Python adapter reads and writes original BGEN files and runs the authenticated July and September DeepRVAT conversions. These operations count as one native family.",
+  "required_actions": "Check the effect allele, sample IDs, GTF edition and repeat selection. Review WARNINGS.md before consuming output. Restore missing inputs or install the documented Python runtime for SKIP3. For FAIL2 correct invalid probability triples, source hashes or input layouts and rerun in a fresh directory. Use a reader verified for BGEN free metadata and check whether explicit imputation INFO filtering removes pseudovariants.",
+  "covered_families": [
+    "bgen-python"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 160
+  }
+}

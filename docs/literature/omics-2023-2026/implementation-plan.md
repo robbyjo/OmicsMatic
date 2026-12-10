@@ -1,3 +1,17 @@
+# Python bgen for genotype probabilities and DeepRVAT pseudovariants
+
+250 papers · 600 named tools · 407 validated families (157 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 172 missing labels.
+
+Java writes BGEN Layout 2 for unphased diploid biallelic probabilities and DeepRVAT impairment scores. The Python adapter reads and writes original BGEN files and runs the authenticated July and September DeepRVAT conversions. These operations count as one native family. P154 used Python bgen for per-gene pseudovariants. Three further papers describe BGEN input files. Checks include released numerical fixtures, measured human genotypes and an independent PLINK 2 and REGENIE 3.4.1 comparison.
+
+**Warnings and required actions**
+
+Check the effect allele, sample IDs, GTF edition and repeat selection. Review WARNINGS.md before consuming output. Restore missing inputs or install the documented Python runtime for SKIP3. For FAIL2 correct invalid probability triples, source hashes or input layouts and rerun in a fresh directory. Use a reader verified for BGEN free metadata and check whether explicit imputation INFO filtering removes pseudovariants.
+
+[Command and comparison results](../../literature/bgen-python/NATIVE.md)
+
+---
+
 # Peakachu for human chromatin loop detection
 
 250 papers · 600 named tools · 406 validated families (156 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 173 missing labels.
@@ -4054,7 +4068,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | barrnap | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | BD Rhapsody analysis pipeline | 1 | missing | Separate original pipeline; source and license/runtime assessment remains open. P051 reports local 1.9.1 processing and another unversioned processing context. Hardware descriptions add no software use or implementation credit. |
 | BEDOPS | 1 | method-overlap | Native interval and signal helpers overlap with some mathematics; BEDOPS command, file-format and whole-workflow equivalence is unvalidated. |
-| bgen (Python) | 1 | missing | The Python bgen writer remains pending. |
+| bgen (Python) | 1 | native-subset-validated | Java writes BGEN Layout 2 for unphased diploid biallelic probabilities and DeepRVAT impairment scores. The Python adapter reads and writes original BGEN files and runs the authenticated July and September DeepRVAT conversions. These operations count as one native family. |
 | Bin Chicken | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | biobambam2 | 1 | missing | Related BAM/QC tools do not establish biobambam2 clipping, duplicate semantics or published-version equivalence. |
 | BiocFileCache | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |

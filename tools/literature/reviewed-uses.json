@@ -53938,7 +53938,7 @@
       "tool_id": "bgen-python",
       "analysis_role": "bgen use in rare-variant analysis",
       "use_summary": "Wrote per-gene scores as BGEN pseudovariants with probabilities yielding a dosage of twice the impairment score.",
-      "implementation_scope_note": "The Python bgen writer remains pending.",
+      "implementation_scope_note": "The paper cites bgen 1.6.1. The tagged environment pins 1.6.3. The authors encode (score,0,1-score) for AA, AC and CC with 16-bit precision, and store the GTF interval length as the site position. The A dosage equals twice the score. In the authors' REGENIE --ref-first analysis, C is the effect allele. The original UK Biobank score matrix requires approved access.",
       "evidence_paragraph_sha256": "ac5a7c2785a9613fc0340b9d9142e6b42c67c98dd12c253fe99207548d44eed5",
       "evidence_paragraph_index": 38,
       "evidence_section": "Methods / DeepRVAT model / Integration into single-marker association testing frameworks",
@@ -53947,7 +53947,9 @@
       "source_role_qualification": {
         "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
         "attribution": "primary article",
-        "disposition": "direct"
+        "disposition": "direct",
+        "method_review": "docs/literature/bgen-python/SOURCE-ROLES.json",
+        "source_method": "The authors used Python bgen to encode a samples-by-genes score matrix as diploid pseudovariants for REGENIE."
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525182/ (article body paragraph 38)",
