@@ -503,6 +503,8 @@ public final class JLinAlgCli {
             return SeabornCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bwa-meth"))
             return BwaMethCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("majiqtl"))
+            return MajiqtlCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("liftover-r"))
             return RTrackLiftCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("moscovery"))
@@ -1117,6 +1119,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar gwas-sumstats-harmoniser --help
               java -jar omicsmatic-<version>.jar ltpi --help
               java -jar omicsmatic-<version>.jar moscovery --help
+              java -jar omicsmatic-<version>.jar majiqtl --help
               java -jar omicsmatic-<version>.jar liftover-r --help
               java -jar omicsmatic-<version>.jar magic --help
               java -jar omicsmatic-<version>.jar scdist --help
