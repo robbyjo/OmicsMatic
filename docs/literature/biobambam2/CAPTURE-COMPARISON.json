@@ -1,0 +1,104 @@
+{
+  "stage": "raw",
+  "threads": 24,
+  "jar_sha256": "44ff5f1b5f5c4340a6ab4915412f958ab36c5122e8a70426a40b01fd9c660714",
+  "source_sha256": "e07d867018c11f9cc6c7a21103917cb211b1ccfd1d5fd26bbec8d5adea36e924",
+  "interval": "18:34000000-36000000",
+  "record_body": {
+    "rows": 207024,
+    "sha256": "0cb3584f0977a9ed39cc57186dd0280691fd340123f35b132ee13f1f28446255"
+  },
+  "indexed_interval": {
+    "rows": 206921,
+    "sha256": "ecef11e836005024b6e1285eda9b7098da82d06e4d7bc7ce2ef4c3f01a4b2431"
+  },
+  "metrics.txt": {
+    "libraries": [
+      {
+        "LIBRARY": "22605110",
+        "UNPAIRED_READS_EXAMINED": "0",
+        "READ_PAIRS_EXAMINED": "103488",
+        "UNMAPPED_READS": "0",
+        "UNPAIRED_READ_DUPLICATES": "0",
+        "READ_PAIR_DUPLICATES": "25591",
+        "READ_PAIR_OPTICAL_DUPLICATES": "1392",
+        "PERCENT_DUPLICATION": "0.247285",
+        "ESTIMATED_LIBRARY_SIZE": "179793"
+      }
+    ],
+    "table_and_histogram_sha256": "929af764758c62c187d17e3af965951c08636f70a04a829e1ef5cef1dbe79d83"
+  },
+  "sort-metrics.txt": {
+    "libraries": [
+      {
+        "LIBRARY": "22605110",
+        "UNPAIRED_READS_EXAMINED": "0",
+        "READ_PAIRS_EXAMINED": "103488",
+        "UNMAPPED_READS": "0",
+        "UNPAIRED_READ_DUPLICATES": "0",
+        "READ_PAIR_DUPLICATES": "25591",
+        "READ_PAIR_OPTICAL_DUPLICATES": "1392",
+        "PERCENT_DUPLICATION": "0.247285",
+        "ESTIMATED_LIBRARY_SIZE": "179793"
+      }
+    ],
+    "table_and_histogram_sha256": "929af764758c62c187d17e3af965951c08636f70a04a829e1ef5cef1dbe79d83"
+  },
+  "stages": [
+    {
+      "stage": "input",
+      "records": "206976",
+      "primary": "206976",
+      "mapped_primary": "0",
+      "duplicate_primary": "0",
+      "adapter_tagged": "0",
+      "qs_tagged": "0",
+      "soft_clipped_primary": "0"
+    },
+    {
+      "stage": "after_clipping",
+      "records": "206976",
+      "primary": "206976",
+      "mapped_primary": "0",
+      "duplicate_primary": "0",
+      "adapter_tagged": "184",
+      "qs_tagged": "134",
+      "soft_clipped_primary": "0"
+    },
+    {
+      "stage": "marked",
+      "records": "207024",
+      "primary": "206976",
+      "mapped_primary": "206976",
+      "duplicate_primary": "51182",
+      "adapter_tagged": "184",
+      "qs_tagged": "0",
+      "soft_clipped_primary": "1548"
+    }
+  ],
+  "deposited_sha256": "40548b0dce225c13251307135337dd2533c30dfd9c0328534e547decdd259dfc",
+  "deposited_primary_comparison": {
+    "deposited_primary": 206976,
+    "matched_mates": 206976,
+    "only_in_deposit": 0,
+    "only_in_rebuild": 0,
+    "agreements_among_matched": {
+      "original_sequence": 206976,
+      "original_quality": 206976,
+      "mapped": 206976,
+      "locus_strand_cigar": 206916,
+      "mapq": 206956,
+      "NM": 206973,
+      "adapter_as": 206976,
+      "adapter_a3": 206976,
+      "duplicate": 206530
+    },
+    "duplicate_cross_tabulation": {
+      "deposited_0_rebuilt_0": 155370,
+      "deposited_1_rebuilt_1": 51160,
+      "deposited_1_rebuilt_0": 424,
+      "deposited_0_rebuilt_1": 22
+    }
+  },
+  "status": "PASS"
+}

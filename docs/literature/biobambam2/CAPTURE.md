@@ -26,4 +26,29 @@ Use `reads.bam` and `reads.bam.csi` for downstream inspection. Both marking stag
 
 Both entry modes reproduced every SAM field of the 108-record control, the indexed query and both duplicate metrics tables and histograms. Four reads were clipped and restored, 12 reads were marked duplicate, and two remained unmapped. The original and packaged runs used the same fixed input, BWA build and biobambam2 release. The package also passed 18 focused local tests. [Raw control](CAPTURE-RAW-CONTROL.json) · [Previously tagged control](CAPTURE-TAGGED-CONTROL.json) · [Build and entry points](BUILD-FINAL.json) · [Independent replay script](../../../tools/literature/biobambam2/qualify_capture.py)
 
-The public mouse comparison uses 103,488 pairs reconstructed from run ERR3524874. Standalone adapter detection, clipping and duplicate marking have been checked on these pairs. The full target-alignment comparison needs the Ensembl release 68 BWA index. Its FASTA matched all 66 original contig names, lengths and sequence MD5s in the same order. Compare the final primary mate identities with the deposited panel after the full index is available. The input excludes the rest of the sequencing lane, which can affect duplicate marking. [Deposited panel and comparisons](PAPERS.md) · [Verified reference FASTA](GENOME-SOURCE.json)
+The full-target replay started from 103,488 mate-complete pairs reconstructed from the deposited mouse run ERR3524874. The Ensembl release 68 FASTA matched all 66 deposited contig names, lengths and sequence MD5s in the same order. Direct execution and the packaged workflow produced identical SAM record bodies across all 207,024 alignments, identical duplicate metrics and histograms, and identical results for the indexed 2-Mb query. The final duplicate call flagged 25,591 pairs, including 1,392 optical duplicate pairs. [Full capture comparison](CAPTURE-COMPARISON.json) · [Deposited panel and standalone checks](PAPERS.md) · [Verified source FASTA](GENOME-SOURCE.json)
+
+Comparison with the original deposit used the 206,976 primary mate identities present in both files. Every original read sequence, quality and adapter-length tag agreed. These comparisons report individual records.
+
+| Comparison with the deposit | Matching primary reads | Differing primary reads |
+| --- | ---: | ---: |
+| Mapping state | 206,976 | 0 |
+| Reference, position, strand and CIGAR together | 206,916 | 60 |
+| Mapping quality | 206,956 | 20 |
+| Edit distance (NM tag) | 206,973 | 3 |
+| Duplicate flag | 206,530 | 446 |
+
+Among the 446 duplicate disagreements, 424 reads were flagged only in the deposit and 22 only in the reconstruction. This panel contains a selected subset of one lane. Duplicate comparisons depend on other library molecules, and alignment of a selected panel can also change mate-dependent decisions. The archived BAM alone cannot assign a cause to every disagreement. The original study's reported panel-wide coverage is outside this replay. [Comparison and denominators](CAPTURE-COMPARISON.json)
+
+Reproduce this comparison with the matched reference, the original 2.0.79 programs and the paired panel prepared using the commands in the study guide. Set `TOOLS`, `PANEL`, `INDEX`, `B79`, `BWA` and `JAR` to their local paths. `INDEX` is the BWA prefix.
+
+```bash
+set -euo pipefail
+ulimit -Sn 16384
+for step in direct package compare; do
+  python3 "$TOOLS/qualify_capture.py" "$step" --root mouse-replay \
+    --bam "$PANEL/raw.name.bam" --deposited "$PANEL/archive.name.bam" \
+    --reference "$INDEX" --bin-dir "$B79" --bwa "$BWA" --jar "$JAR" \
+    --threads 24 --region '18:34000000-36000000'
+done
+```
