@@ -25,11 +25,25 @@ def rows(path):
     with path.open() as f:
         return list(csv.DictReader(f,delimiter="\t"))
 
+def numeric(value):
+    return math.nan if value in ("NA","NaN","") else float(value)
+
 def delta(a,b,col):
-    pairs=[(float(i[col]),float(j[col])) for i,j in zip(a,b)]
-    if not pairs or len(a)!=len(b) or not all(math.isfinite(x) and math.isfinite(y) for x,y in pairs):
-        raise ValueError("Missing or nonfinite "+col)
-    return max(abs(x-y) for x,y in pairs)
+    if len(a)!=len(b):
+        raise ValueError("Row count mismatch")
+    pairs=[(numeric(i[col]),numeric(j[col])) for i,j in zip(a,b)]
+    finite=[abs(x-y) for x,y in pairs if math.isfinite(x) and math.isfinite(y)]
+    return max(finite,default=None)
+
+def nonfinite(data):
+    mismatches=[]
+    for i,row in enumerate(data["native"]):
+        for field in ("p_value","pve"):
+            values={engine:table[i][field] for engine,table in data.items()}
+            if any(not math.isfinite(numeric(v)) for v in values.values()):
+                mismatches.append(dict(variant=row["variant"],field=field,by_engine=values,
+                                       status={e:t[i].get("status","direct R") for e,t in data.items()}))
+    return mismatches
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -104,19 +118,19 @@ def main():
                 return max(delta(data["native"],data["direct-"+r],col) for r in RELEASES)
             def against_adapter(col):
                 return max(delta(data[r],data["direct-"+r],col) for r in RELEASES)
-            case=dict(markers=len(selected),source_background_markers=len(all_ids),covariates=0 if design=="plain" else 4,
+            case=dict(markers=len(selected),nonfinite_results=nonfinite(data),source_background_markers=len(all_ids),covariates=0 if design=="plain" else 4,
                       native_original_max_abs_p=against_native("p_value"),native_original_max_abs_pve=against_native("pve"),
                       original_adapter_max_abs_p=against_adapter("p_value"),original_adapter_max_abs_pve=against_adapter("pve"),
                       release_max_abs_p=delta(data["direct-2.0.3"],data["direct-2.0.4"],"p_value"),
                       release_max_abs_pve=delta(data["direct-2.0.3"],data["direct-2.0.4"],"pve"),
                       n_nominal=sum(float(r["p_value"])<.05 for r in data["direct-2.0.3"]),
-                      nominal_identity_all_engines=all([r["variant"] for r in data["native"] if float(r["p_value"])<.05]==
-                             [r["variant"] for r in values if float(r["p_value"])<.05] for values in data.values()),
+                      nominal_identity_all_engines=all([r["variant"] for r in data["native"] if numeric(r["p_value"])<.05]==
+                             [r["variant"] for r in values if numeric(r["p_value"])<.05] for values in data.values()),
                       output_sha256=hashes)
             if test in ("default","normal"):
                 case["native_original_204_max_abs_interaction_variance"]=delta(data["native"],data["2.0.4"],"interaction_variance")
                 case["native_original_204_max_abs_normal_se"]=delta(data["native"],data["2.0.4"],"normal_se")
-            case["pass"]=(case["nominal_identity_all_engines"] and case["native_original_max_abs_p"]<=P_TOL
+            case["pass"]=(not case["nonfinite_results"] and case["nominal_identity_all_engines"] and case["native_original_max_abs_p"]<=P_TOL
                           and case["native_original_max_abs_pve"]<=MOMENT_TOL and case["original_adapter_max_abs_p"]<=R_TOL
                           and case["original_adapter_max_abs_pve"]<=R_TOL and case["release_max_abs_p"]<=R_TOL
                           and case["release_max_abs_pve"]<=R_TOL and case.get("native_original_204_max_abs_interaction_variance",0)<=MOMENT_TOL
@@ -127,6 +141,7 @@ def main():
         identical_defaults[design]=cases[design+"-default"]["output_sha256"]==cases[design+"-normal"]["output_sha256"]
     passed=all(v["pass"] for v in cases.values()) and all(identical_defaults.values())
     receipt=dict(status="PASS" if passed else "REVIEW",jar_sha256=args.jar_sha256,
+                 nonfinite_variant_fields=sum(len(c["nonfinite_results"]) for c in cases.values()),
                  input_receipt_sha256=digest(panel/"STUDY-INPUTS.json"),source_releases=list(RELEASES),cases=cases,
                  tolerance=dict(p_value=P_TOL,moments=MOMENT_TOL,original=R_TOL),default_identical_to_normal=identical_defaults,
                  recalculated_control="P242 archived SME simulated software panel",published_UKB_MAPIT_recomputed=False)
