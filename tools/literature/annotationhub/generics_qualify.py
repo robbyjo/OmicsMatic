@@ -67,6 +67,11 @@ for (key in a[-(1:2)]) {
     assert not (bad/"sorted.rds").exists() and "Invalid integer" in (bad/"WARNINGS.md").read_text()
     receipt=dict(status="PASS",jar_sha256=sha(jar),versions=versions,typed_sort_cases=cases,reference_organism="Homo sapiens",
                  all_sorted_rds_identical=True,all_display_columns_identical=True,invalid_integer_exit=2,ensdb_sha256=sha(ensdb))
+    if "historical_uid-rds" in cases:
+        receipt["historical_trace"]=dict(
+            input_sha256=sha(reference/"historical_uid.input.rds"),
+            direct_sorted_sha256=sha(reference/"historical_uid.expected.rds"),
+            named_integers=cases["historical_uid-rds"]["length"])
     (out/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n")
 
 

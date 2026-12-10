@@ -1,6 +1,6 @@
 # Original-reference vectors and expectations for the public BiocGenerics methods.
 args <- commandArgs(trailingOnly=TRUE)
-stopifnot(length(args)==3L)
+stopifnot(length(args) %in% 3:4)
 out <- args[3]
 stopifnot(!file.exists(out), dir.create(out))
 suppressPackageStartupMessages(library(BiocGenerics))
@@ -20,13 +20,26 @@ cases <- list(
     factor=list(x=ordered(c("high","low",NA,"middle","low"),levels=c("middle","low","high")),decreasing=FALSE,placement="last"),
     runs=list(x=S4Vectors::Rle(c(4L,4L,1L,NA_integer_,3L,3L)),decreasing=TRUE,placement="last"),
     empty=list(x=integer(0),decreasing=FALSE,placement="drop"))
+if (length(args)==4L) {
+    traced <- readRDS(file.path(args[4],"input.rds"))
+    observed <- readRDS(file.path(args[4],"sorted.rds"))
+    stopifnot(is.integer(traced), identical(BiocGenerics::sort(traced),observed))
+    cases$historical_uid <- list(x=traced,decreasing=FALSE,placement="drop")
+}
 settings <- list()
 for (name in names(cases)) {
     trial <- cases[[name]]
     placement <- switch(trial$placement,drop=NA,first=FALSE,last=TRUE)
     y <- BiocGenerics::sort(trial$x,decreasing=trial$decreasing,na.last=placement)
-    saveRDS(trial$x,file.path(out,paste0(name,".input.rds")))
-    saveRDS(y,file.path(out,paste0(name,".expected.rds")))
+    input_path <- file.path(out,paste0(name,".input.rds"))
+    expected_path <- file.path(out,paste0(name,".expected.rds"))
+    if (name=="historical_uid") {
+        stopifnot(file.copy(file.path(args[4],"input.rds"),input_path),
+                  file.copy(file.path(args[4],"sorted.rds"),expected_path))
+    } else {
+        saveRDS(trial$x,input_path)
+        saveRDS(y,expected_path)
+    }
     settings[[name]] <- data.frame(case=name,decreasing=ifelse(trial$decreasing,"true","false"),
                                     placement=trial$placement,length=length(y),input_class=class(trial$x)[1],output_class=class(y)[1])
     if (name %in% c("character_ids","integer_ids","numeric")) {
