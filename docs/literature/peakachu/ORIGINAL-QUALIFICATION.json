@@ -1,0 +1,160 @@
+{
+  "jar_sha256": "e3ea162e11c12ae1149dcef40ec5e81a9572ac758f4223f273dfe1f1f3c16ce7",
+  "runtime": [
+    "component\tversion",
+    "python\t3.10.19",
+    "peakachu\t2.3",
+    "numpy\t1.23.5",
+    "scipy\t1.9.3",
+    "cooler\t0.9.3",
+    "scikit-learn\t1.1.2",
+    "joblib\t1.2.0",
+    "numba\t0.56.4",
+    "pandas\t1.5.3",
+    "h5py\t3.8.0"
+  ],
+  "map_sha256": "ebe026ce246eee5a7a9c8d26830d17badbb46497ec8aca34f280821a5d846dae",
+  "labels_sha256": "b13a4f8f1bb2d6f5819912824771d166cfb07f62f551ef31bf638734e9e0b823",
+  "official_model_sha256": "e4872336b6be101bf736c0f7f8ca5f074ed86e8eeae15a49af3059dfdd17e3d7",
+  "results": {
+    "score-weight": {
+      "rows": 4178,
+      "byte_identical": true,
+      "sha256": "13e38f3304b36f8b0482918c71ceea51470f8b0352a8a4618c56f58ea783b574"
+    },
+    "pool-weight-0.85": {
+      "rows": 486,
+      "byte_identical": true,
+      "sha256": "8de6c9a0d489feb79ec52ed361892cdf5ec4e0702de747e2a052471f0ce31f26"
+    },
+    "pool-weight-0.9": {
+      "rows": 362,
+      "byte_identical": true,
+      "sha256": "68bcd58ea659c12a61c3a90235d306c2d67e7109543aead6e5430c09807ec95e"
+    },
+    "pool-weight-0.95": {
+      "rows": 235,
+      "byte_identical": true,
+      "sha256": "46075b7074ddacbf5582ac87ab055028c7e48accd3767e62ea1f4d36371236c4"
+    },
+    "score-raw": {
+      "rows": 5232,
+      "byte_identical": true,
+      "sha256": "a8a2bd4c59c92918b0e527d34dc21646bb0f317c2d13dbebdcc0e384a4d4be75"
+    },
+    "pool-raw-0.85": {
+      "rows": 1053,
+      "byte_identical": true,
+      "sha256": "ea91d7d7f4ff97bd9c69e3ef4198adb6803ec9ef8c336f4c1e066c8a6a8655e9"
+    },
+    "pool-raw-0.9": {
+      "rows": 710,
+      "byte_identical": true,
+      "sha256": "06b4a06d4f6063cdf80b9d743cc1761a0759b73f5c7e4e47c072c1fa27dcb27d"
+    },
+    "pool-raw-0.95": {
+      "rows": 395,
+      "byte_identical": true,
+      "sha256": "1965100f7c5499eba30d76f72dd77a480e4e9ab7e6722a45f2bfed00aecc3771"
+    },
+    "depth": {
+      "rows": 6,
+      "byte_identical": true,
+      "sha256": "b423c3995a5a2c00ba65ebbad80d30a7d4dbc18f316593600ab9f3cee83ba3d3",
+      "read_depth_summary": [
+        "intra_reads\thuman_matched_reads\tsuggested_model",
+        "69073991\t1320393852\t1.4 billion"
+      ]
+    },
+    "seeded_training": {
+      "seed": 4703,
+      "nproc": 1,
+      "models_sha256": {
+        "chr19": "afee121f0207afb56668318116e4dcf0338cfbbe40630376821187ea5a3def65",
+        "chr21": "422daabb76ba3f2d3b2a620e59387e34cf50086397b73c0a4f03e6d3e17e3e54",
+        "chr22": "1c29daf83cecc6930f973188d9a964071ca0fe5844017c52afeba87fb32cb712"
+      },
+      "byte_identical": true
+    },
+    "trained_scores": {
+      "rows": 1456,
+      "byte_identical": true,
+      "sha256": "a9174a434c26d892929a84e4114a3bd87a55643d8d8b457ef792542aa81c796e"
+    },
+    "strict_score_at_one": "PASS0 with empty file and warning",
+    "unauthenticated": 2,
+    "digest-mismatch": 2,
+    "wrong-resolution": 2,
+    "missing_runtime": 3
+  },
+  "generated_qualification_sha256": "e78e0c88530fc5ae9c44f5c32774e6c7778098965977b2a89d9d6f8395dc8331",
+  "scientific_source_commit": "805970b43ad6b4eec03085fab8ab54d7131e0ddd",
+  "qualifier_commit": "7023c087d8fcc89fb1d2f3e61b9c7ff685f41be5",
+  "qualifier_driver": "tools/literature/peakachu/original_qualification.py",
+  "matrix_projection": {
+    "source": "Rao2014 GM12878 MboI Hi-C, hg19 10 kb",
+    "recipe": "tools/literature/peakachu/original_reference.py",
+    "reference_file": "ORIGINAL-REFERENCES.json",
+    "chromosomes": {
+      "chr19": {
+        "bins": 5913,
+        "stored_cis_pixels": 6962184,
+        "raw_cis_contacts": 46248909,
+        "training_bedpe_rows": 217
+      },
+      "chr21": {
+        "bins": 4813,
+        "stored_cis_pixels": 3010264,
+        "raw_cis_contacts": 21124251,
+        "training_bedpe_rows": 73
+      },
+      "chr22": {
+        "bins": 5131,
+        "stored_cis_pixels": 3285832,
+        "raw_cis_contacts": 28383493,
+        "training_bedpe_rows": 109
+      }
+    },
+    "equivalence_to_first_native_projection": {
+      "sha256": "11857ffa2a3df8c288b02e47e6cacbe271bd398a2bf66732e98e992f2f1d6a65",
+      "datasets_equal_including_nan": 11,
+      "only_root_attribute_difference": "creation-date"
+    }
+  },
+  "upstream_training_cv": {
+    "scope": "Training-set five-fold best-model selection statistic; forest features left out for one chromosome per model. The distance prior uses the full supplied label list.",
+    "chr19": {
+      "positive": 155,
+      "negative": 155,
+      "best_mcc": 0.8014477368728793
+    },
+    "chr21": {
+      "positive": 249,
+      "negative": 249,
+      "best_mcc": 0.743411035614932
+    },
+    "chr22": {
+      "positive": 212,
+      "negative": 212,
+      "best_mcc": 0.7255766010445391
+    }
+  },
+  "multiresolution_control": {
+    "chromosome": "chr21",
+    "hdf5_group": "/resolutions/10000",
+    "lower_bins": 9,
+    "upper_bins": 14,
+    "weight": "weight",
+    "minimum_prob": 0.9,
+    "rows": 473,
+    "original_and_packaged_sha256": "538e43e1208eeb2f0842379648876079ecb11f1a768e8db1bc0364ac38d41d30"
+  },
+  "installer_qualification": {
+    "source_commit": "148c2cab0481178d2f190aa5bec95d520abeaab4",
+    "fresh_private_environment": true,
+    "peakachu": "2.3",
+    "scikit_learn": "1.1.2",
+    "dependency_freeze_sha256": "0deaff735c74d4ba8bafd730f4960566a93481a32253e0e267aaa424bfbe38a6"
+  },
+  "scientific_scope": "Genuine original tool and input restoration, random-forest fitting and paired software outputs on the original public human package example. This control does not recover the unpublished original P003 model bytes or pre-pooling probabilities."
+}
