@@ -1,0 +1,35 @@
+{
+  "chromosome": "chr21",
+  "source_peak_anchored_rows": 161,
+  "source_fixed_bin_rows": 316,
+  "distinct_positive_centers": 103,
+  "outside_distance_bound_rows": 56,
+  "eligible_empty_windows": 0,
+  "positive_centers_with_controls": 83,
+  "control_pairs_across_strata": 386,
+  "seed": 30021,
+  "scope": "Peak-anchored component as proxy labels. Held-out chr21 labels were excluded from training and the distance prior.",
+  "controls": "Same separation, closest raw count within a factor of two; tie order seeded. Excludes source peak centers and published 5-kb calls within two bins. Unlabelled contacts can contain real loops.",
+  "fits": {
+    "published_transfer_model": {
+      "positive_centers_strictly_above_0_5": 75,
+      "positive_centers_at_or_above_probability": {
+        "0.8": 45,
+        "0.9": 33,
+        "0.95": 20
+      },
+      "censored_pairwise_concordance_equal_positive_weight": 0.6120481927710844,
+      "source_score_floor": "Both members get a tie when neither exceeds the scorer's 0.5 output threshold."
+    },
+    "new_chromosome_held_out_model": {
+      "positive_centers_strictly_above_0_5": 76,
+      "positive_centers_at_or_above_probability": {
+        "0.8": 50,
+        "0.9": 37,
+        "0.95": 28
+      },
+      "censored_pairwise_concordance_equal_positive_weight": 0.5913654618473895,
+      "source_score_floor": "Both members get a tie when neither exceeds the scorer's 0.5 output threshold."
+    }
+  }
+}
