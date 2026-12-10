@@ -1,3 +1,17 @@
+# FAME in the P242 marginal epistasis comparison
+
+250 papers · 601 named tools · 417 validated families (167 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 161 missing labels.
+
+P242 ran FAME as a marginal epistasis comparator in simulations and at selected UK Biobank hits. The authors specified 100 random vectors in simulations and pinned the May 7, 2024 source commit cfdd03f. Estimate additive variance separately for each annotation bin, one interaction variance for the focal SNP and selected bin, and residual variance. Generate one-bin-per-variant annotations in BIM order. The historical FAME executable prints signed variance components and standard errors. Table S12 gives 10 finite FAME P values and one missing value across 11 selected hits. The full individual-level UK Biobank run requires authorized inputs.
+
+**Warnings and required actions**
+
+Supply complete genotypes for native fits, retain the same BIM order for annotations, and check the zero-based bin index. For a seeded comparison, supply identical random probes. Review undefined estimates. For SKIP3, restore the named executable. For FAIL2, inspect WARNINGS.md and correct the input before retrying in a new directory.
+
+[Command and comparison results](../../literature/fame/PAPERS.md)
+
+---
+
 # Sparse marginal epistasis in P242
 
 250 papers · 601 named tools · 416 validated families (166 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 162 missing labels.

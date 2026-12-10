@@ -1,3 +1,17 @@
+# FAME in the P242 marginal epistasis comparison
+
+250 papers · 601 named tools · 417 validated families (167 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 161 missing labels.
+
+P242 ran FAME as a marginal epistasis comparator in simulations and at selected UK Biobank hits. The authors specified 100 random vectors in simulations and pinned the May 7, 2024 source commit cfdd03f. Estimate additive variance separately for each annotation bin, one interaction variance for the focal SNP and selected bin, and residual variance. Generate one-bin-per-variant annotations in BIM order. The historical FAME executable prints signed variance components and standard errors. Table S12 gives 10 finite FAME P values and one missing value across 11 selected hits. The full individual-level UK Biobank run requires authorized inputs.
+
+**Warnings and required actions**
+
+Supply complete genotypes for native fits, retain the same BIM order for annotations, and check the zero-based bin index. For a seeded comparison, supply identical random probes. Review undefined estimates. For SKIP3, restore the named executable. For FAIL2, inspect WARNINGS.md and correct the input before retrying in a new directory.
+
+[Command and comparison results](../../literature/fame/PAPERS.md)
+
+---
+
 # Sparse marginal epistasis in P242
 
 250 papers · 601 named tools · 416 validated families (166 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 162 missing labels.
@@ -4260,7 +4274,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | EWCE | 1 | native-subset-validated | EWCE compares the summed cell-type specificity of a target gene list with the same sum in size-matched random lists. Native Java tests a prepared specificity matrix and applies BH across factors and cell types in each stage, dataset and region. The original R adapter performs species mapping, length/GC-matched or cell-type-conditional sampling and returns its complete bootstrap object. |
 | ExpansionHunter | 1 | upstream-adapter-validated | ExpansionHunter genotypes known repeats and nearby small variants from aligned reads and a locus catalog. The original 5.0.0 release supplies graph-based genotyping. Three native Java commands review existing JSON or VCF genotypes, estimate neighboring small-variant genotypes from read counts and summarize repeat-class counts. |
 | ExpansionHunter Denovo | 1 | upstream-adapter-validated | ExpansionHunter Denovo discovers repeat expansions from short-read alignments. Its original 0.9.0 profiler and merger generate cohort profiles. Six native Java commands compare case and control locus or motif counts, score outliers, intersect approximate candidates with shared identity-by-descent intervals and match calls to assembly truth. |
-| FAME | 1 | missing | The epistasis model and stochastic estimators/trace reuse require independent scientific validation; no substitute ordinary interaction regression. |
+| FAME | 1 | native-subset-validated | Estimate additive variance separately for each annotation bin, one interaction variance for the focal SNP and selected bin, and residual variance. Generate one-bin-per-variant annotations in BIM order. |
 | fastGWA | 1 | validated-family-alias | Binary fastGWA-GLMM through GCTA 1.94.1 gcta-tools / FASTGWA_BINARY. Direct and loaded association tests agreed for 4,096 variants per platform. P140’s exact historical executable is unresolved. |
 | FASTX-Toolkit | 1 | native-subset-validated | Native fixed-span FASTQ trimming with one-based inclusive positions, matching clipped qualities and synchronized paired filtering; post-adapter stage; independent actual Cutadapt reference fixtures; other FASTX programs/FASTA/Phred64 not implemented |
 | FAVOR | 1 | upstream-adapter-validated | Original pinned FAVORannotator offline CSV-to-aGDS annotation through favor-annotate,with complete native VCF/join/GDS/scalar/command-ledger audits and explicit audited scalar export. Linux x86_64 private R4.4.3/Java21/xsv profile;variant-only or explicit diploid GT on one autosome,ordered multi-shard local CSVs,declared builds and complete capacities. Repository preparation helper verifies the pinned software/archive and creates a new host fingerprint;fresh original/native two-mode scientific health is mandatory. Missing/forbidden/changed prelaunch dependencies skip3;input,execution,capacity and post-launch integrity failures fail2 with retained diagnostics and required recovery. Original full-table export remains unsupported;use values.tsv,cell-states.tsv and canonical/class/unit provenance. No database acquisition,new score computation,cloud/SQL/website,other ploidy or historical full-paper parity. P130 jointly describes FUMA/FAVOR and separately MAGMA;do not assign every gene/enrichment step to this adapter. Read FAVOR_WORKFLOW.md,favor-validation.json and favor-role-coverage.json. |

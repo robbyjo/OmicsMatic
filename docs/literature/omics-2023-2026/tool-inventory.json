@@ -42045,17 +42045,46 @@
     "name": "FAME",
     "pattern": "(?<![A-Za-z0-9_])(?-i:FAME)(?![A-Za-z0-9_])",
     "role": "Fast marginal epistasis testing with stochastic variance-component estimates",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The epistasis model and stochastic estimators/trace reuse require independent scientific validation; no substitute ordinary interaction regression.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/FameCli.java",
+    "coverage_note": "Estimate additive variance separately for each annotation bin, one interaction variance for the focal SNP and selected bin, and residual variance. Generate one-bin-per-variant annotations in BIM order.",
     "paper_count": 1,
     "papers": [
       "P242"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The epistasis model and stochastic estimators/trace reuse require independent scientific validation; no substitute ordinary interaction regression.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/FameCli.java",
+    "implementation_scope": "Estimate additive variance separately for each annotation bin, one interaction variance for the focal SNP and selected bin, and residual variance. Generate one-bin-per-variant annotations in BIM order.",
+    "validation_note": "Supply complete genotypes for native fits, retain the same BIM order for annotations, and check the zero-based bin index. For a seeded comparison, supply identical random probes. Review undefined estimates. For SKIP3, restore the named executable. For FAIL2, inspect WARNINGS.md and correct the input before retrying in a new directory.",
+    "superseded_coverage_notes": [
+      "The epistasis model and stochastic estimators/trace reuse require independent scientific validation; no substitute ordinary interaction regression."
+    ],
+    "public_commands": [
+      "fame fit",
+      "fame annotations",
+      "fame fit-original"
+    ],
+    "native_commands": [
+      "fame fit",
+      "fame annotations"
+    ],
+    "upstream_commands": [
+      "fame fit-original"
+    ],
+    "current_qualification": "docs/literature/fame/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/fame/PAPERS.md",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/fame/STUDY-SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P242": "P242 ran FAME as a marginal epistasis comparator in simulations and at selected UK Biobank hits. The authors specified 100 random vectors in simulations and pinned the May 7, 2024 source commit cfdd03f."
+    },
+    "study_validation_note": "The historical FAME executable prints signed variance components and standard errors. Table S12 gives 10 finite FAME P values and one missing value across 11 selected hits. The full individual-level UK Biobank run requires authorized inputs.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "mvmapit",

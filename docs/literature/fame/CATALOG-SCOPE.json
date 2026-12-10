@@ -1,0 +1,73 @@
+{
+  "study": "c7ba455432f1d98bb51c1ebceb76f11ea3d79b4d",
+  "jar_sha256": "0ff421284371003d5a9827d84bdf706b330d37d40369528dff5a4dc7b12e6d9b",
+  "evidence_sha256": {
+    "docs/literature/fame/BUILD-FINAL.json": "85dc647d312baf7eb248018e2598f0e3714aac1b19b1e9e39721c0deaa400308",
+    "docs/literature/fame/STUDY-SOURCE-ROLES.json": "77da5a847c4adc88164c90c0ca90a5a2efe60aefbaddbd57e8116098eb738d99",
+    "docs/literature/fame/STUDY-REPORTED.json": "1a6bdcd02c4145bd9c11327e127f5bce0c12002ac7164ab39f71cb9858dcc4ef",
+    "docs/literature/fame/STUDY-REFERENCES.json": "c8829c599db643c38efc29c7bf21b6620664fa65a2db0fc43bf7e11de4c45c31",
+    "docs/literature/fame/ORIGINAL-REFERENCES.json": "47e05bb9be425e393dd2d397643257bdea7195cfa8a8bab651e058f0e86d4140",
+    "docs/literature/fame/ORIGINAL-INSTALLER.json": "f17f1fcf404825f98b870f5de0f14776d3df264a622455417cbbfddd19809814",
+    "docs/literature/fame/STUDY-PANELS.json": "23f27b1b2db5c7d997981bec4fbd3c2df6edac0b24dfc5e309045faf1bbf71a6",
+    "docs/literature/fame/ANNOTATION-QUALIFICATION.json": "03582a2a0f7fb49007f20434a9baba1cfa7071eead6ba8dabf91b43814dc0060",
+    "docs/literature/fame/NATIVE-QUALIFICATION.json": "13b767144ece99e4975159e3e067d033c68c8f975a611581bc540796c896ac9c",
+    "docs/literature/fame/ORIGINAL-QUALIFICATION.json": "5e463943d5296c8f38cd0bcdff92090ca837ac132e818a913d967aed6bd1685c",
+    "docs/literature/fame/STUDY-QUALIFICATION.json": "a1ed9d88fc9f9227a2939b24ba4a35b5aed49c806683623cd602039b0ff551a4",
+    "docs/literature/fame/STUDY-COMPONENTS.tsv": "4dd25529555d9c86abd07117f8223689e5f0509e3b39a03a3f1f8e66d2e6f12a"
+  },
+  "paper_reported_commit": "cfdd03f241400ff9dc045370540204013d65fb99",
+  "historical_ukb_rerun": false,
+  "study_variant_results": 154,
+  "validated_runtime_versions": [
+    "cfdd03f",
+    "1.0.0"
+  ],
+  "study_component_rows": 503,
+  "scientific_scope": "Annotation-partitioned focal marginal epistasis, signed variance components and analytic standard errors. Native exact moments, source-matched Gaussian projections and the original runtime were qualified on simulation and measured mouse genotypes. Table S12 reports ten finite FAME P values and one missing value in the UK Biobank comparison; its individual-level fits were not rerun. The archived genomewide summaries belong to SME.",
+  "status": "PASS",
+  "previous_catalog": "89df387d7130a98f7b76b7a841c5640050e48ea4",
+  "counts": {
+    "papers": 250,
+    "named_labels": 601,
+    "provider_definitions": 642,
+    "observations": 3077,
+    "reviewed_uses": 3077,
+    "pending_uses": 0,
+    "scoped_families": 417,
+    "native": 167,
+    "upstream": 250,
+    "missing_labels": 161,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P242"
+  ],
+  "new_observations": 0,
+  "native_commands": [
+    "fame fit",
+    "fame annotations"
+  ],
+  "upstream_commands": [
+    "fame fit-original"
+  ],
+  "public_commands": [
+    "fame fit",
+    "fame annotations",
+    "fame fit-original"
+  ],
+  "previous_status": "missing",
+  "implementation_status": "native-subset-validated",
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "implementation_scope": "Estimate additive variance separately for each annotation bin, one interaction variance for the focal SNP and selected bin, and residual variance. Generate one-bin-per-variant annotations in BIM order.",
+  "required_actions": "Supply complete genotypes for native fits, retain the same BIM order for annotations, and check the zero-based bin index. For a seeded comparison, supply identical random probes. Review undefined estimates. For SKIP3, restore the named executable. For FAIL2, inspect WARNINGS.md and correct the input before retrying in a new directory.",
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 149
+  }
+}
