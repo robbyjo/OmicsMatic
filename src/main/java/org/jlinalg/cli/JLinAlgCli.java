@@ -503,6 +503,8 @@ public final class JLinAlgCli {
             return SeabornCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bwa-meth"))
             return BwaMethCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("kernelshap"))
+            return KernelShapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("fame"))
             return FameCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sme"))
@@ -1091,6 +1093,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar seaborn --help
               java -jar omicsmatic-<version>.jar bwa-meth --help
               java -jar omicsmatic-<version>.jar gwas-sumstats-harmoniser --help
+              java -jar omicsmatic-<version>.jar kernelshap --help
               java -jar omicsmatic-<version>.jar fame --help
               java -jar omicsmatic-<version>.jar sme --help
               java -jar omicsmatic-<version>.jar mvmapit --help

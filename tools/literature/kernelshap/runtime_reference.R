@@ -65,3 +65,16 @@ reference("auto-link",model,score,"auto")
 reference("standard-glm",simple,glm_pred,"exact",c("age","parity","induced","spontaneous"))
 reference("one-feature",0,multi,"exact","age")
 put(data.frame(feature=c("(Intercept)","age"),t1=c(.3,.14),t2=c(-.7,-.08)),file.path(root,"one-feature.coef.tsv"))
+
+# Six features and m=12 can draw a singular weighted design in the unmodified package.
+features6 <- names(dat)[1:6]
+sx <- dat[,features6,drop=FALSE]; sb <- bg[,features6,drop=FALSE]
+writeX(sx,file.path(root,"singular.data.tsv"));writeX(sb,file.path(root,"singular.bg.tsv"))
+put(data.frame(feature=c("(Intercept)",features6),risk=c(0,rep(.1,6))),file.path(root,"singular.coef.tsv"))
+failure <- tryCatch({
+  kernelshap::kernelshap(1,X=sx,bg_X=sb,pred_fun=function(object,newdata)plogis(.1*rowSums(newdata)),
+    exact=FALSE,hybrid_degree=0L,m=12L,max_iter=2L,seed=42L,verbose=FALSE)
+  NA_character_
+},error=conditionMessage)
+stopifnot(!is.na(failure),grepl("singular",failure,ignore.case=TRUE))
+writeLines(failure,file.path(root,"singular-error.txt"))
