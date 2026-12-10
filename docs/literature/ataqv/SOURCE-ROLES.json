@@ -1,0 +1,52 @@
+{
+  "frozen_papers": 250,
+  "direct_uses": 1,
+  "literal_mentions": [
+    {
+      "paper": "P187",
+      "named_JATS_paragraphs": [
+        16
+      ],
+      "references": 1
+    }
+  ],
+  "papers": {
+    "P187": {
+      "pmcid": "PMC12805840",
+      "doi": "10.1016/j.ajhg.2025.11.009",
+      "primary": {
+        "jats_p_zero_based": 16,
+        "sha256": "0074612cc7a74564dbf53627ccae7292e6898d80a8b2e4160be83765d942b3de",
+        "role": "ataqv 1.0.0 pseudobulk read overlap and TSS enrichment",
+        "catalog_paragraph_index": 12,
+        "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Cell-type accessible chromatin regions)"
+      },
+      "source_xml_sha256": "7dbc798c9834346d9395498d85b3c5d4885248e7f15eb34d3c77ccc41fe234e5",
+      "related_method_roles": [
+        {
+          "jats_p_zero_based": 13,
+          "sha256": "66ad752287436eeac0f813bac283eddaaef306ff716fb0ed3f164c90568d9212",
+          "role": "Signac single-nucleus filtering with bulk liver peaks and EnsDb.Hsapiens.v86"
+        },
+        {
+          "jats_p_zero_based": 16,
+          "sha256": "0074612cc7a74564dbf53627ccae7292e6898d80a8b2e4160be83765d942b3de",
+          "role": "ataqv 1.0.0 pseudobulk read overlap and TSS enrichment"
+        },
+        {
+          "jats_p_zero_based": 22,
+          "sha256": "45cd41caa4c044909016b52cd2262f086615e118d7fdefd3ef3579494d047f3d",
+          "role": "Downstream FastQTL caQTL covariate selection including TSS enrichment"
+        }
+      ],
+      "reported_version": "1.0.0",
+      "organism": "Homo sapiens",
+      "article_role": "QC of combined single-nucleus ATAC alignments for each donor and liver cell type. The paper names TSS enrichment and percentage of reads overlapping peaks."
+    }
+  },
+  "analysis_inputs": {
+    "filtered_BAM": "Paired, properly mapped, primary nuclear records, MAPQ >=30; unmapped, mate-unmapped, secondary, supplementary and duplicate records removed.",
+    "peaks": "MACS2 across donor-merged alignments by cell type, then ENCODE exclusion blacklist removal.",
+    "historical_unknowns": "The paper does not identify the precise pseudobulk ataqv TSS file, enrichment window, aggregation of read groups, invocation, or raw per-library ataqv JSON."
+  }
+}
