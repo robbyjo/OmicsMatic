@@ -1,0 +1,706 @@
+{
+  "status": "MEASURED",
+  "source": "Griffith Lab 2024 public pooled human reference RNA course results",
+  "samples": 6,
+  "design": "three UHR and three HBR; original type covariate, default factor order HBR,UHR",
+  "filter": "Rebuild object after transcript sample variance >1 before the second stattest, then keep nominal P<0.05.",
+  "scope": "Two independent upstream R releases, matched by feature identifier. All missing cells retained in audit.",
+  "cases": {
+    "UHR_vs_HBR_gene_results.tsv": {
+      "2.36.0": {
+        "reference_rows": 1410,
+        "observed_rows": 1410,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 1410,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 1410,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 1301,
+            "within_scaled_1e10": 1410,
+            "max_abs_difference": 1.000444171950221e-10,
+            "max_scaled_difference": 9.070481412547891e-15
+          },
+          "pval": {
+            "finite_pairs": 884,
+            "shared_nonfinite": 526,
+            "missing_disagreements": 0,
+            "identical": 884,
+            "within_scaled_1e10": 884,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 884,
+            "shared_nonfinite": 526,
+            "missing_disagreements": 0,
+            "identical": 884,
+            "within_scaled_1e10": 884,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "2.46.0": {
+        "reference_rows": 1410,
+        "observed_rows": 1410,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 1410,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 1410,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 1301,
+            "within_scaled_1e10": 1410,
+            "max_abs_difference": 1.000444171950221e-10,
+            "max_scaled_difference": 9.070481412547891e-15
+          },
+          "pval": {
+            "finite_pairs": 884,
+            "shared_nonfinite": 526,
+            "missing_disagreements": 0,
+            "identical": 884,
+            "within_scaled_1e10": 884,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 884,
+            "shared_nonfinite": 526,
+            "missing_disagreements": 0,
+            "identical": 884,
+            "within_scaled_1e10": 884,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "r_release_pair": {
+        "reference_rows": 1410,
+        "observed_rows": 1410,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 1410,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 1410,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 1410,
+            "within_scaled_1e10": 1410,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "pval": {
+            "finite_pairs": 884,
+            "shared_nonfinite": 526,
+            "missing_disagreements": 0,
+            "identical": 884,
+            "within_scaled_1e10": 884,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 884,
+            "shared_nonfinite": 526,
+            "missing_disagreements": 0,
+            "identical": 884,
+            "within_scaled_1e10": 884,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      }
+    },
+    "UHR_vs_HBR_gene_results_filtered.tsv": {
+      "2.36.0": {
+        "reference_rows": 830,
+        "observed_rows": 830,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 830,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 830,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 699,
+            "within_scaled_1e10": 830,
+            "max_abs_difference": 9.822542779147625e-11,
+            "max_scaled_difference": 9.788401374321261e-15
+          },
+          "pval": {
+            "finite_pairs": 830,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 830,
+            "within_scaled_1e10": 830,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 830,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 830,
+            "within_scaled_1e10": 830,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "2.46.0": {
+        "reference_rows": 830,
+        "observed_rows": 830,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 830,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 830,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 699,
+            "within_scaled_1e10": 830,
+            "max_abs_difference": 9.822542779147625e-11,
+            "max_scaled_difference": 9.788401374321261e-15
+          },
+          "pval": {
+            "finite_pairs": 830,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 830,
+            "within_scaled_1e10": 830,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 830,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 830,
+            "within_scaled_1e10": 830,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "r_release_pair": {
+        "reference_rows": 830,
+        "observed_rows": 830,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 830,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 830,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 830,
+            "within_scaled_1e10": 830,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "pval": {
+            "finite_pairs": 830,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 830,
+            "within_scaled_1e10": 830,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 830,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 830,
+            "within_scaled_1e10": 830,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      }
+    },
+    "UHR_vs_HBR_gene_results_sig.tsv": {
+      "2.36.0": {
+        "reference_rows": 314,
+        "observed_rows": 314,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 314,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 314,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 246,
+            "within_scaled_1e10": 314,
+            "max_abs_difference": 9.822542779147625e-11,
+            "max_scaled_difference": 9.788401374321261e-15
+          },
+          "pval": {
+            "finite_pairs": 314,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 314,
+            "within_scaled_1e10": 314,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 314,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 314,
+            "within_scaled_1e10": 314,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "2.46.0": {
+        "reference_rows": 314,
+        "observed_rows": 314,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 314,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 314,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 246,
+            "within_scaled_1e10": 314,
+            "max_abs_difference": 9.822542779147625e-11,
+            "max_scaled_difference": 9.788401374321261e-15
+          },
+          "pval": {
+            "finite_pairs": 314,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 314,
+            "within_scaled_1e10": 314,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 314,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 314,
+            "within_scaled_1e10": 314,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "r_release_pair": {
+        "reference_rows": 314,
+        "observed_rows": 314,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 314,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 314,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 314,
+            "within_scaled_1e10": 314,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "pval": {
+            "finite_pairs": 314,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 314,
+            "within_scaled_1e10": 314,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 314,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 314,
+            "within_scaled_1e10": 314,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      }
+    },
+    "UHR_vs_HBR_transcript_results.tsv": {
+      "2.36.0": {
+        "reference_rows": 4564,
+        "observed_rows": 4564,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 4564,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 4564,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 3312,
+            "within_scaled_1e10": 4564,
+            "max_abs_difference": 1.964508555829525e-10,
+            "max_scaled_difference": 9.973713348989379e-15
+          },
+          "pval": {
+            "finite_pairs": 3151,
+            "shared_nonfinite": 1413,
+            "missing_disagreements": 0,
+            "identical": 3150,
+            "within_scaled_1e10": 3151,
+            "max_abs_difference": 1.9984014443252818e-15,
+            "max_scaled_difference": 1.9984014443252818e-15
+          },
+          "qval": {
+            "finite_pairs": 3151,
+            "shared_nonfinite": 1413,
+            "missing_disagreements": 0,
+            "identical": 3151,
+            "within_scaled_1e10": 3151,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "2.46.0": {
+        "reference_rows": 4564,
+        "observed_rows": 4564,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 4564,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 4564,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 3312,
+            "within_scaled_1e10": 4564,
+            "max_abs_difference": 1.964508555829525e-10,
+            "max_scaled_difference": 9.973713348989379e-15
+          },
+          "pval": {
+            "finite_pairs": 3151,
+            "shared_nonfinite": 1413,
+            "missing_disagreements": 0,
+            "identical": 3150,
+            "within_scaled_1e10": 3151,
+            "max_abs_difference": 1.9984014443252818e-15,
+            "max_scaled_difference": 1.9984014443252818e-15
+          },
+          "qval": {
+            "finite_pairs": 3151,
+            "shared_nonfinite": 1413,
+            "missing_disagreements": 0,
+            "identical": 3151,
+            "within_scaled_1e10": 3151,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "r_release_pair": {
+        "reference_rows": 4564,
+        "observed_rows": 4564,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 4564,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 4564,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 4564,
+            "within_scaled_1e10": 4564,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "pval": {
+            "finite_pairs": 3151,
+            "shared_nonfinite": 1413,
+            "missing_disagreements": 0,
+            "identical": 3151,
+            "within_scaled_1e10": 3151,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 3151,
+            "shared_nonfinite": 1413,
+            "missing_disagreements": 0,
+            "identical": 3151,
+            "within_scaled_1e10": 3151,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      }
+    },
+    "UHR_vs_HBR_transcript_results_filtered.tsv": {
+      "2.36.0": {
+        "reference_rows": 2924,
+        "observed_rows": 2924,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 2924,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 2924,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 2049,
+            "within_scaled_1e10": 2924,
+            "max_abs_difference": 1.0186340659856796e-10,
+            "max_scaled_difference": 9.911370469940155e-15
+          },
+          "pval": {
+            "finite_pairs": 2924,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 2923,
+            "within_scaled_1e10": 2924,
+            "max_abs_difference": 9.992007221626409e-16,
+            "max_scaled_difference": 9.992007221626409e-16
+          },
+          "qval": {
+            "finite_pairs": 2924,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 2924,
+            "within_scaled_1e10": 2924,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "2.46.0": {
+        "reference_rows": 2924,
+        "observed_rows": 2924,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 2924,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 2924,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 2049,
+            "within_scaled_1e10": 2924,
+            "max_abs_difference": 1.0186340659856796e-10,
+            "max_scaled_difference": 9.911370469940155e-15
+          },
+          "pval": {
+            "finite_pairs": 2924,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 2923,
+            "within_scaled_1e10": 2924,
+            "max_abs_difference": 9.992007221626409e-16,
+            "max_scaled_difference": 9.992007221626409e-16
+          },
+          "qval": {
+            "finite_pairs": 2924,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 2924,
+            "within_scaled_1e10": 2924,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "r_release_pair": {
+        "reference_rows": 2924,
+        "observed_rows": 2924,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 2924,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 2924,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 2924,
+            "within_scaled_1e10": 2924,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "pval": {
+            "finite_pairs": 2924,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 2924,
+            "within_scaled_1e10": 2924,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 2924,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 2924,
+            "within_scaled_1e10": 2924,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      }
+    },
+    "UHR_vs_HBR_transcript_results_sig.tsv": {
+      "2.36.0": {
+        "reference_rows": 443,
+        "observed_rows": 443,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 443,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 443,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 294,
+            "within_scaled_1e10": 443,
+            "max_abs_difference": 1.0186340659856796e-10,
+            "max_scaled_difference": 8.503534085600275e-15
+          },
+          "pval": {
+            "finite_pairs": 443,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 443,
+            "within_scaled_1e10": 443,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 443,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 443,
+            "within_scaled_1e10": 443,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "2.46.0": {
+        "reference_rows": 443,
+        "observed_rows": 443,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 443,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 443,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 294,
+            "within_scaled_1e10": 443,
+            "max_abs_difference": 1.0186340659856796e-10,
+            "max_scaled_difference": 8.503534085600275e-15
+          },
+          "pval": {
+            "finite_pairs": 443,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 443,
+            "within_scaled_1e10": 443,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 443,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 443,
+            "within_scaled_1e10": 443,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      },
+      "r_release_pair": {
+        "reference_rows": 443,
+        "observed_rows": 443,
+        "reference_only": 0,
+        "observed_only": 0,
+        "shared_rows": 443,
+        "statistics": {
+          "fc": {
+            "finite_pairs": 443,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 443,
+            "within_scaled_1e10": 443,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "pval": {
+            "finite_pairs": 443,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 443,
+            "within_scaled_1e10": 443,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          },
+          "qval": {
+            "finite_pairs": 443,
+            "shared_nonfinite": 0,
+            "missing_disagreements": 0,
+            "identical": 443,
+            "within_scaled_1e10": 443,
+            "max_abs_difference": 0.0,
+            "max_scaled_difference": 0.0
+          }
+        },
+        "nominal_decision_mismatches": 0,
+        "fdr_decision_mismatches": 0
+      }
+    }
+  }
+}

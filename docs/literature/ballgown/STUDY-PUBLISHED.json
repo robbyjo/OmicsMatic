@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "scope": "Descriptive comparison of already released expression tables; these TPM columns are outside Ballgown\u2019s reported role.",
+  "source_objects": [
+    {
+      "file": "mmc2.xlsx",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339655.1/mmc2.xlsx",
+      "bytes": 6410861,
+      "sha256": "5c2e1da55f2c1ea052983061f8935cfae893732fedc6f5986cdc5ba1f47146da"
+    },
+    {
+      "file": "geo.tar",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE272nnn/GSE272900/suppl/GSE272900_RAW.tar",
+      "bytes": 8058880,
+      "sha256": "3accd0e73af7eeb0593ff7cd56f11c58b5cbf10d62cc66a2d6a8fdc88dd1ffc6"
+    },
+    {
+      "file": "family.soft.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE272nnn/GSE272900/soft/GSE272900_family.soft.gz",
+      "bytes": 3904,
+      "sha256": "b8bb9d5e515566115fb6a66fd836344a1d2ab404058ab51f27b87aea4079c3f1"
+    }
+  ],
+  "samples": 16,
+  "sample_key": "GEO title day and replicate joined to workbook column, removing spaces",
+  "caption_discrepancy": "The S16 prose says day 21; its column headings and GEO titles both say day 20.",
+  "source_schema": "Name, Length, EffectiveLength, TPM, NumReads; 16 submitter Salmon gene tables. No Ballgown ctab files.",
+  "workbook_genes": 33815,
+  "distinct_geo_names": 35940,
+  "geo_rows_by_sample": [
+    35940
+  ],
+  "unique_matched_symbols": 27728,
+  "workbook_rows_missing_symbol": 238,
+  "workbook_rows_with_ambiguous_symbol": 3091,
+  "workbook_rows_without_geo_unique_symbol": 2758,
+  "unmodified_ensembl_ids_matching_geo": 0,
+  "compared_tpm_values": 443648,
+  "comparisons_nonzero_in_either_source": 250583,
+  "tpm_agreement_by_absolute_tolerance": {
+    "0": 262008,
+    "5e-07": 262008,
+    "1e-05": 345108,
+    "0.0005": 441610,
+    "0.005": 443093,
+    "0.05": 443284,
+    "0.5": 443356
+  },
+  "no_remapping_or_imputation": true
+}
