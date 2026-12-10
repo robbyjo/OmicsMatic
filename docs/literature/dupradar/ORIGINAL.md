@@ -31,6 +31,23 @@ The original package runs four featureCounts passes, independently toggling incl
 
 ## Validation and recovery
 
-Both original releases assigned 4,913 multi-mapping-inclusive counts and 130 unique counts under the unstranded setting on the package's duplicate-marked human GM12878 BAM with its six-gene chromosome 1 annotation. Their corresponding duplicate counts were 2,070 and 45. All four original featureCounts summaries gave a mapped denominator of 6,198. The unstranded original glm used three expressed genes, with intercept −6.06521884 and slope 4.18594017. The package returned exponentiated values of 0.00232225 and 65.7552931. Reverse strandedness assigned only two multi-mapping-inclusive counts and zero unique counts. Both original programs then returned an unestimable fit and failed to draw the density plot. These results demonstrate why the library's actual strandedness matters. The separate direct reference driver checks all four count configurations and original fit/plot outcomes. [Reference driver](../../../tools/literature/dupradar/original_direct.R) · [Packaged comparison](../../../tools/literature/dupradar/original_qualify.py) · [Results](ORIGINAL-QUALIFICATION.json)
+Both original releases assigned 4,913 multi-mapping-inclusive counts and 130 unique counts under the unstranded setting on the package's duplicate-marked human GM12878 BAM with its six-gene chromosome 1 annotation. Their corresponding duplicate counts were 2,070 and 45. All four original featureCounts summaries gave a mapped denominator of 6,198. The unstranded original glm used three expressed genes, with intercept −6.06521884 and slope 4.18594017. The package returned exponentiated values of 0.00232225 and 65.7552931. Reverse strandedness assigned only two multi-mapping-inclusive counts and zero unique counts. Both original programs then returned an unestimable fit and failed to draw the density plot. These results demonstrate why the library's actual strandedness matters. The separate direct reference driver checks all four count configurations and original fit/plot outcomes. [Reference driver](../../../tools/literature/dupradar/original_direct.R) · [Packaged comparison](../../../tools/literature/dupradar/original_qualify.py) · [First package results](ORIGINAL-QUALIFICATION.json) · [Final package results](ORIGINAL-FINAL.json)
+
+To replay the independent comparisons, install both package pairs, then run the following from the project checkout. The six direct result directories also contain the four featureCounts assignment summaries and mapped denominators.
+
+```bash
+for edition in current historical; do
+  lib="$(realpath "./dupradar-$edition")"
+  ext="$lib/dupRadar/extdata"
+  for strand in 0 1 2; do
+    R_LIBS_USER="$lib" Rscript --vanilla tools/literature/dupradar/original_direct.R \
+      "$ext"/wgEncodeCaltechRnaSeqGm12878R1x75dAlignsRep2V2_duprm.bam "$ext/genes.gtf" \
+      "$strand" false "direct/$edition-s$strand"
+  done
+done
+python3 tools/literature/dupradar/original_qualify.py --jar omicsmatic.jar \
+  --reference direct --current-lib ./dupradar-current --historical-lib ./dupradar-historical \
+  --out original-comparison
+```
 
 **SKIP3** identifies unavailable BAM/GTF inputs, R or a matched package library. Follow the action in `WARNINGS.md`, install or restore the indicated prerequisite, and retry with a new output directory. **FAIL2** covers malformed BAM/GTF, incompatible options, failed original counting, and a requested fit or plot the data cannot support. For an unestimable fit or plot, omit the optional switch to retain the original counts, check the library's strand and pairing settings, and examine how many genes have positive unique-read RPK. A count-only run with no assigned reads records a warning. A run with no duplicate-marked reads contributing to assigned genes also warns because removing duplicates before input can produce that pattern.

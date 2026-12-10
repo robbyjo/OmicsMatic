@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-10T07:29:40.968011+00:00",
+  "exact_object": "gs://fhs-data/joehanes/omicsmatic/references/dupradar/hela-control-chr14-v1/source-inputs.zip#1796887761119211",
+  "bytes": 161892036,
+  "sha256": "b83baac564d2f3e254f43a19e086cad56fb966b10e57236a8cb049405aea3626",
+  "crc32c": "2uZ7WQ==",
+  "complete_generation_readback": true,
+  "verified_members": {
+    "ERR127306.bam": {
+      "sha256": "3fda44ba3d7b898583dad1022b167dd246c674582c76b7be67e7997b6a2d0507",
+      "bytes": 38359360
+    },
+    "ERR127307.bam": {
+      "sha256": "7e2bc2b8be21733b8a30e5650e0363d776cbb09e7b218a33aafbcecf176297b0",
+      "bytes": 42205037
+    },
+    "ERR127308.bam": {
+      "sha256": "51871aadb618935b6b7ee1e05c3f46f4a465b120d22188247cc4fa7cad62a076",
+      "bytes": 41925953
+    },
+    "ERR127309.bam": {
+      "sha256": "ac7a994bdf864e51791334e5490202b96524d5cf3f97ba2ff5ce712617750896",
+      "bytes": 37930531
+    },
+    "chr14.gtf": {
+      "sha256": "51197fbf523448dbc4385a6ebdf3b2084e212551b707e3441e0090b047666269",
+      "bytes": 42731990
+    },
+    "E-MTAB-1147.sdrf.txt": {
+      "sha256": "f81fc15823291651a916f9281c7567e537006cd860ce1e86f7d5854b41f2f260",
+      "bytes": 8963
+    }
+  },
+  "original_public_sources": {
+    "RNAseqData.HNRNPC.bam.chr14_0.44.0.tar.gz": {
+      "url": "https://bioconductor.org/packages/3.20/data/experiment/src/contrib/RNAseqData.HNRNPC.bam.chr14_0.44.0.tar.gz",
+      "sha256": "7d71105d04231c22f75d15aca90cf6d35c1b9ee2e45365396275ecb5503a19fa",
+      "bytes": 348683563
+    },
+    "gencode.v19.annotation.gtf.gz": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.annotation.gtf.gz",
+      "sha256": "9909e8123a40eca090c3f8e501633f7cc65cd6c4adb83b95009745eca3564d70",
+      "bytes": 37991892
+    },
+    "picard-3.2.0.jar": {
+      "url": "https://github.com/broadinstitute/picard/releases/download/3.2.0/picard.jar",
+      "sha256": "e258fa2e3f5fa61cd6799ec8e073f49a95fbdceaf163d8a60971b2619b86fa41",
+      "bytes": 63043881
+    },
+    "E-MTAB-1147.sdrf.txt": {
+      "url": "https://www.ebi.ac.uk/biostudies/files/E-MTAB-1147/E-MTAB-1147.sdrf.txt",
+      "sha256": "f81fc15823291651a916f9281c7567e537006cd860ce1e86f7d5854b41f2f260",
+      "bytes": 8963
+    }
+  },
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/dupradar/hela-control-chr14-v1/source-inputs.zip#1796887761119211",
+    "source-inputs.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "source-inputs.zip",
+    "."
+  ],
+  "scope": "Original chromosome-14 alignments from four public HeLa control lanes, the coordinate-matched GENCODE v19 subset and original SDRF. The source BAMs have zero duplicate flags. No managed-access osteoarthritis data entered this benchmark.",
+  "scientific_recovery": "Run study_inputs.py to reproduce per-lane Picard duplicate marking. The whole GENCODE and Bioconductor source archives can be restored using their URLs and SHA256 in STUDY-INPUTS.json."
+}

@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "scope": "Public hg19 TopHat2 chromosome-14 subsets of four control lanes from two HeLa biological replicates (E-MTAB-1147). Picard 3.2.0 provided duplicate flags independently of dupRadar.",
+  "sources": {
+    "RNAseqData.HNRNPC.bam.chr14_0.44.0.tar.gz": {
+      "url": "https://bioconductor.org/packages/3.20/data/experiment/src/contrib/RNAseqData.HNRNPC.bam.chr14_0.44.0.tar.gz",
+      "sha256": "7d71105d04231c22f75d15aca90cf6d35c1b9ee2e45365396275ecb5503a19fa",
+      "bytes": 348683563
+    },
+    "gencode.v19.annotation.gtf.gz": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.annotation.gtf.gz",
+      "sha256": "9909e8123a40eca090c3f8e501633f7cc65cd6c4adb83b95009745eca3564d70",
+      "bytes": 37991892
+    },
+    "picard-3.2.0.jar": {
+      "url": "https://github.com/broadinstitute/picard/releases/download/3.2.0/picard.jar",
+      "sha256": "e258fa2e3f5fa61cd6799ec8e073f49a95fbdceaf163d8a60971b2619b86fa41",
+      "bytes": 63043881
+    },
+    "E-MTAB-1147.sdrf.txt": {
+      "url": "https://www.ebi.ac.uk/biostudies/files/E-MTAB-1147/E-MTAB-1147.sdrf.txt",
+      "sha256": "f81fc15823291651a916f9281c7567e537006cd860ce1e86f7d5854b41f2f260",
+      "bytes": 8963
+    }
+  },
+  "gtf": {
+    "build": "GRCh37",
+    "release": "GENCODE v19, Ensembl 74",
+    "sha256": "51197fbf523448dbc4385a6ebdf3b2084e212551b707e3441e0090b047666269",
+    "exon_records": 42646,
+    "unique_exonic_gene_IDs": 2244
+  },
+  "runs": [
+    {
+      "run": "ERR127306",
+      "condition": "Control sample - Replicate 1",
+      "original_BAM_sha256": "3fda44ba3d7b898583dad1022b167dd246c674582c76b7be67e7997b6a2d0507",
+      "original_BAM_bytes": 38359360,
+      "marked_BAM_sha256": "304ca06157cd19873685ec52d3d87b24df9bf702d80890806e92ff84398e6af3",
+      "total_records": 800484,
+      "source_duplicate_flag_records": 0,
+      "optical_coordinate_status": "Unavailable in original ENA accession.ordinal QNAMEs; Picard optical clustering disabled.",
+      "newly_marked_duplicate_flag_records": 99414,
+      "marked_duplicate_flag_records": 99414,
+      "picard_report": {
+        "UNPAIRED_READS_EXAMINED": "0",
+        "READ_PAIRS_EXAMINED": "389614",
+        "UNPAIRED_READ_DUPLICATES": "0",
+        "READ_PAIR_DUPLICATES": "49707",
+        "READ_PAIR_OPTICAL_DUPLICATES": "0",
+        "PERCENT_DUPLICATION": "0.12758"
+      }
+    },
+    {
+      "run": "ERR127307",
+      "condition": "Control sample - Replicate 1",
+      "original_BAM_sha256": "7e2bc2b8be21733b8a30e5650e0363d776cbb09e7b218a33aafbcecf176297b0",
+      "original_BAM_bytes": 42205037,
+      "marked_BAM_sha256": "474b9dbcb342da0a2bfd59102603879328ef0928bcdaa6b7b4bf60ac2ff5890c",
+      "total_records": 875302,
+      "source_duplicate_flag_records": 0,
+      "optical_coordinate_status": "Unavailable in original ENA accession.ordinal QNAMEs; Picard optical clustering disabled.",
+      "newly_marked_duplicate_flag_records": 112374,
+      "marked_duplicate_flag_records": 112374,
+      "picard_report": {
+        "UNPAIRED_READS_EXAMINED": "0",
+        "READ_PAIRS_EXAMINED": "426616",
+        "UNPAIRED_READ_DUPLICATES": "0",
+        "READ_PAIR_DUPLICATES": "56187",
+        "READ_PAIR_OPTICAL_DUPLICATES": "0",
+        "PERCENT_DUPLICATION": "0.131704"
+      }
+    },
+    {
+      "run": "ERR127308",
+      "condition": "Control sample - Replicate 2",
+      "original_BAM_sha256": "51871aadb618935b6b7ee1e05c3f46f4a465b120d22188247cc4fa7cad62a076",
+      "original_BAM_bytes": 41925953,
+      "marked_BAM_sha256": "e600743f916823056913d2c7680bf2df224ecc749297320cede2f1cd1aea94d3",
+      "total_records": 875608,
+      "source_duplicate_flag_records": 0,
+      "optical_coordinate_status": "Unavailable in original ENA accession.ordinal QNAMEs; Picard optical clustering disabled.",
+      "newly_marked_duplicate_flag_records": 112664,
+      "marked_duplicate_flag_records": 112664,
+      "picard_report": {
+        "UNPAIRED_READS_EXAMINED": "0",
+        "READ_PAIRS_EXAMINED": "425694",
+        "UNPAIRED_READ_DUPLICATES": "0",
+        "READ_PAIR_DUPLICATES": "56332",
+        "READ_PAIR_OPTICAL_DUPLICATES": "0",
+        "PERCENT_DUPLICATION": "0.13233"
+      }
+    },
+    {
+      "run": "ERR127309",
+      "condition": "Control sample - Replicate 2",
+      "original_BAM_sha256": "ac7a994bdf864e51791334e5490202b96524d5cf3f97ba2ff5ce712617750896",
+      "original_BAM_bytes": 37930531,
+      "marked_BAM_sha256": "b9edc00e4c526fdd4938f0413df6c495840708354e14626d53e6be296ea20988",
+      "total_records": 778464,
+      "source_duplicate_flag_records": 0,
+      "optical_coordinate_status": "Unavailable in original ENA accession.ordinal QNAMEs; Picard optical clustering disabled.",
+      "newly_marked_duplicate_flag_records": 92562,
+      "marked_duplicate_flag_records": 92562,
+      "picard_report": {
+        "UNPAIRED_READS_EXAMINED": "0",
+        "READ_PAIRS_EXAMINED": "379654",
+        "UNPAIRED_READ_DUPLICATES": "0",
+        "READ_PAIR_DUPLICATES": "46281",
+        "READ_PAIR_OPTICAL_DUPLICATES": "0",
+        "PERCENT_DUPLICATION": "0.121903"
+      }
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 # Duplication by gene expression
 
-Below median expression, the duplicate-read fractions for the two ENCODE matrices bundled with dupRadar were **11.4%** for `dm` and **55.5%** for `dm.bad`. At the upper endpoint of the expression range the corresponding fractions were 64.6% and 66.9%. [Numerical comparison](EXPRESSION-COMPARISON.json) · [Bioconductor vignette](https://bioconductor.org/packages/release/bioc/vignettes/dupRadar/inst/doc/dupRadar.html)
+Below median expression, the duplicate-read fractions for the two ENCODE matrices bundled with dupRadar were **11.4%** for `dm` and **55.5%** for `dm.bad`. At the upper endpoint of the expression range the corresponding fractions were 64.6% and 66.9%. [Numerical comparison](EXPRESSION-FINAL.json) · [Bioconductor vignette](https://bioconductor.org/packages/release/bioc/vignettes/dupRadar/inst/doc/dupRadar.html)
 
 ```sh
 java -jar omicsmatic-0.4.1.jar dupradar expression-bins --rates qc/rates.tsv --out bins
 java -jar omicsmatic-0.4.1.jar dupradar expression-bins --rates qc/rates.tsv --upper 0.5,1 --width 0.5 --out halves
 ```
 
-Provide a plain or gzip-compressed tab-delimited table and a new output directory. Required columns are `ID`, `RPK` (uniquely mapped reads per kilobase), `dupRate`, `dupsPerId` and `allCounts`. Defaults give 20 five-percent intervals. Supply upper probabilities and a common width for other intervals. [Generate rates in Java](NATIVE.md) · [Count from a BAM](ORIGINAL.md)
+Provide a plain or gzip-compressed tab-delimited table and a new output directory. Fractional feature counts and R row-name columns are supported. Required columns are `ID`, `RPK` (uniquely mapped reads per kilobase), `dupRate`, `dupsPerId` and `allCounts`. Defaults give 20 five-percent intervals. Supply upper probabilities and a common width for other intervals. [Generate rates in Java](NATIVE.md) · [Count from a BAM](ORIGINAL.md)
 
 - **bins.tsv** reports the R type-7 quantile cutoffs, gene count, mean RPK rounded to one decimal, and totals for duplicates and all reads below the upper cutoff. Their ratio gives the cumulative duplicate-read fraction.
 - **members.tsv** gives each input row, gene ID, RPK and duplication fraction in its original order within each bin. Bins include their lower bound and exclude their upper bound. Genes tied at the maximum fall outside the last bin, following dupRadar.
