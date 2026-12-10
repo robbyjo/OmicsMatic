@@ -35,6 +35,10 @@ Each point interval takes the endpoints supplied in the input and draws an uncap
 
 P064 reported expression tiles, P073 and P114 used boxplots and P129 released coordinate and quartile data for performance plots. P010’s two-dimensional density contours require `render-original --geom density2d`. Parameterized native plots cover the specified Cartesian layers; individual-paper data availability and attribution are recorded separately.
 
+## Numerical and rendering checks
+
+Across ggplot2 3.4.2 with R 4.3.2 and ggplot2 4.0.3 with R 4.6.2, 20 plots supplied 6,480 corresponding layer rows. All panel and group identifiers, 51,158 numerical and palette fields, and eight ordered outliers agreed within the declared tolerances. The largest absolute numerical difference divided by one plus the magnitude of the R value was 1.22 × 10⁻¹⁴. Rendered figures also passed 644 checks at source-defined mark and colour-ramp locations. The native theme provides its own fonts, grid and categorical palette. [Layer comparisons](NATIVE-COMPARISON.json) · [Rendering checks](NATIVE-RASTER.tsv)
+
 ## Warnings and recovery
 
 Read `WARNINGS.md` for removed numeric values, censored data, dropped singleton density groups or an empty layer. `outliers.tsv` retains the layer row, outlier index and value. `panels.tsv` maps panel numbers to facet labels. Unavailable input files return **SKIP3**. Restore the named file. Unsupported options, malformed input, missing factor positions, domain problems and conflicting aesthetic mappings return **FAIL2**. Correct the reported input or use a supported original ggplot2 operation. Write each attempt to a fresh destination. [Package and entry-point checks](BUILD.json)
