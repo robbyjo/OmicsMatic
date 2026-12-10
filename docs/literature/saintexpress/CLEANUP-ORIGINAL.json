@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "stage": "/tmp/omicsmatic-saintexpress-original-20261210",
+  "published_commit": "703bb9fb0bc866f2f0ef21802e6243423b346b12",
+  "removed": [
+    "ORIGINAL-INSTALLER.json",
+    "ORIGINAL-REFERENCES.json",
+    "SAINTexpress_v3.6.1__2015-05-03",
+    "SAINTexpress_v3.6.1__2015-05-03.zip",
+    "direct-first",
+    "direct-topology",
+    "direct-topology-f015",
+    "download-runtime",
+    "final",
+    "private-runtime",
+    "runtime_install.py",
+    "runtime_qualify.py",
+    "wrong-archive.zip",
+    "zero-reference"
+  ],
+  "stage_absent": true,
+  "nested_git": false,
+  "external_symlinks": false,
+  "all_nodes_owned_by_current_user": true,
+  "active_same_user_consumers": [],
+  "bytes_allocated_before": 76861440,
+  "free_before": 1098788749312,
+  "free_after": 1098865545216,
+  "measured_free_space_change": 76795904,
+  "finished_utc": "2026-12-10T19:44:30.975314+00:00",
+  "retained_evidence_sha256": {
+    "ORIGINAL-REFERENCES.json": "05a94b9d6299105fe3fea9b04e6390d1b1976a3707a51444535fe4bca85f28c0",
+    "ORIGINAL-LINUX.json": "910233dc76660346d09760f5937fcd3a97975a9b18cb3f8a97526bfaa824278f"
+  },
+  "fully_read_back_sources": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/saintexpress/3.6.1/SAINTexpress_v3.6.1__2015-05-03.zip",
+      "generation": "1796929757841481",
+      "bytes": 11921911,
+      "sha256": "5b14c10620194b76712a3d2be53b48ea9c5f526d37f58b6f7f4a1cf1e9f793bd",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/saintexpress/3.6.1/SAINTexpress_v3.6.1__2015-05-03.zip#1796929757841481' 'SAINTexpress_v3.6.1__2015-05-03.zip'"
+    }
+  ],
+  "preservation": "The deletion covered the 14 enumerated entries and their empty feature directory. The independent study and project worktrees have separate paths.",
+  "recovery": "Use the exact-generation restore commands in docs/literature/saintexpress/ORIGINAL-REFERENCES.json, then runtime_install.py and runtime_qualify.py with the published source and original executable guide."
+}
