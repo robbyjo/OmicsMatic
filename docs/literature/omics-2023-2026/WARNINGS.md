@@ -1,3 +1,17 @@
+# MendelianRandomization for human GWAS summary associations
+
+250 papers · 600 named tools · 405 validated families (155 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 174 missing labels.
+
+Java fits univariable IVW and ordinary MR-Egger with independent or signed-LD instruments. The original R adapter also supports median methods and independent-instrument multivariable IVW and Lasso. The package receives one native family credit. Three studies identify applied methods. P135 provides fracture results, P177 provides seven original simulation scripts and P239 describes LD-aware cis-protein IVW. P189 lists the package as a resource and its primary analysis calls TwoSampleMR.
+
+**Warnings and required actions**
+
+Align exposure, outcome and signed LD to the same alleles. Inspect WARNINGS.md for weak instruments, singular LD, undefined standard errors and rounded P values. Restore missing inputs or supply the correct R library for SKIP3. Correct invalid inputs for FAIL2 and rerun in a fresh directory.
+
+[Command and comparison results](../../literature/mendelianrandomization/NATIVE.md)
+
+---
+
 # ggplot2 graphics for human omics and GWAS figures
 
 250 papers · 600 named tools · 404 validated families (154 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 175 missing labels.

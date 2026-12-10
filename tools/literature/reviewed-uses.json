@@ -59263,13 +59263,15 @@
       "tool_id": "mendelianrandomization",
       "analysis_role": "Mendelian randomization using summarized genetic associations",
       "use_summary": "Forearm-fracture MR using MendelianRandomization 0.7.0 together with separately named MR-PRESSO. The paper describes alternative and multivariable MR analyses.",
-      "implementation_scope_note": "Three studies identify MR operations, including the P177 simulation comparator and P239 LD-aware IVW. Validate these operations against the original R package.",
+      "implementation_scope_note": "Forearm-fracture IVW, MR-Egger and median analyses. The single-variant BMD result matched in a three-decimal rounding sensitivity. The authors' input precision is unspecified. Multi-variant candidate counts differ. Table 21 used LD-aware height/BMI multivariable models except weighted median. The correlated multivariable operation, study inputs, signed LD and outlier sets remain pending. MR-PRESSO is separate.",
       "version_reported_near_name": "0.7.0",
       "usage_context": "analysis-method-description",
       "source_role_qualification": {
         "record": "docs/literature/temr/COMPANION-TOOLS.json",
         "disposition": "named_operation",
-        "specific_study_operation_identified": true
+        "specific_study_operation_identified": true,
+        "method_review": "docs/literature/mendelianrandomization/STUDY-ROLES.json",
+        "source_method": "Forearm-fracture MR using MendelianRandomization 0.7.0 together with separately named MR-PRESSO. The paper describes alternative and multivariable MR analyses."
       },
       "evidence_source_kind": "primary-jats",
       "evidence_section": "MR analysis of risk factors for fractures",
@@ -59286,13 +59288,15 @@
       "tool_id": "mendelianrandomization",
       "analysis_role": "Mendelian randomization using summarized genetic associations",
       "use_summary": "Seven released simulation scripts explicitly call MendelianRandomization::mr_input and ::mr_ivw as comparators. The TEMR package itself imports MASS and stats4.",
-      "implementation_scope_note": "Three studies identify MR operations, including the P177 simulation comparator and P239 LD-aware IVW. Validate these operations against the original R package.",
+      "implementation_scope_note": "Seven released simulation scripts use this package for the IVW comparator. Seeded draws verified the software procedure. The authors' simulation draws and random seeds remain unavailable.",
       "version_reported_near_name": null,
       "usage_context": "analysis-method-description",
       "source_role_qualification": {
         "record": "docs/literature/temr/COMPANION-TOOLS.json",
         "disposition": "named_operation",
-        "specific_study_operation_identified": true
+        "specific_study_operation_identified": true,
+        "method_review": "docs/literature/mendelianrandomization/STUDY-ROLES.json",
+        "source_method": "Seven released simulation scripts explicitly call MendelianRandomization::mr_input and ::mr_ivw as comparators. The TEMR package itself imports MASS and stats4."
       },
       "evidence_source_kind": "primary-author-code",
       "evidence_section": "Released author analysis script",
@@ -59314,13 +59318,15 @@
       "tool_id": "mendelianrandomization",
       "analysis_role": "Mendelian randomization using summarized genetic associations",
       "use_summary": "LD-aware inverse-variance-weighted MR for cis protein instruments, using the European reference panel for residual linkage disequilibrium.",
-      "implementation_scope_note": "Three studies identify MR operations, including the P177 simulation comparator and P239 LD-aware IVW. Validate these operations against the original R package.",
+      "implementation_scope_note": "LD-aware cis-protein IVW. A public APOC3 analysis used two aligned variants and signed LD from 503 European-ancestry reference samples. The study's three APOC3 instruments and original signed LD were unavailable.",
       "version_reported_near_name": null,
       "usage_context": "analysis-method-description",
       "source_role_qualification": {
         "record": "docs/literature/temr/COMPANION-TOOLS.json",
         "disposition": "named_operation",
-        "specific_study_operation_identified": true
+        "specific_study_operation_identified": true,
+        "method_review": "docs/literature/mendelianrandomization/STUDY-ROLES.json",
+        "source_method": "LD-aware inverse-variance-weighted MR for cis protein instruments, using the European reference panel for residual linkage disequilibrium."
       },
       "evidence_source_kind": "primary-jats",
       "evidence_section": "Identifying MASLD genes by using MR and protein-level data",

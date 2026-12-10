@@ -1,3 +1,17 @@
+# MendelianRandomization for human GWAS summary associations
+
+250 papers · 600 named tools · 405 validated families (155 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 174 missing labels.
+
+Java fits univariable IVW and ordinary MR-Egger with independent or signed-LD instruments. The original R adapter also supports median methods and independent-instrument multivariable IVW and Lasso. The package receives one native family credit. Three studies identify applied methods. P135 provides fracture results, P177 provides seven original simulation scripts and P239 describes LD-aware cis-protein IVW. P189 lists the package as a resource and its primary analysis calls TwoSampleMR.
+
+**Warnings and required actions**
+
+Align exposure, outcome and signed LD to the same alleles. Inspect WARNINGS.md for weak instruments, singular LD, undefined standard errors and rounded P values. Restore missing inputs or supply the correct R library for SKIP3. Correct invalid inputs for FAIL2 and rerun in a fresh directory.
+
+[Command and comparison results](../../literature/mendelianrandomization/NATIVE.md)
+
+---
+
 # ggplot2 graphics for human omics and GWAS figures
 
 250 papers · 600 named tools · 404 validated families (154 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 175 missing labels.
@@ -3880,7 +3894,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Jalview | 3 | native-subset-validated | Native Java computes Jalview 2.11.3.2 protein conservation and centered window means. The original release renders protein or DNA alignments to SVG for inspection. |
 | LDstore | 3 | native-subset-validated | Native Java extracts ordered, signed regional correlation matrices and allele metadata from existing LDstore 2.0 BCOR v1.1 files. Generating BCOR from imputed dosages remains pending. |
 | Locityper | 3 | upstream-adapter-validated | Original Locityper 0.18.0 indexed-BAM genotyping and panel alignment, original 0.10.9 paired-FASTQ genotyping, and native Java diploid trio concordance using panel edit distances. |
-| MendelianRandomization | 3 | missing | Three studies identify MR operations, including the P177 simulation comparator and P239 LD-aware IVW. Validate these operations against the original R package. |
+| MendelianRandomization | 3 | native-subset-validated | Java fits univariable IVW and ordinary MR-Egger with independent or signed-LD instruments. The original R adapter also supports median methods and independent-instrument multivariable IVW and Lasso. The package receives one native family credit. |
 | MetaXcan | 3 | native-subset-validated | Native Java S-PrediXcan and S-MulTiXcan summary association from complete PredictDB SQLite, GWAS, covariance and explicit joint model-product inputs. Source-compatible float32 GWAS Z, exact/swap alleles, used-SNP variance, explicit key/first-row b38 policy, optional additional statistics and phi calibration, all four explicit joint cutoffs, complete exclusion ledgers and exact-producer numerical replay on Windows/Linux. One scoped native family; PrediXcan and MultiXcan are aliases without extra family credit. No model training, individual prediction/association adapter, unreported author setting inference, complete package equivalence or historical study reproduction is claimed. |
 | minfi | 3 | upstream-adapter-validated | Original minfi1.40 methylation-array preprocessing is available through a standalone Java workflow. All six explicit original default profiles run on whole paired-IDAT cohorts: raw, Noob, Illumina-control, quantile, functional and Noob-then-quantile. The complete six-array450K and three-arrayEPIC original controls require24 original production/replay jobs and every exported assay cell; no successful prefix is admitted. The unchanged preprocessCore1.56 source uses its maintainer-supported serial build after the original threaded provider failed; this is an explicit new-analysis choice, not inferred historical build flags. Native Java audits complete axes, population and missing/nonfinite markers and all available source accessors; it does not independently refit normalization or decode IDAT probe mapping. P086 reports1.40.0/Noob; P173 and P185 editions/options remain unreported. One upstream family and three source-role reviews add no helper/native family credit. Author-specific QC recipes, whole-package functionality and biological reproduction remain open. |
 | mosdepth | 3 | native-subset-validated | Native Java calculates per-base alignments' coverage, region and fixed-window means or medians, and BED threshold counts for the qualified options in mosdepth 0.3.3, 0.3.5 and 0.3.11. The project writes BGZF and CSI for supported tracks. |

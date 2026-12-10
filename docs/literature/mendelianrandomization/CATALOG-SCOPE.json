@@ -1,0 +1,97 @@
+{
+  "evidence_commit": "ef493befe50b54d2afbc6bb7bc12972581065ba8",
+  "evidence_sha256": {
+    "BUILD.json": "2366163966360cbfd7c575aa8a46433bb7986d6a07fe6bf4c78579f4fc3f7468"
+  },
+  "package_sha256": "32df9fa38881291cfb3fbf1a8e2b17d65dc4a56a73c2a0db129137ce81ff6ef7",
+  "study_evidence": {
+    "evidence_commit": "f2c864b226f2d76516770d93de02d986545e5a06",
+    "evidence_sha256": {
+      "STUDY-ROLES.json": "df2bdc7c0698fc89e6c60fdebc8663c4b83d4436e94b4ef18f4801ba59f8fca8",
+      "NATIVE.md": "01218b28a2385f454233ba75a6f617587f7194351dcbcb4ee247e4ffef1fe802",
+      "ORIGINAL.md": "96e43ee45e9dfd78b072209561dbf9e59fc67fd65fe56e497ae76958d61a849e",
+      "PAPERS.md": "e59149de2f05d4faafd9e58ba339e78ce59130797a217bd28c3ecbd6ddf6f988",
+      "P239.md": "f309d870c282253493e405773d818e76ac6a36f6cc3a0e84cfffb17c786c693b",
+      "STUDY-P135-COVERAGE.tsv": "1e130aaaa86a1cb1fb4c4cfd6d75c6876c75a6ec23a1ebdfc6b22e2266e55d65",
+      "STUDY-P135-FITS.tsv": "3e1b373b65c804df1dd6da8de632f90911a0470d5c9491c1534a90bcd8d46450",
+      "STUDY-P135-WORKBOOK.tsv": "1e75776f75cc3ce283d16847bfd967f26fa34da250a7a5414544ceac7e36f1e3",
+      "STUDY-P177-DRAWS.tsv": "a2d1e9f0ad136e36d2d9b327c3d08b0da078f33cc19eeb06601f1364f764445f",
+      "STUDY-P177-PUBLISHED.tsv": "470e0b4ea7e53361a474b752b5ad1306e388ef80f608a9e6efe9910f281da69f",
+      "NATIVE-COMPARISON.json": "517708473247764f4389c5ab2629d315df60ae11ed2aafc626e78c967f506a8c",
+      "ORIGINAL-QUALIFICATION.json": "a3d9100a0e8979291d31fe78d8636bb158422b87802037ec9ddd923962f201a1",
+      "ORIGINAL-PAPER-R.json": "43357cde23a49a1b278419ff08c8e93428edd97d2f121ce446b55c7f68a2e720",
+      "STUDY-PACKAGE.json": "4dce5eeedcf3479eece9ddebac1cccd975681b343db75be1cce2b32c8badd311",
+      "STUDY-HISTORICAL.json": "98e747a17fe8ff573d1ffbbc46d2acd2f23bc9967af639b6336f4b3c6b7f34cc",
+      "P239-PUBLIC.json": "a0a2cfe2cd3551585f3977929c5d847543a695620e57ffb61a3a86d81ddff43b",
+      "STUDY-REFERENCES.json": "4bab074b23bc72cccad6696303a209ea0297d26afca466c3c15a4decf9d0aac8",
+      "P239-REFERENCES.json": "30dcc6815bdaba46b25d56b6cd09d667b683dc03209d5af6fde558848fb9183d"
+    }
+  },
+  "public_commands": [
+    "mendelian-randomization ivw",
+    "mendelian-randomization egger",
+    "mendelian-randomization ivw-original",
+    "mendelian-randomization egger-original",
+    "mendelian-randomization median-original",
+    "mendelian-randomization mvivw-original",
+    "mendelian-randomization mvlasso-original"
+  ],
+  "native_commands": [
+    "mendelian-randomization ivw",
+    "mendelian-randomization egger"
+  ],
+  "upstream_commands": [
+    "mendelian-randomization ivw-original",
+    "mendelian-randomization egger-original",
+    "mendelian-randomization median-original",
+    "mendelian-randomization mvivw-original",
+    "mendelian-randomization mvlasso-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 600,
+    "provider_definitions": 641,
+    "observations": 3072,
+    "reviewed_uses": 3072,
+    "pending_uses": 0,
+    "scoped_families": 405,
+    "native": 155,
+    "upstream": 250,
+    "missing_labels": 174,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "5c0c6aeeb1b7485c6473b9bfbcd66912e2f4b7b5",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P135",
+    "P177",
+    "P239"
+  ],
+  "new_observations": 0,
+  "direct_uses": 3,
+  "resource_only_uncredited": [
+    "P189"
+  ],
+  "paper_notes": {
+    "P135": "Forearm-fracture IVW, MR-Egger and median analyses. The single-variant BMD result matched in a three-decimal rounding sensitivity. The authors' input precision is unspecified. Multi-variant candidate counts differ. Table 21 used LD-aware height/BMI multivariable models except weighted median. The correlated multivariable operation, study inputs, signed LD and outlier sets remain pending. MR-PRESSO is separate.",
+    "P177": "Seven released simulation scripts use this package for the IVW comparator. Seeded draws verified the software procedure. The authors' simulation draws and random seeds remain unavailable.",
+    "P239": "LD-aware cis-protein IVW. A public APOC3 analysis used two aligned variants and signed LD from 503 European-ancestry reference samples. The study's three APOC3 instruments and original signed LD were unavailable."
+  },
+  "implementation_scope": "Java fits univariable IVW and ordinary MR-Egger with independent or signed-LD instruments. The original R adapter also supports median methods and independent-instrument multivariable IVW and Lasso. The package receives one native family credit.",
+  "required_actions": "Align exposure, outcome and signed LD to the same alleles. Inspect WARNINGS.md for weak instruments, singular LD, undefined standard errors and rounded P values. Restore missing inputs or supply the correct R library for SKIP3. Correct invalid inputs for FAIL2 and rerun in a fresh directory.",
+  "covered_families": [
+    "mendelianrandomization"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 162
+  }
+}
