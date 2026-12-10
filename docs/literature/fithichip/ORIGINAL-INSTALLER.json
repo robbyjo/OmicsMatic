@@ -1,0 +1,93 @@
+{
+  "installer_revision": "fc1123e2272637f26f23aec27d2c15df07446ef8",
+  "installer_sha256": "0017ff8b172dd7f7a6e5f326ef77c691f28feb0d905f056411b757676327ff1a",
+  "linux_release": "Ubuntu 24.04.5 x86-64",
+  "explicit_lock": {
+    "packages": 217,
+    "sha256": "5a2c8ce265b730fe5ee4e7531d915bd0b6706e1e660db510b2062c90760f5f0f"
+  },
+  "historical_source_only": {
+    "exit": 0,
+    "release": "11.0",
+    "runtime_launcher_sha256": "de3b9a1af41cbdea69d976cfa640ff2c65055b4e2bcfe198d9867d9492b8da61",
+    "flags": [
+      "--prefix NEW",
+      "--release 11.0",
+      "--source-only",
+      "--source-archive ARCHIVE",
+      "--interact-schema FILE"
+    ]
+  },
+  "publication_era_full": {
+    "exit": 0,
+    "release": "publication-era",
+    "runtime_launcher_sha256": "68323682d1a81aba629e30228841249edb118259cff8f7de4627a559d55e43ce",
+    "flags": [
+      "--prefix NEW",
+      "--release publication-era",
+      "--micromamba EXE",
+      "--install-r",
+      "--source-archive ARCHIVE",
+      "--interact-schema FILE"
+    ],
+    "dependency_fetches": [
+      "217 exact Linux conda package URLs",
+      "pinned authentic HiC-Pro launcher",
+      "authenticated Ubuntu fdrtool 1.2.17 binary in private R library",
+      "pinned ragg 1.5.2 source, built in private R library"
+    ],
+    "inherited_R_packages": [
+      "optparse",
+      "data.table",
+      "splines",
+      "ggplot2",
+      "GenomicRanges",
+      "IRanges"
+    ],
+    "real_R_png_probe": true,
+    "R_packages": [
+      "optparse 1.8.2 ",
+      "data.table 1.18.99 ",
+      "splines 4.6.2 ",
+      "fdrtool 1.2.17 ",
+      "ggplot2 4.0.3 ",
+      "ragg 1.5.2 ",
+      "GenomicRanges 1.64.0 ",
+      "IRanges 2.46.0"
+    ],
+    "tools": {
+      "Rscript": "Rscript (R) version 4.6.2 (2026-10-29)",
+      "cooler": "cooler, version 0.9.3",
+      "networkx": "2.8.8",
+      "numpy": "1.26.4",
+      "MACS2": "macs2 2.2.9.1",
+      "bedtools": "bedtools v2.31.1",
+      "samtools": "1.19.2+htslib-1.19",
+      "tabix": "tabix (htslib) 1.19",
+      "bc": "bc 1.07.1",
+      "awk": "GNU Awk 5.2.1, API 3.2, PMA Avon 8-g1, (GNU MPFR 4.2.1, GNU MP 6.3.0)"
+    }
+  },
+  "prior_installer": {
+    "revision": "3ff45abf2326d80c59358dbbc768a98a296b2555",
+    "exit": 3,
+    "stage": "fdrtool 1.2.17 CRAN source failed to compile against removed Calloc macro in R 4.6.2",
+    "recovery": "Pinned unmodified Ubuntu binary loaded and used; source remains available for compatible R."
+  },
+  "human_preparation": {
+    "verifier_revision": "38c72d104f4c97f57d3a85da27f397e4f670952c",
+    "human_read_pairs": 3087508,
+    "chr1_cis_read_pairs": 229793,
+    "bins": 49851,
+    "occupied_pixels": 161349,
+    "peaks": 4175,
+    "genome": "hg19",
+    "resolution": 5000,
+    "text_input_byte_equality": true,
+    "full_sorted_bin_and_pixel_table_equality_for_cool_and_mcool": true,
+    "preparation_versions": {
+      "cooler": "0.10.4",
+      "numpy": "1.26.4"
+    }
+  }
+}

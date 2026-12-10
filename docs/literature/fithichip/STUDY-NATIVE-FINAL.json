@@ -1,0 +1,2194 @@
+{
+  "status": "PASS",
+  "jar_sha256": "1ae20bab210be116b892437e2a55d642b01bea893a613b18054c6fd68ce5b4e8",
+  "driver_sha256": "7127e69c67b0c20bfc6d2d3b9531d7b181ef80869f2cc7e00620dc18e9a759a7",
+  "panels": 8,
+  "requested_foregrounds": 32,
+  "full_foregrounds": 31,
+  "upstream_failures": [
+    {
+      "panel": "MEF-SOX2",
+      "foreground": "Peak2Peak",
+      "status": "UPSTREAM_FIT_FAILED",
+      "error": "R smooth.spline: smoothing parameter value too small",
+      "action": "Use adequate regional or genome-wide depth for this foreground; keep this missing fit excluded.",
+      "direct_log_sha256": "d88aaf7177ef66cbbec450ac7a331d58a9835e22dd64038aeb7f7ffc1e90aa92"
+    }
+  ],
+  "tested": 5105661,
+  "significant": 15000,
+  "merged": 11034,
+  "warning": "Overlapping foregrounds and repeated peak masks reuse contacts. Totals count software comparisons.",
+  "cases": [
+    {
+      "panel": "MEF-OCT4",
+      "foreground": "Peak2Peak",
+      "tested": 5786,
+      "finite_pq": 5786,
+      "significant": 115,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "ab286d0107f3f1e206d8c99b51e73fccf7ed89d9982ccefa4a9446cd99a06850",
+      "source_significant_sha256": "bae7bf64d36a4aaaa73e9bf690967bf671539dffbcb3286b2d27b99d67efb3a9",
+      "source_merged_sha256": "00bcaf9c02cb781c25b0a2049ab4326fa4e72026668bf682c7f59f2dd1b7c913",
+      "native_scored_sha256": "522b80966f762b1383120e7ad6468876c01a9c5d2ef76ad975abe28f6f047db6",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 6.288372600415926e-18,
+          "max_abs_log10_both_positive": 2.6645352591003757e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.429412144204889e-15,
+          "max_abs_log10_both_positive": 3.019806626980426e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.770761894538737e-15,
+          "max_abs_log10_both_positive": 2.842170943040401e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 1.532107773982716e-14,
+          "max_abs_log10_both_positive": 2.842170943040401e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 97,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "d86ab3780a6d4521fc5af5e05d62d40aeb77b5e3b525d8f7ce029e6e6fb97ad1"
+        },
+        "native_q": {
+          "rows": 97,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 3.713392440762853e-18,
+              "max_abs_log10_both_positive": 2.842170943040401e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 1.448494102440634e-16,
+              "max_abs_log10_both_positive": 2.842170943040401e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "2f69ec985e446983d32121faefda478a6c402b6aaf1a5f7bb4f0839a01e2cb1a"
+        }
+      }
+    },
+    {
+      "panel": "MEF-OCT4",
+      "foreground": "Peak2NonPeak",
+      "tested": 62694,
+      "finite_pq": 62694,
+      "significant": 575,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "672d5c56a9ff30e702624d79e6bcdc90759f53d4fa73456950dde3b8d8913ed4",
+      "source_significant_sha256": "d2c62a9200536f6540a3011071ec93c2ffde96896b5a55750b970a99d3d4cc4c",
+      "source_merged_sha256": "3605bb20df8079d2e0f53f4fab0f505a5e5480c28fda71f54c610720584e20c9",
+      "native_scored_sha256": "52a813082f688f3cb9ab1c6285714d5ed63eb136586eb3acc25c8f899e68b4b1",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 8.673617379884035e-19,
+          "max_abs_log10_both_positive": 4.440892098500626e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.457167719820518e-15,
+          "max_abs_log10_both_positive": 5.3290705182007514e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.215650382226158e-15,
+          "max_abs_log10_both_positive": 4.973799150320701e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.786659791809143e-14,
+          "max_abs_log10_both_positive": 4.973799150320701e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 457,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "34d00ce0bcae43f080835f4bdfa70a97430ae3fb85aff1e89cca64a7741545eb"
+        },
+        "native_q": {
+          "rows": 457,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 3.5101045334218206e-18,
+              "max_abs_log10_both_positive": 4.973799150320701e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 3.8510861166685117e-16,
+              "max_abs_log10_both_positive": 4.973799150320701e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "63d7bec3bbe60ede48f582efb763e162623857daa77079e6560cbc7e7c83246b"
+        }
+      }
+    },
+    {
+      "panel": "MEF-OCT4",
+      "foreground": "Peak2ALL",
+      "tested": 68480,
+      "finite_pq": 68480,
+      "significant": 372,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "3f4df960d94e32228ae431bb1e91a9f8c70142d78e617e24bbaf0bb87652a88c",
+      "source_significant_sha256": "dbbce1c2d78c13639ccc14fbe2a79f83a3700e41dd4c5699fdca1dd4b4a2127b",
+      "source_merged_sha256": "d9017ba43837e65c5b15be4baee54c2d95df3d70e99029e7e00d2f19ee299e62",
+      "native_scored_sha256": "0097d31856507d8323adf900b4c29673f542c18a45c56a5ae719538106efdfc9",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 7.860465750519907e-19,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.3600232051658168e-15,
+          "max_abs_log10_both_positive": 3.552713678800501e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.548717289613705e-15,
+          "max_abs_log10_both_positive": 3.552713678800501e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 3.186340080674199e-14,
+          "max_abs_log10_both_positive": 3.6415315207705135e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 285,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "ed7d04839fbd03c2043a219a1eb9edcb3622cd42e004fa4b834ad51ffb58f057"
+        },
+        "native_q": {
+          "rows": 285,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 2.2293907171733185e-18,
+              "max_abs_log10_both_positive": 3.552713678800501e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 4.111294638065033e-16,
+              "max_abs_log10_both_positive": 3.6415315207705135e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "24e9d6fdcde748f94e617315e4337113fb7bdbb74257568c49acdf584aa02d3e"
+        }
+      }
+    },
+    {
+      "panel": "MEF-OCT4",
+      "foreground": "ALL2ALL",
+      "tested": 348314,
+      "finite_pq": 348314,
+      "significant": 464,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "77578f2f4ccd0be87c64873c524abe30e7579f6ece2586039474a1e0b3dbef3b",
+      "source_significant_sha256": "9019d46fabe9650998adbae1c09c5c537dd5899c4d0c7683a25665d5cd9314ff",
+      "source_merged_sha256": "35efc0dda470d288d6290e3b762537b1e677e710b43a4621bda93b4c0390a33c",
+      "native_scored_sha256": "5b69df1193169d7750acb29665931c59af43182b1f40a691639bb37c6fe56e61",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 7.182839392716467e-19,
+          "max_abs_log10_both_positive": 4.440892098500626e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.5404344466674047e-15,
+          "max_abs_log10_both_positive": 1.0658141036401503e-13,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 1.687538997430238e-14,
+          "max_abs_log10_both_positive": 1.0125233984581428e-13,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 6.217248937900877e-14,
+          "max_abs_log10_both_positive": 1.0125233984581428e-13,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 420,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "55b23d2b89fa7efc507dd9a49ddc908f8167455f0ddc62d6f3d6c27b3ccbdbb6"
+        },
+        "native_q": {
+          "rows": 420,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 1.268855354986942e-18,
+              "max_abs_log10_both_positive": 1.0125233984581428e-13,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 1.2073675392798577e-15,
+              "max_abs_log10_both_positive": 1.0125233984581428e-13,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "5d4ca3d6d75ca396421355b3943ca12241e6d50acb9f13a89ba959b14cd3dd0e"
+        }
+      }
+    },
+    {
+      "panel": "mESC-OCT4",
+      "foreground": "Peak2Peak",
+      "tested": 7139,
+      "finite_pq": 7139,
+      "significant": 75,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "67284ae15da00c46a4b2cdbf3eaa9080d418f07a92f0c428c63ebc6af489ab58",
+      "source_significant_sha256": "4c747dcb3066c7392cbe36021844178166837056067ad180badd6e995f7c5731",
+      "source_merged_sha256": "dab33add48bf059d56afc67028fbf9e564b6ae5fa15562eb1c49be140e6c0644",
+      "native_scored_sha256": "bc1c834d58990123ddcbebba2a9d6b07c1aa6f7e0ead3fc97d97eacd161d48a3",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 6.5052130349130266e-18,
+          "max_abs_log10_both_positive": 2.6645352591003757e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.3322676295501878e-15,
+          "max_abs_log10_both_positive": 3.197442310920451e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 7.216449660063518e-15,
+          "max_abs_log10_both_positive": 3.552713678800501e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.2093438190040615e-14,
+          "max_abs_log10_both_positive": 3.730349362740526e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 62,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "5ce8a7d42de0f51377f35286d2156fc9ad8bd2e0b812e7d107f54210e61e3b08"
+        },
+        "native_q": {
+          "rows": 62,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 1.4501204056993622e-18,
+              "max_abs_log10_both_positive": 3.552713678800501e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 1.3791051634015616e-16,
+              "max_abs_log10_both_positive": 3.730349362740526e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "9f10f0803d2aa533fa696f9719d4450a6a40e21b13a4c7a55bc9baa4346d2c44"
+        }
+      }
+    },
+    {
+      "panel": "mESC-OCT4",
+      "foreground": "Peak2NonPeak",
+      "tested": 86669,
+      "finite_pq": 86669,
+      "significant": 60,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "addb1321abc2e7fd423bb513d66d7484aacac7d15cbc5bc00fbb916b7052f468",
+      "source_significant_sha256": "ead435557b667f942351dda24e42b562f89923d3f337bbd7e796ba4da9a417c9",
+      "source_merged_sha256": "8c4476fe72d317be4bf5152c74325592d1b25ec07ed1a1df900c14bddd4ce167",
+      "native_scored_sha256": "006f327539d41bb398f7981ae73c07874ff7a7cc8852b685e294065ec60ff10c",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 3.0357660829594124e-18,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.6792123247455493e-15,
+          "max_abs_log10_both_positive": 1.616484723854228e-13,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.326672684688674e-15,
+          "max_abs_log10_both_positive": 1.545430450278218e-13,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.808864252301646e-14,
+          "max_abs_log10_both_positive": 1.545430450278218e-13,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 56,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "9a223355351c96404c26ed17cc2a545ba6409a04ee909aa192eebd643311dbf2"
+        },
+        "native_q": {
+          "rows": 56,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 1.2061749168901237e-18,
+              "max_abs_log10_both_positive": 1.545430450278218e-13,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 1.8682971836270212e-15,
+              "max_abs_log10_both_positive": 1.545430450278218e-13,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "55bf716d167bd6775bc6dc944ce4472845b84495ef278e18c9abceb1645ac0e6"
+        }
+      }
+    },
+    {
+      "panel": "mESC-OCT4",
+      "foreground": "Peak2ALL",
+      "tested": 93808,
+      "finite_pq": 93808,
+      "significant": 107,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "e4089a1d74aebc94fce3fd1659cae4668909e775a4c3e5cf0976987b05d90dec",
+      "source_significant_sha256": "3f484d7266e39f7d1566dd44737ae4f564b4c77a50a00cf63ae6b0f31e866db5",
+      "source_merged_sha256": "c5c6f074862aca08879b8a8cbe60f2acd804e674f7c7d484b41dafe8866767a1",
+      "native_scored_sha256": "034b6a0035f65646aaafd48636e5b5d18c7f845db7e87fb3a00f5b16b58664b5",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 2.168404344971009e-18,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.3600232051658168e-15,
+          "max_abs_log10_both_positive": 1.4210854715202004e-13,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 7.771561172376096e-15,
+          "max_abs_log10_both_positive": 1.4210854715202004e-13,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 3.452793606584237e-14,
+          "max_abs_log10_both_positive": 1.438849039914203e-13,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 93,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "f599d505362353234be6fe54331957a03d8006bffb08e46f9d24905908a181fe"
+        },
+        "native_q": {
+          "rows": 93,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 3.9471735342050396e-19,
+              "max_abs_log10_both_positive": 1.4210854715202004e-13,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 3.9898639947466563e-16,
+              "max_abs_log10_both_positive": 1.438849039914203e-13,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "e96fc75d94e281b9b30aedb8a4adf470d1c6fdb24cd1fbcb5cc06b4a21993786"
+        }
+      }
+    },
+    {
+      "panel": "mESC-OCT4",
+      "foreground": "ALL2ALL",
+      "tested": 492365,
+      "finite_pq": 492365,
+      "significant": 1507,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "9ca51030878de87663bbf9c4d5a68cec1aeabe9a6c06bd910b573e4794326924",
+      "source_significant_sha256": "60503f0692af9babd14aa6dd995d86a4a89f15f966704c4b49b96a28285e228b",
+      "source_merged_sha256": "4c277b77acaf05a6695721aa1fa56bffa1b778da5051d7ccbccc4ff46dce2213",
+      "native_scored_sha256": "32f77a0bbec88fc40337726a01f457c73591641d3485debd3e5eecdc194b8c05",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 4.0657581468206416e-19,
+          "max_abs_log10_both_positive": 4.440892098500626e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.8735013540549517e-15,
+          "max_abs_log10_both_positive": 1.9539925233402755e-13,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.992806499463768e-15,
+          "max_abs_log10_both_positive": 2.0250467969162855e-13,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 3.930189507173054e-14,
+          "max_abs_log10_both_positive": 1.9895196601282805e-13,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 1054,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "91115af1d8132fadeed1ddbf9dd157fcaff173d37c20070def2c42862966c721"
+        },
+        "native_q": {
+          "rows": 1054,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 1.6059744679941534e-18,
+              "max_abs_log10_both_positive": 2.0250467969162855e-13,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 5.169475958410885e-16,
+              "max_abs_log10_both_positive": 1.9895196601282805e-13,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "649f6aa9d2d321936d7a45329f6dd7c6e523c91b71cf41ddac2145ad74bcf0d1"
+        }
+      }
+    },
+    {
+      "panel": "MEF-SOX2",
+      "foreground": "Peak2NonPeak",
+      "tested": 74608,
+      "finite_pq": 74608,
+      "significant": 625,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "dcd911c34fd440a98407c1b8da89dfe8cacfeaadc3147ab2f2a1312c9d7b8233",
+      "source_significant_sha256": "cfb7c9537c48088a42535c23ea51f3509e830b688c66c4ed35b5b5c7322699ac",
+      "source_merged_sha256": "5673ee6eb9bbe6025736f4f2b19a89c4bfdef3955b93de387605a5bb15cc69b6",
+      "native_scored_sha256": "f7a7aa6936570016992b4d2e197cab05abbe874131f284d13993bea88459eb37",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 8.267041565201971e-19,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.4432899320127035e-15,
+          "max_abs_log10_both_positive": 5.1514348342607263e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.659739592076221e-15,
+          "max_abs_log10_both_positive": 5.1514348342607263e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.5424107263916085e-14,
+          "max_abs_log10_both_positive": 4.973799150320701e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 504,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "ce61921ee47ef2806311c4b02baad92dbb66c8b96988a3e61bebf9b5f60402ec"
+        },
+        "native_q": {
+          "rows": 504,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 4.092863201132779e-18,
+              "max_abs_log10_both_positive": 5.1514348342607263e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 4.891920202254596e-16,
+              "max_abs_log10_both_positive": 4.973799150320701e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "b9e94228b6b5640f60747045f36921c47801448ecb022742544bb0e9feca3f15"
+        }
+      }
+    },
+    {
+      "panel": "MEF-SOX2",
+      "foreground": "Peak2ALL",
+      "tested": 84707,
+      "finite_pq": 84707,
+      "significant": 80,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "9a7083575d01f5a39fdeeb2849afc6bc777678130ca55923933815e3df0a2ff3",
+      "source_significant_sha256": "61bb4ce4e37ec197c99f47a90c7be83a61fffbfdf882a2668cf67fcf18546139",
+      "source_merged_sha256": "5f0b76b08be0b8124657db1321a507d8058e0d9ed52dc2f150d5ad96faa5fb19",
+      "native_scored_sha256": "b34179419eb2ed16a71b129a4c8d76fb501a22cca52489db1c2336d4e499dd44",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 7.318364664277155e-19,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.4155343563970746e-15,
+          "max_abs_log10_both_positive": 4.085620730620576e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.659739592076221e-15,
+          "max_abs_log10_both_positive": 4.085620730620576e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.6867397195928788e-14,
+          "max_abs_log10_both_positive": 4.085620730620576e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 77,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "f234d667683e4110df6aa48d096372333e0f64ca1ff6c80a3e889b90ec4a70cb"
+        },
+        "native_q": {
+          "rows": 77,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 2.329340604949326e-19,
+              "max_abs_log10_both_positive": 4.085620730620576e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 2.5326962749261384e-16,
+              "max_abs_log10_both_positive": 4.085620730620576e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "dbe696429af82072058a304bab7fd4f5aec22d6aa5b17ef5a90ebcef346fcbb5"
+        }
+      }
+    },
+    {
+      "panel": "MEF-SOX2",
+      "foreground": "ALL2ALL",
+      "tested": 348314,
+      "finite_pq": 348314,
+      "significant": 636,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "f013c1fc8f5c717ea36e524071fde5603084738a4b73bc2eaa20332baa5664c5",
+      "source_significant_sha256": "fb75cf715a0c2eff3e0405c36b33b78946de1597ebdb33d0013d161100a59b3f",
+      "source_merged_sha256": "fe6addce1ef4c2843b3f364c86d4277dc3136b7fca45ebc8b088eca83b8a99e4",
+      "native_scored_sha256": "cb5a5354c4c6908d994d47271f37fbf53d46ec2de8f95a967c25c3bdb930afde",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 8.673617379884035e-19,
+          "max_abs_log10_both_positive": 4.440892098500626e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.4432899320127035e-15,
+          "max_abs_log10_both_positive": 8.615330671091215e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 1.7985612998927536e-14,
+          "max_abs_log10_both_positive": 9.50350909079134e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 4.4075854077618715e-14,
+          "max_abs_log10_both_positive": 9.547918011776346e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 558,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "cf2b36b3cf95a0f11a74a61dcadee6370b0504cb25a3eb7a5df8dd6d098661ca"
+        },
+        "native_q": {
+          "rows": 558,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 2.1955093992831465e-18,
+              "max_abs_log10_both_positive": 9.50350909079134e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 1.4389531233227615e-15,
+              "max_abs_log10_both_positive": 9.547918011776346e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "dffccc416b3b82021c4acdb58b33382fc90e4b5b08f595b2a7f1a0d2d5fb8d35"
+        }
+      }
+    },
+    {
+      "panel": "mESC-SOX2",
+      "foreground": "Peak2Peak",
+      "tested": 11729,
+      "finite_pq": 11729,
+      "significant": 7,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "87401dad13d31d1ea60e3d0c0369665fa299958bba396dc9873672c0b5025180",
+      "source_significant_sha256": "e275c42d0c0bc04c9d431077477e2e0f6e27cafd907fae6fe5e7dbf9e79c535e",
+      "source_merged_sha256": "e62ed5db509c0819bbef5a8ddc8c1ed855ef854ab0195fb3e21761fe8f7bfcff",
+      "native_scored_sha256": "114c490a6d65d5b2e85f5ae0d5139f278891af0ab6ec34f3917ee4bdd7acc962",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 5.854691731421724e-18,
+          "max_abs_log10_both_positive": 2.6645352591003757e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.3600232051658168e-15,
+          "max_abs_log10_both_positive": 2.5757174171303632e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.326672684688674e-15,
+          "max_abs_log10_both_positive": 2.6645352591003757e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.90878432451791e-14,
+          "max_abs_log10_both_positive": 1.9539925233402755e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 7,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "c90b9ef84ac6a57c9ab65047eb6997defeb78df92f567cd5bcf7891ff7be29b8"
+        },
+        "native_q": {
+          "rows": 7,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 5.505714157152952e-20,
+              "max_abs_log10_both_positive": 1.509903313490213e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 9.71445146547012e-17,
+              "max_abs_log10_both_positive": 1.5987211554602254e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "8fa31f05b398f7f85a64e262c0a6ec816ea09b057110a7600569588aeb912c15"
+        }
+      }
+    },
+    {
+      "panel": "mESC-SOX2",
+      "foreground": "Peak2NonPeak",
+      "tested": 99479,
+      "finite_pq": 99479,
+      "significant": 20,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "98ceb0bc0fcf2d8d2400f9b9b1f1ea5b5e6c0c2bbe2f59616a9766cd5cda0ed1",
+      "source_significant_sha256": "ff2e3caf64004ebc384b4ab9805cf26bfb71d041292e82149093d3c9155d4a85",
+      "source_merged_sha256": "845abf75e3397bf10dfca3ef0f2ba70b3e78bd90948cad2b1550e5dbf46b72a6",
+      "native_scored_sha256": "dfc5fe179ece8d66a16376a587c55ec5532c93ab492105633055b16374c652d0",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 7.589415207398531e-19,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.3600232051658168e-15,
+          "max_abs_log10_both_positive": 3.019806626980426e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.326672684688674e-15,
+          "max_abs_log10_both_positive": 3.197442310920451e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 1.865174681370263e-14,
+          "max_abs_log10_both_positive": 3.241851231905457e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 19,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "a78e624ee74e8769fa3a9a84e21341ebcca45c1f68738a95b5a0df129d6e631f"
+        },
+        "native_q": {
+          "rows": 19,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 3.176373552203626e-20,
+              "max_abs_log10_both_positive": 2.3092638912203256e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 1.97758476261356e-16,
+              "max_abs_log10_both_positive": 2.3092638912203256e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "eb31409caefd39fe9546a7f773a3d90facea327043fd2d4dc646608fb844fe1a"
+        }
+      }
+    },
+    {
+      "panel": "mESC-SOX2",
+      "foreground": "Peak2ALL",
+      "tested": 111208,
+      "finite_pq": 111208,
+      "significant": 44,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "b59073dc71949c9d58edc22f944b3ca4520033ca3c782022038e2120ec5c6a1e",
+      "source_significant_sha256": "d6d5f56098835ea66f12f1cd62ac21652af9869590c863398f4122f3c54c42c1",
+      "source_merged_sha256": "fed794fefecbb5d9c2278c78adc7697c9da942c59068035d71fc0f6bfe6f6848",
+      "native_scored_sha256": "eeb200d070004cb7644711f35c0106d19dd93c6718db9c75f63f0a6b8b6b2ef7",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 7.047314121155779e-19,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.3877787807814457e-15,
+          "max_abs_log10_both_positive": 2.6645352591003757e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.992806499463768e-15,
+          "max_abs_log10_both_positive": 2.4868995751603507e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 3.175237850427948e-14,
+          "max_abs_log10_both_positive": 2.353672812205332e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 42,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "538db88296fca78256234c189b5fb14d2f505dd32c334341216b7cb522a85cfd"
+        },
+        "native_q": {
+          "rows": 42,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 1.0926725019580474e-19,
+              "max_abs_log10_both_positive": 2.4868995751603507e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 3.4954678040932663e-16,
+              "max_abs_log10_both_positive": 2.353672812205332e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "1cd65813a7ad901b7471f855f8f65c3fb269644d6477a7dbb48736b3919daca0"
+        }
+      }
+    },
+    {
+      "panel": "mESC-SOX2",
+      "foreground": "ALL2ALL",
+      "tested": 492365,
+      "finite_pq": 492365,
+      "significant": 1789,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "35fea5a8e4dc3f6048e2a8b7f088e290de65d0f063f32df310dde4e345b964e1",
+      "source_significant_sha256": "71a88dcff79d5aa3400afabd7dd0a693c784f54feca12ca3df8805797ef29504",
+      "source_merged_sha256": "c0525cbaf057bdb8d4f309fbb8e55219957ee7402de922d5a9544d956c9f9e1f",
+      "native_scored_sha256": "f023958d7de155a23c22648debe9a97ca3f68998c909d13977e3ce1cb98126a5",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 4.2012834183813297e-19,
+          "max_abs_log10_both_positive": 4.440892098500626e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.5959455978986625e-15,
+          "max_abs_log10_both_positive": 1.9184653865522705e-13,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.659739592076221e-15,
+          "max_abs_log10_both_positive": 1.8829382497642655e-13,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 3.319566843629218e-14,
+          "max_abs_log10_both_positive": 1.900701818158268e-13,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 1157,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "b82dd73c05e37058146e04004b97a806657b626b5fdca631f189ae8ec492b6e5"
+        },
+        "native_q": {
+          "rows": 1157,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 2.2937652211646453e-18,
+              "max_abs_log10_both_positive": 1.8829382497642655e-13,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 6.522560269672795e-16,
+              "max_abs_log10_both_positive": 1.900701818158268e-13,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "a733b35d22c6dab7b2f69ba8c5ff9a4cd4c98a6d54b135aa40de08854d7d87fe"
+        }
+      }
+    },
+    {
+      "panel": "MEF-KLF4",
+      "foreground": "Peak2Peak",
+      "tested": 7500,
+      "finite_pq": 7500,
+      "significant": 150,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "bd090a24142ac6dbcf22662693852a9ccb34c6996a1584a1c1fe8f8a2f53475e",
+      "source_significant_sha256": "ef7aadc1cba07f07bf80890d67c9c8357a4cb6faaa1b8f11073646bf9907df3f",
+      "source_merged_sha256": "e7d37c82fa7db837fcf51a82682d71f86bee7cc2d17af68dd399efeb7a630f3f",
+      "native_scored_sha256": "d675edffc02304ccdba21d76a245b9e46556071a5f0f6bb9e5f58e94f0011a80",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 6.288372600415926e-18,
+          "max_abs_log10_both_positive": 2.6645352591003757e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.27675647831893e-15,
+          "max_abs_log10_both_positive": 2.6645352591003757e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 5.88418203051333e-15,
+          "max_abs_log10_both_positive": 2.6645352591003757e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 1.84297022087776e-14,
+          "max_abs_log10_both_positive": 2.6645352591003757e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 121,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "937c4c289c2d871121efc7447fcefddc9727f0f5b759c7c8ab087df62ab3d997"
+        },
+        "native_q": {
+          "rows": 121,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 7.101524229780054e-18,
+              "max_abs_log10_both_positive": 2.6645352591003757e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 3.5041414214731503e-16,
+              "max_abs_log10_both_positive": 2.6645352591003757e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "53a1a7d4cacc82c3d20e4aabf2c6d25cae2b95451a62774df3204fa4141e545a"
+        }
+      }
+    },
+    {
+      "panel": "MEF-KLF4",
+      "foreground": "Peak2NonPeak",
+      "tested": 75542,
+      "finite_pq": 75542,
+      "significant": 644,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "0d8f240d18d97b562f8bbe6609c98d4fd3be136ac723cba7763934a1a0c63b3b",
+      "source_significant_sha256": "bdec73dfb50448a9abfae73d0018e6ce92be4a00bb6b11a52aa1c6bc24dc6123",
+      "source_merged_sha256": "8d84bcd6ebc135128a4e30fb18edbfc64c6cacdd5ee7612a4206593ddf7b2960",
+      "native_scored_sha256": "c5533bf7255c54f157111f8b2fecffb07cf91e6a48386399830199a37f3bd95c",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 7.860465750519907e-19,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.4155343563970746e-15,
+          "max_abs_log10_both_positive": 5.684341886080802e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.215650382226158e-15,
+          "max_abs_log10_both_positive": 5.5067062021407764e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.7644553313166398e-14,
+          "max_abs_log10_both_positive": 5.684341886080802e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 520,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "019ff756b143f5808a093448826fdd5f9012ba3657199de85edcc591a04ff129"
+        },
+        "native_q": {
+          "rows": 520,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 3.672734859294646e-18,
+              "max_abs_log10_both_positive": 5.5067062021407764e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 4.2327252813834093e-16,
+              "max_abs_log10_both_positive": 5.684341886080802e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "3f9fa9e6d5e09d905adbbbbd4250ab3945d86f48b595dd666574b1fd7dc7fe1c"
+        }
+      }
+    },
+    {
+      "panel": "MEF-KLF4",
+      "foreground": "Peak2ALL",
+      "tested": 83042,
+      "finite_pq": 83042,
+      "significant": 851,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "63891af3ef9257e5819b4ce48c9a131568f8bc22928ee197ca3bad1fc1621657",
+      "source_significant_sha256": "2a101a14a149ce662733663d032af4f94832dd86aeafeec7be3b8129a94af096",
+      "source_merged_sha256": "febce5677331948a9bf712cfbda4f8d1d979e10c82efc8f56ddd8ad99262b195",
+      "native_scored_sha256": "99d8beae5a30c2d410d6e9f15191ad440c92a94bb5257c7fad516dbfa24475ac",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 7.318364664277155e-19,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.4155343563970746e-15,
+          "max_abs_log10_both_positive": 5.5067062021407764e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.43769498715119e-15,
+          "max_abs_log10_both_positive": 5.3290705182007514e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.353672812205332e-14,
+          "max_abs_log10_both_positive": 5.1514348342607263e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 449,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "1cb0b06ab5dc1702d04c02a3f19f080336f6842a6803bc5442ef6d9a32f066f3"
+        },
+        "native_q": {
+          "rows": 449,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 3.3068166260807885e-18,
+              "max_abs_log10_both_positive": 5.3290705182007514e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 3.2959746043559335e-16,
+              "max_abs_log10_both_positive": 5.1514348342607263e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "595d2b2413340986e1c799f487aa61496a2ad69c1b1e0a997e9e3b4ae7e2435e"
+        }
+      }
+    },
+    {
+      "panel": "MEF-KLF4",
+      "foreground": "ALL2ALL",
+      "tested": 348314,
+      "finite_pq": 348314,
+      "significant": 456,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "06e10ca75a1d01a9c648b16ff0a792e9e084da02ebe092230e3c44b0a41755a3",
+      "source_significant_sha256": "46f4e66f7733d2e1bdfa67e27a9027f3a577d1a031d6ee9be45ab058d094557d",
+      "source_merged_sha256": "27610a7f09414fcf5ebcbb6ea76a4e10483c3886431b12498c23582e5a09a705",
+      "native_scored_sha256": "de58238988f6628cd8702f7c6582c883c3aee3594d9710ec9e2fd353e9b77913",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 7.995991022080595e-19,
+          "max_abs_log10_both_positive": 4.440892098500626e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.429412144204889e-15,
+          "max_abs_log10_both_positive": 9.237055564881302e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 1.6930901125533637e-14,
+          "max_abs_log10_both_positive": 9.85878045867139e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 9.225953334635051e-14,
+          "max_abs_log10_both_positive": 9.725553695716371e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 388,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "33fac1fd2366b7e28f9e753ad6dd1765260a4b8307585cf48a3c6a53479e3688"
+        },
+        "native_q": {
+          "rows": 388,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 5.090668012998345e-19,
+              "max_abs_log10_both_positive": 9.85878045867139e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 4.440892098500626e-16,
+              "max_abs_log10_both_positive": 9.725553695716371e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "93d8bcad34d7f4cae7e02acd5515ae139f157821f3d8b3ce8cc5bf2b9bfcf86a"
+        }
+      }
+    },
+    {
+      "panel": "mESC-KLF4",
+      "foreground": "Peak2Peak",
+      "tested": 10408,
+      "finite_pq": 10408,
+      "significant": 117,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "0bad9fdcba05a1737813ecbf5841623abdf17932128aca95abe66aa8068f7ae4",
+      "source_significant_sha256": "57450a1e1b6935bccaa3f7ec4f1e04e91f9d78d4cb5a33fec73d2ee8d373124a",
+      "source_merged_sha256": "8676646674d829c35b3b7d048fe84723282935bc1b889fdc7191d7cde47fc1bd",
+      "native_scored_sha256": "5a0f90c56d02b4acda1ab95c3916edf37e374e751112eba1de1035a3820507d1",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 7.806255641895632e-18,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.4710455076283324e-15,
+          "max_abs_log10_both_positive": 7.460698725481052e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.215650382226158e-15,
+          "max_abs_log10_both_positive": 7.016609515630989e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 1.887379141862766e-14,
+          "max_abs_log10_both_positive": 6.750155989720952e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 90,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "c62a33113b6ca9f87d8a9c2f6756bafb400e155aa60d45e58922329ef51f225a"
+        },
+        "native_q": {
+          "rows": 90,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 2.15485181781494e-18,
+              "max_abs_log10_both_positive": 6.750155989720952e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 1.951563910473908e-16,
+              "max_abs_log10_both_positive": 6.750155989720952e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "3da21138f0435a2b2514c6099202d5c8983c02f0687859debb7162ca191d0ffa"
+        }
+      }
+    },
+    {
+      "panel": "mESC-KLF4",
+      "foreground": "Peak2NonPeak",
+      "tested": 108207,
+      "finite_pq": 108207,
+      "significant": 58,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "3024f33d54e264bff94b8721992a4027c3e12c610ba2865ac99987419162ad85",
+      "source_significant_sha256": "dfd77fe303dff35081c8b47c39c362c9e49c55bf15c079fe650def161cdf0631",
+      "source_merged_sha256": "f06b2cb7c8e96adb2ea85d82a73daddc7a3d6e657515b144274d09980a8da924",
+      "native_scored_sha256": "5a37d7d5336f8ce4e117574db18ea67074cb0c8ac1d6bbc930b64490d27534f4",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 2.439454888092385e-18,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.4849232954361469e-15,
+          "max_abs_log10_both_positive": 1.8474111129762605e-13,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 1.0880185641326534e-14,
+          "max_abs_log10_both_positive": 1.8474111129762605e-13,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 7.382983113757291e-14,
+          "max_abs_log10_both_positive": 1.8474111129762605e-13,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 56,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "19135c69f3cad97c42445f3226039d50db8fd4864d65bfd1c32d03508e437d58"
+        },
+        "native_q": {
+          "rows": 56,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 4.404571325722362e-19,
+              "max_abs_log10_both_positive": 1.8474111129762605e-13,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 9.957312752106873e-16,
+              "max_abs_log10_both_positive": 1.8474111129762605e-13,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "38c69eee09886a23d2ce6ed30f74eeab8344c72d8489ecd0ba61baaf740ab370"
+        }
+      }
+    },
+    {
+      "panel": "mESC-KLF4",
+      "foreground": "Peak2ALL",
+      "tested": 118615,
+      "finite_pq": 118615,
+      "significant": 142,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "2b8a3512e8a62b97f650349b69cef1edbc386290eb8ca6bfe7db33c98c80d74a",
+      "source_significant_sha256": "43120e7ecb0d9d8e39e02d6c9a023aae1e18e48dfd57811a78259c45e541b393",
+      "source_merged_sha256": "aa50212a0349020c8904cc065e3ecec705f2f555979f039bfd924b10e7d6eec2",
+      "native_scored_sha256": "b4720f6f5533915876d7a5fe2b917e0ec8535b9b3386b2f2cff6648301942cda",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 2.0599841277224584e-18,
+          "max_abs_log10_both_positive": 3.1086244689504383e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.3877787807814457e-15,
+          "max_abs_log10_both_positive": 1.7763568394002505e-13,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 1.6431300764452317e-14,
+          "max_abs_log10_both_positive": 1.7763568394002505e-13,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 5.4289905904170155e-14,
+          "max_abs_log10_both_positive": 1.7763568394002505e-13,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 115,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "0825eda55be6bb58db7afb932baf12d14b24e5d6986716f523d696247e42d679"
+        },
+        "native_q": {
+          "rows": 115,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 6.11981304391232e-19,
+              "max_abs_log10_both_positive": 1.1901590823981678e-13,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 6.40546643504436e-16,
+              "max_abs_log10_both_positive": 1.1857181902996672e-13,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "c8e0e6a63c31b73d851d4ea8357f8133edb9ae3de9a6c457b0d344142afa77df"
+        }
+      }
+    },
+    {
+      "panel": "mESC-KLF4",
+      "foreground": "ALL2ALL",
+      "tested": 492365,
+      "finite_pq": 492365,
+      "significant": 1362,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "418936efd11b8f2e6c95a6929408ea3a8ce81b969c449ba8cf4494e795083a8d",
+      "source_significant_sha256": "c229db87e03a84f9dc44fcfd65caafe45a1d6a80622ecf8b256f895a08489644",
+      "source_merged_sha256": "e7186b5ea3c689f8ef3a3dcf765ec5dc535edcf2ca055dc29afc905dcc279170",
+      "native_scored_sha256": "cd7ae37c844052e822695046bfb3102cc7f4c0f3afb6f3b309dbbfe71d655247",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 4.743384504624082e-19,
+          "max_abs_log10_both_positive": 4.440892098500626e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.734723475976807e-15,
+          "max_abs_log10_both_positive": 1.5987211554602254e-13,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.881784197001252e-15,
+          "max_abs_log10_both_positive": 1.6697754290362354e-13,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 3.4083846855992306e-14,
+          "max_abs_log10_both_positive": 1.6342482922482304e-13,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 932,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "33da53ad4536769aae68ba45d58d35ed8cd80bcb6723af08bde83cb3ed2d2e58"
+        },
+        "native_q": {
+          "rows": 932,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 1.9278469879507876e-18,
+              "max_abs_log10_both_positive": 1.6697754290362354e-13,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 7.042977312465837e-16,
+              "max_abs_log10_both_positive": 1.6342482922482304e-13,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "3a8014b53e0e8af5705ced75017276c3e7d854333d9c981c10328659c54eb436"
+        }
+      }
+    },
+    {
+      "panel": "MEF-combined",
+      "foreground": "Peak2Peak",
+      "tested": 21273,
+      "finite_pq": 21273,
+      "significant": 159,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "c915d1bc8ee2badad5a3e9240462267506e92f02d90a9bf1802922f02cbede36",
+      "source_significant_sha256": "da81be026aab588106d0d96317a7c0a8959dfa9971393fbb74430ca0c65ff016",
+      "source_merged_sha256": "dc10c31aa1b045c33083bfa72a72dcee79ba2acd6d1198e6882022aceea4dd3e",
+      "native_scored_sha256": "24b6357e829d79a5e530c353632ef02cebbfe3f078ca455d0c6b1b8e6e017098",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 5.204170427930421e-18,
+          "max_abs_log10_both_positive": 4.440892098500626e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.3600232051658168e-15,
+          "max_abs_log10_both_positive": 3.019806626980426e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 7.882583474838611e-15,
+          "max_abs_log10_both_positive": 2.6645352591003757e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.042810365310288e-14,
+          "max_abs_log10_both_positive": 2.7533531010703882e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 135,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "c66fba399288b70498e34d29bec8e16d43883f23af3c588d9903f2124df90196"
+        },
+        "native_q": {
+          "rows": 135,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 2.3987973066241786e-18,
+              "max_abs_log10_both_positive": 2.6645352591003757e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 3.3306690738754696e-16,
+              "max_abs_log10_both_positive": 2.7533531010703882e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "b42b8d80bc199916cbe7a1688a49c7bd2a96f84ddfbc4835d2ff30499f70ecd3"
+        }
+      }
+    },
+    {
+      "panel": "MEF-combined",
+      "foreground": "Peak2NonPeak",
+      "tested": 111531,
+      "finite_pq": 111531,
+      "significant": 695,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "93320dddb09cc91e1cc4e927d3ee28d287d36f7170a11e4ddeb62cc6e99c4c90",
+      "source_significant_sha256": "f7fa56dc1c7bdb2902a1490413404bc1cbd166fc932f807e1c711e178bf92244",
+      "source_merged_sha256": "5620b7b0171b6f855ee8c569f1047a3f52462f9ff5ec70222d0a60f46ef29e83",
+      "native_scored_sha256": "1e21f3127ba92d968d9c8c2bca9932413afad5f95230397527473fd1d5410a31",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 6.776263578034403e-19,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.5959455978986625e-15,
+          "max_abs_log10_both_positive": 3.730349362740526e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.881784197001252e-15,
+          "max_abs_log10_both_positive": 3.907985046680551e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.9976021664879227e-14,
+          "max_abs_log10_both_positive": 4.263256414560601e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 595,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "9d1d07aea0848004efdf753f09ca9f15530df2de3cd826d1243776a35846b5e1"
+        },
+        "native_q": {
+          "rows": 595,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 2.656295322589486e-18,
+              "max_abs_log10_both_positive": 3.907985046680551e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 4.3021142204224816e-16,
+              "max_abs_log10_both_positive": 4.263256414560601e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "aca70061ffd397014e1e6c286f21aea0e6462a92ac235d73543ea1ddee7fbb18"
+        }
+      }
+    },
+    {
+      "panel": "MEF-combined",
+      "foreground": "Peak2ALL",
+      "tested": 132804,
+      "finite_pq": 132804,
+      "significant": 1184,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "2768880294e51480810e971ecd85f7d05517f728973a723f36ff4c1572cbca3f",
+      "source_significant_sha256": "c57f32add621e3f067300718b9014ba5dbef5d7e4306b7c4eb754c9c0685782d",
+      "source_merged_sha256": "9de07e8e9afc40da953e4004b1f3f53d3c258639308e6aace39703d5505a8412",
+      "native_scored_sha256": "dbd314b193cd8e9c5f63685430c81ea748f8e5dd0997169809579733163467f3",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 6.640738306473715e-19,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.3877787807814457e-15,
+          "max_abs_log10_both_positive": 5.861977570020827e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.548717289613705e-15,
+          "max_abs_log10_both_positive": 5.861977570020827e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.842170943040401e-14,
+          "max_abs_log10_both_positive": 5.861977570020827e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 718,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "3c0cd6e9a4b96c3d5d0f8946df0f31cf2865b94ca804b5b205e919eb4afcd310"
+        },
+        "native_q": {
+          "rows": 718,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 3.3203691532368573e-18,
+              "max_abs_log10_both_positive": 5.861977570020827e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 3.5648567431323386e-16,
+              "max_abs_log10_both_positive": 5.861977570020827e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "2518cfe1bbb20071079051969e64edc11668e2ac90bc8c2020999f431c53669b"
+        }
+      }
+    },
+    {
+      "panel": "MEF-combined",
+      "foreground": "ALL2ALL",
+      "tested": 348314,
+      "finite_pq": 348314,
+      "significant": 449,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "0af97a0ccd887c0fa8603808087e99dcf75f174e638d841b49a76a0850e7d38e",
+      "source_significant_sha256": "90a3a09d445d985c792b427253d50235ee58bc0dee5e1229569ad5252db1aa47",
+      "source_merged_sha256": "dd8dbf72a5cc9be60ec80edfcf8dff35e75230dd31b2e3dcde5062959eb29636",
+      "native_scored_sha256": "f61533556bc9a2b10d6af40168e36b2f0b64a97ab5b1c21bebcd2e3b653f6dd3",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 8.538092108323347e-19,
+          "max_abs_log10_both_positive": 4.440892098500626e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.6514567491299204e-15,
+          "max_abs_log10_both_positive": 7.37188088351104e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 9.325873406851315e-15,
+          "max_abs_log10_both_positive": 7.682743330406083e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 7.915890165577366e-14,
+          "max_abs_log10_both_positive": 7.616129948928574e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 404,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "abf63697d9e0ae11726b25f6f9be7bc5a17d9c029669b5e02c14ab618461884a"
+        },
+        "native_q": {
+          "rows": 404,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 7.165898733771381e-19,
+              "max_abs_log10_both_positive": 6.927791673660977e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 5.551115123125783e-16,
+              "max_abs_log10_both_positive": 6.972200594645983e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "dd80501aac84b302a286751e9a56623f6ef02c83a2c7e659460f354464ec976c"
+        }
+      }
+    },
+    {
+      "panel": "mESC-combined",
+      "foreground": "Peak2Peak",
+      "tested": 27232,
+      "finite_pq": 27232,
+      "significant": 157,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "20a6cb4420f56dc1bcf7aa35fd2f417d72c7789facd3aa1fe65b6f8aa93adfd1",
+      "source_significant_sha256": "a8de52e7f491b616fe3759372d27c776b0ed4343c3520643aff6e242088000e8",
+      "source_merged_sha256": "510e9fea2e4c7faf1c7576801ab598826e15e20839a11121071dff004203983f",
+      "native_scored_sha256": "0a3aaf537165a41b4317cc51518f17f77acf6f658b6ac060b752e81b814de943",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 4.553649124439119e-18,
+          "max_abs_log10_both_positive": 4.440892098500626e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.3322676295501878e-15,
+          "max_abs_log10_both_positive": 2.842170943040401e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 7.549516567451064e-15,
+          "max_abs_log10_both_positive": 2.842170943040401e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.4313884239290928e-14,
+          "max_abs_log10_both_positive": 3.019806626980426e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 119,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "893d97116995e95568b2959ad6b9d035b1db8a5680049bd752e2a33a068b810d"
+        },
+        "native_q": {
+          "rows": 119,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 1.7550522667109103e-18,
+              "max_abs_log10_both_positive": 2.842170943040401e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 3.382710778154774e-16,
+              "max_abs_log10_both_positive": 3.019806626980426e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "498ffbda5d66d8e235680d973c477c4778a7002d97cf555071b516df2613be78"
+        }
+      }
+    },
+    {
+      "panel": "mESC-combined",
+      "foreground": "Peak2NonPeak",
+      "tested": 156626,
+      "finite_pq": 156626,
+      "significant": 60,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "09bf755eec825a1deb326a877e164e2b3695c102aec5b7e5206e215f5a6bb5cb",
+      "source_significant_sha256": "7b242bbbfb7bc873d475a9650bbe56669e586ae812d49d1db5c59c65dc926590",
+      "source_merged_sha256": "b1143ab43f4ec4bc0c3f8519a68c8027dbb6ab512e5d04cd75b570581de70782",
+      "native_scored_sha256": "830b0062a63270bfd3d68bfba51e523b7c1f81d5aec2983dd15f359013ffe295",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 1.8431436932253575e-18,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.3877787807814457e-15,
+          "max_abs_log10_both_positive": 1.4210854715202004e-13,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 1.609823385706477e-14,
+          "max_abs_log10_both_positive": 1.474376176702208e-13,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 2.6201263381153694e-14,
+          "max_abs_log10_both_positive": 1.4832579608992091e-13,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 57,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "986a5740fa8acf68cd71d36cf9eebc2d0f8cc6b62ec953a03278eef257d653ff"
+        },
+        "native_q": {
+          "rows": 57,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 7.813878938420921e-19,
+              "max_abs_log10_both_positive": 1.474376176702208e-13,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 2.0660556598883772e-15,
+              "max_abs_log10_both_positive": 1.4832579608992091e-13,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "e5891a197b3bae3a96f257451146da07bb63ed79ac95c68453966c35a8a0e950"
+        }
+      }
+    },
+    {
+      "panel": "mESC-combined",
+      "foreground": "Peak2ALL",
+      "tested": 183858,
+      "finite_pq": 183858,
+      "significant": 546,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "796b46ab94e4abde6d64168df305c498148a6d824eeb0e60dee85ea2a9d7a7d8",
+      "source_significant_sha256": "1de93622d1de9c94f40f3fee91d7e39d4a0a3f00ec177a9e4db9dac58226e3fd",
+      "source_merged_sha256": "5540f63dabba3fefddc4c8a20de9b50aec607cabce7f5becd156d112c6d1b780",
+      "native_scored_sha256": "3f7c32a938e9b44779c580f9637cbaeb0fd2410fce0f08608c37b73fa6838c9f",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 6.2341624917916505e-19,
+          "max_abs_log10_both_positive": 3.552713678800501e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.4016565685892601e-15,
+          "max_abs_log10_both_positive": 3.552713678800501e-14,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 9.2148511043888e-15,
+          "max_abs_log10_both_positive": 3.6415315207705135e-14,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 3.019806626980426e-14,
+          "max_abs_log10_both_positive": 3.597122599785507e-14,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 399,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "164c1842f85d63cd4ac67f36316601c8303b83296e00b891dc24bcbfa5369108"
+        },
+        "native_q": {
+          "rows": 399,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 1.4772254600114998e-18,
+              "max_abs_log10_both_positive": 3.6415315207705135e-14,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 4.961309141293668e-16,
+              "max_abs_log10_both_positive": 3.597122599785507e-14,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "80e885dbde9f7cebac0040cc042b32025a70e4a53fe7142dfee0262a28a1f32b"
+        }
+      }
+    },
+    {
+      "panel": "mESC-combined",
+      "foreground": "ALL2ALL",
+      "tested": 492365,
+      "finite_pq": 492365,
+      "significant": 1494,
+      "q01_decision_mismatches": 0,
+      "source_full_sha256": "91eae1e26e6411e68d13559e9910b94288edb09c3812e5dbb584482a420b8696",
+      "source_significant_sha256": "7ff1c235748ebb0095434b2c664e3983e94867325788e2b309a6d55f82f0056a",
+      "source_merged_sha256": "8a21b306c766645c108174c267652f4bead1c54512caa8911e39c5d5db59f218",
+      "native_scored_sha256": "723a42988baa81432b0066a5c2de56a948f6fa6548724c7748b2e754717af073",
+      "probability_errors": {
+        "p_Bias": {
+          "max_abs": 7.182839392716467e-19,
+          "max_abs_log10_both_positive": 4.440892098500626e-15,
+          "zero_disagreements": 0
+        },
+        "dbinom_Bias": {
+          "max_abs": 1.7763568394002505e-15,
+          "max_abs_log10_both_positive": 1.9184653865522705e-13,
+          "zero_disagreements": 0
+        },
+        "P-Value_Bias": {
+          "max_abs": 8.881784197001252e-15,
+          "max_abs_log10_both_positive": 2.0250467969162855e-13,
+          "zero_disagreements": 0
+        },
+        "Q-Value_Bias": {
+          "max_abs": 3.5638159090467525e-14,
+          "max_abs_log10_both_positive": 1.9895196601282805e-13,
+          "zero_disagreements": 0
+        }
+      },
+      "merged_using": {
+        "source_q": {
+          "rows": 1048,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 0.0,
+              "max_abs_log10_both_positive": 0.0,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "e65787132ae7e3a031c537785414d9d0ca814f8df1e24573c61aaa1d9febcf90"
+        },
+        "native_q": {
+          "rows": 1048,
+          "unequal_numeric_or_text_fields_except_pq": 0,
+          "probability_errors": {
+            "P-Value_Bias": {
+              "max_abs": 1.6466320494623599e-18,
+              "max_abs_log10_both_positive": 2.0250467969162855e-13,
+              "zero_disagreements": 0
+            },
+            "Q-Value_Bias": {
+              "max_abs": 5.39499001028787e-16,
+              "max_abs_log10_both_positive": 1.9895196601282805e-13,
+              "zero_disagreements": 0
+            }
+          },
+          "sha256": "3591c197a15b3a3b100fb7d21a7ecb87d8f3a3c2fb74660623b3a22408fc8238"
+        }
+      }
+    }
+  ]
+}
