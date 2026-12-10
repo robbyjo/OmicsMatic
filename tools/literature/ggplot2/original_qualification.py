@@ -16,6 +16,9 @@ def digest(p):
 
 def args_for(case, work):
     simple = {
+        "log1p_domain": ("offset","point","n","hgb",["--x-transform","log1p"]),
+        "secondary": ("clinical","bar","sex",None,["--fill","dxyr","--fill-type","factor","--position","fill",
+            "--secondary-y-factor","1500","--secondary-y-label","Cells","--secondary-y-breaks","0,300,600,900,1200,1500"]),
         "box": ("clinical","boxplot","sex","hgb",["--fill","sex","--facet","sex"]),
         "point_log": ("clinical","point","creat","hgb",["--colour","sex","--x-transform","log10","--x-limits",".4,4"]),
         "line": ("averages","line","decade","hgb",["--colour","sex","--group","sex"]),
@@ -66,7 +69,7 @@ def main():
         "bar\tclinical.tsv\tsex\t\t\tdxyr\t\tfill\npoint\taverages.tsv\tsex\thgb\t\t\t\t\n")
     result["prepared_sha256"]={f.name:digest(f) for f in work.glob("*.tsv")}
     for case in ("box","point_log","line","step","tile","col","violin","density","density2d","smooth_lm","smooth_loess",
-                 "bars_points","intervals","palette"):
+                 "bars_points","intervals","palette","log1p_domain","secondary"):
         original=work/(case+"-direct"); actual=work/(case+"-packaged")
         with (work/(case+".log")).open("w") as log:
             subprocess.run(r+["direct",str(work),case,str(original)],env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
@@ -77,7 +80,7 @@ def main():
         expected=sorted(original.glob("layer-*.tsv"))
         if len(expected)!=len(list(actual.glob("layer-*.tsv"))):raise ValueError("Layer count differs: "+case)
         layers=[]
-        for source in [*expected,original/"panels.tsv"]:
+        for source in [*expected,original/"panels.tsv",*original.glob("secondary-axis.tsv")]:
             h1,r1=rows(source);h2,r2=rows(actual/source.name)
             if len(set(h1))!=len(h1) or len(set(h2))!=len(h2) or set(h1)!=set(h2) or len(r1)!=len(r2):
                 raise ValueError("Row count or named fields differ: "+case+" "+source.name)
@@ -93,6 +96,22 @@ def main():
                         raise ValueError(f"{case} {source.name} row {i+1} column {key} differs: {u[key]} / {v[key]}") from None
             layers.append({"table":source.name,"rows":len(r1),"columns":len(h1),"fields":len(r1)*len(h1),
                            "identical_bytes":digest(source)==digest(actual/source.name),"same_column_order":h1==h2,"max_abs_numeric_difference":delta})
+        if case=="log1p_domain":
+            _,inputs=rows(work/"offset.tsv");_,built=rows(actual/"layer.tsv")
+            observed={}
+            for data,item in zip(inputs,built):
+                n=float(data["n"])
+                if n < -1:assert item["x"]=="NA";observed["below_minus_one"]="NA"
+                elif n == -1:assert item["x"]=="-Inf";observed["minus_one"]="-Inf"
+                else:
+                    assert math.isclose(float(item["x"]),math.log1p(n),rel_tol=1e-13,abs_tol=1e-13)
+                    observed["positive" if n>0 else "zero"]="log1p(n)" if n>0 else "0"
+            assert len(observed)==4 and (actual/"WARNINGS.md").exists()
+            result["log1p_domain"]=observed
+        if case=="secondary":
+            _,ticks=rows(actual/"secondary-axis.tsv")
+            assert [float(t["secondary_value"]) for t in ticks]==[0,300,600,900,1200,1500]
+            result["secondary_ticks"]=ticks
         result["cases"][case]={"tables":layers,"direct_png_sha256":digest(original/"figure.png"),
                 "adapted_png_identical_bytes":digest(original/"figure.png")==digest(actual/"figure.png"),
                 "adapter_status":json.loads((actual/"analysis-status.json").read_text()),

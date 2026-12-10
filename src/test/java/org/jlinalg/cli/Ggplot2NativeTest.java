@@ -62,6 +62,35 @@ class Ggplot2NativeTest {
             if(release.equals("4.0.3"))assertEquals(.3421307,Double.parseDouble(layer.get(0).get("density")),1e-7);
         }
     }
+    @Test void rawLogOnePlusCoordinatesAndSourceUnitTicks()throws Exception{
+        data("x\ty\n-0.5\t0\n0\t1\n1\t3\n3\t15\n");
+        assertEquals(0,run("raw","point","--x","x","--y","y","--x-transform","log1p","--y-transform","log1p"));
+        var layer=read("raw/layer.tsv");
+        double[] x={-.5,0,1,3},y={0,1,3,15};
+        for(int i=0;i<x.length;i++) {
+            assertEquals(Math.log1p(x[i]),Double.parseDouble(layer.get(i).get("x")),1e-14);
+            assertEquals(Math.log1p(y[i]),Double.parseDouble(layer.get(i).get("y")),1e-14);
+        }
+        var axis=new Ggplot2Table.Axis("x","x",List.of("0","100"),Map.of("x-transform","log1p"),false);
+        assertEquals(List.of(0d,25d,50d,75d,100d),Ggplot2Figure.tickValues(axis,0,Math.log1p(100)));
+        var log2=new Ggplot2Table.Axis("x","x",List.of("1","32"),Map.of("x-transform","log2"),false);
+        assertEquals(List.of(1d,2d,4d,8d,16d,32d),Ggplot2Figure.tickValues(log2,0,5));
+        var reverse=new Ggplot2Table.Axis("x","x",List.of("0","10"),Map.of("x-transform","reverse"),false);
+        assertEquals(List.of(0d,2.5,5d,7.5,10d),Ggplot2Figure.tickValues(reverse,-10,0));
+        for(String invalid:List.of("-1","-2")) {
+            data("x\ty\n"+invalid+"\t4\n");
+            assertEquals(2,run("invalid"+invalid,"point","--x","x","--y","y","--x-transform","log1p"));
+            assertFalse(Files.exists(root.resolve("invalid"+invalid+"/figure.png")));
+        }
+    }
+    @Test void numericGroupAndFacetOrderUsesNumericValues()throws Exception{
+        data("x\ty\tg\tf\n1\t3\t10\t10\n1\t2\t2\t2\n2\t4\t2.0\t2\n");
+        assertEquals(0,run("grouped","point","--x","x","--y","y","--group","g","--facet","f"));
+        assertEquals(List.of("2","1","1"),read("grouped/layer.tsv").stream().map(r->r.get("group")).toList());
+        assertEquals(List.of("2","10"),read("grouped/panels.tsv").stream().map(r->r.get("facet")).toList());
+        assertEquals(0,run("ordered","point","--x","x","--y","y","--group","g","--facet","f","--facet-levels","10,2"));
+        assertEquals(List.of("10","2"),read("ordered/panels.tsv").stream().map(r->r.get("facet")).toList());
+    }
     @Test void missingOrInvalidInputsHaveActionableStatuses()throws Exception{
         assertEquals(3,run("missing","boxplot","--x","x","--y","y"));data("g\ty\nA\t1\nA\t2\n");
         assertEquals(2,run("bad","boxplot","--x","g","--y","y","--x-levels","Z"));assertFalse(Files.exists(root.resolve("bad/figure.png")));

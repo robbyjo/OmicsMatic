@@ -12,8 +12,8 @@ final class Ggplot2Native {
     static final String HELP="""
             ggplot2 render --input TSV --geom point|line|step|tile|boxplot|violin|density
               --x COLUMN [--y COLUMN] [--group COLUMN] [--colour COLUMN] [--fill COLUMN]
-              [--facet COLUMN] [--x-type auto|numeric|factor] [--x-levels A,B,...]
-              [--x-transform identity|log10|log2|sqrt|reverse] [--x-limits min,max]
+              [--facet COLUMN] [--facet-levels A,B,...] [--x-type auto|numeric|factor] [--x-levels A,B,...]
+              [--x-transform identity|log10|log2|log1p|sqrt|reverse] [--x-limits min,max]
               [--xmin COLUMN --xmax COLUMN] [--ymin COLUMN --ymax COLUMN]
               [--width 960 --height 640] [--stat-version 4.0.3|3.4.2] --out NEW
             The y axis supports the same type, levels, limits and transforms as x.
@@ -26,7 +26,7 @@ final class Ggplot2Native {
             """;
     private static final Set<String> GEOMS=Set.of("point","line","step","tile","boxplot","violin","density");
     private static final Set<String> OPTIONS=Set.of("input","geom","x","y","group","colour","fill","facet","out",
-            "x-type","y-type","colour-type","fill-type","x-levels","y-levels","colour-levels","fill-levels",
+            "x-type","y-type","colour-type","fill-type","facet-levels","x-levels","y-levels","colour-levels","fill-levels",
             "x-transform","y-transform","x-limits","y-limits","xmin","xmax","ymin","ymax",
             "coef","adjust","stat-version","width","height","format","title","x-label","y-label",
             "fill-values","colour-values","fill-low","fill-high","tile-border");
@@ -39,6 +39,8 @@ final class Ggplot2Native {
                 String geom=FollowupSupport.required(o,"geom");Path input=Path.of(FollowupSupport.required(o,"input"));
                 if(!GEOMS.contains(geom))throw new IOException("Unsupported native geometry "+geom+". Choose a listed geometry or use render-original");
                 if(!o.getOrDefault("format","png").equals("png"))throw new IOException("Use --format png for native graphics; render-original also supports PDF");
+                if(geom.equals("density")&&(o.containsKey("y-limits")||o.containsKey("y-transform")))
+                    throw new IOException("Density computes y after the x statistic; use render-original for y-scale transformation or censoring");
                 if(o.containsKey("coef")&&!geom.equals("boxplot") || o.containsKey("adjust")&&!Set.of("density","violin").contains(geom))
                     throw new IOException("Use --coef only with boxplot and --adjust only with density or violin");
                 int width=Integer.parseInt(o.getOrDefault("width","960")),height=Integer.parseInt(o.getOrDefault("height","640"));

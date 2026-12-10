@@ -21,9 +21,11 @@ final class Ggplot2Original {
           --x-type, --y-type, --colour-type and --fill-type accept auto, numeric or factor.
           --x-levels, --y-levels, --colour-levels, --fill-levels and --facet-levels take ordered,
           comma-separated factor labels. Numeric axes support --x-transform / --y-transform
-          identity|log10|log2|sqrt|reverse and --x-limits / --y-limits LOW,HIGH before statistics.
+          identity|log1p|log10|log2|sqrt|reverse and --x-limits / --y-limits LOW,HIGH before statistics.
           --fill-low / --fill-high set a continuous Lab gradient; --tile-border sets a fixed tile stroke.
           --fill-values/--colour-values give comma-separated colours paired with explicit factor levels.
+          --secondary-y-factor K maps the primary y to K*y. Optionally set --secondary-y-label TEXT
+          and --secondary-y-breaks b1,b2,... in secondary units. Actual ticks appear in secondary-axis.tsv.
           --title TEXT, --x-label TEXT, --y-label TEXT, --format png|pdf.
           --width 960 and --height 640 are pixels; --dpi 96 determines physical dimensions.
           --rscript PATH, --library DIR, --require-version VERSION, --timeout-seconds 600.
@@ -34,7 +36,7 @@ final class Ggplot2Original {
     private static final Set<String> OPTIONS = Set.of("out","input","geom","layers","x","y","group","facet","colour","fill","position","xmin","xmax","ymin","ymax",
             "fill-low","fill-high","tile-border","fill-values","colour-values","x-type","y-type","fill-type","colour-type","x-levels","y-levels","fill-levels","colour-levels","facet-levels",
             "x-transform","y-transform","x-limits","y-limits","x-label","y-label","title","format","width","height","dpi",
-            "smooth-method","rscript","library","timeout-seconds","require-version");
+            "secondary-y-factor","secondary-y-label","secondary-y-breaks","smooth-method","rscript","library","timeout-seconds","require-version");
     private static final String SETUP = "Install an original release using tools/literature/ggplot2/install_original.py --release 3.4.2 --library NEW --rscript PATH, or supply an existing --rscript PATH and --library DIR. See docs/literature/ggplot2/ORIGINAL.md";
 
     static int run(String[] args, PrintStream out, PrintStream err) {
@@ -82,8 +84,23 @@ final class Ggplot2Original {
             if (!Set.of("auto","factor","numeric").contains(type)) throw new IllegalArgumentException("Invalid --"+aes+"-type");
             if (opts.containsKey(aes+"-levels") && type.equals("numeric")) throw new IllegalArgumentException("Ordered levels require a factor for "+aes);
         }
+        if ((opts.containsKey("secondary-y-label") || opts.containsKey("secondary-y-breaks")) && !opts.containsKey("secondary-y-factor"))
+            throw new IllegalArgumentException("Secondary y settings require --secondary-y-factor");
+        if (opts.containsKey("secondary-y-factor")) {
+            double factor=FollowupSupport.finite(opts.get("secondary-y-factor"),"secondary y factor");
+            if (!(factor>0) || "factor".equals(opts.get("y-type")) || opts.containsKey("y-levels"))
+                throw new IllegalArgumentException("The secondary y axis requires a positive factor and a numeric primary y");
+            if (opts.containsKey("secondary-y-breaks")) {
+                double prior=Double.NEGATIVE_INFINITY;
+                for (String text:opts.get("secondary-y-breaks").split(",",-1)) {
+                    double current=FollowupSupport.finite(text,"secondary y break");
+                    if (current<=prior) throw new IllegalArgumentException("Secondary y breaks must be increasing and distinct");
+                    prior=current;
+                }
+            }
+        }
         for (String axis:List.of("x","y")) {
-            if (!Set.of("identity","log10","log2","sqrt","reverse").contains(opts.getOrDefault(axis+"-transform","identity")))
+            if (!Set.of("identity","log1p","log10","log2","sqrt","reverse").contains(opts.getOrDefault(axis+"-transform","identity")))
                 throw new IllegalArgumentException("Invalid --"+axis+"-transform");
             if (opts.containsKey(axis+"-limits")) {
                 String[] ends=opts.get(axis+"-limits").split(",",-1);
@@ -168,6 +185,8 @@ final class Ggplot2Original {
         for (String product:List.of("figure."+opts.getOrDefault("format","png"),"layer.tsv","outliers.tsv","panels.tsv","scales.tsv","runtime.tsv","layers.tsv")) {
             if (!Files.isRegularFile(dir.resolve(product)) || Files.size(dir.resolve(product))==0) throw new IOException("Missing original output "+product);
         }
+        if (opts.containsKey("secondary-y-factor") && !Files.isRegularFile(dir.resolve("secondary-axis.tsv")))
+            throw new IOException("Missing original secondary-axis ticks");
         for (var entry:hashes.entrySet())
             if (!entry.getValue().equals(FollowupSupport.hash(Path.of(entry.getKey())))) throw new IOException("Input changed during rendering: "+entry.getKey());
         manifest.put("plot_input_sha256",hashes);

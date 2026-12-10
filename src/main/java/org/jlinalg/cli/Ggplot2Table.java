@@ -28,7 +28,9 @@ final class Ggplot2Table {
             String order=opt.get(key+"-levels");
             if (order!=null && type.equals("numeric")) throw new IOException("Factor levels conflict with numeric "+key);
             factor=order!=null || type.equals("factor") || type.equals("auto") && data.stream().anyMatch(s->!missing(s)&&!numeric(s));
-            var observed=new TreeSet<String>();
+            boolean numericCategories=order==null && (key.equals("group")||key.equals("facet"))
+                    && data.stream().allMatch(s->missing(s)||numeric(s));
+            var observed=numericCategories ? new TreeSet<String>(Comparator.comparingDouble(Double::parseDouble)) : new TreeSet<String>();
             if (factor) {
                 for (String s:data) if (!missing(s)) observed.add(s);
                 if (order==null) levels=List.copyOf(observed);
@@ -39,9 +41,14 @@ final class Ggplot2Table {
                     levels=declared.stream().filter(observed::contains).toList();
                 }
                 for (int i=0;i<levels.size();i++) codes.put(levels.get(i),i+1);
+                if(numericCategories) {
+                    var byValue=new HashMap<Double,Integer>();
+                    for(String v:levels)byValue.put(Double.parseDouble(v),codes.get(v));
+                    for(String v:data)if(!missing(v))codes.put(v,byValue.get(Double.parseDouble(v)));
+                }
             } else levels=List.of();
             transform=opt.getOrDefault(key+"-transform","identity");
-            if (!Set.of("identity","log10","log2","sqrt","reverse").contains(transform)
+            if (!Set.of("identity","log10","log2","log1p","sqrt","reverse").contains(transform)
                     || factor&&!transform.equals("identity")) throw new IOException("Incompatible "+key+" scale transform "+transform);
             String limits=opt.get(key+"-limits");
             if (limits==null) {lo=Double.NEGATIVE_INFINITY;hi=Double.POSITIVE_INFINITY;}
@@ -58,6 +65,14 @@ final class Ggplot2Table {
         static boolean numeric(String s) {
             try {return Double.isFinite(Double.parseDouble(s));} catch (NumberFormatException ex) {return false;}
         }
+        double inverse(double v){
+            return switch(transform){case "log10"->Math.pow(10,v);case "log2"->Math.pow(2,v);case "log1p"->Math.expm1(v);
+                case "sqrt"->v<=0?0:v*v;case "reverse"->-v;default->v;};
+        }
+        double tickPosition(double v){
+            return switch(transform){case "log10"->Math.log10(v);case "log2"->Math.log(v)/Math.log(2);case "log1p"->Math.log1p(v);
+                case "sqrt"->Math.sqrt(v);case "reverse"->-v;default->v;};
+        }
         double value(String s) throws IOException {
             if (missing(s)) return Double.NaN;
             if (factor) return codes.get(s);
@@ -65,7 +80,7 @@ final class Ggplot2Table {
             double v=Double.parseDouble(s);
             if (v<lo || v>hi) return Double.NaN;
             double t=switch(transform) {
-                case "log10" -> Math.log10(v); case "log2" -> Math.log(v)/Math.log(2);
+                case "log10" -> Math.log10(v); case "log2" -> Math.log(v)/Math.log(2); case "log1p" -> Math.log1p(v);
                 case "sqrt" -> Math.sqrt(v);case "reverse" -> -v;default -> v;
             };
             if (!Double.isFinite(t)) throw new IOException("Value outside "+transform+" domain in "+name+": "+s+"; prepare finite coordinates or use render-original");
@@ -75,8 +90,10 @@ final class Ggplot2Table {
 
     private record Category(List<Integer> indices) implements Comparable<Category> {
         @Override public int compareTo(Category other) {
-            return Arrays.compare(indices.stream().mapToInt(Integer::intValue).toArray(),
-                                  other.indices.stream().mapToInt(Integer::intValue).toArray());
+            for(int i=0;i<Math.min(indices.size(),other.indices.size());i++){
+                int result=Integer.compare(indices.get(i),other.indices.get(i));if(result!=0)return result;
+            }
+            return Integer.compare(indices.size(),other.indices.size());
         }
     }
 
@@ -108,7 +125,9 @@ final class Ggplot2Table {
         Axis colour=new Axis("colour",opt.get("colour"),cols.get("colour"),opt,true);
         Axis fill=new Axis("fill",opt.get("fill"),cols.get("fill"),opt,true);
         Axis group=new Axis("group",opt.get("group"),cols.get("group"),Map.of("group-type","factor"),true);
-        Axis facet=new Axis("facet",opt.get("facet"),cols.get("facet"),Map.of("facet-type","factor"),true);
+        var facetOptions=new HashMap<String,String>();facetOptions.put("facet-type","factor");
+        if(opt.containsKey("facet-levels"))facetOptions.put("facet-levels",opt.get("facet-levels"));
+        Axis facet=new Axis("facet",opt.get("facet"),cols.get("facet"),facetOptions,true);
         if ((group.name!=null && cols.get("group").stream().anyMatch(Ggplot2Table::missing))
                 || (facet.name!=null && cols.get("facet").stream().anyMatch(Ggplot2Table::missing)))
             throw new IOException("Explicitly label missing group or facet categories");

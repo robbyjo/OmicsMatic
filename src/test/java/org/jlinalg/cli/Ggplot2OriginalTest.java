@@ -47,6 +47,15 @@ class Ggplot2OriginalTest {
         assertTrue(Files.readString(skipped.resolve("WARNINGS.md")).contains("absent.tsv"));
         assertFalse(Files.exists(skipped.resolve("layer.tsv")));
     }
+    @Test void checksSecondaryAxisAndRawLog1pSettings() {
+        assertDoesNotThrow(()->Ggplot2Original.validate(Map.of("input","f","geom","point","x","x","y","y",
+                "x-transform","log1p","secondary-y-factor","12","secondary-y-label","Cell count","secondary-y-breaks","0,3,6")));
+        assertThrows(IllegalArgumentException.class,()->Ggplot2Original.validate(Map.of("layers","s","secondary-y-label","Cell count")));
+        for (String n:new String[]{"0","-1","NaN","Infinity"})
+            assertThrows(IllegalArgumentException.class,()->Ggplot2Original.validate(Map.of("layers","s","secondary-y-factor",n)));
+        assertThrows(IllegalArgumentException.class,()->Ggplot2Original.validate(Map.of("layers","s","secondary-y-factor","2","y-type","factor")));
+        assertThrows(IllegalArgumentException.class,()->Ggplot2Original.validate(Map.of("layers","s","secondary-y-factor","2","secondary-y-breaks","4,4")));
+    }
     @Test void preservesExistingOutputs() throws Exception {
         Path out=Files.createDirectory(root.resolve("prior"));
         Files.writeString(out.resolve("marker"),"existing result");

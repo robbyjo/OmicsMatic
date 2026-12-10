@@ -1,0 +1,35 @@
+# Direct ggplot2 numerical references on the public Swiss 1888 district dataset.
+arg <- commandArgs(TRUE)
+out <- arg[1]; dir.create(out,recursive=TRUE,showWarnings=FALSE)
+suppressPackageStartupMessages(library(ggplot2))
+z <- datasets::swiss
+data <- data.frame(district=rownames(z),education=z$Education,fertility=z$Fertility,agriculture=z$Agriculture,catholic=z$Catholic,infant_mortality=z$Infant.Mortality)
+data$agri <- ifelse(data$agriculture>=50,"high","low")
+data$religion <- ifelse(data$catholic>=50,"majority","minority")
+data$mort <- ifelse(data$infant_mortality>=20,"higher","lower")
+tiles <- with(data,aggregate(fertility,list(agri=agri,religion=religion),mean)); names(tiles)[3] <- "fertility"
+edge <- data.frame(x=c(rep("A",8),"B","C","C"),y=c(70,4,6,8,6,10,3,-55,3,2,9))
+counts <- data.frame(raw_x=c(-.5,0,1,2,7,100,1034),raw_y=c(0,1,3,80,30,180,1000))
+options(digits=17)
+tsv <- function(x,path) write.table(x,path,sep="\t",row.names=FALSE,col.names=TRUE,quote=FALSE,na="NA")
+tsv(data,file.path(out,"swiss.tsv"));tsv(tiles,file.path(out,"tiles.tsv"));tsv(edge,file.path(out,"edge.tsv"))
+tsv(counts,file.path(out,"raw_counts.tsv"))
+p <- list()
+p$point_log1p <- ggplot(counts,aes(x=raw_x,y=raw_y))+geom_point()+scale_x_continuous(trans="log1p")+scale_y_continuous(trans="log1p")
+p$box <- ggplot(data,aes(x=agri,y=fertility,fill=religion)) +geom_boxplot()+facet_wrap(~mort)
+p$box_edge <- ggplot(edge,aes(x=x,y=y))+geom_boxplot()
+p$box_limits <- ggplot(data,aes(x=religion,y=fertility))+geom_boxplot()+scale_y_continuous(trans="log10",limits=c(48,82))
+p$point <- ggplot(data,aes(x=education,y=fertility,colour=religion))+geom_point()+facet_wrap(~agri)
+p$line <- ggplot(data,aes(x=education,y=fertility,group=religion))+geom_line()+scale_x_continuous(trans="log2")+facet_wrap(~agri)
+p$step <- ggplot(data,aes(x=education,y=fertility,group=religion))+geom_step()+facet_wrap(~agri)
+p$tile <- ggplot(tiles,aes(x=agri,y=religion,fill=fertility))+geom_tile(colour="white")+scale_fill_gradient(low="white",high="#447241")
+p$violin <- ggplot(data,aes(x=religion,y=fertility))+geom_violin()
+p$density <- ggplot(data,aes(x=fertility,colour=religion))+geom_density()+facet_wrap(~agri)
+for(name in names(p)) {
+    frame <- ggplot_build(p[[name]])$data[[1]]
+    if ("outliers" %in% names(frame)) frame$outliers <- vapply(frame$outliers,function(y)paste(as.character(y),collapse=","),"")
+    tsv(frame,file.path(out,paste0(name,".tsv")))
+    grDevices::png(file.path(out,paste0(name,".png")),width=960,height=640,res=96,type="cairo",bg="white")
+    print(p[[name]]); grDevices::dev.off()
+}
+tsv(data.frame(R=paste(R.version$major,R.version$minor,sep="."),ggplot2=as.character(packageVersion("ggplot2")),rows=nrow(data)),file.path(out,"runtime.tsv"))

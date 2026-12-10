@@ -65,11 +65,38 @@ def run(args):
         pt = ["x","y"]
         bar = ["x","count","y","ymin","ymax","xmin","xmax"]
         order = ["--x-type","factor","--x-levels",cells]
+        point_rows = rows(ref/(prefix+"-points.tsv"))
+        multiplier = max(int(row["count"]) for row in point_rows) * 1.10
         invoke(prefix+"-compound","render-original",["--layers",ref/(prefix+"-spec.tsv"),*order,
                 "--fill-type","factor","--fill-levels","1,2,3,4,>=5",
-                "--fill-values","#ADD8E6,#BFEFFF,#B2DFEE,#9AC0CD,#68838B"],
+                "--fill-values","#ADD8E6,#BFEFFF,#B2DFEE,#9AC0CD,#68838B",
+                "--colour-type","factor","--colour-levels","sGenes","--colour-values","#EE0000",
+                "--secondary-y-factor",str(multiplier),"--secondary-y-label","Number of sGenes",
+                "--secondary-y-breaks","0,300,600,900,1200,1500"],
                [("layer-1.tsv",prefix+"-bar-reference.tsv",bar,["x","ymin"]),
                 ("layer-2.tsv",prefix+"-point-reference.tsv",pt,["x"])])
+        compound = args.out/(prefix+"-compound")
+        for layer_number,kind,field in [(1,"bar","fill"),(2,"point","colour")]:
+            source = rows(ref/(prefix+"-"+kind+"-reference.tsv"))
+            generated = rows(compound/f"layer-{layer_number}.tsv")
+            def position(row):
+                return (float(row["x"]),float(row.get("ymin",0)))
+            a = sorted(source,key=position)
+            b = sorted(generated,key=position)
+            if len(a)!=len(b) or any(raw[field+"_hex"].upper()!=observed[field].upper() for raw,observed in zip(a,b)):
+                raise ValueError("Source palette mismatch for "+prefix+" "+kind)
+        ticks = rows(compound/"secondary-axis.tsv")
+        if [round(float(row["secondary_value"]),8) for row in ticks] != [0,300,600,900,1200,1500]:
+            raise ValueError("Secondary ticks differ from the six source ticks")
+        for tick in ticks:
+            original = float(tick["primary_position"])
+            labelled = float(tick["label"].replace(",",""))
+            if tick["title"]!="Number of sGenes" or not math.isclose(float(tick["factor"]),multiplier):
+                raise ValueError("Secondary axis title or multiplier differs from the source definition")
+            if not math.isclose(labelled,original*multiplier,abs_tol=1e-7):
+                raise ValueError("Secondary label does not represent the underlying sGene count")
+        results[prefix+"-compound"]["secondary_axis"] = {"factor":multiplier,"ticks":len(ticks),"sha256":sha(compound/"secondary-axis.tsv")}
+        results[prefix+"-compound"]["palette_rows_compared"] = sum(len(rows(compound/f"layer-{i}.tsv")) for i in (1,2))
         invoke(prefix+"-point","render",["--input",ref/(prefix+"-points.tsv"),"--geom","point","--x","cell",
                "--y","normalized",*order],[("layer.tsv",prefix+"-point-reference.tsv",pt,["x"])])
     box_fields = ["PANEL","x","group","xmin","xmax","ymin","lower","middle","upper","ymax","notchlower","notchupper"]

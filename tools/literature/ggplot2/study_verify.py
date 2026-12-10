@@ -128,17 +128,53 @@ def compare(panel, out, direct):
     return result
 
 
+def raw_counts(stage, source_receipt):
+    original = table(stage/"p129-1c.tsv")
+    target = stage/"p129-1c-raw-counts.tsv"
+    transformed_errors = []
+    xs, ys = [], []
+    for row in original:
+        x, y = 2*int(row["junctions"]), int(row["loose"])
+        xs.append(x)
+        ys.append(y)
+        transformed_errors += [abs(math.log1p(x)-float(row["x"])), abs(math.log1p(y)-float(row["y"]))]
+    if min(xs+ys) < 0 or len(xs) != 1015 or max(transformed_errors) > 1e-12:
+        raise ValueError("Unexpected observed counts or earlier log coordinates")
+    data = "junction_breakends\tloose_ends\n" + "".join(f"{x}\t{y}\n" for x,y in zip(xs,ys))
+    expected = data.encode()
+    if target.exists():
+        if target.read_bytes() != expected:
+            raise ValueError("A different raw figure input already exists")
+    else:
+        with target.open("xb") as out:
+            out.write(expected)
+    return target, {"columns":["junction_breakends","loose_ends"],"source_workbook_rows":len(xs),
+                    "first_qualification_sha256":digest(source_receipt),"raw_tsv_sha256":digest(target),
+                    "x_zero":xs.count(0),"y_zero":ys.count(0),"x_positive":sum(x>0 for x in xs),
+                    "y_positive":sum(y>0 for y in ys),"x_negative":0,"y_negative":0,
+                    "x_range":[min(xs),max(xs)],"y_range":[min(ys),max(ys)],
+                    "max_abs_log1p_vs_saved_coordinates":max(transformed_errors)}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("stage","jar","rscript342","library342","rscript403","out"):
         p.add_argument(name,type=Path)
     p.add_argument("--resume", action="store_true", help="Recheck complete runs made with the same JAR.")
+    p.add_argument("--first-qualification",type=Path,help="Recheck the historical study inputs and send untransformed Fig 1c counts to the new CLI.")
     a = p.parse_args()
     stage = a.stage.resolve()
     a.out.mkdir(exist_ok=a.resume)
     prepared = json.loads((stage/"prepared.json").read_bytes())
     receipt = {"status":"PASS","jar_sha256":digest(a.jar),"preparation":prepared,
                "harmonized_tsv_sha256":{n:digest(stage/(n+".tsv")) for n in PANELS},"releases":{}}
+    raw = None
+    if a.first_qualification:
+        old = json.loads(a.first_qualification.read_bytes())
+        if old["harmonized_tsv_sha256"] != receipt["harmonized_tsv_sha256"] or old["preparation"] != prepared:
+            raise ValueError("The prepared study inputs differ from the first qualification")
+        raw,receipt["raw_log1p"] = raw_counts(stage,a.first_qualification)
+        receipt["previous_jar_sha256"] = old["jar_sha256"]
     owner = a.out/"jar.sha256"
     if owner.exists() and owner.read_text().strip() != receipt["jar_sha256"]:
         raise ValueError("Resume directory has a different JAR")
@@ -154,8 +190,14 @@ def main():
             for panel in panels:
                 folder = a.out / (suffix+"-"+engine+"-"+panel)
                 infile = stage / (("p129-1c" if panel.endswith("-smooth") else panel)+".tsv")
+                if raw is not None and panel.startswith("p129-1c"):
+                    infile = raw
                 cmd = ["java","-Xmx1g","-jar",str(a.jar),"ggplot2",engine,"--input",str(infile)]
                 options = flags(panel,prepared)
+                if raw is not None and panel.startswith("p129-1c"):
+                    options[options.index("--x")+1] = "junction_breakends"
+                    options[options.index("--y")+1] = "loose_ends"
+                    options += ["--x-transform","log1p","--y-transform","log1p"]
                 cmd += options + ["--out",str(folder)]
                 if engine == "render":
                     cmd += ["--stat-version",version]
@@ -169,7 +211,8 @@ def main():
                                        env={**os.environ, "LC_ALL":"C"})
                 results[panel] = compare(panel, folder, direct)
                 results[panel]["mapping_options"] = options
-    (a.out/"STUDY-FIGURES.json").write_text(json.dumps(receipt,indent=2,allow_nan=False)+"\n")
+    output_name = "STUDY-FIGURES-FINAL.json" if raw is not None else "STUDY-FIGURES.json"
+    (a.out/output_name).write_text(json.dumps(receipt,indent=2,allow_nan=False)+"\n")
 
 if __name__ == "__main__":
     main()

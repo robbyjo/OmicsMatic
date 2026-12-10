@@ -159,9 +159,16 @@ render <- function() {
   for (axis in c("x","y")) {
     trans <- getopt(paste0(axis,"-transform"),"identity")
     limits <- getopt(paste0(axis,"-limits"))
-    if (!is.null(limits) || trans!="identity") {
+    secondary <- axis=="y" && !is.null(opts[["secondary-y-factor"]])
+    if (!is.null(limits) || trans!="identity" || secondary) {
       ends <- if (is.null(limits)) NULL else as.numeric(strsplit(limits,",",fixed=TRUE)[[1]])
       args <- list(limits=ends)
+      if (secondary) {
+        factor_y <- as.numeric(opts[["secondary-y-factor"]])
+        ticks <- getopt("secondary-y-breaks")
+        breaks <- if (is.null(ticks)) waiver() else as.numeric(strsplit(ticks,",",fixed=TRUE)[[1]])
+        args$sec.axis <- sec_axis(function(y) y*factor_y,name=getopt("secondary-y-label",waiver()),breaks=breaks)
+      }
       transform_name <- if (utils::packageVersion("ggplot2") >= "3.5.0") "transform" else "trans"
       args[[transform_name]] <- trans
       plot <- plot + do.call(if (axis=="x") scale_x_continuous else scale_y_continuous,args)
@@ -208,6 +215,22 @@ render <- function() {
     }
   }
   tsv(do.call(rbind,scale_rows),"scales.tsv")
+  if (!is.null(opts[["secondary-y-factor"]])) {
+    ticks <- list()
+    for (i in seq_along(built$layout$panel_params)) {
+      pp <- built$layout$panel_params[[i]]
+      axis <- pp$y.sec
+      positions <- axis$get_breaks()
+      values <- axis$break_info$major_source_user
+      labels <- axis$get_labels()
+      if (length(positions)!=length(values) || length(values)!=length(labels)) stop("Incomplete original secondary axis")
+      primary <- pp$y$scale$trans$inverse(positions)
+      ticks[[i]] <- data.frame(PANEL=rep.int(i,length(values)),primary_position=primary,
+          secondary_value=values,label=as.character(labels),title=rep.int(getopt("secondary-y-label",""),length(values)),
+          factor=rep.int(factor_y,length(values)),primary_scale_position=positions)
+    }
+    tsv(do.call(rbind,ticks),"secondary-axis.tsv")
+  }
   w <- as.integer(getopt("width","960"));h <- as.integer(getopt("height","640"))
   dpi <- as.integer(getopt("dpi","96"));format <- getopt("format","png")
   fig <- file.path(dest,paste0("figure.",format))

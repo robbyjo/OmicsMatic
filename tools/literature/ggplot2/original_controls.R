@@ -15,6 +15,9 @@ if (mode=="prepare") {
   frame <- e$mgus2[,c("age","sex","dxyr","hgb","creat","mspike")]
   stopifnot(nrow(frame)==1384,sum(is.na(frame$hgb))==13)
   write(frame,"clinical.tsv")
+  offset <- transform(frame,n=dxyr-1980L)
+  stopifnot(any(offset$n < -1),any(offset$n == -1),any(offset$n == 0),any(offset$n > 0))
+  write(offset,"offset.tsv")
   frame$decade <- floor(frame$age/10)*10
   avg <- aggregate(hgb~decade+sex,frame,mean)
   write(avg,"averages.tsv")
@@ -28,6 +31,12 @@ suppressPackageStartupMessages(library(ggplot2))
 clinical <- read("clinical.tsv"); avg <- read("averages.tsv"); pt <- read("ranges.tsv")
 case <- args[3]
 p <- switch(case,
+  log1p_domain = ggplot(read("offset.tsv"),aes(n,hgb)) + geom_point() + scale_x_continuous(trans="log1p"),
+  secondary = {
+    clinical$dxyr <- factor(clinical$dxyr)
+    ggplot(clinical,aes(sex,fill=dxyr)) + geom_bar(position="fill") +
+      scale_y_continuous(sec.axis=sec_axis(~ . * 1500,name="Cells",breaks=seq(0,1500,300)))
+  },
   box = ggplot(clinical,aes(sex,hgb,fill=sex))+geom_boxplot()+facet_wrap(vars(sex)),
   point_log = ggplot(clinical,aes(creat,hgb,colour=sex))+geom_point()+scale_x_log10(limits=c(.4,4)),
   line = ggplot(avg,aes(decade,hgb,colour=sex,group=sex))+geom_line(),
@@ -62,5 +71,14 @@ for (i in seq_along(built$data)) {
   write.table(layer,file.path(outdir,paste0("layer-",i,".tsv")),sep="\t",row.names=FALSE,quote=FALSE,na="NA")
 }
 write.table(built$layout$layout,file.path(outdir,"panels.tsv"),sep="\t",row.names=FALSE,quote=FALSE,na="NA")
+if (case=="secondary") {
+  axis <- built$layout$panel_params[[1]]$y.sec
+  positions <- axis$get_breaks()
+  values <- axis$break_info$major_source_user
+  stopifnot(isTRUE(all.equal(values,seq(0,1500,300))),max(abs(1500*positions-values))<1e-10)
+  ticks <- data.frame(PANEL=1L,primary_position=positions,secondary_value=values,label=axis$get_labels(),
+                      title="Cells",factor=1500,primary_scale_position=positions)
+  write.table(ticks,file.path(outdir,"secondary-axis.tsv"),sep="\t",row.names=FALSE,quote=FALSE,na="NA")
+}
 grDevices::png(file.path(outdir,"figure.png"),width=960,height=640,res=96)
 grid::grid.newpage();grid::grid.draw(ggplot_gtable(built));invisible(grDevices::dev.off())

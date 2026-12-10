@@ -61,8 +61,25 @@ final class Ggplot2Figure {
             if(axis.name==null)return y;
             g.setColor(INK);g.setFont(new Font("SansSerif",Font.BOLD,12));g.drawString(axis.name,x,y);
             g.setFont(new Font("SansSerif",Font.PLAIN,11));y+=18;
-            List<String> labels=axis.factor?axis.levels:List.of(Double.toString(range.max),Double.toString(range.min));
-            for(String label:labels){g.setColor(get(label,INK));g.fillRect(x,y-9,11,11);g.setColor(INK);g.drawString(label,x+16,y);y+=16;}
+            if (!axis.factor) {
+                if (!Double.isFinite(range.min)) return y;
+                if (range.min==range.max) {
+                    g.setColor(get(Double.toString(range.min),INK)); g.fillRect(x,y-9,13,10);
+                    g.setColor(INK); g.drawString(label(range.min),x+19,y);
+                    return y+18;
+                }
+                int top=y-8, height=72;
+                for(int row=0;row<height;row++) {
+                    g.setColor(Color.decode(low.interpolate(high,1-row/(double)(height-1))));
+                    g.drawLine(x,top+row,x+12,top+row);
+                }
+                g.setColor(INK);
+                g.drawString(label(range.max),x+19,top+4);
+                g.drawString(label(range.min/2+range.max/2),x+19,top+height/2+4);
+                g.drawString(label(range.min),x+19,top+height+2);
+                return top+height+20;
+            }
+            for(String entry:axis.levels){g.setColor(get(entry,INK));g.fillRect(x,y-9,11,11);g.setColor(INK);g.drawString(entry,x+16,y);y+=16;}
             return y+10;
         }
     }
@@ -107,13 +124,47 @@ final class Ggplot2Figure {
     private static void addLimits(Range r,Ggplot2Table.Axis a) throws IOException{
         if(Double.isFinite(a.lo)){r.min=Double.POSITIVE_INFINITY;r.max=Double.NEGATIVE_INFINITY;r.add(a.value(String.valueOf(a.lo)),a.value(String.valueOf(a.hi)));}
     }
+    private static String label(double value) {
+        if(value==0)return "0";
+        var rounded=java.math.BigDecimal.valueOf(value).round(new java.math.MathContext(4)).stripTrailingZeros();
+        return Math.abs(value)>=1e6||Math.abs(value)<1e-3?rounded.toString():rounded.toPlainString();
+    }
+    /** Tick values are in source units. The panel maps each through the axis transform. */
+    static List<Double> tickValues(Ggplot2Table.Axis axis,double start,double end) {
+        var values=new ArrayList<Double>();
+        if((axis.transform.equals("log2")||axis.transform.equals("log10")) && end-start>=2) {
+            int first=(int)Math.ceil(start),last=(int)Math.floor(end);
+            int stride=Math.max(1,(int)Math.ceil((last-first)/6.0));
+            for(int e=first;e<=last;e+=stride) {
+                double value=axis.inverse(e);
+                if(Double.isFinite(value) && value>0)values.add(value);
+            }
+            return values;
+        }
+        double a=axis.inverse(start),b=axis.inverse(end),lo=Math.min(a,b),hi=Math.max(a,b);
+        double unit=(hi-lo)/4;
+        if(!(unit>0)||!Double.isFinite(unit)) return values;
+        double power=Math.pow(10,Math.floor(Math.log10(unit)));
+        if(power==0)return values;
+        double mantissa=unit/power/(1+1e-12);
+        double spacing=power*(mantissa<=1?1:mantissa<=2?2:mantissa<=2.5?2.5:mantissa<=5?5:10);
+        double first=Math.ceil(lo/spacing-1e-12);
+        for(int i=0;i<10;i++) {
+            double v=(first+i)*spacing;
+            if(v>hi+spacing*1e-12)break;
+            if(Double.isFinite(axis.tickPosition(v)))values.add(v);
+        }
+        return values;
+    }
     private static void ticks(Graphics2D g,Panel p,Ggplot2Table.Axis a,boolean horizontal) {
-        Range range=horizontal?p.x:p.y;int n=a.factor?a.levels.size():5;
+        Range range=horizontal?p.x:p.y;
+        List<Double> original=a.factor?List.of():tickValues(a,range.min,range.max);
+        int n=a.factor?a.levels.size():original.size();
         int stride=a.factor?Math.max(1,(int)Math.ceil(n/(horizontal?Math.max(1,p.width/70):Math.max(1,p.height/18)))):1;
         g.setFont(new Font("SansSerif",Font.PLAIN,10));
         for(int i=0;i<n;i+=stride){
-            double value=a.factor?i+1:range.min+(range.max-range.min)*i/(n-1);
-            String text=a.factor?a.levels.get(i):String.format(Locale.ROOT,"%.3g",value);
+            double value=a.factor?i+1:a.tickPosition(original.get(i));
+            String text=a.factor?a.levels.get(i):label(original.get(i));
             g.setColor(GRID);
             if(horizontal){double x=p.px(value);line(g,x,p.top,x,p.top+p.height);g.setColor(INK);g.drawString(text,(int)x-g.getFontMetrics().stringWidth(text)/2,(int)(p.top+p.height+14));}
             else{double y=p.py(value);line(g,p.left,y,p.left+p.width,y);g.setColor(INK);g.drawString(text,(int)p.left-4-g.getFontMetrics().stringWidth(text),(int)y+3);}
