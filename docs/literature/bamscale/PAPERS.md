@@ -32,3 +32,9 @@ Of 250,000 input reads, 212,724 passed trimming and 176,226 alignments passed th
 | Negative | 88,160 | 84,162 | 7,354,053 |
 
 The native upstream-mode and author-mode implementations also passed 12 whole-input and regional comparisons against independent tools. The final adapter reproduced 15 directly generated upstream bigWigs byte for byte. [Native qualification](NATIVE-QUALIFICATION.json) · [Upstream qualification](ORIGINAL-QUALIFICATION.json) · [Offline build](BUILD-FINAL.json)
+
+## Whole-library handover
+
+Trimmomatic retained 40,611,200 of the 47,856,302 reads in SRR39990697. The whole-library job aligns these reads, verifies that the BAM and independently filtered BED6 stream agree, and compares both strands across the reported chr8 locus. It uses the whole-library RPM denominator. These steps use the same scripts as the bounded benchmark. [Whole-library trimming](STUDY-WHOLE-TRIM.json)
+
+On the authorized Linux host, set `STAGE` to the P011 BAMscale study directory. Alignment and filter receipts appear at `$STAGE/whole/{align,filter}.json`. The numerical result is `$STAGE/whole-qualified/comparison.json`; consult `whole-prepare.log` or `whole-qualified.log` if a receipt is missing. A published numerical result requires a successful comparison of both strand tracks and their retained-read denominator.

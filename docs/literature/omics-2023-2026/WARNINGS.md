@@ -1,3 +1,17 @@
+# BAMscale strand-specific END-seq coverage in P011
+
+250 papers · 601 named tools · 413 validated families (163 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 165 missing labels.
+
+P011 names BAMscale for reads-per-million END-seq coverage tracks. The executable version is unreported. The released Snakefile separately generates strand-specific coverage with BEDTools. Java writes single-end strand-specific RPM BigWigs using the deposited author convention or the BAMscale 0.0.9 convention. The original 0.0.9 adapter generates positive, negative and log2 tracks with the tested scaling modes. The qualification includes an independent original executable, native coverage comparisons and the first 250,000 public P011 vehicle-control reads from SRR39990697. Those results establish the scoped software behavior. Whole-library reconstruction and agreement with the original paper's tracks require separate evidence.
+
+**Warnings and required actions**
+
+Supply a coordinate-sorted single-end BAM and the study blacklist for the native author mode. That mode uses MAPQ ≥3, SAM strand, whole retained-library RPM and per-base coverage. BAMscale 0.0.9 labels the reverse SAM strand positive in its single-end END-seq mode. Its reverse-display operation fails in the original binary; invert the negative track in the viewer. Its original adapter requires an adjacent index and a matching executable. For a regional BAM, provide the intended whole-library denominator to the adapter. Read WARNINGS.md for unestimable normalization, upstream errors or unavailable inputs. SKIP3 identifies missing prerequisites and FAIL2 a failed analysis.
+
+[Command and comparison results](../../literature/bamscale/PAPERS.md)
+
+---
+
 # MACS3 duplicate filtering and HMMRATAC in P023
 
 250 papers · 601 named tools · 412 validated families (162 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 166 missing labels.

@@ -4673,7 +4673,13 @@
         "evidence_paragraph_sha256": "d659c392dba8858a03fef54b2d1f5f3bd47b9d02300e9d2beb14707f9717b98c",
         "use_summary": "Generated reads-per-million-normalized coverage tracks for END-seq visualization/downstream analysis using BAMscale.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645644/ (section: Methods / END-seq analysis)",
-        "implementation_scope_note": "This is a distinct coverage program after alignment/filtering; Trimmomatic and generic supplied-bedGraph helpers do not implement BAMscale normalization."
+        "implementation_scope_note": "P011 names BAMscale for reads-per-million END-seq coverage tracks. The executable version is unreported. The released Snakefile separately generates strand-specific coverage with BEDTools.",
+        "source_role_qualification": {
+          "method_review": "docs/literature/bamscale/STUDY-SOURCE-ROLES.json",
+          "paper_names_original": true,
+          "paper_release": null,
+          "author_pipeline_uses_bedtools": true
+        }
       },
       {
         "tool_id": "bedtools",

@@ -38571,17 +38571,44 @@
     "name": "BAMscale",
     "pattern": "(?<![A-Za-z0-9_])(?:BAMscale)(?![A-Za-z0-9_])",
     "role": "Alignment coverage tracks with library-size normalization",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Coverage generation and the specific BAMscale normalization workflow remain missing.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BamscaleEndseq.java",
+    "coverage_note": "Java writes single-end strand-specific RPM BigWigs using the deposited author convention or the BAMscale 0.0.9 convention. The original 0.0.9 adapter generates positive, negative and log2 tracks with the tested scaling modes.",
     "paper_count": 1,
     "papers": [
       "P011"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Coverage generation and the specific BAMscale normalization workflow remain missing.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BamscaleEndseq.java",
+    "implementation_scope": "Java writes single-end strand-specific RPM BigWigs using the deposited author convention or the BAMscale 0.0.9 convention. The original 0.0.9 adapter generates positive, negative and log2 tracks with the tested scaling modes.",
+    "validation_note": "Supply a coordinate-sorted single-end BAM and the study blacklist for the native author mode. That mode uses MAPQ ≥3, SAM strand, whole retained-library RPM and per-base coverage. BAMscale 0.0.9 labels the reverse SAM strand positive in its single-end END-seq mode. Its reverse-display operation fails in the original binary; invert the negative track in the viewer. Its original adapter requires an adjacent index and a matching executable. For a regional BAM, provide the intended whole-library denominator to the adapter. Read WARNINGS.md for unestimable normalization, upstream errors or unavailable inputs. SKIP3 identifies missing prerequisites and FAIL2 a failed analysis.",
+    "superseded_coverage_notes": [
+      "Coverage generation and the specific BAMscale normalization workflow remain missing."
+    ],
+    "public_commands": [
+      "bamscale endseq",
+      "bamscale endseq-original"
+    ],
+    "native_commands": [
+      "bamscale endseq"
+    ],
+    "upstream_commands": [
+      "bamscale endseq-original"
+    ],
+    "current_qualification": "docs/literature/bamscale/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/bamscale/PAPERS.md",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/bamscale/STUDY-SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P011": "P011 names BAMscale for reads-per-million END-seq coverage tracks. The executable version is unreported. The released Snakefile separately generates strand-specific coverage with BEDTools."
+    },
+    "study_validation_note": "The qualification includes an independent original executable, native coverage comparisons and the first 250,000 public P011 vehicle-control reads from SRR39990697. Those results establish the scoped software behavior. Whole-library reconstruction and agreement with the original paper's tracks require separate evidence.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "destruct",

@@ -49,7 +49,9 @@ A separate RPE1 check compares the reconstructed hg19 summit with paired flanks 
 | Jurkat SRR12368304 | 17,910,190 → 17,800,084 | `$JURKAT/lanes/SRR12368304/align.json` |
 | Jurkat SRR12368305 | 17,905,786 → 17,791,142 | `$JURKAT/lanes/SRR12368305/align.json`. Pool the two runs for 35,591,226 retained read pairs. [Trim receipt](JURKAT-TRIM.json) |
 
-Let the active alignments finish. The RPE1 launcher waits for the verified alignment receipt, runs the direct and packaged default and cap-one comparisons, then starts the source-track, SNP-fraction and peak-overlap checks. Its progress logs are `$RPE/study-calls.log` and `$RPE/postprocess.log`. The Jurkat launcher waits for both verified BAMs before applying the pooled default filter and calling peaks. Look for `$JURKAT/whole-jurkat/{filter,direct,package,verify}.json` and `$JURKAT/whole-jurkat.log`.
+Both full Jurkat alignments have completed. Of 71,182,452 primary mate records, 70,644,738 mapped and 65,742,074 carried the properly paired flag. Duplicate filtering pools both lanes before peak calling. [Alignment results](JURKAT-ALIGNMENT.json)
+
+ The RPE1 launcher waits for the verified alignment receipt, runs the direct and packaged default and cap-one comparisons, then starts the source-track, SNP-fraction and peak-overlap checks. Its progress logs are `$RPE/study-calls.log` and `$RPE/postprocess.log`. The Jurkat launcher waits for both verified BAMs before applying the pooled default filter and calling peaks. Look for `$JURKAT/whole-jurkat/{filter,direct,package,verify}.json` and `$JURKAT/whole-jurkat.log`.
 
 For a fresh replay after alignment, set `REPO` to the project checkout, `RPE` and `JURKAT` to the corresponding prepared analysis directories, `JAR` to the checked project JAR, and `MACS3` to the MACS3 3.0.3 executable. Use a fresh RPE1 output name and a prepared Jurkat directory whose `whole-jurkat/` outputs have not been created. An interrupted job's existing logs and partial products should remain available for diagnosis. The RPE1 follow-up requires NumPy 1.26.4, pyBigWig 0.3.24 and pyliftover 0.4.1 in the selected Python environment.
 

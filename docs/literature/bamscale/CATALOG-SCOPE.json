@@ -1,0 +1,84 @@
+{
+  "evidence_commit": "4edca2f622cb81ad3e6a65c21e164370aa5bae60",
+  "evidence_sha256": {
+    "BUILD-FINAL.json": "f352663f294c59ce79bee9c2d48025288b89a7cb6dfb907fdc7271c313abb9ad",
+    "STUDY-SOURCE-ROLES.json": "38c0f3159daa7f8639a28b75e24b25d0af716dc5337dc50a131299982c86b1b1",
+    "STUDY-INPUTS.json": "e459500b8b731e4249ca6c311544b0d23cc6a4f09a833e03a7ddb9a4f88b5ec6",
+    "STUDY-REFERENCES.json": "6f50225284e01a64e74ccf7604d655a23e06e12ee627e5a36a63a44f7695e7d2",
+    "ORIGINAL-REFERENCES.json": "b98aad169fe84733e3f475e38f5a72d4a07849e1d87e0d0c7df153ed720f09f1",
+    "STUDY-PREPROCESS-250K.json": "2d57134a098df26e689f83683a975ff9c4b72eadbc87cf4d7343602e1aa694a5",
+    "ORIGINAL-QUALIFICATION.json": "e476597799a5744d1fdd58e999b2073b1bb565afd34659a15479dbc6e2572347",
+    "NATIVE-QUALIFICATION.json": "b919476bb4b219e5cc1f2baf8ec6365b24d0d503d28b79245f11acaee0e2c253",
+    "STUDY-QUALIFICATION.json": "2c41908fd10768ccf684474f7024bc37688fb9ca2dcfe745c0e6214a5e9f6e28",
+    "ORIGINAL-INSTALLER.json": "3d14b56f56fa89e7aa3170cecd209c355004437c40e4a680cdc535ff19497554",
+    "PAPERS.md": "c29d9004f3d31a113756350a012b3317e24924f5a58a3168de1f5478fccd7d10"
+  },
+  "package_sha256": "f6a739ca69df04943b4633ef540016569837f72f6234134db7e984ccdeea0022",
+  "release": "0.0.9",
+  "paper_reported_version": null,
+  "original_source_commit": "faf0bf4af6804f2332c7c1fc58a291faa383bfc8",
+  "author_workflow_commit": "11d67b12d0700c3a367454540d3570cc4bf15bcd",
+  "paper_evidence_sha256": "d659c392dba8858a03fef54b2d1f5f3bd47b9d02300e9d2beb14707f9717b98c",
+  "normalization_scope": "Whole retained-library RPM, with separate author and BAMscale strand/bin conventions.",
+  "study_qualification": "The qualification includes an independent original executable, native coverage comparisons and the first 250,000 public P011 vehicle-control reads from SRR39990697. Those results establish the scoped software behavior. Whole-library reconstruction and agreement with the original paper's tracks require separate evidence.",
+  "study_control": "SRR39990697",
+  "bounded_input_reads": 250000,
+  "bounded_retained_reads": 176226,
+  "bounded_strand_counts": {
+    "+": 88066,
+    "-": 88160
+  },
+  "bounded_track_sha256": {
+    "positive": "530643021668f4f764ed725e042f0804c31d9782a70cc31a78cc08013b0307cb",
+    "negative": "1ed8dd8245f85f66d7a329dba77bd83eace51158c755a8457423b23e0b8854e0"
+  },
+  "native_cases": 12,
+  "original_bigwigs": 15,
+  "reverse_display_original_signal": 11,
+  "full_library_followup_separate": true,
+  "historical_track_reproduction_verified": false,
+  "status": "PASS",
+  "previous_catalog": "a38431b68843eb6090e1afd8812660759f2152d7",
+  "counts": {
+    "papers": 250,
+    "named_labels": 601,
+    "provider_definitions": 642,
+    "observations": 3077,
+    "reviewed_uses": 3077,
+    "pending_uses": 0,
+    "scoped_families": 413,
+    "native": 163,
+    "upstream": 250,
+    "missing_labels": 165,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P011"
+  ],
+  "new_observations": 0,
+  "native_commands": [
+    "bamscale endseq"
+  ],
+  "upstream_commands": [
+    "bamscale endseq-original"
+  ],
+  "public_commands": [
+    "bamscale endseq",
+    "bamscale endseq-original"
+  ],
+  "previous_status": "missing",
+  "implementation_status": "native-subset-validated",
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "implementation_scope": "Java writes single-end strand-specific RPM BigWigs using the deposited author convention or the BAMscale 0.0.9 convention. The original 0.0.9 adapter generates positive, negative and log2 tracks with the tested scaling modes.",
+  "required_actions": "Supply a coordinate-sorted single-end BAM and the study blacklist for the native author mode. That mode uses MAPQ ≥3, SAM strand, whole retained-library RPM and per-base coverage. BAMscale 0.0.9 labels the reverse SAM strand positive in its single-end END-seq mode. Its reverse-display operation fails in the original binary; invert the negative track in the viewer. Its original adapter requires an adjacent index and a matching executable. For a regional BAM, provide the intended whole-library denominator to the adapter. Read WARNINGS.md for unestimable normalization, upstream errors or unavailable inputs. SKIP3 identifies missing prerequisites and FAIL2 a failed analysis.",
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 153
+  }
+}
