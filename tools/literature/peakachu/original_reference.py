@@ -52,7 +52,7 @@ def main():
         w2=check.bins().fetch(name)["weight"].reset_index(drop=True)
         assert w1.equals(w2)
     per_chrom={k:dict(v,positive_loops=sum(row.split()[0].decode()==k for row in keep)) for k,v in per_chrom.items()}
-    receipt={"original_map_sha256":MAP_SHA,"original_bedpe_sha256":LOOP_SHA,"resolution":check.binsize,
+    receipt={"original_map_sha256":MAP_SHA,"original_bedpe_sha256":LOOP_SHA,"resolution":int(check.binsize),
              "assembly":"hg19","records":per_chrom,"map_sha256":digest(out),"labels_sha256":digest(labels),
              "note":"Cis pixels only, preserving complete chromosome coordinates, original raw counts and balancing weights."}
     (a.out/"reference.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf8")
