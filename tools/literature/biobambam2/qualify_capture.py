@@ -69,7 +69,11 @@ def metrics(path):
     lines = Path(path).read_text().splitlines()
     i = next(i for i, line in enumerate(lines) if line.startswith("LIBRARY\t"))
     end = next((j for j in range(i+1, len(lines)) if not lines[j] or lines[j].startswith("#")), len(lines))
-    return list(csv.DictReader(lines[i:end], delimiter="\t"))
+    values = list(csv.DictReader(lines[i:end], delimiter="\t"))
+    if not values:
+        raise ValueError("Missing duplicate metrics in " + str(path))
+    normalized = "\n".join(lines[i:]) + "\n"
+    return {"libraries": values, "table_and_histogram_sha256": hashlib.sha256(normalized.encode()).hexdigest()}
 
 
 COMPLEMENT = bytes.maketrans(b"ACMGRSVTWYHKDBN=", b"TGKCYSBAWRDMHVN=")
@@ -164,7 +168,10 @@ def main():
             result["stages"] = list(csv.DictReader(table, delimiter="\t"))
         if args.deposited:
             result["deposited_sha256"] = digest(args.deposited)
-            result["deposited_primary_comparison"] = deposited_comparison(args.deposited, native / "reads.bam")
+            comparison = deposited_comparison(args.deposited, native / "reads.bam")
+            if not comparison["matched_mates"] or comparison["only_in_deposit"] or comparison["only_in_rebuild"]:
+                raise ValueError("Primary mate identities differ from prepared deposited panel: " + str(comparison))
+            result["deposited_primary_comparison"] = comparison
         result["status"] = "PASS"
         (args.root / "comparison.json").write_text(json.dumps(result, indent=2) + "\n")
         print(result["record_body"])

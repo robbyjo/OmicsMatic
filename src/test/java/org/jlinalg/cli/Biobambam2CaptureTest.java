@@ -55,4 +55,35 @@ class Biobambam2CaptureTest {
         assertEquals(2,run(input("tagged",2,true),"wrong-stage"));
         assertTrue(Files.readString(root.resolve("wrong-stage/WARNINGS.md")).contains("--input-stage tagged"));
     }
+
+    @Test void fingerprintsEffectiveIndexAndOptionalAltMap() throws Exception {
+        Path hint=root.resolve("ref");
+        for (String variant:List.of("",".64"))
+            for (String ext:List.of(".amb",".ann",".bwt",".pac",".sa"))
+                Files.writeString(Path.of(hint+variant+ext),variant+ext);
+        Files.writeString(Path.of(hint+".alt"),"ordinary");
+        var hashes=Biobambam2Capture.indexHashes(hint);
+        assertEquals(5,hashes.size());
+        assertTrue(hashes.containsKey(".64.bwt"));
+        Files.writeString(Path.of(hint+".64.alt"),"");
+        assertEquals(6,Biobambam2Capture.indexHashes(hint).size());
+        Files.delete(Path.of(hint+".64.bwt"));
+        assertTrue(Biobambam2Capture.indexHashes(hint).containsKey(".alt"));
+    }
+
+    @Test void invalidTaggedClipWithholdsProducts() throws Exception {
+        Path bad=root.resolve("bad-tag.bam");
+        var header=new SAMFileHeader();
+        try (var writer=new SAMFileWriterFactory().makeBAMWriter(header,true,bad.toFile())) {
+            for (int flag:List.of(77,141)) {
+                var row=new SAMRecord(header);
+                row.setReadName("pair"); row.setFlags(flag); row.setReadString("ACGT");
+                row.setBaseQualityString("IIII"); row.setAttribute("a3",10);
+                writer.addAlignment(row);
+            }
+        }
+        assertEquals(2,run(bad,"invalid-tag","--input-stage","tagged"));
+        assertTrue(Files.readString(root.resolve("invalid-tag/WARNINGS.md")).contains("clip length"));
+        assertFalse(Files.exists(root.resolve("invalid-tag/reads.bam")));
+    }
 }

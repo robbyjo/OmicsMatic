@@ -39,14 +39,17 @@ final class Biobambam2Capture {
         }
     }
 
-    private static Map<String,String> indexHashes(Path prefix) throws IOException {
+    static Map<String,String> indexHashes(Path prefix) throws IOException {
         var hashes = new TreeMap<String,String>();
-        for (String ext : List.of(".amb",".ann",".bwt",".pac",".sa")) {
-            Path component=Path.of(prefix+ext);
+        String variant=Files.isReadable(Path.of(prefix+".64.bwt")) ? ".64" : "";
+        for (String ext : List.of(".amb",".ann",".bwt",".pac",".sa",".alt")) {
+            String suffix=variant+ext;
+            Path component=Path.of(prefix+suffix);
+            if (ext.equals(".alt") && Files.notExists(component)) continue;
             if (!Files.isRegularFile(component)) throw new VariantScoreAnalysis.Unavailable(
                     "Missing BWA index " + component + ". Restore the complete matching BWA index or run bwa index on your reference FASTA");
-            if (Files.size(component)==0) throw new IOException("Empty BWA index component " + component);
-            hashes.put(ext,FollowupSupport.hash(component));
+            if (!ext.equals(".alt") && Files.size(component)==0) throw new IOException("Empty BWA index component " + component);
+            hashes.put(suffix,FollowupSupport.hash(component));
         }
         return hashes;
     }
@@ -70,6 +73,10 @@ final class Biobambam2Capture {
                 throw new IOException("Expected BAM for " + stage + " at " + file.getFileName());
             for (SAMRecord record:reader) {
                 rows++;
+                if (stage.equals("tagged")) {
+                    if (!(record instanceof BAMRecord bam)) throw new IOException("Expected binary BAM record at row "+rows);
+                    Biobambam2ClipTags.read(bam);
+                }
                 boolean tagged=record.hasAttribute("as") || record.hasAttribute("a3");
                 if (tagged) tags++;
                 if (record.hasAttribute("qs")) saved++;
@@ -151,7 +158,14 @@ final class Biobambam2Capture {
             cmd.add(binary(name));
             cmd.addAll(List.of(options));
             commands.add(List.copyOf(cmd));
-            Biobambam2Original.process(cmd,in,out,scratch.resolve(commands.size()+"-"+name+".log"),scratch,timeout,null);
+            Path log=scratch.resolve(commands.size()+"-"+name+".log");
+            Biobambam2Original.process(cmd,in,out,log,scratch,timeout,null);
+            if (name.equals("bwa")) {
+                try (var lines=Files.lines(log,java.nio.charset.StandardCharsets.ISO_8859_1)) {
+                    if (lines.anyMatch(line->line.contains("load the bwa index from shared memory")))
+                        throw new IOException("BWA loaded a shared-memory index. Restore the verified on-disk index under a unique prefix and retry");
+                }
+            }
         }
     }
 

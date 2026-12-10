@@ -18,6 +18,9 @@ def compare(src,direct,package):
         assert v[0]==u[0] and v[2:]==u[2:] and f&~1024==d&~1024 and u==z and aux==tags
         sizes['records']+=1;sizes['other_archived_auxiliary_differences']+=int(t!=aux)
         flags[('marked' if f&1024 else 'clear')+'_in_archive__'+('marked' if d&1024 else 'clear')+'_in_replay']+=1
+        if int(v[4])>=10:
+            sizes['MAPQ10_nonduplicate_in_archive_all_alignments']+=int(not f&1024)
+            sizes['MAPQ10_nonduplicate_in_replay_all_alignments']+=int(not d&1024)
         if not f&0x900:
             sizes['primary_records']+=1
             if not f&4 and int(v[4])>=10:
