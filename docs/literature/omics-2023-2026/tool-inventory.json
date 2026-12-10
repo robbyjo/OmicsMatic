@@ -39339,17 +39339,47 @@
     "name": "scDist",
     "pattern": "(?<![A-Za-z0-9_])(?:scDist)(?![A-Za-z0-9_])",
     "role": "Differential single-cell state analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No validated equivalent workflow identified in the current source inventory.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ScDistCli.java",
+    "coverage_note": "Fit scDist 1.1.5 per cell type with fixed effects and optional random intercepts. Summarize fitted principal-component effects in Java, project effects to genes, reproduce signed gene rankings and compare condition effects with distances between cell types using the upstream function.",
     "paper_count": 1,
     "papers": [
       "P046"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No validated equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ScDistCli.java",
+    "implementation_scope": "Fit scDist 1.1.5 per cell type with fixed effects and optional random intercepts. Summarize fitted principal-component effects in Java, project effects to genes, reproduce signed gene rankings and compare condition effects with distances between cell types using the upstream function.",
+    "validation_note": "Provide normalized expression, matching cell IDs and the same reference condition used by the study. Check WARNINGS.md for excluded classes or ambiguous zero pairs. For SKIP3, install scDist 1.1.5 and its dependencies. For FAIL2, correct the named input or model and retry in a fresh output directory.",
+    "superseded_coverage_notes": [
+      "No validated equivalent workflow identified in the current source inventory."
+    ],
+    "native_commands": [
+      "scdist summarize-pcs",
+      "scdist dist-genes"
+    ],
+    "upstream_commands": [
+      "scdist fit-original",
+      "scdist compare-original"
+    ],
+    "public_commands": [
+      "scdist summarize-pcs",
+      "scdist dist-genes",
+      "scdist fit-original",
+      "scdist compare-original"
+    ],
+    "current_qualification": "docs/literature/scdist/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/scdist/PAPERS.md",
+    "paper_role_coverage": {
+      "P046": "P046 used scDist 1.1.5 on SCTransform-normalized single-cell expression to estimate condition distances by cell class. The two deposited scripts fit condition and batch as fixed effects and replicate (orig.ident) as a random intercept. Six distGenes calls rank signed gene effects."
+    },
+    "source_roles_reviewed": 1,
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "study_validation_note": "Three native PC controls, seven signed gene-ranking comparisons, seven original fits and four between-cell-type controls passed. All 29,379 published barcodes and three cell QC measures matched. An independent Figure 3d readback confirmed 16 published medians and 32 interval endpoints. Full-matrix comparisons with the published estimates remain pending at this snapshot. The original normalized object and analysis seed were unavailable. Extended Data Fig. 5c displays twelve expression UMAPs, although its caption describes three highlighted genes.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "bamtools",

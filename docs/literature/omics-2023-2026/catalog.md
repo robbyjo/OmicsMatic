@@ -1,3 +1,17 @@
+# Single-cell expression distances in P046
+
+250 papers · 602 named tools · 425 validated families (174 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 154 missing labels.
+
+P046 used scDist 1.1.5 on SCTransform-normalized single-cell expression to estimate condition distances by cell class. The two deposited scripts fit condition and batch as fixed effects and replicate (orig.ident) as a random intercept. Six distGenes calls rank signed gene effects. Three native PC controls, seven signed gene-ranking comparisons, seven original fits and four between-cell-type controls passed. All 29,379 published barcodes and three cell QC measures matched. An independent Figure 3d readback confirmed 16 published medians and 32 interval endpoints. Full-matrix comparisons with the published estimates remain pending at this snapshot. The original normalized object and analysis seed were unavailable. Extended Data Fig. 5c displays twelve expression UMAPs, although its caption describes three highlighted genes.
+
+**Warnings and required actions**
+
+Provide normalized expression, matching cell IDs and the same reference condition used by the study. Check WARNINGS.md for excluded classes or ambiguous zero pairs. For SKIP3, install scDist 1.1.5 and its dependencies. For FAIL2, correct the named input or model and retry in a fresh output directory.
+
+[Command and comparison results](../../literature/scdist/PAPERS.md)
+
+---
+
 # SAINTexpress spectral-count scoring in P032
 
 250 papers · 602 named tools · 424 validated families (173 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 155 missing labels.
@@ -5025,7 +5039,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 | RSEM | Performed strand-specific RSEM quantification against GENCODE 38 after STAR alignment to hg38. | Methods / RNA-seq library creation and analysis |
 | scCODA | Used scCODA for differential cell-composition analysis. | Methods / scRNA-seq analysis of oRG |
 | scDblFinder | Computed scDblFinder 1.23.4 doublet scores and retained cells with scores below 0.3 as one of the reported oRG single-cell QC criteria. | Methods / scRNA-seq analysis of oRG |
-| scDist | Applied scDist 1.1.5 following SCTransform normalization/scaling. | Methods / scRNA-seq analysis of oRG |
+| scDist | P046 used scDist 1.1.5 on SCTransform-normalized single-cell expression to estimate condition distances by cell class. The two deposited scripts fit condition and batch as fixed effects and replicate (orig.ident) as a random intercept. Six distGenes calls rank signed gene effects. | Methods / scRNA-seq analysis of oRG |
 | sctransform | Reported SCTransform 0.4.3 normalization/scaling before scDist 1.1.5 differential-state analysis. | Methods / scRNA-seq analysis of oRG |
 | Seurat | Applies 10,000-scale log normalization, scaling and S/G2M regression, then a 30-PC nearest-neighbor graph and Louvain clustering, with low-quality clusters removed before reclustering. | Methods / scRNA-seq analysis of oRG |
 | STAR | Aligned reads trimmed to100 bases to hg38 with STAR 2.7.10a using the authors' stated standard ENCODE parameters, before strand-specific RSEM quantification against GENCODE 38. | Methods / RNA-seq library creation and analysis |

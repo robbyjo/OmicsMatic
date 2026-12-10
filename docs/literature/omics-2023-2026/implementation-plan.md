@@ -1,3 +1,17 @@
+# Single-cell expression distances in P046
+
+250 papers · 602 named tools · 425 validated families (174 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 154 missing labels.
+
+P046 used scDist 1.1.5 on SCTransform-normalized single-cell expression to estimate condition distances by cell class. The two deposited scripts fit condition and batch as fixed effects and replicate (orig.ident) as a random intercept. Six distGenes calls rank signed gene effects. Three native PC controls, seven signed gene-ranking comparisons, seven original fits and four between-cell-type controls passed. All 29,379 published barcodes and three cell QC measures matched. An independent Figure 3d readback confirmed 16 published medians and 32 interval endpoints. Full-matrix comparisons with the published estimates remain pending at this snapshot. The original normalized object and analysis seed were unavailable. Extended Data Fig. 5c displays twelve expression UMAPs, although its caption describes three highlighted genes.
+
+**Warnings and required actions**
+
+Provide normalized expression, matching cell IDs and the same reference condition used by the study. Check WARNINGS.md for excluded classes or ambiguous zero pairs. For SKIP3, install scDist 1.1.5 and its dependencies. For FAIL2, correct the named input or model and retry in a fresh output directory.
+
+[Command and comparison results](../../literature/scdist/PAPERS.md)
+
+---
+
 # SAINTexpress spectral-count scoring in P032
 
 250 papers · 602 named tools · 424 validated families (173 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 155 missing labels.
@@ -4476,7 +4490,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | SAINTexpress | 1 | native-subset-validated | Prepare spectral-count tables, fit the SAINTexpress no-network model in Java, run the original 3.6.1 spectral-count engine, and select interactions by their reported Bayesian false discovery rate. |
 | SAINTq | 1 | missing | SAINTq fragment-intensity scoring remains unimplemented. Reproduction requires a qualified SAINTq engine. |
 | scater | 1 | method-overlap | Generic dimensionality-reduction methods provide partial overlap. The scater study workflow and its original patient-blocked feature selection still require qualification. |
-| scDist | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
+| scDist | 1 | native-subset-validated | Fit scDist 1.1.5 per cell type with fixed effects and optional random intercepts. Summarize fitted principal-component effects in Java, project effects to genes, reproduce signed gene rankings and compare condition effects with distances between cell types using the upstream function. |
 | scE2G | 1 | native-subset-validated | Native Java and the pinned original scE2G v1.3 apply the released Multiome and scATAC power-law models to precomputed observational feature tables, including quantile calibration and the expression filter. |
 | SCENT | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
 | scFates | 1 | upstream-adapter-validated | Original scFates1.2.5/SimplePPT1.1.7 CPU Euclidean principal tree, explicit retained-node or supplied observation root, and likelihood/probabilistic pseudotime on declared float64 CSV/TSV coordinates. Optional matching weights and initial nodes; native Java audits observed fitting systems/convergence/diagnostics, pruning, weighted roots, source segments/projections/milestones and complete exports. MST/RNG, fitting, probabilistic draws and NumPy sort ties execute unchanged upstream, not an independent refit. P094 reports distinct200-node UMAP and3000-node diffusion settings; tested synthetic controls do not establish its unreported edition, root, iterations or biological results. No normalization/HVG/PCA/UMAP/diffusion construction, R/GAM, GPU, full-package or whole-paper reproduction. See SCFATES_WORKFLOW.md. |
