@@ -503,6 +503,8 @@ public final class JLinAlgCli {
             return SeabornCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bwa-meth"))
             return BwaMethCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("bamscale"))
+            return BamscaleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("macs3"))
             return Macs3Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("biobambam2"))
@@ -1081,6 +1083,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar seaborn --help
               java -jar omicsmatic-<version>.jar bwa-meth --help
               java -jar omicsmatic-<version>.jar gwas-sumstats-harmoniser --help
+              java -jar omicsmatic-<version>.jar bamscale --help
               java -jar omicsmatic-<version>.jar macs3 --help
               java -jar omicsmatic-<version>.jar biobambam2 --help
               java -jar omicsmatic-<version>.jar dupradar --help

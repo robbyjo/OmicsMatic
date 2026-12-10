@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "accession": "SRR39990697",
+  "records": {
+    "extract": {
+      "status": "PASS",
+      "reads": 250000,
+      "sampling": "first 250000 complete SRA reads in accession order"
+    },
+    "trim": {
+      "input_reads": 250000,
+      "retained_reads": 212724,
+      "command": [
+        "java",
+        "-Xmx2g",
+        "-jar",
+        "/tmp/omicsmatic-bamscale-study-20261210/inputs/trimmomatic-0.39.jar",
+        "SE",
+        "-threads",
+        "4",
+        "-phred33",
+        "/tmp/omicsmatic-bamscale-study-20261210/first250k/SRR39990697.fastq",
+        "/tmp/omicsmatic-bamscale-study-20261210/first250k/trimmed.fastq",
+        "ILLUMINACLIP:/tmp/omicsmatic-bamscale-study-20261210/inputs/TruSeq3-SE.fa:2:30:7",
+        "LEADING:3",
+        "TRAILING:3",
+        "SLIDINGWINDOW:4:15",
+        "MINLEN:32"
+      ],
+      "trimmed_sha256": "5cb5f83a88b7e1e5f751f4477f70a14f16214bdcf5990bd15df0935a65a9169d",
+      "status": "PASS",
+      "accession": "SRR39990697",
+      "scope": "first250k"
+    },
+    "align": {
+      "flagstat": {
+        "QC-passed reads": {
+          "total": 212724,
+          "primary": 212724,
+          "secondary": 0,
+          "supplementary": 0,
+          "duplicates": 0,
+          "primary duplicates": 0,
+          "mapped": 195962,
+          "mapped %": 92.12,
+          "primary mapped": 195962,
+          "primary mapped %": 92.12,
+          "paired in sequencing": 0,
+          "read1": 0,
+          "read2": 0,
+          "properly paired": 0,
+          "properly paired %": null,
+          "with itself and mate mapped": 0,
+          "singletons": 0,
+          "singletons %": null,
+          "with mate mapped to a different chr": 0,
+          "with mate mapped to a different chr (mapQ >= 5)": 0
+        },
+        "QC-failed reads": {
+          "total": 0,
+          "primary": 0,
+          "secondary": 0,
+          "supplementary": 0,
+          "duplicates": 0,
+          "primary duplicates": 0,
+          "mapped": 0,
+          "mapped %": null,
+          "primary mapped": 0,
+          "primary mapped %": null,
+          "paired in sequencing": 0,
+          "read1": 0,
+          "read2": 0,
+          "properly paired": 0,
+          "properly paired %": null,
+          "with itself and mate mapped": 0,
+          "singletons": 0,
+          "singletons %": null,
+          "with mate mapped to a different chr": 0,
+          "with mate mapped to a different chr (mapQ >= 5)": 0
+        }
+      },
+      "bam_sha256": "b58b5ed2cf5dd40559e979bb273e32de595abfac4c74e77634ff281463ffc891",
+      "command": [
+        "/tmp/omicsmatic-bamscale-study-20261210/inputs/bowtie2-align-s",
+        "-N",
+        "1",
+        "-L",
+        "25",
+        "-p",
+        "4",
+        "-x",
+        "/tmp/omicsmatic-macs3-hmmratac-jurkat-20261210/inputs/hg19",
+        "-U",
+        "/tmp/omicsmatic-bamscale-study-20261210/first250k/trimmed.fastq"
+      ],
+      "status": "PASS",
+      "accession": "SRR39990697",
+      "scope": "first250k"
+    },
+    "filter": {
+      "retained_records": 176226,
+      "strands": {
+        "+": 88066,
+        "-": 88160
+      },
+      "bed_sha256": "3b03f4aaa66e49a8cb478e99cd054568870f9302eab1320cf476006b4e28bdb2",
+      "bam_sha256": "6783de3236fae6fddcb839194afc5b5003da6e9856b0dad3fc05790440b8f48f",
+      "author_bed_filter_equals_bam_filter": true,
+      "rpm_factor": 5.67453156741911,
+      "status": "PASS",
+      "accession": "SRR39990697",
+      "scope": "first250k"
+    }
+  }
+}
