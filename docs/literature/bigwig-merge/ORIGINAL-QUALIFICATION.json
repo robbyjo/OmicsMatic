@@ -1,0 +1,201 @@
+{
+  "status": "PASS",
+  "jar_sha256": "02e2c47abeb5d269d2c3a7f08a47f1615893b068b82acc83114f55ac8e215242",
+  "utility": "bigWigMerge v2",
+  "source_commit": "864846249d1323e9d51366ea37d6b3684b0abc9b",
+  "executables": {
+    "v479": {
+      "bigWigMerge": "668cf4df8e99373e643c966086ef75953fa7b79bc079396a5cd738c61c67570c",
+      "bedGraphToBigWig": "22baf42aa4f01fa66a74a4d77afc6bbf5bc8354978aa2b7251a18ef9a1cc3c89"
+    },
+    "current": {
+      "bigWigMerge": "1b478d949b989b87e6d23196544722ca7ca23ba8d2ece78fb8b4ecab4191a4f4",
+      "bedGraphToBigWig": "94e09d9a5148077d362d87cc79495ee1a7bac63fcb3ea4260a931b747fd1e5de"
+    }
+  },
+  "cases": {
+    "sum": {
+      "rows": 6,
+      "bytes": 74,
+      "sha256": "6b5fa73598c9831e29dfa4d194f6dc2ff20b72c39097a88e73435e4babd6a8ae"
+    },
+    "negative-and-zero": {
+      "rows": 18,
+      "bytes": 214,
+      "sha256": "baf55624e68977834f2cad0726da1bfc1cab9737086c0940bc7128922c95e23a"
+    },
+    "strict-equality": {
+      "rows": 2,
+      "bytes": 22,
+      "sha256": "ca2e8c6d3c85732420674ef714a9fd97081fdb087ab67d97a9ca1333b82f9b3a"
+    },
+    "empty-output": {
+      "rows": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "adjust-gaps": {
+      "rows": 16,
+      "bytes": 189,
+      "sha256": "77f639e2efe62d0d4b346957e9df80f1466cbf8fe4d851c7d7332d638e2a8d67"
+    },
+    "adjust-after-clipping": {
+      "rows": 18,
+      "bytes": 221,
+      "sha256": "e7ef722ff97490deaf3653ee4c00d385f5693d08b73382ad8635f716017a962a"
+    },
+    "negative-clip": {
+      "rows": 18,
+      "bytes": 219,
+      "sha256": "9ea0c62d043f2942cd44cbbc71614876c1b4128884183afe16fafbd9ca66237d"
+    },
+    "maximum": {
+      "rows": 5,
+      "bytes": 63,
+      "sha256": "e49791b3b75240844c62e82f40237369bd1a6c5edd7587597ece25ca67569b98"
+    },
+    "maximum-zero-floor": {
+      "rows": 11,
+      "bytes": 133,
+      "sha256": "e4ea30a647fbc3ad23f3e4e88c8e76f66f0ccbf5a66c0dca6af8c308b6188aa8"
+    },
+    "maximum-negative-cap": {
+      "rows": 4,
+      "bytes": 46,
+      "sha256": "912a58a7cdda5ed1f83897f0767c0c3c6ff6cb182df4d00dae926e57f829772a"
+    },
+    "duplicate-file": {
+      "rows": 6,
+      "bytes": 76,
+      "sha256": "85d608c03a18da5d8fe8cca5506eb59d41d6d1c4ee13cb3edb24b3809930fa0d"
+    },
+    "order-lost-unit": {
+      "rows": 1,
+      "bytes": 8,
+      "sha256": "93efbf49031cc0cc0d16370193a4838e78923f315565f826e71b3a276da58fa1"
+    },
+    "order-kept-unit": {
+      "rows": 1,
+      "bytes": 8,
+      "sha256": "5c21231620d31bf9229f1ffc23c3c407cd7b10578b948a97a7df0fdcba3a1d0b"
+    },
+    "printf-six-digits": {
+      "rows": 11,
+      "bytes": 144,
+      "sha256": "aabadbcb68c3734907a9f9eb6a0e698fd55c307fa9b4e546cb0db5c0c68f8839"
+    },
+    "rounding-after-coalescing": {
+      "rows": 2,
+      "bytes": 36,
+      "sha256": "1b35f8579baeca886ab252f7b0e85c7fc3a323392108567ff30b830185d757a9"
+    },
+    "natural-contig-order": {
+      "rows": 4,
+      "bytes": 46,
+      "sha256": "04c047560c33d3d48ef1a5cb28d743217765411d4bf83bfb19e9e2493c3dd827"
+    },
+    "declared-empty-contig": {
+      "rows": 15,
+      "bytes": 189,
+      "sha256": "bd5431342191d42ffcc93ffd03cd4034a1720b7a64a8362c8c4c108004a951ec"
+    },
+    "overlap-within-input": {
+      "rows": 7,
+      "bytes": 60,
+      "sha256": "e2f922d54cb7a5dfc361c15b175ae1a63e2a597c0b1293be26ba159e046820be"
+    },
+    "overlap-within-input-max": {
+      "rows": 4,
+      "bytes": 33,
+      "sha256": "acfbf7dc1a61d3e9086dd1000856e8a6270a53cf62a6b2feb877121fe6cdebf4"
+    },
+    "fixed-and-variable-step": {
+      "rows": 8,
+      "bytes": 71,
+      "sha256": "346d17509a083dc6167adb386f6f32f638f51d8ae51de091ef547abc725df545"
+    },
+    "nonfinite-sum": {
+      "rows": 2,
+      "bytes": 23,
+      "sha256": "9e5c3c9ff02a0e0c335512d49f695b454323f4a8be61dd5d9bff2bdbc0b34ac4"
+    },
+    "nonfinite-maximum": {
+      "rows": 5,
+      "bytes": 48,
+      "sha256": "de9bcbcc64e0216c4afce6891369b89cafb045496d12b392ec4cde3d8b290682"
+    },
+    "block-and-coordinate-boundaries": {
+      "rows": 2507,
+      "bytes": 58963,
+      "sha256": "318484cbe3d66c10de3a0633c5df143dce399d13831b07e01f5035963657ed31"
+    },
+    "list-whitespace": {
+      "rows": 6,
+      "bytes": 74,
+      "sha256": "6b5fa73598c9831e29dfa4d194f6dc2ff20b72c39097a88e73435e4babd6a8ae"
+    },
+    "singleton-list": {
+      "rows": 6,
+      "bytes": 76,
+      "sha256": "f3d96f46e65575d300a9a7095ec8220604e2d1c04dbddbd2e5ba5ba44420fab1"
+    },
+    "empty-list": {
+      "rows": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "multiple-lists": {
+      "rows": 8,
+      "bytes": 100,
+      "sha256": "606b98f6f10f60e116114209c7d6e0e15cdd7d13d610d9fccceed08f3777bbd9"
+    }
+  },
+  "failures": {
+    "direct-single-file": {
+      "kent_exit": {
+        "v479": 255,
+        "current": 255
+      },
+      "native_exit": 2
+    },
+    "mismatched-length": {
+      "kent_exit": {
+        "v479": 255,
+        "current": 255
+      },
+      "native_exit": 2
+    },
+    "invalid-bigwig": {
+      "kent_exit": {
+        "v479": 255,
+        "current": 255
+      },
+      "native_exit": 2
+    },
+    "missing-bigwig": {
+      "kent_exit": {
+        "v479": 255,
+        "current": 255
+      },
+      "native_exit": 2
+    },
+    "literal-list-comment": {
+      "kent_exit": {
+        "v479": 255,
+        "current": 255
+      },
+      "native_exit": 2
+    },
+    "missing-member": {
+      "kent_exit": {
+        "v479": 255,
+        "current": 255
+      },
+      "native_exit": 2
+    }
+  },
+  "successful_cases": 27,
+  "failure_cases": 6,
+  "casewise_bedgraph_bytes_identical": true,
+  "pyBigWig": "0.3.25"
+}
