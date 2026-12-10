@@ -1,3 +1,17 @@
+# Explaining six disease models with kernelshap in P191
+
+250 papers · 601 named tools · 418 validated families (168 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 160 missing labels.
+
+P191 used R kernelshap 0.9.1 to explain six disease models. The released notebook predicted log odds at lambda.min. It sampled up to 500 held-out participants and 250 training-background participants, stratifying the overall analysis by ancestry and outcome. Ancestry-specific analyses used the same fitted model with a background from the selected ancestry. The notebook summed signed contributions within each feature group for each participant before taking the mean absolute value. Calculate model-agnostic Shapley values against an explicit background or from supplied coalition values. Summarize individual features and signed groups by output and stratum. The original R adapter also accepts fitted R models. The notebook records R 4.5.0 and glmnet 4.1-8. Table S4 releases 954 coefficient rows across six diseases. The packaged commands reproduced 6,636 reference attributions from an independent NHANES asthma model and the six published models evaluated on constructed profiles. All 28 rounded feature-group bars matched the saved notebook. The original All of Us participant-level analysis requires controlled inputs.
+
+**Warnings and required actions**
+
+For the published log-odds scale, use identity with the linear coefficients or link predictions from the R model. Supply the relevant training background for each fit. Check convergence before interpreting rankings. For SKIP3, restore R and the named package. For FAIL2, inspect WARNINGS.md, correct the input and rerun in a new directory.
+
+[Command and comparison results](../../literature/kernelshap/PAPERS.md)
+
+---
+
 # FAME in the P242 marginal epistasis comparison
 
 250 papers · 601 named tools · 417 validated families (167 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 161 missing labels.
@@ -8094,7 +8108,7 @@ American Journal of Human Genetics · 2026-06-22 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | GENESIS | PC-AiR principal components for non-European ancestry groups using SNPRelate KING-robust relatedness. | Methods / Genetic data analysis and genome-wide association study / PCA and genetic relationship matrix generation |
 | Hail | Lifted the supplied eMERGE risk variants from GRCh37 to GRCh38 using Hail0.2.130 before calculating raw polygenic scores with the separate AoUPRS library. | Methods / Genetic data analysis and genome-wide association study / PGS calculation |
-| kernelshap | Computed model-risk Shapley values with R kernelshap using500 sampled test participants and250 sampled training-background participants, preserving ancestry proportions or using ancestry-specific subsets; summarized mean absolute values per feature. | Methods / Risk prediction / Shapley Additive Explanations values |
+| kernelshap | P191 used R kernelshap 0.9.1 to explain six disease models. The released notebook predicted log odds at lambda.min. It sampled up to 500 held-out participants and 250 training-background participants, stratifying the overall analysis by ancestry and outcome. Ancestry-specific analyses used the same fitted model with a background from the selected ancestry. The notebook summed signed contributions within each feature group for each participant before taking the mean absolute value. | Methods / Risk prediction / Shapley Additive Explanations values |
 | KING | Uses the KING-robust relatedness method calculated by SNPRelate in the non-European PC-AiR ancestry workflow. | Methods / Genetic data analysis and genome-wide association study / PCA and genetic relationship matrix generation |
 | METAL | Pool ancestry-stratified SAIGE GWAS results by inverse variance for each phenotype. | Methods / Genetic data analysis and genome-wide association study / GWAS |
 | PLINK | Applies allele-frequency, sample/variant missingness, HWE, heterozygosity and long-range-LD QC to array data and prepares a 50-kb-window LD-pruned panel for population analysis. | Methods / Genetic data analysis and genome-wide association study / PCA and genetic relationship matrix generation |

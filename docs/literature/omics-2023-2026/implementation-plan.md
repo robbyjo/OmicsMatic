@@ -1,3 +1,17 @@
+# Explaining six disease models with kernelshap in P191
+
+250 papers · 601 named tools · 418 validated families (168 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 160 missing labels.
+
+P191 used R kernelshap 0.9.1 to explain six disease models. The released notebook predicted log odds at lambda.min. It sampled up to 500 held-out participants and 250 training-background participants, stratifying the overall analysis by ancestry and outcome. Ancestry-specific analyses used the same fitted model with a background from the selected ancestry. The notebook summed signed contributions within each feature group for each participant before taking the mean absolute value. Calculate model-agnostic Shapley values against an explicit background or from supplied coalition values. Summarize individual features and signed groups by output and stratum. The original R adapter also accepts fitted R models. The notebook records R 4.5.0 and glmnet 4.1-8. Table S4 releases 954 coefficient rows across six diseases. The packaged commands reproduced 6,636 reference attributions from an independent NHANES asthma model and the six published models evaluated on constructed profiles. All 28 rounded feature-group bars matched the saved notebook. The original All of Us participant-level analysis requires controlled inputs.
+
+**Warnings and required actions**
+
+For the published log-odds scale, use identity with the linear coefficients or link predictions from the R model. Supply the relevant training background for each fit. Check convergence before interpreting rankings. For SKIP3, restore R and the named package. For FAIL2, inspect WARNINGS.md, correct the input and rerun in a new directory.
+
+[Command and comparison results](../../literature/kernelshap/PAPERS.md)
+
+---
+
 # FAME in the P242 marginal epistasis comparison
 
 250 papers · 601 named tools · 417 validated families (167 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 161 missing labels.
@@ -4320,7 +4334,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | IsoQuant | 1 | upstream-adapter-validated | IsoQuant discovers and quantifies transcript isoforms from long RNA reads. The upstream adapter runs IsoQuant 3.5.0. Native Java computes source-compatible model counts and TPM. |
 | isotwas | 1 | native-subset-validated | Test a supplied transcript model against GWAS summary statistics and paired LD with the isoTWAS 1.0.0 burdenTest operation. Screen genes, confirm transcripts and apply the P108 FDR procedure to a complete supplied testing family. The original R backend also runs burdenTest. |
 | iTALK | 1 | missing | Primary P167 reuses iTALK interactions within a combined database and executes Spyrrow; no standalone iTALK analysis or specific database edition is established. |
-| kernelshap | 1 | missing | This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement. |
+| kernelshap | 1 | native-subset-validated | Calculate model-agnostic Shapley values against an explicit background or from supplied coalition values. Summarize individual features and signed groups by output and stratum. The original R adapter also accepts fitted R models. |
 | kipoi-veff2 | 1 | missing | The paper ran the DeepSEA model with kipoi-veff2. The six principal-component annotations were supplied to DeepRVAT. |
 | KofamKOALA | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | LaDDR | 1 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |

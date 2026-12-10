@@ -88132,8 +88132,8 @@
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13384252/ (section: Methods / Risk prediction / Shapley Additive Explanations values)",
-        "use_summary": "Computed model-risk Shapley values with R kernelshap using500 sampled test participants and250 sampled training-background participants, preserving ancestry proportions or using ancestry-specific subsets; summarized mean absolute values per feature.",
-        "implementation_scope_note": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement.",
+        "use_summary": "P191 used R kernelshap 0.9.1 to explain six disease models. The released notebook predicted log odds at lambda.min. It sampled up to 500 held-out participants and 250 training-background participants, stratifying the overall analysis by ancestry and outcome. Ancestry-specific analyses used the same fitted model with a background from the selected ancestry. The notebook summed signed contributions within each feature group for each participant before taking the mean absolute value.",
+        "implementation_scope_note": "The notebook records R 4.5.0 and glmnet 4.1-8. Table S4 releases 954 coefficient rows across six diseases. The packaged commands reproduced 6,636 reference attributions from an independent NHANES asthma model and the six published models evaluated on constructed profiles. All 28 rounded feature-group bars matched the saved notebook. The original All of Us participant-level analysis requires controlled inputs.",
         "supporting_evidence": [
           {
             "paragraph_index": 30,
@@ -88184,13 +88184,31 @@
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "source_role_qualification": {
-          "paper_id": "P191",
-          "source_role": "Model-agnostic Shapley attribution for predicted disease risk",
-          "native_component_available": false,
-          "native_profile_requires_explicit_user_choice": false,
+          "method_review": "docs/literature/kernelshap/STUDY-SOURCE-ROLES.json",
+          "notebook_review": "docs/literature/kernelshap/STUDY-SOURCE.json",
+          "notebook_commit": "1067e192b0fb6182ec2f8f58bf1eb282e0090cfb",
+          "notebook_reported_version": "0.9.1",
+          "notebook_reported_R": "4.5.0",
+          "notebook_reported_glmnet": "4.1-8",
+          "prediction_scale": "log odds",
+          "background": "training sample for the relevant population",
+          "native_component_available": true,
           "exact_author_recipe_qualified": false,
           "whole_paper_reproduced": false,
-          "remaining_scope": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement."
+          "historical_all_of_us_rerun": false
+        },
+        "superseded_paper_role": {
+          "use_summary": "Computed model-risk Shapley values with R kernelshap using500 sampled test participants and250 sampled training-background participants, preserving ancestry proportions or using ancestry-specific subsets; summarized mean absolute values per feature.",
+          "implementation_scope_note": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement.",
+          "source_role_qualification": {
+            "paper_id": "P191",
+            "source_role": "Model-agnostic Shapley attribution for predicted disease risk",
+            "native_component_available": false,
+            "native_profile_requires_explicit_user_choice": false,
+            "exact_author_recipe_qualified": false,
+            "whole_paper_reproduced": false,
+            "remaining_scope": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement."
+          }
         }
       }
     ],

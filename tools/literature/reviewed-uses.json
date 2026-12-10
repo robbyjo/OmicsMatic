@@ -40384,8 +40384,8 @@
       "doi": "10.1016/j.ajhg.2026.05.014",
       "tool_id": "kernelshap",
       "evidence_paragraph_sha256": "5236e4f599b8363313a88fa49600564c28f6541b4f697b946ecd92a5945c74f0",
-      "use_summary": "Computed model-risk Shapley values with R kernelshap using500 sampled test participants and250 sampled training-background participants, preserving ancestry proportions or using ancestry-specific subsets; summarized mean absolute values per feature.",
-      "implementation_scope_note": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement.",
+      "use_summary": "P191 used R kernelshap 0.9.1 to explain six disease models. The released notebook predicted log odds at lambda.min. It sampled up to 500 held-out participants and 250 training-background participants, stratifying the overall analysis by ancestry and outcome. Ancestry-specific analyses used the same fitted model with a background from the selected ancestry. The notebook summed signed contributions within each feature group for each participant before taking the mean absolute value.",
+      "implementation_scope_note": "The notebook records R 4.5.0 and glmnet 4.1-8. Table S4 releases 954 coefficient rows across six diseases. The packaged commands reproduced 6,636 reference attributions from an independent NHANES asthma model and the six published models evaluated on constructed profiles. All 28 rounded feature-group bars matched the saved notebook. The original All of Us participant-level analysis requires controlled inputs.",
       "supporting_evidence": [
         {
           "paragraph_index": 30,
@@ -40432,7 +40432,25 @@
           ],
           "relation_note": "Attribution results support the workflow named in the Methods anchor; no second package attribution is inferred."
         }
-      ]
+      ],
+      "superseded_paper_role": {
+        "use_summary": "Computed model-risk Shapley values with R kernelshap using500 sampled test participants and250 sampled training-background participants, preserving ancestry proportions or using ancestry-specific subsets; summarized mean absolute values per feature.",
+        "implementation_scope_note": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement."
+      },
+      "source_role_qualification": {
+        "method_review": "docs/literature/kernelshap/STUDY-SOURCE-ROLES.json",
+        "notebook_review": "docs/literature/kernelshap/STUDY-SOURCE.json",
+        "notebook_commit": "1067e192b0fb6182ec2f8f58bf1eb282e0090cfb",
+        "notebook_reported_version": "0.9.1",
+        "notebook_reported_R": "4.5.0",
+        "notebook_reported_glmnet": "4.1-8",
+        "prediction_scale": "log odds",
+        "background": "training sample for the relevant population",
+        "native_component_available": true,
+        "exact_author_recipe_qualified": false,
+        "whole_paper_reproduced": false,
+        "historical_all_of_us_rerun": false
+      }
     },
     {
       "pmcid": "PMC13087405",

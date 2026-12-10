@@ -1,0 +1,74 @@
+{
+  "study": "86d4470c00eb1915b0c15caf34b713c19094bd82",
+  "jar_sha256": "f429c73d868e048bfeaf7615b7fa1f01462191ba545a51cb3d1df16155f6faa7",
+  "evidence_sha256": {
+    "docs/literature/kernelshap/BUILD-QUALIFICATION.json": "d2f03dff96bc8e45949d7ce49979338fef2f3eea7a2673922d49443a1c3277e5",
+    "docs/literature/kernelshap/NATIVE-QUALIFICATION.json": "44b8855fa4a4f0c554f348eaeac8f06657447014a64b5c22074aaf9f0a0794e3",
+    "docs/literature/kernelshap/ORIGINAL-QUALIFICATION.json": "2c4c6d7597cbdd0c6d765aee09ec5793630c9f59e225b5b2555ab463966292ef",
+    "docs/literature/kernelshap/ORIGINAL-MODERN.json": "02f14cc8d428b2cca80e3507008d9339254120adf2dfafb212a3f702ae1a8997",
+    "docs/literature/kernelshap/SUMMARY-QUALIFICATION.json": "bd87d207a64537cd7d558922f103550f005608ebddec38e1d0d24e31c93a2b06",
+    "docs/literature/kernelshap/STUDY-QUALIFICATION.json": "fac81dcf295fbf151c18d4c5f4dc937b22f93845b76ad04915661ea34d5c0a75",
+    "docs/literature/kernelshap/STUDY-HISTORICAL.json": "65bb0fc002a036744cdc937c958a17b37e4038326449e82e1ea79606f3889242",
+    "docs/literature/kernelshap/STUDY-SOURCE-ROLES.json": "9945fde21097dec9f9c0edc2ff7abae2bb8244568d17ec5612393eaf21856110",
+    "docs/literature/kernelshap/STUDY-SOURCE.json": "06686221721f4d5cb8366b826b393aaad3aebf42f0962524e43ef6399260c8fe",
+    "docs/literature/kernelshap/STUDY-PANELS.json": "faceaa2ab704cc62ce9f5f8c03215b985cbda5790a1e6bc99762488d59ea0743",
+    "docs/literature/kernelshap/STUDY-REFERENCES.json": "67b0e7c52928b6728fd64507b7a91f6ca7b6abdeee04ae18541fa3069b33f91f",
+    "docs/literature/kernelshap/ORIGINAL-REFERENCES.json": "9cee2ca9c13f97839f1f82a8da1f97192c1ac6d6c14886b9d37594e1062affd0",
+    "docs/literature/kernelshap/ORIGINAL-INSTALLER.json": "ae845fb9c3c2c75b6925068da9cf42515bd71636c80cd02c86be11cfe7d50f69"
+  },
+  "paper_reported_version": null,
+  "notebook_reported_version": "0.9.1",
+  "historical_all_of_us_rerun": false,
+  "study_results": 3,
+  "study_attributions": 6636,
+  "validated_runtime_versions": [
+    "0.9.1"
+  ],
+  "scientific_scope": "Weighted, model-agnostic Kernel SHAP with exact enumeration or paired iterative sampling, signed importance aggregation and an original R adapter. P191 used log odds at lambda.min. The author notebook and aggregate scientific controls were checked. Individual-level historical All of Us explanations require controlled-access participant predictors.",
+  "status": "PASS",
+  "previous_catalog": "747b524d773619a1b83ce331961c5713bb9a1a4a",
+  "counts": {
+    "papers": 250,
+    "named_labels": 601,
+    "provider_definitions": 642,
+    "observations": 3077,
+    "reviewed_uses": 3077,
+    "pending_uses": 0,
+    "scoped_families": 418,
+    "native": 168,
+    "upstream": 250,
+    "missing_labels": 160,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P191"
+  ],
+  "new_observations": 0,
+  "native_commands": [
+    "kernelshap explain",
+    "kernelshap summarize"
+  ],
+  "upstream_commands": [
+    "kernelshap explain-original"
+  ],
+  "public_commands": [
+    "kernelshap explain",
+    "kernelshap summarize",
+    "kernelshap explain-original"
+  ],
+  "previous_status": "missing",
+  "implementation_status": "native-subset-validated",
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "implementation_scope": "Calculate model-agnostic Shapley values against an explicit background or from supplied coalition values. Summarize individual features and signed groups by output and stratum. The original R adapter also accepts fitted R models.",
+  "required_actions": "For the published log-odds scale, use identity with the linear coefficients or link predictions from the R model. Supply the relevant training background for each fit. Check convergence before interpreting rankings. For SKIP3, restore R and the named package. For FAIL2, inspect WARNINGS.md, correct the input and rerun in a new directory.",
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 148
+  }
+}

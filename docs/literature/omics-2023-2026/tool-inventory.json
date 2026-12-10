@@ -46556,19 +46556,35 @@
     "name": "kernelshap",
     "pattern": "(?<![A-Za-z0-9_])kernelshap(?![A-Za-z0-9_])",
     "role": "Model-agnostic Shapley attribution for predicted disease risk",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/KernelShapCli.java",
+    "coverage_note": "Calculate model-agnostic Shapley values against an explicit background or from supplied coalition values. Summarize individual features and signed groups by output and stratum. The original R adapter also accepts fitted R models.",
     "paper_count": 1,
     "papers": [
       "P191"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement.",
-    "validation_note": "Primary source role reviewed; corresponding original workflow remains pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/KernelShapCli.java",
+    "implementation_scope": "Calculate model-agnostic Shapley values against an explicit background or from supplied coalition values. Summarize individual features and signed groups by output and stratum. The original R adapter also accepts fitted R models.",
+    "validation_note": "For the published log-odds scale, use identity with the linear coefficients or link predictions from the R model. Supply the relevant training background for each fit. Check convergence before interpreting rankings. For SKIP3, restore R and the named package. For FAIL2, inspect WARNINGS.md, correct the input and rerun in a new directory.",
     "source_review_qualification": "docs/literature/shap-source-audit/SOURCE-REVIEW.json",
     "paper_role_qualification": {
+      "P191": {
+        "method_review": "docs/literature/kernelshap/STUDY-SOURCE-ROLES.json",
+        "notebook_review": "docs/literature/kernelshap/STUDY-SOURCE.json",
+        "notebook_commit": "1067e192b0fb6182ec2f8f58bf1eb282e0090cfb",
+        "notebook_reported_version": "0.9.1",
+        "notebook_reported_R": "4.5.0",
+        "notebook_reported_glmnet": "4.1-8",
+        "prediction_scale": "log odds",
+        "background": "training sample for the relevant population",
+        "native_component_available": true,
+        "exact_author_recipe_qualified": false,
+        "whole_paper_reproduced": false,
+        "historical_all_of_us_rerun": false
+      }
+    },
+    "superseded_paper_role_qualification": {
       "P191": {
         "paper_id": "P191",
         "source_role": "Model-agnostic Shapley attribution for predicted disease risk",
@@ -46578,7 +46594,36 @@
         "whole_paper_reproduced": false,
         "remaining_scope": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement."
       }
-    }
+    },
+    "superseded_coverage_notes": [
+      "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement."
+    ],
+    "public_commands": [
+      "kernelshap explain",
+      "kernelshap summarize",
+      "kernelshap explain-original"
+    ],
+    "native_commands": [
+      "kernelshap explain",
+      "kernelshap summarize"
+    ],
+    "upstream_commands": [
+      "kernelshap explain-original"
+    ],
+    "current_qualification": "docs/literature/kernelshap/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/kernelshap/PAPERS.md",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/kernelshap/STUDY-SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P191": "P191 used R kernelshap 0.9.1 to explain six disease models. The released notebook predicted log odds at lambda.min. It sampled up to 500 held-out participants and 250 training-background participants, stratifying the overall analysis by ancestry and outcome. Ancestry-specific analyses used the same fitted model with a background from the selected ancestry. The notebook summed signed contributions within each feature group for each participant before taking the mean absolute value."
+    },
+    "study_validation_note": "The notebook records R 4.5.0 and glmnet 4.1-8. Table S4 releases 954 coefficient rows across six diseases. The packaged commands reproduced 6,636 reference attributions from an independent NHANES asthma model and the six published models evaluated on constructed profiles. All 28 rounded feature-group bars matched the saved notebook. The original All of Us participant-level analysis requires controlled inputs.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "shap-hypetune",
