@@ -71,3 +71,5 @@ python3 "$tools/study_jurkat_snp.py" --rpe "$RPE" --jurkat "$JURKAT" \
 After the pooled Jurkat verifier passes, the queued Jurkat reference check revalidates its peak digest, peak count and the original K562 positive control. It writes `$RPE/STUDY-LDSC-JURKAT.json`, including an explicit skip if the successful call contains zero peaks.
 
 The live RPE1 result is `$RPE/study-calls/STUDY-RESULTS.json`. The postprocessing step writes `STUDY-SIGNAL.json`, `STUDY-SENSITIVITY.json` and `STUDY-LDSC-RPE1.json` for eligible outputs, and identifies skipped comparisons in `study-postprocess-summary.json`. Treat the two trim receipts and K562 source check as completed evidence. Report human whole-genome calls only once the result receipts and input digests have been checked. The authors' own RPE1 and Jurkat narrowPeak files remain unavailable.
+
+The pooled Jurkat default duplicate filter parsed 32,871,037 paired fragments. Its automatic cap of two retained 17,269,332 and removed 15,601,705. Native Java matched every retained fragment after independent per-chromosome sorting. The peak call is tracked separately. [Whole-library duplicate filtering](JURKAT-FILTER.json)

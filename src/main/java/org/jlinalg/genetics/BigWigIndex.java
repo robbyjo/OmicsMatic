@@ -14,19 +14,26 @@ final class BigWigIndex {
     BigWigIndex(BigWigSignal.Reader reader) { this.reader = reader; }
 
     Index load(long dataOffset, long indexOffset) throws IOException {
+        return load(dataOffset, indexOffset, true);
+    }
+
+    /** For streaming raw data, constrain index growth by the actual number of bytes in the file. */
+    Index load(long dataOffset, long indexOffset, boolean useSmallIndexLimits) throws IOException {
+        long maxNodes = useSmallIndexLimits ? 1_000_000L : (reader.size - indexOffset) / 4;
+        long maxBlocks = useSmallIndexLimits ? 10_000_000L : (reader.size - indexOffset) / 32;
         ByteBuffer header = reader.bytes(indexOffset, 48);
         check(header.getInt() == 0x2468ace0, "Invalid BigWig R-tree signature");
         int fanout = reader.bounded(header.getInt(), 1, 65535);
         var blocks = new ArrayList<Block>();
-        visit(dataOffset, indexOffset, indexOffset + 48, fanout, 0, new HashSet<>(), blocks);
+        visit(dataOffset, indexOffset, indexOffset + 48, fanout, 0, new HashSet<>(), blocks, maxNodes, maxBlocks);
         blocks.sort(Comparator.comparingLong(Block::start).thenComparingLong(Block::offset));
         long[] ends = new long[blocks.size()];
         for (int i = 0; i < blocks.size(); i++) ends[i] = Math.max(i == 0 ? 0 : ends[i-1], blocks.get(i).end);
         return new Index(blocks, ends);
     }
 
-    private void visit(long dataOffset, long indexOffset, long node, int fanout, int depth, Set<Long> seen, List<Block> blocks) throws IOException {
-        check(depth <= 64 && seen.size() < 1_000_000 && seen.add(node), "Cyclic or excessive BigWig index");
+    private void visit(long dataOffset, long indexOffset, long node, int fanout, int depth, Set<Long> seen, List<Block> blocks, long maxNodes, long maxBlocks) throws IOException {
+        check(depth <= 64 && seen.size() < maxNodes && seen.add(node), "Cyclic or excessive BigWig index");
         ByteBuffer head = reader.bytes(node, 4);
         int leaf = head.get(0), count = Short.toUnsignedInt(head.getShort(2));
         check((leaf == 0 || leaf == 1) && count <= fanout, "Invalid BigWig index node");
@@ -38,11 +45,11 @@ final class BigWigIndex {
                 long bytes = rows.getLong();
                 check(bytes > 0 && bytes <= reader.maximumBlockBytes && offset >= dataOffset && offset <= indexOffset - bytes,
                     "BigWig block exceeds data bounds");
-                check(blocks.size() < 10_000_000, "BigWig block limit exceeded");
+                check(blocks.size() < maxBlocks, "BigWig block limit exceeded");
                 blocks.add(new Block(start, end, offset, (int)bytes));
             } else {
                 check(offset >= indexOffset + 48, "Invalid BigWig index child");
-                visit(dataOffset, indexOffset, offset, fanout, depth + 1, seen, blocks);
+                visit(dataOffset, indexOffset, offset, fanout, depth + 1, seen, blocks, maxNodes, maxBlocks);
             }
         }
     }

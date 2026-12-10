@@ -107,11 +107,16 @@ public final class BigWigToWig implements AutoCloseable {
 
     /** The C default %g format has six significant digits, round-to-even and a signed exponent. */
     static String format(float value) {
-        boolean negative = Float.floatToRawIntBits(value) < 0;
-        if (Float.isNaN(value)) return negative ? "-nan" : "nan";
-        if (Float.isInfinite(value)) return negative ? "-inf" : "inf";
+        if (Float.isNaN(value)) return Float.floatToRawIntBits(value) < 0 ? "-nan" : "nan";
+        return format((double)value);
+    }
+
+    static String format(double value) {
+        boolean negative = Double.doubleToRawLongBits(value) < 0;
+        if (Double.isNaN(value)) return negative ? "-nan" : "nan";
+        if (Double.isInfinite(value)) return negative ? "-inf" : "inf";
         if (value == 0) return negative ? "-0" : "0";
-        BigDecimal rounded = new BigDecimal((double)value, SIX_DIGITS).stripTrailingZeros();
+        BigDecimal rounded = new BigDecimal(value, SIX_DIGITS).stripTrailingZeros();
         int exponent = rounded.precision() - rounded.scale() - 1;
         if (exponent >= -4 && exponent < 6) return rounded.toPlainString();
         int absolute = Math.abs(exponent);

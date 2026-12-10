@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "utility": "bigWigMerge v2",
+  "bundle": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/ucsc-bigwigmerge/v479-20261123-v1/kent-controls.zip",
+    "generation": "1796904188173932",
+    "bytes": 16584809,
+    "sha256": "1e35c846db33c68751ee1570c59b8917829152f362d2f94042b5012727cefef4",
+    "complete_generation_readback": true,
+    "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/ucsc-bigwigmerge/v479-20261123-v1/kent-controls.zip#1796904188173932' kent-controls.zip"
+  },
+  "historical_P113_release": "Unspecified",
+  "upstream_controls": [
+    {
+      "label": "v479",
+      "download_prefix": "https://hgdownload.soe.ucsc.edu/admin/exe/linux.x86_64.v479/",
+      "source_pin": "864846249d1323e9d51366ea37d6b3684b0abc9b",
+      "source_tag": "v479_base and v479_branch.1",
+      "embedded_build_version": 479,
+      "last_modified_merge": "2025-03-27T19:41:29Z",
+      "bigWigMerge": {
+        "bytes": 6753808,
+        "sha256": "668cf4df8e99373e643c966086ef75953fa7b79bc079396a5cd738c61c67570c"
+      },
+      "bedGraphToBigWig": {
+        "bytes": 7695840,
+        "sha256": "22baf42aa4f01fa66a74a4d77afc6bbf5bc8354978aa2b7251a18ef9a1cc3c89"
+      },
+      "source_license_sha256": "167e2e578f1fa4c83304397dcb18d06d64c78d47773f363aee476a47731af3a9"
+    },
+    {
+      "label": "current",
+      "download_prefix": "https://hgdownload.soe.ucsc.edu/admin/exe/linux.x86_64/",
+      "source_pin": "f8a904056be3c8753a7c8d38563fe728a662c1e4",
+      "source_tag": "v506_preview2, an archived v506 source comparison",
+      "embedded_build_version": 506,
+      "last_modified_merge": "2026-11-23T20:46:51Z",
+      "bigWigMerge": {
+        "bytes": 11969232,
+        "sha256": "1b478d949b989b87e6d23196544722ca7ca23ba8d2ece78fb8b4ecab4191a4f4"
+      },
+      "bedGraphToBigWig": {
+        "bytes": 12989848,
+        "sha256": "94e09d9a5148077d362d87cc79495ee1a7bac63fcb3ea4260a931b747fd1e5de"
+      },
+      "source_license_sha256": "793d774ec3941d88d5f93611639230030ea3e167282be144b6e5604bc5ad29a4"
+    }
+  ],
+  "merge_c_sha256_both_source_commits": "59a9d2badf3abdcc580e335900781ae266371dec3d565d233643d861a8d79232",
+  "license_scope": "Included UCSC bigWig file-format utilities are described under the root license's MIT terms. The bundle preserves the original notices from both release trees. The 506 executable identifies its build number without embedding a source commit hash.",
+  "installer_verified": {
+    "snapshot_commit": "830d97a7d7af8494a1650cbc079764ee59016f77",
+    "from_verified_local_archive": true,
+    "from_public_UCSC_downloads": true,
+    "all_four_binaries_identical": true
+  }
+}
