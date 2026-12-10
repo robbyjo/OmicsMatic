@@ -91303,9 +91303,12 @@
         "version_reported_near_name": "1.26.0",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "e9fbe85a71da9f6b4e608bbf694d921fbb71fa1c282c794e81a28f80b435a4bc",
-        "use_summary": "Converted BLUEPRINT sQTL coordinates from hg19 to hg38 with the reported R liftOver packagev1.26.0 before cross-population comparison using mashr.",
+        "use_summary": "P201 used the Bioconductor liftOver 1.26.0 workflow and its rtracklayer GRanges mapper to convert BLUEPRINT cis-sQTL coordinates from hg19 to hg38 before mashr sharing analysis. The deposited sharing code begins with processed BLUEPRINT data and joins on gene and rsID. P094 separately names the existing rtracklayer engine.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/ (section: Subjects, material, and methods / Identifying shared cis-sQTLs and differences in effect sizes)",
-        "implementation_scope_note": "Reference54 names the Bioconductor workflow using rtracklayer::liftOver; this is not evidence that they launched the UCSC binary. Preserve the reported workflow version and separately reconstruct SNP/intron IDs, allele harmonization, TSS windows and mashr inputs."
+        "implementation_scope_note": "Map one-based genomic ranges through each aligned chain block, retaining input order, strand, metadata, multiple hits and unmapped rows. Run the original R engine or the Bioconductor 1.26.0 GWAS Catalog workflow with its complete S4 object. On the public BLUEPRINT summary panel, Java and both R editions agreed on all ordered hits and missing mappings for 793,025 coordinate anchors and 786 allele spans. Of 743,398 shared rsIDs in the Indonesian S4/S5 union, 742,846 matched exactly, 542 had no chain hit and 10 mapped to a different position. The 1.26.0 GWAS Catalog vignette mapped 65,795 hg38 rows to 65,757 hg19 rows and retained all 37 metadata columns. The historical BLUEPRINT query, chain settings and 312 row-level mashr results were unavailable.",
+        "superseded_use_summary": "Converted BLUEPRINT sQTL coordinates from hg19 to hg38 with the reported R liftOver packagev1.26.0 before cross-population comparison using mashr.",
+        "superseded_implementation_scope_note": "Reference54 names the Bioconductor workflow using rtracklayer::liftOver; this is not evidence that they launched the UCSC binary. Preserve the reported workflow version and separately reconstruct SNP/intron IDs, allele harmonization, TSS windows and mashr inputs.",
+        "liftover_r_qualification": "docs/literature/rtracklayer-liftover/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "limma",

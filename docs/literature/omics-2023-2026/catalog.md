@@ -1,3 +1,17 @@
+# Genome assembly conversion for splicing QTLs in P201
+
+250 papers · 602 named tools · 429 validated families (178 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 150 missing labels.
+
+P201 used the Bioconductor liftOver 1.26.0 workflow and its rtracklayer GRanges mapper to convert BLUEPRINT cis-sQTL coordinates from hg19 to hg38 before mashr sharing analysis. The deposited sharing code begins with processed BLUEPRINT data and joins on gene and rsID. P094 separately names the existing rtracklayer engine. On the public BLUEPRINT summary panel, Java and both R editions agreed on all ordered hits and missing mappings for 793,025 coordinate anchors and 786 allele spans. Of 743,398 shared rsIDs in the Indonesian S4/S5 union, 742,846 matched exactly, 542 had no chain hit and 10 mapped to a different position. The 1.26.0 GWAS Catalog vignette mapped 65,795 hg38 rows to 65,757 hg19 rows and retained all 37 metadata columns. The historical BLUEPRINT query, chain settings and 312 row-level mashr results were unavailable.
+
+**Warnings and required actions**
+
+Select the chain in the input-to-output direction. Review counts.tsv for zero or multiple hits before joining by rsID or splicing event. Harmonize effect alleles separately. Use hg19 to hg38 for BLUEPRINT. The packaged GWAS Catalog example runs hg38 to hg19. SKIP3 flags an absent R runtime, the native chain or a requested GWAS Catalog RDS. FAIL2 includes missing range tables, a missing ranges-original chain, and invalid data. Read WARNINGS.md, restore the named prerequisite or correct the input, then retry in a fresh directory.
+
+[Command and comparison results](../../literature/rtracklayer-liftover/PAPERS.md)
+
+---
+
 # Mosaic Y-chromosome loss from human exome coverage in P216
 
 250 papers · 602 named tools · 428 validated families (177 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 151 missing labels.
@@ -8408,7 +8422,7 @@ American Journal of Human Genetics · 2024-10-08 · [DOI](https://doi.org/10.101
 | DEXSeq | Used DEXSeq in the authors’ IST_DEX workflow to test within-gene transcript usage between Korowai, Mentawai and Sumba. The source rounded transcript counts, fitted a sample- and covariate-adjusted feature interaction model, disabled independent filtering, and selected isoforms with adjusted p &lt; 0.05 and absolute dIF &gt; 0.1. | Subjects, material, and methods / Isoform switching analyses |
 | FastQC | Assessed raw RNA-seq reads for all 115 samples before quality trimming and alignment. | Subjects, material, and methods / RNA-seq processing |
 | LeafCutter | Used LeafCutter to cluster intron excision events and calculate standardized, quantile-normalized excision ratios for sQTL phenotypes. The paper reports50reads per cluster and a500kb maximum intron length. | Subjects, material, and methods / Differential alternative splicing analysis |
-| liftOver R workflow (rtracklayer interface) | Converted BLUEPRINT sQTL coordinates from hg19 to hg38 with the reported R liftOver packagev1.26.0 before cross-population comparison using mashr. | Subjects, material, and methods / Identifying shared cis-sQTLs and differences in effect sizes |
+| liftOver R workflow (rtracklayer interface) | P201 used the Bioconductor liftOver 1.26.0 workflow and its rtracklayer GRanges mapper to convert BLUEPRINT cis-sQTL coordinates from hg19 to hg38 before mashr sharing analysis. The deposited sharing code begins with processed BLUEPRINT data and joins on gene and rsID. P094 separately names the existing rtracklayer engine. | Subjects, material, and methods / Identifying shared cis-sQTLs and differences in effect sizes |
 | limma | Applied limma removeBatchEffect to the isoform abundance matrix to account for RIN, sequencing batch, age and blood-cell proportions before DEXSeq isoform-switch testing. | Subjects, material, and methods / Isoform switching analyses |
 | mashr | Population sQTL sharing uses QTLTools effect/SE, a random40% set for null correlation and prior fitting, and a strong minimum-P SNP/intron-cluster set for covariance learning and prediction. Sharing requires the same sign and magnitudes within factor0.5; significance is LFSR&lt;0.05. European MAF exclusions leave some variants untested. | Subjects, material, and methods / Identifying shared cis-sQTLs and differences in effect sizes |
 | PEER | Controlled latent variation in Indonesian splicing-QTL analysis with the first 29 PEER factors, described as one quarter of sample size, plus five genotype PCs before QTLtools testing. | Subjects, material, and methods / cis-sQTL mapping |

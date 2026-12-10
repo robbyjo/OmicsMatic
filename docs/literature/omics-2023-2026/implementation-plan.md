@@ -1,3 +1,17 @@
+# Genome assembly conversion for splicing QTLs in P201
+
+250 papers · 602 named tools · 429 validated families (178 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 150 missing labels.
+
+P201 used the Bioconductor liftOver 1.26.0 workflow and its rtracklayer GRanges mapper to convert BLUEPRINT cis-sQTL coordinates from hg19 to hg38 before mashr sharing analysis. The deposited sharing code begins with processed BLUEPRINT data and joins on gene and rsID. P094 separately names the existing rtracklayer engine. On the public BLUEPRINT summary panel, Java and both R editions agreed on all ordered hits and missing mappings for 793,025 coordinate anchors and 786 allele spans. Of 743,398 shared rsIDs in the Indonesian S4/S5 union, 742,846 matched exactly, 542 had no chain hit and 10 mapped to a different position. The 1.26.0 GWAS Catalog vignette mapped 65,795 hg38 rows to 65,757 hg19 rows and retained all 37 metadata columns. The historical BLUEPRINT query, chain settings and 312 row-level mashr results were unavailable.
+
+**Warnings and required actions**
+
+Select the chain in the input-to-output direction. Review counts.tsv for zero or multiple hits before joining by rsID or splicing event. Harmonize effect alleles separately. Use hg19 to hg38 for BLUEPRINT. The packaged GWAS Catalog example runs hg38 to hg19. SKIP3 flags an absent R runtime, the native chain or a requested GWAS Catalog RDS. FAIL2 includes missing range tables, a missing ranges-original chain, and invalid data. Read WARNINGS.md, restore the named prerequisite or correct the input, then retry in a fresh directory.
+
+[Command and comparison results](../../literature/rtracklayer-liftover/PAPERS.md)
+
+---
+
 # Mosaic Y-chromosome loss from human exome coverage in P216
 
 250 papers · 602 named tools · 428 validated families (177 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 151 missing labels.
@@ -4453,7 +4467,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | lcMLkin | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
 | LCV | 1 | native-subset-validated | LCV estimates the genetic causality proportion for two GWAS using mixed fourth moments, LD scores and a block jackknife. Native Java harmonizes effect alleles and fits the model. The original command runs a separately supplied R installation. |
 | LDheatmap | 1 | native-subset-validated | Native Java draws regional linkage-disequilibrium heatmaps from supplied marker matrices or estimates r² and &#124;D′&#124; from unphased biallelic hard calls using the genetics genotype-likelihood convention. The original adapter runs the LDheatmap R package. |
-| liftOver R workflow (rtracklayer interface) | 1 | missing | Named workflow is distinct from the UCSC executable and from the general rtracklayer package. Primary paper/citation identifies the R interface; versions remain explicit. |
+| liftOver R workflow (rtracklayer interface) | 1 | native-subset-validated | Map one-based genomic ranges through each aligned chain block, retaining input order, strand, metadata, multiple hits and unmapped rows. Run the original R engine or the Bioconductor 1.26.0 GWAS Catalog workflow with its complete S4 object. |
 | LoupeR | 1 | missing | Loupe file creation. Original software comparison pending. |
 | LS-GKM | 1 | missing | LS-GKM training/prediction and deltaSVM sequence-scoring workflows remain missing. |
 | LTPI | 1 | native-subset-validated | Estimate genetic liability from binary phenotype patterns using the published LTPI 1.0 engine. Update liabilities using quantitative traits and select auxiliary traits in native Java or upstream Python. Run the separate rank-based inverse normal utility with the source tie conventions. |
