@@ -21,7 +21,9 @@ The authors released plot-data workbooks, an R notebook and underlying R data ob
 
 The Figure 1b comparison covers central interval endpoints. The authors also draw caps of width or height 0.01. The generalized point renderers produce uncapped segments. The direct Figure 1c R plot includes the identity line. Its packaged smooth comparison covers the fit and confidence band. Fonts, text placement, figure assembly and the notebook’s ggpubr correlation annotation were outside the numerical checks.
 
-Across ggplot2 3.4.2 and 4.0.3, the packaged checks created 22 figures. For each version, the five Java plots matched the tabulated coordinates of all 1,761 main-layer rows, the 12 horizontal and vertical intervals, every human tile fill and all 240 tile borders. The six original-R adapter plots per version included the Figure 1c regression. Their maximum coordinate, confidence-bound or standard-error difference from the independent direct build was 1.07 × 10⁻¹⁴. The categorical comparisons used the colours from the authors’ direct R layers. [All packaged comparisons](STUDY-FIGURES.json)
+The final package rendered 22 figures across ggplot2 3.4.2 and 4.0.3. For Figure 1c we gave both backends the original 1,015 pairs and requested log1p on each axis. There were 79 zero breakend counts and 81 zero loose-end counts. Observed ranges were 0–3,326 breakends and 0–548 loose ends. The original R adapter reproduced every tabulated point, regression coordinate, confidence bound and standard error from the direct R build. Java’s maximum absolute coordinate difference was 5.33 × 10⁻¹⁵. Across the five main study layers, each release checked 1,761 rows, 12 interval endpoint pairs, 240 tile fills and their borders. The categorical checks used the authors’ original colours. The earlier qualification accepted coordinates already transformed by R. [Final raw-count results](STUDY-FIGURES-FINAL.json) · [Earlier figure results](STUDY-FIGURES.json)
+
+**Check the domain before applying log1p.** In separate numerical controls, both backends accepted −0.5, zero and positive inputs. Original ggplot2 retained a missing coordinate for −2 and negative infinity for −1. Native rendering returned FAIL2 with a domain diagnostic when either coordinate was outside the finite range. Use finite inputs greater than −1 for native rendering. Supply the original R runtime when preserved upstream nonfinite layer coordinates are needed. [Transform-domain controls](STUDY-LOG1P-DOMAIN.json)
 
 ## Further identified plots
 
@@ -38,7 +40,9 @@ python3 tools/literature/ggplot2/study_sources.py "$STAGE" --fetch
 Rscript --vanilla tools/literature/ggplot2/study_prepare.R "$STAGE"
 R_LIBS_USER="$LIB342" "$RSCRIPT342" --vanilla tools/literature/ggplot2/study_layers.R "$STAGE" "$STAGE/direct-342"
 "$RSCRIPT403" --vanilla tools/literature/ggplot2/study_layers.R "$STAGE" "$STAGE/direct-403"
-python3 tools/literature/ggplot2/study_verify.py "$STAGE" "$JAR" "$RSCRIPT342" "$LIB342" "$RSCRIPT403" "$STAGE/packaged"
+python3 tools/literature/ggplot2/study_verify.py "$STAGE" "$JAR" "$RSCRIPT342" "$LIB342" "$RSCRIPT403" "$STAGE/packaged" \
+  --first-qualification docs/literature/ggplot2/STUDY-FIGURES.json
+python3 tools/literature/ggplot2/study_log1p.py "$JAR" "$RSCRIPT342" "$LIB342" "$RSCRIPT403" "$STAGE/domain"
 ```
 
 The reference manifest gives a generation-specific restore command for the five author data files. The plotting scripts are available from their pinned author URLs. [Source archive](STUDY-REFERENCES.json)

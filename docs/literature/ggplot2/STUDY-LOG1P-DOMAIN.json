@@ -1,0 +1,82 @@
+{
+  "scope": "Artificial transform-domain checks, separate from the 1,015 nonnegative P129 study pairs",
+  "jar_sha256": "215623245df8cee6678af9f89aaf6bb50036148636467d0ae6270fd4487da8a9",
+  "runs": {
+    "3.4.2": {
+      "3.4.2-finite-render": {
+        "exit": 0,
+        "coordinates_per_axis": [
+          "-0.6931471805599453",
+          "0.0",
+          "0.4054651081081644",
+          "0.6931471805599453"
+        ],
+        "max_abs_finite": 3.885780586188048e-16
+      },
+      "3.4.2-finite-render-original": {
+        "exit": 0,
+        "coordinates_per_axis": [
+          "-0.693147180559945",
+          "0",
+          "0.405465108108164",
+          "0.693147180559945"
+        ],
+        "max_abs_finite": 0.0
+      },
+      "3.4.2-out_of_domain-render": {
+        "exit": 2,
+        "diagnostic": "# ggplot2 failed\n\nFAIL2. Value outside log1p domain in x: -2.0; prepare finite coordinates or use render-original. Check the input, assembly and options, then retry in a new output directory."
+      },
+      "3.4.2-out_of_domain-render-original": {
+        "exit": 0,
+        "coordinates_per_axis": [
+          "NA",
+          "-Inf",
+          "-0.693147180559945",
+          "0",
+          "0.405465108108164",
+          "0.693147180559945"
+        ],
+        "max_abs_finite": 0.0
+      }
+    },
+    "4.0.3": {
+      "4.0.3-finite-render": {
+        "exit": 0,
+        "coordinates_per_axis": [
+          "-0.6931471805599453",
+          "0.0",
+          "0.4054651081081644",
+          "0.6931471805599453"
+        ],
+        "max_abs_finite": 3.885780586188048e-16
+      },
+      "4.0.3-finite-render-original": {
+        "exit": 0,
+        "coordinates_per_axis": [
+          "-0.693147180559945",
+          "0",
+          "0.405465108108164",
+          "0.693147180559945"
+        ],
+        "max_abs_finite": 0.0
+      },
+      "4.0.3-out_of_domain-render": {
+        "exit": 2,
+        "diagnostic": "# ggplot2 failed\n\nFAIL2. Value outside log1p domain in x: -2.0; prepare finite coordinates or use render-original. Check the input, assembly and options, then retry in a new output directory."
+      },
+      "4.0.3-out_of_domain-render-original": {
+        "exit": 0,
+        "coordinates_per_axis": [
+          "NA",
+          "-Inf",
+          "-0.693147180559945",
+          "0",
+          "0.405465108108164",
+          "0.693147180559945"
+        ],
+        "max_abs_finite": 0.0
+      }
+    }
+  }
+}
