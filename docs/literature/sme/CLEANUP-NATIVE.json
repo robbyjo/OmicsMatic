@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "stage": "/tmp/omicsmatic-sme-native-20261210",
+  "removed_entries": [
+    ".owner",
+    "controlled",
+    "final-fid",
+    "native_reference.R",
+    "packaged",
+    "qualify_native.py",
+    "study-123-10.tsv",
+    "tech-124-10.tsv",
+    "trace_vectors",
+    "trace_vectors.cpp"
+  ],
+  "source_commit": "4a0b88de01d82fc095d802fc7a69c840b4f5760b",
+  "removed_regular_files": 177,
+  "removed_directories": 24,
+  "logical_bytes_regular_files": 333866,
+  "allocated_bytes_all_entries": 1003520,
+  "free_bytes_before": 1092656574464,
+  "free_bytes_after": 1092655378432,
+  "free_bytes_change": -1196032,
+  "measured_at_utc": "2026-12-10T15:06:27Z",
+  "concurrent_scientific_jobs": "RPE1 and Jurkat jobs continued independently on this filesystem. Filesystem-wide free-space deltas can include their concurrent writes.",
+  "guards": [
+    "Exact stage and owner; only regular files and directories; unique regular inodes",
+    "Two unchanged metadata inventories and process cwd, descriptor, map and direct-argument checks; only processes readable to the authorized user were inspected",
+    "Shared study and original lanes released the trace files; no Git checkout or protected local data in stage"
+  ],
+  "source_sha256": {
+    "trace_vectors.cpp": "b3e0cb55809aa59b28c161c3f675c794400c01d29a7fb79eedbd65987c40e8e1",
+    "native_reference.R": "e0437ce245ae65413465f4d9259c92116aced37f0e3527793b1b5d260023a477",
+    "qualify_native.py": "fb8c5e0dbb1acc39e9fbc0345c107956c21ad742b7d4e3ea3a92a6ca19eea7e5"
+  },
+  "recovery": "The pinned tools/literature/sme/trace_vectors.cpp regenerates the seeded draws; qualify_native.py and native_reference.R regenerate the synthetic technical panel and source checks. The verified corrected results remain in docs/literature/sme/NATIVE-QUALIFICATION.json. Original releases have generation-pinned restores in ORIGINAL-REFERENCES.json. P023 stages and shared runtimes are separate.",
+  "catalog_commit": "2ac70bcc6ecb5cf465e67551867f88be7142486a",
+  "canonical_qualification_sha256": "a47048b16ceb5f1fb724e0d4eaab2fce0a805152c21557d2ccb89fd21af7143f",
+  "protected_workspace": "The Linux deletion targeted one non-Git temporary stage. All seven local Git worktrees, their working changes, active cell-line jobs and P181 data are outside the removal target."
+}
