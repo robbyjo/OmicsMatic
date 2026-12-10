@@ -15,7 +15,7 @@ ROOT, META, DATA, SUMS, HANDOVER = previous.ROOT, previous.META, previous.DATA, 
 raw_git, encode = previous.raw_git, previous.encode
 BASE = "3fbe4ce44fe24c654353a2d0fc753d84aed4aa95"
 PACKAGE = "e107219633e9691a5227116155d933d941ee59a4"
-STUDY = "6056e6425f53adda8829e3264536825fefdcd8b8"
+STUDY = "7118bee1032d02837f02b556b8032944e9d12b3d"
 TOOL = "bgen-python"
 DIR = "docs/literature/bgen-python/"
 REGISTRY, SCOPE, ROLES = (DIR + n for n in ("REGISTRY.json", "CATALOG-SCOPE.json", "SOURCE-ROLES.json"))
@@ -85,7 +85,8 @@ def evidence(study):
             all(r["samples"]==3202 and r["genes"]==8 and r["max_abs_A_dosage_error"] <= 1/65535+1e-12 and
                 r["identical_ids_alleles_positions_ploidy_order_bit_depth"] for r in checks), "Measured study controls differ")
     fixture=report("STUDY-FIXTURE.json")
-    require(fixture["status"] == "PASS" and fixture["fixture_shape"] == [1000,269,6] and fixture["regenie_step2_ref_first"] and
+    require(fixture["status"] == "PASS" and fixture["all_expected_scores_and_ids_match_concatenated_inputs"] and
+            fixture["input_chunks_rows"] == [500,500] and fixture["fixture_shape"] == [1000,269,6] and fixture["regenie_step2_ref_first"] and
             not fixture["burden_zarr_or_npy_arrays_in_paper_archive"] and fixture["bgen_environment_pin"]=="1.6.3" and
             fixture["study_reported_bgen"]=="1.6.1" and len(fixture["rectangular_outputs"])==7, "Release fixture coverage differs")
     source=report("STUDY-INPUTS.json")
