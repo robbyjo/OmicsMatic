@@ -40,3 +40,32 @@ The authors' K562 BED contains 254,662 autosomal intervals. The original boundar
 A separate RPE1 check compares the reconstructed hg19 summit with paired flanks 2 kb away in the source laboratory's GRCh38 BigWig. Each signal window spans 100 bp and must lift uniquely, with preserved width, to the same chromosome. The design samples evenly spaced peak ranks on each canonical chromosome and excludes flanks overlapping any called peak. It records both the result treating missing bases as zero and a complete-coverage sensitivity. This comparison tests enrichment in a public track derived from the same library with independently documented processing. [Source-track comparison code](../../../tools/literature/macs3-hmmratac/study_signal.py) · [Raw reads, BigWig and chain restore commands](STUDY-REFERENCES.json)
 
 **Warnings.** Public source data support a whole-library reconstruction and the downstream checks described here. Exact agreement with the study authors' own RPE1 and Jurkat peaks remains unverified. Compare the direct and packaged exit status, retained-fragment counts, fitted model, called intervals and any `WARNINGS.md` before interpreting an output. An unavailable runtime or failed fit needs a verified 3.0.3 installation or repaired input. A successful call with zero peaks has no summit-signal comparison.
+
+## Handover · live whole-library qualification, 10 December 2026
+
+| Library | Verified input → retained read pairs | Where to check progress |
+|---|---:|---|
+| RPE1 SRR30621812 | 167,915,227 → 166,969,988 | `$RPE/align-run.log`, `$RPE/alignment/bowtie2.log`, then `$RPE/STUDY-ALIGNMENT.json`. All 17 paired chunks selected Nextera. [Trim receipt](STUDY-TRIM.json) |
+| Jurkat SRR12368304 | 17,910,190 → 17,800,084 | `$JURKAT/lanes/SRR12368304/align.json` |
+| Jurkat SRR12368305 | 17,905,786 → 17,791,142 | `$JURKAT/lanes/SRR12368305/align.json`. Pool the two runs for 35,591,226 retained read pairs. [Trim receipt](JURKAT-TRIM.json) |
+
+Let the active alignments finish. The RPE1 launcher waits for the verified alignment receipt, runs the direct and packaged default and cap-one comparisons, then starts the source-track, SNP-fraction and peak-overlap checks. Its progress logs are `$RPE/study-calls.log` and `$RPE/postprocess.log`. The Jurkat launcher waits for both verified BAMs before applying the pooled default filter and calling peaks. Look for `$JURKAT/whole-jurkat/{filter,direct,package,verify}.json` and `$JURKAT/whole-jurkat.log`.
+
+For a fresh replay after alignment, set `REPO` to the project checkout, `RPE` and `JURKAT` to the corresponding prepared analysis directories, `JAR` to the checked project JAR, and `MACS3` to the MACS3 3.0.3 executable. Use a fresh RPE1 output name and a prepared Jurkat directory whose `whole-jurkat/` outputs have not been created. An interrupted job's existing logs and partial products should remain available for diagnosis. The RPE1 follow-up requires NumPy 1.26.4, pyBigWig 0.3.24 and pyliftover 0.4.1 in the selected Python environment.
+
+```sh
+tools="$REPO/tools/literature/macs3-hmmratac"
+python3 "$tools/study_calls.py" --stage "$RPE" --jar "$JAR" --macs3 "$MACS3" --output replay-calls &&
+python3 "$tools/study_postprocess.py" --stage "$RPE" --calls "$RPE/replay-calls"
+
+for step in filter direct package verify; do
+  python3 "$REPO/tools/literature/macs3_hmmratac/jurkat_qualify.py" "$step" \
+    --root "$JURKAT" --jar "$JAR" --macs3 "$MACS3" || exit 1
+done
+python3 "$tools/study_jurkat_snp.py" --rpe "$RPE" --jurkat "$JURKAT" \
+  --out "$RPE/STUDY-LDSC-JURKAT.json"
+```
+
+After the pooled Jurkat verifier passes, the queued Jurkat reference check revalidates its peak digest, peak count and the original K562 positive control. It writes `$RPE/STUDY-LDSC-JURKAT.json`, including an explicit skip if the successful call contains zero peaks.
+
+The live RPE1 result is `$RPE/study-calls/STUDY-RESULTS.json`. The postprocessing step writes `STUDY-SIGNAL.json`, `STUDY-SENSITIVITY.json` and `STUDY-LDSC-RPE1.json` for eligible outputs, and identifies skipped comparisons in `study-postprocess-summary.json`. Treat the two trim receipts and K562 source check as completed evidence. Report human whole-genome calls only once the result receipts and input digests have been checked. The authors' own RPE1 and Jurkat narrowPeak files remain unavailable.

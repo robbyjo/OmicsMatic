@@ -15,6 +15,23 @@ MAX_PER_CHROMOSOME=500
 def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 
+def mapped_window(converter,chrom,left,right):
+    """Require exactly one chain and contiguous target coordinates for every source base."""
+    chain=None;first=None;last=None
+    for p in range(left,right):
+        hits=converter.chain_file.query(chrom,p)
+        if hits is None or len(hits)!=1:return None
+        source_start,_,(target_start,current)=hits[0]
+        if current.target_name!=chrom:return None
+        coord=target_start+p-source_start
+        if current.target_strand=='-':coord=current.target_size-1-coord
+        if chain is None:
+            chain=current;first=coord
+        elif current is not chain or coord!=first+(p-left)*(1 if chain.target_strand=='+' else -1):
+            return None
+        last=coord
+    return min(first,last),max(first,last)+1
+
 def audit(peaks,bw,chain):
     import numpy as np
     import pyBigWig
@@ -47,12 +64,10 @@ def audit(peaks,bw,chain):
         def query(center):
             left=center-HALF_WIDTH;right=center+HALF_WIDTH
             if left<0:return None
-            ends=[converter.convert_coordinate(chrom,x) for x in (left,center,right-1)]
-            if any(t is None or len(t)!=1 for t in ends):return None
-            ends=[t[0] for t in ends]
-            if len({(t[0],t[2],t[3]) for t in ends})!=1 or ends[0][0]!=chrom:return None
-            start=min(ends[0][1],ends[2][1]);last=max(ends[0][1],ends[2][1])+1
-            if last-start!=2*HALF_WIDTH or not start<=ends[1][1]<last or chrom not in chrom_sizes or last>chrom_sizes[chrom]:return None
+            mapped=mapped_window(converter,chrom,left,right)
+            if mapped is None or chrom not in chrom_sizes:return None
+            start,last=mapped
+            if start<0 or last>chrom_sizes[chrom]:return None
             values=np.asarray(signal.values(chrom,start,last,numpy=True),dtype=float)
             return float(np.nansum(values)/len(values)),int(np.isfinite(values).sum())
         for i in indices:

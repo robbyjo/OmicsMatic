@@ -28,6 +28,8 @@ The release includes a budding-yeast paired ATAC-seq BAM and the corresponding f
 
 The released fragment table contains 467,908 fragments. Both formats and both reuse modes produced 1,605 Gaussian peaks and 1,167 Poisson peaks. Compared with the archived narrowPeak files, all scores and genomic summits agreed. The Gaussian intervals matched exactly. One Poisson interval began at chrVI:183720 versus the archived 183710, giving a base-pair Jaccard of 0.99996559. The archived track header and peak-name prefix also differ. Both models trained on 44,757 bins across 195 regions. The designed positive profile returned 39 peaks from 40 open cores. [Original run](ORIGINAL-DIRECT.json) · [Column-by-column comparison](ORIGINAL-DEPOSITED-PEAKS.json)
 
+The packaged command reproduced all 55 scientific files from the twelve successful cases byte for byte. On the failed-training control, it returned exit 2 and preserved all 96 diagnostic rows unchanged. [Packaged qualification](ORIGINAL-QUALIFICATION.json)
+
 ```sh
 python3.12 tools/literature/macs3_hmmratac/runtime_references.py \
   --out yeast-reference --receipt yeast-references.json
