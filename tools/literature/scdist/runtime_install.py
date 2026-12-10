@@ -53,7 +53,11 @@ def main():
             raise ValueError("Unexpected SHA-256 for scDist v1.1.5. Restore the documented exact generation.")
         lib = stage / "lib"
         lib.mkdir()
-        env = dict(os.environ, R_LIBS_USER=str(lib))
+        visible = os.environ.get("R_LIBS", "")
+        # Keep writes and the fresh namespace probe inside this new prefix even if the
+        # caller already has another scDist in a shared R_LIBS directory.
+        env = dict(os.environ, R_LIBS_USER=str(lib),
+                   R_LIBS=str(lib) + (os.pathsep + visible if visible else ""))
         if args.dependency_bundle:
             if sha(args.dependency_bundle) != SUPPORT:
                 raise ValueError("Unexpected SHA-256 for the Ubuntu/R 4.6 dependency supplement")

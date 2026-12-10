@@ -48,6 +48,15 @@ def audit(pdf, workbook):
         pg = doc[4]
         words = pg.get_text("words")
         drawings = pg.get_drawings()
+        extended = doc[19]
+        ext_image, = extended.get_images()
+        raster = doc.extract_image(ext_image[0])
+        raster_sha = hashlib.sha256(raster["image"]).hexdigest()
+        assert raster_sha == "ecf53564146529af8cf410f2012d6403166193ba53acaa8086142b0853750441"
+        assert (raster["width"], raster["height"]) == (4071, 2630)
+        caption = " ".join(extended.get_text().split())
+        assert "Top 3 genes are highlighted" in caption and "feature importance" in caption
+
     labels = {w[4]: (w[1] + w[3]) / 2 for w in words if 47 < w[0] < 73 and 218 < w[1] < 355 and w[4] in CLASSES}
     assert set(labels) == CLASSES
     black = [s["rect"] for s in drawings if s["type"] == "s" and s["color"] == (0., 0., 0.)]
@@ -101,6 +110,12 @@ def audit(pdf, workbook):
                 max_absolute_error_distance=worst, max_absolute_error_points=worst*slope,
                 alternative_assignment_max_absolute_error_distance=other_worst, matched_marker_assignment=mapping,
                 assignment_basis="The panel has no shape key; both within-panel shape assignments were tested against the released values.",
+                extended_data_5c=dict(pdf_page=20, image_sha256=raster_sha, width_px=raster["width"],
+                                     height_px=raster["height"], review="Visual inspection of the rendered publisher PDF",
+                                     visible_panel="Twelve gene-expression UMAPs in a four-by-three grid.",
+                                     caption="Describes a scDist gene feature-importance plot with three highlighted genes.",
+                                     conclusion="The displayed panel cannot verify the signed ranking or the number of labels per tail.",
+                                     publisher="https://www.nature.com/articles/s41586-026-10987-6/figures/10"),
                 rows=records, source_pdf="https://pmc-oa-opendata.s3.amazonaws.com/PMC13668669.1/PMC13668669.1.pdf")
 
 
