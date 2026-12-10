@@ -1,3 +1,17 @@
+# Weighted discovery and effect-size testing of splicing QTLs in P190
+
+250 papers · 602 named tools · 430 validated families (179 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 149 missing labels.
+
+P190 introduced MAJIQTL for sGene discovery with correlated, covariate-weighted hypothesis tests and for splicing effect-size inference using beta-binomial regression. The deposited example and association programs provide separate evidence for weighting, association and false discovery rate calculations. The released chromosome 22 table has 385 rows and 353 distinct genes. Independent R comparisons verified all 6,160 hypothesis-by-column records at each of three FDR levels. At 5% FDR, 179 distinct genes were selected by the unweighted column, 207 at lambda 5 and 211 at lambda 7.5. Native calibration matched the original conditional weighting procedure on 360 measured BLUEPRINT summary pairs and 1,000 matched null draws per gene. The tissue of the released chromosome 22 panel, the participants' historical whole-genome fits and clinical effects were not independently established.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. For SKIP3, supply the named runtime, indexed input or source component. For FAIL2, inspect the reported file, options or original.log and retry in a new output directory. Repeated gene IDs require a prespecified gene row or explicit row-level FDR. The printed AJHG composite expression is always at least one. Use love2014_p only for the cited Wald rule.
+
+[Command and comparison results](../../literature/majiqtl/PAPERS.md)
+
+---
+
 # Genome assembly conversion for splicing QTLs in P201
 
 250 papers · 602 named tools · 429 validated families (178 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 150 missing labels.
@@ -4477,7 +4491,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MAGMA.Celltyping | 1 | native-subset-validated | MAGMA.Celltyping tests whether genes associated with a trait have higher specificity for a cell type. Native Java prepares gene covariates and top-decile sets, and combines the paper’s separately adjusted method probabilities. The original R adapter runs linear gene-property and top-decile competitive tests on MAGMA gene statistics and an EWCE cell-type reference. |
 | MAGpurify | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | MAJIQ-CAT | 1 | native-subset-validated | Native comparison of consistent and inadequately represented splicing events across tissues, with study-specific gene filters, per-tissue denominators and any/all accessible tissue counts. |
-| MAJIQTL | 1 | missing | The complete MAJIQTL association and effect-estimation workflow is pending. |
+| MAJIQTL | 1 | native-subset-validated | Run the authors' PSI and beta-binomial cis-association programs and weighted sGene discovery. Native Java calibrates matched null statistics across junctions and SNPs, applies across-gene FDR, and evaluates effect-size thresholds using the cited Love 2014 Wald rule. |
 | MALT | 1 | upstream-adapter-validated | Owned complete DNA FASTA/index-build to original MALT0.5.2 BlastN workflow with explicit native-accession-alternative mapping. Retains unclassified original and separately mapped indexes; captures every reference, mapping and query, enforces identical complete index handoff and checks original SAM/RMA/aligned FASTA geometry and naive/readCount classification. Explicit CUSTOM052/ STANDALONE profiles and original resource/process receipts. CUSTOM052 represents the supplement-reported SemiGlobal/90%/25-alignments/100000-per-reference screen; the main pipeline version is unreported. Read MALT052_INTEGRATION.md. Historical database/query reproduction, original0.5.2 accession-map path, full MALT/HOPS/nf-core equivalence and biological authentication remain separate. |
 | MaltExtract | 1 | upstream-adapter-validated | Supervised unchanged original MaltExtract1.7 from the GPL HOPS0.35 distribution, with exact Linux OpenJDK8.0.144 runtime, literal target-name lookup, source-specific descendant selection, complete RMA6 snapshots, original target FASTA/BLAST extraction and all original summary/damage/coverage/distribution tables. Explicit source-default, complete-default and complete-def-anc profiles; complete profiles deliberately disable destacking, duplicate removal and downsampling. Native Java audits complete stored classes/counts and complete-profile read multisets. Manual candidate assessment remains a human task. Author version/settings/resources are unreported; the historical91-spirochete and7508-genome screening analyses and whole MALT/HOPS remain separate. Read MALTEXTRACT_INTEGRATION.md. |
 | Manta | 1 | upstream-adapter-validated | Manta detects structural variants from paired-end alignments. The original 1.4.0 workflow runs somatic and germline calling. Three native Java commands review VCF junctions, intersect published BEDPE endpoints and calculate frequencies from explicit junction and reference read counts. |

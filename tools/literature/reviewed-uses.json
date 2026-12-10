@@ -45173,8 +45173,8 @@
       "doi": "10.1016/j.ajhg.2025.10.012",
       "pmcid": "PMC12626415",
       "analysis_role": "Splicing QTL discovery and effect estimation",
-      "use_summary": "MAJIQTL integrated splicing and isoform-ratio phenotypes, weighted multiple tests for sGene discovery and modeled variant effects. This is a distinct downstream tool.",
-      "implementation_scope_note": "The complete MAJIQTL association and effect-estimation workflow is pending.",
+      "use_summary": "P190 introduced MAJIQTL for sGene discovery with correlated, covariate-weighted hypothesis tests and for splicing effect-size inference using beta-binomial regression. The deposited example and association programs provide separate evidence for weighting, association and false discovery rate calculations.",
+      "implementation_scope_note": "Run the authors' PSI and beta-binomial cis-association programs and weighted sGene discovery. Native Java calibrates matched null statistics across junctions and SNPs, applies across-gene FDR, and evaluates effect-size thresholds using the cited Love 2014 Wald rule. The released chromosome 22 table has 385 rows and 353 distinct genes. Independent R comparisons verified all 6,160 hypothesis-by-column records at each of three FDR levels. At 5% FDR, 179 distinct genes were selected by the unweighted column, 207 at lambda 5 and 211 at lambda 7.5. Native calibration matched the original conditional weighting procedure on 360 measured BLUEPRINT summary pairs and 1,000 matched null draws per gene. The tissue of the released chromosome 22 panel, the participants' historical whole-genome fits and clinical effects were not independently established.",
       "evidence_paragraph_sha256": "aeeedf2d98046bac35acd758d44ccb7d466340c41679e531caaddb88ff933c56",
       "supporting_evidence": [
         {
@@ -45266,7 +45266,10 @@
         "operation": "Splicing QTL discovery and effect estimation",
         "reported_edition": null,
         "attribution": "reviewed primary paper source"
-      }
+      },
+      "superseded_use_summary": "MAJIQTL integrated splicing and isoform-ratio phenotypes, weighted multiple tests for sGene discovery and modeled variant effects. This is a distinct downstream tool.",
+      "superseded_implementation_scope_note": "The complete MAJIQTL association and effect-estimation workflow is pending.",
+      "majiqtl_qualification": "docs/literature/majiqtl/CATALOG-SCOPE.json"
     },
     {
       "tool_id": "majiq-cat",

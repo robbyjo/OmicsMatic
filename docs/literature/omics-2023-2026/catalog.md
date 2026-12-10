@@ -1,3 +1,17 @@
+# Weighted discovery and effect-size testing of splicing QTLs in P190
+
+250 papers · 602 named tools · 430 validated families (179 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 149 missing labels.
+
+P190 introduced MAJIQTL for sGene discovery with correlated, covariate-weighted hypothesis tests and for splicing effect-size inference using beta-binomial regression. The deposited example and association programs provide separate evidence for weighting, association and false discovery rate calculations. The released chromosome 22 table has 385 rows and 353 distinct genes. Independent R comparisons verified all 6,160 hypothesis-by-column records at each of three FDR levels. At 5% FDR, 179 distinct genes were selected by the unweighted column, 207 at lambda 5 and 211 at lambda 7.5. Native calibration matched the original conditional weighting procedure on 360 measured BLUEPRINT summary pairs and 1,000 matched null draws per gene. The tissue of the released chromosome 22 panel, the participants' historical whole-genome fits and clinical effects were not independently established.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. For SKIP3, supply the named runtime, indexed input or source component. For FAIL2, inspect the reported file, options or original.log and retry in a new output directory. Repeated gene IDs require a prespecified gene row or explicit row-level FDR. The printed AJHG composite expression is always at least one. Use love2014_p only for the cited Wald rule.
+
+[Command and comparison results](../../literature/majiqtl/PAPERS.md)
+
+---
+
 # Genome assembly conversion for splicing QTLs in P201
 
 250 papers · 602 named tools · 429 validated families (178 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 150 missing labels.
@@ -8218,7 +8232,7 @@ American Journal of Human Genetics · 2025-11-12 · [DOI](https://doi.org/10.101
 | coloc | Used COLOC to compare MAJIQTL-derived splicing QTLs with Alzheimer and Parkinson GWAS summary statistics and retained colocalized signals at PPH4&gt;0.5. | Results / MAJIQTL improves sQTL enrichment in functional annotation and identifies sQTLs that explain the GWAS signal for neurodegenerative disorders |
 | LeafCutter | Used LeafCutter intron-cluster splicing quantification as one molecular representation in the standard sQTL benchmark across five GTEx tissues, comparing it with MAJIQ LSVs and normalized Salmon isoform expression. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
 | MAJIQ | The authors used MAJIQ local splicing variation measurements to represent junction use in their sQTL analysis and integrated this information with isoform ratios. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
-| MAJIQTL | MAJIQTL integrated splicing and isoform-ratio phenotypes, weighted multiple tests for sGene discovery and modeled variant effects. This is a distinct downstream tool. | Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis |
+| MAJIQTL | P190 introduced MAJIQTL for sGene discovery with correlated, covariate-weighted hypothesis tests and for splicing effect-size inference using beta-binomial regression. The deposited example and association programs provide separate evidence for weighting, association and false discovery rate calculations. | Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis |
 | QTLtools | Supplement Note S1.7 explicitly uses QTLtools for baseline sGene discovery: a 1 Mb cis window, --permute 1000 and --grp-best on prepared MAJIQ/LeafCutter BED phenotypes, with no additional QTLtools normalization and BH control across genes at 0.05. The main text also discusses MaxT and compatibility. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
 | rMATS | Discussed rMATS as an example of event-based splicing quantification and described compatibility with MAJIQTL. The study does not establish that the authors ran rMATS. | Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis |
 | Salmon | Used Salmon transcript TPM and normalized isoform abundance within each gene to form percentage phenotypes for sQTL comparisons. MAJIQTL combines these isoform representations with MAJIQ splice-junction/event quantifications. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |

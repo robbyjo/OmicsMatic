@@ -47233,18 +47233,50 @@
     "name": "MAJIQTL",
     "pattern": "(?<![A-Za-z0-9_])MAJIQTL(?![A-Za-z0-9_])",
     "role": "Splicing QTL discovery and effect estimation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The complete MAJIQTL association and effect-estimation workflow is pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MajiqtlCli.java",
+    "coverage_note": "Run the authors' PSI and beta-binomial cis-association programs and weighted sGene discovery. Native Java calibrates matched null statistics across junctions and SNPs, applies across-gene FDR, and evaluates effect-size thresholds using the cited Love 2014 Wald rule.",
     "paper_count": 1,
     "papers": [
       "P190"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The complete MAJIQTL association and effect-estimation workflow is pending.",
-    "validation_note": "The complete MAJIQTL association and effect-estimation workflow is pending.",
-    "source_role_qualification": "docs/literature/majiq/SOURCE-ROLES.json"
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MajiqtlCli.java",
+    "implementation_scope": "Run the authors' PSI and beta-binomial cis-association programs and weighted sGene discovery. Native Java calibrates matched null statistics across junctions and SNPs, applies across-gene FDR, and evaluates effect-size thresholds using the cited Love 2014 Wald rule.",
+    "validation_note": "Read WARNINGS.md. For SKIP3, supply the named runtime, indexed input or source component. For FAIL2, inspect the reported file, options or original.log and retry in a new output directory. Repeated gene IDs require a prespecified gene row or explicit row-level FDR. The printed AJHG composite expression is always at least one. Use love2014_p only for the cited Wald rule.",
+    "source_role_qualification": "docs/literature/majiq/SOURCE-ROLES.json",
+    "superseded_coverage_notes": [
+      "The complete MAJIQTL association and effect-estimation workflow is pending."
+    ],
+    "native_commands": [
+      "majiqtl weighted-test",
+      "majiqtl sgene-fdr",
+      "majiqtl effect-threshold"
+    ],
+    "upstream_commands": [
+      "majiqtl associate-original",
+      "majiqtl sgene-original"
+    ],
+    "public_commands": [
+      "majiqtl weighted-test",
+      "majiqtl sgene-fdr",
+      "majiqtl effect-threshold",
+      "majiqtl associate-original",
+      "majiqtl sgene-original"
+    ],
+    "current_qualification": "docs/literature/majiqtl/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/majiqtl/PAPERS.md",
+    "paper_role_coverage": {
+      "P190": "P190 introduced MAJIQTL for sGene discovery with correlated, covariate-weighted hypothesis tests and for splicing effect-size inference using beta-binomial regression. The deposited example and association programs provide separate evidence for weighting, association and false discovery rate calculations."
+    },
+    "source_roles_reviewed": 1,
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "study_validation_note": "The released chromosome 22 table has 385 rows and 353 distinct genes. Independent R comparisons verified all 6,160 hypothesis-by-column records at each of three FDR levels. At 5% FDR, 179 distinct genes were selected by the unweighted column, 207 at lambda 5 and 211 at lambda 7.5. Native calibration matched the original conditional weighting procedure on 360 measured BLUEPRINT summary pairs and 1,000 matched null draws per gene. The tissue of the released chromosome 22 panel, the participants' historical whole-genome fits and clinical effects were not independently established.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "majiq-cat",
