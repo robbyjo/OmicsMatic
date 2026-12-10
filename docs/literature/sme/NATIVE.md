@@ -40,3 +40,5 @@ The moment equations estimate additive (`grm`), interaction (`gxg`) and residual
 - **Read `WARNINGS.md` and `diagnostics.tsv`.** A negative sampling variance leaves the affected SE and P as `NA`. Empty partner sets and singular moment equations also have explicit per-variant statuses. Check the mask, genotype variation and sample size.
 - A fixed homozygous genotype has zero scale under the original normalization. Native **FAIL2** identifies the first affected variant. Remove it explicitly and regenerate masks against the new BIM. Incorrect sample IDs, focal IDs and mask groups also produce specific diagnostics.
 - The manifest records input hashes, sample and variant counts, trace settings and the number of finite interaction P values.
+
+The packaged comparison covered four partner configurations with exact and stochastic traces, plus empty masks. All 144 component values from the four stochastic fits matched SME 0.0.1 within 4.45 × 10⁻¹⁵. Exact-trace checks used an independent dense R calculation. [Numerical qualification](NATIVE-QUALIFICATION.json)
