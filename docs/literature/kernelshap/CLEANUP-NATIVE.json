@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "stage": "/tmp/omicsmatic-kernelshap-native-20261210",
+  "removed_entries": [
+    ".owner",
+    "Rsource.tar.gz",
+    "kernelshap",
+    "native_reference.R",
+    "packaged",
+    "qualify_native.py",
+    "reference"
+  ],
+  "source_commit": "86d4470c00eb1915b0c15caf34b713c19094bd82",
+  "catalog_commit": "9a0b929cf00505c9fb40292abfd396cceb1f3583",
+  "removed_regular_files": 89,
+  "removed_directories": 20,
+  "logical_bytes_regular_files": 375618,
+  "allocated_bytes_all_entries": 753664,
+  "free_bytes_before": 1112549158912,
+  "free_bytes_after": 1112549879808,
+  "free_bytes_change": 720896,
+  "measured_at_utc": "2026-12-10T16:15:25Z",
+  "concurrent_scientific_jobs": "RPE1 P023 original and package jobs remained independent of this stage. Shared-filesystem writes can affect measured free space.",
+  "guards": [
+    "Expected absolute path, owner and top-level allowlist, only regular files/directories and unique regular inodes; no links, mounts or Git checkout",
+    "Two stable timestamp/inode/size inventories and checks of readable process working directories, descriptors, mapped paths and argument paths",
+    "All eight package runs agree with retained software qualification; all extracted R source bytes match the archived TAR member"
+  ],
+  "source_sha256": {
+    "native_reference.R": "7ab61488478a8973b2a0959edb20937106c400ce76ae748a8bf9838c0b6ba6c9",
+    "qualify_native.py": "977443855340b7e1b459bf570d4862745670a509d357130bfed2adcf90f0a703",
+    "Rsource.tar.gz": "40bf27daf89d10771e2541853baa56377455141b5187186cf239878f268b359c",
+    "packaged/NATIVE-QUALIFICATION.json": "44b8855fa4a4f0c554f348eaeac8f06657447014a64b5c22074aaf9f0a0794e3"
+  },
+  "reference_restore": {
+    "object": "gs://fhs-data/joehanes/omicsmatic/references/kernelshap/P191-0.9.1/kernelshap-sources.tar#1796917523401020",
+    "complete_generation_readback": true,
+    "bytes": 1832960,
+    "sha256": "7e7c4f86e0c5564fb5d90aa3b7f5c81b66a99e0b337472c1c6c5b54591b543f9",
+    "member": "kernelshap_0.9.1.tar.gz",
+    "member_sha256": "40bf27daf89d10771e2541853baa56377455141b5187186cf239878f268b359c"
+  },
+  "recovery": "The public datasets::esoph aggregate source comes with R. Regenerate reference models and all coalition tables with tools/literature/kernelshap/native_reference.R, then run qualify_native.py with the verified package. The original R and package distributions are recoverable via docs/literature/kernelshap/ORIGINAL-REFERENCES.json."
+}

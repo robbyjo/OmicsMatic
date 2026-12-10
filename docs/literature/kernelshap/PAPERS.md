@@ -54,3 +54,7 @@ python3 -B "$SCRIPTS/study_source.py" --notebook author.ipynb --tree tree.json -
 Panel preparation uses foreign, readxl, dplyr, glmnet and jsonlite. The original prediction checks require kernelshap and glmnet. Chart geometry uses PyMuPDF and Pillow. Each output directory must be new.
 
 For the dated replay, run `Rscript --vanilla "$SCRIPTS/study_historical.R" panels historical-panels` under R 4.5.0 with glmnet 4.1-8 and kernelshap 0.9.1. Repeat the direct, packaged and verification commands above with `historical-panels` and fresh output directories. The initial preparation supplies a private `training.tsv` for this step. Source-level and public chart results can be reproduced separately from the NHANES check.
+
+## Storage after validation
+
+Cleanup of the build and four Linux validation directories recovered 1,726,394,368 bytes (1.61 GiB). The source archive and reference manifests give exact versions and restore locations. The study inputs and published comparisons can be recovered using the instructions above. [Build](CLEANUP-BUILD.json) · [Native comparison](CLEANUP-NATIVE.json) · [Original runtimes](CLEANUP-ORIGINAL.json) · [Summary checks](CLEANUP-SUMMARY.json) · [Study-data checks](STUDY-CLEANUP.json)
