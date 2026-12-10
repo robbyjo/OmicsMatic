@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "jar_sha256": "81378b82c60a4f5d200a41e77aa098b4c85ae259d99b4b5b3748ad420f88e59a",
+  "explicit_lock_sha256": "9d2503c229b3292f6cf54ff1981415046c2220c96bdd9338305260c19e9dbb64",
+  "locked_dependencies": 194,
+  "private_installations": {
+    "micromamba_and_restored_sources": {
+      "source_commit": "2fbd75ce0e99994154a4cb647a60ceeb3d5577d3",
+      "installer_sha256": "2a0f79864938fa770aab2e3d2c4c41e2475a81e8e533be57396c951a54a82ced",
+      "version_checks": {
+        "AnnotationHub": "2.18.0",
+        "BiocFileCache": "1.10.2",
+        "BiocGenerics": "0.32.0",
+        "dplyr": "0.8.5",
+        "dbplyr": "1.4.4",
+        "tximport": "1.14.2",
+        "ensembldb": "2.10.0"
+      },
+      "fresh_cache_lookup": true,
+      "r": "3.6.3"
+    },
+    "existing_R_and_public_download": {
+      "source_commit": "52925ba852612db5679a2850f349c1b7fbf98663",
+      "installer_sha256": "1cc5c6200b3641fa20258c0435865e5ea6c3c26bf0cbcd467bdd15a15722f58f",
+      "version_checks": {
+        "AnnotationHub": "2.18.0",
+        "BiocFileCache": "1.10.2",
+        "BiocGenerics": "0.32.0",
+        "dplyr": "0.8.5",
+        "dbplyr": "1.4.4",
+        "tximport": "1.14.2",
+        "ensembldb": "2.10.0"
+      },
+      "fresh_cache_lookup": true,
+      "r": "3.6.3"
+    }
+  },
+  "reconstructed_caches": {
+    "2.18.0": {
+      "original_snapshot_indexed": "2019-10-29",
+      "full_index_records": 48092,
+      "localHub_records": 1,
+      "original_and_packaged_returned": "AH78783",
+      "bytes": 387170304,
+      "sha256": "8d727e6996e37637d0b534e15f89ad77638aba665efe0202406e03682ca7e996",
+      "organism": "Homo sapiens"
+    },
+    "4.2.0": {
+      "original_snapshot_indexed": "2026-04-23",
+      "full_index_records": 71086,
+      "localHub_records": 1,
+      "original_and_packaged_returned": "AH78783",
+      "bytes": 387170304,
+      "sha256": "8d727e6996e37637d0b534e15f89ad77638aba665efe0202406e03682ca7e996",
+      "organism": "Homo sapiens"
+    }
+  },
+  "failure_controls": {
+    "missing_R": {
+      "exit": 3,
+      "diagnostic": "SKIP3. Supply a working --rscript or --micromamba executable.",
+      "partial_prefix": false
+    },
+    "wrong_source_hash": {
+      "exit": 2,
+      "diagnostic": "FAIL2. SHA-256 mismatch for dplyr_0.8.5.tar.gz Check the source archive paths, hashes and destination.",
+      "partial_prefix": false
+    },
+    "unavailable_source_download": {
+      "exit": 3,
+      "diagnostic": "SKIP3. <urlopen error [Errno 111] Connection refused> Select a writable private prefix, supply the verified archives with --sources, or point the application to an existing R installation.",
+      "partial_prefix": false
+    }
+  },
+  "prior_attempts": {
+    "dbplyr_2.1.1": "Namespaces loaded but BiocFileCache 1.10.2 bfcinfo failed at filter_ on tbl_SQLiteConnection. Historical dplyr 0.8.5 and dbplyr 1.4.4 restored the original API.",
+    "alphabetical_explicit_lock": "Link order placed dependencies after post-link execution and left R/etc/Makeconf empty. Replaying the immutable packages in successful installer transaction order recovered the compiler.",
+    "bioconductor_frontend": "The initial Python downloader received HTTP 403 for the archived Bioconductor packages. The public archive origin serves the same checksummed bytes."
+  },
+  "trace_rds_sha256": {
+    "input": "5e9f8fa12a32f7f04a847f8bc806b640a62c448763eaeb46f009f46fb31fa7bf",
+    "sorted": "c270ae2ede18c745680b5b038892d2757975edb1e54c16661142446578fb9956"
+  }
+}

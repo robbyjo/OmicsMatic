@@ -34,6 +34,15 @@ The original DESCRIPTION files specify Artistic-2.0 for AnnotationHub, BiocFileC
 
 The command defaults to AnnotationHub 2.18.0. For an installed 4.2.0 environment select `--version 4.2.0` and its own R/library paths. You can also set `ANNOTATIONHUB_RSCRIPT` and `ANNOTATIONHUB_R_LIBRARY`. To restore offline access, retain or regenerate the original BiocFileCache database, search index and resource payloads. Selecting an earlier snapshot in 2.18.0 rebuilds its shared local index. A later offline lookup can therefore return zero matches even with the resource present. Reopen the default snapshot online before returning offline. The raw catalog alone supports the project's native catalog reader. Original online query and fetch regenerate the content of the local R cache. [Source and reference restoration](ORIGINAL-REFERENCES.json)
 
+### Restore the archived references
+
+After restoring the exact catalog and EnsDb using the reference manifest, run these commands with the matching R library. The recovery helper rebuilds the full release-specific index, registers the resource through BiocFileCache, and checks original query, resource identity and organism.
+
+```sh
+R_LIBS_USER=/private/ah310/library /private/ah310/r/bin/Rscript --vanilla tools/literature/annotationhub/runtime_cache.R annotationhub.sqlite3 EnsDb.Hsapiens.v99.sqlite restored-cache
+java -jar omicsmatic.jar annotationhub fetch-original --cache restored-cache --id AH78783 --offline true --rscript /private/ah310/r/bin/Rscript --r-library /private/ah310/library --out restored-human-99
+```
+
 ## Warnings and recovery
 
 - **SKIP3** covers unavailable R or package versions, an incomplete offline cache, or an inaccessible network resource. Read `WARNINGS.md` and `original.log`, restore the named prerequisite, and retry into a new output directory.
