@@ -21,7 +21,8 @@ final class BgenDeepRvatOriginal {
               --gtf genes.gtf.gz --source associate.py --out NEW
               [--python PYTHON] [--repeat N|mean] [--timeout-seconds SECONDS]
               XY must contain sample_ids.zarr, x.zarr and y.zarr. Supply the unmodified
-              DeepRVAT v1.0.0 associate.py. The default selects the final repeat (-1).
+              paper-deposit or v1.0.0 associate.py. For the July deposit choose a nonnegative
+              repeat or mean. The v1.0.0 default selects the final repeat (-1).
               Output includes pseudovariants.bgen, its Oxford sample file and provenance.
               See docs/literature/bgen-python/ZARR.md for installation and restoration.
             """;
@@ -98,7 +99,7 @@ final class BgenDeepRvatOriginal {
             if (!Files.isRegularFile(out.resolve(file)) || Files.size(out.resolve(file)) == 0)
                 throw new IOException("Original conversion did not create " + file);
         }
-        manifest.put("source_workflow", "DeepRVAT v1.0.0 make_regenie_input_");
+        manifest.put("source_workflow", "DeepRVAT make_regenie_input_ (source edition and digest in conversion.json)");
         manifest.put("repeat_selection", repeat);
         manifest.put("conversion_metadata", "conversion.json");
     }
