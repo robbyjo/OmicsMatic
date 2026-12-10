@@ -20,6 +20,10 @@ RELEASES={
 HIC="de77ff9cc9dd927989e661f74454aeac24a61791"
 HICSHA="859f175e90dfef4ddd19e880936131276f4eb407fdb86943dc03126c77945187"
 SCHEMA=("https://genome.ucsc.edu/goldenPath/help/examples/interact/interact.as","32a1a53db52bb05b3679f71e590e9e50ca5d810682bd408e7da0de63e665bef1")
+UBUNTU_FDRTOOL=(
+    "https://archive.ubuntu.com/ubuntu/pool/universe/r/r-cran-fdrtool/r-cran-fdrtool_1.2.17-1_amd64.deb",
+    "978b443c117abcd2e78b5525332f82fe155409facc3b99c346e970de043cf4be",
+)
 R_SOURCE={
     "fdrtool":("https://cran.r-project.org/src/contrib/Archive/fdrtool/fdrtool_1.2.17.tar.gz","3452601adbead9be4820794e3af2666f710fdf9b801186df565b80b43629c5dd"),
     "ragg":("https://cran.r-project.org/src/contrib/ragg_1.5.2.tar.gz","1dad21034a403e84a835c90260a1d9d8dc43c8d100f7fe63dd01d5e928b28f16"),
@@ -126,9 +130,22 @@ def main():
             for name,expr in (("fdrtool",'stopifnot(requireNamespace("fdrtool",quietly=TRUE))'),
                               ("ragg",'ggplot2::ggsave(tempfile(fileext=".png"),ggplot2::ggplot(),width=1,height=1,units="in")')):
                 if subprocess.run([rscript,"--vanilla","-e",expr],env=env,capture_output=True).returncode:
-                    url,expected=R_SOURCE[name]
-                    data=checked(url,temp/url.rsplit("/",1)[1],expected)
-                    subprocess.run([rbin,"CMD","INSTALL","--library="+str(lib),str(data)],env=env,check=True)
+                    # R >= 4.5 removed the legacy Calloc macro used by the 1.2.17 source.
+                    # Ubuntu's original binary calls the supported R allocator ABI.
+                    modern=subprocess.run([rscript,"--vanilla","-e",
+                        'quit(status=if(getRversion()>="4.5.0") 0L else 1L)'],env=env).returncode==0
+                    ubuntu=Path("/etc/os-release").is_file() and any(
+                        line.split("=",1)[1].strip('"')=="ubuntu"
+                        for line in Path("/etc/os-release").read_text().splitlines() if line.startswith("ID="))
+                    if name=="fdrtool" and modern and ubuntu and platform.machine()=="x86_64" and shutil.which("dpkg-deb"):
+                        url,expected=UBUNTU_FDRTOOL
+                        data=checked(url,temp/"fdrtool.deb",expected)
+                        subprocess.run(["dpkg-deb","-x",str(data),str(temp/"ubuntu")],check=True)
+                        shutil.copytree(temp/"ubuntu/usr/lib/R/site-library/fdrtool",lib/"fdrtool")
+                    else:
+                        url,expected=R_SOURCE[name]
+                        data=checked(url,temp/url.rsplit("/",1)[1],expected)
+                        subprocess.run([rbin,"CMD","INSTALL","--library="+str(lib),str(data)],env=env,check=True)
         check=('stopifnot(all(vapply(c("optparse","data.table","fdrtool","ggplot2","GenomicRanges","IRanges"),requireNamespace,logical(1),quietly=TRUE)));'
                'ggplot2::ggsave(tempfile(fileext=".png"),ggplot2::ggplot(),width=1,height=1,units="in")')
         subprocess.run([rscript,"--vanilla","-e",check],env=env,check=True)
