@@ -87,4 +87,13 @@ class LtpiNativeCliTest {
                 "genetic",warnings);
         assertTrue(warnings.isEmpty());
     }
+
+    @Test void roundoffInMirrorEntriesPreservesCovarianceAndMaterialAsymmetryFails() throws IOException {
+        Path r = file("round.tsv","T\tA\n.5\t0.12345678912345677\n0.1234567891234568\t.4\n");
+        var g = LtpiNativeData.covariance(r).matrix();
+        assertEquals(g[0][1],g[1][0],0);
+        assertEquals(.12345678912345678,g[0][1],5e-17);
+        Path bad = file("asym.tsv","T\tA\n.5\t.12\n.13\t.4\n");
+        assertThrows(IOException.class, () -> LtpiNativeData.covariance(bad));
+    }
 }

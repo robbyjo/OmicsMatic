@@ -75,8 +75,16 @@ final class LtpiNativeData {
             for (int j = 0; j < n; j++) a[i][j] = numeric(t.rows.get(i)[j], false, path.toString());
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < i; j++) {
-                if (a[i][j] != a[j][i]) throw new IOException("Expected symmetric covariance for " + t.header.get(i)
-                        + " and " + t.header.get(j) + ". Check covariance row order against its header.");
+                double left = a[i][j], right = a[j][i];
+                if (left == right) continue;
+                double scale = Math.max(Math.max(Math.abs(left),Math.abs(right)),
+                        Math.sqrt(Math.abs(a[i][i])) * Math.sqrt(Math.abs(a[j][j])));
+                if (Math.abs(left-right) > 32*Math.ulp(scale))
+                    throw new IOException("Expected symmetric covariance for " + t.header.get(i)
+                            + " and " + t.header.get(j) + ". Check covariance row order against its header.");
+                double average = left + (right-left)/2;
+                a[i][j] = average;
+                a[j][i] = average;
             }
         }
         return new Cov(t.header,a);

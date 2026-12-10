@@ -44,8 +44,14 @@ def prepare(a):
     w.mkdir()
     for name in ("qinput.txt","genetic_covariance_con.txt","genetic_covariance_bin.txt"):
         shutil.copyfile(a.source/"example"/name, w/name)
-    for ending in (".config_summary",".ltpi_scores.gz"):
-        shutil.copyfile(str(a.binary_prefix)+ending,str(w/"binary")+ending)
+    if a.frozen_receipt:
+        prior = json.loads(a.frozen_receipt.read_text())["archived_example_binary_input"]
+        (w/"binary.config_summary").write_bytes(prior["configuration_tsv"].encode())
+        with gzip.open(w/"binary.ltpi_scores.gz","wb") as f:
+            f.write(prior["sample_tsv"].encode())
+    else:
+        for ending in (".config_summary",".ltpi_scores.gz"):
+            shutil.copyfile(str(a.binary_prefix)+ending,str(w/"binary")+ending)
     rng = np.random.RandomState(412)
     traits = ["Target"] + ["meas_"+str(i) for i in range(1,13)]
     z = rng.normal(size=(len(traits),42))
@@ -251,9 +257,23 @@ def compare(a):
               "--bout",w/"controlled","--out",dst],a.out/(case+".log"),2)
         assert marker in (dst/"WARNINGS.md").read_text() and not (dst/"ltpi_scores.tsv").exists()
         failure[case] = 2
-    receipt = dict(status="PASS", source_commit=SOURCE, archive_doi="10.5281/zenodo.14531633",
+    g = pd.read_csv(w/"gen.tsv",sep="\t",float_precision="round_trip")
+    roundoff = float(np.max(np.abs(g.to_numpy()-g.to_numpy().T)))
+    assert 0 < roundoff < 1e-14
+    g.iloc[1,0] += .01
+    bad = a.out/"materially-asymmetric.tsv"
+    save(g,bad)
+    dst = a.out/"materially-asymmetric"
+    call(["java","-jar",a.jar,"ltpi","select","--gencov",bad,"--pi","Target","--out",dst],
+         a.out/"materially-asymmetric.log",2)
+    assert "Expected symmetric covariance" in (dst/"WARNINGS.md").read_text() and not (dst/"r2_summary.tsv").exists()
+    failure["materially-asymmetric"] = 2
+    receipt = dict(status="PASS", source_commit=SOURCE, measured_input_max_mirror_roundoff=roundoff, archive_doi="10.5281/zenodo.14531633",
                    archive_md5="b55f29137a2a6be15cdf8b78d6933e12", jar_sha256=sha(a.jar),
                    release_example_binary_configuration_sha256=sha(w/"binary.config_summary"),
+                   archived_example_binary_input=dict(configuration_tsv=(w/"binary.config_summary").read_text(),
+                       sample_tsv=gzip.decompress((w/"binary.ltpi_scores.gz").read_bytes()).decode(),
+                       source="Seven simulated binary rows in the authors' released example; upstream GHK moments reused for all comparisons."),
                    source_module_sha256={str(p.relative_to(a.source)):sha(p) for p in
                        [a.source/"LTPI.py", *sorted((a.source/"framework").glob("*.py"))]},
                    quantitative_cases=len(d["q"]),selection_cases=len(d["s"]),cases=cases,
@@ -271,6 +291,7 @@ if __name__=="__main__":
     p.add_argument("--work",type=Path,required=True)
     p.add_argument("--source",type=Path,required=True)
     p.add_argument("--binary-prefix",type=Path)
+    p.add_argument("--frozen-receipt",type=Path,help="Restore the seven simulated source-example binary rows for an exact replay.")
     p.add_argument("--python",type=Path)
     p.add_argument("--out",type=Path)
     p.add_argument("--jar",type=Path)

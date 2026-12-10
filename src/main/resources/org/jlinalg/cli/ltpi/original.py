@@ -9,6 +9,7 @@ import random
 import runpy
 import shutil
 import sys
+import traceback
 import warnings
 
 FILES = {
@@ -111,7 +112,7 @@ def main():
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("once")
         result = runpy.run_path(str(entry), run_name="__main__")["args"]
-    notices = [str(w.message) for w in caught if not issubclass(w.category, (FutureWarning, DeprecationWarning))]
+    notices = [str(w.message) for w in caught if not issubclass(w.category, (FutureWarning, DeprecationWarning, ResourceWarning, SyntaxWarning))]
     if result.pick:
         selected = list(result.selected_traits)
         if not selected or selected[0] != target:
@@ -165,4 +166,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        traceback.print_exc()
+        print(f"LTPI analysis failed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+        sys.exit(2)

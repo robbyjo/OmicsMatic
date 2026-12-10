@@ -127,7 +127,10 @@ final class LtpiOriginalCli {
             }
             if (process.exitValue()!=0) {
                 String detail;
-                try (var lines=Files.lines(log)) { detail=lines.filter(s->!s.isBlank()).reduce((a,b)->b).orElse("Inspect original.log"); }
+                try (var lines=Files.lines(log)) {
+                    detail=lines.filter(s->s.startsWith("LTPI analysis failed:") || s.startsWith("Unavailable original LTPI runtime:"))
+                            .reduce((a,b)->b).orElse("Python exited with status "+process.exitValue()+". Inspect original.log");
+                }
                 if (process.exitValue()==3) throw new VariantScoreAnalysis.Unavailable(detail+". "+SETUP);
                 throw new IOException(detail+". Inspect original.log and the named input files");
             }
