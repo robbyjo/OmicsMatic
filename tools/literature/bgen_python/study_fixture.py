@@ -23,7 +23,7 @@ def sha(b):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for key in ["deposit","fixture","test","out"]:
+    for key in ["deposit","fixture","chunks","test","out"]:
         p.add_argument("--"+key,type=Path,required=True)
     a=p.parse_args()
     a.out.mkdir(exist_ok=False,parents=True)
@@ -48,6 +48,14 @@ def main():
     with zarr.ZipStore(str(a.fixture),mode="r") as store:
         cube=zarr.open(store=store,path="burdens.zarr",mode="r")[:]
         ids=list(zarr.open(store=store,path="sample_ids.zarr",mode="r")[:].astype(str))
+    with zipfile.ZipFile(a.chunks) as chunks:
+        chunk_names=chunks.namelist()
+        assert not any(x.endswith((".npy",".pt",".ckpt",".parquet",".tsv",".yaml")) for x in chunk_names)
+    with zarr.ZipStore(str(a.chunks),mode="r") as store:
+        for name,expected in [("burdens.zarr",cube),("sample_ids.zarr",ids)]:
+            parts=[zarr.open(store=store,path=f"chunk_{i}/{name}",mode="r")[:] for i in [0,1]]
+            assert parts[0].shape[0]==parts[1].shape[0]==500
+            assert np.array_equal(np.concatenate(parts),expected)
     assert cube.shape==(1000,269,6) and len(set(ids))==1000
     assert np.isfinite(cube).all() and cube.min()>=0 and cube.max()<=1
     gen=[(f"pseudovariant_gene_fixture_column_{j:03d}","1",j+1) for j in range(cube.shape[1])]
@@ -73,7 +81,9 @@ def main():
       "regenie_workflow_sha256":sha(snake),"regenie_step2_ref_first":True,"workflow_average_repeats":True,"bgen_environment_pin":"1.6.3",
       "study_reported_bgen":"1.6.1","later_fixture_commit":"f0a2e2535e32128b67c97b48b48082e6f344a173",
       "later_fixture_file":"tests/deeprvat/test_data/associate/combine_burden_chunks/expected/burdens_2.zip",
-      "later_fixture_sha256":sha(a.fixture.read_bytes()),"test_associate_py_sha256":sha(a.test.read_bytes()),
+      "later_fixture_sha256":sha(a.fixture.read_bytes()),
+      "input_chunks_sha256":sha(a.chunks.read_bytes()),"input_chunks_rows":[500,500],
+      "all_expected_scores_and_ids_match_concatenated_inputs":True,"test_associate_py_sha256":sha(a.test.read_bytes()),
       "fixture_shape":list(cube.shape),"source_dtype":str(cube.dtype),"source_min":float(cube.min()),"source_max":float(cube.max()),
       "sample_order_sha256":sha(("\n".join(ids)+"\n").encode()),"writer":version("bgen"),"rectangular_outputs":scores,
       "limits":"This later author unit-test oracle covers chunk combination. Its ZIP contains two arrays and no gene IDs, genetic coordinates, provenance for inference or model weights. Column indices and positions used in the round trip are engineering placeholders. The official training example uses randomly generated data. No link to actual UK Biobank individuals was established."}
