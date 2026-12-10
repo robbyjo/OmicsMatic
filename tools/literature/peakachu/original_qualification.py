@@ -76,7 +76,7 @@ def main():
     evidence["trained_scores"]=same("held-out",direct_scores,held/"scores.bedpe")
     std=["--map",matrix,"--resolution",10000,"--chromosome","chr21","--model",model]
     empty=adapter("empty-scores","score",[*std,"--minimum-prob",1,"--upper",15])
-    assert not (empty/"scores.bedpe").read_bytes() and "zero retained" in (empty/"WARNINGS.md").read_text()
+    assert not (empty/"scores.bedpe").read_bytes() and "retained zero records" in (empty/"WARNINGS.md").read_text()
     evidence["strict_score_at_one"]="PASS0 with empty file and warning"
     for name,op,args,expected in [
         ("unauthenticated","score",["--map",matrix,"--resolution",10000,"--chromosome","chr21","--model",own],2),
