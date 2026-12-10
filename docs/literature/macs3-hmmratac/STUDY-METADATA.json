@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "study_pmcid": "PMC12893915",
+  "samples": {
+    "GSM8506788": {
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8506788&targ=self&form=text&view=full",
+      "geo_metadata_sha256": "ab669fb04759a5986be82d2bb491a0f34eb53c8abcf6a78343447f9007d87003",
+      "geo": {
+        "title": [
+          "RPE cell, WT MOCK,rep1,bulk ATAC"
+        ],
+        "series_id": [
+          "GSE276851"
+        ],
+        "relation": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN43568483",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX26044021"
+        ],
+        "data_processing": [
+          "check quality with FastQC",
+          "trim adapter with trim_galore",
+          "mpping with bowtie2",
+          "sort to bam file with samtools",
+          "deduplicate with picard",
+          "generate bigwig file with deeptools",
+          "Assembly: hg38",
+          "Supplementary files format and content: hg38_sorted_rmdup.bw"
+        ],
+        "supplementary_file_1": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8506nnn/GSM8506788/suppl/GSM8506788_RPE_8_15_2024-YY015_S7_hg38_sorted_rmdup.bw"
+        ]
+      },
+      "runs": [
+        {
+          "ena_query": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRR30621812&result=read_run&fields=run_accession%2Csample_accession%2Csample_title%2Csample_description%2Cexperiment_title%2Clibrary_layout%2Clibrary_strategy%2Csubmitted_ftp%2Csubmitted_bytes%2Csubmitted_md5%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5%2Cread_count&format=json",
+          "ena_sha256": "97608fc93bc538c418a6e3e0c4b7366ba8ff66cf0946fe308ac61aa247832eb1",
+          "run_accession": "SRR30621812",
+          "sample_accession": "SAMN43568483",
+          "sample_title": "RPE cell, WT MOCK,rep1,bulk ATAC",
+          "sample_description": "RPE cell, WT MOCK,rep1,bulk ATAC",
+          "experiment_title": "NextSeq 2000 sequencing: GSM8506788: RPE cell, WT MOCK,rep1,bulk ATAC Homo sapiens ATAC-seq",
+          "library_layout": "PAIRED",
+          "library_strategy": "ATAC-seq",
+          "submitted_ftp": "",
+          "submitted_bytes": "",
+          "submitted_md5": "",
+          "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR306/012/SRR30621812/SRR30621812_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR306/012/SRR30621812/SRR30621812_2.fastq.gz",
+          "fastq_bytes": "6332719553;6309915714",
+          "fastq_md5": "93cc336bfdb86091cefa2f26b1a2094c;756217a782246eda23e9439afbebc543",
+          "read_count": "167915227"
+        }
+      ]
+    },
+    "GSM4706085": {
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4706085&targ=self&form=text&view=full",
+      "geo_metadata_sha256": "6e8e09a1841a0acd59670b65d80f316ec4270bf1f8c852c94972e26f2f01a781",
+      "geo": {
+        "title": [
+          "Jurkat_ctrl_2-Tag-30_ATAC"
+        ],
+        "series_id": [
+          "GSE155555"
+        ],
+        "relation": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN15702276",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX8867477"
+        ],
+        "data_processing": [
+          "Aligned reads using BWA (v0.7.17)",
+          "Removed PCR duplicates using the MarkDuplicates function from Picard (v1.731)",
+          "filtered to uniquely aligning reads using samtools (MAPQ >= 30)",
+          "tdf files computed using igvtools",
+          "Genome_build: hg19",
+          "Supplementary_files_format_and_content: tdf"
+        ],
+        "supplementary_file_1": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4706nnn/GSM4706085/suppl/GSM4706085_Jurkat_ctrl_2-Tag-30.sorted.unique_alignment.bam.tdf"
+        ]
+      },
+      "runs": [
+        {
+          "ena_query": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRR12368304&result=read_run&fields=run_accession%2Csample_accession%2Csample_title%2Csample_description%2Cexperiment_title%2Clibrary_layout%2Clibrary_strategy%2Csubmitted_ftp%2Csubmitted_bytes%2Csubmitted_md5%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5%2Cread_count&format=json",
+          "ena_sha256": "9dc1fc11e06b9c6901478c526b35f3529b15ea6c0e05c67de0c68f4e198f1e8d",
+          "run_accession": "SRR12368304",
+          "sample_accession": "SAMN15702276",
+          "sample_title": "Jurkat_ctrl_2-Tag-30_ATAC",
+          "sample_description": "Jurkat_ctrl_2-Tag-30_ATAC",
+          "experiment_title": "Illumina HiSeq 2500 sequencing: GSM4706085: Jurkat_ctrl_2-Tag-30_ATAC Homo sapiens ATAC-seq",
+          "library_layout": "PAIRED",
+          "library_strategy": "ATAC-seq",
+          "submitted_ftp": "",
+          "submitted_bytes": "",
+          "submitted_md5": "",
+          "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR123/004/SRR12368304/SRR12368304_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR123/004/SRR12368304/SRR12368304_2.fastq.gz",
+          "fastq_bytes": "571330848;574912840",
+          "fastq_md5": "40fd463db5b825502b065bd99e8b4389;7abc1f3f53dda9a58d6a5e12e0e545f2",
+          "read_count": "17910190"
+        },
+        {
+          "ena_query": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRR12368305&result=read_run&fields=run_accession%2Csample_accession%2Csample_title%2Csample_description%2Cexperiment_title%2Clibrary_layout%2Clibrary_strategy%2Csubmitted_ftp%2Csubmitted_bytes%2Csubmitted_md5%2Cfastq_ftp%2Cfastq_bytes%2Cfastq_md5%2Cread_count&format=json",
+          "ena_sha256": "3e9dbfffe448b4a38f990806c07f104752bbde481f5d81d1f4640f6dd0c26bc1",
+          "run_accession": "SRR12368305",
+          "sample_accession": "SAMN15702276",
+          "sample_title": "Jurkat_ctrl_2-Tag-30_ATAC",
+          "sample_description": "Jurkat_ctrl_2-Tag-30_ATAC",
+          "experiment_title": "Illumina HiSeq 2500 sequencing: GSM4706085: Jurkat_ctrl_2-Tag-30_ATAC Homo sapiens ATAC-seq",
+          "library_layout": "PAIRED",
+          "library_strategy": "ATAC-seq",
+          "submitted_ftp": "",
+          "submitted_bytes": "",
+          "submitted_md5": "",
+          "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR123/005/SRR12368305/SRR12368305_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR123/005/SRR12368305/SRR12368305_2.fastq.gz",
+          "fastq_bytes": "567679632;573262955",
+          "fastq_md5": "9d3f7b61ad5a926068e63c9006174692;e6539095d0e4062065771a5941d2e21b",
+          "read_count": "17905786"
+        }
+      ]
+    }
+  },
+  "interpretation": "SRR12368304 and SRR12368305 share the same baseline Jurkat biological sample. SRR30621812 is the wild-type/mock RPE1 control. GEO processed tracks are separate from the later study's reconstructed narrow peaks."
+}
