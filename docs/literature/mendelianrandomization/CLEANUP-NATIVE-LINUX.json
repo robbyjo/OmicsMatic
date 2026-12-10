@@ -1,0 +1,51 @@
+{
+  "package_publication": "ef493befe50b54d2afbc6bb7bc12972581065ba8",
+  "scientific_publication": "3a38d90d6023685267b4e68f8daeabedde23076c",
+  "jar_sha256": "32df9fa38881291cfb3fbf1a8e2b17d65dc4a56a73c2a0db129137ce81ff6ef7",
+  "comparison_sha256": "517708473247764f4389c5ab2629d315df60ae11ed2aafc626e78c967f506a8c",
+  "published_drivers": {
+    "native_reference.R": "260d385656ba0ffab53972727f0941c051bfbc29f66e3c829c30e13a8ffe5a36",
+    "native_verify.py": "a3b0daec618cd6c52c2fa72979ef6c9ff1f882d0298eddd92673454f9b82f48c"
+  },
+  "checked_original_case_files": 183,
+  "reference": {
+    "object": "gs://fhs-data/joehanes/omicsmatic/references/mendelianrandomization/cran-human-controls/MendelianRandomization_0.7.0.tar.gz#1796871323132262",
+    "sha256": "cad7cc1b6964fc7d299864378694c5fd947caa83796a1958e581299796b854c7",
+    "bytes": 1068215,
+    "generation": "1796871323132262",
+    "complete_generation_readback": true
+  },
+  "recovery": "Restore the exact-generation CRAN archive with gcloud storage cp and the versioned original installation instructions. Recreate the direct data and reference tables with native_reference.R from each R package release. Rebuild the published Java CLI with Gradle and use native_verify.py for all 61 scenarios across three R releases.",
+  "status": "PASS",
+  "removed_root": "/tmp/omicsmatic-mr-ivw-native-20261210",
+  "marker": "MendelianRandomization native IVW qualification",
+  "removed_top_level": [
+    ".owner",
+    "NATIVE-COMPARISON.json",
+    "native",
+    "native_reference.R",
+    "native_verify.py",
+    "package070.tgz",
+    "reference-v0100.log",
+    "reference-v070.log",
+    "reference-v090.log",
+    "references"
+  ],
+  "file_count": 462,
+  "directory_count": 67,
+  "logical_bytes": 1309413,
+  "symlinks": {},
+  "stable_inode_snapshots": 2,
+  "checked_process_links": 9155,
+  "protected_service_descriptors_and_exited_processes": {
+    "exited_zombies": 3,
+    "sshd": 3,
+    "protected_systemd_user_links": 115,
+    "(sd-pam)": 1
+  },
+  "before_utc": "2026-12-10T03:00:57.305532+00:00",
+  "free_before": 1487422681088,
+  "after_utc": "2026-12-10T03:00:57.327704+00:00",
+  "free_after": 1487425982464,
+  "free_change_bytes": 3301376
+}
