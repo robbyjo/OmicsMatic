@@ -27,7 +27,7 @@ async function run(executablePath, root, profile) {
   assert.deepEqual([scope.qualified_family_credit, scope.new_native_family_credit, scope.new_upstream_family_credit], [1,1,0]);
   assert.deepEqual(scope.native_commands, NATIVE);
   assert.deepEqual(scope.upstream_commands, UPSTREAM);
-  assert.equal(providers.length, 642);
+  assert.equal(providers.length, 643);
   assert.equal(providers.find(x=>x.id==="saintexpress").current_coverage, STATUS);
   const context = await chromium.launchPersistentContext(profile,{executablePath,headless:true});
   try {
@@ -44,11 +44,11 @@ async function run(executablePath, root, profile) {
     const {papers,tools,summary}=embedded;
     assert.equal(await page.locator("#results article").count(),250);
     assert.equal(papers.length,250);
-    assert.equal(tools.length,601);
-    assert.equal(papers.flatMap(p=>p.tools).length,3077);
-    assert.equal(ledger.reviews.length,3077);
+    assert.equal(tools.length,602);
+    assert.equal(papers.flatMap(p=>p.tools).length,3078);
+    assert.equal(ledger.reviews.length,3078);
     const counts=summary.integration_family_counts;
-    assert.deepEqual([counts.scoped,counts.native,counts.upstream,summary.implementation_status_counts.missing],[424,173,251,154]);
+    assert.deepEqual([counts.scoped,counts.native,counts.upstream,summary.implementation_status_counts.missing],[424,173,251,155]);
     assert.equal(summary.current_effective_registry,DOCS+"REGISTRY.json");
     const paper=papers.find(p=>p.paper_id==="P032");
     assert.equal(paper.pmcid,"PMC11754113");
@@ -81,6 +81,16 @@ async function run(executablePath, root, profile) {
     auditAttribution(rendered[0]);
     assert.equal((await rows("#results tbody tr")).length,1);
 
+    const quantitative=tools.find(t=>t.id==="saintq");
+    assert.deepEqual(quantitative.papers,["P029"]);
+    assert.equal(quantitative.implementation_status,"missing");
+    assert.equal(ledger.reviews.filter(x=>x.tool_id==="saintq").length,1);
+    const quantitativeUse = papers.find(x=>x.paper_id==="P029").tools.find(x=>x.tool_id==="saintq");
+    assert.equal(quantitativeUse.evidence_paragraph_sha256,"b0474843f6a2fae84d0ac82415507ce41a1fb6f71a1c4eb677a56985162148a2");
+    assert.equal(quantitativeUse.version_reported_near_name,null);
+    assert.deepEqual(scope.newly_reviewed_paper_uses,[["P029","saintq"]]);
+    const qrow=page.locator("#P029 tbody tr").filter({hasText:"SAINTq fragment-intensity scoring remains unimplemented"});
+    assert.equal(await qrow.count(),1);
     const tool=tools.find(t=>t.id==="saintexpress");
     assert.deepEqual(tool.papers,["P032"]);
     assert.deepEqual(tool.public_commands,[...NATIVE,...UPSTREAM]);
@@ -101,12 +111,12 @@ async function run(executablePath, root, profile) {
       assert.equal(await page.locator('[id$="-notice"]').first().getAttribute("id"),"saintexpress-notice");
       const visible=await notice.innerText();
       assert.match(visible,/250 papers/);
-      assert.match(visible,/601 named tools/);
+      assert.match(visible,/602 named tools/);
       assert.match(visible,/424 validated families/);
       assert.match(visible,/173 native, 251 upstream/);
-      assert.match(visible,/3,077 reviewed observations/);
+      assert.match(visible,/3,078 reviewed observations/);
       assert.match(visible,/0 pending/);
-      assert.match(visible,/154 missing labels/);
+      assert.match(visible,/155 missing labels/);
       assert.match(visible,/P032/);
       auditAttribution(visible);
       for (const word of ["SKIP3","FAIL2","WARNINGS.md"]) assert.ok(visible.includes(word),name+" lacks "+word);
@@ -115,7 +125,7 @@ async function run(executablePath, root, profile) {
       assert.ok(links.includes("https://github.com/robbyjo/OmicsMatic/blob/main/docs/literature/saintexpress/PAPERS.md"));
     }
     assert.deepEqual(errors,[]);
-    console.log("Verified P032 attribution, four public commands, actionable warnings, census 424/173/251/154, and both offline catalog views.");
+    console.log("Verified P032 attribution, four public commands, actionable warnings, census 424/173/251/155, and both offline catalog views.");
   } finally {
     await context.close();
   }

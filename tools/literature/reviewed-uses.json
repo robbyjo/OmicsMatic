@@ -54756,7 +54756,7 @@
       "version_reported": "3.6.1",
       "analysis_role": "Confidence scoring of protein interactions",
       "use_summary": "SAINTexpress scored candidate protein interactions using MaxQuant spectral counts and rabbit IgG pulldown controls. The study retained interactions with Bayesian false discovery rate at most 0.05.",
-      "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+      "implementation_scope_note": "Prepare spectral-count tables, fit the SAINTexpress no-network model in Java, run the original 3.6.1 spectral-count engine, and select interactions by their reported Bayesian false discovery rate. P032 reported SAINTexpress 3.6.1 spectral-count scoring of human T-cell pulldowns against IgG controls. Seven parameterizations of the independent TIP49 public example matched the original on all 5,521 bait–prey rows on Linux and Windows. The default retained 1,666 rows at BFDR ≤0.05, including 49 at the cutoff. For 1,789 published P032 rows, separate fits and the published calls differed for 16 resting and 4 stimulated rows. The union across conditions was 203 unique published preys and 190 recalculated, with 188 shared. The released counts support scoring comparisons; the full historical inputs and Figure 5a network were unavailable for exact replay.",
       "matched_text": "SAINTexpress",
       "evidence_paragraph_index": 47,
       "evidence_paragraph_sha256": "c611ed663da6512cd72637c8ddd52040d20f48ad6291a46c56efb2593c2402a0",
@@ -54765,7 +54765,9 @@
       "source_role_qualification": {
         "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
         "attribution": "individually reviewed primary study"
-      }
+      },
+      "superseded_implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+      "saintexpress_qualification": "docs/literature/saintexpress/CATALOG-SCOPE.json"
     },
     {
       "pmcid": "PMC11754113",
@@ -59625,6 +59627,28 @@
         "source_method": "PCR duplicate marking in human whole-exome alignments",
         "edition_2_confirmed": false
       }
+    },
+    {
+      "tool_id": "saintq",
+      "usage_context": "analysis-method-description",
+      "evidence_source_kind": "primary-jats",
+      "analysis_role": "Score protein interactions using peptide or fragment intensities",
+      "use_summary": "Scores interactions from DIA-NN peptide-fragment quantifications, comparing a control with a bait sample. The separately reported follow-on comparison uses maxLFQ intensities and corrected t tests.",
+      "implementation_scope_note": "SAINTq fragment-intensity scoring remains unimplemented. Reproduction requires a qualified SAINTq engine.",
+      "matched_text": "SAINTq",
+      "evidence_paragraph_index": 55,
+      "evidence_paragraph_sha256": "b0474843f6a2fae84d0ac82415507ce41a1fb6f71a1c4eb677a56985162148a2",
+      "evidence_section": "Methods / Sample processing for Mass Spectrometry (MS) analysis",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618714/ (article body paragraph 55, reference 80)",
+      "evidence_selection": "individually-reviewed-complete-named-context-census",
+      "source_role_qualification": {
+        "record": "docs/literature/saintexpress/STUDY-SAINTQ-ROLE.json",
+        "attribution": "individually reviewed primary study"
+      },
+      "version_reported_near_name": null,
+      "pmcid": "PMC7618714",
+      "doi": "10.1038/s41586-025-09834-x",
+      "reported_settings": "BFDR < 0.0025 (n=194 as reported); source attribution only."
     }
   ]
 }

@@ -1,3 +1,17 @@
+# SAINTexpress spectral-count scoring in P032
+
+250 papers · 602 named tools · 424 validated families (173 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 155 missing labels.
+
+SAINTexpress scored candidate protein interactions using MaxQuant spectral counts and rabbit IgG pulldown controls. The study retained interactions with Bayesian false discovery rate at most 0.05. P032 reported SAINTexpress 3.6.1 spectral-count scoring of human T-cell pulldowns against IgG controls. Seven parameterizations of the independent TIP49 public example matched the original on all 5,521 bait–prey rows on Linux and Windows. The default retained 1,666 rows at BFDR ≤0.05, including 49 at the cutoff. For 1,789 published P032 rows, separate fits and the published calls differed for 16 resting and 4 stimulated rows. The union across conditions was 203 unique published preys and 190 recalculated, with 188 shared. The released counts support scoring comparisons; the full historical inputs and Figure 5a network were unavailable for exact replay. P029 separately used SAINTq for fragment-intensity scoring. Its implementation remains pending.
+
+**Warnings and required actions**
+
+Supply matched test and control runs and preserve the complete scoring universe. A submitted zero and an absent interaction have different meanings. For SKIP3, restore the input or install SAINTexpress 3.6.1 using the pinned installer. For FAIL2, read WARNINGS.md, correct the named input and use a fresh output directory.
+
+[Command and comparison results](../../literature/saintexpress/PAPERS.md)
+
+---
+
 # Spatial nearest neighbors in P051
 
 250 papers · 601 named tools · 423 validated families (172 native, 251 upstream) · 3,077 reviewed observations · 0 pending · 155 missing labels.
@@ -4582,6 +4596,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09834-x) · [Pr
 | Jalview | The authors aligned yeast Mge1 orthologs with MAFFT, calculated conservation and viewed the alignment in Jalview 2.11.3.2. Figure 5a shows a five-residue window and Extended Data Fig. 7a shows column scores. | Methods / Evolutionary analysis |
 | MAFFT | Aligned Saccharomyces MGE1 homolog protein sequences with 7.505 using local pairwise alignment and a 1,000-iteration maximum; Jalview then calculated conservation and displayed the alignment. | Methods / Evolutionary analysis |
 | Rsubread | Quantified yeast gene-level reads using Rsubread featureCounts, reporting Rsubread 2.23.2 and R 4.4.1 after separate BCL Convert and DRAGEN RNA processing. | Methods / Gene expression analysis |
+| SAINTq | Scores interactions from DIA-NN peptide-fragment quantifications, comparing a control with a bait sample. The separately reported follow-on comparison uses maxLFQ intensities and corrected t tests. | Methods / Sample processing for Mass Spectrometry (MS) analysis |
 
 XML SHA-256: `e4a97689207af74f04de28e08e53fd28f02f5589e0be6aa1fc53d12589ae281d`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 

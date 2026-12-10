@@ -48748,20 +48748,50 @@
     "name": "SAINTexpress",
     "pattern": "(?<![A-Za-z0-9_])(?:SAINT[\\s-]*express)(?![A-Za-z0-9_])",
     "role": "Confidence scoring of protein interactions",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "A tested implementation of this paper's workflow remains pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SaintExpressCli.java",
+    "coverage_note": "Prepare spectral-count tables, fit the SAINTexpress no-network model in Java, run the original 3.6.1 spectral-count engine, and select interactions by their reported Bayesian false discovery rate.",
     "paper_count": 1,
     "papers": [
       "P032"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "A tested implementation of this paper's workflow remains pending.",
-    "validation_note": "A tested implementation of this paper's workflow remains pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SaintExpressCli.java",
+    "implementation_scope": "Prepare spectral-count tables, fit the SAINTexpress no-network model in Java, run the original 3.6.1 spectral-count engine, and select interactions by their reported Bayesian false discovery rate.",
+    "validation_note": "Supply matched test and control runs and preserve the complete scoring universe. A submitted zero and an absent interaction have different meanings. For SKIP3, restore the input or install SAINTexpress 3.6.1 using the pinned installer. For FAIL2, read WARNINGS.md, correct the named input and use a fresh output directory.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "superseded_coverage_notes": [
+      "A tested implementation of this paper's workflow remains pending."
+    ],
+    "native_commands": [
+      "saintexpress prepare",
+      "saintexpress score",
+      "saintexpress select"
+    ],
+    "upstream_commands": [
+      "saintexpress score-original"
+    ],
+    "public_commands": [
+      "saintexpress prepare",
+      "saintexpress score",
+      "saintexpress select",
+      "saintexpress score-original"
+    ],
+    "current_qualification": "docs/literature/saintexpress/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/saintexpress/PAPERS.md",
+    "paper_role_coverage": {
+      "P032": "SAINTexpress scored candidate protein interactions using MaxQuant spectral counts and rabbit IgG pulldown controls. The study retained interactions with Bayesian false discovery rate at most 0.05."
+    },
+    "source_roles_reviewed": 1,
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "study_validation_note": "P032 reported SAINTexpress 3.6.1 spectral-count scoring of human T-cell pulldowns against IgG controls. Seven parameterizations of the independent TIP49 public example matched the original on all 5,521 bait–prey rows on Linux and Windows. The default retained 1,666 rows at BFDR ≤0.05, including 49 at the cutoff. For 1,789 published P032 rows, separate fits and the published calls differed for 16 resting and 4 stimulated rows. The union across conditions was 203 unique published preys and 190 recalculated, with 188 shared. The released counts support scoring comparisons; the full historical inputs and Figure 5a network were unavailable for exact replay.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "artms",
@@ -51647,5 +51677,25 @@
     "public_commands": [],
     "new_scoped_integration_credit": 0,
     "current_documentation": "docs/literature/biobambam2/PAPERS.md"
+  },
+  {
+    "id": "saintq",
+    "name": "SAINTq",
+    "pattern": "(?<![A-Za-z0-9_])SAINT[\\s_-]*q(?![A-Za-z0-9_])",
+    "role": "Score protein interactions using peptide or fragment intensities",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "SAINTq fragment-intensity scoring remains unimplemented. Reproduction requires a qualified SAINTq engine.",
+    "paper_count": 1,
+    "papers": [
+      "P029"
+    ],
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "SAINTq fragment-intensity scoring remains unimplemented. Reproduction requires a qualified SAINTq engine.",
+    "validation_note": "SAINTq fragment-intensity scoring remains unimplemented. Reproduction requires a qualified SAINTq engine.",
+    "additional_source_role_records": [
+      "docs/literature/saintexpress/STUDY-SAINTQ-ROLE.json"
+    ]
   }
 ]
