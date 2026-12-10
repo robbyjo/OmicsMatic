@@ -101,7 +101,7 @@ def main():
     compare("named-target","binary",[*alt,"--pi","trait_B","--nsample","3500"])
     cov = out/"environment.tsv"
     cov.write_text("trait_A\ttrait_B\ttrait_C\n0.5\t0.01\t0.02\n0.01\t0.5\t0.03\n0.02\t0.03\t0.5\n")
-    compare("environment-shrink","binary",[*binary,"--envcov",cov,"--shrink","B","--nsample","2000"])
+    compare("environment","binary",[*binary,"--envcov",cov,"--nsample","2000"])
 
     def fail(name,mode,flags,rc,token,source=src,python=py):
         dest = out/(name+"-adapter")
@@ -123,6 +123,10 @@ def main():
     fail("bad-binary-state","binary",bad,2,"other than 0, 1, or X")
     run([py,"-B",src/"LTPI.py",*bad,"--out",out/"invalid-direct"],"invalid-direct",1)
     controls["bad-binary-state"]["direct_exit"] = 1
+    fail("upstream-shrink","binary",[*binary,"--shrink","B"],2,"iterated_covariance_optimization")
+    run([py,"-B",src/"LTPI.py",*binary,"--shrink","B","--out",out/"shrink-direct"],"shrink-direct",1)
+    verify("iterated_covariance_optimization" in (out/"shrink-direct.txt").read_text(),"raw shrink failure")
+    controls["upstream-shrink"]["direct_exit"] = 1
     doc = dict(status="PASS",version="1.0",source_commit=a.source_commit,jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest(),
                upstream_commit="e12c6ffd3fd447c34643485395babdc0db564619",cases=cases,controls=controls,
                same_seed_identical=True,different_seed_changes_ghk=True,comparison="All original scientific output payloads compared byte-for-byte after gzip decompression.")
