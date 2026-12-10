@@ -1,0 +1,472 @@
+{
+  "status": "PASS",
+  "jar_sha256": "aa0b07636c06bd9d6446bb8101e3d73a2670808d0c30c4aa54de4926440dbf07",
+  "driver_sha256": "5d73e7b6aef2cb5cdd8a68915c2134d51d5716327f29bef00d6874cb911a22b5",
+  "upstream_tag": "1.0.0",
+  "upstream_commit": "0c9571f6fd50cb31482c90e407e6f0b95843b028",
+  "reference_bam_and_bed_sha256": {
+    "test.bam": "5351b681b4187538a2f81c47f8220796f09180d5107d629e20f54d4cdfafe082",
+    "test.peaks.gz": "d7feb26ffa46737e49e618d47a5660eac6724dfb382c5264321e7b5cbbbff5a1",
+    "SRR891275.bam": "0b30b43bc9d790dbfa018440ca35bfef171b3b5ea77fe30173238582424c8829",
+    "SRR891275.peaks.gz": "88f9f61e0c0b17058d945431ac8d15768ccb939b1bbcb30be2c80f3074a2b2ab",
+    "exclude.dac.bed.gz": "0353007f4f8b12ac8cf482014e2898bc7b69ea72b4b19ee761b17182a38a1299",
+    "exclude.duke.bed.gz": "07da52fbde8ba4c2c01ad12a9459aab712dfe81d0c16d5fde1590fea182e4a08"
+  },
+  "results": {
+    "pooled": {
+      "groups": 1,
+      "scalar_comparisons": 48,
+      "largest_scalar_absolute_error": 4.263256414560601e-14,
+      "scalar_columns": [
+        "duplicate_autosomal_reads",
+        "duplicate_fraction_in_peaks",
+        "duplicate_fraction_not_in_peaks",
+        "duplicate_mitochondrial_reads",
+        "duplicate_reads",
+        "duplicates_in_peaks",
+        "duplicates_not_in_peaks",
+        "ff_reads",
+        "first_reads",
+        "forward_mate_reads",
+        "forward_reads",
+        "fr_reads",
+        "frip",
+        "hqaa",
+        "hqaa_in_peaks",
+        "hqaa_mononucleosomal_count",
+        "hqaa_overlapping_peaks_percent",
+        "hqaa_tf_count",
+        "maximum_proper_pair_fragment_size",
+        "mean_mapq",
+        "median_mapq",
+        "paired_reads",
+        "peak_duplicate_ratio",
+        "ppm_in_peaks",
+        "ppm_not_in_peaks",
+        "properly_paired_and_mapped_reads",
+        "qcfailed_reads",
+        "reads_mapped_and_paired_but_improperly",
+        "reads_mapped_with_zero_quality",
+        "reads_with_mate_mapped_to_different_reference",
+        "reads_with_mate_too_distant",
+        "reverse_mate_reads",
+        "reverse_reads",
+        "rf_reads",
+        "rr_reads",
+        "second_reads",
+        "secondary_reads",
+        "short_mononucleosomal_ratio",
+        "supplementary_reads",
+        "total_autosomal_reads",
+        "total_mitochondrial_reads",
+        "total_peak_territory",
+        "total_peaks",
+        "total_reads",
+        "unclassified_reads",
+        "unmapped_mate_reads",
+        "unmapped_reads",
+        "unpaired_reads"
+      ],
+      "distributions": {
+        "fragment_length_counts": {
+          "ordered_rows": 1001,
+          "checked_values": 3003,
+          "max_absolute_numeric_error": 3.469446951953614e-18
+        },
+        "mapq_counts": {
+          "ordered_rows": 35,
+          "checked_values": 70,
+          "max_absolute_numeric_error": 0
+        },
+        "peaks": {
+          "ordered_rows": 37276,
+          "checked_values": 111828,
+          "max_absolute_numeric_error": 0
+        }
+      },
+      "source_json_sha256": "8218c88661b4863e4f394a01feb65213565d3c59b3f153932d1e3d1d65bf66a2",
+      "table_sha256": {
+        "fragment-lengths.tsv": "e759d765085e4599d45d153ffbe719599f8a4b7bf3a80e90b6196613d5530488",
+        "mapq.tsv": "cbb6404c4fcdf7357c2d06cf4619a61c97fa80d8fc88e0884854882a42e29e1f",
+        "metrics.tsv": "006902e4d7f91c037c439278599df43c39d55ba9c75a7e838c17dac3cfa80c05",
+        "peaks.tsv": "e5691992ae8e5f293775e2b2a31ce0c15c509d0379d6b93479f39d3ba6604ab6"
+      },
+      "per_group": {
+        "primary": {
+          "total_reads": 1040,
+          "hqaa": 400,
+          "hqaa_in_peaks": 115,
+          "hqaa_overlapping_peaks_percent": 28.75,
+          "total_peaks": 37276,
+          "median_mapq": 60.0
+        }
+      }
+    },
+    "groups": {
+      "groups": 2,
+      "scalar_comparisons": 96,
+      "largest_scalar_absolute_error": 2.842170943040401e-14,
+      "scalar_columns": [
+        "duplicate_autosomal_reads",
+        "duplicate_fraction_in_peaks",
+        "duplicate_fraction_not_in_peaks",
+        "duplicate_mitochondrial_reads",
+        "duplicate_reads",
+        "duplicates_in_peaks",
+        "duplicates_not_in_peaks",
+        "ff_reads",
+        "first_reads",
+        "forward_mate_reads",
+        "forward_reads",
+        "fr_reads",
+        "frip",
+        "hqaa",
+        "hqaa_in_peaks",
+        "hqaa_mononucleosomal_count",
+        "hqaa_overlapping_peaks_percent",
+        "hqaa_tf_count",
+        "maximum_proper_pair_fragment_size",
+        "mean_mapq",
+        "median_mapq",
+        "paired_reads",
+        "peak_duplicate_ratio",
+        "ppm_in_peaks",
+        "ppm_not_in_peaks",
+        "properly_paired_and_mapped_reads",
+        "qcfailed_reads",
+        "reads_mapped_and_paired_but_improperly",
+        "reads_mapped_with_zero_quality",
+        "reads_with_mate_mapped_to_different_reference",
+        "reads_with_mate_too_distant",
+        "reverse_mate_reads",
+        "reverse_reads",
+        "rf_reads",
+        "rr_reads",
+        "second_reads",
+        "secondary_reads",
+        "short_mononucleosomal_ratio",
+        "supplementary_reads",
+        "total_autosomal_reads",
+        "total_mitochondrial_reads",
+        "total_peak_territory",
+        "total_peaks",
+        "total_reads",
+        "unclassified_reads",
+        "unmapped_mate_reads",
+        "unmapped_reads",
+        "unpaired_reads"
+      ],
+      "distributions": {
+        "fragment_length_counts": {
+          "ordered_rows": 2002,
+          "checked_values": 6006,
+          "max_absolute_numeric_error": 3.9898639947466563e-17
+        },
+        "mapq_counts": {
+          "ordered_rows": 55,
+          "checked_values": 110,
+          "max_absolute_numeric_error": 0
+        },
+        "peaks": {
+          "ordered_rows": 74552,
+          "checked_values": 223656,
+          "max_absolute_numeric_error": 0
+        }
+      },
+      "source_json_sha256": "427fe52cdda7fb75f77f03f90c15a25edf1b01e26c9db97473b1dadd0c504028",
+      "table_sha256": {
+        "fragment-lengths.tsv": "b500a3ae29c3b28ca2fd5a3d14ff36a5bbc73947be75ccad3c4fc911c32f3256",
+        "mapq.tsv": "66ac2f9c843a78f4efaf2fb14232f3a82ed0c3764d02b1e72ce52b55a9d1132d",
+        "metrics.tsv": "116360ef3f0420419c973fb627771f8e5dd96e4d6cec791c782ceb6720d6e0bf",
+        "peaks.tsv": "813b51b168bda3c092166f0c83be23c2995db5d399823f6a462a6e483229eb50"
+      },
+      "per_group": {
+        "SRR891275": {
+          "total_reads": 520,
+          "hqaa": 200,
+          "hqaa_in_peaks": 23,
+          "hqaa_overlapping_peaks_percent": 11.5,
+          "total_peaks": 37276,
+          "median_mapq": 60.0
+        },
+        "SRR891278": {
+          "total_reads": 520,
+          "hqaa": 200,
+          "hqaa_in_peaks": 92,
+          "hqaa_overlapping_peaks_percent": 46.0,
+          "total_peaks": 37276,
+          "median_mapq": 60.0
+        }
+      }
+    },
+    "single": {
+      "groups": 1,
+      "scalar_comparisons": 48,
+      "largest_scalar_absolute_error": 7.105427357601002e-15,
+      "scalar_columns": [
+        "duplicate_autosomal_reads",
+        "duplicate_fraction_in_peaks",
+        "duplicate_fraction_not_in_peaks",
+        "duplicate_mitochondrial_reads",
+        "duplicate_reads",
+        "duplicates_in_peaks",
+        "duplicates_not_in_peaks",
+        "ff_reads",
+        "first_reads",
+        "forward_mate_reads",
+        "forward_reads",
+        "fr_reads",
+        "frip",
+        "hqaa",
+        "hqaa_in_peaks",
+        "hqaa_mononucleosomal_count",
+        "hqaa_overlapping_peaks_percent",
+        "hqaa_tf_count",
+        "maximum_proper_pair_fragment_size",
+        "mean_mapq",
+        "median_mapq",
+        "paired_reads",
+        "peak_duplicate_ratio",
+        "ppm_in_peaks",
+        "ppm_not_in_peaks",
+        "properly_paired_and_mapped_reads",
+        "qcfailed_reads",
+        "reads_mapped_and_paired_but_improperly",
+        "reads_mapped_with_zero_quality",
+        "reads_with_mate_mapped_to_different_reference",
+        "reads_with_mate_too_distant",
+        "reverse_mate_reads",
+        "reverse_reads",
+        "rf_reads",
+        "rr_reads",
+        "second_reads",
+        "secondary_reads",
+        "short_mononucleosomal_ratio",
+        "supplementary_reads",
+        "total_autosomal_reads",
+        "total_mitochondrial_reads",
+        "total_peak_territory",
+        "total_peaks",
+        "total_reads",
+        "unclassified_reads",
+        "unmapped_mate_reads",
+        "unmapped_reads",
+        "unpaired_reads"
+      ],
+      "distributions": {
+        "fragment_length_counts": {
+          "ordered_rows": 1001,
+          "checked_values": 3003,
+          "max_absolute_numeric_error": 3.9898639947466563e-17
+        },
+        "mapq_counts": {
+          "ordered_rows": 28,
+          "checked_values": 56,
+          "max_absolute_numeric_error": 0
+        },
+        "peaks": {
+          "ordered_rows": 16499,
+          "checked_values": 49497,
+          "max_absolute_numeric_error": 0
+        }
+      },
+      "source_json_sha256": "8e41026f6c19f9fbdcc6df3c2900e17af778b07b59081fe3ac4b6aa4e72536bb",
+      "table_sha256": {
+        "fragment-lengths.tsv": "92573fbefff665729e5bdaaaedd6e2a6dc5a35d3798470fd563c7b5bf589e615",
+        "mapq.tsv": "ebfc7740db211568e07fcf49de730ea906f0f073e3f84e4edfadd9a5e49ac71e",
+        "metrics.tsv": "fb048160f1c4b79668c77df16f14b85d7a6ecd7dccf23e40213f59ecf1e1e723",
+        "peaks.tsv": "422a2ef49a0ddb57659a80dbf31048b0e3d2b26cf8b2539d54957ff661a9ddfa"
+      },
+      "per_group": {
+        "SRR891275": {
+          "total_reads": 520,
+          "hqaa": 200,
+          "hqaa_in_peaks": 18,
+          "hqaa_overlapping_peaks_percent": 9.0,
+          "total_peaks": 16499,
+          "median_mapq": 60.0
+        }
+      }
+    },
+    "plain": {
+      "groups": 1,
+      "scalar_comparisons": 48,
+      "largest_scalar_absolute_error": 4.263256414560601e-14,
+      "scalar_columns": [
+        "duplicate_autosomal_reads",
+        "duplicate_fraction_in_peaks",
+        "duplicate_fraction_not_in_peaks",
+        "duplicate_mitochondrial_reads",
+        "duplicate_reads",
+        "duplicates_in_peaks",
+        "duplicates_not_in_peaks",
+        "ff_reads",
+        "first_reads",
+        "forward_mate_reads",
+        "forward_reads",
+        "fr_reads",
+        "frip",
+        "hqaa",
+        "hqaa_in_peaks",
+        "hqaa_mononucleosomal_count",
+        "hqaa_overlapping_peaks_percent",
+        "hqaa_tf_count",
+        "maximum_proper_pair_fragment_size",
+        "mean_mapq",
+        "median_mapq",
+        "paired_reads",
+        "peak_duplicate_ratio",
+        "ppm_in_peaks",
+        "ppm_not_in_peaks",
+        "properly_paired_and_mapped_reads",
+        "qcfailed_reads",
+        "reads_mapped_and_paired_but_improperly",
+        "reads_mapped_with_zero_quality",
+        "reads_with_mate_mapped_to_different_reference",
+        "reads_with_mate_too_distant",
+        "reverse_mate_reads",
+        "reverse_reads",
+        "rf_reads",
+        "rr_reads",
+        "second_reads",
+        "secondary_reads",
+        "short_mononucleosomal_ratio",
+        "supplementary_reads",
+        "total_autosomal_reads",
+        "total_mitochondrial_reads",
+        "total_peak_territory",
+        "total_peaks",
+        "total_reads",
+        "unclassified_reads",
+        "unmapped_mate_reads",
+        "unmapped_reads",
+        "unpaired_reads"
+      ],
+      "distributions": {
+        "fragment_length_counts": {
+          "ordered_rows": 1001,
+          "checked_values": 3003,
+          "max_absolute_numeric_error": 3.469446951953614e-18
+        },
+        "mapq_counts": {
+          "ordered_rows": 35,
+          "checked_values": 70,
+          "max_absolute_numeric_error": 0
+        },
+        "peaks": {
+          "ordered_rows": 0,
+          "checked_values": 0,
+          "max_absolute_numeric_error": 0
+        }
+      },
+      "source_json_sha256": "26b4f59f200c57ba35c8f717508ffc718a8531aac24964a41d72fd264f705fb3",
+      "table_sha256": {
+        "fragment-lengths.tsv": "f573a9f458c395f2d643acdb9679590518cfab3341cff1b650aebaf9a675037c",
+        "mapq.tsv": "9fabbc2dde1e4bafa33967f94e3efde04b6c86dd4ca48e160986e89abf3b34f7",
+        "metrics.tsv": "6231ba72138cc5f9e0b1f35d87c4a632fba10465615719572e49deb1259e2876",
+        "peaks.tsv": "e1a1c1a4ed4bce8818c402a86cbdb063ac92196671822dc174b1909010bc41a1"
+      },
+      "per_group": {
+        "controls": {
+          "total_reads": 1040,
+          "hqaa": 400,
+          "hqaa_in_peaks": 0,
+          "hqaa_overlapping_peaks_percent": 0.0,
+          "total_peaks": 0,
+          "median_mapq": 60.0
+        }
+      }
+    },
+    "discriminating": {
+      "groups": 1,
+      "scalar_comparisons": 48,
+      "largest_scalar_absolute_error": 4.263256414560601e-14,
+      "scalar_columns": [
+        "duplicate_autosomal_reads",
+        "duplicate_fraction_in_peaks",
+        "duplicate_fraction_not_in_peaks",
+        "duplicate_mitochondrial_reads",
+        "duplicate_reads",
+        "duplicates_in_peaks",
+        "duplicates_not_in_peaks",
+        "ff_reads",
+        "first_reads",
+        "forward_mate_reads",
+        "forward_reads",
+        "fr_reads",
+        "frip",
+        "hqaa",
+        "hqaa_in_peaks",
+        "hqaa_mononucleosomal_count",
+        "hqaa_overlapping_peaks_percent",
+        "hqaa_tf_count",
+        "maximum_proper_pair_fragment_size",
+        "mean_mapq",
+        "median_mapq",
+        "paired_reads",
+        "peak_duplicate_ratio",
+        "ppm_in_peaks",
+        "ppm_not_in_peaks",
+        "properly_paired_and_mapped_reads",
+        "qcfailed_reads",
+        "reads_mapped_and_paired_but_improperly",
+        "reads_mapped_with_zero_quality",
+        "reads_with_mate_mapped_to_different_reference",
+        "reads_with_mate_too_distant",
+        "reverse_mate_reads",
+        "reverse_reads",
+        "rf_reads",
+        "rr_reads",
+        "second_reads",
+        "secondary_reads",
+        "short_mononucleosomal_ratio",
+        "supplementary_reads",
+        "total_autosomal_reads",
+        "total_mitochondrial_reads",
+        "total_peak_territory",
+        "total_peaks",
+        "total_reads",
+        "unclassified_reads",
+        "unmapped_mate_reads",
+        "unmapped_reads",
+        "unpaired_reads"
+      ],
+      "distributions": {
+        "fragment_length_counts": {
+          "ordered_rows": 1001,
+          "checked_values": 3003,
+          "max_absolute_numeric_error": 3.469446951953614e-17
+        },
+        "mapq_counts": {
+          "ordered_rows": 4,
+          "checked_values": 8,
+          "max_absolute_numeric_error": 0
+        },
+        "peaks": {
+          "ordered_rows": 5,
+          "checked_values": 15,
+          "max_absolute_numeric_error": 0
+        }
+      },
+      "source_json_sha256": "1c8177c1198eb0a3c615d072f5f8e5b0850fd74ed67445974a120f8fe3e7c04c",
+      "table_sha256": {
+        "fragment-lengths.tsv": "b17d42df0fb48880ea24f2a70224d6d4285aa5f532b438638622e0a3bc1fb7df",
+        "mapq.tsv": "8dd7d126f3bea7a60dbb979a8c9e33652af58dd27dc9a6a472ada1712b2f089d",
+        "metrics.tsv": "cf1ddda86348d05208ca7288144f6499743c0664638399c5c1e2f5db35dc5765",
+        "peaks.tsv": "9eaeb4b69fa6185bb151a0922cb02295cd622d8c9231dd68467af04687af5acd"
+      },
+      "per_group": {
+        "flags": {
+          "total_reads": 27,
+          "hqaa": 9,
+          "hqaa_in_peaks": 5,
+          "hqaa_overlapping_peaks_percent": 55.5555555555556,
+          "total_peaks": 5,
+          "median_mapq": 60.0
+        }
+      },
+      "sam_sha256": "088926c51d072a8d0c849c32860384a448951d15f7a41ed6a28916977426e184"
+    }
+  },
+  "scope": "Native read/fragment/MAPQ/peak counts and ratios. TSS is independently qualified. Native paired_and_mapped_reads is a source text-report diagnostic outside original JSON."
+}
