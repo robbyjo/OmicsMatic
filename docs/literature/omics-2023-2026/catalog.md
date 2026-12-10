@@ -1,3 +1,17 @@
+# MACS3 duplicate filtering and HMMRATAC in P023
+
+250 papers · 601 named tools · 412 validated families (162 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 166 missing labels.
+
+Java filters paired ATAC fragments and decodes compatible saved three-state models, including peak refinement. The original MACS3 3.0.3 hmmratac executable trains and applies Gaussian or Poisson models. The 3.0.3 refinement omits its last eligible open region before scoring. Native track-peaks thresholds a supplied bedGraph and was compared with 129 MACS3 3.1.0 bdgpeakcall runs. Windows alignment-based callpeak validation failed. Its runtime limits are recorded in MACS_RUNTIME_STATUS.md. P023 names the MACS3 3.0.3 hmmratac subcommand for RPE1 and Jurkat accessibility peaks. This label shares the MACS family. The standalone Java HMMRATAC program has no paper attribution here. P023 reports MACS3 3.0.3 duplicate filtering and hmmratac narrow-peak calling. At software qualification, both the RPE1 and Jurkat reconstructions are pending. The independent software benchmarks used publicly available yeast data. The authors did not deposit their called peaks or fully specify the model settings, so historical peak reproduction is unverified. PAPERS.md tracks the two human reconstructions separately.
+
+**Warnings and required actions**
+
+Install MACS3 3.0.3 in a private Python environment or supply --macs3. Supply paired BAMs or three-column MACS fragment intervals on the matching assembly. Inspect WARNINGS.md, cutoff diagnostics and model convergence. SKIP3 identifies missing software or input. FAIL2 identifies invalid data or an unsuccessful fit.
+
+[Command and comparison results](../../literature/macs3-hmmratac/PAPERS.md)
+
+---
+
 # biobambam adapter clipping and PCR duplicate marking
 
 250 papers · 601 named tools · 412 validated families (162 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 167 missing labels.

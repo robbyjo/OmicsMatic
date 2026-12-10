@@ -1552,7 +1552,7 @@
       "tool_id": "macs",
       "evidence_paragraph_sha256": "5f0d5f51a732f50c13a5cc691a1ef600519252540110e9d0a67c219ddfa356b7",
       "use_summary": "Filtered ATAC duplicates with MACS3 3.0.3 and used its hmmratac program to call narrow peaks for RPE1 and Jurkat. Separately reused MACS2 -log10(q) peak strengths in distance-decayed transcription-factor-to-gene regulation scores.",
-      "implementation_scope_note": "MACS3 callpeak scientific validation failed on the private Windows runtime (access violation); the project adapter remains missing. Use a supported, scientifically validated runtime or skip affected analyses. Old-version and whole-pipeline equivalence is not established. HMMRATAC is a distinct model, not callpeak. Duplicate filtering and the later distance-decay scoring scheme remain separate.",
+      "implementation_scope_note": "P023 reports MACS3 3.0.3 duplicate filtering and hmmratac narrow-peak calling. At software qualification, both the RPE1 and Jurkat reconstructions are pending. The independent software benchmarks used publicly available yeast data. The authors did not deposit their called peaks or fully specify the model settings, so historical peak reproduction is unverified. PAPERS.md tracks the two human reconstructions separately. Separately reused MACS2 -log10(q) peak strengths and distance-decay scoring are a distinct P023 operation.",
       "version_reported_near_name": "3.0.3",
       "supporting_evidence": [
         {
@@ -1560,7 +1560,12 @@
           "section": "Methods / Estimation of gene-regulatory effects from Perturb-seq / Enrichment of transcription factor-binding sites.",
           "paragraph_sha256": "2f6bdca79ca0da6266c2d909633f429cee4d1bac41fbb22dfdf25dd1ae03adbd"
         }
-      ]
+      ],
+      "source_role_qualification": {
+        "review": "docs/literature/macs3-hmmratac/STUDY-SOURCE-ROLES.json",
+        "family": "macs",
+        "standalone_java_used": false
+      }
     },
     {
       "pmcid": "PMC11754113",
@@ -1916,8 +1921,13 @@
       "tool_id": "hmmratac",
       "evidence_paragraph_sha256": "5f0d5f51a732f50c13a5cc691a1ef600519252540110e9d0a67c219ddfa356b7",
       "use_summary": "Used MACS3 3.0.3 hmmratac to call ATAC narrow peaks for RPE1/Jurkat after preprocessing and duplicate filtering.",
-      "implementation_scope_note": "This embedded HMM caller is distinct from MACS callpeak and original standalone HMMRATAC; its model/pipeline remains missing.",
-      "version_reported_near_name": "3.0.3"
+      "implementation_scope_note": "P023 names the MACS3 3.0.3 hmmratac subcommand for RPE1 and Jurkat accessibility peaks. This label shares the MACS family. The standalone Java HMMRATAC program has no paper attribution here. P023 reports MACS3 3.0.3 duplicate filtering and hmmratac narrow-peak calling. At software qualification, both the RPE1 and Jurkat reconstructions are pending. The independent software benchmarks used publicly available yeast data. The authors did not deposit their called peaks or fully specify the model settings, so historical peak reproduction is unverified. PAPERS.md tracks the two human reconstructions separately.",
+      "version_reported_near_name": "3.0.3",
+      "source_role_qualification": {
+        "review": "docs/literature/macs3-hmmratac/STUDY-SOURCE-ROLES.json",
+        "family": "macs",
+        "standalone_java_used": false
+      }
     },
     {
       "pmcid": "PMC11798873",

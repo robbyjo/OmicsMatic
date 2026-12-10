@@ -5113,8 +5113,8 @@
     "pattern": "(?<![A-Za-z0-9_])(?:MACS(?:2|3))(?![A-Za-z0-9_])",
     "role": "Chromatin peak calling",
     "current_coverage": "native-subset-validated",
-    "existing_source": "src/main/java/org/jlinalg/genetics/ThresholdPeaks.java",
-    "coverage_note": "Native track-peaks supplied-score threshold/gap/span and plateau-summit subset, checked against 129 actual MACS3 3.1.0 bdgpeakcall runs for positive float32 cutoffs. Explicit reference/missing/precision choices, 64-bit native bounds and actionable warnings. Alignment-based callpeak failed on Windows; HMMRATAC is unavailable. No background/PQ scoring, full old-version, zero/signed-summit or whole-pipeline equivalence",
+    "existing_source": "src/main/java/org/jlinalg/cli/Macs3Cli.java",
+    "coverage_note": "Java filters paired ATAC fragments and decodes compatible saved three-state models, including peak refinement. The original MACS3 3.0.3 hmmratac executable trains and applies Gaussian or Poisson models. The 3.0.3 refinement omits its last eligible open region before scoring. Native track-peaks thresholds a supplied bedGraph and was compared with 129 MACS3 3.1.0 bdgpeakcall runs. Windows alignment-based callpeak validation failed. Its runtime limits are recorded in MACS_RUNTIME_STATUS.md.",
     "paper_count": 32,
     "papers": [
       "P003",
@@ -5151,18 +5151,41 @@
       "P223"
     ],
     "implementation_status": "native-subset-validated",
-    "implementation_source": "src/main/java/org/jlinalg/genetics/ThresholdPeaks.java",
-    "implementation_scope": "Native track-peaks supplied-score threshold/gap/span and plateau-summit subset, checked against 129 actual MACS3 3.1.0 bdgpeakcall runs for positive float32 cutoffs. Explicit reference/missing/precision choices, 64-bit native bounds and actionable warnings. Alignment-based callpeak failed on Windows; HMMRATAC is unavailable. No background/PQ scoring, full old-version, zero/signed-summit or whole-pipeline equivalence",
-    "validation_note": "Native Java track-peaks passed 129 real upstream bdgpeakcall geometry/summit references plus independent API/packaged boundary, zero-fill, empty-result, precision and 64-bit checks. It needs no external runtime and does not fabricate P/q-values. MACS callpeak remains unavailable: the private Windows 3.1.0 known-truth fixture crashed with access violation 0xc0000005; AnnData/HDF5 import also failed. The native-subset badge does not validate those failed programs or a MACS external adapter. Native Java genomic-signal means/state enrichment are also available for supplied tracks. See TRACK_PEAK_WORKFLOWS.md and MACS_RUNTIME_STATUS.md.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Macs3Cli.java",
+    "implementation_scope": "Java filters paired ATAC fragments and decodes compatible saved three-state models, including peak refinement. The original MACS3 3.0.3 hmmratac executable trains and applies Gaussian or Poisson models. The 3.0.3 refinement omits its last eligible open region before scoring. Native track-peaks thresholds a supplied bedGraph and was compared with 129 MACS3 3.1.0 bdgpeakcall runs. Windows alignment-based callpeak validation failed. Its runtime limits are recorded in MACS_RUNTIME_STATUS.md.",
+    "validation_note": "Java filters paired ATAC fragments and decodes compatible saved three-state models, including peak refinement. The original MACS3 3.0.3 hmmratac executable trains and applies Gaussian or Poisson models. The 3.0.3 refinement omits its last eligible open region before scoring. Native track-peaks thresholds a supplied bedGraph and was compared with 129 MACS3 3.1.0 bdgpeakcall runs. Windows alignment-based callpeak validation failed. Its runtime limits are recorded in MACS_RUNTIME_STATUS.md. P023 reports MACS3 3.0.3 duplicate filtering and hmmratac narrow-peak calling. At software qualification, both the RPE1 and Jurkat reconstructions are pending. The independent software benchmarks used publicly available yeast data. The authors did not deposit their called peaks or fully specify the model settings, so historical peak reproduction is unverified. PAPERS.md tracks the two human reconstructions separately.",
     "native_helper_source": "src/main/java/org/jlinalg/genetics/BedGraphSignals.java",
     "engine_status": {
       "native_track_peaks": "native-subset-validated",
       "alignment_callpeak": "scientific-runtime-validation-failed-on-windows",
-      "hmmratac": "dependency-unavailable-on-windows"
+      "hmmratac": "MACS3 3.0.3 original executable validated on Linux",
+      "hmmratac_decode": "native saved-model inference and peak refinement",
+      "filterdup": "native paired-end fragment duplicate filtering"
     },
     "superseded_coverage_notes": [
-      "No equivalent workflow identified in the current source inventory."
-    ]
+      "No equivalent workflow identified in the current source inventory.",
+      "Native track-peaks supplied-score threshold/gap/span and plateau-summit subset, checked against 129 actual MACS3 3.1.0 bdgpeakcall runs for positive float32 cutoffs. Explicit reference/missing/precision choices, 64-bit native bounds and actionable warnings. Alignment-based callpeak failed on Windows; HMMRATAC is unavailable. No background/PQ scoring, full old-version, zero/signed-summit or whole-pipeline equivalence"
+    ],
+    "historical_validation_notes": [
+      "Native Java track-peaks passed 129 real upstream bdgpeakcall geometry/summit references plus independent API/packaged boundary, zero-fill, empty-result, precision and 64-bit checks. It needs no external runtime and does not fabricate P/q-values. MACS callpeak remains unavailable: the private Windows 3.1.0 known-truth fixture crashed with access violation 0xc0000005; AnnData/HDF5 import also failed. The native-subset badge does not validate those failed programs or a MACS external adapter. Native Java genomic-signal means/state enrichment are also available for supplied tracks. See TRACK_PEAK_WORKFLOWS.md and MACS_RUNTIME_STATUS.md."
+    ],
+    "prior_native_source": "src/main/java/org/jlinalg/genetics/ThresholdPeaks.java",
+    "native_commands": [
+      "track-peaks",
+      "macs3 filterdup",
+      "macs3 hmmratac-decode"
+    ],
+    "upstream_commands": [
+      "macs3 hmmratac"
+    ],
+    "public_commands": [
+      "track-peaks",
+      "macs3 filterdup",
+      "macs3 hmmratac-decode",
+      "macs3 hmmratac"
+    ],
+    "new_scoped_integration_credit": 0,
+    "current_documentation": "docs/literature/macs3-hmmratac/PAPERS.md"
   },
   {
     "id": "gatk",
@@ -38809,17 +38832,27 @@
     "name": "HMMRATAC",
     "pattern": "(?<![A-Za-z0-9_])(?:HMMRATAC)(?![A-Za-z0-9_])",
     "role": "Hidden-Markov-model ATAC peak calling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Original HMMRATAC and the MACS3 hmmratac program need version/model-specific integration; ordinary MACS callpeak is a different workflow.",
+    "current_coverage": "validated-family-alias",
+    "existing_source": "src/main/java/org/jlinalg/cli/Macs3Cli.java",
+    "coverage_note": "P023 names the MACS3 3.0.3 hmmratac subcommand for RPE1 and Jurkat accessibility peaks. This label shares the MACS family. The standalone Java HMMRATAC program has no paper attribution here.",
     "paper_count": 1,
     "papers": [
       "P023"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Original HMMRATAC and the MACS3 hmmratac program need version/model-specific integration; ordinary MACS callpeak is a different workflow.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "validated-family-alias",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Macs3Cli.java",
+    "implementation_scope": "P023 names the MACS3 3.0.3 hmmratac subcommand for RPE1 and Jurkat accessibility peaks. This label shares the MACS family. The standalone Java HMMRATAC program has no paper attribution here.",
+    "validation_note": "P023 names the MACS3 3.0.3 hmmratac subcommand for RPE1 and Jurkat accessibility peaks. This label shares the MACS family. The standalone Java HMMRATAC program has no paper attribution here. P023 reports MACS3 3.0.3 duplicate filtering and hmmratac narrow-peak calling. At software qualification, both the RPE1 and Jurkat reconstructions are pending. The independent software benchmarks used publicly available yeast data. The authors did not deposit their called peaks or fully specify the model settings, so historical peak reproduction is unverified. PAPERS.md tracks the two human reconstructions separately.",
+    "public_commands": [
+      "macs3 hmmratac",
+      "macs3 hmmratac-decode"
+    ],
+    "family_alias_of": "macs",
+    "new_scoped_integration_credit": 0,
+    "current_documentation": "docs/literature/macs3-hmmratac/PAPERS.md",
+    "superseded_coverage_notes": [
+      "Original HMMRATAC and the MACS3 hmmratac program need version/model-specific integration; ordinary MACS callpeak is a different workflow."
+    ]
   },
   {
     "id": "py-monocle",

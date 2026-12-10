@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "evidence_commit": "a3599507b82ebb968df4a172343beece9054a701",
+  "evidence_sha256": {
+    "STUDY-SOURCE-ROLES.json": "b64e0b427230649086fb03c211aba999c850fc0b1f6d921bfb89e67979e1ebce",
+    "BUILD-FINAL.json": "206af47daf007fd1e07f353c23f5b52e179f2aff6098a0ad9b3e69f645688b8f",
+    "ORIGINAL-QUALIFICATION.json": "b3585716c8716aa8b15c975d20dafbd9b646261ace940606733242ead74d7c9e",
+    "ORIGINAL-SOURCE.json": "5f1b313bb26ce5e99ad82723e8643e912020157d8343a6e14eae5efe9b1ab1a8",
+    "ORIGINAL-REFERENCES.json": "b6575ad5f155b8aef091fa0f258e71182b2b0da772133ca59ae52480e005ebab",
+    "ORIGINAL-INSTALLER.json": "2e0a08592c5aa67094e06a51f794878e90a5aa9e794062b86b5a6f06f96d0f02",
+    "FILTERDUP-QUALIFICATION.json": "df4895de5d18cfed3a9e8ad3de72b089c8ab1f5a621328f31f047062a42567b7",
+    "NATIVE-QUALIFICATION.json": "83949636968bdee6b69c18740934fdb78f50f70edb44679b346fd20336c33212",
+    "STUDY-REFERENCES.json": "8187e433215389bf9a1113edb1c7126f175a60af673b53cd35fcf9ab071a1c37",
+    "JURKAT-REFERENCES.json": "dd3fe86a203696e8c7c4c6e18bd66cac96f4ee83ddfcb42d34cf470a4386ee85",
+    "JURKAT-INPUTS.json": "fab0b60a0d4082ee6780895213a6eb04a072212fd11cd9e67a0efbf94298b433",
+    "STUDY-ZENODO.json": "7053f40379d58570459c24cb50d6ab16c92e2740649a82f8077ec2243eb65ca6",
+    "STUDY-SUPPLEMENTS.json": "e9a8ccf1fa808d229f63d9402b5a82393db6372cda853f418d8692838b534e6b",
+    "PAPERS.md": "def277cbdbb781b4c3b54f4e7157b36a8327529559b46bbccc01ecab68b0cdeb"
+  },
+  "package_sha256": "e3c14aaaa77312e9c33847332760fef3a8435999d83b17b030f444dc14e507f0",
+  "paper": "P023",
+  "public_commands": [
+    "track-peaks",
+    "macs3 filterdup",
+    "macs3 hmmratac-decode",
+    "macs3 hmmratac"
+  ],
+  "native_commands": [
+    "track-peaks",
+    "macs3 filterdup",
+    "macs3 hmmratac-decode"
+  ],
+  "upstream_commands": [
+    "macs3 hmmratac"
+  ],
+  "alias_commands": [
+    "macs3 hmmratac",
+    "macs3 hmmratac-decode"
+  ],
+  "release": "3.0.3",
+  "family_alias_of": "macs",
+  "qualified_family_credit": 0,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 0,
+  "prior_alias_status": "missing",
+  "current_alias_status": "validated-family-alias",
+  "prior_native_scope": "track-peaks",
+  "standalone_java_attribution": false,
+  "study_qualification": "P023 reports MACS3 3.0.3 duplicate filtering and hmmratac narrow-peak calling. At software qualification, both the RPE1 and Jurkat reconstructions are pending. The independent software benchmarks used publicly available yeast data. The authors did not deposit their called peaks or fully specify the model settings, so historical peak reproduction is unverified. PAPERS.md tracks the two human reconstructions separately.",
+  "study_reconstruction_at_admission": {
+    "RPE1": "pending",
+    "Jurkat": "pending"
+  },
+  "authors_exact_peaks_available": false,
+  "historical_peak_reproduction_verified": false,
+  "human_results_family_credit": 0,
+  "human_results_followup": {
+    "RPE1": "docs/literature/macs3-hmmratac/STUDY-RESULTS.json",
+    "Jurkat": "docs/literature/macs3-hmmratac/JURKAT-QUALIFICATION.json"
+  },
+  "human_results_update": "Publish subsequent study receipts and update PAPERS.md independently. Catalog counts stay fixed.",
+  "previous_catalog": "44ad0b6049e28c998c61ec9d1bae3f7bf40ed305",
+  "counts": {
+    "papers": 250,
+    "named_labels": 601,
+    "provider_definitions": 642,
+    "observations": 3077,
+    "reviewed_uses": 3077,
+    "pending_uses": 0,
+    "scoped_families": 412,
+    "native": 162,
+    "upstream": 250,
+    "missing_labels": 166,
+    "whole_goal_complete": false
+  },
+  "aliases": 9,
+  "source_sha256": "5f0d5f51a732f50c13a5cc691a1ef600519252540110e9d0a67c219ddfa356b7",
+  "next_priority": "bamscale",
+  "unchanged_other_MACS_roles": 31
+}
