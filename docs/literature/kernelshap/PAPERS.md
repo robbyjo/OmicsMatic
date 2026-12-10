@@ -2,6 +2,10 @@
 
 P191 used kernelshap to explain six fitted All of Us disease models. The authors released their code, model coefficients and aggregate figures. Participant-level training data, held-out design matrices and individual SHAP values require controlled-tier access. Those inputs determine the backgrounds and explanations in the published figures. [Article](https://doi.org/10.1016/j.ajhg.2026.05.014) · [Author notebook at the verified commit](https://github.com/asgarilab/SDoH-GeneticRisk-Biobank-MCA/blob/1067e192b0fb6182ec2f8f58bf1eb282e0090cfb/h_analysis_of_survey_data_and_regressions.ipynb) · [Table S4](https://pmc-oa-opendata.s3.amazonaws.com/PMC13384252.2/mmc2.xlsx)
 
+Run `kernelshap explain` with public coefficients, or `kernelshap explain-original` with a fitted R model. Use `kernelshap summarize` to calculate signed group importance. [Native commands and input formats](NATIVE.md) · [Original R setup and recovery](ORIGINAL.md) · [Grouped and stratified summaries](SUMMARY.md)
+
+**Check convergence and prediction scale before interpreting rankings.** The original R adapter records a missing runtime or model dependency as SKIP3. Restore the dependency named in the warning. A singular sampled design produces FAIL2. See the run's `WARNINGS.md` before retrying in a new output directory.
+
 ## How the authors calculated importance
 
 Cell 118 split the cohort 80/20 by sex with seed 42. The paper gives 171,614 as the whole-genome cohort size. Disease-specific complete-case and eligibility filters determine the samples available to each model. The authors fitted binomial elastic-net models using fivefold cross-validation for AUC across 11 mixing parameters and 40 requested lambda values. The six full models included age, sex where applicable, the outcome-matched polygenic score, 15 genetic PCs and 20 social-determinant MCA axes. Breast and prostate cancer models omitted sex. The public workbook numbers the axes 1–20; the notebook variable names start at 0. The notebook records R 4.5.0, glmnet 4.1-8, dplyr 1.2.0 and kernelshap 0.9.1.
