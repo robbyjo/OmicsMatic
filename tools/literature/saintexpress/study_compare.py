@@ -100,7 +100,19 @@ def audit(stage):
         for field in ["Spec","SpecSum","AvgSpec","NumReplicates","ctrlCounts","FoldChange"]:
             assert results[group+"-omit"]["fields"][field]["disagreements"]==0
     assert [results[g+'-omit']['threshold']['disagreements'] for g in ['T1','T2','pooled']]==[16,4,94]
-    return dict(status="MEASURED",version="3.6.1",inputs="Anonymous reconstructions of journal Supplementary Table 4",
+    def selected_proteins(rows):
+        by={b:{p for (group,p),r in rows.items() if group==b and float(r["BFDR"])<=.05} for b in ("T1","T2")}
+        return by, by["T1"]|by["T2"]
+    def union_summary(by,ids):
+        return {"unique":len(ids),"both_conditions":len(by["T1"] & by["T2"]),
+                "T1_only":len(by["T1"]-by["T2"]),"T2_only":len(by["T2"]-by["T1"])}
+    published,recorded=selected_proteins(source)
+    matched,rerun=selected_proteins(table(stage/"direct/T1-omit/list.txt")|table(stage/"direct/T2-omit/list.txt"))
+    figure=dict(rule="Figure 5a says enrichment over IgG in at least one condition at BFDR <= 0.05 with three donors.",
+                published=union_summary(published,recorded),direct_matched=union_summary(matched,rerun),
+                shared_unique=len(recorded&rerun),published_only=len(recorded-rerun),direct_only=len(rerun-recorded),
+                scope="These are unique anonymous table protein IDs. The diagram's node set and layout were not provided as machine-readable edge data.")
+    return dict(status="MEASURED",version="3.6.1",figure5a_union=figure,inputs="Anonymous reconstructions of journal Supplementary Table 4",
                 public_rows=len(source),unique_prey=len({p for b,p in source}),published_replicates=3,published_controls=3,
                 matched_figure_rule="BFDR <= 0.05",cases=results,rounding_bounds=summaries,
                 limits="These condition-wide tests assess the displayed published row universe. The original run command, complete input universe and any prepublication filtering are unavailable.")
@@ -110,8 +122,12 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--stage",type=Path,required=True)
     cli.add_argument("--out",type=Path,required=True)
+    cli.add_argument("--figure",action="store_true",help="Write the separate Figure 5a union comparison.")
     a=cli.parse_args()
     result=audit(a.stage)
+    figure=result.pop("figure5a_union")
+    if a.figure:
+        result=dict(status="MEASURED",source="P032 Figure 5a and Supplementary Table 4",**figure)
     with a.out.open("x") as f:
         json.dump(result,f,indent=2,allow_nan=False)
         f.write("\n")

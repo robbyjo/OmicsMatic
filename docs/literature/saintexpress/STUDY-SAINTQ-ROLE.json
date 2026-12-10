@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "frozen_papers": 250,
+  "search_patterns": {
+    "quantitative_name": "(?<![A-Za-z0-9])SAINT[\\s_-]*q(?:uant(?:itative)?)?(?![A-Za-z])",
+    "method_reference_doi": "10\\.1002/pmic\\.201500499",
+    "method_reference_title": "scoring protein[\\s\u2013-]+protein interactions in affinity purification",
+    "expanded_family_name": "significance analysis of (?:parallel |the )?interactome"
+  },
+  "all_xml_hits": {
+    "P029": {
+      "pmcid": "PMC7618714",
+      "doi": "10.1038/s41586-025-09834-x",
+      "xml_sha256": "e4a97689207af74f04de28e08e53fd28f02f5589e0be6aa1fc53d12589ae281d",
+      "matched_terms": [
+        "quantitative_name",
+        "method_reference_doi",
+        "method_reference_title",
+        "expanded_family_name"
+      ],
+      "body": [
+        {
+          "section": "Methods / Sample processing for Mass Spectrometry (MS) analysis",
+          "paragraph": 55,
+          "sha256": "b0474843f6a2fae84d0ac82415507ce41a1fb6f71a1c4eb677a56985162148a2",
+          "matched_terms": [
+            "quantitative_name",
+            "expanded_family_name"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "R80",
+          "text_sha256": "923e26b6d548f71464be0f820cc94ae56b13889619810eaba9da6ca94ad1c3af",
+          "matched_terms": [
+            "quantitative_name",
+            "method_reference_doi",
+            "method_reference_title"
+          ]
+        }
+      ]
+    },
+    "P032": {
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+      "matched_terms": [
+        "expanded_family_name"
+      ],
+      "body": [],
+      "references": [
+        {
+          "id": "CR63",
+          "text_sha256": "0b538e2dbd475bc529f0aa11046193a18d28d60e36175466f7911b3ecfee3a90",
+          "matched_terms": [
+            "expanded_family_name"
+          ]
+        }
+      ]
+    }
+  },
+  "primary": {
+    "paper_id": "P029",
+    "pmcid": "PMC7618714",
+    "doi": "10.1038/s41586-025-09834-x",
+    "xml_sha256": "e4a97689207af74f04de28e08e53fd28f02f5589e0be6aa1fc53d12589ae281d",
+    "section": "Methods / Sample processing for Mass Spectrometry (MS) analysis",
+    "paragraph": 55,
+    "sha256": "b0474843f6a2fae84d0ac82415507ce41a1fb6f71a1c4eb677a56985162148a2",
+    "matched_text": "SAINTq",
+    "verbatim_excerpts": [
+      "quantifications of peptide fragments was used with Significance Analysis of INTeractome (SAINTq)",
+      "filtered and formatted for SAINTq analysis"
+    ],
+    "version_reported": null,
+    "role": "Scores interactions from DIA-NN peptide-fragment quantifications, comparing a control with a bait sample. The separately reported follow-on comparison uses maxLFQ intensities and corrected t tests.",
+    "reported_selection": "BFDR < 0.0025 (n=194 as reported); source attribution only."
+  },
+  "reference": {
+    "locator": "P029 reference 80",
+    "doi": "10.1002/pmic.201500499",
+    "year": 2016,
+    "title": "SAINTq: Scoring protein-protein interactions in affinity purification - mass spectrometry experiments with fragment or peptide intensity data.",
+    "url": "https://doi.org/10.1002/pmic.201500499"
+  },
+  "distinct_source_uses": 1,
+  "other_name_or_citation_only_papers": [],
+  "existing_at_revision": {
+    "commit": "4b37006cd036dbfdc1c8c152e69283cd9449cbaf",
+    "papers_json_sha256": "9a847bb4ecdf360e47daf646abb4ff5e32281fd7e795d4feed912526eaf91f4f",
+    "inventory_json_sha256": "3374e3d1caf00ce4ed85ffed0e7043f66d01b33321d0cd8b95d486077b54dc02",
+    "saintexpress": {
+      "name": "SAINTexpress",
+      "papers": [
+        "P032"
+      ],
+      "scope": "P032 spectral-count scoring."
+    },
+    "diann": {
+      "name": "DIA-NN",
+      "paper_id": "P029",
+      "paragraph": 55,
+      "sha256": "b0474843f6a2fae84d0ac82415507ce41a1fb6f71a1c4eb677a56985162148a2",
+      "scope": "Upstream fragment quantification."
+    },
+    "saintq_has_own_label": false,
+    "another_tool_represents_same_scoring": false
+  },
+  "scope": "No SAINTq runtime, numerical result or implementation credit is claimed by the P032 SAINTexpress work."
+}
