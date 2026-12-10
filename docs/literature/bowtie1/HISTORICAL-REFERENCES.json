@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "scope": "Public reference chromosome and upstream historical source",
+  "objects": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bowtie1/P124-reference-v1/bowtie-85fad1d77775e773611c3d16f3d1fb527c32f4b7.tar.gz",
+      "generation": "1796885599569261",
+      "local": "source.tar.gz",
+      "file": "source.tar.gz",
+      "bytes": 7813651,
+      "sha256": "75116a703b51cb9b038eb15a6ebf2096bff9f8724c2a64207d0267c196a30d91",
+      "source": "https://codeload.github.com/BenLangmead/bowtie/tar.gz/85fad1d77775e773611c3d16f3d1fb527c32f4b7",
+      "attribution": "Bowtie 1.0.0 upstream source archive with its Artistic License.",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/bowtie1/P124-reference-v1/bowtie-85fad1d77775e773611c3d16f3d1fb527c32f4b7.tar.gz#1796885599569261",
+        "source.tar.gz"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bowtie1/P124-reference-v1/chr22.fa.gz",
+      "generation": "1796885600174855",
+      "local": "chr22.fa.gz",
+      "file": "chr22.fa.gz",
+      "bytes": 12255678,
+      "sha256": "05f9d97d6fbfd08a44ca45b50837ca2ae9c471f35ba79dffec04d2cb5eaaf695",
+      "source": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/chromosomes/chr22.fa.gz",
+      "attribution": "UCSC hg38 public chromosome 22, GenBank GRCh38.",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/bowtie1/P124-reference-v1/chr22.fa.gz#1796885600174855",
+        "chr22.fa.gz"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bowtie1/P124-reference-v1/hg38-chromosomes-md5sum.txt",
+      "generation": "1796885600622239",
+      "local": "md5sum.txt",
+      "file": "md5sum.txt",
+      "bytes": 26851,
+      "sha256": "26b936ef7d4dc6a3d23f15743fb9657e671289a8643baa2522a3d235391698ef",
+      "source": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/chromosomes/md5sum.txt",
+      "attribution": "UCSC chromosome assembly checksums.",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/bowtie1/P124-reference-v1/hg38-chromosomes-md5sum.txt#1796885600622239",
+        "md5sum.txt"
+      ]
+    }
+  ]
+}

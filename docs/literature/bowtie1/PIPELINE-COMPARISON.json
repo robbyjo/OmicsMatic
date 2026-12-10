@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "jar_sha256": "4f7385fbee747158ac9c2bc2912e37d44c338e8def3405f8716d15307f0c75e8",
+  "cases": [
+    {
+      "case": "mixed",
+      "read_accounting": {
+        "input_reads": 6,
+        "rrna_aligned": 1,
+        "after_rrna": 5,
+        "transcript_unique_best": 2,
+        "transcript_multiple_best": 1,
+        "transcript_unaligned": 2
+      },
+      "sorted_sam_and_side_reads_match": true,
+      "bam_records_match": true,
+      "raw_fastq_sha256": "2e1d3b67b99845efc50b5a6df36ee7af0ce37605118ccac8af223b10f552b8e7"
+    },
+    {
+      "case": "all_rrna",
+      "read_accounting": {
+        "input_reads": 1,
+        "rrna_aligned": 1,
+        "after_rrna": 0,
+        "transcript_unique_best": 0,
+        "transcript_multiple_best": 0,
+        "transcript_unaligned": 0
+      },
+      "sorted_sam_and_side_reads_match": true,
+      "bam_records_match": true,
+      "raw_fastq_sha256": "35fadc89bb4e41d31cb6adf1bbae3815bdf184e10b9c38feff7d1d5b1c86b4e0"
+    },
+    {
+      "case": "zero_input",
+      "read_accounting": {
+        "input_reads": 0,
+        "rrna_aligned": 0,
+        "after_rrna": 0,
+        "transcript_unique_best": 0,
+        "transcript_multiple_best": 0,
+        "transcript_unaligned": 0
+      },
+      "sorted_sam_and_side_reads_match": true,
+      "bam_records_match": true,
+      "raw_fastq_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "no_unique",
+      "read_accounting": {
+        "input_reads": 2,
+        "rrna_aligned": 0,
+        "after_rrna": 2,
+        "transcript_unique_best": 0,
+        "transcript_multiple_best": 1,
+        "transcript_unaligned": 1
+      },
+      "sorted_sam_and_side_reads_match": true,
+      "bam_records_match": true,
+      "raw_fastq_sha256": "8d7d24a12544f4b0524d299a21247bc09b73d06dcfac1d2fa153022ac9b7bab4"
+    }
+  ],
+  "expected_skip": {
+    "cause": "missing transcript index after completed depletion",
+    "exit_code": 3,
+    "partial_results": false
+  }
+}

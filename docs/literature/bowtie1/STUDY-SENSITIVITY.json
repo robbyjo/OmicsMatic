@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "design": "First 100,000 complete reads of SRR28617935 after identical historical trimming and the disclosed 15-nt floor. Transcript parameters held fixed.",
+  "input_sha256": "4d5996f1991385240e495a101281d051692a1c38bc01327c083c7c33ce495004",
+  "jar_sha256": "4f7385fbee747158ac9c2bc2912e37d44c338e8def3405f8716d15307f0c75e8",
+  "cases": [
+    {
+      "rrna_mismatches": 0,
+      "additional_rrna_reads_over_preceding_limit": 73347,
+      "counts": {
+        "input_reads": 100000,
+        "rrna_aligned": 73347,
+        "after_rrna": 26653,
+        "transcript_unique_best": 12492,
+        "transcript_multiple_best": 1717,
+        "transcript_unaligned": 12444
+      },
+      "all_direct_packaged_rrna_records_equal": true
+    },
+    {
+      "rrna_mismatches": 1,
+      "additional_rrna_reads_over_preceding_limit": 3407,
+      "counts": {
+        "input_reads": 100000,
+        "rrna_aligned": 76754,
+        "after_rrna": 23246,
+        "transcript_unique_best": 12461,
+        "transcript_multiple_best": 1692,
+        "transcript_unaligned": 9093
+      },
+      "all_direct_packaged_rrna_records_equal": true
+    },
+    {
+      "rrna_mismatches": 2,
+      "additional_rrna_reads_over_preceding_limit": 234,
+      "counts": {
+        "input_reads": 100000,
+        "rrna_aligned": 76988,
+        "after_rrna": 23012,
+        "transcript_unique_best": 12448,
+        "transcript_multiple_best": 1683,
+        "transcript_unaligned": 8881
+      },
+      "all_direct_packaged_rrna_records_equal": true
+    },
+    {
+      "rrna_mismatches": 3,
+      "additional_rrna_reads_over_preceding_limit": 269,
+      "counts": {
+        "input_reads": 100000,
+        "rrna_aligned": 77257,
+        "after_rrna": 22743,
+        "transcript_unique_best": 12411,
+        "transcript_multiple_best": 1651,
+        "transcript_unaligned": 8681
+      },
+      "all_direct_packaged_rrna_records_equal": true
+    }
+  ],
+  "interpretation": "The paper omitted the rRNA mismatch setting. Increasing the threshold changes which authentic study reads reach transcript alignment."
+}
