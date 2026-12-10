@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "stage": "/tmp/omicsmatic-fame-native-20261210",
+  "removed_entries": [
+    ".owner",
+    "__pycache__",
+    "controlled",
+    "final-controls",
+    "native_reference.R",
+    "packaged",
+    "qualify_native.py",
+    "trace_vectors",
+    "trace_vectors.cpp"
+  ],
+  "source_commit": "c7ba455432f1d98bb51c1ebceb76f11ea3d79b4d",
+  "catalog_commit": "cf1c134fdc3c2159654c4aff27beea8fe8105afb",
+  "removed_regular_files": 128,
+  "removed_directories": 16,
+  "logical_bytes_regular_files": 263680,
+  "allocated_bytes_all_entries": 749568,
+  "free_bytes_before": 1112281677824,
+  "free_bytes_after": 1112282411008,
+  "free_bytes_change": 733184,
+  "measured_at_utc": "2026-12-10T15:35:21Z",
+  "concurrent_scientific_jobs": "The two RPE1 HMM jobs continued on this host and their writes can affect measured free space.",
+  "guards": [
+    "The authorized stage and marker matched; entries comprised regular files and directories with no links, mounts or nested Git checkout.",
+    "Two inventories, including timestamps and inodes, matched. Process cwd, file descriptors, maps and path arguments were checked with host user permissions.",
+    "The package and direct numerical inputs were released by the study and original teams."
+  ],
+  "source_sha256": {
+    "trace_vectors.cpp": "b3e0cb55809aa59b28c161c3f675c794400c01d29a7fb79eedbd65987c40e8e1",
+    "qualify_native.py": "8566a48bf41b6226b18ace2b7912b54e5ecea074b5e8ec1d760ea3d06f443f24",
+    "native_reference.R": "7b91a2294cb6a3d44c681448eb6ff6b963630f525a5f4e11127897a9a22417d9"
+  },
+  "qualification_sha256": "13b767144ece99e4975159e3e067d033c68c8f975a611581bc540796c896ac9c",
+  "recovery": "Regenerate the synthetic 96-person input and its run matrices with tools/literature/fame/qualify_native.py, native_reference.R and tools/literature/sme/trace_vectors.cpp at the source commit. Both original FAME editions have complete generation-pinned source restores in docs/literature/fame/ORIGINAL-REFERENCES.json. The retained NATIVE-QUALIFICATION.json binds all ten scientific comparisons."
+}
