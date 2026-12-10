@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "engine": "SAINTexpress-spc",
+  "version": "3.6.1",
+  "archive_sha256": "5b14c10620194b76712a3d2be53b48ea9c5f526d37f58b6f7f4a1cf1e9f793bd",
+  "binary_sha256": "bff7530721c983d3a14123dc8b5d38b697026485f6e9a3da8d9fed27d9953b2b",
+  "jar_sha256": "94a32523b9f68d5ca176787a53ed5dfb9f10a9d605001d0f409a488c8c687c3f",
+  "fixture": "Author-supplied AP-MS TIP49 with 35 test and nine virtual negative-control runs",
+  "example_input_sha256": {
+    "bait.dat": "87186f98568504253bb150cf32452aec546904973e0cb1c27ccbbf3183ab8042",
+    "inter.dat": "078683ad8407ad50179cda8f1f8300183f62a16a5eb71987f63f110730f74dbc",
+    "prey.dat": "e57f9a0e48e7c1f8cfdd4a0997f6983a40f5f83e14c618dfe8dc8481ce88f04e"
+  },
+  "cases": {
+    "default": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 519357,
+      "sha256": "952634ec814864980f094c31224033e68a77a3d26f105317bc0d1a4b1dd45652",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1666,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0
+    },
+    "target-top1": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 519357,
+      "sha256": "23f1b60b3956c3cae203c9e05f29b06791e811ee0f0d681034dec0c04fcee620",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 2821,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0,
+      "differing_rows_from_default": 4038
+    },
+    "control-top2": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 521310,
+      "sha256": "4158776892fb95eaeb7d701f5afd4272e8a2641ac34a5441a32b0f54fd617d1a",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1191,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0,
+      "differing_rows_from_default": 5521
+    },
+    "frequency-0.15": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 519357,
+      "sha256": "952634ec814864980f094c31224033e68a77a3d26f105317bc0d1a4b1dd45652",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1666,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0,
+      "differing_rows_from_default": 0
+    },
+    "combined": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 520887,
+      "sha256": "fd1ee8e227fd6656f7869e829dec7fb89a9aa1db3e1092f90819265e730bd735",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1292,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0,
+      "differing_rows_from_default": 5521
+    },
+    "known-terms": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 592312,
+      "sha256": "bdf441bda1ddad9d579f8cdef877525f96e588077b5f125a233fddc503f2c016",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1666,
+      "nonempty_boosted_by": 3379,
+      "topo_avgp_changed": 1119,
+      "differing_rows_from_default": 5521
+    },
+    "known-terms-f015": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 592312,
+      "sha256": "bdf441bda1ddad9d579f8cdef877525f96e588077b5f125a233fddc503f2c016",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1666,
+      "nonempty_boosted_by": 3379,
+      "topo_avgp_changed": 1119,
+      "differing_rows_from_default": 5521,
+      "differing_rows_from_default_frequency_with_same_topology": 0
+    },
+    "controlled": {
+      "rows": 4,
+      "columns": 17,
+      "bytes": 438,
+      "sha256": "d9dfae664be0df5f1760733c25953f06a2a16741e70fc7206ef09347d5d4b372",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 4,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0
+    }
+  },
+  "negative_controls": {
+    "unavailable-engine": {
+      "exit": 3,
+      "warning": true,
+      "scores_absent": true
+    },
+    "intensity-engine": {
+      "exit": 3,
+      "warning": true,
+      "scores_absent": true
+    },
+    "zero-frequency": {
+      "exit": 2,
+      "warning": true,
+      "scores_absent": true
+    },
+    "unit-frequency": {
+      "exit": 2,
+      "warning": true,
+      "scores_absent": true
+    },
+    "zero-targets": {
+      "exit": 2,
+      "warning": true,
+      "scores_absent": true
+    },
+    "negative-controls": {
+      "exit": 2,
+      "warning": true,
+      "scores_absent": true
+    },
+    "malformed-topology": {
+      "exit": 2,
+      "warning": true,
+      "scores_absent": true
+    }
+  },
+  "direct_invalid_frequency": {
+    "exit": 0,
+    "scores_absent": true
+  }
+}

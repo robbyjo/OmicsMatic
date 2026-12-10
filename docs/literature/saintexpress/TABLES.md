@@ -22,4 +22,6 @@ Use a new directory for each output. The tab-separated inputs have these layouts
 
 **Selection uses the precision in the supplied table.** An original BFDR printed as `0.05` passes at 0.05. `selected.tsv` preserves every field and the original row order. `summary.tsv` gives the number tested, selected and exactly at threshold for each bait. This command also accepts header-only tables. A well-formed table can produce zero selections.
 
+The release example contains 44 runs, 1,207 preys and 7,855 observed counts. Reordering the matrix columns and joining by run ID preserved every observation. The original engine returned the same 17 fields for all 5,521 bait–prey pairs after conversion. At BFDR ≤ 0.05 the selector kept 1,666 rows, including 49 exactly at the cutoff. [Executable comparison](TABLE-QUALIFICATION.json)
+
 **SKIP3** identifies a missing input or runtime. Restore the indicated file or configure the original executable. **FAIL2** identifies malformed input or a failed analysis. Read the run’s `WARNINGS.md`, correct the reported field and retry in a new directory. [Original installation and diagnostic guide](ORIGINAL.md)

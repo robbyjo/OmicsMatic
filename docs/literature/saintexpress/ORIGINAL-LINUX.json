@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "platform": "Linux-6.17.0-1010-gcp-x86_64-with-glibc2.39",
+  "engine": "SAINTexpress-spc",
+  "version": "3.6.1",
+  "archive_sha256": "5b14c10620194b76712a3d2be53b48ea9c5f526d37f58b6f7f4a1cf1e9f793bd",
+  "binary_sha256": "03b0d5c929bf9634c29fba2d25f13a89c9a7531a3d78e31c7066d4f78fe349a0",
+  "jar_sha256": "94a32523b9f68d5ca176787a53ed5dfb9f10a9d605001d0f409a488c8c687c3f",
+  "fixture": "Author-supplied AP-MS TIP49 with 35 test and nine virtual negative-control runs",
+  "example_input_sha256": {
+    "bait.dat": "87186f98568504253bb150cf32452aec546904973e0cb1c27ccbbf3183ab8042",
+    "inter.dat": "078683ad8407ad50179cda8f1f8300183f62a16a5eb71987f63f110730f74dbc",
+    "prey.dat": "e57f9a0e48e7c1f8cfdd4a0997f6983a40f5f83e14c618dfe8dc8481ce88f04e"
+  },
+  "cases": {
+    "default": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 513835,
+      "sha256": "309c649cbc9ecd369c8dbdc48d7c6693f49d031f0acfa744e2c74ae4a71d243e",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1666,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0
+    },
+    "target-top1": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 513835,
+      "sha256": "d0346a5fc27842cc134f03ea915b4dd99c71cde2a3d954650a90b9a6af636367",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 2821,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0,
+      "differing_rows_from_default": 4038
+    },
+    "control-top2": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 515788,
+      "sha256": "0ba2e58157ae465bada48be89ce2d1c51b16b2d9d1c2d994cbb81b81c422e869",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1191,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0,
+      "differing_rows_from_default": 5521
+    },
+    "frequency-0.15": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 513835,
+      "sha256": "309c649cbc9ecd369c8dbdc48d7c6693f49d031f0acfa744e2c74ae4a71d243e",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1666,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0,
+      "differing_rows_from_default": 0
+    },
+    "combined": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 515365,
+      "sha256": "e925501b4f935c01559c8384459d24d0c67fabf7ac18a909a9c316317337f54f",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1292,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0,
+      "differing_rows_from_default": 5521
+    },
+    "known-terms": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 586790,
+      "sha256": "da9dc2806c61e44aa452c09b849c758531a50c5c44bae6e8b2058b6d914e4f93",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1666,
+      "nonempty_boosted_by": 3379,
+      "topo_avgp_changed": 1119,
+      "differing_rows_from_default": 5521
+    },
+    "known-terms-f015": {
+      "rows": 5521,
+      "columns": 17,
+      "bytes": 586790,
+      "sha256": "da9dc2806c61e44aa452c09b849c758531a50c5c44bae6e8b2058b6d914e4f93",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 1666,
+      "nonempty_boosted_by": 3379,
+      "topo_avgp_changed": 1119,
+      "differing_rows_from_default": 5521,
+      "differing_rows_from_default_frequency_with_same_topology": 0
+    },
+    "controlled": {
+      "rows": 4,
+      "columns": 17,
+      "bytes": 433,
+      "sha256": "d2edcab0d6abfd8732e5fba77dd9e2b219272b511fd65b59946de096e14528c4",
+      "byte_identical": true,
+      "bfdr_at_most_0_05": 4,
+      "nonempty_boosted_by": 0,
+      "topo_avgp_changed": 0
+    }
+  },
+  "negative_controls": {
+    "unavailable-engine": {
+      "exit": 3,
+      "warning": true,
+      "scores_absent": true
+    },
+    "intensity-engine": {
+      "exit": 3,
+      "warning": true,
+      "scores_absent": true
+    },
+    "zero-frequency": {
+      "exit": 2,
+      "warning": true,
+      "scores_absent": true
+    },
+    "unit-frequency": {
+      "exit": 2,
+      "warning": true,
+      "scores_absent": true
+    },
+    "zero-targets": {
+      "exit": 2,
+      "warning": true,
+      "scores_absent": true
+    },
+    "negative-controls": {
+      "exit": 2,
+      "warning": true,
+      "scores_absent": true
+    },
+    "malformed-topology": {
+      "exit": 2,
+      "warning": true,
+      "scores_absent": true
+    }
+  },
+  "direct_invalid_frequency": {
+    "exit": 0,
+    "scores_absent": true
+  }
+}
