@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "released_scientific_evidence": "6081061bfba036f32af02af6d7c96cb9864b4c96",
+  "root": "/tmp/omicsmatic-majiqtl-native-20261210",
+  "removed_top_level": [
+    ".owner",
+    "blueprint-prefix.gz.part",
+    "fdr-handoff",
+    "final",
+    "final.log",
+    "native_qualify.py",
+    "stable-native_qualify.py"
+  ],
+  "utc_before": "2026-12-10T23:37:09.871572+00:00",
+  "utc_after": "2026-12-10T23:37:13.951118+00:00",
+  "files": 22,
+  "directories": 7,
+  "symlinks": [],
+  "logical_bytes": 19069795,
+  "allocated_bytes": 19156992,
+  "free_bytes_before": 1093230485504,
+  "free_bytes_after": 1093249671168,
+  "measured_free_bytes_recovered": 19185664,
+  "checks": [
+    "Matched stage identity and exact top-level allowlist",
+    "Two identical recursive device/inode, size, block, mode, link count and mtime snapshots",
+    "No task path in observable process cwd, descriptors, maps or command line",
+    "No nested Git checkouts, filesystem mounts or external hard/symbolic links",
+    "Final output and numerical verifiers matched retained SHA-256 digests",
+    "Only the named Linux numerical stage removed"
+  ],
+  "source_recovery": {
+    "BLUEPRINT_summary": "gs://fhs-data/joehanes/omicsmatic/references/rtracklayer-liftover/P201/1bb7abbc3dad5206/mono_psi_peer_10_all_summary.txt.gz#1796942197138917",
+    "restore_prefix": [
+      "gcloud",
+      "storage",
+      "cat",
+      "-r",
+      "0-4194303",
+      "gs://fhs-data/joehanes/omicsmatic/references/rtracklayer-liftover/P201/1bb7abbc3dad5206/mono_psi_peer_10_all_summary.txt.gz#1796942197138917"
+    ],
+    "qualified_driver": "tools/literature/majiqtl/native_qualify.py",
+    "fixed_draw_seed": 190031,
+    "original_sources": "docs/literature/majiqtl/ORIGINAL-REFERENCES.json",
+    "retained_derived_table": "docs/literature/majiqtl/BLUEPRINT-CONDITIONAL-FDR.tsv",
+    "retained_derived_sha256": "db518e924db75d5561c708066f9bdb0df0b0333a594c43cf5f45e986c73f2b21"
+  },
+  "generated_software_and_source_digests": {
+    "blueprint-prefix.gz.part": "2b71c94a03554dba26fff172dfb1ac40bb2f3c78c6077e229aa4ceadecc5d76f",
+    "native_qualify.py": "295d44ae10be99ac85856bce55cab2749fb7973416d78bdebd2562fe845ed538",
+    "stable-native_qualify.py": "302fddf287baa749a3114282f953ad22a280ed98fbe400f8fff8dbc6ee127d23",
+    "final/NATIVE-QUALIFICATION.json": "6d84d6fd8e1630bd457fe3f9154ffcaa4b07735a181fe2fe6d795c18d31c493f",
+    "fdr-handoff/direct-p.tsv": "9752131b8bbe79fa5e86e6ff83d49273ae0333261f827635e88b3615a982489b",
+    "fdr-handoff/tests.tsv": "92205a8b57f27150e72c5800d47f5048497d2035f4c17414db46dda1be840e6a",
+    "fdr-handoff/draws.tsv": "27c2055aa5ef2614f0b8bc0ad2a3085d0bde8320c04783dc8b195d57ff855b1e"
+  },
+  "catalog_commit": "19a17ece49b462fe8993e751ab779a2a3e59aec8",
+  "final_qualification_sha256": "6d84d6fd8e1630bd457fe3f9154ffcaa4b07735a181fe2fe6d795c18d31c493f",
+  "main_checkout_before": {
+    "main_status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+    "entries": 310,
+    "registered_worktrees": 7,
+    "root_merge_in_progress": false
+  },
+  "main_checkout_after": {
+    "main_status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+    "entries": 310,
+    "registered_worktrees": 7,
+    "root_merge_in_progress": false
+  },
+  "preservation": "All 310 existing main checkout changes and seven registered worktrees remained intact. The deletion was confined to the private MAJIQTL native validation stage.",
+  "final_jar_sha256": "1de9c67332b55998914f6a041ce20a8ba03bba8d657aa3f60a333677de678a4a"
+}
