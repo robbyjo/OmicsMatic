@@ -32,6 +32,13 @@ final class FitHiChIPOriginal {
             return VariantScoreAnalysis.execute("fit-hichip",op,opts,out,err,(dir,manifest,warnings)->execute(opts,dir,manifest,warnings));
         } catch(IllegalArgumentException e){err.println("FAIL2. "+e.getMessage());return 2;}
     }
+    // The original awk compares formatted decimal strings. Exponent notation can select every contact.
+    static String plainFdr(double fdr) {
+        if (!(fdr > 0 && fdr <= 1)) {
+            throw new IllegalArgumentException("--fdr must be greater than zero and at most one");
+        }
+        return java.math.BigDecimal.valueOf(fdr).stripTrailingZeros().toPlainString();
+    }
     private static void add(List<String> cmd,String key,Object value){cmd.add("--"+key);cmd.add(value.toString());}
     private static void execute(Map<String,String> opts,Path dir,Map<String,Object> manifest,List<String>warnings) throws Exception {
         if(opts.containsKey("map")==opts.containsKey("contacts"))throw new IllegalArgumentException("Supply exactly one of --map or --contacts");
@@ -41,8 +48,7 @@ final class FitHiChIPOriginal {
         int lower=FollowupSupport.integer(opts,"min-distance",1000,0,Integer.MAX_VALUE);
         int upper=FollowupSupport.integer(opts,"max-distance",2000000,1,Integer.MAX_VALUE);
         if(upper<=lower)throw new IllegalArgumentException("--max-distance must exceed --min-distance");
-        double fdr=FollowupSupport.number(opts,"fdr",0.01);
-        if(!(fdr>0 && fdr<=1))throw new IllegalArgumentException("--fdr must be greater than zero and at most one");
+        String fdr=plainFdr(FollowupSupport.number(opts,"fdr",0.01));
         int type=FollowupSupport.integer(opts,"interaction-type",5,1,5);
         int merge=FollowupSupport.integer(opts,"merge",1,0,1);
         String background=opts.getOrDefault("background","loose");
@@ -70,7 +76,7 @@ final class FitHiChIPOriginal {
         for(String key:List.of("bin-dir","r-library","interact-schema"))
             if(opts.containsKey(key))add(cmd,key,Path.of(opts.get(key)).toAbsolutePath().normalize());
         add(cmd,"release",release);add(cmd,"resolution",resolution);add(cmd,"min-distance",lower);add(cmd,"max-distance",upper);
-        add(cmd,"interaction-type",type);add(cmd,"merge",merge);add(cmd,"background",background);add(cmd,"fdr",Double.toString(fdr));
+        add(cmd,"interaction-type",type);add(cmd,"merge",merge);add(cmd,"background",background);add(cmd,"fdr",fdr);
         if(!System.getProperty("os.name","").toLowerCase(Locale.ROOT).contains("linux"))throw new VariantScoreAnalysis.Unavailable("The original FitHiChIP bash/R workflow requires a Linux installation. Use the configured Linux host and rerun there");
         Path scratch=Files.createTempDirectory(Path.of("/tmp"),"omicsmatic-fithichip-");
         add(cmd,"scratch",scratch);

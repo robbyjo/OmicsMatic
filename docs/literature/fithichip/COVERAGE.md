@@ -20,7 +20,7 @@ For a tab-separated, joined pixel table, use `--interactions pixels.tsv[.gz] --c
 
 The run manifest records the raw-input checksums, bin counts, omitted chromosomes and both normalization means. The peak and coverage code is identical in tagged FitHiChIP 11.0 and the April 2024 revision. [Original coverage calculation](https://github.com/ay-lab/FitHiChIP/blob/0ea1ac21be870908c672316ffbb630189dc6fae2/src/CoverageBin.r) · [Original bias calculation](https://github.com/ay-lab/FitHiChIP/blob/0ea1ac21be870908c672316ffbb630189dc6fae2/src/BiasCalc.r)
 
-**Warnings and recovery.** Check `WARNINGS.md` when chromosomes or peaks were omitted. For a missing input or a genome with no matching cis records, `SKIP3` returns exit code 3. Restore the file or check the assembly, resolution and chromosome names. Invalid headers, negative counts, inconsistent sizes or malformed contact bins produce `FAIL2` and exit code 2. Correct the input and use a new output directory. Omit `--peaks` only when all bins should use the nonpeak denominator.
+**Warnings and recovery.** Check `WARNINGS.md` when chromosomes or peaks were omitted. If peak coordinates land outside every modeled bin, use the same coordinate origin for the peak file and contact map. For example, a locally indexed 8-Mb chr6 extract needs its mm9 offset subtracted from both peak endpoints. For a missing input or a genome with no matching cis records, `SKIP3` returns exit code 3. Restore the file or check the assembly, resolution and chromosome names. Invalid headers, negative counts, inconsistent sizes or malformed contact bins produce `FAIL2` and exit code 2. Correct the input and use a new output directory. Omit `--peaks` only when all bins should use the nonpeak denominator.
 
 ## Public-data comparison
 

@@ -66,7 +66,7 @@ final class FitHiChIPMerge {
             String first = reader.readLine();
             if (first == null) throw new IOException("Empty input; supply a headered FitHiChIP score table");
             header = first.strip().split("\\s+");
-            if (header.length < 9) throw new IOException("Expected six anchor columns, count and final P/Q fields");
+            validateHeader(header);
             String line;
             while ((line = reader.readLine()) != null) {
                 rows++;
@@ -133,6 +133,25 @@ final class FitHiChIPMerge {
         if (duplicates != 0) warnings.add("Retained the first significant row for each unordered bin pair; duplicate rows: " + duplicates);
         if (irregular != 0) warnings.add("Reconstructed uniform anchors from floor(end / resolution) for " + irregular + " non-grid rows, as in FitHiChIP. Check the supplied resolution and chromosome-end bins.");
         if (reported == 0) warnings.add("No cis interactions passed the strict Q cutoff. Check the score table, FDR and input coverage.");
+    }
+
+    private static void validateHeader(String[] header) throws IOException {
+        if (header.length < 9)
+            throw new IOException("Expected a header with six anchor columns, count and final P/Q fields");
+        int n = header.length;
+        if ("sumCC".equalsIgnoreCase(header[n - 2]) && "StrongConn".equalsIgnoreCase(header[n - 1]))
+            throw new IOException("This is an already merged loop table. Supply the original scored or significant interaction table, or score-expected's scored.tsv");
+        if (integerToken(header[1]) && integerToken(header[2]) && integerToken(header[4]) && integerToken(header[5]))
+            throw new IOException("The input starts with BEDPE data. Add a header naming the six anchor columns, count and final P/Q fields; keep the first data row");
+    }
+
+    private static boolean integerToken(String token) {
+        try {
+            Long.parseLong(token);
+            return true;
+        } catch (NumberFormatException ignored) {
+            return false;
+        }
     }
 
     private static List<List<Pixel>> components(Map<Cell,Pixel> nodes) {

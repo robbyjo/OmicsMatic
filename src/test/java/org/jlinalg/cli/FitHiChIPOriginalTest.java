@@ -12,6 +12,14 @@ class FitHiChIPOriginalTest {
     private int run(String... args) {
         try(var io=new PrintStream(new ByteArrayOutputStream())){return FitHiChIPOriginal.run("call-original",args,io,io);}
     }
+    @Test void alwaysPassesPlainPositiveDecimalsToTheOriginalFilter() {
+        assertEquals("0.01",FitHiChIPOriginal.plainFdr(0.01));
+        assertEquals("0.00001",FitHiChIPOriginal.plainFdr(1e-5));
+        assertEquals("0.00000000000000000001",FitHiChIPOriginal.plainFdr(1e-20));
+        assertEquals("1",FitHiChIPOriginal.plainFdr(1));
+        for (double value : new double[]{0,-0.1,1.1,Double.NaN,Double.POSITIVE_INFINITY})
+            assertThrows(IllegalArgumentException.class,()->FitHiChIPOriginal.plainFdr(value));
+    }
     @Test void documentsStudyAndAllForegrounds(){
         assertEquals(0,run("--help"));
         assertTrue(FitHiChIPOriginal.HELP.contains("peak/nonpeak"));

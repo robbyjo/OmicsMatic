@@ -93,6 +93,17 @@ class FitHiChIPCoverageTest {
         assertTrue(Files.readString(a.dir.resolve("WARNINGS.md")).contains("Restore"));
     }
 
+    @Test void peaksInUnshiftedGenomeCoordinatesWarnForALocusExtract() throws Exception {
+        var sizes = file("locus.sizes", "chr6\t20\n");
+        var contacts = file("locus.tsv", HEADER + "chr6\t0\t10\tchr6\t10\t20\t2\n");
+        var peaks = file("absolute.bed", "chr6\t122600000\t122601000\n");
+        var result = run("shifted", "--interactions", contacts.toString(), "--chrom-sizes", sizes.toString(),
+                "--peaks", peaks.toString());
+        assertEquals(0, result.code, result.message);
+        assertTrue(Files.readString(result.dir.resolve("WARNINGS.md")).contains("same coordinate offset"));
+        assertTrue(Files.readString(result.dir.resolve("coverage-bias.tsv")).contains("chr6\t0\t10\t2\t0\t1.0"));
+    }
+
     @Test void emptyContactsSkipAndEmptyPeakStratumPreservesZeroBias() throws Exception {
         var sizes=file("z.sizes","chr1\t10\n");
         var f=file("z.tsv",HEADER);

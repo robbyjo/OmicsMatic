@@ -29,7 +29,7 @@ final class FitHiChIPCoverage {
     private FitHiChIPCoverage() {}
 
     static int run(String[] args, PrintStream out, PrintStream err) {
-        if (args.length == 1 && FitHiChIPCli.help(args[0])) {
+        if (args.length == 0 || args.length == 1 && FitHiChIPCli.help(args[0])) {
             out.print(HELP);
             return 0;
         }
@@ -84,14 +84,15 @@ final class FitHiChIPCoverage {
             }
         }
 
-        void markPeak(long left, long right) throws IOException {
+        boolean markPeak(long left, long right) throws IOException {
             if (left < 0 || right < left || right > Integer.MAX_VALUE)
                 throw new IOException("Invalid peak interval " + left + "-" + right);
-            if (left > length) return;
+            if (left > length) return false;
             // The R peak-overlap branch uses closed IRanges with boundary=0 on both inputs.
             int first = left == 0 ? 0 : (int) ((left - 1) / width);
             int last = (int) Math.min(bins - 1L, right / width);
             peaks.set(first, last + 1);
+            return true;
         }
     }
 
@@ -199,7 +200,7 @@ final class FitHiChIPCoverage {
 
     private static void readPeaks(Path file, Map<String,Chromosome> genome, Map<String,Object> meta,
                                   List<String> warnings) throws IOException {
-        long unrecognized = 0, matched = 0;
+        long unrecognized = 0, matched = 0, overlapping = 0;
         try (var reader = FollowupSupport.textReader(file)) {
             String line;
             while ((line = reader.readLine()) != null) {
@@ -207,14 +208,16 @@ final class FitHiChIPCoverage {
                 if (f.length < 3 || !digits(f[1]) || !digits(f[2])) { unrecognized++; continue; }
                 var g = genome.get(f[0]);
                 if (g != null && g.coverage != null) {
-                    g.markPeak(Long.parseLong(f[1]), Long.parseLong(f[2]));
+                    if (g.markPeak(Long.parseLong(f[1]), Long.parseLong(f[2]))) overlapping++;
                     matched++;
                 }
             }
         }
         meta.put("peak_rows_on_processed_chromosomes", matched);
         meta.put("skipped_noncoordinate_peak_rows", unrecognized);
+        meta.put("peak_rows_overlapping_output_bins", overlapping);
         if (matched == 0) warnings.add("No peak coordinates matched a chromosome with cis contacts. Check the assembly and peak chromosome names.");
+        else if (overlapping == 0) warnings.add("All peak coordinates fall outside the modeled chromosome spans. Check the genome build and apply the same coordinate offset to peaks and contacts when using a locus extract.");
     }
 
     private static boolean digits(String value) {

@@ -54,6 +54,24 @@ class FitHiChIPNativeTest {
         assertTrue(Files.readString(dir.resolve("ring/WARNINGS.md")).contains("duplicate rows: 1"));
     }
 
+    @Test void headerlessBedpeAndAlreadyMergedInputCannotSilentlyLoseRows() throws Exception {
+        Path input = dir.resolve("custom.tsv");
+        String data = loop("chr1", 1, 4, 8, ".0001", ".001") + "\n"
+                + loop("chr1", 6, 14, 3, ".0002", ".002") + "\n";
+        Files.writeString(input, data);
+        assertEquals(2, merge(input, "headerless"));
+        assertFalse(Files.exists(dir.resolve("headerless/loops.tsv")));
+        assertTrue(Files.readString(dir.resolve("headerless/WARNINGS.md")).contains("Add a header"));
+
+        Files.writeString(input, "chromA\tleftA\trightA\tchromB\tleftB\trightB\tread_pairs\tp_nominal\tFDR\n" + data);
+        assertEquals(0, merge(input, "custom"));
+        Path merged = dir.resolve("custom/loops.tsv");
+        assertEquals(3, Files.readAllLines(merged).size());
+        assertEquals(2, merge(merged, "repeat"));
+        assertFalse(Files.exists(dir.resolve("repeat/loops.tsv")));
+        assertTrue(Files.readString(dir.resolve("repeat/WARNINGS.md")).contains("already merged"));
+    }
+
     @Test void diagonalChainsUseEightNeighborsAndInclusiveSuppressionOfTwoBins() throws Exception {
         var lines = new ArrayList<>(List.of(BED + "\tP\tQ"));
         for (int i = 1; i <= 6; i++) lines.add(loop("chrX", i, i + 10, i, "0.001", "0.002"));

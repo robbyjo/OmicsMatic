@@ -1,0 +1,280 @@
+{
+  "status": "PASS",
+  "jar_sha256": "1ae20bab210be116b892437e2a55d642b01bea893a613b18054c6fd68ce5b4e8",
+  "jar_bytes": 255214164,
+  "hosted_actions_used": false,
+  "gradle": "9.7.1",
+  "jdk": "Eclipse Adoptium 21.0.4+7",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/FitHiChIPCli.java": "8dbf88728f5c9d45cd9121da43942c4e623fbd82b07a3816759040165c9d291f",
+    "src/main/java/org/jlinalg/cli/FitHiChIPCoverage.java": "c247d3292f42f43795c54baefa33f2ceb1f13170182c81e12a0ade61eb350dde",
+    "src/main/java/org/jlinalg/cli/FitHiChIPExpected.java": "1c835296147172e505067b9aebc66e5d9fead9caccdcfe4a8c8305f5ae8febf9",
+    "src/main/java/org/jlinalg/cli/FitHiChIPMerge.java": "9af78582af21ffebe4f067bec3045d807ccb58dadd9a4cace5c193dc0b9494dd",
+    "src/main/java/org/jlinalg/cli/FitHiChIPOriginal.java": "133ae17e5fe2c88f437222768d2cff0d067ecf536d212d1251e42b11a183f85a",
+    "src/test/java/org/jlinalg/cli/FitHiChIPCoverageTest.java": "5dbea2e83f8179c64d9316c159adb2b5544a2a73619e3a28f629562762840490",
+    "src/test/java/org/jlinalg/cli/FitHiChIPNativeTest.java": "4a9709018f8d2e09f402044e4310f614d98c1201a6a426044cb0dde747cdc345",
+    "src/test/java/org/jlinalg/cli/FitHiChIPOriginalTest.java": "5b0c8b91c305c8a6b95aaf0c62de56a1a25286cf1b04edaed5058b133ba98ba1",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "02366fb397e9c86546c8832a681dff67c948efdfbbf69a624f3ef27963780295",
+    "src/main/java/org/jlinalg/cli/ScHiClusterCooler.java": "8d7729cb14d137f0fa0d3fa45e4d51ac713c79400e39b3104650abc7bd673329",
+    "src/main/resources/org/jlinalg/cli/fithichip/original.py": "96510f530bd9e58399048be231e50d1fc31bc7af095e54b9670d5b7f5e85347f"
+  },
+  "packaged_feature_entries": {
+    "org/jlinalg/cli/FitHiChIPCli.class": "24e75e899b76454646523e26e5e69d8214ff2c144088bd9acdd569978a263a75",
+    "org/jlinalg/cli/FitHiChIPCoverage$Chromosome.class": "c6454fefdd3e026bb64cf0eb87b194549aaecd6525a7975e1109517b0f167596",
+    "org/jlinalg/cli/FitHiChIPCoverage.class": "06cd24e249e97a524dd3fa9a24f70ee831ac81b7ea3f5b9a5ad502be33428b13",
+    "org/jlinalg/cli/FitHiChIPExpected.class": "954e8d47308765235e9b3dba068d538fc44c99bb65d6fe85a75aef3e4b53e733",
+    "org/jlinalg/cli/FitHiChIPMerge$Bounds.class": "be4dafcf0add13f5cc3c1e9782bd44034948ee2111f222e22299f7ff4b9755d2",
+    "org/jlinalg/cli/FitHiChIPMerge$Cell.class": "1b246e5b26a03ff544c3450ee2a1f6554ff693d6afe1f0ace1cc33a05c7eba08",
+    "org/jlinalg/cli/FitHiChIPMerge$Pixel.class": "8f667ec6fde8c7dcef6c9001116bb791b420962ffb10c1617b05da39c2c56840",
+    "org/jlinalg/cli/FitHiChIPMerge.class": "97d0db2b190cce397f18908ddf4b0c0c7cc87e97a5b3d24adb6d9e041aebd8d9",
+    "org/jlinalg/cli/FitHiChIPOriginal.class": "ea9a9ccfc133fc9c487d4efe459f7f9c3de7828d8f56fe1659f09d03a9746a97",
+    "org/jlinalg/cli/fithichip/original.py": "96510f530bd9e58399048be231e50d1fc31bc7af095e54b9670d5b7f5e85347f"
+  },
+  "focused_tests": {
+    "org.jlinalg.cli.FitHiChIPCoverageTest": 5,
+    "org.jlinalg.cli.FitHiChIPNativeTest": 7,
+    "org.jlinalg.cli.FitHiChIPOriginalTest": 6,
+    "org.jlinalg.cli.PeakachuNativeTest": 6,
+    "org.jlinalg.cli.ScHiClusterCliTest": 4
+  },
+  "total_tests": 28,
+  "packaged_entry_checks": [
+    {
+      "args": [
+        "--help"
+      ],
+      "exit": 0,
+      "observed_text": "fit-hichip --help"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "--help"
+      ],
+      "exit": 0,
+      "observed_text": "coverage-bias"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "coverage-bias",
+        "--help"
+      ],
+      "exit": 0,
+      "observed_text": "fit-hichip coverage-bias"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "merge",
+        "--help"
+      ],
+      "exit": 0,
+      "observed_text": "fit-hichip merge"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "score-expected",
+        "--help"
+      ],
+      "exit": 0,
+      "observed_text": "fit-hichip score-expected"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "call-original",
+        "--help"
+      ],
+      "exit": 0,
+      "observed_text": "fit-hichip call-original"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "unknown"
+      ],
+      "exit": 2,
+      "observed_text": "FAIL2"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "coverage-bias",
+        "--interactions",
+        "RUN\\contacts.tsv",
+        "--chrom-sizes",
+        "RUN\\genome.sizes",
+        "--peaks",
+        "RUN\\peaks.bed",
+        "--out",
+        "RUN\\coverage"
+      ],
+      "exit": 0,
+      "observed_text": "Wrote"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "coverage-bias",
+        "--interactions",
+        "RUN\\contacts.tsv",
+        "--chrom-sizes",
+        "RUN\\genome.sizes",
+        "--peaks",
+        "RUN\\peaks.bed",
+        "--out",
+        "RUN\\coverage"
+      ],
+      "exit": 2,
+      "observed_text": "already exists"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "coverage-bias",
+        "--map",
+        "RUN\\absent.cool",
+        "--out",
+        "RUN\\missing"
+      ],
+      "exit": 3,
+      "observed_text": "SKIP3"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "coverage-bias",
+        "--interactions",
+        "RUN\\no-header.tsv",
+        "--chrom-sizes",
+        "RUN\\genome.sizes",
+        "--out",
+        "RUN\\invalid"
+      ],
+      "exit": 2,
+      "observed_text": "FAIL2"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "score-expected",
+        "--interactions",
+        "RUN\\fitted.tsv",
+        "--trials",
+        "100",
+        "--out",
+        "RUN\\scored"
+      ],
+      "exit": 0,
+      "observed_text": "Wrote"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "merge",
+        "--interactions",
+        "RUN\\scored\\scored.tsv",
+        "--resolution",
+        "1000",
+        "--out",
+        "RUN\\merged"
+      ],
+      "exit": 0,
+      "observed_text": "Wrote"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "call-original",
+        "--map",
+        "RUN\\absent.cool",
+        "--peaks",
+        "RUN\\peaks.bed",
+        "--chrom-sizes",
+        "RUN\\genome.sizes",
+        "--out",
+        "RUN\\original-missing"
+      ],
+      "exit": 3,
+      "observed_text": "SKIP3"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "call-original",
+        "--contacts",
+        "RUN\\contacts.tsv",
+        "--peaks",
+        "RUN\\peaks.bed",
+        "--chrom-sizes",
+        "RUN\\genome.sizes",
+        "--source-dir",
+        "RUN",
+        "--out",
+        "RUN\\original-windows"
+      ],
+      "exit": 3,
+      "observed_text": "Linux"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "call-original",
+        "--contacts",
+        "RUN\\contacts.tsv",
+        "--map",
+        "RUN\\both.cool",
+        "--out",
+        "RUN\\original-invalid"
+      ],
+      "exit": 2,
+      "observed_text": "exactly one"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "coverage-bias",
+        "--interactions",
+        "RUN\\contacts.tsv",
+        "--chrom-sizes",
+        "RUN\\genome.sizes",
+        "--peaks",
+        "RUN\\absolute.bed",
+        "--out",
+        "RUN\\wrong-offset"
+      ],
+      "exit": 0,
+      "observed_text": "same coordinate offset"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "merge",
+        "--interactions",
+        "RUN\\headerless.bedpe",
+        "--resolution",
+        "1000",
+        "--out",
+        "RUN\\headerless-merge"
+      ],
+      "exit": 2,
+      "observed_text": "FAIL2"
+    },
+    {
+      "args": [
+        "fit-hichip",
+        "merge",
+        "--interactions",
+        "RUN\\merged\\loops.tsv",
+        "--resolution",
+        "1000",
+        "--out",
+        "RUN\\already-merged"
+      ],
+      "exit": 2,
+      "observed_text": "FAIL2"
+    }
+  ]
+}

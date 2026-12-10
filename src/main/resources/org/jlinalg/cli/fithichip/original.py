@@ -2,6 +2,7 @@
 """Run a verified original FitHiChIP release and inspect its scientific products."""
 import argparse
 import csv
+from decimal import Decimal
 import gzip
 import hashlib
 import json
@@ -136,8 +137,8 @@ def link(path,root,name):
     alias.symlink_to(path)
     return alias
 
-def regression_table(path):
-    total=finite=0
+def regression_table(path,cutoff):
+    total=finite=qualifying=0
     with path.open(encoding="utf-8") as stream:
         reader=csv.DictReader(stream,delimiter="\t")
         header=reader.fieldnames or []
@@ -149,7 +150,9 @@ def regression_table(path):
             if p not in ("NA","NaN","") and q not in ("NA","NaN",""):
                 require(0<=float(p)<=1 and 0<=float(q)<=1,"Upstream significance outside [0,1]")
                 finite+=1
-    return total,finite
+                if Decimal(q)<cutoff:
+                    qualifying+=1
+    return total,finite,qualifying
 
 
 def publish(a,root,q,notices):
@@ -167,10 +170,13 @@ def publish(a,root,q,notices):
             selected=loc/(stem+"_Q"+q+".bed")
             merged=loc/"Merge_Nearby_Interactions"/(stem+"_Q"+q+"_MergeNearContacts.bed")
             require(full.is_file() and selected.is_file(),f"Missing original {scope} regression output; check depth and peak coverage")
-            rows,finite=regression_table(full)
+            cutoff=Decimal(q)
+            rows,finite,expected=regression_table(full,cutoff)
             require(finite>0,f"No finite original p/q estimates for {scope}. Supply sufficient contacts and peak coverage")
-            n_sig,finite_sig=regression_table(selected)
-            require(finite_sig==n_sig and n_sig<=rows,f"Inconsistent original thresholded table for {scope}")
+            n_sig,finite_sig,valid_sig=regression_table(selected,cutoff)
+            require(n_sig==finite_sig==valid_sig==expected,
+                    f"Original {scope} filter disagrees with numeric Q < {q}: "
+                    f"{expected} eligible, {n_sig} retained, {valid_sig} retained pass")
             if finite<rows:notices.append(f"{scope}: {rows-finite} original significance estimates are missing.")
             if n_sig==0:notices.append(f"{scope}: zero interactions passed FDR.")
             dest=Path(scope)
@@ -210,7 +216,9 @@ def main():
     record=stage_source(a.source_dir,engine,a.release,a.interact_schema or a.source_dir/"interact.as")
     env,versions=runtime(a,work)
     counts=validate(a)
-    q=str(float(a.fdr))
+    value=Decimal(a.fdr)
+    require(value.is_finite() and 0<value<=1,"FDR must be finite and in (0,1]")
+    q=format(value,"f")
     config={"PeakFile":link(a.peaks,work,"peaks.bed"+(".gz" if a.peaks.suffix.lower()==".gz" else "")),
             "ChrSizeFile":link(a.chrom_sizes,work,"chrom.sizes"),"OutDir":work/"results","BINSIZE":a.resolution,
             "LowDistThr":a.min_distance,"UppDistThr":a.max_distance,"IntType":a.interaction_type,"QVALUE":q,
@@ -222,10 +230,16 @@ def main():
             raise Unavailable("Tag 11.0 cannot select .mcool resolution groups. Select --release publication-era or supply a single-resolution .cool")
         alias=link(a.map,work,"contacts"+suffix)
         uri=str(alias)+(f"::/resolutions/{a.resolution}" if suffix==".mcool" else "")
-        actual=command(["cooler","info","-f","bin-size",uri],env,work)
+        versions["cooler"]=command(["cooler","--version"],env,work)
+        info=subprocess.run(["cooler","info","-f","bin-size",uri],env=env,cwd=work,capture_output=True,text=True)
+        if info.returncode:
+            detail=(info.stderr or info.stdout).strip().splitlines()
+            raise ValueError(f"Cannot read the supplied Cooler matrix at resolution {a.resolution}. "
+                             "Check the file and its resolution groups using cooler ls. "
+                             +(detail[-1][:480] if detail else ""))
+        actual=info.stdout.strip()
         require(actual==str(a.resolution),f"Cooler bin size {actual} differs from --resolution {a.resolution}")
         config["COOL"]=alias
-        versions["cooler"]=command(["cooler","--version"],env,work)
     else:
         config["Bed"]=link(a.contacts,work,"contacts.bed"+(".gz" if a.contacts.suffix.lower()==".gz" else ""))
     conf=work/"run.conf"
@@ -238,7 +252,10 @@ def main():
             if ln.startswith(("Error in ","Error:","Traceback ","Execution halted","awk: fatal:")) and len(problems)<3:
                 problems.append(ln.strip()[:320])
     if status or problems:
-        raise ValueError("Original FitHiChIP failed. "+" ".join(problems or [f"Exit {status}; verify upstream dependencies and inputs"]))
+        detail=" ".join(problems or [f"Exit {status}; verify upstream dependencies and inputs"])
+        if a.interaction_type==5:
+            detail+=" Repeat in fresh output directories with --interaction-type 1, 2, 3 and 4 separately to identify the affected foreground."
+        raise ValueError("Original FitHiChIP failed. "+detail)
     notices=[]
     publish(a,work/"results",q,notices)
     record.update(dependencies=versions,inputs=counts,settings={k:v for k,v in config.items() if not isinstance(v,Path)})
