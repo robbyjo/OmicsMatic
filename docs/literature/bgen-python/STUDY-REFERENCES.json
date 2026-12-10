@@ -1,0 +1,43 @@
+{
+  "scope": "Public panel-level allele counts, GENCODE intervals and original VCF provenance. Private control BGENs, burdens, samples, genotypes and phenotype/covariate companions remain outside this archive.",
+  "source_freeze": "GENCODE v38, IGSR 20220422 high-coverage phased 3202-sample release",
+  "exact_object": "gs://fhs-data/joehanes/omicsmatic/references/bgen-python/p154-1000g-v1/genes-and-sites.zip#1796876834995841",
+  "bytes": 15483,
+  "sha256": "ab297c02692a5a78c924db7e5c8b6bca6131aa28533857595a180bbe755a0ab9",
+  "crc32c": "5BYZ+A==",
+  "members": {
+    "genes.gtf": {
+      "bytes": 142022,
+      "sha256": "e564038b7accc44f7f9252fdcc655bf76f50addbcb454ceb63285171522a5252"
+    },
+    "rare-sites.tsv": {
+      "bytes": 52066,
+      "sha256": "08dac949bc2ba12da40a8bdab4c258e717e10f84e225d4ce7f7e3685892f51f7"
+    },
+    "source.json": {
+      "bytes": 8211,
+      "sha256": "942ce056481d6f73c5e5380d926cec3193ec47819e50e7e3fc16620d051bd1ff"
+    }
+  },
+  "complete_generation_and_all_members_reread": true,
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/bgen-python/p154-1000g-v1/genes-and-sites.zip#1796876834995841",
+    "genes-and-sites.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "genes-and-sites.zip",
+    "restored"
+  ],
+  "original_sources": {
+    "paper_software_archive": "../deeprvat/REFERENCES.json",
+    "public_association_summaries": "../deeprvat/STUDIES-REFERENCES.json",
+    "regeneration": "Use study_inputs.py, the GENCODE release SHA and chromosome-specific VCF/TBI URLs and hashes in source.json. The 8 queried VCF region SHA-256 digests cover all variant and participant fields read from the original public files."
+  }
+}

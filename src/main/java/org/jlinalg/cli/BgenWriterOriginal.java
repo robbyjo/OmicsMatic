@@ -89,6 +89,16 @@ final class BgenWriterOriginal {
                     if(process.exitValue()==3)throw new VariantScoreAnalysis.Unavailable(detail+". "+SETUP);
                     throw new IOException(detail);
                 }
+                int warningCount=0;
+                try(var reader=Files.newBufferedReader(log)) {
+                    for(String line;(line=reader.readLine())!=null;) {
+                        if(line.startsWith("WARNING:")) {
+                            if(warningCount<8)warnings.add(line);
+                            warningCount++;
+                        }
+                    }
+                }
+                if(warningCount>8)warnings.add("Original bgen logged "+warningCount+" warnings. See original.log for all affected variants.");
                 for(var entry:hashes.entrySet())if(!entry.getValue().equals(FollowupSupport.hash(entry.getKey())))throw new IOException("Input changed during original BGEN operation: "+entry.getKey());
                 var verified=new LinkedHashMap<String,String>();hashes.forEach((p,h)->verified.put(p.toString(),h));
                 manifest.put("input_sha256",verified);
