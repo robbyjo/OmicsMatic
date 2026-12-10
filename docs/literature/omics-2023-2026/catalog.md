@@ -1,3 +1,17 @@
+# Simulated IBD sharing in ancient human relatives
+
+250 papers · 595 named tools · 400 validated families (151 native, 249 upstream) · 3,025 of 3,025 uses reviewed · 174 missing labels.
+
+Native Java simulates autosomal founder-haplotype inheritance with Poisson or sex-specific crossover interference, reports IBD1/IBD2, and applies the P078 marker-grid summary. The adapter runs original ped-sim 1.4 or 1.1.16. Both routes earn one scoped family credit. Both engines passed 130 analytic Poisson checks each over 11 pedigree classes. On 512 families per model, original and native simulations matched the expected endpoints for 45,056 parent–offspring chromosomes each and passed all eight full-sibling distribution checks across the two models. The three saved seeds recovered all nine worksheet fields for 201 P078 rows. The marker-filtered summaries matched the independent calculation for all 200 retained rows on both reconstructed grids.
+
+**Warnings and required actions**
+
+Use a compatible map and the ordered SNP grid for the study summary. Enable physical adjacency merging only for the full-sibling inputs. Native and original seeds give independent draws. For original runs, set PED_SIM_BIN or --ped-sim to the selected binary. The study-specific v54.1 HDF marker interiors remain unverified. Missing inputs or the unidentified supplementary v1.0.6 yield SKIP3. Correct malformed pedigrees, map units or unsupported options for FAIL2 and rerun in a new directory.
+
+[Command and comparison results](../../literature/ped-sim/NATIVE.md)
+
+---
+
 # DoRothEA annotation of colorectal-cancer risk genes
 
 250 papers · 595 named tools · 399 validated families (150 native, 249 upstream) · 3,024 of 3,024 uses reviewed · 175 missing labels.
@@ -4165,6 +4179,7 @@ Nature · 2024-12-12 · [DOI](https://doi.org/10.1038/s41586-024-08420-x) · [Pr
 | hapROH | Detected runs of homozygosity in low- and high-coverage early modern human genomes at 1240k sites, compared length classes and estimated recent effective population size from the Ranis ROH spectrum. | Methods / Detection of biological kinship and inbreeding |
 | KIN | The authors estimated relationships between ancient individuals using KIN on 1240k capture sites above 0.05× coverage. They analyzed individual bone specimens and then combined libraries from specimens assigned to the same person. They compared all reads to a deaminated subset and tested contamination estimates. | Methods / Detection of biological kinship and inbreeding |
 | leeHom | Removed sequencing adapters and merged forward and reverse human reads with leeHom v1.1.5 before index assignment and alignment. Supplementary Tables S1.2–S1.5 report sequenced fragments, merged sequences and length-filtered survivors. | Methods / DNA extraction and sequencing |
+| ped-sim | P025 compared three ancient pairs with simulated relatives from P078 after adjusting observed sharing for expected background IBD. | Extended Data Fig. 2 / caption |
 | SAMtools | The ancient human DNA libraries used a MAPQ threshold of 25 and library-specific length cutoffs obtained from a separate analysis. | Methods / Data processing, general filters and genotyping |
 | snpAD | Estimated error rates and genotype frequencies per chromosome with snpAD 0.3.11 and called diploid genotypes on two high-coverage ancient genomes. | Methods / Data processing, general filters and genotyping |
 

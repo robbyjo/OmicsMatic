@@ -1,3 +1,17 @@
+# Simulated IBD sharing in ancient human relatives
+
+250 papers · 595 named tools · 400 validated families (151 native, 249 upstream) · 3,025 of 3,025 uses reviewed · 174 missing labels.
+
+Native Java simulates autosomal founder-haplotype inheritance with Poisson or sex-specific crossover interference, reports IBD1/IBD2, and applies the P078 marker-grid summary. The adapter runs original ped-sim 1.4 or 1.1.16. Both routes earn one scoped family credit. Both engines passed 130 analytic Poisson checks each over 11 pedigree classes. On 512 families per model, original and native simulations matched the expected endpoints for 45,056 parent–offspring chromosomes each and passed all eight full-sibling distribution checks across the two models. The three saved seeds recovered all nine worksheet fields for 201 P078 rows. The marker-filtered summaries matched the independent calculation for all 200 retained rows on both reconstructed grids.
+
+**Warnings and required actions**
+
+Use a compatible map and the ordered SNP grid for the study summary. Enable physical adjacency merging only for the full-sibling inputs. Native and original seeds give independent draws. For original runs, set PED_SIM_BIN or --ped-sim to the selected binary. The study-specific v54.1 HDF marker interiors remain unverified. Missing inputs or the unidentified supplementary v1.0.6 yield SKIP3. Correct malformed pedigrees, map units or unsupported options for FAIL2 and rerun in a new directory.
+
+[Command and comparison results](../../literature/ped-sim/NATIVE.md)
+
+---
+
 # DoRothEA annotation of colorectal-cancer risk genes
 
 250 papers · 595 named tools · 399 validated families (150 native, 249 upstream) · 3,024 of 3,024 uses reviewed · 175 missing labels.
@@ -3895,6 +3909,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | OmniPath | 2 | native-subset-validated | OmniPath now prepares expression-supported ligand–receptor pairs and source evidence for Squidpy, and reports transcription-factor–target evidence and graph tables from oncoEnrichR collections. Native Java implements both operations. The packaged original Python client also reconstructs intercellular networks from three captured resource responses. |
 | PAL2NAL | 2 | native-subset-validated | Native Java v14/v14.1-matching protein-guided codon back-translation through pal2nal-tools. Complete UTF-8 protein FASTA/CLUSTAL and 1..128 DNA/RNA FASTA files; explicit headers, ID/order pairing, placement, exact/relaxed matching, genetic code, normalization, selection, filters, verification thresholds and capacities. Complete raw snapshots, per-cell DNA coordinates, original flanks and every triplet drop remain available. Filtered/expanded FASTA and opaque-ID sequential PHYLIP/CLUSTAL exports are checked; portable verification recomputes the complete mapping and result. No external PAL2NAL runtime or analysis-time installation. Original table 10, initiator and uppercase universal-stop filter differences remain explicit; optional selected-v14-table filtering is a named native departure. Current-source Windows/Linux workflow is available; older released0.3.7 executables lack this command. No full original web/HTML/unknown-residue/partial-splice behavior, inferred author options, PAML inference or full-paper equivalence. Read PAL2NAL_WORKFLOW.md. |
 | Palantir | 2 | upstream-adapter-validated | Original Palantir1.4.4/1.4.6 diffusion maps, trajectory and combined coordinate workflows with explicit float64 PCA/multiscale inputs, DataFrame versus coordinate-only AnnData interface, roots, terminal/waypoint policies, backend, scientific parameters and seeds. Native Java audits observed kernel equations, transition/eigenpair residuals, exact native multiscale coordinates, scaling, version-specific weights, Markov/absorption equations, projection, preclip entropy, original below0.01 clipping and complete TSV exports. Neighbors, ARPACK, RNG, graph/waypoint/root/terminal selection and trajectory fitting remain original upstream, not an independent refit. No expression normalization/HVG/PCA fitting, gene trends, unreported paper edition/options or whole-paper reproduction. P024 selects a maximum correlation over200 roots; P094 uses diffusion space upstream of scFates, not a demonstrated Palantir fate workflow. Read PALANTIR_WORKFLOW_DEVELOPMENT.md. |
+| ped-sim | 2 | native-subset-validated | Native Java simulates autosomal founder-haplotype inheritance with Poisson or sex-specific crossover interference, reports IBD1/IBD2, and applies the P078 marker-grid summary. The adapter runs original ped-sim 1.4 or 1.1.16. Both routes earn one scoped family credit. |
 | PeptideProphet | 2 | upstream-adapter-validated | Original PeptideProphet fits and filters MSFragger pepXML using separate or pooled models. |
 | plotsr | 2 | native-subset-validated | Native Java reads ordered SyRI or BEDPE comparisons, reports chromosome homology and selected structural blocks, and draws a chromosome-and-ribbon SVG. The render command runs original plotsr 1.0.0 for figures with the upstream marker, track, styling and region options. |
 | PolyFun | 2 | upstream-adapter-validated | Native lookup of the dated PolyFun priors and original 22-chromosome calibration and SuSiE 0.11.92 fine-mapping. |
@@ -4101,7 +4116,6 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | OncoScore | 1 | missing | Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred. |
 | PADLOC | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | Peakachu | 1 | missing | A tested implementation of this paper's workflow remains pending. |
-| ped-sim | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
 | PHYLIP | 1 | missing | The reported applications of PHYLIP await implementation and independent validation. |
 | Pisces | 1 | missing | A source-compatible implementation and original data comparison remain pending. |
 | PMDtools | 1 | missing | The reported applications of PMDtools await implementation and independent validation. |

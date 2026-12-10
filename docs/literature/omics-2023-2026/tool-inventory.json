@@ -47429,19 +47429,47 @@
     "name": "ped-sim",
     "pattern": "\\bped[-‐‑– ]?sim\\b",
     "role": "Simulate inherited segments through pedigrees",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/PedSimCli.java",
+    "coverage_note": "Native Java simulates autosomal founder-haplotype inheritance with Poisson or sex-specific crossover interference, reports IBD1/IBD2, and applies the P078 marker-grid summary. The adapter runs original ped-sim 1.4 or 1.1.16. Both routes earn one scoped family credit.",
     "papers": [
+      "P025",
       "P078"
     ],
-    "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
-    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
-    "source_roles_reviewed": 1,
-    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+    "paper_count": 2,
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/PedSimCli.java",
+    "implementation_scope": "Native Java simulates autosomal founder-haplotype inheritance with Poisson or sex-specific crossover interference, reports IBD1/IBD2, and applies the P078 marker-grid summary. The adapter runs original ped-sim 1.4 or 1.1.16. Both routes earn one scoped family credit.",
+    "validation_note": "Use a compatible map and the ordered SNP grid for the study summary. Enable physical adjacency merging only for the full-sibling inputs. Native and original seeds give independent draws. For original runs, set PED_SIM_BIN or --ped-sim to the selected binary. The study-specific v54.1 HDF marker interiors remain unverified. Missing inputs or the unidentified supplementary v1.0.6 yield SKIP3. Correct malformed pedigrees, map units or unsupported options for FAIL2 and rerun in a new directory.",
+    "source_roles_reviewed": 2,
+    "source_role_qualification": "docs/literature/ped-sim/SOURCE-ROLES.json",
+    "superseded_coverage_notes": [
+      "The study operation is source-reviewed. This tool awaits runtime qualification."
+    ],
+    "public_commands": [
+      "ped-sim simulate",
+      "ped-sim summarize",
+      "ped-sim simulate-original"
+    ],
+    "native_commands": [
+      "ped-sim simulate",
+      "ped-sim summarize"
+    ],
+    "upstream_commands": [
+      "ped-sim simulate-original"
+    ],
+    "current_qualification": "docs/literature/ped-sim/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_documentation": "docs/literature/ped-sim/NATIVE.md",
+    "paper_role_coverage": {
+      "P078": "P078 simulated segments for known relatives across six degrees and compared counts and genetic lengths with observed ancient pairs. Article v1.4, supplementary v1.0.6 and three saved v1.1.16 banners are distinct version evidence.",
+      "P025": "P025 used simulated relationship distributions from P078 as a comparator for three background-adjusted ancient pairs. The figure caption cites P078. An independent run or version was not documented."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "germline-ibd",

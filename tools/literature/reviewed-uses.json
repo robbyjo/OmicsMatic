@@ -52855,15 +52855,19 @@
       "tool_id": "ped-sim",
       "analysis_role": "Simulate IBD sharing for relatives of known degrees",
       "use_summary": "ped-sim produced 100 replicates per relationship class for Figure 3b. The authors compared simulated counts and summed genetic lengths with the empirical ancIBD summaries in Figure 3a.",
-      "implementation_scope_note": "The simulator has a distinct role from the caller and native summary. Its runtime awaits qualification.",
+      "implementation_scope_note": "P078 simulated segments for known relatives across six degrees and compared counts and genetic lengths with observed ancient pairs. Article v1.4, supplementary v1.0.6 and three saved v1.1.16 banners are distinct version evidence.",
       "evidence_paragraph_sha256": "36924aaeee1f59e10dd95ab1beaaf507cb1edee379056130e9a263f8947965dd",
       "evidence_paragraph_index": 14,
       "evidence_section": "Results / Detecting close and distant relatives with ancIBD",
       "matched_text": "ped-sim",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
-        "attribution": "study methods"
+        "record": "docs/literature/ped-sim/SOURCE-ROLES.json",
+        "source_role": "Simulated IBD between human biological relatives for Figure 3b.",
+        "article_reported_version": "v1.4",
+        "saved_notebook_version": "v1.1.16",
+        "supplementary_version": "v1.0.6",
+        "independent_run_documented": true
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786714/ (article body paragraph 14)",
@@ -58126,6 +58130,31 @@
       "pmcid": "PMC12711557",
       "doi": "10.1038/s41586-025-09799-x",
       "version_reported": null
+    },
+    {
+      "tool_id": "ped-sim",
+      "analysis_role": "Compare empirical ancient IBD against simulated relationships",
+      "use_summary": "P025 compared three ancient pairs with simulated relatives from P078 after adjusting observed sharing for expected background IBD.",
+      "evidence_paragraph_index": null,
+      "evidence_paragraph_sha256": "c3b94123e44b0a1f07a2461aabdbf7c1b47d8fcd087a5831a81aa7f8ab4a4fe6",
+      "evidence_section": "Extended Data Fig. 2 / caption",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/#Fig6",
+      "evidence_jats_xpath": ".//fig[@id='Fig6']/caption/p",
+      "evidence_source_kind": "primary-jats-figure-caption",
+      "matched_text": "Ped-sim",
+      "version_reported_near_name": null,
+      "usage_context": "published-simulation-reference",
+      "pmcid": "PMC11839475",
+      "doi": "10.1038/s41586-024-08420-x",
+      "implementation_scope_note": "P025 used simulated relationship distributions from P078 as a comparator for three background-adjusted ancient pairs. The figure caption cites P078. An independent run or version was not documented.",
+      "source_role_qualification": {
+        "record": "docs/literature/ped-sim/SOURCE-ROLES.json",
+        "source_role": "Used ped-sim simulated relatives as the comparison for background-adjusted empirical sharing.",
+        "article_reported_version": null,
+        "saved_notebook_version": null,
+        "supplementary_version": null,
+        "independent_run_documented": false
+      }
     }
   ]
 }

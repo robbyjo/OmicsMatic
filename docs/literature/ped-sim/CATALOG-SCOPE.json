@@ -1,0 +1,89 @@
+{
+  "evidence_commit": "1f59fef293b62ff0431b7ad400d0440c6c36b741",
+  "evidence_sha256": {
+    "BUILD.json": "d991b178efb3e3791bbc6f900c70060bfe0f76f33668529893c9bc534800c650"
+  },
+  "package_sha256": "3263433912b219930296b8566bb7ad7c17e6ca926363bcb7e5dd96db14a3743c",
+  "public_commands": [
+    "ped-sim simulate",
+    "ped-sim summarize",
+    "ped-sim simulate-original"
+  ],
+  "native_commands": [
+    "ped-sim simulate",
+    "ped-sim summarize"
+  ],
+  "upstream_commands": [
+    "ped-sim simulate-original"
+  ],
+  "study_evidence": {
+    "evidence_commit": "e6f2f26faa52e8b6ff505867eff838d724e6fc2a",
+    "evidence_sha256": {
+      "NATIVE.md": "3760a20b2988a42a01e68c2c35ffe9225989e01dccbca994c1ddeda2a3328926",
+      "PAPERS.md": "6a484318315463d7f7305dcb3c62fb240dd22b89741e33fbedcceeef58e66a6c",
+      "ORIGINAL.md": "60b6650ad9fe6b6dbe9844af278e710cabdd03dc281c3890478ab058fb99f436",
+      "SOURCE-ROLES.json": "98d160666e54999abcc0879549f8e051953c25ff60b881b52b3e55e221beda68",
+      "ORIGINAL-QUALIFICATION.json": "c68d3c46f34c0eeb64dc92036c88f9598e35dffa3a1e0cdff1b813be42770013",
+      "ORIGINAL-NATIVE-MODELS.json": "46989de115d48576a58ca8a502e662fb8260d9f281154a52181e47c30a1596d2",
+      "THEORY-NATIVE.json": "daaf059983ab57c2858f12f78efca484c3beb46c1512a326cb727fa65c2b06b0",
+      "THEORY-UPSTREAM.json": "647b37f27405a00243045ab9e1c084b216544115426fda57bce06fb084ba9e33",
+      "STUDY-FIGURES.json": "b4e31c03b92011044a6bcf914497422e028d6140640982e15f446c4e2a172ecc",
+      "ORIGINAL-REFERENCES.json": "43b604e4c86880a1d5eb8ae8ecbe14246afd1559d12e066d0d768c4d1f12d19c",
+      "P025-REFERENCES.json": "be6ed8e1bab437587900a12a3c4d5cdbe8b7fc7785f1930103615e35736e04bd",
+      "P078-REFERENCES.json": "8cf4a0e2c7163bfcea9ea4511ad5e35e55da06e9512bcbc07cbc8d089ae68103",
+      "INHERITANCE.md": "3ec588b767327c3dd6dd9a7f887eea10b56d53da20bdb6e46182950914ac91c9",
+      "STUDY-REPLAY.md": "ad0a59c8b4c1bfc403c571195c07ae523550a9a44f3aa0dc984c833a79574360",
+      "RUN-14.json": "1d0514e19c7aed6c3283fd2644fb7051032a2ffacfa633df263acc71d108ab93",
+      "RUN-1116.json": "b69195e6489e6795c109cb13e5edb9ffced9d717af3c4f24ef4b71a72541e762",
+      "MARKER-GRID.json": "227bbd3404a8a3dd4e2b59c2ee0922419ebf9d4bfc92fad07711bf40a42c34c1",
+      "ORIGINAL-MARKER-GRID.json": "e10988a5edf7ee7d1ad909956b44213e0666e77b1ceb2dcc258c2ce5300218f2",
+      "SEED-COMPARISON-HISTORICAL.json": "e6f2bd8374f7f217df3da9219076ecbcb44cd5e1f8d09feda696b2c41f88366e",
+      "SEED-FILTER-POSITIONS.json": "4448711cb5ecf2a9a57f2e6f54cd7e60e28d35862d815b6b5353c7160b8a3abd"
+    },
+    "package_sha256": "3263433912b219930296b8566bb7ad7c17e6ca926363bcb7e5dd96db14a3743c"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 595,
+    "provider_definitions": 636,
+    "observations": 3025,
+    "reviewed_uses": 3025,
+    "pending_uses": 0,
+    "scoped_families": 400,
+    "native": 151,
+    "upstream": 249,
+    "missing_labels": 174,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "0fbae4873d6eec8eb97fed077d47ada107d3418f",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P025",
+    "P078"
+  ],
+  "new_observations": 1,
+  "newly_reviewed_paper_uses": [
+    "P025"
+  ],
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 162
+  },
+  "implementation_scope": "Native Java simulates autosomal founder-haplotype inheritance with Poisson or sex-specific crossover interference, reports IBD1/IBD2, and applies the P078 marker-grid summary. The adapter runs original ped-sim 1.4 or 1.1.16. Both routes earn one scoped family credit.",
+  "required_actions": "Use a compatible map and the ordered SNP grid for the study summary. Enable physical adjacency merging only for the full-sibling inputs. Native and original seeds give independent draws. For original runs, set PED_SIM_BIN or --ped-sim to the selected binary. The study-specific v54.1 HDF marker interiors remain unverified. Missing inputs or the unidentified supplementary v1.0.6 yield SKIP3. Correct malformed pedigrees, map units or unsupported options for FAIL2 and rerun in a new directory.",
+  "paper_notes": {
+    "P078": "P078 simulated segments for known relatives across six degrees and compared counts and genetic lengths with observed ancient pairs. Article v1.4, supplementary v1.0.6 and three saved v1.1.16 banners are distinct version evidence.",
+    "P025": "P025 used simulated relationship distributions from P078 as a comparator for three background-adjusted ancient pairs. The figure caption cites P078. An independent run or version was not documented."
+  },
+  "covered_families": [
+    "ped-sim"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}
