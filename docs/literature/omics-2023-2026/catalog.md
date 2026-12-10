@@ -1,3 +1,17 @@
+# Mosaic Y-chromosome loss from human exome coverage in P216
+
+250 papers · 602 named tools · 428 validated families (177 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 151 missing labels.
+
+P216 introduced MosCoverY to estimate mosaic loss of chromosome Y from human exome coverage using capture-kit-specific matched autosomal controls and sequencing-batch thresholds. Java reproduced the 184 initial xGen targets and all 18,114 historical Y/control memberships. On a separate public SureSelect v5 exome, 20,167 regional medians agreed with mosdepth 0.3.3. Both the 215-target panel and the 214-target panel without the unpaired target returned NA. On this exome the 213 targets with positive matched-control medians yielded matching finite estimates in Java and R. The seven published overlap categories yield 11,897 MosCoverY carriers and a 27,372-person union. Individual UK Biobank, SHCS and TCGA cohort calls require the original inputs.
+
+**Warnings and required actions**
+
+Choose the capture kit and sequencing batch before estimating calls. SureSelect v5 Table S3 contains a Y target without matched controls; the released normalization returns NA. A measured 0/0 persisted after omitting that target. Inspect groups.tsv and targets.tsv before making any exclusion. Compare mLOY_CF_script and mLOY_CF_equation before reporting cell fractions. For SKIP3, supply the missing file or pinned R installation. For FAIL2, correct the named input in WARNINGS.md and use a new output directory.
+
+[Command and comparison results](../../literature/moscovery/PAPERS.md)
+
+---
+
 # Electronic health record phenotypes for human GWAS in P147
 
 250 papers · 602 named tools · 427 validated families (176 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 152 missing labels.
@@ -8653,7 +8667,7 @@ American Journal of Human Genetics · 2025-09-11 · [DOI](https://doi.org/10.101
 | GCTA | Identify independent association signals with GCTA-COJO using a 5e-8 threshold, reported &gt;1Mb independence and collinearity&lt;0.9. | Subjects and methods / Genetic validation: GWAS |
 | GCTA-COJO | Identify independent association signals with GCTA-COJO using a 5e-8 threshold, reported &gt;1Mb independence and collinearity&lt;0.9. | Subjects and methods / Genetic validation: GWAS |
 | MatchIt | MatchIt matched autosomal exons to selected chrY exons on GC content and length by propensity score. The released nearest-neighbour call requests up to 100 controls per Y exon. | Subjects and methods / Selecting autosomal exons for normalization |
-| MosCoverY | The authors’ MosCoverY workflow used capture-kit-specific matched exon sets and normalized chrY coverage to estimate mosaic Y loss from sequencing. The linked software archive identifies release v1. | Results / Estimation of mLOY from UKB exome sequencing data |
+| MosCoverY | P216 introduced MosCoverY to estimate mosaic loss of chromosome Y from human exome coverage using capture-kit-specific matched autosomal controls and sequencing-batch thresholds. | Results / Estimation of mLOY from UKB exome sequencing data |
 | mosdepth | MosCoverY v1 specifies mosdepth 0.3.3 for median depth in matched chrY and autosomal exons from indexed alignments. Its R script performs subsequent normalization. | Subjects and methods / Computing normalized chrY coverage |
 | Picard | Ran DownsampleSam through GATK 4.4.0.0 on exome CRAMs at three retention fractions. Picard appears in the linked tool documentation. | Subjects and methods / Exome coverage downsampling |
 | PLINK 2 | Calculates genotype PCs with PLINK 2 in European-ancestry men using the selected LD-pruned SNP panel. | Subjects and methods / Genetic validation: GWAS |

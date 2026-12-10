@@ -1,3 +1,17 @@
+# Mosaic Y-chromosome loss from human exome coverage in P216
+
+250 papers · 602 named tools · 428 validated families (177 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 151 missing labels.
+
+P216 introduced MosCoverY to estimate mosaic loss of chromosome Y from human exome coverage using capture-kit-specific matched autosomal controls and sequencing-batch thresholds. Java reproduced the 184 initial xGen targets and all 18,114 historical Y/control memberships. On a separate public SureSelect v5 exome, 20,167 regional medians agreed with mosdepth 0.3.3. Both the 215-target panel and the 214-target panel without the unpaired target returned NA. On this exome the 213 targets with positive matched-control medians yielded matching finite estimates in Java and R. The seven published overlap categories yield 11,897 MosCoverY carriers and a 27,372-person union. Individual UK Biobank, SHCS and TCGA cohort calls require the original inputs.
+
+**Warnings and required actions**
+
+Choose the capture kit and sequencing batch before estimating calls. SureSelect v5 Table S3 contains a Y target without matched controls; the released normalization returns NA. A measured 0/0 persisted after omitting that target. Inspect groups.tsv and targets.tsv before making any exclusion. Compare mLOY_CF_script and mLOY_CF_equation before reporting cell fractions. For SKIP3, supply the missing file or pinned R installation. For FAIL2, correct the named input in WARNINGS.md and use a new output directory.
+
+[Command and comparison results](../../literature/moscovery/PAPERS.md)
+
+---
+
 # Electronic health record phenotypes for human GWAS in P147
 
 250 papers · 602 named tools · 427 validated families (176 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 152 missing labels.
@@ -4468,7 +4482,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | metilene | 1 | native-subset-validated | metilene tests for differential methylation in two groups. Native Java prepares matrices from sorted bedGraphs, tests predefined regions and individual CpGs, and filters signed region calls. The original adapter runs the 0.2-8 binary for discovery, predefined regions and individual CpGs. |
 | MiXeR | 1 | native-subset-validated | MiXeR estimates trait-specific and shared causal variation from GWAS summary statistics and an LD reference. Its four original commands fit and test one- and two-trait models. Native Java derives architecture from original model parameters, combines replicate estimates, screens traits on effective sample size and heritability, computes overlap from published counts and effect correlations, and estimates the sample size needed to capture a specified fraction of heritability from original power curves. |
 | Mondrian | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
-| MosCoverY | 1 | missing | The complete source workflow requires separate implementation and validation. |
+| MosCoverY | 1 | native-subset-validated | Build GRCh38 capture panels, measure matched Y-to-autosomal depth and apply cohort-specific thresholds. The original R commands run the released normalization and cohort calculations. |
 | MSstats | 1 | native-subset-validated | Java computes fixed-effects contrasts from eligible protein-run summaries. The original MSstats 4.8.7 runtime processes DDA feature intensities and fits contrasts with MSstatsConvert 1.10.5. |
 | mtPhyl | 1 | missing | The reported applications of mtPhyl await implementation and independent validation. |
 | MultiXcan | 1 | validated-family-alias | Native Java S-PrediXcan and S-MulTiXcan summary association from complete PredictDB SQLite, GWAS, covariance and explicit joint model-product inputs. Source-compatible float32 GWAS Z, exact/swap alleles, used-SNP variance, explicit key/first-row b38 policy, optional additional statistics and phi calibration, all four explicit joint cutoffs, complete exclusion ledgers and exact-producer numerical replay on Windows/Linux. One scoped native family; PrediXcan and MultiXcan are aliases without extra family credit. No model training, individual prediction/association adapter, unreported author setting inference, complete package equivalence or historical study reproduction is claimed. |

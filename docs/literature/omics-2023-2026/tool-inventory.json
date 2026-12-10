@@ -50302,18 +50302,52 @@
     "name": "MosCoverY",
     "pattern": "\\bMosCoverY\\b|\\bmLOY_Exomes\\b",
     "role": "Mosaic loss of Y estimation from matched exon coverage",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The complete source workflow requires separate implementation and validation.",
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The complete source workflow requires separate implementation and validation.",
-    "validation_note": "The complete source workflow requires separate implementation and validation.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MoscoverCli.java",
+    "coverage_note": "Build GRCh38 capture panels, measure matched Y-to-autosomal depth and apply cohort-specific thresholds. The original R commands run the released normalization and cohort calculations.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MoscoverCli.java",
+    "implementation_scope": "Build GRCh38 capture panels, measure matched Y-to-autosomal depth and apply cohort-specific thresholds. The original R commands run the released normalization and cohort calculations.",
+    "validation_note": "Choose the capture kit and sequencing batch before estimating calls. SureSelect v5 Table S3 contains a Y target without matched controls; the released normalization returns NA. A measured 0/0 persisted after omitting that target. Inspect groups.tsv and targets.tsv before making any exclusion. Compare mLOY_CF_script and mLOY_CF_equation before reporting cell fractions. For SKIP3, supply the missing file or pinned R installation. For FAIL2, correct the named input in WARNINGS.md and use a new output directory.",
     "source_role_qualification": "docs/literature/mosdepth/SOURCE-ROLES.json",
     "papers": [
       "P216"
     ],
-    "paper_count": 1
+    "paper_count": 1,
+    "superseded_coverage_notes": [
+      "The complete source workflow requires separate implementation and validation."
+    ],
+    "native_commands": [
+      "moscovery select-targets",
+      "moscovery match-controls",
+      "moscovery normalize",
+      "moscovery estimate"
+    ],
+    "upstream_commands": [
+      "moscovery normalize-original",
+      "moscovery estimate-original"
+    ],
+    "public_commands": [
+      "moscovery select-targets",
+      "moscovery match-controls",
+      "moscovery normalize",
+      "moscovery estimate",
+      "moscovery normalize-original",
+      "moscovery estimate-original"
+    ],
+    "current_qualification": "docs/literature/moscovery/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/moscovery/PAPERS.md",
+    "paper_role_coverage": {
+      "P216": "P216 introduced MosCoverY to estimate mosaic loss of chromosome Y from human exome coverage using capture-kit-specific matched autosomal controls and sequencing-batch thresholds."
+    },
+    "source_roles_reviewed": 1,
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "study_validation_note": "Java reproduced the 184 initial xGen targets and all 18,114 historical Y/control memberships. On a separate public SureSelect v5 exome, 20,167 regional medians agreed with mosdepth 0.3.3. Both the 215-target panel and the 214-target panel without the unpaired target returned NA. On this exome the 213 targets with positive matched-control medians yielded matching finite estimates in Java and R. The seven published overlap categories yield 11,897 MosCoverY carriers and a 27,372-person union. Individual UK Biobank, SHCS and TCGA cohort calls require the original inputs.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "matchit",
