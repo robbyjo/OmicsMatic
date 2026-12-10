@@ -20,3 +20,15 @@ For the original BAMscale release, use an indexed, coordinate-sorted BAM and exp
 The public vehicle-control COLO320DM sample SRR39990697 contains 47,856,302 single-end reads. The bounded benchmark uses the first 250,000 complete reads in accession order. Its RPM denominator is the number of alignments retained from those reads. The separate whole-library analysis uses the complete retained-read count. [SRA run](https://www.ebi.ac.uk/ena/browser/view/SRR39990697) · [BioProject](https://www.ebi.ac.uk/ena/browser/view/PRJNA1507177)
 
 Trimmomatic 0.39 uses the authors' single-end TruSeq3 adapter, quality filters and 32-base minimum. The paper reports Bowtie2 2.2.5.1. This reconstruction uses the published 2.2.5 executable, `-N 1 -L 25`, and the archived 84-contig hg19 index. Independent BAM and BED6 filtering tests whether the retained alignments match. BEDTools 2.31.1 then generates the comparison signal for each strand. The authors' historical BAMscale invocation and version remain unknown. [Source files](STUDY-INPUTS.json) · [P011 restore instructions](STUDY-REFERENCES.json) · [hg19 reference](../macs3-hmmratac/PREPROCESS-REFERENCES.json) · [Preprocessing](../../../tools/literature/bamscale/study_preprocess.py) · [Independent comparison](../../../tools/literature/bamscale/study_qualify.py)
+
+
+## Measured comparison
+
+Of 250,000 input reads, 212,724 passed trimming and 176,226 alignments passed the published filters. The retained BAM and the independently filtered BED6 stream contained the same records. The RPM factor for both strands was 5.67453. The native bigWigs matched the BEDTools output at every covered base and every gap, including the coordinates and float32 values in the two tracks. [Preprocessing results](STUDY-PREPROCESS-250K.json) · [Independent track comparisons](STUDY-QUALIFICATION.json) · [NCBI sample provenance](STUDY-METADATA.json)
+
+| Deposited strand convention | Retained alignments | Nonzero intervals | Covered bases |
+|---|---:|---:|---:|
+| Positive | 88,066 | 83,972 | 7,340,231 |
+| Negative | 88,160 | 84,162 | 7,354,053 |
+
+The native upstream-mode and author-mode implementations also passed 12 whole-input and regional comparisons against independent tools. The final adapter reproduced 15 directly generated upstream bigWigs byte for byte. [Native qualification](NATIVE-QUALIFICATION.json) · [Upstream qualification](ORIGINAL-QUALIFICATION.json) · [Offline build](BUILD-FINAL.json)

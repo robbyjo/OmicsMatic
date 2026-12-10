@@ -40,6 +40,8 @@ export BAMSCALE_EXECUTABLE="$PWD/bamscale-0.0.9/BAMscale"
 
 The public GM12878 control uses all 5,219 chromosome-1 alignments supplied in the dupRadar 1.36.0 source package. Their positions, CIGAR strings and flags are preserved within a 650 kb chromosome-1 dictionary. This RNA-seq example checks the coverage algorithm and software interface. It does not measure END-seq damage in P011. With an indexed mapped-read count of 5,219, the original reports a factor of 191.607590 for each strand. At 20 bp it writes 1,300 positive intervals, 325 negative intervals and 25 log2 intervals. For the eight-read synthetic fixture the RPM factor is 125,000, the largest positive bin is 250,000 and the original log2 BigWig has zero intervals.
 
+All 15 packaged BigWigs matched the direct release byte-for-byte across five comparisons. Four failure controls retained actionable warnings and withheld partial files. The installer was exercised from the pinned archive with private Ubuntu dependencies. [Comparison results](ORIGINAL-QUALIFICATION.json) · [Installer results](ORIGINAL-INSTALLER.json)
+
 Replay the measured and synthetic direct-versus-packaged comparisons on Linux with samtools, Java and Python with pyBigWig 0.3.25 and NumPy 1.26.4. [Comparison script](../../../tools/literature/bamscale/runtime_qualify.py)
 
 ```sh
