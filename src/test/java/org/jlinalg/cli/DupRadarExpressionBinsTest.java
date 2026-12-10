@@ -33,6 +33,14 @@ class DupRadarExpressionBinsTest {
         assertTrue(Files.readString(root.resolve("analysis/WARNINGS.md")).contains("zero total reads"));
     }
 
+    @Test void fractionalCountsAndRRowNames() throws Exception {
+        Path file = root.resolve("rates.tsv");
+        Files.writeString(file, "\t" + HEADER + "1\tA\t1\t0.5\t0.25\t0.5\n2\tB\t2\t0.5\t0.5\t1\n3\tC\t3\t0\t0\t1\n");
+        assertEquals(0, run(file,"fractional","--upper","1","--width","1"));
+        var row = Files.readAllLines(root.resolve("fractional/bins.tsv")).get(1);
+        assertTrue(row.endsWith("\t0.75\t1.5\t0.5"),row);
+    }
+
     @Test void repeatedCutoffs() throws Exception {
         Path file = root.resolve("rates.tsv");
         Files.writeString(file, HEADER + "A\t1\t0\t0\t1\nB\t1\t1\t1\t1\n");

@@ -27,7 +27,7 @@ final class DupRadarExpressionBins {
           The cumulative fraction sums duplicate reads and all reads below the upper bound.
         """;
 
-    private record Gene(long row, String id, double rpk, String rate, long duplicates, long all) {}
+    private record Gene(long row, String id, double rpk, String rate, BigDecimal duplicates, BigDecimal all) {}
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 1 && Set.of("--help", "-h", "help").contains(args[0])) {
@@ -68,6 +68,7 @@ final class DupRadarExpressionBins {
             throw new IllegalArgumentException("--width must be greater than zero and at most one");
         List<Double> upper = probabilities(options, width);
         Path rates = Path.of(FollowupSupport.required(options, "rates"));
+        String digest = FollowupSupport.hash(rates);
         List<Gene> genes = read(rates);
         double[] rpk = genes.stream().mapToDouble(Gene::rpk).sorted().toArray();
         int empty = 0, undefined = 0;
@@ -79,12 +80,12 @@ final class DupRadarExpressionBins {
             for (double p : upper) {
                 double lower = Deseq2IndependentFiltering.quantile7(rpk, p - width);
                 double upperRpk = Deseq2IndependentFiltering.quantile7(rpk, p);
-                long duplicates = 0, all = 0;
+                BigDecimal duplicates = BigDecimal.ZERO, all = BigDecimal.ZERO;
                 var expression = new DoubleSummaryStatistics();
                 for (Gene gene : genes) {
                     if (gene.rpk() >= upperRpk) continue;
-                    duplicates = Math.addExact(duplicates, gene.duplicates());
-                    all = Math.addExact(all, gene.all());
+                    duplicates = duplicates.add(gene.duplicates());
+                    all = all.add(gene.all());
                     if (gene.rpk() >= lower) {
                         expression.accept(gene.rpk());
                         members.printRecord(p, gene.row(), gene.id(), gene.rpk(), gene.rate());
@@ -92,13 +93,14 @@ final class DupRadarExpressionBins {
                 }
                 long count = expression.getCount();
                 if (count == 0) empty++;
-                if (all == 0) undefined++;
+                if (all.signum() == 0) undefined++;
                 double mean = count == 0 ? Double.NaN : roundOneDecimal(expression.getAverage());
-                bins.printRecord(p - width, p, lower, upperRpk, count, mean, duplicates, all,
-                        all == 0 ? Double.NaN : (double)duplicates / all);
+                bins.printRecord(p - width, p, lower, upperRpk, count, mean, duplicates.stripTrailingZeros().toPlainString(),
+                        all.stripTrailingZeros().toPlainString(), all.signum() == 0 ? Double.NaN : duplicates.doubleValue() / all.doubleValue());
             }
         }
-        manifest.put("rates_sha256", FollowupSupport.hash(rates));
+        if (!digest.equals(FollowupSupport.hash(rates))) throw new IOException("Input changed during analysis: " + rates);
+        manifest.put("rates_sha256", digest);
         manifest.put("input_rows", genes.size());
         manifest.put("upper_probabilities", upper);
         manifest.put("probability_width", width);
@@ -110,7 +112,7 @@ final class DupRadarExpressionBins {
     private static List<Gene> read(Path path) throws IOException {
         var result = new ArrayList<Gene>();
         try (var reader = FollowupSupport.textReader(path);
-             var rows = CSVFormat.TDF.builder().setHeader().setSkipHeaderRecord(true).get().parse(reader)) {
+             var rows = CSVFormat.TDF.builder().setHeader().setSkipHeaderRecord(true).setAllowMissingColumnNames(true).get().parse(reader)) {
             var header = rows.getHeaderNames();
             if (new HashSet<>(header).size() != header.size() ||
                     !header.containsAll(List.of("ID", "RPK", "dupRate", "dupsPerId", "allCounts")))
@@ -122,12 +124,12 @@ final class DupRadarExpressionBins {
                     double rpk = Double.parseDouble(row.get("RPK"));
                     String rate = row.get("dupRate");
                     double fraction = rate.equals("NA") ? Double.NaN : Double.parseDouble(rate);
-                    long duplicates = new BigDecimal(row.get("dupsPerId")).longValueExact();
-                    long all = new BigDecimal(row.get("allCounts")).longValueExact();
+                    BigDecimal duplicates = new BigDecimal(row.get("dupsPerId"));
+                    BigDecimal all = new BigDecimal(row.get("allCounts"));
                     if (!Double.isFinite(rpk) || rpk < 0 || fraction < 0 || fraction > 1 ||
-                            duplicates < 0 || all < duplicates) throw new NumberFormatException();
+                            duplicates.signum() < 0 || all.compareTo(duplicates) < 0 || !Double.isFinite(all.doubleValue())) throw new NumberFormatException();
                     result.add(new Gene(row.getRecordNumber(), row.get("ID"), rpk, rate, duplicates, all));
-                } catch (IllegalArgumentException | ArithmeticException ex) {
+                } catch (IllegalArgumentException ex) {
                     throw new IOException("Invalid RPK, duplication fraction or counts at data row " + row.getRecordNumber(), ex);
                 }
             }
