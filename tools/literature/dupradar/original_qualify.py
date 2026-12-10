@@ -93,6 +93,10 @@ def main():
             app("missing-bam",version,lib,out/"absent.bam",gtf,0,rc=3)
             invalid=out/"invalid.bam";invalid.write_bytes(b"invalid")
             app("bad-bam",version,lib,invalid,gtf,0,rc=2)
+            truncated=out/"truncated.bam"
+            original=bam.read_bytes()
+            truncated.write_bytes(original[:len(original)//2])
+            app("truncated-real-bam",version,lib,truncated,gtf,0,rc=2)
     report={"status":"PASS","jar_sha256":digest(jar),"qualification_driver_sha256":digest(Path(__file__)),
             "scope":"Original GM12878 duplicate-marked single-end BAM and matched six-gene reference, both packages and three strand modes, plus unmarked and annotation/input/runtime controls. Four independent Rsubread featureCounts calls agree with each original gene count.",
             "scientific_cases":cases,"admitted_failure_controls":fail}

@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "installer_sha256": "cbe2a05c19b394276dbf119ec828eef0804785bdb145baa77c4ce1cf16606763",
+  "installer_commit": "e907ed06113e7b740c74a5ae86ccfd9781c76769",
+  "R": "Rscript (R) version 4.6.2 (2026-10-29)",
+  "packages": {
+    "dupRadar_1.36.0.tar.gz": {
+      "Package": "dupRadar",
+      "Version": "1.36.0",
+      "License": "GPL-3",
+      "git_last_commit": "f219b1d",
+      "git_branch": "RELEASE_3_20",
+      "data_member": "dupRadar/data/dupRadar_examples.RData",
+      "bytes": 1190380,
+      "sha256": "f2839e21acccc6a7b82bc016156b18dd3a3a3830d1134afef7dd48c185798da8"
+    },
+    "Rsubread_2.20.0.tar.gz": {
+      "Package": "Rsubread",
+      "Version": "2.20.0",
+      "License": "GPL (>=3)",
+      "git_last_commit": "423e745",
+      "git_branch": "RELEASE_3_20"
+    },
+    "dupRadar_1.44.0.tar.gz": {
+      "Package": "dupRadar",
+      "Version": "1.44.0",
+      "License": "GPL-3",
+      "git_last_commit": "9dd415e",
+      "git_branch": "RELEASE_3_24",
+      "data_member": "dupRadar/data/dupRadar_examples.RData",
+      "bytes": 1190380,
+      "sha256": "f2839e21acccc6a7b82bc016156b18dd3a3a3830d1134afef7dd48c185798da8"
+    },
+    "Rsubread_2.28.0.tar.gz": {
+      "Package": "Rsubread",
+      "Version": "2.28.0",
+      "License": "GPL (>=3)",
+      "git_last_commit": "ee4f9a7",
+      "git_branch": "RELEASE_3_24"
+    }
+  },
+  "restorations": [
+    {
+      "version": "1.44.0",
+      "rsubread": "2.28.0",
+      "route": "verified local archives",
+      "namespace_check": [
+        "Rsubread 2.28.0 ",
+        "dupRadar 1.44.0"
+      ],
+      "wrong_library_check_exit": 3,
+      "count_control_after_restore": "6 130 4913 45 2070",
+      "expected_control_fields": [
+        "genes",
+        "unique",
+        "allMulti",
+        "dupsUnique",
+        "dupsMulti"
+      ]
+    },
+    {
+      "version": "1.36.0",
+      "rsubread": "2.20.0",
+      "route": "explicit upstream download",
+      "namespace_check": [
+        "Rsubread 2.20.0 ",
+        "dupRadar 1.36.0"
+      ],
+      "wrong_library_check_exit": 3,
+      "count_control_after_restore": "6 130 4913 45 2070",
+      "expected_control_fields": [
+        "genes",
+        "unique",
+        "allMulti",
+        "dupsUnique",
+        "dupsMulti"
+      ]
+    }
+  ],
+  "source_generation_manifest": "ORIGINAL-REFERENCES.json"
+}
