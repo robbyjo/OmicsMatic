@@ -10,7 +10,7 @@ The repository's one aggregate output contains 8 lead/locus fields, an unweighte
 
 ## Chromosome 22
 
-The deposit contains **385 rows and 353 gene labels**. Thirty-two labels each occur twice at the same locus and strand. Thirteen pairs are identical over all 24 fields. The other 19 pairs differ. The README concatenates shards and gives no rule for resolving repeated genes. The default CLI rejects duplicate labels. The explicit row mode below adjusts all 385 submitted hypotheses and separately counts distinct significant gene labels. Empirical P values of zero retain their source values.
+The deposit contains **385 rows and 353 gene labels**. Thirty-two labels each occur twice at the same locus and strand. All 32 pairs share the same eight lead and locus fields. Thirteen are identical over all 24 fields. The other 19 differ in one to sixteen of the empirical P columns. Across all rows, the unweighted and λ = 0 columns are identical, and every empirical P is on a 0.001 grid. The README concatenates shards and gives no rule for resolving repeated genes. The default CLI rejects duplicate labels. The explicit row mode below adjusts all 385 submitted hypotheses and separately counts distinct significant gene labels. Empirical P values of zero retain their source values.
 
 ~~~sh
 java -jar "$JAR" majiqtl sgene-fdr \
@@ -27,6 +27,8 @@ java -jar "$JAR" majiqtl sgene-fdr \
 | λ = 10 | 226 | 208 |
 
 At λ = 7.5, removing exact duplicate rows before BH yields 214 passing rows and 210 genes. Keeping only the first or last record per gene yields 211 or 209 discoveries, respectively. Each sensitivity changes the family of hypotheses. [R calculations for all slopes, three FDR cutoffs and four record policies](STUDY-CHR22-SENSITIVITY.tsv)
+
+The qualified Java distribution matched base R on every raw P, every row identity and all 18,480 decisions across FDR cutoffs 0.01, 0.05 and 0.10. The maximum absolute difference in BH-adjusted P was 5.56 × 10⁻¹⁶ across the 6,160 unique row–column positions. All 48 per-cutoff summary rows and optimal-slope indicators agreed. The default mode rejected duplicate gene labels and withheld the scientific table. [Packaged comparison](STUDY-QUALIFICATION.json)
 
 ## What the figures establish
 

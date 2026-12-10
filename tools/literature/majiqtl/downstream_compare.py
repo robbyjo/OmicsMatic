@@ -111,6 +111,7 @@ def qualify(a):
                 author_rows=385,distinct_gene_ids=353,adjusted_statistics_compared=len(ref),
                 duplicated_gene_default_exit=2,source_fdr_summary=summaries,native_to_fdr_statistics=len(ref_native),
                 complete_input_handoff_sha256={n:sha(a.handoff/n) for n in ("tests.tsv","draws.tsv","direct-p.tsv")},
+                blueprint_conditional_fdr_sha256=sha(joined/"adjusted.tsv"),
                 original_count_shard_sha256=sha(a.count),original_count_thresholds=threshold_counts,
                 literal_formula_usable_as_significance=False,verified_rule="Love et al. 2014 greaterAbs capped two-sided Wald",
                 independent_inputs_sha256={k:sha(path) for k,path in [("R-adjusted",a.r_adjusted),

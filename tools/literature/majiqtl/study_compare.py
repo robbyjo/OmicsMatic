@@ -1,5 +1,6 @@
 """Compare the normal MAJIQTL sGene CLI to every R BH value and row decision in P190's public example."""
 import argparse
+from decimal import Decimal
 import collections
 import csv
 import gzip
@@ -82,7 +83,13 @@ def main():
                               "maximum_absolute_lead_p_difference":err_lead,"mismatched_decisions":0,
                               "source_metadata_rows_matched":len(actual),"summary":values}
     assert len(data)==385 and len(set(data))==372 and len(genes)==353
-    result={"status":"PASS","jar_sha256":sha(a.jar),"released_input_sha256":sha(a.source),
+    repeated=[tuple(r for r in data if r[0]==g) for g,n in genes.items() if n==2]
+    differences=collections.Counter(sum(a!=b for a,b in zip(x[8:],y[8:])) for x,y in repeated)
+    result={"repeated_labels_with_identical_eight_lead_fields":sum(x[:8]==y[:8] for x,y in repeated),
+            "number_of_different_empirical_columns_per_duplicate_pair":dict(sorted(differences.items())),
+            "rows_with_unweighted_identical_to_lambda_zero":sum(r[8]==r[9] for r in data),
+            "all_empirical_p_on_0_001_grid":all((Decimal(v)*1000)%1==0 for r in data for v in r[8:]),
+            "status":"PASS","jar_sha256":sha(a.jar),"released_input_sha256":sha(a.source),
             "source_rows":len(data),"distinct_full_rows":len(set(data)),"distinct_gene_ids":len(genes),
             "ids_repeated_twice":sum(n==2 for n in genes.values()),"additional_identical_full_rows":len(data)-len(set(data)),
             "same_gene_multiple_locus_or_strand":sum(len({r[1:5] for r in data if r[0]==g})>1 for g in genes),

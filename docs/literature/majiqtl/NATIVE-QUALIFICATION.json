@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "jar_sha256": "1de9c67332b55998914f6a041ce20a8ba03bba8d657aa3f60a333677de678a4a",
+  "majiqtl_source_commit": "624e75ac6f8a7796b4891bca5e79ae95709314c0",
+  "original_window2_sha256": "5fd229c51e7072864693c7f5dc1a8f5d1a494bd393a324625f2700a248ca1942",
+  "original_gp_sha256": "3e054af878646eaf4b44919e972d4982375aa31c2a7ae3577591bc0e2610eb94",
+  "blueprint_source": "gs://fhs-data/joehanes/omicsmatic/references/rtracklayer-liftover/P201/1bb7abbc3dad5206/mono_psi_peer_10_all_summary.txt.gz#1796942197138917",
+  "blueprint_prefix_bytes": 4194304,
+  "blueprint_prefix_sha256": "2b71c94a03554dba26fff172dfb1ac40bb2f3c78c6077e229aa4ceadecc5d76f",
+  "matched_draw_seed": 190031,
+  "blueprint_byte_identical_duplicate_source_rows": 62,
+  "cases": {
+    "blueprint-monocyte": {
+      "genes": 6,
+      "tested_pairs": 360,
+      "source_draws": 1000,
+      "gene_lambda_checks": 90,
+      "bound_checks": 5400,
+      "max_abs_boundary_error": 3.552713678800501e-15,
+      "max_abs_margin_error": 1.7763568394002505e-15,
+      "max_abs_p_error": 0.0,
+      "zeros": 0,
+      "missing": 0,
+      "off_target_volume": 0,
+      "slopes_changing_p": 84,
+      "lead_labels_matched": 90
+    },
+    "designed": {
+      "genes": 4,
+      "tested_pairs": 5,
+      "source_draws": 4,
+      "gene_lambda_checks": 60,
+      "bound_checks": 60,
+      "max_abs_boundary_error": 7.105427357601002e-15,
+      "max_abs_margin_error": 4.440892098500626e-16,
+      "max_abs_p_error": 0.0,
+      "zeros": 30,
+      "missing": 15,
+      "off_target_volume": 45,
+      "slopes_changing_p": 0,
+      "lead_labels_matched": 60
+    }
+  },
+  "scope": "Published BLUEPRINT aggregate nominal P and signed beta/SE, original P190 GP on an explicitly bounded single-anchor covariate, fixed positive definite correlation controls and original matrix-t draws. Conditional calibration only; P190 individual-level fits not replayed."
+}

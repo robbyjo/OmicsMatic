@@ -45,4 +45,6 @@ omicsmatic majiqtl sgene-fdr --format weighted-test --input weighted/genes.tsv -
 
 The native calibration accepts the observed SNP–junction statistics, matched null draws and Gaussian-process predictions. The FDR command retains the supplied lambda values. Missing gene/lambda combinations remain NA. [Input schema, boundary behavior and numerical comparisons](NATIVE.md)
 
+On six public BLUEPRINT genes, all 90 native gene/lambda results and their BH adjustments agreed with the original conditional calculation followed by R. The comparison used fixed null correlations and the original GP on a single positional anchor. The chromosome 22 FDR and original beta-binomial comparisons are recorded separately. [Six-gene adjusted values](BLUEPRINT-CONDITIONAL-FDR.tsv) · [Numerical qualification](DOWNSTREAM-QUALIFICATION.json)
+
 **If a command skips or fails**, read its `WARNINGS.md` and, for the original commands, `original.log`. Exit 3 identifies an unavailable prerequisite such as a private runtime or input. Restore the named prerequisite and select its path. Exit 2 identifies an invalid option, an incompatible input, or an execution error. Check the reported row, file and interpreter, then retry with a new output directory.
