@@ -65,6 +65,8 @@ class AnnotationHubNativeCliTest {
         assertEquals(0,run("query","--catalog",db.toString(),"--patterns",terms.toString(),"--out",tmp.resolve("empty").toString()));
         assertEquals(List.of(),ids("empty"));
         assertTrue(Files.readString(tmp.resolve("empty/WARNINGS.md")).contains("No visible"));
+        assertEquals(0,run("query","--catalog",db.toString(),"--genome","NA","--out",tmp.resolve("literal").toString()));
+        assertEquals(List.of(),ids("literal"));
     }
 
     private Path ensdb() throws Exception {

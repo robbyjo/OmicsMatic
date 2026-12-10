@@ -95,7 +95,7 @@ final class AnnotationHubNativeQuery {
                 List<Resource> batch = new ArrayList<>(512);
                 while (rs.next()) {
                     Map<String,String> fields = new LinkedHashMap<>();
-                    for (String k : BASE) fields.put(k,Objects.toString(rs.getString(k),"NA"));
+                    for (String k : BASE) fields.put(k,rs.getString(k));
                     batch.add(new Resource(rs.getLong("id"),rs.getString("ah_id"),fields));
                     visible++;
                     if (batch.size() == 512) {
@@ -155,18 +155,21 @@ final class AnnotationHubNativeQuery {
         for (Resource row : batch) {
             var fields = row.fields();
             if (!exact(opts,fields,"species") || !exact(opts,fields,"genome") || !exact(opts,fields,"rdataclass")) continue;
-            String index = String.join("\r",fields.values());
+            List<String> rendered = fields.values().stream().map(v -> Objects.toString(v,"NA")).toList();
+            String index = String.join("\r",rendered);
             if (!patterns.isEmpty()) {
                 boolean ok = match.equals("all")
                         ? patterns.stream().allMatch(p -> p.matcher(index).find())
                         : patterns.stream().anyMatch(p -> p.matcher(index).find());
                 if (!ok) continue;
             }
-            summary.printRecord(row.accession(),fields.get("title"),fields.get("dataprovider"),fields.get("species"),
-                    fields.get("genome"),fields.get("rdataclass"),fields.get("rdatadateadded"),fields.get("rdatapath"));
+            List<String> shortRow = new ArrayList<>();
+            shortRow.add(row.accession());
+            for (String key : SUMMARY.subList(1,SUMMARY.size())) shortRow.add(Objects.toString(fields.get(key),"NA"));
+            summary.printRecord(shortRow.toArray());
             List<String> output = new ArrayList<>();
             output.add(row.accession());
-            output.addAll(fields.values());
+            output.addAll(rendered);
             details.printRecord(output.toArray());
             count++;
         }
