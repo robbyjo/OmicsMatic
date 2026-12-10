@@ -46,6 +46,8 @@ for(j in seq_along(outputs)) {
  }
 }
 write_tab(do.call(rbind,sh),"shap.tsv");write_tab(do.call(rbind,preds),"predictions.tsv");write_tab(do.call(rbind,importance),"importance.tsv")
-jsonlite::write_json(list(kernelshap=as.character(packageVersion("kernelshap")),R=as.character(getRversion()),
- case=basename(panel),link=link,features=ncol(X),foreground=nrow(X),background=nrow(B),outputs=length(outputs),
- exact=isTRUE(k$exact),all_converged=if(is.null(k$converged)) TRUE else all(k$converged)),file.path(out,"direct.json"),auto_unbox=TRUE,pretty=TRUE)
+# Use base R here so the archived interpreter only requires kernelshap and glmnet.
+meta<-sprintf('{"kernelshap":"%s","R":"%s","case":"%s","link":"%s","features":%d,"foreground":%d,"background":%d,"outputs":%d,"exact":%s,"all_converged":%s}',
+ as.character(packageVersion("kernelshap")),as.character(getRversion()),basename(panel),link,ncol(X),nrow(X),nrow(B),length(outputs),
+ tolower(as.character(isTRUE(k$exact))),tolower(as.character(is.null(k$converged)||all(k$converged))))
+writeLines(meta,file.path(out,"direct.json"))

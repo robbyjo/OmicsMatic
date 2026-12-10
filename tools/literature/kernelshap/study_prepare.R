@@ -36,6 +36,7 @@ for(a in seq(0,1,length.out=11)) {
  if(auc>best_auc) {best_auc<-auc;model<-fit;best_alpha<-a}
 }
 panel <- file.path(dest,"nhanes");dir.create(panel)
+write_tab(training[,c("sample",features,"asthma")],file.path(panel,"training.tsv"))
 coef <- as.matrix(stats::coef(model,s="lambda.min"))
 write_tab(data.frame(feature=rownames(coef),asthma=coef[,1]),file.path(panel,"model.tsv"))
 write_tab(fg[,c("sample",features)],file.path(panel,"data.tsv"))

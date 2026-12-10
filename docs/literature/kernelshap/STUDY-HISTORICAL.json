@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "jar_sha256": "f429c73d868e048bfeaf7615b7fa1f01462191ba545a51cb3d1df16155f6faa7",
+  "cases": {
+    "nhanes-identity": {
+      "direct": {
+        "kernelshap": "0.9.1",
+        "R": "4.5.0",
+        "case": "nhanes",
+        "link": "identity",
+        "features": 6,
+        "foreground": 496,
+        "background": 245,
+        "outputs": 1,
+        "exact": true,
+        "all_converged": true
+      },
+      "shap_values": 2976,
+      "predictions": 496,
+      "independent_oracle_max_absolute_shap_difference": 1.1657341758564144e-15,
+      "independent_oracle_max_prediction_error": 5.329070518200751e-15,
+      "independent_oracle_max_baseline_error": 6.8833827526759706e-15,
+      "routes": {
+        "native": {
+          "shap_max_abs": 1.6653345369377348e-15,
+          "se_max_abs": 0.0,
+          "prediction_max_abs": 8.881784197001252e-16,
+          "baseline_max_abs": 4.440892098500626e-16,
+          "max_local_accuracy_residual": 1.3322676295501878e-15,
+          "aggregate_rows": 70,
+          "rank_lists": 14,
+          "importance_max_abs": 6.661338147750939e-16
+        },
+        "original": {
+          "shap_max_abs": 1.0269562977782698e-15,
+          "se_max_abs": 0.0,
+          "prediction_max_abs": 5.329070518200751e-15,
+          "baseline_max_abs": 3.1086244689504383e-15,
+          "max_local_accuracy_residual": 1.5543122344752192e-15,
+          "aggregate_rows": 70,
+          "rank_lists": 14,
+          "importance_max_abs": 5.551115123125783e-16
+        },
+        "rds": {
+          "shap_max_abs": 0.0,
+          "se_max_abs": 0.0,
+          "prediction_max_abs": 7.993605777301127e-15,
+          "baseline_max_abs": 6.8833827526759706e-15,
+          "max_local_accuracy_residual": 1.7763568394002505e-15
+        }
+      }
+    },
+    "nhanes-logit": {
+      "direct": {
+        "kernelshap": "0.9.1",
+        "R": "4.5.0",
+        "case": "nhanes",
+        "link": "logit",
+        "features": 6,
+        "foreground": 496,
+        "background": 245,
+        "outputs": 1,
+        "exact": true,
+        "all_converged": true
+      },
+      "shap_values": 2976,
+      "predictions": 496,
+      "independent_oracle_max_absolute_shap_difference": 6.661338147750939e-16,
+      "independent_oracle_max_prediction_error": 5.828670879282072e-16,
+      "independent_oracle_max_baseline_error": 5.273559366969494e-16,
+      "routes": {
+        "native": {
+          "shap_max_abs": 4.926614671774132e-16,
+          "se_max_abs": 0.0,
+          "prediction_max_abs": 1.942890293094024e-15,
+          "baseline_max_abs": 2.7755575615628914e-17,
+          "max_local_accuracy_residual": 1.942890293094024e-15,
+          "aggregate_rows": 70,
+          "rank_lists": 14,
+          "importance_max_abs": 1.249000902703301e-16
+        },
+        "original": {
+          "shap_max_abs": 9.992007221626409e-16,
+          "se_max_abs": 0.0,
+          "prediction_max_abs": 5.828670879282072e-16,
+          "baseline_max_abs": 4.718447854656915e-16,
+          "max_local_accuracy_residual": 3.885780586188048e-16,
+          "aggregate_rows": 70,
+          "rank_lists": 14,
+          "importance_max_abs": 7.979727989493313e-17
+        },
+        "rds": {
+          "shap_max_abs": 0.0,
+          "se_max_abs": 0.0,
+          "prediction_max_abs": 1.1102230246251565e-15,
+          "baseline_max_abs": 5.273559366969494e-16,
+          "max_local_accuracy_residual": 8.881784197001252e-16
+        }
+      }
+    },
+    "published-identity": {
+      "direct": {
+        "kernelshap": "0.9.1",
+        "R": "4.5.0",
+        "case": "published",
+        "link": "identity",
+        "features": 38,
+        "foreground": 3,
+        "background": 9,
+        "outputs": 6,
+        "exact": false,
+        "all_converged": true
+      },
+      "shap_values": 684,
+      "predictions": 18,
+      "independent_oracle_max_absolute_shap_difference": 7.21922521762508e-14,
+      "independent_oracle_max_prediction_error": 4.973799150320701e-14,
+      "independent_oracle_max_baseline_error": 4.085620730620576e-14,
+      "routes": {
+        "native": {
+          "shap_max_abs": 1.1368683772161603e-13,
+          "se_max_abs": 8.06487851060132e-14,
+          "prediction_max_abs": 1.4210854715202004e-14,
+          "baseline_max_abs": 3.552713678800501e-15,
+          "max_local_accuracy_residual": 7.993605777301127e-15,
+          "aggregate_rows": 774,
+          "rank_lists": 36,
+          "importance_max_abs": 7.394085344003543e-14
+        },
+        "original": {
+          "shap_max_abs": 0.0,
+          "se_max_abs": 0.0,
+          "prediction_max_abs": 4.973799150320701e-14,
+          "baseline_max_abs": 4.085620730620576e-14,
+          "max_local_accuracy_residual": 2.5757174171303632e-14,
+          "aggregate_rows": 774,
+          "rank_lists": 36,
+          "importance_max_abs": 4.973799150320701e-14
+        }
+      }
+    }
+  },
+  "tolerance": 1e-08,
+  "scope": "The original All of Us participant inputs are controlled. The six published weight sets and independent NHANES software comparison are qualified."
+}
