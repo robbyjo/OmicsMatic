@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "stage": "/tmp/omicsmatic-ballgown-native-20261210",
+  "removed_entries": [
+    ".owner",
+    "controls",
+    "final",
+    "initial",
+    "native_prepare.py",
+    "native_qualify.py",
+    "native_reference.R",
+    "ref-236-overlap",
+    "ref-236-overlap.log",
+    "ref-236-package",
+    "ref-236-package.log",
+    "ref-246-overlap",
+    "ref-246-overlap.log",
+    "ref-246-package",
+    "ref-246-package.log"
+  ],
+  "science_commit": "ebda7597ce765d23fd1ecce670dbbd94aa18007d",
+  "catalog_commit": "edcd47f849015a28c535eb98a8e6ac4d7a73aa3a",
+  "removed_regular_files": 312,
+  "removed_directories": 68,
+  "logical_regular_file_bytes": 3584294,
+  "allocated_bytes": 4853760,
+  "free_bytes_before": 1098899554304,
+  "free_bytes_after": 1098904403968,
+  "free_bytes_change": 4849664,
+  "measured_utc": "2026-12-10T18:25:59Z",
+  "source_sha256": {
+    "native_prepare.py": "8fc50a6f47641a11386aa300611fb4e99a090465bbfa0e8f5d95d08a677dca98",
+    "native_qualify.py": "2cd26f858b763a3562bbff178d537fd67d2e7b6cb10a3900adb99c1c8b177cbb",
+    "native_reference.R": "782c96da4a52a27268e9db26c73edb2d202742378cb0a582cc6e020159217c18"
+  },
+  "qualified_matrices": "All 26 native matrices for each build and all 52 independent R matrices checked against receipts. Scientific fields were unchanged between builds.",
+  "owner_and_activity_checks": "Exact authorized owner and top-level inventory, two stable snapshots, no readable file owners, active cwd/exe, fd, maps, command paths, nested repository, mount, symlink, external hardlink or special file.",
+  "original_sources_fully_read_back": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ballgown/bioconductor/ballgown_2.36.0.tar.gz#1796923916176684",
+      "bytes": 3179215,
+      "sha256": "3b4965a6e33830631a07df7bc8a1508b84d716844cb8afc159f546e0f0da6a74"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ballgown/bioconductor/ballgown_2.46.0.tar.gz#1796923935125540",
+      "bytes": 3193248,
+      "sha256": "21cea4e1c73a119584ed5cc8d3e498bc970e976f7aa7f7542cdacabbfee17bda"
+    }
+  ],
+  "recovery": [
+    "tools/literature/ballgown/native_prepare.py creates the designed tables from source and the manifest for the original 20 simulated samples.",
+    "native_reference.R and native_qualify.py regenerate results. ORIGINAL-REFERENCES.json supplies the two exact original source releases.",
+    "Source and comparator hashes are committed at b1ac69d01c709aee3a1b262ea333153091943234; NATIVE-QUALIFICATION.json SHA-256 90dec51d3bfe6601fd11ed5217d779846a20314bbe8b364ab66ffb6d4bc6dc32 is in the scientific and catalog commits."
+  ],
+  "live_scientific_work": "The P023 study runs and independent P223 study, original, and build stages are outside this directory. Concurrent reads and writes can affect measured free bytes.",
+  "git_preservation": {
+    "before": {
+      "D:\\projects\\JLinAlg": {
+        "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+        "status_entries": 97,
+        "has_merge_head": false,
+        "worktree_count": 7
+      },
+      "D:\\projects\\JLinAlg\\build\\fu-1": {
+        "status_sha256": "d21a305cdc42e7cbf9128ebeb8706abdf5e28be99d52abf9e1a57edd6406ae87",
+        "status_entries": 4,
+        "has_merge_head": false,
+        "worktree_count": 7
+      }
+    },
+    "after": {
+      "D:\\projects\\JLinAlg": {
+        "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+        "status_entries": 97,
+        "has_merge_head": false,
+        "worktree_count": 7
+      },
+      "D:\\projects\\JLinAlg\\build\\fu-1": {
+        "status_sha256": "d21a305cdc42e7cbf9128ebeb8706abdf5e28be99d52abf9e1a57edd6406ae87",
+        "status_entries": 4,
+        "has_merge_head": false,
+        "worktree_count": 7
+      }
+    }
+  }
+}

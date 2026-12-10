@@ -54,3 +54,9 @@ python3 tools/literature/ballgown/study_packaged.py --jar "$OMICS_JAR" --direct2
 Set the two library variables to the directories containing the named R package releases and `OMICS_JAR` to the tested project JAR. Use new output paths. For the publication-source comparison, `study_published.py --sources PRIVATE_DIR --out p223.json` retrieves the published inputs and requires R with readxl. It emits technical aggregate checks only.
 
 The separate [P223 chromosome 22 read comparison](P223-READS.md) uses paired spots from each of the 16 public neuronal libraries.
+
+## Storage after validation
+
+Across the five cleanup operations, measured free space increased by 11,599,073,280 bytes (10.80 GiB). The public genome index and benchmark are restorable from the GCS generations in their manifests. The authorized study host retains the original P223 read prefixes, StringTie tables and native expression matrices. The 162 retained files were verified before removing the temporary analysis directory. [Retained study data](P223-RETAINED.json)
+
+[Windows build](CLEANUP-BUILD.json) · [Native tests](CLEANUP-NATIVE.json) · [Original R](CLEANUP-ORIGINAL.json) · [Public benchmark](STUDY-CLEANUP.json) · [P223 read analysis](CLEANUP-P223-READS.json)

@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "stage": "/tmp/omicsmatic-ballgown-original-20261210",
+  "published_commit": "edcd47f849015a28c535eb98a8e6ac4d7a73aa3a",
+  "removed": [
+    "ORIGINAL-INSTALLER.json",
+    "ORIGINAL-REFERENCES.json",
+    "ballgown",
+    "cleanup-readback.json",
+    "direct-early",
+    "direct-early.log",
+    "drivers",
+    "final-2.36.0",
+    "final-2.36.0.log",
+    "final-2.46.0",
+    "final-2.46.0.log",
+    "first-probe",
+    "install-236.log",
+    "install-246.log",
+    "installed-236",
+    "installed-246",
+    "installer-controls.json",
+    "lib236",
+    "lib246",
+    "source236",
+    "sources",
+    "verified-installer-236.log",
+    "verified-installer-246.log"
+  ],
+  "stage_absent": true,
+  "nested_git": false,
+  "external_symlinks": false,
+  "all_nodes_owned_by_current_user": true,
+  "active_same_user_consumers": [],
+  "bytes_allocated_before": 44580864,
+  "free_before": 1099442221056,
+  "free_after": 1099486801920,
+  "measured_free_space_change": 44580864,
+  "finished_utc": "2026-12-10T18:22:17.865619+00:00",
+  "retained_evidence_sha256": {
+    "ORIGINAL-REFERENCES.json": "07654bc8625dacaadf91d30d7afba12952d5a31db38235fe4ae32240ce8b0d09",
+    "ORIGINAL-INSTALLER.json": "819a4c075703c762f36ad33bcece96a5d659717b57acbac57f23aaa506d67835",
+    "ORIGINAL-2.36.0.json": "7fe6ae1af86cc4c7016a60bafd5ec8a2f3d1ec2597a7d1a97df2254f9d29c50a",
+    "ORIGINAL-2.46.0.json": "885dbfa4eef5230123365cd104507dd882f6a921c397c47d1b4e6e267817026e"
+  },
+  "fully_read_back_sources": [
+    {
+      "gcs": "gs://fhs-data/joehanes/omicsmatic/references/ballgown/bioconductor/ballgown_2.36.0.tar.gz#1796923916176684",
+      "bytes": 3179215,
+      "sha256": "3b4965a6e33830631a07df7bc8a1508b84d716844cb8afc159f546e0f0da6a74"
+    },
+    {
+      "gcs": "gs://fhs-data/joehanes/omicsmatic/references/ballgown/bioconductor/ballgown_2.46.0.tar.gz#1796923935125540",
+      "bytes": 3193248,
+      "sha256": "21cea4e1c73a119584ed5cc8d3e498bc970e976f7aa7f7542cdacabbfee17bda"
+    }
+  ],
+  "preservation": "Only the listed original stage and its final empty directory were removed. System R, system libraries, study inputs and project checkouts were outside the removal scope.",
+  "recovery": "Use the exact-generation restore commands in docs/literature/ballgown/ORIGINAL-REFERENCES.json, then runtime_install.py and runtime_qualify.py with the published source and R guide."
+}
