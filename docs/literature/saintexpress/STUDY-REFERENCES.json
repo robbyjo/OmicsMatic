@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "reference": {
+    "file": "p032-public-sources.zip",
+    "bytes": 380303,
+    "sha256": "5a9eb9050c7ce0fa0407d93e90f02e16300d8333dc603794690ce6d66fd93af9",
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/saintexpress/p032-spectral-count-v1/p032-public-sources.zip",
+    "generation": "1796930108284019",
+    "complete_generation_readback": true,
+    "member_readbacks": 4,
+    "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/saintexpress/p032-spectral-count-v1/p032-public-sources.zip#1796930108284019' p032-public-sources.zip"
+  },
+  "members": {
+    "journal.xlsx": {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11754113.1/41586_2024_8314_MOESM3_ESM.zip",
+      "member": "2023-10-17819C-s3/2023-10-17819C-S4_MED12_IP-MS_SAINT_results.xlsx",
+      "sha256": "7bcea83727dca473a5acc61622c979881f249ff65c103c19e66d1a415060ab5c",
+      "bytes": 196639
+    },
+    "zenodo.xlsx": {
+      "source": "https://zenodo.org/api/records/13924126/files/data_tables.zip/content",
+      "member": "data_tables/S15_MED12_IP-MS_SAINT_results.xlsx",
+      "sha256": "b7df87ea543fcdcd599dfa1cd500b6dada51eb30750b136e90cbf88c8f4d4ca4",
+      "bytes": 189630
+    },
+    "2024-09-21-sdrf-2.sdrf.txt": {
+      "source": "https://ftp.ebi.ac.uk/pride/data/archive/2024/12/PXD056255/2024-09-21-sdrf-2.sdrf.txt",
+      "sha256": "26d8ddb4d237fc7b709a3222b5ff160531d0ddcf66f87a17ebfcdd6e38f0ed3c",
+      "bytes": 2857,
+      "samples": 12,
+      "condition_groups": {
+        "resting / IgG IP": 3,
+        "resting / MED12 IP": 3,
+        "stimulated / IgG IP": 3,
+        "stimulated / MED12 IP": 3
+      }
+    },
+    "PXD056255_community_annotated.sdrf.tsv": {
+      "source": "https://ftp.ebi.ac.uk/pride/data/archive/2024/12/PXD056255/PXD056255_community_annotated.sdrf.tsv",
+      "sha256": "6f354e0ef194f299ed955eb60967e760729180f9b6ed80eb2debeb9eb353c14e",
+      "bytes": 4524,
+      "samples": 12,
+      "condition_groups": {
+        "resting / IgG IP": 3,
+        "resting / MED12 IP": 3,
+        "stimulated / IgG IP": 3,
+        "stimulated / MED12 IP": 3
+      }
+    }
+  },
+  "source_archives": {
+    "supplement.zip": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11754113.1/41586_2024_8314_MOESM3_ESM.zip",
+      "bytes": 29762208,
+      "sha256": "650b62ee9c426a9857f4050b9e91e822904b119aea3a87862d3ef2b1c7ed90d3"
+    },
+    "data_tables.zip": {
+      "url": "https://zenodo.org/api/records/13924126/files/data_tables.zip/content",
+      "bytes": 57967623,
+      "sha256": "dc9e2efb04d24f1a6d4b8db6a8b1d5cd01c935777c3740088be339de5b5062b4"
+    },
+    "Main_figure_scripts.zip": {
+      "url": "https://zenodo.org/api/records/13924126/files/Main_figure_scripts.zip/content",
+      "bytes": 54404,
+      "sha256": "f2c74e65c0f6dc980ac47c0f4ce9ac4ab30c96b8e427754d4191840454038ee3"
+    },
+    "Statistical_analyses.zip": {
+      "url": "https://zenodo.org/api/records/13924126/files/Statistical_analyses.zip/content",
+      "bytes": 32489,
+      "sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78"
+    }
+  },
+  "authors_code_search": {
+    "Main_figure_scripts.zip": {
+      "code_files": 17,
+      "scoring_keyword_files": []
+    },
+    "Statistical_analyses.zip": {
+      "code_files": 10,
+      "scoring_keyword_files": []
+    }
+  },
+  "separate_search_inventory": "See ../msstats/P032-SOURCES.json for 12 RAW files, 12 pepXML files, FASTA and 2 SDRFs."
+}
