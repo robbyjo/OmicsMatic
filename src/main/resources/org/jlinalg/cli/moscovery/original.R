@@ -43,8 +43,10 @@ run <- function() {
   } else {
     scores <- read.delim(input, check.names = FALSE, colClasses = "character", na.strings = character(),
                          comment.char = "", quote = "")
-    if (!identical(names(scores), c("id", "chrY_norm")) || !nrow(scores) ||
-        any(!nzchar(trimws(scores$id))) || anyDuplicated(scores$id)) stop("Supply a nonempty TSV with unique id and chrY_norm columns")
+    if (!identical(names(scores), c("id", "chrY_norm")) || any(!nzchar(trimws(scores$id))))
+      stop("Supply a TSV headed id and chrY_norm, with nonempty row labels")
+    if (anyDuplicated(scores$id)) note("Repeated sample labels were retained as separate rows in the original cohort calculation.")
+    if (!nrow(scores)) note("The header-only cohort produced zero estimates and undefined median, quartiles and threshold.")
     raw <- scores$chrY_norm
     scores$chrY_norm <- suppressWarnings(as.numeric(raw))
     if (any(is.na(scores$chrY_norm) & !raw %in% c("NA", "NaN", ""))) stop("Nonnumeric chrY_norm value in the supplied cohort")
@@ -65,7 +67,7 @@ run <- function() {
     tsv(data.frame(n = length(y), median_raw = median(scores$chrY_norm), q1_scaled = unname(quantile(y, .25)),
                    q3_scaled = unname(quantile(y, .75)), iqr_scaled = IQR(y), threshold = unname(fit$threshold)), "cohort.tsv")
     note("mLOY_CF_script records the final released Rmd assignment. mLOY_CF_equation separately evaluates the article's bounded 1 - 2 * scaled coverage equation. The released Rmd overwrites that calculation.")
-    if (any(!is.finite(y)) || !is.finite(fit$threshold)) note("One or more cohort statistics are nonfinite; inspect the original normalized coverage.")
+    if (length(y) && (any(!is.finite(y)) || !is.finite(fit$threshold))) note("One or more cohort statistics are nonfinite; inspect the original normalized coverage.")
     settings <- c(operation = op, manuscript_equation = "max(0,min(1,1-2*scaled))",
                   source_statements = "threshold and all three mLOY_CF assignments from v1 notebook")
   }

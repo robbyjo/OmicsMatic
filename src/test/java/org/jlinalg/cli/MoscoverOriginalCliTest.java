@@ -50,6 +50,8 @@ class MoscoverOriginalCliTest {
             assertNotNull(in);
             String r=new String(in.readAllBytes(),StandardCharsets.UTF_8);
             assertTrue(r.contains("eval(parse(text = block), envir = fit)"));
+            assertTrue(r.contains("Repeated sample labels were retained"));
+            assertTrue(r.contains("The header-only cohort produced zero estimates"));
             assertTrue(r.contains("system2(file.path(R.home(\"bin\"), \"Rscript\")"));
         }
     }
