@@ -1,0 +1,11 @@
+# Exact RANN::nn2 neighbor indices and distances on an already observed coordinate panel.
+args <- commandArgs(TRUE)
+stopifnot(length(args)==3, packageVersion("RANN")==package_version("2.6.2"))
+points <- read.delim(args[1],check.names=FALSE,colClasses=c("character","numeric","numeric"))
+stopifnot(identical(names(points),c("id","x","y")),!anyDuplicated(points$id))
+xy <- as.matrix(points[,c("x","y")])
+k <- as.integer(args[2])
+model <- RANN::nn2(data=xy,k=k,treetype="kd",searchtype="standard",eps=0)
+colnames(model$nn.idx) <- paste0("i",seq_len(k));colnames(model$nn.dists) <- paste0("d",seq_len(k))
+distances<-matrix(sprintf("%.17g",model$nn.dists),nrow=nrow(xy),dimnames=dimnames(model$nn.dists))
+write.table(data.frame(query=seq_len(nrow(xy)),model$nn.idx,distances),args[3],sep="\t",row.names=FALSE,quote=FALSE)

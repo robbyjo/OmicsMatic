@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "frozen_papers": 250,
+  "direct_uses": 1,
+  "papers": {
+    "P051": {
+      "pmcid": "PMC12823425",
+      "doi": "10.1038/s41586-025-09807-0",
+      "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+      "primary": {
+        "section": "Methods / Single-cell transcriptomics on human neutrophils / Neighbourhood analysis",
+        "paragraph": 127,
+        "sha256": "80af4122976cea28d7fe096ac068308a6fd8e6db90608889a369b0daeb6e5527"
+      },
+      "body_matches": [
+        {
+          "section": "Methods / Single-cell transcriptomics on human neutrophils / Neighbourhood analysis",
+          "paragraph": 127,
+          "sha256": "80af4122976cea28d7fe096ac068308a6fd8e6db90608889a369b0daeb6e5527"
+        }
+      ]
+    }
+  },
+  "ordered_corpus_sha256": "343bb17f6647d54861bd7e9137046c3e0490910038b6a511c6628b13191f8eb5",
+  "reported": {
+    "package": "RANN",
+    "version": "2.6.2",
+    "k": 6,
+    "dimensions": "x and y",
+    "metric": "Euclidean",
+    "maximum_distance_inclusive": 250,
+    "graph": "Undirected igraph, with physical distances retained as weights.",
+    "first_order": "Neighbor cell counts per focal cell summarized by mean and 95% CI.",
+    "composition": "Pool the target with its neighbors within hub, exclude unassigned cells, and normalize cell counts to percentages."
+  },
+  "unresolved": [
+    "Exact RANN call and rank/self convention",
+    "Tie policy",
+    "Rules for collapsing reciprocal edges and deleting loops",
+    "Coordinate transform, core-wise partition and membership of final typed cells"
+  ],
+  "source_scope": "The human Visium HD graph is distinct from the stats::dist/igraph analysis separately described for other spatial data."
+}

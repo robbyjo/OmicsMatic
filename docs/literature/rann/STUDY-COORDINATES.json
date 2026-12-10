@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "human": {
+    "centroids": 132864,
+    "primary_detected": 85890,
+    "secondary_detected": 46974,
+    "unique_spatial_coordinates": 132864,
+    "obs_columns": [
+      "_index",
+      "array_col",
+      "array_row",
+      "bin_count",
+      "labels_joint_source",
+      "object_id"
+    ],
+    "obsm": [
+      "spatial",
+      "spatial_cropped_150_buffer"
+    ],
+    "obsp": [],
+    "centroid_projection_max_abs_xy_pixels": [
+      0.10009400696253579,
+      0.1258266768163594
+    ],
+    "centroid_projection_rms_xy_pixels": [
+      0.030140461174699835,
+      0.03236986865343243
+    ],
+    "crop_translation_xy_min": [
+      9970.999999999975,
+      27915.99999999996
+    ],
+    "crop_translation_xy_max": [
+      9971.00000000003,
+      27916.000000000044
+    ],
+    "first_pass": {
+      "positive_gene_min": 10,
+      "counts_min": 10,
+      "area_um2_min": 8,
+      "area_assumption": "Four square micrometres per 2-um bin; area is not an explicit source field.",
+      "maximum_mito_fraction": 0.15,
+      "mitochondrial_features": 11,
+      "output_cells": 80412,
+      "limitation": "This partial reconstruction uses deposited destriped X and primary labels. Clinical grouping, the paper's second-stage outlier decision, cell-type labels and final post-QC cohort were not supplied."
+    }
+  },
+  "raw_grid_bins": 11222500,
+  "raw_grid_in_tissue": 4218944,
+  "raw_grid_schema": [
+    "barcode",
+    "in_tissue",
+    "array_row",
+    "array_col",
+    "pxl_row_in_fullres",
+    "pxl_col_in_fullres"
+  ],
+  "raw_grid_anchors": 11302,
+  "coordinate_units": "Full-resolution image column (x) and row (y) in pixels, verified independently against deposited bin positions.",
+  "human_microns_per_fullres_pixel": 0.2206559049597878,
+  "cutoff_250_pixels_um": 55.16397623994695,
+  "mouse_total_spots": 4992,
+  "mouse_in_tissue": 2087,
+  "panels": {
+    "human-all": {
+      "rows": 132864,
+      "unique_coordinates": 132864,
+      "bytes": 6215353,
+      "sha256": "dab29337b199baae1b139e835a3e75c5916aa4ce5189595d9e0d37ef53afb04d"
+    },
+    "human-primary": {
+      "rows": 85890,
+      "unique_coordinates": 85890,
+      "bytes": 4018005,
+      "sha256": "d652aee34cb31d89319e2c48afeb27d2fd2a14925e5f4f97c90404e4610a9733"
+    },
+    "human-first-pass": {
+      "rows": 80412,
+      "unique_coordinates": 80412,
+      "bytes": 3761751,
+      "sha256": "4e0f7862c457a522e1483a592585979d724c38dcd1fca445903207615e8d894b"
+    },
+    "mouse-healthy": {
+      "rows": 2087,
+      "unique_coordinates": 2087,
+      "bytes": 39594,
+      "sha256": "a1719b9e62ef041b7f1b0aba0eafdeb0493e8f24c27e7d47d66dd3e78cca75ff"
+    }
+  },
+  "id_convention": "A generic identifier derived from the original row retains ordering within each stage and contains no patient or barcode identifier."
+}

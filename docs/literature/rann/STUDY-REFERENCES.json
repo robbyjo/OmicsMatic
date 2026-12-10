@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "reference": {
+    "file": "p051-public-coordinate-reference.zip",
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/rann/p051-spatial-v1/p051-public-coordinate-reference.zip",
+    "generation": "1796928224091495",
+    "bytes": 2911435,
+    "sha256": "8ec5dae7c940b81296529ac7bf8ef541bcf5be26c224e8d4f60bd4305465dc2d",
+    "crc32c": "zE1aZA==",
+    "complete_generation_readback": true,
+    "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/rann/p051-spatial-v1/p051-public-coordinate-reference.zip#1796928224091495' 'p051-public-coordinate-reference.zip'"
+  },
+  "members": [
+    {
+      "file": "41586_2025_9807_MOESM13_ESM.xlsx",
+      "bytes": 26564,
+      "sha256": "a5cad24ad8385dfeeb8e8449cdc7863f207ffc272ccfaf0c62bda5e9a4269219",
+      "origin": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823425.1/41586_2025_9807_MOESM13_ESM.xlsx"
+    },
+    {
+      "file": "41586_2025_9807_MOESM21_ESM.xlsx",
+      "bytes": 22412,
+      "sha256": "80c53462a700c50b9fb2c98d9c79a801c6ad22f54e95ad642a6a3db264345d0a",
+      "origin": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823425.1/41586_2025_9807_MOESM21_ESM.xlsx"
+    },
+    {
+      "file": "GSM8260103_lpbiaz_dwaght_scalefactors_json.json.gz",
+      "bytes": 171,
+      "sha256": "4316f793dcab64159c33063bb89656248e2a2d028007ff6c52d2c695ca412f83",
+      "origin": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8260nnn/GSM8260103/suppl/GSM8260103_lpbiaz_dwaght_scalefactors_json.json.gz"
+    },
+    {
+      "file": "GSM8260103_lpbiaz_dwaght_tissue_positions_list.csv.gz",
+      "bytes": 57118,
+      "sha256": "f0e76737d0d83df77a20c2b370f465338d92d85d38cd0dfe8eaf9a4b98fd96eb",
+      "origin": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8260nnn/GSM8260103/suppl/GSM8260103_lpbiaz_dwaght_tissue_positions_list.csv.gz"
+    },
+    {
+      "file": "GSM9021740_scalefactors_json.json.gz",
+      "bytes": 211,
+      "sha256": "f87b8ce860ee13ccb97227c469e7f1081059b0a4f48256277ed1d177754fcb5d",
+      "origin": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9021nnn/GSM9021740/suppl/GSM9021740_scalefactors_json.json.gz"
+    },
+    {
+      "file": "human-all.tsv",
+      "bytes": 6215353,
+      "sha256": "dab29337b199baae1b139e835a3e75c5916aa4ce5189595d9e0d37ef53afb04d",
+      "origin": "All source obsm/spatial (x,y) values (binary64 round-trip) in public GSM9021740 H5AD row order, with generic row IDs. No expression values or patient labels."
+    }
+  ],
+  "original_sources": [
+    {
+      "role": "human_h5ad",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9021nnn/GSM9021740/suppl/GSM9021740_b2c_TMA9_mpp0.38_prob0.1_nms0.1.h5ad.gz",
+      "file": "GSM9021740_b2c_TMA9_mpp0.38_prob0.1_nms0.1.h5ad.gz",
+      "sha256": "a98a5a6ae174a8ebe075c731e22371e50ed4832d5a4b15e1645fc4b73118d257",
+      "bytes": 602902713,
+      "decoded_file": "human_h5ad.h5ad",
+      "decoded_bytes": 1092340168,
+      "decoded_sha256": "5e0ad0f45641ead801dde8ec25b078ef8a207cba011444b4c80d791a8da9e3fb"
+    },
+    {
+      "role": "human_grid",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9021nnn/GSM9021740/suppl/GSM9021740_tissue_positions.parquet.gz",
+      "file": "GSM9021740_tissue_positions.parquet.gz",
+      "sha256": "cdd12fcc5a5a39814921c40e8aa58d0dd151806a231b67af5089360ef7ec95a0",
+      "bytes": 165301524,
+      "decoded_file": "human_grid.parquet",
+      "decoded_bytes": 168531862,
+      "decoded_sha256": "e0b9239aef6184ca5f3f763ab247fd9eab9c644948fc3c14ee8f429382176ad8"
+    },
+    {
+      "role": "human_scale",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9021nnn/GSM9021740/suppl/GSM9021740_scalefactors_json.json.gz",
+      "file": "GSM9021740_scalefactors_json.json.gz",
+      "sha256": "f87b8ce860ee13ccb97227c469e7f1081059b0a4f48256277ed1d177754fcb5d",
+      "bytes": 211,
+      "decoded_file": "human_scale.json",
+      "decoded_bytes": 296,
+      "decoded_sha256": "dbec9335829aa2f2648b670c0249aa2f1c3d938295a23e6331844fb5c0c1a565"
+    },
+    {
+      "role": "mouse_positions",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8260nnn/GSM8260103/suppl/GSM8260103_lpbiaz_dwaght_tissue_positions_list.csv.gz",
+      "file": "GSM8260103_lpbiaz_dwaght_tissue_positions_list.csv.gz",
+      "sha256": "f0e76737d0d83df77a20c2b370f465338d92d85d38cd0dfe8eaf9a4b98fd96eb",
+      "bytes": 57118,
+      "decoded_file": "mouse_positions.csv",
+      "decoded_bytes": 184173,
+      "decoded_sha256": "72668e76a99ad31e925b745c4a88f403fe0f3184ad0477c51ab30efe718e9aac"
+    },
+    {
+      "role": "mouse_scale",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8260nnn/GSM8260103/suppl/GSM8260103_lpbiaz_dwaght_scalefactors_json.json.gz",
+      "file": "GSM8260103_lpbiaz_dwaght_scalefactors_json.json.gz",
+      "sha256": "4316f793dcab64159c33063bb89656248e2a2d028007ff6c52d2c695ca412f83",
+      "bytes": 171,
+      "decoded_file": "mouse_scale.json",
+      "decoded_bytes": 155,
+      "decoded_sha256": "021b86c7195ccfe734334e38378e0e95cfff28ea66d978e93e3985eb68d08fe6"
+    }
+  ],
+  "recovery": "Restore the exact ZIP generation, verify its digest and unzip. study_fetch.py and study_prepare.py re-create the tissue mask sensitivities from the linked official GEO objects."
+}
