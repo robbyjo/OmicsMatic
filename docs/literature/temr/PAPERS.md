@@ -32,3 +32,14 @@ The reference manifest identifies the original publisher files, GWAS Catalog rec
 python3 tools/literature/temr/study_compare.py restored/mmc2.xlsx new-comparison.json
 python3 tools/literature/temr/study_page_metadata.py restored new-source-check.json
 ```
+
+## Genome-wide PAGE source check
+
+Across all 30,743,395 original platelet records and 23,997,819 original type 2 diabetes records, the two releases report only the consortium-wide sample sizes of 29,328 and 45,725 respectively. There were 966 distinct GRCh37 platelet variants with P < 5 × 10⁻⁸ and finite beta and SE. Of these, 964 had a unique diabetes estimate at exactly the same chromosome, position and allele pair. The receipt records allele orientation, original sample counts and a descriptive example selected by exposure P on each chromosome. This crosswalk verifies the source GWAS data. Estimating the published 15-instrument effect in Hispanic/Latino participants would additionally require their ancestry-specific inputs and instrument IDs. [Genome-wide source comparison](STUDY-PAGE-COMPARISON.json) · [Exact extracted source rows and restore instructions](STUDY-PAGE-REFERENCES.json)
+
+To repeat the genome-wide scan from the original public archive files, use a new working directory. The downloader retains range checkpoints until validation finishes.
+
+```sh
+python3 /path/to/OmicsMatic/tools/literature/temr/study_page_fetch.py page
+python3 /path/to/OmicsMatic/tools/literature/temr/study_page_check.py page STUDY-PAGE-COMPARISON.json
+```

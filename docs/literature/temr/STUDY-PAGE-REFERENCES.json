@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "scope": "Original multi-ancestry PAGE GWAS summary rows, no individual observations or derived estimates.",
+  "source_files": {
+    "GCST008039": {
+      "bytes": 1110625591,
+      "sha256": "006357430a0c8f4fd02664580dbb7ef8d8a8cd5f132fab855e272e76e25f3cba",
+      "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST008001-GCST009000/GCST008039/WojcikG_PMID_platelets.gz",
+      "gzip_crc_and_eof_verified": true
+    },
+    "GCST008048": {
+      "bytes": 982210020,
+      "sha256": "e11529ab60d391ab0e7689d84892134881e43aedf1c7d768e12fda20d62e766d",
+      "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST008001-GCST009000/GCST008048/WojcikG_PMID_T2D_bmi.gz",
+      "gzip_crc_and_eof_verified": true
+    }
+  },
+  "selection": "Original header and rows for valid platelet beta/SE with P<5e-8; all keyed matching original diabetes summary rows in raw order.",
+  "object": "gs://fhs-data/joehanes/omicsmatic/references/temr/P177-PAGE-trait-check-v1/selected-summaries.zip#1796865866610293",
+  "generation": "1796865866610293",
+  "bytes": 73603,
+  "sha256": "8744bb831bb2e9573208497a99d2e3dbf30d3c34928b69729e9074b6ac4bf659",
+  "crc32c": "AitJAQ==",
+  "members": {
+    "matched-diabetes.tsv.gz": {
+      "bytes": 38504,
+      "sha256": "48f7477a0bf018522ae51e8238c3ff93d1ddad5691134710e58a9d313cef858b"
+    },
+    "platelet-P-lt-5e-8.tsv.gz": {
+      "bytes": 34829,
+      "sha256": "749acc85c44da3ff28451ec783f890d6728db0460d53e22766492dd916bcefda"
+    }
+  },
+  "complete_exact_generation_readback": true,
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/temr/P177-PAGE-trait-check-v1/selected-summaries.zip#1796865866610293",
+    "selected-summaries.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "selected-summaries.zip",
+    "restored"
+  ]
+}
