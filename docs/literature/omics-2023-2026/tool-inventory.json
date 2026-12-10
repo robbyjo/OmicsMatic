@@ -40290,17 +40290,40 @@
     "name": "UCSC bigWigMerge",
     "pattern": "(?<![A-Za-z0-9_])(?:bigWigMerge)(?![A-Za-z0-9_])",
     "role": "Merge bigWig tracks into a bedGraph signal",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Distinct source-named library/program; integration and independent scientific validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BigWigMergeCli.java",
+    "coverage_note": "The native command merges local BigWig tracks into bedGraph using UCSC sum or maximum semantics. It supports threshold, adjustment, clipping and input lists.",
     "paper_count": 1,
     "papers": [
       "P113"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Distinct source-named library/program; integration and independent scientific validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BigWigMergeCli.java",
+    "implementation_scope": "The native command merges local BigWig tracks into bedGraph using UCSC sum or maximum semantics. It supports threshold, adjustment, clipping and input lists.",
+    "validation_note": "Check the chromosome lengths in the source headers. The P113 tracks have one extra base on each of 21 nuclear chromosomes relative to UCSC mm10. Supply compatible shared lengths. Set threshold explicitly when zero or negative signal matters. The default retains values strictly greater than zero. The maximum operation starts at zero. Use a separate conversion step when binary BigWig output is needed. For an empty output, check the threshold and the input list. For SKIP3, restore permissions. For FAIL2, check the source format, shared lengths and whether the destination already exists.",
+    "superseded_coverage_notes": [
+      "Distinct source-named library/program; integration and independent scientific validation pending."
+    ],
+    "public_commands": [
+      "bigwig-merge"
+    ],
+    "native_commands": [
+      "bigwig-merge"
+    ],
+    "upstream_commands": [],
+    "current_qualification": "docs/literature/bigwig-merge/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/bigwig-merge/PAPERS.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/bigwig-merge/STUDY-SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P113": "P113 names bigWigMerge and deepTools for EU-seq gene tracks and describes scaling factors derived from sense-transcript DESeq2 analysis. The Methods leave the executable version, arguments and order of merging, scaling and file conversion unspecified."
+    },
+    "study_validation_note": "The P113 comparison uses the deposited CC71 control and AGB1-only forward and reverse EU-seq tracks. Each tested merge has an independent original UCSC result. Reproducing the historical figures also requires the authors’ exact track inputs, commands and scaling order.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "metasoft",

@@ -1,0 +1,63 @@
+{
+  "study": "6b29ed1be5f1f9491c534c137dad10ca2e7a8335",
+  "jar_sha256": "02e2c47abeb5d269d2c3a7f08a47f1615893b068b82acc83114f55ac8e215242",
+  "evidence_sha256": {
+    "BUILD-FINAL.json": "c8a4411912e793d9cfe21c9ba034c86f062b2a11fc4427b8c16a52addd6ff485",
+    "STUDY-SOURCE-ROLES.json": "0ddbbd0964e005474469034b2392c60ceec3f6a018a3e1e829b7bfc27d463681",
+    "ORIGINAL-QUALIFICATION.json": "64cfa85822dac73f799c6e684bc5bd1bd7ad7dda4797af01b55067c89eeeb466",
+    "STUDY-QUALIFICATION.json": "323a646ab91cdf0440e71174ed98a63552f4c4452917be1a45ea7a2a85044c91",
+    "STUDY-REFERENCES.json": "0dbb5a502409eedfbe9044a3064de37a29d919c2442f71999079fb16c5383504",
+    "ORIGINAL-REFERENCES.json": "0840ad4f00236f20764595398e0ed357e3cd97a07a33a18cdd14372d21ad359b",
+    "STUDY-DICTIONARY.json": "61fea833a86602c2aa7c50a9a0d469c5dbd9248c9024b76e13ab849e77577ced",
+    "NATIVE.md": "0690b8952b3dd82236a9dec1f7029fbdffaa1ab839184db05554596ee8045c7a",
+    "PAPERS.md": "80fd3d3c3ade94941f287f6438616d1877102a372c0f0dad42425b69205728bb",
+    "ORIGINAL.md": "6add559f4b538aeba5b910137c1961cf3a8e7a93e3c48cf3fbca5512c159e2ff"
+  },
+  "study_series": "GSE262520",
+  "paper_reported_version": null,
+  "historical_track_reproduction_verified": false,
+  "study_cases": 2,
+  "original_successes": 27,
+  "original_failures": 6,
+  "status": "PASS",
+  "previous_catalog": "91b9612df5dd2b085ba153ebe2b76b61406a79c4",
+  "counts": {
+    "papers": 250,
+    "named_labels": 601,
+    "provider_definitions": 642,
+    "observations": 3077,
+    "reviewed_uses": 3077,
+    "pending_uses": 0,
+    "scoped_families": 414,
+    "native": 164,
+    "upstream": 250,
+    "missing_labels": 164,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P113"
+  ],
+  "new_observations": 0,
+  "native_commands": [
+    "bigwig-merge"
+  ],
+  "upstream_commands": [],
+  "public_commands": [
+    "bigwig-merge"
+  ],
+  "previous_status": "missing",
+  "implementation_status": "native-subset-validated",
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "implementation_scope": "The native command merges local BigWig tracks into bedGraph using UCSC sum or maximum semantics. It supports threshold, adjustment, clipping and input lists.",
+  "required_actions": "Check the chromosome lengths in the source headers. The P113 tracks have one extra base on each of 21 nuclear chromosomes relative to UCSC mm10. Supply compatible shared lengths. Set threshold explicitly when zero or negative signal matters. The default retains values strictly greater than zero. The maximum operation starts at zero. Use a separate conversion step when binary BigWig output is needed. For an empty output, check the threshold and the input list. For SKIP3, restore permissions. For FAIL2, check the source format, shared lengths and whether the destination already exists.",
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 152
+  }
+}

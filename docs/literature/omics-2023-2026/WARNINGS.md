@@ -1,3 +1,17 @@
+# UCSC bigWigMerge and the P113 EU-seq tracks
+
+250 papers · 601 named tools · 414 validated families (164 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 164 missing labels.
+
+P113 names bigWigMerge and deepTools for EU-seq gene tracks and describes scaling factors derived from sense-transcript DESeq2 analysis. The Methods leave the executable version, arguments and order of merging, scaling and file conversion unspecified. The native command merges local BigWig tracks into bedGraph using UCSC sum or maximum semantics. It supports threshold, adjustment, clipping and input lists. The P113 comparison uses the deposited CC71 control and AGB1-only forward and reverse EU-seq tracks. Each tested merge has an independent original UCSC result. Reproducing the historical figures also requires the authors’ exact track inputs, commands and scaling order.
+
+**Warnings and required actions**
+
+Check the chromosome lengths in the source headers. The P113 tracks have one extra base on each of 21 nuclear chromosomes relative to UCSC mm10. Supply compatible shared lengths. Set threshold explicitly when zero or negative signal matters. The default retains values strictly greater than zero. The maximum operation starts at zero. Use a separate conversion step when binary BigWig output is needed. For an empty output, check the threshold and the input list. For SKIP3, restore permissions. For FAIL2, check the source format, shared lengths and whether the destination already exists.
+
+[Command and comparison results](../../literature/bigwig-merge/PAPERS.md)
+
+---
+
 # BAMscale strand-specific END-seq coverage in P011
 
 250 papers · 601 named tools · 413 validated families (163 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 165 missing labels.

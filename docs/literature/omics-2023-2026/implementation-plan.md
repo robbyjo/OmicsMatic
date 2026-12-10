@@ -1,3 +1,17 @@
+# UCSC bigWigMerge and the P113 EU-seq tracks
+
+250 papers · 601 named tools · 414 validated families (164 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 164 missing labels.
+
+P113 names bigWigMerge and deepTools for EU-seq gene tracks and describes scaling factors derived from sense-transcript DESeq2 analysis. The Methods leave the executable version, arguments and order of merging, scaling and file conversion unspecified. The native command merges local BigWig tracks into bedGraph using UCSC sum or maximum semantics. It supports threshold, adjustment, clipping and input lists. The P113 comparison uses the deposited CC71 control and AGB1-only forward and reverse EU-seq tracks. Each tested merge has an independent original UCSC result. Reproducing the historical figures also requires the authors’ exact track inputs, commands and scaling order.
+
+**Warnings and required actions**
+
+Check the chromosome lengths in the source headers. The P113 tracks have one extra base on each of 21 nuclear chromosomes relative to UCSC mm10. Supply compatible shared lengths. Set threshold explicitly when zero or negative signal matters. The default retains values strictly greater than zero. The maximum operation starts at zero. Use a separate conversion step when binary BigWig output is needed. For an empty output, check the threshold and the input list. For SKIP3, restore permissions. For FAIL2, check the source format, shared lengths and whether the destination already exists.
+
+[Command and comparison results](../../literature/bigwig-merge/PAPERS.md)
+
+---
+
 # BAMscale strand-specific END-seq coverage in P011
 
 250 papers · 601 named tools · 413 validated families (163 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 165 missing labels.
@@ -4391,7 +4405,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Trailmaker | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | TreeMix | 1 | missing | The reported applications of TreeMix await implementation and independent validation. |
 | tRNAscan-SE | 1 | missing | A tested implementation of this paper's workflow remains pending. |
-| UCSC bigWigMerge | 1 | missing | Distinct source-named library/program; integration and independent scientific validation pending. |
+| UCSC bigWigMerge | 1 | native-subset-validated | The native command merges local BigWig tracks into bedGraph using UCSC sum or maximum semantics. It supports threshold, adjustment, clipping and input lists. |
 | UCSC bigWigToWig | 1 | native-subset-validated | Convert a local full-resolution BigWig v4 to UCSC WIG text in Java. Whole tracks and selected intervals retain the original bedGraph, variableStep or fixedStep representation. |
 | UCSC Xena | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | velociraptor | 1 | upstream-adapter-validated | Selected original velociraptor1.20.0 Linux/WSL trusted-R-script workflow with original R preprocessing, all7 S4 signatures, SingleCellExperiment/AnnData conversion and declared scvelo0.3.3 backend. Exact tested profile: R4.5.3,Python3.12.10,NumPy2.2.6,Pandas2.2.3,SciPy1.16.3; not a recovered author environment. Separate R-only figures use complete supplied fits/projections without a Python fitting backend.13 complete numeric original comparisons,4 complete original figure pairs/8 graph replays,2 matching original errors,36 controls and6 complete examples validate selected integration paths, not the entire package, paper results, biological interpretation or convergence. Unknown author editions, mode, calls and the Velocyto-name/velociraptor-URL discrepancy remain unchanged. The native Java grid component calculates neither RNA velocity nor latent time and adds no second family credit. Original native R stack diagnostics remain unresolved; review complete raw consoles and conditions and keep unknown totals unavailable. SKIP3 skips dependent analysis for missing/forbidden prerequisites or execution. FAIL2 admits no complete result, including recording failures. Preserve original/partial objects, literal identifiers and NA/NaN/Inf; correct the named cause and retry NEW paths without changing saved hashes. Four historical direct-Python scVelo SVGs remain irrecoverable. |
