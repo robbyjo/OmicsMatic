@@ -66,3 +66,16 @@ The reader uses the original `BgenReader` in file order. Optional `--oxford-samp
 | **FAIL2** | An impairment score is missing | Supply a finite score consistent with the authors’ analysis, or explicitly select the input sample set before conversion. The original formula gives a partially missing `(NA, 0, NA)`. |
 
 Successful outputs contain `runtime.tsv` and a transaction manifest. Skips and failures report the reason in `WARNINGS.md` and omit scientific products. The primary teaching file explicitly describes its 1,000 samples and 100 variants as randomly generated. Independent observed human genotype controls use a separately archived 1000 Genomes Phase 3 panel. [Public reference manifest](ORIGINAL-REFERENCES.json) · [Observed panel provenance](../ibdseq/STUDY-REFERENCES.json) · [Executable comparisons](../../../tools/literature/bgen-python/original_qualify.py)
+
+## Original runtime comparisons
+
+The final packaged CLI passed on Windows and Linux with bgen 1.6.1, 1.6.3 and 1.11.0. For each release, direct original calls and the packaged writers produced identical BGEN bytes and the same SQLite Variant index rows across the three general codec controls and the study encoding. The reader preserved genotype vectors and ploidy for haploid, phased diploid and triallelic examples. The unequal-ID check returned `family1` and `family2` from the first Oxford column on every validated route. [Linux qualification](ORIGINAL-LINUX.json) · [Windows qualification](ORIGINAL-WINDOWS.json)
+
+| Validation input | Result |
+| --- | --- |
+| 1000 Genomes Phase 3, 503 EUR participants and 128 common chr3 variants | All 64,384 observed diploid hard calls encoded as one-hot GPs and both allele dosages were recovered. An independent reader agreed exactly on every probability with each original release. |
+| Authors’ released artificial imputation file, 1,000 samples and 100 variants | The current original reader supplied 100,000 complete dosage pairs. Independent bgen-reader/cbgen differed by at most 7.34 × 10⁻⁸ per probability. |
+| General uncompressed Layout 2, five bits | Original API and CLI agreed. bgen-reader 4.0.9/cbgen 1.0.6 rejected this small uncompressed example for each release. PLINK 2 independently recovered all 12 dosage entries, including two missing values, with maximum absolute difference 4.52 × 10⁻⁵ after its text export. |
+| Study-style continuous scores, 16 bits | All three original writers generated the same bytes with the source metadata, allele order and gene-length position. The modern reader and independent reader recovered the quantized probabilities and correct dosage direction. |
+
+The measured genotypes and the public teaching example address different questions. Neither dataset contains the study's protected UK Biobank participants or their phenotype associations. [Measured input provenance](../ibdseq/STUDY-REFERENCES.json) · [Public teaching input](ORIGINAL-REFERENCES.json)
