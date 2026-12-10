@@ -1,3 +1,17 @@
+# biobambam adapter clipping and PCR duplicate marking
+
+250 papers · 601 named tools · 412 validated families (162 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 167 missing labels.
+
+Java applies the original as/a3 adapter length tags, retaining sequence and qualities in qs/qq. The original binaries find adapter marks, clip, mark PCR duplicates and recover alignment tags. A paired-read workflow connects the tested programs with BWA-MEM. For the P056 mouse panel, direct and packaged runs matched across 207,024 alignments. Of 206,976 deposited primary mates, 60 differed in locus, strand or CIGAR and 446 in duplicate status. On a public human cell line, the P082 MAPQ ≥10 and nonduplicate rule retained 616,826 alignments with the original 2.0.76 marker. P146 reports biobambam without an edition and receives no v2 execution credit.
+
+**Warnings and required actions**
+
+Use find-tagged BAMs for native clipping and paired, appropriately sorted reads with matching references for the original stages. Inspect WARNINGS.md for short remainders, old tags and nonreportable outcomes. SKIP3 identifies missing prerequisites; FAIL2 identifies invalid data or a failed executable.
+
+[Command and comparison results](../../literature/biobambam2/PAPERS.md)
+
+---
+
 # dupRadar for expression-dependent RNA-seq duplication
 
 250 papers · 600 named tools · 411 validated families (161 native, 250 upstream) · 3,075 reviewed observations · 0 pending · 168 missing labels.
@@ -5133,7 +5147,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09762-w) · [Pr
 | --- | --- | --- |
 | Ampliconseq | Used VarDict within ampliconseq on paired GRCm39-aligned reads with a 1% minimum allele fraction; filtered calls by read and overlapping amplicon support. | Methods / Targeted amplicon sequencing variant calling and filtering |
 | bcl2fastq | Converted NovaSeq 6000 raw sequencing data to FASTQ using the two reported bcl2fastq versions 2.19.1.403 and 2.20.0.422 within the HOLMES workflow. | Methods / INCISE adenoma tissue processing and DNA sequencing |
-| biobambam2 | Used biobambam2v2.0.79 for adapter clipping and PCR-duplicate marking in hybrid-capture tumor/normal sequencing. | Methods / Hybridization capture panel sequencing |
+| biobambam2 | Mouse paired hybridization-capture reads. The authors attribute adapter clipping and PCR duplicate marking to biobambam2. BWA-MEM 0.7.17 aligned to GRCm38. The separately reported human cohort, amplicons and shallow whole-genome data do not establish additional uses. | Methods / Hybridization capture panel sequencing |
 | BWA | The authors used BWA for mouse capture, GRCm39 amplicon and shallow mm10 genome data. They separately report 0.7.15 for INCISE human adenoma sequencing. QDNAseq used the shallow genome alignments for copy-number analysis. | Methods / Hybridization capture panel sequencing |
 | dndscv | Identified genes under positive or negative selection using a supplied mm10_Ens96_dNdScv.rda reference, with both per-gene-per-sample and coding-per-sample mutation limits set to Inf. | Methods / Identification of driver genes |
 | Ensembl VEP | Mouse hybrid-capture variants used Ensembl gene build96 and canonical transcripts; a separate amplicon branch used GRCm39. Human INCISE variants were reannotated through vcf2maf1.6.22 and VEP112. | Methods / Hybridization capture sequencing variant calling and filtering |
@@ -5639,6 +5653,7 @@ Nature Genetics · 2024-11-25 · [DOI](https://doi.org/10.1038/s41588-024-01999-
 | Arriba | Demultiplexed per-sample FASTQ reads were aligned to GRCh38 with chimeric detection and two-pass STAR 2.5.3a. Arriba 1.2.0 processed Aligned.out.bam with the separate Chimeric.out.sam to produce the predictions that passed its filters. | Methods / Fusion transcript detection from bulk RNA-seq |
 | AUCell | The scNOVA–CITE analysis used AUCell with default parameters to calculate MSigDB Hallmark signature scores between subclones. The code-availability list reports the literal AUCell version 1.2.2.0. | Methods / scNOVA–CITE workflow / Molecular phenotype analysis in gene sets |
 | BD FACSDiva | Named in the code-availability software list; no local FACSDiva analysis step is specified there. | Code availability |
+| biobambam2 | Human paired Strand-seq reads were aligned to GRCh38 and duplicate reads were marked using biobambam. The versioned code-availability list identifies biobambam2 2.0.76. The downstream structural-variant analysis retained nonduplicate reads at MAPQ of at least 10. | Methods / Strand-seq-based structural variant discovery |
 | Bionano Access | The study lists Bionano Access 1.7.1 in its software inventory. Its methods attribute optical-map alignment and fractional copy-number analysis to Bionano Solve. The authors do not specify which Access screens, filters or exports they used. | Code availability |
 | Bionano Solve | The study used the Bionano Solve rare-variant analysis on leukemia optical maps. Molecules and consensus maps were aligned to GRCh38. Normalization against healthy controls, segmentation and normalized label coverage supported fractional somatic copy-number analysis. | Methods / Optical genome mapping |
 | BWA | The Burrows–Wheeler alignment algorithm mapped paired-end Strand-seq reads to GRCh38 before duplicate marking and structural variant analysis. The code-availability section identifies BWA 0.7.15. | Methods / Strand-seq-based structural variant discovery |
@@ -7039,6 +7054,7 @@ Nature Genetics · 2023-10-26 · [DOI](https://doi.org/10.1038/s41588-023-01545-
 | --- | --- | --- |
 | ASCAT | Used paired-germline exome copy-number analysis through ASCAT after ConstructASCATFiles coverage/BAF extraction and PREASCAT normalization, with segmentation penalty100 and additional sample/event filters. The core ASCAT version is unreported; WGS separately uses an internal ascatNgs4.5.0 workflow. | Methods / Somatic mutation calling / Structural variant calling in the exome data with allele-specific copy number analysis of tumors |
 | BEDTools | BEDTools intersect counted mutations overlapping annotated genes in each bin. | Methods / Mutational signatures / Characterization of the psoralen signature |
+| biobambam | Human SureSelect All Exon v5 paired whole-exome reads were aligned to hg38, then PCR duplicates were marked with biobambam. Picard 1.131 computed duplicate statistics. The Methods and released analysis scripts do not specify a biobambam edition. | Methods / DNA sequencing / Whole-exome sequencing |
 | BSgenome | The authors used BSgenome 1.60.0 with MutationalPatterns 3.4.0 to visualize trinucleotide and pentanucleotide mutation spectra associated with psoralen exposure. | Methods / Mutational signatures / Characterization of the psoralen signature |
 | BWA | BWA-MEM aligned paired-end exome reads to hg38 before on-target coverage and somatic analyses. | Methods / DNA sequencing / Whole-exome sequencing |
 | ConstructASCATFiles | Extracts coverage and BAF for common dbSNP150 GRCh38p7 sites inside the exome panel. | Supplementary Notes 1 and 2; physical PDF page 7 |

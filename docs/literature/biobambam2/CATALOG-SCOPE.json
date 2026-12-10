@@ -1,0 +1,109 @@
+{
+  "evidence_commit": "bf7dc5d7c5c95db18107ff1630c7940c933c76e5",
+  "evidence_sha256": {
+    "SOURCE-ROLES.json": "f6d71743347c1c6046a5809cc7c2b27ba430f3b5a02f40a259a055fd32bc82ae",
+    "BUILD-FINAL.json": "eb02c3852a813ec24cd145e358ca3e2553d2e0b054e5b6f43a86db52dba268b4",
+    "NATIVE-COMPARISON.json": "c83f0ca15d2bba25651d3f7dcb044e263897e99aff260105617ee50f5b1dae41",
+    "ORIGINAL-INSTALLER.json": "d1a72b875d9ef83a3790841a61ea167a7bf7e1a3a07d7123ddfa0688d38dd9b5",
+    "ORIGINAL-REFERENCES.json": "7465147bb08fd8291b0a602ef7ac4e46572958bc4a942bfa7ab7d476d053c3d5",
+    "ORIGINAL-FINAL.json": "688852441e9764e5eb60c936bb7e73a2d0162e73a686547541b1f9156ca34e2d",
+    "STUDY-STRANDSEQ.json": "7680e470265e785ed2cc701cfbba94fd8cbf1606d08651b65e92ee52b02918f3",
+    "STUDY-STRANDSEQ-REFERENCES.json": "097391ffd9a2464aeea77b4cea1ac2dd95e0d17e5aef8388d126fd5435534dbf",
+    "STUDY-FINAL-COMPARISON.json": "f451a3a1661a7330ea16efd2ff3b009169af3d7c02883ea371888aab9855a690",
+    "CAPTURE-RAW-CONTROL.json": "207d2381171918125cf994d6da08393be0c4eecf0003f02a850708e04ebb7349",
+    "CAPTURE-TAGGED-CONTROL.json": "2667c51f2f23283238b381df275db05cb509db8b152f5fde64408c4596ea8dd2",
+    "CAPTURE-COMPARISON.json": "8f6e056c1be1677dfccf242718b1d9123bcde28944abdf35e19dcb95d3f47f41",
+    "ARCHIVE-CENSUS.json": "620596756927ee7798fb8d983a4bdabcf1685b15e8f16738dbffb169f96770da",
+    "ARCHIVE-REFERENCES.json": "8b412efda40aace27f394a5dd947d01fb6b52da1362bfc6302ca3df318516e60",
+    "STUDY-REFERENCES.json": "141a485304fc6dc3e07529df928f60c87876f19cf73664d24e2d2afa62f08da8",
+    "GENOME-SOURCE.json": "5fa0aba40a4d20d25d5ea2264706cde476670161e3a76a4a3cb9656d7c9d6d6e",
+    "GENOME-REFERENCES.json": "73d2eed73e1c3c8c9bd1d6ec5d5f73958a7d5bc5de54c996b653ce797489cc04",
+    "STUDY-SOURCES.json": "3f753992d313c0ce6a7d423dc65a7670e65474cf09e1ac8b8455a2402995f687",
+    "STUDY-INPUTS.json": "1ffe0e33cfd7ed25285aa4c359ab7e4f1a54ab52d752653459b3dab0ea9e85c8",
+    "PAPERS.md": "327dd615fea05a3ea58f1b526c6309601f600465e525a28ed66e8c6712821a2f",
+    "NATIVE.md": "938902c91fdc927301cb5af1a84f2efd6e6109db282e4627857cabbc955520be",
+    "ORIGINAL.md": "d05b4de70bb3e23ccfb0c6fb9ec8240096829f9f8a36deb0525b1046ffec6498",
+    "CAPTURE.md": "77632361b7513ff7316a031b564ca618ddda7e6ac4625debf9576f78486e3d7e"
+  },
+  "package_sha256": "44ff5f1b5f5c4340a6ab4915412f958ab36c5122e8a70426a40b01fd9c660714",
+  "public_commands": [
+    "biobambam2 clip",
+    "biobambam2 find-original",
+    "biobambam2 clip-original",
+    "biobambam2 mark-original",
+    "biobambam2 reset-original",
+    "biobambam2 auxmerge-original",
+    "biobambam2 capture-pairs"
+  ],
+  "native_commands": [
+    "biobambam2 clip"
+  ],
+  "upstream_commands": [
+    "biobambam2 find-original",
+    "biobambam2 clip-original",
+    "biobambam2 mark-original",
+    "biobambam2 reset-original",
+    "biobambam2 auxmerge-original",
+    "biobambam2 capture-pairs"
+  ],
+  "study_qualification": "For the P056 mouse panel, direct and packaged runs matched across 207,024 alignments. Of 206,976 deposited primary mates, 60 differed in locus, strand or CIGAR and 446 in duplicate status. On a public human cell line, the P082 MAPQ ≥10 and nonduplicate rule retained 616,826 alignments with the original 2.0.76 marker. P146 reports biobambam without an edition and receives no v2 execution credit.",
+  "counts": {
+    "papers": 250,
+    "named_labels": 601,
+    "provider_definitions": 642,
+    "observations": 3077,
+    "reviewed_uses": 3077,
+    "pending_uses": 0,
+    "scoped_families": 412,
+    "native": 162,
+    "upstream": 250,
+    "missing_labels": 167,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "1a15960bcc6d00ac766f5bc652a608c27a44feff",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P056",
+    "P082"
+  ],
+  "new_observations": 2,
+  "newly_reviewed_paper_uses": [
+    [
+      "P082",
+      "biobambam2"
+    ],
+    [
+      "P146",
+      "biobambam"
+    ]
+  ],
+  "direct_uses": 2,
+  "family_direct_uses": 3,
+  "edition_unresolved": [
+    "P146"
+  ],
+  "literal_status": "method-overlap",
+  "literal_family_credit": 0,
+  "implementation_scope": "Java applies the original as/a3 adapter length tags, retaining sequence and qualities in qs/qq. The original binaries find adapter marks, clip, mark PCR duplicates and recover alignment tags. A paired-read workflow connects the tested programs with BWA-MEM.",
+  "required_actions": "Use find-tagged BAMs for native clipping and paired, appropriately sorted reads with matching references for the original stages. Inspect WARNINGS.md for short remainders, old tags and nonreportable outcomes. SKIP3 identifies missing prerequisites; FAIL2 identifies invalid data or a failed executable.",
+  "covered_families": [
+    "biobambam2"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "paper_notes": {
+    "P056": "The authors used biobambam2 2.0.79 for adapter clipping and PCR duplicate marking of mouse paired hybrid-capture reads aligned to GRCm38.",
+    "P082": "Human Strand-seq duplicates were marked with biobambam. Code availability specifies biobambam2 2.0.76. The paper used MAPQ ≥10 and excluded duplicate reads from its downstream analysis.",
+    "P146": "Human whole-exome PCR duplicates were marked with biobambam, edition unspecified. Picard 1.131 calculated duplicate statistics. This literal has no edition-specific implementation credit."
+  },
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 155
+  }
+}

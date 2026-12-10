@@ -1,3 +1,17 @@
+# biobambam adapter clipping and PCR duplicate marking
+
+250 papers · 601 named tools · 412 validated families (162 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 167 missing labels.
+
+Java applies the original as/a3 adapter length tags, retaining sequence and qualities in qs/qq. The original binaries find adapter marks, clip, mark PCR duplicates and recover alignment tags. A paired-read workflow connects the tested programs with BWA-MEM. For the P056 mouse panel, direct and packaged runs matched across 207,024 alignments. Of 206,976 deposited primary mates, 60 differed in locus, strand or CIGAR and 446 in duplicate status. On a public human cell line, the P082 MAPQ ≥10 and nonduplicate rule retained 616,826 alignments with the original 2.0.76 marker. P146 reports biobambam without an edition and receives no v2 execution credit.
+
+**Warnings and required actions**
+
+Use find-tagged BAMs for native clipping and paired, appropriately sorted reads with matching references for the original stages. Inspect WARNINGS.md for short remainders, old tags and nonreportable outcomes. SKIP3 identifies missing prerequisites; FAIL2 identifies invalid data or a failed executable.
+
+[Command and comparison results](../../literature/biobambam2/PAPERS.md)
+
+---
+
 # dupRadar for expression-dependent RNA-seq duplication
 
 250 papers · 600 named tools · 411 validated families (161 native, 250 upstream) · 3,075 reviewed observations · 0 pending · 168 missing labels.
@@ -4012,6 +4026,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | BayesDel | 2 | native-subset-validated | BayesDel supplies allele-specific scores for human missense variants. Native Java retrieves published scores, benchmarks classifiers, compares severity groups, and applies the published noAF evidence bins or P174 display rules. The original Ensembl VEP plugin adapter runs the upstream score lookup. |
 | BEAST 2 | 2 | upstream-adapter-validated | BEAST 2 performs Bayesian phylogenetic inference by MCMC. The adapter runs a trusted local BEAST 2.6.0 or 2.6.7 release on a supplied XML analysis and retains its traces and sampled trees. Independent public primate controls include the original release’s relaxed-clock and skyline examples. |
 | bin2cell | 2 | upstream-adapter-validated | bin2cell 0.3.2 reconstructs lung cells using H&amp;E and expression masks, volume-ratio expansion and secondary rescue. The 0.3.0 adrenal workflow supplies expanded labels to Java aggregation of the original raw UMIs and mean coordinates per sample. |
+| biobambam2 | 2 | native-subset-validated | Java applies the original as/a3 adapter length tags, retaining sequence and qualities in qs/qq. The original binaries find adapter marks, clip, mark PCR duplicates and recover alignment tags. A paired-read workflow connects the tested programs with BWA-MEM. |
 | Bionano Access | 2 | missing | Compare a study-version Access project, applied filters and exported calls to the original reviewed output. |
 | Bionano Solve | 2 | missing | Qualify the study release on optical-map input with matching reference and mask files. |
 | Bowtie 1 | 2 | native-subset-validated | Java reads reference names, lengths and FASTA from small and large Bowtie 1 nucleotide indexes. The alignment commands use the original Bowtie engine, including the two-stage rRNA and transcript workflow. These operations earn one family credit. |
@@ -4127,7 +4142,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | BEDOPS | 1 | method-overlap | Native interval and signal helpers overlap with some mathematics; BEDOPS command, file-format and whole-workflow equivalence is unvalidated. |
 | bgen (Python) | 1 | native-subset-validated | Java writes BGEN Layout 2 for unphased diploid biallelic probabilities and DeepRVAT impairment scores. The Python adapter reads and writes original BGEN files and runs the authenticated July and September DeepRVAT conversions. These operations count as one native family. |
 | Bin Chicken | 1 | missing | A tested implementation of this paper's workflow remains pending. |
-| biobambam2 | 1 | missing | Related BAM/QC tools do not establish biobambam2 clipping, duplicate semantics or published-version equivalence. |
+| biobambam | 1 | method-overlap | Human whole-exome PCR duplicates were marked with biobambam, edition unspecified. Picard 1.131 calculated duplicate statistics. This literal has no edition-specific implementation credit. |
 | BiocFileCache | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
 | BiocGenerics | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
 | BlastKOALA | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |

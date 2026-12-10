@@ -2978,8 +2978,13 @@
       "doi": "10.1038/s41586-025-09762-w",
       "tool_id": "biobambam2",
       "evidence_paragraph_sha256": "5cd3a47a6c961938591425cbc3485938aa1df1b9667fac154c20104867a65b8e",
-      "use_summary": "Used biobambam2v2.0.79 for adapter clipping and PCR-duplicate marking in hybrid-capture tumor/normal sequencing.",
-      "implementation_scope_note": "This is separate from BWA-MEM mapping and bait-coordinate liftover. Picard/SAMtools or native FASTQ clipping do not establish the same adapter tags, duplicate semantics or version behavior."
+      "use_summary": "Mouse paired hybridization-capture reads. The authors attribute adapter clipping and PCR duplicate marking to biobambam2. BWA-MEM 0.7.17 aligned to GRCm38. The separately reported human cohort, amplicons and shallow whole-genome data do not establish additional uses.",
+      "implementation_scope_note": "The authors used biobambam2 2.0.79 for adapter clipping and PCR duplicate marking of mouse paired hybrid-capture reads aligned to GRCm38.",
+      "source_role_qualification": {
+        "method_review": "docs/literature/biobambam2/SOURCE-ROLES.json",
+        "source_method": "Alignment-processing suite, including adapter clipping and duplicate marking",
+        "edition_2_confirmed": true
+      }
     },
     {
       "pmcid": "PMC13553293",
@@ -59460,6 +59465,44 @@
       "pmcid": "PMC11549052",
       "doi": "10.1038/s41588-024-01957-7",
       "version_reported": "2.3.2"
+    },
+    {
+      "tool_id": "biobambam2",
+      "matched_text": "biobambam",
+      "evidence_section": "Methods / Strand-seq-based structural variant discovery",
+      "evidence_paragraph_index": 33,
+      "evidence_paragraph_sha256": "2fe98c71fa6dc25d87e2d6e38423825514676d3802b134dfaf39d336a7d6adf4",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Methods / Strand-seq-based structural variant discovery)",
+      "analysis_role": "Duplicate marking of Strand-seq reads",
+      "pmcid": "PMC11631769",
+      "doi": "10.1038/s41588-024-01999-x",
+      "version_reported": "2.0.76",
+      "use_summary": "Human paired Strand-seq reads were aligned to GRCh38 and duplicate reads were marked using biobambam. The versioned code-availability list identifies biobambam2 2.0.76. The downstream structural-variant analysis retained nonduplicate reads at MAPQ of at least 10.",
+      "implementation_scope_note": "Human Strand-seq duplicates were marked with biobambam. Code availability specifies biobambam2 2.0.76. The paper used MAPQ ≥10 and excluded duplicate reads from its downstream analysis.",
+      "source_role_qualification": {
+        "method_review": "docs/literature/biobambam2/SOURCE-ROLES.json",
+        "source_method": "Duplicate marking of Strand-seq reads",
+        "edition_2_confirmed": true
+      }
+    },
+    {
+      "tool_id": "biobambam",
+      "matched_text": "biobambam",
+      "evidence_section": "Methods / DNA sequencing / Whole-exome sequencing",
+      "evidence_paragraph_index": 36,
+      "evidence_paragraph_sha256": "b44ee95016e783df90e009ac970308689a6d75391f137d9e38f8a5ba15f2e742",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632143/ (section: Methods / DNA sequencing / Whole-exome sequencing)",
+      "analysis_role": "PCR duplicate marking in human whole-exome alignments",
+      "pmcid": "PMC10632143",
+      "doi": "10.1038/s41588-023-01545-1",
+      "version_reported": null,
+      "use_summary": "Human SureSelect All Exon v5 paired whole-exome reads were aligned to hg38, then PCR duplicates were marked with biobambam. Picard 1.131 computed duplicate statistics. The Methods and released analysis scripts do not specify a biobambam edition.",
+      "implementation_scope_note": "Human whole-exome PCR duplicates were marked with biobambam, edition unspecified. Picard 1.131 calculated duplicate statistics. This literal has no edition-specific implementation credit.",
+      "source_role_qualification": {
+        "method_review": "docs/literature/biobambam2/SOURCE-ROLES.json",
+        "source_method": "PCR duplicate marking in human whole-exome alignments",
+        "edition_2_confirmed": false
+      }
     }
   ]
 }

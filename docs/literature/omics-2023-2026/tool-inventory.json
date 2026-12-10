@@ -39395,17 +39395,56 @@
     "name": "biobambam2",
     "pattern": "(?<![A-Za-z0-9_])biobambam2(?![A-Za-z0-9_])",
     "role": "Alignment-processing suite, including adapter clipping and duplicate marking",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Related BAM/QC tools do not establish biobambam2 clipping, duplicate semantics or published-version equivalence.",
-    "paper_count": 1,
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/Biobambam2Cli.java",
+    "coverage_note": "Java applies the original as/a3 adapter length tags, retaining sequence and qualities in qs/qq. The original binaries find adapter marks, clip, mark PCR duplicates and recover alignment tags. A paired-read workflow connects the tested programs with BWA-MEM.",
+    "paper_count": 2,
     "papers": [
-      "P056"
+      "P056",
+      "P082"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Related BAM/QC tools do not establish biobambam2 clipping, duplicate semantics or published-version equivalence.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Biobambam2Cli.java",
+    "implementation_scope": "Java applies the original as/a3 adapter length tags, retaining sequence and qualities in qs/qq. The original binaries find adapter marks, clip, mark PCR duplicates and recover alignment tags. A paired-read workflow connects the tested programs with BWA-MEM.",
+    "validation_note": "Use find-tagged BAMs for native clipping and paired, appropriately sorted reads with matching references for the original stages. Inspect WARNINGS.md for short remainders, old tags and nonreportable outcomes. SKIP3 identifies missing prerequisites; FAIL2 identifies invalid data or a failed executable.",
+    "superseded_coverage_notes": [
+      "Related BAM/QC tools do not establish biobambam2 clipping, duplicate semantics or published-version equivalence."
+    ],
+    "study_validation_note": "For the P056 mouse panel, direct and packaged runs matched across 207,024 alignments. Of 206,976 deposited primary mates, 60 differed in locus, strand or CIGAR and 446 in duplicate status. On a public human cell line, the P082 MAPQ ≥10 and nonduplicate rule retained 616,826 alignments with the original 2.0.76 marker. P146 reports biobambam without an edition and receives no v2 execution credit.",
+    "current_qualification": "docs/literature/biobambam2/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/biobambam2/PAPERS.md",
+    "public_commands": [
+      "biobambam2 clip",
+      "biobambam2 find-original",
+      "biobambam2 clip-original",
+      "biobambam2 mark-original",
+      "biobambam2 reset-original",
+      "biobambam2 auxmerge-original",
+      "biobambam2 capture-pairs"
+    ],
+    "native_commands": [
+      "biobambam2 clip"
+    ],
+    "upstream_commands": [
+      "biobambam2 find-original",
+      "biobambam2 clip-original",
+      "biobambam2 mark-original",
+      "biobambam2 reset-original",
+      "biobambam2 auxmerge-original",
+      "biobambam2 capture-pairs"
+    ],
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/biobambam2/SOURCE-ROLES.json",
+    "source_roles_reviewed": 2,
+    "paper_role_coverage": {
+      "P056": "The authors used biobambam2 2.0.79 for adapter clipping and PCR duplicate marking of mouse paired hybrid-capture reads aligned to GRCm38.",
+      "P082": "Human Strand-seq duplicates were marked with biobambam. Code availability specifies biobambam2 2.0.76. The paper used MAPQ ≥10 and excluded duplicate reads from its downstream analysis."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "qnorm",
@@ -51196,5 +51235,27 @@
     "new_scoped_integration_credit": 0,
     "new_native_family_credit": 0,
     "new_upstream_family_credit": 0
+  },
+  {
+    "id": "biobambam",
+    "name": "biobambam",
+    "pattern": "(?<![A-Za-z0-9_])biobambam(?![A-Za-z0-9_])",
+    "role": "PCR duplicate marking with an unspecified biobambam edition",
+    "current_coverage": "method-overlap",
+    "existing_source": "src/main/java/org/jlinalg/cli/Biobambam2Cli.java",
+    "coverage_note": "Human whole-exome PCR duplicates were marked with biobambam, edition unspecified. Picard 1.131 calculated duplicate statistics. This literal has no edition-specific implementation credit.",
+    "paper_count": 1,
+    "papers": [
+      "P146"
+    ],
+    "implementation_status": "method-overlap",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Biobambam2Cli.java",
+    "implementation_scope": "Human whole-exome PCR duplicates were marked with biobambam, edition unspecified. Picard 1.131 calculated duplicate statistics. This literal has no edition-specific implementation credit.",
+    "validation_note": "Human whole-exome PCR duplicates were marked with biobambam, edition unspecified. Picard 1.131 calculated duplicate statistics. This literal has no edition-specific implementation credit.",
+    "source_role_qualification": "docs/literature/biobambam2/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "public_commands": [],
+    "new_scoped_integration_credit": 0,
+    "current_documentation": "docs/literature/biobambam2/PAPERS.md"
   }
 ]
