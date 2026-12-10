@@ -51,3 +51,5 @@ python3 "$tools/study_qualify.py" --stage . --jar "$JAR" \
   --jar-sha256 974e9c700fda9d4a163de1a606cf4316562d977d6f81e043c2703f504800c069 \
   --original-root "$ORIGINAL_ROOT" --out packaged
 ```
+
+Post-publication cleanup recovered **1,646,456,832 bytes (1.53 GiB)** across the Windows build and two Linux validation directories. The Linux measurements were taken sequentially on a shared filesystem. Reusable source archives and study reference data have exact-generation recovery commands. [Windows build cleanup](CLEANUP-BUILD.json) · [Study cleanup](STUDY-CLEANUP.json) · [Original runtime cleanup](CLEANUP-ORIGINAL.json)
