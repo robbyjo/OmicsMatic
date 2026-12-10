@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "release": "v1",
+  "upstream_commit": "9244f6760b0a3200ad45389a65798217a05a49dc",
+  "source_commit": "cca0b4227e9d9ec7d8839d1a7e0b26f8e8e1ee5e",
+  "jar_sha256": "da01fbd90e21ec28df626610cbad9de8781ef169f60f7b3d0d1a8e83f1cf2ef3",
+  "cases": {
+    "measured-HG002-HiFi": {
+      "operation": "normalize-original",
+      "raw_source_identical": true,
+      "value": "0.490196078431373",
+      "raw_sha256": "49766d9a038261fd2ad7b8683fc4ab1bbaa976eddf8a3e211b9f267ee8ea1825",
+      "regions_sha256": "81da4e0675a622fefbd55c51378d09aafa656707aa9b329f9e0ff8cbff790f8c",
+      "groups_sha256": "2a4358f258ebfaefb9cba76030a535cd7fc7103550d350771cfdfd842f1ec634",
+      "measured_intervals": 101
+    },
+    "subclasses": {
+      "operation": "normalize-original",
+      "raw_source_identical": true,
+      "value": "0.4",
+      "raw_sha256": "e0bbdf168f1aeafc41d4c1bc1ef5935e2877f1ffb7e956680f30993da6e23509",
+      "regions_sha256": "bdc4fc4572f156f253b066c0b57bf45796d607dfd1cd48c48be1c8149734a657",
+      "groups_sha256": "99ef539551c154bd4850204f6c6d08e19070a42c4cec894444bd9e6763e3521c"
+    },
+    "missing-background": {
+      "operation": "normalize-original",
+      "raw_source_identical": true,
+      "value": "NA",
+      "raw_sha256": "57bd6848ed2cdcf0bf112b5294fcd22b038d1f7aa6daa6c5b299b01ddcca6975",
+      "regions_sha256": "afb6461cb3afcd6aaff9de41fd2bcad254e76e791ad6b7f5f357c88d126ed413",
+      "groups_sha256": "8c21cd2763e5ff17112d0bafe159e002ef9438a3366ec28000c8ea4eed59406b"
+    },
+    "zero-background": {
+      "operation": "normalize-original",
+      "raw_source_identical": true,
+      "value": "Inf",
+      "raw_sha256": "8b08cf45a67fea353cdd60e8c4fb59ec16467e8108ec745ae5f56802a58341ee",
+      "regions_sha256": "12fc74cc43fda746eac16f0d13449cc8fd8c298cb04f54cafb6b5088c56b1d62",
+      "groups_sha256": "3373938a0d1c30e23e6f3dcd9f4096145b336c80f87c02c68f8c71d1497c6a7c"
+    },
+    "zero-over-zero": {
+      "operation": "normalize-original",
+      "raw_source_identical": true,
+      "value": "NA",
+      "raw_sha256": "046ff9d6930d8bff2f341fa88423d3166cc60ad201fb33c1368d68eab3581500",
+      "regions_sha256": "8dbf5e666367c86a1c214e2a62c6a6f3375ba9d8475b8135ef0dd3dee767d761",
+      "groups_sha256": "3373938a0d1c30e23e6f3dcd9f4096145b336c80f87c02c68f8c71d1497c6a7c"
+    },
+    "duplicate-join": {
+      "operation": "normalize-original",
+      "raw_source_identical": true,
+      "value": "0.4",
+      "raw_sha256": "34d8da2bfebb8fe9ce2d37527fdf18d989468548aa9262bc07ad3840501e04a5",
+      "regions_sha256": "2b5cf18aeb1ab8e80cd84b0e3a869f0cb828f1d5d2293ff1c6c8577b189e64e4",
+      "groups_sha256": "c68120dde673897997d3365c51f8f32804b11d5441f3fa4038bdb8d4b657c12c"
+    },
+    "missing-Y": {
+      "operation": "normalize-original",
+      "raw_source_identical": true,
+      "value": "NA",
+      "raw_sha256": "ede832ca853272bccd22640cefaa8606b8fcc92926800e2eb6117b9cb484eb9a",
+      "regions_sha256": "235161341d52114a7a671431f4016e6645d5cff6fcbfb458da01697b853d6cc7",
+      "groups_sha256": "99ef539551c154bd4850204f6c6d08e19070a42c4cec894444bd9e6763e3521c"
+    },
+    "plain-text": {
+      "operation": "normalize-original",
+      "raw_source_identical": true,
+      "value": "0.4",
+      "raw_sha256": "02a08a3f39074868c6c071c4305544d163317bf8d485d813b29cd7c514d48bb6",
+      "regions_sha256": "7ddabb360ce5a60b78d9b123aae5bd0a9a647369dfac620a28fe5ffaeeb46f85",
+      "groups_sha256": "99ef539551c154bd4850204f6c6d08e19070a42c4cec894444bd9e6763e3521c"
+    },
+    "cohort-boundaries": {
+      "operation": "estimate-original",
+      "rows": 9,
+      "literal_source_identical": true,
+      "formula_verified_all": true,
+      "literal_vs_equation_differences": 4,
+      "threshold": 0.0,
+      "positive_calls": 1,
+      "strict_threshold_verified": true
+    },
+    "cohort-ties": {
+      "operation": "estimate-original",
+      "rows": 4,
+      "literal_source_identical": true,
+      "formula_verified_all": true,
+      "literal_vs_equation_differences": 0,
+      "threshold": 0.5,
+      "positive_calls": 0
+    },
+    "cohort-singleton": {
+      "operation": "estimate-original",
+      "rows": 1,
+      "literal_source_identical": true,
+      "formula_verified_all": true,
+      "literal_vs_equation_differences": 0,
+      "threshold": 0.5,
+      "positive_calls": 0
+    },
+    "cohort-repeated-labels": {
+      "operation": "estimate-original",
+      "rows": 4,
+      "literal_source_identical": true,
+      "formula_verified_all": true,
+      "literal_vs_equation_differences": 2,
+      "threshold": 0.23124999999999993,
+      "positive_calls": 0
+    },
+    "cohort-empty": {
+      "operation": "estimate-original",
+      "rows": 0,
+      "literal_source_identical": true,
+      "formula_verified_all": true,
+      "literal_vs_equation_differences": 0,
+      "threshold": null,
+      "positive_calls": 0
+    }
+  },
+  "controls": {
+    "missing-cohort-observation": {
+      "exit": 2,
+      "notice": "missing values",
+      "no_scientific_output": true
+    },
+    "nonnumeric-score": {
+      "exit": 2,
+      "notice": "Nonnumeric",
+      "no_scientific_output": true
+    },
+    "missing-source": {
+      "exit": 3,
+      "notice": "runtime_install.py",
+      "no_scientific_output": true
+    },
+    "missing-rscript": {
+      "exit": 3,
+      "notice": "runtime_install.py",
+      "no_scientific_output": true
+    },
+    "wrong-edition": {
+      "exit": 3,
+      "notice": "checksum",
+      "no_scientific_output": true
+    },
+    "invalid-regions": {
+      "exit": 2,
+      "notice": "original normalization failed",
+      "no_scientific_output": true
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "method_pairs": [
+    "MosCoverY/PAR-LOY",
+    "MosCoverY/mLRRY",
+    "PAR-LOY/mLRRY",
+    "all three"
+  ],
+  "results": {
+    "binary": {
+      "published": [
+        31,
+        23,
+        22,
+        22
+      ],
+      "windows": [
+        {
+          "radius_bp": 250000,
+          "observed": [
+            30,
+            23,
+            21,
+            21
+          ],
+          "all_counts_match_report": false
+        },
+        {
+          "radius_bp": 500000,
+          "observed": [
+            31,
+            23,
+            22,
+            22
+          ],
+          "all_counts_match_report": true
+        },
+        {
+          "radius_bp": 1000000,
+          "observed": [
+            31,
+            23,
+            22,
+            22
+          ],
+          "all_counts_match_report": true
+        }
+      ]
+    },
+    "quantitative": {
+      "published": [
+        34,
+        36,
+        32,
+        31
+      ],
+      "windows": [
+        {
+          "radius_bp": 250000,
+          "observed": [
+            34,
+            36,
+            32,
+            31
+          ],
+          "all_counts_match_report": true
+        },
+        {
+          "radius_bp": 500000,
+          "observed": [
+            34,
+            36,
+            32,
+            31
+          ],
+          "all_counts_match_report": true
+        },
+        {
+          "radius_bp": 1000000,
+          "observed": [
+            34,
+            36,
+            32,
+            31
+          ],
+          "all_counts_match_report": true
+        }
+      ]
+    }
+  },
+  "criterion": "Same source chromosome. Lead coordinates within the stated physical distance, inclusively, for every pair. The numeric Chr=25 SNP shared by all three quantitative workbooks is excluded to match manuscript denominators.",
+  "inference": "1 Mb reproduces all eight published overlaps. Alternative windows show that aggregate agreement does not identify the exact authors' cross-method clumping rule or validate historical LD estimates."
+}
