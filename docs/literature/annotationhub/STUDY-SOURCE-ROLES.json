@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "frozen_papers": 250,
+  "ordered_corpus_sha256": "343bb17f6647d54861bd7e9137046c3e0490910038b6a511c6628b13191f8eb5",
+  "direct_paper_mentions": {
+    "AnnotationHub": 1,
+    "BiocFileCache": 1,
+    "BiocGenerics": 1
+  },
+  "papers": {
+    "P227": {
+      "primary": {
+        "paper": "P227",
+        "pmcid": "PMC11339615",
+        "doi": "10.1016/j.ajhg.2024.06.017",
+        "xml_sha256": "13a02fb8730969fc33caee388001ecaad9df350a92c96439ca7db88ca49636f8",
+        "section": "Subjects and methods / Salmon transcript quantification",
+        "paragraph": 35,
+        "paragraph_sha256": "5edcfe8eec5fcb38e5224333f829665c7103e341c89da28087211eba73de5ef8",
+        "matched": [
+          "AnnotationHub",
+          "BiocFileCache",
+          "BiocGenerics"
+        ]
+      },
+      "methods": {
+        "AnnotationHub": {
+          "version": "2.18.0",
+          "scope": "Direct query and first EnsDb retrieval in the invoked R script."
+        },
+        "BiocFileCache": {
+          "version": "1.10.2",
+          "scope": "Paper-reported supporting package; the script calls AnnotationHub and includes no explicit BiocFileCache function."
+        },
+        "BiocGenerics": {
+          "version": "0.32.0",
+          "scope": "Paper-reported supporting package; no explicit standalone BiocGenerics invocation in the script."
+        },
+        "tximport": {
+          "version": "1.14.2",
+          "scope": "Three explicit Salmon count-matrix imports."
+        },
+        "Salmon": {
+          "version": "1.1.0",
+          "scope": "Transcript-level quantification; separate carrier analysis reads quant.sf directly."
+        }
+      }
+    }
+  },
+  "study_commit": "dbedae20b640a22c7c394a2bbc16be08505db698",
+  "pipeline_commit": "04760d1318da98db22bd5c0717ed61da56d08d1c"
+}
