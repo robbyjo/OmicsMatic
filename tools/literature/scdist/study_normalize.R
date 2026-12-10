@@ -2,6 +2,8 @@
 args <- commandArgs(trailingOnly=TRUE)
 if(length(args)!=2 || !args[2] %in% c("sh4","sh7")) stop("Supply PRIVATE_STAGE sh4|sh7")
 setwd(normalizePath(args[1],mustWork=TRUE))
+# Print each source warning while its call is still available. Capture stderr in the private normalization log.
+options(warn=1)
 suppressPackageStartupMessages(library(Seurat))
 suppressPackageStartupMessages(library(sctransform))
 stopifnot(as.character(packageVersion("sctransform"))=="0.4.3")

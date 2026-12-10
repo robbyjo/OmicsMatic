@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 
@@ -45,7 +46,14 @@ def qualify(stage, jar):
             row["labels_mismatching"] == 0 and row["colors_mismatching"] == 0 and row["value_error"] < 1e-8
             for row in plots.values()
         )
+        preparation_log = (stage / (condition + "-normalize.log")).read_text(errors="replace")
+        matched = re.search(r"Found (\d+) outliers", preparation_log)
         cases[condition] = dict(
+            normalization_estimator="sctransform 0.4.3 vst v2, nb_offset with fixed slope and Poisson-gene exclusion" if
+                "fixed slope and excluding poisson genes" in preparation_log and "Falling back to native" in preparation_log else None,
+            normalization_outliers_excluded_from_regularization=int(matched.group(1)) if matched else None,
+            normalization_R_reported_at_least_50_warnings="50 or more warnings" in preparation_log,
+            normalization_used_native_sctransform_without_glmGamPoi="Falling back to native" in preparation_log,
             file=path.name, sha256=sha(path), cells=cells, classes=len(classes),
             pc_rows=result["pcs"], signed_gene_rows=result["signed_gene_rows"],
             source_and_adapter_meet_tolerance=exact,
