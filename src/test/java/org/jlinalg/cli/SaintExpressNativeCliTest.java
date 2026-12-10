@@ -29,6 +29,14 @@ class SaintExpressNativeCliTest {
         assertArrayEquals(new double[]{0,0},SaintExpressNativeModel.falseDiscovery(new double[]{0,0}));
     }
 
+    @Test void scalarTrustRegionRecoversAuthenticReleasedBenchmarksAndBothBounds() {
+        // Objective values from the release's scalar C API on 930 weighted observations.
+        double actual = SaintExpressNativePrior.minimize(0, x -> 930 * Math.log1p(Math.exp(x)) - 221 * x);
+        assertEquals(-1.1656951904296875, actual, 3e-4);
+        assertEquals(15, SaintExpressNativePrior.minimize(0, x -> -x), 1e-12);
+        assertEquals(-15, SaintExpressNativePrior.minimize(0, x -> x), 1e-12);
+    }
+
     private Path write(String name,String text) throws IOException {
         return Files.writeString(dir.resolve(name),text);
     }

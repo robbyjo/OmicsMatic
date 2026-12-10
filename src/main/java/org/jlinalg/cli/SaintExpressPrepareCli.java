@@ -45,6 +45,8 @@ final class SaintExpressPrepareCli {
                 manifest.put("run_count", runs.size());
                 manifest.put("prey_count", proteins.size());
                 convert(counts, runs, proteins, keepZeros, dir.resolve("interactions.txt"), manifest);
+                var checked = SaintExpressNativeInputs.read(dir.resolve("interactions.txt"), dir.resolve("prey.txt"), dir.resolve("bait.txt"));
+                if (checked.pairs().isEmpty()) warnings.add("No test observations were submitted. The prepared files contain no candidate test pairs.");
             });
         } catch (Exception ex) {
             err.println("FAIL2. " + ex.getMessage() + ". Use saintexpress prepare --help.");
@@ -129,9 +131,9 @@ final class SaintExpressPrepareCli {
                     int count;
                     try {
                         count = Integer.parseInt(value);
-                        if (count < 0) throw new NumberFormatException();
+                        if (count < 0 || count > 65535) throw new NumberFormatException();
                     } catch (NumberFormatException ex) {
-                        throw new IOException("Use a nonnegative integer count or . at prey " + row[0] + ", run " + run.id());
+                        throw new IOException("Use an integer count from 0 to 65535 or . at prey " + row[0] + ", run " + run.id());
                     }
                     if (count == 0) {
                         zeros++;
@@ -143,7 +145,6 @@ final class SaintExpressPrepareCli {
                 }
             }
         }
-        if (submittedTest == 0) throw new IOException("No submitted test observations under the chosen zero policy");
         manifest.put("matrix_prey_rows", seen.size());
         manifest.put("absent_cells_in_matrix_rows", missing);
         manifest.put("explicit_zero_cells", zeros);

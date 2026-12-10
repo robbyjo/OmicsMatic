@@ -14,7 +14,7 @@ Use a new directory for each output. The tab-separated inputs have these layouts
 
 | Input | Required columns | Interpretation |
 | --- | --- | --- |
-| `counts.tsv` | `prey`, then run IDs | Each cell contains a nonnegative integer or a dot. Column IDs connect observations to the run design even if their order differs. |
+| `counts.tsv` | `prey`, then run IDs | Each cell contains a count from 0 to 65,535 or a dot. The converter checks the original engine’s per-prey 16-bit sums. Column IDs connect observations to the run design even if their order differs. |
 | `design.tsv` | `run`, `bait`, `role` | Give each purification a unique run ID. Replicates can share a bait. Use `T` for test runs and `C` for negative controls. |
 | `preys.tsv` | `prey`, `length`, `gene` | A two-column table with either `length` or `gene` is also accepted. Include every quantified prey, including those observed only in controls. The complete annotation list is retained. |
 

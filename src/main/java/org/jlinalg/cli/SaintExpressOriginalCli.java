@@ -23,6 +23,7 @@ final class SaintExpressOriginalCli {
             prey (ID, optional length and gene) and bait (run, bait, T or C) files.
             Explicit zero test rows retain bait–prey pairs. Unobserved counts are zero-filled.
             --ncounts uses the highest target replicate counts. --ncontrols uses the highest controls.
+            The 3.6.1 engine accepts --frequency but its scoring step omits the frequency mask.
             --known-interactions takes a header and term ID<TAB>space-separated prey IDs per row.
             Outputs include the original 17-column list.txt, original.log and manifest.yaml.
             Configure --binary, SAINTEXPRESS_SPC, or SAINTexpress-spc on PATH. See
@@ -55,7 +56,8 @@ final class SaintExpressOriginalCli {
 
     private static Path input(Map<String,String> options, String name) throws IOException {
         Path p = Path.of(FollowupSupport.required(options,name)).toAbsolutePath().normalize();
-        if (!Files.isRegularFile(p) || !Files.isReadable(p)) throw new IOException("Missing or unreadable --" + name + " file " + p);
+        if (Files.notExists(p)) throw new java.nio.file.NoSuchFileException("Missing --" + name + " file " + p);
+        if (!Files.isRegularFile(p) || !Files.isReadable(p)) throw new IOException("Unreadable --" + name + " file " + p);
         return p;
     }
 
@@ -83,6 +85,7 @@ final class SaintExpressOriginalCli {
         }
         manifest.put("input_sha256",hashes);
         manifest.put("frequency",frequency);
+        if (frequency != 0.5) warnings.add("SAINTexpress 3.6.1 accepts --frequency, but its scoring step omits the frequency mask.");
         manifest.put("ncounts",counts);
         manifest.put("ncontrols",controls);
         String binary = FollowupSupport.executable(opts.getOrDefault("binary",

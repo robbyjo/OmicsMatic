@@ -41,6 +41,8 @@ class SaintExpressOriginalCliTest {
     }
 
     @Test void malformedTopologyIsAnInputFailureEvenWithoutRuntime() throws Exception {
+        assertEquals(3,run("missingTerms","--known-interactions",root.resolve("absent-terms").toString()));
+        assertTrue(Files.readString(root.resolve("missingTerms/WARNINGS.md")).contains("Missing --known-interactions"));
         Path known=Files.writeString(root.resolve("known.tsv"),"term\tmembers\none-column-only\n");
         assertEquals(2,run("terms","--known-interactions",known.toString()));
         assertTrue(Files.readString(root.resolve("terms/WARNINGS.md")).contains("term ID"));

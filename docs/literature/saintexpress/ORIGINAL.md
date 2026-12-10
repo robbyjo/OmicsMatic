@@ -35,6 +35,8 @@ The original 17-column list.txt retains source formatting, including pipe-separa
 
 ## Qualification
 
+The original default TIP49 fit reports 5,521 bait–prey rows. At its printed BFDR ≤0.05, 1,666 pass, including 49 at exactly 0.05. Selecting the highest target replicate changes the number passing to 2,821. Using the two highest controls per prey gives 1,191. On the declared artificial prior, 1,119 topology average probabilities change.
+
 The paired driver invokes the original executable directly and via the production Java entry point. It compares the entire list.txt byte-for-byte for full TIP49 default, frequency, top-target, top-control, combined-parameter and topology runs. The topology sensitivity comprises declared artificial memberships over the original measured counts. An independent small count control covers an explicitly observed zero, a control-only prey, gene-name self-interactions and repeated counts.
 
 ~~~sh

@@ -45,7 +45,7 @@ public final class SaintExpressNativeCli {
                 if (!fit.converged()) warnings.add("ICM reached its 15-iteration limit. Inspect the fitted probabilities.");
                 if (data.pairs().isEmpty()) warnings.add("No test bait–prey entries were supplied. Output contains only headers.");
                 if (opts.containsKey("frequency")) warnings.add("Frequency does not alter the no-network scores in release 3.6.1.");
-                warnings.add("The native fit maximizes the bounded scalar prior analytically. The original COBYLA fit can yield different final digits or threshold classifications; use score-original to reproduce that optimizer.");
+                warnings.add("The native fit uses a scalar specialization of the release's bounded COBYLA search. Use score-original to resolve classifications near a decision threshold with the distributed optimizer.");
                 var decimal = new DecimalFormat("0.00",DecimalFormatSymbols.getInstance(Locale.ROOT));
                 int nonfinite = 0;
                 try (var published = VariantScoreAnalysis.output(work,"list.txt",SOURCE_COLUMNS);
@@ -69,7 +69,7 @@ public final class SaintExpressNativeCli {
                 manifest.put("prey_sha256",FollowupSupport.hash(prey));
                 manifest.put("bait_sha256",FollowupSupport.hash(bait));
                 manifest.put("model","SAINTexpress 3.6.1 ordinary spectral-count generalized-Poisson model");
-                manifest.put("prior_optimizer","analytic bounded weighted Bernoulli maximizer");
+                manifest.put("prior_optimizer","scalar bounded COBYLA trust-region, likelihood tolerance 1e-4, at most 100 evaluations");
                 manifest.put("log_prior_odds",fit.logPriorOdds());
                 manifest.put("iterations",fit.iterations());
                 manifest.put("converged",fit.converged());

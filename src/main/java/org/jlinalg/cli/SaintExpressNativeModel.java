@@ -65,26 +65,23 @@ final class SaintExpressNativeModel {
         Background[] bg = Arrays.stream(data.controls()).map(row -> background(row,maxControls)).toArray(Background[]::new);
         List<SaintExpressNativeInputs.Pair> pairs = data.pairs();
         List<Terms> all = pairs.stream().map(p -> new Terms(p.counts(),bg[p.preyIndex()])).toList();
-        List<Terms> active = all.stream().filter(t -> t.active).toList();
+        List<Integer> scanOrder = new ArrayList<>();
+        for (int i = 0; i < all.size(); i++) if (all.get(i).active) scanOrder.add(i);
+        scanOrder.sort(Comparator.comparingInt((Integer i) -> pairs.get(i).preyIndex()).thenComparing(i -> pairs.get(i).bait()));
+        List<Terms> active = scanOrder.stream().map(all::get).toList();
         double beta = 0;
         double previous = completeLikelihood(active,beta);
         int iterations = 0;
         boolean converged = active.isEmpty();
         while (!converged && iterations<15) {
             iterations++;
-            double successes = 0, failures = 0;
             for (Terms t : active) {
-                int n = 0;
                 for (int r=0; r<t.detected.length; r++) {
                     double pos = beta+t.positive[r], neg = t.negative[r];
                     t.detected[r] = pos==neg ? !t.detected[r] : pos>neg;
-                    if (t.detected[r]) n++;
                 }
-                // Each bait–prey pair has total weight one regardless of its number of replicates.
-                successes += (double)n/t.detected.length;
-                failures += (double)(t.detected.length-n)/t.detected.length;
             }
-            beta = Math.max(-15,Math.min(15,Math.log(successes/failures)));
+            beta = SaintExpressNativePrior.minimize(beta, x -> priorObjective(active, x));
             double current = completeLikelihood(active,beta);
             converged = current>=previous && Math.expm1(current-previous)<0.001;
             previous = current;
@@ -97,6 +94,26 @@ final class SaintExpressNativeModel {
         double[] fdr = falseDiscovery(scores.stream().mapToDouble(Score::avg).toArray());
         for (int i=0; i<scores.size(); i++) scores.set(i,scores.get(i).withFdr(fdr[i]));
         return new Fit(beta,iterations,converged,List.copyOf(scores));
+    }
+
+    private static double priorObjective(List<Terms> terms, double beta) {
+        double weight = Math.exp(beta);
+        double present = weight / (1 + weight), absent = 1 / (1 + weight);
+        double loss = 0;
+        for (Terms term : terms) {
+            double product = 1;
+            int successes = 0;
+            for (boolean detected : term.detected) {
+                product *= detected ? present : absent;
+                if (detected) successes++;
+            }
+            int n = term.detected.length;
+            // Very long runs can underflow the release's replicate product.
+            double logProduct = product > 0 ? Math.log(product)
+                    : successes * Math.log(present) + (n - successes) * Math.log(absent);
+            loss -= logProduct / n;
+        }
+        return loss;
     }
 
     private static double completeLikelihood(List<Terms> terms, double beta) {

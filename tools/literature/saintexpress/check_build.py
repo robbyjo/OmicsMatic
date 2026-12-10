@@ -28,7 +28,10 @@ def main():
     hashes = {}
     for path in sorted(files):
         committed = subprocess.check_output(["git", "show", args.source + ":" + path.as_posix()])
-        assert sha(committed) == sha(path.read_bytes()), path
+        actual = path.read_bytes()
+        if path.suffix == ".java":
+            actual = actual.replace(b"\r\n", b"\n")
+        assert sha(committed) == sha(actual), path
         hashes[path.as_posix()] = sha(committed)
     checked = {}
     with zipfile.ZipFile(jar) as z:
@@ -47,7 +50,7 @@ def main():
         assert all(suite.get(key) == "0" for key in ("failures", "errors", "skipped"))
         groups[suite.get("name")] = int(suite.get("tests"))
     assert groups == {"org.jlinalg.cli.SaintExpress" + name + "CliTest": n for name,n in
-                      (("Native",5),("Original",4),("Tables",5))}
+                      (("Native",6),("Original",4),("Tables",5))}
     def run(*parts):
         return subprocess.run([args.java, "-jar", str(jar), *parts], capture_output=True, text=True,
                               encoding="utf-8", errors="replace")

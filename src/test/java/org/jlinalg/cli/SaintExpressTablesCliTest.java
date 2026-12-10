@@ -57,6 +57,12 @@ class SaintExpressTablesCliTest {
     @Test void rejectsDuplicateAxesAndNoControlDesign() throws Exception {
         Files.writeString(counts,"prey\tT1\tT1\tC1\nP1\t3\t1\t0\n");
         assertEquals(2,prepare("duplicate"));
+        Files.writeString(counts,"prey\tT2\tC1\tT1\nP1\t32768\t0\t32768\n");
+        assertEquals(2,prepare("overflowsum"));
+        assertFalse(Files.exists(root.resolve("overflowsum/interactions.txt")));
+        Files.writeString(counts,"prey\tT2\tC1\tT1\nP1\t.\t2\t.\n");
+        assertEquals(0,prepare("onlycontrols"));
+        assertTrue(Files.readString(root.resolve("onlycontrols/WARNINGS.md")).contains("no candidate test pairs"));
         Files.writeString(design,"run\tbait\trole\nT1\tA\tT\n");
         assertEquals(2,prepare("control"));
     }

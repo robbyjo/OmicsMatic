@@ -113,6 +113,8 @@ def qualify(args):
         if key == "known-terms":
             topology_rows = rows
             check(score["topo_avgp_changed"]>0 and score["nonempty_boosted_by"]>0,"Topology had no effect")
+        if options.get("frequency",0.5)!=0.5:
+            check("frequency mask" in (packed/"WARNINGS.md").read_text(),"Missing source frequency diagnostic")
         cases[key]=score
     outcomes = {}
     malformed=write(output/"bad-terms.tsv","term\tmembers\nno-tab\n")
