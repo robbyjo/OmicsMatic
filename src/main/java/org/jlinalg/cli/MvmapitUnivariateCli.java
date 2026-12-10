@@ -102,6 +102,7 @@ public final class MvmapitUnivariateCli {
                     "Check for duplicate variant profiles, redundant covariates and insufficient independent samples.";
             case "NEGATIVE_NORMAL_VARIANCE", "UNDEFINED_NORMAL_TEST", "ZERO_STANDARD_ERROR" ->
                     "Inspect the phenotype residuals and the variance of the moment estimate. A separate Davies test uses a different null distribution.";
+            case "DAVIES_EIGENSOLVER_RETRY" -> "The second symmetric eigensolver converged; the reported P uses the Davies test on the same null covariance.";
             case "DAVIES_FALLBACK" -> "AS 155 could not resolve the requested tail; the reported P uses the saddlepoint approximation.";
             default -> "Inspect the null covariance and sample variation. Compare with the original R release.";
         };

@@ -70,6 +70,10 @@ def main():
     focal=(panel/"subset.txt").read_text().splitlines()
     env=dict(os.environ,OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",R_LIBS=str(args.original_root/"deps"))
     tasks=[(design,test,engine) for design in DESIGNS for test in TESTS for engine in ("native",*RELEASES)]
+    tasks.extend(("rs56-adjusted","davies",engine) for engine in ("native",*RELEASES))
+    focal_path=out/"rs56.txt"
+    if not args.comparison_only:
+        focal_path.write_text("rs56\n",encoding="utf8")
     def run(task):
         design,test,engine=task
         route="univariate" if engine=="native" else "univariate-original"
@@ -79,6 +83,8 @@ def main():
             cmd+=["--covariates","X1,X2,X3,X4"]
         if design=="focal-adjusted":
             cmd+=["--variants",str(panel/"subset.txt")]
+        if design=="rs56-adjusted":
+            cmd+=["--variants",str(focal_path)]
         if test!="default":
             cmd+=["--test",test]
         if engine!="native":
@@ -115,9 +121,11 @@ def main():
                     if [r["variant"] for r in data["direct-"+engine]]!=selected:
                         raise ValueError("Direct original locus set differs")
             def against_native(col):
-                return max(delta(data["native"],data["direct-"+r],col) for r in RELEASES)
+                values=[delta(data["native"],data["direct-"+r],col) for r in RELEASES]
+                return max((v for v in values if v is not None),default=None)
             def against_adapter(col):
-                return max(delta(data[r],data["direct-"+r],col) for r in RELEASES)
+                values=[delta(data[r],data["direct-"+r],col) for r in RELEASES]
+                return max((v for v in values if v is not None),default=None)
             case=dict(markers=len(selected),nonfinite_results=nonfinite(data),source_background_markers=len(all_ids),covariates=0 if design=="plain" else 4,
                       native_original_max_abs_p=against_native("p_value"),native_original_max_abs_pve=against_native("pve"),
                       original_adapter_max_abs_p=against_adapter("p_value"),original_adapter_max_abs_pve=against_adapter("pve"),
@@ -127,6 +135,10 @@ def main():
                       nominal_identity_all_engines=all([r["variant"] for r in data["native"] if numeric(r["p_value"])<.05]==
                              [r["variant"] for r in values if numeric(r["p_value"])<.05] for values in data.values()),
                       output_sha256=hashes)
+            if key=="adjusted-davies":
+                pos=selected.index("rs56")
+                case["rs56"]={name:{"p_value":table[pos]["p_value"],"pve":table[pos]["pve"],
+                                   "status":table[pos].get("status","direct R")} for name,table in data.items()}
             if test in ("default","normal"):
                 case["native_original_204_max_abs_interaction_variance"]=delta(data["native"],data["2.0.4"],"interaction_variance")
                 case["native_original_204_max_abs_normal_se"]=delta(data["native"],data["2.0.4"],"normal_se")
@@ -139,8 +151,22 @@ def main():
     identical_defaults={}
     for design in DESIGNS:
         identical_defaults[design]=cases[design+"-default"]["output_sha256"]==cases[design+"-normal"]["output_sha256"]
-    passed=all(v["pass"] for v in cases.values()) and all(identical_defaults.values())
+    target={}
+    for engine in ("native",*RELEASES):
+        path=out/("rs56-adjusted-davies-"+engine)/"results.tsv"
+        values=rows(path)
+        keep,=(r for r in values if r["variant"]=="rs56")
+        if any(v["status"]!="not-requested" or v["p_value"]!="NA" for v in values if v["variant"]!="rs56"):
+            raise ValueError("A nonselected target returned a value")
+        target[engine]=dict(p_value=keep["p_value"],pve=keep["pve"],status=keep["status"],sha256=digest(path))
+    full=cases["adjusted-davies"]["rs56"]
+    target_error=max(abs(numeric(target["native"]["p_value"])-numeric(full["direct-"+r]["p_value"])) for r in RELEASES)
+    target_ok=(target["native"]["status"]=="DAVIES_EIGENSOLVER_RETRY" and math.isfinite(target_error) and target_error<=P_TOL
+               and all(abs(numeric(target[r]["p_value"])-numeric(full[r]["p_value"]))<=R_TOL for r in RELEASES)
+               and abs(numeric(target["native"]["p_value"])-numeric(full["native"]["p_value"]))<=R_TOL)
+    passed=all(v["pass"] for v in cases.values()) and all(identical_defaults.values()) and target_ok
     receipt=dict(status="PASS" if passed else "REVIEW",jar_sha256=args.jar_sha256,
+                 rs56_targeted=dict(passed=target_ok,by_engine=target,native_direct_max_abs_p=target_error if math.isfinite(target_error) else None),
                  nonfinite_variant_fields=sum(len(c["nonfinite_results"]) for c in cases.values()),
                  input_receipt_sha256=digest(panel/"STUDY-INPUTS.json"),source_releases=list(RELEASES),cases=cases,
                  tolerance=dict(p_value=P_TOL,moments=MOMENT_TOL,original=R_TOL),default_identical_to_normal=identical_defaults,

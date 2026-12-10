@@ -63,6 +63,20 @@ class MvmapitUnivariateCliTest {
         assertEquals(fit.pve(), flipped.pve(), 1e-12);
     }
 
+    @Test void jacobiRetryPreservesSignedSpectrumAndEigenvectorOrientation() {
+        double[][] input = {{1,3,0},{3,1,0},{0,0,4}};
+        var spectrum = MvMapitMixture.jacobiSpectrum(input, true);
+        assertArrayEquals(new double[]{4,4,-2}, spectrum.values(), 1e-12);
+        assertTrue(spectrum.jacobiUsed());
+        for (int i = 0; i < input.length; i++) for (int j = 0; j < input.length; j++) {
+            double value = 0;
+            for (int k = 0; k < input.length; k++)
+                value += spectrum.vectors().getEntry(i,k) * spectrum.values()[k] * spectrum.vectors().getEntry(j,k);
+            assertEquals(input[i][j], value, 1e-12);
+        }
+        assertArrayEquals(spectrum.values(), MvMapitMixture.jacobiSpectrum(input, false).values(), 1e-12);
+    }
+
     @Test void undefinedMomentsAndSingularitiesArePreserved() {
         var bad = model(X, new double[]{-4,1,3,-1,2,4,-3,2,-4,-3,3,1})
                 .fit(0, "hybrid", .05, 1e-8);

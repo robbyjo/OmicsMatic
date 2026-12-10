@@ -3,11 +3,13 @@ package org.jlinalg.cli;
 
 import java.util.Arrays;
 import jdistlib.Normal;
+import jdistlib.accelerator.CpuComputeBackend;
 import org.apache.commons.math3.analysis.solvers.BrentSolver;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.MathIllegalStateException;
 import org.apache.commons.math3.linear.Array2DRowRealMatrix;
 import org.apache.commons.math3.linear.EigenDecomposition;
+import org.apache.commons.math3.linear.RealMatrix;
 
 /** Signed chi-square mixture from the reduced (no marginal epistasis) moment fit. */
 final class MvMapitMixture {
@@ -32,10 +34,11 @@ final class MvMapitMixture {
             }
         }
         double[] lambda;
+        boolean jacobiUsed;
         try {
-            var nullModel = new EigenDecomposition(new Array2DRowRealMatrix(nullCov, false));
-            var vectors = nullModel.getV();
-            double[] eigenvalues = nullModel.getRealEigenvalues();
+            var nullModel = spectrum(nullCov, true);
+            var vectors = nullModel.vectors();
+            double[] eigenvalues = nullModel.values();
             var rotated = vectors.transpose().multiply(new Array2DRowRealMatrix(h, false)).multiply(vectors);
             // Nonzero eigenvalues of sqrt(V0+) H sqrt(V0+) in the null covariance eigenbasis.
             double[][] symmetric = new double[n][n];
@@ -47,20 +50,54 @@ final class MvMapitMixture {
                             (rotated.getEntry(i, j) + rotated.getEntry(j, i)) / 2;
                 }
             }
-            lambda = new EigenDecomposition(new Array2DRowRealMatrix(symmetric, false)).getRealEigenvalues();
-        } catch (MathIllegalStateException | MathIllegalArgumentException ex) {
+            var mixture = spectrum(symmetric, false);
+            lambda = mixture.values();
+            jacobiUsed = nullModel.jacobiUsed() || mixture.jacobiUsed();
+        } catch (IllegalStateException | IllegalArgumentException ex) {
             return unavailable("davies", "EIGENDECOMPOSITION_FAILED");
         }
         if (Arrays.stream(lambda).allMatch(v -> v == 0)) return unavailable("davies", "ZERO_NULL_SPECTRUM");
-        // Commons Math's symmetric eigensolver supplies decreasing eigenvalues, as in the R wrapper.
+        // Both eigensolvers supply decreasing mixture weights, as in the R wrapper.
         try {
             double upper = SeakNativeDavies.survival(estimate, lambda, 1_000_000, accuracy);
             double p = twoSided(upper);
-            if (Double.isFinite(p)) return new Tail(p, "davies", "OK");
+            if (Double.isFinite(p)) return new Tail(p, "davies", jacobiUsed ? "DAVIES_EIGENSOLVER_RETRY" : "OK");
         } catch (ArithmeticException ex) { /* AS 155 nonconvergence triggers the published fallback. */ }
         double p = twoSided(saddlepointUpper(estimate, lambda));
         return Double.isFinite(p) ? new Tail(p, "saddlepoint", "DAVIES_FALLBACK")
                                  : unavailable("saddlepoint", "MIXTURE_TAIL_UNREPORTABLE");
+    }
+
+    record Spectrum(double[] values, RealMatrix vectors, boolean jacobiUsed) {}
+
+    private static Spectrum spectrum(double[][] matrix, boolean needVectors) {
+        try {
+            var decomposition = new EigenDecomposition(new Array2DRowRealMatrix(matrix, false));
+            return new Spectrum(decomposition.getRealEigenvalues(), needVectors ? decomposition.getV() : null, false);
+        } catch (MathIllegalArgumentException | MathIllegalStateException ex) {
+            // Tridiagonal QL can exhaust its iteration limit on a clustered spectrum.
+            return jacobiSpectrum(matrix, needVectors);
+        }
+    }
+
+    static Spectrum jacobiSpectrum(double[][] matrix, boolean needVectors) {
+        int n = matrix.length;
+        double[] flat = new double[Math.multiplyExact(n, n)];
+        for (int i = 0; i < n; i++) System.arraycopy(matrix[i], 0, flat, i * n, n);
+        var eigen = new CpuComputeBackend().dsyev(flat, n);
+        double[] ascending = eigen.eigenvalues();
+        double[] columns = eigen.eigenvectors();
+        double[] values = new double[n];
+        double[][] vectors = needVectors ? new double[n][n] : null;
+        // JDistlib uses increasing eigenvalues with eigenvectors as columns in row-major storage.
+        for (int j = 0; j < n; j++) {
+            values[j] = ascending[n - 1 - j];
+            if (!Double.isFinite(values[j])) throw new IllegalStateException("Nonfinite Jacobi eigenvalue");
+            if (needVectors) {
+                for (int i = 0; i < n; i++) vectors[i][j] = columns[i * n + n - 1 - j];
+            }
+        }
+        return new Spectrum(values, needVectors ? new Array2DRowRealMatrix(vectors, false) : null, true);
     }
 
     private static Tail unavailable(String method, String reason) {
