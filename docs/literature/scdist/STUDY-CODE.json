@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "source": "https://codeload.github.com/enrach21/3D-Epigenome-of-Glial-Cell-Types-in-Developing-Human-Cortex-Scripts/tar.gz/353b9a93ec420b20c7cf2e2f3949e36759a3af04",
+  "commit": "353b9a93ec420b20c7cf2e2f3949e36759a3af04",
+  "archive_sha256": "4a8b0300c712e75f390c6729b45f62784b004c2be22756a4c2c60297d4001de3",
+  "archive_bytes": 308500,
+  "all_files": 259,
+  "code_files": 185,
+  "matches": {
+    "Fig3/scRNA-seq/scDist_sh4.R": {
+      "sha256": "e1b787f9d033cfbb67e188b974bb7091acdf437825191bb104bca3337f7b20a2",
+      "relevant_lines": [
+        31,
+        38,
+        41
+      ],
+      "fitted_scDist": [
+        31
+      ],
+      "distGenes_calls": [
+        38,
+        41
+      ],
+      "featureImportance_calls": [],
+      "extracted_sct_data_layer": true,
+      "condition_and_batch": true,
+      "random_orig_ident": true,
+      "cluster_class": true,
+      "explicit_seed": false
+    },
+    "Fig3/scRNA-seq/scDist_sh7.R": {
+      "sha256": "6ed873cf109ed7c4d010638476a691b644a8bb5fdcf85b71d57f1559833b317c",
+      "relevant_lines": [
+        38,
+        48,
+        51,
+        54,
+        57
+      ],
+      "fitted_scDist": [
+        38
+      ],
+      "distGenes_calls": [
+        48,
+        51,
+        54,
+        57
+      ],
+      "featureImportance_calls": [],
+      "extracted_sct_data_layer": true,
+      "condition_and_batch": true,
+      "random_orig_ident": true,
+      "cluster_class": true,
+      "explicit_seed": false
+    }
+  },
+  "original_named_artifacts_present": [],
+  "design": "Split each condition against Ctrl, derive Batch from last orig.ident character, use SCTransform vars.to.regress=percent.mt and SCT/data, fit Condition then Batch with random orig.ident per class. The sh7 script explicitly coerces all four variables to factors.",
+  "feature_plot": "Six calls to 1.1.5 distGenes(out, cluster=...) rank signed beta.hat and label five per signed tail by default. Extended Data 5c's caption mentions three highlighted genes. PDF page 20 shows twelve expression UMAP panels. The public scripts do not establish how the plotted genes were selected from those signed vectors. Three labels per tail is our sensitivity. The submitted code contains no call to featureImportance()."
+}
