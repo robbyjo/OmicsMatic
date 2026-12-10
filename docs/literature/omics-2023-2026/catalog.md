@@ -1,3 +1,17 @@
+# dupRadar for expression-dependent RNA-seq duplication
+
+250 papers · 600 named tools · 411 validated families (161 native, 250 upstream) · 3,075 reviewed observations · 0 pending · 168 missing labels.
+
+Java reconstructs per-gene duplication rates and expression from four count sets, fits the original unit-weight binomial model and summarizes the distribution by expression. The original adapter counts a duplicate-marked BAM against its gene annotation and can run the source fit and plot. Both tested dupRadar releases and the Java methods were compared on four public HeLa RNA-seq lanes using 2,244 chromosome 14 genes. Those controls cover duplicate flags and strand settings. The public P182 figures and tables omit the per-gene results and patient-level values needed to reproduce its cartilage analysis.
+
+**Warnings and required actions**
+
+Supply a duplicate-marked BAM, matching GTF, strand setting and paired-end convention, or four compatible count sets with the original mapped-library denominators. Zero-count rates are NaN. Check WARNINGS.md for an unestimable or nonconverged fit. SKIP3 identifies unavailable inputs or an absent R package; FAIL2 identifies invalid inputs or an original execution failure. The authors' clinical RNA-seq alignments require controlled access.
+
+[Command and comparison results](../../literature/dupradar/PAPERS.md)
+
+---
+
 # Bowtie 1 reference inspection and short-read alignment
 
 250 papers · 600 named tools · 410 validated families (160 native, 250 upstream) · 3,075 reviewed observations · 0 pending · 169 missing labels.

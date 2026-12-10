@@ -1,3 +1,17 @@
+# dupRadar for expression-dependent RNA-seq duplication
+
+250 papers · 600 named tools · 411 validated families (161 native, 250 upstream) · 3,075 reviewed observations · 0 pending · 168 missing labels.
+
+Java reconstructs per-gene duplication rates and expression from four count sets, fits the original unit-weight binomial model and summarizes the distribution by expression. The original adapter counts a duplicate-marked BAM against its gene annotation and can run the source fit and plot. Both tested dupRadar releases and the Java methods were compared on four public HeLa RNA-seq lanes using 2,244 chromosome 14 genes. Those controls cover duplicate flags and strand settings. The public P182 figures and tables omit the per-gene results and patient-level values needed to reproduce its cartilage analysis.
+
+**Warnings and required actions**
+
+Supply a duplicate-marked BAM, matching GTF, strand setting and paired-end convention, or four compatible count sets with the original mapped-library denominators. Zero-count rates are NaN. Check WARNINGS.md for an unestimable or nonconverged fit. SKIP3 identifies unavailable inputs or an absent R package; FAIL2 identifies invalid inputs or an original execution failure. The authors' clinical RNA-seq alignments require controlled access.
+
+[Command and comparison results](../../literature/dupradar/PAPERS.md)
+
+---
+
 # Bowtie 1 reference inspection and short-read alignment
 
 250 papers · 600 named tools · 410 validated families (160 native, 250 upstream) · 3,075 reviewed observations · 0 pending · 169 missing labels.
@@ -4155,7 +4169,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | DREME | 1 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
 | DropEst | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | DuplexPipe | 1 | missing | A source-compatible implementation and original data comparison remain pending. |
-| dupRadar | 1 | missing | Original per-gene duplicate counts and expression-dependent QC await qualification. The original RNA-seq inputs are controlled and the technical-covariate workbook omits duplicate-marked alignments. |
+| dupRadar | 1 | native-subset-validated | Java reconstructs per-gene duplication rates and expression from four count sets, fits the original unit-weight binomial model and summarizes the distribution by expression. The original adapter counts a duplicate-marked BAM against its gene annotation and can run the source fit and plot. |
 | eQTLEnrichment | 1 | native-subset-validated | eQTLEnrichment benchmarks published human annotation intervals against eQTLs. Native Java prepares interval and gene inputs, calculates enrichment and target-gene recall by distance and score threshold, and reconstructs metrics from deposited count tables. The original v1.0 workflow runs the authors’ statistical Snakemake, R and bedtools rules with user-supplied matched biosamples and common variants. |
 | ETE3 | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | EWCE | 1 | native-subset-validated | EWCE compares the summed cell-type specificity of a target gene list with the same sum in size-matched random lists. Native Java tests a prepared specificity matrix and applies BH across factors and cell types in each stage, dataset and region. The original R adapter performs species mapping, length/GC-matched or cell-type-conditional sampling and returns its complete bootstrap object. |

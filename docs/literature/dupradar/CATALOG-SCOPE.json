@@ -1,0 +1,81 @@
+{
+  "evidence_commit": "adaaa0ed01850d6ae318956f8aa053cf245567a0",
+  "evidence_sha256": {
+    "BUILD-FINAL.json": "c6e8d2eae3f1b71dc53e44d09f2a09b67516e57b5fa8174e0b5ec6538f4df3a3",
+    "SOURCE-ROLES.json": "e73cbda0ecf14d4ed6984d2fec1c3da3786016e8319b45dc6a3353c3aef55493",
+    "NATIVE-FINAL.json": "ccd6dd7a9b6cf94b22bd384a15051e1def231e08cc28b387484c0d6e66ad2673",
+    "SNAPATAC-FINAL.json": "b76adf3fa613cf3b5f5364d03f7480715730a69c6da2867c64c10252658b1b7b",
+    "EXPRESSION-FINAL.json": "8c566de6b2e5c9c304b11e290e93ecf038a2600254fedeefa5221afa7d893119",
+    "STUDY-FINAL-COMPARISON.json": "5910ff1365d5deba37775cd6cd8178d6a125d0886aacaf9c4ea82d988c2d6a7d",
+    "ORIGINAL-REFERENCES.json": "8e560f2102446728caf5e23e31b04917be07d75ed1069bbc269355b909909597",
+    "ORIGINAL-INSTALLER.json": "c794df6c6a4b3d0f958ae312850100da1b3262ac74f9b84d7965c424cb47f2d7",
+    "ORIGINAL-FINAL.json": "15afd73671882afa96d39a752438002aa66eddbe4fa6161e037fd7f39b988d8e",
+    "STUDY-INPUTS.json": "3497a7de6aa952049b5fcdddddcc7fb8a16073da29df66ff75caa0131a388863",
+    "STUDY-REFERENCES.json": "582a744873f7c421ae0c2fd115dd55cb9600a7af3950289100a23d4a02ce7a1e",
+    "STUDY-PUBLICATION.json": "c3741e682979acf22567abc3e2901aaad0ecfab76e4ef53af6bee52ba4b44f11",
+    "PAPERS.md": "f931a23e0d013d667e202b9df45766bb0f4a378297fead109f20ac3a999e66ad",
+    "NATIVE.md": "959d270ed5e90380446ace1774d440ebbd61e96fdcfe11e8881bc3b709a594ad",
+    "ORIGINAL.md": "dd6a83db98a293e8e3a59e1b0599c5fb0af1762e7a3eed6605eaf3544159dc6e",
+    "EXPRESSION-BINS.md": "5a2f97364055454e6f32914724a122b68bc3de79328d97d1130b85ebb04ea171"
+  },
+  "package_sha256": "1d9a973eb2a06ef2dbf4e388ef3ef011931d38b898d2711b2d548fa27041422e",
+  "public_commands": [
+    "dupradar rates",
+    "dupradar fit",
+    "dupradar expression-bins",
+    "dupradar analyze-original"
+  ],
+  "native_commands": [
+    "dupradar rates",
+    "dupradar fit",
+    "dupradar expression-bins"
+  ],
+  "upstream_commands": [
+    "dupradar analyze-original"
+  ],
+  "source_versions": [
+    "1.36.0",
+    "1.44.0"
+  ],
+  "study_qualification": "Both tested dupRadar releases and the Java methods were compared on four public HeLa RNA-seq lanes using 2,244 chromosome 14 genes. Those controls cover duplicate flags and strand settings. The public P182 figures and tables omit the per-gene results and patient-level values needed to reproduce its cartilage analysis.",
+  "counts": {
+    "papers": 250,
+    "named_labels": 600,
+    "provider_definitions": 641,
+    "observations": 3075,
+    "reviewed_uses": 3075,
+    "pending_uses": 0,
+    "scoped_families": 411,
+    "native": 161,
+    "upstream": 250,
+    "missing_labels": 168,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "5f2430dd9f2975f809ac4f18e9b44551f8956984",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P182"
+  ],
+  "new_observations": 0,
+  "direct_uses": 1,
+  "paper_notes": {
+    "P182": "P182 jointly names Picard and dupRadar for duplicate processing of cartilage RNA-seq. Supplementary Figure S3 labels its PCA covariate Duplication_pct_picard_dupradar. Figure S1 uses a separate fastp duplication percentage. The exact dupRadar function and release are unspecified."
+  },
+  "implementation_scope": "Java reconstructs per-gene duplication rates and expression from four count sets, fits the original unit-weight binomial model and summarizes the distribution by expression. The original adapter counts a duplicate-marked BAM against its gene annotation and can run the source fit and plot.",
+  "required_actions": "Supply a duplicate-marked BAM, matching GTF, strand setting and paired-end convention, or four compatible count sets with the original mapped-library denominators. Zero-count rates are NaN. Check WARNINGS.md for an unestimable or nonconverged fit. SKIP3 identifies unavailable inputs or an absent R package; FAIL2 identifies invalid inputs or an original execution failure. The authors' clinical RNA-seq alignments require controlled access.",
+  "covered_families": [
+    "dupradar"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 156
+  }
+}

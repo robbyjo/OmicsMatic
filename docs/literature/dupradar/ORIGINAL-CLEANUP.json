@@ -1,0 +1,65 @@
+{
+  "source_publication": "d9d740d468cf199001d53d5570af83996ab8038f",
+  "utc": "2026-12-10T07:37:37.809799+00:00",
+  "removed_path": "/tmp/omicsmatic-dupradar-original-20261210",
+  "removed_top_level_entries": [
+    ".omicsmatic-owned",
+    "archives",
+    "benchmark-cli",
+    "direct",
+    "direct-resource-smoke",
+    "drivers",
+    "historical-lib",
+    "install-Rsubread-2.20.0.log",
+    "install-Rsubread-2.28.0.log",
+    "install-dupRadar-1.36.0.log",
+    "install-dupRadar-1.44.0.log",
+    "lib",
+    "qualification",
+    "qualification-final",
+    "restored-current",
+    "restored-historical",
+    "setup-current.log",
+    "setup-historical.log",
+    "updated-package"
+  ],
+  "absence_verified": true,
+  "subtree_allocated_bytes": 233357312,
+  "filesystem_available_before_bytes": 1476128989184,
+  "filesystem_available_after_bytes": 1476362280960,
+  "measured_net_space_recovered_bytes": 233291776,
+  "reference_readback": [
+    {
+      "gcs_uri": "gs://fhs-data/joehanes/omicsmatic/references/dupradar/original-bioc-v1/dupRadar_1.36.0.tar.gz",
+      "generation": "1796887337098426",
+      "bytes": 4343342,
+      "sha256": "162ae8e98f0eb492d0276a642e4d0877e832fed6a8073c115bba0b4ef820975f"
+    },
+    {
+      "gcs_uri": "gs://fhs-data/joehanes/omicsmatic/references/dupradar/original-bioc-v1/Rsubread_2.20.0.tar.gz",
+      "generation": "1796887476430976",
+      "bytes": 13563606,
+      "sha256": "2323ba70f3eaa34313bfe67d3c516b2b531b32137b0cdb7cedce540d46dff7d8"
+    },
+    {
+      "gcs_uri": "gs://fhs-data/joehanes/omicsmatic/references/dupradar/original-bioc-v1/dupRadar_1.44.0.tar.gz",
+      "generation": "1796887485551797",
+      "bytes": 4342068,
+      "sha256": "729e134464fc52fb8112c45baffb92cd32e7a6d68a28a517fe00f5592b1b0508"
+    },
+    {
+      "gcs_uri": "gs://fhs-data/joehanes/omicsmatic/references/dupradar/original-bioc-v1/Rsubread_2.28.0.tar.gz",
+      "generation": "1796887495219682",
+      "bytes": 13625199,
+      "sha256": "687979358d8e95db5372928451eccacb2f9b6c34d40b4138546b4ffba7f7a183"
+    }
+  ],
+  "scope_checks": [
+    "Resolved literal marked directory, exact top-level listing and user ownership verified",
+    "No nested checkout, filesystem mount, same-user open file or memory mapping",
+    "Root, study and native consumers released all data and software. Original scientific and installer receipt hashes matched publication.",
+    "Original files clean. Both worktrees free of merge state. The source commit is reachable from origin/main. All seven Windows worktrees preserved.",
+    "Root/study/native stages, credentials and system software are outside this deletion scope."
+  ],
+  "recovery": "Restore both original packages and the matching Rsubread releases using the exact-generation commands in ORIGINAL-REFERENCES.json. The two original dupRadar archives include the six-gene human GM12878 example, BAMs, GTF and bundled data matrices. Restore personal libraries using install_original.py, then replay original_direct.R and original_qualify.py."
+}

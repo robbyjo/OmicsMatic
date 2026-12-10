@@ -83393,10 +83393,12 @@
         "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
         "use_summary": "The Methods jointly credit Picard and dupRadar in the optical-duplicate marking step of the RNA-seq workflow. dupRadar uses alignments with duplicate flags to assess duplication as a function of expression. The paper leaves the division of commands unspecified.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing)",
-        "implementation_scope_note": "Original per-gene duplicate counts and expression-dependent QC await qualification. The original RNA-seq inputs are controlled and the technical-covariate workbook omits duplicate-marked alignments.",
+        "implementation_scope_note": "P182 jointly names Picard and dupRadar for duplicate processing of cartilage RNA-seq. Supplementary Figure S3 labels its PCA covariate Duplication_pct_picard_dupradar. Figure S1 uses a separate fastp duplication percentage. The exact dupRadar function and release are unspecified.",
         "source_role_qualification": {
           "record": "docs/literature/isotwas/SOURCE-ROLES.json",
-          "attribution": "study methods"
+          "attribution": "study methods",
+          "method_review": "docs/literature/dupradar/SOURCE-ROLES.json",
+          "source_method": "Evaluate duplicate reads in bulk human cartilage RNA-seq"
         },
         "evidence_source_kind": "primary-jats",
         "version_reported": null,
