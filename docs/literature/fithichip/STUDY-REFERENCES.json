@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "source_study": "https://doi.org/10.1038/s41586-024-08333-9",
+  "contact_source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201852",
+  "peak_source": "https://git.ecdf.ed.ac.uk/soufi_lab/motif_nucleosome_arrays/-/tree/d92ddfe98a2a8c8b1adf55956ef4d4d85349614b",
+  "scope": "Observed 1-kb mm9 chr6 118500000-126500000 cis squares from the MEF and mESC releases, with original TF-peak subsets. The archive also carries separate checksums of every HTTP contact-source range.",
+  "exact_object": "gs://fhs-data/joehanes/omicsmatic/references/fithichip/p013-nanog-8mb-v1/panel.zip#1796879377185425",
+  "bytes": 5432389,
+  "crc32c": "nPPylA==",
+  "sha256": "bbffd422963f293ddb1c7f705618ec7f7cc7eb4b3c94c7f1cfbbfc0f43a6df17",
+  "members": {
+    "MEF/chrom.sizes": {
+      "bytes": 13,
+      "sha256": "a29694faa7b21ca768ccda4849925d4c67ebc6f31a505cc945e9c6a49b53597c"
+    },
+    "MEF/contacts.tsv.gz": {
+      "bytes": 1709012,
+      "sha256": "0b985dfcdcbe7da528f9e6223bcaefed2687bf3d7b051780d7ceaec71a57095b"
+    },
+    "MEF/map.json": {
+      "bytes": 2491,
+      "sha256": "0c85a183c35f6b8ecee0cf6d93d5e2d7576a9b219bf752065a2ed637288cb788"
+    },
+    "MEF/source.mcool": {
+      "bytes": 615486,
+      "sha256": "eb150b4becb386fd6b4dc9681846837c2dde30b07351921349c820dbfa6397b2"
+    },
+    "mESC/chrom.sizes": {
+      "bytes": 13,
+      "sha256": "a29694faa7b21ca768ccda4849925d4c67ebc6f31a505cc945e9c6a49b53597c"
+    },
+    "mESC/contacts.tsv.gz": {
+      "bytes": 2479455,
+      "sha256": "01f6bc8f98dfdc26ed1e09dc3dcb21902679d69e9df7d24ffffe980787191ac5"
+    },
+    "mESC/map.json": {
+      "bytes": 2687,
+      "sha256": "210a903c21f726b861a370a4a71ec3c867c9f29f89ac1af1e0a469ef9f441793"
+    },
+    "mESC/source.mcool": {
+      "bytes": 838573,
+      "sha256": "5586d2bf837aed06f67fd766812a956a6586cc734e744b0cbb856f42b777fcb2"
+    },
+    "peaks/OSKM48hrKLF4_peaks.broadPeak": {
+      "bytes": 35127,
+      "sha256": "76fa9585b39f7fbd91b73c430f3c0ead73625fdd812e87045952005b673d2813"
+    },
+    "peaks/OSKM48hrOCT4_peaks.broadPeak": {
+      "bytes": 29538,
+      "sha256": "756b28f305f08860306390815d41633b20866e6e0f112fb147793708a8b2d750"
+    },
+    "peaks/OSKM48hrSOX2_peaks.broadPeak": {
+      "bytes": 42318,
+      "sha256": "82187851af8bc96d43b78cef6320cda41e3eed1499587d071eebf6b1b767d7f6"
+    },
+    "peaks/OSKM48hrallOSKM_merge.broadPeak": {
+      "bytes": 18091,
+      "sha256": "ead29831bccaec1619c746af65ff52fbf3956c1aad168f631c355737f3cbcd9c"
+    },
+    "peaks/peaks.json": {
+      "bytes": 1868,
+      "sha256": "75b1e183ce264797aa8aef863a8a2692e2a3d4983690311020eda41798f282fc"
+    }
+  },
+  "full_generation_readback": true,
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/fithichip/p013-nanog-8mb-v1/panel.zip#1796879377185425",
+    "panel.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "panel.zip",
+    "panel"
+  ]
+}

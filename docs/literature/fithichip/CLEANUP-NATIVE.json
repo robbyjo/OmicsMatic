@@ -1,0 +1,59 @@
+{
+  "scientific_publication": "d729c548d83358ad8ee279d5620d2f7be2d65c09",
+  "comparison_sha256": {
+    "first": "7cf29ebb52b67ccaec60950ffeb0942fbf30d910bced28be1f27221d1ce27104",
+    "final": "c271bc2ed5341a4f18076191e4bfcbd1ff64ae5cfb95064a63e4823781763a3a",
+    "complete_foregrounds": "ebb73be3de1b44ad612b1cb9c41c815b167a414562198e95841a244910fcd2e9"
+  },
+  "whole_generation_readback": {
+    "object": "gs://fhs-data/joehanes/omicsmatic/references/fithichip/ay-lab/8fa8e913f585/Category1_Replicate1_FitHiChIP.interactions_FitHiC.bed.gz#1796879059946729",
+    "bytes": 17711360,
+    "sha256": "242ff2379e1866eae266ffaa44befc6d3801d7425dda072f53e7f2281b4c9641",
+    "restore": [
+      "gcloud",
+      "storage",
+      "cp",
+      "gs://fhs-data/joehanes/omicsmatic/references/fithichip/ay-lab/8fa8e913f585/Category1_Replicate1_FitHiChIP.interactions_FitHiC.bed.gz#1796879059946729",
+      "reference.tsv.gz"
+    ]
+  },
+  "recovery": "Recover the original human chr16 contact table with NATIVE-REFERENCE.json. Run the pinned MIT upstream merger and qualify_native.py to regenerate both R reference tables and the native checks. Re-run the original human foregrounds from the separately recorded sample inputs and qualify_native_foregrounds.py. Only this feature-owned stage was removed.",
+  "status": "PASS",
+  "removed_root": "/tmp/omicsmatic-fithichip-native-20261210",
+  "marker": "FitHiChIP native fitted human table and postprocessing validation",
+  "removed_top_level": [
+    ".owner",
+    "CombineNearbyInteraction.py",
+    "LICENSE",
+    "R-reference.log",
+    "current-R.tsv.gz",
+    "direct-merged.tsv",
+    "final",
+    "first",
+    "foregrounds",
+    "merge-reference.log",
+    "published-significant.tsv",
+    "qualified_comparator.py",
+    "qualify_native.py",
+    "qualify_native_foregrounds.py",
+    "reference.tsv.gz",
+    "stored-R.tsv.gz"
+  ],
+  "file_count": 74,
+  "directory_count": 22,
+  "logical_bytes": 193638227,
+  "symlinks": {},
+  "stable_inode_snapshots": 2,
+  "checked_process_links": 8989,
+  "protected_service_descriptors_and_exited_processes": {
+    "exited_zombies": 2,
+    "sshd": 3,
+    "protected_systemd_user_links": 115,
+    "(sd-pam)": 1
+  },
+  "before_utc": "2026-12-10T05:16:53.230145+00:00",
+  "free_before": 1477552914432,
+  "after_utc": "2026-12-10T05:16:53.251782+00:00",
+  "free_after": 1477745020928,
+  "free_change_bytes": 192106496
+}
