@@ -54,3 +54,9 @@ python3 -B "$SCRIPTS/study_source.py" --sources source --references references -
 ```
 
 The source audit downloads only pinned public Git blobs and uses Pillow to measure the printed noncarrier average. The comparison checks each observed matrix row and sample, recomputes the per-gene sums independently from Salmon NumReads and audits which values were omitted. Each result directory must be fresh.
+
+## Storage after validation
+
+Removing the temporary builds, package libraries, caches and comparison outputs freed 14,733,164,544 bytes (13.72 GiB) across the five measured cleanup operations. The public study inputs and pinned database can be restored from the exact GCS generations in the [reference manifest](STUDY-REFERENCES.json).
+
+[Packaged build](CLEANUP-BUILD.json) · [Cache and S4 validation](CLEANUP-CACHE.json) · [Native validation](CLEANUP-NATIVE.json) · [Study comparison](STUDY-CLEANUP.json) · [Historical R environment](CLEANUP-ORIGINAL.json)

@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "stage": "/tmp/omicsmatic-annotationhub-native-20261210",
+  "removed_entries": [
+    ".owner",
+    "AnnotationHub",
+    "corrected-controls",
+    "ensdb-source-cloud.log",
+    "ensdb-source-generation.txt",
+    "ensembldb",
+    "ensembldb.tar.gz",
+    "historical-ensembldb.log",
+    "lib210",
+    "native_qualify.py",
+    "native_reference.R",
+    "r-reference",
+    "reference-99.tsv",
+    "reference.log",
+    "source.tar.gz"
+  ],
+  "science_commit": "132c7f3eae0c31cefd240cccd55ea37e7210069d",
+  "catalog_commit": "e204138da8ae036e552d2b18d0a534c054f4dcba",
+  "removed_regular_files": 211,
+  "removed_directories": 41,
+  "logical_bytes_regular_files": 245610064,
+  "allocated_bytes_all_entries": 246427648,
+  "free_bytes_before": 1099603693568,
+  "free_bytes_after": 1099850125312,
+  "free_bytes_change": 246431744,
+  "measured_at_utc": "2026-12-10T17:19:50Z",
+  "source_sha256": {
+    "source.tar.gz": "f52060d81776ff42607831b2c51705e9e39574d01dc9f108c2c87c89e61a72a7",
+    "ensembldb.tar.gz": "4b6df0b628233a25eccaadbf9f3ac11bc6fa031a254302c8af90fd82aebf960a",
+    "corrected-controls/native_reference.R": "65530c69ccd6bf7539b5081f35c6992eba232d7c38443e42ca6b0c3952e08e75",
+    "corrected-controls/native_qualify.py": "18069946ee14e17dd29332c4ba189ca4beb374d97da03dacc5711461c6990c14",
+    "corrected-controls/final-fixed/NATIVE-QUALIFICATION.json": "72fccb7f1c04e48b29e115eda01300fd67577449d51cf593f26a56d26a529993"
+  },
+  "full_generation_readbacks": [
+    [
+      "gs://fhs-data/joehanes/omicsmatic/references/annotationhub/P227-v1/AnnotationHub_2.18.0.tar.gz#1796920015195505",
+      1303384,
+      "f52060d81776ff42607831b2c51705e9e39574d01dc9f108c2c87c89e61a72a7"
+    ],
+    [
+      "gs://fhs-data/joehanes/omicsmatic/references/annotationhub/P227-v1/ensembldb_2.10.2.tar.gz#1796921947963994",
+      3314382,
+      "4b6df0b628233a25eccaadbf9f3ac11bc6fa031a254302c8af90fd82aebf960a"
+    ]
+  ],
+  "guards": [
+    "Two stable filesystem inventories, verified owner and named contents, no symlinks, mounts or nested Git checkout, unique inodes and no readable active file handles, parents or memory maps",
+    "Extracted package source files match archive bytes. Corrected numerical replay equals the explicit-driver diagnostic after removal of JAR metadata."
+  ],
+  "recovery": [
+    "docs/literature/annotationhub/ORIGINAL-REFERENCES.json (including original AnnotationHub source and both human databases)",
+    "docs/literature/annotationhub/NATIVE-REFERENCES.json (historical ensembldb source)",
+    "tools/literature/annotationhub/native_reference.R and native_qualify.py regenerate the comparison from verified inputs"
+  ],
+  "concurrent_scientific_jobs": "P023 RPE1 and unrelated tasks were left running. Shared filesystem writes can affect the measured free-space difference.",
+  "local_git_before": {
+    "D:\\projects\\JLinAlg": {
+      "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+      "status_entries": 97,
+      "has_merge_head": false,
+      "worktree_count": 7
+    },
+    "D:\\projects\\JLinAlg\\build\\fu-1": {
+      "status_sha256": "80d654b926a97d5c95317925465eb89cd55a5a420358e0722d70b85cc4dbf1ee",
+      "status_entries": 3,
+      "has_merge_head": false,
+      "worktree_count": 7
+    }
+  },
+  "local_git_after": {
+    "D:\\projects\\JLinAlg": {
+      "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+      "status_entries": 97,
+      "has_merge_head": false,
+      "worktree_count": 7
+    },
+    "D:\\projects\\JLinAlg\\build\\fu-1": {
+      "status_sha256": "80d654b926a97d5c95317925465eb89cd55a5a420358e0722d70b85cc4dbf1ee",
+      "status_entries": 3,
+      "has_merge_head": false,
+      "worktree_count": 7
+    }
+  },
+  "local_status_unchanged": true
+}
