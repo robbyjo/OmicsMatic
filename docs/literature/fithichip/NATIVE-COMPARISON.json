@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "package_sha256": "4e82e79ef38f8252480f5a4ec5b6068c3d846ee366fbec450a122fbb8afdb736",
+  "author_source": "0ea1ac21be870908c672316ffbb630189dc6fae2",
+  "reference_sha256": "242ff2379e1866eae266ffaa44befc6d3801d7425dda072f53e7f2281b4c9641",
+  "reference": "Upstream TestData/DiffLoopData, Category1 Replicate1 chr16. This chromosome slice was published in April 2019.",
+  "python_merger_sha256": "3a99efa7cd7c60267be11f3789e82629517a83715c0900ee9d6a13f2bbd8acb6",
+  "driver_sha256": "1544f82762e85732dbe240be17c95e601c2fe3ed706cb5cd6e9a78c8e7aea31f",
+  "R_reference": [
+    "current 2572540 1919 R version 4.6.2 (2026-10-29) ",
+    "stored 62392882 1919 R version 4.6.2 (2026-10-29) "
+  ],
+  "scores": {
+    "current": {
+      "rows": 275041,
+      "reference": {
+        "p_Bias": {
+          "max_absolute": 5.014435047745458e-19,
+          "max_absolute_log10_positive": 2.6645352591003757e-15,
+          "zero_pattern_differences": 0
+        },
+        "dbinom_Bias": {
+          "max_absolute": 5.551115123125783e-16,
+          "max_absolute_log10_positive": 2.842170943040401e-14,
+          "zero_pattern_differences": 0
+        },
+        "P-Value_Bias": {
+          "max_absolute": 3.1086244689504383e-15,
+          "max_absolute_log10_positive": 7.105427357601002e-15,
+          "zero_pattern_differences": 0
+        },
+        "Q-Value_Bias": {
+          "max_absolute": 1.2212453270876722e-15,
+          "max_absolute_log10_positive": 7.105427357601002e-15,
+          "zero_pattern_differences": 0
+        }
+      },
+      "comparison_to_released_genome_fitted_table": {
+        "p_Bias": {
+          "max_absolute": 0.0006881286002901137,
+          "max_absolute_log10_positive": 1.384772908115945,
+          "zero_pattern_differences": 0
+        },
+        "dbinom_Bias": {
+          "max_absolute": 1.672010212755426e-06,
+          "max_absolute_log10_positive": 0.08669154728011108,
+          "zero_pattern_differences": 0
+        },
+        "P-Value_Bias": {
+          "max_absolute": 1.3940297530323775e-05,
+          "max_absolute_log10_positive": 0.011738387258048988,
+          "zero_pattern_differences": 0
+        },
+        "Q-Value_Bias": {
+          "max_absolute": 0.01582621031304321,
+          "max_absolute_log10_positive": 0.3972931485541551,
+          "zero_pattern_differences": 0
+        }
+      },
+      "native_chr16_Q_lt_001": 1919,
+      "published_Q_lt_001": 1930,
+      "changed_decisions": 11
+    },
+    "stored": {
+      "rows": 275041,
+      "reference": {
+        "p_Bias": {
+          "max_absolute": 0.0,
+          "max_absolute_log10_positive": 0.0,
+          "zero_pattern_differences": 0
+        },
+        "dbinom_Bias": {
+          "max_absolute": 5.551115123125783e-16,
+          "max_absolute_log10_positive": 2.842170943040401e-14,
+          "zero_pattern_differences": 0
+        },
+        "P-Value_Bias": {
+          "max_absolute": 2.6645352591003757e-15,
+          "max_absolute_log10_positive": 1.4210854715202004e-14,
+          "zero_pattern_differences": 0
+        },
+        "Q-Value_Bias": {
+          "max_absolute": 1.1102230246251565e-15,
+          "max_absolute_log10_positive": 1.4210854715202004e-14,
+          "zero_pattern_differences": 0
+        }
+      },
+      "comparison_to_released_genome_fitted_table": {
+        "p_Bias": {
+          "max_absolute": 0.0,
+          "max_absolute_log10_positive": 0.0,
+          "zero_pattern_differences": 0
+        },
+        "dbinom_Bias": {
+          "max_absolute": 1.9290125052862095e-15,
+          "max_absolute_log10_positive": 1.0516032489249483e-12,
+          "zero_pattern_differences": 0
+        },
+        "P-Value_Bias": {
+          "max_absolute": 1.84297022087776e-14,
+          "max_absolute_log10_positive": 3.197442310920451e-13,
+          "zero_pattern_differences": 0
+        },
+        "Q-Value_Bias": {
+          "max_absolute": 0.015829211302912927,
+          "max_absolute_log10_positive": 0.40117302644603114,
+          "zero_pattern_differences": 0
+        }
+      },
+      "native_chr16_Q_lt_001": 1919,
+      "published_Q_lt_001": 1930,
+      "changed_decisions": 11
+    }
+  },
+  "merged": {
+    "original_significant_rows": 1930,
+    "retained": 1094,
+    "identical_ordered_columns": 15,
+    "published_threshold": 0.01,
+    "resolution_bp": 5000,
+    "original_sha256": "361d5a7daabd82bc9e72da06e2f6ccc9c3acba24ffbdffb7b4497de80f9a3360",
+    "native_sha256": "df794a016fa6a7ab1a9b2508bf0c0ecef5eea45e3878120c71e9ce8ce15b455f"
+  },
+  "scope": "Current mode refits the trial total from supplied chr16 expectations. Stored mode uses released probabilities and the independently identified 62,392,882 integer binomial trials. Both BH adjustments are chr16-local. Default merging uses the original published Q values."
+}
