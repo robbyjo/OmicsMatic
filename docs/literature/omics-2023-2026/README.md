@@ -1,3 +1,17 @@
+# ggplot2 graphics for human omics and GWAS figures
+
+250 papers · 600 named tools · 404 validated families (154 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 175 missing labels.
+
+Native Java renders Cartesian point, line, step, tile, box, violin and density layers. The separate adapter runs original ggplot2, including supported multilayer figures. Both routes count as one scoped family. Of 37 studies with visualization roles, 19 have a recognizable geometry in the reviewed evidence and 18 describe visualization more broadly. Four additional papers only list the package. P220 cites survminer. The published study checks cover selected retinal tiles, cancer-genome points and profiles, splicing-QTL stacked counts and schizophrenia CNV boxplots. One precision–recall plot uses simulations.
+
+**Warnings and required actions**
+
+Preserve source factor levels, axis transformations, groups and versions. Check WARNINGS.md, layer.tsv, outliers.tsv and panels.tsv for omitted data or changed geometry. If a required R/ggplot2 installation is missing (SKIP3), supply its paths or install where permitted. Correct invalid inputs or mappings (FAIL2) and rerun in a new directory.
+
+[Command and comparison results](../../literature/ggplot2/NATIVE.md)
+
+---
+
 # Four companion tools identified in the TEMR source audit
 
 250 papers · 600 named tools · 403 validated families (153 native, 250 upstream) · 3,072 reviewed observations · 0 pending observations · 176 missing labels.

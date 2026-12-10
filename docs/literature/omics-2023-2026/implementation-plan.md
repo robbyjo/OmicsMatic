@@ -1,3 +1,17 @@
+# ggplot2 graphics for human omics and GWAS figures
+
+250 papers · 600 named tools · 404 validated families (154 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 175 missing labels.
+
+Native Java renders Cartesian point, line, step, tile, box, violin and density layers. The separate adapter runs original ggplot2, including supported multilayer figures. Both routes count as one scoped family. Of 37 studies with visualization roles, 19 have a recognizable geometry in the reviewed evidence and 18 describe visualization more broadly. Four additional papers only list the package. P220 cites survminer. The published study checks cover selected retinal tiles, cancer-genome points and profiles, splicing-QTL stacked counts and schizophrenia CNV boxplots. One precision–recall plot uses simulations.
+
+**Warnings and required actions**
+
+Preserve source factor levels, axis transformations, groups and versions. Check WARNINGS.md, layer.tsv, outliers.tsv and panels.tsv for omitted data or changed geometry. If a required R/ggplot2 installation is missing (SKIP3), supply its paths or install where permitted. Correct invalid inputs or mappings (FAIL2) and rerun in a new directory.
+
+[Command and comparison results](../../literature/ggplot2/NATIVE.md)
+
+---
+
 # Four companion tools identified in the TEMR source audit
 
 250 papers · 600 named tools · 403 validated families (153 native, 250 upstream) · 3,072 reviewed observations · 0 pending observations · 176 missing labels.
@@ -3656,7 +3670,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Cell Ranger | 44 | excluded-by-user | Excluded from implementation at the user's explicit request on 2026-10-26 after reviewing the restricted 10x license. No Cell Ranger, ARC or ATAC runtime was downloaded, installed or executed. Its 44 source roles remain catalogued, with GEX, ARC, ATAC, mkfastq-only, reused resources and downstream analyses distinguished. This exclusion is not an implemented integration or a failed scientific result. No installation action is required; leave the tool skipped unless the user explicitly reopens it. See CELLRANGER_SOURCE_REVIEW.md. |
 | BWA | 42 | upstream-adapter-validated | BWA 0.7.17-r1188 and 0.7.19-r1273 support indexed MEM and backtrack alignment. Paired MEM supports a supplied forward–reverse insert distribution, including the liver caQTL study’s -M -I 250,150. |
 | LDSC | 42 | native-subset-validated | Native Java prepared unpartitioned observed-scale Hsq and two-trait RG/Gencov through ldsc-tools h2/rg, selected CBIIT 3.0.2 numerical-core behavior. Explicit intercepts, one/two-step masks, sample sizes/reference M, fixed-stage-weight and ratio jackknives, full row/block/weight diagnostics and no-result statuses are qualified. This is one scoped native family, not complete LDSC software or 42 reproduced papers. Munging, allele/reference preparation, LD-score generation, liability conversion, stratification, multivariate/wrapper-specific behavior and author historical settings remain separate. The 42 reviewed roles distinguish direct analyses, Genomic SEM/gsMap/CELLECT methods and two reused-resource roles. No original binary is inferred from a method mention. Build current source; released 0.4.0 lacks these commands. |
-| ggplot2 | 41 | missing | Prioritize author-script comparisons for observed box, heatmap, density, scatter and volcano plots. The source census identifies 37 visualization operations and four uses with unspecified figures. |
+| ggplot2 | 41 | native-subset-validated | Native Java renders Cartesian point, line, step, tile, box, violin and density layers. The separate adapter runs original ggplot2, including supported multilayer figures. Both routes count as one scoped family. |
 | Ensembl VEP | 39 | upstream-adapter-validated | Original Ensembl VEP105.0/API105 on its exact private Linux x86_64 host/runtime closure: complete supplied GTF/GFF or whole original Ensembl105 human GRCh38 indexed cache/primary-assembly FASTA; explicit transcript selection, HGVS, canonical/MANE/SIFT/PolyPhen/frequency/regulatory and local VCF/BED/BigWig options within the closed request. Native Java retains every literal VCF/CSQ field, genotype and variant-allele-gene group, with original API105 consequence facts. GTF/GFF source basenames, all multiple consequences, blank summary assignments and missing impacts remain preserved. Whole resources and complete inputs/results are retained; saved verification recomputes all five native ledgers without Perl or cache deserialization. Native components add no duplicate family credit. The older LOFTEE host profile is unchanged. Other editions, RefSeq/merged caches, arbitrary plugins, author masks/transcript fallbacks and complete paper workflows remain separately unqualified. |
 | Picard | 35 | upstream-adapter-validated | Picard 3.5.0 sorts alignments, marks or removes duplicates, validates SAM/BAM, and collects alignment summary metrics. Picard 3.1.1 converts VCFs with a source-to-target chain and target FASTA. Optional filters select variants with an unchanged chromosome name or an existing rsID. |
 | Bowtie 2 | 33 | upstream-adapter-validated | Bowtie 2 supports exact historical editions, multiple placements, alignment-score functions, fragment geometry, mapped-only SAM and individual unmapped-mate FASTQ export. |
