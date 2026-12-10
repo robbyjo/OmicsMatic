@@ -48,7 +48,22 @@ def qualify(stage, jar):
         )
         preparation_log = (stage / (condition + "-normalize.log")).read_text(errors="replace")
         matched = re.search(r"Found (\d+) outliers", preparation_log)
+        fit_directory = stage / ("package-" + condition)
+        operations = {}
+        for operation in ("original", "native"):
+            directory = fit_directory / operation
+            status = json.loads((directory / "analysis-status.json").read_bytes())
+            if status["exit_code"] != 0:
+                raise ValueError(f"Failed {condition} {operation}")
+            warning_path = directory / "WARNINGS.md"
+            warnings = warning_path.read_text().splitlines()[2:] if warning_path.exists() else []
+            # Keep program status plus these aggregate diagnostics. Private per-cell details remain in the source logs.
+            operations[operation] = dict(status=status["status"], warnings_present=bool(warnings),
+                sparse_to_dense_allocation=any("sparse->dense coercion" in text for text in warnings),
+                negative_squared_distance_variance_classes=[text.split(":",1)[0] for text in warnings
+                    if "estimated variance of the squared distance was negative" in text])
         cases[condition] = dict(
+            operations=operations,
             normalization_estimator="sctransform 0.4.3 vst v2, nb_offset with fixed slope and Poisson-gene exclusion" if
                 "fixed slope and excluding poisson genes" in preparation_log and "Falling back to native" in preparation_log else None,
             normalization_outliers_excluded_from_regularization=int(matched.group(1)) if matched else None,

@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "jar_sha256": "fb50bb6a1292da563a5cd7bd86433d8a8110702b47fff2b99dc8816ca27e0251",
+  "public_study_cells": 29379,
+  "published_class_comparisons": 16,
+  "principal_component_rows": 320,
+  "scDist": "1.1.5",
+  "sctransform": "0.4.3",
+  "seed_original": 1,
+  "seed_native": 2026,
+  "posterior_reference_draws": 200000,
+  "posterior_cdf_tolerance": 0.02,
+  "p_value_MC_SE_multiplier": 6,
+  "source_adapter_relative_tolerance": 1e-08,
+  "native_deterministic_relative_tolerance": 1e-10,
+  "cases": {
+    "sh4": {
+      "operations": {
+        "original": {
+          "status": "completed-with-warnings",
+          "warnings_present": true,
+          "sparse_to_dense_allocation": true,
+          "negative_squared_distance_variance_classes": []
+        },
+        "native": {
+          "status": "completed-with-warnings",
+          "warnings_present": true,
+          "sparse_to_dense_allocation": false,
+          "negative_squared_distance_variance_classes": [
+            "iN"
+          ]
+        }
+      },
+      "normalization_estimator": "sctransform 0.4.3 vst v2, nb_offset with fixed slope and Poisson-gene exclusion",
+      "normalization_outliers_excluded_from_regularization": 195,
+      "normalization_R_reported_at_least_50_warnings": true,
+      "normalization_used_native_sctransform_without_glmGamPoi": true,
+      "file": "STUDY-SH4-COMPARISON.json",
+      "sha256": "a175ffd6b5616f456446324590d90a06861359e94e3a3c7270007244b52d07e3",
+      "cells": 24078,
+      "classes": 8,
+      "pc_rows": 160,
+      "signed_gene_rows": 228536,
+      "source_and_adapter_meet_tolerance": true,
+      "native_summaries_meet_tolerance": true,
+      "six_source_calls_and_untuned_three_label_sensitivity_within_tolerance": true,
+      "classes_with_replay_median_inside_published_interval": 8,
+      "published_median_rank_spearman": 1,
+      "median_absolute_published_difference": 0.003327954041620007,
+      "maximum_absolute_published_difference": 0.006264000990829466
+    },
+    "sh7": {
+      "operations": {
+        "original": {
+          "status": "completed-with-warnings",
+          "warnings_present": true,
+          "sparse_to_dense_allocation": true,
+          "negative_squared_distance_variance_classes": []
+        },
+        "native": {
+          "status": "completed",
+          "warnings_present": false,
+          "sparse_to_dense_allocation": false,
+          "negative_squared_distance_variance_classes": []
+        }
+      },
+      "normalization_estimator": "sctransform 0.4.3 vst v2, nb_offset with fixed slope and Poisson-gene exclusion",
+      "normalization_outliers_excluded_from_regularization": 127,
+      "normalization_R_reported_at_least_50_warnings": true,
+      "normalization_used_native_sctransform_without_glmGamPoi": true,
+      "file": "STUDY-SH7-COMPARISON.json",
+      "sha256": "5784c3d6cf2b67c43c36e65cb9324b09d98aa17c63bac7bce5f00da44d8f4ba6",
+      "cells": 16116,
+      "classes": 8,
+      "pc_rows": 160,
+      "signed_gene_rows": 223168,
+      "source_and_adapter_meet_tolerance": true,
+      "native_summaries_meet_tolerance": true,
+      "six_source_calls_and_untuned_three_label_sensitivity_within_tolerance": true,
+      "classes_with_replay_median_inside_published_interval": 8,
+      "published_median_rank_spearman": 1,
+      "median_absolute_published_difference": 0.007065897059765902,
+      "maximum_absolute_published_difference": 0.012285936776901707
+    }
+  },
+  "historical_limits": [
+    "The authors released raw integer counts and cell identifiers in supplemental metadata. The starting Seurat object and original model fits were unavailable.",
+    "The original assay-layer layout, Seurat wrapper release and RNG state are unreported. Published medians and intervals are compared descriptively.",
+    "The Extended Data 5c caption and plotted UMAPs disagree. The source verifies six signed distGenes calls. Three labels per tail is an additional software check."
+  ]
+}

@@ -16,8 +16,21 @@ The scripts normalize each comparison with sctransform 0.4.3, regress the mitoch
 
 For a rerun, restore the two reference objects by generation and obtain `Table7.xlsx` using the journal member and SHA-256 in the reference manifest. Work in a private directory. Run `study_inputs.py` to align the published metadata, `study_counts.R` to verify counts, and `study_normalize.R` once per comparison. For each condition, `study_direct.R` executes scDist directly, `study_packaged.py` executes the project entry points, and `study_compare.R` checks the eight matched classes. The packaged path accepts the sparse matrix RDS, a cell metadata TSV, and a separately installed scDist 1.1.5. Inspect `analysis-status.json`, `WARNINGS.md` when present and the original log if a class is skipped or a model fails. [Reproduction drivers](../../../tools/literature/scdist/) · [Pinned references](STUDY-REFERENCES.json)
 
-## Normalization and model status, 10 December 2026
+## Normalization and warnings
 
 The full sh4 comparison retained 28,567 features across 24,078 cells. The sh7 comparison retained 27,896 features across 16,116 cells. Both sparse SCT data layers had finite values throughout. Logs and sctransform 0.4.3 source identified the v2 negative-binomial offset estimator (`nb_offset`), a fixed depth slope and Poisson-gene exclusion. The optional `glmGamPoi` package was absent. The estimator flagged 195 outliers for sh4 and 127 for sh7 and excluded them from regularization. R also emitted its “50 or more warnings” summary for each fit. The individual warning messages and the exact counts were unavailable after those R processes exited. Capture the complete private stdout and stderr logs when rerunning the updated normalization driver, which prints warnings as they occur.
 
-The normalization driver used for these two matrices has SHA-256 `fbb90e1340aee42efafe1e0e385c243e11e439da1c530856cfb3dd9c7f4373ca`. The subsequent logging change preserves the estimator and data choices. Both original scDist fits have started from those measured matrices. A completed fit writes its eight class estimates and its components for the paired packaged comparison.
+The normalization driver used for these two matrices has SHA-256 `fbb90e1340aee42efafe1e0e385c243e11e439da1c530856cfb3dd9c7f4373ca`. The subsequent logging change preserves the estimator and data choices.
+
+## Comparison with the released class-level results
+
+All 16 reconstructed medians fell within the authors’ published intervals. The class rankings matched in each comparison (Spearman correlation 1.0). The table reports absolute differences in distance units and in the reported P value. All 16 nominal P values were below 0.05 in both the published table and the fitted model. [sh4 comparisons](STUDY-SH4-COMPARISON.json) · [sh7 comparisons](STUDY-SH7-COMPARISON.json)
+
+| Comparison | Classes | Median difference across medians | Largest median difference | Largest lower / upper endpoint difference | Largest P-value difference |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| sh4 vs Ctrl | 8 | 0.00333 | 0.00626 | 0.0173 / 0.0270 | 0.000370 |
+| sh7 vs Ctrl | 8 | 0.00707 | 0.0123 | 0.0828 / 0.0670 | 0.000190 |
+
+The registered `fit-original` command reproduced the independent R fits exactly for the 16 class-summary rows and all 320 component rows, using the same reconstructed matrices and seed. Across 451,704 signed gene projections, the largest native numerical error, scaled by the greater of 1 and the two absolute values, was 4.12 × 10⁻¹⁵. Native posterior quantiles were within 0.00978 of their target probabilities in a separate 200,000-draw R reference. All 32 summed and maximum Wald P values agreed within six Monte Carlo standard errors. The six default `distGenes` calls and six three-per-tail sensitivity runs matched the original statistical output for every color and label. [Joint qualification](STUDY-QUALIFICATION.json)
+
+**Memory and uncertainty warnings.** The original package converted each sparse matrix to a dense matrix, allocating 5.1 GiB for sh4 and 3.3 GiB for sh7 for that conversion alone. Allow additional memory for model fitting. The source variance formula for the squared distance was negative in the sh4 iN class and the software reported `D.se=0`. This field estimates uncertainty for the squared-distance statistic. Consult the reported posterior interval for the uncertainty around the median distance. [Measured warnings](STUDY-QUALIFICATION.json)
