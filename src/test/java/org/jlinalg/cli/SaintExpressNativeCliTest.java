@@ -17,6 +17,9 @@ class SaintExpressNativeCliTest {
         assertEquals(25.0,bg.meanTrue());
         assertEquals(1-Math.sqrt(5.0/18),bg.dispersion(),1e-14);
         assertEquals(2,bg.controlMean());
+        // TIP49 has several preys with one count among nine controls.
+        var boundary = SaintExpressNativeModel.background(new int[]{0,1,0,0,0,0,0,0,0},100);
+        assertEquals(0.1,boundary.dispersion());
         var zero = SaintExpressNativeModel.background(new int[]{0},100);
         assertEquals(0.1,zero.eta());
         assertEquals(0.1,zero.dispersion());

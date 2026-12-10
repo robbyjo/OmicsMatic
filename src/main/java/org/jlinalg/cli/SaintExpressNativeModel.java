@@ -43,7 +43,10 @@ final class SaintExpressNativeModel {
         double eta = Math.max(0.1,mean);
         double variance = 0;
         if (take > 1) {
-            for (int i=sorted.length-1; i>=sorted.length-take; i--) {
+            // The release sorts controls descending, then libstdc++ performs
+            // valarray expression sum() backwards. Reversing this fold can
+            // switch the dispersion branch when variance is equal to eta.
+            for (int i=sorted.length-take; i<sorted.length; i++) {
                 double delta = sorted[i]-mean;
                 variance += delta*delta;
             }
