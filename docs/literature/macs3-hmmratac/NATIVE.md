@@ -25,6 +25,12 @@ The model supplies the emission family, bin size, start and transition probabili
 
 Java computes posterior probabilities with the forward–backward algorithm for full or diagonal Gaussian covariance and independent Poisson signals. `posteriors.tsv` gives the probability of the open, nucleosomal and background states at every supplied bin. `states.bed` gives non-background intervals after MACS3's six-decimal state assignment. The example above decodes the exported **training regions**. For whole-library Java decoding, supply the **candidate bins and sequence lengths** used during whole-library prediction. Add `--fold-change fold-change.bdg --minlen 100` with the original fold-change track to emit scored peaks. The comparison script captures these upstream quantities. [Comparison script](../../../tools/literature/macs3_hmmratac/native_qualify.py)
 
+## Independent numerical comparison
+
+On public yeast ATAC-seq run SRR1822137, the original and native duplicate filters both read 467,908 fragments from each supported format. With an effective genome size of 12,100,000, the automatic cap retained 444,997 fragments. A fixed cap of one retained 414,968. Every within-chromosome row matched the upstream result under both caps and when retaining all fragments. [Six original comparisons](FILTERDUP-QUALIFICATION.json)
+
+Each saved model decoded 605,941 candidate bins across 1,523 regions in the same yeast experiment. Java matched every six-decimal posterior, every emitted state interval and every narrowPeak field. The Gaussian model produced 1,605 peaks and the Poisson model produced 1,167. A separate positive control produced 39 peaks. [Numerical comparisons](NATIVE-QUALIFICATION.json) · [Build and regression tests](BUILD-FINAL.json)
+
 ## Warnings and recovery
 
 - **Exit 3 — analysis skipped.** Restore the input file named in `WARNINGS.md`. For full peak calling, install the supported MACS3 release and set `MACS3_EXECUTABLE` or pass its path with `--macs3`.
