@@ -503,6 +503,8 @@ public final class JLinAlgCli {
             return SeabornCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bwa-meth"))
             return BwaMethCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ballgown"))
+            return BallgownCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("annotationhub"))
             return AnnotationHubCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("biocgenerics"))
@@ -1099,6 +1101,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar seaborn --help
               java -jar omicsmatic-<version>.jar bwa-meth --help
               java -jar omicsmatic-<version>.jar gwas-sumstats-harmoniser --help
+              java -jar omicsmatic-<version>.jar ballgown --help
               java -jar omicsmatic-<version>.jar annotationhub --help
               java -jar omicsmatic-<version>.jar biocgenerics --help
               java -jar omicsmatic-<version>.jar biocfilecache --help
