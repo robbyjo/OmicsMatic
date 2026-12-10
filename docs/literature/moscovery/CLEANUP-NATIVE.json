@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "released_scientific_evidence": "77cf2f4413ec12f96152fbe6065b341e39a75575",
+  "root": "/tmp/omicsmatic-moscovery-native-20261210",
+  "removed_top_level": [
+    ".owner",
+    "final",
+    "final.log",
+    "hifi-direct",
+    "native_qualify.py",
+    "tree.json",
+    "upstream"
+  ],
+  "utc_before": "2026-12-10T22:10:44.502743+00:00",
+  "utc_after": "2026-12-10T22:11:40.688289+00:00",
+  "files": 232,
+  "directories": 59,
+  "symlinks": [],
+  "logical_bytes": 2933103,
+  "allocated_bytes": 3969024,
+  "free_bytes_before": 1109934727168,
+  "free_bytes_after": 1109937979392,
+  "measured_free_bytes_recovered": 3252224,
+  "checks": [
+    "Matched stage identity and exact top-level allowlist",
+    "Two identical recursive device/inode, size, block, mode, link count and mtime snapshots",
+    "No task path in observable process cwd, descriptors, maps or command line",
+    "No nested Git checkouts, filesystem mounts or external hard/symbolic links",
+    "Final output and numerical verifiers matched retained SHA-256 digests",
+    "Only the named Linux numerical stage removed"
+  ],
+  "source_recovery": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/moscovery/v1/MosCoverY-v1.zip#1796939243728540",
+    "bytes": 61608957,
+    "sha256": "1dc079fbffbac8e51fdd75f3d02e7963801b27c77d3179bd16e00bb0f0dae34b",
+    "full_readback": true,
+    "members": {
+      "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "README.md": "a6b4fad97563bd2a00726872c14ca58e5858d8be3ea0968ad9e45068f8b7f77d",
+      "scripts/6_mLOY_analysis.Rmd": "b4c39f8a33b3c3e8c5fe575c9f168ad1d70ff18c8defce8473a673c997808d91",
+      "scripts/2_match_autosomal_exons.R": "edf9c6d8b7aaddb9d707c321c2af05404eced1b0163b16054973ace9c37def74",
+      "scripts/5_aggregate_results.sh": "ebf868e316197854f05d078313fffedfbf9844545e46a1a507cef4cda77b088e",
+      "scripts/1_choose_chrY_exons.R": "adf267475576283f61856104605f355d75e24e75d3ae70df7b6b6ecd137c2b74",
+      "scripts/3_run_mosdepth.sh ": "d745c7a6801551d6f65df32528b9f4101cd4dd5c2cc9c4b5014bd1bbecb2b5e9",
+      "scripts/3_4_run_mosdepth_normalize.wdl": "52ad84c005660fb2fca8f21878a5bff64ee6596eaaea058c9e39edb9549b675d",
+      "scripts/4_NormalizeByGCcontentGroups.R": "b252d2ef8637c6fba601bb10c3e131571134916af2c1cc246900d3c6481c1721",
+      "resources/exome_capture_matched_intervals.groups.bed": "856359a0390f6ecd26eca5ea53bcf264e81a118363cbb8c38233803a04fe103e"
+    },
+    "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/moscovery/v1/MosCoverY-v1.zip#1796939243728540' 'MosCoverY-v1.zip'"
+  },
+  "measured_control_copies": {
+    "hifi": {
+      "stage_groups_sha256": "2a4358f258ebfaefb9cba76030a535cd7fc7103550d350771cfdfd842f1ec634",
+      "stage_depths_sha256": "440eaef471a8d3a2c9676888155242e8a418786cd55ca81ce2d95953e6ac2a2f",
+      "historical_control_groups_sha256": "2a4358f258ebfaefb9cba76030a535cd7fc7103550d350771cfdfd842f1ec634",
+      "historical_control_depths_sha256": "81da4e0675a622fefbd55c51378d09aafa656707aa9b329f9e0ff8cbff790f8c",
+      "group_rows": 101,
+      "depth_rows": 101,
+      "copied_rows_exact": true
+    },
+    "v5": {
+      "stage_groups_sha256": "377c1276463febaf4a00d751cdd481dc94b3c23bf996f74fd414b4fd8bf1bffe",
+      "stage_depths_sha256": "479ce290075aa2f3ec3fd057827366e1596b3695e2ca5695f9b3b9e627b4b329",
+      "historical_control_groups_sha256": "377c1276463febaf4a00d751cdd481dc94b3c23bf996f74fd414b4fd8bf1bffe",
+      "historical_control_depths_sha256": "f8f58e93015b77b4916857f2e2d11fe8b496115ef7bc945b41a0fc1d256cf2e6",
+      "group_rows": 20167,
+      "depth_rows": 20167,
+      "copied_rows_exact": true
+    },
+    "v5-supported": {
+      "stage_groups_sha256": "a9773469aaaf999ec8a1e4e8f9289161c6a0caf14787b4cb5c653e40c4c4c656",
+      "stage_depths_sha256": "479ce290075aa2f3ec3fd057827366e1596b3695e2ca5695f9b3b9e627b4b329",
+      "historical_control_groups_sha256": "a9773469aaaf999ec8a1e4e8f9289161c6a0caf14787b4cb5c653e40c4c4c656",
+      "historical_control_depths_sha256": "f8f58e93015b77b4916857f2e2d11fe8b496115ef7bc945b41a0fc1d256cf2e6",
+      "group_rows": 20166,
+      "depth_rows": 20167,
+      "copied_rows_exact": true
+    }
+  },
+  "catalog_commit": "ce01f70bf953756934ba37392870639077f087b5",
+  "final_qualification_sha256": "0131f2842d7fcfee7450ac4a182ac7083bfb5c26307df506071b77d90895a5ac",
+  "verified_retained_files": {
+    "docs/literature/moscovery/NATIVE-QUALIFICATION.json": "0131f2842d7fcfee7450ac4a182ac7083bfb5c26307df506071b77d90895a5ac",
+    "tools/literature/moscovery/native_qualify.py": "d82d25822c1f5c91c79ad3d66467fd9d5822e8f5127edbe7b07778ffb77ea795",
+    "docs/literature/moscovery/NATIVE.md": "6a7114e8fd74ef00ae00b552647477d2a723c2eef9d93628d80c528e14e0b66e"
+  },
+  "recovery_documents": [
+    {
+      "file": "ORIGINAL-REFERENCES.json",
+      "sha256": "fd0ec5f60ca9066f7fc839d76810c2f14ccf6f37798709135bdf7d409323dbf5"
+    },
+    {
+      "file": "STUDY-REFERENCES.json",
+      "sha256": "ba1f878ad184c2cff106e7076fdd8a1d2846653ed3843717a1bd8a9f70e20aae"
+    },
+    {
+      "file": "REFERENCE-PREPARATION.json",
+      "sha256": "2aab2f494721e2c4732d91734f17c1bb11a8031bcda88f6605f84be04851c632"
+    },
+    {
+      "file": "tools/literature/mosdepth/p216_panel.py",
+      "sha256": "dc232cf91d32c834b34654222028724e8ce7bdc1209bfbd07edc3af0dbb15ec1"
+    },
+    {
+      "file": "tools/literature/moscovery/study_exome.py",
+      "sha256": "73466bbe50c901e413d4e6c17a2cefae01c6945403104079098f67a6f9380ccf"
+    },
+    {
+      "file": "tools/literature/moscovery/study_qualify.py",
+      "sha256": "76ac1cc86ff4f4f7ce92cf0a67331a272124e90ca11be94a2c6be6ed2ab30f37"
+    },
+    {
+      "file": "tools/literature/moscovery/study_tables.py",
+      "sha256": "580d9fc9c69aee625f16d6a851fa5d0d41ce1457cd8cec6d27288b6530f6a285"
+    }
+  ],
+  "private_archive": {
+    "path": "~/omicsmatic-study-results/moscovery/p216-giab-20261210/p216-giab-exome-results.tar.gz",
+    "sha256": "41f9d472146192176a454044d0fbd078965c8fd3811b766ad0432ccfaed9567a",
+    "bytes": 219569,
+    "members": {
+      "exome/1.regions.bed.gz": "f8f58e93015b77b4916857f2e2d11fe8b496115ef7bc945b41a0fc1d256cf2e6",
+      "exome/provenance.json": "358d1ec8fda6c85a649b56779c619c993214cec36ddc7302e70060ad41d8ccaa",
+      "qualification/complete_v5-native/groups.tsv": "e1f668458e7c693df26eca773e44faa195a434404670feda9b6462a9bde4a0cc",
+      "qualification/complete_v5-native/targets.tsv": "a43126aed3a726f79dcd784b290aeee835b5b173b9105fa00aee1640134b9db5",
+      "qualification/complete_v5-native/score.tsv": "99aaf04a575e266eaf2f19f804d882f3acd4c54832b17fcc354b34deca1a380f",
+      "qualification/positive_denominator_v5-native/score.tsv": "4d6ab8b78614c355d7c8d6429a8e2f0baf886a9092c0ebe21e9ad77ea03dac12",
+      "qualification/positive_denominator_v5-estimate/estimates.tsv": "fae28cb3708d37d971f6665baa258add414db86abf2a413041177d513d1b0f76"
+    }
+  },
+  "hg002_hifi_control_recovery": "Regenerate the scoped public GIAB BAM slice using tools/literature/mosdepth/p216_panel.py prepare, original mosdepth 0.3.3 -n --by selected.bed -m, and the GCS-pinned source index; ORIGINAL-QUALIFICATION.json binds the raw group/depth checksums. The retained V5 archive contains the exact original depth payload.",
+  "git_before": {
+    "main_status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+    "entries": 310,
+    "registered_worktrees": 7,
+    "root_merge_in_progress": false
+  },
+  "git_after": {
+    "main_status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+    "entries": 310,
+    "registered_worktrees": 7,
+    "root_merge_in_progress": false
+  },
+  "retained": "Published code and receipts, protected private scientific archive, main checkout, seven worktrees and all other stages."
+}
