@@ -37,7 +37,7 @@ For each gene we retained complete, diploid, biallelic SNVs within 300 bases of 
 
 The two source snapshots, three original library editions and three score panels yielded **18 direct files and 461,088 checked probability triplets**. A binary Layout 2 decoder and the metadata-aware bgen 1.11.0 reader checked sample order, gene order, both IDs, chromosome, gene-length position, allele order, ploidy and both dosages. All three writer editions generated the same 16-bit integer matrices. Versions 1.6.1 and 1.6.3 also emitted identical BGEN file bytes. The modern release produced different file bytes with the same numeric values. All observed scores rounded to the nearest 1/65,535 grid step. Maximum absolute A-dosage error across panels was 0.000015255. [Direct results including every gene](STUDY-DIRECT.json)
 
-The final package ran 15 comparisons on these measured inputs. Three native wide-table runs, nine original Python writer runs and three runs through the July Zarr converter reproduced all **384,240 probability triplets** on the 16-bit grid and every ordered Oxford SAMPLE row. The three July runs used bgen 1.6.1. The nine Python adapter runs used 1.6.1, 1.6.3 and 1.11.0. Each comparison used the direct release results for the same score panel. [Qualified package and per-gene outcomes](STUDY-PACKAGE.json)
+The final package ran 15 comparisons on these measured inputs. Three native wide-table runs, nine original Python writer runs and three runs through the July Zarr converter reproduced all **384,240 probability triplets** on the 16-bit grid and every ordered Oxford SAMPLE row. The three July runs used bgen 1.6.1. The nine Python adapter runs used 1.6.1, 1.6.3 and 1.11.0. Each comparison used the direct release results for the same score panel. [Final package and per-gene outcomes](STUDY-FINAL-PACKAGE.json) · [Previous package comparison](STUDY-PACKAGE.json)
 
 ## Reproduce the control
 
@@ -61,7 +61,7 @@ For the complete package comparison, first run the two original-source commands 
 ```bash
 : "${READER_PY:?}" "${JULY_PY:?}" "${BGEN_LIBS:?}" "${JAR:?}"
 "$READER_PY" "$src/study_package.py" --jar "$JAR" \
-  --jar-sha256 6eff870e4f19b374b69cdbc9b2455c2256b41fee5369ab9508a1bf9f2bfb1ea7 \
+  --jar-sha256 6f7bd5d5d8ab242686694a81e2b653216a4c03e83b38e55ba729153de9444e49 \
   --control "$WORK/measured" --original-root "$WORK" --july-source "$JULY_SOURCE" \
   --july-python "$JULY_PY" --library-root "$BGEN_LIBS" --out "$WORK/packaged"
 ```
