@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "directory": "/tmp/omicsmatic-dupradar-workflow-20261210",
+  "removed_top_level": [
+    ".owner",
+    "examples",
+    "native",
+    "omicsmatic-1d9a973eb2a06ef2dbf4e388ef3ef011931d38b898d2711b2d548fa27041422e.jar",
+    "omicsmatic-fe0686067d72582bb43e97ef30867a47b547d766ff3f12b1b6b11b40f92b9c60.jar"
+  ],
+  "examples_removed": [
+    "compare_expression_bins.py",
+    "compare_final.py",
+    "comparison.json",
+    "current",
+    "encode_reference.R",
+    "final",
+    "fractional",
+    "historical",
+    "package-current-dm",
+    "package-current-dm.bad",
+    "package-historical-dm",
+    "package-historical-dm.bad",
+    "qualify_fractional.py"
+  ],
+  "native_removed": [
+    ".owner",
+    "SnapAtacBinomial.java",
+    "check_snapatac_compatibility.py",
+    "compat.log",
+    "compatibility",
+    "native_fit_reference.R",
+    "qualify_native.py",
+    "rerun",
+    "science.log",
+    "validated"
+  ],
+  "all_regular_files": 656,
+  "allocated_bytes": 570294272,
+  "reference_readbacks": [
+    {
+      "package": "dupRadar",
+      "version": "1.36.0",
+      "bytes": 4343342,
+      "sha256": "162ae8e98f0eb492d0276a642e4d0877e832fed6a8073c115bba0b4ef820975f",
+      "gcs_uri": "gs://fhs-data/joehanes/omicsmatic/references/dupradar/original-bioc-v1/dupRadar_1.36.0.tar.gz",
+      "generation": "1796887337098426"
+    },
+    {
+      "package": "dupRadar",
+      "version": "1.44.0",
+      "bytes": 4342068,
+      "sha256": "729e134464fc52fb8112c45baffb92cd32e7a6d68a28a517fe00f5592b1b0508",
+      "gcs_uri": "gs://fhs-data/joehanes/omicsmatic/references/dupradar/original-bioc-v1/dupRadar_1.44.0.tar.gz",
+      "generation": "1796887485551797"
+    }
+  ],
+  "immutable_comparison_commit": "adaaa0ed01850d6ae318956f8aa053cf245567a0",
+  "preservation_checks": [
+    "All owners released their workflow products. The owner marker, inventory and published product digests passed.",
+    "No nested mounts, symlinks, Git metadata or active handles. Required runtimes and original public studies are retained in documented locations."
+  ],
+  "protected_process_categories": {
+    "sshd": 1,
+    "(sd-pam)": 1
+  },
+  "recovery": "Rebuild the Java package, restore the exact Bioconductor sources and example inputs from ORIGINAL-REFERENCES.json, and run the numerical qualification scripts.",
+  "before_utc": "2026-12-10T07:41:20.440295+00:00",
+  "free_bytes_before": 1477867614208,
+  "absence_verified_utc": "2026-12-10T07:41:20.522636+00:00",
+  "free_bytes_after": 1478437908480,
+  "measured_change": 570294272,
+  "separate_absence_check": true
+}
