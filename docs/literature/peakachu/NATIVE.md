@@ -22,7 +22,7 @@ java -jar omicsmatic-0.4.1.jar peakachu pool \
   --threshold 0.9 --out pooled-loops
 ```
 
-Choose a forest trained for the assay, resolution, sequencing depth and normalization. The tree table records the feature dimension, split structure and class weights. Keep its training metadata and source digest with it. Use `--weight raw` for unbalanced counts or a named positive multiplicative column for balancing. NaN weights mask bins. The Java reader supports symmetric-upper fixed-bin Cooler v2/v3 and selected MCOOL groups. Use `score-original` for .hic files, divisive weight columns, and square-storage Cooler maps.
+Choose a forest trained for the assay, resolution, sequencing depth and normalization. The tree table records the feature dimension, split structure and class weights. Keep its training metadata and source digest with it. Use `--weight raw` for unbalanced counts or a named positive multiplicative column for balancing. NaN weights mask bins. The Java reader supports symmetric-upper fixed-bin Cooler v2/v3 and selected MCOOL groups. For a .hic input, first obtain or convert to a fixed-bin symmetric-upper Cooler at the required resolution and confirm the balancing weights. The original adapter also requires a Cooler input. [Original command formats](ORIGINAL.md)
 
 The two public reference forests used in validation are also available as verified private project GCS objects. Retrieve the exact generation for the desired 10-kb Hi-C or 5-kb H3K4me3 PLAC-seq forest and verify the listed SHA-256. These portable references can be read directly by Java. [Portable reference and restore commands](PORTABLE-REFERENCES.json)
 

@@ -43,6 +43,12 @@ Use the GCS archive and the `restore` and `unpack` commands in the reference man
 ```bash
 set -eu
 : "${WORK:?}" "${ORIGINAL:?}" "${MODELS:?}" "${FORESTS:?}" "${COMPONENTS:?}" "${PY:?}" "${JAR:?}"
+# Restore each authenticated forest under the filename used by the study driver.
+mkdir -p "$FORESTS"
+gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/peakachu/portable-forests/high-confidence.2billion.10kb.w6.forest.tsv.gz#1796874151576156' "$FORESTS/hic-10kb.tsv.gz"
+test "$(sha256sum "$FORESTS/hic-10kb.tsv.gz" | cut -d ' ' -f 1)" = ff9e1bfad315adadd193831d2076ed4c5f0aa0f530ca4fe405d6e9c441b214f6
+gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/peakachu/portable-forests/H3K4me3-PLAC-peakachu-pretrained.125million.5kb.forest.tsv.gz#1796874264593816' "$FORESTS/plac-5kb.tsv.gz"
+test "$(sha256sum "$FORESTS/plac-5kb.tsv.gz" | cut -d ' ' -f 1)" = 1936095c1c43e2c30c4a7911f2e16d8c413083df379a3d971cfa52ed27d56663
 src="$PWD/tools/literature/peakachu"
 "$PY" "$src/study_direct.py" --peakachu "$ORIGINAL/bin/peakachu" --models "$MODELS" --maps "$WORK/maps" --out "$WORK/direct"
 "$PY" "$src/study_calls.py" --maps "$WORK/maps" --source "$COMPONENTS" --direct "$WORK/direct" --out "$WORK/call-comparison.tsv"
