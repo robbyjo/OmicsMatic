@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "papers_scanned": 250,
+  "matched_articles": {
+    "P055": {
+      "pmcid": "PMC10719111",
+      "doi": "10.1038/s41586-023-06818-7",
+      "xml_sha256": "d8fcd4d6b75d84050aeb06ece62bd18c715d5a71b2e5cd291bb5e75afcd05fa6",
+      "classification": "method citation only",
+      "reference": "CR97",
+      "citing_paragraph_sha256": "affd3f4a771094001f0c8bed8079e4ddaacaec1eb0dc2ddf6a150dc8944caede",
+      "role": "The article cites the method when discussing random walks and pseudocell assignment.",
+      "code_review": "https://github.com/MacoskoLab/brain-atlas/tree/c478f73b5dc6e222275c4671e232f9ae1a6abab0"
+    },
+    "P062": {
+      "pmcid": "PMC13668712",
+      "doi": "10.1038/s41586-026-10964-z",
+      "xml_sha256": "bcbebc68b9d568732820eb94dd23b42e575f6d5d037d28d9eabf64e4ad83d61f",
+      "classification": "reported package use",
+      "package": "magic-impute",
+      "version": "3.0.0",
+      "role": "P062 used magic-impute 3.0.0 to impute single-nucleus expression for violin plots.",
+      "version_evidence": {
+        "paragraph": 41,
+        "section": "Methods / Python packages for data analysis",
+        "sha256": "fc94f72e4021ea383417332ae0708c3b1a9e051c304f71add3b322564f8d0502"
+      },
+      "use_evidence": {
+        "paragraph": 43,
+        "section": "Methods / snRNA-seq analysis",
+        "sha256": "fdf34b81ceb66604bbc42478f2d06eb90c29805d1215bf9ec6862d0afe7f7af9"
+      }
+    },
+    "P150": {
+      "pmcid": "PMC11549047",
+      "doi": "10.1038/s41588-024-01933-1",
+      "xml_sha256": "7c6932a914734569a95e3cbdc6976d0e9bdc128a6b4fdaf51de76407469c2c4f",
+      "classification": "glycemic trait consortium",
+      "resource": "https://magicinvestigators.org/downloads/"
+    }
+  },
+  "confirmed_package_uses": [
+    "P062"
+  ]
+}

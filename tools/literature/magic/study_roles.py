@@ -42,7 +42,7 @@ def audit(directory):
                 assert digest(par["text"].encode()) == key and phrase in par["text"].lower()
                 records.append(dict(paragraph=index, section=par["section"], sha256=key))
             rec.update(classification="reported package use", package="magic-impute", version="3.0.0",
-                       role="Impute expression for violin plots in the single-nucleus analysis.",
+                       role="P062 used magic-impute 3.0.0 to impute single-nucleus expression for violin plots.",
                        version_evidence=records[0], use_evidence=records[1])
         elif pid == "P055":
             ref, = [n for n in root.findall(".//ref-list/ref") if "recovering gene interactions from single-cell data" in "".join(n.itertext()).lower()]

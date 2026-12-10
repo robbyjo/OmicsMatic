@@ -1,0 +1,118 @@
+{
+  "sources": {
+    "GSM8850985": {
+      "cells": 15434,
+      "source_features": 32285,
+      "nonzero_entries": 33276412,
+      "library_size_range": [
+        503,
+        38550
+      ]
+    },
+    "GSM8850986": {
+      "cells": 7783,
+      "source_features": 32285,
+      "nonzero_entries": 23627333,
+      "library_size_range": [
+        507,
+        75443
+      ]
+    }
+  },
+  "graph_features": 134,
+  "balanced_cells": 1024,
+  "output_genes": [
+    "Actb",
+    "Gapdh",
+    "Ppia",
+    "Rplp0",
+    "Rps18",
+    "Tbp"
+  ],
+  "preparation": "Per-cell full-library counts per 10,000, square root; no cell exclusions.",
+  "graph_features_selection": "128 evenly spaced unique symbols detected in at least 5% of each library, plus six prespecified QC genes.",
+  "comparison_selection": "512 cells evenly spaced in barcode file order from each library.",
+  "status": "PASS",
+  "jar_sha256": "84e4fd8aa5134f99753e6ef21cf0949ea4ccc86db1c0fd99e733f0730e2d2b99",
+  "paper": "P062",
+  "cases": {
+    "GSM8850985": {
+      "cells": 15434,
+      "features": 134,
+      "graph_edges": 409302,
+      "reported_genes": [
+        "Rplp0",
+        "Actb",
+        "Gapdh",
+        "Ppia",
+        "Tbp",
+        "Rps18"
+      ],
+      "direct_vs_three_multiplications_max_abs": 0.0,
+      "impute-original": {
+        "entries": 92604,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "jar_sha256": "84e4fd8aa5134f99753e6ef21cf0949ea4ccc86db1c0fd99e733f0730e2d2b99"
+    },
+    "GSM8850986": {
+      "cells": 7783,
+      "features": 134,
+      "graph_edges": 209097,
+      "reported_genes": [
+        "Rplp0",
+        "Actb",
+        "Gapdh",
+        "Ppia",
+        "Tbp",
+        "Rps18"
+      ],
+      "direct_vs_three_multiplications_max_abs": 0.0,
+      "impute-original": {
+        "entries": 46698,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "jar_sha256": "84e4fd8aa5134f99753e6ef21cf0949ea4ccc86db1c0fd99e733f0730e2d2b99"
+    },
+    "balanced": {
+      "cells": 1024,
+      "features": 134,
+      "graph_edges": 28812,
+      "reported_genes": [
+        "Rplp0",
+        "Actb",
+        "Gapdh",
+        "Ppia",
+        "Tbp",
+        "Rps18"
+      ],
+      "direct_vs_three_multiplications_max_abs": 0.0,
+      "impute-original": {
+        "entries": 6144,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "violin": {
+          "gene": "Ppia",
+          "library_groups": 2,
+          "checked_cell_values": 1024,
+          "source": "Compared with NumPy linear quantiles and the labeled expression matrix."
+        }
+      },
+      "impute": {
+        "entries": 6144,
+        "max_abs": 4.2150387069561646e-09,
+        "mean_abs": 2.6923960237566693e-10,
+        "violin": {
+          "gene": "Ppia",
+          "library_groups": 2,
+          "checked_cell_values": 1024,
+          "source": "Compared with NumPy linear quantiles and the labeled expression matrix."
+        }
+      },
+      "jar_sha256": "84e4fd8aa5134f99753e6ef21cf0949ea4ccc86db1c0fd99e733f0730e2d2b99"
+    }
+  },
+  "scope": "Numerical comparison on two public wild-type libraries using declared panel and normalization choices. Historical plot inputs and settings are unavailable."
+}
