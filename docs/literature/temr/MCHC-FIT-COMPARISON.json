@@ -1,0 +1,610 @@
+{
+  "application": "Pan-UKB MCHC and hypertension summary-statistic benchmark",
+  "jar_sha256": {
+    "pre_correction": "3f48b157e392fb11f722959b83aab3ab1ed2059236d9f93e970ee4d445fee523",
+    "corrected": "b31baa4e2b631dceb6cc08f55506514b67e0c6b901b578827b98bede11137970"
+  },
+  "published_study": {
+    "paper": "P177",
+    "doi": "10.1016/j.ajhg.2024.11.006",
+    "workbook_sha256": "917a89ef62319481de2c9f5c149555deb2a5fb84cebd48ae5fc9c5d917fd4e69",
+    "workbook": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11739928.1/mmc2.xlsx",
+    "exposure": "Mean corpuscular hemoglobin concentration",
+    "outcome": "Hypertension",
+    "S9_physical_row": 68,
+    "reported_n_SNP": 4,
+    "S9_rho": {
+      "EUR-EAS": 0.825490982,
+      "EUR-AFR": 0.634552474,
+      "EUR-Hispanic/Latino": 0.07260428,
+      "EAS-AFR": 0.097281476,
+      "EAS-Hispanic/Latino": -0.446336142,
+      "AFR-Hispanic/Latino": 0.653293109
+    },
+    "targets": {
+      "EAS": {
+        "sheet": "S11",
+        "row": null,
+        "beta": null,
+        "P": null
+      },
+      "AFR": {
+        "sheet": "S12",
+        "row": 72,
+        "beta": 1.58648931,
+        "P": 0.228290567
+      },
+      "Hispanic/Latino": {
+        "sheet": "S13",
+        "row": null,
+        "beta": null,
+        "P": null
+      }
+    },
+    "scope": "The reported four instruments and their aligned per-population associations are unavailable. Pan-UKB uses independently selected instruments and includes AMR as its own population label."
+  },
+  "panels": {
+    "fit-EAS-10000": {
+      "original_R_runtime": {
+        "R": "4.3.2",
+        "TEMR": "0.1.0",
+        "MASS": "7.3.60",
+        "stats4": "4.3.2"
+      },
+      "ld_population": "EAS",
+      "window_kb": 10000,
+      "exclude_monomorphic_founder_variants": false,
+      "selected": 1334,
+      "usable": 943,
+      "exclusions": {
+        "low_confidence_or_missing_in_any_population": 391
+      },
+      "harmonized_sha256": "514011c8e4a89fcda462f06c26ed83c27faebc7a4f2fa85b6bf0c21a79605dae",
+      "original_temr_tsv_sha256": "d3dbb7e57c4683c5c5123998521ad1719a4bc73029045ca468ea3c463573d5cc",
+      "paper_reference_tsv_sha256": "4dfda526606a44767bc3332e2093cdc069a35142d030d8d1c7d5de9641675774"
+    },
+    "fit-EAS-250": {
+      "original_R_runtime": {
+        "R": "4.3.2",
+        "TEMR": "0.1.0",
+        "MASS": "7.3.60",
+        "stats4": "4.3.2"
+      },
+      "ld_population": "EAS",
+      "window_kb": 250,
+      "exclude_monomorphic_founder_variants": false,
+      "selected": 1461,
+      "usable": 1068,
+      "exclusions": {
+        "low_confidence_or_missing_in_any_population": 393
+      },
+      "harmonized_sha256": "3f3f122df6286eafcf79f30f309692ee8b016c597bcfad7d8e5f499a8f24a77d",
+      "original_temr_tsv_sha256": "276578ddb899b6099ff8bc8627c27087b6215a8316196583a32e95d0663eb69e",
+      "paper_reference_tsv_sha256": "e31dd00cc56e5b21f147dc31627ae6345f39f0e56bca83d8c2faaa1ebf48eac6"
+    },
+    "fit-AFR-10000": {
+      "original_R_runtime": {
+        "R": "4.3.2",
+        "TEMR": "0.1.0",
+        "MASS": "7.3.60",
+        "stats4": "4.3.2"
+      },
+      "ld_population": "AFR",
+      "window_kb": 10000,
+      "exclude_monomorphic_founder_variants": false,
+      "selected": 414,
+      "usable": 403,
+      "exclusions": {
+        "low_confidence_or_missing_in_any_population": 11
+      },
+      "harmonized_sha256": "1784d899724ad1d2c6b679c44450941e08470ed1b9b1050967e8124ac0ba391b",
+      "original_temr_tsv_sha256": "2cd136cb0687acba4760de01d70d00df1fe2a060ab5929d02bf84d3c63f6212d",
+      "paper_reference_tsv_sha256": "534722139cd4e8414dd29646b2363b8567e30d0a61239d5df6582b3f5eb71294"
+    },
+    "fit-AFR-250": {
+      "original_R_runtime": {
+        "R": "4.3.2",
+        "TEMR": "0.1.0",
+        "MASS": "7.3.60",
+        "stats4": "4.3.2"
+      },
+      "ld_population": "AFR",
+      "window_kb": 250,
+      "exclude_monomorphic_founder_variants": false,
+      "selected": 511,
+      "usable": 489,
+      "exclusions": {
+        "low_confidence_or_missing_in_any_population": 22
+      },
+      "harmonized_sha256": "fcead7e33428594d5e3f8233172584617621864ea731b7b62ab90f30b308d8c7",
+      "original_temr_tsv_sha256": "1171c021f36fd07a2f794b64b882567cb210976867166ada96d24480b29ef70d",
+      "paper_reference_tsv_sha256": "86b5434fd8a0b44285f4ae441e1944cd212ae6fde6f96dbcea6f739a58e11612"
+    },
+    "fit-AMR-10000": {
+      "original_R_runtime": {
+        "R": "4.3.2",
+        "TEMR": "0.1.0",
+        "MASS": "7.3.60",
+        "stats4": "4.3.2"
+      },
+      "ld_population": "AMR",
+      "window_kb": 10000,
+      "exclude_monomorphic_founder_variants": false,
+      "selected": 186,
+      "usable": 183,
+      "exclusions": {
+        "low_confidence_or_missing_in_any_population": 3
+      },
+      "harmonized_sha256": "483ad8ec65f9e82d9b03938bbc550b7676594995cf4911db23173471fef2737d",
+      "original_temr_tsv_sha256": "77d7249a5a7f09e1178c146f99306be8e52a5ec09601046335434720ce00a19c",
+      "paper_reference_tsv_sha256": "8dc90a84eab25a9c0db04f75d5b2009347d60ed65bab146a1f244aeb8e77a533"
+    },
+    "fit-AMR-250": {
+      "original_R_runtime": {
+        "R": "4.3.2",
+        "TEMR": "0.1.0",
+        "MASS": "7.3.60",
+        "stats4": "4.3.2"
+      },
+      "ld_population": "AMR",
+      "window_kb": 250,
+      "exclude_monomorphic_founder_variants": false,
+      "selected": 284,
+      "usable": 280,
+      "exclusions": {
+        "low_confidence_or_missing_in_any_population": 4
+      },
+      "harmonized_sha256": "f3c696425a857650c3f56df8444aaf184d8d08eeee1e0eb1e880e2504381dd4b",
+      "original_temr_tsv_sha256": "012a98e3f04a7f8cda87f8ec51f99d347093fce9dbc5c96ff344854439d18dcf",
+      "paper_reference_tsv_sha256": "78780432e5ab0490c1576ce49f8b1adb928ed131a17092a336563cd6c8d32ec4"
+    },
+    "polymorphic-EAS": {
+      "original_R_runtime": {
+        "R": "4.3.2",
+        "TEMR": "0.1.0",
+        "MASS": "7.3.60",
+        "stats4": "4.3.2"
+      },
+      "ld_population": "EAS",
+      "window_kb": 10000,
+      "exclude_monomorphic_founder_variants": true,
+      "selected": 334,
+      "usable": 314,
+      "exclusions": {
+        "low_confidence_or_missing_in_any_population": 20
+      },
+      "harmonized_sha256": "ac76f261a925dd4871dcccf0c183dc36b4455942256097ea01ca4802db55b353",
+      "original_temr_tsv_sha256": "5b2452a7ca7a863c421f1e3f321a93622df6e031b56d8ad69a2ab094e4c2c0d6",
+      "paper_reference_tsv_sha256": "f35dbecdb2fa0402630c95ded7ad922b77717aebde796194c44ba05ca27b21a7"
+    },
+    "polymorphic-AFR": {
+      "original_R_runtime": {
+        "R": "4.3.2",
+        "TEMR": "0.1.0",
+        "MASS": "7.3.60",
+        "stats4": "4.3.2"
+      },
+      "ld_population": "AFR",
+      "window_kb": 10000,
+      "exclude_monomorphic_founder_variants": true,
+      "selected": 387,
+      "usable": 378,
+      "exclusions": {
+        "low_confidence_or_missing_in_any_population": 9
+      },
+      "harmonized_sha256": "7295ee621fbdabdbb6615973fb2b8197878f2f922e6d1d79ed0db0b6f42c34e6",
+      "original_temr_tsv_sha256": "0ef944c44940bab9ca5cc99786e0c419f24fe7ed404f88dcc97db738379d1f95",
+      "paper_reference_tsv_sha256": "d2394108a1675f5f45ccb2f87e38e5f331f6247fddb57fc042aba17369417082"
+    },
+    "polymorphic-AMR": {
+      "original_R_runtime": {
+        "R": "4.3.2",
+        "TEMR": "0.1.0",
+        "MASS": "7.3.60",
+        "stats4": "4.3.2"
+      },
+      "ld_population": "AMR",
+      "window_kb": 10000,
+      "exclude_monomorphic_founder_variants": true,
+      "selected": 184,
+      "usable": 181,
+      "exclusions": {
+        "low_confidence_or_missing_in_any_population": 3
+      },
+      "harmonized_sha256": "80233f9ef48e2b334cd081d95b958b766a780cf5ef64c4782775e5b6dda0fe50",
+      "original_temr_tsv_sha256": "6d1ae3733c59c8d9a912717841814e567b30c3de6596d7076a83833785b87721",
+      "paper_reference_tsv_sha256": "4670129d7c2607bf83b13ac3ef3321e15f69db1ef307f05c439df7ccc98f2f82"
+    }
+  },
+  "selection_controls": {
+    "plink19_sha256": "0105040613b5e2d89f634e415b935a7221a1cfb1a6069c119cc06f1282bd9253",
+    "controls": [
+      {
+        "target": "EAS",
+        "window_kb": 10000,
+        "jar_sha256": "3f48b157e392fb11f722959b83aab3ab1ed2059236d9f93e970ee4d445fee523",
+        "ranked": 29950,
+        "max_abs_z": 5.3290705182007514e-14,
+        "max_abs_neglog10_p": 5.115907697472721e-13,
+        "rank_order_equal": true,
+        "native_leads": 1334,
+        "plink_leads": 1332,
+        "shared_leads": 1331,
+        "native_only": [
+          "16:704547:AT:A",
+          "3:195665686:C:A",
+          "3:195802843:C:CA"
+        ],
+        "plink_only": [
+          "3:195723459:CT:C"
+        ],
+        "java_instruments_sha256": "e70ba2df843e259fe7baf65080e24396fbfe3b2e64554e3f93313e7e4666f59f",
+        "oracle_sha256": "03426bdd72c635f3998c8636c97098fa1f0c8f08889c045482913247bc9c2f2b",
+        "plink19_leads": 1334,
+        "plink19_exact_set": true,
+        "monomorphic_or_uncalled": 1000,
+        "no_calls": 0,
+        "reference_polymorphic": 334,
+        "independent_founder_qc_sha256": "c485ee68e5b55b9d1a26e323beb49d4aaf1d4c6cf41a5a997b9e023bad448ad3",
+        "polymorphic_selection_sha256": "2658e34b78a34d523682e1735bf95d9a948be5b505889da7c957a2888ee85dfc"
+      },
+      {
+        "target": "EAS",
+        "window_kb": 250,
+        "jar_sha256": "3f48b157e392fb11f722959b83aab3ab1ed2059236d9f93e970ee4d445fee523",
+        "ranked": 29950,
+        "max_abs_z": 5.3290705182007514e-14,
+        "max_abs_neglog10_p": 5.115907697472721e-13,
+        "rank_order_equal": true,
+        "native_leads": 1461,
+        "plink_leads": 1460,
+        "shared_leads": 1457,
+        "native_only": [
+          "3:195665686:C:A",
+          "3:195802843:C:CA",
+          "6:30766211:T:C",
+          "6:31017347:T:C"
+        ],
+        "plink_only": [
+          "3:195723459:CT:C",
+          "6:30933076:G:A",
+          "6:30993313:C:T"
+        ],
+        "java_instruments_sha256": "775f97db81a7f31a598421606ae48d8bdb8aea11aae4fd8128c9d0c2e8e5edcf",
+        "oracle_sha256": "03426bdd72c635f3998c8636c97098fa1f0c8f08889c045482913247bc9c2f2b",
+        "plink19_leads": 1461,
+        "plink19_exact_set": true,
+        "monomorphic_or_uncalled": 1000,
+        "no_calls": 0,
+        "reference_polymorphic": 461,
+        "independent_founder_qc_sha256": "826a714264991808f3f4bc1b46ad5a401ceb02440a7bd5d8fd62395c621877af",
+        "polymorphic_selection_sha256": "5bf3a74c865cfcc4c402ef3457ef9a987015e6efefd37639857f73ca8345602e"
+      },
+      {
+        "target": "AFR",
+        "window_kb": 10000,
+        "jar_sha256": "3f48b157e392fb11f722959b83aab3ab1ed2059236d9f93e970ee4d445fee523",
+        "ranked": 29950,
+        "max_abs_z": 5.3290705182007514e-14,
+        "max_abs_neglog10_p": 5.115907697472721e-13,
+        "rank_order_equal": true,
+        "native_leads": 414,
+        "plink_leads": 407,
+        "shared_leads": 403,
+        "native_only": [
+          "16:120009:A:G",
+          "16:150764:G:A",
+          "17:42208172:G:A",
+          "17:42356804:A:C",
+          "19:45392254:C:T",
+          "19:45395619:A:G",
+          "6:25236507:T:C",
+          "6:25939289:C:T",
+          "6:29749292:C:G",
+          "6:30983326:A:G",
+          "8:23426915:TACAC:T"
+        ],
+        "plink_only": [
+          "17:42359168:C:A",
+          "19:45396665:G:T",
+          "6:25230092:C:T",
+          "8:23427928:G:A"
+        ],
+        "java_instruments_sha256": "b6bed209881c4748c879e5036db1337da3a49a37f9e8bfda3b385efa25904ab6",
+        "oracle_sha256": "03426bdd72c635f3998c8636c97098fa1f0c8f08889c045482913247bc9c2f2b",
+        "plink19_leads": 414,
+        "plink19_exact_set": true,
+        "monomorphic_or_uncalled": 27,
+        "no_calls": 0,
+        "reference_polymorphic": 387,
+        "independent_founder_qc_sha256": "4334d8b1329ecb88b2b7736f51df7ec18ee1cba6fd6ac29174e2115ab5478316",
+        "polymorphic_selection_sha256": "65a5212bb5797effd8f00031f4fdf3646d164d5e311edb0ac662321ba1559592"
+      },
+      {
+        "target": "AFR",
+        "window_kb": 250,
+        "jar_sha256": "3f48b157e392fb11f722959b83aab3ab1ed2059236d9f93e970ee4d445fee523",
+        "ranked": 29950,
+        "max_abs_z": 5.3290705182007514e-14,
+        "max_abs_neglog10_p": 5.115907697472721e-13,
+        "rank_order_equal": true,
+        "native_leads": 511,
+        "plink_leads": 508,
+        "shared_leads": 502,
+        "native_only": [
+          "16:120009:A:G",
+          "17:42208172:G:A",
+          "17:42356804:A:C",
+          "19:45392254:C:T",
+          "19:45395619:A:G",
+          "6:25119851:CA:C",
+          "6:25165171:A:AT",
+          "6:25348616:T:C",
+          "6:25370066:T:A"
+        ],
+        "plink_only": [
+          "17:42359168:C:A",
+          "19:45396665:G:T",
+          "6:25130272:TCA:T",
+          "6:25185901:A:G",
+          "6:25348490:A:C",
+          "6:25352547:CT:C"
+        ],
+        "java_instruments_sha256": "b6bdfa805255a1baeee0677c902fa7f4ead60d6fb3e00ee82ea7bf0e5e97e35d",
+        "oracle_sha256": "03426bdd72c635f3998c8636c97098fa1f0c8f08889c045482913247bc9c2f2b",
+        "plink19_leads": 511,
+        "plink19_exact_set": true,
+        "monomorphic_or_uncalled": 27,
+        "no_calls": 0,
+        "reference_polymorphic": 484,
+        "independent_founder_qc_sha256": "69360a3e29b683a12dbbc236feb4e4da71e8e1c15fb543a2e1ca30a485dcf588",
+        "polymorphic_selection_sha256": "23e4d54d2bc6fdff3c6a9c41f96311b3ae64cc44412efacb0f5d3d412ba11233"
+      },
+      {
+        "target": "AMR",
+        "window_kb": 10000,
+        "jar_sha256": "3f48b157e392fb11f722959b83aab3ab1ed2059236d9f93e970ee4d445fee523",
+        "ranked": 29950,
+        "max_abs_z": 5.3290705182007514e-14,
+        "max_abs_neglog10_p": 5.115907697472721e-13,
+        "rank_order_equal": true,
+        "native_leads": 186,
+        "plink_leads": 185,
+        "shared_leads": 184,
+        "native_only": [
+          "16:679412:C:T",
+          "6:135431130:C:T"
+        ],
+        "plink_only": [
+          "16:629288:A:C"
+        ],
+        "java_instruments_sha256": "48f1221aa171f3ab1352a231e1e55b2f0b93fc14cff5ffc0edc9b76adbb9a4f7",
+        "oracle_sha256": "03426bdd72c635f3998c8636c97098fa1f0c8f08889c045482913247bc9c2f2b",
+        "plink19_leads": 186,
+        "plink19_exact_set": true,
+        "monomorphic_or_uncalled": 2,
+        "no_calls": 0,
+        "reference_polymorphic": 184,
+        "independent_founder_qc_sha256": "1d26515d84f8df980797be8bed77fdd4de83186b17045f3b3dc0691369989c37",
+        "polymorphic_selection_sha256": "aace053e59f0119c5ec4898191eda801d1646e25d238140f0954de70692cf33b"
+      },
+      {
+        "target": "AMR",
+        "window_kb": 250,
+        "jar_sha256": "3f48b157e392fb11f722959b83aab3ab1ed2059236d9f93e970ee4d445fee523",
+        "ranked": 29950,
+        "max_abs_z": 5.3290705182007514e-14,
+        "max_abs_neglog10_p": 5.115907697472721e-13,
+        "rank_order_equal": true,
+        "native_leads": 284,
+        "plink_leads": 282,
+        "shared_leads": 281,
+        "native_only": [
+          "6:135372234:T:C",
+          "6:25645463:A:G",
+          "6:30944709:A:C"
+        ],
+        "plink_only": [
+          "6:25521921:C:A"
+        ],
+        "java_instruments_sha256": "3a2e976bf9f83de8ca2f99bcb483c4538b6408b24b3cda8987633ab11ca89715",
+        "oracle_sha256": "03426bdd72c635f3998c8636c97098fa1f0c8f08889c045482913247bc9c2f2b",
+        "plink19_leads": 284,
+        "plink19_exact_set": true,
+        "monomorphic_or_uncalled": 2,
+        "no_calls": 0,
+        "reference_polymorphic": 282,
+        "independent_founder_qc_sha256": "5eff0463fd9fe0724a376647c3fec889fe56366ad57da5c81a1613edae358c16",
+        "polymorphic_selection_sha256": "13ee6fa132cf000e59764dc39d78d57ceb83edd01a64650116a15b03cbecdb7d"
+      }
+    ]
+  },
+  "phases": {
+    "pre_correction": {
+      "paper": {
+        "rows": 27,
+        "reported": 23,
+        "unreportable": 4,
+        "nominal_rejects_beta_zero": 4,
+        "nominal_does_not_reject_beta_zero": 19,
+        "own_LD_population_nominal_rejects": 2,
+        "failures": [
+          {
+            "panel": "fit-AMR-10000",
+            "target": "AFR",
+            "status": "SINGULAR_AUXILIARY_COVARIANCE at 14:74238030:G:A",
+            "reference_beta": 0.0738713190478849,
+            "reference_se": 0.0784351192151313,
+            "reference_P": 0.346287708537488,
+            "reference_min_auxiliary_eigen": 0.819996000706954,
+            "reference_largest_sd_ratio": 52397535.6073354
+          },
+          {
+            "panel": "fit-AMR-10000",
+            "target": "AMR",
+            "status": "SINGULAR_AUXILIARY_COVARIANCE at 14:74238030:G:A",
+            "reference_beta": -0.0513430706367189,
+            "reference_se": 0.185017265853978,
+            "reference_P": 0.781392971779139,
+            "reference_min_auxiliary_eigen": 0.909128736246313,
+            "reference_largest_sd_ratio": 52397535.6073354
+          },
+          {
+            "panel": "polymorphic-AMR",
+            "target": "AFR",
+            "status": "SINGULAR_AUXILIARY_COVARIANCE at 14:74238030:G:A",
+            "reference_beta": 0.0757908217516558,
+            "reference_se": 0.078399373864489,
+            "reference_P": 0.333680332965076,
+            "reference_min_auxiliary_eigen": 0.819331916878461,
+            "reference_largest_sd_ratio": 52397535.6073354
+          },
+          {
+            "panel": "polymorphic-AMR",
+            "target": "AMR",
+            "status": "SINGULAR_AUXILIARY_COVARIANCE at 14:74238030:G:A",
+            "reference_beta": -0.0406484251585629,
+            "reference_se": 0.185385459754474,
+            "reference_P": 0.826444118892906,
+            "reference_min_auxiliary_eigen": 0.905566615020683,
+            "reference_largest_sd_ratio": 52397535.6073354
+          }
+        ],
+        "max_absolute_delta_beta": 4.285460875053104e-14,
+        "max_absolute_delta_se": 5.551115123125783e-16,
+        "max_absolute_delta_statistic": 4.098055228496378e-12,
+        "max_absolute_delta_P": 6.261657858885883e-14,
+        "max_absolute_delta_log_P": 2.1795898419441073e-12
+      },
+      "package-0.1.0": {
+        "rows": 27,
+        "reported": 27,
+        "unreportable": 0,
+        "nominal_rejects_beta_zero": 7,
+        "nominal_does_not_reject_beta_zero": 20,
+        "own_LD_population_nominal_rejects": 0,
+        "failures": [],
+        "max_absolute_delta_beta": 3.220307711868098e-06,
+        "max_absolute_delta_se": null,
+        "max_absolute_delta_statistic": 2.1664803284693335e-10,
+        "max_absolute_delta_P": 2.102745755294677e-10,
+        "max_absolute_delta_log_P": null
+      }
+    },
+    "corrected": {
+      "paper": {
+        "rows": 27,
+        "reported": 27,
+        "unreportable": 0,
+        "nominal_rejects_beta_zero": 4,
+        "nominal_does_not_reject_beta_zero": 23,
+        "own_LD_population_nominal_rejects": 2,
+        "failures": [],
+        "max_absolute_delta_beta": 4.29101199017623e-14,
+        "max_absolute_delta_se": 5.551115123125783e-16,
+        "max_absolute_delta_statistic": 4.101607942175178e-12,
+        "max_absolute_delta_P": 1.5737411374061594e-14,
+        "max_absolute_delta_log_P": 2.1813661987835076e-12
+      },
+      "package-0.1.0": {
+        "rows": 27,
+        "reported": 27,
+        "unreportable": 0,
+        "nominal_rejects_beta_zero": 7,
+        "nominal_does_not_reject_beta_zero": 20,
+        "own_LD_population_nominal_rejects": 0,
+        "failures": [],
+        "max_absolute_delta_beta": 3.220307711868098e-06,
+        "max_absolute_delta_se": null,
+        "max_absolute_delta_statistic": 2.1664803284693335e-10,
+        "max_absolute_delta_P": 2.102745755294677e-10,
+        "max_absolute_delta_log_P": null
+      }
+    }
+  },
+  "numeric_conventions": {
+    "paper": "Positive likelihood ratio statistic, beta, SE, P and natural log P compared to independent R correlation-scale Schur complement.",
+    "package-0.1.0": "Original R returns beta, a signed negative likelihood ratio statistic and P. No original target SE or log P is reported.",
+    "null": "Each target tests beta=0, two-sided. Wald intervals are beta plus or minus the normal 0.975 quantile times native SE. Nominal thresholds are descriptive."
+  },
+  "native_output_sha256": {
+    "pre_correction": {
+      "fit-EAS-10000": {
+        "paper": "b6673aad6cd3a984394a27ad543d92a1f3b9c0105d71857fa800d4b586ecf723",
+        "package-0.1.0": "5c7bae1f32b9efb01b025113897c035e99273a4cd3145ad7d18af3117d9b849f"
+      },
+      "fit-EAS-250": {
+        "paper": "055b0f1a266461068376b263712671beade38b50f1905448ff13027024c2b756",
+        "package-0.1.0": "b4fa1da615d9fdb5920f05d2f26a2308bd1c1523a7683ea62f0858ea7ccb026d"
+      },
+      "fit-AFR-10000": {
+        "paper": "fed1da0628ef90a2016e539a476cee83f119b69907427bbeb78556bde0d36c40",
+        "package-0.1.0": "8992c1f74a38fd9d247554f7508e0b9f0d4a032b818647545a532a02c95a8a3b"
+      },
+      "fit-AFR-250": {
+        "paper": "90afd028a71461cb70e60919b29468c5b8f662c4c1355bf89a268a5d9083bf79",
+        "package-0.1.0": "0b6f4a1e9b4262626de1cd248a3191624533b4e27e48fda3e9ab8a2fa6f00372"
+      },
+      "fit-AMR-10000": {
+        "paper": "6179edc5e10a768716d4173302306d708c9081af0c9ffed7cd28b994b261c7bf",
+        "package-0.1.0": "011b73eaa5c328802596d460e4ee6924c90f1ebee8a5f6c68c8e4f5f2fa2c3d6"
+      },
+      "fit-AMR-250": {
+        "paper": "c27fb8de4c141cf3ae2b2c2e9ddfa1798fc636f9ec027cfea6f17703a633b8a4",
+        "package-0.1.0": "20ddb78bf43b693a9ad8ca502de76768c049b7b150b25d552cc4ee16c06d0859"
+      },
+      "polymorphic-EAS": {
+        "paper": "3e894a07ab27f245808322dc85a2439ac2dc84ad1ddee128ff26e310f0d64981",
+        "package-0.1.0": "20967e94bfb94ab50da99b85842d050bfa01d913a6553c3a885c23d81ec7e1de"
+      },
+      "polymorphic-AFR": {
+        "paper": "3f62b69ef193ce111cb245241df0bdc6db6f5a68e35569076dbcbf1a0b43fd56",
+        "package-0.1.0": "e36004a2d607f87caa407c2aadec706244ee55fd39d33c0471510e62a19db28c"
+      },
+      "polymorphic-AMR": {
+        "paper": "a561f5720d553ae4e05111b4bac13729f73eb4dcdeda936a7003a849c49c4485",
+        "package-0.1.0": "dee45d8eb792ff6f1cb81413e3f63d210ac6dfbdd5175fedcbbfd2a2542f1b18"
+      }
+    },
+    "corrected": {
+      "fit-EAS-10000": {
+        "paper": "65356e302b7e6db0c2a583efe32eeda245051477ad2b89ace91d2f37d19ab0e7",
+        "package-0.1.0": "5c7bae1f32b9efb01b025113897c035e99273a4cd3145ad7d18af3117d9b849f"
+      },
+      "fit-EAS-250": {
+        "paper": "0cf39031322a5e6189121491c3a6087ee88d7d1d71519fb42f7029836317cb74",
+        "package-0.1.0": "b4fa1da615d9fdb5920f05d2f26a2308bd1c1523a7683ea62f0858ea7ccb026d"
+      },
+      "fit-AFR-10000": {
+        "paper": "57b7a389c60e4e633c19be9f83df78580c2de08833f925ea89b69966dd1c9488",
+        "package-0.1.0": "8992c1f74a38fd9d247554f7508e0b9f0d4a032b818647545a532a02c95a8a3b"
+      },
+      "fit-AFR-250": {
+        "paper": "e44c8e39f76ae58986a8e12c127ffefd33146df548c134b05a79f679d8966294",
+        "package-0.1.0": "0b6f4a1e9b4262626de1cd248a3191624533b4e27e48fda3e9ab8a2fa6f00372"
+      },
+      "fit-AMR-10000": {
+        "paper": "aab0c056d2e724882ac7db797420d20c658f0a3f6cf64b68808206028e0a47ca",
+        "package-0.1.0": "011b73eaa5c328802596d460e4ee6924c90f1ebee8a5f6c68c8e4f5f2fa2c3d6"
+      },
+      "fit-AMR-250": {
+        "paper": "ca020cd9c310f7742139a096dfef0e588408e4581ca9ee3b320a251659dfcf91",
+        "package-0.1.0": "20ddb78bf43b693a9ad8ca502de76768c049b7b150b25d552cc4ee16c06d0859"
+      },
+      "polymorphic-EAS": {
+        "paper": "53b6e9aa43cc6721c3ba3c14bf1793878d1d5f7448a3cc33df5c07fdfb3308c2",
+        "package-0.1.0": "20967e94bfb94ab50da99b85842d050bfa01d913a6553c3a885c23d81ec7e1de"
+      },
+      "polymorphic-AFR": {
+        "paper": "192bf77753b10a9538a63679dc2d38ae43e678aa972c846c48a45c8e38d587ac",
+        "package-0.1.0": "e36004a2d607f87caa407c2aadec706244ee55fd39d33c0471510e62a19db28c"
+      },
+      "polymorphic-AMR": {
+        "paper": "62a937a50ccf7410e0aa14704ef41c1ed42a8aae6c962fc13dbf5e7e875d9b16",
+        "package-0.1.0": "dee45d8eb792ff6f1cb81413e3f63d210ac6dfbdd5175fedcbbfd2a2542f1b18"
+      }
+    }
+  },
+  "paper_equation_R_script_sha256": "a04057e86975261f0a46f24fbc246f05bafd46e732633c89588c4b3710905dce",
+  "tsv_sha256": "9f6606d4011d4cac61eacb614f8540a6cbbb9458fdb9618d3f68de74f44ab80c"
+}

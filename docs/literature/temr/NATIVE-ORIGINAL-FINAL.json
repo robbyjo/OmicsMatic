@@ -1,0 +1,347 @@
+{
+  "jar_sha256": "b31baa4e2b631dceb6cc08f55506514b67e0c6b901b578827b98bede11137970",
+  "r_version": "4.3.2",
+  "original_version": "0.1.0",
+  "scenarios": {
+    "package-example": {
+      "optimizer": "CG",
+      "source_error": "",
+      "source_status": 0,
+      "native_status": [
+        "OK",
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "instruments_sha256": "85377f86b84ad6f23411345ba0e493b75f1c9afcd927aa6bc5ab8d93b55b73c1",
+      "population_regression_fields": 60,
+      "regression_max_scaled_difference": 7.624706546278144e-16,
+      "targets": [
+        {
+          "population": "target1",
+          "native_beta": -1.1356377221369613,
+          "original_beta": -1.1356376890584938,
+          "absolute_beta_difference": 3.307846752065302e-08,
+          "native_signed_stat": -1739.2012077083193,
+          "original_signed_stat": -1739.2012077084437,
+          "scaled_stat_difference": 7.147070115600429e-14,
+          "native_p": 0.0,
+          "source_p": 0.0
+        },
+        {
+          "population": "target2",
+          "native_beta": -0.2847126311446987,
+          "original_beta": -0.28471258575154945,
+          "absolute_beta_difference": 4.539314923945881e-08,
+          "native_signed_stat": -96.50800768854847,
+          "original_signed_stat": -96.50800768860063,
+          "scaled_stat_difference": 5.348672179965841e-13,
+          "native_p": 8.888361658591048e-23,
+          "source_p": 8.888361658356911e-23
+        },
+        {
+          "population": "target3",
+          "native_beta": 0.6430286603263036,
+          "original_beta": 0.6430286675253655,
+          "absolute_beta_difference": 7.199061902163351e-09,
+          "native_signed_stat": -23782.862845651136,
+          "original_signed_stat": -23782.86284565112,
+          "scaled_stat_difference": 6.118398564103589e-16,
+          "native_p": 0.0,
+          "source_p": 0.0
+        },
+        {
+          "population": "target4",
+          "native_beta": -0.8815658799850952,
+          "original_beta": -0.881565880202805,
+          "absolute_beta_difference": 2.1770985014768485e-10,
+          "native_signed_stat": -10844.78316065306,
+          "original_signed_stat": -10844.783160653227,
+          "scaled_stat_difference": 1.5429685680359822e-14,
+          "native_p": 0.0,
+          "source_p": 0.0
+        }
+      ]
+    },
+    "two-simulation-supplied": {
+      "optimizer": "BFGS",
+      "source_error": "",
+      "source_status": 0,
+      "native_status": [
+        "OK"
+      ],
+      "instruments_sha256": "e2b9dd6c97cb019480f62709de14f1684b0a5d15f9cd801967d809d63096a0b4",
+      "population_regression_fields": 24,
+      "regression_max_scaled_difference": 8.378409700106278e-16,
+      "targets": [
+        {
+          "population": "target",
+          "native_beta": 1.8275092140469176,
+          "original_beta": 1.8275092137399693,
+          "absolute_beta_difference": 3.069482445994254e-10,
+          "native_signed_stat": -1419295.5983847529,
+          "original_signed_stat": -1419295.5983848572,
+          "scaled_stat_difference": 7.349283333422699e-14,
+          "native_p": 0.0,
+          "source_p": 0.0
+        }
+      ]
+    },
+    "two-simulation-estimated": {
+      "optimizer": "BFGS",
+      "source_error": "",
+      "source_status": 0,
+      "native_status": [
+        "OK"
+      ],
+      "instruments_sha256": "e2b9dd6c97cb019480f62709de14f1684b0a5d15f9cd801967d809d63096a0b4",
+      "population_regression_fields": 24,
+      "regression_max_scaled_difference": 8.378409700106278e-16,
+      "targets": [
+        {
+          "population": "target",
+          "native_beta": 0.6720161286135385,
+          "original_beta": 0.6720161048111137,
+          "absolute_beta_difference": 2.380242480892747e-08,
+          "native_signed_stat": -155908.70125883212,
+          "original_signed_stat": -155908.70125889778,
+          "scaled_stat_difference": 4.211299295696913e-13,
+          "native_p": 0.0,
+          "source_p": 0.0
+        }
+      ]
+    },
+    "two-instruments": {
+      "optimizer": "BFGS",
+      "source_error": "missing value where TRUE/FALSE needed",
+      "source_status": 2,
+      "native_status": [
+        "UNDEFINED_POPULATION_FIT"
+      ],
+      "instruments_sha256": "8e490f79944688946b4e247f71bd2c193f9c97a2a551ccbeb643b8b1f59b462a"
+    },
+    "constant-exposure": {
+      "optimizer": "BFGS",
+      "source_error": "subscript out of bounds",
+      "source_status": 2,
+      "native_status": [
+        "UNDEFINED_POPULATION_FIT"
+      ],
+      "instruments_sha256": "2ad0e123068f234c5b2675b0dc44d904c820fc14775c221a808a2e1b81a9b5d0"
+    },
+    "singular-rho": {
+      "optimizer": "BFGS",
+      "source_error": "initial value in 'vmmin' is not finite",
+      "source_status": 2,
+      "native_status": [
+        "NONPOSITIVE_CONDITIONAL_VARIANCE at instrument1"
+      ],
+      "instruments_sha256": "1d590eafe67086cbf54632171935c822c6953c708c8ea16554e4dc72c075c812"
+    },
+    "optimizer-Nelder-Mead": {
+      "optimizer": "Nelder-Mead",
+      "source_error": "",
+      "source_status": 0,
+      "native_status": [
+        "OK"
+      ],
+      "instruments_sha256": "300f322fe809594d8ad1a3649bb0971f540a3d259746c1430862ea1a98875bfb",
+      "population_regression_fields": 24,
+      "regression_max_scaled_difference": 2.3534419639696435e-14,
+      "targets": [
+        {
+          "population": "target",
+          "native_beta": 0.16197297173194333,
+          "original_beta": 0.16196289062500002,
+          "absolute_beta_difference": 1.0081106943310436e-05,
+          "native_signed_stat": -1999.3481999919402,
+          "original_signed_stat": -1999.3481922469691,
+          "scaled_stat_difference": 3.8718114684265964e-09,
+          "native_p": 0.0,
+          "source_p": 0.0
+        }
+      ]
+    },
+    "optimizer-L-BFGS-B": {
+      "optimizer": "L-BFGS-B",
+      "source_error": "",
+      "source_status": 0,
+      "native_status": [
+        "OK"
+      ],
+      "instruments_sha256": "300f322fe809594d8ad1a3649bb0971f540a3d259746c1430862ea1a98875bfb",
+      "population_regression_fields": 24,
+      "regression_max_scaled_difference": 2.3534419639696435e-14,
+      "targets": [
+        {
+          "population": "target",
+          "native_beta": 0.16197297173194333,
+          "original_beta": 0.16197297173194308,
+          "absolute_beta_difference": 2.498001805406602e-16,
+          "native_signed_stat": -1999.3481999919402,
+          "original_signed_stat": -1999.34819999194,
+          "scaled_stat_difference": 1.13667048288967e-16,
+          "native_p": 0.0,
+          "source_p": 0.0
+        }
+      ]
+    },
+    "optimizer-SANN": {
+      "optimizer": "SANN",
+      "source_error": "",
+      "source_status": 0,
+      "native_status": [
+        "OK"
+      ],
+      "instruments_sha256": "300f322fe809594d8ad1a3649bb0971f540a3d259746c1430862ea1a98875bfb",
+      "population_regression_fields": 24,
+      "regression_max_scaled_difference": 2.3534419639696435e-14,
+      "targets": [
+        {
+          "population": "target",
+          "native_beta": 0.16197297173194333,
+          "original_beta": 0.16197227065368733,
+          "absolute_beta_difference": 7.01078256004628e-07,
+          "native_signed_stat": -1999.3481999919402,
+          "original_signed_stat": -1999.3481999544824,
+          "scaled_stat_difference": 1.872562320252336e-11,
+          "native_p": 0.0,
+          "source_p": 0.0
+        }
+      ]
+    },
+    "optimizer-Brent": {
+      "optimizer": "Brent",
+      "source_error": "'lower' and 'upper' must be finite values",
+      "source_status": 2,
+      "native_status": [
+        "OK"
+      ],
+      "instruments_sha256": "300f322fe809594d8ad1a3649bb0971f540a3d259746c1430862ea1a98875bfb"
+    },
+    "directional-intercept": {
+      "optimizer": "BFGS",
+      "source_error": "",
+      "source_status": 0,
+      "native_status": [
+        "OK"
+      ],
+      "instruments_sha256": "68492496427dd65fa9ca2cd26190aff61bdc9d3fc54e4a876a91c03c0d5a5d20",
+      "population_regression_fields": 24,
+      "regression_max_scaled_difference": 3.5941270342119943e-16,
+      "targets": [
+        {
+          "population": "target",
+          "native_beta": 1.5933072229278609,
+          "original_beta": 1.5933076048703383,
+          "absolute_beta_difference": 3.8194247742318055e-07,
+          "native_signed_stat": -1187379.2104712725,
+          "original_signed_stat": -1187379.210472107,
+          "scaled_stat_difference": 7.027782840710156e-13,
+          "native_p": 0.0,
+          "source_p": 0.0
+        }
+      ]
+    },
+    "four-simulation-supplied": {
+      "optimizer": "BFGS",
+      "source_error": "",
+      "source_status": 0,
+      "native_status": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "instruments_sha256": "a9c7ec02a8cd148528d20d8c9e557ccdeff53b80aa455314de05e9de3cc3a56d",
+      "population_regression_fields": 48,
+      "regression_max_scaled_difference": 1.7097704160035002e-15,
+      "targets": [
+        {
+          "population": "target1",
+          "native_beta": 0.16248190541479585,
+          "original_beta": 0.16248190525064865,
+          "absolute_beta_difference": 1.641471958357954e-10,
+          "native_signed_stat": -14124.530462586436,
+          "original_signed_stat": -14124.53046258646,
+          "scaled_stat_difference": 1.6740512725329728e-15,
+          "native_p": 0.0,
+          "source_p": 0.0
+        },
+        {
+          "population": "target2",
+          "native_beta": 0.20998446727926112,
+          "original_beta": 0.20998447237243095,
+          "absolute_beta_difference": 5.093169830328037e-09,
+          "native_signed_stat": -4627.966932337963,
+          "original_signed_stat": -4627.966932337971,
+          "scaled_stat_difference": 1.7683108208816031e-15,
+          "native_p": 0.0,
+          "source_p": 0.0
+        },
+        {
+          "population": "target3",
+          "native_beta": 0.18347059714045255,
+          "original_beta": 0.18347060077843805,
+          "absolute_beta_difference": 3.6379854961854363e-09,
+          "native_signed_stat": -231.71988455063743,
+          "original_signed_stat": -231.71988455063547,
+          "scaled_stat_difference": 8.4268602766137e-15,
+          "native_p": 2.5134507921736722e-52,
+          "source_p": 2.5134507921761485e-52
+        }
+      ]
+    },
+    "four-simulation-estimated": {
+      "optimizer": "BFGS",
+      "source_error": "",
+      "source_status": 0,
+      "native_status": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "instruments_sha256": "a9c7ec02a8cd148528d20d8c9e557ccdeff53b80aa455314de05e9de3cc3a56d",
+      "population_regression_fields": 48,
+      "regression_max_scaled_difference": 1.7097704160035002e-15,
+      "targets": [
+        {
+          "population": "target1",
+          "native_beta": 0.15253918731177954,
+          "original_beta": 0.15253918588860427,
+          "absolute_beta_difference": 1.423175272075028e-09,
+          "native_signed_stat": -10283.120612349214,
+          "original_signed_stat": -10283.120612349208,
+          "scaled_stat_difference": 5.306207906668094e-16,
+          "native_p": 0.0,
+          "source_p": 0.0
+        },
+        {
+          "population": "target2",
+          "native_beta": 0.22271540292150402,
+          "original_beta": 0.22271540619568647,
+          "absolute_beta_difference": 3.2741824529392005e-09,
+          "native_signed_stat": -4528.553921311984,
+          "original_signed_stat": -4528.553921311985,
+          "scaled_stat_difference": 2.0079122968239073e-16,
+          "native_p": 0.0,
+          "source_p": 0.0
+        },
+        {
+          "population": "target3",
+          "native_beta": 0.15889262563348353,
+          "original_beta": 0.15889262563354062,
+          "absolute_beta_difference": 5.709321904134868e-14,
+          "native_signed_stat": -150.97377325142583,
+          "original_signed_stat": -150.97377325142588,
+          "scaled_stat_difference": 3.7403439846667546e-16,
+          "native_p": 1.0619902135171028e-34,
+          "source_p": 1.0619902135170724e-34
+        }
+      ]
+    }
+  },
+  "scope": "For the two- and four-population simulations the original qualification uses the author-generated exposure and outcome coefficients and supplies SE_X=0.02.",
+  "regression_fields_compared": 300,
+  "regression_max_scaled_difference": 2.3534419639696435e-14,
+  "script_sha256": "0a8fb101ca24752a5d52acc970037b6de9ec098ece24e4a4a246f21fcfe2c563"
+}

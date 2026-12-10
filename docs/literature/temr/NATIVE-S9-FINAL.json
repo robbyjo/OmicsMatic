@@ -1,0 +1,68 @@
+{
+  "workbook_sha256": "917a89ef62319481de2c9f5c149555deb2a5fb84cebd48ae5fc9c5d917fd4e69",
+  "jar_sha256": "b31baa4e2b631dceb6cc08f55506514b67e0c6b901b578827b98bede11137970",
+  "upstream_TEMR_commit": "6566f33527c6e575aaced2840518c1a11aaa2957",
+  "design": "Deterministic generated coefficients for 32 independent illustrative variants in four populations, evaluated with the 79 original S9 correlation matrices. These are method controls, not P177 per-SNP study estimates.",
+  "matrix_source": "S9 off-diagonal order EUR\u2013EAS, EUR\u2013AFR, EUR\u2013HIS, EAS\u2013AFR, EAS\u2013HIS, AFR\u2013HIS",
+  "populations": [
+    "EAS",
+    "AFR",
+    "HIS",
+    "EUR"
+  ],
+  "generated_instruments": 32,
+  "correlation_matrices": 79,
+  "target_results": 474,
+  "native_vs_independent_R": {
+    "status_counts": {
+      "regular": 420,
+      "rounding_unresolved": 54
+    },
+    "fields": [
+      "beta",
+      "se",
+      "lr_chisq",
+      "log_p"
+    ],
+    "maximum_abs_error_over_one_plus_abs_reference": 7.097420934209814e-14,
+    "tolerance": 1e-06
+  },
+  "native_pleiotropy_threshold": 0.05,
+  "original_method": "BFGS",
+  "original_direct_status": {
+    "returned": 216,
+    "error": 21,
+    "literal_P_zero": 17,
+    "returned_on_rounding_unresolved": 6
+  },
+  "regular_source_comparisons": 210,
+  "max_abs_beta_difference_vs_source": 3.4106024254798584e-09,
+  "max_scaled_signed_stat_difference_vs_source": 4.959105026241469e-13,
+  "source_optimization_discrepancies": [],
+  "R_conditions": {
+    "Lapack routine dgesv: system is exactly singular: U[1,1] = 0": 21
+  },
+  "ambiguous_S9_rows": [
+    9,
+    23,
+    32,
+    33,
+    37,
+    40,
+    48,
+    68,
+    69
+  ],
+  "data_sha256": {
+    "s9.tsv": "3bb4f6beef96bfb8b58d7d83c9e5d52d00dfebb695adba77a56c108e40503ac5",
+    "instruments.tsv": "486be5474e989cb5b7e0187692a3b2b12da96cb8f3c3f1cd10848c968c6125c7",
+    "regressions.tsv": "9d6de769e71add912087cb52d0fc6fde0a9c68c91b73a533e7f56c9b5376843b",
+    "gaussian.tsv": "3d1c46f89839b0aed56383bfd11651781c3d85279673663106b901c4d2772963",
+    "direct-original.tsv": "9a2a8d2d66ec411c9e61b05d2709e38553850216ca9d1c557ca965dffd18943e"
+  },
+  "script_sha256": {
+    "native_s9.py": "e0d669c2bd929495ab1a33922108e1289394891a4c5c685b2ef88df53a16e2bb",
+    "native_s9_reference.R": "09fa00051365a6a025fcb5cafa149bb7a8f3e0fad330ed6b56e9413d05882031",
+    "study_compare.py": "0dfec9be2fb33d9d5ad5b7d000fe8120f1e1b48cde27d75aa6a998162956990a"
+  }
+}

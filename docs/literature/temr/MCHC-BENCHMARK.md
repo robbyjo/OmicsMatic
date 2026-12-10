@@ -23,6 +23,12 @@ An independent R calculation reproduced the ordering of all 29,950 combined scor
 
 **Check reference allele counts before fitting.** Java and PLINK 1.9 retained identical index-variant sets in all six comparisons. A marker with only one observed allele in the target founders cannot support a pairwise LD estimate there. The independent check counted called founders and both alleles directly from the BED bytes, then repeated the 10 Mb fits using only polymorphic reference sites. PLINK 2 selected a slightly different set in every comparison. The receipt lists every differing identifier. [Complete clump comparison](MCHC-INSTRUMENT-COMPARISON.json)
 
+## Conditional estimates and sensitivity to the LD reference
+
+The choice of reference markers changed the East Asian estimate. At 10 Mb, 943 selected variants passed exposure and outcome harmonization. The published equations gave β = 0.195 (P = 0.0347). Requiring both alleles to be observed in the East Asian reference founders left 314 usable variants and gave β = 0.0359 (P = 0.801). The original TEMR package gave β = 0.0717 (P = 0.599) and β = 0.0604 (P = 0.750), respectively. Report the convention, the LD reference, the number of usable variants and the sensitivity analysis together. These estimates describe the Pan-UKB benchmark. Exact replication of the four-instrument P177 analysis still requires the authors’ original instrument IDs and inputs. [All target estimates](MCHC-FIT-TARGETS.tsv) · [Study comparison](MCHC-FIT-COMPARISON.json)
+
+Across nine harmonized variant panels and three target populations, all 27 estimates from the published equations matched an independent R calculation within 4.30 × 10⁻¹⁴ for β and 1.58 × 10⁻¹⁴ for P. Computing on the correlation scale recovered four estimates that the earlier build reported as singular. All 27 estimates under the package convention agreed with the original R package within 3.23 × 10⁻⁶ for β and 2.11 × 10⁻¹⁰ for P. The original package supplies a signed likelihood-ratio statistic and P-value. It does not supply a TEMR confidence interval or standard error. [Final package checks](MCHC-FINAL-QUALIFICATION.json) · [Numerical conventions and limits](NATIVE.md)
+
 ## Reproduce the benchmark
 
 The public reference bundle contains the original BBJ archive, published GWAS subsets and four population BED/BIM/FAM subsets. Restore the recorded object generation and verify its SHA-256 before unpacking. The bundle also contains the exact GWAS ranking input. Source receipts identify compressed release sizes, hashes, chromosome-specific Phase 3 URLs and index metadata. [Archive and restore commands](MCHC-REFERENCES.json)
@@ -38,3 +44,5 @@ Rscript mchc_paper_reference.R fit-EAS-10000/harmonized.tsv fit-EAS-10000/paper-
 ```
 
 To regenerate the source subsets, run `mchc_scan.py` for `pan` and `neale`, then `mchc_outcome.py` with their hit files and the original BBJ archive. Run `mchc_ld.py` on the Pan-UKB hit file to rebuild the reference panels. The source paths, member identifiers and checksums are machine-readable in the receipts above.
+
+After preparing all nine comparison panels, rerun the six selections and nine fits against the final JAR with `python3 mchc_verify_release.py STAGE NEW_JAR RSCRIPT LIBRARY NEW_OUTPUT`. The verifier reads the earlier results from `STAGE` and writes the fresh results to `NEW_OUTPUT`.
