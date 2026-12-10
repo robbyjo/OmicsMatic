@@ -119,6 +119,35 @@ def main():
         direct,_=case("markers-"+version,"mark-original",coord,"bammarkduplicates",["markthreads=1"],
                     ["--engine","bammarkduplicates","--threads","1"],version,True)
         assert sum(bool(int(x[1])&1024) for x in tables(direct/"reads.bam"))==34
+    # The submitted HG00096 slice already contains original duplicate flags.
+    # Clear that one bit to require each release to make the calls from the real alignments.
+    clear=root/"cleared.bam"
+    run(["samtools","view","--no-PG","--remove-flags","1024","-bo",clear,coord],root)
+    assert not any(int(x[1])&1024 for x in tables(clear))
+    def marked_keys(path):
+        return {(r[0],r[1],r[2],r[3]) for r in tables(path) if int(r[1])&1024}
+    known_marks=marked_keys(coord)
+    assert len(known_marks)==34
+    for version in ("2.0.79","2.0.76"):
+        label="rediscover-"+version
+        direct,wrapped=case(label,"mark-original",clear,"bammarkduplicates",
+            ["markthreads=2","index=1","indexfilename=reads.bam.bai","rmdup=0"],
+            ["--engine","bammarkduplicates","--threads","2","--index"],version,True)
+        assert marked_keys(direct/"reads.bam")==known_marks
+        results[label]["rediscovered_published_duplicate_flags"]=34
+        for path in [direct/"reads.bam.bai", wrapped/"reads.bam.bai"]:
+            assert path.read_bytes()[:4]==b"BAI\1"
+        def sam(command,path,region=None):
+            return subprocess.check_output(["samtools",command,path/"reads.bam",*([region] if region else [])])
+        assert sam("idxstats",direct)==sam("idxstats",wrapped)
+        hits={}
+        for region in ["20:10000000-10050000","20:10000100-10000400","20:10024900-10025100","20:20000000-20000100"]:
+            records=sam("view",direct,region)
+            assert records==sam("view",wrapped,region)
+            hits[region]=len(records.splitlines())
+        assert hits["20:10000000-10050000"]==2324 and hits["20:20000000-20000100"]==0
+        results[label]["original_bai_indexed_queries"]=hits
+        results[label]["indexed_reference_statistics_match"]=True
     sort_opts=["threads=2","SO=coordinate","fixmate=1","adddupmarksupport=1","tmpfile=tmp"]
     sort,_=case("sort-mark","mark-original",hg,"bamsormadup",[*sort_opts,"M=metrics.txt"],
                 ["--engine","bamsormadup","--threads","2"])

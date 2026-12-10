@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-10T08:12:50.841343+00:00",
+  "exact_object": "gs://fhs-data/joehanes/omicsmatic/references/biobambam2/scnova-c11-err9995653-v1/source-inputs.zip#1796890336592140",
+  "bytes": 79269252,
+  "sha256": "09563da4128463f246e6baa1ac206900ba3130f48453aa72c77fb3165d5ef344",
+  "crc32c": "Er3wVg==",
+  "verified_members": {
+    "ERR9995653.bam": {
+      "bytes": 79267778,
+      "sha256": "c9a9b9f2b14b8e396c5e8657d66b0cf70f2974ba37d20e8e2a4ae960d98bc097"
+    },
+    "ERR9995653.sample.xml": {
+      "bytes": 2559,
+      "sha256": "318d556cea30f698d18e797176244166a1f63d3cf8ce4e455af4d8bf4d46f5ef"
+    },
+    "ERR9995653.metadata.json": {
+      "bytes": 852,
+      "sha256": "015993278e6f2b66d74d2315b5b367cc51e84b821874071838af5d1eac261922"
+    }
+  },
+  "complete_generation_readback": true,
+  "submitted_ena": {
+    "run_accession": "ERR9995653",
+    "sample_accession": "SAMEA110421559",
+    "experiment_title": "NextSeq 500 sequencing",
+    "library_layout": "SINGLE",
+    "library_strategy": "OTHER",
+    "scientific_name": "Homo sapiens",
+    "submitted_format": "BAM;BAI",
+    "submitted_bytes": "79267778;5132880",
+    "submitted_md5": "86264c740ee67b3dd1c851ad719a9f37;5f1bfe0aa802ac4f51fbd21859c955ae",
+    "submitted_ftp": "ftp.sra.ebi.ac.uk/vol1/run/ERR999/ERR9995653/ADCR11_tit_PE20465.sort.mdup.bam;ftp.sra.ebi.ac.uk/vol1/run/ERR999/ERR9995653/ADCR11_tit_PE20465.sort.mdup.bam.bai",
+    "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/ERR999/003/ERR9995653/ERR9995653_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/ERR999/003/ERR9995653/ERR9995653_2.fastq.gz",
+    "fastq_md5": "c13c2adbd1c37c536c3883aca4dd45e7;bd9458a839480da8399d7bbfb5a72f34",
+    "fastq_bytes": "32367907;32445718"
+  },
+  "scope": "Original public C11 single-cell Strand-seq cell-line BAM and public metadata, separate from controlled P082 patients. No newly calculated human read-level/participant result is bundled.",
+  "original_BAI": "The linked ENA index endpoint returned an empty HTML directory. Recreate the index from the MD5-verified original BAM with samtools index ERR9995653.bam. The rebuilt index has distinct bytes from the unpublished original index endpoint and is not included in this bundle.",
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/biobambam2/scnova-c11-err9995653-v1/source-inputs.zip#1796890336592140",
+    "c11-source.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "c11-source.zip",
+    "."
+  ]
+}

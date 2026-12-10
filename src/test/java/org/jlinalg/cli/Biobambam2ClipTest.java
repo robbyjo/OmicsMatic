@@ -112,6 +112,61 @@ class Biobambam2ClipTest {
         }
     }
 
+    private static int firstStoredBin(Path bam) throws Exception {
+        try (var in = new java.io.DataInputStream(new htsjdk.samtools.util.BlockCompressedInputStream(bam.toFile()))) {
+            in.skipNBytes(4);
+            in.skipNBytes(Integer.reverseBytes(in.readInt()));
+            int refs = Integer.reverseBytes(in.readInt());
+            for (int i = 0; i < refs; i++) {
+                in.skipNBytes(Integer.reverseBytes(in.readInt()));
+                in.skipNBytes(4);
+            }
+            in.skipNBytes(14); // block size, reference ID, start, name length and MAPQ
+            return Short.toUnsignedInt(Short.reverseBytes(in.readShort()));
+        }
+    }
+
+    @Test void preservesTheInputBinWhenReverseClippingCrossesASixteenKbBoundary() throws Exception {
+        var row = new SAMRecord(header);
+        header.getSequence(0).setSequenceLength(100000);
+        row.setReadName("cross-boundary");
+        row.setReadNegativeStrandFlag(true);
+        row.setReferenceIndex(0);
+        row.setAlignmentStart(16382);
+        row.setReadString("AACCGGTTAC");
+        row.setBaseQualityString("ABCDEFGHIJ");
+        row.setCigarString("10M");
+        row.setAttribute("a3",4);
+        Path input = bam(List.of(row)), out = tmp.resolve("out");
+        assertEquals(585, firstStoredBin(input));
+        assertEquals(0, run(input, out));
+        Path clipped = out.resolve("clipped.bam");
+        assertEquals(firstStoredBin(input), firstStoredBin(clipped));
+        try (var reader = SamReaderFactory.makeDefault().open(clipped)) {
+            var result = reader.iterator().next();
+            assertEquals(16386, result.getAlignmentStart());
+            assertEquals("4H6M", result.getCigarString());
+        }
+    }
+
+    @Test void acceptsBamWithAnAuthenticCsiCompanion() throws Exception {
+        var row = unmapped("read","ACGT","BCDE");
+        row.setAttribute("as",2);
+        Path input = bam(List.of(row)), out = tmp.resolve("out");
+        // samtools index -c, one 10-kb reference, zero aligned reads and one unplaced read.
+        String csi = "H4sIBAAAAAAA/wYAQkMCACUAcw72ZORjQABGNBoA2s8/QiAAAAAfiwgEAAAAAAD/BgBCQwIAGwADAAAAAAAAAAAA";
+        Files.write(Path.of(input + ".csi"), java.util.Base64.getDecoder().decode(csi));
+        try (var reader = SamReaderFactory.makeDefault().open(input)) {
+            assertEquals(htsjdk.samtools.SamReader.Type.BAM_CSI_TYPE, reader.type());
+        }
+        assertEquals(0, run(input,out));
+        try (var reader = SamReaderFactory.makeDefault().open(out.resolve("clipped.bam"))) {
+            var clipped = reader.iterator().next();
+            assertEquals("AC",clipped.getReadString());
+            assertEquals("GT",clipped.getStringAttribute("qs"));
+        }
+    }
+
     @Test void invalidTagsFailAtomicallyAndAbsentInputSkips() throws Exception {
         var valid = unmapped("valid","ACGT","ABCD");
         valid.setAttribute("as",2);

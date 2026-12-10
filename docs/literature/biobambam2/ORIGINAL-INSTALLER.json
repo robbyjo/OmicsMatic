@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "installer_commit": "c1aca265a07085edaa7f615b85a8085d2a4c8a9d",
+  "installer_sha256": "9bd39dd1f1ac78eb927023f98717e83cce12c635a44f4839be9f912aaeca59af",
+  "restored": [
+    {
+      "version": "2.0.79",
+      "source": "offline pinned archive",
+      "verified_programs": {
+        "bamadapterfind": {
+          "bytes": 700528,
+          "sha256": "bb6c6cda61a1b349af1ce42e41a10531539b0e18330d290e2c7f128797d16e7a",
+          "matches_original_direct_binary": true
+        },
+        "bamadapterclip": {
+          "bytes": 302752,
+          "sha256": "ff333e93f8ba3c07d82afe8447ebdd022ff52bdc4370dcfc45aff7a72793fea9",
+          "matches_original_direct_binary": true
+        },
+        "bamreset": {
+          "bytes": 298680,
+          "sha256": "2c4dd6e6cb999fb496e61feb9a35ba469318ef8bc04eaed017ad753c7c040fba",
+          "matches_original_direct_binary": true
+        },
+        "bam12auxmerge": {
+          "bytes": 368320,
+          "sha256": "f4b48b125c154e9a811809ddd25118491147ec2d7a2b257c1e815be43d9bc002",
+          "matches_original_direct_binary": true
+        },
+        "bammarkduplicates": {
+          "bytes": 827432,
+          "sha256": "74d0d4338adab1daceca70f81cc9f9dc6f83165d9e6b8ad85ac653d7a88ef1aa",
+          "matches_original_direct_binary": true
+        },
+        "bamsormadup": {
+          "bytes": 5151544,
+          "sha256": "511ce96fbd5abdacc7be88603a388e37398d4350d72f63fad2625bc2dafe658b",
+          "matches_original_direct_binary": true
+        },
+        "bamstreamingmarkduplicates": {
+          "bytes": 761944,
+          "sha256": "163ae6e7d33a0889c8cecb72f406690fb6d78ba5bb198cb62de5e0d6e48f72aa",
+          "matches_original_direct_binary": true
+        }
+      },
+      "libmaus2": "libmaus2.so.2.0.398",
+      "libmaus2_sha256": "4d5abc6ec8c88e36f7f87edc869019124b1ff813a11e448a4452a98ac38d08b8"
+    },
+    {
+      "version": "2.0.76",
+      "source": "explicit upstream download",
+      "verified_programs": {
+        "bammarkduplicates": {
+          "bytes": 827424,
+          "sha256": "90110d18654a72d498eaeba8f31448a09b260ee766c61d3c3444bbe3e7b7e8b7",
+          "matches_original_direct_binary": true
+        }
+      },
+      "libmaus2": "libmaus2.so.2.0.365",
+      "libmaus2_sha256": "baa5184d03ee00878c670e781a698d5b3dd79a6c5230c447d2a79f246ac90776"
+    }
+  ],
+  "skips": [
+    {
+      "case": "wrong-archive",
+      "code": 3,
+      "warning": "SKIP3. Archive does not match the exact selected release. Supply a complete compatible release, or see docs/literature/biobambam2/ORIGINAL.md."
+    },
+    {
+      "case": "missing-permission",
+      "code": 3,
+      "warning": "SKIP3. Supply the pinned --archive or explicitly enable --allow-download. Supply a complete compatible release, or see docs/literature/biobambam2/ORIGINAL.md."
+    },
+    {
+      "case": "existing-prefix",
+      "code": 3,
+      "warning": "SKIP3. Choose a new --prefix directory. Supply a complete compatible release, or see docs/literature/biobambam2/ORIGINAL.md."
+    },
+    {
+      "case": "wrong-release",
+      "code": 3,
+      "warning": "SKIP3. Expected bammarkduplicates from release 2.0.76. Supply a complete compatible release, or see docs/literature/biobambam2/ORIGINAL.md."
+    }
+  ],
+  "source_recovery": "ORIGINAL-REFERENCES.json"
+}

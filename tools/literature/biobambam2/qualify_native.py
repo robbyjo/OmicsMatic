@@ -65,8 +65,7 @@ def compare(expected, result):
         for k in ca:
             if ca[k] != cb[k]:
                 counts[k + "_differences"] += 1
-                if k != "bin":
-                    raise ValueError(f"Record {counts['records']} differs for {k}: {ca[k][:100]!r} vs {cb[k][:100]!r}")
+                raise ValueError(f"Record {counts['records']} differs for {k}: {ca[k][:100]!r} vs {cb[k][:100]!r}")
         if a == b:
             counts["full_BAM_record_bytes_identical"] += 1
     return {**counts, **{k + "_sha256": h.hexdigest() for k, h in sig.items()}}
@@ -122,8 +121,11 @@ def main():
             checked(["java","-Xmx720m","-jar",a.jar,"biobambam2","clip","--bam",inp,"--out",target],
                     stdout=log,stderr=log)
         output = target / "clipped.bam"
-        checked(["samtools","quickcheck","-v",output])
+        # The measured source is an unaligned BAM with no reference dictionary.
+        qc_flags = ["-u"] if name == "measured-human" else []
+        checked(["samtools","quickcheck",*qc_flags,"-v",output])
         comparison = compare(ref,output)
+        assert comparison["full_BAM_record_bytes_identical"] == comparison["records"]
         if name == "controlled":
             assert comparison["records"] == expected_n
         else:

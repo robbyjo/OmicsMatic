@@ -1,0 +1,1161 @@
+{
+  "status": "PASS",
+  "papers": {
+    "P056": {
+      "repository": "fcLourenco/ENU_mutagenesis_decay_driver_mutations",
+      "commit": "2dddfc4f3da6a553f26e5d65b44784e394f89aef",
+      "files_in_tree": 45,
+      "all_script_or_readme_paths_checked": 24,
+      "matching_paths": [],
+      "reviewed_files": [
+        {
+          "path": "APC_Domain_Plots/README.md",
+          "blob": "2cc6309da09121270514235d1ac23726677bf8fb",
+          "bytes": 4070,
+          "sha256": "2a08f18083a1b754a2dc2cf44e1fb3cf8f08cbd5df45847b5c71b0412f5cd8df",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "APC_Domain_Plots/scripts/Plot_Fbxw7_with_2_APC_mutations.R",
+          "blob": "03d1d4fd40251bb60965257b556d8d313da85dc9",
+          "bytes": 2417,
+          "sha256": "b1e6dd4665909914600a9cd1813d294af37bd63341c01f03ea979f721320db84",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "APC_Domain_Plots/scripts/Plot_KRAS_hotspots.R",
+          "blob": "db3d1fbd0ed489f54ef9a732d24bf14df3976262",
+          "bytes": 2879,
+          "sha256": "766745328142a7919d0d758e864d19c066f9fdab8a970af7d20abfb1b96e7b2d",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "APC_Domain_Plots/scripts/Plot_KRAS_with_1_APC_mutation.R",
+          "blob": "a53df3cf44fa0c13f90e3ca870f1bb84b709a042",
+          "bytes": 1815,
+          "sha256": "48f1c5b48bc27113622240cad5696c346d8c7fe5c512bbd0c15020aa6e8f869b",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "APC_Domain_Plots/scripts/Plot_KRAS_with_2_APC_mutations.R",
+          "blob": "9b77362401534b8b34e304fd6460fe8cff011561",
+          "bytes": 4731,
+          "sha256": "e1bf3a3b6a1463837a4583aff970bea846675c6c0d78cb49c1d647d3c38e9895",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "APC_Domain_Plots/scripts/Plot_MSK_DFCI_APC_mutations.R",
+          "blob": "62a3eb47e7308b6957bbdd82c8429e75738551d6",
+          "bytes": 4930,
+          "sha256": "bfc8dde512b4b9a4796e68bcfb7901b8e6018fd77d1cc092a9d1badcff9a70bf",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "APC_Domain_Plots/scripts/Wrangle_Genie_data.R",
+          "blob": "f55447f81f8cee912048d509101bdac00c3fd20f",
+          "bytes": 4717,
+          "sha256": "af3cf6dfe30d3767e9763b7aac989ab77ddfc4dff132327e776e3bbd38e72611",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "APC_Domain_Plots/scripts/Wrangle_MSK_DFCI_data.R",
+          "blob": "50ac0eb6cfd3b862ff3ce5a9279e3367d094c86a",
+          "bytes": 3516,
+          "sha256": "18249a86c472f471b6b70bd7d42f830e550ab5df2eaa8590d92874d227eb2457",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "APC_Domain_Plots/scripts/geom_menhir.R",
+          "blob": "7cbbcdf2a0c920e2da2708c107da57b9ae2532f8",
+          "bytes": 2165,
+          "sha256": "29255897df66a4d49973bbc1da264e9c4eb54b70db22abe1d8b7cdaba002bf33",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "ENU_signature/README.md",
+          "blob": "8675e16f7621e71bf187a60e7fcf06bdaad9f083",
+          "bytes": 3597,
+          "sha256": "82f0ba3d4d9f328bf73de441eef1010c558c5248e6ce35b3f3e0b88df5776e54",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "ENU_signature/extract_ENU_Age_signature.R",
+          "blob": "4fa587c82c57e442389e1ecc8050d060c5f7dfac",
+          "bytes": 14526,
+          "sha256": "aa90b06b4d60e70c2e13befd7e57aa05e5ddc77fac418e2d7d1684c87fb8d63c",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Hyb_capture_variant_calling/readme_variant_calling.md",
+          "blob": "1355c980005711ec6b340dc6bcc79e8bd2b2ccdf",
+          "bytes": 9010,
+          "sha256": "916063200332f1ab93c3b6c0fbcb2bf60429282e43eadb8470bdfbab95d9207c",
+          "tools_named": [],
+          "workflow_evidence": [
+            "## Run Stitcher on tumour and normal BAM files",
+            "Run Stitcher For each BAM file",
+            "bam=\"/path/to/mysample.bam\"",
+            "bash $scripts/run_stitcher.sh $bam $outdir",
+            "Sort and index each stitched BAM file using `samtools`",
+            "samtools sort sample.stitched.bam -O BAM -o sample.stitched.sorted.bam",
+            "samtools index sample.stitched.sorted.bam\"",
+            "# Use the BAM files that have been stitched and sorted"
+          ]
+        },
+        {
+          "path": "Hyb_capture_variant_calling/scripts/pisces/run_VQR_stitched.sh",
+          "blob": "b5bf6d077aa2ba34967cb1d6a8def92abab01c7e",
+          "bytes": 232,
+          "sha256": "d318dcd385b449a583825ebc354b6ff46e56052cd4f49899090218b67fdec39a",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Hyb_capture_variant_calling/scripts/pisces/run_pisces_germline_stitched.sh",
+          "blob": "6ae40ad61359c9ecc63bd6d8a7e1c941c27b32cf",
+          "bytes": 561,
+          "sha256": "29b35ed7f6218a562cbad789c1baeb3627320f3046a97a03c22a61a483952b78",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Hyb_capture_variant_calling/scripts/pisces/run_pisces_stitched.sh",
+          "blob": "4587e5b40a3bcebae46aea36612a24b3c5add390",
+          "bytes": 560,
+          "sha256": "c91d87bd64f8f6e719b1c8c557da85c93e7f677f5c693535e5484c94cebabaf5",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Hyb_capture_variant_calling/scripts/pisces/run_stitcher.sh",
+          "blob": "3e44addeaeb1c2b307ea3b01a615c7657b3523c6",
+          "bytes": 311,
+          "sha256": "7b3727855bfbd8f925d9dd640074cd2d98828b573ec0dea54eab6fd06924a62a",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Hyb_capture_variant_calling/scripts/pisces_annotation/add_IDs_pisces_vcf.pl",
+          "blob": "35c1a2fb30b54f658efc2ceb996837e46e00b961",
+          "bytes": 3575,
+          "sha256": "fcf4137e843543a91baf0007d90b8273d27107f7da1aa3186d564f7aec558210",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Hyb_capture_variant_calling/scripts/pisces_annotation/run_vep_Ens96_mouse.sh",
+          "blob": "91b0391f5e8ee9d38e271b71535ebec01779699a",
+          "bytes": 539,
+          "sha256": "ed35f74c10ee236840d270cbbc72e92cb24a7858951c237e217f7f91fb7699da",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Hyb_capture_variant_calling/scripts/pisces_filter/filter_normalVar.pl",
+          "blob": "14e756f20d041b31d6033c36431106c6ad12d236",
+          "bytes": 1415,
+          "sha256": "32a12afe4c8b02c26b626d5ed5ece1db5597f2c6bcb1dfd9d4067e633c6281a8",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Hyb_capture_variant_calling/scripts/pisces_filter/find_IndelReadsFromBam.pl",
+          "blob": "67b65d3727d1b5b97af5b9b42c402dcdbdc26994",
+          "bytes": 1662,
+          "sha256": "8fe5afafc06313e00ff1ef99d30695a84b6887cae033501bcf8125fe79eeba7b",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Hyb_capture_variant_calling/scripts/pisces_filter/get_pass_calls.sh",
+          "blob": "1d954a040a7917955c7a4c3c60ebe88a0799e40b",
+          "bytes": 401,
+          "sha256": "ed9ab628dc289c369fe3f42744b3ecc3d6054c324de2bba056df8f59d900d857",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Hyb_capture_variant_calling/scripts/pisces_filter/remove_exactsnps.pl",
+          "blob": "68f6e30d817be8acd13329158c8c5fbddf4a3c1e",
+          "bytes": 988,
+          "sha256": "3222b88411a083bec17b2fcea940ca1d71f661a721e9d708101425c0384e5121",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Hyb_capture_variant_calling/scripts/pisces_filter/remove_recurrent_snvs_byVAF.pl",
+          "blob": "c838811de1c571b65be85d448c9b9492444488fe",
+          "bytes": 4402,
+          "sha256": "5f4e78dc1e37dc8a33ef22776a8e6aad36be9a494569b6ebc3619a6d1a565672",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "README.md",
+          "blob": "3a66111f2b7b4e0e630b3587c4ac6c5470c2d075",
+          "bytes": 319,
+          "sha256": "f4f9ff9627a9d7eb6d2fbf067604264cede73472fa3f455e183cdb0a9d7d8b22",
+          "tools_named": [],
+          "workflow_evidence": []
+        }
+      ]
+    },
+    "P082": {
+      "repository": "amleppa/scNOVA-CITE_paper",
+      "commit": "34dba322b1be72b40ca4c0e76fe31fada5668f66",
+      "files_in_tree": 80,
+      "all_script_or_readme_paths_checked": 9,
+      "matching_paths": [],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "blob": "bf7545cedf9e2eb37c18d70ce16ac0828846f23b",
+          "bytes": 1608,
+          "sha256": "6027f8e52345c04d7a1f7752662467c093af9e14b847ef2020fa9c8f69f65727",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "RScripts/Figure1.Rmd",
+          "blob": "f2dec3645f7526662095fac6e78e57b2eabbccc0",
+          "bytes": 8342,
+          "sha256": "e7b336e58b601ba223f899db0cfcb929d3a94ee79608c39f0ec3ed1b9996c631",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "RScripts/Figure2.Rmd",
+          "blob": "4da327a2aa727d8e1730cb89a32dc642867f358a",
+          "bytes": 9519,
+          "sha256": "3fa29f9b01423e5661916a44700f19acb9241a0b014b1d691a4edf1bb09e433b",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "RScripts/Figure3.Rmd",
+          "blob": "686157fd8cc8aaea66145efe5bb005eb93c33e19",
+          "bytes": 16324,
+          "sha256": "ec01ba2a0624f5453addf50285c3e4468c8497612e3072412699cecb8e6ed961",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "RScripts/Figure4.Rmd",
+          "blob": "4461645b4dbeac310bef78846c1def067921a7cf",
+          "bytes": 2554,
+          "sha256": "16e3dfad8f82fe6aefd048dd5634f2f8742889bb3a705dd7aee073138665b430",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "RScripts/Figure5.Rmd",
+          "blob": "4d60c8af80df8a87f7db123b62b51e6bf2d7040b",
+          "bytes": 13627,
+          "sha256": "471e6b86a10175a4299c1a4d36d34247375616574e4266dde6c20451b338ba55",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "RScripts/Figure6_7_celltype.Rmd",
+          "blob": "68204d4883413baa684a181fbbd40460be6adbe4",
+          "bytes": 6318,
+          "sha256": "27c1d77bf455d6ef698a8ade2342dbd70339ed31852dbc335a9a7fae03a4effc",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "RScripts/Figure6_CITE-seq.Rmd",
+          "blob": "20bc7cb8baa86822850b59d8047e1431a7fc6f41",
+          "bytes": 12915,
+          "sha256": "8f8d3c53f0a2166254e1913a870b62e113a0070673123e522e505e1c7e6409a8",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "RScripts/Figure7_CITE-seq.Rmd",
+          "blob": "da8278ad6bbe4499d7da8603d2c00150737a9167",
+          "bytes": 13970,
+          "sha256": "848e57580a921b7341c35591a3ac1ee5a84cc1fa5564a31171b4aa92ef426e0e",
+          "tools_named": [],
+          "workflow_evidence": []
+        }
+      ]
+    },
+    "P146": {
+      "repository": "Solafsson/somaticPsoriasis",
+      "commit": "98bd7ff8f1afc777962c4fe411b8e49eb6acf868",
+      "files_in_tree": 169,
+      "all_script_or_readme_paths_checked": 107,
+      "matching_paths": [],
+      "reviewed_files": [
+        {
+          "path": "01_sequencing_metrics/.ipynb_checkpoints/01_run_verifyBamID-checkpoint.sh",
+          "blob": "a6eae718e9d2ad141799cf8a86ff717caa44d8dd",
+          "bytes": 1582,
+          "sha256": "f22a22c582088fde814fded398351c508d1502d4009b348dff2a81ba680d9c3d",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/.ipynb_checkpoints/02_run_picard_samtools_master-checkpoint.sh",
+          "blob": "fad976786122c3654dfbda2884a613bfcb178029",
+          "bytes": 1072,
+          "sha256": "7e7d2929e8106a215113c9dfa1a665b34ecc356bf08e8c88f7e435fb42ac3557",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/.ipynb_checkpoints/03_run_perGene_coverage-checkpoint.sh",
+          "blob": "ac5a8ed807e39fbbb77dd67afdc8834a83d17f37",
+          "bytes": 2814,
+          "sha256": "2b21f57d0d8bd82c03e3437f08c203bbe027efdc6d179b5745b9d13916110ca3",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/.ipynb_checkpoints/perGene_coverage_worker-checkpoint.sh",
+          "blob": "42f656548e9a453c02550e47d66a2e1c37f00752",
+          "bytes": 983,
+          "sha256": "3f16da8094c2f359a2d59980c1b5f8853a3728b30d463db717db920bcdedb452",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/.ipynb_checkpoints/picard_metrics_worker-checkpoint.sh",
+          "blob": "af34f0f7df9076d606136e5858e1e3c7b95176b5",
+          "bytes": 1728,
+          "sha256": "c71585ab60683f570a48c124f76432810a2e14e4d7f26f3337abaa4867dfd910",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/.ipynb_checkpoints/plot_contamination_results-checkpoint.ipynb",
+          "blob": "b52803c1383f98e4a77b3bf03252b641cde2ce7e",
+          "bytes": 32830,
+          "sha256": "37029016e673ebb85384ea1ca78c5fa8f82499263054f95a3b44241311ab947e",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/.ipynb_checkpoints/samtools_depth_worker-checkpoint.sh",
+          "blob": "763685abe1b62bd8cdb25bee9b1881306fbb01dd",
+          "bytes": 1909,
+          "sha256": "574f0e84cbe8bca5c3c596dcc81273e646f46deb0a9419a0df41fb844d2749fe",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/.ipynb_checkpoints/verifyBamID_worker-checkpoint.sh",
+          "blob": "13e04a4678ada63da355943bfee2ecea2344ab2b",
+          "bytes": 715,
+          "sha256": "213a17c2bd41039247bbfbc7afca3763822cae73719995b57877b1cbcd096b89",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/01_run_verifyBamID.sh",
+          "blob": "a6eae718e9d2ad141799cf8a86ff717caa44d8dd",
+          "bytes": 1582,
+          "sha256": "f22a22c582088fde814fded398351c508d1502d4009b348dff2a81ba680d9c3d",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/02_run_picard_samtools_master.sh",
+          "blob": "fad976786122c3654dfbda2884a613bfcb178029",
+          "bytes": 1072,
+          "sha256": "7e7d2929e8106a215113c9dfa1a665b34ecc356bf08e8c88f7e435fb42ac3557",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/picard_metrics_worker.sh",
+          "blob": "03c37d8e230aee2aa762843be2ae6c0cab348d22",
+          "bytes": 1760,
+          "sha256": "8708a6abd2a55a10a2b392053c7696f77df2e8aa8f3d8f08590c4344e173f978",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/samtools_depth_worker.sh",
+          "blob": "763685abe1b62bd8cdb25bee9b1881306fbb01dd",
+          "bytes": 1909,
+          "sha256": "574f0e84cbe8bca5c3c596dcc81273e646f46deb0a9419a0df41fb844d2749fe",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "01_sequencing_metrics/verifyBamID_worker.sh",
+          "blob": "13e04a4678ada63da355943bfee2ecea2344ab2b",
+          "bytes": 715,
+          "sha256": "213a17c2bd41039247bbfbc7afca3763822cae73719995b57877b1cbcd096b89",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "03_pileups/.ipynb_checkpoints/cgpVaf_worker-checkpoint.sh",
+          "blob": "6d6bddb77caf9946804f48cd3eb9dbe636c04c11",
+          "bytes": 1122,
+          "sha256": "24abed282104457ebf1728c8f3f508ea2c946c4d5b48ccb16ffac2c09acd29c9",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "03_pileups/.ipynb_checkpoints/pileup_worker_bam2R-checkpoint.R",
+          "blob": "64414ee44fdd894dc962b3019cb8177038f401df",
+          "bytes": 10227,
+          "sha256": "99964a7ff3c076697d00d07da70176704fed6b74c207210b9270f5adf3619383",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "03_pileups/.ipynb_checkpoints/pileup_worker_bam2R_indels-checkpoint.R",
+          "blob": "8a7bfe1c0f3450a76f923a464db091954965df94",
+          "bytes": 10555,
+          "sha256": "41cf56964acd9308f37e1f6ab91c5125b8351b41d4ce25c73ceb896d19311357",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "03_pileups/.ipynb_checkpoints/pilup_in_R-checkpoint.ipynb",
+          "blob": "7fec51502cbc3200b3d0ffc6bbba1fe85e197f3d",
+          "bytes": 72,
+          "sha256": "8017d2b5e7b60f087f9f6249bfe02d7a6e230b4dad7cbb8e3048001f5c9c90aa",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "03_pileups/.ipynb_checkpoints/resolve_swaps_tmp-checkpoint.R",
+          "blob": "72d90b9c6d046cb7528727b9125a7e35999cf59a",
+          "bytes": 7892,
+          "sha256": "eafa8ba3de8d0fb1766972b2bfc696039b1fe53e1a9b21cc9839f0727c8e3f35",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "03_pileups/.ipynb_checkpoints/run_cgpVAF-checkpoint.sh",
+          "blob": "13bac0fac779dde8818f4d0e1fd4e92b71ea6f56",
+          "bytes": 7851,
+          "sha256": "80a1b788a12cf8a7ef2352848c3a31ca3af609acc814e32d973ce28761148b78",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "03_pileups/.ipynb_checkpoints/run_pileup_bam2R-checkpoint.sh",
+          "blob": "61774da6ce3123f89f6fb017a3c6b25c6375e7f3",
+          "bytes": 3963,
+          "sha256": "96ea5a39ef5a9fae376d6f50a7a63d2696b56d59c0f46e9489162f6b0d972bf2",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "03_pileups/pileup_worker_bam2R_indels.R",
+          "blob": "2c953c8170178ba9c0a0be80021590e27012a821",
+          "bytes": 10463,
+          "sha256": "31b515511eaf0992fed2fcf2cd722594ceb0b497b40b2d01dbd17bb1604987ad",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "03_pileups/run_pileup_bam2R.sh",
+          "blob": "61774da6ce3123f89f6fb017a3c6b25c6375e7f3",
+          "bytes": 3963,
+          "sha256": "96ea5a39ef5a9fae376d6f50a7a63d2696b56d59c0f46e9489162f6b0d972bf2",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "04_binomial_filters/.ipynb_checkpoints/binomial_filters_function_archive-checkpoint.R",
+          "blob": "ce65c080aeb2700f34d9e59b738101e5b59d7a0e",
+          "bytes": 9093,
+          "sha256": "870a901262ea6ad362155d628752ea42f2b25351a1efd6d756ea75a9dfecfa75",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "04_binomial_filters/.ipynb_checkpoints/binomial_filters_worker-checkpoint.R",
+          "blob": "c1971cabf7c720a65a54d5eb854938e886253dda",
+          "bytes": 6346,
+          "sha256": "1dc7a979118c4e9a3649fe6f0b4e09d8aa69a1624b81ddc2a752e60fecf76124",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "04_binomial_filters/.ipynb_checkpoints/run_binomial_filters-checkpoint.sh",
+          "blob": "5ff849ee92fffa961ae781b4ef82dcb8a17174ca",
+          "bytes": 2342,
+          "sha256": "17752494263a9691a8e08902f9c5bfe2d6ccacc48adc7f56dc1de0125c9b1e41",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "04_binomial_filters/binomial_filters_function_archive.R",
+          "blob": "ce65c080aeb2700f34d9e59b738101e5b59d7a0e",
+          "bytes": 9093,
+          "sha256": "870a901262ea6ad362155d628752ea42f2b25351a1efd6d756ea75a9dfecfa75",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "04_binomial_filters/binomial_filters_worker.R",
+          "blob": "c1971cabf7c720a65a54d5eb854938e886253dda",
+          "bytes": 6346,
+          "sha256": "1dc7a979118c4e9a3649fe6f0b4e09d8aa69a1624b81ddc2a752e60fecf76124",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "04_binomial_filters/run_binomial_filters.sh",
+          "blob": "5ff849ee92fffa961ae781b4ef82dcb8a17174ca",
+          "bytes": 2342,
+          "sha256": "17752494263a9691a8e08902f9c5bfe2d6ccacc48adc7f56dc1de0125c9b1e41",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/.ipynb_checkpoints/make_MPBoot_tree_master-checkpoint.sh",
+          "blob": "40a443c1d944cf824afb66e7870f9b6045589236",
+          "bytes": 5266,
+          "sha256": "d22eec5b03d900fe5acea69655d28062a2ddec0cbfe8e8c90bf578011948d1fe",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/.ipynb_checkpoints/make_fasta_and_binary_gt_matrix-checkpoint.r",
+          "blob": "d3c7ba16c376567aa830774bdd3393a5d01c8613",
+          "bytes": 1654,
+          "sha256": "3eba2f52535dc591baabb58fe208e80756c102969c12e5c2a43f8b26561098b6",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/.ipynb_checkpoints/process_trees-checkpoint.r",
+          "blob": "e5763270f8b3119c23f70a13133d9fddda6b9801",
+          "bytes": 5202,
+          "sha256": "fd091fba41159c10ec2852a8048eba64910f368911ed9cc96073b235d97b8d78",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/.ipynb_checkpoints/run_MPBoot-checkpoint.sh",
+          "blob": "dd43eeded7c51e9720887b44f63ae99c7c82a920",
+          "bytes": 748,
+          "sha256": "d33a77cb08dad95fec1779f46ff6b4b0a622ac1e64e61ea8342884248b8908ae",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/.ipynb_checkpoints/treemut-checkpoint.R",
+          "blob": "e21cecb42cbd16f1b6b99e7bfd37abdc4e0f0895",
+          "bytes": 21570,
+          "sha256": "9036729b104c6768acb8987d69f78abab3ff3f0e13fa742eccda232df8607b23",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/.ipynb_checkpoints/00_prepare_hdp_input-checkpoint.sh",
+          "blob": "7ed8a3ff318f9e83beb4a2a5f2666ee301a77fc7",
+          "bytes": 2731,
+          "sha256": "216aad460f96e249f826ae14e41c6a93b300e8b879b519c0e1f32485f94f77f9",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/.ipynb_checkpoints/01_GRCh38_context_pull-checkpoint.R",
+          "blob": "f015821ad535686642997b3467c13cfc3d9d72a3",
+          "bytes": 1417,
+          "sha256": "de515fdf697593a89cdeab25e93da6d274910e27cc0a663f286ad174293c416c",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/.ipynb_checkpoints/02_dirichlet_setup-checkpoint.sh",
+          "blob": "58642940493e9cb003c4ac7f9c22b8c890d5dc09",
+          "bytes": 1868,
+          "sha256": "83755ec531c9646177875410b43de0aaa30b717b5602be3487b0c5b8eaac389a",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/.ipynb_checkpoints/031_merge_clusters-checkpoint.r",
+          "blob": "7c48702f841b33dcab7d8f80945ef370fa6ed8d9",
+          "bytes": 6660,
+          "sha256": "251b91bbf8023da158d76c846e1b989f2984054842b1ff867c8d1ba5fbafab62",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/.ipynb_checkpoints/03_run_cluster_merging-checkpoint.sh",
+          "blob": "634d71f4ec8b3765af02c859c8f291c7e7e679a6",
+          "bytes": 1433,
+          "sha256": "8e1c7f1d1d7905b571dee4c6c45d4ead25bdf13036a9eedc2c767e73f5965c71",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/.ipynb_checkpoints/04_bsub_generate_ndp_trees-checkpoint.sh",
+          "blob": "1631aceac05cc4a14f2d1c38ea80330d3f6f339e",
+          "bytes": 1873,
+          "sha256": "0380b417343986dfea92cfe9021c8b50b80cc57cc3a9f362acd632b8c6f42ff6",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/.ipynb_checkpoints/05_ndp_tree_generation-checkpoint.R",
+          "blob": "366392a95903cc86de7fcad11ffc03c1ec658b8f",
+          "bytes": 7120,
+          "sha256": "107f3de99177d4e44dd1d5369cd6c5962c9de2483114af8ad87fb762fbbfa43d",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/.ipynb_checkpoints/debug-checkpoint.r",
+          "blob": "574c1cfb17ced845602bc77262bb553b21115a8b",
+          "bytes": 796,
+          "sha256": "17954fec303452c4b4aba7faa5534c42b705f0c48beb0c4a08b5f3993736968f",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/.ipynb_checkpoints/ndp_tree_functions-checkpoint.R",
+          "blob": "bc2653394bf8b3a475b055bd15ffcdcc36bd14e8",
+          "bytes": 17895,
+          "sha256": "fa4d8cd44f7a8280f53fc1a4567874a0e6a422bbf589f07fd365a664fbb3fff8",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/.ipynb_checkpoints/phylogeny_functions-checkpoint.R",
+          "blob": "e64e07a43b7b6a23afe4c54eedf4975b927109e1",
+          "bytes": 38616,
+          "sha256": "ac9fa8660f7a4accd79516f0f9e9b9d00641fab18922e523484180a6bdfd3ae1",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/00_prepare_hdp_input.sh",
+          "blob": "7ed8a3ff318f9e83beb4a2a5f2666ee301a77fc7",
+          "bytes": 2731,
+          "sha256": "216aad460f96e249f826ae14e41c6a93b300e8b879b519c0e1f32485f94f77f9",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/01_GRCh38_context_pull.R",
+          "blob": "f015821ad535686642997b3467c13cfc3d9d72a3",
+          "bytes": 1417,
+          "sha256": "de515fdf697593a89cdeab25e93da6d274910e27cc0a663f286ad174293c416c",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/02_dirichlet_setup.sh",
+          "blob": "58642940493e9cb003c4ac7f9c22b8c890d5dc09",
+          "bytes": 1868,
+          "sha256": "83755ec531c9646177875410b43de0aaa30b717b5602be3487b0c5b8eaac389a",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/031_merge_clusters.r",
+          "blob": "7c48702f841b33dcab7d8f80945ef370fa6ed8d9",
+          "bytes": 6660,
+          "sha256": "251b91bbf8023da158d76c846e1b989f2984054842b1ff867c8d1ba5fbafab62",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/03_run_cluster_merging.sh",
+          "blob": "634d71f4ec8b3765af02c859c8f291c7e7e679a6",
+          "bytes": 1433,
+          "sha256": "8e1c7f1d1d7905b571dee4c6c45d4ead25bdf13036a9eedc2c767e73f5965c71",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/04_bsub_generate_ndp_trees.sh",
+          "blob": "1631aceac05cc4a14f2d1c38ea80330d3f6f339e",
+          "bytes": 1873,
+          "sha256": "0380b417343986dfea92cfe9021c8b50b80cc57cc3a9f362acd632b8c6f42ff6",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/05_ndp_tree_generation.R",
+          "blob": "1abe84f263fa5fea24933cc80f557187dd01f93e",
+          "bytes": 7257,
+          "sha256": "2c36cc02a88302e568c8a2899ace02eafbee60e29c9928edcea899559584ae30",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/05_ndp_tree_generation_pruned.R",
+          "blob": "7a71f5bb99becaeb73978f7a3febba44208fd0cc",
+          "bytes": 7709,
+          "sha256": "dd44c1f7e26e20e01cf6f9fac6c77459091d778d4835ea8003f6d8b05913fdca",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/debug.r",
+          "blob": "f01738232473e47aa775a9c135d80e0700d6b99f",
+          "bytes": 7678,
+          "sha256": "924057794ba140a0a811f2198e494148980f2229da474b452ccc39ca516ab847",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/make_downstream_files.r",
+          "blob": "04bca084b6e31a4a616bb6822d4818eda4554679",
+          "bytes": 757,
+          "sha256": "67f423fec39bcb60d1ed71fed83cb312d3241ed09aa24f26c3c1086ca8601a76",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/ndp_tree_functions.R",
+          "blob": "1ff62088f6d28b23b77ab6a0c8c19097e94009c3",
+          "bytes": 18231,
+          "sha256": "a3342ecc6e7c81a04206ac38348c12254d220079489b563b0051933693b92ef7",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/phylogeny_functions.R",
+          "blob": "85971599bde45090f3e8f5b082097b03682586b8",
+          "bytes": 38615,
+          "sha256": "c7edb30e32729811c3c1a59ab733d1943a721ec09b015d6a7d2a97cc458579bf",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/hdp_clustering/prune_trees_rebuttal.r",
+          "blob": "d6ba9a09ac10b3b8480e5c98513d8f2b2f1eb35b",
+          "bytes": 4413,
+          "sha256": "e95d172830ddaad15c191197cab9d91ca93c14fedbf5dc4a10a74f84d15ddf82",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/mutations_shared_by_distance.r",
+          "blob": "907b05c0fc463f6674b51828ad342c16684d7e24",
+          "bytes": 1720,
+          "sha256": "e3e50cf0df64a3434cd13ec39380548c646291eaf673391f8485cfa4e38fd049",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/process_trees.r",
+          "blob": "74f5268c8381876af106d9aa258a4b9148396830",
+          "bytes": 5274,
+          "sha256": "8b2e8facf395ada781c4a86d7859bda30fbb93da1202eec51de615c559c485f0",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "06_phylogenics/treemut.R",
+          "blob": "29c7b06ba3fa1e8f99f7c18ff66f14b2290e8543",
+          "bytes": 21132,
+          "sha256": "395f4f823d449696027477cd2c82798adfcb1f9b9215d93341caede0e677182b",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/.ipynb_checkpoints/00_hdp_preparation-checkpoint.r",
+          "blob": "fb0de8369527ed7c572f502a6b0ba216c1eeebfb",
+          "bytes": 2496,
+          "sha256": "4c08b08a4605c0fd35e5bd011e5123b0ff393c4a704df492ff183e9cb4929967",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/.ipynb_checkpoints/01_hdp_posterior_sampling_worker-checkpoint.r",
+          "blob": "1e58fb073013763c4ee4b7800432146e226ddfd5",
+          "bytes": 4430,
+          "sha256": "867684115b90e0392b4797191c4af170863026d2b084f1d11a5fabdd16134cec",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/.ipynb_checkpoints/02_plot_hdp_diagnostics_and_results-checkpoint.r",
+          "blob": "a24cca90b31eeb5a0b1b6b904c1d37b6b4ee18f4",
+          "bytes": 5082,
+          "sha256": "97fa470bb39fa350a0cfe9aebf758f410bc185f0b4e9539b841fe816e9458245",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/.ipynb_checkpoints/03_analyze_signature_burden-checkpoint.r",
+          "blob": "0672390b4a24e02b1380269330a553cac8694591",
+          "bytes": 7599,
+          "sha256": "4e0db85128b4114944edf43c1c4ebd0d47950fccd78f628c1f48a0afd72225d0",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/.ipynb_checkpoints/characterize_PUVA_signature-checkpoint.r",
+          "blob": "8960ac0d1fefc853c70359ee3de3b5f23ce7aedd",
+          "bytes": 17095,
+          "sha256": "1e4c7e38ab9e091b86c26dc374b279ebb51b6bd1375fdb228a9d6cb28eca45b5",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/.ipynb_checkpoints/run_hdp_posterior_sampling-checkpoint.sh",
+          "blob": "dbc03a56cbfec1ddf97132924f8e52a84e4f7d6c",
+          "bytes": 1218,
+          "sha256": "0b0dcd28a0c73542c768246e0e2f1e0453356058ec65b9a71e9669d91e13057e",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/.ipynb_checkpoints/run_indel_posterior_sampling-checkpoint.sh",
+          "blob": "892296d86f581018570d2ade55a85ebdd92aa75f",
+          "bytes": 730,
+          "sha256": "38c46d901b4116db1eddb1db3f577165a76d209b37dafdc21cda087e0c31dc09",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/00_hdp_preparation.r",
+          "blob": "4d48e6836035441da52b3695b53b183a582a2046",
+          "bytes": 2529,
+          "sha256": "ee1441dce2f6f6828d8645d9624b1d86f03e828aed1c2e51d4ae2b2b25120a13",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/01_hdp_posterior_sampling_worker.r",
+          "blob": "eb2901fd4ff4419410c156f564b76e832c581f47",
+          "bytes": 4431,
+          "sha256": "28e212fcd35a8b48dd517db23196ae7da814f5e998d5806dc961ae3ba7e36c3c",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/02_plot_hdp_diagnostics_and_results.r",
+          "blob": "89a255f802e8380e24fd2e7397879c21505480ec",
+          "bytes": 6573,
+          "sha256": "11259daeb1defc7f92d7831fd4aae4a43bcd49b9176d05625be1349de8161315",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/03_analyze_signature_burden.r",
+          "blob": "b8925dcd04bcc9ed8d51154d5838c13e5910b696",
+          "bytes": 8038,
+          "sha256": "43e3ef9a5ebabd9957c37fd1ad66ec05e4b62865187b5375a2843f344da6ec4c",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/.ipynb_checkpoints/PUVA_expression-checkpoint.sh",
+          "blob": "adeb1b76a95d27f0d7baeae3e49117fe0a168581",
+          "bytes": 2285,
+          "sha256": "e9875ef3915b352f9fb6c97f603f5f57eff41d4f90d366aaf705784f7eefae42",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/.ipynb_checkpoints/puva_replication_timing-checkpoint.sh",
+          "blob": "d11cb14f943919c9a5791fcc1615445786a938b3",
+          "bytes": 2969,
+          "sha256": "9a535cbeabd4b8c587d827fa14d77f0ae878e64857512e420bd4438190478ac0",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/.ipynb_checkpoints/puva_tcd-checkpoint.sh",
+          "blob": "f8de143012e2f91963c778627c7b3f7a3c43cfde",
+          "bytes": 4604,
+          "sha256": "d0f03811423b6a1b79d811f0ff88154b626e960fb348df697543d8feca356599",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/.ipynb_checkpoints/tcd_negative_controls-checkpoint.sh",
+          "blob": "bf1f3fda9dcebe806917a50e2b9c95301e684b0d",
+          "bytes": 5410,
+          "sha256": "41d3133c7f0e8f7b45d6d5973efa507ee40819b2d820f535245576cfe84168fe",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/.ipynb_checkpoints/tcd_wes_data-checkpoint.sh",
+          "blob": "585ce3ab5bd032626210a7d6b6639092478ffadb",
+          "bytes": 1938,
+          "sha256": "95a98fb68da3d27edb37a12fb14cef12d7dbdb065032d4c350b066f80ef36668",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/Psoralen_expression.sh",
+          "blob": "adeb1b76a95d27f0d7baeae3e49117fe0a168581",
+          "bytes": 2285,
+          "sha256": "e9875ef3915b352f9fb6c97f603f5f57eff41d4f90d366aaf705784f7eefae42",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/characterize_psoralen_signature.r",
+          "blob": "b8ca6d5b8c6f2e8a3b558bc4afa66cf9a4d41362",
+          "bytes": 23949,
+          "sha256": "77ffd605931dda8ebb8705010e9791bb6d93c861dbc52f0391dcddcd2f5ff5f4",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/compare_psoralen_indel_spectrum.R",
+          "blob": "55e3c97ed908423528ecbf9cba450da0da1b6ca9",
+          "bytes": 2215,
+          "sha256": "7c3c6d690274859894b13cc2b1df0cb5d366fed081b341886dc35a195c6626eb",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/plot_tcd.R",
+          "blob": "0845adaf2015273c423f7ff14552ede3ac746e52",
+          "bytes": 3120,
+          "sha256": "f2699e263a4b180cda363193d547a078f47301a823a86f0b5564e43628094a02",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/plot_tcd_old.R",
+          "blob": "9853f9f974d213026b913ee17abfee45be6b1a9f",
+          "bytes": 3440,
+          "sha256": "f1870ca10541e0ca465e55b608c0c50863a8e908c69a5c8f4ef50334b0c9666c",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/psoralen_replication_timing.sh",
+          "blob": "d11cb14f943919c9a5791fcc1615445786a938b3",
+          "bytes": 2969,
+          "sha256": "9a535cbeabd4b8c587d827fa14d77f0ae878e64857512e420bd4438190478ac0",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/psoralen_signature_characterisation/psoralen_tcd.sh",
+          "blob": "f8de143012e2f91963c778627c7b3f7a3c43cfde",
+          "bytes": 4604,
+          "sha256": "d0f03811423b6a1b79d811f0ff88154b626e960fb348df697543d8feca356599",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "07_signature_extraction/run_hdp_posterior_sampling.sh",
+          "blob": "dbc03a56cbfec1ddf97132924f8e52a84e4f7d6c",
+          "bytes": 1218,
+          "sha256": "0b0dcd28a0c73542c768246e0e2f1e0453356058ec65b9a71e9669d91e13057e",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/.ipynb_checkpoints/01_run_dndscv-checkpoint.r",
+          "blob": "0b0d32fbcd68741b2bdedf7495d0b24c8f329d45",
+          "bytes": 14011,
+          "sha256": "33b5af46e2a9e2a8a61bd287278fd3fb5767bc220835a3e3ad67c93731d79548",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/.ipynb_checkpoints/02_view_dndscv_results-checkpoint.r",
+          "blob": "aa42f2fb00e4f7e626169440198c55dd38f8dfa6",
+          "bytes": 2872,
+          "sha256": "890e4f19b7408ed742171eed2115f1fdc640bcb2943c33e250fe4b479435c302",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/.ipynb_checkpoints/dndscv_pvalpois-checkpoint.r",
+          "blob": "64bf0a36c84c318a00bbff9a28c477ba69e208d8",
+          "bytes": 30127,
+          "sha256": "1ff810266f8bd8c8d2e05466beaefeb0193b3531266948a22e3827f793f2917b",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/.ipynb_checkpoints/fraction_of_mutated_cells-checkpoint.r",
+          "blob": "6b8e417b04b94798d45a4c9ee0cd4a35bee4d792",
+          "bytes": 5644,
+          "sha256": "1d48b3f2ae7d1779269c5d736d50671f91beaea8b2371ba15f4cd401c5d1396d",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/.ipynb_checkpoints/submit_pentanucleotide-checkpoint.sh",
+          "blob": "dbeba3480f4891b37e035bba7aa7e421b80350d1",
+          "bytes": 683,
+          "sha256": "a608d8f9f19af1659cd96ca709bf34951728ed5718412e32bbd764fbf2eec0d1",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/01_run_dndscv.r",
+          "blob": "25985c9728d7a9c0e8d05b22b1775cfd9316e7a3",
+          "bytes": 13798,
+          "sha256": "624f842ad6f42a7d7cc5559a47a77af02f678b7d469f23f859287c2df38626d6",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/02_view_dndscv_results.r",
+          "blob": "20d991621b4471b9a1a8a82d2440883e393eb58d",
+          "bytes": 4048,
+          "sha256": "8411a0bbe58e4952e4050e247d23aa68f791f93ae0384a5d84aebba3a5510ab0",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/03_pigeonhole_fraction_of_mutated_cells.r",
+          "blob": "56a13939009c5fc08ea35d994fd5c408ff5fa9e8",
+          "bytes": 12294,
+          "sha256": "246ed3609f1b5f6c1523a7ee9511d9d619a2d74455e339ae5d45e53ae52f10dc",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/dndscv_pvalpois.r",
+          "blob": "64bf0a36c84c318a00bbff9a28c477ba69e208d8",
+          "bytes": 30127,
+          "sha256": "1ff810266f8bd8c8d2e05466beaefeb0193b3531266948a22e3827f793f2917b",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/fraction_of_mutated_cells.r",
+          "blob": "4026ece28c01253a341ba504c7235a5ae1b7f130",
+          "bytes": 12752,
+          "sha256": "e60809c5ed320c5fa8ae98de743433994497cc0f53669636c1d4d9495b354c35",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/pathway_dnds_pentanuc_model.r",
+          "blob": "1229f9b5aaebdc2fe603ae00286f6f3554bbd6ff",
+          "bytes": 16584,
+          "sha256": "02e65e2a815b9f06ebc185324a91a217a048f3599f45fab0ba3171e77d946f7f",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/pathway_dnds_trinucleotide_old.R",
+          "blob": "2bf96414a08e9e697e52e715e19a7b24e64a0afc",
+          "bytes": 2273,
+          "sha256": "8d1f4f9bedaa6b4a5e1b0c027becfb07db706f81e11681f8f3ce7e5f28b7786b",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "08_selection_analyses/submit_pentanucleotide.sh",
+          "blob": "dbeba3480f4891b37e035bba7aa7e421b80350d1",
+          "bytes": 683,
+          "sha256": "a608d8f9f19af1659cd96ca709bf34951728ed5718412e32bbd764fbf2eec0d1",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "09_mutation_burden_analyses/.ipynb_checkpoints/01_sensitivity_correction_master-checkpoint.sh",
+          "blob": "270f9721497c4d98c8dd7d8d3c4c5eb3c2c11d71",
+          "bytes": 671,
+          "sha256": "c748f2e76dc92ea6b4e3217905be325b8155e8f67a503d10fea3fae69c755ea4",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "09_mutation_burden_analyses/.ipynb_checkpoints/count_clone_burden-checkpoint.r",
+          "blob": "6fb802c144ca2f03d30eec7e758e43f9dd9be8e5",
+          "bytes": 3697,
+          "sha256": "65efa094906001597456583750ded879592c5cf612cae96285bebf8aac54dc94",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "09_mutation_burden_analyses/011_sensitivity_correction_worker.r",
+          "blob": "d0aae2b6fc1e2b32fcbcdefd509acd7e7686f9f0",
+          "bytes": 7204,
+          "sha256": "65abb902010c04cb15a91fdc517b2d148258402c1e3cfc07ccf578d899fb4729",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "09_mutation_burden_analyses/01_sensitivity_correction_master.sh",
+          "blob": "48abec92e75ffa281606ef796056039ddec22231",
+          "bytes": 729,
+          "sha256": "c702f8d526d311aa22a635d3e178f94f30965f15d099fb1701b88d996ce6ac33",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "09_mutation_burden_analyses/count_clone_burden.r",
+          "blob": "1976c110fefca75229117ca2564f0ababf6a028b",
+          "bytes": 5441,
+          "sha256": "78baba88a5d5691e8c542eb0909e17b4a17db3bd24731e0f1b787d972359ae89",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "09_mutation_burden_analyses/sensitivity_from_duplicates.r",
+          "blob": "982bd543d4af2509228c1dfb1488a47c06c54f65",
+          "bytes": 3505,
+          "sha256": "0641c455514d1ff38150011784fc873d99024b9011f04f9300ee598fa79f3182",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Olafsson_SupplementaryCode1_treatments.Rmd",
+          "blob": "69b60f99c999dd4da03e6f067bf375296766bc7c",
+          "bytes": 18024,
+          "sha256": "f8cb5fa240c39f57811768bf282c5352b9750fe0041a200e6a61b493fea7f06b",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Olafsson_SupplementaryCode2_MutBurden.Rmd",
+          "blob": "25224cf7b7fc0c7f03bca5f50313b836698d9b01",
+          "bytes": 15413,
+          "sha256": "774190b202cae0f3976cdf2a3792926ca2fc061e4eba8a44fe9a78c1d71d5198",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Olafsson_SupplementaryCode3_psoralenSignature.Rmd",
+          "blob": "796b07563b5a1e5039361a53132ecb948cd44f5b",
+          "bytes": 32654,
+          "sha256": "8a9f025904c7632e71490df70bb21cac094ec57a21d28c42f523d08969c5c28b",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "Olafsson_SupplementaryCode4_selection.Rmd",
+          "blob": "2911121c8ff53e98578aaa22075ef296ea52da81",
+          "bytes": 770120,
+          "sha256": "2198c87c8a57aa052aa876ec206b457d4d4003a0b612743b1dabc2bffc7c2854",
+          "tools_named": [],
+          "workflow_evidence": []
+        },
+        {
+          "path": "make_manuscript_figures.r",
+          "blob": "9789d7d66587b3726b483c0bfbcdd36ecca748ad",
+          "bytes": 65695,
+          "sha256": "4b3b921a0ef7bbe40af44eecfb53bf6c9b086e0d6439cf6e10b0415fadf4dfb5",
+          "tools_named": [],
+          "workflow_evidence": []
+        }
+      ]
+    }
+  }
+}

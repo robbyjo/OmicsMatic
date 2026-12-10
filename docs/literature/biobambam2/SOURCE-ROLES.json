@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "frozen_papers": 250,
+  "direct_uses": 2,
+  "family_direct_uses": 3,
+  "edition_unresolved": [
+    "P146"
+  ],
+  "papers": {
+    "P056": {
+      "doi": "10.1038/s41586-025-09762-w",
+      "pmcid": "PMC12804087",
+      "xml_sha256": "43adc653ca98d1d5fb7e866c3e0a89012be1b89f976d820602daa093783ac737",
+      "paragraphs": [
+        {
+          "section": "Methods / Hybridization capture panel sequencing",
+          "paragraph_index": 42,
+          "matched_text": "biobambam2",
+          "sha256": "5cd3a47a6c961938591425cbc3485938aa1df1b9667fac154c20104867a65b8e"
+        }
+      ],
+      "citations": [
+        "CR77"
+      ],
+      "primary": {
+        "section": "Methods / Hybridization capture panel sequencing",
+        "paragraph_index": 42,
+        "matched_text": "biobambam2",
+        "sha256": "5cd3a47a6c961938591425cbc3485938aa1df1b9667fac154c20104867a65b8e"
+      },
+      "version": "2.0.79",
+      "role": "Mouse paired hybridization-capture reads. The authors attribute adapter clipping and PCR duplicate marking to biobambam2. BWA-MEM 0.7.17 aligned to GRCm38. The separately reported human cohort, amplicons and shallow whole-genome data do not establish additional uses.",
+      "edition_2_confirmed": true,
+      "replay": "Selected public mouse capture run"
+    },
+    "P082": {
+      "doi": "10.1038/s41588-024-01999-x",
+      "pmcid": "PMC11631769",
+      "xml_sha256": "c46b71277955179cdc573c3bf2131f9e385491f06ebfc680ddfce7143dc1077e",
+      "paragraphs": [
+        {
+          "section": "Methods / Strand-seq-based structural variant discovery",
+          "paragraph_index": 33,
+          "matched_text": "biobambam",
+          "sha256": "2fe98c71fa6dc25d87e2d6e38423825514676d3802b134dfaf39d336a7d6adf4"
+        },
+        {
+          "section": "Code availability",
+          "paragraph_index": 64,
+          "matched_text": "biobambam2",
+          "sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9"
+        },
+        {
+          "section": "Associated Data / Data Availability Statement",
+          "paragraph_index": 71,
+          "matched_text": "biobambam2",
+          "sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9"
+        }
+      ],
+      "citations": [
+        "CR48"
+      ],
+      "primary": {
+        "section": "Methods / Strand-seq-based structural variant discovery",
+        "paragraph_index": 33,
+        "matched_text": "biobambam",
+        "sha256": "2fe98c71fa6dc25d87e2d6e38423825514676d3802b134dfaf39d336a7d6adf4"
+      },
+      "version": "2.0.76",
+      "role": "Human paired Strand-seq reads were aligned to GRCh38 and duplicate reads were marked using biobambam. The versioned code-availability list identifies biobambam2 2.0.76. The downstream structural-variant analysis retained nonduplicate reads at MAPQ of at least 10.",
+      "edition_2_confirmed": true,
+      "replay": "Bibliographic source attribution"
+    },
+    "P146": {
+      "doi": "10.1038/s41588-023-01545-1",
+      "pmcid": "PMC10632143",
+      "xml_sha256": "bbf17164639a6bbbb9d2437e32807e743c69abae1be5d1e39a9d8d83dcbdf46d",
+      "paragraphs": [
+        {
+          "section": "Methods / DNA sequencing / Whole-exome sequencing",
+          "paragraph_index": 36,
+          "matched_text": "biobambam",
+          "sha256": "b44ee95016e783df90e009ac970308689a6d75391f137d9e38f8a5ba15f2e742"
+        }
+      ],
+      "citations": [
+        "CR59"
+      ],
+      "primary": {
+        "section": "Methods / DNA sequencing / Whole-exome sequencing",
+        "paragraph_index": 36,
+        "matched_text": "biobambam",
+        "sha256": "b44ee95016e783df90e009ac970308689a6d75391f137d9e38f8a5ba15f2e742"
+      },
+      "version": null,
+      "role": "Human SureSelect All Exon v5 paired whole-exome reads were aligned to hg38, then PCR duplicates were marked with biobambam. Picard 1.131 computed duplicate statistics. The Methods and released analysis scripts do not specify a biobambam edition.",
+      "edition_2_confirmed": false,
+      "replay": "Bibliographic source attribution"
+    }
+  },
+  "xml_corpus_sha256": "49cd63086539e00f3e18fb27a166bbea1bc9b2d8ea9110bc6834f1a0130bed81",
+  "census": "Search all XML text for package names, characteristic binary names and cited method DOI. Verify each match by its actual Methods use. The repeated P082 version list counts once. Direct uses counts confirmed second-edition uses; P146 contributes separately to family_direct_uses."
+}

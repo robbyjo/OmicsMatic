@@ -37,8 +37,9 @@ final class Biobambam2Clip {
                 String sha = FollowupSupport.hash(input);
                 Path result = dir.resolve("clipped.bam");
                 Biobambam2ClipRecord stats;
-                try (var reader = SamReaderFactory.makeDefault().validationStringency(ValidationStringency.SILENT).open(input)) {
-                    if (!reader.type().equals(SamReader.Type.BAM_TYPE))
+                try (var reader = SamReaderFactory.makeDefault().samRecordFactory(Biobambam2ClipRecord.RECORD_FACTORY)
+                        .validationStringency(ValidationStringency.SILENT).open(input)) {
+                    if (reader.type() != SamReader.Type.BAM_TYPE && reader.type() != SamReader.Type.BAM_CSI_TYPE)
                         throw new IOException("Expected binary BAM input. Convert the original alignments to BAM before clipping");
                     var header = reader.getFileHeader().clone();
                     var program = header.createProgramRecord();

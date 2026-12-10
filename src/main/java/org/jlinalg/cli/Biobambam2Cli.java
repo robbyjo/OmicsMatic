@@ -11,12 +11,14 @@ final class Biobambam2Cli {
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || Set.of("help", "--help", "-h").contains(args[0])) {
             out.println("biobambam2 adapter clipping and PCR duplicate marking");
+            out.print(Biobambam2Capture.HELP);
             out.print(Biobambam2Clip.HELP);
             out.print(Biobambam2Original.HELP);
             return 0;
         }
         String[] tail = Arrays.copyOfRange(args, 1, args.length);
         return switch (args[0]) {
+            case "capture-pairs" -> Biobambam2Capture.run(tail, out, err);
             case "clip" -> Biobambam2Clip.run(tail, out, err);
             case "reset-original", "auxmerge-original", "find-original", "clip-original", "mark-original" -> Biobambam2Original.run(args[0], tail, out, err);
             default -> {

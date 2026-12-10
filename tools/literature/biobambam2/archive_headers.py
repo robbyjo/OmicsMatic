@@ -2,13 +2,14 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import ftplib
 import hashlib
 import json
 from pathlib import Path
 import re
 import subprocess
 import time
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, unquote, urlencode
 import zlib
 
 import requests
@@ -128,7 +129,27 @@ def fetch_header(url, total):
             except (requests.RequestException, OSError, ValueError) as exc:
                 errors.append(str(exc)[:190])
         time.sleep(attempt + 1)
-    raise RuntimeError("; ".join(errors[-2:]))
+    host, path = url.split("/", 1)
+    ftp = ftplib.FTP(host, timeout=25)
+    try:
+        ftp.login()
+        ftp.voidcmd("TYPE I")
+        name = "/" + unquote(path)
+        if ftp.size(name) != total:
+            raise ValueError("FTP and ENA metadata disagree on the CRAM byte count")
+        with ftp.transfercmd("RETR " + name) as conn, conn.makefile("rb") as stream:
+            start = stream.read(32768)
+            end = first_container(start)
+            if not 50 <= end <= min(total,4194304):
+                raise ValueError("Invalid first container in FTP source")
+            data = start[:end] + stream.read(max(0,end-len(start)))
+            if len(data) != end:
+                raise ValueError("Incomplete FTP CRAM header")
+            return data, "ftp"
+    except ftplib.all_errors as exc:
+        raise RuntimeError("; ".join(errors[-2:]) + "; " + str(exc)) from exc
+    finally:
+        ftp.close()
 
 
 def fields(line):

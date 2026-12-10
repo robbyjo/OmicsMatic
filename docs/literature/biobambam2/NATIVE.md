@@ -1,6 +1,6 @@
 # Applying existing biobambam2 adapter marks
 
-`biobambam2 clip` writes one BAM record per input record in its original order. Supply a BAM annotated by `bamadapterfind`. An `as` tag supplies the length from adapter-list matching, and an `a3` tag supplies the length from paired-read overlap. The operation uses the larger length on each record independently. P056 reports adapter processing and duplicate marking with biobambam2 2.0.79 for the mouse hybrid-capture arm. The article does not identify a specific command line. [Original release](https://github.com/gt1/biobambam2/releases/tag/2.0.79-release-20171006114010)
+`biobambam2 clip` writes one BAM record per input record in its original order. Supply a BAM annotated by `bamadapterfind`. An `as` tag supplies the length from adapter-list matching, and an `a3` tag supplies the length from paired-read overlap. The operation uses the larger length on each record independently. P056 reports adapter processing and duplicate marking with biobambam2 2.0.79 for the mouse hybrid-capture arm. The released CRAM headers identify the 2.0.79 adapter finder, clipper and duplicate marker in all 404 runs. [Study header census](ARCHIVE-CENSUS.json) [Original release](https://github.com/gt1/biobambam2/releases/tag/2.0.79-release-20171006114010)
 
 ```text
 java -jar omicsmatic-0.4.1.jar biobambam2 clip --bam find-tagged.bam --out clipped

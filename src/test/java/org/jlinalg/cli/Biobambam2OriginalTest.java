@@ -27,6 +27,11 @@ class Biobambam2OriginalTest {
         Path out=tmp.resolve("missing");assertEquals(3,run("find-original","--bam",tmp.resolve("absent").toString(),"--out",out.toString()));
         assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("Missing --bam"));assertFalse(Files.exists(out.resolve("reads.bam")));
     }
+    @Test void indexingIsScopedToTheQualifiedOriginalMarker()throws Exception{
+        Path out=tmp.resolve("bad-index-mode");
+        assertEquals(2,run("mark-original","--engine","study-stream","--index","--bam","absent","--out",out.toString()));
+        assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("--index"));
+    }
     @Test void unknownMarkingEngineIsExplicit(){
         assertEquals(2,run("mark-original","--engine","auto","--bam","missing","--out",tmp.resolve("engine").toString()));
     }

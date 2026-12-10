@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "study": "P056",
+  "run": "ERR3524874",
+  "sample": "SAMEA4689637",
+  "biological_source": {
+    "species": "Mus musculus",
+    "phenotype": "Intestine",
+    "sex": "Female",
+    "sample_title": "5331STDY7512996"
+  },
+  "library": {
+    "layout": "PAIRED",
+    "strategy": "WXS",
+    "selection": "Hybrid Selection",
+    "instrument": "Illumina HiSeq 4000"
+  },
+  "software_header_sha256": "bda16f32cd5b7aadbb4474f0137b6311b0a5c3c1e77cb3046d50eadaa81d178e",
+  "source_programs": [
+    {
+      "program": "bamadapterfind",
+      "release": "2.0.79",
+      "id": "bamadapterfind",
+      "parent": "bambi",
+      "command": "/software/sciops/pkg/biobambam2/2.0.79/bin/bamadapterfind level=0"
+    },
+    {
+      "program": "bam12auxmerge",
+      "release": "2.0.79",
+      "id": "bam12auxmerge",
+      "parent": "scramble",
+      "command": "/software/sciops/pkg/biobambam2/2.0.79/bin/bam12auxmerge level=0 rankstrip=1 ranksplit=1 zztoname=0 clipreinsert=1 /tmp/H2FGimibuy/simple_cat_out"
+    },
+    {
+      "program": "bamreset",
+      "release": "2.0.79",
+      "id": "bamreset",
+      "parent": "bamcollate2'",
+      "command": "/software/sciops/pkg/biobambam2/2.0.79/bin/bamreset resetaux=0 level=0 verbose=0"
+    },
+    {
+      "program": "bamadapterclip",
+      "release": "2.0.79",
+      "id": "bamadapterclip",
+      "parent": "bamreset",
+      "command": "/software/sciops/pkg/biobambam2/2.0.79/bin/bamadapterclip verbose=0 level=0"
+    },
+    {
+      "program": "bam12auxmerge",
+      "release": "2.0.79",
+      "id": "bam12auxmerge'",
+      "parent": "bam12split",
+      "command": "/software/sciops/pkg/biobambam2/2.0.79/bin/bam12auxmerge level=0 rankstrip=1 ranksplit=0 zztoname=0 clipreinsert=1 /tmp/uRvDNhA9uM/aln_amp_bamadapterclip_pre_auxmerge_out"
+    },
+    {
+      "program": "bamsormadup",
+      "release": "2.0.79",
+      "id": "bamsormadup",
+      "parent": "bambi.2",
+      "command": "/software/sciops/pkg/biobambam2/2.0.79/bin/bamsormadup threads=24 SO=coordinate level=0 verbose=0 fixmate=1 adddupmarksupport=1 tmpfile=/nfs/sf53/ILorHSany_sf53/analysis/180905_HF2_26792_B_H2CCHBBXY/Data/Intensities/BAM_basecalls_20180907-054704/no_cal/archive/lane2/bsfopt_26792_2#7.tmp"
+    },
+    {
+      "program": "bamstreamingmarkduplicates",
+      "release": "2.0.79",
+      "id": "bamstreamingmarkduplicates",
+      "parent": "bamsormadup",
+      "command": "/software/sciops/pkg/biobambam2/2.0.79/bin/bamstreamingmarkduplicates level=0 verbose=0 tmpfile=/nfs/sf53/ILorHSany_sf53/analysis/180905_HF2_26792_B_H2CCHBBXY/Data/Intensities/BAM_basecalls_20180907-054704/no_cal/archive/lane2/bmdfopt_26792_2#7.tmp M=/nfs/sf53/ILorHSany_sf53/analysis/180905_HF2_26792_B_H2CCHBBXY/Data/Intensities/BAM_basecalls_20180907-054704/no_cal/archive/lane2/26792_2#7.markdups_metrics.txt"
+    }
+  ],
+  "original_whole_lane_flags": {
+    "QC-passed reads": {
+      "total": 51297250,
+      "primary": 51256802,
+      "duplicates": 12161933,
+      "primary duplicates": 12161933,
+      "secondary": 0,
+      "supplementary": 40448
+    },
+    "QC-failed reads": {
+      "total": 9853,
+      "primary": 9848,
+      "duplicates": 0,
+      "primary duplicates": 0,
+      "secondary": 0,
+      "supplementary": 5
+    }
+  },
+  "all_window_records": 207829,
+  "selected_complete_pairs": 103488,
+  "indexed_window_bam_sha256": "df08fd49f18d0ad755a16bf7021a7daca754060cbe8e1f265eb3eeb5a65c15f3",
+  "range_window_bam_sha256": "df08fd49f18d0ad755a16bf7021a7daca754060cbe8e1f265eb3eeb5a65c15f3",
+  "chromosome18_reference": {
+    "length": 90702639,
+    "md5": "46fda2f7e6dbf91bff91d6703e004afb",
+    "bases_sha256": "1ffc7c0f1533be0d7325fdd08cb178473901964e361e09ea89000d3621bfbefb",
+    "fasta_sha256": "f00c081087e5580ebc0a990d304c6da4231b78dfd7afed29a2f9cfbade4cb724"
+  },
+  "supplement_figures_and_tables": [
+    {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12804087.1/41586_2025_9762_MOESM1_ESM.pdf",
+      "sha256": "2c867701fc904682e168227cd2f721fe6ae4e345bda3deaf319862f9c34824f0",
+      "bytes": 3303167,
+      "pages": 13,
+      "biobambam_or_adapter_clip_pages": [],
+      "duplicate_pages": []
+    },
+    {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12804087.1/41586_2025_9762_MOESM2_ESM.pdf",
+      "sha256": "d885578ef1985b469ae17adcc73fd08081d1aae62f0a240641eabc8860b59fe3",
+      "bytes": 3508067,
+      "pages": 5,
+      "biobambam_or_adapter_clip_pages": [],
+      "duplicate_pages": []
+    }
+  ],
+  "manuscript_summary": "The paper reports median target depth 308-fold across all tumour and normal samples after excluding PCR duplicates. This single-window experiment measures original flags and adapter operations; genotype and coverage-trait conclusions are outside its scope."
+}

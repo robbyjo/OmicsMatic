@@ -3,6 +3,7 @@ package org.jlinalg.cli;
 
 import htsjdk.samtools.BAMRecord;
 import htsjdk.samtools.BAMRecordCodec;
+import htsjdk.samtools.DefaultSAMRecordFactory;
 import htsjdk.samtools.Cigar;
 import htsjdk.samtools.CigarElement;
 import htsjdk.samtools.CigarOperator;
@@ -17,9 +18,35 @@ import java.util.Collections;
 
 /** Apply an existing 3' clipping call while preserving the original BAM auxiliary fields. */
 final class Biobambam2ClipRecord {
+    private static final String BIN_KEY = "org.jlinalg.biobambam2.originalBin";
+
+    // HTSJDK normally derives a fresh bin from the edited interval. The historical tool retains the field.
+    static final DefaultSAMRecordFactory RECORD_FACTORY = new DefaultSAMRecordFactory() {
+        @Override public BAMRecord createBAMRecord(SAMFileHeader header, int reference, int start, short nameLength,
+                short mapq, int bin, int cigarCount, int flags, int readLength, int mateReference,
+                int mateStart, int insertSize, byte[] variableBlock) {
+            BAMRecord read = super.createBAMRecord(header, reference, start, nameLength, mapq, bin,
+                    cigarCount, flags, readLength, mateReference, mateStart, insertSize, variableBlock);
+            read.setTransientAttribute(BIN_KEY, bin);
+            return read;
+        }
+    };
+
+    private static final class Encoded extends ByteArrayOutputStream {
+        void restoreBin(BAMRecord original) {
+            int bin = (int) original.getTransientAttribute(BIN_KEY);
+            buf[14] = (byte) bin;
+            buf[15] = (byte) (bin >>> 8);
+        }
+
+        void writePayload(OutputStream destination) throws IOException {
+            destination.write(buf, 4, count - 4);
+        }
+    }
+
     private final OutputStream out;
     private final BAMRecordCodec codec;
-    private final ByteArrayOutputStream encoded = new ByteArrayOutputStream();
+    private final Encoded encoded = new Encoded();
     long records, listMarks, overlapMarks, dualMarks, clipped, removedBases, reverseClipped;
     long unchangedShort, priorSavedTags, repeatedLengths, missingQuality, mappedClipped, staleAux;
 
@@ -40,8 +67,11 @@ final class Biobambam2ClipRecord {
         int kept = length - clip;
         if (clip == 0 || kept < 2) {
             if (clip > 0) unchangedShort++;
-            codec.setOutputStream(out);
+            encoded.reset();
+            codec.setOutputStream(encoded);
             codec.encode(original);
+            encoded.restoreBin(original);
+            encoded.writeTo(out);
             return;
         }
         if (tags.longCigar)
@@ -92,11 +122,11 @@ final class Biobambam2ClipRecord {
         encoded.reset();
         codec.setOutputStream(encoded);
         codec.encode(output);
-        byte[] core = encoded.toByteArray();
+        encoded.restoreBin(original);
         int auxLength = tags.bytes.length - tags.start;
-        int blockLength = Math.toIntExact((long) core.length - 4 + auxLength + 8 + 2L * clip);
+        int blockLength = Math.toIntExact((long) encoded.size() - 4 + auxLength + 8 + 2L * clip);
         for (int shift = 0; shift < 32; shift += 8) out.write(blockLength >>> shift);
-        out.write(core, 4, core.length - 4);
+        encoded.writePayload(out);
         out.write(tags.bytes, tags.start, auxLength);
         // The original appends fields, even if earlier qs/qq records are present.
         stringTag('s', bases, removedStart, clip);

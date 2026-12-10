@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-10T08:01:41.054804+00:00",
+  "exact_object": "gs://fhs-data/joehanes/omicsmatic/references/biobambam2/p056-err3524874-v1/source-inputs.zip#1796889677493319",
+  "bytes": 1016200535,
+  "sha256": "8231dddac52c37db116e11decb2d73832216bbd104880213e6d8267e0e0bd16a",
+  "crc32c": "Z33U+w==",
+  "complete_generation_readback": true,
+  "verified_members": {
+    "ERR3524874.cram": {
+      "bytes": 989495116,
+      "sha256": "51be28c8c9f78cb06289fa6b44f1430be9391b47f143440aa662bfd8ad5834a5"
+    },
+    "ERR3524874.cram.crai": {
+      "bytes": 91032,
+      "sha256": "b4003c53fb81cb93496faf3fcd9c5bc99175bdc5814f4cdb15c0260ce4e5f1f3"
+    },
+    "reference.fa": {
+      "bytes": 92214354,
+      "sha256": "f00c081087e5580ebc0a990d304c6da4231b78dfd7afed29a2f9cfbade4cb724"
+    },
+    "SAMEA4689637.xml": {
+      "bytes": 3361,
+      "sha256": "60c2068cec547e1077bba47cb9db8b166cc142cc5e702541073b941b2c6c2971"
+    },
+    "ERR3524874.metadata.json": {
+      "bytes": 982,
+      "sha256": "ece6d096b61556691fc4dda7ef08fb1d879163228743e493c4da72f75adb76ee"
+    }
+  },
+  "submitted_ena": {
+    "run_accession": "ERR3524874",
+    "sample_accession": "SAMEA4689637",
+    "sample_alias": "17318ba4-5e99-11e8-acdc-3c4a9275d6c8",
+    "experiment_accession": "ERX3544133",
+    "scientific_name": "Mus musculus",
+    "library_strategy": "WXS",
+    "library_layout": "PAIRED",
+    "library_selection": "Hybrid Selection",
+    "instrument_model": "Illumina HiSeq 4000",
+    "submitted_ftp": "ftp.sra.ebi.ac.uk/vol1/run/ERR352/ERR3524874/26792_2#7.cram;ftp.sra.ebi.ac.uk/vol1/run/ERR352/ERR3524874/26792_2#7.cram.crai",
+    "submitted_format": "CRAM;CRAI",
+    "submitted_bytes": "989495116;91032",
+    "submitted_md5": "c012412c53304b5e4dfd191f296295c9;2cc99e7a84d8d312840ad9c8db51359a",
+    "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/ERR352/004/ERR3524874/ERR3524874_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/ERR352/004/ERR3524874/ERR3524874_2.fastq.gz",
+    "fastq_bytes": "770430537;850742958",
+    "fastq_md5": "5995052cabb4847aaf5256679b4c7e97;07cab89588213cfde145e61a41f5d4c9",
+    "read_count": "51266650"
+  },
+  "sources": {
+    "ENA_run": "https://www.ebi.ac.uk/ena/browser/view/ERR3524874",
+    "source_metadata": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERR3524874&result=read_run",
+    "sample_XML": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA4689637",
+    "chr18_refget": "https://www.ebi.ac.uk/ena/cram/md5/46fda2f7e6dbf91bff91d6703e004afb",
+    "chr18_independent_reference": "https://hgdownload.soe.ucsc.edu/goldenPath/mm10/chromosomes/chr18.fa.gz"
+  },
+  "reference_scope": "Private reusable public mouse validation inputs. The original ENA CRAM includes all reference sequences used for alignment in its header; only the matching chr18 FASTA payload is bundled for the selected QC window.",
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/biobambam2/p056-err3524874-v1/source-inputs.zip#1796889677493319",
+    "source-inputs.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "source-inputs.zip",
+    "."
+  ]
+}
