@@ -66,7 +66,7 @@ def main():
                 "--require-version",a.release]
         if "--rscript" not in opts:common += ["--rscript",a.rscript]
         with (base/(name+".log")).open("w",encoding="utf-8") as log:
-            rc=subprocess.run([*common,*opts,"--no-config","--no-log"],stdout=log,stderr=subprocess.STDOUT).returncode
+            rc=subprocess.run([*common,*opts],cwd=base,stdout=log,stderr=subprocess.STDOUT).returncode
         return name,rc
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as ex:
         statuses=dict(ex.map(run,CASES.items()))
