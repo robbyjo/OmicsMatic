@@ -26130,7 +26130,7 @@
         "usage_context": "published-graph-method",
         "analysis_role": "Find spatial nearest neighbors for a proximity graph",
         "use_summary": "RANN 2.6.2 supplied six nearest neighbors from the x and y coordinates of each spatial spot. The authors excluded distances over 250 units before constructing an undirected graph with igraph.",
-        "implementation_scope_note": "The paper specifies the neighbor count and distance ceiling. The distance-weighted igraph and neighborhood summaries occur downstream. RANN awaits runtime qualification.",
+        "implementation_scope_note": "Search for nearest neighbors of numeric coordinates and export ranked IDs, indices and physical distances. Build weighted undirected graphs from self-queries with explicit distance, self-edge and reciprocal-edge settings. Four public coordinate panels from one human tissue section and one healthy mouse section yielded 3,916,289 ordered neighbor ranks per implementation and 1,909,951 undirected edges across eight six- and seven-rank comparisons. Native Java and the original RANN 2.6.2 adapter matched direct R on neighbor identity, distance and graph weights. P051 reports six neighbors and a 250-unit cutoff. The published figures reconcile 35,162 neighbor occurrences with 34,282 assigned occurrences after removing 3,811 undetermined labels and adding 2,931 focal neutrophils. The published mean of 11.997 neighbor occurrences exceeds the simple-graph degree bounds for the tested human panels and falls within the multigraph bounds. The final clinically annotated graph was unavailable.",
         "evidence_paragraph_index": 127,
         "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Neighbourhood analysis",
         "matched_text": "RANN",
@@ -26141,7 +26141,9 @@
           "disposition": "direct"
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "extraction_score": null
+        "extraction_score": null,
+        "superseded_implementation_scope_note": "The paper specifies the neighbor count and distance ceiling. The distance-weighted igraph and neighborhood summaries occur downstream. RANN awaits runtime qualification.",
+        "rann_qualification": "docs/literature/rann/CATALOG-SCOPE.json"
       }
     ],
     "status": "extracted",

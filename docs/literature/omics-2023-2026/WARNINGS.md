@@ -1,3 +1,17 @@
+# Spatial nearest neighbors in P051
+
+250 papers · 601 named tools · 423 validated families (172 native, 251 upstream) · 3,077 reviewed observations · 0 pending · 155 missing labels.
+
+RANN 2.6.2 supplied six nearest neighbors from the x and y coordinates of each spatial spot. The authors excluded distances over 250 units before constructing an undirected graph with igraph. Four public coordinate panels from one human tissue section and one healthy mouse section yielded 3,916,289 ordered neighbor ranks per implementation and 1,909,951 undirected edges across eight six- and seven-rank comparisons. Native Java and the original RANN 2.6.2 adapter matched direct R on neighbor identity, distance and graph weights. P051 reports six neighbors and a 250-unit cutoff. The published figures reconcile 35,162 neighbor occurrences with 34,282 assigned occurrences after removing 3,811 undetermined labels and adding 2,931 focal neutrophils. The published mean of 11.997 neighbor occurrences exceeds the simple-graph degree bounds for the tested human panels and falls within the multigraph bounds. The final clinically annotated graph was unavailable.
+
+**Warnings and required actions**
+
+Use consistently scaled axes and specify the cutoff in the coordinate table's units. For repeated coordinates choose a k-d tree. For SKIP3, install RANN 2.6.2 or 2.6.3 in the selected R library. For FAIL2, inspect WARNINGS.md and correct the reported input or parameters.
+
+[Command and comparison results](../../literature/rann/PAPERS.md)
+
+---
+
 # Ballgown transcript expression in P223
 
 250 papers · 601 named tools · 422 validated families (171 native, 251 upstream) · 3,077 reviewed observations · 0 pending · 156 missing labels.

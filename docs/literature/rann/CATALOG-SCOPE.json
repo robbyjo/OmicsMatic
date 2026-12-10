@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "study": "46f08e20e9eadb445a7778bfbc438a1c4f368abb",
+  "jar_sha256": "7605a38b852291092064d0b2f03b8b137dd5e53d7228491cc152cc2b8b10fc5a",
+  "study_summary": "Four public coordinate panels from one human tissue section and one healthy mouse section yielded 3,916,289 ordered neighbor ranks per implementation and 1,909,951 undirected edges across eight six- and seven-rank comparisons. Native Java and the original RANN 2.6.2 adapter matched direct R on neighbor identity, distance and graph weights. P051 reports six neighbors and a 250-unit cutoff. The published figures reconcile 35,162 neighbor occurrences with 34,282 assigned occurrences after removing 3,811 undetermined labels and adding 2,931 focal neutrophils. The published mean of 11.997 neighbor occurrences exceeds the simple-graph degree bounds for the tested human panels and falls within the multigraph bounds. The final clinically annotated graph was unavailable.",
+  "evidence_sha256": {
+    "docs/literature/rann/BUILD-QUALIFICATION.json": "abb55f24c3de12251e647815ced39f916410e053c0feebf74e3206d2ad284d7e",
+    "docs/literature/rann/GRAPH-IGRAPH.json": "4bd7d3f44d6d550f49943279b813a805aa8e9b062abbdf4437c6265b38383d67",
+    "docs/literature/rann/NATIVE-QUALIFICATION.json": "b4b8033f205d973431e495a013cb4ff3c4f27a0afcf6a56bf59f88684dba65e3",
+    "docs/literature/rann/ORIGINAL-2.6.2.json": "346b6462752c77686e4ba9c3bc515f3bb1486af8302e19a2f923886fcc81c47a",
+    "docs/literature/rann/ORIGINAL-2.6.3.json": "96b6ca8695323d0608609959105fb199cf92c03f37fd5ea7003abbbd1c20268d",
+    "docs/literature/rann/ORIGINAL-INSTALLER.json": "667b40d0c7ae9ad2ea1512c131e6a5fd9140387445fb591f797f2a6e095b70ae",
+    "docs/literature/rann/ORIGINAL-REFERENCES.json": "4736b477c2a6aa4919f58620f011f4133c5e2fe18196b16871321c8adf2cf3e6",
+    "docs/literature/rann/STUDY-COORDINATES.json": "f3bd98ff7ab40172f10cde6c24c83c3cdc656367c5b5a528599e41710e0db288",
+    "docs/literature/rann/STUDY-FIGURE-CROSSWALK.json": "423451404eca0ebb5c1b98e031c00ad0e975d51a4429578b5f5ec7ab184ad07f",
+    "docs/literature/rann/STUDY-MULTIPLICITY.json": "a1d44259f56a07cdc199031ee7ac74c91762a3368b2e86a997007e9774f340bc",
+    "docs/literature/rann/STUDY-PUBLISHED.json": "7e5fda42819aca149729814e0073ab31397bbd9c17fa2f7d7f7368e871d57574",
+    "docs/literature/rann/STUDY-QUALIFICATION.json": "3af0e03e4c5cf3e44f91c6fa77e35668299d470c3d5ed5d925d5a32e58f19dc0",
+    "docs/literature/rann/STUDY-REFERENCES.json": "1719f3f077a3abc60104d9815718c98c0c1baf5e7ead8ccf09474ff15b8d8040",
+    "docs/literature/rann/STUDY-SOURCE-ROLES.json": "9bcbf79ad3a51cf6baeb757c85d45be23c5df98f9286ad4559d9823fe5c9f9ae"
+  },
+  "paper_reported_version": "2.6.2",
+  "validated_runtime_versions": [
+    "2.6.2",
+    "2.6.3"
+  ],
+  "study_ranks_per_engine": 3916289,
+  "study_graph_edges": 1909951,
+  "historical_clinical_graph_reproduced": false,
+  "previous_catalog": "e86497d516c6ae59aadf405077eef9ef7e6772c5",
+  "counts": {
+    "papers": 250,
+    "named_labels": 601,
+    "provider_definitions": 642,
+    "observations": 3077,
+    "reviewed_uses": 3077,
+    "pending_uses": 0,
+    "scoped_families": 423,
+    "native": 172,
+    "upstream": 251,
+    "missing_labels": 155,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P051"
+  ],
+  "applied_labels": [
+    "rann"
+  ],
+  "new_observations": 0,
+  "previous_status": "missing",
+  "native_commands": [
+    "rann nn2",
+    "rann graph"
+  ],
+  "upstream_commands": [
+    "rann nn2-original"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "required_actions": "Use consistently scaled axes and specify the cutoff in the coordinate table's units. For repeated coordinates choose a k-d tree. For SKIP3, install RANN 2.6.2 or 2.6.3 in the selected R library. For FAIL2, inspect WARNINGS.md and correct the reported input or parameters.",
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 143
+  }
+}

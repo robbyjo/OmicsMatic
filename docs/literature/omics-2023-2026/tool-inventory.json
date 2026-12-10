@@ -48358,19 +48358,46 @@
     "name": "RANN",
     "pattern": "\\bRANN\\b",
     "role": "Find nearest neighbors of points in multidimensional space",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "P051 uses RANN for spatial nearest-neighbor search. This search awaits qualification.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/RannCli.java",
+    "coverage_note": "Search for nearest neighbors of numeric coordinates and export ranked IDs, indices and physical distances. Build weighted undirected graphs from self-queries with explicit distance, self-edge and reciprocal-edge settings.",
     "papers": [
       "P051"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_scope": "P051 uses RANN for spatial nearest-neighbor search. This search awaits qualification.",
-    "implementation_source": null,
+    "implementation_status": "native-subset-validated",
+    "implementation_scope": "Search for nearest neighbors of numeric coordinates and export ranked IDs, indices and physical distances. Build weighted undirected graphs from self-queries with explicit distance, self-edge and reciprocal-edge settings.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/RannCli.java",
     "source_role_qualification": "docs/literature/igraph/SOURCE-ROLES.json",
     "source_roles_reviewed": 1,
-    "validation_note": "P051 uses RANN for spatial nearest-neighbor search. This search awaits qualification."
+    "validation_note": "Use consistently scaled axes and specify the cutoff in the coordinate table's units. For repeated coordinates choose a k-d tree. For SKIP3, install RANN 2.6.2 or 2.6.3 in the selected R library. For FAIL2, inspect WARNINGS.md and correct the reported input or parameters.",
+    "superseded_coverage_notes": [
+      "P051 uses RANN for spatial nearest-neighbor search. This search awaits qualification."
+    ],
+    "native_commands": [
+      "rann nn2",
+      "rann graph"
+    ],
+    "upstream_commands": [
+      "rann nn2-original"
+    ],
+    "public_commands": [
+      "rann nn2",
+      "rann graph",
+      "rann nn2-original"
+    ],
+    "current_qualification": "docs/literature/rann/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/rann/PAPERS.md",
+    "paper_role_coverage": {
+      "P051": "RANN 2.6.2 supplied six nearest neighbors from the x and y coordinates of each spatial spot. The authors excluded distances over 250 units before constructing an undirected graph with igraph."
+    },
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "study_validation_note": "Four public coordinate panels from one human tissue section and one healthy mouse section yielded 3,916,289 ordered neighbor ranks per implementation and 1,909,951 undirected edges across eight six- and seven-rank comparisons. Native Java and the original RANN 2.6.2 adapter matched direct R on neighbor identity, distance and graph weights. P051 reports six neighbors and a 250-unit cutoff. The published figures reconcile 35,162 neighbor occurrences with 34,282 assigned occurrences after removing 3,811 undetermined labels and adding 2,931 focal neutrophils. The published mean of 11.997 neighbor occurrences exceeds the simple-graph degree bounds for the tested human panels and falls within the multigraph bounds. The final clinically annotated graph was unavailable.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "tidygraph",
