@@ -303,12 +303,17 @@ def main():
         reference(ver,"external",fixtures,extern)
         samplefile.write_text("ID_1 ID_2\n0 0\nname1 name1\nname2 name2\n",encoding="utf-8")
         chosen=target/"external-read"
-        cli(ver,"read-original",chosen,{"bgen":extern,"oxford-sample":samplefile,"start-variant":1,"max-variants":1})
+        external_opts={"bgen":extern,"oxford-sample":samplefile,"start-variant":1,"max-variants":1}
+        cli(ver,"read-original",chosen,external_opts)
         ext_samples=[r["sample_id"] for r in readrows(chosen/"samples.tsv")]
         ext_variants=list(readrows(chosen/"variants.tsv"))
+        ext_prob=[json.loads(r["probabilities_json"]) for r in readrows(chosen/"probabilities.tsv")]
         check(ext_samples==["name1","name2"] and len(ext_variants)==1 and ext_variants[0]["variant_id"]=="v1"
-              and int(ext_variants[0]["variant_index"])==1,"External sample IDs or zero-based slice changed")
-        res["external_oxford_sample_and_variant_range"]={"samples":2,"start_variant":1,"selected_variants":1,"variant_id":"v1"}
+              and int(ext_variants[0]["variant_index"])==1 and ext_prob==[[1,0,0],[0,1,0]],"External sample IDs, probabilities or slice changed")
+        id_source=json.loads((chosen/"header.json").read_text())["sample_id_source"]
+        if sys.platform=="win32" and ver in ("1.6.1","1.6.3"):
+            check("fallback" in id_source and (chosen/"WARNINGS.md").exists(),"Missing historical Windows assignment provenance")
+        res["external_oxford_sample_and_variant_range"]={"samples":2,"start_variant":1,"selected_variants":1,"variant_id":"v1","sample_id_source":id_source}
         complex_path=target/"complex.bgen"
         reference(ver,"complex",fixtures,complex_path)
         res["haploid_phased_and_triallelic"]=original_reader(ver,complex_path,target/"complex-read",3)

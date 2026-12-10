@@ -203,19 +203,43 @@ def finite(value):
 
 def read_original(args, release):
     with open(args.bgen, "rb") as stream:
-        _, length, _, _, _ = file_header(stream)
+        _, length, _, sample_count, flags = file_header(stream)
     if length > 20 and release in {"1.6.1", "1.6.3"}:
         raise Unavailable("The historical BgenReader misreads flags when free-data metadata are present. Use --python with bgen 1.11.0 for this file")
-    kw = {"sample_path": args.oxford_sample} if args.oxford_sample else {}
+    external = args.oxford_sample if not flags & (1 << 31) else None
+    ordered_ids = None
+    kw = {}
+    if external:
+        historical_windows = sys.platform == "win32" and release in {"1.6.1","1.6.3"}
+        if historical_windows:
+            ordered_ids = []
+        with open(external, encoding="utf-8-sig") as sample_file:
+            header = sample_file.readline().split()
+            types = sample_file.readline().split()
+            require(header and len(types)==len(header), "Invalid Oxford SAMPLE header or type row")
+            count = 0
+            for line in sample_file:
+                fields = line.split()
+                require(len(fields)==len(header), "Oxford SAMPLE data width differs from its header")
+                if ordered_ids is not None:
+                    ordered_ids.append(fields[0])
+                count += 1
+            require(count==sample_count, f"Oxford SAMPLE has {count} participant rows, expected {sample_count}")
+        if historical_windows:
+            warnings.warn("Historical Windows bgen decoded original genotypes. OmicsMatic assigned validated IDs from the first Oxford SAMPLE column in file order.")
+        else:
+            kw["sample_path"] = external
     with BgenReader(args.bgen, delay_parsing=True, **kw) as original:
         h = original.header
         require(args.start_variant < h.nvariants or (args.start_variant == 0 and h.nvariants == 0),
                 "Requested start variant lies outside the file")
-        samples = list(original.samples)
+        samples = list(original.samples) if ordered_ids is None else ordered_ids
         require(len(samples) == h.nsamples, "Upstream sample count mismatch")
         with output("samples.tsv", ["sample_id"]) as table:
             table.writerows([s] for s in samples)
         details = {k: getattr(h,k) for k in ("offset","nvariants","nsamples","compression","layout","has_sample_ids","metadata")}
+        details["sample_id_source"] = ("validated Oxford first column; historical Windows fallback" if ordered_ids is not None
+                                       else "embedded" if h.has_sample_ids else "upstream Oxford SAMPLE" if external else "upstream numerical IDs")
         processed = 0
         end = None if args.max_variants is None else args.start_variant + args.max_variants
         with output("variants.tsv", SITE + ["variant_index","alleles_json","phased"]) as sites, \
