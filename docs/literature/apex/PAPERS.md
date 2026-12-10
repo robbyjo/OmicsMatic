@@ -14,7 +14,7 @@ Single-signal joint and marginal P values differ even where beta and SE agree. E
 
 ## Figure 2 and SH3RF2
 
-All three published lead variants ranked first in their own isolated signal. The full regional files contain 5,135 marginal rows and 5,134 rows for each isolated signal. Table S4 reports frequencies for expression-increasing alleles. At rs2097969 that allele is T, while the S2 and released summary-statistics effect allele is C. [Figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC12614742/#fig2) · [Workbook and released allele checks](STUDY-COMPARISON.json)
+All three published lead variants ranked first in their own isolated signal. The full regional files contain 5,135 marginal rows and 5,134 rows for each isolated signal. Each isolated block omits exactly its two conditioning leads. GRCh38 5:146936469 A/G occurs in all three isolated blocks and is absent from the marginal release. Table S4 reports frequencies for expression-increasing alleles. At rs2097969 that allele is T, while the S2 and released summary-statistics effect allele is C. [Figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC12614742/#fig2) · [Workbook and released allele checks](STUDY-COMPARISON.json)
 
 | Rank | Variant | Summary effect allele | Marginal P | Joint P in S2 | Isolated P |
 |---:|---|---|---:|---:|---:|

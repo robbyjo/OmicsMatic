@@ -145,11 +145,14 @@ def compare(src,sel,single_export=None):
     blocks=defaultdict(list)
     for r in region['isolated']:blocks[r['lead_SNP_hg38']].append(r)
     ranks={}
+    marginal_ids={r["SNP_hg38"] for r in region["marginal"]}
     for s,rr in blocks.items():
         values=[n(r['pval']) for r in rr if n(r['pval']) is not None]
         own=n(next(x['pval'] for x in rr if x['SNP_hg38']==s))
         ranks[s]={'tested':len(rr),'distinct_variants':len({r['SNP_hg38'] for r in rr}),
-                  'minimum_finite_p':min(values),'own_lead_rank_by_p':1+sum(p<own for p in values)}
+                  'minimum_finite_p':min(values),'own_lead_rank_by_p':1+sum(p<own for p in values),
+                  'marginal_only_variants':sorted(marginal_ids-{r['SNP_hg38'] for r in rr}),
+                  'isolated_only_variants':sorted({r['SNP_hg38'] for r in rr}-marginal_ids)}
     rep['figure2']={'gene':GENE,'label':'SH3RF2','signals':sorted(fig,key=lambda x:x['rank']),
         'complete_marginal_region_rows':len(region['marginal']),'complete_isolated_region_rows':len(region['isolated']),
         'blocks':ranks,'S4_expression_increasing_allele':book['S4'][3],
