@@ -4888,24 +4888,78 @@
       "doi": "10.1016/j.ajhg.2024.06.017",
       "tool_id": "annotationhub",
       "evidence_paragraph_sha256": "5edcfe8eec5fcb38e5224333f829665c7103e341c89da28087211eba73de5ef8",
-      "use_summary": "Used AnnotationHub2.18.0 with tximport1.14.2,BiocFileCache and BiocGenerics to obtain transcript- or gene-level count matrices after Salmon1.1.0 quantification.",
-      "implementation_scope_note": "Specific hub resource IDs,snapshot,annotation mappings and package calls are unspecified. Native TSV annotation import does not retrieve or verify AnnotationHub resources."
+      "use_summary": "The authors queried AnnotationHub for human Ensembl 99 EnsDb and selected the first match. AnnotationHub 2.18.0 selected AH78783. The pipeline took columns 9 and 7 of the transcript DataFrame for tximport: the versioned transcript ID and the gene ID.",
+      "implementation_scope_note": "Query snapshot-specific AnnotationHub metadata, retrieve resources with the original R package and export ordered transcript-to-gene mappings from human EnsDb.",
+      "superseded_paper_role": {
+        "use_summary": "Used AnnotationHub2.18.0 with tximport1.14.2,BiocFileCache and BiocGenerics to obtain transcript- or gene-level count matrices after Salmon1.1.0 quantification.",
+        "implementation_scope_note": "Specific hub resource IDs,snapshot,annotation mappings and package calls are unspecified. Native TSV annotation import does not retrieve or verify AnnotationHub resources."
+      },
+      "source_role_qualification": {
+        "paper_id": "P227",
+        "reported_version": "2.18.0",
+        "author_code_commit": "04760d1318da98db22bd5c0717ed61da56d08d1c",
+        "study_guide": "docs/literature/annotationhub/PAPERS.md",
+        "direct_invocation_in_released_script": true,
+        "native_commands": [
+          "annotationhub query",
+          "annotationhub tx2gene"
+        ],
+        "upstream_commands": [
+          "annotationhub query-original",
+          "annotationhub fetch-original"
+        ],
+        "historical_interval_carriers_rerun": false
+      }
     },
     {
       "pmcid": "PMC11339615",
       "doi": "10.1016/j.ajhg.2024.06.017",
       "tool_id": "biocfilecache",
       "evidence_paragraph_sha256": "5edcfe8eec5fcb38e5224333f829665c7103e341c89da28087211eba73de5ef8",
-      "use_summary": "Listed BiocFileCache1.10.2 among the R packages applied with tximport to obtain count matrices from Salmon1.1.0 quantifications.",
-      "implementation_scope_note": "The source does not identify specific cached resources or calls. Retain its role as a named supporting package rather than inventing a new normalization or scientific method."
+      "use_summary": "The paper named BiocFileCache 1.10.2 in the count-matrix workflow. AnnotationHub used it to manage local copies of annotation resources. The public script accessed the resources through AnnotationHub.",
+      "implementation_scope_note": "Read an existing BiocFileCache index, list core resource fields and resolve local payload paths by exact resource ID. Check local availability and preserve database order.",
+      "superseded_paper_role": {
+        "use_summary": "Listed BiocFileCache1.10.2 among the R packages applied with tximport to obtain count matrices from Salmon1.1.0 quantifications.",
+        "implementation_scope_note": "The source does not identify specific cached resources or calls. Retain its role as a named supporting package rather than inventing a new normalization or scientific method."
+      },
+      "source_role_qualification": {
+        "paper_id": "P227",
+        "reported_version": "1.10.2",
+        "author_code_commit": "04760d1318da98db22bd5c0717ed61da56d08d1c",
+        "study_guide": "docs/literature/annotationhub/PAPERS.md",
+        "direct_invocation_in_released_script": false,
+        "native_commands": [
+          "biocfilecache list",
+          "biocfilecache resolve"
+        ],
+        "upstream_commands": [],
+        "historical_interval_carriers_rerun": false
+      }
     },
     {
       "pmcid": "PMC11339615",
       "doi": "10.1016/j.ajhg.2024.06.017",
       "tool_id": "biocgenerics",
       "evidence_paragraph_sha256": "5edcfe8eec5fcb38e5224333f829665c7103e341c89da28087211eba73de5ef8",
-      "use_summary": "Listed BiocGenerics0.32.0 among supporting R packages applied with tximport,AnnotationHub and BiocFileCache for transcript/gene count matrices.",
-      "implementation_scope_note": "This is generic-method infrastructure; no stand-alone scientific analysis or concrete call is specified. Java transcript arithmetic is not execution of this R package."
+      "use_summary": "The paper named BiocGenerics 0.32.0 as supporting S4 method dispatch. The public pipeline called AnnotationHub and tximport. Tracing the original AnnotationHub initialization found BiocGenerics sort calls while ordering resource identifiers.",
+      "implementation_scope_note": "Dispatch original BiocGenerics sort on supplied vectors and organism on EnsDb resources, preserving R types and missing-value behavior.",
+      "superseded_paper_role": {
+        "use_summary": "Listed BiocGenerics0.32.0 among supporting R packages applied with tximport,AnnotationHub and BiocFileCache for transcript/gene count matrices.",
+        "implementation_scope_note": "This is generic-method infrastructure; no stand-alone scientific analysis or concrete call is specified. Java transcript arithmetic is not execution of this R package."
+      },
+      "source_role_qualification": {
+        "paper_id": "P227",
+        "reported_version": "0.32.0",
+        "author_code_commit": "04760d1318da98db22bd5c0717ed61da56d08d1c",
+        "study_guide": "docs/literature/annotationhub/PAPERS.md",
+        "direct_invocation_in_released_script": false,
+        "native_commands": [],
+        "upstream_commands": [
+          "biocgenerics sort-original",
+          "biocgenerics organism-original"
+        ],
+        "historical_interval_carriers_rerun": false
+      }
     },
     {
       "pmcid": "PMC13668678",

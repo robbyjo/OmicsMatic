@@ -1,3 +1,17 @@
+# P227 human transcript annotation and cache verification
+
+250 papers · 601 named tools · 421 validated families (170 native, 251 upstream) · 3,077 reviewed observations · 0 pending · 157 missing labels.
+
+Running the P227 query with AnnotationHub 2.18.0 selected AH78783. The Ensembl 99 database yielded 250,641 versioned transcript mappings across 67,998 genes. The authors used tximport for count matrices and read isoform TPMs directly from Salmon files for their ROPN1B figure. On three public K562 libraries, the original versioned mapping and a stable-ID sensitivity gave matching row sets and 4,329,657 checked matrix entries across five Java versus R comparisons. The original INTERVAL carrier quantifications require controlled access. The paper named BiocGenerics 0.32.0 as supporting S4 method dispatch. The public pipeline called AnnotationHub and tximport. Tracing the original AnnotationHub initialization found BiocGenerics sort calls while ordering resource identifiers.
+
+**Warnings and required actions**
+
+Use the versioned transcript IDs when matching the authors' mapping. Check unmatched IDs before changing ID policy. A zero sum of isoform TPMs leaves proportions undefined. For missing cached paths, restore the resource before analysis. For SKIP3, restore the indicated database or R package. For FAIL2, correct the input described in WARNINGS.md.
+
+[Command and comparison results](../../literature/annotationhub/PAPERS.md)
+
+---
+
 # Explaining six disease models with kernelshap in P191
 
 250 papers · 601 named tools · 418 validated families (168 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 160 missing labels.
@@ -4219,7 +4233,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Alistat | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | AllelicSeries / COAST-SS | 1 | native-subset-validated | AllelicSeries tests whether the effects of rare coding variants within a gene vary across functional classes. Java runs the COAST-SS burden, allelic SKAT and omnibus summary tests. The original R adapters run COAST-SS and individual-level COAST and produce marginal statistics and LD from individual data. The qualified CRAN releases are 0.1.1.2 and 0.1.1.5. |
 | AmpliconClassifier | 1 | missing | A tested implementation of this paper's workflow remains pending. |
-| AnnotationHub | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
+| AnnotationHub | 1 | native-subset-validated | Query snapshot-specific AnnotationHub metadata, retrieve resources with the original R package and export ordered transcript-to-gene mappings from human EnsDb. |
 | APEX | 1 | native-subset-validated | Native Java fits fixed-effect cis-eQTL meta-analysis and homogeneous stepwise models from allele-aligned scores and genotype covariances. The source-format adapters decode original cohort stores and run upstream cohort and meta-analysis operations. |
 | Apex2R | 1 | upstream-adapter-validated | The adapter runs the study-cited Apex2R helper to isolate signals using all-but-one conditioning in a homogeneous or heterogeneous model, preserving its singular and nonfinite results. |
 | ARACNe | 1 | upstream-adapter-validated | The upstream adapter runs the April 2016 ARACNe-AP release to calibrate mutual information, reconstruct regulator–target networks and consolidate seeded bootstrap runs. The native implementation estimates mutual information independently and provides a separate DPI operation for supplied candidate edges. |
@@ -4241,8 +4255,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | bgen (Python) | 1 | native-subset-validated | Java writes BGEN Layout 2 for unphased diploid biallelic probabilities and DeepRVAT impairment scores. The Python adapter reads and writes original BGEN files and runs the authenticated July and September DeepRVAT conversions. These operations count as one native family. |
 | Bin Chicken | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | biobambam | 1 | method-overlap | Human whole-exome PCR duplicates were marked with biobambam, edition unspecified. Picard 1.131 calculated duplicate statistics. This literal has no edition-specific implementation credit. |
-| BiocFileCache | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
-| BiocGenerics | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
+| BiocFileCache | 1 | native-subset-validated | Read an existing BiocFileCache index, list core resource fields and resolve local payload paths by exact resource ID. Check local availability and preserve database order. |
+| BiocGenerics | 1 | upstream-adapter-validated | Dispatch original BiocGenerics sort on supplied vectors and organism on EnsDb resources, preserving R types and missing-value behavior. |
 | BlastKOALA | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | Bleach Correction | 1 | upstream-adapter-validated | Explicit original 2.1.0/ImageJ 1.53t workflow with all three original methods and optional native Java histogram engine. P026 reports no plugin edition/method/settings; histogram matching is inappropriate for intensity quantification. Read IMAGEJ_CATALOG_INTEGRATION.md. |
 | Bodenmiller IMC segmentation pipeline | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |

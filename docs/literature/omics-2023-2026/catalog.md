@@ -1,3 +1,17 @@
+# P227 human transcript annotation and cache verification
+
+250 papers · 601 named tools · 421 validated families (170 native, 251 upstream) · 3,077 reviewed observations · 0 pending · 157 missing labels.
+
+Running the P227 query with AnnotationHub 2.18.0 selected AH78783. The Ensembl 99 database yielded 250,641 versioned transcript mappings across 67,998 genes. The authors used tximport for count matrices and read isoform TPMs directly from Salmon files for their ROPN1B figure. On three public K562 libraries, the original versioned mapping and a stable-ID sensitivity gave matching row sets and 4,329,657 checked matrix entries across five Java versus R comparisons. The original INTERVAL carrier quantifications require controlled access. The paper named BiocGenerics 0.32.0 as supporting S4 method dispatch. The public pipeline called AnnotationHub and tximport. Tracing the original AnnotationHub initialization found BiocGenerics sort calls while ordering resource identifiers.
+
+**Warnings and required actions**
+
+Use the versioned transcript IDs when matching the authors' mapping. Check unmatched IDs before changing ID policy. A zero sum of isoform TPMs leaves proportions undefined. For missing cached paths, restore the resource before analysis. For SKIP3, restore the indicated database or R package. For FAIL2, correct the input described in WARNINGS.md.
+
+[Command and comparison results](../../literature/annotationhub/PAPERS.md)
+
+---
+
 # Explaining six disease models with kernelshap in P191
 
 250 papers · 601 named tools · 418 validated families (168 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 160 missing labels.
@@ -8769,10 +8783,10 @@ American Journal of Human Genetics · 2024-07-24 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AnnotationHub | Used AnnotationHub2.18.0 with tximport1.14.2,BiocFileCache and BiocGenerics to obtain transcript- or gene-level count matrices after Salmon1.1.0 quantification. | Subjects and methods / Salmon transcript quantification |
+| AnnotationHub | The authors queried AnnotationHub for human Ensembl 99 EnsDb and selected the first match. AnnotationHub 2.18.0 selected AH78783. The pipeline took columns 9 and 7 of the transcript DataFrame for tximport: the versioned transcript ID and the gene ID. | Subjects and methods / Salmon transcript quantification |
 | BEDTools | The authors measured both read count and the fraction of bases covered between a gene and an SV breakpoint, with strand matching and split BAM entries. | Subjects and methods / Selection and characterization of transcriptional readthrough candidate SVs |
-| BiocFileCache | Listed BiocFileCache1.10.2 among the R packages applied with tximport to obtain count matrices from Salmon1.1.0 quantifications. | Subjects and methods / Salmon transcript quantification |
-| BiocGenerics | Listed BiocGenerics0.32.0 among supporting R packages applied with tximport,AnnotationHub and BiocFileCache for transcript/gene count matrices. | Subjects and methods / Salmon transcript quantification |
+| BiocFileCache | The paper named BiocFileCache 1.10.2 in the count-matrix workflow. AnnotationHub used it to manage local copies of annotation resources. The public script accessed the resources through AnnotationHub. | Subjects and methods / Salmon transcript quantification |
+| BiocGenerics | The paper named BiocGenerics 0.32.0 as supporting S4 method dispatch. The public pipeline called AnnotationHub and tximport. Tracing the original AnnotationHub initialization found BiocGenerics sort calls while ordering resource identifiers. | Subjects and methods / Salmon transcript quantification |
 | BWA | BWA MEM aligned paired-end whole-genome reads to GRCh38 with decoy sequences (HS38DH) before GATK variant calling. | Subjects and methods / WGS |
 | CADD | CADD-SV1.1 scored deletions and duplications in batches of5000; raw scores compared misexpression-associated and control variants in separate length-adjusted logistic regressions. | Subjects and methods / SV properties |
 | Ensembl VEP | VEP97.3 annotated structural variants by their most-severe consequence on the queried gene. Without a consequence on that gene, the authors considered regulatory/intergenic classes and a defined no-predicted-effect category. | Subjects and methods / Genetic variant enrichment calculations |

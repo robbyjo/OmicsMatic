@@ -120,7 +120,9 @@ def check_original(q):
             require(cases[case]["original_equivalent"] is True,version+" "+case)
         require(cases["paper-query"]["rows"]==cases["offline-query"]["rows"]==1 and cases["no-match"]["rows"]==0,
                 version+" original metadata hits and honest empty results")
-        require(cases["refresh-default"]["rows"]==1 and cases["refresh-default"]["original_equivalent"] is True
+        require(cases["all-human-build"]["rows"]==(14 if version=="2.18.0" else 28)
+                and cases["refresh-default"]["rows"]==1 and cases["after-earlier-snapshot"]["rows"]==0
+                and cases["refresh-default"]["original_equivalent"] is True
                 and cases["after-earlier-snapshot"]["original_equivalent"] is True,version+" preserved cache-index behavior")
         for mode in ("online","offline"):
             f=cases["fetch-"+mode]
@@ -200,6 +202,8 @@ def verify_evidence(study):
     check_refs(d)
     check_native(d["NATIVE-QUALIFICATION"])
     check_original(d["ORIGINAL-QUALIFICATION"])
+    require(d["ORIGINAL-QUALIFICATION"]["reference_manifest_sha256"]==sha(payload[DOC+"ORIGINAL-REFERENCES.json"]),
+            "original dispatch bound to the authenticated versioned resource")
     check_cache(d["CACHE-QUALIFICATION"])
     check_generics(d["GENERICS-QUALIFICATION"],d["ORIGINAL-GENERICS"])
     installer=d["ORIGINAL-INSTALLER"]

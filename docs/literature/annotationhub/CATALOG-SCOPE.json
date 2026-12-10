@@ -1,0 +1,98 @@
+{
+  "study": "132c7f3eae0c31cefd240cccd55ea37e7210069d",
+  "jar_sha256": "81378b82c60a4f5d200a41e77aa098b4c85ae259d99b4b5b3748ad420f88e59a",
+  "evidence_sha256": {
+    "docs/literature/annotationhub/BUILD-QUALIFICATION.json": "859d74c557a107a6233ec0d3eae95c916ddc32dad5507c4beed6565d1bd3044d",
+    "docs/literature/annotationhub/CACHE-QUALIFICATION.json": "ed13a0401404bf16643d9044b4aad7bf179bbc75011de2957667b85f8519d5df",
+    "docs/literature/annotationhub/GENERICS-QUALIFICATION.json": "809da024574ce3f38963d81f4e69df5c3edf008fec4c6bca4f674eb7dfc2c618",
+    "docs/literature/annotationhub/NATIVE-QUALIFICATION.json": "72fccb7f1c04e48b29e115eda01300fd67577449d51cf593f26a56d26a529993",
+    "docs/literature/annotationhub/NATIVE-REFERENCES.json": "f4a86e9947d1e67697b200d9823c327b538edaf866bbd433423dd998ec1d9471",
+    "docs/literature/annotationhub/ORIGINAL-GENERICS.json": "115697ecdf165503a4a7931d856c72bffc2003adb3656f5a9c9e73971724e00e",
+    "docs/literature/annotationhub/ORIGINAL-INSTALLER.json": "e2cb4ca402c5d5a38a4623808399a89966ec2d53ffd54f228e2699225f0d89ed",
+    "docs/literature/annotationhub/ORIGINAL-QUALIFICATION.json": "5a2712239a3aff7de7c1035c31043fd838c75985895cc75c0d1815052f1be1b0",
+    "docs/literature/annotationhub/ORIGINAL-REFERENCES.json": "2f21075af730c27f7555861c003fcc279bbc94523724042e610e9c70453fb933",
+    "docs/literature/annotationhub/STUDY-QUALIFICATION.json": "eb304eff976bf543a8f4a255621f831d9593438b93acd659c638e5d32f173843",
+    "docs/literature/annotationhub/STUDY-REFERENCES.json": "11b6dcee18f0cd7ef88803a8d032cfed2d750e53ccdea376341169c35f3de842",
+    "docs/literature/annotationhub/STUDY-SOURCE-ROLES.json": "d1cd08d5cfb1b1a494aee59c9eb588e1310e2bc23e039c8e0010b46a33e7ab13",
+    "docs/literature/annotationhub/STUDY-SOURCE.json": "ee7f5e4381d7984c00f7d543960b9c1f03223ce960f294dabce16a524e26ea0b"
+  },
+  "paper_reported_versions": {
+    "AnnotationHub": "2.18.0",
+    "BiocFileCache": "1.10.2",
+    "BiocGenerics": "0.32.0"
+  },
+  "historical_interval_rerun": false,
+  "study_matrix_cells": 4329657,
+  "validated_runtime_versions": [
+    "2.18.0",
+    "4.2.0"
+  ],
+  "human_transcripts": 250641,
+  "unique_genes": 67998,
+  "resource_id": "AH78783",
+  "verified_scope": {
+    "AnnotationHub": "Released full-catalog metadata selection, typed EnsDb dispatch, versioned ID mapping.",
+    "BiocFileCache": "Read-only resource inventory, ID and name resolution, and payload existence checks.",
+    "BiocGenerics": "Original typed sort and EnsDb organism operations. Historical sort traced inside AnnotationHub.",
+    "study": "Independent public K562 Salmon quantifications using the P227 mapping and original tximport."
+  },
+  "status": "PASS",
+  "previous_catalog": "ef8d81d0d26f72b46f08c97ece267890be50b86d",
+  "counts": {
+    "papers": 250,
+    "named_labels": 601,
+    "provider_definitions": 642,
+    "observations": 3077,
+    "reviewed_uses": 3077,
+    "pending_uses": 0,
+    "scoped_families": 421,
+    "native": 170,
+    "upstream": 251,
+    "missing_labels": 157,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P227"
+  ],
+  "applied_labels": [
+    "annotationhub",
+    "biocfilecache",
+    "biocgenerics"
+  ],
+  "native_commands": {
+    "annotationhub": [
+      "annotationhub query",
+      "annotationhub tx2gene"
+    ],
+    "biocfilecache": [
+      "biocfilecache list",
+      "biocfilecache resolve"
+    ],
+    "biocgenerics": []
+  },
+  "upstream_commands": {
+    "annotationhub": [
+      "annotationhub query-original",
+      "annotationhub fetch-original"
+    ],
+    "biocfilecache": [],
+    "biocgenerics": [
+      "biocgenerics sort-original",
+      "biocgenerics organism-original"
+    ]
+  },
+  "previous_status": "missing",
+  "new_observations": 0,
+  "required_actions": "Use the versioned transcript IDs when matching the authors' mapping. Check unmatched IDs before changing ID policy. A zero sum of isoform TPMs leaves proportions undefined. For missing cached paths, restore the resource before analysis. For SKIP3, restore the indicated database or R package. For FAIL2, correct the input described in WARNINGS.md.",
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 145
+  },
+  "qualified_family_credit": 3,
+  "new_native_family_credit": 2,
+  "new_upstream_family_credit": 1
+}

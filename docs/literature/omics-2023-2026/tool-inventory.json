@@ -41909,51 +41909,173 @@
     "name": "AnnotationHub",
     "pattern": "(?<![A-Za-z0-9_])(?:AnnotationHub)(?![A-Za-z0-9_])",
     "role": "Discovery and retrieval of versioned annotation resources",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/AnnotationHubCli.java",
+    "coverage_note": "Query snapshot-specific AnnotationHub metadata, retrieve resources with the original R package and export ordered transcript-to-gene mappings from human EnsDb.",
     "paper_count": 1,
     "papers": [
       "P227"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/AnnotationHubCli.java",
+    "implementation_scope": "Query snapshot-specific AnnotationHub metadata, retrieve resources with the original R package and export ordered transcript-to-gene mappings from human EnsDb.",
+    "validation_note": "Use the versioned transcript IDs when matching the authors' mapping. Check unmatched IDs before changing ID policy. A zero sum of isoform TPMs leaves proportions undefined. For missing cached paths, restore the resource before analysis. For SKIP3, restore the indicated database or R package. For FAIL2, correct the input described in WARNINGS.md.",
+    "superseded_coverage_notes": [
+      "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending."
+    ],
+    "paper_role_coverage": {
+      "P227": "The authors queried AnnotationHub for human Ensembl 99 EnsDb and selected the first match. AnnotationHub 2.18.0 selected AH78783. The pipeline took columns 9 and 7 of the transcript DataFrame for tximport: the versioned transcript ID and the gene ID."
+    },
+    "source_roles_reviewed": 1,
+    "source_role_qualification": {
+      "paper_id": "P227",
+      "reported_version": "2.18.0",
+      "author_code_commit": "04760d1318da98db22bd5c0717ed61da56d08d1c",
+      "study_guide": "docs/literature/annotationhub/PAPERS.md",
+      "direct_invocation_in_released_script": true,
+      "native_commands": [
+        "annotationhub query",
+        "annotationhub tx2gene"
+      ],
+      "upstream_commands": [
+        "annotationhub query-original",
+        "annotationhub fetch-original"
+      ],
+      "historical_interval_carriers_rerun": false
+    },
+    "native_commands": [
+      "annotationhub query",
+      "annotationhub tx2gene"
+    ],
+    "upstream_commands": [
+      "annotationhub query-original",
+      "annotationhub fetch-original"
+    ],
+    "public_commands": [
+      "annotationhub query",
+      "annotationhub tx2gene",
+      "annotationhub query-original",
+      "annotationhub fetch-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "current_qualification": "docs/literature/annotationhub/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/annotationhub/PAPERS.md",
+    "study_validation_note": "Running the P227 query with AnnotationHub 2.18.0 selected AH78783. The Ensembl 99 database yielded 250,641 versioned transcript mappings across 67,998 genes. The authors used tximport for count matrices and read isoform TPMs directly from Salmon files for their ROPN1B figure. On three public K562 libraries, the original versioned mapping and a stable-ID sensitivity gave matching row sets and 4,329,657 checked matrix entries across five Java versus R comparisons. The original INTERVAL carrier quantifications require controlled access.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "biocfilecache",
     "name": "BiocFileCache",
     "pattern": "(?<![A-Za-z0-9_])(?:BiocFileCache)(?![A-Za-z0-9_])",
     "role": "Local cache management for retrieved research resources",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BiocFileCacheCli.java",
+    "coverage_note": "Read an existing BiocFileCache index, list core resource fields and resolve local payload paths by exact resource ID. Check local availability and preserve database order.",
     "paper_count": 1,
     "papers": [
       "P227"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BiocFileCacheCli.java",
+    "implementation_scope": "Read an existing BiocFileCache index, list core resource fields and resolve local payload paths by exact resource ID. Check local availability and preserve database order.",
+    "validation_note": "Use the versioned transcript IDs when matching the authors' mapping. Check unmatched IDs before changing ID policy. A zero sum of isoform TPMs leaves proportions undefined. For missing cached paths, restore the resource before analysis. For SKIP3, restore the indicated database or R package. For FAIL2, correct the input described in WARNINGS.md.",
+    "superseded_coverage_notes": [
+      "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending."
+    ],
+    "paper_role_coverage": {
+      "P227": "The paper named BiocFileCache 1.10.2 in the count-matrix workflow. AnnotationHub used it to manage local copies of annotation resources. The public script accessed the resources through AnnotationHub."
+    },
+    "source_roles_reviewed": 1,
+    "source_role_qualification": {
+      "paper_id": "P227",
+      "reported_version": "1.10.2",
+      "author_code_commit": "04760d1318da98db22bd5c0717ed61da56d08d1c",
+      "study_guide": "docs/literature/annotationhub/PAPERS.md",
+      "direct_invocation_in_released_script": false,
+      "native_commands": [
+        "biocfilecache list",
+        "biocfilecache resolve"
+      ],
+      "upstream_commands": [],
+      "historical_interval_carriers_rerun": false
+    },
+    "native_commands": [
+      "biocfilecache list",
+      "biocfilecache resolve"
+    ],
+    "upstream_commands": [],
+    "public_commands": [
+      "biocfilecache list",
+      "biocfilecache resolve"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": false,
+    "current_qualification": "docs/literature/annotationhub/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/annotationhub/PAPERS.md",
+    "study_validation_note": "Running the P227 query with AnnotationHub 2.18.0 selected AH78783. The Ensembl 99 database yielded 250,641 versioned transcript mappings across 67,998 genes. The authors used tximport for count matrices and read isoform TPMs directly from Salmon files for their ROPN1B figure. On three public K562 libraries, the original versioned mapping and a stable-ID sensitivity gave matching row sets and 4,329,657 checked matrix entries across five Java versus R comparisons. The original INTERVAL carrier quantifications require controlled access.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "biocgenerics",
     "name": "BiocGenerics",
     "pattern": "(?<![A-Za-z0-9_])(?:BiocGenerics)(?![A-Za-z0-9_])",
     "role": "Bioconductor S4 generic infrastructure; named supporting dependency,not a stand-alone scientific analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BiocGenericsCli.java",
+    "coverage_note": "Dispatch original BiocGenerics sort on supplied vectors and organism on EnsDb resources, preserving R types and missing-value behavior.",
     "paper_count": 1,
     "papers": [
       "P227"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BiocGenericsCli.java",
+    "implementation_scope": "Dispatch original BiocGenerics sort on supplied vectors and organism on EnsDb resources, preserving R types and missing-value behavior.",
+    "validation_note": "Use the versioned transcript IDs when matching the authors' mapping. Check unmatched IDs before changing ID policy. A zero sum of isoform TPMs leaves proportions undefined. For missing cached paths, restore the resource before analysis. For SKIP3, restore the indicated database or R package. For FAIL2, correct the input described in WARNINGS.md.",
+    "superseded_coverage_notes": [
+      "Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending."
+    ],
+    "paper_role_coverage": {
+      "P227": "The paper named BiocGenerics 0.32.0 as supporting S4 method dispatch. The public pipeline called AnnotationHub and tximport. Tracing the original AnnotationHub initialization found BiocGenerics sort calls while ordering resource identifiers."
+    },
+    "source_roles_reviewed": 1,
+    "source_role_qualification": {
+      "paper_id": "P227",
+      "reported_version": "0.32.0",
+      "author_code_commit": "04760d1318da98db22bd5c0717ed61da56d08d1c",
+      "study_guide": "docs/literature/annotationhub/PAPERS.md",
+      "direct_invocation_in_released_script": false,
+      "native_commands": [],
+      "upstream_commands": [
+        "biocgenerics sort-original",
+        "biocgenerics organism-original"
+      ],
+      "historical_interval_carriers_rerun": false
+    },
+    "native_commands": [],
+    "upstream_commands": [
+      "biocgenerics sort-original",
+      "biocgenerics organism-original"
+    ],
+    "public_commands": [
+      "biocgenerics sort-original",
+      "biocgenerics organism-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "current_qualification": "docs/literature/annotationhub/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/annotationhub/PAPERS.md",
+    "study_validation_note": "Running the P227 query with AnnotationHub 2.18.0 selected AH78783. The Ensembl 99 database yielded 250,641 versioned transcript mappings across 67,998 genes. The authors used tximport for count matrices and read isoform TPMs directly from Salmon files for their ROPN1B figure. On three public K562 libraries, the original versioned mapping and a stable-ID sensitivity gave matching row sets and 4,329,657 checked matrix entries across five Java versus R comparisons. The original INTERVAL carrier quantifications require controlled access.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "sccomp",
