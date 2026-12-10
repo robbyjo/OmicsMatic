@@ -41354,17 +41354,46 @@
     "name": "ataqv",
     "pattern": "(?<![A-Za-z0-9_])(?:ataqv)(?![A-Za-z0-9_])",
     "role": "ATAC-seq library and alignment quality metrics",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The named ATAC QC workflow and its metric definitions remain missing.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/AtaqvCli.java",
+    "coverage_note": "Java calculates ataqv 1.0.0 alignment, fragment, MAPQ, peak and TSS metrics. The original adapters generate the full metrics JSON and interactive reports from original metrics inputs.",
     "paper_count": 1,
     "papers": [
       "P187"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The named ATAC QC workflow and its metric definitions remain missing.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/AtaqvCli.java",
+    "implementation_scope": "Java calculates ataqv 1.0.0 alignment, fragment, MAPQ, peak and TSS metrics. The original adapters generate the full metrics JSON and interactive reports from original metrics inputs.",
+    "validation_note": "Match the BAM, peaks, exclusions and TSS to the same assembly. Use an indexed BAM for TSS, set the read group or pool explicitly, and report the HQAA denominator. Overlapping peaks can count an alignment more than once. TSS enrichment with a zero normalization denominator is unreportable. Restore the 1.0.0 runtime for SKIP3 or correct the indicated input for FAIL2.",
+    "superseded_coverage_notes": [
+      "The named ATAC QC workflow and its metric definitions remain missing."
+    ],
+    "study_validation_note": "The native and original operations passed the host-local P187 software comparison. The authors reported pseudobulk TSS enrichment and read overlap with peaks. Their historical pseudobulk QC values could not be reproduced from the public release. Separate checks use the software authors’ public human BAM controls.",
+    "current_documentation": "docs/literature/ataqv/PAPERS.md",
+    "public_commands": [
+      "ataqv metrics",
+      "ataqv qc-original",
+      "ataqv report-original"
+    ],
+    "native_commands": [
+      "ataqv metrics"
+    ],
+    "upstream_commands": [
+      "ataqv qc-original",
+      "ataqv report-original"
+    ],
+    "current_qualification": "docs/literature/ataqv/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/ataqv/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P187": "P187 reported ataqv 1.0.0 for transcription start site enrichment and the percentage of reads overlapping peaks in donor-by-cell-type pseudobulk liver snATAC-seq alignments."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "cellect",

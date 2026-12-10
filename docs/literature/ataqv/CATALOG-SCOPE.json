@@ -1,0 +1,77 @@
+{
+  "evidence_commit": "52790ae0fd01827c9da1672ba0d6b61fc43b54dd",
+  "evidence_sha256": {
+    "BUILD.json": "14db1a143093109dce3b081e537548ccf4a448b1eddbd7003aaee32ebcbf86ea",
+    "SOURCE-ROLES.json": "6e406bea117906d6c1531b76a93acd733198cb1db9265b864ed35c12a3d6869f",
+    "NATIVE-COMPARISON.json": "691997306c4a942b7322cf701f2eef9dc784f0d543b2230c1d26c2cefae8302c",
+    "ORIGINAL-REFERENCES.json": "ae15d6aab826b4453c0d4bbac2250758ab8ca9c0f44895744318c43981dd8e95",
+    "NATIVE.md": "a9aa1ceab9bdefd25646b8b82d85f1a3b5eeca1f51b764003639c2fe31b344eb",
+    "ORIGINAL.md": "425f855ddcf5a011a22838afdc9681f505d6b340ebfb464ff0d78fd3226cd21d",
+    "TSS.md": "d7bd67ceb1e139fc166c0d043b437a6f48e2d3e220ceb30c50866c360e0f442c",
+    "PAPERS.md": "b3189673912917ae4f118befe710eaefc5a865b566fa2d279ef6521ebdcd1ed6",
+    "STUDY-SOURCES.json": "ace2147c296fb7c68278db02e89a36f086ab351adcb66f21aeba395fba260e87",
+    "ORIGINAL-INSTALLER.json": "1a8fd4763497b5dfae347b8a1dfc11d0ed6fb7bef64b241e082150d64e1f9b33",
+    "TSS-COMPARISON.json": "e770b352ace2ce851a124a2db4d0cce26d847f823a01a5e00257364400b3b515",
+    "ORIGINAL-QUALIFICATION.json": "1cf320b2f33db19c80eefb072d2492c1f797141421a39c8545bc74cebd294cd8",
+    "STUDY-REFERENCES.json": "b26f87198ad8e819d5f09c0c5b252cca070369e324681ff0a4fc57572624a7d2",
+    "STUDY-METADATA.json": "c042709c701d94f3d631f5824aeea6b05714e98feea76f81f443c9baba08412b",
+    "STUDY-COMPARISON.json": "8b75698cc1812b2cf0e0a3dfde43e927a0f931aa635a6690a463bdb4dbaa10af"
+  },
+  "package_sha256": "aa0b07636c06bd9d6446bb8101e3d73a2670808d0c30c4aa54de4926440dbf07",
+  "public_commands": [
+    "ataqv metrics",
+    "ataqv qc-original",
+    "ataqv report-original"
+  ],
+  "native_commands": [
+    "ataqv metrics"
+  ],
+  "upstream_commands": [
+    "ataqv qc-original",
+    "ataqv report-original"
+  ],
+  "source_versions": [
+    "0c9571f6fd50cb31482c90e407e6f0b95843b028"
+  ],
+  "study_qualification": "The native and original operations passed the host-local P187 software comparison. The authors reported pseudobulk TSS enrichment and read overlap with peaks. Their historical pseudobulk QC values could not be reproduced from the public release. Separate checks use the software authors’ public human BAM controls.",
+  "counts": {
+    "papers": 250,
+    "named_labels": 600,
+    "provider_definitions": 641,
+    "observations": 3072,
+    "reviewed_uses": 3072,
+    "pending_uses": 0,
+    "scoped_families": 409,
+    "native": 159,
+    "upstream": 250,
+    "missing_labels": 170,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "f129eade8d95874e64653678ec414fe177ff6857",
+  "status": "native-subset-validated",
+  "previous_status": "missing",
+  "applied_papers": [
+    "P187"
+  ],
+  "new_observations": 0,
+  "direct_uses": 1,
+  "paper_notes": {
+    "P187": "P187 reported ataqv 1.0.0 for transcription start site enrichment and the percentage of reads overlapping peaks in donor-by-cell-type pseudobulk liver snATAC-seq alignments."
+  },
+  "implementation_scope": "Java calculates ataqv 1.0.0 alignment, fragment, MAPQ, peak and TSS metrics. The original adapters generate the full metrics JSON and interactive reports from original metrics inputs.",
+  "required_actions": "Match the BAM, peaks, exclusions and TSS to the same assembly. Use an indexed BAM for TSS, set the read group or pool explicitly, and report the HQAA denominator. Overlapping peaks can count an alignment more than once. TSS enrichment with a zero normalization denominator is unreportable. Restore the 1.0.0 runtime for SKIP3 or correct the indicated input for FAIL2.",
+  "covered_families": [
+    "ataqv"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 158
+  }
+}

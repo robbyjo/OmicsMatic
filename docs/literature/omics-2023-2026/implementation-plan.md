@@ -1,3 +1,17 @@
+# ataqv for pseudobulk ATAC-seq quality control
+
+250 papers · 600 named tools · 409 validated families (159 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 170 missing labels.
+
+Java calculates ataqv 1.0.0 alignment, fragment, MAPQ, peak and TSS metrics. The original adapters generate the full metrics JSON and interactive reports from original metrics inputs. The native and original operations passed the host-local P187 software comparison. The authors reported pseudobulk TSS enrichment and read overlap with peaks. Their historical pseudobulk QC values could not be reproduced from the public release. Separate checks use the software authors’ public human BAM controls.
+
+**Warnings and required actions**
+
+Match the BAM, peaks, exclusions and TSS to the same assembly. Use an indexed BAM for TSS, set the read group or pool explicitly, and report the HQAA denominator. Overlapping peaks can count an alignment more than once. TSS enrichment with a zero normalization denominator is unreportable. Restore the 1.0.0 runtime for SKIP3 or correct the indicated input for FAIL2.
+
+[Command and comparison results](../../literature/ataqv/PAPERS.md)
+
+---
+
 # FitHiChIP for peak-anchored chromatin contacts
 
 250 papers · 600 named tools · 408 validated families (158 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 171 missing labels.
@@ -4072,7 +4086,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | arrow (R) | 1 | upstream-adapter-validated | Original R Arrow 12.0.1 local Parquet chunk reads and lazy Dataset filter/select/arrange/collect using caller-declared assets and options. Required recipe-unpatched C++ h32ed672_2_cpu; same-version patched builds blocked. Complete collected R data frames and conditions retained. Author sparse-matrix encoding/conversion, exact calls/mmap/query options, other interfaces, live pointers and biological/paper reproduction are not qualified. |
 | artMS | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | ashr | 1 | native-subset-validated | ashr fits univariate adaptive shrinkage models to effect estimates and standard errors. Native Java learns normal or uniform mixture priors, computes posterior summaries, sign probabilities, false-sign rates and intervals, and derives the Fisher log odds ratios and standard errors used in P244. The original R 2.2-63 adapter also fits truncated normal components and supports the original Student-t likelihood for applicable mixture families. |
-| ataqv | 1 | missing | The named ATAC QC workflow and its metric definitions remain missing. |
+| ataqv | 1 | native-subset-validated | Java calculates ataqv 1.0.0 alignment, fragment, MAPQ, peak and TSS metrics. The original adapters generate the full metrics JSON and interactive reports from original metrics inputs. |
 | AutoDock Vina | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | Avocado | 1 | missing | Reusing published imputed tracks is distinct from running Avocado or recreating its model. |
 | Bakta | 1 | missing | A tested implementation of this paper's workflow remains pending. |
