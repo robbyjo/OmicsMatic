@@ -1,0 +1,53 @@
+{
+  "package_publication": "2333b822b5800e08ef420f5e22822c347d3b56f9",
+  "scientific_publication": "c587376e9c4da2419f9d504b497e295e233fff50",
+  "qualification_sha256": {
+    "NATIVE-COMPARISON.json": "67b8c1bfe84ce8e81dd12613616510b29e9c6ee91e772c6adb0f2e52a12974da",
+    "NATIVE-RASTER.tsv": "5995b57686e185eb79a0eca4f2baf8a019ae9488c89c7234814f7166a7aee573",
+    "native_raster.R": "5f60ba642927bd246e4b8715829251a65bd37926d64299132b3d0dbc852a24cc",
+    "native_reference.R": "28509e20867f02ecb1dafd5c460bdf92c702ebbbf592c746a26f6b0728ad5bf8",
+    "native_verify.py": "64a9b77500c9f4b2600c8e582d9cc031b16322cf4a9ea328327ffcead20f9099",
+    "review-final.png": "7078ad4700a76e2a612accb93c3156d406e5c6f14f9e5f99ae6e6bc0ed2ec082"
+  },
+  "original_controls": 20,
+  "initial_qualification": {
+    "code": "880c7cd53355ed1b67fc928f18eec73be90434c3",
+    "local_early_comparison_sha256": "8b252248fefe8fde855fe0234b471fb15f0731aa82b2e4e2a8215c7184ee0730",
+    "local_early_raster_sha256": "b75f6a6bec5d69a41148e0db13bf12c6a5a82d38825728a8944fd06baf3fcc9d",
+    "early_image_cases": 18
+  },
+  "recovery": "Rebuild the JAR with the published Gradle source. Run native_reference.R under the two recorded versions with R datasets::swiss and the inline edge controls. Run native_verify.py then native_raster.R using the published drivers. All removed files are disposable validation outputs. No private study inputs or reusable external reference downloads were present.",
+  "status": "PASS",
+  "removed_root": "/tmp/omicsmatic-ggplot2-native-20261210",
+  "marker": "ggplot2 native numerical qualification",
+  "removed_top_level": [
+    ".owner",
+    "NATIVE-COMPARISON.json",
+    "final-check",
+    "native-compiled",
+    "native_raster.R",
+    "native_reference.R",
+    "native_verify.py",
+    "r-3.4.2",
+    "r-4.0.3",
+    "raster.tsv",
+    "review.png"
+  ],
+  "file_count": 341,
+  "directory_count": 46,
+  "logical_bytes": 6872287,
+  "symlinks": {},
+  "stable_inode_snapshots": 2,
+  "checked_process_links": 9006,
+  "protected_service_descriptors_and_exited_processes": {
+    "sshd": 1,
+    "protected_systemd_user_links": 115,
+    "(sd-pam)": 1,
+    "exited_zombies": 1
+  },
+  "before_utc": "2026-12-10T02:37:46.668740+00:00",
+  "free_before": 1487625048064,
+  "after_utc": "2026-12-10T02:37:46.685478+00:00",
+  "free_after": 1487633158144,
+  "free_change_bytes": 8110080
+}
