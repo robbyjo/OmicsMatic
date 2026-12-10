@@ -82,9 +82,10 @@ def verify(args):
         assert components[0] == "id index chromosome position component vc se".split()
         assert len(components) == 1+len(reported)
         labels = [f"additive_{j}" for j in range(len(reported)-2)]+["gxg","error"]
+        chromosome, identifier, _, position, _, _ = rows(x / "small.bim")[variant-1]
         for j, (original, normalized, label) in enumerate(zip(reported, components[1:], labels)):
             assert original[0] == f"sigma^2_{j}:" and original[2] == "se:"
-            assert normalized == ["rs"+str(variant),str(variant),"1",str(variant),label,original[1],original[3]]
+            assert normalized == [identifier,str(variant),chromosome,position,label,original[1],original[3]]
             assert all(math.isfinite(float(original[k])) for k in (1,3))
         manifest = yaml.safe_load((target / "pack/manifest.yaml").read_text())
         assert manifest["executable_sha256"] == sha(executable) and manifest["source_commit"] in (
