@@ -25,3 +25,7 @@ The two stages use different settings in release 1.1.5. Each within-type conditi
 **Check a zero between two different cell types before interpreting it.** The source can leave its initialized zero in the matrix after a caught pairwise error. `zero_or_failed_source_fit` records that ambiguity. Read `original.log` and check that the pair has enough cells and features to estimate 20 PCs. A diagonal zero is expected.
 
 **SKIP3** means a dependency is unavailable. Install scDist 1.1.5 and tidyverse in the selected library and retry. **FAIL2** means the inputs or upstream run failed. Check cell IDs, effect columns, reference level and the original log, then retry in a fresh output directory. [Installation and input formats](ORIGINAL.md)
+
+## Validation against the original R function
+
+The public Seurat PBMC example supplies normalized expression for 230 genes in 80 cells and three identity classes. Both the unweighted and gene-weighted runs matched the original three-by-three distance matrix and both sets of plot coordinates exactly. In a 12-gene control the original pairwise procedure could not fit its default 20 PCs. It caught all three errors and returned zeros. All three pairs received the ambiguity warning. With one returned cell type, the upstream matrix lost its axis label. The adapter preserved its value, used the numeric position and reported that limitation. [Four direct comparisons](COMPARISON-QUALIFICATION.json)
