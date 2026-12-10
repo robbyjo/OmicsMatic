@@ -43,12 +43,16 @@ def main():
     parser.add_argument("stage", type=Path)
     parser.add_argument("jar", type=Path)
     parser.add_argument("--java", default="java")
+    parser.add_argument("--output-dir", type=Path, help="New directory for a repeat qualification of another JAR")
     args = parser.parse_args()
+    outputs = args.output_dir or args.stage
+    if args.output_dir:
+        outputs.mkdir()
     result = []
     for arm, version in [("current", "1.44.0"), ("historical", "1.36.0")]:
         for sample in ("dm", "dm.bad"):
             reference = args.stage / arm / sample
-            actual = args.stage / f"package-{arm}-{sample}"
+            actual = outputs / f"package-{arm}-{sample}"
             subprocess.run([args.java, "-jar", args.jar, "dupradar", "expression-bins", "--rates",
                             reference / "rates.tsv", "--out", actual], check=True)
             counts = {}
@@ -64,7 +68,7 @@ def main():
                            "empty_bins": sum(int(r["genes"]) == 0 for r in bins),
                            "zero_cumulative_denominators": sum(int(r["cumulative_all"]) == 0 for r in bins),
                            "at_50th_percentile": bins[9], "at_100th_percentile": bins[-1]})
-    output = args.stage / "comparison.json"
+    output = outputs / "comparison.json"
     with output.open("x", encoding="utf-8") as handle:
         json.dump({"status": "PASS", "jar_sha256": sha(args.jar), "cases": result,
                    "source": "Original dupRadar_examples data. ENCODE RNA-seq example matrices dm and dm.bad.",
