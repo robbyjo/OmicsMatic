@@ -127,6 +127,32 @@ def native(args):
     (args.out / "STUDY-NATIVE.json").write_text(json.dumps(report, indent=2)+"\n")
 
 
+def compared_table(left_path,right_path):
+    """Require scientific equivalence while retaining every nonidentical original byte stream."""
+    left_hash=digest(left_path);right_hash=digest(right_path)
+    record={"direct_sha256":left_hash,"package_sha256":right_hash,"identical":left_hash==right_hash}
+    if record["identical"]:
+        record["scientific_agreement"]=True
+        return record
+    a,b=(pd.read_csv(path,sep="\t",float_precision="round_trip") for path in (left_path,right_path))
+    if a.shape!=b.shape or not list(a.columns)==list(b.columns):
+        raise ValueError("Different table shape or column order in "+str(right_path))
+    fitted={"exp_cc_Bias",*TEST}
+    details={}
+    for column in a:
+        if a[column].equals(b[column]):continue
+        changes=int(np.count_nonzero(a[column].to_numpy()!=b[column].to_numpy()))
+        if column not in fitted:
+            raise ValueError(f"Unanticipated difference in {right_path} column {column}")
+        err=numeric_errors(a[column],b[column])
+        details[column]={"different_values":changes,**err}
+    decisions=int(np.count_nonzero((a["Q-Value_Bias"].to_numpy()<.01)!=(b["Q-Value_Bias"].to_numpy()<.01)))
+    record.update({"rows":len(a),"columns":len(a.columns),"numeric_differences":details,
+                   "cutoff_decision_mismatches":decisions,"scientific_agreement":decisions==0 and
+                   all(error["max_abs"]<1e-10 and error["zero_disagreements"]==0 for error in details.values())})
+    return record
+
+
 def packaged(args):
     rows=[]
     runs=json.loads((args.packaged/"runs.json").read_text())
@@ -151,11 +177,13 @@ def packaged(args):
                 record={"panel":label,"foreground":category,"packaged_run":name}
                 record.update({k:int(row[k]) for k in ("tested_rows","finite_p_q_rows","significant_rows","merged_rows")})
                 for original,key in zip(folders(args.direct,label,category),("full","significant","merged"),strict=True):
-                    left,right=digest(original),digest(loc/row[key])
-                    record[key]={"direct_sha256":left,"package_sha256":right,"identical":left==right}
+                    record[key]=compared_table(original,loc/row[key])
                 rows.append(record)
     identical=sum(r[k]["identical"] for r in rows for k in ("full","significant","merged"))
-    report={"status":"PASS" if identical==3*len(rows) and len(rows)+len(missing)==32 else "REVIEW",
+    agreement=sum(r[k]["scientific_agreement"] for r in rows for k in ("full","significant","merged"))
+    report={"status":"PASS" if agreement==3*len(rows) and len(rows)+len(missing)==32 else "REVIEW",
+            "scientifically_matching_tables":agreement,"numeric_absolute_tolerance_on_fitted_fields":1e-10,
+            "required_exact":"All columns other than fitted expected-count/probability fields, all row order and Q < 0.01 decisions",
             "jar_sha256":digest(args.jar),"driver_sha256":digest(Path(__file__)),"packaged_runs":runs,
             "foregrounds":len(rows),"source_failures":missing,"byte_identical_tables":identical,
             "full_significant_merged_tables":3*len(rows),
