@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "released_scientific_evidence": "0f24c2ae767ca640d648d06b1655d961de802fef",
+  "root": "/tmp/omicsmatic-rtracklift-native-20261210",
+  "removed_top_level": [
+    ".owner",
+    "NATIVE-REFERENCES.json",
+    "NCList.c",
+    "chain.R",
+    "chain_io.c",
+    "direct",
+    "gencode.v19.annotation.gtf.gz",
+    "hg19ToHg38.over.chain.gz",
+    "native_qualify.py",
+    "native_reference.R",
+    "original.log",
+    "packaged",
+    "packaged.log"
+  ],
+  "utc_before": "2026-12-10T22:59:32.378426+00:00",
+  "utc_after": "2026-12-10T22:59:36.810659+00:00",
+  "files": 111,
+  "directories": 32,
+  "symlinks": [],
+  "logical_bytes": 78348897,
+  "allocated_bytes": 78848000,
+  "free_bytes_before": 1098578817024,
+  "free_bytes_after": 1098657652736,
+  "measured_free_bytes_recovered": 78835712,
+  "checks": [
+    "Matched stage identity and exact top-level allowlist",
+    "Two identical recursive device/inode, size, block, mode, link count and mtime snapshots",
+    "No task path in observable process cwd, descriptors, maps or command line",
+    "No nested Git checkouts, filesystem mounts or external hard/symbolic links",
+    "Final output and numerical verifiers matched retained SHA-256 digests",
+    "Only the named Linux numerical stage removed"
+  ],
+  "source_recovery": [
+    {
+      "file": "gencode.v19.annotation.gtf.gz",
+      "source": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.annotation.gtf.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/rtracklayer-liftover/gencode-v19/gencode.v19.annotation.gtf.gz",
+      "generation": "1796941439319965",
+      "bytes": 37991892,
+      "sha256": "9909e8123a40eca090c3f8e501633f7cc65cd6c4adb83b95009745eca3564d70",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/rtracklayer-liftover/gencode-v19/gencode.v19.annotation.gtf.gz#1796941439319965",
+        "gencode.v19.annotation.gtf.gz"
+      ]
+    },
+    {
+      "file": "hg19ToHg38.over.chain.gz",
+      "source": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/rtracklayer/5c0598e500ceb5a7/hg19ToHg38.over.chain.gz",
+      "generation": "1796332739452745",
+      "bytes": 227698,
+      "sha256": "5c0598e500ceb5a78c73086929e8ef993aec309bcafb595139b53d440b125a1d",
+      "complete_generation_readback": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/rtracklayer/5c0598e500ceb5a7/hg19ToHg38.over.chain.gz#1796332739452745",
+        "hg19ToHg38.over.chain.gz"
+      ]
+    }
+  ],
+  "generated_software_and_source_digests": {
+    "NATIVE-REFERENCES.json": "ca0b408dafc63819e17767ef119245136d0b7a690ca186dddbd3d5e8e417a98e",
+    "packaged/NATIVE-QUALIFICATION.json": "49f9886e742e8a6013d12ca699ba525d3d8f80d42a62f9970503c3f0376d2b0d",
+    "native_qualify.py": "ea7e3d58d653a692910bb3cbedd959bc4d216528f8afac8247e4304d1f63c2b1",
+    "native_reference.R": "bb13f71672ad55e22f57fc559279e8b87084d6490ac1e187aeaddfae5be6bfd2",
+    "NCList.c": "aac074e475739bee79df26e99b00ca7db9524a5660c82d517ce43fc0f8786ebe",
+    "chain.R": "a76a0778314b7ff54695721ab101932ceeee3808f8a669e6e389dc651382a96d",
+    "chain_io.c": "eeb703baf4edb48f71f42fac36d72d3ea1415fb9701839519f031c71e6f4ae53"
+  },
+  "catalog_commit": "efa48059b51bb9cfbf301b036339f43d4994e621",
+  "final_qualification_sha256": "49f9886e742e8a6013d12ca699ba525d3d8f80d42a62f9970503c3f0376d2b0d",
+  "main_checkout_before": {
+    "main_status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+    "entries": 310,
+    "registered_worktrees": 7,
+    "root_merge_in_progress": false
+  },
+  "main_checkout_after": {
+    "main_status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+    "entries": 310,
+    "registered_worktrees": 7,
+    "root_merge_in_progress": false
+  },
+  "preservation": "The main checkout's 310 recorded changes and seven registered worktrees are unchanged. The other Linux stages, published study evidence, shared R installations and Git worktrees were outside the deletion scope.",
+  "current_distribution_sha256": "3845a44feebcf7568cbfdf5d60caba842c2cb14797e9e541117b18d3b4c98106",
+  "native_comparison_distribution_sha256": "65b4eb8cfc544b4acb162b273ff24650d749bebf79e74d238e5e5156cc6e60c2",
+  "distribution_equivalence": "WORKFLOW-BUILD.json records all 29,715 other JAR entries identical across the two distributions, including the native range mapper, and repeats the native and original range smoke tests."
+}

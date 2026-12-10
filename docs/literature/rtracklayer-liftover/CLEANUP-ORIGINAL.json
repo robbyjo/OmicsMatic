@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "catalog_commit": "efa48059b51bb9cfbf301b036339f43d4994e621",
+  "root": "/tmp/omicsmatic-rtracklift-original-20261210",
+  "stage_absent": true,
+  "allowlist": [
+    "ORIGINAL-INSTALLER-final.json",
+    "ORIGINAL-INSTALLER-online.json",
+    "ORIGINAL-INSTALLER.json",
+    "ORIGINAL-REFERENCES.json",
+    "archives",
+    "build",
+    "final",
+    "final-all",
+    "final-all.log",
+    "final-gff",
+    "final-gff.log",
+    "lib",
+    "online",
+    "original.R",
+    "pilot",
+    "qualified",
+    "qualify.log",
+    "refs.py",
+    "repinned",
+    "runtime_install.py",
+    "runtime_qualify.py",
+    "runtime_reference.R",
+    "sources",
+    "sources.log",
+    "temp"
+  ],
+  "checked_entries": 1926,
+  "foreign_owners_or_nested_git": 0,
+  "authorized_process_holds": 0,
+  "external_symlinks_unlinked_only": [
+    "build/zlibheaders/lib/libz.so"
+  ],
+  "persistent_runtimes_and_zlib_sha256_unchanged": true,
+  "allocated_bytes": 98299904,
+  "free_before": 1098818879488,
+  "free_after": 1098905649152,
+  "measured_recovered_bytes": 86769664,
+  "started_utc": "2026-12-10T22:58:29.751273+00:00",
+  "completed_utc": "2026-12-10T22:58:31.090454+00:00",
+  "reference_full_generation_readbacks": [
+    {
+      "file": "liftOver_1.26.0.tar.gz",
+      "generation": "1796941489350326",
+      "bytes": 4586562,
+      "sha256": "c62150ea41127dbbe93df2b6ab0da9aad388198563ae523a1b048dcaeab3d4dd",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/liftover-r/liftOver_1.26.0.tar.gz#1796941489350326' 'liftOver_1.26.0.tar.gz'"
+    },
+    {
+      "file": "rtracklayer_1.62.0.tar.gz",
+      "generation": "1796941489830770",
+      "bytes": 4019225,
+      "sha256": "c28217936c81248f2576af8327356324ccf7101b04f3358d049f0a839dd8b0cb",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/liftover-r/rtracklayer_1.62.0.tar.gz#1796941489830770' 'rtracklayer_1.62.0.tar.gz'"
+    },
+    {
+      "file": "rtracklayer_1.72.0.tar.gz",
+      "generation": "1796941490298083",
+      "bytes": 4078053,
+      "sha256": "dd885d8a0fe7fe0805ca73abf5f6523554f59108a578ed3c1db21efa2f5348df",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/liftover-r/rtracklayer_1.72.0.tar.gz#1796941490298083' 'rtracklayer_1.72.0.tar.gz'"
+    },
+    {
+      "file": "zlib-1.3.2-hc0fcb76_4.conda",
+      "generation": "1796941490667958",
+      "bytes": 96826,
+      "sha256": "82cc3327a428ecee3b615b9df2e9ec3574738f2972e7ce27e1852a948bd7adae",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/liftover-r/zlib-1.3.2-hc0fcb76_4.conda#1796941490667958' 'zlib-1.3.2-hc0fcb76_4.conda'"
+    },
+    {
+      "file": "hg19ToHg38.over.chain.gz",
+      "generation": "1796332739452745",
+      "bytes": 227698,
+      "sha256": "5c0598e500ceb5a78c73086929e8ef993aec309bcafb595139b53d440b125a1d",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/rtracklayer/5c0598e500ceb5a7/hg19ToHg38.over.chain.gz#1796332739452745' 'hg19ToHg38.over.chain.gz'"
+    }
+  ],
+  "pinned_evidence": {
+    "ORIGINAL-INSTALLER-online.json": "7e973182a82115ecb646a79c14ea19ad544793ab566a7c8c7ef8de902b6e477c",
+    "ORIGINAL-REFERENCES.json": "a5df5272f774f1fa896452e7ca937e7244cd6afde98006785bf9254da7a685c0",
+    "final-all/ORIGINAL-QUALIFICATION.json": "ee5306b4288d8d43ee5d8f0e9a786f4c4b56dc8c0aceaa3fdc44fa4cd6ea1955",
+    "runtime_install.py": "b1460d58f65ff4cdfd35471ada1a2512886b0c6e406e2e3cdf818adde7b31818",
+    "runtime_qualify.py": "a38fcbfd3a8350ee2d0be64c159c0c9b5bc980d49624dfe294adf8e1ed29e8df",
+    "runtime_reference.R": "370de4d2a25a1c43e4d2cc1cf5565f62f97dee41003882a00fa063a6edeae3f3"
+  },
+  "restore": "Restore the five exact public references from ORIGINAL-REFERENCES.json; install into a new library with tools/literature/rtracklayer_liftover/runtime_install.py and the matching R edition. Recreate the TUBB8/LOC100288778 calibration and controls using runtime_qualify.py. For the separate complete historical vignette use WORKFLOW-ENVIRONMENT.json and workflow-linux64.lock.",
+  "preserved": "System R, existing historical R, the shared ABI library, all other users and stages, original study inputs, GCS objects and project working-tree files were outside the deletion scope.",
+  "workspace_check": "The three independent upstream evidence receipts matched immutable Git tree efa48059b51bb9cfbf301b036339f43d4994e621 and the shared checkout before removal. No merge in progress. Existing unrelated P181-RESULTS.json edit was outside scope."
+}
