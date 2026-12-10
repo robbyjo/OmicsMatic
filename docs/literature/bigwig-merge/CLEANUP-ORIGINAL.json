@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-10T12:30:30.552511+00:00",
+  "published_science": "7cc1ebbe400a6fa737e15180f303c4edfea4ab3e",
+  "scope": "/tmp/omicsmatic-bigwigmerge-original-20261210",
+  "removed_top_level": [
+    "corrected-controls",
+    "current",
+    "deps",
+    "final-controls",
+    "kent-controls.zip",
+    "original-controls",
+    "probe",
+    "probe.py",
+    "restore-web.log",
+    "restored",
+    "restored-web",
+    "runtime_install.py",
+    "runtime_qualify.py",
+    "src-86484624",
+    "src-f8a90405",
+    "v479"
+  ],
+  "removed_entries": 1988,
+  "symlinks_unlinked_without_following": [],
+  "allocated_bytes": 217632768,
+  "free_before_bytes": 1115116556288,
+  "free_after_bytes": 1115334180864,
+  "measured_free_change_bytes": 217624576,
+  "measurement_note": "System-wide /tmp filesystem; other human alignment jobs may write during the measurement.",
+  "checks": [
+    "Each path belonged to the active account on the same filesystem inside the named stage.",
+    "The original stage contained downloaded tools, source listings and generated fixtures only; there were no nested repositories.",
+    "The full pinned software bundle readback matched its checksum. The guide, reference manifest, final numerical receipt and both replay scripts matched published main.",
+    "No live process for the account referenced the stage in its command line, memory maps, directory, executable, or descriptors.",
+    "The shared project JAR and all other work areas were excluded. No Windows build was created by this lane."
+  ],
+  "recovery": "Restore kent-controls.zip from the exact generation in ORIGINAL-REFERENCES.json and run runtime_install.py and runtime_qualify.py at the published commit."
+}

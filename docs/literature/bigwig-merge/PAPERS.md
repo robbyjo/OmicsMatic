@@ -38,3 +38,5 @@ python3 "$tools/study_qualify.py" compare "$STAGE" --jar "$JAR" --jar-sha256 "$J
 ```
 
 **If a prerequisite is missing or a checksum differs**, restore the pinned files and rerun in a fresh writable output directory. The benchmark fails if an original or Java command fails, paired input lengths differ, complete outputs differ or the independent source checks fail. [Original controls and installation](ORIGINAL.md) · [Build and tests](BUILD-FINAL.json) · [Original control results](ORIGINAL-QUALIFICATION.json)
+
+After qualification and catalog publication, cleanup recovered **8,364,691,456 bytes (7.79 GiB)** of measured free space. The Linux measurements were taken sequentially on a shared filesystem. Six reusable study inputs and the original software bundle have generation-specific restore instructions. Active human analyses and shared runtimes were preserved. [Local build cleanup](CLEANUP-BUILD.json) · [Study file cleanup](CLEANUP-STUDY.json) · [Original runtime cleanup](CLEANUP-ORIGINAL.json)
