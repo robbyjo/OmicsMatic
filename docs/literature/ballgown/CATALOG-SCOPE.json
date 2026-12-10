@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "study": "ebda7597ce765d23fd1ecce670dbbd94aa18007d",
+  "jar_sha256": "7d3a141407692ff2774afa6ace87193740431833065d66dbf9b2d56d3532dcbd",
+  "evidence_sha256": {
+    "docs/literature/ballgown/BUILD-QUALIFICATION.json": "506c96edd880d6b9d5cc864e1244cc312188ed8215169f475c35fa7a87f3623e",
+    "docs/literature/ballgown/NATIVE-QUALIFICATION.json": "90dec51d3bfe6601fd11ed5217d779846a20314bbe8b364ab66ffb6d4bc6dc32",
+    "docs/literature/ballgown/ORIGINAL-2.36.0.json": "7fe6ae1af86cc4c7016a60bafd5ec8a2f3d1ec2597a7d1a97df2254f9d29c50a",
+    "docs/literature/ballgown/ORIGINAL-2.46.0.json": "885dbfa4eef5230123365cd104507dd882f6a921c397c47d1b4e6e267817026e",
+    "docs/literature/ballgown/ORIGINAL-INSTALLER.json": "819a4c075703c762f36ad33bcece96a5d659717b57acbac57f23aaa506d67835",
+    "docs/literature/ballgown/ORIGINAL-REFERENCES.json": "07654bc8625dacaadf91d30d7afba12952d5a31db38235fe4ae32240ce8b0d09",
+    "docs/literature/ballgown/P223-INDEX.json": "80fa4f906bf43b32470b7218c67edac8f4976d6317d9241360be7279e57e80f8",
+    "docs/literature/ballgown/P223-READS.json": "b3a9531d342c0aa246d3b000425ce2a8f589cb45d8e1aed5815993b345e9a3b8",
+    "docs/literature/ballgown/STUDY-HISTORICAL.json": "45d7476366bd1bccb259aeda5353e812cc4db5c53d156adcb1ca838b4bb1c150",
+    "docs/literature/ballgown/STUDY-PUBLISHED.json": "76c9b9c4b216f5b6f7b7bb3111ad1e33b505a0e6052e0f51985fd764a5b37f17",
+    "docs/literature/ballgown/STUDY-QUALIFICATION.json": "fc716be4c36e4aae815b2665aac594f3e7639e11603c7054b136ebb9aae94074",
+    "docs/literature/ballgown/STUDY-REFERENCES.json": "1f5d1cfba1f00a2055f805cf46f6b061aa7c9dffda20af546c36f44eb036ee2d",
+    "docs/literature/ballgown/STUDY-SOURCE-ROLES.json": "e6b5e13e602622f4e335f2adb880f0a49f12ed5c6e7797fc13d0400a2be3fff9"
+  },
+  "study_summary": "All 13 expression measurements agreed with Ballgown 2.36.0 and 2.46.0 on 2,089,488 values from the first 250,000 read pairs in each of 16 public P223 libraries. Reads aligned to GRCh38 and quantification used chromosome 22. Six independent reference-RNA libraries reproduced six archived differential-expression tables. P223 used edgeR for differential expression.",
+  "validated_runtime_versions": [
+    "2.36.0",
+    "2.46.0"
+  ],
+  "paper_reported_version": null,
+  "study_matrix_cells": 2089488,
+  "study_libraries": 16,
+  "study_pairs": 4000000,
+  "study_primary_fastq_mates_verified": 8000000,
+  "study_chromosome22_alignments": 120738,
+  "reference_rna_samples": 6,
+  "reference_rna_matrix_cells": 736476,
+  "archived_model_tables": 6,
+  "published_salmon_tpm_comparisons": 443648,
+  "study_differential_expression_reproduced": false,
+  "previous_catalog": "e8cb4479018187f42f065aacf29cbd565248aef6",
+  "counts": {
+    "papers": 250,
+    "named_labels": 601,
+    "provider_definitions": 642,
+    "observations": 3077,
+    "reviewed_uses": 3077,
+    "pending_uses": 0,
+    "scoped_families": 422,
+    "native": 171,
+    "upstream": 251,
+    "missing_labels": 156,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P223"
+  ],
+  "applied_labels": [
+    "ballgown"
+  ],
+  "new_observations": 0,
+  "previous_status": "missing",
+  "native_commands": [
+    "ballgown expression"
+  ],
+  "upstream_commands": [
+    "ballgown expression-original",
+    "ballgown stattest-original"
+  ],
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "required_actions": "Supply matched feature tables from the same annotation for every sample. Use the feature's supported measurement. Gene FPKM requires transcript lengths and the union of exons within a gene. For SKIP3, configure R and install Ballgown in its library. For FAIL2, inspect WARNINGS.md and correct the indicated input.",
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 144
+  }
+}

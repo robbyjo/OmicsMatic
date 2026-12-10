@@ -41872,20 +41872,48 @@
     "name": "Ballgown",
     "pattern": "(?<![A-Za-z0-9_])(?:Ballgown)(?![A-Za-z0-9_])",
     "role": "Transcript expression analysis with assembled RNA transcripts",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BallgownCli.java",
+    "coverage_note": "Read StringTie Ballgown expression tables by sample and feature. Export transcript, gene, exon or intron expression. The R adapter also runs the original package's differential expression test with supplied sample phenotypes.",
     "paper_count": 1,
     "papers": [
       "P223"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BallgownCli.java",
+    "implementation_scope": "Read StringTie Ballgown expression tables by sample and feature. Export transcript, gene, exon or intron expression. The R adapter also runs the original package's differential expression test with supplied sample phenotypes.",
+    "validation_note": "Supply matched feature tables from the same annotation for every sample. Use the feature's supported measurement. Gene FPKM requires transcript lengths and the union of exons within a gene. For SKIP3, configure R and install Ballgown in its library. For FAIL2, inspect WARNINGS.md and correct the indicated input.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "superseded_coverage_notes": [
+      "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending."
+    ],
+    "native_commands": [
+      "ballgown expression"
+    ],
+    "upstream_commands": [
+      "ballgown expression-original",
+      "ballgown stattest-original"
+    ],
+    "public_commands": [
+      "ballgown expression",
+      "ballgown expression-original",
+      "ballgown stattest-original"
+    ],
+    "current_qualification": "docs/literature/ballgown/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/ballgown/PAPERS.md",
+    "paper_role_coverage": {
+      "P223": "The authors named Ballgown in the HISAT2–StringTie–Ballgown workflow for short-read RNA-seq against GRCh38. They attributed read counts to Salmon and differential expression to edgeR. They did not specify a separate Ballgown test."
+    },
+    "source_roles_reviewed": 1,
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "study_validation_note": "All 13 expression measurements agreed with Ballgown 2.36.0 and 2.46.0 on 2,089,488 values from the first 250,000 read pairs in each of 16 public P223 libraries. Reads aligned to GRCh38 and quantification used chromosome 22. Six independent reference-RNA libraries reproduced six archived differential-expression tables. P223 used edgeR for differential expression.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "seqinr",

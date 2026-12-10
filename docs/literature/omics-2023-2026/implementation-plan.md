@@ -1,3 +1,17 @@
+# Ballgown transcript expression in P223
+
+250 papers · 601 named tools · 422 validated families (171 native, 251 upstream) · 3,077 reviewed observations · 0 pending · 156 missing labels.
+
+The authors named Ballgown in the HISAT2–StringTie–Ballgown workflow for short-read RNA-seq against GRCh38. They attributed read counts to Salmon and differential expression to edgeR. They did not specify a separate Ballgown test. All 13 expression measurements agreed with Ballgown 2.36.0 and 2.46.0 on 2,089,488 values from the first 250,000 read pairs in each of 16 public P223 libraries. Reads aligned to GRCh38 and quantification used chromosome 22. Six independent reference-RNA libraries reproduced six archived differential-expression tables. P223 used edgeR for differential expression.
+
+**Warnings and required actions**
+
+Supply matched feature tables from the same annotation for every sample. Use the feature's supported measurement. Gene FPKM requires transcript lengths and the union of exons within a gene. For SKIP3, configure R and install Ballgown in its library. For FAIL2, inspect WARNINGS.md and correct the indicated input.
+
+[Command and comparison results](../../literature/ballgown/PAPERS.md)
+
+---
+
 # P227 human transcript annotation and cache verification
 
 250 papers · 601 named tools · 421 validated families (170 native, 251 upstream) · 3,077 reviewed observations · 0 pending · 157 missing labels.
@@ -4246,7 +4260,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | AutoDock Vina | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | Avocado | 1 | missing | Reusing published imputed tracks is distinct from running Avocado or recreating its model. |
 | Bakta | 1 | missing | A tested implementation of this paper's workflow remains pending. |
-| Ballgown | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
+| Ballgown | 1 | native-subset-validated | Read StringTie Ballgown expression tables by sample and feature. Export transcript, gene, exon or intron expression. The R adapter also runs the original package's differential expression test with supplied sample phenotypes. |
 | BAMscale | 1 | native-subset-validated | Java writes single-end strand-specific RPM BigWigs using the deposited author convention or the BAMscale 0.0.9 convention. The original 0.0.9 adapter generates positive, negative and log2 tracks with the tested scaling modes. |
 | BAMTools | 1 | missing | Related SAM/BAM operations exist through other programs; actual BAMTools integration and published-version compatibility remain missing. |
 | barrnap | 1 | missing | A tested implementation of this paper's workflow remains pending. |
