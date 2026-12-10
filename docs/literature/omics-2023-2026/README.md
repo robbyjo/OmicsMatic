@@ -1,3 +1,17 @@
+# Electronic health record phenotypes for human GWAS in P147
+
+250 papers · 602 named tools · 427 validated families (176 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 152 missing labels.
+
+P147 used LTPI v1.0 to estimate genetic liability from related phenotypes, evaluated prediction in eMERGE and used liability in REGENIE 3.2.2 GWAS of nine UK Biobank diseases. Five publicly released disease pairs provided 36,812,335 allele-matched variant comparisons. All 619 Figure 6 entries matched the released significance and effect direction. Standardized effects agreed in 611 held-out rows across eight calibration groups. The source figure reports the bootstrap standard deviation of R² alongside its slopes. The original individual-level liability scores and UK Biobank LD needed for independent locus counts were unavailable.
+
+**Warnings and required actions**
+
+Provide matching phenotype headers, prevalence and labelled covariance columns in the study's trait order. Check the target, sample identifiers, missing traits and covariance conditioning in WARNINGS.md. Repeated covariance eigenvalues changed scores by up to 0.345 in one numerical control. Use quantitative-original when reproducing the original numerical routine. The published binary shrinkage branch can fail with a missing function. Read the upstream log. For SKIP3, restore the missing input or install the pinned LTPI runtime. For FAIL2, correct the named input, target or covariance and retry in a fresh directory.
+
+[Command and comparison results](../../literature/ltpi/PAPERS.md)
+
+---
+
 # Single-nucleus expression imputation in P062
 
 250 papers · 602 named tools · 426 validated families (175 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 153 missing labels.

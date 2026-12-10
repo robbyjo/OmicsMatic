@@ -1,3 +1,17 @@
+# Electronic health record phenotypes for human GWAS in P147
+
+250 papers · 602 named tools · 427 validated families (176 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 152 missing labels.
+
+P147 used LTPI v1.0 to estimate genetic liability from related phenotypes, evaluated prediction in eMERGE and used liability in REGENIE 3.2.2 GWAS of nine UK Biobank diseases. Five publicly released disease pairs provided 36,812,335 allele-matched variant comparisons. All 619 Figure 6 entries matched the released significance and effect direction. Standardized effects agreed in 611 held-out rows across eight calibration groups. The source figure reports the bootstrap standard deviation of R² alongside its slopes. The original individual-level liability scores and UK Biobank LD needed for independent locus counts were unavailable.
+
+**Warnings and required actions**
+
+Provide matching phenotype headers, prevalence and labelled covariance columns in the study's trait order. Check the target, sample identifiers, missing traits and covariance conditioning in WARNINGS.md. Repeated covariance eigenvalues changed scores by up to 0.345 in one numerical control. Use quantitative-original when reproducing the original numerical routine. The published binary shrinkage branch can fail with a missing function. Read the upstream log. For SKIP3, restore the missing input or install the pinned LTPI runtime. For FAIL2, correct the named input, target or covariance and retry in a fresh directory.
+
+[Command and comparison results](../../literature/ltpi/PAPERS.md)
+
+---
+
 # Single-nucleus expression imputation in P062
 
 250 papers · 602 named tools · 426 validated families (175 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 153 missing labels.
@@ -4428,7 +4442,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | liftOver R workflow (rtracklayer interface) | 1 | missing | Named workflow is distinct from the UCSC executable and from the general rtracklayer package. Primary paper/citation identifies the R interface; versions remain explicit. |
 | LoupeR | 1 | missing | Loupe file creation. Original software comparison pending. |
 | LS-GKM | 1 | missing | LS-GKM training/prediction and deltaSVM sequence-scoring workflows remain missing. |
-| LTPI | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
+| LTPI | 1 | native-subset-validated | Estimate genetic liability from binary phenotype patterns using the published LTPI 1.0 engine. Update liabilities using quantitative traits and select auxiliary traits in native Java or upstream Python. Run the separate rank-based inverse normal utility with the source tie conventions. |
 | LUSH-DNASeq-pipeline | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
 | MACS iQ View | 1 | missing | Distinct imaging software; not the R iq protein-aggregation package. Exact licensed runtime and workflow remain pending. |
 | MAGIC | 1 | native-subset-validated | Build an adaptive or unweighted cell graph, diffuse normalized expression and plot selected gene distributions by a cell annotation. Run the original magic-impute 3.0.0 for its own graph and solvers. |

@@ -68417,12 +68417,21 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "6ce01a6649fbd01683e64a254710bd6df06f673ba0f415d4a6ddbe1f004f8b1e",
-        "use_summary": "LTPI estimated posterior genetic liability from electronic health record phenotypes. The authors evaluated chronic kidney disease prediction in eMERGE and used LTPI scores as phenotypes for nine UK Biobank disease GWAS, selecting up to 30 binary and 20 quantitative traits. REGENIE performed the association tests.",
+        "use_summary": "P147 used LTPI v1.0 to estimate genetic liability from related phenotypes, evaluated prediction in eMERGE and used liability in REGENIE 3.2.2 GWAS of nine UK Biobank diseases.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597826/ (section: Methods / Comprehensive analysis framework using the UKBB / LTPI score construction)",
-        "implementation_scope_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+        "implementation_scope_note": "Estimate genetic liability from binary phenotype patterns using the published LTPI 1.0 engine. Update liabilities using quantitative traits and select auxiliary traits in native Java or upstream Python. Run the separate rank-based inverse normal utility with the source tie conventions. Five publicly released disease pairs provided 36,812,335 allele-matched variant comparisons. All 619 Figure 6 entries matched the released significance and effect direction. Standardized effects agreed in 611 held-out rows across eight calibration groups. The source figure reports the bootstrap standard deviation of R² alongside its slopes. The original individual-level liability scores and UK Biobank LD needed for independent locus counts were unavailable.",
         "source_role_qualification": {
           "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
           "attribution": "individually reviewed primary study"
+        },
+        "superseded_use_summary": "LTPI estimated posterior genetic liability from electronic health record phenotypes. The authors evaluated chronic kidney disease prediction in eMERGE and used LTPI scores as phenotypes for nine UK Biobank disease GWAS, selecting up to 30 binary and 20 quantitative traits. REGENIE performed the association tests.",
+        "superseded_implementation_scope_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+        "ltpi_qualification": "docs/literature/ltpi/CATALOG-SCOPE.json",
+        "version_reported": "1.0",
+        "version_evidence": {
+          "section": "Code availability",
+          "source": "PMC12597826",
+          "sha256": "f98464006e559d724dbfff6dc5a0d7394891f1caa4f699203af8ec49b9920b45"
         }
       },
       {

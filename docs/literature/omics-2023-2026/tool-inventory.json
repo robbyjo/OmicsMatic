@@ -40960,19 +40960,52 @@
     "name": "LTPI",
     "pattern": "(?<![A-Za-z0-9_])(?:LTPI)(?![A-Za-z0-9_])",
     "role": "Liability-threshold phenotype imputation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/LtpiCli.java",
+    "coverage_note": "Estimate genetic liability from binary phenotype patterns using the published LTPI 1.0 engine. Update liabilities using quantitative traits and select auxiliary traits in native Java or upstream Python. Run the separate rank-based inverse normal utility with the source tie conventions.",
     "paper_count": 1,
     "papers": [
       "P147"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/LtpiCli.java",
+    "implementation_scope": "Estimate genetic liability from binary phenotype patterns using the published LTPI 1.0 engine. Update liabilities using quantitative traits and select auxiliary traits in native Java or upstream Python. Run the separate rank-based inverse normal utility with the source tie conventions.",
+    "validation_note": "Provide matching phenotype headers, prevalence and labelled covariance columns in the study's trait order. Check the target, sample identifiers, missing traits and covariance conditioning in WARNINGS.md. Repeated covariance eigenvalues changed scores by up to 0.345 in one numerical control. Use quantitative-original when reproducing the original numerical routine. The published binary shrinkage branch can fail with a missing function. Read the upstream log. For SKIP3, restore the missing input or install the pinned LTPI runtime. For FAIL2, correct the named input, target or covariance and retry in a fresh directory.",
     "source_role_qualification": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 1
+    "source_roles_reviewed": 1,
+    "superseded_coverage_notes": [
+      "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending."
+    ],
+    "native_commands": [
+      "ltpi quantitative",
+      "ltpi select",
+      "ltpi rank-int"
+    ],
+    "upstream_commands": [
+      "ltpi binary-original",
+      "ltpi quantitative-original",
+      "ltpi select-original"
+    ],
+    "public_commands": [
+      "ltpi quantitative",
+      "ltpi select",
+      "ltpi rank-int",
+      "ltpi binary-original",
+      "ltpi quantitative-original",
+      "ltpi select-original"
+    ],
+    "current_qualification": "docs/literature/ltpi/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/ltpi/PAPERS.md",
+    "paper_role_coverage": {
+      "P147": "P147 used LTPI v1.0 to estimate genetic liability from related phenotypes, evaluated prediction in eMERGE and used liability in REGENIE 3.2.2 GWAS of nine UK Biobank diseases."
+    },
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "study_validation_note": "Five publicly released disease pairs provided 36,812,335 allele-matched variant comparisons. All 619 Figure 6 entries matched the released significance and effect direction. Standardized effects agreed in 611 held-out rows across eight calibration groups. The source figure reports the bootstrap standard deviation of R² alongside its slopes. The original individual-level liability scores and UK Biobank LD needed for independent locus counts were unavailable.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "sce2g",

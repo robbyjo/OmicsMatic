@@ -1,3 +1,17 @@
+# Electronic health record phenotypes for human GWAS in P147
+
+250 papers · 602 named tools · 427 validated families (176 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 152 missing labels.
+
+P147 used LTPI v1.0 to estimate genetic liability from related phenotypes, evaluated prediction in eMERGE and used liability in REGENIE 3.2.2 GWAS of nine UK Biobank diseases. Five publicly released disease pairs provided 36,812,335 allele-matched variant comparisons. All 619 Figure 6 entries matched the released significance and effect direction. Standardized effects agreed in 611 held-out rows across eight calibration groups. The source figure reports the bootstrap standard deviation of R² alongside its slopes. The original individual-level liability scores and UK Biobank LD needed for independent locus counts were unavailable.
+
+**Warnings and required actions**
+
+Provide matching phenotype headers, prevalence and labelled covariance columns in the study's trait order. Check the target, sample identifiers, missing traits and covariance conditioning in WARNINGS.md. Repeated covariance eigenvalues changed scores by up to 0.345 in one numerical control. Use quantitative-original when reproducing the original numerical routine. The published binary shrinkage branch can fail with a missing function. Read the upstream log. For SKIP3, restore the missing input or install the pinned LTPI runtime. For FAIL2, correct the named input, target or covariance and retry in a fresh directory.
+
+[Command and comparison results](../../literature/ltpi/PAPERS.md)
+
+---
+
 # Single-nucleus expression imputation in P062
 
 250 papers · 602 named tools · 426 validated families (175 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 153 missing labels.
@@ -7257,7 +7271,7 @@ Nature Genetics · 2025-11-03 · [DOI](https://doi.org/10.1038/s41588-025-02370-
 | --- | --- | --- |
 | AutoComplete | Described AutoComplete as a nonlinear imputation approach. The study selected SoftImpute for its empirical comparison with LTPI. | Methods / Missing value handling in EHR data |
 | LDSC | Derived LDSC trait covariance matrices from PheWeb summaries for LTPI trait selection and used genetic-covariance intercepts to build environmental-correlation inputs. | Methods / Optimizing trait selection for covariance estimation in ATSA |
-| LTPI | LTPI estimated posterior genetic liability from electronic health record phenotypes. The authors evaluated chronic kidney disease prediction in eMERGE and used LTPI scores as phenotypes for nine UK Biobank disease GWAS, selecting up to 30 binary and 20 quantitative traits. REGENIE performed the association tests. | Methods / Comprehensive analysis framework using the UKBB / LTPI score construction |
+| LTPI | P147 used LTPI v1.0 to estimate genetic liability from related phenotypes, evaluated prediction in eMERGE and used liability in REGENIE 3.2.2 GWAS of nine UK Biobank diseases. | Methods / Comprehensive analysis framework using the UKBB / LTPI score construction |
 | PheWAS R package | The authors used PheCode Map 1.2 in the PheWAS R library to derive 1,866 binary phenotypes from ICD-9 and ICD-10 entries for 42,823 European participants aged 20–80 in eMERGE-III. | Results / Applications to eMERGE |
 | PLINK | Performs European autosomal genotype/sample QC before REGENIE GWAS, excluding HLA and applying frequency/count and missingness criteria. | Methods / GWAS association tests |
 | PRSice | Constructed PRSice version 2 scores from LTPI, LTFH, GWAS and SoftImpute analyses in tenfold 90/10 splits, then evaluated target and nontarget prediction and PRS pleiotropy. | Methods / Estimate PRSpleiotropy |
