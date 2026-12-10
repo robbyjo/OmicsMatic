@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "publication": "1e128bf97b94a608fa2f7635ac2e5550d9d19fab",
+  "stage": "/tmp/omicsmatic-bamscale-study-20261210",
+  "removed": {
+    "first250k": {
+      "regular_files": 19,
+      "logical_file_bytes": 204442530,
+      "allocated_bytes": 204480512
+    },
+    "pilot-qualified": {
+      "regular_files": 11,
+      "logical_file_bytes": 6582551,
+      "allocated_bytes": 6619136
+    },
+    "first250k-prepare.log": {
+      "regular_files": 1,
+      "logical_file_bytes": 63,
+      "allocated_bytes": 4096
+    },
+    "pilot-qualified.log": {
+      "regular_files": 1,
+      "logical_file_bytes": 71,
+      "allocated_bytes": 4096
+    },
+    "whole/SRR39990697.fastq": {
+      "regular_files": 1,
+      "logical_file_bytes": 16998335586,
+      "allocated_bytes": 16998342656
+    },
+    "inputs/SRR39990697.sra": {
+      "regular_files": 1,
+      "logical_file_bytes": 1512409316,
+      "allocated_bytes": 1512415232
+    },
+    "inputs/bowtie2.zip": {
+      "regular_files": 1,
+      "logical_file_bytes": 26413746,
+      "allocated_bytes": 26415104
+    },
+    "inputs/trimmomatic.zip": {
+      "regular_files": 1,
+      "logical_file_bytes": 133577,
+      "allocated_bytes": 135168
+    }
+  },
+  "retained_due_to_active_ownership": {},
+  "regular_files_removed": 36,
+  "logical_bytes_removed": 18748317440,
+  "free_bytes_before": 1100942356480,
+  "free_bytes_after": 1119274008576,
+  "free_bytes_change": 18331652096,
+  "measurement_utc": [
+    "2026-12-10T11:53:35.365051+00:00",
+    "2026-12-10T11:56:39.567496+00:00"
+  ],
+  "measurement_scope": "Shared filesystem during full-library alignment and other live jobs.",
+  "GCS_recovery": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bamscale/P011-v1/trimmomatic.zip#1796902385000518",
+      "bytes": 133577,
+      "sha256": "2f7a5de11416899e5b38d3131019bc655946f770f9b7df5355d6a36acbcc488c",
+      "generation_size_and_crc32c_rechecked": true,
+      "complete_generation_readback_on_publication": true
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bamscale/P011-v1/bowtie2.zip#1796902421070252",
+      "bytes": 26413746,
+      "sha256": "13844d1aab4801eafea5d9c5fb722bd4cabc69432ef1c504f6e71d1424f91142",
+      "generation_size_and_crc32c_rechecked": true,
+      "complete_generation_readback_on_publication": true
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bamscale/P011-v1/SRR39990697.sra#1796902518114917",
+      "bytes": 1512409316,
+      "sha256": "bb0b9dc7e33ba24b9cf7d4f0a660bf7298c267e239884f61c564324d69ac371c",
+      "generation_size_and_crc32c_rechecked": true,
+      "complete_generation_readback_on_publication": true
+    }
+  ],
+  "replay": "tools/literature/bamscale/study_preprocess.py; tools/literature/bamscale/study_qualify.py",
+  "published_receipts": {
+    "STUDY-PREPROCESS-250K": "2d57134a098df26e689f83683a975ff9c4b72eadbc87cf4d7343602e1aa694a5",
+    "STUDY-QUALIFICATION": "2c41908fd10768ccf684474f7024bc37688fb9ca2dcfe745c0e6214a5e9f6e28",
+    "STUDY-WHOLE-TRIM": "84986711534c94af7cd8a29a6fd4a21b8b372542f00c65fd278483612a91846a",
+    "STUDY-REFERENCES": "6f50225284e01a64e74ccf7604d655a23e06e12ee627e5a36a63a44f7695e7d2"
+  },
+  "preservation": {
+    "non_target_entries": "All other files and job processes preserved. Full trimmed FASTQ, aligning BAM, JAR, published source metadata, tool copies, blacklist and dictionary retained.",
+    "open_fd_maps_cwd_and_argv_checked_for_each_target": true,
+    "two_stable_target_snapshots": true,
+    "same_live_work_input_inodes_before_after": true,
+    "whole_raw_sha256": "5c9ec9383e7bfd1fac40901c8f0df1d43d5129f2d77126eecbd678a4eb790a74",
+    "pilot_raw_exact_whole_prefix": true,
+    "published_pilot_bam_bed_fastq_BigWig_hashes_match": true,
+    "both_normalized_bedGraph_signal_hashes_match": true
+  }
+}

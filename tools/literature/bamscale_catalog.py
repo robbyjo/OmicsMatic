@@ -213,7 +213,7 @@ def handover(raw):
         blocks[1]=blocks[1].replace(old,new,1)
     i=next(i for i,t in enumerate(blocks) if t.startswith("**Next feasible cell-line priority is BAMscale"))
     marker="BCLConvert (three studies)";require(marker in blocks[i],"Existing priority queue changed")
-    blocks[i]="**Remaining software priorities.** "+blocks[i][blocks[i].index(marker):]
+    blocks[i]='**Remaining software priorities.** UCSC bigWigMerge is the next accessible track utility. P113 names it and deposits 22 EU-seq bigWigs for an independent comparison. The next statistical priority is the univariate MAPIT marginal-epistasis test used by P242. The mvMAPIT package supplies public validation data. [P113 tracks](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262520) · [P242](https://pmc.ncbi.nlm.nih.gov/articles/PMC12461027/) · [mvMAPIT](https://cran.r-project.org/package=mvMAPIT)\n\n'+blocks[i][blocks[i].index(marker):]
     entries=[ROLE+" "+DETAIL+" [Methods and study scope](bamscale/PAPERS.md)",
              QUAL+" [Scientific comparisons](bamscale/PAPERS.md)",ACTION+" [Original runtime](bamscale/ORIGINAL.md)"]
     return "\n\n".join(blocks[:2]+entries+blocks[2:]).encode()
