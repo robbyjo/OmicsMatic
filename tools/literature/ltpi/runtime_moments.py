@@ -36,7 +36,14 @@ def main():
     for idx,cmd in enumerate(commands):
         with (o/f"run-{idx}.log").open("wb") as f:
             subprocess.run(list(map(str,cmd)),check=True,stdout=f,stderr=f,timeout=180)
+    alternative=list(commands[0])
+    alternative[alternative.index("--nsample")+1]="47000"
+    alternative[-1]=o/"direct-alternate"
+    with (o/"direct-alternate.log").open("wb") as f:
+        subprocess.run(list(map(str,alternative)),check=True,stdout=f,stderr=f,timeout=180)
     original=(o/"direct.config_summary").read_bytes()
+    if original!=(o/"direct-alternate.config_summary").read_bytes():
+        raise ValueError("Original single-trait control changed with --nsample")
     if original!=(o/"packaged/result.config_summary").read_bytes():
         raise ValueError("Seeded original and packaged single-trait estimates differ")
     cutoff=norm.ppf(1-prev)
@@ -59,7 +66,7 @@ def main():
     if set(outcomes)!={"0","1","X"}:
         raise ValueError("Single-trait configuration coverage")
     report=dict(status="PASS",jar_sha256=hashlib.sha256(j.read_bytes()).hexdigest(),seed=seed,
-                source_config_payload_identical=True,source_nsample_argument=31,actual_draws_per_configuration=1000000,
+                source_config_payload_identical=True,source_nsample_arguments=[31,47000],nsample_invariant=True,actual_draws_per_configuration=1000000,
                 target=target,prevalence=prev,h2=h2,absolute_tolerance=0.02,configurations=outcomes,
                 statistic="G_SE in this source branch is the standard deviation of genetic liability conditional on status.")
     (o/"ORIGINAL-MOMENTS.json").write_text(json.dumps(report,indent=2)+"\n")

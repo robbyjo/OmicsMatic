@@ -23,7 +23,7 @@ java -jar omicsmatic.jar ltpi rank-int --input example/qinput.txt \
   --column trait_D --ties average --out transformed
 ~~~
 
-The standalone rank utility keeps input row order and excludes missing values from the ranks. Its default assigns tied values ordinal ranks after a NumPy-compatible permutation with seed 123. `--ties average` gives tied observations the same score. A nondefault plotting-position constant can give infinite scores at the bounds of the normal distribution. The fitted model’s `--rint` option follows that model’s own scoring code. [Rank comparison script](../../../tools/literature/ltpi/check_rank.py)
+The standalone rank utility keeps input row order and excludes missing values from the ranks. Its default assigns tied values ordinal ranks after a NumPy-compatible permutation with seed 123. `--ties average` gives tied observations the same score. A nondefault plotting-position constant can give infinite scores at the bounds of the normal distribution. The fitted model’s `--rint` option follows that model’s own scoring code. The final executable matched all 8,054 row comparisons across 24 input and tie-mode checks to within 1.34 × 10⁻¹⁵. [Numerical results](RANK-QUALIFICATION.json) · [Rank comparison script](../../../tools/literature/ltpi/check_rank.py)
 
 **Repeated covariance eigenvalues can change the quantitative result.** If Java warns about repeated eigenvalues within a connected covariance block, use `ltpi quantitative-original` to compare with the authors’ release. Java uses an orthogonal eigensystem for symmetric covariance. The original numerical routine can reconstruct a different covariance in this case. [Native checks](NATIVE.md)
 
