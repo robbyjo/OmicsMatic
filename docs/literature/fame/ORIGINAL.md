@@ -46,3 +46,5 @@ python3 tools/literature/fame/runtime_install.py --archive FAME-v1.0.0.zip --ver
 ```
 
 The full archive and member sizes, digests, source pins and license are in [ORIGINAL-REFERENCES.json](ORIGINAL-REFERENCES.json). The installed binaries and smoke test estimates are in [ORIGINAL-INSTALLER.json](ORIGINAL-INSTALLER.json). The comparative harness uses a process-specific test clock to compare every printed VC and SE from direct and packaged fits under the same probes. Its separate ordinary-clock run uses the upstream default. [Qualification driver](../../../tools/literature/fame/runtime_qualify.py)
+
+All 14 controlled fits produced byte-identical original and packaged variance tables, covering 52 estimates and 52 SEs. The authored single-bin example yielded a GxG estimate of −0.00139 (SE 0.0132189). Its two-bin example yielded −0.00230333 (SE 0.00937711). These checks used identical random probes and included reordered phenotypes, adjusted models and alternate interaction bins. [Final scientific receipt](ORIGINAL-QUALIFICATION.json)

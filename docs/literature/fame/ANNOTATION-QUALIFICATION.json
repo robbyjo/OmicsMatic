@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "jar_sha256": "0ff421284371003d5a9827d84bdf706b330d37d40369528dff5a4dc7b12e6d9b",
+  "upstream_commit": "cfdd03f241400ff9dc045370540204013d65fb99",
+  "input_sha256": {
+    "small.bim": "5b32ecb5db1691339ca06677364a80f425967f7b491fd145fbf58bc8b067a36a",
+    "single-bin/single.annot.small.txt": "dbb69026acb9634442dd41c4db43e0a09c0102915d69f832384ee08e880e12f0",
+    "multi-bin/multi-annot.txt": "bf64286e8a4c827e61a45bfabd7b3b2d68a71946dfe8c2656c3cc947fb32e53a"
+  },
+  "cases": {
+    "single-keyed": {
+      "rows": 100,
+      "bin_counts": {
+        "0": 100
+      },
+      "source": "single-bin/single.annot.small.txt",
+      "annotations_sha256": "dbb69026acb9634442dd41c4db43e0a09c0102915d69f832384ee08e880e12f0",
+      "byte_identical": true
+    },
+    "single-default": {
+      "rows": 100,
+      "bin_counts": {
+        "0": 100
+      },
+      "source": "single-bin/single.annot.small.txt",
+      "annotations_sha256": "dbb69026acb9634442dd41c4db43e0a09c0102915d69f832384ee08e880e12f0",
+      "byte_identical": true
+    },
+    "multi-keyed": {
+      "rows": 100,
+      "bin_counts": {
+        "0": 50,
+        "1": 50
+      },
+      "source": "multi-bin/multi-annot.txt",
+      "annotations_sha256": "bf64286e8a4c827e61a45bfabd7b3b2d68a71946dfe8c2656c3cc947fb32e53a",
+      "byte_identical": true
+    }
+  },
+  "validator_sha256": "cee6b9caa22e84941bd27017a91db2cb4c599e0cdcde29ec95a094b1cd200969"
+}
