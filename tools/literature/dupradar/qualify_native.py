@@ -109,10 +109,19 @@ def main():
                 for u,v in zip(ep,ap):
                     assert u["ID"] == v["ID"] and int(float(u["input_row"])) == int(v["input_row"])
                     prob_error = max(prob_error, *(compare(u[k],v[k]) for k in ("log10_RPK","dupRate","fitted")))
-                # Separation yields a large, nonconverged iterate; compare to a relative tolerance.
-                assert error < (1e-6 if a["converged"] == "false" else 1e-9), (name,error)
+                # All-zero/all-one data have no finite ML intercept. Independent QR implementations can
+                # give different numerical coefficient directions even when fitted means and deviance agree.
+                # Preserve that discrepancy and validate the boundary, rather than treating the iterate as an MLE.
+                constant_boundary = name.endswith("-duplicates") or name.endswith("-noduplicates")
+                if constant_boundary:
+                    limit = 1.0 if name.endswith("-duplicates") else 0.0
+                    assert all(abs(float(row["fitted"]) - limit) < 1e-9 for row in ap + ep)
+                    assert compare(e["deviance"],a["deviance"]) < 1e-12
+                    assert "finite maximum-likelihood intercept" in (target/"WARNINGS.md").read_text()
+                else:
+                    assert error < (1e-6 if a["converged"] == "false" else 1e-9), (name,error)
                 assert prob_error < 1e-10, (name,prob_error)
-                data.update(genes_used=len(ep),iterations=int(a["iterations"]),rank=int(a["rank"]),
+                data.update(raw_boundary_iterate=constant_boundary,genes_used=len(ep),iterations=int(a["iterations"]),rank=int(a["rank"]),
                             converged=a["converged"]=="true",max_scaled_model_error=error,
                             max_abs_or_scaled_fitted_error=prob_error,ordered_fitted_fields=len(ep)*3)
             else:

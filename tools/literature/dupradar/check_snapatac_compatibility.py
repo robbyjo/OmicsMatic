@@ -30,7 +30,7 @@ def main():
         expression.append(f"{name}\t{i%7}\t{6-i%7}\t1")
     inputs = {"features":"feature\tchromosome\tstart\tend\tstrand\nf1\tchr1\t12\t15\t*\nf2\tchr1\t14\t20\t*\n",
               "cells":"cell\n"+"\n".join(cells)+"\n","expression":"\n".join(expression)+"\n",
-              "windows":"gene\tchromosome\tstart\tend\tstrand\n"+"".join(f"{g}\tchr1\t10\t30\t+\n" for g in genes)}
+              "windows":"gene\tchromosome\tstart\tend\tstrand\n"+"".join(f"{g}\tchr1\t10\t30\t+\n" for g in genes[:2])}
     pairs = [(1,i+1) for i in range(24) if i%7 >= 3 or i == 0] + [(2,i+1) for i in range(24) if i%7 < 3 or i == 6]
     inputs["matrix"] = "%%MatrixMarket matrix coordinate integer general\n2 24 "+str(len(pairs))+"\n"+\
         "".join(f"{r} {c} 1\n" for r,c in pairs)
@@ -42,6 +42,17 @@ def main():
     for name,cp in [("baseline",str(classes)+":"+str(a.jar)),("shared",str(a.jar))]:
         subprocess.run(["java","-cp",cp,"org.jlinalg.cli.JLinAlgCli","snapatac","links",*opts,
                         "--out",str(a.out/name)],check=True)
+    # The previous public command fails the whole transaction on an aliased predictor.
+    alias_window = a.out/"alias-window.tsv"
+    alias_window.write_text("gene\tchromosome\tstart\tend\tstrand\nalias\tchr1\t10\t30\t+\n")
+    alias_opts = opts.copy()
+    alias_opts[alias_opts.index("--windows")+1] = str(alias_window)
+    for name,cp in [("alias-baseline",str(classes)+":"+str(a.jar)),("alias-shared",str(a.jar))]:
+        ret = subprocess.run(["java","-cp",cp,"org.jlinalg.cli.JLinAlgCli","snapatac","links",*alias_opts,
+                              "--out",str(a.out/name)])
+        assert ret.returncode == 2 and not (a.out/name/"links.tsv").exists()
+    alias_warning = a.out/"alias-baseline"/"WARNINGS.md"
+    assert sha(alias_warning) == sha(a.out/"alias-shared"/"WARNINGS.md")
     previous, current = a.out/"baseline", a.out/"shared"
     comparable = {}
     for f in sorted(previous.iterdir()):
@@ -53,7 +64,7 @@ def main():
               "prior_source_sha256":sha(a.prior_source),"cells":len(cells),"genes":genes,
               "compared_source":"Pre-refactor SnapAtacBinomial bytecode takes first place on baseline classpath; "
                                 "all other classes and CLI arguments are identical.",
-              "identical_outputs":comparable}
+              "identical_aliased_failure_warning_sha256":sha(alias_warning),"identical_outputs":comparable}
     dest = a.out/"SNAPATAC-COMPATIBILITY.json"
     dest.write_text(json.dumps(report,indent=2)+"\n")
     print(sha(dest),dest)

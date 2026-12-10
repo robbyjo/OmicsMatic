@@ -42,8 +42,8 @@ def main():
              "--stranded",str(strand),"--paired","false","--threads","1",*flags,"--out",str(result)]
         p=subprocess.run(cmd,capture_output=True,text=True)
         assert p.returncode==rc,(label,p.returncode,p.stderr,p.stdout)
-        warning=(result/"WARNINGS.md").read_text()
         if rc:
+            warning=(result/"WARNINGS.md").read_text()
             assert f"{'FAIL' if rc==2 else 'SKIP'}{rc}" in warning
             for name in ("rates.tsv","fit.tsv","density.png"):assert not (result/name).exists()
             fail[label]={"exit_code":rc,"warnings":warning.strip()}
