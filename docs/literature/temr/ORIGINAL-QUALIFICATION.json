@@ -1,0 +1,421 @@
+{
+  "source_repository": "https://github.com/hhoulei/TEMR",
+  "runtime_version": "0.1.0",
+  "source_commit": "6566f33527c6e575aaced2840518c1a11aaa2957",
+  "original_source_archive_sha256": "62d3dd0154bfadc6ef4401ff08204d9c2db021aedb4adcdda603f949562fdea1",
+  "simulation_source_commit": "b4cccda71ff1d2848184473cfdb2394e8d1dcbf9",
+  "simulation_archive_sha256": "cc5c95073659eee48ae85b7cea43b6bb0872c296c1dc29f30e6659fe77a8f8aa",
+  "author_simulation_sources": {
+    "two ancestries/code202401200830.R": "659c9de80583b885b0588cdd98eb280a5c26b2e4b11e4ba2db46dfc04e037da0",
+    "multiple ancestries/code20240227_0902.R": "8dce62acc1ea01530766687718eb38f55342f82395e8e8faeb14072d1fc85d6f"
+  },
+  "jar_sha256": "3f48b157e392fb11f722959b83aab3ab1ed2059236d9f93e970ee4d445fee523",
+  "scenarios": {
+    "package-example": {
+      "name": "package-example",
+      "method": "CG",
+      "seed": "177",
+      "n": "100",
+      "populations": "target1,target2,target3,target4,auxiliary",
+      "rho": "estimated",
+      "direct_status": "0",
+      "direct_error": "",
+      "direct_warnings": "",
+      "target_estimates": [
+        {
+          "population": "target1",
+          "beta": "-1.1356377289883568",
+          "stat": "-1739.2012077084655",
+          "p_value": "0"
+        },
+        {
+          "population": "target2",
+          "beta": "-0.28471265361440612",
+          "stat": "-96.508007688564248",
+          "p_value": "8.8883616585202275e-23"
+        },
+        {
+          "population": "target3",
+          "beta": "0.64302866752510912",
+          "stat": "-23782.862845651121",
+          "p_value": "0"
+        },
+        {
+          "population": "target4",
+          "beta": "-0.88156587842165057",
+          "stat": "-10844.783160653242",
+          "p_value": "0"
+        }
+      ],
+      "populations_with_final_equal_to_egger": [
+        "target3",
+        "target4"
+      ],
+      "upstream_warning_file": false,
+      "direct_vs_packaged": {
+        "targets": "4",
+        "populations": "5",
+        "numeric_fields": "72",
+        "R_object_identical": "TRUE",
+        "max_absolute_error": "0",
+        "max_scaled_error": "0"
+      }
+    },
+    "two-simulation-supplied": {
+      "name": "two-simulation-supplied",
+      "method": "BFGS",
+      "seed": "177",
+      "n": "40",
+      "populations": "target,auxiliary",
+      "rho": "supplied",
+      "direct_status": "0",
+      "direct_error": "",
+      "direct_warnings": "",
+      "target_estimates": [
+        {
+          "population": "target",
+          "beta": "1.8275092137399693",
+          "stat": "-1419295.5983848572",
+          "p_value": "0"
+        }
+      ],
+      "populations_with_final_equal_to_egger": [
+        "auxiliary"
+      ],
+      "upstream_warning_file": false,
+      "direct_vs_packaged": {
+        "targets": "1",
+        "populations": "2",
+        "numeric_fields": "27",
+        "R_object_identical": "TRUE",
+        "max_absolute_error": "0",
+        "max_scaled_error": "0"
+      }
+    },
+    "two-simulation-estimated": {
+      "name": "two-simulation-estimated",
+      "method": "BFGS",
+      "seed": "177",
+      "n": "40",
+      "populations": "target,auxiliary",
+      "rho": "estimated",
+      "direct_status": "0",
+      "direct_error": "",
+      "direct_warnings": "",
+      "target_estimates": [
+        {
+          "population": "target",
+          "beta": "0.67201610481111373",
+          "stat": "-155908.70125889778",
+          "p_value": "0"
+        }
+      ],
+      "populations_with_final_equal_to_egger": [
+        "auxiliary"
+      ],
+      "upstream_warning_file": false,
+      "direct_vs_packaged": {
+        "targets": "1",
+        "populations": "2",
+        "numeric_fields": "27",
+        "R_object_identical": "TRUE",
+        "max_absolute_error": "0",
+        "max_scaled_error": "0"
+      }
+    },
+    "two-instruments": {
+      "name": "two-instruments",
+      "method": "BFGS",
+      "seed": "177",
+      "n": "2",
+      "populations": "target,auxiliary",
+      "rho": "supplied",
+      "direct_status": "2",
+      "direct_error": "missing value where TRUE/FALSE needed",
+      "direct_warnings": "",
+      "warning": "# temr failed FAIL2. Original TEMR failed using BFGS (exit 2). Original TEMR error: missing value where TRUE/FALSE needed. Check instrument count, exposure variation, rho and optimizer; Brent requires bounds unavailable in this release. Check the input, assembly and options, then retry in a new output directory."
+    },
+    "constant-exposure": {
+      "name": "constant-exposure",
+      "method": "BFGS",
+      "seed": "177",
+      "n": "6",
+      "populations": "target,auxiliary",
+      "rho": "supplied",
+      "direct_status": "2",
+      "direct_error": "subscript out of bounds",
+      "direct_warnings": "",
+      "warning": "# temr failed FAIL2. Original TEMR failed using BFGS (exit 2). Original TEMR error: subscript out of bounds. Check instrument count, exposure variation, rho and optimizer; Brent requires bounds unavailable in this release. Check the input, assembly and options, then retry in a new output directory."
+    },
+    "singular-rho": {
+      "name": "singular-rho",
+      "method": "BFGS",
+      "seed": "177",
+      "n": "8",
+      "populations": "target,auxiliary",
+      "rho": "supplied",
+      "direct_status": "2",
+      "direct_error": "initial value in 'vmmin' is not finite",
+      "direct_warnings": "",
+      "warning": "# temr failed FAIL2. Original TEMR failed using BFGS (exit 2). Original TEMR error: initial value in 'vmmin' is not finite. Check instrument count, exposure variation, rho and optimizer; Brent requires bounds unavailable in this release. Check the input, assembly and options, then retry in a new output directory."
+    },
+    "optimizer-Nelder-Mead": {
+      "name": "optimizer-Nelder-Mead",
+      "method": "Nelder-Mead",
+      "seed": "177",
+      "n": "6",
+      "populations": "target,auxiliary",
+      "rho": "supplied",
+      "direct_status": "0",
+      "direct_error": "",
+      "direct_warnings": "one-dimensional optimization by Nelder-Mead is unreliable: use \"Brent\" or optimize() directly",
+      "target_estimates": [
+        {
+          "population": "target",
+          "beta": "0.16196289062500002",
+          "stat": "-1999.3481922469691",
+          "p_value": "0"
+        }
+      ],
+      "populations_with_final_equal_to_egger": [],
+      "upstream_warning_file": true,
+      "direct_vs_packaged": {
+        "targets": "1",
+        "populations": "2",
+        "numeric_fields": "27",
+        "R_object_identical": "TRUE",
+        "max_absolute_error": "0",
+        "max_scaled_error": "0"
+      }
+    },
+    "optimizer-L-BFGS-B": {
+      "name": "optimizer-L-BFGS-B",
+      "method": "L-BFGS-B",
+      "seed": "177",
+      "n": "6",
+      "populations": "target,auxiliary",
+      "rho": "supplied",
+      "direct_status": "0",
+      "direct_error": "",
+      "direct_warnings": "",
+      "target_estimates": [
+        {
+          "population": "target",
+          "beta": "0.16197297173193639",
+          "stat": "-1999.34819999194",
+          "p_value": "0"
+        }
+      ],
+      "populations_with_final_equal_to_egger": [],
+      "upstream_warning_file": false,
+      "direct_vs_packaged": {
+        "targets": "1",
+        "populations": "2",
+        "numeric_fields": "27",
+        "R_object_identical": "TRUE",
+        "max_absolute_error": "0",
+        "max_scaled_error": "0"
+      }
+    },
+    "optimizer-SANN": {
+      "name": "optimizer-SANN",
+      "method": "SANN",
+      "seed": "177",
+      "n": "6",
+      "populations": "target,auxiliary",
+      "rho": "supplied",
+      "direct_status": "0",
+      "direct_error": "",
+      "direct_warnings": "",
+      "target_estimates": [
+        {
+          "population": "target",
+          "beta": "0.16197227065368733",
+          "stat": "-1999.3481999544827",
+          "p_value": "0"
+        }
+      ],
+      "populations_with_final_equal_to_egger": [],
+      "upstream_warning_file": false,
+      "direct_vs_packaged": {
+        "targets": "1",
+        "populations": "2",
+        "numeric_fields": "27",
+        "R_object_identical": "TRUE",
+        "max_absolute_error": "0",
+        "max_scaled_error": "0"
+      }
+    },
+    "optimizer-Brent": {
+      "name": "optimizer-Brent",
+      "method": "Brent",
+      "seed": "177",
+      "n": "6",
+      "populations": "target,auxiliary",
+      "rho": "supplied",
+      "direct_status": "2",
+      "direct_error": "'lower' and 'upper' must be finite values",
+      "direct_warnings": "",
+      "warning": "# temr failed FAIL2. Original TEMR failed using Brent (exit 2). Original TEMR error: 'lower' and 'upper' must be finite values. Check instrument count, exposure variation, rho and optimizer; Brent requires bounds unavailable in this release. Check the input, assembly and options, then retry in a new output directory."
+    },
+    "directional-intercept": {
+      "name": "directional-intercept",
+      "method": "BFGS",
+      "seed": "177",
+      "n": "40",
+      "populations": "target,auxiliary",
+      "rho": "supplied",
+      "direct_status": "0",
+      "direct_error": "",
+      "direct_warnings": "",
+      "target_estimates": [
+        {
+          "population": "target",
+          "beta": "1.5933076048703383",
+          "stat": "-1187379.2104721069",
+          "p_value": "0"
+        }
+      ],
+      "populations_with_final_equal_to_egger": [
+        "target",
+        "auxiliary"
+      ],
+      "upstream_warning_file": false,
+      "direct_vs_packaged": {
+        "targets": "1",
+        "populations": "2",
+        "numeric_fields": "27",
+        "R_object_identical": "TRUE",
+        "max_absolute_error": "0",
+        "max_scaled_error": "0"
+      }
+    },
+    "four-simulation-supplied": {
+      "name": "four-simulation-supplied",
+      "method": "BFGS",
+      "seed": "177",
+      "n": "100",
+      "populations": "target1,target2,target3,auxiliary",
+      "rho": "supplied",
+      "direct_status": "0",
+      "direct_error": "",
+      "direct_warnings": "",
+      "target_estimates": [
+        {
+          "population": "target1",
+          "beta": "0.16248190525064865",
+          "stat": "-14124.530462586459",
+          "p_value": "0"
+        },
+        {
+          "population": "target2",
+          "beta": "0.20998447237243095",
+          "stat": "-4627.9669323379712",
+          "p_value": "0"
+        },
+        {
+          "population": "target3",
+          "beta": "0.18347060077843805",
+          "stat": "-231.71988455063547",
+          "p_value": "2.5134507921761485e-52"
+        }
+      ],
+      "populations_with_final_equal_to_egger": [],
+      "upstream_warning_file": false,
+      "direct_vs_packaged": {
+        "targets": "3",
+        "populations": "4",
+        "numeric_fields": "57",
+        "R_object_identical": "TRUE",
+        "max_absolute_error": "0",
+        "max_scaled_error": "0"
+      }
+    },
+    "four-simulation-estimated": {
+      "name": "four-simulation-estimated",
+      "method": "BFGS",
+      "seed": "177",
+      "n": "100",
+      "populations": "target1,target2,target3,auxiliary",
+      "rho": "estimated",
+      "direct_status": "0",
+      "direct_error": "",
+      "direct_warnings": "",
+      "target_estimates": [
+        {
+          "population": "target1",
+          "beta": "0.15253918588860427",
+          "stat": "-10283.120612349208",
+          "p_value": "0"
+        },
+        {
+          "population": "target2",
+          "beta": "0.22271540619568647",
+          "stat": "-4528.5539213119846",
+          "p_value": "0"
+        },
+        {
+          "population": "target3",
+          "beta": "0.15889262563354062",
+          "stat": "-150.97377325142588",
+          "p_value": "1.0619902135170724e-34"
+        }
+      ],
+      "populations_with_final_equal_to_egger": [],
+      "upstream_warning_file": false,
+      "direct_vs_packaged": {
+        "targets": "3",
+        "populations": "4",
+        "numeric_fields": "57",
+        "R_object_identical": "TRUE",
+        "max_absolute_error": "0",
+        "max_scaled_error": "0"
+      }
+    }
+  },
+  "simulation_auxiliary_information": "The authors' data generators omit exposure SE. The package comparisons use fixed SE_X=0.02 for those simulations. Their separate simulation likelihoods use known generating nuisance effects and their own uncertainty construction.",
+  "runtime_versions": [
+    {
+      "component": "R",
+      "version": "4.6.2"
+    },
+    {
+      "component": "TEMR",
+      "version": "0.1.0"
+    },
+    {
+      "component": "MASS",
+      "version": "7.3.65"
+    },
+    {
+      "component": "stats4",
+      "version": "4.6.2"
+    }
+  ],
+  "missing_prerequisite_exit_3": [
+    "missing pinned private library",
+    "unavailable Rscript"
+  ],
+  "successful_direct_and_packaged_cases": 9,
+  "original_errors_reproduced": 4,
+  "numeric_fields_compared_in_rds_and_tsv": 348,
+  "maximum_scaled_error": 0.0,
+  "original_simulation_likelihoods": [
+    {
+      "scenario": "two-population",
+      "seed": "17702",
+      "n": "40",
+      "generating_target_effect": "0.18",
+      "beta": "0.17713261345345027",
+      "p_value": "9.970519234409154e-17"
+    },
+    {
+      "scenario": "four-population",
+      "seed": "17704",
+      "n": "100",
+      "generating_target_effect": "0.15",
+      "beta": "0.15492048604534481",
+      "p_value": "4.8951568009627203e-21"
+    }
+  ]
+}
