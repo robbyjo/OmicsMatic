@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "released_scientific_evidence": "224cf309d2b10cb1bf52115572c5865b90c8dc2c",
+  "root": "/tmp/omicsmatic-magic-native-20261210",
+  "removed_top_level": [
+    ".owner",
+    "__pycache__",
+    "direct",
+    "direct-final",
+    "direct-final.log",
+    "direct.log",
+    "first-drivers",
+    "native_qualify.py",
+    "native_reference.py",
+    "packaged-final",
+    "packaged-final.log",
+    "packaged-replay",
+    "packaged-replay.log",
+    "pbmc.tsv",
+    "source-inspection"
+  ],
+  "utc_before": "2026-12-10T20:57:37.967500+00:00",
+  "utc_after": "2026-12-10T20:57:37.998348+00:00",
+  "files": 256,
+  "directories": 58,
+  "symlinks": [],
+  "logical_bytes": 74732258,
+  "allocated_bytes": 75702272,
+  "free_bytes_before": 1109772955648,
+  "free_bytes_after": 1109848657920,
+  "measured_free_bytes_recovered": 75702272,
+  "checks": [
+    "Matched stage identity and exact top-level allowlist",
+    "Two identical recursive device/inode, size, block, mode, link count and mtime snapshots",
+    "No task path in observable process cwd, descriptors, maps or command line",
+    "No nested Git checkouts, filesystem mounts or external hard/symbolic links",
+    "Final output and numerical verifiers matched retained SHA-256 digests",
+    "Only the named Linux numerical stage removed"
+  ],
+  "source_recovery": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/magic/3.0.0/MAGIC-v3.0.0.tar.gz#1796934743870042",
+      "bytes": 31491464,
+      "sha256": "f49a68f7d39d20149019dd7c03c3fd54d03ce20be079add9f765148822a454c9",
+      "full_readback": true
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/magic/3.0.0/cpython310-linux-x86_64-wheels.zip#1796934749040655",
+      "bytes": 197040053,
+      "sha256": "0a35daf45b152e933643c999bf4f5212c3d7a6419d82f74d7cd54b0a773af039",
+      "full_readback": true
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/scdist/1.1.5/r4.6-noble-support.zip#1796932673910970",
+      "bytes": 75725465,
+      "sha256": "f8a89bd089f993433e61334a2e383eb3b5e09de17d73b467b9e0207e40fe7fc9",
+      "full_readback": true
+    }
+  ],
+  "measured_receipt_sha256": "bf27136186ca382349ea6ea343e12dc57219f17c68fb4e6ce3240019da4ff1f7",
+  "public_pbmc_member": "SeuratObject_5.4.0.tar.gz",
+  "public_pbmc_member_sha256": "6587891d96f495c11892a49c63cbd91c585a5edf8b252f2f6560f0421a757029",
+  "public_pbmc_regeneration": "tools/literature/magic/native_pbmc.R",
+  "retained": [
+    "The active wild-type study stage and all paths outside the released directory",
+    "Published tool source and numerical receipts"
+  ],
+  "released_catalog_commit": "9938ddf80e4d99576ffb439f90e15ad02d50575b",
+  "main_checkout_before_and_after": {
+    "main_status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+    "entries": 310,
+    "registered_worktrees": 7,
+    "root_merge_in_progress": false
+  },
+  "reference_readback_bytes": 304256982,
+  "recovery_command": "Run gcloud storage cp on the generation-qualified URI in each source_recovery entry. Use native_pbmc.R for the measured PBMC export and native_reference.py followed by native_qualify.py for the direct and packaged comparisons."
+}
