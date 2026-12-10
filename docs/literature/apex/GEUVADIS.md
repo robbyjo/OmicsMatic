@@ -39,3 +39,20 @@ For an original installation, run cis, store and marginal/stepwise meta-analysis
 python3 geuvadis_upstream.py partitions raw standardized original-runs /path/to/apex
 Rscript geuvadis_regression.R partitions ab1-reference standardized original-runs/step/meta.cis_meta.stepwise.tsv
 ```
+
+## Native execution on the same donors
+
+Java reproduced all 797 individual-level marginal estimates in each weighting mode and selected the same 13 variants in the same order, with the same residual degrees of freedom. This held for raw expression and expression standardized within each cohort, with and without backward elimination. The largest absolute differences across the fits were 4.22e−15 in beta, 5.97e−16 in standard error and 2.56e−13 in log10(P). Reversing the effect allele for one cohort changed one score and 67 covariance signs. After harmonization, marginal and joint result files were byte-identical to the original orientation. [Raw expression](GEUVADIS-NATIVE-RAW.json) · [Standardized expression](GEUVADIS-NATIVE-STANDARDIZED.json) · [Allele reversal](GEUVADIS-NATIVE-FLIP.json)
+
+Importing the original two cohort stores yielded 1,594 scores and 84,246 off-diagonal covariances. With these inputs, Java reproduced all 789 marginal rows present in the 2023 C++ output in each weighting mode and all 13 selected variants and ranks with and without backward elimination. Absolute differences in beta, standard error and log10(P) were each below 5e−7. Java also reported the last genomic variant for each of the eight genes. [Encoded-store comparison](GEUVADIS-IMPORT.json)
+
+**Covariance warning.** Seven of the 16 original gene–cohort covariance matrices failed the whole-matrix check. Across these blocks, 23 pair entries had an implied correlation greater than one, reaching 1.00131. The fits used the stored values and checked conditional variance and residual degrees of freedom for each fitted submodel. The tables identify affected genes, cohorts and variants. Supply full-precision cross-products when the analysis requires a consistent whole matrix. [Matrix checks](GEUVADIS-COVARIANCE-QC.tsv) · [Affected pairs](GEUVADIS-COVARIANCE-DISCREPANCIES.tsv)
+
+Run the following after preparing the individual-level fits above. For the original-store comparison, supply a tab-separated `two-studies.tsv` with columns `study` and `prefix` and rows for A and B pointing to their absolute cohort-store prefixes. Supply the eight Ensembl identifiers in a single-column `all-genes.tsv` headed `gene`. Use the pinned Apex2R source directory and the 2023 C++ comparison output directory. The direct R benchmark takes the same two-study table, a gene/variant lead table and a fresh output directory. Run it from the source directory containing `Apex2R.r`. [Original reader and installation](APEX2R.md) · [Direct R comparison script](../../../tools/literature/apex/study_apex2r_reference.R)
+
+```sh
+python3 geuvadis_native.py /path/to/omicsmatic.jar raw native-raw
+python3 geuvadis_native.py /path/to/omicsmatic.jar standardized native-standardized
+python3 geuvadis_native.py /path/to/omicsmatic.jar standardized native-flip --flip
+python3 geuvadis_import.py /path/to/omicsmatic.jar two-studies.tsv all-genes.tsv /path/to/apex2r-source original-2023-runs partitions encoded-validation
+```
