@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "objects": [
+    {
+      "name": "gtex_v8_sqtl_chr22_norm.gene.txt.gz",
+      "source": "https://api.bitbucket.org/2.0/repositories/majiqtl/majiqtl/src/624e75ac6f8a7796b4891bca5e79ae95709314c0/data/example/output/gtex_v8_sqtl_chr22_norm.gene.txt.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/majiqtl/P190/abd0ea0b06d50d9d/gtex_v8_sqtl_chr22_norm.gene.txt.gz",
+      "generation": "1796944494977359",
+      "bytes": 24686,
+      "sha256": "abd0ea0b06d50d9ddaa92a4973e743c03b96e24d35bf23df6343c552fb1902a0",
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/majiqtl/P190/abd0ea0b06d50d9d/gtex_v8_sqtl_chr22_norm.gene.txt.gz#1796944494977359",
+        "raw/gtex_v8_sqtl_chr22_norm.gene.txt.gz"
+      ],
+      "full_generation_readback": true
+    },
+    {
+      "name": "P190.pdf",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12626415.2/PMC12626415.2.pdf",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/majiqtl/P190/1c77459a29f6b7c7/P190.pdf",
+      "generation": "1796944510584622",
+      "bytes": 4990065,
+      "sha256": "1c77459a29f6b7c7d9b37086f6e795368c1223608d89ed1df9e1ad85ff506aa7",
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/majiqtl/P190/1c77459a29f6b7c7/P190.pdf#1796944510584622",
+        "raw/P190.pdf"
+      ],
+      "full_generation_readback": true
+    },
+    {
+      "name": "supplement.pdf",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12626415.2/mmc1.pdf",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/majiqtl/P190/468d4018f261f438/supplement.pdf",
+      "generation": "1796944526846758",
+      "bytes": 3125933,
+      "sha256": "468d4018f261f438654d873b539952dd157417910844d68de34be68e5d3678f0",
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/majiqtl/P190/468d4018f261f438/supplement.pdf#1796944526846758",
+        "raw/supplement.pdf"
+      ],
+      "full_generation_readback": true
+    },
+    {
+      "name": "GTEx_Analysis_v8_sQTL.tar",
+      "source": "https://storage.googleapis.com/adult-gtex/bulk-qtl/v8/single-tissue-cis-qtl/GTEx_Analysis_v8_sQTL.tar",
+      "uri": "gs://adult-gtex/bulk-qtl/v8/single-tissue-cis-qtl/GTEx_Analysis_v8_sQTL.tar",
+      "generation": "1675875501068522",
+      "bytes": 569169920,
+      "sha256": "52644af9de3156c83cdc3b3553900256d44bdce5b50e4803c55dd0dd37d2296a",
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://adult-gtex/bulk-qtl/v8/single-tissue-cis-qtl/GTEx_Analysis_v8_sQTL.tar#1675875501068522",
+        "raw/GTEx_Analysis_v8_sQTL.tar"
+      ],
+      "full_generation_readback": true
+    }
+  ],
+  "restore_note": "Run the listed commands in a new study stage with an empty raw directory. Files consist of the public articles and unrestricted aggregate statistics. The official GTEx object is pinned directly in its original source bucket."
+}
