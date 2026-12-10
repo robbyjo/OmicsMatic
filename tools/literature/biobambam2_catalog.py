@@ -160,7 +160,8 @@ def handover(raw, qualification):
     blocks = raw.decode().split("\n\n")
     for old,new in [("**411 tool families**","**412 tool families**"),("161 native","162 native"),
                     ("3,075 cataloged","3,077 cataloged"),("600 named tools","601 named tools"),
-                    ("168 missing labels","167 missing labels"),("dupradar/REGISTRY.json","biobambam2/REGISTRY.json")]:
+                    ("168 missing labels","167 missing labels"),("dupradar/REGISTRY.json","biobambam2/REGISTRY.json"),
+                    ("The catalog covers **250 papers**", "The October 23, 2023–October 23, 2026 search window covers **250 papers**")]:
         require(blocks[1].count(old)==1, "Predecessor handover changed at "+old)
         blocks[1] = blocks[1].replace(old,new)
     i = next(i for i,v in enumerate(blocks) if v.startswith("**Next feasible priority is biobambam2"))
@@ -169,7 +170,7 @@ def handover(raw, qualification):
                  "to call peaks in human RPE1 and Jurkat ATAC-seq. Qualify the MACS3 HMM caller on paired "
                  "fragment data, preserving the paper's software identity. " + gated)
     additions = [DETAIL+" [Commands and paper attributions](biobambam2/PAPERS.md)",
-                 qualification+" "+NOTES["P146"]+" [Analysis limits](biobambam2/PAPERS.md)",
+                 qualification+" Picard 1.131 calculated duplicate statistics in P146. [Analysis limits](biobambam2/PAPERS.md)",
                  ACTION+" [Native clipping](biobambam2/NATIVE.md) · [Original executables](biobambam2/ORIGINAL.md)"]
     return "\n\n".join(blocks[:2]+additions+blocks[2:]).encode()
 
