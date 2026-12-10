@@ -11,7 +11,6 @@ import subprocess
 import sys
 import tarfile
 import tempfile
-import urllib.request
 import zipfile
 
 RELEASES = {
@@ -22,13 +21,19 @@ ZLIB = "zlib-1.3.2-hc0fcb76_4.conda"
 ZLIB_HASH = "82cc3327a428ecee3b615b9df2e9ec3574738f2972e7ce27e1852a948bd7adae"
 
 
-def source(name, url, digest, directory, scratch):
+def source(name, url, digest, directory, scratch, downloads):
     if directory:
         p = directory / name
     else:
         p = scratch / name
-        with urllib.request.urlopen(url, timeout=120) as response:
-            p.write_bytes(response.read())
+        # Bioconductor's archived redirectors can deny urllib's default client.
+        # Use the actual curl client used by Bioconda, verifying TLS and pinned content.
+        request = subprocess.run(["curl", "--fail", "--location", "--proto", "=https",
+                                  "--proto-redir", "=https", "--connect-timeout", "20", "--max-time", "300",
+                                  "--retry", "1", "--silent", "--show-error", "--output", str(p),
+                                  "--write-out", "%{url_effective}", url], check=True,
+                                 text=True, stdout=subprocess.PIPE)
+        downloads.append(dict(file=name, requested_url=url, resolved_url=request.stdout, sha256=digest))
     if hashlib.sha256(p.read_bytes()).hexdigest() != digest:
         raise ValueError("Unexpected source SHA-256 for " + name)
     return p.resolve()
@@ -75,7 +80,8 @@ def main():
         tmp = Path(tmp)
         library = tmp / "library"
         library.mkdir()
-        src = source(name, url, digest, args.archives, tmp)
+        downloads = []
+        src = source(name, url, digest, args.archives, tmp, downloads)
         env = {**os.environ, "MAKEFLAGS": "-j" + str(args.jobs),
                "PATH": str(rscript.parent) + os.pathsep + os.environ.get("PATH", ""),
                "R_LIBS_USER": str(library)}
@@ -91,7 +97,7 @@ def main():
                 raise ValueError("Install zlib development headers matching your Conda libzlib, "
                                  "or restore the documented historical 1.3.2 hc0fcb76_4 runtime")
             z = source(ZLIB, "https://conda.anaconda.org/conda-forge/linux-64/" + ZLIB, ZLIB_HASH,
-                       args.archives, tmp)
+                       args.archives, tmp, downloads)
             conda_headers(z, tmp, zruntime)
             flags.extend([f'CPPFLAGS += -I"{tmp}/include"', f'LDFLAGS += -L"{tmp}/lib"'])
         if flags:
@@ -108,6 +114,7 @@ cat("R", as.character(getRversion()), "\\n")
 for(p in sort(loadedNamespaces())) cat(p, as.character(packageVersion(p)), "\\n")"""
         ident = subprocess.check_output([rscript, "--vanilla", "-e", probe, args.edition, library], env=env, text=True)
         report = dict(status="PASS", source=name, sha256=digest, url=url,
+                      input_mode="download" if args.download else "archives", downloads=downloads,
                       private_library=str(dest), rscript=str(rscript), gnu17=bool(flags and args.edition=="1.62.0"),
                       additional_zlib_headers=headers, loaded_versions=dict(x.split() for x in ident.splitlines()))
         (library / "install.json").write_text(json.dumps(report, indent=2) + "\n")
