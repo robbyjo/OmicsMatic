@@ -1,0 +1,238 @@
+{
+  "runtime_sha256": "ab417f08d69fe0b67fd2b9d2ae5ba22d304aa8a0370f0b36269676b06bc69733",
+  "status": "Joint numerical differences retained",
+  "regression_engine": "Independent individual-level R QR fits",
+  "tolerance": "beta and SE absolute 0.0001 plus 0.001 of absolute reference value; absolute log10(P) 0.05",
+  "individual_score_records": 1594,
+  "cohort": {
+    "A": {
+      "raw_cis_rows": 797,
+      "max_abs_beta": 4.981498311629196e-07,
+      "max_abs_se": 4.970572735907286e-07,
+      "max_abs_resid_sd_from_standardized_trait": 4.892728256988832e-07
+    },
+    "B": {
+      "raw_cis_rows": 797,
+      "max_abs_beta": 4.986151185548682e-07,
+      "max_abs_se": 4.998120728127997e-07,
+      "max_abs_resid_sd_from_standardized_trait": 4.273646819763499e-07
+    }
+  },
+  "marginal": {
+    "ivw0": {
+      "file_sha256": "29c1a74dcb501f217d7d2acf26a5ce56b876d2b0a6b0e49d7550b7012470d1af",
+      "comparison": {
+        "raw": {
+          "comparisons": 789,
+          "within_tolerance": 0,
+          "max_abs_beta": 0.009416999073513593,
+          "max_abs_se": 0.002903185265330399,
+          "max_abs_log10p": 0.4941378703772763
+        },
+        "standardized": {
+          "comparisons": 789,
+          "within_tolerance": 789,
+          "max_abs_beta": 8.409539749998363e-05,
+          "max_abs_se": 1.9388706343992368e-05,
+          "max_abs_log10p": 0.006306809000385272
+        }
+      }
+    },
+    "ivw1": {
+      "file_sha256": "ea44a59e03a9ff9a351816cb4dd6af6f660ae0b63efc45be3faa9ee7ec2f4c25",
+      "comparison": {
+        "raw": {
+          "comparisons": 789,
+          "within_tolerance": 0,
+          "max_abs_beta": 0.009397354739047792,
+          "max_abs_se": 0.0028823539574164003,
+          "max_abs_log10p": 0.4038780714141019
+        },
+        "standardized": {
+          "comparisons": 789,
+          "within_tolerance": 789,
+          "max_abs_beta": 8.458035312103318e-05,
+          "max_abs_se": 1.892832685798651e-05,
+          "max_abs_log10p": 0.006167705683544966
+        }
+      }
+    }
+  },
+  "selected": {
+    "step": {
+      "sha256": "41d8097bfca6bbb5934d43fca4f8e01d18ca8e4a2a9829d96a875329d7435388",
+      "exact_ranked_identities": 12,
+      "other_identities": [
+        {
+          "gene": "ENSG00000134278",
+          "rank": 1,
+          "upstream": "18:12610946:G:T",
+          "r": "18:12580513:G:A",
+          "identical_alt_dosages": 445
+        }
+      ],
+      "outside_prespecified_tolerance": [
+        {
+          "gene": "ENSG00000263753",
+          "rank": 1,
+          "upstream_variant": "18:5247433:C:T",
+          "upstream_beta_se_p": [
+            0.746438,
+            0.0438459,
+            6.54466e-49
+          ],
+          "individual_beta_se_p": [
+            0.747392968767816,
+            0.0438418687573329,
+            5.21033055865541e-49
+          ]
+        },
+        {
+          "gene": "ENSG00000263753",
+          "rank": 3,
+          "upstream_variant": "18:5238209:C:T",
+          "upstream_beta_se_p": [
+            0.497413,
+            0.0548512,
+            6.14794e-18
+          ],
+          "individual_beta_se_p": [
+            0.496085990388312,
+            0.0547947213353756,
+            6.87958478653522e-18
+          ]
+        }
+      ],
+      "joint_regressions": {
+        "comparisons": 13,
+        "within_tolerance": 11,
+        "max_abs_beta": 0.0013270096116879682,
+        "max_abs_se": 5.647866462440282e-05,
+        "max_abs_log10p": 0.09902181245891484
+      }
+    },
+    "step-back": {
+      "sha256": "41d8097bfca6bbb5934d43fca4f8e01d18ca8e4a2a9829d96a875329d7435388",
+      "exact_ranked_identities": 12,
+      "other_identities": [
+        {
+          "gene": "ENSG00000134278",
+          "rank": 1,
+          "upstream": "18:12610946:G:T",
+          "r": "18:12580513:G:A",
+          "identical_alt_dosages": 445
+        }
+      ],
+      "outside_prespecified_tolerance": [
+        {
+          "gene": "ENSG00000263753",
+          "rank": 1,
+          "upstream_variant": "18:5247433:C:T",
+          "upstream_beta_se_p": [
+            0.746438,
+            0.0438459,
+            6.54466e-49
+          ],
+          "individual_beta_se_p": [
+            0.747392968767816,
+            0.0438418687573329,
+            5.21033055865541e-49
+          ]
+        },
+        {
+          "gene": "ENSG00000263753",
+          "rank": 3,
+          "upstream_variant": "18:5238209:C:T",
+          "upstream_beta_se_p": [
+            0.497413,
+            0.0548512,
+            6.14794e-18
+          ],
+          "individual_beta_se_p": [
+            0.496085990388312,
+            0.0547947213353756,
+            6.87958478653522e-18
+          ]
+        }
+      ],
+      "joint_regressions": {
+        "comparisons": 13,
+        "within_tolerance": 11,
+        "max_abs_beta": 0.0013270096116879682,
+        "max_abs_se": 5.647866462440282e-05,
+        "max_abs_log10p": 0.09902181245891484
+      }
+    }
+  },
+  "missing_from_original_marginal": {
+    "ivw0": [
+      {
+        "gene": "ENSG00000078142",
+        "variant": "18:42940683:T:C"
+      },
+      {
+        "gene": "ENSG00000101557",
+        "variant": "18:1143268:G:T"
+      },
+      {
+        "gene": "ENSG00000101574",
+        "variant": "18:3555902:G:C"
+      },
+      {
+        "gene": "ENSG00000132199",
+        "variant": "18:1712035:G:A"
+      },
+      {
+        "gene": "ENSG00000134278",
+        "variant": "18:13642722:T:C"
+      },
+      {
+        "gene": "ENSG00000154889",
+        "variant": "18:12893019:G:C"
+      },
+      {
+        "gene": "ENSG00000263006",
+        "variant": "18:1103480:T:A"
+      },
+      {
+        "gene": "ENSG00000263753",
+        "variant": "18:6223128:A:G"
+      }
+    ],
+    "ivw1": [
+      {
+        "gene": "ENSG00000078142",
+        "variant": "18:42940683:T:C"
+      },
+      {
+        "gene": "ENSG00000101557",
+        "variant": "18:1143268:G:T"
+      },
+      {
+        "gene": "ENSG00000101574",
+        "variant": "18:3555902:G:C"
+      },
+      {
+        "gene": "ENSG00000132199",
+        "variant": "18:1712035:G:A"
+      },
+      {
+        "gene": "ENSG00000134278",
+        "variant": "18:13642722:T:C"
+      },
+      {
+        "gene": "ENSG00000154889",
+        "variant": "18:12893019:G:C"
+      },
+      {
+        "gene": "ENSG00000263006",
+        "variant": "18:1103480:T:A"
+      },
+      {
+        "gene": "ENSG00000263753",
+        "variant": "18:6223128:A:G"
+      }
+    ]
+  },
+  "comparator_sha256": "9942e625f42b157131babb23f48c9fe4e51c113365532dfaa8fc67a43ec78c08"
+}

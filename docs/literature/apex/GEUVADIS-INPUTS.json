@@ -1,0 +1,136 @@
+{
+  "p212_source_sha256": "73f36ca2f028b7baec78f21c7a09387ba16983aab835a71037e028a8d0a217a4",
+  "tool": "PLINK2",
+  "selection": "Top eight genes by independently published P212 signal count, ties by Ensembl ID. All available published common leads plus nearest common variant to midpoint of each of 64 equal physical bins in +/-1 Mb.",
+  "unique_variants": 468,
+  "genes": {
+    "ENSG00000263753": {
+      "symbol": "LINC00667",
+      "versioned_expression_id": "ENSG00000263753.7",
+      "tss": 5238599,
+      "published_muscle_signals": 6,
+      "available_published_leads": 4,
+      "individual_selection": 68,
+      "all_selected_variants_in_window": 68
+    },
+    "ENSG00000134278": {
+      "symbol": "SPIRE1",
+      "versioned_expression_id": "ENSG00000134278.15",
+      "tss": 12658042,
+      "published_muscle_signals": 5,
+      "available_published_leads": 5,
+      "individual_selection": 69,
+      "all_selected_variants_in_window": 106
+    },
+    "ENSG00000263006": {
+      "symbol": "ROCK1P1",
+      "versioned_expression_id": "ENSG00000263006.6",
+      "tss": 109065,
+      "published_muscle_signals": 5,
+      "available_published_leads": 4,
+      "individual_selection": 40,
+      "all_selected_variants_in_window": 117
+    },
+    "ENSG00000132199": {
+      "symbol": "ENOSF1",
+      "versioned_expression_id": "ENSG00000132199.19",
+      "tss": 712676,
+      "published_muscle_signals": 4,
+      "available_published_leads": 4,
+      "individual_selection": 59,
+      "all_selected_variants_in_window": 143
+    },
+    "ENSG00000154889": {
+      "symbol": "MPPE1",
+      "versioned_expression_id": "ENSG00000154889.16",
+      "tss": 11908711,
+      "published_muscle_signals": 4,
+      "available_published_leads": 3,
+      "individual_selection": 67,
+      "all_selected_variants_in_window": 106
+    },
+    "ENSG00000078142": {
+      "symbol": "PIK3C3",
+      "versioned_expression_id": "ENSG00000078142.12",
+      "tss": 41955206,
+      "published_muscle_signals": 3,
+      "available_published_leads": 1,
+      "individual_selection": 65,
+      "all_selected_variants_in_window": 65
+    },
+    "ENSG00000101557": {
+      "symbol": "USP14",
+      "versioned_expression_id": "ENSG00000101557.14",
+      "tss": 158383,
+      "published_muscle_signals": 3,
+      "available_published_leads": 3,
+      "individual_selection": 40,
+      "all_selected_variants_in_window": 120
+    },
+    "ENSG00000101574": {
+      "symbol": "METTL4",
+      "versioned_expression_id": "ENSG00000101574.14",
+      "tss": 2571509,
+      "published_muscle_signals": 3,
+      "available_published_leads": 3,
+      "individual_selection": 67,
+      "all_selected_variants_in_window": 72
+    }
+  },
+  "partitions": {
+    "A": {
+      "donors": 223,
+      "covariates": 26,
+      "genotype_vcf_sha256": "e6740c750efdadcc83336cab666462a6aefa532527dd2b33b7240b21ab6bacba",
+      "bed_sha256": "73750335f9b1d2fcb9c48ba06b1de7c1904e5852efb70c97a394a3a8a8c43949",
+      "covariate_sha256": "e406fb5ff6c12342bced0d7c5206a3549049072529425e1949947071cdf47b57",
+      "sample_set_sha256": "e794e3e4642da9b13ae6cc8ed5c2e4b3fb58003223cf713c5c329a8ff3aa67c4"
+    },
+    "B": {
+      "donors": 222,
+      "covariates": 26,
+      "genotype_vcf_sha256": "77fa403f69bee0c9a29c6f3c0235bcd69454f7b70cf2b4e55effe1adef6e17cb",
+      "bed_sha256": "1948d77f6c2c44f7564c0a47782337aac84314a37b65a8947cb996543507ae34",
+      "covariate_sha256": "9930ea47182c1d966e528596d467f75aa130e4669dfb35d95f91dda003c959fe",
+      "sample_set_sha256": "362a55ca02fe619b10989b87b4aa863cc6728a30eeba84f65d2c09ab7f558614"
+    }
+  },
+  "window_bp": 1000000,
+  "input_sha256": {
+    "GEUVADIS.445_samples.GRCh38.20170504.maf01.filtered.nodup.chr18.pgen": "71b72570eb7326ae97084a7b2576cf759e269800001636c5dc51318943465173",
+    "GEUVADIS.445_samples.GRCh38.20170504.maf01.filtered.nodup.chr18.psam": "e8e757f42399bd7ee7065f365a4b3e7c5134170b71219ad5280331efb3bc14a4",
+    "GEUVADIS.445_samples.GRCh38.20170504.maf01.filtered.nodup.chr18.pvar": "98ce39cf8cb71f7d2080d1577315780aaf0d2d4748c9e6a8ccfd9cb642d89ba8",
+    "GEUVADIS.445_samples.covariates.txt": "9272de9fff68985b34f78fbdb5c4e393ae776949f70d2463b04d8c4bd94a27cf",
+    "GEUVADIS.445_samples.expression.bed.gz": "2e05f173907e4ba1e9fa4d5c5ad5389d2852f5aaf0eda72dc5c9d6865a80f562",
+    "P212-leads.txt": "73f36ca2f028b7baec78f21c7a09387ba16983aab835a71037e028a8d0a217a4"
+  },
+  "covariates": [
+    "PC1",
+    "PC2",
+    "PC3",
+    "PC4",
+    "PC5",
+    "InferredCov1",
+    "InferredCov2",
+    "InferredCov3",
+    "InferredCov4",
+    "InferredCov5",
+    "InferredCov6",
+    "InferredCov7",
+    "InferredCov8",
+    "InferredCov9",
+    "InferredCov10",
+    "InferredCov11",
+    "InferredCov12",
+    "InferredCov13",
+    "InferredCov14",
+    "InferredCov15",
+    "InferredCov16",
+    "InferredCov17",
+    "InferredCov18",
+    "InferredCov19",
+    "InferredCov20",
+    "sex"
+  ],
+  "scope": "Two nonoverlapping, balanced partitions of one measured public lymphoblastoid cell-line study."
+}
