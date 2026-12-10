@@ -72,3 +72,17 @@ The source-figure audit distinguishes published figures, measured geometry and u
 ## Original scientific control
 
 The public `survival::mgus2` reference contains baseline hematology measurements. We use its 1,384 released rows, including 13 with missing hemoglobin. Original R prepares the reference from the pinned CRAN archive and compares it with the installed source object when that edition is present. The paired controls compare built-table columns and rows, warning conditions, facets and the rendered images separately for each ggplot2 version. The study-specific figure replays use the source datasets for those papers. [Original reference](ORIGINAL-REFERENCE.json) · [R controls](../../../tools/literature/ggplot2/original_controls.R) · [Qualification runner](../../../tools/literature/ggplot2/original_qualification.py)
+
+### Validation results
+
+Fourteen plots exercised all eleven supported geometries, both smooth methods, a two-layer proportional bar plot, two point-range layers, a manual palette and a continuous Lab gradient. Independent R calls used the original geometry functions. For each run, the comparator matched all named fields in draw order and compared the PNG files byte for byte. [Independent comparator](../../../tools/literature/ggplot2/original_qualification.py)
+
+| Host and graphics runtime | Plots | Matched fields in layers and panel layout | Byte-identical PNGs |
+| --- | ---: | ---: | ---: |
+| Linux, R 4.3.2, ggplot2 3.4.2 | 14 | 65,285 | 14 |
+| Linux, R 4.6.2, ggplot2 4.0.3 | 14 | 69,625 | 14 |
+| Windows, R 4.6.1, ggplot2 4.0.3 | 14 | 69,625 | 14 |
+
+Both measured hemoglobin groups preserved the original median and interquartile limits. The 624 women with available measurements had a median of 13.0 and quartiles of 11.8 and 14.0. For 747 men the median was 14.1 and the quartiles were 12.6 and 15.3. Each group retained its original repeated outlier values. The 3.4.2 violin build emitted 1,024 rows. Version 4.0.3 emitted another six rows, one for each of the three quartiles in each sex group. In every environment, 29 of 31 original layer and panel tables were byte-identical. The two segment tables presented their named columns in different orders because the direct R calls inherited aesthetics and the bridge specified them explicitly. All their row-ordered endpoint and aesthetic values matched. [Linux 3.4.2 results](ORIGINAL-342.json) · [Linux 4.0.3 results](ORIGINAL-403.json) · [Windows 4.0.3 results](ORIGINAL-WINDOWS.json)
+
+The release-specific installer restored 23 private packages for 3.4.2 and 17 for 4.0.3 on Linux. The Windows 4.0.3 run used a library built by the same installer. Three missing-runtime conditions returned SKIP3, four invalid inputs or limits returned FAIL2, and a PDF with missing clinical observations completed with a visible warning. All seven unsuccessful runs withheld partial outputs. [Verified installations](ORIGINAL-INSTALLATION.json) · [Diagnostics](ORIGINAL-DIAGNOSTICS.json)
