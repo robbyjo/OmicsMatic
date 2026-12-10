@@ -119,7 +119,13 @@ final class ScHiClusterCooler {
         return values;
     }
 
-    Pixels cis(Chromosome chrom) throws IOException {
+    @FunctionalInterface
+    interface CisPixelConsumer {
+        void accept(int row, int column, double count) throws IOException;
+    }
+
+    /** Streams validated raw cis pixels in storage order without materializing a chromosome matrix. */
+    void forEachCis(Chromosome chrom, CisPixelConsumer consumer) throws IOException {
         verifyBins(chrom);
         Object index=slice(offsets,chrom.startBin(),chrom.bins()+1);
         long start=integral(index,0),end=integral(index,chrom.bins());
@@ -127,10 +133,7 @@ final class ScHiClusterCooler {
             long left=integral(index,i),right=integral(index,i+1);
             if (left<0 || left>right || right>bin1.getSize()) throw new IOException("Invalid Cooler row index for "+chrom.name());
         }
-        int capacity=(int)Math.min(end-start,1024);
-        int[] rows=new int[capacity],cols=new int[capacity];
-        double[] values=new double[capacity];
-        int used=0,row=0;
+        int row=0;
         long previous=-1;
         for (long offset=start;offset<end;) {
             int size=(int)Math.min(end-offset,BLOCK);
@@ -145,15 +148,33 @@ final class ScHiClusterCooler {
                 Object entry=Array.get(raw,k);
                 if (!(entry instanceof Number number) || !Double.isFinite(number.doubleValue()) || number.doubleValue()<0)
                     throw new IOException("Expected finite nonnegative raw contacts at pixel "+(offset+k));
-                if (used==rows.length) {
-                    int next=Math.toIntExact(Math.min(Integer.MAX_VALUE-8L,Math.max(16L,used+used/2L)));
-                    if (next<=used) throw new IOException("Selected chromosome exceeds Java array capacity.");
-                    rows=Arrays.copyOf(rows,next);cols=Arrays.copyOf(cols,next);values=Arrays.copyOf(values,next);
-                }
-                rows[used]=row;cols[used]=(int)(global2-chrom.startBin());values[used]=number.doubleValue();used++;
+                consumer.accept(row, (int)(global2-chrom.startBin()), number.doubleValue());
             }
             offset+=size;
         }
-        return new Pixels(Arrays.copyOf(rows,used),Arrays.copyOf(cols,used),Arrays.copyOf(values,used));
+    }
+
+    Pixels cis(Chromosome chrom) throws IOException {
+        class Buffer implements CisPixelConsumer {
+            int[] rows=new int[16], cols=new int[16];
+            double[] values=new double[16];
+            int used;
+            public void accept(int row, int column, double count) throws IOException {
+                if (used == rows.length) {
+                    int next=(int)Math.min(Integer.MAX_VALUE-8L, used+used/2L);
+                    if (next<=used) throw new IOException("Selected chromosome exceeds Java array capacity.");
+                    rows=Arrays.copyOf(rows,next);
+                    cols=Arrays.copyOf(cols,next);
+                    values=Arrays.copyOf(values,next);
+                }
+                rows[used]=row;
+                cols[used]=column;
+                values[used++]=count;
+            }
+        }
+        var buffer=new Buffer();
+        forEachCis(chrom,buffer);
+        return new Pixels(Arrays.copyOf(buffer.rows,buffer.used), Arrays.copyOf(buffer.cols,buffer.used),
+                Arrays.copyOf(buffer.values,buffer.used));
     }
 }
