@@ -1,0 +1,60 @@
+{
+  "object": "gs://fhs-data/joehanes/omicsmatic/references/ggplot2/p073-p114-v1/public-figure-inputs.zip#1796868795843380",
+  "generation": "1796868795843380",
+  "bytes": 17080164,
+  "sha256": "2159f4e00172b1192776f9c964146b25b2a92fe16a7aeca08738fa1fec9a7963",
+  "crc32c": "BuzVtw==",
+  "complete_generation_readback": true,
+  "sources": {
+    "p073.pdf": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631754.1/PMC11631754.1.pdf",
+      "bytes": 7245156,
+      "sha256": "aed48e6c50f8ea77b1a67b5a745d14853e4448838a2ff3eb50f93639781a4348"
+    },
+    "p114.pdf": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649597.1/PMC13649597.1.pdf",
+      "bytes": 5460591,
+      "sha256": "5c95346bc720d19be756179d6e9427acf69dde1af2bfe86239a972882884a098"
+    },
+    "41588_2024_2019_MOESM4_ESM.xlsx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631754.1/41588_2024_2019_MOESM4_ESM.xlsx",
+      "bytes": 395416,
+      "sha256": "8461899b50e85766188f0d98cb983558b0f0715d20b253900caf516684361b6e"
+    },
+    "41588_2024_2019_MOESM6_ESM.xlsx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631754.1/41588_2024_2019_MOESM6_ESM.xlsx",
+      "bytes": 1297589,
+      "sha256": "49b480095873b47799da7a4b34aedb3c83008d55650a1f472dfa1d68e47b6548"
+    },
+    "41588_2026_2732_MOESM4_ESM.xlsx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649597.1/41588_2026_2732_MOESM4_ESM.xlsx",
+      "bytes": 717995,
+      "sha256": "01b41be3a949dd56548907c04e604fa8029c7e83743aac1979fe1696fff6cdaa"
+    },
+    "gene_assoc_META.txt": {
+      "url": "https://zenodo.org/api/records/19057959/files/gene_assoc_META.txt/content",
+      "bytes": 221310,
+      "sha256": "a285dc4991a9b482c064361673384413a3aad65782bc0b5348a9334bad45a792"
+    },
+    "gnomad.v2.1.1.lof_metrics.by_gene.txt.bgz": {
+      "url": "https://storage.googleapis.com/gcp-public-data--gnomad/release/2.1.1/constraint/gnomad.v2.1.1.lof_metrics.by_gene.txt.bgz?generation=1597936745580178",
+      "bytes": 4609488,
+      "sha256": "153031d34b6794e8e99eb0306bc3c50b13b18accda8b0ffef91c2623dd3affd5"
+    }
+  },
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/ggplot2/p073-p114-v1/public-figure-inputs.zip#1796868795843380",
+    "public-figure-inputs.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "public-figure-inputs.zip",
+    "inputs"
+  ]
+}

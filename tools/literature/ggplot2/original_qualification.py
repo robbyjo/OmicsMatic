@@ -79,7 +79,8 @@ def main():
         layers=[]
         for source in [*expected,original/"panels.tsv"]:
             h1,r1=rows(source);h2,r2=rows(actual/source.name)
-            if h1!=h2 or len(r1)!=len(r2):raise ValueError("Shape or columns differ: "+case+" "+source.name)
+            if len(set(h1))!=len(h1) or len(set(h2))!=len(h2) or set(h1)!=set(h2) or len(r1)!=len(r2):
+                raise ValueError("Row count or named fields differ: "+case+" "+source.name)
             delta=0
             for i,(u,v) in enumerate(zip(r1,r2)):
                 for key in h1:
@@ -91,7 +92,7 @@ def main():
                     except ValueError:
                         raise ValueError(f"{case} {source.name} row {i+1} column {key} differs: {u[key]} / {v[key]}") from None
             layers.append({"table":source.name,"rows":len(r1),"columns":len(h1),"fields":len(r1)*len(h1),
-                           "identical_bytes":digest(source)==digest(actual/source.name),"max_abs_numeric_difference":delta})
+                           "identical_bytes":digest(source)==digest(actual/source.name),"same_column_order":h1==h2,"max_abs_numeric_difference":delta})
         result["cases"][case]={"tables":layers,"direct_png_sha256":digest(original/"figure.png"),
                 "adapted_png_identical_bytes":digest(original/"figure.png")==digest(actual/"figure.png"),
                 "adapter_status":json.loads((actual/"analysis-status.json").read_text()),
