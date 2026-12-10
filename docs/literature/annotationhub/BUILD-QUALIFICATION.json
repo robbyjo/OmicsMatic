@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "packaged_sqlite_smoke": {
+    "status": "PASS",
+    "jar_sha256": "81378b82c60a4f5d200a41e77aa098b4c85ae259d99b4b5b3748ad420f88e59a",
+    "catalog_rows": 1,
+    "mapped_rows": 2,
+    "forced_driver": false
+  },
+  "packaged_sqlite_smoke_source_sha256": "e928b37b4b788724af464a2160d77ea4bf0c2d6849523c1bfe8a6383d7ae928a",
+  "prior_packaged_failure": {
+    "jar_sha256": "7c698123309cdd03b47aace4457b05d0cb1e50ace74aa957e3136d505c0840ab",
+    "diagnostic": "No suitable driver found for jdbc:sqlite",
+    "remediation": "Explicit driver loading; both packaged operations open actual SQLite databases without a driver override."
+  },
+  "source_commit": "52925ba852612db5679a2850f349c1b7fbf98663",
+  "packaged_original_R_sha256": {
+    "annotationhub": "d657d61fb150437b7c097e346c3f29afc616937ffd0d725cc88f4a9a9c784b25",
+    "biocgenerics": "7c685448b6f1bdb59068f6280ccfa77044f225a53c626bdff995d98fed7d87d5"
+  },
+  "jar_sha256": "81378b82c60a4f5d200a41e77aa098b4c85ae259d99b4b5b3748ad420f88e59a",
+  "jar_bytes": 255714143,
+  "all_project_class_files_in_jar": 10406,
+  "test_groups": {
+    "org.jlinalg.cli.AnnotationHubNativeCliTest": 4,
+    "org.jlinalg.cli.AnnotationHubOriginalCliTest": 5,
+    "org.jlinalg.cli.BiocFileCacheCliTest": 4,
+    "org.jlinalg.cli.BiocGenericsCliTest": 2
+  },
+  "total_tests": 15,
+  "packaged_entry_checks": [
+    "global",
+    "annotationhub",
+    "annotationhub query",
+    "annotationhub tx2gene",
+    "annotationhub query-original",
+    "annotationhub fetch-original",
+    "biocfilecache",
+    "biocfilecache list",
+    "biocfilecache resolve",
+    "biocgenerics",
+    "biocgenerics sort-original",
+    "biocgenerics organism-original"
+  ],
+  "hosted_actions_used": false,
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "e02de2cc58f1017d3e4f77dcb060db4feb48d125f59e4d221ee996dd0aea4510",
+    "src/main/java/org/jlinalg/sequence/TranscriptImport.java": "94da472d5a3657495d99b2ead04cd95871c379db99cff6c49767f29e25280971",
+    "src/main/java/org/jlinalg/cli/TranscriptImportCli.java": "783deea1e820416e4594562f09f20e52d78009fa21e2c63dcfb5c52671120838",
+    "src/main/java/org/jlinalg/cli/AnnotationHubCli.java": "91dac9227b33018f8fd835714711c17075000962e5ed7e19f98064def4b94fc0",
+    "src/main/java/org/jlinalg/cli/AnnotationHubNativeCli.java": "d3109492ed34c80a32745b8fec2cb582428e29ecac16bfff3d68a217d9ef11bf",
+    "src/main/java/org/jlinalg/cli/AnnotationHubNativeQuery.java": "2952b736ef8d0ae92f0eae9920aeaabb998491e2df780f983840830db531a743",
+    "src/main/java/org/jlinalg/cli/AnnotationHubOriginalCli.java": "51bf50ae31feae3d6d677c970e03efbed1d7860e03dcd41a6593856a7b0b60cb",
+    "src/main/java/org/jlinalg/cli/BiocFileCacheCli.java": "92438888d7bbfd92033158142bfb78959edb501b3d660ade2bae8ac9940f1020",
+    "src/main/java/org/jlinalg/cli/BiocGenericsCli.java": "7bcad319c2f391d2f4d0a6fe2cbdf2a5bcc1342d4fa8bea235257867692e975b",
+    "src/test/java/org/jlinalg/cli/AnnotationHubNativeCliTest.java": "493097bf5dbe25292b6fac3a8ec96b4d2f82d7ddb9322192d8014a99175e3cbb",
+    "src/test/java/org/jlinalg/cli/AnnotationHubOriginalCliTest.java": "d65b5606d7607eb8df3b81e864f322a0fda617b13e04c9c7cde9722e1cf58e9b",
+    "src/test/java/org/jlinalg/cli/BiocFileCacheCliTest.java": "b6a10b47b7ec91635befd7535bbcdb1a84067886a779c9971286a32e34dd2cd8",
+    "src/test/java/org/jlinalg/cli/BiocGenericsCliTest.java": "afa59ac98ec73f005bc13ded07a7b22e5595caf3b02120eb33ad488b999e8a5d",
+    "src/main/resources/org/jlinalg/cli/annotationhub/original.R": "d657d61fb150437b7c097e346c3f29afc616937ffd0d725cc88f4a9a9c784b25",
+    "src/main/resources/org/jlinalg/cli/biocgenerics/original.R": "7c685448b6f1bdb59068f6280ccfa77044f225a53c626bdff995d98fed7d87d5"
+  }
+}

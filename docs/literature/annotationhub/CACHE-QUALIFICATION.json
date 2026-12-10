@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "jar_sha256": "81378b82c60a4f5d200a41e77aa098b4c85ae259d99b4b5b3748ad420f88e59a",
+  "cases": {
+    "hub": {
+      "status": "PASS",
+      "jar_sha256": "81378b82c60a4f5d200a41e77aa098b4c85ae259d99b4b5b3748ad420f88e59a",
+      "database_sha256": "82528a821b1bba069c1dea2267c304d7a8de8707bf81ed14a205fab62265fc00",
+      "runtime": [
+        "R 3.6.3",
+        "BiocFileCache 1.10.2"
+      ],
+      "records": 3,
+      "by_type": {
+        "relative": 1,
+        "web": 2
+      },
+      "unknown_resource_exit_code": 2,
+      "database_bytes_unchanged": true,
+      "comparisons": {
+        "inventory": {
+          "rows": 3,
+          "missing_paths": 0,
+          "all_core_columns_match": true
+        },
+        "multiple_ids": {
+          "rows": 2,
+          "missing_paths": 0,
+          "all_core_columns_match": true
+        },
+        "single_id": {
+          "rows": 1,
+          "missing_paths": 0,
+          "all_core_columns_match": true
+        },
+        "exact_name": {
+          "rows": 1,
+          "missing_paths": 0,
+          "all_core_columns_match": true
+        }
+      }
+    },
+    "fixture": {
+      "status": "PASS",
+      "jar_sha256": "81378b82c60a4f5d200a41e77aa098b4c85ae259d99b4b5b3748ad420f88e59a",
+      "database_sha256": "fe2b4ed64a816ee97ffb25305ed4903107590a262164cd6034f2adbfef2619cb",
+      "runtime": [
+        "R 3.6.3",
+        "BiocFileCache 1.10.2"
+      ],
+      "records": 4,
+      "by_type": {
+        "local": 1,
+        "relative": 2,
+        "web": 1
+      },
+      "unknown_resource_exit_code": 2,
+      "database_bytes_unchanged": true,
+      "comparisons": {
+        "inventory": {
+          "rows": 4,
+          "missing_paths": 2,
+          "all_core_columns_match": true
+        },
+        "multiple_ids": {
+          "rows": 2,
+          "missing_paths": 1,
+          "all_core_columns_match": true
+        },
+        "single_id": {
+          "rows": 1,
+          "missing_paths": 1,
+          "all_core_columns_match": true
+        },
+        "exact_name": {
+          "rows": 2,
+          "missing_paths": 0,
+          "all_core_columns_match": true
+        }
+      }
+    },
+    "independent": {
+      "status": "PASS",
+      "jar_sha256": "81378b82c60a4f5d200a41e77aa098b4c85ae259d99b4b5b3748ad420f88e59a",
+      "database_sha256": "362e840beb12cd0ca74e47d2036e054f022491618abddda187454d5fae1f9d7c",
+      "runtime": [
+        "R 3.6.3",
+        "BiocFileCache 1.10.2"
+      ],
+      "records": 4,
+      "by_type": {
+        "local": 1,
+        "relative": 3
+      },
+      "unknown_resource_exit_code": 2,
+      "database_bytes_unchanged": true,
+      "comparisons": {
+        "inventory": {
+          "rows": 4,
+          "missing_paths": 1,
+          "all_core_columns_match": true
+        },
+        "multiple_ids": {
+          "rows": 2,
+          "missing_paths": 1,
+          "all_core_columns_match": true
+        },
+        "single_id": {
+          "rows": 1,
+          "missing_paths": 1,
+          "all_core_columns_match": true
+        },
+        "exact_name": {
+          "rows": 1,
+          "missing_paths": 0,
+          "all_core_columns_match": true
+        }
+      }
+    }
+  },
+  "runtime": "BiocFileCache 1.10.2 with dplyr 0.8.5 and dbplyr 1.4.4",
+  "initial_dependency_error": "The original bfcinfo method failed on tbl_SQLiteConnection with dbplyr 2.1.1. Selecting the compatible private R library recovered all four unchanged rows."
+}
