@@ -73,8 +73,15 @@ def main():
                         raise ValueError("Package checksum mismatch for " + name)
             r(executable, """a<-commandArgs(TRUE); tools::write_PACKAGES(a[1], type="source")
               options(repos=c(CRAN=a[2]))
-              install.packages(c("ashr","Seurat","irlba","ggpubr","ggraph","tidyverse"),lib=.libPaths()[1],
-                destdir=a[3],Ncpus=as.integer(a[4]),dependencies=NA,INSTALL_opts=c("--no-docs","--no-html"))""",
+              packages<-available.packages(contriburl=contrib.url(a[2]),filters=character())
+              installed<-installed.packages()
+              need<-rownames(packages)[vapply(rownames(packages),function(p) {
+                !(p %in% rownames(installed)) || installed[p,"Version"]!=packages[p,"Version"]
+              }, logical(1))]
+              if (length(need)) install.packages(need,lib=.libPaths()[1],
+                destdir=a[3],Ncpus=as.integer(a[4]),dependencies=NA,INSTALL_opts=c("--no-docs","--no-html"))
+              for (p in rownames(packages)) stopifnot(as.character(packageVersion(p))==
+                as.character(package_version(packages[p,"Version"])))""",
               contrib,repo.as_uri(),stage,args.jobs,env=env)
         r(executable, """a<-commandArgs(TRUE); required<-c("ashr","Seurat","irlba","ggpubr","ggraph","lme4",
               "lmerTest","ggplot2","data.table","ggrepel")
