@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source": "Original P227 calls instrumented in an independent process",
+  "release": "0.32.0",
+  "hub": "2.18.0",
+  "generic_owner": "BiocGenerics",
+  "calls": [
+    {
+      "call": "sort",
+      "input_type": "integer",
+      "input_length": 47835,
+      "in_uid0": true,
+      "in_db_uid0": true,
+      "stack": ["AnnotationHub", ".Hub", ".db_uid0", "tryCatch", "tryCatchList", "tryCatchOne", "doTryCatch", ".uid0", "sort", ".doTrace", "eval.parent", "eval", "eval"]
+    },
+    {
+      "call": "sort",
+      "input_type": "integer",
+      "input_length": 47835,
+      "in_uid0": false,
+      "in_db_uid0": true,
+      "stack": ["AnnotationHub", ".Hub", ".db_uid0", "tryCatch", "tryCatchList", "tryCatchOne", "doTryCatch", "sort", ".doTrace", "eval.parent", "eval", "eval"]
+    }
+  ],
+  "verified_rows": 250641,
+  "author_projection": ["tx_id_version", "gene_id"],
+  "extra_organism_check": {
+    "value": "Homo sapiens",
+    "generic_package": "BiocGenerics",
+    "method_package": "ensembldb",
+    "signature": "EnsDb"
+  }
+}

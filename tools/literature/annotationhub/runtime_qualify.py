@@ -67,12 +67,13 @@ def main():
         return dest
     patterns={"paper-query":("Ensembl 99 EnsDb","Homo sapiens"),"all-human-build":("EnsDb","Homo sapiens"),
               "no-match":("^no-match-ever-in-official-hub-index$",),"prior-snapshot":("Ensembl 99 EnsDb","Homo sapiens"),
+              "after-earlier-snapshot":("Ensembl 99 EnsDb","Homo sapiens"),"refresh-default":("Ensembl 99 EnsDb","Homo sapiens"),
               "offline-query":("Ensembl 99 EnsDb","Homo sapiens")}
     for name,terms in patterns.items():
         pattern=out/(name+".txt");pattern.write_text("\n".join(terms)+"\n")
         flags=["--patterns",str(pattern)]
         if name=="prior-snapshot":flags.extend(["--snapshot","2019-05-02"])
-        if name=="offline-query":flags.extend(["--offline","true"])
+        if name in ("offline-query","after-earlier-snapshot"):flags.extend(["--offline","true"])
         if name=="all-human-build":flags.extend(["--species","Homo sapiens","--genome","GRCh38","--rdataclass","EnsDb"])
         dest=run(name,"query-original",flags,0)
         rows=tsv(dest/"records.tsv")
