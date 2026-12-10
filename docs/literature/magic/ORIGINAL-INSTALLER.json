@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "release": "3.0.0",
+  "installer_commit": "192fc61c815868fdb1bb020f8db504af3eb43c4a",
+  "installer_sha256": "bfbd5607df996d03c451cc37ced5f83dec9192b34718ad9e4d2e978c690b31dc",
+  "references_sha256": "13b5cd97dba13aefdd10acf1d7133f65cd0e83e2c17c264b64088c7e50428f94",
+  "wheel_count": 50,
+  "setup": {
+    "offline_bundle_with_archived_interpreter": true,
+    "pypi_with_existing_interpreter": true,
+    "pip_check_passed_both": true,
+    "restored_expression_bit_identical": true
+  },
+  "rejected_before_prefix_creation": [
+    "wrong wheel bundle SHA-256",
+    "wrong interpreter SHA-256",
+    "wrong reference manifest SHA-256"
+  ],
+  "versions": {
+    "python": "3.10.0",
+    "versions": {
+      "magic-impute": "3.0.0",
+      "graphtools": "2.1.0",
+      "scprep": "1.1.0",
+      "scanpy": "1.10.4",
+      "numpy": "2.0.2",
+      "pandas": "2.2.3",
+      "scipy": "1.15.2",
+      "matplotlib": "3.9.2",
+      "scikit-learn": "1.6.1"
+    }
+  },
+  "raw_reference_control": {
+    "shape": [
+      500,
+      3
+    ],
+    "genes": [
+      "CDH1",
+      "VIM",
+      "ZEB1"
+    ],
+    "expression_le_f64_sha256": "b3bdf8279de3cd6d94ec494d80a2dd7d928a805f43e1f653cd49ca27892aee3b",
+    "raw_api_probes": {
+      "t_zero": {
+        "type": "ValueError",
+        "message": "Expected p > 0, got 0"
+      },
+      "zero_knn": {
+        "type": "ValueError",
+        "message": "Expected knn > 0, got 0"
+      },
+      "only_unknown_features": {
+        "returned_shape": [
+          500,
+          0
+        ]
+      }
+    },
+    "magic": "3.0.0"
+  }
+}
