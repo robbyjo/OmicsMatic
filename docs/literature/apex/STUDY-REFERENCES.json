@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "study": "P212",
+  "publication": "10.1016/j.ajhg.2025.09.003",
+  "zenodo_doi": "10.5281/zenodo.16647432",
+  "object": "gs://fhs-data/joehanes/omicsmatic/references/apex/P212-skeletal-muscle-v1/study.zip#1796862663487755",
+  "generation": "1796862663487755",
+  "bytes": 11830028,
+  "sha256": "32a9d22b7ae6fe41b203c093d5dc085828344237df05f3a898959db2b13ede14",
+  "gcs_crc32c": "vGEeeQ==",
+  "complete_exact_generation_readback": true,
+  "members": {
+    "sources/1-s2.0-S0002929725003593-mmc2.xlsx": {
+      "bytes": 6743391,
+      "sha256": "1659ceb004cd920a6e610846414fbdaf4b11ff736d23c90921f2df9d1569c914",
+      "source": "https://ars.els-cdn.com/content/image/1-s2.0-S0002929725003593-mmc2.xlsx"
+    },
+    "sources/SuppTable2_SkeleMuscleLeadVariants_hg38.txt": {
+      "bytes": 1580398,
+      "sha256": "73f36ca2f028b7baec78f21c7a09387ba16983aab835a71037e028a8d0a217a4",
+      "source": "https://zenodo.org/records/16647432/files/SuppTable2_SkeleMuscleLeadVariants_hg38.txt?download=1"
+    },
+    "sources/SuppTable3_SkeleMuscleLeadVariants_hg19.txt": {
+      "bytes": 1679734,
+      "sha256": "58d6bdcb4f2e1036cdf4705a57ea57679032fffaf607988116b83984fe669a80",
+      "source": "https://zenodo.org/records/16647432/files/SuppTable3_SkeleMuscleLeadVariants_hg19.txt?download=1"
+    },
+    "selected/isolated-SH3RF2.tsv.gz": {
+      "bytes": 498433,
+      "sha256": "258c222ae33fd6870ea12ddf910f0a60624cec51ea5c5b6fc7b594936ed2af0c",
+      "source": "See STUDY-EXTRACTION.json and study_extract.py"
+    },
+    "selected/isolated-all-lead-variants.tsv.gz": {
+      "bytes": 703354,
+      "sha256": "aaaa888f275d9c6fd66cc5eb10b8a2a6acf81ea3f68a4d4db35e3072a88260c2",
+      "source": "See STUDY-EXTRACTION.json and study_extract.py"
+    },
+    "selected/marginal-SH3RF2.tsv.gz": {
+      "bytes": 107075,
+      "sha256": "477cf17b74c9212474af72a6b870f4f422fb4c0d81ffbb644de8f6fbc76ca8c4",
+      "source": "See STUDY-EXTRACTION.json and study_extract.py"
+    },
+    "selected/marginal-all-lead-variants.tsv.gz": {
+      "bytes": 516509,
+      "sha256": "3ec1c651273f255b646d0b89fb0073750b167fe912cd63c8c12f67cf8d48e1a9",
+      "source": "See STUDY-EXTRACTION.json and study_extract.py"
+    }
+  },
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/apex/P212-skeletal-muscle-v1/study.zip#1796862663487755",
+    "study.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "study.zip",
+    "restored"
+  ],
+  "whole_archive_sources": [
+    {
+      "url": "https://zenodo.org/records/16647432/files/Muscle_eQTL_MetaAnalysis_fullMarginalSumStats_hg38.tar.gz?download=1",
+      "bytes": 2793937355,
+      "sha256": "55a22530e595cc2c285d48d77df069170c86f1dd0af705d2c8acf19254d22b25",
+      "md5": "1fcd7c70dfedaeb819f97f223dcf300d"
+    },
+    {
+      "url": "https://zenodo.org/records/16647432/files/Muscle_eQTL_MetaAnalysis_fullAB1SumStats_hg38.tar.gz?download=1",
+      "bytes": 3069825380,
+      "sha256": "8fbccf7bced12942c22e1a907cb752874dcad1bbdaf61ec99ef3bc6ce90cedce",
+      "md5": "700d9e64f5801f7c73f8203c451a1ac0"
+    }
+  ]
+}

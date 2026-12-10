@@ -1,0 +1,142 @@
+{
+  "screened": 250,
+  "full_xml_pattern": "(?<![A-Za-z])apex(?:2r)?(?![A-Za-z])",
+  "includes_reference_sections": true,
+  "xml_corpus_sha256": "83edef8adbcc8b2b996bf7a1d45e508c38b868713dae9b8073faaf958f61d55f",
+  "candidates": {
+    "P003": {
+      "full_xml_mentions": 1,
+      "paragraphs": [
+        {
+          "index": 142,
+          "section": "Methods / TAD/subTAD-centric intersection with SPIN states",
+          "sha256": "17f64fe805543ecd1ae7172dea193ddf87ef9833936e18c812a397036802afa6"
+        }
+      ]
+    },
+    "P050": {
+      "full_xml_mentions": 2,
+      "paragraphs": [
+        {
+          "index": 16,
+          "section": "AP2-depleted zoites undergo merogony",
+          "sha256": "7f386fc535fe2f2afedaec4ed76284afa4a34bbc180d424404782c40f73d418c"
+        }
+      ]
+    },
+    "P212": {
+      "full_xml_mentions": 16,
+      "paragraphs": [
+        {
+          "index": 2,
+          "section": "Introduction",
+          "sha256": "7244de68ffe135d5038a07a785780af63f0f4aa240c33501758edc97c88995d2"
+        },
+        {
+          "index": 10,
+          "section": "Methods / Study-level eQTL analyses",
+          "sha256": "0755e48ea00cbef2242307a451edbac198e2e8cf11d0fe0bdcf6ad9b6bbd214f"
+        },
+        {
+          "index": 11,
+          "section": "Methods / Study-level eQTL analyses",
+          "sha256": "2f101254e8c5b7aba90ee2bd3fabd88ce16dc9a549891793c88ceea6a5f8347b"
+        },
+        {
+          "index": 12,
+          "section": "Methods / Meta-analyses",
+          "sha256": "1ef04c91da4e55fe4f79dbae256900aae409c1d011cf5e3cb405ba602ba104dd"
+        },
+        {
+          "index": 13,
+          "section": "Methods / Meta-analyses",
+          "sha256": "fa4e9d822cbac81a24eb168739a47bf3d86279c4033f9ffb3c3571c7bf9f0531"
+        },
+        {
+          "index": 14,
+          "section": "Methods / eQTL signal isolation",
+          "sha256": "907f9b6905224268b12b8dbbc7007e11e49ebe5fcb223a48e87726950cd44c82"
+        },
+        {
+          "index": 15,
+          "section": "Methods / eQTL signal characterization",
+          "sha256": "6753def5145ef285aed613dc5b06667e690501a7b7dd33bfefa7daabe3fe7a49"
+        },
+        {
+          "index": 20,
+          "section": "Methods / T2D colocalizations across tissues",
+          "sha256": "666a46047f2347922c5b75c9e79a9f0da3e834fba33662057ca524ca3a611b13"
+        }
+      ]
+    },
+    "P223": {
+      "full_xml_mentions": 1,
+      "paragraphs": [
+        {
+          "index": 29,
+          "section": "Discussion",
+          "sha256": "dbcbcf806647c765c864b994c44892b2657feb722aa26de0df4e809394b2c1e5"
+        }
+      ]
+    },
+    "P233": {
+      "full_xml_mentions": 1,
+      "paragraphs": [
+        {
+          "index": 12,
+          "section": "Methods / RNA in situ hybridization using BaseScope",
+          "sha256": "0daef7a283b266d398388f619575b7d27e1fd95d3cbf245c9c091b9b4fd68c8c"
+        }
+      ]
+    }
+  },
+  "excluded": {
+    "P003": "Geometry of a topological domain triangle.",
+    "P050": "Anatomical orientation.",
+    "P223": "Position in a transcription-factor hierarchy.",
+    "P233": "Apex BOND adhesive microscope slides."
+  },
+  "direct": [
+    "P212"
+  ],
+  "papers": {
+    "P212": {
+      "primary": {
+        "index": 12,
+        "section": "Methods / Meta-analyses",
+        "sha256": "1ef04c91da4e55fe4f79dbae256900aae409c1d011cf5e3cb405ba602ba104dd"
+      },
+      "apex2r": {
+        "primary": {
+          "index": 15,
+          "section": "Methods / eQTL signal characterization",
+          "sha256": "6753def5145ef285aed613dc5b06667e690501a7b7dd33bfefa7daabe3fe7a49"
+        },
+        "role": "All-but-one conditional summary statistics for each selected signal of a multisignal gene.",
+        "source": "https://github.com/lin-lab/apex/tree/master/src/R",
+        "paper_version": null,
+        "helper_model_reported": false
+      },
+      "doi": "10.1016/j.ajhg.2025.09.003",
+      "pmcid": "PMC12614742",
+      "roles": [
+        "Single-cohort cis-eQTL scans and PEER-factor selection.",
+        "Fixed-effect meta-analysis using study score/variance-covariance information.",
+        "Stepwise conditional signal identification in the meta-analysis and separate cohorts.",
+        "Apex2R all-but-one conditioning for each signal in genes with two or more signals."
+      ],
+      "subjects": {
+        "FUSION": 296,
+        "GTEx_v8": 706
+      },
+      "chosen_PEER_factors": {
+        "FUSION": 20,
+        "GTEx_v8": 40
+      },
+      "selection_threshold": 1e-05,
+      "reported_apex_version": null,
+      "release_arguments_reported": false,
+      "study_output_archive": "https://doi.org/10.5281/zenodo.16647432"
+    }
+  }
+}
