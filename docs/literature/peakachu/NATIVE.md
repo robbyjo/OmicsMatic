@@ -24,6 +24,8 @@ java -jar omicsmatic-0.4.1.jar peakachu pool \
 
 Choose a forest trained for the assay, resolution, sequencing depth and normalization. The tree table records the feature dimension, split structure and class weights. Keep its training metadata and source digest with it. Use `--weight raw` for unbalanced counts or a named positive multiplicative column for balancing. NaN weights mask bins. The Java reader supports symmetric-upper fixed-bin Cooler v2/v3 and selected MCOOL groups. Use `score-original` for .hic files, divisive weight columns, and square-storage Cooler maps.
 
+The two public reference forests used in validation are also available as verified private project GCS objects. Retrieve the exact generation for the desired 10-kb Hi-C or 5-kb H3K4me3 PLAC-seq forest and verify the listed SHA-256. These portable references can be read directly by Java. [Portable reference and restore commands](PORTABLE-REFERENCES.json)
+
 ## From contacts to scores
 
 1. Calculate a mean at each separation with more than ten valid bin pairs. Zero pixels contribute to its denominator. Fit positive means by decreasing isotonic regression with equal weight per separation. Interpolate through unobserved distances and extend the endpoints.
@@ -32,5 +34,7 @@ Choose a forest trained for the assay, resolution, sequencing depth and normaliz
 4. Flatten each window in row-major order. Cast features to float32 before comparing them with each tree's double-precision thresholds. Average the reached leaves' positive-class proportions. Retain probabilities strictly greater than the requested minimum. Peakachu 2.3 skips a batch containing only one eligible window. The Java manifest and warnings record each such batch.
 
 `scores.bedpe` contains eight unheaded fields in genomic row/column order: chromosome, start, end, partner chromosome, partner start, partner end, forest probability and the selected matrix's center signal. The eighth field is balanced when weights were used. Coordinates are zero-based, half-open, full-resolution bins. `distance-expected.tsv` records the fitted background. The manifest records input digests, weighting, resolution, candidates, eligible windows and the number of retained pixels. An empty score file is accompanied by a warning. Missing inputs produce SKIP3; invalid inputs and unsupported conventions produce FAIL2.
+
+Across three measured GM12878 chromosome maps, the Java and original scorers screened the same 250,029 candidates. All 42,938 retained pixels agreed in genomic order, probability and central contact signal. The 634 fitted background values differed by at most 5.21 × 10⁻¹⁷. This comparison includes raw and balanced contacts and a chromosome with more than 100,000 candidates. [Numerical comparison and recovery data](NATIVE-COMPARISON.json)
 
 P003's separate downstream cross-platform merge is available through `peakachu study-union`. The original program's training, scoring, depth and pooling commands are listed in `peakachu --help`. [Original framework paper](https://doi.org/10.1038/s41467-020-17239-9) · [Portable forest exporter](../../../tools/literature/peakachu/export_forest.py)
