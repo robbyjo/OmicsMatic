@@ -1,0 +1,77 @@
+{
+  "study": "4a0b88de01d82fc095d802fc7a69c840b4f5760b",
+  "jar_sha256": "f7199860d6e6dd5a224e8cf249fa109eae64b1cac6293686e9fb46e20513d894",
+  "evidence_sha256": {
+    "docs/literature/sme/BUILD-FINAL.json": "955b25e49a09c1d3c74138eb7aeb90fd1bcea5af47d49f58716ece1a74a55f28",
+    "docs/literature/sme/STUDY-SOURCE-ROLES.json": "8f05166d2e4a09c2a6294a08bf2fcc3811e9a56b3e067f01f6fe65d6655cb78b",
+    "docs/literature/sme/STUDY-GENOMEWIDE.json": "f265baaa5b4a757622de3c625f42a56cc82d23f37bb0e86653e629f1b9dd7a7a",
+    "docs/literature/sme/STUDY-LEADS.json": "12d216a21822c7d0277664d5c6914cf18ffbfdb124fb066eb361dd1e5519a0f6",
+    "docs/literature/sme/STUDY-SIMULATION-PANEL.json": "fb20f8b49c4bdcddb1f1908d7b115561559d6f160fda5bf7fab7bfca1045ce49",
+    "docs/literature/sme/STUDY-MOUSE-PANEL.json": "5ecf6e71b44a47f88984adffe171ea1637ff69e838ffcbacbcf68da48cd669d6",
+    "docs/literature/sme/STUDY-REFERENCES.json": "518c252edb807a13ca62a79b93da4b3f75b765967e334ef8192e153e4b444201",
+    "docs/literature/sme/ORIGINAL-REFERENCES.json": "b2a0cebb85759c0e7f1aabfc79412b6de3c02e10f1fd28cbd75d45476d6f5bf0",
+    "docs/literature/sme/NATIVE-QUALIFICATION.json": "a47048b16ceb5f1fb724e0d4eaab2fce0a805152c21557d2ccb89fd21af7143f",
+    "docs/literature/sme/MASK-QUALIFICATION.json": "82961f8b74b4535375c9792a911f26e68e84ec24ae0c52a5f251264eccf0797e",
+    "docs/literature/sme/ORIGINAL-QUALIFICATION.json": "567cd54c3ad47cd3b1f4feabd937c0bf30cf21c1e6465a2ecd373a5ec11b6120",
+    "docs/literature/sme/STUDY-QUALIFICATION.json": "00d53596b1c6bb7fe20b8ef3f70bb624d57d6436715cc33bf620a4ebceba4358",
+    "docs/literature/sme/ORIGINAL-INSTALLER.json": "3e0647dd76334d73d921dcfa54180d2d8f15263de5116d5b57590d561e2726f6",
+    "docs/literature/sme/STUDY-QUALIFICATION-BASELINE.json": "10f3913f58df53aac5dd3394e932f7dad432c66fc1d3d07bbe8c54aabf0a4f10"
+  },
+  "paper_reported_version": null,
+  "historical_ukb_rerun": false,
+  "study_variant_results": 351,
+  "validated_runtime_versions": [
+    "0.0.1",
+    "0.0.3"
+  ],
+  "masked_source_fixture_cells_outside_1e_6_per_setting": 30,
+  "published_summary_rows": 4349504,
+  "published_significant_rows": 11,
+  "scientific_scope": "Sparse marginal epistasis with inclusive and LD-exclusion masks, signed variance components, and one-sided tests. Source-seeded random traces validated against two original R packages; exact traces validated against independent dense R. Runs cover P242 synthetic genotypes and 1,457 observed mice. Audited deposited UK Biobank aggregate results include a retained discrepancy in printed PVE at MCH rs441460. In two original masked test settings, 30 numeric anchors each differ from their own executed release despite its formal test passing. Counts include repeated test settings.",
+  "status": "PASS",
+  "previous_catalog": "116a54d4f7345edf944610c1d7b05a9d404aa5d9",
+  "counts": {
+    "papers": 250,
+    "named_labels": 601,
+    "provider_definitions": 642,
+    "observations": 3077,
+    "reviewed_uses": 3077,
+    "pending_uses": 0,
+    "scoped_families": 416,
+    "native": 166,
+    "upstream": 250,
+    "missing_labels": 162,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P242"
+  ],
+  "new_observations": 0,
+  "native_commands": [
+    "sme fit",
+    "sme mask"
+  ],
+  "upstream_commands": [
+    "sme fit-original"
+  ],
+  "public_commands": [
+    "sme fit",
+    "sme mask",
+    "sme fit-original"
+  ],
+  "previous_status": "missing",
+  "implementation_status": "native-subset-validated",
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "implementation_scope": "Fit additive, interaction and residual variance components and report a one-sided interaction P value. The Java implementation accepts fixed trace probes or computes exact traces and builds masks from BED intervals or BIM IDs. The upstream adapter exposes both tested R package editions.",
+  "required_actions": "Use the same BIM order for masks and genotypes. Check sample IDs, partner counts and component diagnostics. Supply matching trace vectors to compare Java with a seeded original fit. For SKIP3, install the indicated R edition and supply its library. For FAIL2, inspect WARNINGS.md and correct the input before retrying in a new directory.",
+  "missing_labels_by_paper_count": {
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 3,
+    "2": 6,
+    "1": 150
+  }
+}

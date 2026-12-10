@@ -1,3 +1,17 @@
+# Sparse marginal epistasis in P242
+
+250 papers · 601 named tools · 416 validated families (166 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 162 missing labels.
+
+P242 introduced sparse marginal epistasis (SME) and applied it to quantitative traits in UK Biobank. For each focal SNP, the authors tested the combined interaction variance of partners selected by a functional or trait-specific mask. Fit additive, interaction and residual variance components and report a one-sided interaction P value. The Java implementation accepts fixed trace probes or computes exact traces and builds masks from BED intervals or BIM IDs. The upstream adapter exposes both tested R package editions. Public study data cover the authors' simulation and eight UK Biobank summary files. All 11 significant P values agree at printed precision. For MCH at rs441460, Table 2 gives PVE 0.008 and the deposit gives 0.00980. The authors’ masked simulation tests pass their stated aggregate tolerance, although 60 individual variance-component targets differ from the executed release by more than 0.000001. An independent comparison used measured mouse mean corpuscular volume. The historical participant-level UK Biobank fit requires authorized inputs.
+
+**Warnings and required actions**
+
+Use the same BIM order for masks and genotypes. Check sample IDs, partner counts and component diagnostics. Supply matching trace vectors to compare Java with a seeded original fit. For SKIP3, install the indicated R edition and supply its library. For FAIL2, inspect WARNINGS.md and correct the input before retrying in a new directory.
+
+[Command and comparison results](../../literature/sme/PAPERS.md)
+
+---
+
 # mvMAPIT and the P242 marginal epistasis comparison
 
 250 papers · 601 named tools · 415 validated families (165 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 163 missing labels.

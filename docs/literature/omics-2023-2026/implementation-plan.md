@@ -1,3 +1,17 @@
+# Sparse marginal epistasis in P242
+
+250 papers · 601 named tools · 416 validated families (166 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 162 missing labels.
+
+P242 introduced sparse marginal epistasis (SME) and applied it to quantitative traits in UK Biobank. For each focal SNP, the authors tested the combined interaction variance of partners selected by a functional or trait-specific mask. Fit additive, interaction and residual variance components and report a one-sided interaction P value. The Java implementation accepts fixed trace probes or computes exact traces and builds masks from BED intervals or BIM IDs. The upstream adapter exposes both tested R package editions. Public study data cover the authors' simulation and eight UK Biobank summary files. All 11 significant P values agree at printed precision. For MCH at rs441460, Table 2 gives PVE 0.008 and the deposit gives 0.00980. The authors’ masked simulation tests pass their stated aggregate tolerance, although 60 individual variance-component targets differ from the executed release by more than 0.000001. An independent comparison used measured mouse mean corpuscular volume. The historical participant-level UK Biobank fit requires authorized inputs.
+
+**Warnings and required actions**
+
+Use the same BIM order for masks and genotypes. Check sample IDs, partner counts and component diagnostics. Supply matching trace vectors to compare Java with a seeded original fit. For SKIP3, install the indicated R edition and supply its library. For FAIL2, inspect WARNINGS.md and correct the input before retrying in a new directory.
+
+[Command and comparison results](../../literature/sme/PAPERS.md)
+
+---
+
 # mvMAPIT and the P242 marginal epistasis comparison
 
 250 papers · 601 named tools · 415 validated families (165 native, 250 upstream) · 3,077 reviewed observations · 0 pending · 163 missing labels.
@@ -4396,7 +4410,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | SkyPilot | 1 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
 | SNPTEST | 1 | native-subset-validated | Native Java fits additive case/control association using all three genotype probabilities and the observed likelihood. It reports per-B-allele effects, standard errors and likelihood-ratio tests for the common effect, a binary-carrier interaction and the joint model, with per-variant complete-case and rank checks. |
 | SpaGE | 1 | native-subset-validated | SpaGE predicts the expression of unmeasured genes in spatial cells from a normalized single-cell RNA reference. Java supports principal-vector prediction, leave-one-gene-out refits, clock-matrix assembly and per-gene evaluation. The original command runs upstream Python. |
-| Sparse marginal epistasis (SME) | 1 | missing | Annotation mask, variance-component model, stochastic traces/shared random vectors and one-sided test require distinct implementation and calibration. |
+| Sparse marginal epistasis (SME) | 1 | native-subset-validated | Fit additive, interaction and residual variance components and report a one-sided interaction P value. The Java implementation accepts fixed trace probes or computes exact traces and builds masks from BED intervals or BIM IDs. The upstream adapter exposes both tested R package editions. |
 | Spectronaut | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | splitpipe | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | SPOTlight | 1 | upstream-adapter-validated | Project availability: complete unchanged original SPOTlight1.0.3 R/C++ deconvolution from upstream commit0a85246f93167f869de704166627fe6679fe03b5, selected by the project. Complete SPOTlight, trainNMF and runDeconvolution calls and an explicit training/deconvolution composition preserve full original objects, conditions, RNG, IDs and NA/NaN/Inf. In this source, model ns/std use the same routine, min_prop does not filter proportions and extra arguments may be ignored; the original return does not certify NMF convergence. Original zero-signal spot NaN values and source errors remain unchanged. The reported &gt;=10% neutrophil labeling is a separate downstream choice with no inferred reference column. Both full process-specific C++ backtraces are retained; source-origin frames and all other condition fields/calls are compared, without requiring ASLR addresses or wrapper frames to match. Analysis runs offline and installs nothing. SKIP3 skips dependent analysis for missing/forbidden prerequisites; FAIL2 admits no complete result, including recording failure after an original return. Exact author commit, references, markers, settings, seed and environment remain unknown. SingleR annotation and celldex retrieval are separate operations. Whole-tool validity, model convergence, biological accuracy and paper reproduction remain unqualified. |
