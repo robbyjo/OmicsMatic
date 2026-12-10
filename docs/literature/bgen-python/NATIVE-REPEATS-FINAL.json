@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "jar_sha256": "6f7bd5d5d8ab242686694a81e2b653216a4c03e83b38e55ba729153de9444e49",
+  "driver_sha256_lf": "9e22f03d92bcbb30bb128b26e8c6531351e62302effeb5f5e5c084220c20fbfd",
+  "decoder_sha256": "7e351f4bcc43bf93fb795a84419a80187d63ec9899daffb3945f24f90358f439",
+  "measured_input_sha256": {
+    "scores-beta25.tsv": "351c057c8c11ae7d989868f33d7fc1005675ad423e3fac90ec29bb104bed4c59",
+    "scores-unweighted.tsv": "e16eac56313d2cbded9840d8e4fb2e905f63485888fd72800af49ea62cbb836c",
+    "scores-average.tsv": "a134a748978b966012b4b30051f29b6d8e1774db3a8fe9978d8c4f7e75906d21"
+  },
+  "gene_metadata_sha256": "9e1432deca720ccfbcd0704fee8aaa4beeeff9b25154b0d2111025044714aefd",
+  "long_input_sha256": "e23094fd58de2b8a10dd1ecfc98aa9386e8959be20e7a393f9070be878052dcf",
+  "samples": 3202,
+  "genes": 8,
+  "comparison": "Measured human 1000 Genomes summary controls from two rare-allele-count definitions. The project long table stores float32 repeats; the original study control used float64 Zarr. Theoretical grids and differences from the direct July source are retained separately.",
+  "cases": {
+    "beta25": {
+      "native_bgen_sha256": "8d34021523fb8aa0f3dffce623f33528369039fb822a4df8d3fc39954ab4f106",
+      "source_bgen_sha256": "de752769f87c85e1e4a0743d0b827553417ed73e1947fb8fb24b90f735f2cac8",
+      "options": [
+        "--repeat",
+        "0"
+      ],
+      "genotype_triplets": 25616,
+      "exact_float32_grid": true,
+      "matching_original_float64_cells": 25616,
+      "differing_original_float64_cells": 0,
+      "max_grid_unit_difference": 0,
+      "max_abs_score_roundtrip_error": 7.627298341350824e-06
+    },
+    "unweighted": {
+      "native_bgen_sha256": "36e4bac6c64e70fb3989b76b2483dee7441ead2a53cda42ddd0e84241ca21824",
+      "source_bgen_sha256": "fe6c48491f674419daf18fd68f743c673dcbf6edb5a45669382f73eafa0d6c8e",
+      "options": [],
+      "genotype_triplets": 25616,
+      "exact_float32_grid": true,
+      "matching_original_float64_cells": 25616,
+      "differing_original_float64_cells": 0,
+      "max_grid_unit_difference": 0,
+      "max_abs_score_roundtrip_error": 7.300636660529866e-06
+    },
+    "average": {
+      "native_bgen_sha256": "1a1e50c0dd7b47d4777d9b468aae575461a13c4539e91df05a51ed8e731fd2ff",
+      "source_bgen_sha256": "fe960908fe6339b19689848a50b502022b7053ee9912639fd1499f33df71198a",
+      "options": [
+        "--average-repeats",
+        "true"
+      ],
+      "genotype_triplets": 25616,
+      "exact_float32_grid": true,
+      "matching_original_float64_cells": 25616,
+      "differing_original_float64_cells": 0,
+      "max_grid_unit_difference": 0,
+      "max_abs_score_roundtrip_error": 7.521827491540917e-06
+    }
+  }
+}
