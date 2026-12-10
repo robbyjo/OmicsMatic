@@ -1,0 +1,61 @@
+{
+  "status": "COMPLETE",
+  "utc": "2026-12-10T11:07:52.381475+00:00",
+  "stage": "/tmp/omicsmatic-macs3-hmmratac-jurkat-20261210",
+  "publication": "a4964f2e449c5c290a29f4ae08ce67a9ff5095ef",
+  "removed_paths_allocated_bytes": {
+    "capture-synthetic": 4665344,
+    "native-synthetic": 872448,
+    "native2-synthetic": 872448,
+    "capture-yeast-gaussian": 84824064,
+    "native-yeast-gaussian": 16384,
+    "native2-yeast-gaussian": 28925952,
+    "capture-yeast-poisson": 60530688,
+    "native-yeast-poisson": 16384,
+    "native2-yeast-poisson": 28856320,
+    "six-filter-cases": 108052480,
+    "macs3-qualified.jar": 255442944,
+    "synthetic-capture.log": 8192,
+    "synthetic-native.log": 4096,
+    "synthetic-native2.log": 4096,
+    "yeast-gaussian-capture.log": 8192,
+    "yeast-gaussian-native.log": 4096,
+    "yeast-gaussian-native2.log": 4096,
+    "yeast-poisson-capture.log": 8192,
+    "yeast-poisson-native.log": 4096,
+    "yeast-poisson-native2.log": 4096,
+    "six-filter.log": 4096
+  },
+  "subtree_allocated_bytes": 573128704,
+  "filesystem_available_before_bytes": 1138749698048,
+  "filesystem_available_after_bytes": 1139308228608,
+  "measured_net_space_recovered_bytes": 558530560,
+  "measurement_note": "Active unrelated human study alignment and GCS archival can change the shared filesystem free space. Summed du allocation was recorded separately for the exact targets immediately before removal.",
+  "absence_verified": true,
+  "verified_scientific_products_and_jars": 35,
+  "retained_jar_sha256": "e3c14aaaa77312e9c33847332760fef3a8435999d83b17b030f444dc14e507f0",
+  "reusable_reference": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/macs3-hmmratac/upstream-3.0.3/macs3-3.0.3-SRR1822137-reference.tar.gz",
+    "generation": "1796898653462616",
+    "bytes": 63487539,
+    "sha256": "2d6c988a2f33a233d4b5be0ee70480ed9ee32689fa13480b92405bf0f601d1e4",
+    "complete_generation_readback": true,
+    "restore": [
+      "gcloud",
+      "storage",
+      "cp",
+      "gs://fhs-data/joehanes/omicsmatic/references/macs3-hmmratac/upstream-3.0.3/macs3-3.0.3-SRR1822137-reference.tar.gz#1796898653462616",
+      "."
+    ]
+  },
+  "preserved": [
+    "All other paths, including both human technical runs, ongoing human study outputs, current macs3-batched.jar and all software installations.",
+    "Windows working copies, unrelated edits and all seven Git worktrees were preserved. Neither checkout had an active merge."
+  ],
+  "safety_checks": [
+    "Verified resolved literal paths, user ownership of all descendants, regular files/directories only, no symlink, nested checkout or mount.",
+    "Verified no same-user process referenced a target by executable, current directory, descriptor, command argument or mapping.",
+    "Verified retained source and the 35 expected digests for scientific outputs and old/current packages before retirement."
+  ],
+  "recovery": "Use NATIVE-QUALIFICATION.json, FILTERDUP-QUALIFICATION.json, BUILD-FINAL.json and ORIGINAL-REFERENCES.json under docs/literature/macs3-hmmratac. Restore the exact-generation public SRR1822137 source/reference bundle and run tools/literature/macs3_hmmratac/native_qualify.py and filterdup_qualify.py with the checksummed final package as documented in NATIVE.md. The earlier JAR can be rebuilt from its source snapshot if required."
+}
