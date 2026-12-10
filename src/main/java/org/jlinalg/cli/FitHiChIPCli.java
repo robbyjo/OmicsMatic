@@ -12,6 +12,7 @@ final class FitHiChIPCli {
             out.print(FitHiChIPCoverage.HELP);
             out.print(FitHiChIPExpected.HELP);
             out.print(FitHiChIPMerge.HELP);
+            out.print(FitHiChIPOriginal.HELP);
             return 0;
         }
         String[] rest = Arrays.copyOfRange(args, 1, args.length);
@@ -19,6 +20,7 @@ final class FitHiChIPCli {
             case "coverage-bias" -> FitHiChIPCoverage.run(rest, out, err);
             case "score-expected" -> FitHiChIPExpected.run(rest, out, err);
             case "merge" -> FitHiChIPMerge.run(rest, out, err);
+            case "call-original" -> FitHiChIPOriginal.run(args[0], rest, out, err);
             default -> {
                 err.println("FAIL2. Unknown operation " + args[0] + ". See fit-hichip --help.");
                 yield 2;
