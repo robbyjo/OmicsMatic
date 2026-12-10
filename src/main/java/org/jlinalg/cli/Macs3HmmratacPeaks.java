@@ -71,16 +71,14 @@ final class Macs3HmmratacPeaks {
 
     private static Map<String,List<Segment>> candidates(List<Segment> states, int minLength) throws IOException {
         Map<String,List<Segment>> byChrom=new HashMap<>();
-        Set<String> visited=new HashSet<>();
         Segment prior=null, lastOpen=null;
         for (int i=0;i<states.size();i++) {
             Segment s=states.get(i);
             if (s==null || s.chrom==null || s.chrom.isBlank() || s.start<0 || s.end<=s.start ||
                     s.state==null || !Set.of("nuc","open","bg").contains(s.state))
                 throw new IOException("Invalid genomic state segment "+(i+1));
-            if (prior==null || !prior.chrom.equals(s.chrom)) {
-                if (!visited.add(s.chrom)) throw new IOException("Group decoded state segments by chromosome");
-            } else if (s.start<prior.end) throw new IOException("Overlapping or unsorted state segments on "+s.chrom);
+            if (prior!=null && prior.chrom.equals(s.chrom) && s.start<prior.end)
+                throw new IOException("Overlapping or unsorted state segments on "+s.chrom);
             prior=s;
             if (i<2) continue;
             Segment first=states.get(i-2), mid=states.get(i-1);
@@ -91,6 +89,7 @@ final class Macs3HmmratacPeaks {
                 lastOpen=mid;
             }
         }
+        for (List<Segment> intervals:byChrom.values()) intervals.sort(Comparator.comparingInt(Segment::start));
         return byChrom;
     }
 

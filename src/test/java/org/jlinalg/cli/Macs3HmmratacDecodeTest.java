@@ -84,6 +84,22 @@ class Macs3HmmratacDecodeTest {
         assertTrue(Files.readString(root.resolve("decoded/posteriors.tsv")).contains("chr1\t70\t80\t1.000000\t0.000000\t0.000000"));
     }
 
+    @Test void originalDecodingBatchesCanRevisitChromosomes() throws Exception {
+        String bins="chrXII\t10\t1\t2\t3\t4\nchrI\t10\t1\t2\t3\t4\nchrXII\t100\t1\t2\t3\t4\n";
+        var m=model("poisson");
+        m.put("startprob",new double[]{0,0,1});
+        assertEquals(0,run(file(m),bins,"1\n1\n1\n","revisit"));
+        assertEquals(List.of("chrXII\t0\t10\topen","chrI\t0\t10\topen","chrXII\t90\t100\topen"),
+                Files.readAllLines(root.resolve("revisit/states.bed")));
+        Path fold=root.resolve("fold.bdg");
+        Files.writeString(fold,"chrI\t0\t20\t1\nchrXII\t0\t100\t1\n");
+        var rows=List.of(new Macs3HmmratacPeaks.Segment("chrXII",0,10,"open"),
+                new Macs3HmmratacPeaks.Segment("chrI",0,10,"open"),
+                new Macs3HmmratacPeaks.Segment("chrXII",0,90,"bg"),
+                new Macs3HmmratacPeaks.Segment("chrXII",90,100,"open"));
+        assertEquals(0,Macs3HmmratacPeaks.write(rows,fold,100,root.resolve("revisit.narrowPeak")));
+    }
+
     @Test void invalidModelAndMismatchedLengthsWithholdResults() throws Exception {
         var m=model("gaussian");m.put("i_background_region",2);
         String bin="chr1\t10\t1\t2\t3\t4\n";

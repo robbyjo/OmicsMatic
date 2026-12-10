@@ -8,7 +8,6 @@ import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -74,15 +73,13 @@ final class Macs3HmmratacDecode {
 
     private static final class States {
         final List<Segment> segments=new ArrayList<>();
-        final Set<String> completed=new HashSet<>();
         String chrom;
         int end;
 
         void bin(String name,int start,int stop,String label) throws IOException {
             boolean first=!name.equals(chrom);
             if (first) {
-                if (completed.contains(name)) throw new IOException("Chromosome appears out of order: "+name);
-                if (chrom!=null) completed.add(chrom);
+                // Each upstream decoding batch can revisit a chromosome and opens a new state block.
                 chrom=name;
                 end=0;
             }
