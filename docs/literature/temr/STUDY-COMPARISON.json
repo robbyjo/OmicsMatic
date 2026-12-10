@@ -1,0 +1,695 @@
+{
+  "workbook_sha256": "917a89ef62319481de2c9f5c149555deb2a5fb84cebd48ae5fc9c5d917fd4e69",
+  "sheet_names": [
+    "Table S1-two populations",
+    "Table S2-two populations weak",
+    "Table S3-SNPs",
+    "Table S4-two populations neg",
+    "Table S5-multipel",
+    "Table S6-multipel2",
+    "Table S7- multipel3",
+    "Table S8-data",
+    "Table S9-rho",
+    "Table S10",
+    "Table S11",
+    "Table S12",
+    "Table S13",
+    "Table S14"
+  ],
+  "S9": {
+    "distinct_pairs": 79,
+    "distinct_exposures": 16,
+    "distinct_outcomes": 5,
+    "missing_from_16_by_5": [
+      [
+        "Basophil count",
+        "Type 2 diabetes"
+      ]
+    ],
+    "any_absolute_rho_above_0.6": 19,
+    "rho_column_order": [
+      "The trans-ethnic genetic correlation between European and Asian",
+      "The trans-ethnic genetic correlation between European and African",
+      "The trans-ethnic genetic correlation between European and Hispanic/Latino",
+      "The trans-ethnic genetic correlation between Asian and African",
+      "The trans-ethnic genetic correlation between Asian and Hispanic/Latino",
+      "The trans-ethnic genetic correlation between African and Hispanic/Latino"
+    ],
+    "n_instruments_range": [
+      3,
+      462
+    ]
+  },
+  "applications": {
+    "East Asian": {
+      "sheet": "Table S11",
+      "distinct_pairs": 80,
+      "exposures": [
+        "Basophil count",
+        "Body mass index",
+        "Diastolic blood pressure",
+        "Eosinophil count",
+        "Glucose",
+        "HDL-cholesterol",
+        "Height",
+        "LDL-cholestero",
+        "Lymphocyte count",
+        "Mean corpuscular hemoglobin",
+        "Mean corpuscular hemoglobin concentration",
+        "Mean corpuscular volume",
+        "Neutrophil count",
+        "Platelet count",
+        "Serum creatinine",
+        "Systolic blood pressure",
+        "Total cholesterol",
+        "Triglyceride"
+      ],
+      "overlap_with_S9_pairs": 70,
+      "absent_from_S9": [
+        [
+          "HDL-cholesterol",
+          "Hypertension"
+        ],
+        [
+          "HDL-cholesterol",
+          "Ischemic stroke"
+        ],
+        [
+          "HDL-cholesterol",
+          "MDD"
+        ],
+        [
+          "HDL-cholesterol",
+          "Schizophrenia"
+        ],
+        [
+          "HDL-cholesterol",
+          "Type 2 diabetes"
+        ],
+        [
+          "Systolic blood pressure",
+          "Hypertension"
+        ],
+        [
+          "Systolic blood pressure",
+          "Ischemic stroke"
+        ],
+        [
+          "Systolic blood pressure",
+          "MDD"
+        ],
+        [
+          "Systolic blood pressure",
+          "Schizophrenia"
+        ],
+        [
+          "Systolic blood pressure",
+          "Type 2 diabetes"
+        ]
+      ],
+      "comparator_Ps_available_per_row": {
+        "7": 80
+      },
+      "zero_temr_P": [],
+      "bonferroni_rows": [
+        {
+          "exposure": "Body mass index",
+          "outcome": "Ischemic stroke",
+          "beta": 0.257543128,
+          "p": 0.000180942,
+          "source_row": 23,
+          "finite_comparator_p": 7
+        },
+        {
+          "exposure": "Systolic blood pressure",
+          "outcome": "Ischemic stroke",
+          "beta": 0.644548104,
+          "p": 1.26e-17,
+          "source_row": 29,
+          "finite_comparator_p": 7
+        },
+        {
+          "exposure": "Body mass index",
+          "outcome": "Type 2 diabetes",
+          "beta": 0.768327265,
+          "p": 1.01e-12,
+          "source_row": 71,
+          "finite_comparator_p": 7
+        },
+        {
+          "exposure": "Systolic blood pressure",
+          "outcome": "Type 2 diabetes",
+          "beta": -0.618368378,
+          "p": 3.84e-09,
+          "source_row": 77,
+          "finite_comparator_p": 7
+        },
+        {
+          "exposure": "Platelet count",
+          "outcome": "Type 2 diabetes",
+          "beta": -0.380829647,
+          "p": 0.000330411,
+          "source_row": 81,
+          "finite_comparator_p": 7
+        }
+      ],
+      "thresholds": {
+        "0.05": {
+          "S10_reported_TEMR": 9,
+          "all_deposited_rows": {
+            "eligible": 80,
+            "significant": 14,
+            "all_seven_other_p_available_and_none_significant": 11,
+            "no_available_other_p_below_threshold": 11,
+            "no_other_p_available": 0
+          },
+          "S9_exposure_names": {
+            "eligible": 70,
+            "significant": 10,
+            "all_seven_other_p_available_and_none_significant": 8,
+            "no_available_other_p_below_threshold": 8,
+            "no_other_p_available": 0
+          },
+          "S9_exposure_names_and_literal_P_positive": {
+            "eligible": 70,
+            "significant": 10,
+            "all_seven_other_p_available_and_none_significant": 8,
+            "no_available_other_p_below_threshold": 8,
+            "no_other_p_available": 0
+          }
+        },
+        "0.000625": {
+          "S10_reported_TEMR": 3,
+          "all_deposited_rows": {
+            "eligible": 80,
+            "significant": 5,
+            "all_seven_other_p_available_and_none_significant": 5,
+            "no_available_other_p_below_threshold": 5,
+            "no_other_p_available": 0
+          },
+          "S9_exposure_names": {
+            "eligible": 70,
+            "significant": 3,
+            "all_seven_other_p_available_and_none_significant": 3,
+            "no_available_other_p_below_threshold": 3,
+            "no_other_p_available": 0
+          },
+          "S9_exposure_names_and_literal_P_positive": {
+            "eligible": 70,
+            "significant": 3,
+            "all_seven_other_p_available_and_none_significant": 3,
+            "no_available_other_p_below_threshold": 3,
+            "no_other_p_available": 0
+          }
+        }
+      }
+    },
+    "African": {
+      "sheet": "Table S12",
+      "distinct_pairs": 84,
+      "exposures": [
+        "Basophil count",
+        "Body mass index",
+        "Diastolic blood pressure",
+        "Eosinophil count",
+        "Glucose",
+        "HDL-cholesterol",
+        "Height",
+        "LDL-cholestero",
+        "Lymphocyte count",
+        "Mean corpuscular hemoglobin",
+        "Mean corpuscular hemoglobin concentration",
+        "Mean corpuscular volume",
+        "Neutrophil count",
+        "Platelet count",
+        "Serum creatinine",
+        "Systolic blood pressure",
+        "Total cholesterol",
+        "Triglyceride"
+      ],
+      "overlap_with_S9_pairs": 74,
+      "absent_from_S9": [
+        [
+          "HDL-cholesterol",
+          "Hypertension"
+        ],
+        [
+          "HDL-cholesterol",
+          "Ischemic stroke"
+        ],
+        [
+          "HDL-cholesterol",
+          "MDD"
+        ],
+        [
+          "HDL-cholesterol",
+          "Schizophrenia"
+        ],
+        [
+          "HDL-cholesterol",
+          "Type 2 diabetes"
+        ],
+        [
+          "Systolic blood pressure",
+          "Hypertension"
+        ],
+        [
+          "Systolic blood pressure",
+          "Ischemic stroke"
+        ],
+        [
+          "Systolic blood pressure",
+          "MDD"
+        ],
+        [
+          "Systolic blood pressure",
+          "Schizophrenia"
+        ],
+        [
+          "Systolic blood pressure",
+          "Type 2 diabetes"
+        ]
+      ],
+      "comparator_Ps_available_per_row": {
+        "0": 32,
+        "1": 12,
+        "4": 5,
+        "7": 35
+      },
+      "zero_temr_P": [],
+      "bonferroni_rows": [],
+      "thresholds": {
+        "0.05": {
+          "S10_reported_TEMR": 4,
+          "all_deposited_rows": {
+            "eligible": 84,
+            "significant": 4,
+            "all_seven_other_p_available_and_none_significant": 1,
+            "no_available_other_p_below_threshold": 4,
+            "no_other_p_available": 1
+          },
+          "S9_exposure_names": {
+            "eligible": 74,
+            "significant": 4,
+            "all_seven_other_p_available_and_none_significant": 1,
+            "no_available_other_p_below_threshold": 4,
+            "no_other_p_available": 1
+          },
+          "S9_exposure_names_and_literal_P_positive": {
+            "eligible": 74,
+            "significant": 4,
+            "all_seven_other_p_available_and_none_significant": 1,
+            "no_available_other_p_below_threshold": 4,
+            "no_other_p_available": 1
+          }
+        },
+        "0.000625": {
+          "S10_reported_TEMR": 0,
+          "all_deposited_rows": {
+            "eligible": 84,
+            "significant": 0,
+            "all_seven_other_p_available_and_none_significant": 0,
+            "no_available_other_p_below_threshold": 0,
+            "no_other_p_available": 0
+          },
+          "S9_exposure_names": {
+            "eligible": 74,
+            "significant": 0,
+            "all_seven_other_p_available_and_none_significant": 0,
+            "no_available_other_p_below_threshold": 0,
+            "no_other_p_available": 0
+          },
+          "S9_exposure_names_and_literal_P_positive": {
+            "eligible": 74,
+            "significant": 0,
+            "all_seven_other_p_available_and_none_significant": 0,
+            "no_available_other_p_below_threshold": 0,
+            "no_other_p_available": 0
+          }
+        }
+      }
+    },
+    "Hispanic/Latino": {
+      "sheet": "Table S13",
+      "distinct_pairs": 81,
+      "exposures": [
+        "Basophil count",
+        "Body mass index",
+        "Diastolic blood pressure",
+        "Eosinophil count",
+        "Glucose",
+        "HDL-cholesterol",
+        "Height",
+        "LDL-cholestero",
+        "Lymphocyte count",
+        "Mean corpuscular hemoglobin",
+        "Mean corpuscular volume",
+        "Neutrophil count",
+        "Platelet count",
+        "Serum creatinine",
+        "Systolic blood pressure",
+        "Total cholesterol",
+        "Triglyceride"
+      ],
+      "overlap_with_S9_pairs": 71,
+      "absent_from_S9": [
+        [
+          "HDL-cholesterol",
+          "Hypertension"
+        ],
+        [
+          "HDL-cholesterol",
+          "Ischemic stroke"
+        ],
+        [
+          "HDL-cholesterol",
+          "MDD"
+        ],
+        [
+          "HDL-cholesterol",
+          "Schizophrenia"
+        ],
+        [
+          "HDL-cholesterol",
+          "Type 2 diabetes"
+        ],
+        [
+          "Systolic blood pressure",
+          "Hypertension"
+        ],
+        [
+          "Systolic blood pressure",
+          "Ischemic stroke"
+        ],
+        [
+          "Systolic blood pressure",
+          "MDD"
+        ],
+        [
+          "Systolic blood pressure",
+          "Schizophrenia"
+        ],
+        [
+          "Systolic blood pressure",
+          "Type 2 diabetes"
+        ]
+      ],
+      "comparator_Ps_available_per_row": {
+        "0": 51,
+        "4": 2,
+        "7": 28
+      },
+      "zero_temr_P": [
+        {
+          "exposure": "Diastolic blood pressure",
+          "outcome": "Type 2 diabetes",
+          "beta": 0.037534849,
+          "source_row": 38
+        }
+      ],
+      "bonferroni_rows": [
+        {
+          "exposure": "Lymphocyte count",
+          "outcome": "Type 2 diabetes",
+          "beta": -0.759062187,
+          "p": 3.7e-05,
+          "source_row": 3,
+          "finite_comparator_p": 0
+        },
+        {
+          "exposure": "Platelet count",
+          "outcome": "Type 2 diabetes",
+          "beta": -0.023405615,
+          "p": 3.92e-07,
+          "source_row": 20,
+          "finite_comparator_p": 0
+        },
+        {
+          "exposure": "Diastolic blood pressure",
+          "outcome": "Type 2 diabetes",
+          "beta": 0.037534849,
+          "p": 0.0,
+          "source_row": 38,
+          "finite_comparator_p": 0
+        }
+      ],
+      "thresholds": {
+        "0.05": {
+          "S10_reported_TEMR": 5,
+          "all_deposited_rows": {
+            "eligible": 81,
+            "significant": 7,
+            "all_seven_other_p_available_and_none_significant": 2,
+            "no_available_other_p_below_threshold": 7,
+            "no_other_p_available": 5
+          },
+          "S9_exposure_names": {
+            "eligible": 71,
+            "significant": 6,
+            "all_seven_other_p_available_and_none_significant": 2,
+            "no_available_other_p_below_threshold": 6,
+            "no_other_p_available": 4
+          },
+          "S9_exposure_names_and_literal_P_positive": {
+            "eligible": 70,
+            "significant": 5,
+            "all_seven_other_p_available_and_none_significant": 2,
+            "no_available_other_p_below_threshold": 5,
+            "no_other_p_available": 3
+          }
+        },
+        "0.000625": {
+          "S10_reported_TEMR": 2,
+          "all_deposited_rows": {
+            "eligible": 81,
+            "significant": 3,
+            "all_seven_other_p_available_and_none_significant": 0,
+            "no_available_other_p_below_threshold": 3,
+            "no_other_p_available": 3
+          },
+          "S9_exposure_names": {
+            "eligible": 71,
+            "significant": 3,
+            "all_seven_other_p_available_and_none_significant": 0,
+            "no_available_other_p_below_threshold": 3,
+            "no_other_p_available": 3
+          },
+          "S9_exposure_names_and_literal_P_positive": {
+            "eligible": 70,
+            "significant": 2,
+            "all_seven_other_p_available_and_none_significant": 0,
+            "no_available_other_p_below_threshold": 2,
+            "no_other_p_available": 2
+          }
+        }
+      }
+    }
+  },
+  "reported_OR_checks": [
+    {
+      "population": "East Asian",
+      "exposure": "Basophil count",
+      "outcome": "Hypertension",
+      "source_sheet": 11,
+      "source_row": 3,
+      "published_beta": -1.358312038,
+      "TEMR_P": 0.02396924,
+      "exp_beta": 0.2570943764387195,
+      "article_OR": 0.26,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "Hispanic/Latino",
+      "exposure": "Glucose",
+      "outcome": "Hypertension",
+      "source_sheet": 13,
+      "source_row": 58,
+      "published_beta": 0.771300056,
+      "TEMR_P": 0.038990324,
+      "exp_beta": 2.1625758968126583,
+      "article_OR": 2.16,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "East Asian",
+      "exposure": "Diastolic blood pressure",
+      "outcome": "Ischemic stroke",
+      "source_sheet": 11,
+      "source_row": 21,
+      "published_beta": 0.722932479,
+      "TEMR_P": 0.000796824,
+      "exp_beta": 2.0604666350124647,
+      "article_OR": 2.06,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "Hispanic/Latino",
+      "exposure": "Diastolic blood pressure",
+      "outcome": "Ischemic stroke",
+      "source_sheet": 13,
+      "source_row": 42,
+      "published_beta": 0.062550375,
+      "TEMR_P": 0.009139835,
+      "exp_beta": 1.0645480841769024,
+      "article_OR": 1.06,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "East Asian",
+      "exposure": "Height",
+      "outcome": "Ischemic stroke",
+      "source_sheet": 11,
+      "source_row": 22,
+      "published_beta": -0.092185062,
+      "TEMR_P": 0.030239477,
+      "exp_beta": 0.9119363691598048,
+      "article_OR": 0.91,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "East Asian",
+      "exposure": "Mean corpuscular hemoglobin",
+      "outcome": "Ischemic stroke",
+      "source_sheet": 11,
+      "source_row": 31,
+      "published_beta": -0.081754554,
+      "TEMR_P": 0.040545195,
+      "exp_beta": 0.9214981089662271,
+      "article_OR": 0.92,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "African",
+      "exposure": "Triglyceride",
+      "outcome": "Ischemic stroke",
+      "source_sheet": 12,
+      "source_row": 49,
+      "published_beta": 0.785169952,
+      "TEMR_P": 0.048440738,
+      "exp_beta": 2.1927795763417937,
+      "article_OR": 2.19,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "East Asian",
+      "exposure": "Diastolic blood pressure",
+      "outcome": "MDD",
+      "source_sheet": 11,
+      "source_row": 38,
+      "published_beta": -0.585314393,
+      "TEMR_P": 0.000629474,
+      "exp_beta": 0.5569307391590718,
+      "article_OR": 0.56,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "African",
+      "exposure": "Diastolic blood pressure",
+      "outcome": "MDD",
+      "source_sheet": 12,
+      "source_row": 6,
+      "published_beta": -0.555600757,
+      "TEMR_P": 0.00295493,
+      "exp_beta": 0.5737274868401897,
+      "article_OR": 0.57,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "African",
+      "exposure": "Total cholesterol",
+      "outcome": "MDD",
+      "source_sheet": 12,
+      "source_row": 41,
+      "published_beta": 0.223139733,
+      "TEMR_P": 0.024267672,
+      "exp_beta": 1.24999522711635,
+      "article_OR": 1.25,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "East Asian",
+      "exposure": "Glucose",
+      "outcome": "MDD",
+      "source_sheet": 11,
+      "source_row": 44,
+      "published_beta": 0.298161778,
+      "TEMR_P": 0.005716048,
+      "exp_beta": 1.3473797466492652,
+      "article_OR": 1.35,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "Hispanic/Latino",
+      "exposure": "Neutrophil count",
+      "outcome": "Schizophrenia",
+      "source_sheet": 13,
+      "source_row": 73,
+      "published_beta": 0.64734709,
+      "TEMR_P": 0.017173959,
+      "exp_beta": 1.9104658063588442,
+      "article_OR": 1.91,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "East Asian",
+      "exposure": "Platelet count",
+      "outcome": "Type 2 diabetes",
+      "source_sheet": 11,
+      "source_row": 81,
+      "published_beta": -0.380829647,
+      "TEMR_P": 0.000330411,
+      "exp_beta": 0.6832942809364536,
+      "article_OR": 0.68,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "Hispanic/Latino",
+      "exposure": "Platelet count",
+      "outcome": "Type 2 diabetes",
+      "source_sheet": 13,
+      "source_row": 20,
+      "published_beta": -0.023405615,
+      "TEMR_P": 3.92e-07,
+      "exp_beta": 0.9768661718313891,
+      "article_OR": 0.98,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "Hispanic/Latino",
+      "exposure": "Lymphocyte count",
+      "outcome": "Type 2 diabetes",
+      "source_sheet": 13,
+      "source_row": 3,
+      "published_beta": -0.759062187,
+      "TEMR_P": 3.7e-05,
+      "exp_beta": 0.4681052163838529,
+      "article_OR": 0.47,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "African",
+      "exposure": "Mean corpuscular hemoglobin concentration",
+      "outcome": "Type 2 diabetes",
+      "source_sheet": 12,
+      "source_row": 50,
+      "published_beta": 0.856482627,
+      "TEMR_P": 0.022252557,
+      "exp_beta": 2.3548631773717306,
+      "article_OR": 2.35,
+      "matches_two_decimal_rounding": true
+    },
+    {
+      "population": "East Asian",
+      "exposure": "Body mass index",
+      "outcome": "Type 2 diabetes",
+      "source_sheet": 11,
+      "source_row": 71,
+      "published_beta": 0.768327265,
+      "TEMR_P": 1.01e-12,
+      "exp_beta": 2.1561565570550933,
+      "article_OR": 2.16,
+      "matches_two_decimal_rounding": true
+    }
+  ],
+  "OR_checks_matching": 17
+}

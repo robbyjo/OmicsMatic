@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "paper": "P177",
+  "doi": "10.1016/j.ajhg.2024.11.006",
+  "resource": "Unmodified public supplements, GWAS accession metadata and original compressed prefixes",
+  "object": "gs://fhs-data/joehanes/omicsmatic/references/temr/P177-study-v1/publisher-and-page.zip#1796864950105052",
+  "generation": "1796864950105052",
+  "bytes": 2694709,
+  "sha256": "ad293e43d563f9af60574534993a7f9064080d3c94fc61193eb46011849c4e21",
+  "crc32c": "Q9B70Q==",
+  "complete_exact_generation_readback": true,
+  "members": {
+    "GCST008036-ancestries.json": {
+      "source": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST008036/ancestries",
+      "bytes": 2314,
+      "sha256": "fda16f6258403fb9b8ed359eea85bce03e4a1e5a9152acc60d94e829d79814af"
+    },
+    "GCST008036-study.json": {
+      "source": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST008036",
+      "bytes": 1511,
+      "sha256": "6f7128056ce601bceb4530312276ea9146908a0b95e0705845982e968d44d224"
+    },
+    "GCST008038-ancestries.json": {
+      "source": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST008038/ancestries",
+      "bytes": 1944,
+      "sha256": "784c8325cd897785e5ab0d91e1f9c17d605cb41f7d44df9ce8d08cee4a222b70"
+    },
+    "GCST008038-study.json": {
+      "source": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST008038",
+      "bytes": 1329,
+      "sha256": "1f62483066a34f12f6c242a27c90736c8b2529ee8e23e37b65db9d9db2edc224"
+    },
+    "GCST008039-ancestries.json": {
+      "source": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST008039/ancestries",
+      "bytes": 1945,
+      "sha256": "821ff8ac82ed6aaf3ebe8459188c19fd995d61ea0744daa175cc8797de7823db"
+    },
+    "GCST008039-prefix.bin": {
+      "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST008001-GCST009000/GCST008039/WojcikG_PMID_platelets.gz",
+      "bytes": 65536,
+      "sha256": "2a3ec0f0879430ba403bce84b83331f05292329b7c353ebbdcdeeade63bd76a6",
+      "HTTP_Range": "bytes=0-65535"
+    },
+    "GCST008039-study.json": {
+      "source": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST008039",
+      "bytes": 1277,
+      "sha256": "48ccd57530093a60ad35c2f1cf5917b18210be8a7460f7c56ffed6179a5d14f8"
+    },
+    "GCST008048-ancestries.json": {
+      "source": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST008048/ancestries",
+      "bytes": 2313,
+      "sha256": "0383fb9a1ea186d89081cb0e6bdf72bb8bd630ba5e444a776549962439be2044"
+    },
+    "GCST008048-prefix.bin": {
+      "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST008001-GCST009000/GCST008048/WojcikG_PMID_T2D_bmi.gz",
+      "bytes": 65536,
+      "sha256": "b2cc83d579da0b5377557ad3a67ac3cd8c3e00742e4b4fadb471c52f1061abca",
+      "HTTP_Range": "bytes=0-65535"
+    },
+    "GCST008048-study.json": {
+      "source": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST008048",
+      "bytes": 1515,
+      "sha256": "62a43422ec8d11e16cfab37c687d749ca0c13127389f766189d872108a632f94"
+    },
+    "mmc1.pdf": {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11739928.1/mmc1.pdf",
+      "bytes": 2371917,
+      "sha256": "b4dec1dd436f22b0f0e4423c9a0ee1350359403ef1190c75a1456b4b67a20216"
+    },
+    "mmc2.xlsx": {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11739928.1/mmc2.xlsx",
+      "bytes": 176144,
+      "sha256": "917a89ef62319481de2c9f5c149555deb2a5fb84cebd48ae5fc9c5d917fd4e69"
+    }
+  },
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/temr/P177-study-v1/publisher-and-page.zip#1796864950105052",
+    "publisher-and-page.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "publisher-and-page.zip",
+    "restored"
+  ]
+}
