@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "scope": "Unmodified published figure-data workbooks and upstream R data objects",
+  "generation": "1796868592315431",
+  "object": "gs://fhs-data/joehanes/omicsmatic/references/ggplot2/p064-p129-figure-sources-v1/public-figure-data.zip#1796868592315431",
+  "bytes": 3032825,
+  "sha256": "5aadc2538d5306d301f72b364e332ab45539b750d11415cf05b9f836ce0549fe",
+  "crc32c": "LIYFBQ==",
+  "complete_exact_generation_readback": true,
+  "members": {
+    "retina.xlsx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10719112.1/41586_2023_6638_MOESM8_ESM.xlsx",
+      "bytes": 2864897,
+      "sha256": "9756df63a99bdf81e4923ddae0dcf78bff107ac930f1d73030732496714a1cc5"
+    },
+    "figure_1.xlsx": {
+      "url": "https://media.githubusercontent.com/media/mskilab/loose_ends_2023/f68a5d7f539970b80650b0fb160b4ad3e6a17aa6/notebooks/source_data/figure_1.xlsx",
+      "bytes": 94760,
+      "sha256": "e1b7cc6670fb4985f3ca78f1aedb5862e28669f63d5c8cd1dc16b41ed22c7ab3"
+    },
+    "figure_2.xlsx": {
+      "url": "https://media.githubusercontent.com/media/mskilab/loose_ends_2023/f68a5d7f539970b80650b0fb160b4ad3e6a17aa6/notebooks/source_data/figure_2.xlsx",
+      "bytes": 54351,
+      "sha256": "69a78ab275e3711b249f5c060b79a2e6a3b278eb9c0ce618fe3a49dbc67c5635"
+    },
+    "cncp.rds": {
+      "url": "https://raw.githubusercontent.com/mskilab/loose_ends_2023/f68a5d7f539970b80650b0fb160b4ad3e6a17aa6/notebooks/data/benchmarking/cncp.rds",
+      "bytes": 78123,
+      "sha256": "8b65e7b388523282958c845b2b9d6119a6964cd1dacc58612cf40db74b82a113"
+    },
+    "loose-reads.rds": {
+      "url": "https://raw.githubusercontent.com/mskilab/loose_ends_2023/f68a5d7f539970b80650b0fb160b4ad3e6a17aa6/notebooks/data/sequence_context/loose.reads.overall.rds",
+      "bytes": 12441,
+      "sha256": "f64d80bb16c17a06af3fb0c558c46a7573e81b658bd8e386d8719cfbe5686d4c"
+    }
+  },
+  "author_scripts_verified_from_original_urls": {
+    "retina.Rmd": {
+      "url": "https://raw.githubusercontent.com/shekharlab/RetinaEvolution/8a9bd8dd225157d813255f8e86160f51424c17ea/Figure%20Scripts/Figure%202.Rmd",
+      "bytes": 47965,
+      "sha256": "e10504ca0617ef14f5101a7f0bd3a27f49f3578b2bf2e9e5277f9b7109274a3d"
+    },
+    "figures.ipynb": {
+      "url": "https://raw.githubusercontent.com/mskilab/loose_ends_2023/f68a5d7f539970b80650b0fb160b4ad3e6a17aa6/notebooks/figures.ipynb",
+      "bytes": 12995683,
+      "sha256": "e855bedb92d84317b93836776ab2663ba3db7e5ab6af549ad8a90426a656560a"
+    }
+  },
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/ggplot2/p064-p129-figure-sources-v1/public-figure-data.zip#1796868592315431",
+    "public-figure-data.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "public-figure-data.zip",
+    "restored"
+  ]
+}
