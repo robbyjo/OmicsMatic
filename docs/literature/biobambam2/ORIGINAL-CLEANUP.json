@@ -1,0 +1,66 @@
+{
+  "source_publication": "33ec8d7ff3e4ff93aac548986f5da63f605a0342",
+  "utc": "2026-12-10T10:01:22.159909+00:00",
+  "removed_path": "/tmp/omicsmatic-biobambam2-original-20261210",
+  "removed_top_level_entries": [
+    ".omicsmatic-owned",
+    "archives",
+    "direct",
+    "drivers",
+    "inputs",
+    "qualification",
+    "qualification-final",
+    "restored-v76",
+    "restored-v79",
+    "runtime",
+    "source",
+    "v76-runtime",
+    "v76-source"
+  ],
+  "absence_verified": true,
+  "measurement_note": "Filesystem-level available-space change may include concurrent GCS reference archival by other work. Subtree allocation was measured independently immediately before removal.",
+  "subtree_allocated_bytes": 776704000,
+  "filesystem_available_before_bytes": 1462045052928,
+  "filesystem_available_after_bytes": 1462821675008,
+  "measured_net_space_recovered_bytes": 776622080,
+  "reference_readback": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/biobambam2/original-releases/2.0.79-runtime.tar.gz#1796889263493641",
+      "bytes": 23003255,
+      "sha256": "8e0589913f79ffec92b2fca7c231a7ec02cf9323a23bc357c46110bd5a404e10"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/biobambam2/original-releases/2.0.79-source.tar.gz#1796889262037022",
+      "bytes": 1192404,
+      "sha256": "2a170e58f936d6bd2559889e2a7af810ee3b4e3813ece66706c4b45bd6ff9a22"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/biobambam2/original-releases/2.0.76-runtime.tar.gz#1796889441467175",
+      "bytes": 21567521,
+      "sha256": "29da3468be5ed5c25c77f38fc42a19b6bc015adc1c932be32463de8467d780ac"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/biobambam2/original-releases/2.0.76-source.tar.gz#1796889455434343",
+      "bytes": 1191543,
+      "sha256": "2a138a32b9b720ea82490fe6379ee6c0cac48fca0c2e083a9432235b5233392d"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/leehom/altai/31f16ec94400ffc6c2fdd8879b0b0c09fa8a12e0/rawAncientDNA.bam#1796766159142359",
+      "bytes": 10118976,
+      "sha256": "98032f02dfede800ff6b4a3f9b10b7f257710c28a615049cef11f7cc29aafd4b"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/leehom/HG00096-chr20-10Mb/4418dc48185a349428982c42e6666485a8cb7cd99bcb8647e045f156a417de36/mapped.bam#1796767143785399",
+      "bytes": 253968,
+      "sha256": "4418dc48185a349428982c42e6666485a8cb7cd99bcb8647e045f156a417de36"
+    }
+  ],
+  "scope_checks": [
+    "Resolved literal marked directory, exact top-level listing and user ownership verified",
+    "No nested checkout, filesystem mount, same-user open file or memory mapping",
+    "Root, study and native consumers released all data and software. Original scientific and installer receipt hashes matched publication.",
+    "Original files clean. Both worktrees free of merge state. The source commit is reachable from origin/main. All seven Windows worktrees preserved.",
+    "Root/study/native stages, credentials and system software are outside this deletion scope."
+  ],
+  "recovery": "Restore the original biobambam2 2.0.76 and 2.0.79 release distributions and source, plus the two public human reference BAMs, using ORIGINAL-REFERENCES.json. Reinstall with install_original.py and rerun original_qualify.py as documented in ORIGINAL.md."
+}
