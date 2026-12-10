@@ -21,7 +21,7 @@ PAPER_ROLES = {
     30: "Names the R mvMAPIT package as the implementation for univariate MAPIT and states the default-settings policy.",
     31: "Single-core runtime comparison and memory limits.",
     32: "Describes measured small-sample and extrapolated biobank-scale runtime.",
-    35: "Discusses earlier hybrid calibration in interpreting null simulations. Table 1 lists SME and FAME.",
+    35: "Explicitly excludes MAPIT from the biobank null-calibration comparison and refers to earlier smaller-scale work. Table 1 lists SME and FAME.",
     42: "Presents baseline comparisons at SME-selected hematology loci and identifies the 10,000-person MAPIT subset.",
     43: "Interprets the blood-trait baseline results against genome-wide significance.",
     45: "Reports the selected-locus 10,000-person MAPIT baseline in the GWAS-mask analysis.",
