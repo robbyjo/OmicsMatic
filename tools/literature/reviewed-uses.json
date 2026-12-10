@@ -3970,8 +3970,17 @@
       "doi": "10.1038/s41586-026-10964-z",
       "tool_id": "magic",
       "evidence_paragraph_sha256": "fdf34b81ceb66604bbc42478f2d06eb90c29805d1215bf9ec6862d0afe7f7af9",
-      "use_summary": "Used MAGIC-imputed counts to visualize violin plots in the single-cell workflow.",
-      "implementation_scope_note": "This is a distinct graph diffusion/imputation operation, not SCTransform normalization."
+      "use_summary": "P062 used magic-impute 3.0.0 to impute single-nucleus expression for violin plots.",
+      "implementation_scope_note": "Build an adaptive or unweighted cell graph, diffuse normalized expression and plot selected gene distributions by a cell annotation. Run the original magic-impute 3.0.0 for its own graph and solvers. P062 reported MAGIC 3.0.0 imputation for violin plots. On two public wild-type hippocampal libraries, all 139,302 selected expression values across 23,217 nuclei matched direct Python. The native comparison on 1,024 balanced nuclei matched to a maximum absolute difference of 4.22 × 10⁻⁹ across 6,144 values. Both violin exports matched their grouping and numerical summaries. The authors’ historical plotting matrix and settings were unavailable.",
+      "superseded_use_summary": "Used MAGIC-imputed counts to visualize violin plots in the single-cell workflow.",
+      "superseded_implementation_scope_note": "This is a distinct graph diffusion/imputation operation, not SCTransform normalization.",
+      "magic_qualification": "docs/literature/magic/CATALOG-SCOPE.json",
+      "version_reported": "3.0.0",
+      "version_evidence": {
+        "section": "Methods / Python packages for data analysis",
+        "paragraph": 41,
+        "sha256": "fc94f72e4021ea383417332ae0708c3b1a9e051c304f71add3b322564f8d0502"
+      }
     },
     {
       "pmcid": "PMC11631771",

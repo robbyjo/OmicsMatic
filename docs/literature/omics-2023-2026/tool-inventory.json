@@ -39578,17 +39578,45 @@
     "name": "MAGIC",
     "pattern": "(?<![A-Za-z0-9_])(?:(?-i:MAGIC|magic(?=[ -]imputed)))(?![A-Za-z0-9_])",
     "role": "Graph-based expression imputation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No validated equivalent workflow identified in the current source inventory.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MagicCli.java",
+    "coverage_note": "Build an adaptive or unweighted cell graph, diffuse normalized expression and plot selected gene distributions by a cell annotation. Run the original magic-impute 3.0.0 for its own graph and solvers.",
     "paper_count": 1,
     "papers": [
       "P062"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No validated equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MagicCli.java",
+    "implementation_scope": "Build an adaptive or unweighted cell graph, diffuse normalized expression and plot selected gene distributions by a cell annotation. Run the original magic-impute 3.0.0 for its own graph and solvers.",
+    "validation_note": "Supply normalized cells-by-genes expression and unique cell identifiers. Check WARNINGS.md for missing genes, a change of solver or ties at the neighbor cutoff. Ties can change native expression estimates. Supply the original graph to Java to reproduce diffusion on the same neighbors. For SKIP3, restore the input or install the pinned original runtime. For FAIL2, correct the matrix, annotation keys or graph settings and retry in a fresh directory.",
+    "superseded_coverage_notes": [
+      "No validated equivalent workflow identified in the current source inventory."
+    ],
+    "native_commands": [
+      "magic impute",
+      "magic violin"
+    ],
+    "upstream_commands": [
+      "magic impute-original"
+    ],
+    "public_commands": [
+      "magic impute",
+      "magic violin",
+      "magic impute-original"
+    ],
+    "current_qualification": "docs/literature/magic/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/magic/PAPERS.md",
+    "paper_role_coverage": {
+      "P062": "P062 used magic-impute 3.0.0 to impute single-nucleus expression for violin plots."
+    },
+    "source_roles_reviewed": 1,
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "study_validation_note": "P062 reported MAGIC 3.0.0 imputation for violin plots. On two public wild-type hippocampal libraries, all 139,302 selected expression values across 23,217 nuclei matched direct Python. The native comparison on 1,024 balanced nuclei matched to a maximum absolute difference of 4.22 × 10⁻⁹ across 6,144 values. Both violin exports matched their grouping and numerical summaries. The authors’ historical plotting matrix and settings were unavailable.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "pywgcna",

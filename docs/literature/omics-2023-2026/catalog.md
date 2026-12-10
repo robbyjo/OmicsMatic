@@ -1,3 +1,17 @@
+# Single-nucleus expression imputation in P062
+
+250 papers · 602 named tools · 426 validated families (175 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 153 missing labels.
+
+P062 used magic-impute 3.0.0 to impute single-nucleus expression for violin plots. P062 reported MAGIC 3.0.0 imputation for violin plots. On two public wild-type hippocampal libraries, all 139,302 selected expression values across 23,217 nuclei matched direct Python. The native comparison on 1,024 balanced nuclei matched to a maximum absolute difference of 4.22 × 10⁻⁹ across 6,144 values. Both violin exports matched their grouping and numerical summaries. The authors’ historical plotting matrix and settings were unavailable.
+
+**Warnings and required actions**
+
+Supply normalized cells-by-genes expression and unique cell identifiers. Check WARNINGS.md for missing genes, a change of solver or ties at the neighbor cutoff. Ties can change native expression estimates. Supply the original graph to Java to reproduce diffusion on the same neighbors. For SKIP3, restore the input or install the pinned original runtime. For FAIL2, correct the matrix, annotation keys or graph settings and retry in a fresh directory.
+
+[Command and comparison results](../../literature/magic/PAPERS.md)
+
+---
+
 # Single-cell expression distances in P046
 
 250 papers · 602 named tools · 425 validated families (174 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 154 missing labels.
@@ -5447,7 +5461,7 @@ Nature · 2026-08-26 · [DOI](https://doi.org/10.1038/s41586-026-10964-z) · [Pr
 | GSEA | Used GSEApy 1.1.8 for GSEA after Scanpy processing. Reported provider label: GSEApy 1.1.8. | Methods / snRNA-seq analysis |
 | gseapy | Reported GSEA through GSEApy1.1.8 after single-cell integration and differential-expression processing, referring to the general package tutorial. | Methods / snRNA-seq analysis |
 | Leiden | Used Scanpy Leiden and UMAP defaults to cluster and visualize nuclei after fitting the study representation. | Methods / snRNA-seq analysis |
-| MAGIC | Used MAGIC-imputed counts to visualize violin plots in the single-cell workflow. | Methods / snRNA-seq analysis |
+| MAGIC | P062 used magic-impute 3.0.0 to impute single-nucleus expression for violin plots. | Methods / snRNA-seq analysis |
 | PyWGCNA | Used PyWGCNA for coexpression-network analysis in the single-cell workflow. | Methods / snRNA-seq analysis |
 | Scanpy | Used Scanpy 1.10.4 for nuclear QC/Scrublet, Pearson-residual normalization and experimental HVGs before SysVI, then Leiden/UMAP and Wilcoxon markers. Separately used square-rooted normalize_total output for plots and DEG analysis. | Methods / snRNA-seq analysis |
 | Scrublet | Called doublets using scanpy.pp.scrublet with defaults in Scanpy 1.10.4; later Pearson residuals and SysVI analyses were separate. | Methods / snRNA-seq analysis |

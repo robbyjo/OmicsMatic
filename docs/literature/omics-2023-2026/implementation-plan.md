@@ -1,3 +1,17 @@
+# Single-nucleus expression imputation in P062
+
+250 papers · 602 named tools · 426 validated families (175 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 153 missing labels.
+
+P062 used magic-impute 3.0.0 to impute single-nucleus expression for violin plots. P062 reported MAGIC 3.0.0 imputation for violin plots. On two public wild-type hippocampal libraries, all 139,302 selected expression values across 23,217 nuclei matched direct Python. The native comparison on 1,024 balanced nuclei matched to a maximum absolute difference of 4.22 × 10⁻⁹ across 6,144 values. Both violin exports matched their grouping and numerical summaries. The authors’ historical plotting matrix and settings were unavailable.
+
+**Warnings and required actions**
+
+Supply normalized cells-by-genes expression and unique cell identifiers. Check WARNINGS.md for missing genes, a change of solver or ties at the neighbor cutoff. Ties can change native expression estimates. Supply the original graph to Java to reproduce diffusion on the same neighbors. For SKIP3, restore the input or install the pinned original runtime. For FAIL2, correct the matrix, annotation keys or graph settings and retry in a fresh directory.
+
+[Command and comparison results](../../literature/magic/PAPERS.md)
+
+---
+
 # Single-cell expression distances in P046
 
 250 papers · 602 named tools · 425 validated families (174 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 154 missing labels.
@@ -4417,7 +4431,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | LTPI | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
 | LUSH-DNASeq-pipeline | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
 | MACS iQ View | 1 | missing | Distinct imaging software; not the R iq protein-aggregation package. Exact licensed runtime and workflow remain pending. |
-| MAGIC | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
+| MAGIC | 1 | native-subset-validated | Build an adaptive or unweighted cell graph, diffuse normalized expression and plot selected gene distributions by a cell annotation. Run the original magic-impute 3.0.0 for its own graph and solvers. |
 | MAGMA.Celltyping | 1 | native-subset-validated | MAGMA.Celltyping tests whether genes associated with a trait have higher specificity for a cell type. Native Java prepares gene covariates and top-decile sets, and combines the paper’s separately adjusted method probabilities. The original R adapter runs linear gene-property and top-decile competitive tests on MAGMA gene statistics and an EWCE cell-type reference. |
 | MAGpurify | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | MAJIQ-CAT | 1 | native-subset-validated | Native comparison of consistent and inadequately represented splicing events across tissues, with study-specific gene filters, per-tissue denominators and any/all accessible tissue counts. |
