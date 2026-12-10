@@ -1,0 +1,365 @@
+{
+  "fixed_papers": 250,
+  "companion_source": "docs/literature/temr/COMPANION-TOOLS.json",
+  "companion_sha256": "8c2583bd29f088d12cef9bcf694c40877ed1c65fb763b170441a7b0a29bbe6aa",
+  "direct_uses": 3,
+  "excluded_resource_mentions": 1,
+  "rows": [
+    {
+      "paper": "P135",
+      "doi": "10.1038/s41588-023-01527-3",
+      "pmcid": "PMC10632131",
+      "source_disposition": "named_operation",
+      "role": "Forearm-fracture MR using MendelianRandomization 0.7.0 together with separately named MR-PRESSO. The paper describes alternative and multivariable MR analyses.",
+      "reported_version": "0.7.0",
+      "anchors": [
+        {
+          "kind": "text",
+          "locator": "p[51]",
+          "section": "MR analysis of risk factors for fractures",
+          "term": "MendelianRandomization",
+          "text_sha256": "bd3caa7cc4fb96d1bb5c170ab92324b74f8bc50457afe2e9b32c0272e9f5e9dd"
+        },
+        {
+          "kind": "text",
+          "locator": "p[79]",
+          "section": "p",
+          "term": "MendelianRandomization",
+          "text_sha256": "55e4807d8ba74226087d8c39d04c2f5ab7f0ce677f891db2b8a2493da693679c"
+        }
+      ],
+      "catalog_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632131/",
+      "catalog_source_kind": "primary-jats",
+      "catalog_evidence_sha256": "bd3caa7cc4fb96d1bb5c170ab92324b74f8bc50457afe2e9b32c0272e9f5e9dd"
+    },
+    {
+      "paper": "P177",
+      "doi": "10.1016/j.ajhg.2024.11.006",
+      "pmcid": "PMC11739928",
+      "source_disposition": "named_operation",
+      "role": "Seven released simulation scripts explicitly call MendelianRandomization::mr_input and ::mr_ivw as comparators. The TEMR package itself imports MASS and stats4.",
+      "reported_version": null,
+      "anchors": [
+        {
+          "kind": "text",
+          "locator": "p[79]",
+          "section": "Data and code availability",
+          "term": "MendelianRandomization",
+          "text_sha256": "b00f951d3ee84f79dccae838f8a9621e30e9334ae5370bb4f470d21cda4a46b5"
+        },
+        {
+          "kind": "text",
+          "locator": "p[87]",
+          "section": "Data Availability Statement",
+          "term": "MendelianRandomization",
+          "text_sha256": "b00f951d3ee84f79dccae838f8a9621e30e9334ae5370bb4f470d21cda4a46b5"
+        }
+      ],
+      "catalog_locator": "166",
+      "catalog_source_kind": "primary-author-code",
+      "catalog_evidence_sha256": "659c9de80583b885b0588cdd98eb280a5c26b2e4b11e4ba2db46dfc04e037da0",
+      "scripts": [
+        {
+          "study": "P177-simulation",
+          "repo": "hhoulei/TEMR_Simul",
+          "commit": "b4cccda71ff1d2848184473cfdb2394e8d1dcbf9",
+          "file": "two ancestries/code202401200830.R",
+          "url": "https://raw.githubusercontent.com/hhoulei/TEMR_Simul/b4cccda71ff1d2848184473cfdb2394e8d1dcbf9/two%20ancestries/code202401200830.R",
+          "bytes": 10065,
+          "sha256": "659c9de80583b885b0588cdd98eb280a5c26b2e4b11e4ba2db46dfc04e037da0",
+          "code_calls": {
+            "MendelianRandomization::mr_input": {
+              "count": 1,
+              "first": "164"
+            },
+            "MendelianRandomization::mr_ivw": {
+              "count": 1,
+              "first": "166"
+            },
+            "load:MASS": {
+              "count": 1,
+              "first": "6"
+            },
+            "load:MendelianRandomization": {
+              "count": 1,
+              "first": "14"
+            },
+            "load:TwoSampleMR": {
+              "count": 1,
+              "first": "13"
+            },
+            "stats4::mle": {
+              "count": 2,
+              "first": "129"
+            }
+          }
+        },
+        {
+          "study": "P177-simulation",
+          "repo": "hhoulei/TEMR_Simul",
+          "commit": "b4cccda71ff1d2848184473cfdb2394e8d1dcbf9",
+          "file": "two ancestries/code202401200830_SNP.R",
+          "url": "https://raw.githubusercontent.com/hhoulei/TEMR_Simul/b4cccda71ff1d2848184473cfdb2394e8d1dcbf9/two%20ancestries/code202401200830_SNP.R",
+          "bytes": 10122,
+          "sha256": "7c3e31c30e96480e7e93739ccae28f73ffb3de0efd4a9295bcc018ca058f4169",
+          "code_calls": {
+            "MendelianRandomization::mr_input": {
+              "count": 1,
+              "first": "164"
+            },
+            "MendelianRandomization::mr_ivw": {
+              "count": 1,
+              "first": "166"
+            },
+            "load:MASS": {
+              "count": 1,
+              "first": "6"
+            },
+            "load:MendelianRandomization": {
+              "count": 1,
+              "first": "14"
+            },
+            "load:TwoSampleMR": {
+              "count": 1,
+              "first": "13"
+            },
+            "stats4::mle": {
+              "count": 2,
+              "first": "129"
+            }
+          }
+        },
+        {
+          "study": "P177-simulation",
+          "repo": "hhoulei/TEMR_Simul",
+          "commit": "b4cccda71ff1d2848184473cfdb2394e8d1dcbf9",
+          "file": "two ancestries/code202401200830_weak.R",
+          "url": "https://raw.githubusercontent.com/hhoulei/TEMR_Simul/b4cccda71ff1d2848184473cfdb2394e8d1dcbf9/two%20ancestries/code202401200830_weak.R",
+          "bytes": 10104,
+          "sha256": "6d777d14bde864aaac0f5dac6126b235b84ffd8a116cee5b5450ece1e3fa7650",
+          "code_calls": {
+            "MendelianRandomization::mr_input": {
+              "count": 1,
+              "first": "164"
+            },
+            "MendelianRandomization::mr_ivw": {
+              "count": 1,
+              "first": "166"
+            },
+            "load:MASS": {
+              "count": 1,
+              "first": "6"
+            },
+            "load:MendelianRandomization": {
+              "count": 1,
+              "first": "14"
+            },
+            "load:TwoSampleMR": {
+              "count": 1,
+              "first": "13"
+            },
+            "stats4::mle": {
+              "count": 2,
+              "first": "129"
+            }
+          }
+        },
+        {
+          "study": "P177-simulation",
+          "repo": "hhoulei/TEMR_Simul",
+          "commit": "b4cccda71ff1d2848184473cfdb2394e8d1dcbf9",
+          "file": "two ancestries/code_individual.R",
+          "url": "https://raw.githubusercontent.com/hhoulei/TEMR_Simul/b4cccda71ff1d2848184473cfdb2394e8d1dcbf9/two%20ancestries/code_individual.R",
+          "bytes": 12884,
+          "sha256": "d74df3e14b423a2570ddf33a67ee17b97244e6e729ac8899f506c4ccc3e7605f",
+          "code_calls": {
+            "MendelianRandomization::mr_input": {
+              "count": 1,
+              "first": "230"
+            },
+            "MendelianRandomization::mr_ivw": {
+              "count": 1,
+              "first": "232"
+            },
+            "load:MASS": {
+              "count": 1,
+              "first": "4"
+            },
+            "load:MendelianRandomization": {
+              "count": 1,
+              "first": "11"
+            },
+            "load:TwoSampleMR": {
+              "count": 1,
+              "first": "10"
+            },
+            "stats4::mle": {
+              "count": 2,
+              "first": "80"
+            }
+          }
+        },
+        {
+          "study": "P177-simulation",
+          "repo": "hhoulei/TEMR_Simul",
+          "commit": "b4cccda71ff1d2848184473cfdb2394e8d1dcbf9",
+          "file": "multiple ancestries/code20240227_0902.R",
+          "url": "https://raw.githubusercontent.com/hhoulei/TEMR_Simul/b4cccda71ff1d2848184473cfdb2394e8d1dcbf9/multiple%20ancestries/code20240227_0902.R",
+          "bytes": 13539,
+          "sha256": "8dce62acc1ea01530766687718eb38f55342f82395e8e8faeb14072d1fc85d6f",
+          "code_calls": {
+            "MendelianRandomization::mr_input": {
+              "count": 1,
+              "first": "266"
+            },
+            "MendelianRandomization::mr_ivw": {
+              "count": 1,
+              "first": "268"
+            },
+            "load:MASS": {
+              "count": 1,
+              "first": "1"
+            },
+            "load:TwoSampleMR": {
+              "count": 1,
+              "first": "6"
+            },
+            "stats4::mle": {
+              "count": 2,
+              "first": "205"
+            }
+          }
+        },
+        {
+          "study": "P177-simulation",
+          "repo": "hhoulei/TEMR_Simul",
+          "commit": "b4cccda71ff1d2848184473cfdb2394e8d1dcbf9",
+          "file": "multiple ancestries/code20240227_0902_neg.R",
+          "url": "https://raw.githubusercontent.com/hhoulei/TEMR_Simul/b4cccda71ff1d2848184473cfdb2394e8d1dcbf9/multiple%20ancestries/code20240227_0902_neg.R",
+          "bytes": 13194,
+          "sha256": "7c6e198bac8d774e9ff520e46ef583393027c168ee586a4fd6dd3b7e331a1828",
+          "code_calls": {
+            "MendelianRandomization::mr_input": {
+              "count": 1,
+              "first": "259"
+            },
+            "MendelianRandomization::mr_ivw": {
+              "count": 1,
+              "first": "261"
+            },
+            "load:MASS": {
+              "count": 1,
+              "first": "2"
+            },
+            "load:TwoSampleMR": {
+              "count": 1,
+              "first": "7"
+            },
+            "stats4::mle": {
+              "count": 2,
+              "first": "198"
+            }
+          }
+        },
+        {
+          "study": "P177-simulation",
+          "repo": "hhoulei/TEMR_Simul",
+          "commit": "b4cccda71ff1d2848184473cfdb2394e8d1dcbf9",
+          "file": "multiple ancestries/code20240227_0902_weak.R",
+          "url": "https://raw.githubusercontent.com/hhoulei/TEMR_Simul/b4cccda71ff1d2848184473cfdb2394e8d1dcbf9/multiple%20ancestries/code20240227_0902_weak.R",
+          "bytes": 13253,
+          "sha256": "d021279a51732bc7ba94e63ff513c90b60036fbd5d793196016da61b8ea73858",
+          "code_calls": {
+            "MendelianRandomization::mr_input": {
+              "count": 1,
+              "first": "258"
+            },
+            "MendelianRandomization::mr_ivw": {
+              "count": 1,
+              "first": "260"
+            },
+            "load:MASS": {
+              "count": 1,
+              "first": "1"
+            },
+            "load:TwoSampleMR": {
+              "count": 1,
+              "first": "6"
+            },
+            "stats4::mle": {
+              "count": 2,
+              "first": "197"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paper": "P189",
+      "doi": "10.1016/j.ajhg.2024.10.008",
+      "pmcid": "PMC11639085",
+      "source_disposition": "resource_listing_only",
+      "role": "Web resources lists the package archive; the methods and the released primary cis-MR script instead identify TwoSampleMR. No MendelianRandomization function is established by the inspected files.",
+      "reported_version": null,
+      "anchors": [
+        {
+          "kind": "text",
+          "locator": "p[71]",
+          "section": "Web resources",
+          "term": "MendelianRandomization",
+          "text_sha256": "b8f92b28acef793cf1a9e0127cf04e9faf3e344310677e9f01fc4489cc7ff07d"
+        }
+      ],
+      "primary_analysis_source": {
+        "study": "P189",
+        "repo": "Feidani/PCOS_Drug_targets",
+        "commit": "5269424e435931b583d52d5cc25eb37e9ea2f7ea",
+        "file": "2_sample_MR.R",
+        "url": "https://raw.githubusercontent.com/Feidani/PCOS_Drug_targets/5269424e435931b583d52d5cc25eb37e9ea2f7ea/2_sample_MR.R",
+        "bytes": 2591,
+        "sha256": "9962b50e3721b1ad3d1050d8f3c46d0c1976a4be8d14344bf46b04da35e400b0",
+        "code_calls": {
+          "harmonise_data": {
+            "count": 1,
+            "first": "50"
+          },
+          "load:TwoSampleMR": {
+            "count": 1,
+            "first": "3"
+          },
+          "mr": {
+            "count": 1,
+            "first": "51"
+          }
+        }
+      }
+    },
+    {
+      "paper": "P239",
+      "doi": "10.1016/j.ajhg.2025.06.014",
+      "pmcid": "PMC12335671",
+      "source_disposition": "named_operation",
+      "role": "LD-aware inverse-variance-weighted MR for cis protein instruments, using the European reference panel for residual linkage disequilibrium.",
+      "reported_version": null,
+      "anchors": [
+        {
+          "kind": "text",
+          "locator": "p[14]",
+          "section": "Identifying MASLD genes by using MR and protein-level data",
+          "term": "MendelianRandomization",
+          "text_sha256": "7596a6cb58b19fbf9007ea26eade381abbd2add820eea6d75ce53563c561a9fb"
+        },
+        {
+          "kind": "reference",
+          "locator": "bib28",
+          "section": "ref",
+          "term": "MendelianRandomization",
+          "text_sha256": "612ebb059b36ab2a1939073d7d79dd8d6d8a316c1451e83d8367cf53626970c1"
+        }
+      ],
+      "catalog_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12335671/",
+      "catalog_source_kind": "primary-jats",
+      "catalog_evidence_sha256": "7596a6cb58b19fbf9007ea26eade381abbd2add820eea6d75ce53563c561a9fb"
+    }
+  ]
+}

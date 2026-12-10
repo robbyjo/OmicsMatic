@@ -43,7 +43,7 @@ def main():
                 fields = line.split(maxsplit=13)
                 p = float(fields[p_index])
                 f = float(fields[eaf_index])
-                if p < 5e-8 and min(f,1-f) > 0.01:
+                if p < 5e-8 and 0.01 < f < 0.99:
                     selected.append(line)
     if raw.size != 515262096:
         raise ValueError(f"Incomplete or changed upstream release ({raw.size} compressed bytes)")

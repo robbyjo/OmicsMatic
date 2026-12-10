@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "scope": "Published workbook and compact reusable aggregate GWAS inputs",
+  "generation": "1796871659843864",
+  "object": "gs://fhs-data/joehanes/omicsmatic/references/mendelianrandomization/p135-bmd-v1/fracture-inputs.zip#1796871659843864",
+  "bytes": 405217,
+  "sha256": "94396f979f4e2e36740808660170e3740ccbd34705ffa5520a93c6cfe36d7972",
+  "crc32c": "3VUqig==",
+  "complete_exact_generation_readback": true,
+  "members": {
+    "forearm-significant.tsv": {
+      "input": {
+        "url": "https://www.nhlbi.nih.gov/grasp/downloads/FullResults/2015/2015_Zheng/GEFOS_Zheng_fa2stu.MAF0_.005.pos_.out_.gz",
+        "source_bytes": 515262096,
+        "source_sha256": "28df86e2eea525cbc480463307cab04b4b049f5fe9d7ffe1263fab37bbd403c9",
+        "source_rows": 9955365,
+        "selected_rows": 156,
+        "subset_sha256": "b1d9b8a397b2741a3646f5d3c5f613f0765499e407ea56c05b8423d47ab67a25"
+      },
+      "bytes": 21621,
+      "sha256": "b1d9b8a397b2741a3646f5d3c5f613f0765499e407ea56c05b8423d47ab67a25"
+    },
+    "fracture-lookup.tsv": {
+      "input": {
+        "url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90281001-GCST90282000/GCST90281273/GCST90281273.tsv",
+        "bytes": 457133033,
+        "source_md5": "41991167575103fd2a84da12d33eacde",
+        "source_sha256": "f74a4a51a37d1dbd725ffccf8f3aae40edc11f1dcd7516c6fe7d642a4f0cf9c0",
+        "source_data_rows": 8383044,
+        "requested_unique_ids": 565,
+        "matched_rows": 562,
+        "subset_sha256": "dacc0fbc95188ce66b9566ac1cac5e113ff5bc9cc47258b76944a7f74a2efd8c"
+      },
+      "bytes": 31133,
+      "sha256": "dacc0fbc95188ce66b9566ac1cac5e113ff5bc9cc47258b76944a7f74a2efd8c"
+    },
+    "fracture.xlsx": {
+      "input": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10632131.1/41588_2023_1527_MOESM3_ESM.xlsx"
+      },
+      "bytes": 408623,
+      "sha256": "2870dc5668869ce6f42ea7a511e29ba8bd8c559b4273baa8795674e33231498f"
+    }
+  },
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/mendelianrandomization/p135-bmd-v1/fracture-inputs.zip#1796871659843864",
+    "fracture-inputs.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "fracture-inputs.zip",
+    "restored"
+  ]
+}

@@ -38,7 +38,7 @@ for (name in names(profiles)) {
     gt <- gwas[match(s[[2]],gwas$rs_id),]
     x <- -as.numeric(s[[8]])
     px <- as.numeric(s[[9]])
-    maf <- pmin(as.numeric(s[[7]]),1-as.numeric(s[[7]]))
+    eaf <- as.numeric(s[[7]])
     sx <- abs(x)/qnorm(px/2,lower.tail=FALSE)
     y <- log(as.numeric(s[[12]]))
     sy <- log(as.numeric(s[[14]])/as.numeric(s[[13]]))/(2*qnorm(.975))
@@ -48,10 +48,10 @@ for (name in names(profiles)) {
     available <- !is.na(gt$rs_id)
     stopifnot(all((same|swap)[available]),max(abs((y-sign*gt$beta)[available]))<1e-12,
               max(abs((sy-gt$standard_error)[available]))<1e-12)
-    eligible <- maf>.01 & px<5e-8
+    eligible <- eaf>.01 & eaf<.99 & px<5e-8
     use <- eligible & sx>0 & is.finite(sx)
     r <- c(FN=8,LS=9,eBMD=11)[[name]]
-    for (k in names(profiles)) stopifnot(!anyDuplicated(s6[profiles[[k]],2]))
+    stopifnot(!anyDuplicated(s[[2]]))
     checks[[name]] <- data.frame(panel=name,first_row=min(rows),last_row=max(rows),candidate_rows=nrow(s),
         paper_instruments=as.integer(s20[r,3]),eligible_maf_p=sum(eligible),qualified=sum(use),
         printed_zero_exposure_p=sum(px==0),gwas_direct=sum(same,na.rm=TRUE),gwas_swapped=sum(swap,na.rm=TRUE),
