@@ -31,7 +31,7 @@ We checked every paired primary alignment with both mates in GRCm38 chromosome 1
 | Duplicate pairs when re-marking the selected reads | 25,580 |
 | Optical duplicate pairs in the subset re-marking | 1,392 |
 
-Every recomputed adapter tag matched the deposit. Fifty ends carried a zero-length adapter tag. The 134 trimmed ends each had enough soft-clipped sequence at the instrument 3′ end in the deposited alignment to account for the trim. The original release and the Java clipper agreed on the retained sequence, qualities and tags. The packaged operations for detection, clipping, sorting and marking matched the directly executed release across all 206,976 records, including auxiliary fields and all 106 scientific metric and histogram lines. [Measured comparison](STUDY-COMPARISON.json)
+Every recomputed adapter tag matched the deposit. Fifty ends carried a zero-length adapter tag. The 134 trimmed ends each had enough soft-clipped sequence at the instrument 3′ end in the deposited alignment to account for the trim. The original release and the Java clipper agreed on the retained sequence, qualities and tags. The packaged operations for detection, clipping, sorting and marking matched the directly executed release across all 206,976 records, including auxiliary fields and all 106 scientific metric and histogram lines. [Final package comparison](STUDY-FINAL-COMPARISON.json) · [First package comparison](STUDY-COMPARISON.json)
 
 **Interpret duplicate calls at the scope in which they were calculated.** All 25,580 locally marked pairs were marked in the deposited lane. Another 212 pairs carried the flag only in the full-lane calls. A region-selected input changes the other read pairs available for duplicate assignment. The single-window comparison cannot establish which change accounts for each of these 212 pairs or reproduce the manuscript’s across-sample panel depth.
 
@@ -39,13 +39,13 @@ Every recomputed adapter tag matched the deposit. Fifty ends carried a zero-leng
 
 ## Independent public comparison for P082
 
-The authors of scNOVA, software used by P082, released single-cell Strand-seq alignments from the C11 line. The public BAM for ERR9995653 records BWA-MEM 0.7.15 and the exact `bammarkduplicates` 2.0.76 invocation, with two marking threads, indexing enabled and duplicate records retained. After clearing only the duplicate flag, direct and packaged 2.0.76 re-marked the complete BAM. All 1,411,191 original classifications agreed, including 681,789 marked and 729,402 clear. The MAPQ ≥10, mapped, primary, nonduplicate filter retained exactly 616,552 reads in both the archive and the replay. The C11 comparison qualifies the source-reported software operation independently of the controlled P082 patient study. [Public scNOVA study](https://doi.org/10.1038/s41587-022-01551-4) · [C11 archive](https://www.ebi.ac.uk/ena/browser/view/ERR9995653) · [P082 access information](https://ega-archive.org/studies/EGAS00001007436) · [Measured C11 comparison](STUDY-STRANDSEQ-BASELINE.json)
+The authors of scNOVA, software used by P082, released single-cell Strand-seq alignments from the C11 line. The public BAM for ERR9995653 records BWA-MEM 0.7.15 and the exact `bammarkduplicates` 2.0.76 invocation, with two marking threads, indexing enabled and duplicate records retained. After clearing only the duplicate flag, direct and packaged 2.0.76 re-marked the complete BAM. All 1,411,191 original classifications agreed, including 681,789 marked and 729,402 clear. The paper’s stated MAPQ ≥10 and nonduplicate rule retained 616,826 alignments in the archive, direct run and packaged output. Adding a mapped-primary requirement retained 616,552. The C11 comparison qualifies the source-reported software operation independently of the controlled P082 patient study. [Public scNOVA study](https://doi.org/10.1038/s41587-022-01551-4) · [C11 archive](https://www.ebi.ac.uk/ena/browser/view/ERR9995653) · [P082 access information](https://ega-archive.org/studies/EGAS00001007436) · [Final C11 comparison and indexed intervals](STUDY-STRANDSEQ.json) · [First C11 comparison](STUDY-STRANDSEQ-BASELINE.json)
 
-The distributed C11 BAM header emits samtools warnings about an ambiguous program identifier and an unlinked parent identifier. The original header was retained. The complete source BAM passes its registered MD5. The archive URL for its BAI returned an empty directory. Create an index of the verified source BAM with `samtools index ERR9995653.bam` for random-access comparisons.
+The distributed C11 BAM header emits samtools warnings about an ambiguous program identifier and an unlinked parent identifier. The original header was retained. The complete source BAM passes its registered MD5. The archive URL for its BAI returned an empty directory. Create an index of the verified source BAM with `samtools index ERR9995653.bam` for random-access comparisons. The rebuilt original-source index and both historical program indexes returned identical ordered alignments for chr1:1,000,000–5,000,000, chr7:10,000,000–15,000,000 and chrX:10,000,000–20,000,000.
 
 ## Reproduce the two comparisons
 
-Obtain the two exact upstream release bin directories and a validated project JAR. Set `TOOLS` to the absolute checkout path for `tools/literature/biobambam2`, `JAR` to the absolute package file, `JAR_SHA` to its published SHA-256, and `B79` and `B76` to the absolute original binary directories. The script calls below assume Linux, Python 3.11 or newer, samtools, Java 21 and access to the archived public references. Run each in an empty working directory. [Mouse reference restore manifest](STUDY-REFERENCES.json) · [C11 reference restore manifest](STUDY-STRANDSEQ-REFERENCES.json)
+Obtain the two exact upstream release bin directories and a validated project JAR. Set `TOOLS` to the absolute checkout path for `tools/literature/biobambam2`, `JAR` to the absolute package file, `JAR_SHA` to `44ff5f1b5f5c4340a6ab4915412f958ab36c5122e8a70426a40b01fd9c660714` for the final qualified artifact, and `B79` and `B76` to the absolute original binary directories. The script calls below assume Linux, Python 3.11 or newer, samtools, Java 21 and access to the archived public references. Run each in an empty working directory. [Mouse reference restore manifest](STUDY-REFERENCES.json) · [C11 reference restore manifest](STUDY-STRANDSEQ-REFERENCES.json)
 
 ```bash
 set -euo pipefail
@@ -62,8 +62,8 @@ python3 -B "$TOOLS/study_package.py" --panel panel --direct direct --source-bin 
 
 ```bash
 set -euo pipefail
-# Restore and unpack the exact C11 aggregate of existing source files from its reference manifest.
+# Restore and unpack the exact C11 source bundle from its reference manifest.
 samtools index ERR9995653.bam
 python3 -B "$TOOLS/study_strandseq.py" --source "$PWD/ERR9995653.bam" --bin-dir "$B76" \
-    --jar "$JAR" --jar-sha "$JAR_SHA" --out strand-replay
+    --jar "$JAR" --jar-sha "$JAR_SHA" --index --out strand-replay
 ```

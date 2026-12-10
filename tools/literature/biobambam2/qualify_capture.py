@@ -148,7 +148,7 @@ def main():
         args.root.mkdir(exist_ok=True)
         subprocess.run(["java", "-Xmx4g", "-jar", args.jar, "biobambam2", "capture-pairs", "--bam", args.bam,
                         "--reference", args.reference, "--bin-dir", args.bin_dir, "--bwa", args.bwa,
-                        "--input-stage", args.stage, "--threads", str(args.threads), "--out", native, "--no-config", "--no-log"], check=True)
+                        "--input-stage", args.stage, "--threads", str(args.threads), "--out", native], check=True)
     else:
         if not args.region:
             parser.error("--region is required for index verification")

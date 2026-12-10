@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "study": "P056",
+  "run": "ERR3524874",
+  "original_release": "2.0.79",
+  "panel": {
+    "status": "PASS",
+    "run": "ERR3524874",
+    "region": "18:34000000-36000000",
+    "window_alignment_records": 207829,
+    "filter_counts": {
+      "unpaired_unmapped_secondary_or_supplementary": 422,
+      "records_without_one_complete_primary_pair": 431
+    },
+    "intact_pairs": 103488,
+    "paired_duplicate_flag_counts": {
+      "0": 77696,
+      "2": 25792
+    },
+    "deposited_alignment_counts": {
+      "soft_clipped_records": 1548,
+      "duplicate_records": 51584
+    },
+    "deposited_auxiliary_tag_counts": {
+      "AS": 206976,
+      "BC": 103488,
+      "MC": 206976,
+      "MD": 206976,
+      "MQ": 206976,
+      "NM": 206976,
+      "QT": 103488,
+      "RG": 206976,
+      "SA": 48,
+      "XA": 2118,
+      "XS": 206976,
+      "a3": 184,
+      "ah": 184,
+      "mc": 206976,
+      "ms": 206976
+    },
+    "instrument_orientation_read_lengths": {
+      "75": 206976
+    },
+    "files": {
+      "aligned.name.bam": {
+        "bytes": 12926285,
+        "sha256": "149b65f00249e02488d0536e96adb99f539cb0fd07118c0604b30d491d9bb227"
+      },
+      "archive.name.bam": {
+        "bytes": 13015474,
+        "sha256": "40548b0dce225c13251307135337dd2533c30dfd9c0328534e547decdd259dfc"
+      },
+      "raw.name.bam": {
+        "bytes": 7906991,
+        "sha256": "e07d867018c11f9cc6c7a21103917cb211b1ccfd1d5fd26bbec8d5adea36e924"
+      },
+      "reads_1.fastq": {
+        "bytes": 18993951,
+        "sha256": "97e687ae7b86409c3aded32fbaaabf37227d5132f6b3154f5a6d65d54c2a1105"
+      },
+      "reads_2.fastq": {
+        "bytes": 18993951,
+        "sha256": "976b7b2782cbb4c3293e9a7a1f2208fafe37d6709bb90a70d8633ea8ce3713c5"
+      }
+    },
+    "scope": "Both primary mapped mates present in the specified deposited alignment window. Input order is lexical by original read name, then first/second mate. Only duplicate flags were cleared in the aligned re-marking input. Unaligned replay uses forward instrument orientation, original quality scores and read groups reconstructed from the submitted alignment."
+  },
+  "source_comparison": {
+    "counts": {
+      "records": 206976,
+      "raw_sequences_and_qualities_unchanged_by_detector": 206976,
+      "records_tagged": 184,
+      "records_trimmed": 134,
+      "bases_trimmed": 756,
+      "trimmed_records_supported_by_archived_3prime_softclip": 134
+    },
+    "adapter_clip_lengths_among_tagged": {
+      "3": 20,
+      "9": 8,
+      "6": 10,
+      "1": 26,
+      "4": 6,
+      "0": 50,
+      "5": 12,
+      "11": 2,
+      "7": 12,
+      "2": 20,
+      "8": 4,
+      "13": 4,
+      "12": 4,
+      "40": 2,
+      "27": 2,
+      "21": 2
+    },
+    "duplicate_flags": {
+      "clear_in_archive__clear_in_replay": 155392,
+      "marked_in_archive__marked_in_replay": 51160,
+      "marked_in_archive__clear_in_replay": 424
+    },
+    "original_single_library_metrics": {
+      "LIBRARY": "22605110",
+      "UNPAIRED_READS_EXAMINED": "0",
+      "READ_PAIRS_EXAMINED": "103467",
+      "UNMAPPED_READS": "0",
+      "UNPAIRED_READ_DUPLICATES": "0",
+      "READ_PAIR_DUPLICATES": "25580",
+      "READ_PAIR_OPTICAL_DUPLICATES": "1392",
+      "PERCENT_DUPLICATION": "0.247229",
+      "ESTIMATED_LIBRARY_SIZE": "179810"
+    },
+    "scope": "A complete paired subset of the original deposit. Duplicate classifications are compared to a full-lane caller and depend on the available competitors and ordering. A deposited CIGAR soft clip alone is not sufficient to establish adapter trimming."
+  },
+  "package_comparisons": {
+    "original_tagged": {
+      "records": 206976,
+      "fields_mismatched": 0,
+      "auxiliary_fields_mismatched": 0
+    },
+    "original_clipped": {
+      "records": 206976,
+      "fields_mismatched": 0,
+      "auxiliary_fields_mismatched": 0
+    },
+    "native_clipped": {
+      "records": 206976,
+      "fields_mismatched": 0,
+      "auxiliary_fields_mismatched": 0
+    },
+    "original_marked": {
+      "records": 206976,
+      "fields_mismatched": 0,
+      "auxiliary_fields_mismatched": 0
+    },
+    "original_sorted": {
+      "records": 206976,
+      "fields_mismatched": 0,
+      "auxiliary_fields_mismatched": 0
+    },
+    "original_metrics": {
+      "identical_noncommand_lines": 106,
+      "histogram_present": true
+    }
+  },
+  "jar_sha256": "44ff5f1b5f5c4340a6ab4915412f958ab36c5122e8a70426a40b01fd9c660714"
+}
