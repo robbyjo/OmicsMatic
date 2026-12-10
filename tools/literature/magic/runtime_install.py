@@ -28,7 +28,7 @@ def sha(file):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--prefix",required=True,type=Path,help="new installation directory")
-    ap.add_argument("--references",type=Path,default=Path(__file__).resolve().parents[3]/"docs/literature/magic/ORIGINAL-REFERENCES.json")
+    ap.add_argument("--references",type=Path,help="published ORIGINAL-REFERENCES.json (autodetected within the repository)")
     source=ap.add_mutually_exclusive_group(required=True)
     source.add_argument("--wheel-bundle",type=Path)
     source.add_argument("--download",action="store_true",help="download the exact wheel files from PyPI")
@@ -36,6 +36,11 @@ def main():
     runtime.add_argument("--python",type=Path,help="existing compatible CPython 3.10 (Linux x86_64)")
     runtime.add_argument("--interpreter-archive",type=Path,help="exact study CPython 3.10.0 install-only archive")
     args=ap.parse_args()
+    if args.references is None:
+        refs=Path("docs/literature/magic/ORIGINAL-REFERENCES.json")
+        args.references=next((d/refs for d in Path(__file__).resolve().parents if (d/refs).is_file()),None)
+        if args.references is None:
+            ap.error("Supply --references with the published ORIGINAL-REFERENCES.json when running outside the repository")
     prefix=args.prefix.resolve()
     if prefix.exists():
         ap.error("--prefix must be a new directory")

@@ -133,7 +133,7 @@ def main():
         ("nonfinite",[*base,"--expression",work/"nonfinite.tsv"],2,"finite"),
         ("absent-genes",[*base,"--expression",work/"hmle.tsv","--genes",work/"absent.txt"],2,"None of the requested"),
         ("absent-layer",[*base,"--h5ad",work/"hmle.h5ad","--layer","absent"],2,"absent"),
-        ("invalid-t",[*base,"--expression",work/"hmle.tsv","--t","0"],2,"--t"),
+        ("invalid-t",[*base,"--expression",work/"hmle.tsv","--t","0"],2,"t must be in"),
         ("no-python",[args.java,"-jar",jar,"magic","impute-original","--python",work/"absent-python","--expression",work/"hmle.tsv"],3,"runtime_install.py")]:
         dest=work/("boundary-"+name);call("negative-"+name,[*command,"--out",dest],code)
         if diagnostic not in (dest/"WARNINGS.md").read_text() or (dest/"imputed.tsv").exists():raise ValueError(name)
