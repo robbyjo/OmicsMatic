@@ -82,7 +82,11 @@ public final class MendelianRandomization {
             List<HarmonizedInstrument> instruments,
             boolean multiplicativeRandomEffects,
             double confidenceLevel) {
-        List<HarmonizedInstrument> values = validated(instruments, 2);
+        return fitIvw(validated(instruments, 2), multiplicativeRandomEffects, confidenceLevel);
+    }
+
+    static MrEstimate fitIvw(List<HarmonizedInstrument> values,
+            boolean multiplicativeRandomEffects, double confidenceLevel) {
         validateConfidence(confidenceLevel);
         double numerator = 0.0;
         double denominator = 0.0;
@@ -337,6 +341,10 @@ public final class MendelianRandomization {
 
     static List<HarmonizedInstrument> validated(
             List<HarmonizedInstrument> instruments, int minimumCount) {
+        return validated(instruments, minimumCount, false);
+    }
+    static List<HarmonizedInstrument> validated(List<HarmonizedInstrument> instruments,
+            int minimumCount, boolean allowZeroExposure) {
         if (instruments == null || instruments.size() < minimumCount) {
             throw new IllegalArgumentException(
                 "at least " + minimumCount + " instruments are required");
@@ -351,7 +359,7 @@ public final class MendelianRandomization {
                     "instrument variant identifiers must be unique");
             }
             if (!Double.isFinite(instrument.exposureEffect())
-                    || instrument.exposureEffect() == 0.0
+                    || (!allowZeroExposure && instrument.exposureEffect() == 0.0)
                     || !(instrument.exposureStandardError() > 0.0)
                     || !Double.isFinite(instrument.exposureStandardError())
                     || !Double.isFinite(instrument.outcomeEffect())

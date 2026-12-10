@@ -33,8 +33,13 @@ public final class CorrelatedMendelianRandomization {
             boolean multiplicativeRandomEffects,
             double confidenceLevel,
             BackendPolicy backendPolicy) {
-        List<HarmonizedInstrument> values =
-            MendelianRandomization.validated(instruments, 2);
+        return fitIvw(MendelianRandomization.validated(instruments, 2), alleleAlignedCorrelation,
+                multiplicativeRandomEffects, confidenceLevel, backendPolicy);
+    }
+
+    static CorrelatedMrEstimate fitIvw(List<HarmonizedInstrument> values,
+            double[][] alleleAlignedCorrelation, boolean multiplicativeRandomEffects,
+            double confidenceLevel, BackendPolicy backendPolicy) {
         MendelianRandomization.validateConfidence(confidenceLevel);
         double[] correlation = correlation(
             alleleAlignedCorrelation, values.size());
