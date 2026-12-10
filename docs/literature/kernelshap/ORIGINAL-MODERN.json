@@ -1,0 +1,262 @@
+{
+  "status": "PASS",
+  "jar_sha256": "f429c73d868e048bfeaf7615b7fa1f01462191ba545a51cb3d1df16155f6faa7",
+  "runtime": {
+    "R": "R version 4.6.2 (2026-10-29)",
+    "kernelshap": "0.9.1",
+    "glmnet": "5.0",
+    "source": "datasets::infert",
+    "participants": "248",
+    "features": "10",
+    "train": "186",
+    "eval": "3",
+    "background": "24",
+    "lambda.min": "0.0221648015778347",
+    "lambda.1se": "0.299900354488922"
+  },
+  "cases": {
+    "cv-exact-link": {
+      "original": "exact-link",
+      "exact": "TRUE",
+      "nonconverged_rows": 0,
+      "lambda": "lambda.min",
+      "predict_type": "link",
+      "prop_exact": 1.0,
+      "shap": {
+        "rows": 30,
+        "max_abs_difference": 0.0
+      },
+      "predictions": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "diagnostics": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "efficiency_max_abs_error": 3.3306690738754696e-15
+    },
+    "cv-exact-risk": {
+      "original": "exact-risk",
+      "exact": "TRUE",
+      "nonconverged_rows": 0,
+      "lambda": "lambda.min",
+      "predict_type": "response",
+      "prop_exact": 1.0,
+      "shap": {
+        "rows": 30,
+        "max_abs_difference": 0.0
+      },
+      "predictions": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "diagnostics": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "efficiency_max_abs_error": 5.828670879282072e-16
+    },
+    "cv-one-se": {
+      "original": "one-se",
+      "exact": "TRUE",
+      "nonconverged_rows": 0,
+      "lambda": "lambda.1se",
+      "predict_type": "link",
+      "prop_exact": 1.0,
+      "shap": {
+        "rows": 30,
+        "max_abs_difference": 0.0
+      },
+      "predictions": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "diagnostics": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "efficiency_max_abs_error": 6.661338147750939e-16
+    },
+    "coef-exact-link": {
+      "original": "exact-link",
+      "exact": "TRUE",
+      "nonconverged_rows": 0,
+      "lambda": "",
+      "predict_type": "",
+      "prop_exact": 1.0,
+      "shap": {
+        "rows": 30,
+        "max_abs_difference": 9.992007221626409e-16
+      },
+      "predictions": {
+        "rows": 3,
+        "max_abs_difference": 9.992007221626409e-16
+      },
+      "diagnostics": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "efficiency_max_abs_error": 4.6629367034256575e-15
+    },
+    "coef-exact-risk": {
+      "original": "exact-risk",
+      "exact": "TRUE",
+      "nonconverged_rows": 0,
+      "lambda": "",
+      "predict_type": "",
+      "prop_exact": 1.0,
+      "shap": {
+        "rows": 30,
+        "max_abs_difference": 2.0122792321330962e-16
+      },
+      "predictions": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "diagnostics": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "efficiency_max_abs_error": 7.771561172376096e-16
+    },
+    "cv-hybrid": {
+      "original": "hybrid-risk",
+      "exact": "FALSE",
+      "nonconverged_rows": 0,
+      "lambda": "lambda.min",
+      "predict_type": "response",
+      "prop_exact": 0.392761958198906,
+      "shap": {
+        "rows": 30,
+        "max_abs_difference": 0.0
+      },
+      "predictions": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "diagnostics": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "efficiency_max_abs_error": 6.938893903907228e-16
+    },
+    "cv-sampling": {
+      "original": "sampling",
+      "exact": "FALSE",
+      "nonconverged_rows": 0,
+      "lambda": "lambda.min",
+      "predict_type": "response",
+      "prop_exact": 0.0,
+      "shap": {
+        "rows": 30,
+        "max_abs_difference": 0.0
+      },
+      "predictions": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "diagnostics": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "efficiency_max_abs_error": 4.718447854656915e-16
+    },
+    "cv-auto": {
+      "original": "auto-link",
+      "exact": "FALSE",
+      "nonconverged_rows": 0,
+      "lambda": "lambda.min",
+      "predict_type": "link",
+      "prop_exact": 0.613690559685791,
+      "shap": {
+        "rows": 30,
+        "max_abs_difference": 0.0
+      },
+      "predictions": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "diagnostics": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "efficiency_max_abs_error": 3.774758283725532e-15
+    },
+    "limited-iterations": {
+      "original": "nonconverged",
+      "exact": "FALSE",
+      "nonconverged_rows": 3,
+      "lambda": "lambda.min",
+      "predict_type": "response",
+      "prop_exact": 0.392761958198906,
+      "shap": {
+        "rows": 30,
+        "max_abs_difference": 0.0
+      },
+      "predictions": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "diagnostics": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "efficiency_max_abs_error": 1.0269562977782698e-15
+    },
+    "univariate-multioutput": {
+      "original": "one-feature",
+      "exact": "TRUE",
+      "nonconverged_rows": 0,
+      "lambda": "",
+      "predict_type": "",
+      "prop_exact": 1.0,
+      "shap": {
+        "rows": 6,
+        "max_abs_difference": 0.0
+      },
+      "predictions": {
+        "rows": 6,
+        "max_abs_difference": 0.0
+      },
+      "diagnostics": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "efficiency_max_abs_error": 1.1102230246251565e-16
+    },
+    "standard-glm": {
+      "original": "standard-glm",
+      "exact": "TRUE",
+      "nonconverged_rows": 0,
+      "lambda": "",
+      "predict_type": "response",
+      "prop_exact": 1.0,
+      "shap": {
+        "rows": 12,
+        "max_abs_difference": 0.0
+      },
+      "predictions": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "diagnostics": {
+        "rows": 3,
+        "max_abs_difference": 0.0
+      },
+      "efficiency_max_abs_error": 7.91033905045424e-16
+    }
+  },
+  "negative": {
+    "wrong_weight_ids": 2,
+    "missing_model_package": 3,
+    "singular_sampled_design": {
+      "cli_exit": 2,
+      "direct": "Lapack routine dgesv: system is exactly singular: U[5,5] = 0"
+    }
+  },
+  "reordered_features": {
+    "rows": 30,
+    "max_abs_difference": 0.0
+  }
+}
