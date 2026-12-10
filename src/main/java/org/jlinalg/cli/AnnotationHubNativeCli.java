@@ -45,6 +45,8 @@ public final class AnnotationHubNativeCli {
                                 + ". Supply a stable database snapshot made with SQLite backup");
                 }
                 manifest.put(key + "_sha256", FollowupSupport.hash(file));
+                // The executable JAR combines service descriptors from multiple JDBC providers.
+                Class.forName("org.sqlite.JDBC");
                 try (var db = DriverManager.getConnection("jdbc:sqlite:" + file.toUri().toASCIIString() + "?mode=ro&immutable=1");
                      var settings = db.createStatement()) {
                     settings.execute("PRAGMA query_only=ON");

@@ -9,9 +9,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 
 BIOC = "https://bioconductor.org/packages/3.10/bioc/src/contrib/"
+ARCHIVE = "https://mghp.osn.xsede.org/bir190004-bucket01/archive.bioconductor.org/packages/3.10/bioc/src/contrib/"
 CRAN = "https://cran.r-project.org/src/contrib/Archive/"
 SOURCES = [
     ("dplyr_0.8.5", CRAN + "dplyr/", "5750d3bf4bda7b5448e08af264ed183b4f7bd0c59a9d828fe9dd399b14590218"),
@@ -49,7 +51,7 @@ def main():
             name = stem + ".tar.gz"
             path = (args.sources / name) if args.sources else Path(temporary) / name
             if args.download:
-                with urllib.request.urlopen(url + name, timeout=120) as response, path.open("xb") as out:
+                with urllib.request.urlopen((ARCHIVE if url == BIOC else url) + name, timeout=120) as response, path.open("xb") as out:
                     shutil.copyfileobj(response,out)
             if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
                 raise ValueError("SHA-256 mismatch for " + name)
@@ -96,6 +98,9 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
+    except (PermissionError, urllib.error.URLError) as error:
+        print("SKIP3.",error,"Select a writable private prefix, supply the verified archives with --sources, or point the application to an existing R installation.",file=sys.stderr)
+        sys.exit(3)
     except (ValueError, OSError) as error:
         print("FAIL2.",error,"Check the source archive paths, hashes and destination.",file=sys.stderr)
         sys.exit(2)
