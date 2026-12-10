@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "stage": "/tmp/omicsmatic-rann-native-20261210",
+  "removed_entries": [
+    ".owner",
+    "distribution",
+    "first",
+    "native_qualify.py",
+    "native_reference.R"
+  ],
+  "science_commit": "46f08e20e9eadb445a7778bfbc438a1c4f368abb",
+  "catalog_commit": "4b37006cd036dbfdc1c8c152e69283cd9449cbaf",
+  "removed_regular_files": 417,
+  "removed_directories": 85,
+  "logical_regular_file_bytes": 1220158,
+  "allocated_bytes": 2744320,
+  "free_bytes_before": 1095043198976,
+  "free_bytes_after": 1095045844992,
+  "free_bytes_change": 2646016,
+  "measured_utc": "2026-12-10T18:59:47Z",
+  "source_sha256": {
+    "native_reference.R": "779fb6fc89de4c468a64d06cd8fb1016f8559247a6651a057243c93752a78067",
+    "native_qualify.py": "3bf8ea1ed4059c9ca9e3546de49bc95a521fcf7a97e0b1e400a249ec3b61c8aa"
+  },
+  "numerical_controls": "Verified all 74 Java neighbor tables against both R releases; 5,700 ordered ranks per build matched, and all scientific fields in the two receipts agreed.",
+  "owner_and_activity_checks": "Exact approved path and owner; two stable inode snapshots; no active readable fds, cwd, exe, maps or command path. No links, nested worktrees, mounted directories or unusual file types.",
+  "original_sources_fully_read_back": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/rann/cran/RANN_2.6.2.tar.gz#1796927650066968",
+      "bytes": 59833,
+      "sha256": "6ef7d5b555ab6b051da86896aeb4d18e8174b22dbe2fc1543888d3b88d9b9772"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/rann/cran/RANN_2.6.3.tar.gz#1796927748613082",
+      "bytes": 59999,
+      "sha256": "df64fe85e4ea0431bd10a33807dca1294d665aef7d5d27ed71527ab7c6ca4b65"
+    }
+  ],
+  "recovery": [
+    "tools/literature/rann/native_qualify.py regenerates all designed inputs and invokes native_reference.R against both R versions. Their authenticated release tarballs are in docs/literature/rann/ORIGINAL-REFERENCES.json."
+  ],
+  "active_jobs_preserved": "Only the RANN native test stage was removed. RPE1 and all other human study stages were outside scope; concurrent writes can affect measured free bytes.",
+  "worktrees_before": {
+    "D:\\projects\\JLinAlg": {
+      "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+      "status_entries": 97,
+      "has_merge_head": false,
+      "worktree_count": 7
+    },
+    "D:\\projects\\JLinAlg\\build\\fu-1": {
+      "status_sha256": "87b96019cca09c80f399618c2799dbefb77b4d649504f1c4c207209af08e68a5",
+      "status_entries": 1,
+      "has_merge_head": false,
+      "worktree_count": 7
+    }
+  },
+  "worktrees_after": {
+    "D:\\projects\\JLinAlg": {
+      "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+      "status_entries": 97,
+      "has_merge_head": false,
+      "worktree_count": 7
+    },
+    "D:\\projects\\JLinAlg\\build\\fu-1": {
+      "status_sha256": "18bc022bcd6b4313c6a0ea3b089b04942178923f560016fafbb3dee868747c95",
+      "status_entries": 3,
+      "has_merge_head": false,
+      "worktree_count": 7
+    }
+  },
+  "worktrees_unchanged": false,
+  "workspace_note": "Main retained its exact 97-entry status fingerprint and all seven registered worktrees. Before writing this receipt the feature checkout gained the two separately owned CLEANUP-BUILD.json and CLEANUP-GRAPH.json receipts; its earlier P181-RESULTS.json change remained present."
+}
