@@ -1,0 +1,12 @@
+{
+  "description": "Bowtie 1.3.1 original forward index members generated from the small, synthetic input.fa. The file names in this test directory carry a small-, large- or big- prefix to identify each build.",
+  "release": "v1.3.1",
+  "revision": "73821b466021616d0773539ec06867c968b677e9",
+  "commands": [
+    "bowtie-build --ftabchars 3 input.fa small-ref",
+    "bowtie-build --large-index --ftabchars 3 input.fa large-ref",
+    "bowtie-build --big --ftabchars 3 input.fa big-ref"
+  ],
+  "outputs": "The --big build writes a big-endian .3 record table while .1 and .4 match the small default byte-for-byte. Only its differing .3 member is included.",
+  "positive_reference": "NAACTNNNN and CGTTNGN with headers abc def and next atgc other."
+}
