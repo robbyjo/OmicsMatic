@@ -1,3 +1,17 @@
+# Bowtie 1 reference inspection and short-read alignment
+
+250 papers · 600 named tools · 410 validated families (160 native, 250 upstream) · 3,075 reviewed observations · 0 pending · 169 missing labels.
+
+Java reads reference names, lengths and FASTA from small and large Bowtie 1 nucleotide indexes. The alignment commands use the original Bowtie engine, including the two-stage rRNA and transcript workflow. These operations earn one family credit. P001 used the 1.3.1 engine for two successive worm ribosome-profiling alignments. The packaged and direct Bowtie runs matched across 38,129,384 trimmed reads in one full lane, including 4,804,455 unique best transcript alignments. The sample also has a second lane. Native and original readers recovered the full 20,145-transcript reference. P124 used 1.0.0 for ATAC-seq. Its flags were exercised separately on public hg38 chromosome 22. The gRNA analysis in that paper used Bowtie 2. Two additional Bowtie 2 paper attributions, P050 and P102, extend its source roster to 35 papers without an additional execution claim or family credit.
+
+**Warnings and required actions**
+
+Supply the correct index basename, assembly, read orientation and version. Inspect the rRNA and transcript indexes separately. P001 did not release the original rRNA index or depletion settings; record the replacement reference and mismatch limit. Suppressed multimappers and unaligned reads have distinct outcomes. SKIP3 identifies a missing runtime, input or unavailable downstream step; FAIL2 identifies an incompatible format or failed execution. Read WARNINGS.md before using the output.
+
+[Command and comparison results](../../literature/bowtie1/PAPERS.md)
+
+---
+
 # ataqv for pseudobulk ATAC-seq quality control
 
 250 papers · 600 named tools · 409 validated families (159 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 170 missing labels.

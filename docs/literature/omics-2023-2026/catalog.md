@@ -1,3 +1,17 @@
+# Bowtie 1 reference inspection and short-read alignment
+
+250 papers · 600 named tools · 410 validated families (160 native, 250 upstream) · 3,075 reviewed observations · 0 pending · 169 missing labels.
+
+Java reads reference names, lengths and FASTA from small and large Bowtie 1 nucleotide indexes. The alignment commands use the original Bowtie engine, including the two-stage rRNA and transcript workflow. These operations earn one family credit. P001 used the 1.3.1 engine for two successive worm ribosome-profiling alignments. The packaged and direct Bowtie runs matched across 38,129,384 trimmed reads in one full lane, including 4,804,455 unique best transcript alignments. The sample also has a second lane. Native and original readers recovered the full 20,145-transcript reference. P124 used 1.0.0 for ATAC-seq. Its flags were exercised separately on public hg38 chromosome 22. The gRNA analysis in that paper used Bowtie 2. Two additional Bowtie 2 paper attributions, P050 and P102, extend its source roster to 35 papers without an additional execution claim or family credit.
+
+**Warnings and required actions**
+
+Supply the correct index basename, assembly, read orientation and version. Inspect the rRNA and transcript indexes separately. P001 did not release the original rRNA index or depletion settings; record the replacement reference and mismatch limit. Suppressed multimappers and unaligned reads have distinct outcomes. SKIP3 identifies a missing runtime, input or unavailable downstream step; FAIL2 identifies an incompatible format or failed execution. Read WARNINGS.md before using the output.
+
+[Command and comparison results](../../literature/bowtie1/PAPERS.md)
+
+---
+
 # ataqv for pseudobulk ATAC-seq quality control
 
 250 papers · 600 named tools · 409 validated families (159 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 170 missing labels.
@@ -3732,7 +3746,7 @@ Nature · 2025-12-22 · [DOI](https://doi.org/10.1038/s41586-025-10058-2) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AlphaFold | The results and multiple figures credit AlphaFold models for structural comparisons involving the nascent polypeptide-associated complex. The article explicitly names multimer modeling. | Discussion |
-| Bowtie 1 | Used Bowtie 1.3.1 to exclude ribosomal-RNA reads and align retained reads against the study transcript reference based on WBcel235 gene isoforms. | Methods / Data analysis / Data processing |
+| Bowtie 1 | Removed rRNA reads from worm ribosome profiling, then aligned the retained reads to the longest coding transcript for each gene with 21-nt flanks. | Methods / Data analysis / Data processing |
 | Cutadapt | Removed adapter sequence from demultiplexed ribosome-profiling reads using Cutadapt 1.4.2, before the separate fixed-base trimming step. | Methods / Data analysis / Data processing |
 | FASTX-Toolkit | Removed the first 5-prime nucleotide after adapter trimming, using FASTX-Trimmer. | Methods / Data analysis / Data processing |
 | Fiji/ImageJ | Processed microscopy images of worms, including mitochondrial staining images. The Methods do not specify individual Fiji operations. | Methods / Microscopy |
@@ -4910,6 +4924,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06821-y) · [Pr
 | --- | --- | --- |
 | BAMTools | Converted and sorted Bowtie-mapped Toxoplasma ChIP alignments with BAMTools before MACS2 peak calling. | Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar) |
 | bcl2fastq | Reported bcl2fastq V3 for demultiplexing multiplexed paired-end ATAC-seq reads before nf-core processing. | Methods / ATAC–seq |
+| Bowtie 2 | Used Bowtie 2 for ChIP-seq read mapping. The Methods give the major version. | Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar) |
 | deepTools | Used computeMatrix reference-point with minThreshold2,10bp bins and averageTypeBins sum for T.gondii ChIP/ATAC gene-centered analysis, followed by profiles/heatmaps and optional k-means. ATAC BAMs were converted with bamCoverage using5bp bins. | Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar) |
 | DESeq2 | Used the default DESeq2 analysis in iDEP 0.96 for RNA-seq. A separate ATAC-seq analysis counted peak reads with featureCounts and used DESeq2 with two biological replicates. | Methods / RNA-seq and sequence alignment |
 | FastQC | Assessed raw RNA sequencing read quality with FastQC and MultiQC. | Methods / RNA-seq and sequence alignment |
@@ -6091,6 +6106,7 @@ Nature Genetics · 2024-11-05 · [DOI](https://doi.org/10.1038/s41588-024-01957-
 | --- | --- | --- |
 | Beagle | Imputed and phased variants selected at MAF above 0.05 within each of two Brassica napus subpopulations before GEMMA GWAS. | Methods / GWASs |
 | BEDTools | IntersectBed found common regions of ATAC-seq and H3K27ac peaks. The authors excluded regions around genes and assessed overlap with structural variants. | Methods / SV annotation (regulatory effect annotation of eSVs) |
+| Bowtie 2 | Aligned trimmed ATAC-seq and ChIP-seq reads to the ZS11 and ZY821 Brassica napus genomes using default parameters before duplicate removal and peak calling. | Methods / Analyses of ChIP–seq and ATAC–seq |
 | BWA | BWA-MEM mapped short reads to contigs for Pilon polishing, Hi-C reads to polished contigs for anchoring, and accession reads to the ZS11 reference for variant calling. | Methods / Genome assembling |
 | clusterProfiler | Tested GO enrichment of Brassica napus genes regulated by 495 trans-eQTL hotspots using Arabidopsis ortholog-derived GO annotations and FDR 0.01. | Methods / Gene set enrichment analysis on trans-eQTL hotspots |
 | coloc | Compared overlapping SV-eQTL and agronomic SV-GWAS loci with COLOC defaults, using regional H4&gt;0.5 and a shared-variant posterior threshold &gt;0.5. | Methods / Colocalization analysis of GWASs and eQTLs |
@@ -6562,6 +6578,7 @@ Nature Genetics · 2023-11-09 · [DOI](https://doi.org/10.1038/s41588-023-01554-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BEDTools | The authors used bedtools2 intersect to remove alignments overlapping ENCODE hg38 blacklist intervals before Picard duplicate removal. | Methods / ATAC-seq |
+| Bowtie 1 | Aligned trimmed reads to human hg38 with a two-mismatch limit, best stratum and unique-placement suppression before blacklist filtering. | Methods / ATAC-seq |
 | Bowtie 2 | Built a custom index for each human screen library and aligned its reads before counting guides and testing enrichment. | Methods / Processing gRNA sequencing and gRNA analysis for FACS-based screens |
 | Cell Ranger | Processed/demultiplexed scRNA-seq and generated transcript and guide-RNA UMI counts per cell barcode using CellRanger v6.0.1. | Methods / Processing and analyzing scRNA-seq |
 | ChIPseeker | Used ChIPseeker to annotate genomic regions and retrieve the nearest gene around each ATAC-seq peak in the hg38 analysis; peak calling, union-peak counting and DESeq2 testing were separate steps. | Methods / ATAC-seq |

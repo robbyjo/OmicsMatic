@@ -1,0 +1,63 @@
+{
+  "status": "REMOVAL_VERIFIED_MEASUREMENT_PARTIAL",
+  "removed": "/tmp/omicsmatic-bowtie1-workflow-20261210",
+  "absence_verified_utc": "2026-12-10T07:10:16.722102+00:00",
+  "removed_top_level": [
+    ".owner",
+    "historical",
+    "pipeline",
+    "qualify_pipeline.py",
+    "omicsmatic-4f7385fbee747158ac9c2bc2912e37d44c338e8def3405f8716d15307f0c75e8.jar"
+  ],
+  "removed_historical_entries": [
+    "qualify.py",
+    "revision.json",
+    "checked",
+    "make.log",
+    "chr22.fa.gz",
+    "source.tar.gz",
+    "direct-chr22",
+    "chr22.fa",
+    "pin_public.py",
+    "md5sum.txt",
+    "src",
+    "__pycache__",
+    "references.json"
+  ],
+  "preservation_checks": [
+    "All three analysis owners released the package and workflow stage.",
+    "The owner marker, exact inventory, package digest, two numerical receipts and reference-manifest digest passed. Paths were owned descendants of the expected stage and contained no symlink, mount or Git directory.",
+    "A full readback of each archived reference passed before removal. The subtree lsof and process checks completed before deletion.",
+    "Absence was confirmed immediately after removal and again in a separate SSH session. Source, published fixtures, exact reference objects and required host runtimes remain available."
+  ],
+  "source_and_validation_commit": "5374f57b7c297f86b20d30c6a625f3fdc549306e",
+  "public_references": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bowtie1/P124-reference-v1/bowtie-85fad1d77775e773611c3d16f3d1fb527c32f4b7.tar.gz",
+      "generation": "1796885599569261",
+      "bytes": 7813651
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bowtie1/P124-reference-v1/chr22.fa.gz",
+      "generation": "1796885600174855",
+      "bytes": 12255678
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/bowtie1/P124-reference-v1/hg38-chromosomes-md5sum.txt",
+      "generation": "1796885600622239",
+      "bytes": 26851
+    }
+  ],
+  "full_readback_bytes": 20096180,
+  "measured_isolated_free_change_bytes": null,
+  "measurement_warning": "While serializing the receipt after deletion, the script used a process-walk path in place of the reference manifest. The readings immediately before and after deletion were lost. The longer host interval below includes concurrent activity. The aggregate for individually measured cleanups excludes this directory.",
+  "wider_filesystem_interval": {
+    "from_utc": "2026-12-10T07:04:32.473942+00:00",
+    "through_utc": "2026-12-10T07:10:16.722102+00:00",
+    "available_before_bytes": 1439748247552,
+    "available_after_bytes": 1440313241600,
+    "observed_net_change_bytes": 564994048,
+    "baseline": "ORIGINAL-CLEANUP.json, filesystem_available_after_bytes"
+  },
+  "recovery": "Restore exact versioned inputs with HISTORICAL-REFERENCES.json and rebuild the package and controls using HISTORICAL.md and RIBO-ALIGN.md."
+}

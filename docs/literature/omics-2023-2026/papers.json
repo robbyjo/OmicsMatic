@@ -36,9 +36,16 @@
         "version_reported_near_name": "1.3.1",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "df3d72bc2d6e44af77f188c72cd7596bbd36b4b82ef9f6c48136b516b9454bbd",
-        "use_summary": "Used Bowtie 1.3.1 to exclude ribosomal-RNA reads and align retained reads against the study transcript reference based on WBcel235 gene isoforms.",
+        "use_summary": "Removed rRNA reads from worm ribosome profiling, then aligned the retained reads to the longest coding transcript for each gene with 21-nt flanks.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13043293/ (section: Methods / Data analysis / Data processing)",
-        "implementation_scope_note": "Bowtie 1 differs from Bowtie 2. The exact reference transcript/ribosomal libraries and published alignment options are additional inputs; integration is pending."
+        "implementation_scope_note": "Bowtie 1.3.1 removed rRNA reads and aligned the retained reads to the study's longest WBcel235 coding transcript per gene with 21-nucleotide flanks.",
+        "source_role_qualification": {
+          "record": "docs/literature/bowtie1/SOURCE-ROLES.json",
+          "reported_version": "1.3.1",
+          "method_references": [
+            "CR76"
+          ]
+        }
       },
       {
         "tool_id": "cutadapt",
@@ -24442,6 +24449,28 @@
             "paragraph_sha256": "57c44a55cc007a9521bd21d67f94f8eebda2fe6ab80afe7fe9bbb5f9cb4a719a"
           }
         ]
+      },
+      {
+        "tool_id": "bowtie2",
+        "analysis_role": "Short-read alignment",
+        "use_summary": "Used Bowtie 2 for ChIP-seq read mapping. The Methods give the major version.",
+        "matched_text": "BOWTIE V2",
+        "evidence_section": "Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar)",
+        "evidence_paragraph_index": 44,
+        "evidence_paragraph_sha256": "7c82ee1cdcd75de24dc88a845a82d71b4343a5d28abfa3fbfe76d9a1852c88fa",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781626/ (section: Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar))",
+        "implementation_scope_note": "Paper attribution only. This review did not replay this study's alignment.",
+        "source_role_qualification": {
+          "record": "docs/literature/bowtie1/BOWTIE2-ROLES.json",
+          "reported_edition": "2",
+          "attribution": "study text"
+        },
+        "tool": "Bowtie 2",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2"
       }
     ],
     "status": "extracted",
@@ -50085,6 +50114,28 @@
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-article-and-author-code-census",
         "extraction_score": null
+      },
+      {
+        "tool_id": "bowtie2",
+        "analysis_role": "Short-read alignment",
+        "use_summary": "Aligned trimmed ATAC-seq and ChIP-seq reads to the ZS11 and ZY821 Brassica napus genomes using default parameters before duplicate removal and peak calling.",
+        "matched_text": "Bowtie (v.2.3.2)",
+        "evidence_section": "Methods / Analyses of ChIP–seq and ATAC–seq",
+        "evidence_paragraph_index": 46,
+        "evidence_paragraph_sha256": "408b1e04e340147969fc92507e3b9a5c419f0e1ba08a5d068fac763d7c1affc3",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549052/ (section: Methods / Analyses of ChIP–seq and ATAC–seq)",
+        "implementation_scope_note": "Paper attribution only. This review did not replay this study's alignment.",
+        "source_role_qualification": {
+          "record": "docs/literature/bowtie1/BOWTIE2-ROLES.json",
+          "reported_edition": "2.3.2",
+          "attribution": "study text"
+        },
+        "tool": "Bowtie 2",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2.3.2"
       }
     ],
     "status": "extracted",
@@ -59545,6 +59596,30 @@
         "use_summary": "Aligned Trimmomatic-trimmed poly(A) RNA reads to GRCh38 with STAR 2.4.1a, before featureCounts quantification using GENCODE 22 and separate DESeq2/enrichment analyses.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / RNA sequencing)",
         "implementation_scope_note": "No full STAR command is reported. The featureCounts/Subread release and gene annotation belong to the counting step; the current bulk adapter does not certify the historical STAR release or substitute GeneCounts for the stated quantifier."
+      },
+      {
+        "tool_id": "bowtie1",
+        "analysis_role": "Short-read alignment of ATAC-seq reads to hg38",
+        "matched_text": "Bowtie76 (v1.0.0)",
+        "evidence_section": "Methods / ATAC-seq",
+        "evidence_paragraph_index": 55,
+        "evidence_paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / ATAC-seq)",
+        "tool": "Bowtie 1",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "1.0.0",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "use_summary": "Aligned trimmed reads to human hg38 with a two-mismatch limit, best stratum and unique-placement suppression before blacklist filtering.",
+        "implementation_scope_note": "Bowtie 1.0.0 aligned trimmed ATAC-seq reads to hg38 with -v 2 --best --strata -m 1. A separate Bowtie 2 alignment used gRNA library indexes for the guide-count analysis.",
+        "source_role_qualification": {
+          "record": "docs/literature/bowtie1/SOURCE-ROLES.json",
+          "reported_version": "1.0.0",
+          "method_references": [
+            "CR76"
+          ]
+        }
       }
     ],
     "status": "extracted",

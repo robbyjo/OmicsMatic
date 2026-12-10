@@ -4962,7 +4962,7 @@
     "current_coverage": "upstream-adapter-validated",
     "existing_source": "src/main/java/org/jlinalg/cli/ReadAlignmentCli.java",
     "coverage_note": "Bowtie 2 supports exact historical editions, multiple placements, alignment-score functions, fragment geometry, mapped-only SAM and individual unmapped-mate FASTQ export.",
-    "paper_count": 33,
+    "paper_count": 35,
     "papers": [
       "P003",
       "P004",
@@ -4977,11 +4977,13 @@
       "P037",
       "P044",
       "P046",
+      "P050",
       "P053",
       "P061",
       "P075",
       "P080",
       "P081",
+      "P102",
       "P110",
       "P121",
       "P122",
@@ -5012,7 +5014,11 @@
     "source_role_qualification": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
     "new_scoped_integration_credit": 0,
     "new_upstream_family_credit": 0,
-    "new_native_family_credit": 0
+    "new_native_family_credit": 0,
+    "additional_source_role_qualifications": {
+      "P050": "docs/literature/bowtie1/BOWTIE2-ROLES.json",
+      "P102": "docs/literature/bowtie1/BOWTIE2-ROLES.json"
+    }
   },
   {
     "id": "harmony",
@@ -38146,17 +38152,52 @@
     "name": "Bowtie 1",
     "pattern": "\\bBowtie[\\s-]*(?:v(?:ersion)?\\.?\\s*)?1(?:\\.\\d+){0,2}\\b",
     "role": "Short-read alignment with the Bowtie version 1 family",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Primary-methods software recovered during citation-boundary and per-paper completeness review; implementation and upstream validation pending.",
-    "paper_count": 1,
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/Bowtie1Cli.java",
+    "coverage_note": "Java reads reference names, lengths and FASTA from small and large Bowtie 1 nucleotide indexes. The alignment commands use the original Bowtie engine, including the two-stage rRNA and transcript workflow. These operations earn one family credit.",
+    "paper_count": 2,
     "papers": [
-      "P001"
+      "P001",
+      "P124"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Primary-methods software recovered during citation-boundary and per-paper completeness review; implementation and upstream validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Bowtie1Cli.java",
+    "implementation_scope": "Java reads reference names, lengths and FASTA from small and large Bowtie 1 nucleotide indexes. The alignment commands use the original Bowtie engine, including the two-stage rRNA and transcript workflow. These operations earn one family credit.",
+    "validation_note": "Supply the correct index basename, assembly, read orientation and version. Inspect the rRNA and transcript indexes separately. P001 did not release the original rRNA index or depletion settings; record the replacement reference and mismatch limit. Suppressed multimappers and unaligned reads have distinct outcomes. SKIP3 identifies a missing runtime, input or unavailable downstream step; FAIL2 identifies an incompatible format or failed execution. Read WARNINGS.md before using the output.",
+    "superseded_coverage_notes": [
+      "Primary-methods software recovered during citation-boundary and per-paper completeness review; implementation and upstream validation pending."
+    ],
+    "study_validation_note": "P001 used the 1.3.1 engine for two successive worm ribosome-profiling alignments. The packaged and direct Bowtie runs matched across 38,129,384 trimmed reads in one full lane, including 4,804,455 unique best transcript alignments. The sample also has a second lane. Native and original readers recovered the full 20,145-transcript reference. P124 used 1.0.0 for ATAC-seq. Its flags were exercised separately on public hg38 chromosome 22. The gRNA analysis in that paper used Bowtie 2. Two additional Bowtie 2 paper attributions, P050 and P102, extend its source roster to 35 papers without an additional execution claim or family credit.",
+    "current_documentation": "docs/literature/bowtie1/PAPERS.md",
+    "public_commands": [
+      "bowtie1 inspect",
+      "bowtie1 build-original",
+      "bowtie1 align-original",
+      "bowtie1 inspect-original",
+      "bowtie1 ribo-align"
+    ],
+    "native_commands": [
+      "bowtie1 inspect"
+    ],
+    "upstream_commands": [
+      "bowtie1 build-original",
+      "bowtie1 align-original",
+      "bowtie1 inspect-original",
+      "bowtie1 ribo-align"
+    ],
+    "current_qualification": "docs/literature/bowtie1/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/bowtie1/SOURCE-ROLES.json",
+    "source_roles_reviewed": 2,
+    "paper_role_coverage": {
+      "P001": "Bowtie 1.3.1 removed rRNA reads and aligned the retained reads to the study's longest WBcel235 coding transcript per gene with 21-nucleotide flanks.",
+      "P124": "Bowtie 1.0.0 aligned trimmed ATAC-seq reads to hg38 with -v 2 --best --strata -m 1. A separate Bowtie 2 alignment used gRNA library indexes for the guide-count analysis."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "fastx",
