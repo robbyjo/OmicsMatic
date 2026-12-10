@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "catalog_commit": "28035a30223143f89d814b8a8b8b261a64956d1a",
+  "root": "/tmp/omicsmatic-ltpi-original-20261210",
+  "stage_absent": true,
+  "allowlist": [
+    "LTPI-e12c6ffd3fd447c34643485395babdc0db564619",
+    "LTPI-main",
+    "LTPI-main.zip",
+    "LTPI-source.tar.gz",
+    "ORIGINAL-INSTALLER.json",
+    "ORIGINAL-REFERENCES.json",
+    "cpython312-linux-x86_64-wheels.zip",
+    "direct",
+    "early-bin",
+    "early-input",
+    "early.log",
+    "final",
+    "final.log",
+    "moments",
+    "moments.log",
+    "original.py",
+    "py",
+    "ref.py",
+    "refs.log",
+    "release",
+    "release.log",
+    "restore-offline",
+    "restore-online",
+    "restore.log",
+    "restore_verify.py",
+    "runtime-lock.json",
+    "runtime_install.py",
+    "runtime_moments.py",
+    "runtime_qualify.py",
+    "setup.log",
+    "singleton-direct",
+    "tmp",
+    "wheels"
+  ],
+  "checked_entries": 36600,
+  "foreign_owners_or_nested_git": 0,
+  "authorized_process_holds": 0,
+  "external_symlinks_unlinked_only": [
+    "py/bin/python",
+    "py/bin/python3",
+    "py/bin/python3.12",
+    "restore-offline/py/bin/python",
+    "restore-offline/py/bin/python3",
+    "restore-offline/py/bin/python3.12",
+    "restore-online/py/bin/python",
+    "restore-online/py/bin/python3",
+    "restore-online/py/bin/python3.12"
+  ],
+  "system_interpreter_intact": true,
+  "allocated_bytes": 1888256000,
+  "free_before": 1105358249984,
+  "free_after": 1107246485504,
+  "measured_recovered_bytes": 1888235520,
+  "started_utc": "2026-12-10T21:29:46.516785+00:00",
+  "completed_utc": "2026-12-10T21:29:49.693819+00:00",
+  "reference_full_generation_readbacks": [
+    {
+      "file": "LTPI-main.zip",
+      "generation": "1796936839743939",
+      "bytes": 99639,
+      "sha256": "8f9c76dcf068aa0490eb97e262a2d50c46dabb876a54d1907ced3e41d50d43cc",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/ltpi/1.0/LTPI-main.zip#1796936839743939' 'LTPI-main.zip'"
+    },
+    {
+      "file": "LTPI-source.tar.gz",
+      "generation": "1796936840005342",
+      "bytes": 66732,
+      "sha256": "61973dbb6919d89c029595649631d14b899a8fb0e20f72700404bf8478b41900",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/ltpi/1.0/LTPI-source.tar.gz#1796936840005342' 'LTPI-source.tar.gz'"
+    },
+    {
+      "file": "cpython312-linux-x86_64-wheels.zip",
+      "generation": "1796936841115316",
+      "bytes": 130910415,
+      "sha256": "21cbaae4f537bdffde5357bd2db6142607bd8f4088fe77f1a8d193a20134ec08",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/ltpi/1.0/cpython312-linux-x86_64-wheels.zip#1796936841115316' 'cpython312-linux-x86_64-wheels.zip'"
+    }
+  ],
+  "scientific_receipts": {
+    "ORIGINAL-INSTALLER.json": "939db081bb96dc1bfbc5891a311172d4732abd423a0d9ccf00be76c2f1f4625e",
+    "ORIGINAL-REFERENCES.json": "ec437f1aedfc80b9abc120b1944c6daa918e0078efc0c8a8d84e57ae20f0af0a",
+    "release/ORIGINAL-QUALIFICATION.json": "df9ba9b4849d734b43a230eb0dc5d443d26eb788bd17151c691e72225b4d5c49",
+    "moments/ORIGINAL-MOMENTS.json": "06020d6e1a71257b3d04d6956bc0cd0415510a446c7f9c40c5dd7797115893aa"
+  },
+  "restore": "Restore the two named LTPI release or Git source archives and the CPython 3.12 wheel bundle using the generation-bound commands in ORIGINAL-REFERENCES.json. See ORIGINAL.md for offline installation. Reproduce scientific comparisons with runtime_qualify.py and runtime_moments.py.",
+  "preserved": "The shared checkout, study inputs, other feature stages, system Python executable and GCS objects were outside the allowlist."
+}
