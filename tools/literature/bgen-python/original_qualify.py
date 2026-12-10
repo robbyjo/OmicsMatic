@@ -62,6 +62,11 @@ def upstream():
                          "probabilities": [[float(x) if np.isfinite(x) else None for x in row] for row in value]}
                     stream.write(json.dumps(obj,separators=(",",":"))+"\n")
         return
+    if kind=="external":
+        with BgenWriter(str(result),2) as writer:
+            for i in range(3):
+                writer.add_variant("v"+str(i),"rs"+str(i),"3",i+1,["A","C"],np.array([[1,0,0],[0,1,0]],dtype=float))
+        return
     if kind=="complex":
         with BgenWriter(str(result),3,samples=["a","b","c"]) as writer:
             examples=[("haploid",["A","C"],[[1,0],[.5,.5],[0,1]],1,False),
@@ -112,6 +117,30 @@ def independent():
     check(largest<2e-6,f"Independent reader probability difference {largest}")
     report.write_text(json.dumps({"bgen-reader":version("bgen-reader"),"cbgen":version("cbgen"),
           "variant_sample_rows":count,"max_abs_probability_difference":largest}),encoding="utf-8")
+
+
+def plink_uncompressed(source,export,prefix):
+    import shutil
+    plink=shutil.which("plink2")
+    check(plink,"Install PLINK 2 for the additional independent uncompressed BGEN dosage check")
+    version=subprocess.check_output([plink,"--version"],text=True).splitlines()[0]
+    cmd=[plink,"--bgen",str(source),"ref-first","--export","A","--out",str(prefix)]
+    subprocess.run(cmd,check=True,capture_output=True)
+    sites=list(readrows(export/"variants.tsv"))
+    reference={(r["sample_id"],r["variant_id"]):r["allele1_dosage"] for r in readrows(export/"probabilities.tsv")}
+    largest=0.; cells=0; missing=0
+    for row in readrows(Path(str(prefix)+".raw")):
+        for site in sites:
+            forecast=reference[(row["IID"],site["variant_id"])]
+            observed=row[site["rsid"]+"_"+site["allele1"]]
+            check((observed=="NA")==(forecast=="NA"),"Independent PLINK uncompressed missingness")
+            if observed=="NA":
+                missing+=1
+            else:
+                largest=max(largest,abs(float(observed)-float(forecast)))
+            cells+=1
+    check(cells==len(reference) and largest<=1e-4,"Independent PLINK dosage differs")
+    return {"version":version,"variant_sample_rows":cells,"missing":missing,"max_abs_first_allele_dosage_difference":largest}
 
 
 def setup_inputs(folder):
@@ -229,8 +258,15 @@ def main():
         metrics=compare_read(dest,ref)
         if indep and args.independent:
             path=dest.parent/(dest.name+".independent.json")
-            subprocess.run([str(args.independent),"-IB",str(SOURCE),"independent",str(bgen),str(dest),str(path),str(limit)],check=True)
-            metrics["independent"]=json.loads(path.read_text())
+            probe=subprocess.run([str(args.independent),"-IB",str(SOURCE),"independent",str(bgen),str(dest),str(path),str(limit)],capture_output=True,text=True)
+            if probe.returncode==0:
+                metrics["independent"]=json.loads(path.read_text())
+            else:
+                codec=json.loads((dest/"header.json").read_text())["compression"]
+                check(codec is None and "Could not open genotype" in probe.stderr,probe.stderr[-1500:])
+                metrics["independent"]={"bgen-reader":"4.0.9","cbgen":"1.0.6","status":"uncompressed read failed",
+                        "message":probe.stderr.strip().splitlines()[-1]}
+                metrics["independent_plink2"]=plink_uncompressed(bgen,dest,dest.parent/(dest.name+"-plink"))
         return metrics
     def writer(ver,source,result,codec="zstd",bits=8,study=False):
         direct=result.parent/(result.name+".direct.bgen")
@@ -263,6 +299,16 @@ def main():
         if ver in ("1.6.1","1.6.3"):
             cli(ver,"read-original",target/"historical-free-data-skip",{"bgen":data},3)
             report["intentional_status"][ver+"_free_data_reader"]="SKIP3, choose 1.11.0"
+        extern=target/"external.bgen"; samplefile=target/"external.sample"
+        reference(ver,"external",fixtures,extern)
+        samplefile.write_text("ID_1 ID_2\n0 0\nname1 name1\nname2 name2\n",encoding="utf-8")
+        chosen=target/"external-read"
+        cli(ver,"read-original",chosen,{"bgen":extern,"oxford-sample":samplefile,"start-variant":1,"max-variants":1})
+        ext_samples=[r["sample_id"] for r in readrows(chosen/"samples.tsv")]
+        ext_variants=list(readrows(chosen/"variants.tsv"))
+        check(ext_samples==["name1","name2"] and len(ext_variants)==1 and ext_variants[0]["variant_id"]=="v1"
+              and int(ext_variants[0]["variant_index"])==1,"External sample IDs or zero-based slice changed")
+        res["external_oxford_sample_and_variant_range"]={"samples":2,"start_variant":1,"selected_variants":1,"variant_id":"v1"}
         complex_path=target/"complex.bgen"
         reference(ver,"complex",fixtures,complex_path)
         res["haploid_phased_and_triallelic"]=original_reader(ver,complex_path,target/"complex-read",3)
