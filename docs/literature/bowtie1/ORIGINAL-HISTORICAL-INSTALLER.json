@@ -1,0 +1,177 @@
+{
+  "status": "PASS",
+  "source_commit": "85fad1d77775e773611c3d16f3d1fb527c32f4b7",
+  "source_url": "https://codeload.github.com/BenLangmead/bowtie/tar.gz/85fad1d77775e773611c3d16f3d1fb527c32f4b7",
+  "source_bytes": 7813651,
+  "source_sha256": "75116a703b51cb9b038eb15a6ebf2096bff9f8724c2a64207d0267c196a30d91",
+  "license": {
+    "historical_title": "The Artistic License",
+    "historical_sha256": "25e1f7d9c57dff1d07ea26ce447fc3069cb5965d6fbfd3af2baeb9b7fca56f5a",
+    "historical_url": "https://github.com/BenLangmead/bowtie/blob/85fad1d77775e773611c3d16f3d1fb527c32f4b7/LICENSE",
+    "modern_title": "Artistic License 2.0",
+    "modern_sha256": "9b640889767f75ab4a140d082eb61bee5c453c70653c9bf5e11a3e7a0ed59cde"
+  },
+  "platform": "Linux-6.17.0-1010-gcp-x86_64-with-glibc2.39",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "make": "GNU Make 4.3",
+  "installer_commit": "a172cbb2c9c3519125c26f96fa0801adae68f679",
+  "installer_sha256": "9f89c062f2fcd6a9f25e1265f6ed888a4167ec761b39c62bccf5b503972dc405",
+  "jar_sha256": "4f7385fbee747158ac9c2bc2912e37d44c338e8def3405f8716d15307f0c75e8",
+  "build_command": "make -j3 EXTRA_CXXFLAGS=-std=gnu++98 bowtie bowtie-build bowtie-inspect",
+  "restored_programs": {
+    "local_archive": {
+      "bowtie": {
+        "version": "1.0.0",
+        "bytes": 891008,
+        "sha256": "a1888208ba0a93976602bd3314cfa1d75a3e0c791d4bc3814a286ca4b9ba8d74"
+      },
+      "bowtie-build": {
+        "version": "1.0.0",
+        "bytes": 389968,
+        "sha256": "ca0ca1636d7e3ab430fc37b6aeb2f9e4ae180f69e2cd50be10e909efd91d0376"
+      },
+      "bowtie-inspect": {
+        "version": "1.0.0",
+        "bytes": 292784,
+        "sha256": "2485518c9831c2fe3df6e11d18825f8d7a27a655bfd27305f6f43fe54f3f8ce5"
+      }
+    },
+    "explicit_upstream_download": {
+      "bowtie": {
+        "version": "1.0.0",
+        "bytes": 891008,
+        "sha256": "7bf180775be0f50e844c01cc823dd326dca9b9e06c50dfa5fecc7e3435acadaf"
+      },
+      "bowtie-build": {
+        "version": "1.0.0",
+        "bytes": 389968,
+        "sha256": "f3442a1d836ff44da4a179f4ebb296ee4693e7e0460b403ac08eaa524119876f"
+      },
+      "bowtie-inspect": {
+        "version": "1.0.0",
+        "bytes": 292784,
+        "sha256": "882bf30386be13ba850bc95608a24a483b660b12b1a2fbf8273f685c9d60f578"
+      }
+    }
+  },
+  "scientific_control": "Direct original commands used the build restored from an existing local archive. Packaged commands used the independently downloaded and built release. One unique template, one multimapping template, and one unaligned template test historical suppression vs sampling.",
+  "fixture_sha256": {
+    "ref.fa": "d8e5c8a83e8585c6dad6cde217e1e80afd5c4308c423cfa2053d9c0edc4b2fe6",
+    "reads.fastq": "5a955ccce8ffb6a7afdb8eac7490c7256affefed38056c48e65ceab365f52b01"
+  },
+  "six_index_components_byte_equal": {
+    "index.1.ebwt": "4d71ff529c2b2dc23b4c8534849af3259785e06348ebf4972df8758cc282e2ea",
+    "index.2.ebwt": "8e9ccc06bc3f059aa7a94384ce4abb330ff564f29c56f93597bb1f7aeedb568e",
+    "index.3.ebwt": "922d1f12ddeb419b5e15ceafd39bcfa628d7fef49af887b05d52d5990f6e0acb",
+    "index.4.ebwt": "eed949051fe536ae283fa5a2300eac62abc333ffacfbe819be39d05c718a7900",
+    "index.rev.1.ebwt": "0f6cfe0142d2f19e7d4c712a700b4e6c6d313b33d51d415f4893477396d11a63",
+    "index.rev.2.ebwt": "9e745ae4bdbd1377fbdb7c2656b78edba5f49a999f826f1bc3ccb9f1a79a003f"
+  },
+  "three_inspection_outputs_byte_equal": {
+    "reference.fasta": "490fdb94f1d2fb36a7ecae70df81cbf5329490203d28a95e91afd39319caabd2",
+    "names.txt": "c3f9c8c283a2b1f2f1896f27a01cbe3cddc0c9d93f752e4639035a0f5b36f6e8",
+    "index-summary.tsv": "e2f552b7a31b72c5b9d573f784e42e587279f80e980dcdee54dda00cc4c76fef"
+  },
+  "alignments": {
+    "suppress-over": {
+      "command": "-S -p 1 --seed 0 -v 2 -k 1 -m 1 --best --strata --un unaligned.fastq --max suppressed.fastq -q INDEX READS",
+      "normalized_counts": {
+        "processed": 3,
+        "aligned": 2,
+        "unaligned": 1,
+        "suppressed": 1,
+        "reported_templates": 1,
+        "reported_alignments": 1
+      },
+      "raw_stderr_counts": {
+        "original_alignment_count_line": 1,
+        "original_reported_alignments": 1
+      },
+      "original_stderr": [
+        "# reads processed: 3",
+        "# reads with at least one reported alignment: 1 (33.33%)",
+        "# reads that failed to align: 1 (33.33%)",
+        "# reads with alignments suppressed due to -m: 1 (33.33%)",
+        "Reported 1 alignments to 1 output stream(s)"
+      ],
+      "normalized_sam_sha256": "7f0ce408a07dbf737f1ed618ab917d3c232cf79f04647620c2c939b2d9b18be9",
+      "read_side_sha256": {
+        "unaligned.fastq": "9a1ea5fc7a1ff59079d3f0ba95feaf1dd9179c5232296e959b5542832af67614",
+        "suppressed.fastq": "89dbb01a5b77dd575379c48c5d9382d563972fc00965f1a760a0d7543ab78450"
+      }
+    },
+    "sample-over": {
+      "command": "-S -p 1 --seed 0 -v 2 -k 1 -M 1 --best --strata --un unaligned.fastq --max suppressed.fastq -q INDEX READS",
+      "normalized_counts": {
+        "processed": 3,
+        "aligned": 2,
+        "unaligned": 1,
+        "suppressed": 0,
+        "reported_templates": 2,
+        "reported_alignments": 2
+      },
+      "raw_stderr_counts": {
+        "original_alignment_count_line": 1,
+        "original_reported_alignments": 1
+      },
+      "original_stderr": [
+        "# reads processed: 3",
+        "# reads with at least one reported alignment: 1 (33.33%)",
+        "# reads that failed to align: 1 (33.33%)",
+        "# reads with alignments sampled due to -M: 1 (33.33%)",
+        "Reported 1 alignments to 1 output stream(s)"
+      ],
+      "normalized_sam_sha256": "1d661fac4063aafdecbbf15902a1081b264ffb65a01f2b7088fd01db515f12dd",
+      "read_side_sha256": {
+        "unaligned.fastq": "9a1ea5fc7a1ff59079d3f0ba95feaf1dd9179c5232296e959b5542832af67614",
+        "suppressed.fastq": "89dbb01a5b77dd575379c48c5d9382d563972fc00965f1a760a0d7543ab78450"
+      }
+    }
+  },
+  "sam_comparison": "All upstream fields, tags, reference headers and program version matched. Only @PG.CL with different argument paths was removed.",
+  "modern_restore": "Reinstalled 1.3.1 using the updated installer and --allow-download; each listed file is byte-identical to the earlier official installation that passed the full 20,000-read and synthetic checks. System version checks also passed.",
+  "modern_scientific_receipt": "ORIGINAL-INSTALLER.json",
+  "modern_executables_sha256": {
+    "bowtie": "6908478297b029b0d32bd5ac365c043a0e1bdb339c48698d51ece5fcf9c50621",
+    "bowtie-align-l": "3c60c8556923b78a8463d15e2d03cf1c6142f0ba288593c15dc05f4c67fec626",
+    "bowtie-align-l-debug": "7b5ffc055375d53cee43c95c89e87b5685f1db19a9c50e85fd26cf363fde9887",
+    "bowtie-align-s": "45c58c69a10577e84e459e6b76d6c8f17ab030a5510d4b6399e6434228a9eaca",
+    "bowtie-align-s-debug": "ac676fde1f4534010c917e953458e57968d8e9003ec50ce7013cda6d4efa81e9",
+    "bowtie-build": "34469ef0f36bcf86b7ed90fd5fb3628d1d476e4ddde6bc9a9c466910ba8fb513",
+    "bowtie-build-l": "47a6c89b24fc6cd7fe5df6258287f852160389a171b4a69331f33c52010265ac",
+    "bowtie-build-l-debug": "9664d1256d647190165e4735b03619762eb726982d06447a43703762d6ab55e8",
+    "bowtie-build-s": "5274de7f56b4855586c16890e52baab43ffe0aa1ef345d2f83bd37dca2c56c4e",
+    "bowtie-build-s-debug": "504963f9d64b433a2e1235036394ef00afd249523d8a772a06273fd6354ac1ea",
+    "bowtie-inspect": "f00a61f26b0a90a96e1d4478f222f2e6e2e7b7f5a131ba9c59d33725877d9183",
+    "bowtie-inspect-l": "05e3122ca713f655be12b362d0e965ca6f7889fb3f81bb44b0d3719788592132",
+    "bowtie-inspect-l-debug": "f1b950886e4a3968f32fe0e7d610e7d2e02c619acbfee4a30c19bd42ef3bcc40",
+    "bowtie-inspect-s": "4499aa768abd73608f8c96b64ac813c171bd687ba5e49ea93e0dc41a7089727f",
+    "bowtie-inspect-s-debug": "d66a3628907d2caed9f935a7525cd85e01f577336bbb087cc11bb9f410bdecfa"
+  },
+  "synthetic_fixture_text": {
+    "ref.fa": ">one\nACTGCGACCTGTTGCAACCGGTAGTCATGAACCGTTGCACGTTGATTAGCCATAGTGGCCCGCGATTAGACTGATGTACG\n>two\nACTGCGACCTGTTGCAACCGGTAGTACACACACATTTTTATATGATACCCAGTCG\n",
+    "reads.fastq": "@unique\nGCCCGCGATTAGACTGATGT\n+\nIIIIIIIIIIIIIIIIIIII\n@tie\nACTGCGACCTGTTGCAACCG\n+\nIIIIIIIIIIIIIIIIIIII\n@none\nTTTTCCCCGGGGAAAACCCC\n+\nIIIIIIIIIIIIIIIIIIII\n"
+  },
+  "installer_negative_controls": [
+    {
+      "case": "wrong_archive",
+      "exit_code": 3,
+      "action": "SKIP3. Bowtie setup could not complete. Source archive differs from the pinned 1.0.0 release. Supply an existing version-matched runtime or the pinned source or binary archive; see docs/literature/bowtie1/ORIGINAL.md."
+    },
+    {
+      "case": "offline_no_archive",
+      "exit_code": 3,
+      "action": "SKIP3. Bowtie setup could not complete. Supply the exact 1.0.0 source --archive or enable --allow-download. Supply an existing version-matched runtime or the pinned source or binary archive; see docs/literature/bowtie1/ORIGINAL.md."
+    },
+    {
+      "case": "existing_destination",
+      "exit_code": 3,
+      "action": "SKIP3. Bowtie setup could not complete. Choose a new --prefix. Supply an existing version-matched runtime or the pinned source or binary archive; see docs/literature/bowtie1/ORIGINAL.md."
+    },
+    {
+      "case": "wrong_installed_release",
+      "exit_code": 3,
+      "action": "SKIP3. Bowtie setup could not complete. Expected bowtie 1.0.0: /usr/bin/bowtie-align-s version 1.3.1. Supply an existing version-matched runtime or the pinned source or binary archive; see docs/literature/bowtie1/ORIGINAL.md."
+    }
+  ]
+}

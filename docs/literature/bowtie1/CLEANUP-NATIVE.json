@@ -1,0 +1,55 @@
+{
+  "status": "REMOVED",
+  "path": "/tmp/omicsmatic-bowtie1-native-20261210",
+  "top_level_removed": [
+    ".owner",
+    "fixture-big",
+    "fixture-large",
+    "large",
+    "positive",
+    "qualified",
+    "qualify_native.py",
+    "real-large",
+    "small",
+    "tricky.fa"
+  ],
+  "regular_files": 214,
+  "directories": 37,
+  "logical_file_bytes": 146198650,
+  "allocated_directory_bytes": 147095552,
+  "volume_available_before": 1440488542208,
+  "volume_available_after": 1440618278912,
+  "measured_volume_change_bytes": 129736704,
+  "started_utc": "2026-12-10T06:58:45.848977+00:00",
+  "verified_absence_utc": "2026-12-10T06:58:49.944378+00:00",
+  "preflight": {
+    "stable_inode_snapshots": 2,
+    "active_open_handles": 0,
+    "symlinks_special_files_or_shared_hardlinks": 0,
+    "verified_source_and_output_hashes": 59,
+    "original_and_native_output_pairs_verified": 26,
+    "native_science_sha256": "daa33b32749d6eb5fc9d12642ba3c42371c58a6bb81354b47be880629595b566",
+    "main_checkout_status_entries": 310,
+    "main_checkout_status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+    "worktrees_preserved": 7,
+    "unrelated_P181_sha256": "6d7b1c397186fd971b495979fe3e7a12fe2ea55a51c92b062a13f12b39dc8d4d"
+  },
+  "recovery": {
+    "scientific_release": "a172cbb2c9c3519125c26f96fa0801adae68f679",
+    "source_release": "beb5a69911f1ca5c95d42717c5fb96afd278beaf",
+    "replay": "tools/literature/bowtie1/qualify_native.py; use its --help and the upstream FASTA metadata in STUDY-REFERENCES.json. The forced-large index can be rebuilt with bowtie-build --large-index --ftabchars 6 on the recovered transcript FASTA.",
+    "reference_readbacks": [
+      {
+        "uri": "gs://fhs-data/joehanes/omicsmatic/references/bowtie1/P001-worm-v1/C_elegans.WBcel235_21bpREALutr.fa#1796885449348114",
+        "bytes": 25956720,
+        "sha256": "2209fcc4c727fa34789af6c52d4f8a03319937e6f48f52876be9b3395dff4364"
+      },
+      {
+        "uri": "gs://fhs-data/joehanes/omicsmatic/references/ribowaltz/P001-study-v1/Caenorhabditis_elegans.WBcel235.ncrna.fa.gz#1796748318633520",
+        "bytes": 1333184,
+        "sha256": "851173a48dd5226a7264ddd6946cd0e21b3c4bb9d6d9ddf876f69e7e9f2bcf39"
+      }
+    ],
+    "preserved": "Both full source objects, the published implementation, committed synthetic fixtures, shared Bowtie installations and the other qualification stages were retained."
+  }
+}
