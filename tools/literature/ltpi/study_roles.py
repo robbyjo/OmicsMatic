@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/"tools/literature"))
-from collect_omics_review import paragraphs
+from collect_omics_review import paragraphs,words
 
 
 def audit(cache):
@@ -26,7 +26,16 @@ def audit(cache):
         assert key=="P147" and rows
         primary=next(r for r in rows if r["paragraph"]==99)
         assert primary["sha256"]=="6ce01a6649fbd01683e64a254710bd6df06f673ba0f415d4a6ddbe1f004f8b1e"
-        hits[key]=dict(doi=p["doi"],pmcid=p["pmcid"],xml_sha256=h,primary=primary,mentions=rows)
+        notes=next(n for n in tree.iter("notes") if n.findtext("title")=="Code availability")
+        code_text=words(notes.find("p"))
+        source_hash=hashlib.sha256(code_text.encode()).hexdigest()
+        assert source_hash=="f98464006e559d724dbfff6dc5a0d7394891f1caa4f699203af8ec49b9920b45"
+        assert "Python package implementing LTPI (v1.0)" in code_text and "10.5281/zenodo.14531633" in code_text
+        code=dict(section="Code availability",paragraph_in_section=1,sha256=source_hash,version="1.0",
+                  archive_doi="10.5281/zenodo.14531633",version_excerpt=code_text.split(". ATSA")[0]+".",
+                  repository="https://github.com/cuelee/LTPI/")
+        hits[key]=dict(doi=p["doi"],pmcid=p["pmcid"],xml_sha256=h,primary=primary,
+                       code_availability=code,mentions=rows)
         tab=next(t for t in tree.findall(".//table-wrap") if t.findtext("label")=="Table 2")
         for tr in tab.findall(".//tr")[1:]:
             values=["".join(e.itertext()) for e in tr if e.tag=="td"]
