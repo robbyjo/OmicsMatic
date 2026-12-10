@@ -1,0 +1,232 @@
+{
+  "status": "PASS",
+  "jar_sha256": "81378b82c60a4f5d200a41e77aa098b4c85ae259d99b4b5b3748ad420f88e59a",
+  "package_source": "52925ba852612db5679a2850f349c1b7fbf98663",
+  "comparison_source": "2fbd75ce0e99994154a4cb647a60ceeb3d5577d3",
+  "reference_manifest_sha256": "2f21075af730c27f7555861c003fcc279bbc94523724042e610e9c70453fb933",
+  "releases": {
+    "2.18.0": {
+      "status": "PASS",
+      "version": "2.18.0",
+      "direct": {
+        "online_snapshot": "2019-10-29",
+        "online_total": "48092",
+        "paper-query": "1",
+        "all-human-build": "14",
+        "no-match": "0",
+        "prior-snapshot": "0",
+        "original_dispatch_class": "EnsDb",
+        "original_organism": "Homo sapiens",
+        "organism_generic_package": "BiocGenerics",
+        "organism_method_package": "ensembldb",
+        "transcripts": "250641",
+        "unique_genes": "67998",
+        "author_projection": "tx_id_version,gene_id",
+        "resource_md5": "11f6e5832beef2760ea8e2a04f3e1024",
+        "resource_bytes": "387170304",
+        "after-earlier-snapshot": "0",
+        "refresh-default": "1",
+        "offline_snapshot": "2026-11-26",
+        "offline_total": "1",
+        "offline-query": "1",
+        "R": "R version 3.6.3 (2020-02-29)",
+        "AnnotationHub": "2.18.0",
+        "BiocFileCache": "1.10.2",
+        "BiocGenerics": "0.32.0",
+        "ensembldb": "2.10.0",
+        "dplyr": "0.8.5",
+        "dbplyr": "1.4.4"
+      },
+      "cases": {
+        "paper-query": {
+          "exit": 0,
+          "rows": 1,
+          "ordered_ids_sha256": "afc8e48bdf920fd5f322b30a7bb89e6fff92798a8a820a887608200e0fd6ffb7",
+          "original_equivalent": true
+        },
+        "all-human-build": {
+          "exit": 0,
+          "rows": 14,
+          "ordered_ids_sha256": "588197c3f9054b464782969ac012757721e0c0e342049098831ddeecc98354c6",
+          "original_equivalent": true
+        },
+        "no-match": {
+          "exit": 0,
+          "rows": 0,
+          "ordered_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_equivalent": true
+        },
+        "prior-snapshot": {
+          "exit": 0,
+          "rows": 0,
+          "ordered_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_equivalent": true
+        },
+        "after-earlier-snapshot": {
+          "exit": 0,
+          "rows": 0,
+          "ordered_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_equivalent": true
+        },
+        "refresh-default": {
+          "exit": 0,
+          "rows": 1,
+          "ordered_ids_sha256": "afc8e48bdf920fd5f322b30a7bb89e6fff92798a8a820a887608200e0fd6ffb7",
+          "original_equivalent": true
+        },
+        "offline-query": {
+          "exit": 0,
+          "rows": 1,
+          "ordered_ids_sha256": "afc8e48bdf920fd5f322b30a7bb89e6fff92798a8a820a887608200e0fd6ffb7",
+          "original_equivalent": true
+        },
+        "fetch-offline": {
+          "exit": 0,
+          "resource_sha256": "8d727e6996e37637d0b534e15f89ad77638aba665efe0202406e03682ca7e996",
+          "bytes": 387170304,
+          "organism": "Homo sapiens",
+          "original_equivalent": true
+        },
+        "fetch-online": {
+          "exit": 0,
+          "resource_sha256": "8d727e6996e37637d0b534e15f89ad77638aba665efe0202406e03682ca7e996",
+          "bytes": 387170304,
+          "organism": "Homo sapiens",
+          "original_equivalent": true
+        },
+        "missing-online-id": {
+          "exit": 2,
+          "diagnostic": "# annotationhub failed\n\nFAIL2. snapshotDate(): 2019-10-29 FAIL2. AH999999999 is absent at this snapshot. Check the accession using query-original.. Inspect original.log. Check the input, assembly and options, then retry in a new output directory."
+        },
+        "missing-offline-id": {
+          "exit": 3,
+          "diagnostic": "# annotationhub skipped\n\nSKIP3. snapshotDate(): 2026-11-26 SKIP3. AH999999999 is unavailable offline. Populate this release's cache online or check the accession and snapshot.. Inspect original.log. Use a configured Rscript and matching Bioconductor library via --rscript and --r-library. See tools/literature/annotationhub/runtime_install.py and docs/literature/annotationhub/ORIGINAL.md.. Restore the indicated prerequisite and retry in a new output directory."
+        },
+        "empty-offline-cache": {
+          "exit": 3,
+          "diagnostic": "# annotationhub skipped\n\nSKIP3. Offline cache lacks BiocFileCache.sqlite. Populate it using an online run or restore the complete cache for this release. Restore the indicated prerequisite and retry in a new output directory."
+        },
+        "invalid-snapshot": {
+          "exit": 2,
+          "diagnostic": "# annotationhub failed\n\nFAIL2. snapshotDate(): 2019-10-29 FAIL2. 'value' must be in the range of possibleDates(x) Choose a date supported by this Bioconductor release and catalog.. Inspect original.log. Check the input, assembly and options, then retry in a new output directory."
+        },
+        "version-mismatch": {
+          "exit": 3,
+          "diagnostic": "# annotationhub skipped\n\nSKIP3. SKIP3. Requested AnnotationHub 4.2.0 but found 2.18.0 . Select the matching Rscript and library.. Inspect original.log. Use a configured Rscript and matching Bioconductor library via --rscript and --r-library. See tools/literature/annotationhub/runtime_install.py and docs/literature/annotationhub/ORIGINAL.md.. Restore the indicated prerequisite and retry in a new output directory."
+        }
+      }
+    },
+    "4.2.0": {
+      "status": "PASS",
+      "version": "4.2.0",
+      "direct": {
+        "online_snapshot": "2026-04-23",
+        "online_total": "71086",
+        "paper-query": "1",
+        "all-human-build": "28",
+        "no-match": "0",
+        "prior-snapshot": "0",
+        "original_dispatch_class": "EnsDb",
+        "original_organism": "Homo sapiens",
+        "organism_generic_package": "BiocGenerics",
+        "organism_method_package": "ensembldb",
+        "transcripts": "250641",
+        "unique_genes": "67998",
+        "author_projection": "tx_id_version,gene_id",
+        "resource_md5": "11f6e5832beef2760ea8e2a04f3e1024",
+        "resource_bytes": "387170304",
+        "after-earlier-snapshot": "0",
+        "refresh-default": "1",
+        "offline_snapshot": "2026-11-26",
+        "offline_total": "1",
+        "offline-query": "1",
+        "R": "R version 4.6.2 (2026-10-29)",
+        "AnnotationHub": "4.2.0",
+        "BiocFileCache": "3.2.0",
+        "BiocGenerics": "0.58.0",
+        "ensembldb": "2.36.0",
+        "dplyr": "1.2.1",
+        "dbplyr": "2.5.2"
+      },
+      "cases": {
+        "paper-query": {
+          "exit": 0,
+          "rows": 1,
+          "ordered_ids_sha256": "afc8e48bdf920fd5f322b30a7bb89e6fff92798a8a820a887608200e0fd6ffb7",
+          "original_equivalent": true
+        },
+        "all-human-build": {
+          "exit": 0,
+          "rows": 28,
+          "ordered_ids_sha256": "ee1e97840e3414a91ef27b6477003ada05ebf9daa8f664231b8c20a455de16b7",
+          "original_equivalent": true
+        },
+        "no-match": {
+          "exit": 0,
+          "rows": 0,
+          "ordered_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_equivalent": true
+        },
+        "prior-snapshot": {
+          "exit": 0,
+          "rows": 0,
+          "ordered_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_equivalent": true
+        },
+        "after-earlier-snapshot": {
+          "exit": 0,
+          "rows": 0,
+          "ordered_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_equivalent": true
+        },
+        "refresh-default": {
+          "exit": 0,
+          "rows": 1,
+          "ordered_ids_sha256": "afc8e48bdf920fd5f322b30a7bb89e6fff92798a8a820a887608200e0fd6ffb7",
+          "original_equivalent": true
+        },
+        "offline-query": {
+          "exit": 0,
+          "rows": 1,
+          "ordered_ids_sha256": "afc8e48bdf920fd5f322b30a7bb89e6fff92798a8a820a887608200e0fd6ffb7",
+          "original_equivalent": true
+        },
+        "fetch-offline": {
+          "exit": 0,
+          "resource_sha256": "8d727e6996e37637d0b534e15f89ad77638aba665efe0202406e03682ca7e996",
+          "bytes": 387170304,
+          "organism": "Homo sapiens",
+          "original_equivalent": true
+        },
+        "fetch-online": {
+          "exit": 0,
+          "resource_sha256": "8d727e6996e37637d0b534e15f89ad77638aba665efe0202406e03682ca7e996",
+          "bytes": 387170304,
+          "organism": "Homo sapiens",
+          "original_equivalent": true
+        },
+        "missing-online-id": {
+          "exit": 2,
+          "diagnostic": "# annotationhub failed\n\nFAIL2. FAIL2. AH999999999 is absent at this snapshot. Check the accession using query-original.. Inspect original.log. Check the input, assembly and options, then retry in a new output directory."
+        },
+        "missing-offline-id": {
+          "exit": 3,
+          "diagnostic": "# annotationhub skipped\n\nSKIP3. Using 'localHub=TRUE'   If offline, please also see BiocManager vignette section on offline use SKIP3. AH999999999 is unavailable offline. Populate this release's cache online or check the accession and snapshot.. Inspect original.log. Use a configured Rscript and matching Bioconductor library via --rscript and --r-library. See tools/literature/annotationhub/runtime_install.py and docs/literature/annotationhub/ORIGINAL.md.. Restore the indicated prerequisite and retry in a new output directory."
+        },
+        "empty-offline-cache": {
+          "exit": 3,
+          "diagnostic": "# annotationhub skipped\n\nSKIP3. Offline cache lacks BiocFileCache.sqlite. Populate it using an online run or restore the complete cache for this release. Restore the indicated prerequisite and retry in a new output directory."
+        },
+        "invalid-snapshot": {
+          "exit": 2,
+          "diagnostic": "# annotationhub failed\n\nFAIL2. FAIL2. 'value' must be in the range of possibleDates(x) Choose a date supported by this Bioconductor release and catalog.. Inspect original.log. Check the input, assembly and options, then retry in a new output directory."
+        },
+        "version-mismatch": {
+          "exit": 3,
+          "diagnostic": "# annotationhub skipped\n\nSKIP3. SKIP3. Requested AnnotationHub 2.18.0 but found 4.2.0 . Select the matching Rscript and library.. Inspect original.log. Use a configured Rscript and matching Bioconductor library via --rscript and --r-library. See tools/literature/annotationhub/runtime_install.py and docs/literature/annotationhub/ORIGINAL.md.. Restore the indicated prerequisite and retry in a new output directory."
+        }
+      }
+    }
+  },
+  "matched_previous_implementation_scientific_values": true
+}
