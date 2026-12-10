@@ -1,0 +1,71 @@
+{
+  "verified_objects": [
+    {
+      "generation_uri": "gs://fhs-data/joehanes/omicsmatic/references/peakachu/gm12878-upstream/Rao2014-GM12878-MboI-allreps-filtered.10kb.cool#1796873813577299",
+      "bytes": 1583911302,
+      "sha256": "7c964cff9cf620448205d51c1ebf4f46db867d1e1fb557ddc15be1bf8bd67685",
+      "full_readback_passed": true,
+      "source_url": "https://3dgenome.fsm.northwestern.edu/peakachu/test_file/Rao2014-GM12878-MboI-allreps-filtered.10kb.cool"
+    },
+    {
+      "generation_uri": "gs://fhs-data/joehanes/omicsmatic/references/peakachu/gm12878-upstream/gm12878.mumbach.h3k27ac-hichip.hg19.bedpe#1796873813389397",
+      "bytes": 305871,
+      "sha256": "1f2a72f898fa012f77cd41708b7bb17999d4478550deea98eefcf036d8f9faea",
+      "full_readback_passed": true,
+      "source_url": "https://raw.githubusercontent.com/tariks/peakachu/07de9a15a40b3b78bc496d01ed389ac7f6749552/training-sets/gm12878.mumbach.h3k27ac-hichip.hg19.bedpe"
+    },
+    {
+      "generation_uri": "gs://fhs-data/joehanes/omicsmatic/references/peakachu/gm12878-chr19-21-22/rao-gm12878-chr19-21-22.10kb.cool#1796873815511412",
+      "bytes": 15769986,
+      "sha256": "ebe026ce246eee5a7a9c8d26830d17badbb46497ec8aca34f280821a5d846dae",
+      "full_readback_passed": true,
+      "source_recipe": "tools/literature/peakachu/original_reference.py at 1acbbd3c13ecacf00b2497aa6cfa0d377b4e02f5"
+    },
+    {
+      "generation_uri": "gs://fhs-data/joehanes/omicsmatic/references/peakachu/gm12878-chr19-21-22/gm12878-h3k27ac-hichip.chr19-21-22.bedpe#1796873967894552",
+      "bytes": 18952,
+      "sha256": "b13a4f8f1bb2d6f5819912824771d166cfb07f62f551ef31bf638734e9e0b823",
+      "full_readback_passed": true,
+      "source_recipe": "tools/literature/peakachu/original_reference.py at 1acbbd3c13ecacf00b2497aa6cfa0d377b4e02f5"
+    },
+    {
+      "generation_uri": "gs://fhs-data/joehanes/omicsmatic/references/peakachu/upstream-models/H3K4me3-PLAC-peakachu-pretrained.125million.5kb.pkl#1796873973377731",
+      "bytes": 16455408,
+      "sha256": "534b02c39d4853620853aa6ecb6cb2bd0be86fc2156efebc3924f840c4413238",
+      "full_readback_passed": true,
+      "source_url": "https://3dgenome.fsm.northwestern.edu/peakachu/H3K4me3-PLAC-models/H3K4me3-PLAC-peakachu-pretrained.125million.5kb.pkl"
+    },
+    {
+      "generation_uri": "gs://fhs-data/joehanes/omicsmatic/references/peakachu/upstream-models/H3K4me3-PLAC-peakachu-pretrained.175million.5kb.pkl#1796873976159292",
+      "bytes": 16911200,
+      "sha256": "83091741233cdee027fa260153b1e73b175e74c4d8a9186b230ca8869168c5dc",
+      "full_readback_passed": true,
+      "source_url": "https://3dgenome.fsm.northwestern.edu/peakachu/H3K4me3-PLAC-models/H3K4me3-PLAC-peakachu-pretrained.175million.5kb.pkl"
+    },
+    {
+      "generation_uri": "gs://fhs-data/joehanes/omicsmatic/references/peakachu/upstream-models/high-confidence.2billion.10kb.w6.pkl#1796874113646377",
+      "bytes": 8726764,
+      "sha256": "e4872336b6be101bf736c0f7f8ca5f074ed86e8eeae15a49af3059dfdd17e3d7",
+      "full_readback_passed": true,
+      "source_url": "https://3dgenome.fsm.northwestern.edu/peakachu/high-confidence.2billion.10kb.w6.pkl"
+    },
+    {
+      "generation_uri": "gs://fhs-data/joehanes/omicsmatic/references/peakachu/pypi/peakachu-2.3-py3-none-any.whl#1796874111588047",
+      "bytes": 25557,
+      "sha256": "e1e1957dce2ba22aa29341428a1198d1316fdaf1bcea27080ac013bd8c0e69fa",
+      "full_readback_passed": true,
+      "source_url": "https://files.pythonhosted.org/packages/85/98/838732aa6e45451823760d9e794568df87aa2b286b25487c96089660153e/peakachu-2.3-py3-none-any.whl"
+    },
+    {
+      "generation_uri": "gs://fhs-data/joehanes/omicsmatic/references/peakachu/pypi/peakachu-2.3.tar.gz#1796874141370096",
+      "bytes": 38058,
+      "sha256": "07c838d6d51d78febd12171de1b8a2a92f61aff0123a471b30f6fbdfcf10ec38",
+      "full_readback_passed": true,
+      "source_url": "https://files.pythonhosted.org/packages/38/69/98bfd515ec28aabb40cd0bff8be04e552803100175e2cf8265986426b820/peakachu-2.3.tar.gz"
+    }
+  ],
+  "total_bytes": 1642163098,
+  "restore": "Run gcloud storage cp \"GENERATION_URI\" DESTINATION using an authorized account, then check the byte count and SHA-256.",
+  "original_generated_manifest_sha256": "13585ad35a0ea671d2d9d425cd1f58d999c7fa0ea2f236b9e4c148b97ac8bfb0",
+  "benchmark_use": "The 2B Hi-C and 125M PLAC models are the two authenticated default-eligible models. The 175M PLAC file is retained as an exploratory upstream resource. It was not used as the P003 PLAC benchmark."
+}

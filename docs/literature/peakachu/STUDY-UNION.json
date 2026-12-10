@@ -1,0 +1,387 @@
+{
+  "scope": "Native study-specific downstream union",
+  "source_script": {
+    "name": "P003-combine.py",
+    "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/calculate-union-loops.py",
+    "sha256": "4886fb3907b32cddeb2e1706ecdc772b8053d9b90a4f31755dc22c22cf257d3a",
+    "bytes": 4792,
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/P003-combine.py",
+    "generation": "1796561293999786"
+  },
+  "status": "PASS",
+  "jar_sha256": "e3ea162e11c12ae1149dcef40ec5e81a9572ac758f4223f273dfe1f1f3c16ce7",
+  "referenced_objects": 41,
+  "restored_reference_bytes": 50542095,
+  "cell_lines": {
+    "H1": {
+      "source_count": 19,
+      "native_rows": 141365,
+      "released_rows": 141365,
+      "source_inputs": [
+        {
+          "name": "H1ESC_CTCF.Feng.loops.peak_based.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC_CTCF.Feng.loops.peak_based.bedpe",
+          "sha256": "0d34709b7c41cfa0db00dc1316ddde95f6c787a061f8aba4f7e08d7ef67d98f2",
+          "bytes": 935402,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC_CTCF.Feng.loops.peak_based.bedpe",
+          "generation": "1796560766934416"
+        },
+        {
+          "name": "H1ESC_RNAPII.Feng.loops.peak_based.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC_RNAPII.Feng.loops.peak_based.bedpe",
+          "sha256": "d4c6b6c162e21d620c3ff76011bc56f76319ac85d258c30e4b9712324e8bd2e7",
+          "bytes": 1086682,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC_RNAPII.Feng.loops.peak_based.bedpe",
+          "generation": "1796560936012047"
+        },
+        {
+          "name": "H1ESC.PLAC-H3K4me3.peakachu.clustered.peak_based.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC.PLAC-H3K4me3.peakachu.clustered.peak_based.bedpe",
+          "sha256": "cad2efd1208440852d3abf03a8baaa393331a7d39fa23d69ee796a690225baff",
+          "bytes": 1297937,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC.PLAC-H3K4me3.peakachu.clustered.peak_based.bedpe",
+          "generation": "1796560679131574"
+        },
+        {
+          "name": "H1ESC-MicroC.Feng.loops.2kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC-MicroC.Feng.loops.2kb.bedpe",
+          "sha256": "6d669505976d6acc0880ceeb6b5fade1c91d018a182a05660285d994f336bea5",
+          "bytes": 594349,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC-MicroC.Feng.loops.2kb.bedpe",
+          "generation": "1796560677426775"
+        },
+        {
+          "name": "H1ESC-HiC.Feng.loops.2kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC-HiC.Feng.loops.2kb.bedpe",
+          "sha256": "7c479649e7cac8d6736217338300de5b91976ff5f97288de56a1a2c479f1aa50",
+          "bytes": 148342,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC-HiC.Feng.loops.2kb.bedpe",
+          "generation": "1796560525400111"
+        },
+        {
+          "name": "H1ESC_CTCF.Feng.loops.2kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC_CTCF.Feng.loops.2kb.bedpe",
+          "sha256": "c987a0a344e87e295bb1615ff2ff38b4f066ead8d796dc1f94d71c30635000ba",
+          "bytes": 282881,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC_CTCF.Feng.loops.2kb.bedpe",
+          "generation": "1796560765792646"
+        },
+        {
+          "name": "H1ESC_RNAPII.Feng.loops.2kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC_RNAPII.Feng.loops.2kb.bedpe",
+          "sha256": "bd43b1c9a974994c36ee36b75f9e0ec239c4253c8672c59712d01a19ffa1ca16",
+          "bytes": 953386,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC_RNAPII.Feng.loops.2kb.bedpe",
+          "generation": "1796560797590585"
+        },
+        {
+          "name": "H1ESC-MicroC.Job.loops.4DNFI3RMWQ85.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC-MicroC.Job.loops.4DNFI3RMWQ85.5kb.bedpe",
+          "sha256": "0edc2c92abcd85c3a75aed6d13b41128728f4a46d1a7fd740af5c48da6197a64",
+          "bytes": 3501111,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC-MicroC.Job.loops.4DNFI3RMWQ85.5kb.bedpe",
+          "generation": "1796560678252339"
+        },
+        {
+          "name": "H1ESC-HiC.Job.loops.4DNFI4PMUZNU.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC-HiC.Job.loops.4DNFI4PMUZNU.5kb.bedpe",
+          "sha256": "c2f389c56f9570a1511b242d707274e9eef76830fb176a04fe25dfe9159983e9",
+          "bytes": 1732364,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC-HiC.Job.loops.4DNFI4PMUZNU.5kb.bedpe",
+          "generation": "1796560532159578"
+        },
+        {
+          "name": "H1ESC-MicroC.Feng.loops.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC-MicroC.Feng.loops.5kb.bedpe",
+          "sha256": "8b06bbd93a09a291a9932a5252c13dd9d69584eb1f10011f506bf06024291370",
+          "bytes": 1224096,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC-MicroC.Feng.loops.5kb.bedpe",
+          "generation": "1796560677789109"
+        },
+        {
+          "name": "H1ESC-HiC.Feng.loops.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC-HiC.Feng.loops.5kb.bedpe",
+          "sha256": "4260ea0a6acb0dc21c911e1c1c23f78c564f2aef3dd4c42b7bf1d3c8ddb5b387",
+          "bytes": 959586,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC-HiC.Feng.loops.5kb.bedpe",
+          "generation": "1796560529780731"
+        },
+        {
+          "name": "H1ESC_CTCF.Feng.loops.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC_CTCF.Feng.loops.5kb.bedpe",
+          "sha256": "a382711e6940791ea46f69d4409a43ac6f071c9eae02e8f6c038acc07ff1cc71",
+          "bytes": 135295,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC_CTCF.Feng.loops.5kb.bedpe",
+          "generation": "1796560783052271"
+        },
+        {
+          "name": "H1ESC_RNAPII.Feng.loops.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC_RNAPII.Feng.loops.5kb.bedpe",
+          "sha256": "e81cf1a8b85df37471a2929cb6be3caf55bcada390575f5af7ec5843193642da",
+          "bytes": 221564,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC_RNAPII.Feng.loops.5kb.bedpe",
+          "generation": "1796560804770612"
+        },
+        {
+          "name": "H1ESC.PLAC-H3K4me3.peakachu.clustered.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC.PLAC-H3K4me3.peakachu.clustered.5kb.bedpe",
+          "sha256": "aa4e04dba0d7bdcf8066627ae6ae9261b69fbbfdd9a473cb108a1016e56c579e",
+          "bytes": 982168,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC.PLAC-H3K4me3.peakachu.clustered.5kb.bedpe",
+          "generation": "1796560678088776"
+        },
+        {
+          "name": "H1ESC-MicroC.Job.loops.4DNFI3RMWQ85.10kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC-MicroC.Job.loops.4DNFI3RMWQ85.10kb.bedpe",
+          "sha256": "89ef7b70cddbef9bca95fc7ad5fcf01584ba5d3ccfe6ff52ed968f7b5675113c",
+          "bytes": 2038305,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC-MicroC.Job.loops.4DNFI3RMWQ85.10kb.bedpe",
+          "generation": "1796560677865062"
+        },
+        {
+          "name": "H1ESC-HiC.Job.loops.4DNFI4PMUZNU.10kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC-HiC.Job.loops.4DNFI4PMUZNU.10kb.bedpe",
+          "sha256": "e767c09a9bf79d137b1ed209d6704ba6212fae28b60054d05a7ae4e6544d47c1",
+          "bytes": 1479907,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC-HiC.Job.loops.4DNFI4PMUZNU.10kb.bedpe",
+          "generation": "1796560506813647"
+        },
+        {
+          "name": "H1ESC-MicroC.Feng.loops.10kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC-MicroC.Feng.loops.10kb.bedpe",
+          "sha256": "b6c360897842f4980eb2da403f6e4ea20ad0dde9070a4ce4c3934ecda4b839bb",
+          "bytes": 413541,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC-MicroC.Feng.loops.10kb.bedpe",
+          "generation": "1796560507633577"
+        },
+        {
+          "name": "H1ESC-HiC.Feng.loops.10kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC-HiC.Feng.loops.10kb.bedpe",
+          "sha256": "e33ef5bc39df9c10a54d3dd4906bd407deedffa65cecf696f6afacaf77fbe8d2",
+          "bytes": 468839,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC-HiC.Feng.loops.10kb.bedpe",
+          "generation": "1796560528147769"
+        },
+        {
+          "name": "H1ESC_PLACSeq.Bing.loops.10kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/H1ESC_PLACSeq.Bing.loops.10kb.bedpe",
+          "sha256": "faf2d72ea400283dac0793586d28b0d8c8846280362476cc10252525fd154c87",
+          "bytes": 1543652,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/H1ESC_PLACSeq.Bing.loops.10kb.bedpe",
+          "generation": "1796560793793918"
+        }
+      ],
+      "native_sha256": "34935d6399b8b2c10e48d8cb869d1b4dbbac8016fd5211dff0b621979eb2fc04",
+      "original_sha256": "34935d6399b8b2c10e48d8cb869d1b4dbbac8016fd5211dff0b621979eb2fc04",
+      "released_reference": {
+        "name": "P003-H1-released-union.bedpe.gz",
+        "source": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/ed5747aa-9b78-4ff5-965f-0d7b389a6219/4DNFIX6VZKOA.bedpe.gz",
+        "sha256": "8f2b0d965eca52bda2da2bf52e34813ccedb866f8f60856b066e4b60ea784c91",
+        "bytes": 1478901,
+        "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/P003-H1-released-union.bedpe.gz",
+        "generation": "1796561293009174"
+      },
+      "byte_identical_to_python": true,
+      "all_released_coordinate_and_label_records_match": true,
+      "platform_counts": {
+        "H3K4me3-PLACSeq": 62135,
+        "RNAPII-ChIAPET": 44951,
+        "Micro-C": 50273,
+        "Hi-C": 39509,
+        "CTCF-ChIAPET": 28270
+      },
+      "omitted_single_input": "H1ESC.PLAC-H3K4me3.peakachu.clustered.5kb.bedpe",
+      "rows_after_omission": 131744,
+      "omission_sha256": "df8bd9dae18088ceeaa12780822f3407c0c6747f95eec30b9d3565da5fc21380",
+      "coordinates_only_in_full": 10912,
+      "coordinates_only_after_omission": 1291,
+      "labeled_records_only_in_full": 17057,
+      "labeled_records_only_after_omission": 7436
+    },
+    "HFF": {
+      "source_count": 19,
+      "native_rows": 146140,
+      "released_rows": 146140,
+      "source_inputs": [
+        {
+          "name": "HFFc6_CTCF.Feng.loops.peak_based.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6_CTCF.Feng.loops.peak_based.bedpe",
+          "sha256": "327c72be3d4c642ab25e11b25194945b69c0ca51bbffcd3f841f55ecb8d1f3f9",
+          "bytes": 987809,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6_CTCF.Feng.loops.peak_based.bedpe",
+          "generation": "1796561218706687"
+        },
+        {
+          "name": "HFFc6_RNAPII.Feng.loops.peak_based.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6_RNAPII.Feng.loops.peak_based.bedpe",
+          "sha256": "1f5be3109e8fbb095019bd2afa7621921debe6981523968857a0250199d793d3",
+          "bytes": 1323628,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6_RNAPII.Feng.loops.peak_based.bedpe",
+          "generation": "1796561292674979"
+        },
+        {
+          "name": "HFFc6.PLAC-H3K4me3.peakachu.clustered.peak_based.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6.PLAC-H3K4me3.peakachu.clustered.peak_based.bedpe",
+          "sha256": "5bb706cf63decf8685b4d06c4f9b1873766dc05995782eb38753f9c0669cbf19",
+          "bytes": 821436,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6.PLAC-H3K4me3.peakachu.clustered.peak_based.bedpe",
+          "generation": "1796561164666268"
+        },
+        {
+          "name": "HFFc6-MicroC.Feng.loops.2kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6-MicroC.Feng.loops.2kb.bedpe",
+          "sha256": "eac59e2cb7edd7e4c5bfbc375934b16f21ea80e511c8aaea6ab0c8dd8bdac488",
+          "bytes": 1480109,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6-MicroC.Feng.loops.2kb.bedpe",
+          "generation": "1796561061621566"
+        },
+        {
+          "name": "HFFc6-HiC.Feng.loops.2kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6-HiC.Feng.loops.2kb.bedpe",
+          "sha256": "0c77a996c0c510da9b8cfb6eec4f9dee9d6aeaf0498cfde70a23fffac97530e7",
+          "bytes": 353774,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6-HiC.Feng.loops.2kb.bedpe",
+          "generation": "1796560946874447"
+        },
+        {
+          "name": "HFFc6_CTCF.Feng.loops.2kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6_CTCF.Feng.loops.2kb.bedpe",
+          "sha256": "f04795fc5c453eb7569a53785feea8aed9162feb3879a0e5af89620ed552a7e5",
+          "bytes": 109296,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6_CTCF.Feng.loops.2kb.bedpe",
+          "generation": "1796561189607712"
+        },
+        {
+          "name": "HFFc6_RNAPII.Feng.loops.2kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6_RNAPII.Feng.loops.2kb.bedpe",
+          "sha256": "01937bcfb26c74c30076de99a1b85cdab7a2903c5db98df0cc5861bf9b016942",
+          "bytes": 1125239,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6_RNAPII.Feng.loops.2kb.bedpe",
+          "generation": "1796561242323151"
+        },
+        {
+          "name": "HFFc6-MicroC.Job.loops.4DNFIIQP46FO.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6-MicroC.Job.loops.4DNFIIQP46FO.5kb.bedpe",
+          "sha256": "021a68619da0d9928018cae0a7f3482848836c67dc51220b233ddd3f4895fe37",
+          "bytes": 6516532,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6-MicroC.Job.loops.4DNFIIQP46FO.5kb.bedpe",
+          "generation": "1796561094153661"
+        },
+        {
+          "name": "HFFc6-HiC.Job.loops.4DNFI212GCZW.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6-HiC.Job.loops.4DNFI212GCZW.5kb.bedpe",
+          "sha256": "a16d4756d82a3aebbf459ba6a445bfe4b69f4610044a2604275445aa347a0a4a",
+          "bytes": 3111968,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6-HiC.Job.loops.4DNFI212GCZW.5kb.bedpe",
+          "generation": "1796560981400031"
+        },
+        {
+          "name": "HFFc6-MicroC.Feng.loops.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6-MicroC.Feng.loops.5kb.bedpe",
+          "sha256": "d15f7d52f0d0ef2c02f50c38381f2c75a547a74eb4d2b81fb82918d88e23a5e6",
+          "bytes": 1997711,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6-MicroC.Feng.loops.5kb.bedpe",
+          "generation": "1796561094829775"
+        },
+        {
+          "name": "HFFc6-HiC.Feng.loops.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6-HiC.Feng.loops.5kb.bedpe",
+          "sha256": "c779b0cb4fd5ea4beaa1b751d0db890d327cbb008beb340956ecffa0743185e4",
+          "bytes": 1284177,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6-HiC.Feng.loops.5kb.bedpe",
+          "generation": "1796560967481941"
+        },
+        {
+          "name": "HFFc6_CTCF.Feng.loops.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6_CTCF.Feng.loops.5kb.bedpe",
+          "sha256": "14556e71cfdd4c18ffacce2d2d81d3e31e0e5c354e44c228b43424911c0775e1",
+          "bytes": 60364,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6_CTCF.Feng.loops.5kb.bedpe",
+          "generation": "1796561204102216"
+        },
+        {
+          "name": "HFFc6_RNAPII.Feng.loops.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6_RNAPII.Feng.loops.5kb.bedpe",
+          "sha256": "d54027f3ed611f8bf9f7ff0571861e60d4cf3fd42d4b36fec0471c68c93b5386",
+          "bytes": 184760,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6_RNAPII.Feng.loops.5kb.bedpe",
+          "generation": "1796561292633769"
+        },
+        {
+          "name": "HFFc6.PLAC-H3K4me3.peakachu.clustered.5kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6.PLAC-H3K4me3.peakachu.clustered.5kb.bedpe",
+          "sha256": "35fc5c362d357ab80bc30aa42a70f9c668623cd833e9d021619817c1200941d4",
+          "bytes": 1327081,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6.PLAC-H3K4me3.peakachu.clustered.5kb.bedpe",
+          "generation": "1796561094319905"
+        },
+        {
+          "name": "HFFc6-MicroC.Job.loops.4DNFIIQP46FO.10kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6-MicroC.Job.loops.4DNFIIQP46FO.10kb.bedpe",
+          "sha256": "7ffb9c8554fd1ca4c5cbaa9092eb05b53c1d46da4d662fb66fd975e1eb34426f",
+          "bytes": 2592475,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6-MicroC.Job.loops.4DNFIIQP46FO.10kb.bedpe",
+          "generation": "1796561094194666"
+        },
+        {
+          "name": "HFFc6-HiC.Job.loops.4DNFI212GCZW.10kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6-HiC.Job.loops.4DNFI212GCZW.10kb.bedpe",
+          "sha256": "70c96a6e0fa82c27cb4508ea53d7143d0f40bc24768c655bca995359940cb0be",
+          "bytes": 2405807,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6-HiC.Job.loops.4DNFI212GCZW.10kb.bedpe",
+          "generation": "1796560975617589"
+        },
+        {
+          "name": "HFFc6-MicroC.Feng.loops.10kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6-MicroC.Feng.loops.10kb.bedpe",
+          "sha256": "f2fede47ea1a5170e42632ead99a73ef8ba94b542f5f4e11982e395706ac8966",
+          "bytes": 330966,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6-MicroC.Feng.loops.10kb.bedpe",
+          "generation": "1796561058011223"
+        },
+        {
+          "name": "HFFc6-HiC.Feng.loops.10kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6-HiC.Feng.loops.10kb.bedpe",
+          "sha256": "8ed7e0e02f07407f2aebb43ef7db4749cbc11e13e25b4b80f31406d575057f9b",
+          "bytes": 357927,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6-HiC.Feng.loops.10kb.bedpe",
+          "generation": "1796560946487311"
+        },
+        {
+          "name": "HFFc6_PLACSeq.Bing.loops.10kb.bedpe",
+          "source": "https://raw.githubusercontent.com/XiaoTaoWang/4DN-joint-analysis/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/HFFc6_PLACSeq.Bing.loops.10kb.bedpe",
+          "sha256": "d3ec7da5070221cabae209cd603fba0601e5027819fedc9571ac6b5973c5ab9d",
+          "bytes": 1092891,
+          "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/HFFc6_PLACSeq.Bing.loops.10kb.bedpe",
+          "generation": "1796561227259795"
+        }
+      ],
+      "native_sha256": "c1abd2dcc26be24f7067ce0fd8da3bbb864b0b541713e323a600db2c4aef423f",
+      "original_sha256": "c1abd2dcc26be24f7067ce0fd8da3bbb864b0b541713e323a600db2c4aef423f",
+      "released_reference": {
+        "name": "P003-HFF-released-union.bedpe.gz",
+        "source": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/153d40b0-8e43-4821-87a2-b5b78842f453/4DNFI32J1C6W.bedpe.gz",
+        "sha256": "1cc29d4fdae698dcd4160965e941b6a05c93aaccc8be1f5413873448285830d5",
+        "bytes": 1595045,
+        "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/study-v1/P003-HFF-released-union.bedpe.gz",
+        "generation": "1796561293333820"
+      },
+      "byte_identical_to_python": true,
+      "all_released_coordinate_and_label_records_match": true,
+      "platform_counts": {
+        "H3K4me3-PLACSeq": 49597,
+        "Micro-C": 79625,
+        "RNAPII-ChIAPET": 51376,
+        "CTCF-ChIAPET": 24421,
+        "Hi-C": 50732
+      },
+      "omitted_single_input": "HFFc6.PLAC-H3K4me3.peakachu.clustered.5kb.bedpe",
+      "rows_after_omission": 135068,
+      "omission_sha256": "8cb4e27883dd6f81ea5229247b29cec7b2a66fc922d211dcafacd3369bf01e0b",
+      "coordinates_only_in_full": 13083,
+      "coordinates_only_after_omission": 2011,
+      "labeled_records_only_in_full": 21369,
+      "labeled_records_only_after_omission": 10297
+    }
+  }
+}
