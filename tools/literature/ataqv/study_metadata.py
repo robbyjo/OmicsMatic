@@ -51,7 +51,7 @@ def main():
             "Table_S1_candidate_mean_comparisons":means,"source_RDS_field_summaries":q,"source_RDS_threshold_checks":checks,
             "well1_retained_nuclei":int(sum(m.well=="well1")),"well1_donors":int(m.loc[m.well=="well1","demuxlet_sample_id"].nunique()),
             "limitations":"Fig S2 and these fields are per-nucleus; the paper identifies Signac and the separate bulk-liver peak definition for single-nucleus filtering. The public metadata do not contain the original grouped ataqv JSON. Discrepancies with a candidate threshold or mean are retained; published filtering need not use the same count definition as the field inspected."}
-    (a.root/"STUDY-METADATA.json").write_text(json.dumps(report,indent=2)+"\n")
+    (a.root/"STUDY-METADATA.private.json").write_text(json.dumps(report,indent=2)+"\n")
 
 
 if __name__=="__main__":main()

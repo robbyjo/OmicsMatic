@@ -1,0 +1,46 @@
+{
+  "source_publication": "4c77094a0c390a7b3443fb29a15cb774d47730bf",
+  "utc": "2026-12-10T06:26:58.572621+00:00",
+  "removed_path": "/tmp/omicsmatic-ataqv-original-20261210",
+  "removed_top_level_entries": [
+    ".omicsmatic-owned",
+    "LICENSE",
+    "ORIGINAL-REFERENCES.json",
+    "direct",
+    "release",
+    "release.json",
+    "release.tar.gz",
+    "source",
+    "source.tar.gz",
+    "tag.json",
+    "verification"
+  ],
+  "absence_verified": true,
+  "subtree_allocated_bytes": 112009216,
+  "filesystem_available_before_bytes": 1470492016640,
+  "filesystem_available_after_bytes": 1470604025856,
+  "measured_net_space_recovered_bytes": 112009216,
+  "reference_readback": {
+    "verified_utc": "2026-12-10T06:03:38.858139+00:00",
+    "objects": [
+      {
+        "generation": "1796881828479483",
+        "bytes": 8832784,
+        "sha256": "c3fe1978088e0aba76553a9b677343ea04392aac8292613ad505714e00eb505e"
+      },
+      {
+        "generation": "1796881996905052",
+        "bytes": 3681740,
+        "sha256": "9a9467916a66cd9a21341ba6b84534a8b26dfa187262a898ee1633573bda2af2"
+      }
+    ]
+  },
+  "scope_checks": [
+    "Resolved literal marked directory, exact top-level listing and user ownership verified",
+    "No nested checkout, filesystem mount, same-user open file or memory mapping",
+    "Root, study and native consumers released all data and software. Original scientific and installer receipt hashes matched publication.",
+    "Original files clean. Both worktrees free of merge state. The source commit is reachable from origin/main. All seven Windows worktrees preserved.",
+    "Root/study/native stages, credentials and system software are outside this deletion scope."
+  ],
+  "recovery": "Restore the original source (includes reference BAMs, BAI, peaks, TSS and demo) and prebuilt binary using the generation-specific commands in ORIGINAL-REFERENCES.json. Reinstall with install_original.py and replay using original_qualify.py."
+}
