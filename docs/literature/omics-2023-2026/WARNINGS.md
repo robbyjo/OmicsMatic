@@ -1,3 +1,17 @@
+# Four companion tools identified in the TEMR source audit
+
+250 papers · 600 named tools · 403 validated families (153 native, 250 upstream) · 3,072 reviewed observations · 0 pending observations · 176 missing labels.
+
+The census adds 46 reviewed uses across ggplot2, MendelianRandomization, plinkbinr and ieugwasr: 40 identifiable operations and six declared package uses with unspecified tasks.
+
+**Warnings and required actions**
+
+All four families await a validated project command. Prioritize ggplot2's 37 identified plotting roles. Preserve the four separate ggplot2 package-only declarations, and establish explicit plinkbinr and ieugwasr operations before execution credit.
+
+[Companion software and evidence](../../literature/temr/COMPANION-TOOLS.md)
+
+---
+
 # Trans-ethnic Mendelian randomization of biomarkers and disease
 
 250 papers · 596 named tools · 403 validated families (153 native, 250 upstream) · 3,026 of 3,026 uses reviewed · 172 missing labels.
