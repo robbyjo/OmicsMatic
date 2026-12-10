@@ -1,0 +1,1025 @@
+{
+  "status": "PASS",
+  "public_study": "GSE272900",
+  "jar_sha256": "7d3a141407692ff2774afa6ace87193740431833065d66dbf9b2d56d3532dcbd",
+  "scope": "First 250000 pairs per library. Whole-GRCh38 alignment and GENCODE v31 chromosome 22 quantification. FPKM uses the chromosome-specific alignment input.",
+  "input_provenance": {
+    "ordered_manifest_verified": true,
+    "primary_mates_verified": 8000000,
+    "source_pairs": 4000000,
+    "libraries": 16,
+    "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b",
+    "reference_recipe": {
+      "schema": 1,
+      "index_sha256": "1bbb761c9e1b33eda3f6daf087dec08689b1df48efc4964581f9a3d39b863188",
+      "index_members": {
+        "genome.5.ht2": "49f8845039dd086063f311f0e530aec85ca5de221a6792c2abb677faf7cb6c22",
+        "genome.2.ht2": "c3855c946919d77f0546d801ec5e04d66761a0513c85342ca706944155e2f0c6",
+        "genome.3.ht2": "0c114c9c4de71839124bbf8a931ac18d71fed8ed8bfcf9a2e74fe2b53e9e7d4d",
+        "genome.4.ht2": "2b7ff380736d5c278d02dc036a98b056a01cf5160f1eebfeeb93ba0df830348f",
+        "genome.7.ht2": "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8",
+        "genome.1.ht2": "793a2e11171b76eed2ada7b156454b5b86adb79a671d4c123ea6686859407a0b",
+        "genome.6.ht2": "42a076529761820a5c90db8a734a7b755a224d2e5d2fdde8f31d6d9824ebb714",
+        "genome.8.ht2": "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8"
+      },
+      "gtf_sha256": "de458244359b146e6ab9f902610c37c673e4d049bcbd7ab4a617897bc15728a9",
+      "binaries": {
+        "hisat2": "8b7862b7b0ddbba5103384634cceaccb09acab848475507fa79f79f103968706",
+        "hisat2-align-s": "1969b6f12d6fcab0da9a9ebbf659bc6ad2f234ce3df94b6f2b05c765a61be6ee",
+        "stringtie": "862176ee0925f5220ed6dbb6b415693305b77c49261195ac3216c6c4af1d895b"
+      },
+      "samtools": "1.19.2+htslib-1.19",
+      "chromosome": "22",
+      "paired_spots": 250000,
+      "hisat2_args": [
+        "--dta",
+        "--seed",
+        "0",
+        "-p",
+        "2"
+      ],
+      "strand_option": "unstranded defaults",
+      "sort_args": [
+        "sort",
+        "-m",
+        "256M"
+      ],
+      "view_args": [
+        "view",
+        "-bo"
+      ],
+      "stringtie_args": [
+        "-e",
+        "-B",
+        "-p",
+        "1"
+      ]
+    },
+    "all_regional_records_verified": true
+  },
+  "study_differential_expression_reproduced": false,
+  "total_pairs": 4000000,
+  "libraries": 16,
+  "inputs": [
+    {
+      "sample": "GSM8414381",
+      "run": "SRR29932345",
+      "day": 0,
+      "replicate": 1,
+      "pairs": 250000,
+      "chromosome_alignment_records": 7846,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932345_1.fastq.gz": "24c0581cefa8acec9f26187bedaadda7b218501ea4e3c9c5d12d14db21f44380",
+        "SRR29932345_2.fastq.gz": "bfcb020b092bbaf008ce3998753d447582da6e24db1dd384eb700162a2777bf5"
+      },
+      "outputs": {
+        "t_data.ctab": "f1651357e6eb86476522999c7ea882c6d8382e2a821c9fc333525dc72c4d7165",
+        "i_data.ctab": "466c6003a06c2f07c4e0a8011d58a160bd41da0323140bd66e8c722f48747c14",
+        "e_data.ctab": "112307095b3c58d878802274cce13abcb04ebd9d6b17f8841a827187e5fa061b",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "44d0b650d53a7508a0d070edb7277c0f0424f9414bfeef79025ae7392e848cf1",
+        "665f5c33818296ba281072cb4c1bb7f761e098d2f4b1056ad57a7fa97e12e249"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 261521,
+        "reverse_mates": 238479,
+        "primary_mapped_records": 477072,
+        "regional_records": 7846,
+        "regional_sam_sha256": "e24d58b9769346a30a10340f123557e5f64dfc8fa3854176c61e7fceb7c0de62",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414382",
+      "run": "SRR29932344",
+      "day": 0,
+      "replicate": 2,
+      "pairs": 250000,
+      "chromosome_alignment_records": 8006,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932344_1.fastq.gz": "5311c8897c030411f0275c38719584adacb132e74e6c23d87cfa34296131129e",
+        "SRR29932344_2.fastq.gz": "06a2f58a172d0feedfbee0c19a0cf0bdf91e98b53d5d159c1c9d2d6e5e7e5744"
+      },
+      "outputs": {
+        "t_data.ctab": "a4beb441223b6ec1113934cbd7e2637a4421c8068827c261da0ee7ab8fc7aa5a",
+        "i_data.ctab": "2d8401610ca9a4957d0d530d6f741fbd1fcf20aaf8cb2145b52d97fe5dbcd5f6",
+        "e_data.ctab": "24fca3927c8da39522bc4d2e256b2feae64df6c6ece7416975b82b0b4036230a",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "56d2e7f0c051d9b9327afbe99d12531237c5555daac41cb19fcfffbff6fe2eac",
+        "92156c68cf198f85d1ccf04ba59f720ff74f7509c0458cb842d0064a2bddea5f"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 262218,
+        "reverse_mates": 237782,
+        "primary_mapped_records": 475709,
+        "regional_records": 8006,
+        "regional_sam_sha256": "3f568a88ff176974ef244a353ab858ec0583c48fd1b612e5ef31ee1aa422b5f3",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414383",
+      "run": "SRR29932343",
+      "day": 0,
+      "replicate": 3,
+      "pairs": 250000,
+      "chromosome_alignment_records": 7850,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932343_1.fastq.gz": "47875305c69cf2b3be8ad0ce02f74a5bbb7132d9e3800b06b5efb8f7fa7d021b",
+        "SRR29932343_2.fastq.gz": "d0c291b94101a4ebcb8085deffe046d0c8328845f67fe33b69b1771eb4845348"
+      },
+      "outputs": {
+        "t_data.ctab": "13f8b17be21f32edbe149d4b9f2a92276588d0e2fa32128bb05df585c57d9c66",
+        "i_data.ctab": "dc542911913c114a0f84b1bd1ee260647b44be59f3108325029130869c36f7ed",
+        "e_data.ctab": "5ef522ab670d017a611a14edcbe8c52cc20cd61dd92c0c66df4176de6432ce0a",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "64313b176925a3f554190ce81271f7589349bb78736efc517791c72d95810036",
+        "fb9f27ce4eed63a5c81545fe8655d0786b2dbf04284502884b0d7f11206b6c85"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 263007,
+        "reverse_mates": 236993,
+        "primary_mapped_records": 474732,
+        "regional_records": 7850,
+        "regional_sam_sha256": "7f4ed26b661022488bc97d969f8fe78a9644334cd3a029b22df63ea30b2fc0ab",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414384",
+      "run": "SRR29932342",
+      "day": 0,
+      "replicate": 4,
+      "pairs": 250000,
+      "chromosome_alignment_records": 8236,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932342_1.fastq.gz": "b61f689e9f8fdd8c4345431501e32db6163d4ac08cd29613e3067ff002083459",
+        "SRR29932342_2.fastq.gz": "2f3069a6b33b5e6bac50bec6102fa73ae1b69c3b30f0a6607ab1888d9c955601"
+      },
+      "outputs": {
+        "t_data.ctab": "923c7696dfe8a0bd3a5213182ee01e747d92dc15b1043b88e31a0add1784c41f",
+        "i_data.ctab": "58c1662d0fc036814aae75cdd168d3cd935d2d415d4d190417831062ba03b3bd",
+        "e_data.ctab": "146699a1b6472f17ba60127dd3ad12d2493dff611f414a27adb3247d0453f3e2",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "546002486c935641f1a38e42d856b491787b9712b3d57002001a7d3df0f28203",
+        "a34713c21b1f0ebc119e0e627f65f4764a16816f9541eb2b052cee59258c5dbc"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 263071,
+        "reverse_mates": 236929,
+        "primary_mapped_records": 474065,
+        "regional_records": 8236,
+        "regional_sam_sha256": "38b2ca2afb798fc73e422a7e6d581a471f86f8cb4780de2a89bd626f7de69163",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414385",
+      "run": "SRR29932341",
+      "day": 10,
+      "replicate": 1,
+      "pairs": 250000,
+      "chromosome_alignment_records": 7627,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932341_1.fastq.gz": "dd99c625821eb1897ae037a4401b3ae6d6787702c1260f82db0612cb54993baa",
+        "SRR29932341_2.fastq.gz": "b28adb8364ca82e0f55088fd483db02a2690c3e28ec127b9757011ef70c29da6"
+      },
+      "outputs": {
+        "t_data.ctab": "7543773ccf2039ca8f3b662f241c8f2062bfd4bc909e9562d8c9f78137502d67",
+        "i_data.ctab": "799b847594fe206a4b3815080ac61de641bc12ade52332f6ae984ef6e93f23c7",
+        "e_data.ctab": "846c24380f31e818075dc642a2c1585faa7b1631e58168184250b6aecac35a94",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "354741e3f698a2518b312a4790ce5affcc18d79002935fd7e0358d76ac4fcba8",
+        "49b9fceeb87532fb6807561909625a3bcc93525aa00259c6f47017752685cb3c"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 265474,
+        "reverse_mates": 234526,
+        "primary_mapped_records": 469409,
+        "regional_records": 7627,
+        "regional_sam_sha256": "b88d694edb84b48bd7de645f502c13aef3b4792abec72e70a10be691fbcc27dc",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414386",
+      "run": "SRR29932340",
+      "day": 10,
+      "replicate": 2,
+      "pairs": 250000,
+      "chromosome_alignment_records": 6711,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932340_1.fastq.gz": "6e15baa7bd9be8902ede88f0b3b15c1de3316c6faac14982a0190df2738c2985",
+        "SRR29932340_2.fastq.gz": "c4ee3d54210d9ccadf374dd05ab2bdaf240f4bf3734776640809f500dc2ff267"
+      },
+      "outputs": {
+        "t_data.ctab": "1e094860648659728d5b7fddcaa94f99637b3fadfd60ac2f505becd1a51dc72a",
+        "i_data.ctab": "c57f71b4af552fef4a86f53cff2b525e0b087cffbed40d9b843cd1092b623d10",
+        "e_data.ctab": "e05c56f865e922a87d3d86c4bc64ae9309b9a28430d2f54fe1a365e377949a03",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "478deafa76b075c54a98d156d36f7e3ffdea680d251cc2fb2fbd8c74106424fe",
+        "bce6f3648ac1c992f782a37e035cd9b86c2e1ce66400c59f75d1fb1e77e8e484"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 266187,
+        "reverse_mates": 233813,
+        "primary_mapped_records": 468143,
+        "regional_records": 6711,
+        "regional_sam_sha256": "12b03ab035a12105d9e40c52e1fabd0dc30f068094691aa31cb631b2061316f2",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414387",
+      "run": "SRR29932339",
+      "day": 10,
+      "replicate": 3,
+      "pairs": 250000,
+      "chromosome_alignment_records": 6994,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932339_1.fastq.gz": "ea0ca85dd3af241999d1bd0465e453c5b767e5a83d57c7dd548c94a91ddf16d1",
+        "SRR29932339_2.fastq.gz": "b42e93ac58668c03fc5d7df5ed587a724d1438ce034d85bb0d2e54df1cedf9af"
+      },
+      "outputs": {
+        "t_data.ctab": "92522dbaa27e9e7bf667a060167d477770225ba592b6da16caa27689cad1b175",
+        "i_data.ctab": "3bf1c5ced3cdd33318e0146d928c4d780172cca51075dfd86d3e1250b811fefb",
+        "e_data.ctab": "a5985796e837bc32ddf726709749c94fb43358b9d0285f90819d35127686174d",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "97a41b36f4dd65242d3bf89cb9499823a8507d80124316561070d1fea1f56bcb",
+        "a8dbca22f00cd9f2bea475665178c588dab36a13da197c3dc2db55d3f15031b0"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 266403,
+        "reverse_mates": 233597,
+        "primary_mapped_records": 467755,
+        "regional_records": 6994,
+        "regional_sam_sha256": "bb6ad74b4f088b4777a8fb5a2402d16d6ac713fc35864863ac2d61aafc9c44ce",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414388",
+      "run": "SRR29932338",
+      "day": 10,
+      "replicate": 4,
+      "pairs": 250000,
+      "chromosome_alignment_records": 7592,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932338_1.fastq.gz": "45eeab51287555b73a985e6dd360af1357b9d34bc457da7b27bc6f96c203074e",
+        "SRR29932338_2.fastq.gz": "f52a9df5f9552322cda48e65822155d4d7e578ebf333b6bbe63354b1b735d835"
+      },
+      "outputs": {
+        "t_data.ctab": "374ea12eda4f84aaaf7fdbe8b6d566a4c8fde35b846c7fd42ae4917a447cac04",
+        "i_data.ctab": "19630616734bab057f5daacfbf838e0484a3e477761138d389fcc7a64049601c",
+        "e_data.ctab": "081f6b284323affae8227bd3454587b59b436b40d11d3422a3a019ca37a02ab3",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "472dbb4f5b2efbf53a58d18d0599cf2f4a08d5adf8945a82670063cea7af010a",
+        "15b4216c5250e390665623385b48ec3430981f50610547f3ef02aaadaa24a2dc"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 266783,
+        "reverse_mates": 233217,
+        "primary_mapped_records": 467041,
+        "regional_records": 7592,
+        "regional_sam_sha256": "71d869cce9de355f3db297431d3be4a8c647b68e02016492e1a5c91ae88d6cbb",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414389",
+      "run": "SRR29932337",
+      "day": 20,
+      "replicate": 1,
+      "pairs": 250000,
+      "chromosome_alignment_records": 7788,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932337_1.fastq.gz": "1dbc2405f589f194255f59c0144f9474e2d2587cf0c68f26da07453330702b7c",
+        "SRR29932337_2.fastq.gz": "dd89cb223d0ef9431a8e77da752778100ed5475e5e51b9512cbc678cbc9eeb27"
+      },
+      "outputs": {
+        "t_data.ctab": "97fc79262e4cde9ecc22f9aa8c8c53074a59d701cdca9acd23e7fd8ef9f66ff3",
+        "i_data.ctab": "5ea658221141d4e1000cfac58a85a733fb4aae8e0b03cd519decc6c6fbf07635",
+        "e_data.ctab": "f6fe1f7e49c121cba808e2dc3f4841b28d9effb9e689a5b4b45374a87ee193b3",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "3277217527703d999b533e233ad8bef9f2cba9f60e3a8ebd1ff4af528a7ff350",
+        "f9796d2384308c19abd0c682acbe9a07a3f8a1c1f0ea55b26fd6f1def5dd06aa"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 265348,
+        "reverse_mates": 234652,
+        "primary_mapped_records": 469746,
+        "regional_records": 7788,
+        "regional_sam_sha256": "41cf5bec14c2de062765ebe1ee58a1b9e6fef813e2dacad96996eaaceff5a23f",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414390",
+      "run": "SRR29932336",
+      "day": 20,
+      "replicate": 2,
+      "pairs": 250000,
+      "chromosome_alignment_records": 8000,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932336_1.fastq.gz": "eae36d60d657f72a561cf8f41b5e79413c331080b2dcffe985c1b210a41f77e5",
+        "SRR29932336_2.fastq.gz": "53c893962f0c30bee97b3ae020c48d8392b117cd50b6c9d28ad5dc4c4caff79b"
+      },
+      "outputs": {
+        "t_data.ctab": "1637dcd1d0fa59b586c692e73ad8399c196bcf2d1accfc9f6ad050e844fd4d3d",
+        "i_data.ctab": "69093b136d35f83d79d78af5a1f7e05111c3275bfab4c2b0b5782d7513c1cb9d",
+        "e_data.ctab": "9816f2e2d35128c77927c29e3681b1d59d113b405ec054399d4129a86764fb8f",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "791c0331a6062f2fe24d90786e543f29ddf559b2d7435ff642d06e7fd1641da2",
+        "00f1a09ef31bf1132de50e159e3505613d8ec463b181e717a5b5fc74fa85fde9"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 264981,
+        "reverse_mates": 235019,
+        "primary_mapped_records": 470176,
+        "regional_records": 8000,
+        "regional_sam_sha256": "c81308c48694361e25983d8f09d65e5eef362998da8826cf549aa1b157678401",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414391",
+      "run": "SRR29932335",
+      "day": 20,
+      "replicate": 3,
+      "pairs": 250000,
+      "chromosome_alignment_records": 7598,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932335_1.fastq.gz": "a657eb7fad42246ab8b413eeaa5464715820c79ccfae36a6cbc739fcfcf040d0",
+        "SRR29932335_2.fastq.gz": "30c5ea6e43bc2b1ccfa9ff8d40648ae75459fd29e6cd4e38e0f09146c3eb0023"
+      },
+      "outputs": {
+        "t_data.ctab": "b4f4d212b2f946561dabd73fa0b261050fccc16ee0166459fd3e0bfff653791f",
+        "i_data.ctab": "83dc01e30e64518570e97fdd38289ec3f09122d66434820441068992112a7859",
+        "e_data.ctab": "d835ee7f129d986116b231ac12cfe03cc36e7c8df5e5a44f75b15bce2b2f8785",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "4b01c1a931b61d62006817a75e6486d1bfa31fbb070608f72447ccb0e0feed8a",
+        "dcdfd2482758c096121c16ae5c9ce59f50ea3e0715d5ff703db7e65ba3aaf16f"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 265802,
+        "reverse_mates": 234198,
+        "primary_mapped_records": 468860,
+        "regional_records": 7598,
+        "regional_sam_sha256": "91379261310fd4e488ade3b7def9652db076ab1350a82ce8ba468bad1147873f",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414392",
+      "run": "SRR29932334",
+      "day": 20,
+      "replicate": 4,
+      "pairs": 250000,
+      "chromosome_alignment_records": 7264,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932334_1.fastq.gz": "3219fccc15bffd1ce1986ff8472e4be6f8ad9e604255a0225162501a62239ac2",
+        "SRR29932334_2.fastq.gz": "92961d35f1b7782a5052ca1cd5eb54539b37e9038cd1b0897b90a4845f7750e0"
+      },
+      "outputs": {
+        "t_data.ctab": "327b4899e834dab770a85de8ceac94a2470549ae888dffafd4fa18077a2b2405",
+        "i_data.ctab": "7cf5d6367500df45c0ca2e54b40c370d04b297f4e12029c312b02fa7469dfc86",
+        "e_data.ctab": "5703cd770ca62d73a8dce9784c68db033b1cfb30181f450b75690cb2e3ad6860",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "d67f66c7cc5e5277871efbdb717ee8b1ee2498d40e7f1d5e2cff7cb1f3edca24",
+        "1b1cfb3ca111b876f88e9f0e11b4058c9b7d736521cacf035e82100b98520b1f"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 265530,
+        "reverse_mates": 234470,
+        "primary_mapped_records": 469233,
+        "regional_records": 7264,
+        "regional_sam_sha256": "34807ef8eae07dd035b16113787dcce35dc2b76c34018ec3f6473f486591d3e3",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414393",
+      "run": "SRR29932333",
+      "day": 26,
+      "replicate": 1,
+      "pairs": 250000,
+      "chromosome_alignment_records": 7594,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932333_1.fastq.gz": "b5ed74c35aa0fb1f87e04c7e3715bcae67cd6456b7c846aaadc16cb2db856d59",
+        "SRR29932333_2.fastq.gz": "1c3d2a7589fbc6b179e91abc38b132de92b1b2ff8a17dd3b637a808c2ac06c57"
+      },
+      "outputs": {
+        "t_data.ctab": "e22ed83272f9ddd0f04db29bc0221ac813b201da48e3bc096dce87244fb88d7f",
+        "i_data.ctab": "b03cc08813826952e514e91f87df1ab5d7f72be8b0f348ed066979cd60e21e48",
+        "e_data.ctab": "8a465bccbd9dc5d638dd4861d7ab36dfa3a239699a0e50c6a575a048b78f6b8c",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "3a7aa873999f9b24409f71dee6f52761ea980275843231d84bcfc18d8cc83ced",
+        "aeb76133b6e79c54adf256a2a603b96b6a2d1caf709dfbaeca195405e2f6164e"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 265720,
+        "reverse_mates": 234280,
+        "primary_mapped_records": 468844,
+        "regional_records": 7594,
+        "regional_sam_sha256": "111f52f61348a37ff02552a4981dde1cc82540f38dd314932bf51694fd9bca51",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414394",
+      "run": "SRR29932332",
+      "day": 26,
+      "replicate": 2,
+      "pairs": 250000,
+      "chromosome_alignment_records": 7318,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932332_1.fastq.gz": "0fe8be7072b908a517d92af33a9e6731b9f12c82414ab7a97abc3e220af7926d",
+        "SRR29932332_2.fastq.gz": "1ddfc2ebb594660b119d7415fc2a8d0781ceb5e29896be886d13b5c8fd82339a"
+      },
+      "outputs": {
+        "t_data.ctab": "d3711b78df6f6f6c1a47cc53754ba4af5ce47e6c047b8ab09c5944f7bded636d",
+        "i_data.ctab": "fe1a68f2eba2190b996ce7b3859bd992cc836337bb3d27317a6c000ac4f31c6e",
+        "e_data.ctab": "1ca24bbf49102a93ef9c204a3ff081a31226c1daee061fcf0d38ff1a5b726bf5",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "7a80994cb5cdce1e8f943637970125527236ef40315b6942c99160d64ff33c7c",
+        "49b22e1f21daab7cd228abd04a579a25cbb53be91382f72b4cfc094e65315bbd"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 264652,
+        "reverse_mates": 235348,
+        "primary_mapped_records": 470811,
+        "regional_records": 7318,
+        "regional_sam_sha256": "621e1d284bc6958c7d7ec57662898db48b61945cae65ae41c7acd91dc9e6d2b9",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414395",
+      "run": "SRR29932331",
+      "day": 26,
+      "replicate": 3,
+      "pairs": 250000,
+      "chromosome_alignment_records": 7286,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932331_1.fastq.gz": "a6e809d853dbdf557d8294c30394a0397a7ac676fa0ceb37caebcd8dc929faaa",
+        "SRR29932331_2.fastq.gz": "980da9f4304adb2ae3af5ef1a873a0d0c29dffdc26c2be25a233abec172b032a"
+      },
+      "outputs": {
+        "t_data.ctab": "2ddd74e37f1675d9c115904fec9e5413cb2c95c7a550dea935e80b37a723c998",
+        "i_data.ctab": "204ded6290ced38f831de590f7c6db2cdb380b903419ed2a42c6c2aa0a314844",
+        "e_data.ctab": "30980d0518c520c4c9f50161bcaafe845fc3e3dc723530314e5959be80e1b3ac",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "f4cf746f223ae9c27ff100bb0718c0c060813799d0b08ca960891f600e1480f9",
+        "4b29f6e2f553d08ee947efa190a66fd0869f7b11e13dcbe4ddf35e3831a3c1c0"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 267005,
+        "reverse_mates": 232995,
+        "primary_mapped_records": 466310,
+        "regional_records": 7286,
+        "regional_sam_sha256": "28a80ae6faf9dea37349e3998ee43af069418af0f554faef5a4d726309867e65",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    },
+    {
+      "sample": "GSM8414396",
+      "run": "SRR29932330",
+      "day": 26,
+      "replicate": 4,
+      "pairs": 250000,
+      "chromosome_alignment_records": 7028,
+      "selected_contig": "22",
+      "source_pairs": {
+        "SRR29932330_1.fastq.gz": "f5b26f50de287e911c7616dd8bbc44dbc162f2c9cdbb4cfe309eb6b89ba6fcad",
+        "SRR29932330_2.fastq.gz": "437cce1e3d5d72ae6fcc8643ad72f4f11d2976dc6a04968fd769dd9a5ec8e7cf"
+      },
+      "outputs": {
+        "t_data.ctab": "064ca9191becccc3d91ca39f5f6c9f27f22bdee225d213682698803c788a5c53",
+        "i_data.ctab": "d973446ca5d29b4c5d668f7f1dc16663a2c70caa3a10d041c261d5b00c11e4ea",
+        "e_data.ctab": "0b199f31535d4e28eb3971009960cbb3de49ea927924b55f13c4598cf1b61ba1",
+        "e2t.ctab": "8badd6dd526142e5edf4a83c35af2ceca8032e0129410f23c94c65fb529d52b6",
+        "i2t.ctab": "cdca90e6d48b800a8ea1b84659445e9e9794209c25b27cf96b1423cbd88ef538"
+      },
+      "uncompressed_mate_sha256": [
+        "632d6da18a85b7928111988f178ff97b0f17e67fc620a388aa654c7f64e8b0bf",
+        "99def150fdf57336ff5bc8b2599872780d61c4097cd3631a2d1485d493b47c9c"
+      ],
+      "provenance": {
+        "status": "PASS",
+        "primary_mates_verified": 500000,
+        "forward_mates": 266472,
+        "reverse_mates": 233528,
+        "primary_mapped_records": 467010,
+        "regional_records": 7028,
+        "regional_sam_sha256": "8f007434b4b89e3461947712b93c29ed4196152e319d0876caffda4660025f59",
+        "bam_program_commands_verified": true,
+        "stringtie_header_verified": true,
+        "recipe_source": "verified-from-first-run-headers",
+        "reference_recipe_sha256": "87528624a5b95484f974e6f219fa93e66b14c0522912e6b820dfb70ea7b2417b"
+      }
+    }
+  ],
+  "alignment_records": 120738,
+  "r_versions": {
+    "2.36.0": [
+      "R version 4.6.2 (2026-10-29)",
+      "2.36.0",
+      "1.64.0"
+    ],
+    "2.46.0": [
+      "R version 4.6.2 (2026-10-29)",
+      "2.46.0",
+      "1.64.0"
+    ]
+  },
+  "modes": {
+    "gene.FPKM": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 1384,
+          "samples": 16,
+          "finite": 22144,
+          "missing": 0,
+          "max_abs": 4.9112713895738125e-11,
+          "max_scaled": 4.790754342465212e-15,
+          "reference_sha256": "dd88b0ecafa532c821d5f9f36fed1c7fd81e27b32714b299dfb6ec6df79b0b69"
+        },
+        "2.46.0": {
+          "rows": 1384,
+          "samples": 16,
+          "finite": 22144,
+          "missing": 0,
+          "max_abs": 4.9112713895738125e-11,
+          "max_scaled": 4.790754342465212e-15,
+          "reference_sha256": "dd88b0ecafa532c821d5f9f36fed1c7fd81e27b32714b299dfb6ec6df79b0b69"
+        }
+      },
+      "positive_values": 4797,
+      "matrix_sha256": "05c9445452937b38b59d2273bba648e54870c44936544294a94cb43e2088ff82",
+      "original_adapter_comparisons": {
+        "2.36.0": {
+          "rows": 1384,
+          "samples": 16,
+          "finite": 22144,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "dd88b0ecafa532c821d5f9f36fed1c7fd81e27b32714b299dfb6ec6df79b0b69"
+        },
+        "2.46.0": {
+          "rows": 1384,
+          "samples": 16,
+          "finite": 22144,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "dd88b0ecafa532c821d5f9f36fed1c7fd81e27b32714b299dfb6ec6df79b0b69"
+        }
+      }
+    },
+    "transcript.FPKM": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 4910,
+          "samples": 16,
+          "finite": 78560,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "6587808afe527142a63f37ca39e2c275e007151594b68b9ea14d509bc08838e9"
+        },
+        "2.46.0": {
+          "rows": 4910,
+          "samples": 16,
+          "finite": 78560,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "6587808afe527142a63f37ca39e2c275e007151594b68b9ea14d509bc08838e9"
+        }
+      },
+      "positive_values": 8028,
+      "matrix_sha256": "fb225e03e4f855ff8a50837eed3b16c0d7bff47a089ee337a41bfb874525833d",
+      "original_adapter_comparisons": {
+        "2.36.0": {
+          "rows": 4910,
+          "samples": 16,
+          "finite": 78560,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "6587808afe527142a63f37ca39e2c275e007151594b68b9ea14d509bc08838e9"
+        },
+        "2.46.0": {
+          "rows": 4910,
+          "samples": 16,
+          "finite": 78560,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "6587808afe527142a63f37ca39e2c275e007151594b68b9ea14d509bc08838e9"
+        }
+      }
+    },
+    "transcript.cov": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 4910,
+          "samples": 16,
+          "finite": 78560,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "cd4cafac8523dbf9b137ae0f6fef3cfbabdf23d6bc7ceda841e566e49c187886"
+        },
+        "2.46.0": {
+          "rows": 4910,
+          "samples": 16,
+          "finite": 78560,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "cd4cafac8523dbf9b137ae0f6fef3cfbabdf23d6bc7ceda841e566e49c187886"
+        }
+      },
+      "positive_values": 8028,
+      "matrix_sha256": "4ce31c9cc4aad46879e0dc65ba0cae34ebba8477942332ef94ba3160bd75bfd9"
+    },
+    "exon.rcount": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "7da7a21287b3d23249b7d3bee964c897c84188cc1a1cbad58fda09ac9a5632ae"
+        },
+        "2.46.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "7da7a21287b3d23249b7d3bee964c897c84188cc1a1cbad58fda09ac9a5632ae"
+        }
+      },
+      "positive_values": 51152,
+      "matrix_sha256": "24189f1e91aa0b7f52a63573d42ba83a5383c918507652ded515df29cc84d5f5"
+    },
+    "exon.ucount": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "cada483e8f4754b860f71ea57f84ffc97ce1f030fbe4545de3100551c3a2c191"
+        },
+        "2.46.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "cada483e8f4754b860f71ea57f84ffc97ce1f030fbe4545de3100551c3a2c191"
+        }
+      },
+      "positive_values": 50723,
+      "matrix_sha256": "1db5e248447846f641fd6235eaf58c6427c014eec22f3c0f375ff4334f90f51e"
+    },
+    "exon.mrcount": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "7c653375ad81007805c033619431998b99c9afaf322e4d30239c8e305e649e90"
+        },
+        "2.46.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "7c653375ad81007805c033619431998b99c9afaf322e4d30239c8e305e649e90"
+        }
+      },
+      "positive_values": 51152,
+      "matrix_sha256": "7d3e409c3b115284f105e5d15d6ccae8fb52a886c2811143c1aba2b147ce78bb"
+    },
+    "exon.cov": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "f4b2f4c5fe962440d542661c8766e9d6c2d134985cc0c77af5f2d1b00c75d48a"
+        },
+        "2.46.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "f4b2f4c5fe962440d542661c8766e9d6c2d134985cc0c77af5f2d1b00c75d48a"
+        }
+      },
+      "positive_values": 59282,
+      "matrix_sha256": "ec42e5deac5f7be02f6fb4146e567ff7742adc0f19cca4c5065c1e8504bf2838"
+    },
+    "exon.cov_sd": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "6a591027f38cb55ad3b868433f4e632bbdd5e28c17aa25a59aab9538c933531c"
+        },
+        "2.46.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "6a591027f38cb55ad3b868433f4e632bbdd5e28c17aa25a59aab9538c933531c"
+        }
+      },
+      "positive_values": 55451,
+      "matrix_sha256": "799390ba4fdb21a71e1619d4762478bda674186520135588f9fa52ec04440278"
+    },
+    "exon.mcov": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "dff25aa69b00471a5f278b98aeffac158cf63aa9ae6e961ea419e8c61129080e"
+        },
+        "2.46.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "dff25aa69b00471a5f278b98aeffac158cf63aa9ae6e961ea419e8c61129080e"
+        }
+      },
+      "positive_values": 59004,
+      "matrix_sha256": "dc7768c61c8d2e15927d5993f0fa2e79f7a1bf8ec386cde9b9e0866efe9a8e13"
+    },
+    "exon.mcov_sd": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "7bd79a312add2c3a0574b70064d4e3145e82ab031d7e338baccf3a5a8cf314fd"
+        },
+        "2.46.0": {
+          "rows": 13594,
+          "samples": 16,
+          "finite": 217504,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "7bd79a312add2c3a0574b70064d4e3145e82ab031d7e338baccf3a5a8cf314fd"
+        }
+      },
+      "positive_values": 55469,
+      "matrix_sha256": "bfb9f0be35510c1bfdaf9a52f4fa333d70534a352b7274ab10e76b997a6c6e37"
+    },
+    "intron.rcount": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 8077,
+          "samples": 16,
+          "finite": 129232,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "9788169b5a27b4cb9368dc8587e9099d9de7582b3579de47c69e68de1e587033"
+        },
+        "2.46.0": {
+          "rows": 8077,
+          "samples": 16,
+          "finite": 129232,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "9788169b5a27b4cb9368dc8587e9099d9de7582b3579de47c69e68de1e587033"
+        }
+      },
+      "positive_values": 15435,
+      "matrix_sha256": "8920b6853c93f8e952e66e86567746980c0ff10ae8d3abe33a7864219249f685"
+    },
+    "intron.ucount": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 8077,
+          "samples": 16,
+          "finite": 129232,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "ee42cbe3397e10cabdf9a85be2ec8318fc3a53cdaef3e325cf41fc3f414a9aa3"
+        },
+        "2.46.0": {
+          "rows": 8077,
+          "samples": 16,
+          "finite": 129232,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "ee42cbe3397e10cabdf9a85be2ec8318fc3a53cdaef3e325cf41fc3f414a9aa3"
+        }
+      },
+      "positive_values": 15348,
+      "matrix_sha256": "9d257060d54b8ec443660d4b5c9628e6feb99d3c5f8b93c2494608df49ded991"
+    },
+    "intron.mrcount": {
+      "comparisons": {
+        "2.36.0": {
+          "rows": 8077,
+          "samples": 16,
+          "finite": 129232,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "ea9d193fd8fd5656543507028ef152bfe5889500d04656c5eebe488849688bde"
+        },
+        "2.46.0": {
+          "rows": 8077,
+          "samples": 16,
+          "finite": 129232,
+          "missing": 0,
+          "max_abs": 0.0,
+          "max_scaled": 0.0,
+          "reference_sha256": "ea9d193fd8fd5656543507028ef152bfe5889500d04656c5eebe488849688bde"
+        }
+      },
+      "positive_values": 15435,
+      "matrix_sha256": "5bb46e9f3f494bee4372406d0543e619521f37dbd5b36a20661d6338418dd887"
+    }
+  },
+  "matrix_values_per_R_version": 2089488
+}
