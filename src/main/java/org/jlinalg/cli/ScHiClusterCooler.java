@@ -104,6 +104,21 @@ final class ScHiClusterCooler {
                 throw new IOException("Cooler bin coordinates disagree with fixed width at "+chrom.name()+":"+lo);
         }
     }
+    /** Subset a per-bin numeric annotation on precisely the selected chromosome. */
+    double[] binAnnotation(Chromosome chrom, String name) throws IOException {
+        if (!name.matches("[A-Za-z0-9_.-]+")) throw new IOException("Invalid Cooler bin annotation name: " + name);
+        var column = data("bins/" + name);
+        requireLength(column, totalBins);
+        Object vector = slice(column, chrom.startBin(), chrom.bins());
+        double[] values = new double[chrom.bins()];
+        for (int i = 0; i < values.length; i++) {
+            if (!(Array.get(vector, i) instanceof Number number))
+                throw new IOException("Expected numeric Cooler bins/" + name);
+            values[i] = number.doubleValue();
+        }
+        return values;
+    }
+
     Pixels cis(Chromosome chrom) throws IOException {
         verifyBins(chrom);
         Object index=slice(offsets,chrom.startBin(),chrom.bins()+1);

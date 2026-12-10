@@ -503,6 +503,8 @@ public final class JLinAlgCli {
             return SeabornCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bwa-meth"))
             return BwaMethCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("peakachu"))
+            return PeakachuCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("mendelian-randomization"))
             return MendelianRandomizationCli.run(Arrays.copyOfRange(arguments,1,arguments.length),output,errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ggplot2"))
@@ -1065,6 +1067,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar seaborn --help
               java -jar omicsmatic-<version>.jar bwa-meth --help
               java -jar omicsmatic-<version>.jar gwas-sumstats-harmoniser --help
+              java -jar omicsmatic-<version>.jar peakachu --help
               java -jar omicsmatic-<version>.jar mendelian-randomization --help
               java -jar omicsmatic-<version>.jar ggplot2 --help
               java -jar omicsmatic-<version>.jar temr --help
