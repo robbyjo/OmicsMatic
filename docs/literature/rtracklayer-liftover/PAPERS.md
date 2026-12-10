@@ -1,0 +1,49 @@
+# BLUEPRINT sQTL coordinate conversion in P201
+
+P201 used Bioconductor’s **liftOver workflow 1.26.0** to bring BLUEPRINT coordinates from hg19 to hg38 before comparing splicing associations with GTEx v8 and the Indonesian cohort. Reference 54 names `rtracklayer::liftOver`. The authors report a 250 kb window around the gene transcription start site for the two European datasets. For Indonesian discovery they describe 250 kb around the intron cluster. These two distance definitions can select different rows. [P201 Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/) · [Native range command](NATIVE.md) · [Original R command](ORIGINAL.md)
+
+## What the authors released
+
+The sharing script starts with a local `blueprint_wp10_qtl_query_result_subset.tsv`. It strips the Ensembl version suffix, removes missing gene IDs, rsIDs and P values, and joins on the combined gene ID and rsID. It calls `dmetar::se.from.p` using 198 to derive a BLUEPRINT standard error. The paper reports 197 participants. The script fills missing effects with zero and missing standard errors with ten, takes the first duplicate effect key and samples 500,000 rows with seed 12345. The Methods describe a 40% random subset. The Indonesian input is a filename string in the released script. No coordinate conversion call, original query export, chain, allele-orientation rule, transcript-event crosswalk or fitted mashr object appeared in the pinned tree. These gaps prevent recovery of the exact three-cohort fitting matrix. [Authors’ sharing script, lines 24–109](https://gitlab.svi.edu.au/igr-lab/indo_splicing/-/blob/035c9cf8c55bca4aa09152ff713eb2a54125b7df/scripts/analysis_code/sQTL_mapping/mashR_sharing.R#L24) · [Code and figure audit](STUDY-PUBLICATION.json)
+
+The Indonesian tables contain 234,137 permutation rows (S4) and 3,054,649 nominal rows (S5). Both Figshare downloads match their corresponding journal ZIP member byte for byte. The identifiers retain R row names. Phenotype IDs encode a splice interval and cluster, while `var_id`, `var_chr`, `var_from` and `var_to` describe the variant. The published tables do not give its REF/ALT pair. The original Chen et al. archive contains separate monocyte, neutrophil and T-cell PSI summary files, each with variant alleles, rsID, phenotype ID, P value, effect and standard error. P201 describes BLUEPRINT as a European blood dataset. The archive lets readers keep these three source cell types distinct. [Table S4](https://doi.org/10.26188/25770246.v1) · [Table S5](https://doi.org/10.26188/25770249.v1) · [Chen et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5119954/) · [Public BLUEPRINT PSI tables and field definitions](https://ftp.ebi.ac.uk/pub/databases/blueprint/blueprint_Epivar/qtl_as/QTL_RESULTS/)
+
+## Cross-study coordinate check
+
+Every row of each original BLUEPRINT splicing release was read. The panel includes every allele/rsID record on chromosome 22, regardless of representation in Indonesia, and every genome-wide BLUEPRINT record whose rsID occurred at a recorded locus in either S4 or S5. Each distinct hg19 position was mapped once. Source alleles, distinct rsIDs and association multiplicities by cell type were retained in a separate crosswalk. A second panel maps the entire source reference-allele span of non-SNV records with unambiguous nucleotide strings. Coordinates are 1-based, closed, and use the archived UCSC hg19-to-hg38 chain. A plus input strand exposes reverse-chain orientation. Original input and hit order, including all unmapped rows, are checked against both editions with zero numerical tolerance. [Panel definitions](STUDY-DATA.json) · [Complete comparisons](STUDY-QUALIFICATION.json)
+
+| Published Indonesian markers | Distinct rsIDs | Observed in BLUEPRINT | Exact GRCh38 coordinates | Unmapped | Discordant |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Table S4 | 163,782 | 117,931 | 117,856 | 72 | 3 |
+| Table S5 | 969,228 | 684,989 | 684,470 | 510 | 9 |
+| Union | 1,051,230 | 743,398 | 742,846 | 542 | 10 |
+| Table S7 positions with an S4/S5 rsID | 3,516 | 2,642 | 2,639 | 3 | 0 |
+
+Across the original cell types, 28,710,031 of 110,673,717 association rows qualified for the panel. They represent 793,025 distinct positions, including all 62,809 source allele records on chromosome 22. All five engines yielded identical ordered files. Of the point queries, 792,275 mapped once (791,989 forward and 286 reverse), 750 were unmapped, and none mapped more than once. All 786 non-SNV REF spans had one mapped piece; 12 lost part of their source width. At each of the ten discordant rsIDs, both datasets report a unique locus on the same chromosome. None differ by a single base or match the unconverted source coordinate. The GRCh38 reference agrees with the original BLUEPRINT ALT at 3,046 mapped SNVs, including 58 on reversed chains. [Exact discordant rows](STUDY-DISCORDANT.tsv) · [All result classes and checksums](STUDY-QUALIFICATION.json)
+
+S4 contains 1,315 rows without a mapped variant coordinate, and 1,957 rows lack an rsID. S5 has no absent coordinates and two rows without an rsID. The phenotype start equals the start encoded in the intron ID plus one for all 3,288,786 rows across both tables. Variant positions in the coordinate check use the separate `var_from` and `var_to` columns; applying the phenotype offset to those columns would introduce an error.
+
+The separate GRCh38 reference check compares sequence at the mapped interval with the BLUEPRINT REF and ALT, reverse-complementing on reverse-chain hits. For non-SNVs, the REF comparison requires one complete mapped REF span. This tests assembly sequence agreement. Identifying the Indonesian effect allele requires additional information. The chromosome-22 TSS sensitivity uses the stable gene from the original BLUEPRINT PSI label and a unique strand-aware Ensembl 110 gene-start coordinate. The filter retains 154,860 of 647,936 monocyte associations, 109,832 of 444,068 neutrophil associations and 250,609 of 1,071,314 T-cell associations. All input rows are accounted for, including absent annotations, missing lifts, discordant chromosomes and distances outside the inclusive window. [TSS results](STUDY-TSS.json) · [Public references and restore commands](STUDY-REFERENCES.json)
+
+## What can be checked in the publication
+
+Figure 2B’s seven disjoint sGene counts total 4,550. Indonesia alone contributes 1,008, GTEx alone 1,320 and BLUEPRINT alone 889. The pair-only intersections are 432 for Indonesia–GTEx, 207 for Indonesia–BLUEPRINT and 364 for GTEx–BLUEPRINT. All three share 330. Those regions imply cohort totals of 1,977, 2,446 and 1,790 respectively. Figure 2C displays a heat map without printed pairwise values. Matching each symmetric cell colour against the published scale gives approximately 0.91 for BLUEPRINT–GTEx, 0.73 for BLUEPRINT–Indonesia and 0.70 for GTEx–Indonesia. The display supports about two decimal places, with the lightest cell at the lower edge of the scale. [Figure 2C digitization](STUDY-FIGURE-SHARING.json) The main text reports 312 Indonesia-specific SNP–sGene pairs from mashr. Their row-level posterior results are unavailable in the deposited package. [Figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/#fig2) · [Source figure audit](STUDY-PUBLICATION.json)
+
+Table S7 contains 3,516 published positions with local-ancestry regression results. A strict R² > 0.7 yields the nine variants in Figure 2E. Their target cells contain 18 gene mentions, 11 distinct variant–gene pairs and ten distinct gene IDs across the nine rows. The Figure 2 caption states 11 sGenes. Separately, the paper’s introduction reports 6,405 cis-sQTLs and 4,199 distinct SNPs affecting 2,423 genes. The Results report 6,077, 3,658 and 1,977 at FDR 0.01. For S4 within 250 kb, a direct threshold of 0.01 on the stored beta-corrected P column gives 6,683 rows and 3,949 distinct variant IDs. Applying Benjamini–Hochberg to those same within-window values gives 3,519 and 2,034. These are explicit sensitivities, and the authors’ final significance implementation remains unresolved. [Threshold calculations](STUDY-PERMUTATION-CHECK.json) [Printed article and supplement](https://doi.org/10.1016/j.ajhg.2024.09.004) · [Table checks](STUDY-DATA.json)
+
+## Reproduce the check
+
+From the repository root, set `STAGE` to a new private directory, `JAR` to the qualified distribution, and `R162` and `R172` to Rscript executables loading rtracklayer 1.62.0 and 1.72.0. The older library is a Bioconductor 3.18 comparator compatible with workflow 1.26.0. The exact rtracklayer build, R session, filter choices and chain bytes used by P201 were unreported. Restore the original sources following the reference manifest, then run the following commands. [Generation-addressed references](STUDY-REFERENCES.json) · [Original runtime setup](ORIGINAL.md)
+
+```bash
+D=tools/literature/rtracklayer_liftover
+gzip -dc "$STAGE/hg19ToHg38.over.chain.gz" > "$STAGE/hg19ToHg38.over.chain"
+python3 "$D/study_prepare.py" "$STAGE/raw" "$STAGE/panel"
+python3 "$D/study_run.py" --stage "$STAGE" --out "$STAGE/qualified" --jar "$JAR" \
+  --jar-sha256 65b4eb8cfc544b4acb162b273ff24650d749bebf79e74d238e5e5156cc6e60c2 \
+  --r162 "$R162" --r172 "$R172"
+python3 "$D/study_compare.py" --stage "$STAGE" --qualified "$STAGE/qualified" --out "$STAGE/STUDY-QUALIFICATION.json"
+python3 "$D/study_tss.py" --stage "$STAGE" --qualified "$STAGE/qualified" --out "$STAGE/STUDY-TSS.json"
+```
+
+The corpus screening checked all 250 frozen main texts and identified 34 with a coordinate-conversion or rtracklayer term in their body paragraphs. P201 names the versioned R workflow. P094 names rtracklayer for a different coordinate-conversion use already indexed under that package. P032 uses rtracklayer for track I/O, and P019/P120 name MungeSumstats. Generic mentions and external UCSC and Picard tools have separate provenance. [Paper and citation audit](STUDY-SOURCE-ROLES.json)

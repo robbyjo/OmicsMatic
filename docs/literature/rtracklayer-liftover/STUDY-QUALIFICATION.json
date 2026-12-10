@@ -1,0 +1,695 @@
+{
+  "status": "PASS",
+  "jar_sha256": "65b4eb8cfc544b4acb162b273ff24650d749bebf79e74d238e5e5156cc6e60c2",
+  "rtracklayer_versions": [
+    "1.62.0",
+    "1.72.0"
+  ],
+  "paper_workflow_version": "1.26.0",
+  "cases": {
+    "points": {
+      "inputs": 793025,
+      "hits": 792275,
+      "unmapped": 750,
+      "single_hit": 792275,
+      "multiple_hit": 0,
+      "inputs_by_number_of_mapping_blocks": {
+        "0": 750,
+        "1": 792275
+      },
+      "strand_of_hits": {
+        "+": 791989,
+        "-": 286
+      },
+      "all_ordered_fields_and_all_zero_hit_inputs_exact": true,
+      "output_sha256": {
+        "counts.tsv": {
+          "direct162": "473b97a09505e8068677fd7c4cb1aa0aadef7967dab4d54cec68e024bc58d6fb",
+          "direct172": "473b97a09505e8068677fd7c4cb1aa0aadef7967dab4d54cec68e024bc58d6fb",
+          "packaged162": "473b97a09505e8068677fd7c4cb1aa0aadef7967dab4d54cec68e024bc58d6fb",
+          "packaged172": "473b97a09505e8068677fd7c4cb1aa0aadef7967dab4d54cec68e024bc58d6fb",
+          "native": "473b97a09505e8068677fd7c4cb1aa0aadef7967dab4d54cec68e024bc58d6fb"
+        },
+        "ranges.tsv": {
+          "direct162": "4dbd03af566c72119d00169d1163cb0dbd4071f132508e685ddb6286705b6841",
+          "direct172": "4dbd03af566c72119d00169d1163cb0dbd4071f132508e685ddb6286705b6841",
+          "packaged162": "4dbd03af566c72119d00169d1163cb0dbd4071f132508e685ddb6286705b6841",
+          "packaged172": "4dbd03af566c72119d00169d1163cb0dbd4071f132508e685ddb6286705b6841",
+          "native": "4dbd03af566c72119d00169d1163cb0dbd4071f132508e685ddb6286705b6841"
+        }
+      }
+    },
+    "allele-spans": {
+      "inputs": 786,
+      "hits": 786,
+      "unmapped": 0,
+      "single_hit": 786,
+      "multiple_hit": 0,
+      "inputs_by_number_of_mapping_blocks": {
+        "1": 786
+      },
+      "strand_of_hits": {
+        "-": 2,
+        "+": 784
+      },
+      "all_ordered_fields_and_all_zero_hit_inputs_exact": true,
+      "output_sha256": {
+        "counts.tsv": {
+          "direct162": "fedba49590a11e6196ad6ac31ef4230896228701773cabf549cf04977ab43028",
+          "direct172": "fedba49590a11e6196ad6ac31ef4230896228701773cabf549cf04977ab43028",
+          "packaged162": "fedba49590a11e6196ad6ac31ef4230896228701773cabf549cf04977ab43028",
+          "packaged172": "fedba49590a11e6196ad6ac31ef4230896228701773cabf549cf04977ab43028",
+          "native": "fedba49590a11e6196ad6ac31ef4230896228701773cabf549cf04977ab43028"
+        },
+        "ranges.tsv": {
+          "direct162": "1a63774492bac90460afdc1aaee8a41266c3870305d7b858f050b89a26e86edc",
+          "direct172": "1a63774492bac90460afdc1aaee8a41266c3870305d7b858f050b89a26e86edc",
+          "packaged162": "1a63774492bac90460afdc1aaee8a41266c3870305d7b858f050b89a26e86edc",
+          "packaged172": "1a63774492bac90460afdc1aaee8a41266c3870305d7b858f050b89a26e86edc",
+          "native": "1a63774492bac90460afdc1aaee8a41266c3870305d7b858f050b89a26e86edc"
+        }
+      }
+    }
+  },
+  "association_counts": {
+    "mono_selected_associations": 9368965,
+    "neut_selected_associations": 7525419,
+    "tcel_selected_associations": 11815647,
+    "chr22_source_allele_records": 62809
+  },
+  "GRCh38_reference_allele_check": {
+    "SNV": {
+      "forward_REF_match": 788217,
+      "forward_ALT_match": 2988,
+      "unmapped": 750,
+      "reverse_REF_match": 226,
+      "reverse_ALT_match": 58
+    },
+    "non_SNV": {
+      "reverse_REF_match": 2,
+      "forward_REF_match": 772,
+      "incomplete_reference_span": 12
+    }
+  },
+  "coordinate_crosscheck": {
+    "S4": {
+      "counts": {
+        "target_rsids": 163782,
+        "observed_in_BLUEPRINT": 117931,
+        "records_with_multiple_target_loci": 0,
+        "records_with_multiple_source_loci": 0,
+        "exact_target_position": 117856,
+        "not_observed_in_BLUEPRINT": 45851,
+        "unmapped": 72,
+        "discordant_containing_non_SNV": 0,
+        "discordant_same_chromosome": 3,
+        "discordant_one_base_on_same_chromosome": 0,
+        "discordant_source_coordinates_match_as_if_unlifted": 0,
+        "discordant_target_position": 3,
+        "ambiguous_source_or_target_position": 0,
+        "multiple_chain_hits": 0
+      },
+      "first_examples": {
+        "unmapped": [
+          {
+            "rsid": "rs10104869",
+            "hg19_source": [
+              [
+                "chr8",
+                143730365
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr8",
+                142648981,
+                142648981
+              ]
+            ]
+          },
+          {
+            "rsid": "rs10132532",
+            "hg19_source": [
+              [
+                "chr14",
+                22779852
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr14",
+                22311433,
+                22311433
+              ]
+            ]
+          },
+          {
+            "rsid": "rs10271914",
+            "hg19_source": [
+              [
+                "chr7",
+                142192818
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr7",
+                142439145,
+                142439145
+              ]
+            ]
+          },
+          {
+            "rsid": "rs10276363",
+            "hg19_source": [
+              [
+                "chr7",
+                142191647
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr7",
+                142440316,
+                142440316
+              ]
+            ]
+          }
+        ],
+        "discordant_target_position": [
+          {
+            "rsid": "rs4648606",
+            "hg19_source": [
+              [
+                "chr1",
+                1584192
+              ]
+            ],
+            "mapped_hg38": [
+              [
+                "chr1",
+                1715983,
+                1715983
+              ]
+            ],
+            "published_hg38": [
+              [
+                "chr1",
+                1648826,
+                1648826
+              ]
+            ]
+          },
+          {
+            "rsid": "rs62008114",
+            "hg19_source": [
+              [
+                "chr15",
+                22804640
+              ]
+            ],
+            "mapped_hg38": [
+              [
+                "chr15",
+                23068428,
+                23068428
+              ]
+            ],
+            "published_hg38": [
+              [
+                "chr15",
+                22710982,
+                22710982
+              ]
+            ]
+          },
+          {
+            "rsid": "rs62401580",
+            "hg19_source": [
+              [
+                "chr6",
+                57348149
+              ]
+            ],
+            "mapped_hg38": [
+              [
+                "chr6",
+                60376314,
+                60376314
+              ]
+            ],
+            "published_hg38": [
+              [
+                "chr6",
+                57483352,
+                57483352
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "S5": {
+      "counts": {
+        "target_rsids": 969228,
+        "observed_in_BLUEPRINT": 684989,
+        "records_with_multiple_target_loci": 0,
+        "records_with_multiple_source_loci": 0,
+        "exact_target_position": 684470,
+        "not_observed_in_BLUEPRINT": 284239,
+        "unmapped": 510,
+        "discordant_containing_non_SNV": 0,
+        "discordant_same_chromosome": 9,
+        "discordant_one_base_on_same_chromosome": 0,
+        "discordant_source_coordinates_match_as_if_unlifted": 0,
+        "discordant_target_position": 9,
+        "ambiguous_source_or_target_position": 0,
+        "multiple_chain_hits": 0
+      },
+      "first_examples": {
+        "unmapped": [
+          {
+            "rsid": "rs1000319",
+            "hg19_source": [
+              [
+                "chr19",
+                55046364
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr19",
+                54535145,
+                54535145
+              ]
+            ]
+          },
+          {
+            "rsid": "rs1000320",
+            "hg19_source": [
+              [
+                "chr19",
+                55046380
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr19",
+                54535161,
+                54535161
+              ]
+            ]
+          },
+          {
+            "rsid": "rs10047037",
+            "hg19_source": [
+              [
+                "chr1",
+                12803557
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr1",
+                12743609,
+                12743609
+              ]
+            ]
+          },
+          {
+            "rsid": "rs10047965",
+            "hg19_source": [
+              [
+                "chr14",
+                22078416
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr14",
+                21610259,
+                21610259
+              ]
+            ]
+          }
+        ],
+        "discordant_target_position": [
+          {
+            "rsid": "rs10129255",
+            "hg19_source": [
+              [
+                "chr14",
+                107176213
+              ]
+            ],
+            "mapped_hg38": [
+              [
+                "chr14",
+                106767970,
+                106767970
+              ]
+            ],
+            "published_hg38": [
+              [
+                "chr14",
+                106720965,
+                106720965
+              ]
+            ]
+          },
+          {
+            "rsid": "rs10129319",
+            "hg19_source": [
+              [
+                "chr14",
+                107176239
+              ]
+            ],
+            "mapped_hg38": [
+              [
+                "chr14",
+                106767996,
+                106767996
+              ]
+            ],
+            "published_hg38": [
+              [
+                "chr14",
+                106720991,
+                106720991
+              ]
+            ]
+          },
+          {
+            "rsid": "rs10129407",
+            "hg19_source": [
+              [
+                "chr14",
+                107176199
+              ]
+            ],
+            "mapped_hg38": [
+              [
+                "chr14",
+                106767956,
+                106767956
+              ]
+            ],
+            "published_hg38": [
+              [
+                "chr14",
+                106720951,
+                106720951
+              ]
+            ]
+          },
+          {
+            "rsid": "rs113327554",
+            "hg19_source": [
+              [
+                "chr6",
+                57552087
+              ]
+            ],
+            "mapped_hg38": [
+              [
+                "chr6",
+                60584340,
+                60584340
+              ]
+            ],
+            "published_hg38": [
+              [
+                "chr6",
+                57684969,
+                57684969
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "union": {
+      "counts": {
+        "target_rsids": 1051230,
+        "observed_in_BLUEPRINT": 743398,
+        "records_with_multiple_target_loci": 0,
+        "records_with_multiple_source_loci": 0,
+        "exact_target_position": 742846,
+        "not_observed_in_BLUEPRINT": 307832,
+        "unmapped": 542,
+        "discordant_containing_non_SNV": 0,
+        "discordant_same_chromosome": 10,
+        "discordant_one_base_on_same_chromosome": 0,
+        "discordant_source_coordinates_match_as_if_unlifted": 0,
+        "discordant_target_position": 10,
+        "ambiguous_source_or_target_position": 0,
+        "multiple_chain_hits": 0
+      },
+      "first_examples": {
+        "unmapped": [
+          {
+            "rsid": "rs10104869",
+            "hg19_source": [
+              [
+                "chr8",
+                143730365
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr8",
+                142648981,
+                142648981
+              ]
+            ]
+          },
+          {
+            "rsid": "rs10132532",
+            "hg19_source": [
+              [
+                "chr14",
+                22779852
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr14",
+                22311433,
+                22311433
+              ]
+            ]
+          },
+          {
+            "rsid": "rs10271914",
+            "hg19_source": [
+              [
+                "chr7",
+                142192818
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr7",
+                142439145,
+                142439145
+              ]
+            ]
+          },
+          {
+            "rsid": "rs10276363",
+            "hg19_source": [
+              [
+                "chr7",
+                142191647
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr7",
+                142440316,
+                142440316
+              ]
+            ]
+          }
+        ],
+        "discordant_target_position": [
+          {
+            "rsid": "rs4648606",
+            "hg19_source": [
+              [
+                "chr1",
+                1584192
+              ]
+            ],
+            "mapped_hg38": [
+              [
+                "chr1",
+                1715983,
+                1715983
+              ]
+            ],
+            "published_hg38": [
+              [
+                "chr1",
+                1648826,
+                1648826
+              ]
+            ]
+          },
+          {
+            "rsid": "rs62008114",
+            "hg19_source": [
+              [
+                "chr15",
+                22804640
+              ]
+            ],
+            "mapped_hg38": [
+              [
+                "chr15",
+                23068428,
+                23068428
+              ]
+            ],
+            "published_hg38": [
+              [
+                "chr15",
+                22710982,
+                22710982
+              ]
+            ]
+          },
+          {
+            "rsid": "rs62401580",
+            "hg19_source": [
+              [
+                "chr6",
+                57348149
+              ]
+            ],
+            "mapped_hg38": [
+              [
+                "chr6",
+                60376314,
+                60376314
+              ]
+            ],
+            "published_hg38": [
+              [
+                "chr6",
+                57483352,
+                57483352
+              ]
+            ]
+          },
+          {
+            "rsid": "rs10129255",
+            "hg19_source": [
+              [
+                "chr14",
+                107176213
+              ]
+            ],
+            "mapped_hg38": [
+              [
+                "chr14",
+                106767970,
+                106767970
+              ]
+            ],
+            "published_hg38": [
+              [
+                "chr14",
+                106720965,
+                106720965
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "S7_positions_with_S4_or_S5_rsid": {
+      "counts": {
+        "target_rsids": 3516,
+        "not_observed_in_BLUEPRINT": 874,
+        "observed_in_BLUEPRINT": 2642,
+        "records_with_multiple_target_loci": 0,
+        "records_with_multiple_source_loci": 0,
+        "exact_target_position": 2639,
+        "unmapped": 3,
+        "ambiguous_source_or_target_position": 0,
+        "multiple_chain_hits": 0,
+        "discordant_target_position": 0
+      },
+      "first_examples": {
+        "unmapped": [
+          {
+            "rsid": "rs4970862",
+            "hg19_source": [
+              [
+                "chr1",
+                145421477
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr1",
+                146013529,
+                146013529
+              ]
+            ]
+          },
+          {
+            "rsid": "rs6669494",
+            "hg19_source": [
+              [
+                "chr1",
+                145428332
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr1",
+                146006703,
+                146006703
+              ]
+            ]
+          },
+          {
+            "rsid": "rs72608588",
+            "hg19_source": [
+              [
+                "chr7",
+                72217100
+              ]
+            ],
+            "mapped_hg38": [],
+            "published_hg38": [
+              [
+                "chr7",
+                72752126,
+                72752126
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "tolerance": "Exact chromosome and both integer endpoints, with ordered hit rank and multiplicity retained. Discordance with public external coordinates is reported and does not determine engine qualification."
+}
