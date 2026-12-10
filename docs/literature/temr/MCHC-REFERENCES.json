@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "scope": "Public aggregate GWAS source rows and public 1000 Genomes reference subsets for the MCHC benchmark",
+  "object": "gs://fhs-data/joehanes/omicsmatic/references/temr/mchc-hypertension-v1/public-gwas-and-1kg.zip#1796865993745101",
+  "generation": "1796865993745101",
+  "bytes": 75428751,
+  "sha256": "5d5dd7a1f9b47b931cb5dd6d93eadc38faf478ce953ba59805216190d533cd22",
+  "crc32c": "iMtBvA==",
+  "complete_exact_generation_readback": true,
+  "source_receipts": [
+    "MCHC-PAN-EXPOSURE.json",
+    "MCHC-NEALE-EXPOSURE.json",
+    "MCHC-RELEASE-COMPARISON.json",
+    "MCHC-LD-PANELS.json"
+  ],
+  "members": {
+    "bbj-mchc.zip": {
+      "bytes": 63924816,
+      "sha256": "2e95868c7bbea2f677ae95d480fa85aec1746e3224a6685abd18015b70ce0f0d"
+    },
+    "hypertension/outcome-hits.tsv": {
+      "bytes": 14843120,
+      "sha256": "0106718900611da067565a3c77e62f45113684a2340e12194e937a3e82481398"
+    },
+    "hypertension/source.json": {
+      "bytes": 1028,
+      "sha256": "d08423b849a6f82ac6d1ebf9259bf0b551fee04ce9acb71329687c393ce540ec"
+    },
+    "ld/AFR.bed": {
+      "bytes": 4869447,
+      "sha256": "d7f45959cc9f95da91028de8f4600aad78c9195fb847e6bd2f7def316720ff32"
+    },
+    "ld/AFR.bim": {
+      "bytes": 968564,
+      "sha256": "03775fa97e1f7317b10730643701bb83ad1bd83a6054d4aeed530e70faf683fb"
+    },
+    "ld/AFR.fam": {
+      "bytes": 16525,
+      "sha256": "d1f72be622a7b74a497a106515ac0338a73c01c7aa293c577418cc027f6915ff"
+    },
+    "ld/AMR.bed": {
+      "bytes": 2552061,
+      "sha256": "7ea055fbf7dba6965456330f6bfe8ddc7d10285c20e15348943638f964e1d824"
+    },
+    "ld/AMR.bim": {
+      "bytes": 968564,
+      "sha256": "03775fa97e1f7317b10730643701bb83ad1bd83a6054d4aeed530e70faf683fb"
+    },
+    "ld/AMR.fam": {
+      "bytes": 8675,
+      "sha256": "6adf659e6a56bb6474b0acf5f503be9defa8cea4e39196c9bc50244f791d6dba"
+    },
+    "ld/EAS.bed": {
+      "bytes": 3696087,
+      "sha256": "880ca21afd80e54c0df6f2b4e265d0fa411317064faf2495eec5ddca3254f7b0"
+    },
+    "ld/EAS.bim": {
+      "bytes": 968564,
+      "sha256": "03775fa97e1f7317b10730643701bb83ad1bd83a6054d4aeed530e70faf683fb"
+    },
+    "ld/EAS.fam": {
+      "bytes": 12600,
+      "sha256": "3c576d4ae47d12926e3d753d69ea69f79ce1b9ddf22e1663d95b48cb55c24c8d"
+    },
+    "ld/EUR.bed": {
+      "bytes": 3696087,
+      "sha256": "b8a04406f2e9bf23dd52b24d90fabe30e4f1a5fa3067ca22c1419ec88af4229e"
+    },
+    "ld/EUR.bim": {
+      "bytes": 968564,
+      "sha256": "03775fa97e1f7317b10730643701bb83ad1bd83a6054d4aeed530e70faf683fb"
+    },
+    "ld/EUR.fam": {
+      "bytes": 12575,
+      "sha256": "1a25d5ec4dba807e049831290805ef04275be1c3dd3706a2e400ab901cec5cc6"
+    },
+    "ld/integrated_call_samples_v3.20130502.ALL.panel": {
+      "bytes": 55156,
+      "sha256": "b4023dc6ee2d62ee89c8d4d347db4d348e65518d66d346574cdae7a4bbd76858"
+    },
+    "ld/panel.json": {
+      "bytes": 15196,
+      "sha256": "65d6be5f5b7f22df8ebb34f8a5469429138becf0816a9ea59fe1bf0249f8c564"
+    },
+    "ld/selection.tsv": {
+      "bytes": 2000143,
+      "sha256": "aba6db7eeb8010ea8acf5daf8a5cd81331ff00246f4e2e2cddf3098375a1b36e"
+    },
+    "neale-verified/hits.tsv": {
+      "bytes": 2993019,
+      "sha256": "2d49d4d2c702c1c0c00125211ecc52f9acacd98cf14059b2906a531adbd9fd36"
+    },
+    "neale-verified/source.json": {
+      "bytes": 531,
+      "sha256": "0819011cefc451af1923a63a2b8ed9d764b879cd14a63dcc86f1479034113d08"
+    },
+    "pan/hits.tsv": {
+      "bytes": 12381109,
+      "sha256": "5e1d0171dc033adc45668d9d999ba2bf89c51f183a224dd5008540ce5f669d46"
+    },
+    "pan/source.json": {
+      "bytes": 517,
+      "sha256": "95b30625b3f4b2553fc1c2961c9736e2f1d0a5f49f162dcd1eef19d73123efa5"
+    }
+  },
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/temr/mchc-hypertension-v1/public-gwas-and-1kg.zip#1796865993745101",
+    "public-gwas-and-1kg.zip"
+  ],
+  "unpack": [
+    "python3",
+    "-m",
+    "zipfile",
+    "-e",
+    "public-gwas-and-1kg.zip",
+    "restored"
+  ]
+}

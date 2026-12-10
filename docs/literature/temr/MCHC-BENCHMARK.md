@@ -1,0 +1,40 @@
+# Mean corpuscular hemoglobin concentration and hypertension
+
+This benchmark uses measured Pan-UK Biobank GWAS associations from the East Asian, African, admixed American and European analysis groups. It tests TEMR’s numerical behavior and the effect of ancestry-specific instrument selection. The trait pair also appears in P177. The authors used several biobanks, including BBJ and Neale UKB. Table S9 row 68 lists four instruments for this pair. Table S12 row 72 reports an African-ancestry estimate of 1.58648931 (P = 0.228290567). The East Asian and Hispanic/Latino application tables have no row for this pair. The authors did not release the instrument identifiers, analysis matrices or exact target LD settings. The public PAGE files cited for Hispanic/Latino inputs include participants from multiple ancestry groups. [Study audit](PAPERS.md) · [Accession and sample groups](STUDY-PAGE-SOURCES.json)
+
+## Measured exposure and outcome inputs
+
+The Pan-UKB scans of MCHC (field 30060, inverse rank-normalized) and hypertension (phecode 401) each contained 28,987,534 variants. We joined on GRCh37 chromosome, position, reference and ALT allele. Pan-UKB reports the effect for the forward-strand ALT allele. The union of exposure associations with P < 5 × 10⁻⁸ in any of the four groups contained 31,447 rows. We removed four sex-chromosome rows, 893 rows with an incomplete set of population P-values and 600 rows with a low-confidence flag or an unavailable exposure estimate. That left 29,950 autosomal variants for ranking. The outcome contained all 31,447 union variants. We applied its high-confidence filter after instrument selection, separately for each selected set. [Pan-UKB file definitions](https://pan.ukbb.broadinstitute.org/docs/per-phenotype-files/index.html) · [Exposure scan](MCHC-PAN-EXPOSURE.json) · [Outcome and cross-release checks](MCHC-RELEASE-COMPARISON.json)
+
+We separately verified the two exposure releases named in P177. The Neale UKB scan contained 25,654 significant variants among 13,791,467 records, with 1,725 explicit undefined P-values. The BBJ archive contained 606,254 marginal association rows inside its fine-mapped regions, yielding 4,702 significant allelic variants. Of the Pan-UKB hits, 24,896 were also significant in Neale UKB, 1,896 in the BBJ release and 1,797 in both. These comparisons use allele-resolved variant identifiers. [Neale scan](MCHC-NEALE-EXPOSURE.json) · [BBJ release](https://humandbs.dbcls.jp/en/research/hum0197/v5)
+
+## Instrument ranking and LD
+
+An independent R calculation reproduced the ordering of all 29,950 combined scores. The largest absolute discrepancies were 5.33 × 10⁻¹⁴ in summed Z and 5.12 × 10⁻¹³ in −log₁₀(P). The 1000 Genomes Phase 3 reference contained 29,334 of the ranked variants. We used 504 East Asian, 661 African and 347 admixed American reference founders. The study did not specify its clumping window. We checked both 10 Mb and 250 kb. [Reference extraction by chromosome](MCHC-LD-PANELS.json) · [1000 Genomes Phase 3](https://www.internationalgenome.org/data-portal/data-collection/phase3/)
+
+| Target LD panel | Window | Java leads | PLINK 1.9 leads in common | PLINK 2 leads in common / total | Monomorphic in reference founders |
+|---|---:|---:|---:|---:|---:|
+| East Asian | 10 Mb | 1,334 | 1,334 | 1,331 / 1,332 | 1,000 |
+| East Asian | 250 kb | 1,461 | 1,461 | 1,457 / 1,460 | 1,000 |
+| African | 10 Mb | 414 | 414 | 403 / 407 | 27 |
+| African | 250 kb | 511 | 511 | 502 / 508 | 27 |
+| Admixed American | 10 Mb | 186 | 186 | 184 / 185 | 2 |
+| Admixed American | 250 kb | 284 | 284 | 281 / 282 | 2 |
+
+**Check reference allele counts before fitting.** Java and PLINK 1.9 retained identical index-variant sets in all six comparisons. A marker with only one observed allele in the target founders cannot support a pairwise LD estimate there. The independent check counted called founders and both alleles directly from the BED bytes, then repeated the 10 Mb fits using only polymorphic reference sites. PLINK 2 selected a slightly different set in every comparison. The receipt lists every differing identifier. [Complete clump comparison](MCHC-INSTRUMENT-COMPARISON.json)
+
+## Reproduce the benchmark
+
+The public reference bundle contains the original BBJ archive, published GWAS subsets and four population BED/BIM/FAM subsets. Restore the recorded object generation and verify its SHA-256 before unpacking. The bundle also contains the exact GWAS ranking input. Source receipts identify compressed release sizes, hashes, chromosome-specific Phase 3 URLs and index metadata. [Archive and restore commands](MCHC-REFERENCES.json)
+
+The commands below use scripts under `tools/literature/temr`. They show the East Asian 10 Mb comparison. Repeat with the other target panels and window sizes in the table. Use the verified original R environment for source-package comparisons. [Original TEMR installation](ORIGINAL.md)
+
+```sh
+Rscript mchc_ranks.R restored/ld/selection.tsv oracle.tsv
+python3 mchc_clump.py omicsmatic.jar restored/ld oracle.tsv sel-EAS-10000 EAS 10000
+python3 mchc_fit.py omicsmatic.jar restored/pan/hits.tsv restored/hypertension/outcome-hits.tsv \
+  sel-EAS-10000/java/instruments.tsv /path/to/Rscript /path/to/TEMR-library fit-EAS-10000
+Rscript mchc_paper_reference.R fit-EAS-10000/harmonized.tsv fit-EAS-10000/paper-reference.tsv
+```
+
+To regenerate the source subsets, run `mchc_scan.py` for `pan` and `neale`, then `mchc_outcome.py` with their hit files and the original BBJ archive. Run `mchc_ld.py` on the Pan-UKB hit file to rebuild the reference panels. The source paths, member identifiers and checksums are machine-readable in the receipts above.

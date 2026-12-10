@@ -1,0 +1,15 @@
+# Independent implementation of the combined P-value printed in the P177 application.
+args <- commandArgs(trailingOnly=TRUE)
+stopifnot(length(args)==2L)
+options(digits=17, scipen=0)
+tab <- read.delim(args[1],colClasses=c("character","integer","character",rep("numeric",4)),check.names=FALSE)
+pops <- c("EAS","AFR","AMR","EUR")
+stopifnot(identical(colnames(tab),c("chrom","pos","snp",pops)),!anyDuplicated(tab$snp))
+hit <- apply(tab[,pops],1,function(x) any(x > -log10(5e-8)))
+tab <- tab[hit & complete.cases(tab),]
+zs <- sapply(tab[,pops],function(s) qnorm(-s*log(10)-log(2),lower.tail=FALSE,log.p=TRUE))
+z <- rowSums(zs)
+lp <- -(log(2)+pnorm(z,lower.tail=FALSE,log.p=TRUE))/log(10)
+idx <- order(-z,tab$snp,method="radix")
+ref <- data.frame(ID=tab$snp[idx],P=seq_along(idx)/(length(idx)+1),combined_neglog10_p=lp[idx],sum_unsigned_z=z[idx])
+write.table(ref,args[2],sep="\t",col.names=TRUE,row.names=FALSE,quote=FALSE)
