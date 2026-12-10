@@ -101,6 +101,17 @@ class BigWigMergeCliTest {
         assertEquals("chr1\t2\t6\t93.75\n", Files.readString(out));
     }
 
+    @Test void genuineLibBigWigPaddedIndexAndEmptyMixedStepSection() throws Exception {
+        // pyBigWig fixedStep and variableStep on a 20-base chromosome. The R-tree end is 27.
+        Path input = Path.of(java.util.Objects.requireNonNull(getClass().getResource(
+            "/igv/bigwig/merge-mixed-padded.bw")).toURI());
+        Path list = dir.resolve("inputs"), out = dir.resolve("merged");
+        Files.writeString(list, input.toString());
+        assertEquals(0, call("--input-list", list, "--out", out), messages::toString);
+        assertEquals("c\t0\t2\t2\nc\t3\t5\t3\nc\t6\t8\t1\nc\t10\t12\t2\nc\t14\t16\t4\n",
+            Files.readString(out));
+    }
+
     @Test void incompatibleAssembliesAndExistingOutputArePreserved() throws Exception {
         Path a = track("a", 4), b = track("b", Map.of("chr1",52L));
         Path output = dir.resolve("result");

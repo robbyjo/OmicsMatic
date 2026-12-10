@@ -25,21 +25,24 @@ final class BigWigIndex {
         check(header.getInt() == 0x2468ace0, "Invalid BigWig R-tree signature");
         int fanout = reader.bounded(header.getInt(), 1, 65535);
         var blocks = new ArrayList<Block>();
-        visit(dataOffset, indexOffset, indexOffset + 48, fanout, 0, new HashSet<>(), blocks, maxNodes, maxBlocks);
+        visit(dataOffset, indexOffset, indexOffset + 48, fanout, 0, new HashSet<>(), blocks, maxNodes, maxBlocks, !useSmallIndexLimits);
         blocks.sort(Comparator.comparingLong(Block::start).thenComparingLong(Block::offset));
         long[] ends = new long[blocks.size()];
         for (int i = 0; i < blocks.size(); i++) ends[i] = Math.max(i == 0 ? 0 : ends[i-1], blocks.get(i).end);
         return new Index(blocks, ends);
     }
 
-    private void visit(long dataOffset, long indexOffset, long node, int fanout, int depth, Set<Long> seen, List<Block> blocks, long maxNodes, long maxBlocks) throws IOException {
+    private void visit(long dataOffset, long indexOffset, long node, int fanout, int depth, Set<Long> seen, List<Block> blocks, long maxNodes, long maxBlocks, boolean allowConservativeEnd) throws IOException {
         check(depth <= 64 && seen.size() < maxNodes && seen.add(node), "Cyclic or excessive BigWig index");
         ByteBuffer head = reader.bytes(node, 4);
         int leaf = head.get(0), count = Short.toUnsignedInt(head.getShort(2));
         check((leaf == 0 || leaf == 1) && count <= fanout, "Invalid BigWig index node");
         ByteBuffer rows = reader.bytes(node + 4, count * (leaf == 1 ? 32 : 24));
         for (int i = 0; i < count; i++) {
-            long start = position(rows), end = position(rows), offset = rows.getLong();
+            long start = position(rows, false);
+            // libBigWig can pad fixedStep R-tree ends past chromosome length. These are search hints.
+            long end = position(rows, allowConservativeEnd);
+            long offset = rows.getLong();
             check(start <= end, "Inverted BigWig block bounds");
             if (leaf == 1) {
                 long bytes = rows.getLong();
@@ -49,16 +52,16 @@ final class BigWigIndex {
                 blocks.add(new Block(start, end, offset, (int)bytes));
             } else {
                 check(offset >= indexOffset + 48, "Invalid BigWig index child");
-                visit(dataOffset, indexOffset, offset, fanout, depth + 1, seen, blocks, maxNodes, maxBlocks);
+                visit(dataOffset, indexOffset, offset, fanout, depth + 1, seen, blocks, maxNodes, maxBlocks, allowConservativeEnd);
             }
         }
     }
 
-    private long position(ByteBuffer bytes) throws IOException {
+    private long position(ByteBuffer bytes, boolean allowOverhang) throws IOException {
         int id = bytes.getInt();
         long pos = reader.u32(bytes);
         var chr = reader.chromosomes.get(id);
-        check(chr != null && pos <= chr.length(), "Invalid indexed chromosome or position");
+        check(chr != null && (allowOverhang || pos <= chr.length()), "Invalid indexed chromosome or position");
         return key(id, pos);
     }
 
