@@ -2,6 +2,10 @@
 
 P227 studied misexpression in human whole blood. Its Methods name AnnotationHub 2.18.0, BiocFileCache 1.10.2, BiocGenerics 0.32.0 and tximport 1.14.2 together with Salmon 1.1.0. Across the 250 frozen full texts, P227 was the sole paper naming the three annotation-support packages. The released scripts distinguish their roles. [Paper](https://doi.org/10.1016/j.ajhg.2024.06.017) · [Frozen source audit](STUDY-SOURCE-ROLES.json)
 
+The native guide covers hub queries and transcript mapping. The original runtime and supporting-package guides give the exact cache and method-dispatch checks. [Native annotation commands](NATIVE.md) · [Original AnnotationHub](ORIGINAL.md) · [BiocFileCache](BIOCFILECACHE.md) · [BiocGenerics](BIOCGENERICS.md)
+
+**If an older standalone JAR reports “No suitable driver found for jdbc:sqlite”, use the corrected packaged build listed with the final numerical comparison and rerun into a new output directory.** The failed attempt emitted no transcript map.
+
 ## From the Salmon output to three count matrices
 
 The workflow built a 31-mer Salmon index from a file named `Homo_sapiens.GRCh38.cdna.all.fa`. The filename identifies human GRCh38 cDNA; the FASTA release, exact index bytes and build log were unavailable. Salmon quantification used paired-end ISR libraries, sequence, GC and positional bias correction, variational Bayes optimization and 100 bootstraps. The STAR section separately specifies Ensembl 97. The transcript-import module explicitly requests **Ensembl 99**. [Nextflow entry point](https://github.com/wtsi-hgi/nextflow-pipelines/blob/04760d1318da98db22bd5c0717ed61da56d08d1c/pipelines/rna_seq.nf) · [Salmon module](https://github.com/wtsi-hgi/nextflow-pipelines/blob/04760d1318da98db22bd5c0717ed61da56d08d1c/modules/rna_seq/salmon.nf)
@@ -29,7 +33,9 @@ We used the three prespecified K562 controls labeled Neg, RFP and GFP from GSE20
 | Authors’ literal Ensembl 99 versioned map | 220,626 | 7,671 | 62,612 |
 | Separate stable-ID sensitivity | 227,137 | 1,160 | 63,776 |
 
-The original R stable-ID sensitivity uses its own unversioned map with `ignoreTxVersion=TRUE`. Combining that unversioned map with the untouched versioned quantifications and the default exact matching raised tximport’s genuine zero-overlap error. This is an intentional diagnostic. The authors’ literal versioned map succeeds. The control libraries have zero estimated counts for the ten ROPN1B transcripts. They support whole-transcriptome import validation; the nonzero testis comparison comes from the public GTEx aggregate source. The figure, controls and proportions do not identify carrier status in these other samples.
+The separate native stable-ID export selects the EnsDb field `tx_id`. Its entire table is checked against R and against stripping the suffix from the versioned native output. The original R stable-ID sensitivity uses its own unversioned map with `ignoreTxVersion=TRUE`. Combining that unversioned map with the untouched versioned quantifications and the default exact matching raised tximport’s genuine zero-overlap error. This is an intentional diagnostic. The authors’ literal versioned map succeeds. The control libraries have zero estimated counts for the ten ROPN1B transcripts. They support whole-transcriptome import validation; the nonzero testis comparison comes from the public GTEx aggregate source. The figure, controls and proportions do not identify carrier status in these other samples.
+
+The corrected JAR (`81378b82c60a4f5d200a41e77aa098b4c85ae259d99b4b5b3748ad420f88e59a`) matched the historical R transcript-to-gene map byte for byte. We checked 3,181,689 matrix cells in the three original modes and 1,147,968 more in the two stable-ID sensitivities. All feature sets and sample columns matched. Across the 4,329,657 abundance, count and effective-length values, the maximum absolute difference was 5.31 × 10⁻¹⁰ and the maximum absolute difference scaled by `max(1, |R value|)` was 1.28 × 10⁻¹⁴. The reported unmapped transcripts and handling of inferential replicates remain visible in the import warnings. [Final comparison](STUDY-QUALIFICATION.json)
 
 ## Reproduce the comparison
 

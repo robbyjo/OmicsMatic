@@ -38,3 +38,5 @@ The study selected columns 9 and 7 from the DataFrame returned by `ensembldb::tr
 - A repeated transcript identifier or missing gene assignment causes a failed mapping and identifies the input issue. The transaction publishes a status and diagnostic before any partial scientific tables can reach the output. An unrestored input produces SKIP3.
 
 `query-original` and `fetch-original` run the upstream R operations. The separate BiocFileCache commands inspect cached paths. Quantification import and gene-level aggregation run through the existing transcript importer. [AnnotationHub 2.18.0](https://bioconductor.org/packages/3.10/bioc/html/AnnotationHub.html) · [ensembldb](https://bioconductor.org/packages/3.10/bioc/html/ensembldb.html)
+
+The independent comparison covers the historical catalog’s 48,092 visible accessions, all 16 exported metadata fields, the effective snapshot and the prior day, missing assembly labels, both 250,641-row transcript ID conventions, and repeated or unmatched input IDs. [Native comparison](NATIVE-QUALIFICATION.json) · [Original resource fingerprints and restore commands](ORIGINAL-REFERENCES.json)

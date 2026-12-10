@@ -52,8 +52,12 @@ def audit(refs,database):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ("refs","ensdb","direct","package","jar","out"):p.add_argument("--"+n,type=Path,required=True)
+    p.add_argument("--superseded-map-run",type=Path)
     a=p.parse_args();qcs,expected=audit(a.refs,a.ensdb);cases={}
     assert digest(a.direct/"literal-map.tsv")==digest(a.package/"map/author-tx2gene.tsv")
+    stable_sha=digest(a.direct/"stable-map.tsv")
+    if stable_sha!=digest(a.package/"stable-map/tx2gene.tsv") or stable_sha!=digest(a.package/"map/stable-tx2gene.tsv"):
+        raise ValueError("Native stable-ID export or stripped-map comparator diverged from original")
     failure=(a.direct/"mismatch.txt").read_text()
     if "None of the transcripts in the quantification files are present" not in failure:raise ValueError("Original mismatch control failed")
     for mode in MODES:
@@ -73,9 +77,16 @@ def main():
                 max_abs=biggest,max_scaled=rel,independent_count_sum_max_scaled=agg if field=="counts" and mode in ("gene-exact","gene-stable") else None)
         cases[mode]=result
     output=dict(status="PASS",jar_sha256=digest(a.jar),ensdb_sha256=digest(a.ensdb),historical_versions=(a.direct/"versions.txt").read_text().splitlines(),
-                literal_map_sha256=digest(a.direct/"literal-map.tsv"),case_count=len(cases),cases=cases,quantifications=qcs,
+                literal_map_sha256=digest(a.direct/"literal-map.tsv"),stable_map_sha256=stable_sha,case_count=len(cases),cases=cases,quantifications=qcs,
                 matrix_cells=sum(t["cells"] for v in cases.values() for t in v.values()),relative_tolerance=1e-9,
                 unversioned_map_with_exact_input_error=failure.strip().split("Example IDs")[0].strip())
+    if a.superseded_map_run:
+        failed=json.loads((a.superseded_map_run/"analysis-status.json").read_bytes())
+        warning=(a.superseded_map_run/"WARNINGS.md").read_text()
+        if failed!={"status":"failed","exit_code":2} or "No suitable driver found for jdbc:sqlite:" not in warning:
+            raise ValueError("Unrecognized prior failure")
+        output["superseded_attempt"]=dict(jar_sha256="7c698123309cdd03b47aace4457b05d0cb1e50ace74aa957e3136d505c0840ab",
+            route="annotationhub tx2gene",status=failed["status"],exit_code=2,cause="Shaded JAR did not register SQLite JDBC; no mapping product was produced.")
     with a.out.open("x") as f:json.dump(output,f,indent=2);f.write("\n")
 
 if __name__=="__main__":main()
