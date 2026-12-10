@@ -30,6 +30,8 @@ python3 tools/literature/annotationhub/runtime_install.py --micromamba /path/to/
 
 This recreates the explicit Linux x86-64 R 3.6.3 environment, checks six original source archives, installs them into a private library, and verifies package loads plus a genuine cache lookup. For an existing compatible R 3.6 environment use installer option `--rscript /path/to/Rscript`. Use `--sources DIR` to install from the six files restored using the reference manifest. The compatible dependencies include dplyr 0.8.5 and dbplyr 1.4.4. A tested dplyr 1.0.6/dbplyr 2.1.1 pairing permitted loading the original packages but failed during the historical `filter_` database lookup.
 
+The original DESCRIPTION files specify Artistic-2.0 for AnnotationHub, BiocFileCache and BiocGenerics, GPL (>=2) for tximport, and MIT with the bundled license file for dplyr and dbplyr. The catalog identifies Ensembl as the annotation data provider.
+
 The command defaults to AnnotationHub 2.18.0. For an installed 4.2.0 environment select `--version 4.2.0` and its own R/library paths. You can also set `ANNOTATIONHUB_RSCRIPT` and `ANNOTATIONHUB_R_LIBRARY`. To restore offline access, retain or regenerate the original BiocFileCache database, search index and resource payloads. Selecting an earlier snapshot in 2.18.0 rebuilds its shared local index. A later offline lookup can therefore return zero matches even with the resource present. Reopen the default snapshot online before returning offline. The raw catalog alone supports the project's native catalog reader. Original online query and fetch regenerate the content of the local R cache. [Source and reference restoration](ORIGINAL-REFERENCES.json)
 
 ## Warnings and recovery
