@@ -9,6 +9,9 @@ final class MoscoverCli {
     private MoscoverCli() {}
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        // These project-wide switches need no further work in a transaction-only command.
+        args = Arrays.stream(args).filter(arg -> !arg.equals("--no-config") && !arg.equals("--no-log"))
+                .toArray(String[]::new);
         if (args.length == 0 || Set.of("help", "-h", "--help").contains(args[0])) {
             out.print("""
                     MosCoverY estimates mosaic loss of chromosome Y from human exome coverage.

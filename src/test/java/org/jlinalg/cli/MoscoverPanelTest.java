@@ -86,5 +86,6 @@ class MoscoverPanelTest {
                 "--reference", fasta.toString(), "--out", skipped.toString()));
         assertTrue(Files.readString(skipped.resolve("WARNINGS.md")).contains("FASTA index"));
         assertFalse(Files.exists(skipped.resolve("groups.bed")));
+        assertEquals(0, run("select-targets", "--help", "--no-config", "--no-log"));
     }
 }
