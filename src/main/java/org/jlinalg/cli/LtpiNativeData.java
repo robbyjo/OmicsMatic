@@ -85,6 +85,12 @@ final class LtpiNativeData {
     static double[][] prepare(double[][] matrix, String kind, List<String> warnings) {
         var eig = new EigenDecomposition(new Array2DRowRealMatrix(matrix));
         double[] w = eig.getRealEigenvalues();
+        if (repeated(w) && coupledRepetition(matrix)) {
+            warnings.add("The " + kind + " covariance has a repeated eigenvalue within a correlated block. "
+                    + "Native scores use an orthogonal symmetric eigenbasis. LTPI 1.0's general eigensolver "
+                    + "can return a nonorthogonal basis and materially different scores. "
+                    + "Use ltpi quantitative-original with the same inputs for that historical numerical behavior.");
+        }
         boolean changed = false;
         for (int i = 0; i < w.length; i++) {
             if (w[i] < 0) {
@@ -96,6 +102,44 @@ final class LtpiNativeData {
         warnings.add("Applied the source's 1e-9 replacement for negative eigenvalues in the " + kind + " covariance.");
         RealMatrix v = eig.getV();
         return v.multiply(MatrixUtils.createRealDiagonalMatrix(w)).multiply(v.transpose()).getData();
+    }
+
+    private static boolean repeated(double[] spectrum) {
+        if (spectrum.length < 2) return false;
+        double[] sorted = spectrum.clone();
+        Arrays.sort(sorted);
+        double scale = Math.max(Math.abs(sorted[0]),Math.abs(sorted[sorted.length-1]));
+        double tolerance = 16 * sorted.length * Math.ulp(scale);
+        for (int i = 1; i < sorted.length; i++)
+            if (sorted[i]-sorted[i-1] <= tolerance) return true;
+        return false;
+    }
+
+    private static boolean coupledRepetition(double[][] matrix) {
+        // Equal eigenvalues in independent one-dimensional blocks are ordinary for the default diagonal E.
+        int n = matrix.length;
+        boolean[] seen = new boolean[n];
+        for (int start = 0; start < n; start++) {
+            if (seen[start]) continue;
+            var connected = new ArrayList<Integer>();
+            connected.add(start);
+            seen[start] = true;
+            for (int i = 0; i < connected.size(); i++) {
+                int row = connected.get(i);
+                for (int j = 0; j < n; j++) {
+                    if (!seen[j] && matrix[row][j] != 0) {
+                        connected.add(j);
+                        seen[j] = true;
+                    }
+                }
+            }
+            if (connected.size() < 2) continue;
+            if (connected.size() == n) return true;
+            int[] indices = connected.stream().mapToInt(Integer::intValue).toArray();
+            RealMatrix block = new Array2DRowRealMatrix(matrix,false).getSubMatrix(indices,indices);
+            if (repeated(new EigenDecomposition(block).getRealEigenvalues())) return true;
+        }
+        return false;
     }
 
     static String id(String id, String label) throws IOException {

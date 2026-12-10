@@ -50,7 +50,7 @@ def main():
         assert all(suite.get(key) == "0" for key in ("failures", "errors", "skipped"))
         groups[suite.get("name")] = int(suite.get("tests"))
     assert groups == {"org.jlinalg.cli.LtpiOriginalCliTest": 3, "org.jlinalg.cli.LtpiRankCliTest": 3,
-                      "org.jlinalg.cli.LtpiNativeCliTest": 4}
+                      "org.jlinalg.cli.LtpiNativeCliTest": 5}
     def run(*parts):
         return subprocess.run([args.java, "-jar", str(jar), *parts], capture_output=True, text=True,
                               encoding="utf-8", errors="replace")

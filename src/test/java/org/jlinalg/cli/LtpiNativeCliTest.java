@@ -75,4 +75,16 @@ class LtpiNativeCliTest {
         assertEquals(0,run("select","--gencov",g.toString(),"--pi","TA","--Q","2","--out",dir.resolve("limited").toString()));
         assertEquals(List.of("TA","C"),Files.readAllLines(dir.resolve("limited/selected_traits.txt")));
     }
+
+    @Test void repeatedEigenvaluesInCorrelatedBlocksAreReported() {
+        double[][] equicorrelated = {{.4,.04,.04},{.04,.4,.04},{.04,.04,.4}};
+        var warnings = new ArrayList<String>();
+        double[][] prepared = LtpiNativeData.prepare(equicorrelated,"genetic",warnings);
+        assertArrayEquals(equicorrelated[0],prepared[0],1e-12);
+        assertTrue(warnings.stream().anyMatch(w -> w.contains("nonorthogonal") && w.contains("quantitative-original")));
+        warnings.clear();
+        LtpiNativeData.prepare(new double[][]{{.4,.02,0,0},{.02,.4,0,0},{0,0,.4,.02},{0,0,.02,.4}},
+                "genetic",warnings);
+        assertTrue(warnings.isEmpty());
+    }
 }
