@@ -1,3 +1,17 @@
+# Trans-ethnic Mendelian randomization of biomarkers and disease
+
+250 papers · 596 named tools · 403 validated families (153 native, 250 upstream) · 3,026 of 3,026 uses reviewed · 172 missing labels.
+
+Native Java ranks exposure associations by P177's sum of unsigned normal quantiles before target-specific LD clumping. The conditional estimator supports the published equations and the original 0.1.0 package convention. Its adapter runs the original R optimizer. All 29,950 measured exposure ranks agreed with R and all six target LD selections matched PLINK 1.9. At 10 Mb, 1,000 of 1,334 EAS leads were monomorphic in the reference founders. On nine harmonized human-data panels, all 27 paper-equation target estimates matched independent R within 4.30e-14 for beta. The authors' final SNP lists for their reported biomarker analyses remain unavailable.
+
+**Warnings and required actions**
+
+Harmonize the SNP grid, alleles, and trait units across all populations. Explicitly choose paper or package-0.1.0. Provide the target LD panel, genome build and clumping window for selection. Review founder calls and allele counts in reference-qc.tsv, especially where target LD is uninformative. Inspect WARNINGS.md for an undefined Egger test, rho rounding or rank deficiency, original optimizer failure or a literal zero P-value. Restore missing data or the original R installation for SKIP3. Correct inconsistent inputs for FAIL2 and rerun in a new directory.
+
+[Command and comparison results](../../literature/temr/NATIVE.md)
+
+---
+
 # Skeletal-muscle cis-eQTL meta-analysis and conditional signal isolation
 
 250 papers · 596 named tools · 402 validated families (152 native, 250 upstream) · 3,026 of 3,026 uses reviewed · 173 missing labels.
@@ -4197,7 +4211,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | SUPPA2 | 1 | native-subset-validated | SUPPA2 quantifies alternative splicing from transcript annotations and abundances. Java generates strict and variable-boundary event definitions, creates Salmon expression matrices and estimates event or transcript PSI. The original 2.3 and 2.4 workflows also run differential splicing and event clustering. |
 | sylph | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | SysVI | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
-| TEMR | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
+| TEMR | 1 | native-subset-validated | Native Java ranks exposure associations by P177's sum of unsigned normal quantiles before target-specific LD clumping. The conditional estimator supports the published equations and the original 0.1.0 package convention. Its adapter runs the original R optimizer. |
 | tidygraph | 1 | missing | P100 calls as_tbl_graph on an attributed igraph before plotting. A qualified tidygraph conversion awaits implementation. |
 | TISSUE | 1 | native-subset-validated | TISSUE estimates uncertainty in spatial gene predictions from held-out measured genes and a spatial neighbor graph. Java supports SpaGE cross-fitting, graph construction, calibration, prediction intervals, multiple-imputation t-tests, held-out coverage and P009 concordance. The original command invokes the selected Python source. |
 | TPMCalculator | 1 | native-subset-validated | Project availability: native Java GTF/BAM read assignment and TPM workflow using the explicit original0.0.4 GNU64 comparison profile; original executable prints0.0.3. The author version, options, exact GTF and output selection are unknown. Project controls are not recovered author settings. All original counting/model quirks, missing/present-zero state, nonfinite values, float bridge TPM and six-digit tables are retained. Complete input capture, all32 state fields, raw IEEE bits, conditions, implementation/dependency identities and worker streams are recorded. Saved verification freshly recomputes captured GTF/BAM with the matching recorded implementation; it does not need original file locations. SKIP3 skips unavailable/forbidden prerequisites; FAIL2 admits no complete result, including recording failure after a native return. Only final COMPLETED.json with operation run and result_admitted true admits an analysis. No original quantification program or installer is invoked. HTSJDK5.0.0 transports BAM using explicitly selected JDK decompression. No whole-tool, biological-accuracy or paper-reproduction claim is made. |
