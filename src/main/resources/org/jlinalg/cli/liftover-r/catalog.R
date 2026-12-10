@@ -9,6 +9,10 @@ for (p in names(required)) {
     if (as.character(packageVersion(p)) != required[[p]]) skip(paste("Expected",p,required[[p]],"and found",packageVersion(p)))
 }
 suppressPackageStartupMessages(library(liftOver))
+# GenomeInfoDb 1.38 points at a retired UCSC hostname. Its public mirror option
+# preserves the upstream sequence-name mapping and supports a local reference mirror.
+options(UCSC.goldenPath.url=Sys.getenv("LIFTOVER_UCSC_GOLDENPATH",
+                                    "https://hgdownload.soe.ucsc.edu/goldenPath"))
 write_tsv <- function(x,path) write.table(x,file=path,sep="\t",quote=TRUE,row.names=FALSE,na="NA",qmethod="double")
 main <- function() {
     if (nzchar(args[[1L]])) {

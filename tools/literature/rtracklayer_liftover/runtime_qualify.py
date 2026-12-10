@@ -85,7 +85,7 @@ def main():
             break
         if line and not line.startswith("#"):
             chrom,_,ft,start,end,score,strand,_,annotation=line.split("\t")
-            human.append([ft,chrom,start,end,"*" if strand=="." else strand,annotation,score])
+            human.append([ft,chrom,start,end,"*" if strand in {".","?"} else strand,annotation,score])
     cases={"edge-default":(BASE,ch,"_",False),"edge-all-gzip":(BASE,ch,"none",True),
            "literal-period":(BASE,ch,".",False),"query-heavy-order":(BASE*7,ch,"none",False),
            "header-only":([],ch,"_",False),"all-unmapped":([BASE[-1]],ch,"_",False),

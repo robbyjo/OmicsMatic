@@ -3,6 +3,10 @@
 args <- commandArgs(trailingOnly=TRUE)
 stopifnot(length(args)%in%c(2,3))
 suppressPackageStartupMessages(library(liftOver))
+# GenomeInfoDb 1.38 points at a retired UCSC hostname. Its public mirror option
+# preserves the upstream sequence-name mapping and supports a local reference mirror.
+options(UCSC.goldenPath.url=Sys.getenv("LIFTOVER_UCSC_GOLDENPATH",
+                                    "https://hgdownload.soe.ucsc.edu/goldenPath"))
 script <- file.path(args[1],"inst","doc","liftov.R")
 stopifnot(digest::digest(file=script,algo="sha256")=="f94c3b08a6d0ffaa9a79afc97efd26505f635d03c4990d636f6424cba7ef5713")
 e <- new.env(parent=.GlobalEnv)
