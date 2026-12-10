@@ -52,9 +52,13 @@ def get_ld(cache, rows):
         panel = response.read()
     populations = {r["sample"]: r["super_pop"] for r in csv.DictReader(io.StringIO(panel.decode()), delimiter="\t")}
     sample_ids = query(cache,"-H",VCF).splitlines()[-1].split("\t")[9:]
-    assert len(sample_ids) == len(set(sample_ids)) and set(sample_ids) == set(populations)
-    indexes = [i for i,s in enumerate(sample_ids,start=9) if populations[s] == "EUR"]
-    assert len(indexes) == 503
+    europeans = {s for s,pop in populations.items() if pop == "EUR"}
+    if len(set(sample_ids)) != len(sample_ids) or len(europeans) != 503 or not europeans.issubset(sample_ids):
+        raise ValueError("The GRCh38 panel does not uniquely contain all 503 Phase 3 EUR individuals")
+    indexes = [i for i,s in enumerate(sample_ids,start=9) if s in europeans]
+    membership = {"vcf_samples":len(sample_ids), "phase3_annotated_samples":len(populations),
+                  "vcf_only":len(set(sample_ids)-populations.keys()),
+                  "annotation_only":len(populations.keys()-set(sample_ids)), "included_EUR":len(indexes)}
     genotypes = []
     frequencies = {}
     for row in rows:
@@ -77,7 +81,7 @@ def get_ld(cache, rows):
     first,second = genotypes
     dosage_r = correlation([sum(p) for p in first],[sum(p) for p in second])
     hap_r = correlation([v for p in first for v in p],[v for p in second for v in p])
-    return dosage_r,hap_r,frequencies,hashlib.sha256(panel).hexdigest()
+    return dosage_r,hap_r,frequencies,hashlib.sha256(panel).hexdigest(),membership
 
 
 def main():
@@ -125,7 +129,7 @@ def main():
         aligned.append((r["rsid"],r["allele"],r["other"],beta,se,sign*float(v["beta"]),float(v["sebeta"])))
     assert {r["gene"] for r in matched} == {"APOC3"} and len(matched) == 2
     ids = [r["rsid"] for r in matched]
-    dosage,hap,phase_freq,panel_sha = get_ld(cache,matched)
+    dosage,hap,phase_freq,panel_sha,membership = get_ld(cache,matched)
     assert all(abs(phase_freq[r["rsid"]]-float(r["frequency"])) <= 0.12 for r in matched)
     write(out/"instruments.tsv",FIELDS,aligned)
     write(out/"signed-ld.tsv",["variant_id",*ids],[[ids[0],1,dosage],[ids[1],dosage,1]])
@@ -134,7 +138,7 @@ def main():
     assert len(reported) == 5 and len({r["Protein"] for r in reported}) == 3
     result = {"paper":"P239","reported":reported,"mvp_selected_variant_lookups":table(out/"mvp-lookup.tsv"),
               "candidate_signals":table(out/"candidates.tsv"),"finngen_exclusions":excluded,
-              "aligned_variants":ids,"finngen_frequencies":frequencies,"phase3_EUR_n":503,
+              "aligned_variants":ids,"finngen_frequencies":frequencies,"phase3_EUR_n":503,"sample_membership":membership,
               "phase3_frequencies":phase_freq,"dosage_r":dosage,"haplotype_r":hap,
               "passes_dosage_r_squared_0_01":dosage**2 < 0.01,"phase3_panel_sha256":panel_sha,
               "phase3_vcf":VCF,"phase3_sample_panel":SAMPLES,"source_workbooks":BOOKS,
