@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "script_sha256": "d3b3746c46918736f93aff6b79b7692b9efe02ceb0d8d036287f03d2ff197bf3",
+  "controls": {
+    "unavailable-private-installer": {
+      "exit_code": 3,
+      "action": "Use a writable supported Linux environment with the required commands and reference access.",
+      "reference_receipt_created": false,
+      "stderr": "SKIP3. Cannot prepare the private P223 reference: [WinError 2] The system cannot find the file specified. Use a writable directory on Ubuntu 24.04 amd64 with apt-get, dpkg-deb, curl and gcloud, then restore the documented GCS objects. The read analysis was skipped."
+    },
+    "damaged-source-package": {
+      "exit_code": 2,
+      "action": "Restore the checksum-matched Ubuntu package and reference inputs.",
+      "reference_receipt_created": false,
+      "stderr": "FAIL2. Invalid reference: Ubuntu package checksum mismatch: hisat2. Restore the matching Ubuntu package, genome index or GTF listed in P223-INDEX.json and retry."
+    }
+  }
+}

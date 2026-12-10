@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tarfile
 
 INDEX = "https://genome-idx.s3.amazonaws.com/hisat/grch38_genome.tar.gz"
@@ -88,4 +89,22 @@ def prepare(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, required=True)
-    prepare(parser.parse_args().directory.resolve())
+    args = parser.parse_args()
+    try:
+        prepare(args.directory.resolve())
+    except (PermissionError, FileNotFoundError) as exc:
+        print(f"SKIP3. Cannot prepare the private P223 reference: {exc}. "
+              "Use a writable directory on Ubuntu 24.04 amd64 with apt-get, dpkg-deb, curl and gcloud, "
+              "then restore the documented GCS objects. The read analysis was skipped.", file=sys.stderr)
+        raise SystemExit(3)
+    except subprocess.CalledProcessError as exc:
+        if exc.cmd[0] in ("apt-get", "dpkg-deb", "curl", "gcloud"):
+            print(f"SKIP3. Required setup command {exc.cmd[0]} exited {exc.returncode}. "
+                  "Check package availability, network access and reference-read permission, then rerun setup.",
+                  file=sys.stderr)
+            raise SystemExit(3)
+        print(f"FAIL2. Reference validation command failed: {exc}. Inspect the input index.", file=sys.stderr)
+        raise SystemExit(2)
+    except (ValueError, tarfile.TarError) as exc:
+        print(f"FAIL2. Invalid reference: {exc}. Restore the matching Ubuntu package, genome index or GTF listed in P223-INDEX.json and retry.", file=sys.stderr)
+        raise SystemExit(2)

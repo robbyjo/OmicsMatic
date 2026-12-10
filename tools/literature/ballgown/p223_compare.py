@@ -1,14 +1,13 @@
 """Compare Ballgown expression measurements for the deposited P223 reads with two R package releases."""
 import argparse
 import csv
-import gzip
-import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
 
 from native_qualify import MODES, metrics, sha
+from p223_input_provenance import recipe, recipe_id, verified_manifest, verify_bam
 
 
 def run(argv, log, env=None):
@@ -17,19 +16,21 @@ def run(argv, log, env=None):
 
 
 def qualify(stage, jar, libraries, output):
+    if not __debug__:
+        raise RuntimeError("Run without -O or PYTHONOPTIMIZE; the numerical comparator requires enabled assertions.")
     output.mkdir()
     inputs = json.loads((stage / "quant.json").read_text())
     if len(inputs) != 16 or any(r["pairs"] != 250_000 for r in inputs):
         raise ValueError("Require 250,000 paired spots in each of 16 public libraries")
     assay = stage / "samples.tsv"
-    for r in inputs:
-        for name, expected in r["outputs"].items():
-            if sha(stage / "quant" / r["run"] / name) != expected:
-                raise ValueError("StringTie table changed: " + name)
-        r["uncompressed_mate_sha256"] = []
-        for i in (1, 2):
-            with gzip.open(stage / "reads" / r["run"] / f"{r['run']}_{i}.fastq.gz", "rb") as stream:
-                r["uncompressed_mate_sha256"].append(hashlib.file_digest(stream, "sha256").hexdigest())
+    cohort = json.loads((stage / "samples.json").read_text())
+    verified_manifest(stage, cohort, inputs)
+    configuration = recipe(stage)
+    for c, r in zip(cohort, inputs, strict=True):
+        r["uncompressed_mate_sha256"], r["provenance"] = verify_bam(stage, c, r, configuration)
+    input_provenance = dict(ordered_manifest_verified=True, primary_mates_verified=sum(
+        r["provenance"]["primary_mates_verified"] for r in inputs), source_pairs=4_000_000, libraries=16,
+        reference_recipe_sha256=recipe_id(configuration), reference_recipe=configuration, all_regional_records_verified=True)
     versions = {}
     modes = {}
     script = Path(__file__).with_name("native_reference.R")
@@ -69,7 +70,7 @@ def qualify(stage, jar, libraries, output):
     body = dict(status="PASS", public_study="GSE272900", jar_sha256=sha(jar),
                 scope="First 250000 pairs per library. Whole-GRCh38 alignment and GENCODE v31 chromosome 22 quantification. "
                       "FPKM uses the chromosome-specific alignment input.",
-                study_differential_expression_reproduced=False, total_pairs=4_000_000, libraries=16, inputs=inputs,
+                input_provenance=input_provenance, study_differential_expression_reproduced=False, total_pairs=4_000_000, libraries=16, inputs=inputs,
                 alignment_records=sum(r["chromosome_alignment_records"] for r in inputs), r_versions=versions,
                 modes=modes, matrix_values_per_R_version=values)
     (output / "qualification.json").write_text(json.dumps(body, indent=2) + "\n")

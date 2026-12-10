@@ -12,7 +12,7 @@ import subprocess
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-PAIRS = 250_000
+from p223_input_provenance import PAIRS, check_receipt, recipe, recipe_id
 PROJECT = "PRJNA1139201"
 FIELDS = "run_accession,sample_alias,library_layout,read_count,base_count,experiment_title"
 
@@ -54,7 +54,9 @@ def get_reads(root, toolkit, row):
     url = f"https://sra-pub-run-odp.s3.amazonaws.com/sra/{run}/{run}"
     if receipt.exists():
         record = json.loads(receipt.read_text())
-        if record["pairs"] == PAIRS and all(digest(folder / f) == h for f, h in record["sha256"].items()):
+        expected_files = {f"{run}_{i}.fastq.gz" for i in (1, 2)}
+        if (record["metadata"] == row and record["source"] == url and set(record["sha256"]) == expected_files
+                and (record["first_spot"], record["last_spot"], record["pairs"]) == (1, PAIRS, PAIRS) and all(digest(folder / f) == h for f, h in record["sha256"].items())):
             return record
         raise ValueError("Previously acquired read files changed: " + run)
     with (folder / "download.log").open("wb") as log:
@@ -79,10 +81,14 @@ def get_reads(root, toolkit, row):
     return record
 
 
-def quantify(root, row):
+def quantify(root, row, configuration):
     run = row["run_accession"]
     reads = root / "reads" / run
     info = json.loads((reads / "pairs.json").read_text())
+    expected_mates = {f"{run}_{i}.fastq.gz" for i in (1, 2)}
+    if (info["metadata"] != row or info["source"] != f"https://sra-pub-run-odp.s3.amazonaws.com/sra/{run}/{run}"
+            or set(info["sha256"]) != expected_mates or (info["first_spot"], info["last_spot"], info["pairs"]) != (1, PAIRS, PAIRS)):
+        raise ValueError("Incorrect source FASTQ acquisition receipt for " + run)
     for file, expected in info["sha256"].items():
         if digest(reads / file) != expected:
             raise ValueError("FASTQ checksum mismatch: " + file)
@@ -95,35 +101,34 @@ def quantify(root, row):
     status = sample / "quant.json"
     if status.exists():
         data = json.loads(status.read_text())
-        if all(digest(sample / k) == v for k, v in data["outputs"].items()):
-            return data
-        raise ValueError("Saved StringTie outputs changed: " + run)
+        check_receipt(root, row, data, configuration, allow_legacy=False)
+        return data
     bam = sample / "all.sorted.bam"
-    args = [bins / "hisat2", "--dta", "--seed", "0", "-p", "2", "-x", ref / "hisat-index/genome",
+    args = [bins / "hisat2", *configuration["hisat2_args"], "-x", ref / "hisat-index/genome",
             "-1", reads / f"{run}_1.fastq.gz", "-2", reads / f"{run}_2.fastq.gz"]
     with (sample / "hisat2.log").open("wb") as log, subprocess.Popen(args, stdout=subprocess.PIPE, stderr=log) as align:
         try:
-            subprocess.run(["samtools", "sort", "-m", "256M", "-o", bam, "-"], stdin=align.stdout, check=True)
+            subprocess.run(["samtools", *configuration["sort_args"], "-o", bam, "-"], stdin=align.stdout, check=True)
         finally:
             align.stdout.close()
         if align.wait() != 0:
             raise ValueError("HISAT2 failed: " + run)
     subprocess.run(["samtools", "index", bam], check=True)
     region = sample / "chr22.bam"
-    subprocess.run(["samtools", "view", "-bo", region, bam, chrom], check=True)
-    mapped = int(subprocess.check_output(["samtools", "view", "-c", region], text=True))
-    if not mapped:
+    subprocess.run(["samtools", *configuration["view_args"], region, bam, chrom], check=True)
+    regional_records = int(subprocess.check_output(["samtools", "view", "-c", region], text=True))
+    if not regional_records:
         raise ValueError("No observed chromosome 22 alignments for " + run)
     gtf = ref / "gencode.v31.chr22.gtf"
     with (sample / "stringtie.log").open("wb") as log:
-        subprocess.run([bins / "stringtie", region, "-e", "-B", "-p", "1", "-G", gtf, "-o", sample / "assembled.gtf"],
+        subprocess.run([bins / "stringtie", region, *configuration["stringtie_args"], "-G", gtf, "-o", sample / "assembled.gtf"],
                        stdout=log, stderr=subprocess.STDOUT, check=True)
     output_names = ["t_data.ctab", "i_data.ctab", "e_data.ctab", "e2t.ctab", "i2t.ctab"]
     record = dict(sample=row["sample_alias"], run=run, day=row["day"], replicate=row["replicate"], pairs=PAIRS,
-                  chromosome_alignment_records=mapped, selected_contig=chrom, source_pairs=info["sha256"],
+                  chromosome_alignment_records=regional_records, reference_recipe_sha256=recipe_id(configuration), selected_contig=chrom, source_pairs=info["sha256"],
                   outputs={name: digest(sample / name) for name in output_names})
     save_json(status, record)
-    print(run, mapped, "chromosome 22 alignment records", flush=True)
+    print(run, regional_records, "chromosome 22 alignment records", flush=True)
     return record
 
 
@@ -144,7 +149,8 @@ if __name__ == "__main__":
         save_json(root / "reads.json", results)
     else:
         cohort = json.loads((root / "samples.json").read_text())
-        results = [quantify(root, row) for row in cohort]
+        configuration = recipe(root)
+        results = [quantify(root, row, configuration) for row in cohort]
         save_json(root / "quant.json", results)
         with (root / "samples.tsv").open("w", newline="") as out:
             writer = csv.writer(out, delimiter="\t", lineterminator="\n")
