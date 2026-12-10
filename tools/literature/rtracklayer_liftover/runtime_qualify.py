@@ -81,7 +81,7 @@ def main():
         gene=tar.extractfile("rtracklayer/inst/tests/genes.gff3").read()
     human=[]
     for line in gene.decode().splitlines():
-        if line == "##FASTA":
+        if line == "##FASTA" or line.startswith(">"):
             break
         if line and not line.startswith("#"):
             chrom,_,ft,start,end,score,strand,_,annotation=line.split("\t")
