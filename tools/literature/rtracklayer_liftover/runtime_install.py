@@ -86,6 +86,10 @@ def main():
         zruntime = prefix / "lib/libz.so.1"
         headers = zruntime.is_file() and not (prefix / "include/zlib.h").exists() and (prefix / "conda-meta").is_dir()
         if headers:
+            pin = prefix / "conda-meta/libzlib-1.3.2-hc0fcb76_4.json"
+            if not pin.is_file():
+                raise ValueError("Install zlib development headers matching your Conda libzlib, "
+                                 "or restore the documented historical 1.3.2 hc0fcb76_4 runtime")
             z = source(ZLIB, "https://conda.anaconda.org/conda-forge/linux-64/" + ZLIB, ZLIB_HASH,
                        args.archives, tmp)
             conda_headers(z, tmp, zruntime)
