@@ -1,3 +1,17 @@
+# FitHiChIP for peak-anchored chromatin contacts
+
+250 papers · 600 named tools · 408 validated families (158 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 171 missing labels.
+
+Java calculates raw cis coverage and peak-stratified bias, tests fitted expected counts, and merges significant contacts. The original FitHiChIP adapter fits the coverage regression and calls loops. On two public 8-Mb mouse Micro-C panels and four peak sets, 31 of 32 fits completed. The packaged workflow matched the original decisions across 5,105,661 tested rows and 11,034 merged entries. One regional MEF–SOX2 peak-to-peak fit failed in the original R smoothing step. The original genome-wide numerical loop table was unavailable in the audited releases.
+
+**Warnings and required actions**
+
+Use the matching genome, bin size and broad peaks. Keep the fitted contact background and the effect of restricting the genomic region visible when comparing q-values. Use the publication-era runtime for MCOOL input. If an upstream fit fails, run the other interaction types separately and report the failed model. For SKIP3 restore the input or the documented Linux runtime. For FAIL2 correct the indicated format or configuration and retry in a new output directory.
+
+[Command and comparison results](../../literature/fithichip/PAPERS.md)
+
+---
+
 # Python bgen for genotype probabilities and DeepRVAT pseudovariants
 
 250 papers · 600 named tools · 407 validated families (157 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 172 missing labels.

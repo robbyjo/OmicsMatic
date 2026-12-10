@@ -38643,19 +38643,48 @@
     "name": "FitHiChIP",
     "pattern": "(?<![A-Za-z0-9_])(?:FitHiChIP)(?![A-Za-z0-9_])",
     "role": "Peak-anchored chromatin interaction calling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "FitHiChIP contact models, input contracts and study configuration remain missing.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/FitHiChIPCli.java",
+    "coverage_note": "Java calculates raw cis coverage and peak-stratified bias, tests fitted expected counts, and merges significant contacts. The original FitHiChIP adapter fits the coverage regression and calls loops.",
     "paper_count": 1,
     "papers": [
       "P013"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "FitHiChIP contact models, input contracts and study configuration remain missing.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/FitHiChIPCli.java",
+    "implementation_scope": "Java calculates raw cis coverage and peak-stratified bias, tests fitted expected counts, and merges significant contacts. The original FitHiChIP adapter fits the coverage regression and calls loops.",
+    "validation_note": "Use the matching genome, bin size and broad peaks. Keep the fitted contact background and the effect of restricting the genomic region visible when comparing q-values. Use the publication-era runtime for MCOOL input. If an upstream fit fails, run the other interaction types separately and report the failed model. For SKIP3 restore the input or the documented Linux runtime. For FAIL2 correct the indicated format or configuration and retry in a new output directory.",
     "source_roles_reviewed": 1,
-    "source_role_qualification": "docs/literature/nucleosome-study/SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/fithichip/SOURCE-ROLES.json",
+    "superseded_coverage_notes": [
+      "FitHiChIP contact models, input contracts and study configuration remain missing."
+    ],
+    "study_validation_note": "On two public 8-Mb mouse Micro-C panels and four peak sets, 31 of 32 fits completed. The packaged workflow matched the original decisions across 5,105,661 tested rows and 11,034 merged entries. One regional MEF–SOX2 peak-to-peak fit failed in the original R smoothing step. The original genome-wide numerical loop table was unavailable in the audited releases.",
+    "current_documentation": "docs/literature/fithichip/PAPERS.md",
+    "public_commands": [
+      "fit-hichip coverage-bias",
+      "fit-hichip score-expected",
+      "fit-hichip merge",
+      "fit-hichip call-original"
+    ],
+    "native_commands": [
+      "fit-hichip coverage-bias",
+      "fit-hichip score-expected",
+      "fit-hichip merge"
+    ],
+    "upstream_commands": [
+      "fit-hichip call-original"
+    ],
+    "current_qualification": "docs/literature/fithichip/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "paper_role_coverage": {
+      "P013": "P013 specified 1-kb mouse Micro-C, MACS2 broad peaks, IntType=5, a 1-kb to 2-Mb separation, coverage bias, a 0.01 q-value threshold and merged interactions. The authors did not specify an exact software revision."
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "meme-chip",

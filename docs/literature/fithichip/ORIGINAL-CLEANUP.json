@@ -1,0 +1,71 @@
+{
+  "source_publication": "0a4571ed279bfc1209d1c0c958b600629648e6ab",
+  "utc": "2026-12-10T05:37:24.987196+00:00",
+  "removed_path": "/tmp/omicsmatic-fithichip-original-20261210",
+  "removed_top_level_entries": [
+    ".omicsmatic-owned",
+    "controls",
+    "installer-checks",
+    "mamba-cache",
+    "original-refs.json",
+    "r-local",
+    "runtime",
+    "software",
+    "sources",
+    "tools-bin"
+  ],
+  "absence_verified": true,
+  "subtree_allocated_bytes": 6914768896,
+  "filesystem_available_before_bytes": 1471523704832,
+  "filesystem_available_after_bytes": 1478438391808,
+  "measured_net_space_recovered_bytes": 6914686976,
+  "reference_readback": {
+    "verified_utc": "2026-12-10T05:31:53.602364+00:00",
+    "objects": [
+      {
+        "name": "FitHiChIP-runtime-0ea1ac21be870908c672316ffbb630189dc6fae2.tar.gz",
+        "generation": "1796879522067537",
+        "bytes": 73771,
+        "sha256": "3da808c980b45863b463617bea133758f7e9000fe2163188109199c41269071d"
+      },
+      {
+        "name": "FitHiChIP-runtime-d12860422a1e3bc9965220b1c7de78b0c88f7fa3.tar.gz",
+        "generation": "1796879527527595",
+        "bytes": 73713,
+        "sha256": "4070327de4bfb5bcc5e38f967354e0c8ae3a5a645658f1f922a3d1f91cdca873"
+      },
+      {
+        "name": "Sample_ValidPairs.txt.gz",
+        "generation": "1796879514984218",
+        "bytes": 65275621,
+        "sha256": "1f8e2cb8da1104730037033ffcb021c70efaf791120501c62bcf76694aba8556"
+      },
+      {
+        "name": "Sample.Peaks.gz",
+        "generation": "1796879655228334",
+        "bytes": 986169,
+        "sha256": "264da340406d39c054f4d54e21a492389a4f9c39c7ed9a5e4651e1e176851f49"
+      },
+      {
+        "name": "chrom_hg19.sizes",
+        "generation": "1796879659735675",
+        "bytes": 376,
+        "sha256": "996a373585807b82f1ff0919f3a37b0e3c674d904efd41e16a202630faf91405"
+      },
+      {
+        "name": "interact.as",
+        "generation": "1796879662462198",
+        "bytes": 1777,
+        "sha256": "32a1a53db52bb05b3679f71e590e9e50ca5d810682bd408e7da0de63e665bef1"
+      }
+    ]
+  },
+  "scope_checks": [
+    "Literal, canonical marked directory and user ownership verified",
+    "No nested checkout/mount, same-user open file or runtime mapping",
+    "All consumers released the runtime. Published scientific and install receipts matched their retained SHA-256.",
+    "The main checkout and feature worktree had no merge in progress. All seven Windows worktrees remain present; the published source commit is reachable from origin/main.",
+    "Other analysis stages, system runtimes and credentials remain in place"
+  ],
+  "recovery": "ORIGINAL-REFERENCES.json contains the six generation-specific restore commands and SHA-256 values. Recreate software with install_original.py and measured controls with original_qualify.py."
+}

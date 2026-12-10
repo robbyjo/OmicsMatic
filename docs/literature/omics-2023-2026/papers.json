@@ -5602,10 +5602,12 @@
         "evidence_paragraph_sha256": "a062cfcccb3cf2cf5f0add9a7772f0d30b1e9e1c1b4c4761767bb284f587c845",
         "use_summary": "FitHiChIP used Micro-C contact matrices and MACS2 broad peaks to call significant loops. The authors specified 1-kb bins, a 1-kb to 2-Mb distance range, coverage-bias regression, merged interactions and a 0.01 q-value.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Micro-C loop calling and cis-interactions between ChIP–seq peaks)",
-        "implementation_scope_note": "Retain the authors' contact matrix, peaks and FitHiChIP configuration for a loop-calling comparison.",
+        "implementation_scope_note": "P013 specified 1-kb mouse Micro-C, MACS2 broad peaks, IntType=5, a 1-kb to 2-Mb separation, coverage bias, a 0.01 q-value threshold and merged interactions. The authors did not specify an exact software revision.",
         "source_role_qualification": {
           "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
-          "attribution": "study methods"
+          "attribution": "study methods",
+          "method_review": "docs/literature/fithichip/SOURCE-ROLES.json",
+          "source_method": "Call Micro-C contacts between transcription-factor binding sites"
         }
       },
       {

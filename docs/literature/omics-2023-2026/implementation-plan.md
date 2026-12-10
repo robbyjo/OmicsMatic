@@ -1,3 +1,17 @@
+# FitHiChIP for peak-anchored chromatin contacts
+
+250 papers · 600 named tools · 408 validated families (158 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 171 missing labels.
+
+Java calculates raw cis coverage and peak-stratified bias, tests fitted expected counts, and merges significant contacts. The original FitHiChIP adapter fits the coverage regression and calls loops. On two public 8-Mb mouse Micro-C panels and four peak sets, 31 of 32 fits completed. The packaged workflow matched the original decisions across 5,105,661 tested rows and 11,034 merged entries. One regional MEF–SOX2 peak-to-peak fit failed in the original R smoothing step. The original genome-wide numerical loop table was unavailable in the audited releases.
+
+**Warnings and required actions**
+
+Use the matching genome, bin size and broad peaks. Keep the fitted contact background and the effect of restricting the genomic region visible when comparing q-values. Use the publication-era runtime for MCOOL input. If an upstream fit fails, run the other interaction types separately and report the failed model. For SKIP3 restore the input or the documented Linux runtime. For FAIL2 correct the indicated format or configuration and retry in a new output directory.
+
+[Command and comparison results](../../literature/fithichip/PAPERS.md)
+
+---
+
 # Python bgen for genotype probabilities and DeepRVAT pseudovariants
 
 250 papers · 600 named tools · 407 validated families (157 native, 250 upstream) · 3,072 reviewed observations · 0 pending · 172 missing labels.
@@ -4125,7 +4139,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | FAVOR | 1 | upstream-adapter-validated | Original pinned FAVORannotator offline CSV-to-aGDS annotation through favor-annotate,with complete native VCF/join/GDS/scalar/command-ledger audits and explicit audited scalar export. Linux x86_64 private R4.4.3/Java21/xsv profile;variant-only or explicit diploid GT on one autosome,ordered multi-shard local CSVs,declared builds and complete capacities. Repository preparation helper verifies the pinned software/archive and creates a new host fingerprint;fresh original/native two-mode scientific health is mandatory. Missing/forbidden/changed prelaunch dependencies skip3;input,execution,capacity and post-launch integrity failures fail2 with retained diagnostics and required recovery. Original full-table export remains unsupported;use values.tsv,cell-states.tsv and canonical/class/unit provenance. No database acquisition,new score computation,cloud/SQL/website,other ploidy or historical full-paper parity. P130 jointly describes FUMA/FAVOR and separately MAGMA;do not assign every gene/enrichment step to this adapter. Read FAVOR_WORKFLOW.md,favor-validation.json and favor-role-coverage.json. |
 | FigR | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
 | fitdistrplus | 1 | native-subset-validated | Native unweighted analytical normal-mle from complete finite observations, with population variance, log likelihood/AIC/BIC and optional explicitly selected normal tails/ordinary BH over every supplied score. No row filtering, missing omission, automatic shuffle, optimizer/Hessian/covariance, weighted/censored fitting, other distributions or inferred paper method/version. Original numerical failures and all-zero SD0.1 return remain preserved as differences. Read NORMAL_FIT_WORKFLOWS.md. |
-| FitHiChIP | 1 | missing | FitHiChIP contact models, input contracts and study configuration remain missing. |
+| FitHiChIP | 1 | native-subset-validated | Java calculates raw cis coverage and peak-stratified bias, tests fitted expected counts, and merges significant contacts. The original FitHiChIP adapter fits the coverage regression and calls loops. |
 | Flagger | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | freemuxlet | 1 | upstream-adapter-validated | Original popscle v0.1-beta generates cell/SNP pileups, detects doublets, clusters cells without external donor genotypes and emits cluster genotypes. |
 | FusionInspector | 1 | upstream-adapter-validated | FusionInspector checks candidate transcripts against read evidence. Use star-fusion original --inspector validate or --inspector inspect with matching reads and the CTAT library. |
