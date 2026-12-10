@@ -1,0 +1,203 @@
+{
+  "archive_doi": "10.5281/zenodo.14531633",
+  "archive_md5": "b55f29137a2a6be15cdf8b78d6933e12",
+  "archived_example_binary_input": {
+    "configuration_tsv": "CONF\tEG\tG_SE\n000\t-0.09936960000160712\t0.6506572875668089\n011\t0.3821034777024947\t0.5327749399291043\n0X1\t0.18218097563340063\t0.5903370551582899\n101\t1.4912464735446345\t0.6209499289764586\n111\t1.5456264898804168\t0.6634173292945756\nX01\t0.30183996567037663\t0.6953600956670909\nX1X\t0.36242771456404826\t0.7015793520471397\n",
+    "sample_tsv": "IID\tLTPI\tCONF\n0\t1.5456264898804168\t111\n1\t1.4912464735446345\t101\n2\t0.3821034777024947\t011\n3\t-0.09936960000160712\t000\n4\t0.30183996567037663\tX01\n5\t0.18218097563340063\t0X1\n6\t0.36242771456404826\tX1X\n",
+    "source": "Seven simulated binary rows in the authors' released example; upstream GHK moments reused for all comparisons."
+  },
+  "cases": {
+    "all-missing": {
+      "analytic_max_abs": 0.0,
+      "finite": 0,
+      "historical_basis_vs_original_max_abs": null,
+      "observed_raw_and_rank": false,
+      "rows": 0,
+      "sample_ids_and_configurations_exact": true,
+      "source_eigenbasis_boundary": false,
+      "source_max_abs": 0.0,
+      "unavailable": 0
+    },
+    "controlled-saturation": {
+      "analytic_max_abs": 4.440892098500626e-16,
+      "auxiliaries": 9,
+      "ordered_selection_exact": true,
+      "shrinkage": 0.01,
+      "source_max_abs": 5.551115123125783e-16,
+      "target": "Target",
+      "upstream_wrote_selection": true
+    },
+    "controlled-select": {
+      "analytic_max_abs": 4.440892098500626e-16,
+      "auxiliaries": 9,
+      "ordered_selection_exact": true,
+      "shrinkage": 0.01,
+      "source_max_abs": 5.551115123125783e-16,
+      "target": "Target",
+      "upstream_wrote_selection": true
+    },
+    "first-tie": {
+      "analytic_max_abs": 5.551115123125783e-17,
+      "auxiliaries": 1,
+      "ordered_selection_exact": true,
+      "shrinkage": 0.01,
+      "source_max_abs": 0.0,
+      "target": "target",
+      "upstream_wrote_selection": true
+    },
+    "late-grid": {
+      "analytic_max_abs": 2.220446049250313e-16,
+      "auxiliaries": 1,
+      "ordered_selection_exact": true,
+      "shrinkage": 0.63,
+      "source_max_abs": 8.881784197001252e-16,
+      "target": "target",
+      "upstream_wrote_selection": true
+    },
+    "mixed": {
+      "analytic_max_abs": 1.3322676295501878e-15,
+      "finite": 174,
+      "historical_basis_vs_original_max_abs": null,
+      "observed_raw_and_rank": false,
+      "rows": 199,
+      "sample_ids_and_configurations_exact": true,
+      "source_eigenbasis_boundary": false,
+      "source_max_abs": 2.9976021664879227e-15,
+      "unavailable": 25
+    },
+    "mixed-env": {
+      "analytic_max_abs": 1.5543122344752192e-15,
+      "finite": 174,
+      "historical_basis_vs_original_max_abs": null,
+      "observed_raw_and_rank": false,
+      "rows": 199,
+      "sample_ids_and_configurations_exact": true,
+      "source_eigenbasis_boundary": false,
+      "source_max_abs": 3.552713678800501e-15,
+      "unavailable": 25
+    },
+    "mixed-env-rint": {
+      "analytic_max_abs": 1.5543122344752192e-15,
+      "finite": 174,
+      "historical_basis_vs_original_max_abs": null,
+      "observed_raw_and_rank": true,
+      "rows": 199,
+      "sample_ids_and_configurations_exact": true,
+      "source_eigenbasis_boundary": false,
+      "source_max_abs": 3.552713678800501e-15,
+      "unavailable": 25
+    },
+    "negative-eigenvalue": {
+      "analytic_max_abs": 5.551115123125783e-16,
+      "finite": 162,
+      "historical_basis_vs_original_max_abs": null,
+      "observed_raw_and_rank": false,
+      "rows": 186,
+      "sample_ids_and_configurations_exact": true,
+      "source_eigenbasis_boundary": false,
+      "source_max_abs": 4.440892098500626e-16,
+      "unavailable": 24
+    },
+    "no-spread": {
+      "analytic_max_abs": 0.0,
+      "finite": 0,
+      "historical_basis_vs_original_max_abs": null,
+      "observed_raw_and_rank": true,
+      "rows": 199,
+      "sample_ids_and_configurations_exact": true,
+      "source_eigenbasis_boundary": false,
+      "source_max_abs": 0.0,
+      "unavailable": 199
+    },
+    "release": {
+      "analytic_max_abs": 5.551115123125783e-17,
+      "finite": 4,
+      "historical_basis_vs_original_max_abs": null,
+      "observed_raw_and_rank": false,
+      "rows": 4,
+      "sample_ids_and_configurations_exact": true,
+      "source_eigenbasis_boundary": false,
+      "source_max_abs": 2.220446049250313e-16,
+      "unavailable": 0
+    },
+    "release-nonselected": {
+      "analytic_max_abs": 0.0,
+      "auxiliaries": 0,
+      "ordered_selection_exact": true,
+      "shrinkage": 0.01,
+      "source_max_abs": 0,
+      "target": "trait_C",
+      "upstream_wrote_selection": false
+    },
+    "release-rint": {
+      "analytic_max_abs": 4.440892098500626e-16,
+      "finite": 4,
+      "historical_basis_vs_original_max_abs": null,
+      "observed_raw_and_rank": true,
+      "rows": 4,
+      "sample_ids_and_configurations_exact": true,
+      "source_eigenbasis_boundary": false,
+      "source_max_abs": 4.440892098500626e-16,
+      "unavailable": 0
+    },
+    "release-saturation": {
+      "analytic_max_abs": 5.551115123125783e-17,
+      "auxiliaries": 1,
+      "ordered_selection_exact": true,
+      "shrinkage": 0.01,
+      "source_max_abs": 0.0,
+      "target": "trait_C",
+      "upstream_wrote_selection": true
+    },
+    "release-select": {
+      "analytic_max_abs": 1.1102230246251565e-16,
+      "auxiliaries": 2,
+      "ordered_selection_exact": true,
+      "shrinkage": 0.01,
+      "source_max_abs": 1.1102230246251565e-16,
+      "target": "trait_C",
+      "upstream_wrote_selection": true
+    },
+    "repeated-eigenvalue": {
+      "analytic_max_abs": 2.220446049250313e-16,
+      "finite": 162,
+      "historical_basis_vs_original_max_abs": 2.220446049250313e-16,
+      "observed_raw_and_rank": false,
+      "rows": 186,
+      "sample_ids_and_configurations_exact": true,
+      "source_eigenbasis_boundary": true,
+      "source_max_abs": 0.3452411256439412,
+      "unavailable": 24
+    },
+    "substring-bounded": {
+      "analytic_max_abs": 1.3877787807814457e-17,
+      "auxiliaries": 1,
+      "ordered_selection_exact": true,
+      "shrinkage": 0.01,
+      "source_max_abs": 0.0,
+      "target": "Target",
+      "upstream_wrote_selection": true
+    }
+  },
+  "jar_sha256": "af615105b785f08ad61e73f713d344f40a91881799e4ce91d74abeb4c831fcfc",
+  "maximum_analytic_absolute_difference": 1.5543122344752192e-15,
+  "maximum_original_absolute_difference_excluding_eigenbasis_boundary": 3.552713678800501e-15,
+  "measured_input_max_mirror_roundoff": 2.7755575615628914e-17,
+  "native_failure_controls": {
+    "duplicate-IID": 2,
+    "materially-asymmetric": 2,
+    "missing-BOUT-IID": 2
+  },
+  "quantitative_cases": 9,
+  "release_example_binary_configuration_sha256": "35f653dac44503259aaf27983de63ffe14dbd5751859ca2090328625cdc61667",
+  "selection_cases": 8,
+  "source_commit": "e12c6ffd3fd447c34643485395babdc0db564619",
+  "source_module_sha256": {
+    "LTPI.py": "eb958369c45631980e5ed0870f184a087deea36a101b1f1c3b4be861e9a26810",
+    "framework/est_maxlikelihood.py": "36405efc5cf8f192d1df878d81a3b5c43686027c1c6783867055876fad7895ae",
+    "framework/ghk_algorithm.py": "cab3629cf4c4f744acff0060d9efbd7081f4a87f27804a9943db6c35ae38a369",
+    "framework/ltpi_utils.py": "cf06adf26245e96caed91d3053d07bef782ac68ee516753c3a5c3b0ab1e914eb",
+    "framework/r2_selection.py": "d49dbe013180453617ab07e3f3105d3cab05804f83c145e39525fdae6b44e31e"
+  },
+  "status": "PASS"
+}

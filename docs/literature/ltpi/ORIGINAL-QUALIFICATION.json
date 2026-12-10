@@ -1,0 +1,270 @@
+{
+  "status": "PASS",
+  "version": "1.0",
+  "source_commit": "2e388c33e4bb03e57af8407b64333ee623f37971",
+  "jar_sha256": "af615105b785f08ad61e73f713d344f40a91881799e4ce91d74abeb4c831fcfc",
+  "upstream_commit": "e12c6ffd3fd447c34643485395babdc0db564619",
+  "cases": {
+    "release-binary": {
+      "operation": "binary-original",
+      "source_outputs_identical": true,
+      "files": {
+        ".ltpi_scores.gz": {
+          "sha256": "6d9d1d8e16d53c9ef3a3f5ffb4d7133d7f74588448c9092847fd3197954006cb",
+          "lines": 8
+        },
+        ".config_summary": {
+          "sha256": "9c5a2e12ddd50238199ccba81751a028b3da64973094a67329a8bb17e37a0c0b",
+          "lines": 8
+        }
+      },
+      "target": "trait_A",
+      "seed": 143,
+      "rows": 7,
+      "min_score": -0.10184650181500281,
+      "max_score": 1.5488829207051429
+    },
+    "release-quantitative": {
+      "operation": "quantitative-original",
+      "source_outputs_identical": true,
+      "files": {
+        ".ltpi_scores.gz": {
+          "sha256": "1c3b0826f896e6e1b6061b3bffd1bc53bb03c4cf8ac1e81a7f53814554319f0b",
+          "lines": 5
+        }
+      },
+      "target": "trait_A",
+      "seed": 143,
+      "rows": 4,
+      "min_score": 0.03459744934832268,
+      "max_score": 1.6578373075236574
+    },
+    "release-select": {
+      "operation": "select-original",
+      "source_outputs_identical": true,
+      "files": {
+        ".selected_traits": {
+          "sha256": "9a8327d568ed5d76a3cb0e35d5c2f008a1470561ae0b97041736bcc201eddfd4",
+          "lines": 3
+        },
+        ".shrinkage_value": {
+          "sha256": "a37f9fe7bd3fa9d73c6b5c339b56943e53f5e080499527175cf537b71a836c01",
+          "lines": 1
+        },
+        ".r2_summary": {
+          "sha256": "fd92d2e075ede15a18989d969b257812d12b14da9e4704cc51c5aea3ab41fbff",
+          "lines": 3
+        }
+      },
+      "target": "trait_C",
+      "seed": 143,
+      "selected_traits": [
+        "trait_C",
+        "trait_A",
+        "trait_B"
+      ]
+    },
+    "seed-repeat": {
+      "operation": "binary-original",
+      "source_outputs_identical": true,
+      "files": {
+        ".ltpi_scores.gz": {
+          "sha256": "6d9d1d8e16d53c9ef3a3f5ffb4d7133d7f74588448c9092847fd3197954006cb",
+          "lines": 8
+        },
+        ".config_summary": {
+          "sha256": "9c5a2e12ddd50238199ccba81751a028b3da64973094a67329a8bb17e37a0c0b",
+          "lines": 8
+        }
+      },
+      "target": "trait_A",
+      "seed": 143,
+      "rows": 7,
+      "min_score": -0.10184650181500281,
+      "max_score": 1.5488829207051429
+    },
+    "changed-seed": {
+      "operation": "binary-original",
+      "source_outputs_identical": true,
+      "files": {
+        ".ltpi_scores.gz": {
+          "sha256": "55720c5fb87e39f7aaff36c9ddaa919f63af36b1a256b78538afe6485ae9eec4",
+          "lines": 8
+        },
+        ".config_summary": {
+          "sha256": "b87dd9c78175153f92c298793c5c790b08f778fd6defc7e746227a312aa2aa6d",
+          "lines": 8
+        }
+      },
+      "target": "trait_A",
+      "seed": 144,
+      "rows": 7,
+      "min_score": -0.10501100647376595,
+      "max_score": 1.5483316061637984
+    },
+    "rank-binary": {
+      "operation": "binary-original",
+      "source_outputs_identical": true,
+      "files": {
+        ".ltpi_scores.gz": {
+          "sha256": "bf23d423f5b3b347a109df93ae6ff2893eb097e64d09219998a37bf95b546381",
+          "lines": 8
+        },
+        ".config_summary": {
+          "sha256": "bc7ec0961370c7e5777b27493418ed381d233b697da92c283b7f87a31d99bf7b",
+          "lines": 8
+        }
+      },
+      "target": "trait_A",
+      "seed": 143,
+      "rows": 7,
+      "min_score": -1.3644887481703285,
+      "max_score": 1.3644887481703287
+    },
+    "rank-quantitative": {
+      "operation": "quantitative-original",
+      "source_outputs_identical": true,
+      "files": {
+        ".ltpi_scores.gz": {
+          "sha256": "ce13f2e86657e2edf45d99291f23feef2583dba0963619d4b1e5d653d7f8a7b3",
+          "lines": 5
+        }
+      },
+      "target": "trait_A",
+      "seed": 143,
+      "rows": 4,
+      "min_score": -1.0491313979639707,
+      "max_score": 1.0491313979639707
+    },
+    "target-only": {
+      "operation": "select-original",
+      "source_outputs_identical": true,
+      "files": {},
+      "target": "trait_C",
+      "seed": 143,
+      "selected_traits": [
+        "trait_C"
+      ]
+    },
+    "fit-select": {
+      "operation": "binary-original",
+      "source_outputs_identical": true,
+      "files": {
+        ".ltpi_scores.gz": {
+          "sha256": "2021b99a8a75d7867b80b28aebfd61a469b7211cce0fc5b5f98f3b2ecdd50355",
+          "lines": 8
+        },
+        ".config_summary": {
+          "sha256": "69aedac58561aeeaaa65f7fc7bb600c68210be9bffc6fa1ac4298f2b93eca49f",
+          "lines": 8
+        },
+        ".selected_traits": {
+          "sha256": "239b0112335e704c300e582d2d1e508dc85a68d4131d19a3911bf3313b103a29",
+          "lines": 2
+        },
+        ".shrinkage_value": {
+          "sha256": "a37f9fe7bd3fa9d73c6b5c339b56943e53f5e080499527175cf537b71a836c01",
+          "lines": 1
+        },
+        ".r2_summary": {
+          "sha256": "fe5b5aa04359d597675e66a8bdf7b4ad7460e357355585c25d1eb5b4219bbb72",
+          "lines": 2
+        }
+      },
+      "target": "trait_A",
+      "seed": 143,
+      "rows": 7,
+      "min_score": -0.08125787026256848,
+      "max_score": 1.4965111368010582,
+      "selected_traits": [
+        "trait_A",
+        "trait_B"
+      ]
+    },
+    "named-target": {
+      "operation": "binary-original",
+      "source_outputs_identical": true,
+      "files": {
+        ".ltpi_scores.gz": {
+          "sha256": "c29ea3f10c2632e120a4badbebaca3bea514dafdda89b970553bc3721d408a1d",
+          "lines": 8
+        },
+        ".config_summary": {
+          "sha256": "2448713ebe5782aa96128984ad7ba802d491e7d0ff8d0c3f00f5dd8b6e1b873a",
+          "lines": 8
+        }
+      },
+      "target": "trait_B",
+      "seed": 143,
+      "rows": 7,
+      "min_score": -0.09047420086323865,
+      "max_score": 1.525251653308666
+    },
+    "environment": {
+      "operation": "binary-original",
+      "source_outputs_identical": true,
+      "files": {
+        ".ltpi_scores.gz": {
+          "sha256": "e7a24d3556801bf3bb344d71e34c187a94ed570de64960ee3b5853c2aba02f68",
+          "lines": 8
+        },
+        ".config_summary": {
+          "sha256": "3291878baa282bfd8ce7ce899ebc50434b3d09c50ab4dd83a89e490d8bf4df08",
+          "lines": 8
+        }
+      },
+      "target": "trait_A",
+      "seed": 143,
+      "rows": 7,
+      "min_score": -0.08740155611707787,
+      "max_score": 1.5420004499036941
+    }
+  },
+  "controls": {
+    "target-mismatch": {
+      "exit": 2,
+      "warning_contains": "reorder",
+      "no_scientific_output": true
+    },
+    "absent-target": {
+      "exit": 2,
+      "warning_contains": "missing",
+      "no_scientific_output": true
+    },
+    "missing-prefix": {
+      "exit": 2,
+      "warning_contains": "Missing",
+      "no_scientific_output": true
+    },
+    "missing-python": {
+      "exit": 3,
+      "warning_contains": "runtime_install.py",
+      "no_scientific_output": true
+    },
+    "missing-source": {
+      "exit": 3,
+      "warning_contains": "runtime_install.py",
+      "no_scientific_output": true
+    },
+    "changed-source": {
+      "exit": 3,
+      "warning_contains": "checksum",
+      "no_scientific_output": true
+    },
+    "bad-binary-state": {
+      "exit": 2,
+      "warning_contains": "other than 0, 1, or X",
+      "no_scientific_output": true,
+      "direct_exit": 1
+    },
+    "upstream-shrink": {
+      "exit": 2,
+      "warning_contains": "iterated_covariance_optimization",
+      "no_scientific_output": true,
+      "direct_exit": 1
+    }
+  },
+  "same_seed_identical": true,
+  "different_seed_changes_ghk": true,
+  "comparison": "All original scientific output payloads compared byte-for-byte after gzip decompression."
+}

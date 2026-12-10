@@ -210,7 +210,7 @@ def compare(a):
                 assert observed.IID.equals(gold.IID) and observed.CONF.equals(gold.CONF)
                 i,oracle,raw = quant_oracle(spec,w)
                 assert observed.IID.tolist() == i.tolist()
-                y = np.array(observed.LTPI.map(number))
+                y = observed.LTPI.map(number).to_numpy(dtype=float)
                 source_error = max_difference(y,gold.LTPI.map(number))
                 oracle_error = max_difference(y,oracle)
                 if spec[-1]:
@@ -282,7 +282,7 @@ def compare(a):
                    maximum_analytic_absolute_difference=max(c["analytic_max_abs"] for c in cases.values()))
     f = a.out/"NATIVE-QUALIFICATION.json"
     f.write_text(json.dumps(receipt,indent=2,sort_keys=True,allow_nan=False)+"\n")
-    print("PASS",sha(f),receipt["maximum_original_absolute_difference"],receipt["maximum_analytic_absolute_difference"])
+    print("PASS",sha(f),receipt["maximum_original_absolute_difference_excluding_eigenbasis_boundary"],receipt["maximum_analytic_absolute_difference"])
 
 
 if __name__=="__main__":
