@@ -48,18 +48,24 @@ write_layers <- function(prefix, df) {
     pt <- aggregate(count ~ cell, data = df, sum)
     pt$normalized <- pt$count / (max(pt$count) * 1.10)
     write_tsv(observations, paste0(prefix, "-observations.tsv"))
+    pt$marker <- "sGenes"
     write_tsv(pt, paste0(prefix, "-points.tsv"))
     spec <- data.frame(geom = c("bar", "point"), input = paste0(prefix, c("-observations.tsv", "-points.tsv")),
-                       x = "cell", y = c("", "normalized"), colour = "", fill = c("category", ""),
+                       x = "cell", y = c("", "normalized"), colour = c("", "marker"), fill = c("category", ""),
                        group = "", position = c("fill", ""))
     write_tsv(spec, paste0(prefix, "-spec.tsv"))
     plot <- ggplot() + geom_bar(data = observations, aes(cell, fill = category), position = "fill") +
         geom_point(data = pt, aes(cell, normalized), colour = "red2") +
+        scale_y_continuous(sec.axis = sec_axis(~ . * (max(pt$count) * 1.10),
+            name = "Number of sGenes", breaks = seq(0, 1500, by = 300))) +
         scale_x_discrete(limits = cells) + scale_fill_manual(values = setNames(fill_colors, bins))
     layers <- ggplot_build(plot)$data
-    write_tsv(layers[[1]][c("x", "group", "count", "y", "ymin", "ymax", "xmin", "xmax")],
+    as_hex <- function(colors) apply(grDevices::col2rgb(colors), 2, function(c) sprintf("#%02X%02X%02X", c[1], c[2], c[3]))
+    layers[[1]]$fill_hex <- as_hex(layers[[1]]$fill)
+    layers[[2]]$colour_hex <- as_hex(layers[[2]]$colour)
+    write_tsv(layers[[1]][c("x", "group", "count", "y", "ymin", "ymax", "xmin", "xmax", "fill_hex")],
               paste0(prefix, "-bar-reference.tsv"))
-    write_tsv(layers[[2]][c("x", "group", "y")], paste0(prefix, "-point-reference.tsv"))
+    write_tsv(layers[[2]][c("x", "group", "y", "colour_hex")], paste0(prefix, "-point-reference.tsv"))
 }
 write_layers("p073-figure", printed)
 write_layers("p073-workbook", transform(comparison, count = workbook_count))
