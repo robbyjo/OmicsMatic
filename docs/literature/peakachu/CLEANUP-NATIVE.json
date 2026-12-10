@@ -1,0 +1,83 @@
+{
+  "package_publication": "805970b43ad6b4eec03085fab8ab54d7131e0ddd",
+  "scientific_publication": "1eb7407050ab675af3d1314042817cce41add1f5",
+  "jar_sha256": "e3ea162e11c12ae1149dcef40ec5e81a9572ac758f4223f273dfe1f1f3c16ce7",
+  "comparison_sha256": "69a6802aed7428077fbb73acbb943c8d1c74adf69dd0a00f852ec63aa76b7494",
+  "reference_manifest_sha256": "48753be4d3bbb9bfe008b526072e493d6111879a30d24ecb5c7301468c9f0f59",
+  "original_reference_arrays": 11,
+  "direct_and_native_paired_cases": 3,
+  "verified_scored_pixels": 42938,
+  "full_generation_readbacks": [
+    {
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/peakachu/portable-forests/high-confidence.2billion.10kb.w6.forest.tsv.gz#1796874151576156",
+        "high-confidence.2billion.10kb.w6.forest.tsv.gz"
+      ],
+      "sha256": "ff9e1bfad315adadd193831d2076ed4c5f0aa0f530ca4fe405d6e9c441b214f6",
+      "bytes": 10923580
+    },
+    {
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/peakachu/portable-forests/H3K4me3-PLAC-peakachu-pretrained.125million.5kb.forest.tsv.gz#1796874264593816",
+        "H3K4me3-PLAC-peakachu-pretrained.125million.5kb.forest.tsv.gz"
+      ],
+      "sha256": "1936095c1c43e2c30c4a7911f2e16d8c413083df379a3d971cfa52ed27d56663",
+      "bytes": 21071662
+    },
+    {
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/peakachu/portable-forests/UPSTREAM-LICENSE.txt#1796874399797672",
+        "UPSTREAM-LICENSE.txt"
+      ],
+      "sha256": "0461db37bb194d1c92c966e1c5cbc151add40a5cd1824d410baa19a44ace05d9",
+      "bytes": 1063
+    }
+  ],
+  "recovery": "Restore the canonical GM12878 Cooler and original classifier at the exact generations in ORIGINAL-REFERENCES.json. Restore the portable forest using PORTABLE-REFERENCES.json. Use the source-pinned qualify_native_score.py and each case chromosome, weighting, distance range and probability threshold in NATIVE-COMPARISON.json.",
+  "readback_note": "Complete repeated exact-generation SHA and size checks finished before the first process inspection stopped on an unrelated transient Python PID. The final pass revalidated local bytes, receipt pins, two stable inventories and process consumers.",
+  "status": "PASS",
+  "removed_root": "/tmp/omicsmatic-peakachu-native-20261210",
+  "marker": "Peakachu native chromosome scoring checks",
+  "removed_top_level": [
+    ".owner",
+    "NATIVE-COMPARISON.json",
+    "PORTABLE-REFERENCES.json",
+    "UPSTREAM-LICENSE.txt",
+    "export_forest.py",
+    "gm-chr19-raw",
+    "gm-chr19-raw.log",
+    "gm-chr21-weight",
+    "gm-chr21-weight.log",
+    "gm-chr22-weight",
+    "gm-chr22-weight.log",
+    "hic-10kb.tsv.gz",
+    "plac-5kb.tsv.gz",
+    "qualify_native_score.py"
+  ],
+  "file_count": 32,
+  "directory_count": 7,
+  "logical_bytes": 38327980,
+  "symlinks": {},
+  "stable_inode_snapshots": 2,
+  "checked_process_links": 8911,
+  "protected_service_descriptors_and_exited_processes": {
+    "sshd": 3,
+    "exited_zombies": 2,
+    "protected_systemd_user_links": 115,
+    "(sd-pam)": 1
+  },
+  "before_utc": "2026-12-10T03:53:14.496194+00:00",
+  "free_before": 1482798895104,
+  "after_utc": "2026-12-10T03:53:14.499475+00:00",
+  "free_after": 1482837336064,
+  "free_change_bytes": 38440960
+}
