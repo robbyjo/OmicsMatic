@@ -1,0 +1,468 @@
+{
+  "source_bytes_verified": 2044717,
+  "roles": {
+    "P029": {
+      "doi": "10.1038/s41586-025-09834-x",
+      "xml_sha256": "e4a97689207af74f04de28e08e53fd28f02f5589e0be6aa1fc53d12589ae281d",
+      "reviewed_version": null,
+      "named_paragraphs": [
+        {
+          "section": "Gene expression analysis",
+          "sha256": "6527f1221c6fd9e67102fe96e4da938dd9c02b027bdbf3beb309a1f0b9ec5c43"
+        }
+      ],
+      "reviewed_role": "Yeast RNA alignment"
+    },
+    "P073": {
+      "doi": "10.1038/s41588-024-02019-8",
+      "xml_sha256": "1c5a9bc6f69280e434474ef1cb19729d0fb6bcbb8977c0daf6a68765553bdfe4",
+      "reviewed_version": "3.8.4",
+      "named_paragraphs": [
+        {
+          "section": "scRNA-seq data processing and QC",
+          "sha256": "6c5a15c7768c481e5a275ef4be3b2c912c16b389c4b9382f102a505518cdc8db"
+        }
+      ],
+      "reviewed_role": "Jointly attributed preprocessing of pooled human PBMCs"
+    },
+    "P208": {
+      "doi": "10.1016/j.ajhg.2025.09.009",
+      "xml_sha256": "89d54610e6bd493a525acc90eada392bf2a98f090e991e08652c33963f7b38e2",
+      "reviewed_version": "3.7.5",
+      "named_paragraphs": [
+        {
+          "section": "WGS",
+          "sha256": "6103659f4f118272e1a91bacd3e2eacefb927d77d4357388dbb1d532644fd26f"
+        },
+        {
+          "section": "Identification of DNs",
+          "sha256": "eb95c1777e2249f7235dedf14508d879baae09c0626d2391fedcdb1815f25e87"
+        }
+      ],
+      "reviewed_role": "CPSeq germline WGS and pedigree-aware de novo calling"
+    },
+    "P222": {
+      "doi": "10.1016/j.ajhg.2025.08.008",
+      "xml_sha256": "61ee16460af7c0e99cc2cb7c0a5c008929f32efa3863efb62d910f55bf8e648f",
+      "reviewed_version": "3.7.5",
+      "named_paragraphs": [
+        {
+          "section": "VWS and CPSeq cohorts",
+          "sha256": "fbde1bc0391ca79a0cfc15852fe25be0e2a3667b6b3e321e5ff6b60c54f7091e"
+        },
+        {
+          "section": "VWS and CPSeq cohorts",
+          "sha256": "ec5b6c38f4ea3ebf5fba7ebf3fb9c1eb809bc4a2a287aa9ef82b17b1ba2a960d"
+        }
+      ],
+      "reviewed_role": "Germline WGS and separate trio de novo calling"
+    }
+  },
+  "P029": {
+    "public_accession": "GSE303345",
+    "feature_rows": 7127,
+    "distinct_feature_names": 7127,
+    "samples": 15,
+    "series_sample_records": 15,
+    "published_count_sum": 185175095,
+    "feature_counts_by_sample": {
+      "3188A": 9128344,
+      "3188B": 12440413,
+      "3188C": 15326370,
+      "4508A": 12045139,
+      "4508B": 9593080,
+      "4508C": 12059663,
+      "470A": 10472819,
+      "470B": 10525012,
+      "470C": 15953662,
+      "961A": 11786682,
+      "961B": 13958404,
+      "961C": 12181171,
+      "4575A": 12625886,
+      "4575B": 12574668,
+      "4575C": 14503782
+    }
+  },
+  "P073": {
+    "public_source_commit": "81c54ad947c843d78255ba8ac623f79a6863df43",
+    "utf8_files_searched": 72,
+    "files_containing_literal_name_case_insensitive": {
+      "dragen": 0,
+      "cellranger": 0,
+      "freemuxlet": 0
+    },
+    "donor_level_inputs_accessed": false
+  },
+  "source_summaries": {
+    "p208-primary": {
+      "strict_threshold": 0.001,
+      "summaries": [
+        {
+          "group_type": "all",
+          "group": "all",
+          "observations": 1101,
+          "distinct_sites": 1098,
+          "distinct_genes": 998,
+          "missing_af": 0,
+          "zero_af": 684,
+          "below_cutoff": 1101,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 1098,
+          "below_distinct_genes": 998
+        },
+        {
+          "group_type": "cohort",
+          "group": "CP",
+          "observations": 542,
+          "distinct_sites": 542,
+          "distinct_genes": 521,
+          "missing_af": 0,
+          "zero_af": 308,
+          "below_cutoff": 542,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 542,
+          "below_distinct_genes": 521
+        },
+        {
+          "group_type": "cohort",
+          "group": "DDD",
+          "observations": 508,
+          "distinct_sites": 507,
+          "distinct_genes": 464,
+          "missing_af": 0,
+          "zero_af": 346,
+          "below_cutoff": 508,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 507,
+          "below_distinct_genes": 464
+        },
+        {
+          "group_type": "cohort",
+          "group": "GMKF",
+          "observations": 48,
+          "distinct_sites": 48,
+          "distinct_genes": 48,
+          "missing_af": 0,
+          "zero_af": 29,
+          "below_cutoff": 48,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 48,
+          "below_distinct_genes": 48
+        },
+        {
+          "group_type": "cohort",
+          "group": "VWS",
+          "observations": 3,
+          "distinct_sites": 3,
+          "distinct_genes": 3,
+          "missing_af": 0,
+          "zero_af": 1,
+          "below_cutoff": 3,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 3,
+          "below_distinct_genes": 3
+        },
+        {
+          "group_type": "variant_class",
+          "group": "lof",
+          "observations": 166,
+          "distinct_sites": 166,
+          "distinct_genes": 141,
+          "missing_af": 0,
+          "zero_af": 141,
+          "below_cutoff": 166,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 166,
+          "below_distinct_genes": 141
+        },
+        {
+          "group_type": "variant_class",
+          "group": "mis",
+          "observations": 713,
+          "distinct_sites": 710,
+          "distinct_genes": 674,
+          "missing_af": 0,
+          "zero_af": 430,
+          "below_cutoff": 713,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 710,
+          "below_distinct_genes": 674
+        },
+        {
+          "group_type": "variant_class",
+          "group": "syn",
+          "observations": 222,
+          "distinct_sites": 222,
+          "distinct_genes": 220,
+          "missing_af": 0,
+          "zero_af": 113,
+          "below_cutoff": 222,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 222,
+          "below_distinct_genes": 220
+        }
+      ]
+    },
+    "p208-strict": {
+      "strict_threshold": 0.0001,
+      "summaries": [
+        {
+          "group_type": "all",
+          "group": "all",
+          "observations": 1101,
+          "distinct_sites": 1098,
+          "distinct_genes": 998,
+          "missing_af": 0,
+          "zero_af": 684,
+          "below_cutoff": 908,
+          "at_cutoff": 36,
+          "above_cutoff": 157,
+          "below_distinct_sites": 905,
+          "below_distinct_genes": 823
+        },
+        {
+          "group_type": "cohort",
+          "group": "CP",
+          "observations": 542,
+          "distinct_sites": 542,
+          "distinct_genes": 521,
+          "missing_af": 0,
+          "zero_af": 308,
+          "below_cutoff": 441,
+          "at_cutoff": 20,
+          "above_cutoff": 81,
+          "below_distinct_sites": 441,
+          "below_distinct_genes": 426
+        },
+        {
+          "group_type": "cohort",
+          "group": "DDD",
+          "observations": 508,
+          "distinct_sites": 507,
+          "distinct_genes": 464,
+          "missing_af": 0,
+          "zero_af": 346,
+          "below_cutoff": 422,
+          "at_cutoff": 15,
+          "above_cutoff": 71,
+          "below_distinct_sites": 421,
+          "below_distinct_genes": 383
+        },
+        {
+          "group_type": "cohort",
+          "group": "GMKF",
+          "observations": 48,
+          "distinct_sites": 48,
+          "distinct_genes": 48,
+          "missing_af": 0,
+          "zero_af": 29,
+          "below_cutoff": 42,
+          "at_cutoff": 1,
+          "above_cutoff": 5,
+          "below_distinct_sites": 42,
+          "below_distinct_genes": 42
+        },
+        {
+          "group_type": "cohort",
+          "group": "VWS",
+          "observations": 3,
+          "distinct_sites": 3,
+          "distinct_genes": 3,
+          "missing_af": 0,
+          "zero_af": 1,
+          "below_cutoff": 3,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 3,
+          "below_distinct_genes": 3
+        },
+        {
+          "group_type": "variant_class",
+          "group": "lof",
+          "observations": 166,
+          "distinct_sites": 166,
+          "distinct_genes": 141,
+          "missing_af": 0,
+          "zero_af": 141,
+          "below_cutoff": 161,
+          "at_cutoff": 1,
+          "above_cutoff": 4,
+          "below_distinct_sites": 161,
+          "below_distinct_genes": 136
+        },
+        {
+          "group_type": "variant_class",
+          "group": "mis",
+          "observations": 713,
+          "distinct_sites": 710,
+          "distinct_genes": 674,
+          "missing_af": 0,
+          "zero_af": 430,
+          "below_cutoff": 576,
+          "at_cutoff": 30,
+          "above_cutoff": 107,
+          "below_distinct_sites": 573,
+          "below_distinct_genes": 543
+        },
+        {
+          "group_type": "variant_class",
+          "group": "syn",
+          "observations": 222,
+          "distinct_sites": 222,
+          "distinct_genes": 220,
+          "missing_af": 0,
+          "zero_af": 113,
+          "below_cutoff": 171,
+          "at_cutoff": 5,
+          "above_cutoff": 46,
+          "below_distinct_sites": 171,
+          "below_distinct_genes": 171
+        }
+      ]
+    },
+    "p222-primary": {
+      "strict_threshold": 0.005,
+      "summaries": [
+        {
+          "group_type": "all",
+          "group": "all",
+          "observations": 73,
+          "distinct_sites": 49,
+          "distinct_genes": 1,
+          "missing_af": 0,
+          "zero_af": 22,
+          "below_cutoff": 73,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 49,
+          "below_distinct_genes": 1
+        },
+        {
+          "group_type": "inheritance",
+          "group": "Inherited",
+          "observations": 26,
+          "distinct_sites": 21,
+          "distinct_genes": 1,
+          "missing_af": 0,
+          "zero_af": 10,
+          "below_cutoff": 26,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 21,
+          "below_distinct_genes": 1
+        },
+        {
+          "group_type": "inheritance",
+          "group": "de novo",
+          "observations": 7,
+          "distinct_sites": 4,
+          "distinct_genes": 1,
+          "missing_af": 0,
+          "zero_af": 2,
+          "below_cutoff": 7,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 4,
+          "below_distinct_genes": 1
+        },
+        {
+          "group_type": "inheritance",
+          "group": "unknown",
+          "observations": 39,
+          "distinct_sites": 29,
+          "distinct_genes": 1,
+          "missing_af": 0,
+          "zero_af": 10,
+          "below_cutoff": 39,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 29,
+          "below_distinct_genes": 1
+        },
+        {
+          "group_type": "inheritance",
+          "group": "unknown - suspect de novo",
+          "observations": 1,
+          "distinct_sites": 1,
+          "distinct_genes": 1,
+          "missing_af": 0,
+          "zero_af": 0,
+          "below_cutoff": 1,
+          "at_cutoff": 0,
+          "above_cutoff": 0,
+          "below_distinct_sites": 1,
+          "below_distinct_genes": 1
+        }
+      ]
+    }
+  },
+  "released_trio_qc_fields": {
+    "P208": [],
+    "P222": []
+  },
+  "P208": {
+    "paper_trios": 818,
+    "coding_rows_per_published_trio": 1.3459657701711492,
+    "fraction_max_af_zero": 0.6212534059945504,
+    "s4_vs_s9": {
+      "s4_distinct_released_protein_altering_gene_labels": 793,
+      "s9_gene_rows": 788,
+      "s4_protein_altering_observations": 879,
+      "s9_protein_altering_observations": 874,
+      "s4_lof_observations": 166,
+      "s9_lof_observations": 166,
+      "s9_rows_disagreeing_on_exact_unmodified_gene_labels": 14,
+      "s4_protein_altering_gene_labels_absent_from_s9": 19
+    }
+  },
+  "shared_public_alleles": [
+    {
+      "hg38_allele": [
+        "chr3",
+        170267957,
+        "A",
+        "G"
+      ],
+      "P208_cohorts": {
+        "CP": 1
+      },
+      "P222_inheritance": {
+        "de novo": 1
+      },
+      "reported_protein_changes": [
+        "p.Y136C"
+      ]
+    },
+    {
+      "hg38_allele": [
+        "chr3",
+        170284541,
+        "A",
+        "G"
+      ],
+      "P208_cohorts": {
+        "VWS": 1,
+        "CP": 1
+      },
+      "P222_inheritance": {
+        "de novo": 4,
+        "unknown - suspect de novo": 1
+      },
+      "reported_protein_changes": [
+        "p.N383S"
+      ]
+    }
+  ],
+  "P222_N383S_inheritance": {
+    "de novo": 4,
+    "unknown - suspect de novo": 1
+  }
+}

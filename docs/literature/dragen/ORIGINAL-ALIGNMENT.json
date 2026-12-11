@@ -1,0 +1,128 @@
+{
+  "mapper_source": "https://github.com/Illumina/DRAGMAP/tree/2e0ec6856bf88f869e89283b650ada53bac75d80",
+  "mapper_version": "1.3.0",
+  "mapper_sha256": "95b74a112855959b06c4340961635065b6f45d444602bfd45422a3b1fdd07882",
+  "jar_sha256": "0456379158e5dbc7f4ca79d6b71cecce84212925ad969613621b4896ae7d4e25",
+  "samtools_version": "samtools 1.19.2",
+  "input_archive_sha256": "e76f7755adc6e0bcc292784ea03aac9cf8397dbcb946b0b0e35b285ed8cf5371",
+  "source_bam_rows": 1510,
+  "reference": "GRCh37 chromosome 20, positions 1 to 2,000,000",
+  "input_sha256": {
+    "region.fa": "d16f5da625d9385f14ddc23d67bff752181964357da8d45c851292017563cf7c",
+    "NA12878.bam": "f378dd1f41f642d5214a294a4a1c67aa8ffb3657f02be13d9f20f5d665e78be2",
+    "r1.fq": "271e9e47e237328a3884575080e6b5dcac02766bbd99ce54c35c3db83e6a66ea",
+    "r2.fq": "bb8591a519099e95eb99cbde9c795ae0bcdcb150e7568cf0c7f9130d64e2acb2",
+    "single.fq": "33006d0d7e511b19a732366bdb4fd6f38775d61303bd3de1b881959cda6f8bbd"
+  },
+  "matching_index_payloads": {
+    "reference.bin": "b125966e652f788e87871aac84c3b2f0b83bbc18f76e254912a01e7bddec63ee",
+    "ref_index.bin": "ffdbefd412cdf7094275b7505c92d107f0defa90b1259a9559acde7b6561b0df",
+    "hash_table.cmp": "6d06d2d3d8e5bbd7fbd3a71e1aba3173b69d7099539448f5cdf8d0c0a4f1e494",
+    "repeat_mask.bin": "b6c83c8794674517ba21674e104c288251b500538c75712fc1f382c21965c232",
+    "str_table.bin": "d8fc4b70ce00fd8dded7e6e961b7a27f6f5d3da7e8d1b938a1eeff6bc2292760"
+  },
+  "cases": {
+    "paired": {
+      "rows": 1239,
+      "companion": {
+        "alignment.mapping_metrics.csv": {
+          "original_sha256": "5b3d9cdae5931a372f0ea253eaed96c64189e875dbc3a2a918275ac533d01393",
+          "packaged_sha256": "797780dd0fdc449431791f9a8104f65f3a9bbeaf78a29dc746e83a0def2c865c",
+          "matched_scientific_rows": 47,
+          "original_thousand_reads_per_second": 9.57,
+          "packaged_thousand_reads_per_second": 7.37
+        },
+        "alignment.insert-stats.tab": {
+          "original_sha256": "dc668bb24307533bee0afb13fc3cdc49ccd402f5525e864df26f7918a5ea9105",
+          "packaged_sha256": "dc668bb24307533bee0afb13fc3cdc49ccd402f5525e864df26f7918a5ea9105"
+        }
+      },
+      "normalized_sam_sha256": "5c3db06a86063ac0d3d4a2e2a4679cbae6f1ca026ce297a6e46bf1269357f553",
+      "original_program_header": "@PG\tID: DRAGEN-OS\tVN:0.2020.08.19",
+      "summary": {
+        "read_templates": 619,
+        "primary_reads": 1238,
+        "primary_mapped": 1216,
+        "secondary_supplementary": 1
+      },
+      "comparison_with_input_bam": {
+        "primary": 1238,
+        "primary_mapped": 1216,
+        "both_mapped": 1213,
+        "same_chromosome_position_strand": 1034,
+        "also_same_cigar": 883
+      },
+      "samtools": {
+        "total": 1239,
+        "primary": 1238,
+        "secondary": 0,
+        "supplementary": 1,
+        "duplicates": 0,
+        "primary duplicates": 0,
+        "mapped": 1217,
+        "mapped %": 98.22,
+        "primary mapped": 1216,
+        "primary mapped %": 98.22,
+        "paired in sequencing": 1238,
+        "read1": 619,
+        "read2": 619,
+        "properly paired": 1194,
+        "properly paired %": 96.45,
+        "with itself and mate mapped": 1194,
+        "singletons": 22,
+        "singletons %": 1.78,
+        "with mate mapped to a different chr": 0,
+        "with mate mapped to a different chr (mapQ >= 5)": 0
+      }
+    },
+    "single": {
+      "rows": 272,
+      "companion": {
+        "alignment.mapping_metrics.csv": {
+          "original_sha256": "97b7962e6e50ac8fa339db54db304e4a5a65fdb7d0045a7bb4d18523be7eee4f",
+          "packaged_sha256": "97b7962e6e50ac8fa339db54db304e4a5a65fdb7d0045a7bb4d18523be7eee4f",
+          "matched_scientific_rows": 43,
+          "original_thousand_reads_per_second": 18.93,
+          "packaged_thousand_reads_per_second": 18.93
+        }
+      },
+      "normalized_sam_sha256": "9bff62b30bfadf05b99710e136a1c3b2ee2e2c2439fd49e19da677570d23897e",
+      "original_program_header": "@PG\tID: DRAGEN-OS\tVN:0.2020.08.19",
+      "summary": {
+        "read_templates": 272,
+        "primary_reads": 272,
+        "primary_mapped": 265,
+        "secondary_supplementary": 0
+      },
+      "comparison_with_input_bam": {
+        "primary": 272,
+        "primary_mapped": 265,
+        "both_mapped": 265,
+        "same_chromosome_position_strand": 202,
+        "also_same_cigar": 166
+      },
+      "samtools": {
+        "total": 272,
+        "primary": 272,
+        "secondary": 0,
+        "supplementary": 0,
+        "duplicates": 0,
+        "primary duplicates": 0,
+        "mapped": 265,
+        "mapped %": 97.43,
+        "primary mapped": 265,
+        "primary mapped %": 97.43,
+        "paired in sequencing": 0,
+        "read1": 0,
+        "read2": 0,
+        "properly paired": 0,
+        "properly paired %": null,
+        "with itself and mate mapped": 0,
+        "singletons": 0,
+        "singletons %": null,
+        "with mate mapped to a different chr": 0,
+        "with mate mapped to a different chr (mapQ >= 5)": 0
+      }
+    }
+  }
+}

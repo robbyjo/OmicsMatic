@@ -1,0 +1,41 @@
+{
+  "observed_utc": "2026-12-11T16:36:36.950075+00:00",
+  "platform": "Linux-6.17.0-1010-gcp-x86_64-with-glibc2.39",
+  "software_mode_vendor_runtime": "skipped; no private deployment configured",
+  "path_executables": {
+    "dragen": null,
+    "dragen_lic": null,
+    "dragen-os": null
+  },
+  "standard_vendor_paths": {
+    "/opt/edico": false,
+    "/opt/illumina": false,
+    "/usr/local/bin/dragen": false,
+    "/usr/bin/dragen": false,
+    "/dev/edico": false,
+    "/dev/xclmgmt0": false
+  },
+  "xilinx_pci_vendor_devices": [],
+  "map_provider": {
+    "source_url": "https://github.com/Illumina/DRAGMAP",
+    "commit": "2e0ec6856bf88f869e89283b650ada53bac75d80",
+    "tag": "1.3.0",
+    "tracked_source_clean": true,
+    "license": "GNU GPL v3; see source COPYRIGHT",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "build": [
+      "make",
+      "-j4",
+      "HAS_GTEST=0",
+      "CXX=g++ -include cstdint -Wno-error=nonnull -Wno-error=format-overflow",
+      "CC=gcc -Wno-error=format-overflow -Wno-error=nonnull"
+    ],
+    "initial_build_errors": [
+      "The compiler required cstdint for uint64_t.",
+      "The source default promoted format-overflow and nonnull warnings to errors."
+    ],
+    "binary_sha256": "95b74a112855959b06c4340961635065b6f45d444602bfd45422a3b1fdd07882",
+    "version": "1.3.0",
+    "sam_program_version": "0.2020.08.19"
+  }
+}
