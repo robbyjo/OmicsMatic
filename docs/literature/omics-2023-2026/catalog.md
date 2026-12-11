@@ -1,3 +1,17 @@
+# BCL Convert in three omics studies
+
+250 papers · 602 named tools · 433 validated families (181 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 146 missing labels.
+
+Native Java demultiplexes supported per-tile BCL and NextSeq 500/550 lane-BCL reads with explicit index orientation, cycle masks and barcode mismatch allowances. The 617,038-read MiSeq output matched published fingerprints for 4.2.7, 4.3.6 and 4.3.13. The 4.0.3 fingerprint differed. It also summarizes seven public BCL Convert report fixtures from 462 original lane/sample/index rows. The three studies' original instrument conversions were skipped. NextSeq 2000 conversion remains unqualified.
+
+**Warnings and required actions**
+
+Licensed conversion was skipped at the user's request. For SKIP3, restore the named prerequisite. For native conversion, supply a supported run folder, sample sheet and index orientation. Review the warnings for unsupported layouts or settings and the counts of undetermined reads. For FAIL2, check WARNINGS.md, correct the input and rerun in a new directory. Report review requires an original lane-level Demultiplex_Stats.csv.
+
+[Command and comparison results](../../literature/bcl-convert/PAPERS.md)
+
+---
+
 # DRAGEN across four papers, with public human DNA mapping and AJHG trio comparisons
 
 250 papers · 602 named tools · 432 validated families (180 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 147 missing labels.

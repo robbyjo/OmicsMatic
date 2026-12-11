@@ -34151,24 +34151,53 @@
     "name": "BCLConvert",
     "pattern": "(?<![A-Za-z0-9_])(?:BCL[ -]?Convert)(?![A-Za-z0-9_])",
     "role": "Sequencer BCL demultiplexing and FASTQ conversion",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Three NextSeq studies used BCL Convert for sequencing-index demultiplexing. Vendor execution is skipped pending an eligible instrument run, sample sheet and licensed installation.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BclConvertCli.java",
+    "coverage_note": "Native Java demultiplexes supported per-tile BCL and NextSeq 500/550 lane-BCL reads with explicit index orientation, cycle masks and barcode mismatch allowances. The 617,038-read MiSeq output matched published fingerprints for 4.2.7, 4.3.6 and 4.3.13. The 4.0.3 fingerprint differed. It also summarizes seven public BCL Convert report fixtures from 462 original lane/sample/index rows. The three studies' original instrument conversions were skipped. NextSeq 2000 conversion remains unqualified.",
     "paper_count": 3,
     "papers": [
       "P029",
       "P051",
       "P158"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Three NextSeq studies used BCL Convert for sequencing-index demultiplexing. Vendor execution is skipped pending an eligible instrument run, sample sheet and licensed installation.",
-    "validation_note": "Vendor runtime analysis skipped. See documented prerequisites.",
-    "current_documentation": "docs/illumina-study-workflows.md",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BclConvertCli.java",
+    "implementation_scope": "Native Java demultiplexes supported per-tile BCL and NextSeq 500/550 lane-BCL reads with explicit index orientation, cycle masks and barcode mismatch allowances. The 617,038-read MiSeq output matched published fingerprints for 4.2.7, 4.3.6 and 4.3.13. The 4.0.3 fingerprint differed. It also summarizes seven public BCL Convert report fixtures from 462 original lane/sample/index rows. The three studies' original instrument conversions were skipped. NextSeq 2000 conversion remains unqualified.",
+    "validation_note": "Licensed conversion was skipped at the user's request. For SKIP3, restore the named prerequisite. For native conversion, supply a supported run folder, sample sheet and index orientation. Review the warnings for unsupported layouts or settings and the counts of undetermined reads. For FAIL2, check WARNINGS.md, correct the input and rerun in a new directory. Report review requires an original lane-level Demultiplex_Stats.csv.",
+    "current_documentation": "docs/literature/bcl-convert/PAPERS.md",
     "source_role_qualification": "docs/literature/illumina-studies/SOURCE-ROLES.json",
     "superseded_coverage_notes": [
-      "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending."
-    ]
+      "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+      "Three NextSeq studies used BCL Convert for sequencing-index demultiplexing. Vendor execution is skipped pending an eligible instrument run, sample sheet and licensed installation."
+    ],
+    "native_commands": [
+      "bcl-convert demultiplex",
+      "bcl-convert report"
+    ],
+    "upstream_commands": [
+      "bcl-convert convert-original"
+    ],
+    "public_commands": [
+      "bcl-convert demultiplex",
+      "bcl-convert report",
+      "bcl-convert convert-original"
+    ],
+    "current_qualification": "docs/literature/bcl-convert/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P029": "Demultiplexed the NextSeq 2000 paired 59-base reads before the DRAGEN RNA app aligned them to the R64-1-1 yeast reference.",
+      "P051": "Generated per-sample FASTQs for pooled mouse neutrophil whole-transcriptome and sample-tag libraries sequenced together on a NextSeq 2000 P2 flow cell (60 and 42 template cycles).",
+      "P158": "Reported BCL Convert 3.9.3 demultiplexing for paired 75-base NextSeq 500 reads, followed by Bowtie 2 alignment to mm10."
+    },
+    "source_roles_reviewed": 3,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "study_validation_note": "Native Java demultiplexes supported per-tile BCL and NextSeq 500/550 lane-BCL reads with explicit index orientation, cycle masks and barcode mismatch allowances. The 617,038-read MiSeq output matched published fingerprints for 4.2.7, 4.3.6 and 4.3.13. The 4.0.3 fingerprint differed. It also summarizes seven public BCL Convert report fixtures from 462 original lane/sample/index rows. The three studies' original instrument conversions were skipped. NextSeq 2000 conversion remains unqualified.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "licensed_conversion": "skipped by user",
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "bwa-mem2",

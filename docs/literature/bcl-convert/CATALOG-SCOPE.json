@@ -1,0 +1,67 @@
+{
+  "scientific_commit": "852a922dd02867f8a8771fe8a4faac35faef9de9",
+  "files_sha256": {
+    "docs/literature/bcl-convert/PACKAGED-VALIDATION.json": "fc26de9ba5cb1b63c39f356876b685da725d35e0d45b647ba5f3ee32131f114b",
+    "docs/literature/bcl-convert/REPORT-VALIDATION.json": "058f57f4321d28415b2dd7a57dcad89e8dc7199e9edbf5253ecdfc513330389a",
+    "docs/literature/bcl-convert/ORIGINAL-REFERENCES.json": "1b492a7a52b9db56941af6209fece100e9ae43104abb9203c8360dd9bfe54a2e",
+    "src/main/java/org/jlinalg/cli/BclConvertCli.java": "6df69dc8d44c3bf6b8745aabfa50074851cb1198a685f066e3794f7754f3c9ab",
+    "src/main/java/org/jlinalg/cli/BclConvertDemultiplex.java": "e823cb999e4a7d7ad3ca7d0be30dde9aefea5a5c0e4e4dca9caf19ca304045f5",
+    "src/main/java/org/jlinalg/cli/BclConvertReport.java": "ed9857c1ec707473df905867be3041792544ac06be4091674373421186d2e048",
+    "src/main/java/org/jlinalg/cli/BclConvertOriginal.java": "6dc9e457b6256dc42f5f103bf3dcb0678860fb56038069a281f211bc86a25a2c",
+    "tools/literature/bcl-convert/verify_reports.py": "df40f585367e0bca7731f428ad6902e1e0862b10ee998d26c6faf854da7fd922",
+    "tools/literature/bcl_convert/native_comparison.py": "651f4d35254c35d6755f8da81c5133e7c1e9f5c1bba5e2d4d72314e758c4d5b2",
+    "tools/literature/bcl-convert/published_reads.py": "aa12a9714dd1a65a71612aa768d04b78719edecd1e13243018e360cde0413ab7",
+    "tools/literature/bcl-convert/qualify_original_adapter.py": "e8bb9638dd10302fb373542d116a011c57796a4db2f6307574d6207a83d7893d",
+    "docs/literature/bcl-convert/PAPERS.md": "7f0b0f9028320d246a148d1a5a5a15c9288336d52f54ae35cc03224f68986e13",
+    "docs/literature/bcl-convert/NATIVE-VALIDATION.json": "63da6654f349d13c896198f6f2857c68f1fcfa5e6c835a201e4f7d2eb9b1fbf4",
+    "docs/literature/bcl-convert/STUDY-PACKAGED.json": "dacc336468783cd30c8bc2305f0b29841290b8ade91200b812aeea04fb2d1602",
+    "docs/literature/bcl-convert/ORIGINAL-ADAPTER.json": "603dcd2ad3824ccca6eead6b70128dfe667f02be0f94216080773b983b3d7076",
+    "docs/literature/bcl-convert/STUDY-REFERENCES.json": "3f961d8141a5d8471e45fdc71c55b420d443e0db69f19eaf2cd5a91170c94729",
+    "docs/literature/bcl-convert/NATIVE-REFERENCES.json": "073182fe7b2b56b9b29d4ad11fde2f5ffe382c281829ee9522690ce05f2c62a3",
+    "docs/literature/bcl-convert/NATIVE.md": "dbea33af0f0f54224e15a6f37fd25a481b27de8d47d19fcb281fff168d5c34c2"
+  },
+  "packaged_jar_sha256": "e08dd303fa4c09cf636060ed0aa8bdf96ecb6bf5cc1f59408e45acf876a00222",
+  "test_classes": [
+    "BclConvertDemultiplexTest",
+    "BclConvertOriginalTest",
+    "BclConvertReportTest",
+    "BclFastqCliTest",
+    "BclLaneInputTest"
+  ],
+  "public_report_files": 7,
+  "public_report_rows": 462,
+  "qualified_scope": "Native Java demultiplexes supported per-tile BCL and NextSeq 500/550 lane-BCL reads with explicit index orientation, cycle masks and barcode mismatch allowances. The 617,038-read MiSeq output matched published fingerprints for 4.2.7, 4.3.6 and 4.3.13. The 4.0.3 fingerprint differed. It also summarizes seven public BCL Convert report fixtures from 462 original lane/sample/index rows. The three studies' original instrument conversions were skipped. NextSeq 2000 conversion remains unqualified.",
+  "study_scopes": {
+    "P029": "Deposited yeast RNA read pairs were inspected. The publication reports paired 59-base sequencing.",
+    "P051": "Archived mouse transcriptome and sample-tag read pairs were checked separately. Cellular sample-tag assignment was downstream.",
+    "P158": "Archived mouse ChIP read pairs were inspected. The original 3.9.3 run settings and processing order remain unresolved."
+  },
+  "previous_catalog": "873666d19d2d64fc81019b1396c1a346ed58ae9b",
+  "counts": {
+    "papers": 250,
+    "named_labels": 602,
+    "provider_definitions": 643,
+    "observations": 3078,
+    "reviewed_uses": 3078,
+    "pending_uses": 0,
+    "scoped_families": 433,
+    "native": 181,
+    "upstream": 252,
+    "missing_labels": 146,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P029",
+    "P051",
+    "P158"
+  ],
+  "applied_labels": [
+    "bclconvert"
+  ],
+  "new_observations": 0,
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "historical_vendor_workflows_qualified": false,
+  "required_actions": "Licensed conversion was skipped at the user's request. For SKIP3, restore the named prerequisite. For native conversion, supply a supported run folder, sample sheet and index orientation. Review the warnings for unsupported layouts or settings and the counts of undetermined reads. For FAIL2, check WARNINGS.md, correct the input and rerun in a new directory. Report review requires an original lane-level Demultiplex_Stats.csv."
+}

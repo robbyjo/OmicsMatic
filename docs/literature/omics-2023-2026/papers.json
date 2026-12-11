@@ -13260,11 +13260,13 @@
         "evidence_paragraph_sha256": "6527f1221c6fd9e67102fe96e4da938dd9c02b027bdbf3beb309a1f0b9ec5c43",
         "use_summary": "Demultiplexed the NextSeq 2000 paired 59-base reads before the DRAGEN RNA app aligned them to the R64-1-1 yeast reference.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618714/ (section: Methods / Gene expression analysis)",
-        "implementation_scope_note": "The authors give no BCL Convert version or index settings. Gene counts came from featureCounts.",
+        "implementation_scope_note": "The authors give no BCL Convert version or index settings. Gene counts came from featureCounts. Original study demultiplexing was skipped. Deposited yeast RNA read pairs were inspected. The publication reports paired 59-base sequencing.",
         "source_role_qualification": {
           "record": "docs/literature/illumina-studies/SOURCE-ROLES.json",
           "attribution": "study methods"
-        }
+        },
+        "superseded_implementation_scope_note": "The authors give no BCL Convert version or index settings. Gene counts came from featureCounts.",
+        "bcl_convert_qualification": "docs/literature/bcl-convert/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "deseq2",
@@ -24609,11 +24611,13 @@
         "evidence_paragraph_sha256": "73de1900ce7cbbce7e991d77273909d57eed8d457dbdb970203cf23480b14edd",
         "use_summary": "Generated per-sample FASTQs for pooled mouse neutrophil whole-transcriptome and sample-tag libraries sequenced together on a NextSeq 2000 P2 flow cell (60 and 42 template cycles).",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on mouse neutrophils / scRNA-seq of sorted tissue neutrophils)",
-        "implementation_scope_note": "The reported BCL Convert version is 3.6.3. BD sample-tag assignment is a subsequent biological demultiplexing step.",
+        "implementation_scope_note": "The reported BCL Convert version is 3.6.3. BD sample-tag assignment is a subsequent biological demultiplexing step. Original study demultiplexing was skipped. Archived mouse transcriptome and sample-tag read pairs were checked separately. Cellular sample-tag assignment was downstream.",
         "source_role_qualification": {
           "record": "docs/literature/illumina-studies/SOURCE-ROLES.json",
           "attribution": "study methods"
-        }
+        },
+        "superseded_implementation_scope_note": "The reported BCL Convert version is 3.6.3. BD sample-tag assignment is a subsequent biological demultiplexing step.",
+        "bcl_convert_qualification": "docs/literature/bcl-convert/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "bin2cell",
@@ -73648,11 +73652,13 @@
         "evidence_paragraph_sha256": "e1b791cf00909101476ae2171f3ce9188f7cfb639792d500f95aae8262bc200b",
         "use_summary": "Reported BCL Convert 3.9.3 demultiplexing for paired 75-base NextSeq 500 reads, followed by Bowtie 2 alignment to mm10.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597831/ (section: Methods / ChIP–seq library preparation and analysis)",
-        "implementation_scope_note": "The paper describes adapter trimming before demultiplexing and refers to FASTQ input. The original instrument folder, index settings and the program responsible for trimming are unspecified.",
+        "implementation_scope_note": "The paper describes adapter trimming before demultiplexing and refers to FASTQ input. The original instrument folder, index settings and the program responsible for trimming are unspecified. Original study demultiplexing was skipped. Archived mouse ChIP read pairs were inspected. The original 3.9.3 run settings and processing order remain unresolved.",
         "source_role_qualification": {
           "record": "docs/literature/illumina-studies/SOURCE-ROLES.json",
           "attribution": "study methods"
-        }
+        },
+        "superseded_implementation_scope_note": "The paper describes adapter trimming before demultiplexing and refers to FASTQ input. The original instrument folder, index settings and the program responsible for trimming are unspecified.",
+        "bcl_convert_qualification": "docs/literature/bcl-convert/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "bowtie2",
