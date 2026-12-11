@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "public_doi": "10.1038/s41588-024-01990-6",
+  "tissue": "human temporal cerebral cortex",
+  "jar_sha256": "a07976938fe5e887f0deade2a9800bdf8684e9f5cb299e4b8226c0f5db5c13f6",
+  "verifier_sha256": "3d9496a580a1317d8963b2037f8943d8b147bb41514cc35598924931acb9e75d",
+  "input_workbooks": {
+    "41588_2024_1990_MOESM7_ESM.xlsx": "9c09c11020ed4c06f9c735d0bf360160433e42cb4304fc678fbf5076d7a793be",
+    "41588_2024_1990_MOESM9_ESM.xlsx": "fd4ec24c2f8dc267c9dafcea547e0c151cb5174cbdc65f2257c22e1e42376e85",
+    "41588_2024_1990_MOESM10_ESM.xlsx": "993d320582df3be0f2441721550127e3ce458c4787fe2aa2a3d63a307e1c1fff"
+  },
+  "minimal_marker_rows": 398,
+  "subtype_age_rows": 150,
+  "external_test_rows": 141,
+  "published_count_rows": 75,
+  "expanded_list_rows": 3229,
+  "expanded_by_category": {
+    "shared": 1513,
+    "pediatric_specific": 812,
+    "adult_specific": 904
+  },
+  "source_counts_and_flags_agree": true,
+  "cohorts": {
+    "pediatric": {
+      "data7_nuclei": 28026,
+      "reported_subtype_panels": 74,
+      "minimal_marker_pairs": 202,
+      "distinct_genes": 157
+    },
+    "adult": {
+      "data7_nuclei": 28026,
+      "reported_subtype_panels": 75,
+      "minimal_marker_pairs": 196,
+      "distinct_genes": 153
+    }
+  },
+  "shared_gene_symbols": 76,
+  "shared_subtype_gene_pairs": 68,
+  "missing_pediatric_panel": "Exc L2-4 LINC00507 GLP2R",
+  "original_result_comparisons": {
+    "pediatric": {
+      "source_basename": "NSForest_markers.csv",
+      "source_sha256": "2a26a4e03bae9c42bd70e66357e25ac1f0c52a3e1a66ca6559cef68d8aa08961",
+      "original_rows": 4,
+      "compared_pairs": 203,
+      "category_counts": {
+        "published_only": 199,
+        "both": 3,
+        "run_only": 1
+      },
+      "source": "Original NS-Forest 3.9.2.3 using its default of 1,000 trees",
+      "input": "144 nuclei from three cortical subtypes and all 234 available published minimal genes",
+      "input_sha256": "58b302355eac4d31a77884b1ea4b2c43a7b7a2e7ce661b2a9244658866295baf"
+    },
+    "adult": {
+      "source_basename": "NSForest_markers.csv",
+      "source_sha256": "e8b20e243698d5b55cc6fbdf2b739663fd363fa2f0f17acfb5975b82c9dc8165",
+      "original_rows": 4,
+      "compared_pairs": 197,
+      "category_counts": {
+        "published_only": 193,
+        "both": 3,
+        "run_only": 1
+      },
+      "source": "Original NS-Forest 3.9.2.3 using its default of 1,000 trees",
+      "input": "144 nuclei from three cortical subtypes and all 234 available published minimal genes",
+      "input_sha256": "77c123767a518c28a52c9743604a93918a2df5d0c33faa2972c8b0213a963ad1"
+    }
+  },
+  "published_score_medians": {
+    "pediatric": {
+      "reported_article_median": 0.55,
+      "median_per_reported_subtype": 0.557522820270695,
+      "median_across_marker_rows": 0.543478260869565
+    },
+    "adult": {
+      "reported_article_median": 0.6,
+      "median_per_reported_subtype": 0.609756097560975,
+      "median_across_marker_rows": 0.5986348122866889
+    }
+  },
+  "package_outputs": {
+    "binary_markers.tsv": "9813f2fe4a31a69104fa8a45e41e83ffa28833ede9eb31bbe19443606399a0e3",
+    "comparison.tsv": "d64628db5640371d6684edf0a8b1532be7daef7c882a01a49ec39348513e2141",
+    "minimal_markers.tsv": "30770f0a0270f4fd8c0528a061c50799c35ded5b9e5a2461793137e8d084094c",
+    "published_counts.tsv": "69e8c52e08830d43ff61e102918b4dddf3056f40282da7e379b87ce87ece87d9",
+    "reference_marker_tests.tsv": "6e49062146fc2fecb226b41129d58545ab1f5f180ded2024e2dd3281873bc6c5",
+    "subtype_scores.tsv": "6d4b2b4aa389bfaf798d1f7f92c0845c213442496f1daac8a96e305a5219b386"
+  },
+  "independent_study_30000_pediatric": {
+    "source_basename": "NSForest_markers.csv",
+    "source_sha256": "83c31906825248e69cd73550ae9efea1543bb56abbbc48ef6a743bec8538958d",
+    "original_rows": 1,
+    "compared_pairs": 202,
+    "category_counts": {
+      "published_only": 201,
+      "both": 1
+    },
+    "source": "Original paper Script 15 default, 30,000 trees, one queried astrocyte type; pediatric 144 x 234 source slice",
+    "comparison_tsv_sha256": "7ca41bcf4dd57a47fb6d7ca918649e3e7c25a0d46f021c10d8596de58db80a63"
+  },
+  "packaged_entrypoints_checked": [
+    "supplements only",
+    "pediatric CSV only",
+    "pediatric and adult original CSVs",
+    "authors pediatric 30000-tree CSV"
+  ],
+  "all_common_outputs_identical_across_runs": true,
+  "unrestricted_pediatric_24_tree_comparison": {
+    "source_basename": "NSForest_markers.csv",
+    "source_sha256": "4d7bfe5dac38731221d9b0e0c9f1739532d4bfb0d6aa16bdc36c3ddc7626578a",
+    "original_rows": 2,
+    "compared_pairs": 202,
+    "category_counts": {
+      "published_only": 200,
+      "both": 2
+    },
+    "queried_subtype": "Astro L1-6 FGFR3 SLC14A1",
+    "training_nuclei": 28026,
+    "target_nuclei": 2462,
+    "source_features": 32037,
+    "trees": 24,
+    "study_reported_trees": 30000,
+    "original_selected_genes": [
+      "ADGRV1",
+      "SLC1A3"
+    ],
+    "original_fbeta": [
+      0.8575164501434115
+    ],
+    "published_genes": [
+      "ADGRV1",
+      "SLC1A3"
+    ],
+    "published_fbeta": [
+      0.857516450143411
+    ],
+    "other_published_subtypes_not_queried": 73,
+    "comparison_tsv_sha256": "3e090408b10d1f5a658076a5e604267388a41d693f8ead70d9339a679f9813a3"
+  }
+}

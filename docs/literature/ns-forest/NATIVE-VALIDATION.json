@@ -1,0 +1,438 @@
+{
+  "status": "PASS",
+  "jar_sha256": "a07976938fe5e887f0deade2a9800bdf8684e9f5cb299e4b8226c0f5db5c13f6",
+  "source_article": "https://doi.org/10.1038/s41588-024-01990-6",
+  "authors_code": "https://zenodo.org/records/13321265",
+  "study_dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280569",
+  "upstream_v3_9": "https://github.com/NLM-DIR/NSForest/tree/f0b7bb8cdde3b1f6c5822ba594a7c78e0a4d5c76",
+  "cases": {
+    "pbmc-64": {
+      "status": "PASS",
+      "case": "pbmc-64",
+      "jar_sha256": "a07976938fe5e887f0deade2a9800bdf8684e9f5cb299e4b8226c0f5db5c13f6",
+      "original_selection_input_sha256": {
+        "expression": "b44511e9dcea818e75e7a47f551e2fd348872e98bbec78ad54e5e0ff8405f824",
+        "rf_ranks": "11720331d93d67a9432a1a88514072c84273295495dcd57b623fdebeb4b7ebe4"
+      },
+      "source_outputs_sha256": {
+        "results.tsv": "2fbf42c32a0cafa46b4bfc32aa88118f5089a86b8e7eddf11b0d0129374a072a",
+        "NSForest_markers.csv": "fc324f23d4a846eccd9448a7d94b35e05f91e45e22642144e68d0b64790f3a9b",
+        "NSForest_supplementary.csv": "3993079ae10619e150748728ef47bcdd6d79429f4c591f00768b7ad2a0be9172"
+      },
+      "select_status": {
+        "status": "completed",
+        "exit_code": 0
+      },
+      "score_status": {
+        "status": "completed",
+        "exit_code": 0
+      },
+      "ordered_marker_lists_matched": 10,
+      "selection": {
+        "rows": 10,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP",
+          "clusterSize",
+          "marker_count"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 1.1102230246251565e-16,
+          "PPV": 0.0
+        }
+      },
+      "fixed_panel": {
+        "rows": 10,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP",
+          "clusterSize",
+          "marker_count"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 1.1102230246251565e-16,
+          "PPV": 0.0
+        }
+      },
+      "marker_rows": {
+        "rows": 22,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "score": 1.1102230246251565e-16
+        }
+      },
+      "binary_rows": {
+        "rows": 94,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "rf_feature_importance": 0.0,
+          "cluster_median": 0.0,
+          "binary_score": 2.220446049250313e-16
+        }
+      },
+      "scientific_input": {
+        "data_source": "Scanpy bundled 10x_pbmc68k_reduced.h5ad",
+        "data_sha256": "e71d41e737c941559b7c57c9243bdb3d2c889c2adfdf00e3422ac6b46783676f",
+        "source_script_sha256": "6f52ef55f60fcf26d29e059bff9e50ae66b5856bfbcde7e19d5b43a7542c00fd",
+        "cells": 700,
+        "available_genes": 765,
+        "exported_genes": 129,
+        "expression_layer": "raw.X, float32 values exactly promoted to float64 before original median calculation and TSV export",
+        "cluster_counts": {
+          "Dendritic": 240,
+          "CD14+ Monocyte": 129,
+          "CD19+ B": 95,
+          "CD4+/CD25 T Reg": 68,
+          "CD8+ Cytotoxic T": 54,
+          "CD8+/CD45RA+ Naive Cytotoxic": 43,
+          "CD56+ NK": 31,
+          "CD4+/CD45RO+ Memory": 19,
+          "CD34+": 13,
+          "CD4+/CD45RA+/CD25- Naive T": 8
+        },
+        "trees": 64,
+        "seed": 123456,
+        "rf_jobs": 1,
+        "stumps": 60,
+        "combinations": 630
+      },
+      "fitted_stumps": {
+        "rows": 60,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "threshold": 0.0
+        }
+      },
+      "enumerated_conjunctions": {
+        "rows": 630,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 2.220446049250313e-16,
+          "PPV": 0.0
+        }
+      }
+    },
+    "cortex-1000": {
+      "status": "PASS",
+      "case": "cortex-1000",
+      "jar_sha256": "a07976938fe5e887f0deade2a9800bdf8684e9f5cb299e4b8226c0f5db5c13f6",
+      "original_selection_input_sha256": {
+        "expression": "2fb0dd75a227698a9ffbdcde07931d0adada1a07f253ae4dff52bc826c16a7fd",
+        "rf_ranks": "5de40fad5939c4ddead25f084374dae9d768af05aa7950a67f8b4abee9ade46d"
+      },
+      "source_outputs_sha256": {
+        "NSForest_results.csv": "d6cb4a441e583d408dff7eeb99ef0d29cde6f4038bc5e6a7ae04948cca0d7b38",
+        "NSForest_markers.csv": "2a26a4e03bae9c42bd70e66357e25ac1f0c52a3e1a66ca6559cef68d8aa08961",
+        "NSForest_supplementary.csv": "0dd6688f51600c341d1882ab9e11f1b59e40938556ef7ad77aa38e3c0b415bb9"
+      },
+      "select_status": {
+        "status": "completed",
+        "exit_code": 0
+      },
+      "score_status": {
+        "status": "completed",
+        "exit_code": 0
+      },
+      "ordered_marker_lists_matched": 3,
+      "selection": {
+        "rows": 3,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP",
+          "clusterSize",
+          "marker_count"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 2.220446049250313e-16,
+          "PPV": 0.0
+        }
+      },
+      "fixed_panel": {
+        "rows": 3,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP",
+          "clusterSize",
+          "marker_count"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 2.220446049250313e-16,
+          "PPV": 0.0
+        }
+      },
+      "marker_rows": {
+        "rows": 4,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "score": 2.220446049250313e-16
+        }
+      },
+      "binary_rows": {
+        "rows": 22,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "rf_feature_importance": 0.0,
+          "cluster_median": 0.0,
+          "binary_score": 0.0
+        }
+      },
+      "scientific_input": {
+        "expression_cells": 144,
+        "expression_clusters": 3,
+        "exported_genes": 26,
+        "evaluated_clusters": 3,
+        "stumps": 17,
+        "combinations": 157,
+        "source_script_sha256": "6f52ef55f60fcf26d29e059bff9e50ae66b5856bfbcde7e19d5b43a7542c00fd"
+      },
+      "fitted_stumps": {
+        "rows": 17,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "threshold": 0.0
+        }
+      },
+      "enumerated_conjunctions": {
+        "rows": 157,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 2.220446049250313e-16,
+          "PPV": 0.0
+        }
+      }
+    },
+    "cortex-30000": {
+      "status": "PASS",
+      "case": "cortex-30000",
+      "jar_sha256": "a07976938fe5e887f0deade2a9800bdf8684e9f5cb299e4b8226c0f5db5c13f6",
+      "original_selection_input_sha256": {
+        "expression": "95a4d8db12eaaa9505f25b5657ed43e0533fe53bef359448b28f1bfb60d22662",
+        "rf_ranks": "595dd4fd279168e83db3626ec3fff2ec64689528cf9e28c98e25c9045bbb7b92"
+      },
+      "source_outputs_sha256": {
+        "NSForest_results.csv": "2af5561dd9f0be956378bbcaf4e6d2827f7f693537e148b64de423e054334213",
+        "NSForest_markers.csv": "83c31906825248e69cd73550ae9efea1543bb56abbbc48ef6a743bec8538958d",
+        "NSForest_supplementary.csv": "2073093d07c21115ae031c83eba72b31d76f27cff71accc2a868f66c5de07705"
+      },
+      "select_status": {
+        "status": "completed",
+        "exit_code": 0
+      },
+      "score_status": {
+        "status": "completed",
+        "exit_code": 0
+      },
+      "ordered_marker_lists_matched": 1,
+      "selection": {
+        "rows": 1,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP",
+          "clusterSize",
+          "marker_count"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 0.0,
+          "PPV": 0.0
+        }
+      },
+      "fixed_panel": {
+        "rows": 1,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP",
+          "clusterSize",
+          "marker_count"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 0.0,
+          "PPV": 0.0
+        }
+      },
+      "marker_rows": {
+        "rows": 1,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "score": 0.0
+        }
+      },
+      "binary_rows": {
+        "rows": 10,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "rf_feature_importance": 0.0,
+          "cluster_median": 0.0,
+          "binary_score": 0.0
+        }
+      },
+      "scientific_input": {
+        "expression_cells": 144,
+        "expression_clusters": 3,
+        "exported_genes": 15,
+        "evaluated_clusters": 1,
+        "stumps": 6,
+        "combinations": 63,
+        "source_script_sha256": "6f52ef55f60fcf26d29e059bff9e50ae66b5856bfbcde7e19d5b43a7542c00fd"
+      },
+      "fitted_stumps": {
+        "rows": 6,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "threshold": 0.0
+        }
+      },
+      "enumerated_conjunctions": {
+        "rows": 63,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 2.220446049250313e-16,
+          "PPV": 0.0
+        }
+      }
+    },
+    "cortex-full-24": {
+      "status": "PASS",
+      "case": "cortex-full-24",
+      "jar_sha256": "a07976938fe5e887f0deade2a9800bdf8684e9f5cb299e4b8226c0f5db5c13f6",
+      "original_selection_input_sha256": {
+        "expression": "9f71924fbe426fd99697db1bb4f90287990a0d7db6197a9a68fa8d9c8b9a17a8",
+        "rf_ranks": "832ceea0b87f1e9aab3dc5da491dedd7be70d871ae6bd57bf649d7b0f08d1794"
+      },
+      "source_outputs_sha256": {
+        "NSForest_results.csv": "c30838a86a7ff7bb933eec5834d71614081f4efdd0b377ba942151d204c85d79",
+        "NSForest_markers.csv": "4d7bfe5dac38731221d9b0e0c9f1739532d4bfb0d6aa16bdc36c3ddc7626578a",
+        "NSForest_supplementary.csv": "37fb5629fc93aa51fcea1f43b366a4f3a41b660d47badca1a0b4706bab3de473"
+      },
+      "select_status": {
+        "status": "completed",
+        "exit_code": 0
+      },
+      "score_status": {
+        "status": "completed",
+        "exit_code": 0
+      },
+      "ordered_marker_lists_matched": 1,
+      "selection": {
+        "rows": 1,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP",
+          "clusterSize",
+          "marker_count"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 0.0,
+          "PPV": 0.0
+        }
+      },
+      "fixed_panel": {
+        "rows": 1,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP",
+          "clusterSize",
+          "marker_count"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 0.0,
+          "PPV": 0.0
+        }
+      },
+      "marker_rows": {
+        "rows": 2,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "score": 0.0
+        }
+      },
+      "binary_rows": {
+        "rows": 10,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "rf_feature_importance": 0.0,
+          "cluster_median": 0.0,
+          "binary_score": 0.0
+        }
+      },
+      "scientific_input": {
+        "expression_cells": 28026,
+        "expression_clusters": 75,
+        "exported_genes": 15,
+        "evaluated_clusters": 1,
+        "stumps": 6,
+        "combinations": 63,
+        "source_script_sha256": "6f52ef55f60fcf26d29e059bff9e50ae66b5856bfbcde7e19d5b43a7542c00fd"
+      },
+      "fitted_stumps": {
+        "rows": 6,
+        "exact_count_fields": [],
+        "maximum_absolute_errors": {
+          "threshold": 0.0
+        }
+      },
+      "enumerated_conjunctions": {
+        "rows": 63,
+        "exact_count_fields": [
+          "TN",
+          "FP",
+          "FN",
+          "TP"
+        ],
+        "maximum_absolute_errors": {
+          "f_score": 1.1102230246251565e-16,
+          "PPV": 0.0
+        }
+      }
+    }
+  },
+  "whole_pediatric_target": {
+    "target": "Astro L1-6 FGFR3 SLC14A1",
+    "trees": 24,
+    "forest_features": 32037,
+    "nuclear_expression_observations": 28026,
+    "background_clusters": 75,
+    "markers": [
+      "ADGRV1",
+      "SLC1A3"
+    ],
+    "confusion_counts": {
+      "true_positives": 2033,
+      "false_positives": 315,
+      "false_negatives": 429,
+      "true_negatives": 25249
+    },
+    "f_beta": 0.8575164501434115
+  },
+  "scope": "Native select consumes the original ranked candidate export. Its Gini stumps, selected markers, fixed panels and candidate conjunctions are checked against the original Python program and scikit-learn. The complete pediatric all-gene run tests one named target with 24 trees; 30,000 trees were tested on the 144-nucleus, 234-gene source slice."
+}

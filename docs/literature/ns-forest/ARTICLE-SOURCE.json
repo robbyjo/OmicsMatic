@@ -1,0 +1,54 @@
+{
+  "paper_id": "P096",
+  "doi": "10.1038/s41588-024-01990-6",
+  "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631765/",
+  "xml_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11631765/fullTextXML",
+  "xml_sha256": "bdf8a7d606e062789c6bd24ca84dcc7c8bc02b0271255e367f45d220d57369f9",
+  "methods": {
+    "index": 43,
+    "section": "Methods / NS-Forest machine learning marker analysis of snRNA-seq datasets",
+    "sha256": "a10b1a51d23100f7d304a90f9efd252979be9a67742f3cbafec145acd5f24824"
+  },
+  "results": {
+    "index": 13,
+    "section": "Results / Identification of temporal cortex cell type markers",
+    "sha256": "8fbd2b2918cf498c31936b6d51e6a5d282483ca80198fa9eb2b7d785b7ac7122"
+  },
+  "study_role": "Identify combinations of markers for annotated temporal cortex cell types in pediatric and adult nuclei separately. The authors subsequently used these markers as integration anchors in a separate Seurat experiment.",
+  "reported_version": "2.0",
+  "reported_nuclei_per_sample": 4865,
+  "code_doi": "10.5281/zenodo.13321265",
+  "code_license": "CC BY 4.0",
+  "code_archive_sha256": "804b687951f7900b5f5c705b46e70c115f37510f70145dab02f4bcee2c6084e8",
+  "script_sha256": {
+    "Script_14.R": "8fce114e24da5265b90712de2fccc1e2b8f1265e871508d992639c4b65b37791",
+    "Script_15.py": "6f52ef55f60fcf26d29e059bff9e50ae66b5856bfbcde7e19d5b43a7542c00fd",
+    "Script_16.R": "e4d4a0561a6fb19525149bd426ac36cb97a72ce355988ad1dde594b3f79988c7"
+  },
+  "upstream_revision": "f0b7bb8cdde3b1f6c5822ba594a7c78e0a4d5c76",
+  "upstream_module_sha256": "95671f7edd1ea6e5ac41f9bc2be039411ab6eb81820c1f345cf8412dcdac64fc",
+  "identical_function_bodies": [
+    "NSForest",
+    "get_medians",
+    "myDecisionTreeEvaluation",
+    "myRandomForest",
+    "preprocessing_medians"
+  ],
+  "study_function_defaults": {
+    "cluster_header": "MTG_annotation_log_normalised",
+    "cluster_list": null,
+    "medians_header": null,
+    "n_trees": 30000,
+    "n_jobs": -1,
+    "beta": 0.5,
+    "n_top_genes": 15,
+    "n_binary_genes": 10,
+    "n_genes_eval": 6,
+    "output_folder": "NSForest_outputs/"
+  },
+  "preprocessing_comment_nuclei_per_sample": 4671,
+  "input_assay": "RNA",
+  "input_slot": "data",
+  "sampling_stratum": "Biological_replicate",
+  "final_invocation_present": false
+}

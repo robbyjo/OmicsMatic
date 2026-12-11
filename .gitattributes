@@ -1142,3 +1142,9 @@ src/main/resources/META-INF/licenses/maps.txt -text
 # Preserve the exact upstream READv2 code and its CRLF-formatted GPL license.
 src/main/resources/org/jlinalg/omics/readv2/READ2.py -text -whitespace
 src/main/resources/org/jlinalg/omics/readv2/LICENSE -text whitespace=cr-at-eol
+
+# Keep the licensed NS-Forest inputs and checksummed verification scripts reproducible on checkout.
+src/main/resources/org/jlinalg/nsforest/* text eol=lf
+src/main/resources/org/jlinalg/nsforest/Script_15.py whitespace=-blank-at-eol,-blank-at-eof
+src/main/resources/org/jlinalg/nsforest/nsforest_upstream.py whitespace=-blank-at-eol,-blank-at-eof
+tools/literature/ns-forest/* text eol=lf

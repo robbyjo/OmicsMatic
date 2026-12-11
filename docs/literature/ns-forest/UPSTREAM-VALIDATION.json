@@ -1,0 +1,467 @@
+{
+  "status": "PASS",
+  "study": "P096",
+  "source_data": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280569",
+  "article": "https://doi.org/10.1038/s41588-024-01990-6",
+  "source_release": {
+    "study_code": "https://doi.org/10.5281/zenodo.13321265",
+    "upstream_code": "https://github.com/NLM-DIR/NSForest/tree/f0b7bb8cdde3b1f6c5822ba594a7c78e0a4d5c76",
+    "upstream_distribution_version": "3.9.2.3",
+    "article_reported_version": "2.0",
+    "same_five_function_bodies_sha256_by_name": {
+      "myRandomForest": "15b38ed8017a3ae42c673d8aeb3bc0f92fddc9e10d442402ea18e088a508e17c",
+      "myDecisionTreeEvaluation": "2876e8031988085b978ca31f1b5e4d6e7ab8dd967bba55297ef0c6308147848b",
+      "NSForest": "7ac982394544d8098d6c9547ae57e293a9f1bfb7b9f4665a75dbb0590acded09",
+      "get_medians": "87a5805995e48754024d0b394d65f3ee1d2a8357dfd249f4422b1713ea30b22d",
+      "preprocessing_medians": "0d05d4dc343359e1226ed2b7958b86c14f573ea4bced257da983a65ef8209fff"
+    },
+    "bundled_resources_sha256": {
+      "LICENSE-NSForest.txt": "d4ce5c4144315fb9310dcb49ca76a8b7a5ede87499a86369925ae3bf6501385e",
+      "NOTICE.txt": "96e533b48a269e12c25301469634a7ca115f0a7de5a22ce34bae50959985e33e",
+      "nsforest_upstream.py": "95671f7edd1ea6e5ac41f9bc2be039411ab6eb81820c1f345cf8412dcdac64fc",
+      "run_original.py": "63eea638cf42307228eb184c14a4d55598a424c4020f73d1b856e0bad3da5873",
+      "Script_15.py": "6f52ef55f60fcf26d29e059bff9e50ae66b5856bfbcde7e19d5b43a7542c00fd"
+    },
+    "license_upstream": "MIT",
+    "license_authors_deposit": "CC BY 4.0"
+  },
+  "package_jar_sha256": "a07976938fe5e887f0deade2a9800bdf8684e9f5cb299e4b8226c0f5db5c13f6",
+  "verification_scripts_sha256": {
+    "upstream_direct.py": "ada5eec238a5fc3d0f085f445f84306383ba4205f684aaa7c8fe0dcc69e6d43e",
+    "upstream_compare.py": "74b0e78c57fc6ad667c7fc4fa60232e73cb68fbb1e2e6551bfbc55dc40231781"
+  },
+  "linux_env": {
+    "public_locked_packages": 120,
+    "explicit_lock_sha256": "d6a2045c08dbcf64a6dab91fd9d75cad2ba9ee856afe26bfe0719a608fb090d3",
+    "micromamba": "2.10.0",
+    "micromamba_archive_sha256": "9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b"
+  },
+  "inputs": {
+    "original_Seurat_GEO_sha256": "8c52d8fb821039a5b1c57371d54ba5ec871412baa9d8fd2630e279bf63618e14",
+    "pediatric_panel_slice": {
+      "sha256": "58b302355eac4d31a77884b1ea4b2c43a7b7a2e7ce661b2a9244658866295baf",
+      "nuclei": 144,
+      "donors": 6,
+      "observed_subtypes": 3,
+      "nuclei_per_subtype": 48,
+      "features": 234,
+      "selection": "Eight source-selected nuclei per donor per subtype; union of previously published marker genes; log-normalized RNA/data."
+    },
+    "full_pediatric": {
+      "sha256": "eed5693ae4a30ec0da9528c7b9a410630916b07f37677bf5be680e17e0c521d0",
+      "bytes": 691564984,
+      "nuclei": 28026,
+      "features": 32037,
+      "observed_subtypes": 75,
+      "stored_expression_nonzero_entries": 57296389,
+      "dense_X_bytes": 7182951696,
+      "selection": "All cells and genes in the reconstructed pediatric study input, log-normalized RNA/data."
+    }
+  },
+  "comparison": {
+    "upstream": {
+      "input_cells": 144,
+      "input_features": 234,
+      "source_trees": 1000,
+      "source_engine": "upstream",
+      "completed_target_count": 3,
+      "scored_target_Fbeta": {
+        "Astro L1-6 FGFR3 SLC14A1": 1.0,
+        "Micro L1-3 TYROBP": 0.9698275862068966,
+        "Oligo L1-6 OPALIN": 0.9433962264150944
+      },
+      "output_comparisons": {
+        "NSForest_markers.csv": {
+          "rows": 4,
+          "sha256": "2a26a4e03bae9c42bd70e66357e25ac1f0c52a3e1a66ca6559cef68d8aa08961",
+          "separate_direct_run_byte_equal": true
+        },
+        "NSForest_supplementary.csv": {
+          "rows": 22,
+          "sha256": "0dd6688f51600c341d1882ab9e11f1b59e40938556ef7ad77aa38e3c0b415bb9",
+          "separate_direct_run_byte_equal": true
+        },
+        "NSForest_results.csv": {
+          "rows": 3,
+          "sha256": "d6cb4a441e583d408dff7eeb99ef0d29cde6f4038bc5e6a7ae04948cca0d7b38",
+          "separate_direct_run_byte_equal": true
+        }
+      },
+      "runtime_versions": {
+        "scanpy": "1.9.8",
+        "anndata": "0.9.2",
+        "scikit-learn": "1.3.2",
+        "numpy": "1.26.4",
+        "scipy": "1.11.4",
+        "pandas": "1.5.3",
+        "h5py": "3.10.0",
+        "tqdm": "4.70.1"
+      },
+      "candidate_exchange": {
+        "cells": 144,
+        "union_genes": 26,
+        "rf_rank_rows": 45,
+        "expression_values_compared": 3744,
+        "expression_mismatches": 0,
+        "positive_genes_with_exact_binary_ranks": 25,
+        "original_supplementary_importances_compared": 22
+      }
+    },
+    "study": {
+      "input_cells": 144,
+      "input_features": 234,
+      "source_trees": 30000,
+      "source_engine": "study",
+      "completed_target_count": 1,
+      "scored_target_Fbeta": {
+        "Astro L1-6 FGFR3 SLC14A1": 1.0
+      },
+      "output_comparisons": {
+        "NSForest_markers.csv": {
+          "rows": 1,
+          "sha256": "83c31906825248e69cd73550ae9efea1543bb56abbbc48ef6a743bec8538958d",
+          "separate_direct_run_byte_equal": true
+        },
+        "NSForest_supplementary.csv": {
+          "rows": 10,
+          "sha256": "2073093d07c21115ae031c83eba72b31d76f27cff71accc2a868f66c5de07705",
+          "separate_direct_run_byte_equal": true
+        },
+        "NSForest_results.csv": {
+          "rows": 1,
+          "sha256": "2af5561dd9f0be956378bbcaf4e6d2827f7f693537e148b64de423e054334213",
+          "separate_direct_run_byte_equal": true
+        }
+      },
+      "runtime_versions": {
+        "scanpy": "1.9.8",
+        "anndata": "0.9.2",
+        "scikit-learn": "1.3.2",
+        "numpy": "1.26.4",
+        "scipy": "1.11.4",
+        "pandas": "1.5.3",
+        "h5py": "3.10.0",
+        "tqdm": "4.70.1"
+      },
+      "candidate_exchange": {
+        "cells": 144,
+        "union_genes": 15,
+        "rf_rank_rows": 15,
+        "expression_values_compared": 2160,
+        "expression_mismatches": 0,
+        "positive_genes_with_exact_binary_ranks": 12,
+        "original_supplementary_importances_compared": 10
+      }
+    },
+    "full-pediatric": {
+      "input_cells": 28026,
+      "input_features": 32037,
+      "source_trees": 24,
+      "source_engine": "study",
+      "completed_target_count": 1,
+      "scored_target_Fbeta": {
+        "Astro L1-6 FGFR3 SLC14A1": 0.8575164501434115
+      },
+      "output_comparisons": {
+        "NSForest_markers.csv": {
+          "rows": 2,
+          "sha256": "4d7bfe5dac38731221d9b0e0c9f1739532d4bfb0d6aa16bdc36c3ddc7626578a"
+        },
+        "NSForest_supplementary.csv": {
+          "rows": 10,
+          "sha256": "37fb5629fc93aa51fcea1f43b366a4f3a41b660d47badca1a0b4706bab3de473"
+        },
+        "NSForest_results.csv": {
+          "rows": 1,
+          "sha256": "c30838a86a7ff7bb933eec5834d71614081f4efdd0b377ba942151d204c85d79"
+        }
+      },
+      "runtime_versions": {
+        "scanpy": "1.9.8",
+        "anndata": "0.9.2",
+        "scikit-learn": "1.3.2",
+        "numpy": "1.26.4",
+        "scipy": "1.11.4",
+        "pandas": "1.5.3",
+        "h5py": "3.10.0",
+        "tqdm": "4.70.1"
+      },
+      "candidate_exchange": {
+        "cells": 28026,
+        "union_genes": 15,
+        "rf_rank_rows": 15,
+        "expression_values_compared": 420390,
+        "expression_mismatches": 0,
+        "positive_genes_with_exact_binary_ranks": 13,
+        "original_supplementary_importances_compared": 10
+      }
+    }
+  },
+  "runtime": {
+    "upstream": {
+      "engine": "upstream",
+      "python": "3.11.18",
+      "packages": {
+        "scanpy": "1.9.8",
+        "anndata": "0.9.2",
+        "scikit-learn": "1.3.2",
+        "numpy": "1.26.4",
+        "scipy": "1.11.4",
+        "pandas": "1.5.3",
+        "h5py": "3.10.0",
+        "tqdm": "4.70.1"
+      },
+      "cluster_column": "MTG_annotation_log_normalised",
+      "cells": 144,
+      "features": 234,
+      "observed_clusters": 3,
+      "target_count": 3,
+      "trees": 1000,
+      "jobs": 1,
+      "beta": 0.5,
+      "top_genes": 15,
+      "binary_genes": 10,
+      "evaluate_genes": 6,
+      "original_forest_random_state": 123456,
+      "export_candidates": true
+    },
+    "study": {
+      "engine": "study",
+      "python": "3.11.18",
+      "packages": {
+        "scanpy": "1.9.8",
+        "anndata": "0.9.2",
+        "scikit-learn": "1.3.2",
+        "numpy": "1.26.4",
+        "scipy": "1.11.4",
+        "pandas": "1.5.3",
+        "h5py": "3.10.0",
+        "tqdm": "4.70.1"
+      },
+      "cluster_column": "MTG_annotation_log_normalised",
+      "cells": 144,
+      "features": 234,
+      "observed_clusters": 3,
+      "target_count": 1,
+      "trees": 30000,
+      "jobs": 2,
+      "beta": 0.5,
+      "top_genes": 15,
+      "binary_genes": 10,
+      "evaluate_genes": 6,
+      "original_forest_random_state": 123456,
+      "export_candidates": true
+    },
+    "full-pediatric": {
+      "engine": "study",
+      "python": "3.11.18",
+      "packages": {
+        "scanpy": "1.9.8",
+        "anndata": "0.9.2",
+        "scikit-learn": "1.3.2",
+        "numpy": "1.26.4",
+        "scipy": "1.11.4",
+        "pandas": "1.5.3",
+        "h5py": "3.10.0",
+        "tqdm": "4.70.1"
+      },
+      "cluster_column": "MTG_annotation_log_normalised",
+      "cells": 28026,
+      "features": 32037,
+      "observed_clusters": 75,
+      "target_count": 1,
+      "trees": 24,
+      "jobs": 1,
+      "beta": 0.5,
+      "top_genes": 15,
+      "binary_genes": 10,
+      "evaluate_genes": 6,
+      "original_forest_random_state": 123456,
+      "export_candidates": true
+    }
+  },
+  "measured_run_resources": {
+    "upstream": {
+      "wall_time": "0:10.71",
+      "peak_rss_KiB": 235276
+    },
+    "study": {
+      "wall_time": "1:34.92",
+      "peak_rss_KiB": 437280
+    },
+    "full-pediatric": {
+      "wall_time": "4:46.54",
+      "peak_rss_KiB": 21754996
+    }
+  },
+  "full_original_result": {
+    "clusterName": "Astro L1-6 FGFR3 SLC14A1",
+    "clusterSize": "2462",
+    "f_score": "0.8575164501434115",
+    "PPV": "0.8658432708688245",
+    "TN": "25249",
+    "FP": "315",
+    "FN": "429",
+    "TP": "2033",
+    "marker_count": "2",
+    "NSForest_markers": "['ADGRV1', 'SLC1A3']",
+    "binary_genes": "['AC008957.2', 'GLI3', 'OBI1-AS1', 'BMPR1B', 'ADGRV1', 'SLC1A3', 'SHROOM3', 'GPC5', 'MSI2', 'NKAIN3']"
+  },
+  "source_status_controls": {
+    "some-skipped": {
+      "exit": 0,
+      "status": "completed-with-skips",
+      "prominent_message_fragment": "no positive-median"
+    },
+    "all-skipped": {
+      "exit": 0,
+      "status": "completed-no-result",
+      "prominent_message_fragment": "no positive-median"
+    },
+    "missing-h5ad": {
+      "exit": 3,
+      "status": "skipped",
+      "prominent_message_fragment": "Restore the requested H5AD"
+    },
+    "missing-target-file": {
+      "exit": 3,
+      "status": "skipped",
+      "prominent_message_fragment": "Restore the requested H5AD"
+    },
+    "missing-executable": {
+      "exit": 3,
+      "status": "skipped",
+      "prominent_message_fragment": "Install Python"
+    },
+    "missing-dependencies": {
+      "exit": 3,
+      "status": "skipped",
+      "prominent_message_fragment": "Install the compatible Python environment"
+    },
+    "invalid-label": {
+      "exit": 2,
+      "status": "failed",
+      "prominent_message_fragment": "existing target cluster label"
+    },
+    "invalid-parameters": {
+      "exit": 2,
+      "status": "failed",
+      "prominent_message_fragment": "Use positive tree and feature counts"
+    },
+    "occupied-output": {
+      "exit": 2,
+      "status": "earlier result preserved",
+      "prominent_message_fragment": null
+    }
+  },
+  "comparison_scope": {
+    "upstream": "All three target clusters in the study slice, default 1,000 trees, separate independently fitted original comparator.",
+    "study": "One selected astrocyte target in the same published-marker slice, study default 30,000 trees, separate independently fitted original comparator.",
+    "full-pediatric": "All genes and all 75 comparison types, one selected astrocyte target, 24 trees, one worker; a single original RF fit through the final adapter. F-beta, expression handoff and observed binary order independently checked; no second full RF fit."
+  },
+  "retained_study_archive": {
+    "file": "original-cortex-fits-and-candidates.tar.gz",
+    "bytes": 1355335,
+    "sha256": "a9824da72ce28b72cd1855d9dba0eb8da958d150614aa3a25db4820a167ac859",
+    "members": {
+      "upstream/NSForest_supplementary.csv": {
+        "bytes": 1658,
+        "sha256": "0dd6688f51600c341d1882ab9e11f1b59e40938556ef7ad77aa38e3c0b415bb9"
+      },
+      "upstream/NSForest_markers.csv": {
+        "bytes": 197,
+        "sha256": "2a26a4e03bae9c42bd70e66357e25ac1f0c52a3e1a66ca6559cef68d8aa08961"
+      },
+      "upstream/NSForest_results.csv": {
+        "bytes": 539,
+        "sha256": "d6cb4a441e583d408dff7eeb99ef0d29cde6f4038bc5e6a7ae04948cca0d7b38"
+      },
+      "upstream/candidate-ranks.tsv": {
+        "bytes": 2363,
+        "sha256": "5de40fad5939c4ddead25f084374dae9d768af05aa7950a67f8b4abee9ade46d"
+      },
+      "upstream/candidate-expression.tsv.gz": {
+        "bytes": 11216,
+        "sha256": "2fb0dd75a227698a9ffbdcde07931d0adada1a07f253ae4dff52bc826c16a7fd"
+      },
+      "upstream/cluster-status.tsv": {
+        "bytes": 106,
+        "sha256": "23bedcd5916b12ea14e44ae08bf4ba3006b921714537497fdc3054450e628dde"
+      },
+      "upstream/runtime.json": {
+        "bytes": 574,
+        "sha256": "10fda6ebe584839117dc2baabb8b9113a882beb4035681632ce65d835ef9d7d6"
+      },
+      "upstream/status.tsv": {
+        "bytes": 48,
+        "sha256": "19175ef55e3874016b4706eed644be3ca602ebfb2546b3307b8b51203ee48146"
+      },
+      "study/NSForest_supplementary.csv": {
+        "bytes": 817,
+        "sha256": "2073093d07c21115ae031c83eba72b31d76f27cff71accc2a868f66c5de07705"
+      },
+      "study/NSForest_markers.csv": {
+        "bytes": 65,
+        "sha256": "83c31906825248e69cd73550ae9efea1543bb56abbbc48ef6a743bec8538958d"
+      },
+      "study/NSForest_results.csv": {
+        "bytes": 246,
+        "sha256": "2af5561dd9f0be956378bbcaf4e6d2827f7f693537e148b64de423e054334213"
+      },
+      "study/candidate-ranks.tsv": {
+        "bytes": 885,
+        "sha256": "595dd4fd279168e83db3626ec3fff2ec64689528cf9e28c98e25c9045bbb7b92"
+      },
+      "study/candidate-expression.tsv.gz": {
+        "bytes": 7911,
+        "sha256": "95a4d8db12eaaa9505f25b5657ed43e0533fe53bef359448b28f1bfb60d22662"
+      },
+      "study/cluster-status.tsv": {
+        "bytes": 50,
+        "sha256": "a6f5685b948a73fda848e3f8934905c4ca2d5c3ce186130ccd63860dfd003f7a"
+      },
+      "study/runtime.json": {
+        "bytes": 572,
+        "sha256": "091404e1f26a61ea5080f3e41d0372fe72729ae06d429995651d33881445d4ec"
+      },
+      "study/status.tsv": {
+        "bytes": 48,
+        "sha256": "19175ef55e3874016b4706eed644be3ca602ebfb2546b3307b8b51203ee48146"
+      },
+      "full-pediatric/NSForest_supplementary.csv": {
+        "bytes": 963,
+        "sha256": "37fb5629fc93aa51fcea1f43b366a4f3a41b660d47badca1a0b4706bab3de473"
+      },
+      "full-pediatric/NSForest_markers.csv": {
+        "bytes": 131,
+        "sha256": "4d7bfe5dac38731221d9b0e0c9f1739532d4bfb0d6aa16bdc36c3ddc7626578a"
+      },
+      "full-pediatric/NSForest_results.csv": {
+        "bytes": 307,
+        "sha256": "c30838a86a7ff7bb933eec5834d71614081f4efdd0b377ba942151d204c85d79"
+      },
+      "full-pediatric/candidate-ranks.tsv": {
+        "bytes": 901,
+        "sha256": "832ceea0b87f1e9aab3dc5da491dedd7be70d871ae6bd57bf649d7b0f08d1794"
+      },
+      "full-pediatric/candidate-expression.tsv.gz": {
+        "bytes": 1330429,
+        "sha256": "9f71924fbe426fd99697db1bb4f90287990a0d7db6197a9a68fa8d9c8b9a17a8"
+      },
+      "full-pediatric/cluster-status.tsv": {
+        "bytes": 50,
+        "sha256": "a6f5685b948a73fda848e3f8934905c4ca2d5c3ce186130ccd63860dfd003f7a"
+      },
+      "full-pediatric/runtime.json": {
+        "bytes": 574,
+        "sha256": "d7c7623278c479a8165834faf85df85c0d0b61f8c976e6319ac589979f89e14c"
+      },
+      "full-pediatric/status.tsv": {
+        "bytes": 48,
+        "sha256": "19175ef55e3874016b4706eed644be3ca602ebfb2546b3307b8b51203ee48146"
+      }
+    },
+    "complete_readback": true,
+    "verified_utc": "2026-12-11T21:21:59.725493+00:00"
+  }
+}

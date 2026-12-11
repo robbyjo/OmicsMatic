@@ -635,6 +635,8 @@ public final class JLinAlgCli {
             return LoupeToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("facsdiva"))
             return FacsDivaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("nsforest"))
+            return NSForestCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("mendelvar"))
             return MendelVarCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("imcrtools"))
@@ -1099,6 +1101,7 @@ public final class JLinAlgCli {
                 java -jar omicsmatic-<version>.jar archr --help
                 java -jar omicsmatic-<version>.jar bcl-fastq --help
                 java -jar omicsmatic-<version>.jar destruct --help
+                java -jar omicsmatic-<version>.jar nsforest --help
                 java -jar omicsmatic-<version>.jar mendelvar --help
                 java -jar omicsmatic-<version>.jar imcrtools --help
                 java -jar omicsmatic-<version>.jar cytomapper --help
