@@ -515,6 +515,8 @@ public final class JLinAlgCli {
             return MagicCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("scdist"))
             return ScDistCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("fragpipe"))
+            return FragPipeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("saintexpress"))
             return SaintExpressCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("rann"))
@@ -1123,6 +1125,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar liftover-r --help
               java -jar omicsmatic-<version>.jar magic --help
               java -jar omicsmatic-<version>.jar scdist --help
+              java -jar omicsmatic-<version>.jar fragpipe --help
               java -jar omicsmatic-<version>.jar saintexpress --help
               java -jar omicsmatic-<version>.jar rann --help
               java -jar omicsmatic-<version>.jar ballgown --help
