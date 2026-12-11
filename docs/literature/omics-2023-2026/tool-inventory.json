@@ -42633,25 +42633,53 @@
     "name": "cytomapper",
     "pattern": "(?<![A-Za-z0-9_])cytomapper(?![A-Za-z0-9_])",
     "role": "Marker-based phenotype gating and pixel/cell image visualization",
-    "current_coverage": "missing",
-    "existing_source": "",
-    "coverage_note": "Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/CytomapperCli.java",
+    "coverage_note": "Native marker measurement matched independent reductions for 624,160 object-marker records. The packaged original renderer reproduced source-selected composite, phenotype and distance images and the original brush operation on explicit rectangles. Historical manual gate thresholds are unavailable.",
     "paper_count": 1,
     "papers": [
       "P040"
     ],
-    "implementation_status": "missing",
-    "implementation_source": "",
-    "implementation_scope": "Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md.",
-    "validation_note": "All 250 exact primary XML sources were searched for this name. Existing use records were preserved. New name detection is not executable, whole-tool, whole-paper or biological validation.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/CytomapperCli.java",
+    "implementation_scope": "Native marker measurement matched independent reductions for 624,160 object-marker records. The packaged original renderer reproduced source-selected composite, phenotype and distance images and the original brush operation on explicit rectangles. Historical manual gate thresholds are unavailable.",
+    "validation_note": "The authors report imcRtools 0.1.8. The historical installation and manual phenotype gate thresholds are unavailable. Supply a caller-defined gate table to replay an explicit selection. The deposited cell object, masks and images contain 352 ROIs. The article describes 372. Preserve full-cohort annotations and cell order for the authors’ distance colors and outlines. For SKIP3 restore the named input or install the R packages in the selected environment. For FAIL2 inspect WARNINGS.md and the original process log, correct the identifiers or settings and choose a new output directory.",
     "source_roles_reviewed": 1,
-    "new_scoped_integration_credit": 0,
+    "new_scoped_integration_credit": 1,
     "whole_tool_qualified": false,
     "whole_paper_reproduced": false,
     "paper_exact_unknown_settings_available": false,
     "superseded_coverage_notes": [
-      "New primary-source census; no original runtime or paper-specific implementation credit is established."
-    ]
+      "New primary-source census; no original runtime or paper-specific implementation credit is established.",
+      "Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md."
+    ],
+    "native_commands": [
+      "cytomapper marker-review"
+    ],
+    "upstream_commands": [
+      "cytomapper plot-pixels",
+      "cytomapper plot-cells",
+      "cytomapper brush-gate"
+    ],
+    "public_commands": [
+      "cytomapper marker-review",
+      "cytomapper plot-pixels",
+      "cytomapper plot-cells",
+      "cytomapper brush-gate"
+    ],
+    "current_qualification": "docs/literature/p040-spatial/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/p040-spatial/README.md",
+    "paper_role_coverage": {
+      "P040": "Used for marker-based phenotype gating and visual validation of labels on cell masks with image marker expression; a separate paragraph explicitly reports plotPixels for channel visualization. The gating function and package version are not reported."
+    },
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "study_validation_note": "Native marker measurement matched independent reductions for 624,160 object-marker records. The packaged original renderer reproduced source-selected composite, phenotype and distance images and the original brush operation on explicit rectangles. Historical manual gate thresholds are unavailable.",
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "cellprofiler",
@@ -42798,25 +42826,57 @@
     "name": "imcRtools",
     "pattern": "(?<![A-Za-z0-9_])imcRtools(?![A-Za-z0-9_])",
     "role": "Spatial graphs, interaction permutation tests, neighborhoods and cell distances",
-    "current_coverage": "missing",
-    "existing_source": "",
-    "coverage_note": "Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ImcRtoolsCli.java",
+    "coverage_note": "Native cell distances, dyads and neighbor summaries and original-package Delaunay, permutation and clustering commands were tested on the deposited human melanoma data. All 5,022,876 Delaunay edges and 12,183,878 cell-field comparisons matched. Direct and packaged clustering agreed. The original Figure 1F NB2 p-value remains unreproduced.",
     "paper_count": 1,
     "papers": [
       "P040"
     ],
-    "implementation_status": "missing",
-    "implementation_source": "",
-    "implementation_scope": "Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md.",
-    "validation_note": "All 250 exact primary XML sources were searched for this name. Existing use records were preserved. New name detection is not executable, whole-tool, whole-paper or biological validation.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ImcRtoolsCli.java",
+    "implementation_scope": "Native cell distances, dyads and neighbor summaries and original-package Delaunay, permutation and clustering commands were tested on the deposited human melanoma data. All 5,022,876 Delaunay edges and 12,183,878 cell-field comparisons matched. Direct and packaged clustering agreed. The original Figure 1F NB2 p-value remains unreproduced.",
+    "validation_note": "The authors report imcRtools 0.1.8. The historical installation and manual phenotype gate thresholds are unavailable. Supply a caller-defined gate table to replay an explicit selection. The deposited cell object, masks and images contain 352 ROIs. The article describes 372. Preserve full-cohort annotations and cell order for the authors’ distance colors and outlines. For SKIP3 restore the named input or install the R packages in the selected environment. For FAIL2 inspect WARNINGS.md and the original process log, correct the identifiers or settings and choose a new output directory.",
     "source_roles_reviewed": 1,
-    "new_scoped_integration_credit": 0,
+    "new_scoped_integration_credit": 1,
     "whole_tool_qualified": false,
     "whole_paper_reproduced": false,
     "paper_exact_unknown_settings_available": false,
     "superseded_coverage_notes": [
-      "New primary-source census; no original runtime or paper-specific implementation credit is established."
-    ]
+      "New primary-source census; no original runtime or paper-specific implementation credit is established.",
+      "Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md."
+    ],
+    "native_commands": [
+      "imcrtools distances",
+      "imcrtools dyads",
+      "imcrtools neighbors"
+    ],
+    "upstream_commands": [
+      "imcrtools graph",
+      "imcrtools interactions",
+      "imcrtools neighborhoods"
+    ],
+    "public_commands": [
+      "imcrtools distances",
+      "imcrtools dyads",
+      "imcrtools neighbors",
+      "imcrtools graph",
+      "imcrtools interactions",
+      "imcrtools neighborhoods"
+    ],
+    "current_qualification": "docs/literature/p040-spatial/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/p040-spatial/README.md",
+    "paper_role_coverage": {
+      "P040": "Used buildSpatialGraph with Delaunay triangulation and maximum distance20; testInteractions compared cell-type interaction counts with label-permutation nulls and interaction/avoidance scores; aggregateNeighbors counted phenotypic neighbors before k-means(k10); minDistToCells supported distances and dyad neighborhoods at15 or30micrometers."
+    },
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "study_validation_note": "Native cell distances, dyads and neighbor summaries and original-package Delaunay, permutation and clustering commands were tested on the deposited human melanoma data. All 5,022,876 Delaunay edges and 12,183,878 cell-field comparisons matched. Direct and packaged clustering agreed. The original Figure 1F NB2 p-value remains unreproduced.",
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "fiji_imagej",

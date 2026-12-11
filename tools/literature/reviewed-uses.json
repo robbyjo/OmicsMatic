@@ -13629,7 +13629,7 @@
       "tool_id": "cytomapper",
       "evidence_paragraph_sha256": "3464c1c1e537533ef0ed58c20b82001f90306bb8c04d1e07696c0f2d084633c6",
       "use_summary": "Used for marker-based phenotype gating and visual validation of labels on cell masks with image marker expression; a separate paragraph explicitly reports plotPixels for channel visualization. The gating function and package version are not reported.",
-      "implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
+      "implementation_scope_note": "Native marker measurement matched independent reductions for 624,160 object-marker records. The packaged original renderer reproduced source-selected composite, phenotype and distance images and the original brush operation on explicit rectangles. Historical manual gate thresholds are unavailable.",
       "version_reported_near_name": null,
       "usage_context": "analysis-method-description",
       "supporting_evidence": [
@@ -13638,7 +13638,9 @@
           "paragraph_sha256": "a7760954baf93caf02d4389c350d560a093423cdc556d75d7e9b90769fe4b9a6",
           "section": "Methods / Image visualization"
         }
-      ]
+      ],
+      "superseded_implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
+      "p040_spatial_qualification": "docs/literature/p040-spatial/CATALOG-SCOPE.json"
     },
     {
       "pmcid": "PMC13645638",
@@ -13713,10 +13715,12 @@
       "tool_id": "imcrtools",
       "evidence_paragraph_sha256": "d59ea31f11f0457ee8a23045116a12fd4b4663987c59d1966a36d1b964a114b6",
       "use_summary": "Used buildSpatialGraph with Delaunay triangulation and maximum distance20; testInteractions compared cell-type interaction counts with label-permutation nulls and interaction/avoidance scores; aggregateNeighbors counted phenotypic neighbors before k-means(k10); minDistToCells supported distances and dyad neighborhoods at15 or30micrometers.",
-      "implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
+      "implementation_scope_note": "Native cell distances, dyads and neighbor summaries and original-package Delaunay, permutation and clustering commands were tested on the deposited human melanoma data. All 5,022,876 Delaunay edges and 12,183,878 cell-field comparisons matched. Direct and packaged clustering agreed. The original Figure 1F NB2 p-value remains unreproduced.",
       "version_reported_near_name": "0.1.8",
       "usage_context": "analysis-method-description",
-      "supporting_evidence": []
+      "supporting_evidence": [],
+      "superseded_implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
+      "p040_spatial_qualification": "docs/literature/p040-spatial/CATALOG-SCOPE.json"
     },
     {
       "pmcid": "PMC13645638",

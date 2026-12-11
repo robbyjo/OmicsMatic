@@ -16,7 +16,9 @@ def verify_fixed_cohort(root, data, papers):
     assert hashlib.sha256(raw).hexdigest()==BASELINE_RAW_SHA
     baseline=json.loads(raw)
     assert len(papers)==len(baseline)==250
-    assert [{k:v for k,v in paper.items() if k!='tools'} for paper in papers]==baseline
+    # Method observations can come from the article or from separately cited author code.
+    method_fields = {'tools', 'released_code_tools', 'released_code_source'}
+    assert [{k:v for k,v in paper.items() if k not in method_fields} for paper in papers]==baseline
     for row in DERIVATIONS:
         before=(root/row['original']).read_bytes()
         assert hashlib.sha256(before).hexdigest()==row['original_sha256']

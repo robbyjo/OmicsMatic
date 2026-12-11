@@ -1,3 +1,17 @@
+# Human melanoma spatial imaging in P040
+
+250 papers · 615 distinct tool names · 439 validated families (184 native, 255 upstream) · 3,078 article-text uses plus 14 linked released-code uses · 3,092 documented observations · 140 missing article-text labels.
+
+The P040 melanoma analysis recovered all 5,022,876 directed Delaunay edges across 870,277 deposited cells and reproduced all four Figure 1I comparisons to published precision using Welch tests. A reconstruction of Figure 1F gave p = 0.911 for neighborhood 2. The workbook reports 0.000082. Native marker review covered 15,604 segmented cells across 40 channels. Eight additional scientific packages have line-linked roles in the authors’ released imaging code. Standalone commands run scuttle phenotype means and mclust expression mixtures. The other six released-code entries document how the authors used those packages.
+
+**Warnings and required actions**
+
+The authors report imcRtools 0.1.8. The historical installation and manual phenotype gate thresholds are unavailable. Supply a caller-defined gate table to replay an explicit selection. The deposited cell object, masks and images contain 352 ROIs. The article describes 372. Preserve full-cohort annotations and cell order for the authors’ distance colors and outlines. For SKIP3 restore the named input or install the R packages in the selected environment. For FAIL2 inspect WARNINGS.md and the original process log, correct the identifiers or settings and choose a new output directory.
+
+[Command and comparison results](../../literature/p040-spatial/README.md)
+
+---
+
 # DeStruct joint breakpoint calling and P011 study review
 
 250 papers · 602 named article-text tools plus five release-only names · 607 distinct tools · 437 validated families (184 native, 253 upstream) · 3,078 reviewed article-text uses plus six linked P011 released-code observations · 3,084 documented observations · 0 pending article-text uses · 142 missing article-text labels.
@@ -4493,7 +4507,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | CoverM | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | CTCFBSDB | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | CyTOF software | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
-| cytomapper | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
+| cytomapper | 1 | upstream-adapter-validated | Native marker measurement matched independent reductions for 624,160 object-marker records. The packaged original renderer reproduced source-selected composite, phenotype and distance images and the original brush operation on explicit rectangles. Historical manual gate thresholds are unavailable. |
 | DAS Tool | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | DeepCell/Mesmer | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | deMULTIplex2 | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
@@ -4550,7 +4564,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | ICE Analysis | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
 | iDEP | 1 | missing | Source-reviewed iDEP web-interface use only; no iDEP installation, runtime or implementation credit. Preserve the literal iDEP.96 without normalizing it to a release or inferring a source commit, deployed snapshot, DESeq2 version or complete defaults. Assess that exact edition, its license and permitted runtime before dependent analysis. SKIP3 skips unavailable/forbidden prerequisites; FAIL2 admits no complete result. |
 | ieugwasr | 1 | missing | P177 states that the package was used but leaves its exact invocation, endpoint and inputs unspecified. |
-| imcRtools | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
+| imcRtools | 1 | upstream-adapter-validated | Native cell distances, dyads and neighbor summaries and original-package Delaunay, permutation and clustering commands were tested on the deposited human melanoma data. All 5,022,876 Delaunay edges and 12,183,878 cell-field comparisons matched. Direct and packaged clustering agreed. The original Figure 1F NB2 p-value remains unreproduced. |
 | infercnvNGCHM | 1 | missing | Validate the original converter on an inferCNV result and compare its exported matrix and annotations. |
 | influential | 1 | missing | P032 reports use in network visualization. The source does not specify a centrality statistic. The package awaits qualification. |
 | iq | 1 | native-subset-validated | Native Java iq2.3.0 fast_MaxLFQ aggregation of complete prepared normalized-log2 ion tables; source duplicate-cell linear sums, sample-pair medians, connected-component scaling/annotations, convergence and independent residual checks, complete rows/identities and exact-producer Windows/Linux capture/replay. One scoped native family. No raw MS search, FDR filtering, normalization, imputation, streaming iq format, complete iq package or historical paper reproduction is claimed. |

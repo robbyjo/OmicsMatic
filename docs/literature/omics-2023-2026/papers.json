@@ -18706,14 +18706,16 @@
         "evidence_paragraph_sha256": "3464c1c1e537533ef0ed58c20b82001f90306bb8c04d1e07696c0f2d084633c6",
         "use_summary": "Used for marker-based phenotype gating and visual validation of labels on cell masks with image marker expression; a separate paragraph explicitly reports plotPixels for channel visualization. The gating function and package version are not reported.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/ (section: Methods / Cell-type annotation)",
-        "implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
+        "implementation_scope_note": "Native marker measurement matched independent reductions for 624,160 object-marker records. The packaged original renderer reproduced source-selected composite, phenotype and distance images and the original brush operation on explicit rectangles. Historical manual gate thresholds are unavailable.",
         "supporting_evidence": [
           {
             "paragraph_index": 31,
             "paragraph_sha256": "a7760954baf93caf02d4389c350d560a093423cdc556d75d7e9b90769fe4b9a6",
             "section": "Methods / Image visualization"
           }
-        ]
+        ],
+        "superseded_implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
+        "p040_spatial_qualification": "docs/literature/p040-spatial/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "deepcell_mesmer",
@@ -19019,8 +19021,10 @@
         "evidence_paragraph_sha256": "d59ea31f11f0457ee8a23045116a12fd4b4663987c59d1966a36d1b964a114b6",
         "use_summary": "Used buildSpatialGraph with Delaunay triangulation and maximum distance20; testInteractions compared cell-type interaction counts with label-permutation nulls and interaction/avoidance scores; aggregateNeighbors counted phenotypic neighbors before k-means(k10); minDistToCells supported distances and dyad neighborhoods at15 or30micrometers.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/ (section: Methods / Cell–cell interaction and neighbourhood analysis)",
-        "implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
-        "supporting_evidence": []
+        "implementation_scope_note": "Native cell distances, dyads and neighbor summaries and original-package Delaunay, permutation and clustering commands were tested on the deposited human melanoma data. All 5,022,876 Delaunay edges and 12,183,878 cell-field comparisons matched. Direct and packaged clustering agreed. The original Figure 1F NB2 p-value remains unreproduced.",
+        "supporting_evidence": [],
+        "superseded_implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
+        "p040_spatial_qualification": "docs/literature/p040-spatial/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "metascape",
@@ -19138,7 +19142,504 @@
       }
     ],
     "status": "extracted",
-    "paper_id": "P040"
+    "paper_id": "P040",
+    "released_code_tools": [
+      {
+        "name": "scuttle",
+        "record_id": "scuttle",
+        "scientific_role": "Computes mean exprs for type markers within each level-2 cell phenotype. The source selects features using marker_class and passes the released per-cell labels as group identifiers.",
+        "source_spans": [
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 57,
+            "last_line": 57,
+            "role": "Package attached",
+            "sha256": "c89eaf6c4821e0c58593309e65857838e0a4f9bf3bdb5f47c8de7edeb8f83ab8",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L57-L57"
+          },
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 68,
+            "last_line": 72,
+            "role": "Group type-marker expression by celltype_level2 using means",
+            "sha256": "4f62472e67a0702c3fc3044f6c83e0b140d86c59ac34b2751f3bd8a70e8bf839",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L68-L72"
+          }
+        ],
+        "author_reported_version": null,
+        "namespace_source": {
+          "upstream": "LTLA/scuttle",
+          "revision": "d3476eb0833aaa38cd59b2db3c941c38fc64677b",
+          "path": "NAMESPACE",
+          "url": "https://github.com/LTLA/scuttle/blob/d3476eb0833aaa38cd59b2db3c941c38fc64677b/NAMESPACE",
+          "sha256": "edfb6f6e612e3235034390d143f5ad7553fa5ed2750efa0855cdd27cdc898596",
+          "exported_symbols": [
+            "aggregateAcrossCells"
+          ],
+          "export_lines": [
+            {
+              "line": 17,
+              "sha256": "6f579f61b841076b7c9f7208410a0fb897b59587c854e9bfd94a849f5801fe3b"
+            },
+            {
+              "line": 58,
+              "sha256": "a2d7549fb385d7e3831009b5f772cfff6126c9b5805a14dfc7ba2fff7826c1fd"
+            }
+          ]
+        },
+        "inventory": {
+          "article_named_tool_id": null,
+          "existing_implementation_status": null,
+          "existing_P040_article_attribution": false,
+          "scope": "No match among the article-text canonical IDs, names, or extraction patterns."
+        }
+      },
+      {
+        "name": "mclust",
+        "record_id": "mclust",
+        "scientific_role": "Fits a two-component mixture to each marker’s per-cell exprs values. The larger and smaller means of the classified cells are signal and noise, and their ratio is plotted after log2 transformation. The code sets seed 220224.",
+        "source_spans": [
+          {
+            "file": "scripts/Figures/FigureS1.Rmd",
+            "first_line": 19,
+            "last_line": 19,
+            "role": "Package attached",
+            "sha256": "9d52295a75db09dfa3db4464123ef67e50786e5c198896ac0fac53b688be887a",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS1.Rmd#L19-L19"
+          },
+          {
+            "file": "scripts/Figures/FigureS1.Rmd",
+            "first_line": 23,
+            "last_line": 33,
+            "role": "Fit and classify each marker; take the ratio of classified expression means",
+            "sha256": "c9b119ed41d628e3d4dd4b4679d3e2426ee7892ca46c07e6101f6793a8cd9e93",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS1.Rmd#L23-L33"
+          },
+          {
+            "file": "scripts/Figures/FigureS1.Rmd",
+            "first_line": 35,
+            "last_line": 42,
+            "role": "Plot signal intensity and signal-to-noise ratio",
+            "sha256": "bc93f35b7dd307e1b4404148d2131b85f6190281a43560f3b10f68ba00472cec",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS1.Rmd#L35-L42"
+          }
+        ],
+        "author_reported_version": null,
+        "namespace_source": {
+          "upstream": "cran/mclust",
+          "revision": "5c349fa5e7a20dee1a665d30e57dc755d69280b7",
+          "path": "NAMESPACE",
+          "url": "https://github.com/cran/mclust/blob/5c349fa5e7a20dee1a665d30e57dc755d69280b7/NAMESPACE",
+          "sha256": "e7cf406cff70f32856ac271626e285fd3f76713995db81fb35737dbe8dcc330e",
+          "exported_symbols": [
+            "Mclust"
+          ],
+          "export_lines": [
+            {
+              "line": 77,
+              "sha256": "f764cfc5e6f4fd72e8ac25de1aa481411598c49f74cded7be180aa9aeaea0952"
+            }
+          ]
+        },
+        "inventory": {
+          "article_named_tool_id": null,
+          "existing_implementation_status": null,
+          "existing_P040_article_attribution": false,
+          "scope": "No match among the article-text canonical IDs, names, or extraction patterns."
+        }
+      },
+      {
+        "name": "dittoSeq",
+        "record_id": "dittoseq",
+        "scientific_role": "Displays the stored Ki-67-corrected UMAP embedding by level-2 phenotype, patient or tissue location. The supplementary plots summarize cells by location within patient group and by group within location.",
+        "source_spans": [
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 22,
+            "last_line": 27,
+            "role": "Display stored embedding with phenotype colors",
+            "sha256": "c2e0acebede07859b99958c717a304f40d7ce40dc67dacc6652f2d7e83475068",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L22-L27"
+          },
+          {
+            "file": "scripts/Figures/FigureS1.Rmd",
+            "first_line": 116,
+            "last_line": 121,
+            "role": "Group composition by location",
+            "sha256": "dcb293d5b40f8af05e366e0b55e327b2e50604ad5d56da1dd3dfb7d953b12ec1",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS1.Rmd#L116-L121"
+          },
+          {
+            "file": "scripts/Figures/FigureS1.Rmd",
+            "first_line": 127,
+            "last_line": 132,
+            "role": "Location composition by group",
+            "sha256": "def2d5b4ef55f48794d1d5cda2ccafdf099d0211f732e003e7ca2ad551f1ae9a",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS1.Rmd#L127-L132"
+          },
+          {
+            "file": "scripts/Figures/FigureS1.Rmd",
+            "first_line": 138,
+            "last_line": 143,
+            "role": "Display stored embedding by patient",
+            "sha256": "c9943c29d2afa640e73fdecb63372299af2b99a341d43b4ad847094ac84d0e3f",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS1.Rmd#L138-L143"
+          },
+          {
+            "file": "scripts/Figures/FigureS1.Rmd",
+            "first_line": 150,
+            "last_line": 155,
+            "role": "Display stored embedding by location",
+            "sha256": "376a064614145ed47935925ea735feb3b90cd4d93f42c2f0d469cf9be70c03b4",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS1.Rmd#L150-L155"
+          }
+        ],
+        "author_reported_version": null,
+        "namespace_source": {
+          "upstream": "dtm2451/dittoSeq",
+          "revision": "7727ea80a10d9c20e0ed43d2cadd189d14f5cccd",
+          "path": "NAMESPACE",
+          "url": "https://github.com/dtm2451/dittoSeq/blob/7727ea80a10d9c20e0ed43d2cadd189d14f5cccd/NAMESPACE",
+          "sha256": "07ef44d7f3bd163cd6cd46dfafd1c5807e015db255b339ecc08c4d315762a13a",
+          "exported_symbols": [
+            "dittoDimPlot",
+            "dittoBarPlot"
+          ],
+          "export_lines": [
+            {
+              "line": 10,
+              "sha256": "23910c9bd9b0149c2c0f365d404b26bb5e20d332e983f3c38217a35dfbd1cd1e"
+            },
+            {
+              "line": 14,
+              "sha256": "3023bbc12352f7a4fa5b11b0a325529d0168d00033e4517b315bf051c39b83d0"
+            }
+          ]
+        },
+        "inventory": {
+          "article_named_tool_id": null,
+          "existing_implementation_status": null,
+          "existing_P040_article_attribution": false,
+          "scope": "No match among the article-text canonical IDs, names, or extraction patterns."
+        }
+      },
+      {
+        "name": "EnhancedVolcano",
+        "record_id": "enhancedvolcano",
+        "scientific_role": "Visualizes each cell phenotype’s density change by anatomical location using the computed log2 fold change and p-value for disease-free versus recurrence groups. The figure call provides a 0.05 p-value cutoff and phenotype labels.",
+        "source_spans": [
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 239,
+            "last_line": 239,
+            "role": "Package attached",
+            "sha256": "9d372af7a0072ae18f8a3a9dffa64f1183c3c656fa8d5953d381bba48e1e59ae",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L239-L239"
+          },
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 247,
+            "last_line": 273,
+            "role": "Set group colors and plot cell-type log2 fold changes against p-values",
+            "sha256": "34a762f6cd7ec2eff885bb59f4cc0f4b804ceb4eb1c75c8b39a92db56c0d7f3d",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L247-L273"
+          }
+        ],
+        "author_reported_version": null,
+        "namespace_source": {
+          "upstream": "kevinblighe/EnhancedVolcano",
+          "revision": "ac469cfa36d9d10429b1cc0cae8be4d455ba3282",
+          "path": "NAMESPACE",
+          "url": "https://github.com/kevinblighe/EnhancedVolcano/blob/ac469cfa36d9d10429b1cc0cae8be4d455ba3282/NAMESPACE",
+          "sha256": "33a30d0f978e04e8ae0341aa76e8fa9387645f1310d817d0ca9ebd71172ecc91",
+          "exported_symbols": [
+            "EnhancedVolcano"
+          ],
+          "export_lines": [
+            {
+              "line": 3,
+              "sha256": "f3b624288418fcdc10258fea502db90ec4b0cd1d53442cbc7c988d8e5bd9c06b"
+            }
+          ]
+        },
+        "inventory": {
+          "article_named_tool_id": null,
+          "existing_implementation_status": null,
+          "existing_P040_article_attribution": false,
+          "scope": "No match among the article-text canonical IDs, names, or extraction patterns."
+        }
+      },
+      {
+        "name": "ComplexHeatmap",
+        "record_id": "complexheatmap",
+        "scientific_role": "Renders scaled type-marker expression means across level-2 phenotypes with row clustering. Combines the expression heatmap with annotations for the number of cells, contributing patients, patient-group proportions, mean cell area and graph neighborhood size.",
+        "source_spans": [
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 52,
+            "last_line": 52,
+            "role": "Package attached",
+            "sha256": "6c2228883f3bafb745670cd10c1addda9ab3b86040149b837a723d293bc7af27",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L52-L52"
+          },
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 74,
+            "last_line": 86,
+            "role": "Define heatmaps of scaled phenotype expression means",
+            "sha256": "d5f4b203f69c719881ae0c6404bed5c4188456ccfce4dbf103a10e6c9dbad600",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L74-L86"
+          },
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 109,
+            "last_line": 122,
+            "role": "Add phenotype, group and sample-size annotations",
+            "sha256": "de88a5541e4abe2ec1efe946e97c2eaf2e2dedc62446052345e33bc7bb8f024e",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L109-L122"
+          },
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 129,
+            "last_line": 145,
+            "role": "Calculate and annotate mean area and neighbor counts",
+            "sha256": "c38990b9db021be1e3e410c48c93d957c0b1c0f2bfdc979526e4dffdb3f6bfb2",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L129-L145"
+          },
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 150,
+            "last_line": 162,
+            "role": "Assemble and draw annotated heatmap",
+            "sha256": "2084b236709e8f5987e294b8ee81308dc83520c89978a8756c4b6628ba319455",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L150-L162"
+          }
+        ],
+        "author_reported_version": null,
+        "namespace_source": {
+          "upstream": "jokergoo/ComplexHeatmap",
+          "revision": "931d04cbe54b11baf1538e977f42cf7185371391",
+          "path": "NAMESPACE",
+          "url": "https://github.com/jokergoo/ComplexHeatmap/blob/931d04cbe54b11baf1538e977f42cf7185371391/NAMESPACE",
+          "sha256": "43ed54259d91f0c77516d7dacb76e6c9c9d03a7d9e0cec61a33aa9df6f718cb6",
+          "exported_symbols": [
+            "Heatmap",
+            "HeatmapAnnotation",
+            "anno_barplot",
+            "draw"
+          ],
+          "export_lines": [
+            {
+              "line": 133,
+              "sha256": "7fde12c1566bd9959a1a7a1695d7f8b82097da2a02a313c407eace34a91fec0c"
+            },
+            {
+              "line": 135,
+              "sha256": "2126d6cc7540e79596d55dbd337d90ce3e2ce2bf1d61864181a09fb0ce89dc9f"
+            },
+            {
+              "line": 143,
+              "sha256": "34be831537f8cc7496b97395f7b04306e7c323d888333dc3b7070c3cf0891c4f"
+            },
+            {
+              "line": 269,
+              "sha256": "4fdcb44881de5bcdeb0b2aa60953cc63721a02fe508ea35afbbe69017e133af8"
+            }
+          ]
+        },
+        "inventory": {
+          "article_named_tool_id": null,
+          "existing_implementation_status": null,
+          "existing_P040_article_attribution": false,
+          "scope": "No match among the article-text canonical IDs, names, or extraction patterns."
+        }
+      },
+      {
+        "name": "pheatmap",
+        "record_id": "pheatmap",
+        "scientific_role": "Renders scaled neighborhood-composition matrices for stage III paracortex patient groups and matrices summarizing cell-type interactions. The plotting calls disable row and column clustering.",
+        "source_spans": [
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 430,
+            "last_line": 430,
+            "role": "Package attached for the Figure 1G heatmaps",
+            "sha256": "9e6352a7657fed4f7a7c135d0919d0c05f05f4d84850a56814a77af226cf3be4",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L430-L430"
+          },
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 460,
+            "last_line": 471,
+            "role": "Plot scaled neighborhood composition in the two stage III outcome groups",
+            "sha256": "7c091c948bf944b4aeb326c91ee55854265234f960bf19cc5e5d3772820f4aea",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L460-L471"
+          },
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 542,
+            "last_line": 549,
+            "role": "Plot an interaction matrix without row or column clustering",
+            "sha256": "c497c1dde510775d97c5800e711e93e5a6e57788a00705f0b162d2332af9b866",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L542-L549"
+          },
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 569,
+            "last_line": 576,
+            "role": "Plot the second interaction matrix",
+            "sha256": "003c9f2448372f164d0560587b04b4ec013fe80e38760584108964928b0fc5de",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L569-L576"
+          },
+          {
+            "file": "scripts/Figures/FigureS3.Rmd",
+            "first_line": 49,
+            "last_line": 49,
+            "role": "Package attached",
+            "sha256": "9e6352a7657fed4f7a7c135d0919d0c05f05f4d84850a56814a77af226cf3be4",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS3.Rmd#L49-L49"
+          },
+          {
+            "file": "scripts/Figures/FigureS3.Rmd",
+            "first_line": 79,
+            "last_line": 91,
+            "role": "Supplementary neighborhood-composition heatmaps",
+            "sha256": "0705770099598058044507d890d1d24128e5e6895542c94f15f4b79ff613dba3",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS3.Rmd#L79-L91"
+          }
+        ],
+        "author_reported_version": null,
+        "namespace_source": {
+          "upstream": "raivokolde/pheatmap",
+          "revision": "ffd0f8c4b5a3dc2628a3dfd9b5fd4321c2aa1569",
+          "path": "NAMESPACE",
+          "url": "https://github.com/raivokolde/pheatmap/blob/ffd0f8c4b5a3dc2628a3dfd9b5fd4321c2aa1569/NAMESPACE",
+          "sha256": "6d66f2c00215d2b0e035d743e1e61d53ecb407f21ebdf6b9b07db223da0c368a",
+          "exported_symbols": [
+            "pheatmap"
+          ],
+          "export_lines": [
+            {
+              "line": 5,
+              "sha256": "de9ede6a4cf800585234bca1402cc6a8f58918d4593b1f88d1236d1f5f97cab2"
+            }
+          ]
+        },
+        "inventory": {
+          "article_named_tool_id": null,
+          "existing_implementation_status": null,
+          "existing_P040_article_attribution": false,
+          "scope": "No match among the article-text canonical IDs, names, or extraction patterns."
+        }
+      },
+      {
+        "name": "BiocParallel",
+        "record_id": "biocparallel",
+        "scientific_role": "Supplies the serial random-number backend and seed 221029 to the original within-region cell phenotype label permutations in imcRtools testInteractions.",
+        "source_spans": [
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 476,
+            "last_line": 486,
+            "role": "Serial RNG for level-1 phenotype interactions",
+            "sha256": "9f3a02b99b01f3478a48899b26498558141d56183b39271e07c70698995cc3a6",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L476-L486"
+          },
+          {
+            "file": "scripts/Figures/FigureS3.Rmd",
+            "first_line": 319,
+            "last_line": 330,
+            "role": "Serial RNG for the supplementary interaction test",
+            "sha256": "d18650afbcec5375ee13a31c7c3c325465baba9cee9d456896aa19f35b6274e4",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS3.Rmd#L319-L330"
+          }
+        ],
+        "author_reported_version": null,
+        "namespace_source": {
+          "upstream": "Bioconductor/BiocParallel",
+          "revision": "9b893da44fcdace3942f91f8641bf121126c52b7",
+          "path": "NAMESPACE",
+          "url": "https://github.com/Bioconductor/BiocParallel/blob/9b893da44fcdace3942f91f8641bf121126c52b7/NAMESPACE",
+          "sha256": "15fef8f94a217a9f310a22e5dbf0e4bba414bfbca60c869e300feee51b01c0f5",
+          "exported_symbols": [
+            "SerialParam"
+          ],
+          "export_lines": [
+            {
+              "line": 22,
+              "sha256": "8872baacb3f4416a094037287e323a340f34f30b4875ec05ab47b2ccb4468cf6"
+            },
+            {
+              "line": 32,
+              "sha256": "c4f5d746a8a25a737dbd468d16ac1eb2046287e330ed3b5225b0fdd1686c4922"
+            }
+          ]
+        },
+        "inventory": {
+          "article_named_tool_id": null,
+          "existing_implementation_status": null,
+          "existing_P040_article_attribution": false,
+          "scope": "No match among the article-text canonical IDs, names, or extraction patterns."
+        }
+      },
+      {
+        "name": "S4Vectors",
+        "record_id": "s4vectors",
+        "scientific_role": "Calculates each cell’s graph degree as the count of outgoing hits in the stored neighborhood SelfHits graph. The figure then averages these counts by level-2 phenotype. SingleCellExperiment supplies the colPair accessor for that graph.",
+        "source_spans": [
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 125,
+            "last_line": 129,
+            "role": "Count outgoing hits in the stored neighborhood graph",
+            "sha256": "8834000839a685d3d9953c488a7d291acc5b6adc154bbec7b211dbf23dc4ac8c",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L125-L129"
+          },
+          {
+            "file": "scripts/Figures/Figure1.Rmd",
+            "first_line": 131,
+            "last_line": 137,
+            "role": "Aggregate spatial features by phenotype",
+            "sha256": "4bf78db7844928a36041e8b504c5936ce7525d9a672011e470618adcfc533372",
+            "url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L131-L137"
+          }
+        ],
+        "author_reported_version": null,
+        "namespace_source": {
+          "upstream": "Bioconductor/S4Vectors",
+          "revision": "b440ac90eee431b04cd4b6217c62d9dd05676080",
+          "path": "NAMESPACE",
+          "url": "https://github.com/Bioconductor/S4Vectors/blob/b440ac90eee431b04cd4b6217c62d9dd05676080/NAMESPACE",
+          "sha256": "9341bdbe3e8ea6fefa30a37365cfd17ddc77fcd14826562dd1893d45df5c5a33",
+          "exported_symbols": [
+            "countLnodeHits"
+          ],
+          "export_lines": [
+            {
+              "line": 437,
+              "sha256": "d39abbec4dd7772886d4b290ab83338f6ca819a4aa8d8a4ef03b51f7d6baae10"
+            },
+            {
+              "line": 507,
+              "sha256": "d39abbec4dd7772886d4b290ab83338f6ca819a4aa8d8a4ef03b51f7d6baae10"
+            }
+          ]
+        },
+        "inventory": {
+          "article_named_tool_id": null,
+          "existing_implementation_status": null,
+          "existing_P040_article_attribution": false,
+          "scope": "No match among the article-text canonical IDs, names, or extraction patterns."
+        }
+      }
+    ],
+    "released_code_source": {
+      "path": "docs/literature/p040-spatial/COMPANION-TOOLS.json",
+      "sha256": "28459776432af5444fadf55ae03e739258fe3d7ba6a0ae94fde002f9bf5e7395",
+      "commit": "085ae96f9abaa83c5ec7889e0f11ec4257d53578",
+      "url": "https://github.com/robbyjo/OmicsMatic/blob/085ae96f9abaa83c5ec7889e0f11ec4257d53578/docs/literature/p040-spatial/COMPANION-TOOLS.json",
+      "table_url": "https://github.com/robbyjo/OmicsMatic/blob/085ae96f9abaa83c5ec7889e0f11ec4257d53578/docs/literature/p040-spatial/COMPANION-TOOLS.md"
+    }
   },
   {
     "pmcid": "PMC10733150",
