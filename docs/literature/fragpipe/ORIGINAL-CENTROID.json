@@ -1,0 +1,112 @@
+{
+  "source": "https://raw.githubusercontent.com/HUPO-PSI/mzML/47c499dad822c63e86c0c2d030ccfffa9f6c28f5/examples/tiny.pwiz.1.1.mzML",
+  "java": "openjdk version \"21.0.4\" 2024-07-16 LTS",
+  "wrapper_sha256": "69e9eb38a0bbd3117b378886bfb30a3a79b7d5e8d133a7db945cd612e65b79de",
+  "reader_sha256": "be2fa172d5c0d9011fc6f31df8c592d6b22f9b702c76122f90ff694ea2f7d40f",
+  "jar_sha256": "a464f82149104b25922d51c5f070d4596f366db57e2aebbc8688f70bfcf887b2",
+  "cases": [
+    {
+      "input": "tiny.pwiz.1.1.mzML",
+      "bytes": 25072,
+      "input_sha256": "711ac14b666f14817c208bd4d39b738e96ac827574c4639d8f8f6eebbfde9c83",
+      "original_exit": "0",
+      "original_status": "upstream_pass",
+      "adapter_exit": 0,
+      "status": "upstream_pass",
+      "scan_elements": "4",
+      "declared_empty_scans": "1"
+    },
+    {
+      "input": "flag-centroid.mzXML",
+      "bytes": 422,
+      "input_sha256": "1eb47bb9347ace40c802349d2c5e85b78b5f1ab0e6eafa039cb79861d478bc43",
+      "original_exit": "0",
+      "original_status": "upstream_pass",
+      "adapter_exit": 0,
+      "status": "upstream_pass",
+      "scan_elements": "1",
+      "declared_empty_scans": "0"
+    },
+    {
+      "input": "flag-profile.mzXML",
+      "bytes": 422,
+      "input_sha256": "2507e699ce906161ba407be65d16f4d492aaeb1bfd8d2095da13a04ecd6ba238",
+      "original_exit": "1",
+      "original_status": "profile_detected",
+      "adapter_exit": 0,
+      "status": "profile_detected",
+      "scan_elements": "1",
+      "declared_empty_scans": "0"
+    },
+    {
+      "input": "spacing-coarse.mzXML",
+      "bytes": 407,
+      "input_sha256": "38faa9b15b245e1b96b50aba00ab10f000d21da8d31d0a7b6a24dffa3c446661",
+      "original_exit": "0",
+      "original_status": "upstream_pass",
+      "adapter_exit": 0,
+      "status": "upstream_pass",
+      "scan_elements": "1",
+      "declared_empty_scans": "0"
+    },
+    {
+      "input": "spacing-dense.mzXML",
+      "bytes": 407,
+      "input_sha256": "0028d8c5bc64e0737035ddc33f63852ffcbd6be6ef3eebaaf6c4639db77b95a6",
+      "original_exit": "1",
+      "original_status": "profile_detected",
+      "adapter_exit": 0,
+      "status": "profile_detected",
+      "scan_elements": "1",
+      "declared_empty_scans": "0"
+    },
+    {
+      "input": "remove-low.mzXML",
+      "bytes": 419,
+      "input_sha256": "dc9950d38da96f1592b6d5cd322c2ec8a63df5b1e00015d3e8063adc585a60e5",
+      "original_exit": "0",
+      "original_status": "upstream_pass",
+      "adapter_exit": 0,
+      "status": "upstream_pass",
+      "scan_elements": "1",
+      "declared_empty_scans": "0"
+    },
+    {
+      "input": "single.mzXML",
+      "bytes": 387,
+      "input_sha256": "03129f93af084efa9fc5f6897e9818b80173e20744edacf9e1e3b72f1716a727",
+      "original_exit": "0",
+      "original_status": "upstream_pass",
+      "adapter_exit": 0,
+      "status": "upstream_pass",
+      "scan_elements": "1",
+      "declared_empty_scans": "0"
+    }
+  ],
+  "invalid_input_checks": [
+    {
+      "input": "unsupported.raw",
+      "status": "invalid_input",
+      "adapter_exit": 2,
+      "input_sha256": "9cfc43ed5d10e426c5248371c22db94547bd7c8474eb33f387ce3f183077d194"
+    },
+    {
+      "input": "empty.mzML",
+      "status": "invalid_input",
+      "adapter_exit": 2,
+      "input_sha256": "62ca1dfa2d114bbd92f5b97533ec5387dd597ede5049eddb8b92e12ab6016fa2"
+    },
+    {
+      "input": "zero.mzXML",
+      "status": "invalid_input",
+      "adapter_exit": 2,
+      "input_sha256": "395b56f675998fb75a38b261876938008ffea021db8d576649407092ee9bae74"
+    },
+    {
+      "input": "wrong-root.mzXML",
+      "status": "invalid_input",
+      "adapter_exit": 2,
+      "input_sha256": "a89e49ae4dd5997f36d40631b2af12db12b29c76cb6ad9bcf5aa037b293c9a27"
+    }
+  ]
+}

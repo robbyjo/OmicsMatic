@@ -1,0 +1,73 @@
+{
+  "study_search": "skipped",
+  "laboratory_inputs": "HUPO-PSI public mzML example and human albumin reference for a no-engine technical check",
+  "editions": [
+    {
+      "version": "18.0",
+      "platform": "nt",
+      "launcher_sha256": "e7081000f21b193a1704fcc7cec33039cc5a3e8cf61d9c5bfd839a3efc9c0e8d",
+      "help_exit": 1,
+      "help_sha256": "eb60de274d38daa8e9f26f1b88e0547162255e0dd5ebc89f95eb696942ba3548",
+      "workflow_template_sha256": "3273987c436f9d822d05a6f7cced83e34f13ff3bb5fb97c4bfa9bc86e629b2db",
+      "example_sha256": "711ac14b666f14817c208bd4d39b738e96ac827574c4639d8f8f6eebbfde9c83",
+      "fasta_sha256": "a5176a6db2f87e6b4408dd50f6719cfb5acda37ef44d703a792b0a190cf455b6",
+      "cases": [
+        {
+          "mode": "dry-run-original",
+          "original_exit": 1,
+          "dependency_diagnostic": "MSFragger is currently required",
+          "original_protein_reports": 0,
+          "direct_log_sha256": "b5d5ba94578f358668998fda8e1af396d831d0e18580addd12e0d5b67e24f88a",
+          "adapter_exit": 3,
+          "adapter_status": "skipped",
+          "adapter_warning_sha256": "ac54bf40211be0ccda5c0bd94ba010eae5f2e0b67aee0ee130c4fc2f3615342a"
+        },
+        {
+          "mode": "run-original",
+          "original_exit": 1,
+          "dependency_diagnostic": "MSFragger is currently required",
+          "original_protein_reports": 0,
+          "direct_log_sha256": "ab90fe478afeb3ec6e8f9124622b33c330fe60849ac3fa4b11181b4100aa3fef",
+          "adapter_exit": 3,
+          "adapter_status": "skipped",
+          "adapter_warning_sha256": "ac54bf40211be0ccda5c0bd94ba010eae5f2e0b67aee0ee130c4fc2f3615342a"
+        }
+      ],
+      "jar_sha256": "a464f82149104b25922d51c5f070d4596f366db57e2aebbc8688f70bfcf887b2"
+    },
+    {
+      "version": "24.0",
+      "platform": "nt",
+      "launcher_sha256": "e8d3c9f5741367c4d47f85bb7d311c5021503c793a646c6871f9e389b9efe8ff",
+      "help_exit": 1,
+      "help_sha256": "105315eea1221e7b5f9cd5ffe407873455a0f600f89c52b701dfa3309fbf9235",
+      "workflow_template_sha256": "434607187710b1c414440df5073f7d76927362840bf47834a0af80cb38c7cce0",
+      "example_sha256": "711ac14b666f14817c208bd4d39b738e96ac827574c4639d8f8f6eebbfde9c83",
+      "fasta_sha256": "a5176a6db2f87e6b4408dd50f6719cfb5acda37ef44d703a792b0a190cf455b6",
+      "cases": [
+        {
+          "mode": "dry-run-original",
+          "original_exit": 1,
+          "dependency_diagnostic": "MSFragger path or version does not exist",
+          "original_protein_reports": 0,
+          "direct_log_sha256": "54722064f9c13436be223c5c332a968f9cbd901c2a7b006d6cbaefb9f80439db",
+          "adapter_exit": 3,
+          "adapter_status": "skipped",
+          "adapter_warning_sha256": "ac54bf40211be0ccda5c0bd94ba010eae5f2e0b67aee0ee130c4fc2f3615342a"
+        },
+        {
+          "mode": "run-original",
+          "original_exit": 1,
+          "dependency_diagnostic": "MSFragger path or version does not exist",
+          "original_protein_reports": 0,
+          "direct_log_sha256": "87d89887a3d504e34b01f42da433ccf62facd3dcb52b5b12e959dfe8cf7bc12b",
+          "adapter_exit": 3,
+          "adapter_status": "skipped",
+          "adapter_warning_sha256": "ac54bf40211be0ccda5c0bd94ba010eae5f2e0b67aee0ee130c4fc2f3615342a"
+        }
+      ],
+      "jar_sha256": "a464f82149104b25922d51c5f070d4596f366db57e2aebbc8688f70bfcf887b2"
+    }
+  ],
+  "edition24_components": "The Linux ZIP contains the official Windows batch launcher. This test staged the launcher, Java classpath, workflow, spectrum reader and glycan definitions. The log also reports optional and uninstalled platform tools."
+}

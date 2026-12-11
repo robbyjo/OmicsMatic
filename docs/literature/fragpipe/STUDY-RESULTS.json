@@ -1,0 +1,302 @@
+{
+  "methods": {
+    "P027": {
+      "doi": "10.1038/s41586-025-09853-8",
+      "version": "18.0",
+      "section": "IP–MS",
+      "paragraph_sha256": "37665a75df2e8b9ddc641b1d610fcc57e31dc0f2cc46912098cbeddfa491ccba",
+      "xml_sha256": "5c7736fa8079efb345b09556dc4290f29b89ffc1ea02f7c7026616798b8c6fa1"
+    },
+    "P133": {
+      "doi": "10.1038/s41588-025-02388-8",
+      "version": null,
+      "section": "Mass spectrometry",
+      "paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01",
+      "xml_sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25"
+    }
+  },
+  "inputs": {
+    "p133.xlsx": {
+      "source": "https://s3.amazonaws.com/pmc-oa-opendata/PMC12695660.1/41588_2025_2388_MOESM4_ESM.xlsx",
+      "sha256": "0813bede1a1d1f8b59a7d45f91e6db024c7dc190a46140ca9d3570526f34f86b",
+      "bytes": 403400
+    },
+    "combined_protein.tsv": {
+      "source": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD066297/combined_protein.tsv",
+      "sha256": "494c490166b3f0ef884a9214ea481f99f7a5d387b6dcb2e037ac6089ea93dfbe",
+      "bytes": 1304554
+    },
+    "p027.xlsx": {
+      "source": "https://s3.amazonaws.com/pmc-oa-opendata/PMC12779559.1/41586_2025_9853_MOESM6_ESM.xlsx",
+      "sha256": "fec1f887fe600cdd1a7d664214865c66eac323ee1bebb7e56f4e8810806a9f98",
+      "bytes": 169303
+    },
+    "PXD066297_community_annotated.sdrf.tsv": {
+      "source": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD066297/PXD066297_community_annotated.sdrf.tsv",
+      "sha256": "728058755d8499c5a35d40a68b59434063cd43ee89c5a6647b57ad40f44ec61a",
+      "bytes": 5795
+    },
+    "submission.px_1": {
+      "source": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD066297/submission.px_1",
+      "sha256": "0229bbb501b49960ad5b599122e9b89b8bc39344663f343d4de4df308e460bf7",
+      "bytes": 4883
+    },
+    "2023-04-10-decoys-uniprot_hum_proteome.fasta": {
+      "source": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD066297/2023-04-10-decoys-uniprot_hum_proteome.fasta",
+      "sha256": "237d5c0d23923b5ee8e57b1a2528d82f203be63f1b628b7d802bb1c8a1c50034",
+      "bytes": 4568
+    },
+    "P027.xml": {
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12779559/fullTextXML",
+      "sha256": "5c7736fa8079efb345b09556dc4290f29b89ffc1ea02f7c7026616798b8c6fa1",
+      "bytes": 249823
+    },
+    "P133.xml": {
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12695660/fullTextXML",
+      "sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25",
+      "bytes": 241305
+    }
+  },
+  "P027": {
+    "protein_rows": 2041,
+    "accessions": 2041,
+    "with_nonzero_counts": {
+      "Control": 1154,
+      "3xHA-CAAP1": 1263
+    },
+    "both_nonzero": 771,
+    "selected_counts": {
+      "ZC3H14": {
+        "accession": "Q6PJT7",
+        "Control": 0,
+        "3xHA-CAAP1": 76
+      },
+      "RTCB": {
+        "accession": "Q9Y3I0",
+        "Control": 3,
+        "3xHA-CAAP1": 39
+      },
+      "AKAP17A": {
+        "accession": "Q02040",
+        "Control": 3,
+        "3xHA-CAAP1": 20
+      }
+    }
+  },
+  "P133": {
+    "deposit": {
+      "submission_type": "PARTIAL",
+      "original_files": {
+        "P20230726-07.raw": "RAW",
+        "P20230726-08.raw": "RAW",
+        "P20230726-09.raw": "RAW",
+        "P20230726-10.raw": "RAW",
+        "P20230726-11.raw": "RAW",
+        "P20230726-12.raw": "RAW",
+        "2023-04-10-decoys-uniprot_hum_proteome.fasta": "FASTA",
+        "combined_protein.tsv": "SEARCH"
+      },
+      "community_sdrf_version": "v1.1.0",
+      "community_sdrf_annotator": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+      "community_sample_assignment": [
+        {
+          "file": "P20230726-07.raw",
+          "run": "7",
+          "treatment": "sgCTRL",
+          "biological_replicate": 1
+        },
+        {
+          "file": "P20230726-08.raw",
+          "run": "8",
+          "treatment": "sgCTRL",
+          "biological_replicate": 2
+        },
+        {
+          "file": "P20230726-09.raw",
+          "run": "9",
+          "treatment": "sgCTRL",
+          "biological_replicate": 3
+        },
+        {
+          "file": "P20230726-10.raw",
+          "run": "10",
+          "treatment": "sgPTGES3",
+          "biological_replicate": 1
+        },
+        {
+          "file": "P20230726-11.raw",
+          "run": "11",
+          "treatment": "sgPTGES3",
+          "biological_replicate": 2
+        },
+        {
+          "file": "P20230726-12.raw",
+          "run": "12",
+          "treatment": "sgPTGES3",
+          "biological_replicate": 3
+        }
+      ],
+      "database_contents": {
+        "fasta_headers": 0,
+        "project_title": "Discovery and development of CLL-1 as a cellular immunotherapy target in juvenile myelomonocytic leukemia"
+      }
+    },
+    "report": {
+      "groups": 3857,
+      "distinct_protein_keys": 3857,
+      "indistinguishable_protein_groups": 60,
+      "sample_column_order": [
+        "10",
+        "11",
+        "12",
+        "7",
+        "8",
+        "9"
+      ],
+      "annotations": {
+        "sha256": "e282b31284cd97a09834ad3afd734741e1acebc00ae8177157a20be3e34bbed9",
+        "bytes": 157755
+      },
+      "measures": {
+        "intensity": {
+          "sha256": "5fc7e509a0ffdd676edde2655601e2a25b8868f4d1e0741ff7e29eb17101d41c",
+          "bytes": 348362,
+          "cells": 23142,
+          "zero_cells": 2490
+        },
+        "maxlfq": {
+          "sha256": "1cab7883202cf6240d68e496cb2b9b188bd6812439903a3a825dc0ee06c2e68b",
+          "bytes": 345938,
+          "cells": 23142,
+          "zero_cells": 2588
+        },
+        "spectral-count": {
+          "sha256": "c9db3d10f3e57b3524d72bb4b664468cc2b2aeb48c738feae1b2ad858e299e8b",
+          "bytes": 133115,
+          "cells": 23142,
+          "zero_cells": 4606,
+          "combined_count_mismatches": 0
+        },
+        "unique-spectral-count": {
+          "sha256": "a83a6e8b6106380e3dab1f38de2b9f03439cf2eccc4b6a60ef7951d208375fea",
+          "bytes": 132678,
+          "cells": 23142,
+          "zero_cells": 5094,
+          "combined_count_mismatches": 0
+        },
+        "total-spectral-count": {
+          "sha256": "9fa1bd608091e8714c4bcbac00340425b9a45d26695f479864b80afdb0e1fc66",
+          "bytes": 133474,
+          "cells": 23142,
+          "zero_cells": 4361,
+          "combined_count_mismatches": 0
+        }
+      }
+    },
+    "figure": {
+      "normalized_rows": 3199,
+      "figure3a_rows": 3198,
+      "normalized_column_headers": [
+        "22RV1i_sgGAL4_1 Intensity_normalized_log2transformed",
+        "22RV1i_sgGAL4_2 Intensity_normalized_log2transformed",
+        "22RV1i_sgGAL4_3 Intensity_normalized_log2transformed",
+        "22RV1i_sgPTGES3_1 Intensity_normalized_log2transformed",
+        "22RV1i_sgPTGES3_2 Intensity_normalized_log2transformed",
+        "22RV1i_sgPTGES3_3 Intensity_normalized_log2transformed"
+      ],
+      "author_treatment_labels": [
+        "Control",
+        "Control",
+        "Control",
+        "PTGES3_KD",
+        "PTGES3_KD",
+        "PTGES3_KD"
+      ],
+      "absent_from_figure3a": [
+        "PXN"
+      ],
+      "sample_permutations": {
+        "Intensity": {
+          "genes": 2782,
+          "source_gene_labels_shared_unique": 3124,
+          "permutations": 720,
+          "best": {
+            "mean_within_gene_pearson": 0.37529627981546615,
+            "workbook_column_to_pride_run": [
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12"
+            ]
+          },
+          "second": {
+            "mean_within_gene_pearson": 0.3388751313273882,
+            "workbook_column_to_pride_run": [
+              "7",
+              "8",
+              "9",
+              "10",
+              "12",
+              "11"
+            ]
+          },
+          "community_sdrf": {
+            "rank": 1,
+            "mean_within_gene_pearson": 0.37529627981546615,
+            "workbook_column_to_pride_run": [
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12"
+            ]
+          }
+        },
+        "MaxLFQ Intensity": {
+          "genes": 2781,
+          "source_gene_labels_shared_unique": 3124,
+          "permutations": 720,
+          "best": {
+            "mean_within_gene_pearson": 0.3302583591435474,
+            "workbook_column_to_pride_run": [
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12"
+            ]
+          },
+          "second": {
+            "mean_within_gene_pearson": 0.3009222539194219,
+            "workbook_column_to_pride_run": [
+              "7",
+              "8",
+              "9",
+              "10",
+              "12",
+              "11"
+            ]
+          },
+          "community_sdrf": {
+            "rank": 1,
+            "mean_within_gene_pearson": 0.3302583591435474,
+            "workbook_column_to_pride_run": [
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "upstream_search": "skipped; licensed MSFragger unavailable and the deposited FASTA is a different study's metadata",
+  "java_products_compared": false
+}

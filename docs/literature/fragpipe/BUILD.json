@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "source_commit": "c04d27099d5623d71e6119da9ede13a1ebfd5dde",
+  "jar_sha256": "a464f82149104b25922d51c5f070d4596f366db57e2aebbc8688f70bfcf887b2",
+  "jar_bytes": 256144325,
+  "junit": {
+    "org.jlinalg.cli.FragPipeCentroidTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.FragPipeOriginalTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.FragPipeProteinMatrixTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.FragPipeReprintTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "total_tests": 16,
+  "packaged_help": {
+    "run-original": {
+      "exit": 0,
+      "help_sha256": "998bc697407f418ca533be4167b2e91098d52e5be5888fecc6578b571b3b7e07",
+      "with_global_flags_exit": 0
+    },
+    "dry-run-original": {
+      "exit": 0,
+      "help_sha256": "998bc697407f418ca533be4167b2e91098d52e5be5888fecc6578b571b3b7e07",
+      "with_global_flags_exit": 0
+    },
+    "check-centroid-original": {
+      "exit": 0,
+      "help_sha256": "ad8bbb6c1ce6f9134f802e5910d357780796dd676e10044fa8a1bbd5f897902d",
+      "with_global_flags_exit": 0
+    },
+    "protein-matrix": {
+      "exit": 0,
+      "help_sha256": "c4dc6c98b3cd30b41ba501272bcf288e52f55d9a26c7459e4a7b2af3cea55123",
+      "with_global_flags_exit": 0
+    },
+    "reprint": {
+      "exit": 0,
+      "help_sha256": "363773cff0c70997fb92089c76faaa567747e24078ade0da5265dbb95aac8f7b",
+      "with_global_flags_exit": 0
+    }
+  },
+  "local_tasks": [
+    "test --tests org.jlinalg.cli.FragPipe*Test",
+    "executableJar"
+  ],
+  "source_files": [
+    "src/main/java/org/jlinalg/cli/FragPipeCentroid.java",
+    "src/main/java/org/jlinalg/cli/FragPipeCli.java",
+    "src/main/java/org/jlinalg/cli/FragPipeOriginal.java",
+    "src/main/java/org/jlinalg/cli/FragPipeProteinMatrix.java",
+    "src/main/java/org/jlinalg/cli/FragPipeReprint.java",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java",
+    "src/test/java/org/jlinalg/cli/FragPipeCentroidTest.java",
+    "src/test/java/org/jlinalg/cli/FragPipeOriginalTest.java",
+    "src/test/java/org/jlinalg/cli/FragPipeProteinMatrixTest.java",
+    "src/test/java/org/jlinalg/cli/FragPipeReprintTest.java"
+  ]
+}
