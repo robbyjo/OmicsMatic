@@ -1,3 +1,17 @@
+# Bionano human optical mapping in two studies
+
+250 papers · 602 named tools · 436 validated families (184 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 143 missing labels.
+
+Java normalizes molecule depth against a supplied control panel and summarizes original copy-number calls and label evidence. It matched independent calculations for 571,843 human label sites and 557 original calls, including 391 from Solve 3.7. The original converter adapter matched all 8,091 directly generated VCF records. The deposited VCF has 8,093 records and 8,063 exact matches. Java reviews annotated structural variants, control frequencies and optional mask evidence. The zero-control selection reproduced the original 105-row HG008 file byte for byte from 1,778 high-confidence calls. Historical manual curation remains unverified.
+
+**Warnings and required actions**
+
+Original study assembly, rare-variant calling and manual curation were skipped. Replaying them requires the original BNX maps, genome build, mask, controls and study-version software. For SKIP3 supply the named input or runtime. For FAIL2 check WARNINGS.md and correct the reference, coordinates or file pairing. Review original.log before using converted VCF records.
+
+[Command and comparison results](../../literature/bionano-optical-mapping/README.md)
+
+---
+
 # Revvity Harmony imaging in three omics studies
 
 250 papers · 602 named tools · 434 validated families (182 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 145 missing labels.

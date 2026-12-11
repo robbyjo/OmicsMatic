@@ -1,3 +1,17 @@
+# Bionano human optical mapping in two studies
+
+250 papers · 602 named tools · 436 validated families (184 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 143 missing labels.
+
+Java normalizes molecule depth against a supplied control panel and summarizes original copy-number calls and label evidence. It matched independent calculations for 571,843 human label sites and 557 original calls, including 391 from Solve 3.7. The original converter adapter matched all 8,091 directly generated VCF records. The deposited VCF has 8,093 records and 8,063 exact matches. Java reviews annotated structural variants, control frequencies and optional mask evidence. The zero-control selection reproduced the original 105-row HG008 file byte for byte from 1,778 high-confidence calls. Historical manual curation remains unverified.
+
+**Warnings and required actions**
+
+Original study assembly, rare-variant calling and manual curation were skipped. Replaying them requires the original BNX maps, genome build, mask, controls and study-version software. For SKIP3 supply the named input or runtime. For FAIL2 check WARNINGS.md and correct the reference, coordinates or file pairing. Review original.log before using converted VCF records.
+
+[Command and comparison results](../../literature/bionano-optical-mapping/README.md)
+
+---
+
 # Revvity Harmony imaging in three omics studies
 
 250 papers · 602 named tools · 434 validated families (182 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 145 missing labels.
@@ -4321,8 +4335,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | BEAST 2 | 2 | upstream-adapter-validated | BEAST 2 performs Bayesian phylogenetic inference by MCMC. The adapter runs a trusted local BEAST 2.6.0 or 2.6.7 release on a supplied XML analysis and retains its traces and sampled trees. Independent public primate controls include the original release’s relaxed-clock and skyline examples. |
 | bin2cell | 2 | upstream-adapter-validated | bin2cell 0.3.2 reconstructs lung cells using H&amp;E and expression masks, volume-ratio expansion and secondary rescue. The 0.3.0 adrenal workflow supplies expanded labels to Java aggregation of the original raw UMIs and mean coordinates per sample. |
 | biobambam2 | 2 | native-subset-validated | Java applies the original as/a3 adapter length tags, retaining sequence and qualities in qs/qq. The original binaries find adapter marks, clip, mark PCR duplicates and recover alignment tags. A paired-read workflow connects the tested programs with BWA-MEM. |
-| Bionano Access | 2 | missing | Compare a study-version Access project, applied filters and exported calls to the original reviewed output. |
-| Bionano Solve | 2 | missing | Qualify the study release on optical-map input with matching reference and mask files. |
+| Bionano Access | 2 | native-subset-validated | Java reviews annotated structural variants, control frequencies and optional mask evidence. The zero-control selection reproduced the original 105-row HG008 file byte for byte from 1,778 high-confidence calls. Historical manual curation remains unverified. |
+| Bionano Solve | 2 | native-subset-validated | Java normalizes molecule depth against a supplied control panel and summarizes original copy-number calls and label evidence. It matched independent calculations for 571,843 human label sites and 557 original calls, including 391 from Solve 3.7. The original converter adapter matched all 8,091 directly generated VCF records. The deposited VCF has 8,093 records and 8,063 exact matches. |
 | Bowtie 1 | 2 | native-subset-validated | Java reads reference names, lengths and FASTA from small and large Bowtie 1 nucleotide indexes. The alignment commands use the original Bowtie engine, including the two-stage rRNA and transcript workflow. These operations earn one family credit. |
 | CAUSE | 2 | upstream-adapter-validated | CAUSE 1.2.0 nuisance estimation and Bayesian sharing/causal model fitting, with native LD clumping, paired ELPD checks and directional replay of reported results. |
 | CellProfiler | 2 | upstream-adapter-validated | Run the original CellProfiler headless image-analysis pipeline on supplied images and inspect its exports. Native Java measures all 15 Intensity-category features on labeled 2D objects, including object-edge statistics, mass displacement and the original quartile convention, for one or more channels. |

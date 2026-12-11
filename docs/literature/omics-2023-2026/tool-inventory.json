@@ -47919,50 +47919,97 @@
     "name": "Bionano Solve",
     "pattern": "(?<![A-Za-z0-9_])(?:Bio[- ]?nano(?:\\s+Genomics)?[\\s_.-]+Solve)(?![A-Za-z0-9_])",
     "role": "Optical genome map alignment, assembly, and structural and copy-number variant calling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Qualify the study release on optical-map input with matching reference and mask files.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BionanoCli.java",
+    "coverage_note": "Java normalizes molecule depth against a supplied control panel and summarizes original copy-number calls and label evidence. It matched independent calculations for 571,843 human label sites and 557 original calls, including 391 from Solve 3.7. The original converter adapter matched all 8,091 directly generated VCF records. The deposited VCF has 8,093 records and 8,063 exact matches.",
     "paper_count": 2,
     "papers": [
       "P082",
       "P225"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Qualify the study release on optical-map input with matching reference and mask files.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BionanoCli.java",
+    "implementation_scope": "Java normalizes molecule depth against a supplied control panel and summarizes original copy-number calls and label evidence. It matched independent calculations for 571,843 human label sites and 557 original calls, including 391 from Solve 3.7. The original converter adapter matched all 8,091 directly generated VCF records. The deposited VCF has 8,093 records and 8,063 exact matches.",
     "source_roles_reviewed": 2,
     "source_role_qualification": "docs/literature/infercnv/COMPANION-ROLES.json",
-    "current_documentation": "docs/literature/infercnv/COMPANION-TOOLS.md",
-    "public_CLI_available": false,
-    "global_CLI_dispatch_available": false,
-    "new_scoped_integration_credit": 0,
-    "new_native_family_credit": 0,
-    "new_upstream_family_credit": 0
+    "current_documentation": "docs/literature/bionano-optical-mapping/README.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "superseded_coverage_notes": [
+      "Qualify the study release on optical-map input with matching reference and mask files."
+    ],
+    "native_commands": [
+      "bionano normalize-coverage",
+      "bionano cnv-review"
+    ],
+    "upstream_commands": [
+      "bionano smap-to-vcf"
+    ],
+    "public_commands": [
+      "bionano normalize-coverage",
+      "bionano cnv-review",
+      "bionano smap-to-vcf"
+    ],
+    "current_qualification": "docs/literature/bionano-optical-mapping/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P082": "The study used the Bionano Solve rare-variant analysis on leukemia optical maps. Molecules and consensus maps were aligned to GRCh38. Normalization against healthy controls, segmentation and normalized label coverage supported fractional somatic copy-number analysis.",
+      "P225": "Bionano Solve 3.6.1 analyzed optical maps from human postmortem brain. The rare-variant pipeline aligned molecules to GRCh38 and realigned consensus maps. A separate de novo assembly used downsampled molecules to build haplotype maps. Reference coverage supported copy-number assessment in both workflows."
+    },
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "validation_note": "Original study assembly, rare-variant calling and manual curation were skipped. Replaying them requires the original BNX maps, genome build, mask, controls and study-version software. For SKIP3 supply the named input or runtime. For FAIL2 check WARNINGS.md and correct the reference, coordinates or file pairing. Review original.log before using converted VCF records.",
+    "study_validation_note": "Java normalizes molecule depth against a supplied control panel and summarizes original copy-number calls and label evidence. It matched independent calculations for 571,843 human label sites and 557 original calls, including 391 from Solve 3.7. The original converter adapter matched all 8,091 directly generated VCF records. The deposited VCF has 8,093 records and 8,063 exact matches.",
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "bionano-access",
     "name": "Bionano Access",
     "pattern": "(?<![A-Za-z0-9_])(?:Bio[- ]?nano(?:\\s+Genomics)?[\\s_.-]+Access)(?![A-Za-z0-9_])",
     "role": "Review and filter optical-map variant calls in Bionano Access",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Compare a study-version Access project, applied filters and exported calls to the original reviewed output.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BionanoCli.java",
+    "coverage_note": "Java reviews annotated structural variants, control frequencies and optional mask evidence. The zero-control selection reproduced the original 105-row HG008 file byte for byte from 1,778 high-confidence calls. Historical manual curation remains unverified.",
     "paper_count": 2,
     "papers": [
       "P082",
       "P225"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Compare a study-version Access project, applied filters and exported calls to the original reviewed output.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BionanoCli.java",
+    "implementation_scope": "Java reviews annotated structural variants, control frequencies and optional mask evidence. The zero-control selection reproduced the original 105-row HG008 file byte for byte from 1,778 high-confidence calls. Historical manual curation remains unverified.",
     "source_roles_reviewed": 2,
     "source_role_qualification": "docs/literature/infercnv/COMPANION-ROLES.json",
-    "current_documentation": "docs/literature/infercnv/COMPANION-TOOLS.md",
-    "public_CLI_available": false,
-    "global_CLI_dispatch_available": false,
-    "new_scoped_integration_credit": 0,
-    "new_native_family_credit": 0,
-    "new_upstream_family_credit": 0
+    "current_documentation": "docs/literature/bionano-optical-mapping/README.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "superseded_coverage_notes": [
+      "Compare a study-version Access project, applied filters and exported calls to the original reviewed output."
+    ],
+    "native_commands": [
+      "bionano smap-review",
+      "bionano cnv-review"
+    ],
+    "upstream_commands": [],
+    "public_commands": [
+      "bionano smap-review",
+      "bionano cnv-review"
+    ],
+    "current_qualification": "docs/literature/bionano-optical-mapping/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P082": "The study lists Bionano Access 1.7.1 in its software inventory. Its methods attribute optical-map alignment and fractional copy-number analysis to Bionano Solve. The authors do not specify which Access screens, filters or exports they used.",
+      "P225": "The authors reviewed optical-map results in Bionano Access 1.6.1, applied masks for difficult GRCh38 regions, filtered calls by prevalence in healthy controls and event-type confidence, then curated the remaining events."
+    },
+    "project_adapter_available": false,
+    "native_workflow_available": true,
+    "validation_note": "Original study assembly, rare-variant calling and manual curation were skipped. Replaying them requires the original BNX maps, genome build, mask, controls and study-version software. For SKIP3 supply the named input or runtime. For FAIL2 check WARNINGS.md and correct the reference, coordinates or file pairing. Review original.log before using converted VCF records.",
+    "study_validation_note": "Java reviews annotated structural variants, control frequencies and optional mask evidence. The zero-control selection reproduced the original 105-row HG008 file byte for byte from 1,778 high-confidence calls. Historical manual curation remains unverified.",
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "tissue-sc",

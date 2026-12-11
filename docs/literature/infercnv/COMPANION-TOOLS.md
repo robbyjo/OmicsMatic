@@ -1,6 +1,6 @@
 # Heat-map and optical-mapping software in two studies
 
-The source review adds four software labels and six paper uses to the 250-paper catalog. **Runtime validation is pending for all four programs.** Version-matched R sources are available for the two heat-map packages. The original optical-mapping studies used two different versions of each Bionano program.
+The source review adds four software labels and six paper uses to the 250-paper catalog. The two heat-map packages remain pending. Bionano call review, coverage normalization and the original conversion utility have public-data comparisons. [Current optical-mapping evidence](../bionano-optical-mapping/README.md) Version-matched R sources are available for the two heat-map packages. The original optical-mapping studies used two different versions of each Bionano program.
 
 | Program | P225, dup15q in human cortex | P082, complex-karyotype leukemia |
 | --- | --- | --- |
