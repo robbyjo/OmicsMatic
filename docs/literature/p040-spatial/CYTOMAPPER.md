@@ -51,7 +51,11 @@ java -jar omicsmatic.jar cytomapper brush-gate --cells spe_TDLN_Mela.rds \
 
 ## Results on the published study data
 
-The frozen full-object comparison covered the paired Figure 1E marker and phenotype views plus all seven Figure 1J views for 22 original fields. All 158 rasters matched the final JAR, including every one of their 118,500,000 full-precision RGB components. [Full-study controls with per-image checksums](CYTOMAPPER-PANEL-CONTROLS.json)
+The authors’ literal source commands, evaluated against the complete 870,277-cell study object with cytomapper 1.22.0, matched all 417 packaged RGB rasters. The two paired Figure 1E commands yielded four images. Seven Figure 1J commands on each of the 59 source-selected fields yielded 413. All 312,750,000 full-precision RGB components agreed. The study used green CD11c, red CD8a and magenta CD68 for the Figure 1E composite. Figure 1J used cyan for CD68 and gamma 1.25 for the CD11c-only view. Phenotypes used the study palette. The Figure 1J cell panels used a black outline, and the distance fill and marker-image distance outline used the original full-cohort default palette. [All 417 image checksums](CYTOMAPPER-VALIDATION.json) · [Frozen 22-field checkpoint](CYTOMAPPER-PANEL-CONTROLS.json)
+
+The independent cohort-preserving projection retained every cell and the original order of all source-used annotations. On nine Figure 1J fields, its 63 arrays matched the original full-SPE and packaged arrays across 47,250,000 RGB components. The full original object supplied the reference for the entire 59-field series. The full-SPE program used to generate the published hashes has SHA-256 `aa65c8f52ae6f724e231c4833b40c5884f3392ec4af73fa7addf94100ca7f87d`. [Three-way comparisons](CYTOMAPPER-FULL-FIELD-CHECK.json) · [Executed full-SPE control program](../../../tools/literature/p040-spatial/study_cytomapper_full_reference.R)
+
+The private study archive retains the 417 source-matched PNGs, two reconstructed neighborhood PNGs, ten original-package panel PDFs, the two study-field gate measurement tables and comparison records. The archive SHA-256 and every one of its 460 regular members passed read-back. The archive names each display by its ROI, and each panel’s `runtime.tsv` lists the original command’s numbered image prefixes. The receipt gives the private host path and restoration instructions. [Archive and checksums](CYTOMAPPER-ARCHIVE.json)
 
 The two explicit study-field brush rectangles selected 710 of 2,944 cells in P007_9 and 771 of 2,916 cells in P016_8. The original Shiny package and the packaged command agreed on every membership. A zero-width rectangle on an observed point selected one cell, and an out-of-range rectangle selected none. These four checks covered 11,748 memberships across 5,860 distinct cells. [Brush comparisons and thresholds](CYTOMAPPER-BRUSH-VALIDATION.json)
 
@@ -62,12 +66,14 @@ For the third Figure 1E layer, direct original R and the packaged renderer agree
 The study archive contains three RDS objects with MD5 checksums. Restore the source files using the project’s generation-pinned inventory and download the immutable Figure1.Rmd named above. The reference program verifies the published checksums and source hash, evaluates the original plotting expressions and records each RGB array’s dimensions and full-precision SHA-256. It checks the same human fields and mask-to-cell joins used by the released program. The separate series-preparation script retains every original value for the three marker channels and records the labeled object metadata needed for the Figure 1J views. [Study reference locations](STUDY-REFERENCES.json)
 
 ```sh
-Rscript --vanilla tools/literature/p040-spatial/study_cytomapper_reference.R study-data Figure1.Rmd direct-reference 1 cohort
+Rscript --vanilla tools/literature/p040-spatial/study_cytomapper_full_reference.R study-data Figure1.Rmd direct-reference 4
 Rscript --vanilla tools/literature/p040-spatial/prepare_cytomapper_series.R study-data fig1j-series
 python tools/literature/p040-spatial/qualify_cytomapper.py \
   --java /path/to/java --jar omicsmatic.jar --rscript /path/to/Rscript --workers 2 \
   --styles docs/literature/p040-spatial --study study-data --reference direct-reference \
   --series fig1j-series --out packaged-plots --receipt comparison.json \
   --check-r tools/literature/p040-spatial/cytomapper_raster_hashes.R \
-  --ref-script tools/literature/p040-spatial/study_cytomapper_reference.R
+  --ref-script tools/literature/p040-spatial/study_cytomapper_full_reference.R
 ```
+
+To repeat the companion projection, run `study_cytomapper_reference.R study-data Figure1.Rmd projected-reference 1 cohort` under Rscript. The `field` mode performs the documented ROI-only negative control. The complete published series used the full-SPE control program above.

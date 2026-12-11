@@ -158,7 +158,7 @@ def verify_original_methods(read, packaged, files):
     check_panel_controls(read, packaged, files)
     complete_series = DOC + "CYTOMAPPER-VALIDATION.json" in files
     if complete_series:
-        check_image_series(read, packaged)
+        check_image_series(read, packaged, files)
     scopes = {
         "imcrtools": ("Native cell distances, dyads and neighbor summaries and original-package Delaunay, permutation "
                      "and clustering commands were tested on the deposited human melanoma data. All 5,022,876 Delaunay "
@@ -178,10 +178,13 @@ def verify_original_methods(read, packaged, files):
                 complete_image_series_in_this_commit=complete_series)
 
 
-def check_image_series(read, packaged):
+def check_image_series(read, packaged, files):
     images = packaged("CYTOMAPPER-VALIDATION")
     rasters = images["comparisons"]
     pairs = {(r["panel"], r["roi"]) for r in rasters}
+    require(images["reference_script_sha256"] == files[TOOLS+"study_cytomapper_full_reference.R"] and
+            images["source_figure1_rmd_sha256"] == read("STUDY-SOURCES")["scripts_sha256"]["scripts/Figures/Figure1.Rmd"],
+            "The full replay must identify the exact original comparison program and source notebook")
     require(images["figure1e_rois"] == 2 and images["figure1j_rois"] == 59 and
             images["packaged_cli_invocations"] == 9 and images["upstream_plot_calls"] == 415 and
             len(pairs) == len(rasters) == images["raster_comparisons"] == 417 and
@@ -191,7 +194,8 @@ def check_image_series(read, packaged):
                 re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) for r in rasters), "Invalid raster dimensions or fingerprint")
     source = read("CYTOMAPPER-FULL-FIELD-CHECK")
     total = source["full_study_figure1j_rois"]
-    require(source["status"] == "PASS" and len(source["fields"]) == total and 8 <= total <= 59 and
+    require(source["status"] == "PASS" and len(source["fields"]) == total == source["cohort_projection_completed_fields"] == 9 and
+            source["literal_full_spe_completed_fields"] == 59 and
             source["full_study_figure1j_raster_comparisons"] == 7*total and
             source["full_study_figure1j_rgb_values"] == 7*total*750000 and
             source["figure1e_paired"]["rasters"] == 4 and source["figure1e_paired"]["rgb_values"] == 3000000,
@@ -199,7 +203,7 @@ def check_image_series(read, packaged):
     archived = read("CYTOMAPPER-ARCHIVE")
     require(archived["status"] == "PASS" and archived["source_matched_pngs"] == 417 and
             archived["reconstructed_k10_pngs"] == 2 and archived["original_panel_pdfs"] == 10 and
-            archived["user_gate_fields"] == 2 and archived["verified_regular_members"] >= 431 and
+            archived["user_gate_fields"] == 2 and archived["verified_regular_members"] == 460 and
             re.fullmatch(r"[0-9a-f]{64}", archived["sha256"]), "Private study imaging archive is incomplete")
 
 

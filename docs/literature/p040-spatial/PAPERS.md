@@ -32,3 +32,9 @@ The source notebook’s P025 filter on `Patient.ID` leaves the cohort intact. Ap
 ## Methods in the released analysis code
 
 Eight additional packages have line-linked scientific roles in the imaging scripts. These include scuttle for mean marker expression by phenotype and mclust for a two-component model fitted to per-cell marker expression. The article Methods describe an Otsu threshold applied to pixels for signal-to-noise estimation. Preserve that distinction when interpreting the code. [Package roles and source lines](COMPANION-TOOLS.md)
+
+## Replaying the authors’ image panels
+
+The packaged cytomapper renderer matched all 417 raster images produced by replaying the original notebook against the complete deposited cell object. Figure 1E contributes two marker composites and two phenotype images. Figure 1J contributes seven views for each of 59 regions. All 312,750,000 RGB component values matched. The two reconstructed neighborhood overlays described above are a separate comparison. [Complete image comparisons](CYTOMAPPER-VALIDATION.json) · [Private study archive and restore instructions](CYTOMAPPER-ARCHIVE.json)
+
+**Preserve the original cell order when reproducing distance colors.** Cytomapper 1.22.0 assigns default colors in the order that annotation values first occur. Restricting cell annotations to a single region changed both distance-related views in each of three tested regions, even when the factor levels were retained. Pass the full cohort annotations in their original order, along with the selected image and mask. [Single-region comparison](CYTOMAPPER-ROI-SUBSET-CONTROL.json) · [Command examples](CYTOMAPPER.md)
