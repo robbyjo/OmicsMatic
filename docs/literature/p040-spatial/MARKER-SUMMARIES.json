@@ -1,0 +1,159 @@
+{
+  "status": "PASS",
+  "comparison_tolerances": {
+    "absolute": 1e-12,
+    "relative": 1e-12
+  },
+  "group_means": {
+    "runtime": {
+      "package": "scuttle",
+      "version": "1.20.0",
+      "r_version": "R version 4.5.3 (2026-03-11)",
+      "cells": "870277",
+      "markers": "40",
+      "behavior": "Means by celltype_level2 for marker_class type"
+    },
+    "celltype_groups": 19,
+    "type_markers": 16,
+    "compared": 304,
+    "grouped_cells": 870277,
+    "independent_count_mismatches": 0,
+    "maximum_absolute_difference": 9.992007221626409e-16,
+    "reference": "Independent base-R mean for each deposited marker and cell group"
+  },
+  "marker_snr": {
+    "runtime": {
+      "package": "mclust",
+      "version": "6.1.4",
+      "r_version": "R version 4.5.3 (2026-03-11)",
+      "cells": "870277",
+      "markers": "40",
+      "behavior": "Two-component classification of exprs with seed 220224"
+    },
+    "compared": 40,
+    "seed": 220224,
+    "selected_variance_models": {
+      "V": 38,
+      "E": 2
+    },
+    "failed_markers": [],
+    "diagnostics": [],
+    "fitted_model_and_class_size_mismatches": 0,
+    "maximum_absolute_differences": {
+      "bic": 0.0,
+      "log_likelihood": 0.0,
+      "class1_mean": 0.0,
+      "class2_mean": 0.0,
+      "signal": 0.0,
+      "noise": 0.0,
+      "snr": 0.0
+    },
+    "reference": "Author-style apply over sequential marker rows and direct attached Mclust(x,G=2), with empirical means of classified cells"
+  },
+  "behavior_checks": [
+    {
+      "case": "partial",
+      "exit_code": "2",
+      "status": "partial_or_failed"
+    },
+    {
+      "case": "no-types",
+      "exit_code": "2",
+      "status": "failed"
+    },
+    {
+      "case": "no-file",
+      "exit_code": "3",
+      "status": "skipped"
+    },
+    {
+      "case": "no-package",
+      "exit_code": "3",
+      "status": "skipped"
+    },
+    {
+      "case": "existing-output",
+      "exit_code": "2",
+      "status": "previous result preserved"
+    }
+  ],
+  "partial_fit_diagnostics": [
+    {
+      "marker": "CD11c",
+      "status": "completed",
+      "diagnostic": ""
+    },
+    {
+      "marker": "CD8a",
+      "status": "failed",
+      "diagnostic": "Constant expression values."
+    },
+    {
+      "marker": "CD141",
+      "status": "failed",
+      "diagnostic": "Missing or nonfinite expression values."
+    }
+  ],
+  "compared_tsv_sha256": {
+    "markers-group-means/marker-means.tsv": "24104e75cfa8f6ce3ade56caa6f6354467a8fef9900ad3a0b410aef2c0b2fae7",
+    "marker-reference/group-means.tsv": "dd12eb80305e586af7e95e67bc324e50b33e05aaad6544fc1ded09bc83ff7ef3",
+    "markers-snr/marker-snr.tsv": "00ba8ce3cb879bfc94da2ecb3dbbfe9adc06b9ecc79ca696f6f42f0ac957d777",
+    "marker-reference/marker-snr.tsv": "af1077f0db1e53fb6c343ed7d10c41dc1ad3350a0e68a03f2700ab82dc68f100",
+    "marker-faults/cases.tsv": "12a2a55fcdf6763c9f23f7f1b41e8c8c69a5cfc42f20d20de7c1df002be5a958"
+  },
+  "paper": "P040",
+  "input": {
+    "source_record": "https://zenodo.org/records/20038486",
+    "name": "spe_TDLN_Mela.rds",
+    "sha256": "e3bf8fc5d27a3c3c9bfebe4657ba14b5049bc9e84e2692fc5f001e73d7473bb6",
+    "cell_subset_for_fault_controls_sha256": "0c8f9a86eeba6927b93030d95401d2d8cabb6e030e44a4332ec3372f4027dd0b"
+  },
+  "author_code": {
+    "repository": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-",
+    "revision": "c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d",
+    "source_sha256": {
+      "scripts/Figures/Figure1.Rmd": "12294a81aa1d92a4c80a1c18dcff4334378c3d6b6f81823528a3a2c1520b3248",
+      "scripts/Figures/FigureS1.Rmd": "2d15c468cf90dd0970bee698e33e6d1ff8b933de31452de91a0c821d79488598",
+      "scripts/Figures/FigureS3.Rmd": "aea541167a55bdacc62999cb00cb85ac22623ffe09cc2d9e7fe720a40a5628c4"
+    }
+  },
+  "additional_private_runtime": {
+    "url": "https://cloud.r-project.org/src/contrib/mclust_6.1.4.tar.gz",
+    "version": "6.1.4",
+    "sha256": "e65b518e31421071c806230849be570ee8e7263ead6fddc9845ee3db1f805217",
+    "bytes": 2782934,
+    "md5": "02aaeaf4337a3c1f2e45e300db4434de"
+  },
+  "script_sha256": {
+    "marker_summaries.R": "8a1d49536ae7c9b4bca491abe97a7930a10351d4c4c25b32d7e5609200c9cfdd",
+    "original_marker_controls.R": "4cf1c5502f9e6818e90db542f71dad94ecaa09973c96fe9e1623bfd2afd3fde8",
+    "original_marker_reference.R": "e8741662e3f31b7adbe30997938a526c0c835d6f58bc33b5e1ac82984db4fd89",
+    "original_marker_compare.py": "10edcd233333b8cc49c64efbb7dd25427ddfd9ec678bfc43cc1aaed86f99418c"
+  },
+  "adapter_status": {
+    "group-means": [
+      "group-means",
+      "completed",
+      "0"
+    ],
+    "snr": [
+      "snr",
+      "completed",
+      "0"
+    ]
+  },
+  "retained_public_aggregate_tables": {
+    "P040-FIG1-TYPE-MEANS.tsv": {
+      "sha256": "24104e75cfa8f6ce3ade56caa6f6354467a8fef9900ad3a0b410aef2c0b2fae7",
+      "rows": 304,
+      "bytes": 11673
+    },
+    "P040-FIGS1-MARKER-SNR.tsv": {
+      "sha256": "00ba8ce3cb879bfc94da2ecb3dbbfe9adc06b9ecc79ca696f6f42f0ac957d777",
+      "rows": 40,
+      "bytes": 6685
+    }
+  },
+  "source_data_license": "CC BY 4.0, Zenodo record 20038486. The retained TSVs are newly calculated aggregate results.",
+  "scope": "Full deposited per-cell exprs study assay. Source Figure S1B uses mixture-based expression SNR; the article Methods also describe an Otsu image-pixel calculation."
+}

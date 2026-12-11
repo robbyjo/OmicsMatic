@@ -28,3 +28,10 @@ java -jar omicsmatic.jar cytomapper marker-review --mask labels.tif \
 ```
 
 The authors’ composite images depend on channel scaling, color, and whether multiple ROIs are rendered together. The study settings and examples in the cytomapper guide preserve these choices. The original 0.1.8 imcRtools installation and the operators’ manual gating boundaries remain unavailable. The gate command replays the explicitly supplied rectangle. [Display and gate settings](CYTOMAPPER.md)
+
+The released imaging scripts also compute phenotype means with scuttle and estimate marker signal-to-noise with mclust. Run the study operations with the R script below and a published spatial object. The second calculation uses the authors’ per-cell expression inputs. Read the accompanying source notes before interpreting it as a pixel-level measurement. [Marker commands and warnings](MARKER-SUMMARIES.md) · [Eight additional package roles](COMPANION-TOOLS.md)
+
+```sh
+Rscript --vanilla tools/literature/p040-spatial/marker_summaries.R group-means --spe spe_TDLN_Mela.rds --out phenotype-means
+Rscript --vanilla tools/literature/p040-spatial/marker_summaries.R snr --spe spe_TDLN_Mela.rds --out marker-snr
+```
