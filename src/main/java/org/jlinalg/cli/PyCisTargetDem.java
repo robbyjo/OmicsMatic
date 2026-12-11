@@ -45,7 +45,10 @@ final class PyCisTargetDem {
             return VariantScoreAnalysis.execute("PyCisTarget","dem",opts,out,err,(work,manifest,warnings) -> {
                 var params = new Settings(opts);
                 var groups = readGroups(regions);
-                for (var g : groups.values()) g.resolve(warnings);
+                var sharedCounts=new LinkedHashMap<String,Integer>();
+                for (var g : groups.values()) sharedCounts.put(g.name,g.resolve(warnings));
+                manifest.put("shared_region_policy","retain both supplied roles");
+                manifest.put("input_regions_in_both_groups",sharedCounts);
                 var rowIndex = new LinkedHashMap<String,Integer>();
                 for (var g : groups.values()) {
                     for (String r : g.foreground) rowIndex.computeIfAbsent(r, key -> rowIndex.size());
@@ -88,13 +91,17 @@ final class PyCisTargetDem {
         final LinkedHashSet<String> foreground = new LinkedHashSet<>(), background = new LinkedHashSet<>();
         long duplicates;
         Groups(String name) { this.name=name; }
-        void resolve(List<String> warnings) throws IOException {
-            int old = background.size(); background.removeAll(foreground);
-            if (old != background.size()) warnings.add(name + ": excluded " + (old-background.size())
-                    + " foreground regions also listed in the background. Inspect groups.tsv for effective membership.");
+        int resolve(List<String> warnings) throws IOException {
+            int common=0;
+            for (String region:foreground) if (background.contains(region)) common++;
+            if (common>0) {
+                warnings.add(name + ": " + common + " database regions occurred in both groups. The calculation "
+                        + "retained them in both groups as supplied. Inspect groups.tsv for the effective memberships.");
+            }
             if (duplicates>0) warnings.add(name + ": consolidated " + duplicates + " repeated membership rows.");
             if (foreground.isEmpty() || background.isEmpty()) throw new IOException("Contrast " + name
                     + " requires at least one distinct region in each effective group");
+            return common;
         }
     }
 

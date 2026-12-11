@@ -28,7 +28,7 @@ class PyCisTargetDemTest {
     }
 
     @Test void tiesUseAverageRanksAndUncorrectedNormalVariance() throws Exception {
-        assertEquals(0,run("run",SCORES,GROUPS+"A\tbackground\tr1\nA\tforeground\tr1\n",
+        assertEquals(0,run("run",SCORES,GROUPS+"A\tforeground\tr1\n",
                 "--adjpval-thr","1","--log2fc-thr","0","--mean-fg-thr","0"));
         try(var reader=Files.newBufferedReader(dir.resolve("run/statistics.tsv"));
             var data=CSVFormat.TDF.builder().setHeader().setSkipHeaderRecord(true).get().parse(reader)) {
@@ -45,7 +45,19 @@ class PyCisTargetDemTest {
             assertEquals("0",rows.get(1).get("foreground_hit_count"));
         }
         assertEquals(3,Files.readAllLines(dir.resolve("run/hits.tsv")).size());
-        assertTrue(Files.readString(dir.resolve("run/WARNINGS.md")).contains("also listed in the background"));
+        assertTrue(Files.readString(dir.resolve("run/WARNINGS.md")).contains("repeated membership rows"));
+    }
+
+    @Test void effectiveDatabaseMayMapTheSameRegionIntoBothGroups() throws Exception {
+        assertEquals(0,run("shared",SCORES,GROUPS+"A\tbackground\tr1\n"));
+        try (var input=Files.newBufferedReader(dir.resolve("shared/statistics.tsv"));
+             var rows=CSVFormat.TDF.builder().setHeader().setSkipHeaderRecord(true).get().parse(input)) {
+            var row=rows.iterator().next();
+            assertEquals("4",row.get("n_fg")); assertEquals("5",row.get("n_bg"));
+            assertEquals(1.4,Double.parseDouble(row.get("mean_bg")),1e-15);
+        }
+        assertTrue(Files.readString(dir.resolve("shared/WARNINGS.md")).contains("retained them in both groups as supplied"));
+        assertEquals(10,Files.readAllLines(dir.resolve("shared/groups.tsv")).size());
     }
 
     @Test void strictCutoffAndMultiplicityUseAllSuppliedMotifsPerContrast() throws Exception {
@@ -62,6 +74,6 @@ class PyCisTargetDemTest {
         assertTrue(Files.readString(dir.resolve("missing/WARNINGS.md")).contains("Missing score row for r88"));
         assertFalse(Files.exists(dir.resolve("missing/statistics.tsv")));
         assertEquals(2,run("duplicate",SCORES+"r2\t4\t3\n",GROUPS));
-        assertEquals(2,run("empty",SCORES,"contrast\tgroup\tregion_id\nB\tforeground\tr1\nB\tbackground\tr1\n"));
+        assertEquals(2,run("empty",SCORES,"contrast\tgroup\tregion_id\nB\tforeground\tr1\n"));
     }
 }
