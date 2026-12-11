@@ -84,6 +84,26 @@ final class TissueSpatialIndex {
         }
     }
 
+    /** Euclidean distance to the nearest indexed point, including points at the query coordinates. */
+    double nearestDistance(double[] point) {
+        return Math.sqrt(nearestSquared(root,point,Double.POSITIVE_INFINITY));
+    }
+
+    private double nearestSquared(Node node,double[] point,double best) {
+        if (bound(node,point)>=best) return best;
+        if (node.left==null) {
+            for (int j=node.begin;j<node.end;j++) {
+                double[] candidate=xy[order[j]];
+                double dx=candidate[0]-point[0],dy=candidate[1]-point[1];
+                best=Math.min(best,dx*dx+dy*dy);
+            }
+            return best;
+        }
+        boolean leftFirst=bound(node.left,point)<=bound(node.right,point);
+        best=nearestSquared(leftFirst?node.left:node.right,point,best);
+        return nearestSquared(leftFirst?node.right:node.left,point,best);
+    }
+
     Neighbors neighbors(int i,int k) {
         Heap actual=new Heap(k+1),extra=new Heap(Math.min(xy.length,k+2));
         visit(root,xy[i],actual,extra,0);

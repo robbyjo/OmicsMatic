@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "jar_sha256": "20e0763ead0ce255ffa7cab940aa2c6fd2a8a7a5c601e1ca2437f4f96cb154d5",
+  "help": {
+    "cytomapper marker-review": "12a90af7c97a54fff41f618aa3e49eadad6ca3d731fe33cf64cd4dfe928c461a",
+    "cytomapper plot-cells": "113fb94505194ca755566424f6c5c53c214f7bf47ed9afbfe1fee644094024b1",
+    "cytomapper plot-pixels": "2a76a603b377188009b70c7496551e4174cc23c4f651e6b4ff64495dc83519d5",
+    "cytomapper brush-gate": "3b82504e8bfebb31ac51a3029c1a91d44f2168d0f4feb45d6d98f820743d354b",
+    "imcrtools distances": "fad195da2769da4651b1e12d6654c3cc10228cb412ffd48705f58245b227d8d2",
+    "imcrtools dyads": "4b3885bd089cdb970e03b6e0f46c447982950400f717772577d67ac2be6ea8d8",
+    "imcrtools neighbors": "b5cf482cff6a5a27dba3a7535f23463c54a0db368d1aea73fe4d324779acbb45",
+    "imcrtools graph": "c3e5e9a92bed2c231718d14e6085fdc19e9ba291a1936642ccc34874ee4ed3d1",
+    "imcrtools interactions": "09577fb35273706ce13fae1d4036c966c638b0055b92e40f10663f125bd29e96",
+    "imcrtools neighborhoods": "f6cf5f8f4aff62abcd9109f5e190e93ccba2edb9b9a1302246f4d774697a8471"
+  },
+  "warning_cases": {
+    "missing_cells": {
+      "exit_code": 3,
+      "warnings_sha256": "a6e01ad098b35d033bf43e866355b1eba21b6dd6a11f4c8f6480a364fca1282b"
+    },
+    "invalid_cells": {
+      "exit_code": 2,
+      "warnings_sha256": "7e56d1a74ca9fe93241e9ce3a0ed925b06e35f23d78e243706517c7d1ffe133d"
+    },
+    "missing_mask": {
+      "exit_code": 3,
+      "warnings_sha256": "064006c65485c4d2e28cf10c2397966081aa55b79f407bfb78c4d98039fd7160"
+    }
+  },
+  "tests": {
+    "org.jlinalg.cli.CytomapperCliTest": {
+      "tests": 4,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "org.jlinalg.cli.ImcRtoolsCliTest": {
+      "tests": 4,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "packaged_resources": {
+    "org/jlinalg/imcrtools/run.R": "6ad2f6eae45b848adc2244a2304f72cffe8bfbfa8eb4ba6c08bae9ac42b422fc",
+    "org/jlinalg/cytomapper/render.R": "9d88fee36510b5686c38fd409754cffd2710c8acd1fff16b69e847699cc8e71f",
+    "org/jlinalg/cytomapper/brush.R": "45004f7f6a12052d3961628efc14712f72183a49b8ce02fca4d4aee3d1c35edb"
+  }
+}

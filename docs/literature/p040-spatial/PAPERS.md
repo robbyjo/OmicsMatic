@@ -1,0 +1,24 @@
+# Human melanoma spatial proteomics in P040
+
+The study used imaging mass cytometry to measure cell phenotypes, tissue neighborhoods and distances in human lymph nodes. Its Methods name imcRtools 0.1.8 for graph, interaction, neighborhood and distance calculations. The researchers also inspected marker intensities and cell labels with cytomapper. The paper leaves the cytomapper version and manual gate boundaries unspecified. [Study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/) · [Authors’ code](https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/tree/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d)
+
+**Warnings and recovery.** Restore the three published R objects and use their exact sample identifiers when comparing images, cells and masks. The article reports 372 regions of interest. The deposited cell object and both image lists have 352 distinct regions. Use the supplied comparisons on those 352 regions. The original operator’s gates and an exact 0.1.8 installation remain unresolved. Use an explicit image or gate selection and record the R version. [Reference restore instructions](STUDY-REFERENCES.json) · [Command guide](README.md)
+
+## What can be checked in the deposited study
+
+The spatial object contains 40 marker rows and 870,277 cells. Its four saved graphs include 5,022,876 directed Delaunay edges and 9,180,642 edges in a separate graph named `neighborhood`. Figure 1 uses these for different summaries. Each ROI has a numerical `sample_id` and an image `ID` such as `P016_8`. The public cell export preserves both, together with the original column name, mask object number, centroid and cell type. [Deposited R objects](https://zenodo.org/records/20038486) · [Methods and code provenance](STUDY-SOURCES.json)
+
+The four Figure 1I plots compare percentages per ROI in the stage III paracortex after the authors’ P025 exclusion. The numerator for the two CD8 panels is the number of cells of the indicated phenotype assigned to a CD8–dendritic-cell dyad. For the two macrophage panels, the numerator counts macrophages within the indicated distance of a dyad. Each denominator is the number of cells of that phenotype in the ROI. The notebook uses strict inequalities at 15 and 30 µm. The table uses the deposited dyad flags and distances. [Figure 1 notebook](https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd)
+
+| Figure 1I measurement | Disease-free ROIs | Recurrence ROIs | Median %, disease-free | Median %, recurrence | Welch p | Published p |
+|---|---:|---:|---:|---:|---:|---:|
+| Non-naive CD8 cells in a dyad | 28 | 24 | 12.31 | 25.41 | 0.00008886 | 0.000089 |
+| Naive CD8 cells in a dyad | 30 | 24 | 8.64 | 23.56 | 0.001243 | 0.0012 |
+| Macrophages <15 µm from a dyad | 30 | 24 | 11.44 | 22.42 | 0.0004641 | 0.00046 |
+| Macrophages <30 µm from a dyad | 30 | 24 | 29.88 | 56.06 | 0.00005418 | 0.000054 |
+
+All four Welch p-values agree with the published rounding. All four equal-variance Student p-values fall outside those rounding intervals. The workbook labels the procedure Student’s t-test and the notebook requests `t.test` with the default variance setting. Regions P014_SC_04 and P014_SC_05 lack a qualifying non-naive CD8 observation in this comparison. The other three comparisons use the workbook’s full 30 disease-free and 24 recurrence ROIs. [Workbook cells and values](P040-FIG1I-PUBLISHED.tsv) · [Statistical source and recovery](STUDY-REFERENCES.json)
+
+The final packaged Java dyad analysis reproduced all 214 ROI percentages from the deposited annotations. Both sets of percentages produced byte-identical test tables. In six fields selected in the authors’ Figure 1E and Extended Data Figure 1 code, the Java marker review matched independent reductions of all 624,160 cell–marker records across 15,604 segmented objects and all 40 channels. The largest absolute mean difference was below 4 × 10⁻¹⁸ in the stored intensity units. [Figure 1I validation](FIG1I-VALIDATION.json) · [Marker comparison](MARKER-VALIDATION.json)
+
+The cell-annotation notebook is empty at the cited repository revision. The image notebooks provide plot calls, selected ROIs, channels and display settings. This allows a direct comparison of visualization and measurement. Inferring the operators’ historical thresholds or comparing their unreleased sequence of manual decisions would require their saved gates. [Cytomapper operations](CYTOMAPPER.md) · [imcRtools operations](IMCRTOOLS.md)
