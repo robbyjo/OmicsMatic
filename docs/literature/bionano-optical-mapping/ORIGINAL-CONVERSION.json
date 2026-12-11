@@ -1,0 +1,124 @@
+{
+  "scope": "Direct historical vendor MIT converter v2 run on complete public HG002 Solve 3.4 called maps. Direct output and 2019 deposited VCF use distinct software behavior. The underlying Solve aligner and structural variant caller were not rerun.",
+  "official_commit": "19205ac675f08650c1c0358a246593442c9bf525",
+  "script_sha256": "a13d08f8d23e12afc7f3062717019affa77b50c5cb6318f336d1c261cf541f90",
+  "runtime": "PyPy 8.1.1, Python 2.7.18, linux64",
+  "official_interpreter_archive_sha256": "7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812",
+  "arguments": [
+    "pypy",
+    "Bionano-smap2vcf/smap_to_vcf_v2.py",
+    "-s",
+    "GIAB-HG002/exp_refineFinal1_merged_filter_inversions_nmc.smap",
+    "-r",
+    "GIAB-HG002/exp_refineFinal1_merged_r.cmap",
+    "-x",
+    "GIAB-HG002/exp_refineFinal1_merged.xmap",
+    "-n",
+    "HG002",
+    "-o",
+    "direct/calls",
+    "-a",
+    "GCA_000001405.15",
+    "-b",
+    "True",
+    "-i",
+    "1"
+  ],
+  "exit_code": 0,
+  "comparison": {
+    "original": {
+      "bytes": 1049856,
+      "sha256": "b29e2c6127a293c69c535ba3f3766742431a63e41627575ddb6a38659c6379c5",
+      "body_utf8_lf_sha256": "2693596f10281c35dd02cdc103bddc8ed911b6c3c302debcb19b5e496784642d",
+      "records": 8091,
+      "types": {
+        "DEL": 2514,
+        "DUP": 34,
+        "INS": 5381,
+        "INV": 134,
+        "INVDUP": 28
+      },
+      "recorded_reference": "GCA_000001405.15",
+      "sample": "HG002"
+    },
+    "deposited": {
+      "bytes": 1049962,
+      "sha256": "0f6a246757500dc482c7bd60aac7794d3e853b35a40e5007e6da743e500c871e",
+      "body_utf8_lf_sha256": "9d3e68c988fb09cdcf55665df3065da2ed5d61d8506ad009b5f9d308a9aaa4c2",
+      "records": 8093,
+      "types": {
+        "DEL": 2514,
+        "DUP": 62,
+        "INS": 5381,
+        "INV": 136
+      },
+      "recorded_reference": "GCA_000001405.1",
+      "sample": "GM24385_SV_GRC38"
+    },
+    "common_ids": 8091,
+    "identical_ten_column_records": 8063,
+    "shared_ids_same_order": true,
+    "direct_only": [],
+    "deposited_only": [
+      [
+        "chr7",
+        "60995448",
+        "SMAP3197",
+        "N",
+        "<INV>",
+        "0.0",
+        "PASS",
+        "SVTYPE=INV;END=61476189;SVLEN=480741;CIPOS=-6546,6546;CIEND=-2734,2734;EXPERIMENT=1",
+        "GT",
+        "1/1"
+      ],
+      [
+        "chr7",
+        "61190333",
+        "SMAP3206",
+        "N",
+        "<INV>",
+        "0.0",
+        "PASS",
+        "SVTYPE=INV;END=62062617;SVLEN=872284;CIPOS=-2733,2733;CIEND=-12401,12401;EXPERIMENT=1",
+        "GT",
+        "1/1"
+      ]
+    ],
+    "different_columns_on_common_ids": {
+      "CHROM": 0,
+      "POS": 0,
+      "ID": 0,
+      "REF": 0,
+      "ALT": 28,
+      "QUAL": 0,
+      "FILTER": 0,
+      "INFO": 28,
+      "FORMAT": 0,
+      "SAMPLE": 0
+    },
+    "different_info_on_common_ids": {
+      "SVTYPE": 28
+    },
+    "types_changed_direct_to_deposited": [
+      {
+        "original": "INVDUP",
+        "deposited": "DUP",
+        "records": 28
+      }
+    ],
+    "converter_log": {
+      "bytes": 442190,
+      "sha256": "3debf9cf6f4cafae50d973924f77355e3ab14e324bc10080fcb4ad8f8d91f36e",
+      "warning_lines": 5141
+    }
+  },
+  "runtime_distributions": {
+    "linux": "https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz",
+    "linux_sha256": "7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812",
+    "windows": "https://downloads.python.org/pypy/pypy2.7-v8.1.1-win64.zip",
+    "windows_sha256": "59bb8a0ec7d42bb0fbf45eee84a405d518a30d6e210fd0e8746f390788a85f84",
+    "upstream_checksums": "https://www.pypy.org/checksums.html"
+  },
+  "source_smap_records": 8229
+}
