@@ -1,0 +1,147 @@
+{
+  "status": "qualified",
+  "jar_sha256": "030c654fa8bae6f36ff597875b08127106494f8608b9c4c3a72cff23fe2eab26",
+  "software": {
+    "workflow_release": "Mondrian v0.0.93",
+    "workflow_commit": "ee04cc070212faea9ea6b7b3f83cfa97bf7b66cb",
+    "task_commit": "fd483ac603a1a001cca8bf8be4d66ac2e9e2c962",
+    "utility_commit": "6930bcb526ccb85542b6e9bb463065a699db3c08",
+    "original_image": "quay.io/mondrianscwgs/breakpoint_calling@sha256:7af3525a764e25b36e6378cffd940b398f7f8b3286271b2437feb5a3f96f7cff"
+  },
+  "study_article": "https://doi.org/10.1038/s41586-026-11048-8",
+  "released_study_data": "https://doi.org/10.5281/zenodo.21725678",
+  "public_breakpoint_control": "https://mondriantestdata.s3.amazonaws.com/breakpoint_testdata.tar.gz",
+  "qualified_profiles": {
+    "alignment-bound": {
+      "workflow": "AlignmentWorkflow",
+      "matched_file_roles": 26,
+      "matched_unique_paths": 26,
+      "sample_ids": 0,
+      "cells": 2,
+      "lane_groups": 2,
+      "local_files_checked": true,
+      "exact_roles_and_paths": true
+    },
+    "alignment": {
+      "workflow": "AlignmentWorkflow",
+      "matched_file_roles": 26,
+      "matched_unique_paths": 26,
+      "sample_ids": 0,
+      "cells": 2,
+      "lane_groups": 2,
+      "local_files_checked": false,
+      "exact_roles_and_paths": true
+    },
+    "all-types-records": {
+      "prediction_rows": 7,
+      "by_input_type": {
+        "deletion": 1,
+        "duplication": 2,
+        "inversion": 1,
+        "foldback": 1,
+        "translocation": 2
+      },
+      "records": 11,
+      "symbolic_records": 3,
+      "breakend_records": 8,
+      "reference_and_native_body_sha256": "34fda2186739b15625635f8e46cc016fe194ccf4a36c39581822695d64cc8dcd",
+      "source_sha256": "8d0b6b8fe468f11eb573cadbecb5dd7d50b8eb304512e3ebbc1e30b4b452ce6f",
+      "all_ten_fields_exact": true,
+      "missing_rearrangement_column": false
+    },
+    "breakpoint_calling": {
+      "workflow": "BreakpointWorkflow",
+      "matched_file_roles": 21,
+      "matched_unique_paths": 21,
+      "sample_ids": 1,
+      "cells": 0,
+      "lane_groups": 0,
+      "local_files_checked": false,
+      "exact_roles_and_paths": true
+    },
+    "breakpoint_calling_destruct": {
+      "workflow": "DestructWorkflow",
+      "matched_file_roles": 21,
+      "matched_unique_paths": 21,
+      "sample_ids": 1,
+      "cells": 0,
+      "lane_groups": 0,
+      "local_files_checked": false,
+      "exact_roles_and_paths": true
+    },
+    "p011-records": {
+      "prediction_rows": 193899,
+      "by_input_type": {
+        "deletion": 118444,
+        "duplication": 2548,
+        "inversion": 19391,
+        "translocation": 53516
+      },
+      "records": 266806,
+      "symbolic_records": 120992,
+      "breakend_records": 145814,
+      "reference_and_native_body_sha256": "05df5f6c90db15f09104d627c97b937a8ffd5a9b823d13783c35632e2e4b4af4",
+      "source_sha256": "12e51ba0a5ea684090abaa63e157238715da6078eefeafc7f6db0d0ca1ff235e",
+      "all_ten_fields_exact": true,
+      "missing_rearrangement_column": true
+    },
+    "sa123-counts": {
+      "input_rows": 8152,
+      "unfiltered_missing_cell_delimiter": 7756,
+      "filtered_rows": 396,
+      "compared_groups": 0,
+      "unique_read_count": 0,
+      "native_sha256": "7dae7b46ed7d84dfa59c59609b905f04b91503a3b0929ca52af687092c6c318a",
+      "source_sha256": "0af3ada28aec1bfa46a3d75b80b66cb457c9746cb138b5894f516d87fabc59e3",
+      "all_rows_exact": true
+    },
+    "sa123-records": {
+      "prediction_rows": 313,
+      "by_input_type": {
+        "inversion": 100,
+        "deletion": 52,
+        "duplication": 44,
+        "translocation": 117
+      },
+      "records": 530,
+      "symbolic_records": 96,
+      "breakend_records": 434,
+      "reference_and_native_body_sha256": "9bba5ec6b78ebd8012c910a95e71c8c84c4e60919fffd107a8dcd1b9be3badbb",
+      "source_sha256": "fe1c65ac74235f2219f31146cc323900ac1e2b66fa78ada54c3e3b375b1cfe9b",
+      "all_ten_fields_exact": true,
+      "missing_rearrangement_column": true
+    },
+    "somatic-records": {
+      "prediction_rows": 216,
+      "by_input_type": {
+        "inversion": 48,
+        "deletion": 41,
+        "duplication": 41,
+        "translocation": 86
+      },
+      "records": 350,
+      "symbolic_records": 82,
+      "breakend_records": 268,
+      "reference_and_native_body_sha256": "58d6caaa20ff9c4d605fa2c8efa62985f72cb238439eee8df4728ba4a0040c66",
+      "source_sha256": "a69fd888f0f0fffa546803fa9b5cb4dd40f35e2c02cf2eabb0e25c2c302dfdbe",
+      "all_ten_fields_exact": true,
+      "missing_rearrangement_column": false
+    },
+    "tagged-counts": {
+      "input_rows": 10,
+      "tagged_unfiltered_rows": 6,
+      "filtered_rows": 3,
+      "unfiltered_missing_cell_delimiter": 1,
+      "compared_groups": 4,
+      "unique_read_count": 5,
+      "native_sha256": "5ade6cf7bd3d0803276ea078da5952e5c4aefff62b589210c3c20b1d050cec9d",
+      "source_sha256": "42e8324c881d2776ab9a8d2f80da67e0338f44f91d451517817211800b5f58a3",
+      "all_rows_exact": true
+    }
+  },
+  "complete_native_vs_indexed_somatic_VCF_records_as_multiset": 350,
+  "strict_P011_missing_column_result": "FAIL2 without records.tsv",
+  "scope": "The P011 source provides joint tumour-cell-line predictions and omits rearrangement_type. The marked missing annotation was supplied to the unchanged original converter for a record-body comparison. The restricted reference header used in the control is excluded from the record comparison. The historical P011 version, reference headers, original matched-normal calls and original per-read filtered flags remain unavailable.",
+  "final_jar_all_profiles_replayed": true,
+  "final_jar_matches_uncompressed_study_archive": true
+}
