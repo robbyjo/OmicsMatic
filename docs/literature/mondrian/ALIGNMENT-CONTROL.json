@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "jar_sha256": "030c654fa8bae6f36ff597875b08127106494f8608b9c4c3a72cff23fe2eab26",
+  "wdl_sha256": "629dd1bfd3822e64a1d4aa5f125b590b6a399a1117bcb011817de86a0edac46b",
+  "source_input_sha256": "1422a370c4c9f6bb4bf6a35f90996e7e25421982201f3825a3ddf93cb7ca5b53",
+  "source_reference_comparator": {
+    "exit_code": 0,
+    "passes": true
+  },
+  "independent_reference_comparison": {
+    "metrics": {
+      "rows": 2,
+      "actual_columns": 47,
+      "reference_columns": 46,
+      "compared_fields_per_row": 46,
+      "within_tolerance_or_exact": 92,
+      "differences": [],
+      "extra_columns": [
+        "tss_enrichment_score"
+      ],
+      "missing_columns": [],
+      "reference_sha256": "f1fb4692c70b33e5fb5404bd1c99ccb0ccc15d58e55c6120fb57ce4ecc10961a"
+    },
+    "gc_metrics": {
+      "rows": 3,
+      "actual_columns": 102,
+      "reference_columns": 102,
+      "compared_fields_per_row": 102,
+      "within_tolerance_or_exact": 306,
+      "differences": [],
+      "extra_columns": [],
+      "missing_columns": [],
+      "reference_sha256": "bb51ff4bda666f75737a7d2c00744e64ebc7657541cc2274a5f8d7b37e057dcc"
+    }
+  },
+  "declared_products_published": 15,
+  "source_img": "quay.io/mondrianscwgs/alignment@sha256:aa737da0940a8987ecc0440b465905b7d447d4119263b45a33df2017fc68cfba",
+  "paired_fastq_inputs": {
+    "SA1090-A96213A-R22-C43": 3731,
+    "SA1090-A96213A-R20-C28": 4788
+  },
+  "primary_alignments": {
+    "SA1090-A96213A-R22-C43": 7420,
+    "SA1090-A96213A-R20-C28": 9560
+  },
+  "complete_bam_partitions": {
+    "bam": {},
+    "control_bam": {
+      "SA1090-A96213A-R20-C28": {
+        "records": 9897,
+        "semantic_sha256": "c5641e8eecab4139df9ff80df81c1899f5a5b7e5a8e155caca7dc15e53e03266"
+      },
+      "SA1090-A96213A-R22-C43": {
+        "records": 7717,
+        "semantic_sha256": "98913802c80451509c0e7b082b54637343711cb5ca2fac7be30e6f6046276f26"
+      }
+    },
+    "contaminated_bam": {}
+  },
+  "independent_original_per_cell_bams_semantically_equal": true,
+  "measured_cell_metrics": {
+    "SA1090-A96213A-R22-C43": {
+      "fastqscreen_total_reads": "7462",
+      "total_reads": "7717",
+      "total_mapped_reads": "3041",
+      "median_insert_size": "41.5",
+      "tss_enrichment_score": "0.145572730366996"
+    },
+    "SA1090-A96213A-R20-C28": {
+      "fastqscreen_total_reads": "9576",
+      "total_reads": "9897",
+      "total_mapped_reads": "4748",
+      "median_insert_size": "37.0",
+      "tss_enrichment_score": "0.0974415999151916"
+    }
+  },
+  "product_sha256": {
+    "bam": "30d6a2b4da52d707c95370359f053ec7a8a1df95ce637ef33537c4fd9d571810",
+    "bai": "045bea336098e59524e41ff31061ecd65562826a5ff5387cf65f4b1231295260",
+    "tdf": "8e086155324061eef9d429436d17a6b9f33cd2f476fab4561ee27d5ab1f85934",
+    "contaminated_bam": "30d6a2b4da52d707c95370359f053ec7a8a1df95ce637ef33537c4fd9d571810",
+    "contaminated_bai": "045bea336098e59524e41ff31061ecd65562826a5ff5387cf65f4b1231295260",
+    "contaminated_tdf": "53084743b0b6cf072ced454506464db6bd72886ed41561a4e468fb160d0a88d9",
+    "control_bam": "04bb7e09fe504ffb2a188106116d89cf6cd4f1eb9c87e97e54e3336e7aa72741",
+    "control_bai": "200f89d012456a19739d51822acb1111b5796c7c08ce1f6d9cf99d571b544535",
+    "control_tdf": "aaf9528a618f248933b0f6bd3badd7b6cfbe8a992e1709f6b571c1beed3e2497",
+    "metrics": "24ca5627f22ba460365892ea1c1efcc473086debd15307edaf066f6d2e290712",
+    "metrics_yaml": "671647ada3b8390767da0ebd0a495ffdca0225b2a5b91238bed5c90001a9860f",
+    "gc_metrics": "13ed9374918e2db4609b737677d004bd1733492d6797913dcb45148f6c191fb0",
+    "gc_metrics_yaml": "93c40dfb8f9f703201688ee59e006dbba848c9decfedb4d70c0c099454e1ee1b",
+    "tarfile": "5f90128c403daa1973f9397248b6b648d2390d307af356d9aa211ade7ea602df",
+    "metadata": "64771ba0471b77b9f64e2ef6d7f69f627c6281a40724c2ed52ee32f426885d6f"
+  },
+  "material_scope": "Two original SA1090 author control cells aligned to the released three-chromosome reference. The original P011 population BAMs and software identity are separate.",
+  "workflow_status": {
+    "status": "completed",
+    "exit_code": 0
+  },
+  "source_sha256": {
+    "verifier": "0be5d3fc976ebb90b6574e5e9c77d210f4fb68dfafa17e5d740446dc8503e6b5",
+    "backend_setup": "3d6cebe01d0c1c3aa5bd670b79db59f17cc52bc00c8326896cd39a3ac4932cd8",
+    "upstream_expected_archive": "249326513eabba4d4f56a116ddf4146b803d23e50788ac934a308defb47de415",
+    "upstream_read_fixture": "4cda964a5689d8f3b20848114d53406856692000897793bc2249749eaac307ca",
+    "assembly_metadata": "0097e6b24cc9ae5cb4fb5c075dffbae36b4ec0c90a61d428f039eb82e64e4a17"
+  },
+  "counts": {
+    "control_cells": 2,
+    "input_pairs": 8519,
+    "compared_alignment_cells": 2,
+    "compared_alignment_fields": 92,
+    "compared_gc_rows": 3,
+    "compared_gc_fields": 306,
+    "alignment_records": 17614,
+    "primary_alignment_records": 16980,
+    "published_products": 15
+  },
+  "prior_attempts": [
+    {
+      "route": "Original unmodified WDL, PRoot author image",
+      "engine_status": "Failed",
+      "last_completed_scientific_step": "Both cells aligned and sorted; per-cell original BAMs matched the final result for 17,614 SAM records.",
+      "failure": "The image R process segfaulted during Picard insert-size histogram generation (return code 139)."
+    },
+    {
+      "route": "Original unmodified WDL, native image executables",
+      "engine_status": "Failed",
+      "last_completed_scientific_step": "Both per-cell insert-size and whole-genome metrics completed.",
+      "failure": "The original R library could not access the NCBI chromosome assembly report with its default certificate path."
+    },
+    {
+      "route": "Packaged unmodified WDL, native image executables, same missing CA",
+      "analysis_status": {
+        "status": "failed",
+        "exit_code": 2
+      },
+      "failure": "The workflow correctly returned FAIL2 for the original tool failure."
+    }
+  ],
+  "recovery": "Use a compatible container backend, or the original image with the supplied host launcher. Set --ca-bundle to a current trusted host PEM CA bundle. Restore the exact GRCh37 NCBI assembly report when verifying its source. Retry in a fresh output directory.",
+  "source_comparison_detail": "The original comparator skips tss_enrichment_score. The released reference has 46 alignment columns per cell; the engine emits 47. The independent comparison included all 46 common alignment columns and all 102 columns in each of the three published GC rows. All non-header SAM fields, sequences, qualities and non-PG/RG tags matched a separate original per-cell run as multisets."
+}
