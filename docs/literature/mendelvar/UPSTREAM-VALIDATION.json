@@ -1,0 +1,189 @@
+{
+  "packaged_sha256": "44b071adc45fa26664c68d263b055ee56726ba15d7fa05892e7d9fbbea4dba4a",
+  "comparison": {
+    "yap": {
+      "disease_rows": 3139,
+      "loci": 500,
+      "gene_symbols": 845,
+      "hgnc_ids": 845,
+      "locus_gene_pairs": 1249,
+      "sha256": "7bc4c4e602b7a5f2a58e2dbaf17afff0bb0cfa2ff8d6c5fd3af1272a4f533275",
+      "direct_adapter_ordered_table_equal": true,
+      "archive_comparison": {
+        "archived_row_multiset_equal": false,
+        "archived_rows": 3187,
+        "equal_disease_rows": 3131,
+        "archive_only_rows": 56,
+        "archive_only_pairs": 22,
+        "archive_only_disjoint_distance_range_bp": [
+          277,
+          9899
+        ],
+        "original_only_rows": 8,
+        "original_only_pairs": 6,
+        "original_only_loci": [
+          "rs34886151",
+          "rs9691699"
+        ],
+        "original_only_interval_starts": [
+          1
+        ]
+      }
+    },
+    "thyroid": {
+      "disease_rows": 981,
+      "loci": 129,
+      "gene_symbols": 360,
+      "hgnc_ids": 360,
+      "locus_gene_pairs": 381,
+      "sha256": "99fe3dae41db196a3c8da8dee68176d7da6f1748224f1936e7c250cb0594d314",
+      "direct_adapter_ordered_table_equal": true
+    },
+    "boundary": {
+      "disease_rows": 14,
+      "loci": 7,
+      "gene_symbols": 1,
+      "hgnc_ids": 1,
+      "locus_gene_pairs": 7,
+      "sha256": "5e5a0fd7691d3e7112f20d5dac955003b7d68120c42f2f7b568e50c32b9c5cc1",
+      "direct_adapter_ordered_table_equal": true,
+      "CAMTA1_positive_query_ids": [
+        "inside",
+        "left-base",
+        "left-point",
+        "left-touch",
+        "right-base",
+        "right-point",
+        "right-touch"
+      ]
+    }
+  },
+  "status_probes": {
+    "yap": {
+      "reported_exit": 0,
+      "status": "completed"
+    },
+    "thyroid": {
+      "reported_exit": 0,
+      "status": "completed"
+    },
+    "boundary": {
+      "reported_exit": 0,
+      "status": "completed"
+    },
+    "no-gene": {
+      "reported_exit": 2,
+      "status": "failed",
+      "diagnostic": "We found no overlaps between input intervals and genes in the genome."
+    },
+    "no-disease": {
+      "reported_exit": 2,
+      "status": "failed",
+      "diagnostic": "We found no overlaps between input intervals and genes causing Mendelian disease."
+    },
+    "missing-intervals": {
+      "reported_exit": 3,
+      "status": "skipped",
+      "diagnostic": "Supply the prepared interval"
+    },
+    "missing-grch37-reference": {
+      "reported_exit": 3,
+      "status": "skipped",
+      "diagnostic": "gencode.v19"
+    },
+    "missing-pandas": {
+      "reported_exit": 3,
+      "status": "skipped",
+      "diagnostic": "Install pandas"
+    },
+    "missing-giggle": {
+      "reported_exit": 3,
+      "status": "skipped",
+      "diagnostic": "Install giggle"
+    },
+    "bad-bounds": {
+      "reported_exit": 2,
+      "status": "failed",
+      "diagnostic": "invalid bounds"
+    },
+    "existing": {
+      "reported_exit": 2
+    }
+  },
+  "restored_paths_with_spaces": true,
+  "existing_result_preserved": true,
+  "status": "PASS: packaged direct-original comparison, with reported differences from the historical Bristol Yap results",
+  "checksums": {
+    "yap2018.tsv": "82d938effc2ef5d530b66b9690897a181a204e956a522f9de2369e0c1cf68f79",
+    "yap2018.zip": "df3164472e0f2913489770f612767d943ddbe6097a77a5c44abda304e6202a1d",
+    "yap-expected.tsv": "1043df2c02a8e1acdc40e62e898d6770144edfcfc8c0c2fac7dfd3ae08906c60",
+    "yap-intervals.bed": "0542e790420d87364f679e149e3fb867ab8f7984b18e5afbbe612e6c145597af",
+    "thyroid-intervals.bed": "257b3358aa66465e52c11e7ec23541b6f431f81776665685bc5f5f420d1dfcf7",
+    "boundary-intervals.bed": "2d077a9287c00b28ff404d9c8f15dfa13d706fe3c87bed4be23640de9d375715",
+    "giggle-2020.tar.gz": "7ca159b6fd57527a9bb2ac0d8176040a0ba47ec2c6d6392eda73b3aef612dc2a",
+    "giggle-2020/bin/giggle": "9f952c6e7683c66674112b8314befaaea342ff0b025bd55030e045448ab13d79",
+    "find_gene_overlaps.py": "1edd23fe19ccf53cdb1568bf47162db24aa1ccac3d1fe745b26f2d97afb78772",
+    "upstream_direct.py": "9ba00a8cc7b9d4b481f0798656dd1d14db1383a202c44430534c732dec2b079f",
+    "upstream_controls.py": "b2a7697d4f2b8f05e6cb816da96aa160d1d44f263cbc21396d4993c6945da92d",
+    "upstream_compare.py": "e1e193f71fb7f2f3a7b273dbf9561f30962117ca7db893ad1c34f781d461ead9",
+    "run_original.py": "6d52a55677d6899c6034e557818ad28771fbda89d196931516a582156e5b38c3",
+    "yap-projection-v2/genome/gencode.v31.annotation_filtered_transcript_appris_final.txt": "ab437b7d821d704a143a18da344a4be61889aa3da9f02b8deb2ba25ea349c8bd",
+    "yap-projection-v2/ontology/hgnc_complete_set.txt": "4ddf4d8cd8bdc3813af22a06ce52796a017779f60cd14cb48544277ce71162ab",
+    "yap-projection-v2/disease/g_d_integrated_basic_desc_added2_hpo_removed.txt": "4975e06bd65d60d0254f3015fa2bd5dfc0e8196a83debecf643dd9bc6cfa936b"
+  },
+  "working_runtime": {
+    "linux": "x86_64",
+    "python": "3.11.18",
+    "pandas": "1.5.3",
+    "bgzip": "1.25",
+    "giggle_reported_version": "0.6.3",
+    "giggle_revision": "6dbcf91793cc830dab2aa4b4c804de4c546887fc",
+    "giggle_historical_install_reported": false,
+    "micromamba_bootstrap": "2.10.0",
+    "micromamba_sha256": "9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b",
+    "package_count": 65,
+    "package_lock_sha256": "e1073f4dae6311ae629fc1746c124111beb2d1bcaef2bc3fdf0eb271219c8e82"
+  },
+  "original_mendelvar": {
+    "revision": "3b06b9f957d319f6cf4cfdc8de13a505951e0de2",
+    "module": "user_input/find_gene_overlaps.py",
+    "entry": "run_gene_overlaps",
+    "software_license": "MIT",
+    "source_url": "https://github.com/MRCIEU/mendelvar_standalone/blob/3b06b9f957d319f6cf4cfdc8de13a505951e0de2/user_input/find_gene_overlaps.py",
+    "latest_giggle_examined": {
+      "revision": "215bf202d8e766c40f49faaf7f18dc19226a6d63",
+      "version": "0.6.3",
+      "status": "failed-original-index-compatibility",
+      "exact_diagnostic": "Input and output directories must have the same parent."
+    }
+  },
+  "sources": {
+    "bristol_input": "https://mendelvar.mrcieu.ac.uk/static/yap2018_baldness_grch38.tsv",
+    "bristol_result": "https://mendelvar.mrcieu.ac.uk/static/inrich_sample_yap2018.zip",
+    "study": "https://doi.org/10.1038/s41588-025-02410-z",
+    "study_supplement": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12695664/supplementaryFiles",
+    "supplement_file_sha256": "4a7f5045747e35b26b223ad3dc6de93d0453967ce109409948ee5200549e5008",
+    "p120_export_sha256": "0f96cf4d2de652fd6d6251ffa781752536e6a0daf8db7620387cadc101ad47fd"
+  },
+  "projection": {
+    "assembly": "GRCh38",
+    "Bristol_physical_input_lines": 618,
+    "nonempty_Bristol_variants": 617,
+    "reference_genes": 858,
+    "unique_reference_gene_disease_records": 2134,
+    "archived_input_and_output_projection": true,
+    "Yap_variant_flank_bp": 500000,
+    "transcript_flanks_bp": [
+      0,
+      0
+    ],
+    "P120_variants": 350,
+    "P120_variant_flank_bp": 1000000,
+    "scope": "Reference reconstructed from published Yap records. The independent P120 result uses this bounded reference. The complete historical P120 database, and its per-locus raw disease records, are unavailable in Supplementary Table 17."
+  },
+  "original_unmodified_failure_exit_codes": {
+    "no_genome_overlaps": 1,
+    "no_disease_overlaps": 1
+  },
+  "private_output_handling": "Whole disease descriptions and projected reference records stay private and are reproducible from the public archive. The receipt contains counts, locus IDs needed to identify differences and file digests."
+}

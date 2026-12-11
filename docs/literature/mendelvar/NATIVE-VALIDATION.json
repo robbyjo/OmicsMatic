@@ -1,0 +1,704 @@
+{
+  "status": "PASS",
+  "jar_sha256": "44b071adc45fa26664c68d263b055ee56726ba15d7fa05892e7d9fbbea4dba4a",
+  "genome_build": "GRCh38",
+  "annotation_version": "Bristol-Yap2018-example-df3164472e0f",
+  "published_archive_url": "https://mendelvar.mrcieu.ac.uk/static/inrich_sample_yap2018.zip",
+  "published_archive_sha256": "df3164472e0f2913489770f612767d943ddbe6097a77a5c44abda304e6202a1d",
+  "published_table_sha256": "1043df2c02a8e1acdc40e62e898d6770144edfcfc8c0c2fac7dfd3ae08906c60",
+  "raw_locus_file_sha256": "96a7f156510fd622eff15f8aedd627b17404d132242851554c1cb921df0d416e",
+  "interval_flank_bp": 500000,
+  "positional_gene_flanks_bp": 0,
+  "independent_keyword_review": {
+    "input_rows": 3187,
+    "terms": [
+      "thyroid",
+      "immune",
+      "immuno"
+    ],
+    "searched_fields": [
+      "disease_name",
+      "hpo",
+      "do",
+      "disease_description"
+    ],
+    "ontology_fields": {
+      "hpo": {
+        "rows_with_numeric_ids": 2738,
+        "rows_without_ids": 449,
+        "published_description_text": false
+      },
+      "do": {
+        "rows_with_numeric_ids": 1953,
+        "rows_without_ids": 1234,
+        "published_description_text": false
+      }
+    },
+    "selected_rows": 177,
+    "selected_loci": 111,
+    "selected_genes": 91,
+    "explicit_field_term_hits": 256,
+    "counts": [
+      {
+        "field": "disease_description",
+        "keyword": "immune",
+        "matches": 41
+      },
+      {
+        "field": "disease_description",
+        "keyword": "immuno",
+        "matches": 90
+      },
+      {
+        "field": "disease_description",
+        "keyword": "thyroid",
+        "matches": 59
+      },
+      {
+        "field": "disease_name",
+        "keyword": "immune",
+        "matches": 8
+      },
+      {
+        "field": "disease_name",
+        "keyword": "immuno",
+        "matches": 35
+      },
+      {
+        "field": "disease_name",
+        "keyword": "thyroid",
+        "matches": 23
+      }
+    ],
+    "selected_sha256": "c5aa98b4053aefdd74a4596b702fbc875a4679b633626e781d9e3945ba9215d4",
+    "field_matches_sha256": "b0c0a67c9f98fe065edb9bfe2c7b1bbf7f8be9f0df870580f8d3d9ff68ff8ecc"
+  },
+  "ontology_keyword_review": {
+    "all_input_rows": 3187,
+    "selected_rows": 378,
+    "selected_loci": 199,
+    "selected_genes": 207,
+    "additional_rows_selected_only_through_ontology": 201,
+    "sources": {
+      "hpo": {
+        "data_version": "hp/releases/2025-10-22",
+        "lookup_ids_including_alternate": 23208,
+        "direct_and_alias_ids": 441,
+        "sha256": "19d7ced710fcc986514b53b5a6cb85e108f79c8c7d32cd8d527e49a2b4958798"
+      },
+      "do": {
+        "data_version": "releases/2025-10-31/doid.obo",
+        "lookup_ids_including_alternate": 16099,
+        "direct_and_alias_ids": 127,
+        "sha256": "f1a6aed4af13c7df6f680c2dfe414de8ee7a10c61c5f03171185c5b43e6429f1"
+      }
+    },
+    "resolved_record_field_identifiers": {
+      "hpo": 63560,
+      "do": 2195
+    },
+    "unresolved_occurrences": 0,
+    "unresolved_distinct_identifiers": 0,
+    "matched_properties": 1162,
+    "hits_by_property": [
+      {
+        "field": "do",
+        "property": "definition",
+        "keyword": "immune",
+        "matches": 10
+      },
+      {
+        "field": "do",
+        "property": "definition",
+        "keyword": "immuno",
+        "matches": 23
+      },
+      {
+        "field": "do",
+        "property": "definition",
+        "keyword": "thyroid",
+        "matches": 34
+      },
+      {
+        "field": "do",
+        "property": "name",
+        "keyword": "immune",
+        "matches": 2
+      },
+      {
+        "field": "do",
+        "property": "name",
+        "keyword": "immuno",
+        "matches": 17
+      },
+      {
+        "field": "do",
+        "property": "name",
+        "keyword": "thyroid",
+        "matches": 23
+      },
+      {
+        "field": "hpo",
+        "property": "definition",
+        "keyword": "immune",
+        "matches": 173
+      },
+      {
+        "field": "hpo",
+        "property": "definition",
+        "keyword": "immuno",
+        "matches": 139
+      },
+      {
+        "field": "hpo",
+        "property": "definition",
+        "keyword": "thyroid",
+        "matches": 302
+      },
+      {
+        "field": "hpo",
+        "property": "name",
+        "keyword": "immune",
+        "matches": 56
+      },
+      {
+        "field": "hpo",
+        "property": "name",
+        "keyword": "immuno",
+        "matches": 126
+      },
+      {
+        "field": "hpo",
+        "property": "name",
+        "keyword": "thyroid",
+        "matches": 257
+      }
+    ],
+    "output_sha256": {
+      "selected.tsv": "514cd0b1d40d25efbf9530380523b0744228f487c677db33c41e9cf40b5bb65e",
+      "keyword-matches.tsv": "b0c0a67c9f98fe065edb9bfe2c7b1bbf7f8be9f0df870580f8d3d9ff68ff8ecc",
+      "ontology-matches.tsv": "283be82540bf3a94bc6e4e00d4ebd5f0a4a4ea55873213059663a33d29347880",
+      "ontology-unmapped.tsv": "ec730cfa63a7753678da53e1f6e7d8f7fb811c23e54689d19c4d211768fff390"
+    }
+  },
+  "public_projection": {
+    "input_loci": 617,
+    "published_matched_loci": 507,
+    "native_matched_loci": 500,
+    "projected_gene_count": 858,
+    "native_gene_count": 845,
+    "seed_locus_annotation_rows": 2134,
+    "repeated_genes": 242,
+    "held_out_published_locus_rows": 1053,
+    "held_out_native_locus_rows": 1045,
+    "published_rows": 3187,
+    "independent_geometric_rows": 3139,
+    "native_rows": 3139,
+    "identical_to_exhaustive_intersections": true,
+    "published_and_native_rows": 3131,
+    "published_only_rows": 56,
+    "native_only_rows": 8,
+    "published_only_pairs": [
+      {
+        "locus": "rs10148309",
+        "chromosome": "chr14",
+        "hgnc_id": "11188",
+        "locus_start": 50234993,
+        "locus_end": 51234993,
+        "gene_start": 50117130,
+        "gene_end": 50231578,
+        "interval_gap_bp": 3415,
+        "evidence_rows": 2
+      },
+      {
+        "locus": "rs10457129",
+        "chromosome": "chr6",
+        "hgnc_id": "32207",
+        "locus_start": 105088186,
+        "locus_end": 106088186,
+        "gene_start": 104957107,
+        "gene_end": 105083332,
+        "interval_gap_bp": 4854,
+        "evidence_rows": 1
+      },
+      {
+        "locus": "rs10502868",
+        "chromosome": "chr18",
+        "hgnc_id": "15573",
+        "locus_start": 45073984,
+        "locus_end": 46073984,
+        "gene_start": 44680888,
+        "gene_end": 45068510,
+        "interval_gap_bp": 5474,
+        "evidence_rows": 3
+      },
+      {
+        "locus": "rs113300903",
+        "chromosome": "chrX",
+        "hgnc_id": "6112",
+        "locus_start": 153003006,
+        "locus_end": 154003006,
+        "gene_start": 154010507,
+        "gene_end": 154019902,
+        "interval_gap_bp": 7501,
+        "evidence_rows": 2
+      },
+      {
+        "locus": "rs115557929",
+        "chromosome": "chr21",
+        "hgnc_id": "8819",
+        "locus_start": 42709230,
+        "locus_end": 43709230,
+        "gene_start": 43719129,
+        "gene_end": 43762299,
+        "interval_gap_bp": 9899,
+        "evidence_rows": 1
+      },
+      {
+        "locus": "rs140613174",
+        "chromosome": "chr14",
+        "hgnc_id": "19714",
+        "locus_start": 53159244,
+        "locus_end": 54159244,
+        "gene_start": 53043968,
+        "gene_end": 53153282,
+        "interval_gap_bp": 5962,
+        "evidence_rows": 2
+      },
+      {
+        "locus": "rs1415701",
+        "chromosome": "chr6",
+        "hgnc_id": "6482",
+        "locus_start": 129524690,
+        "locus_end": 130524690,
+        "gene_start": 128883197,
+        "gene_end": 129516569,
+        "interval_gap_bp": 8121,
+        "evidence_rows": 2
+      },
+      {
+        "locus": "rs17191004",
+        "chromosome": "chr20",
+        "hgnc_id": "15899",
+        "locus_start": 12783907,
+        "locus_end": 13783907,
+        "gene_start": 13785028,
+        "gene_end": 13821580,
+        "interval_gap_bp": 1121,
+        "evidence_rows": 4
+      },
+      {
+        "locus": "rs1741318",
+        "chromosome": "chr20",
+        "hgnc_id": "9449",
+        "locus_start": 3676953,
+        "locus_end": 4676953,
+        "gene_start": 4686236,
+        "gene_end": 4701590,
+        "interval_gap_bp": 9283,
+        "evidence_rows": 8
+      },
+      {
+        "locus": "rs2060285",
+        "chromosome": "chr4",
+        "hgnc_id": "18119",
+        "locus_start": 123325222,
+        "locus_end": 124325222,
+        "gene_start": 122923078,
+        "gene_end": 123319433,
+        "interval_gap_bp": 5789,
+        "evidence_rows": 1
+      },
+      {
+        "locus": "rs2252397",
+        "chromosome": "chr7",
+        "hgnc_id": "11609",
+        "locus_start": 140025950,
+        "locus_end": 141025950,
+        "gene_start": 139778248,
+        "gene_end": 140020323,
+        "interval_gap_bp": 5627,
+        "evidence_rows": 2
+      },
+      {
+        "locus": "rs2700068",
+        "chromosome": "chr12",
+        "hgnc_id": "5438",
+        "locus_start": 67148279,
+        "locus_end": 68148279,
+        "gene_start": 68154768,
+        "gene_end": 68159740,
+        "interval_gap_bp": 6489,
+        "evidence_rows": 5
+      },
+      {
+        "locus": "rs579682",
+        "chromosome": "chr11",
+        "hgnc_id": "11185",
+        "locus_start": 121643402,
+        "locus_end": 122643402,
+        "gene_start": 121452314,
+        "gene_end": 121633763,
+        "interval_gap_bp": 9639,
+        "evidence_rows": 1
+      },
+      {
+        "locus": "rs6041981",
+        "chromosome": "chr20",
+        "hgnc_id": "15899",
+        "locus_start": 12776823,
+        "locus_end": 13776823,
+        "gene_start": 13785028,
+        "gene_end": 13821580,
+        "interval_gap_bp": 8205,
+        "evidence_rows": 4
+      },
+      {
+        "locus": "rs618205",
+        "chromosome": "chr1",
+        "hgnc_id": "11768",
+        "locus_start": 218449051,
+        "locus_end": 219449051,
+        "gene_start": 218345336,
+        "gene_end": 218444619,
+        "interval_gap_bp": 4432,
+        "evidence_rows": 2
+      },
+      {
+        "locus": "rs6987181",
+        "chromosome": "chr8",
+        "hgnc_id": "17023",
+        "locus_start": 124488785,
+        "locus_end": 125488785,
+        "gene_start": 124474738,
+        "gene_end": 124487914,
+        "interval_gap_bp": 871,
+        "evidence_rows": 1
+      },
+      {
+        "locus": "rs73189972",
+        "chromosome": "chr3",
+        "hgnc_id": "6936",
+        "locus_start": 182008769,
+        "locus_end": 183008769,
+        "gene_start": 183015218,
+        "gene_end": 183099496,
+        "interval_gap_bp": 6449,
+        "evidence_rows": 2
+      },
+      {
+        "locus": "rs74951270",
+        "chromosome": "chr18",
+        "hgnc_id": "15573",
+        "locus_start": 45071029,
+        "locus_end": 46071029,
+        "gene_start": 44680888,
+        "gene_end": 45068510,
+        "interval_gap_bp": 2519,
+        "evidence_rows": 3
+      },
+      {
+        "locus": "rs755",
+        "chromosome": "chr6",
+        "hgnc_id": "10472",
+        "locus_start": 44328053,
+        "locus_end": 45328053,
+        "gene_start": 45328330,
+        "gene_end": 45551082,
+        "interval_gap_bp": 277,
+        "evidence_rows": 3
+      },
+      {
+        "locus": "rs77157375",
+        "chromosome": "chr2",
+        "hgnc_id": "2770",
+        "locus_start": 218415189,
+        "locus_end": 219415189,
+        "gene_start": 219418377,
+        "gene_end": 219426739,
+        "interval_gap_bp": 3188,
+        "evidence_rows": 5
+      },
+      {
+        "locus": "rs9610447",
+        "chromosome": "chr22",
+        "hgnc_id": "2363",
+        "locus_start": 19914601,
+        "locus_end": 20914601,
+        "gene_start": 20917407,
+        "gene_end": 20953747,
+        "interval_gap_bp": 2806,
+        "evidence_rows": 1
+      },
+      {
+        "locus": "rs986358",
+        "chromosome": "chr16",
+        "hgnc_id": "1591",
+        "locus_start": 2461513,
+        "locus_end": 3461513,
+        "gene_start": 2429447,
+        "gene_end": 2458854,
+        "interval_gap_bp": 2659,
+        "evidence_rows": 1
+      }
+    ],
+    "native_only_pairs": [
+      {
+        "locus": "rs34886151",
+        "chromosome": "chr7",
+        "hgnc_id": "22140",
+        "locus_start": 1,
+        "locus_end": 989012,
+        "gene_start": 192571,
+        "gene_end": 260772,
+        "interval_gap_bp": 0,
+        "evidence_rows": 1
+      },
+      {
+        "locus": "rs34886151",
+        "chromosome": "chr7",
+        "hgnc_id": "26013",
+        "locus_start": 1,
+        "locus_end": 989012,
+        "gene_start": 726699,
+        "gene_end": 786475,
+        "interval_gap_bp": 0,
+        "evidence_rows": 2
+      },
+      {
+        "locus": "rs34886151",
+        "chromosome": "chr7",
+        "hgnc_id": "9390",
+        "locus_start": 1,
+        "locus_end": 989012,
+        "gene_start": 549198,
+        "gene_end": 727281,
+        "interval_gap_bp": 0,
+        "evidence_rows": 1
+      },
+      {
+        "locus": "rs9691699",
+        "chromosome": "chr7",
+        "hgnc_id": "22140",
+        "locus_start": 1,
+        "locus_end": 993715,
+        "gene_start": 192571,
+        "gene_end": 260772,
+        "interval_gap_bp": 0,
+        "evidence_rows": 1
+      },
+      {
+        "locus": "rs9691699",
+        "chromosome": "chr7",
+        "hgnc_id": "26013",
+        "locus_start": 1,
+        "locus_end": 993715,
+        "gene_start": 726699,
+        "gene_end": 786475,
+        "interval_gap_bp": 0,
+        "evidence_rows": 2
+      },
+      {
+        "locus": "rs9691699",
+        "chromosome": "chr7",
+        "hgnc_id": "9390",
+        "locus_start": 1,
+        "locus_end": 993715,
+        "gene_start": 549198,
+        "gene_end": 727281,
+        "interval_gap_bp": 0,
+        "evidence_rows": 1
+      }
+    ],
+    "compared_columns": 20,
+    "result_sha256": "c9bad40c62e88c37ffd7bf7fe2a32d16de59c3a218912dd65d528b21e79d3581",
+    "cohort_scope": "Annotation rows were projected from the Bristol example. Genes and diseases outside the example were not tested."
+  },
+  "boundary_controls": {
+    "one_base_queries": 20,
+    "matched": 13,
+    "original_coordinates_retained": true,
+    "gene_five_prime_flank": 6,
+    "gene_three_prime_flank": 2
+  },
+  "P120_public_projection_review": {
+    "input_sha256": "99fe3dae41db196a3c8da8dee68176d7da6f1748224f1936e7c250cb0594d314",
+    "input_rows": 981,
+    "source_loci": 350,
+    "overlap_loci": 129,
+    "overlap_genes": 360,
+    "independent_keyword_review": {
+      "input_rows": 981,
+      "terms": [
+        "thyroid",
+        "immune",
+        "immuno"
+      ],
+      "searched_fields": [
+        "disease_name",
+        "hpo",
+        "do",
+        "disease_description"
+      ],
+      "ontology_fields": {
+        "hpo": {
+          "rows_with_numeric_ids": 838,
+          "rows_without_ids": 143,
+          "published_description_text": false
+        },
+        "do": {
+          "rows_with_numeric_ids": 613,
+          "rows_without_ids": 368,
+          "published_description_text": false
+        }
+      },
+      "selected_rows": 74,
+      "selected_loci": 37,
+      "selected_genes": 48,
+      "explicit_field_term_hits": 105,
+      "counts": [
+        {
+          "field": "disease_description",
+          "keyword": "immune",
+          "matches": 14
+        },
+        {
+          "field": "disease_description",
+          "keyword": "immuno",
+          "matches": 34
+        },
+        {
+          "field": "disease_description",
+          "keyword": "thyroid",
+          "matches": 29
+        },
+        {
+          "field": "disease_name",
+          "keyword": "immune",
+          "matches": 4
+        },
+        {
+          "field": "disease_name",
+          "keyword": "immuno",
+          "matches": 12
+        },
+        {
+          "field": "disease_name",
+          "keyword": "thyroid",
+          "matches": 12
+        }
+      ],
+      "selected_sha256": "0c65ebb89ba973b923142f85e178cafcbe996bc99cf053a5b972ec668bf7d06b",
+      "field_matches_sha256": "1e58d3e4a1f4c9c6eba27161f4f1e3ac306f136068b0494ff3f46cedeabf5ec0"
+    },
+    "ontology_keyword_review": {
+      "all_input_rows": 981,
+      "selected_rows": 133,
+      "selected_loci": 60,
+      "selected_genes": 92,
+      "additional_rows_selected_only_through_ontology": 59,
+      "sources": {
+        "hpo": {
+          "data_version": "hp/releases/2025-10-22",
+          "lookup_ids_including_alternate": 23208,
+          "direct_and_alias_ids": 441,
+          "sha256": "19d7ced710fcc986514b53b5a6cb85e108f79c8c7d32cd8d527e49a2b4958798"
+        },
+        "do": {
+          "data_version": "releases/2025-10-31/doid.obo",
+          "lookup_ids_including_alternate": 16099,
+          "direct_and_alias_ids": 127,
+          "sha256": "f1a6aed4af13c7df6f680c2dfe414de8ee7a10c61c5f03171185c5b43e6429f1"
+        }
+      },
+      "resolved_record_field_identifiers": {
+        "hpo": 18628,
+        "do": 693
+      },
+      "unresolved_occurrences": 0,
+      "unresolved_distinct_identifiers": 0,
+      "matched_properties": 495,
+      "hits_by_property": [
+        {
+          "field": "do",
+          "property": "definition",
+          "keyword": "immune",
+          "matches": 4
+        },
+        {
+          "field": "do",
+          "property": "definition",
+          "keyword": "immuno",
+          "matches": 8
+        },
+        {
+          "field": "do",
+          "property": "definition",
+          "keyword": "thyroid",
+          "matches": 19
+        },
+        {
+          "field": "do",
+          "property": "name",
+          "keyword": "immuno",
+          "matches": 8
+        },
+        {
+          "field": "do",
+          "property": "name",
+          "keyword": "thyroid",
+          "matches": 11
+        },
+        {
+          "field": "hpo",
+          "property": "definition",
+          "keyword": "immune",
+          "matches": 64
+        },
+        {
+          "field": "hpo",
+          "property": "definition",
+          "keyword": "immuno",
+          "matches": 51
+        },
+        {
+          "field": "hpo",
+          "property": "definition",
+          "keyword": "thyroid",
+          "matches": 137
+        },
+        {
+          "field": "hpo",
+          "property": "name",
+          "keyword": "immune",
+          "matches": 22
+        },
+        {
+          "field": "hpo",
+          "property": "name",
+          "keyword": "immuno",
+          "matches": 50
+        },
+        {
+          "field": "hpo",
+          "property": "name",
+          "keyword": "thyroid",
+          "matches": 121
+        }
+      ],
+      "output_sha256": {
+        "selected.tsv": "e2f13c2c2d5358a8385310d9eaa8bf3c2a9435a6c4462d9a323b05364603413f",
+        "keyword-matches.tsv": "1e58d3e4a1f4c9c6eba27161f4f1e3ac306f136068b0494ff3f46cedeabf5ec0",
+        "ontology-matches.tsv": "fe794f9974fe321de4288fafeda9c438423b63b0908b04c4df6bf801eb0aff9f",
+        "ontology-unmapped.tsv": "ec730cfa63a7753678da53e1f6e7d8f7fb811c23e54689d19c4d211768fff390"
+      }
+    },
+    "interpretation": "Original MendelVar run over 350 P120 lead intervals using only the public Bristol projected gene evidence."
+  },
+  "original_replay": {
+    "sha256": "7bc4c4e602b7a5f2a58e2dbaf17afff0bb0cfa2ff8d6c5fd3af1272a4f533275",
+    "rows": 3139,
+    "columns": 20,
+    "complete_parsed_table_and_row_order_identical": true
+  }
+}
