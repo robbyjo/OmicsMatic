@@ -1,0 +1,136 @@
+{
+  "scientific_commit": "2e2415ac4522c6aac10865f190b34342dfa914a7",
+  "jar_sha256": "a07976938fe5e887f0deade2a9800bdf8684e9f5cb299e4b8226c0f5db5c13f6",
+  "article": {
+    "paper_id": "P096",
+    "doi": "10.1038/s41588-024-01990-6",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631765/",
+    "xml_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11631765/fullTextXML",
+    "xml_sha256": "bdf8a7d606e062789c6bd24ca84dcc7c8bc02b0271255e367f45d220d57369f9",
+    "methods": {
+      "index": 43,
+      "section": "Methods / NS-Forest machine learning marker analysis of snRNA-seq datasets",
+      "sha256": "a10b1a51d23100f7d304a90f9efd252979be9a67742f3cbafec145acd5f24824"
+    },
+    "results": {
+      "index": 13,
+      "section": "Results / Identification of temporal cortex cell type markers",
+      "sha256": "8fbd2b2918cf498c31936b6d51e6a5d282483ca80198fa9eb2b7d785b7ac7122"
+    },
+    "study_role": "Identify combinations of markers for annotated temporal cortex cell types in pediatric and adult nuclei separately. The authors subsequently used these markers as integration anchors in a separate Seurat experiment.",
+    "reported_version": "2.0",
+    "reported_nuclei_per_sample": 4865,
+    "code_doi": "10.5281/zenodo.13321265",
+    "code_license": "CC BY 4.0",
+    "code_archive_sha256": "804b687951f7900b5f5c705b46e70c115f37510f70145dab02f4bcee2c6084e8",
+    "script_sha256": {
+      "Script_14.R": "8fce114e24da5265b90712de2fccc1e2b8f1265e871508d992639c4b65b37791",
+      "Script_15.py": "6f52ef55f60fcf26d29e059bff9e50ae66b5856bfbcde7e19d5b43a7542c00fd",
+      "Script_16.R": "e4d4a0561a6fb19525149bd426ac36cb97a72ce355988ad1dde594b3f79988c7"
+    },
+    "upstream_revision": "f0b7bb8cdde3b1f6c5822ba594a7c78e0a4d5c76",
+    "upstream_module_sha256": "95671f7edd1ea6e5ac41f9bc2be039411ab6eb81820c1f345cf8412dcdac64fc",
+    "identical_function_bodies": [
+      "NSForest",
+      "get_medians",
+      "myDecisionTreeEvaluation",
+      "myRandomForest",
+      "preprocessing_medians"
+    ],
+    "study_function_defaults": {
+      "cluster_header": "MTG_annotation_log_normalised",
+      "cluster_list": null,
+      "medians_header": null,
+      "n_trees": 30000,
+      "n_jobs": -1,
+      "beta": 0.5,
+      "n_top_genes": 15,
+      "n_binary_genes": 10,
+      "n_genes_eval": 6,
+      "output_folder": "NSForest_outputs/"
+    },
+    "preprocessing_comment_nuclei_per_sample": 4671,
+    "input_assay": "RNA",
+    "input_slot": "data",
+    "sampling_stratum": "Biological_replicate",
+    "final_invocation_present": false
+  },
+  "files_sha256": {
+    "docs/literature/ns-forest/ARTICLE-SOURCE.json": "faabfa6eea425cfe50f6ed6e72e8da0e3134ec6784d1e8d3b5841f584530c738",
+    "docs/literature/ns-forest/NATIVE-STUDY-ARCHIVE.json": "c7b7e56d0a36e7af46130ed0f2fa91847b4a51bfc693d7ef4c686112cca053c2",
+    "docs/literature/ns-forest/NATIVE-VALIDATION.json": "0f22c435ee59b217b3e231f2782d9db81ba469a0750d679a91ae29f773553673",
+    "docs/literature/ns-forest/NATIVE.md": "b2525328c4b69a9e7456aaeba2eb264298bf084e6b627de660d5d2f7b13ed2c5",
+    "docs/literature/ns-forest/PACKAGED-VALIDATION.json": "9d0f65c9bce66940e0a93e4c5b18228cc482fc7fbab96598344afbce99d5f4c9",
+    "docs/literature/ns-forest/PANEL-ARCHIVE.json": "7ebda27d0a8a60f5807e55056e88da26d6728fb3d531e7bd37adc27e34890994",
+    "docs/literature/ns-forest/PANEL-VALIDATION.json": "5338b5e9cc1d03f2393b7979479493aa021de11fe2eaca6ece5091a2b161e5a6",
+    "docs/literature/ns-forest/PAPERS.md": "1bd83b0d76c3b77358e95a301f659cb11266de0d95ac8fac3dcf947350d141c0",
+    "docs/literature/ns-forest/README.md": "5859763ddaf00ca3560afea4062e41c92b845e2847d204e0190a351def79d080",
+    "docs/literature/ns-forest/STUDY-ARCHIVE.json": "ba42fa7778d8487d231509cadbfa817ce6d82cdb48e3f84e2bee93bde3ca7c9e",
+    "docs/literature/ns-forest/STUDY-EXPRESSION.json": "ade47733cf6a262eff4eba50808895d3c3550456e3ea1e14309719c4bd035ba5",
+    "docs/literature/ns-forest/STUDY-REFERENCES.json": "33a10c244800a97ffb79b7affcd17f76b69b6724e3743ec2588aadef60c993d6",
+    "docs/literature/ns-forest/STUDY-VALIDATION.json": "c9c5afcaeda5a6bc4f8e569f478693db1a6ad6b55b67314ea9717f4ebdd46e01",
+    "docs/literature/ns-forest/UPSTREAM-ENVIRONMENT.lock": "d6a2045c08dbcf64a6dab91fd9d75cad2ba9ee856afe26bfe0719a608fb090d3",
+    "docs/literature/ns-forest/UPSTREAM-VALIDATION.json": "55f74a447daec98726cc7bc942cef13e077cc6c54810e757e24a4cbafb72a76d",
+    "docs/literature/ns-forest/UPSTREAM.md": "7608087132ea3d58bc5933e6e6278a13a5462d2db008e190fd1b7b5011635c29",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "9519aa282a7f97b9f5f3c3d22529c5c0da2119befd7628b160d35497b3fe8853",
+    "src/main/java/org/jlinalg/cli/NSForestCli.java": "e1ae653912f8444752eaada1a99191fe24d93ba56f79817bbfb55e858a724525",
+    "src/main/java/org/jlinalg/cli/NSForestNative.java": "5199375b46f3f0705798ac43a364521b1bacb326dbca5ea3ec8c079902d6a378",
+    "src/main/java/org/jlinalg/cli/NSForestStudy.java": "62b28ce6bd5e13524cac13a0842facf0870b29e218dbcd330bee1336746caa80",
+    "src/main/java/org/jlinalg/cli/NSForestStumps.java": "84d5945f3ad78534bf6d01045ba580cd65988062fb804adb05669b70b37b42f4",
+    "src/main/java/org/jlinalg/cli/NSForestUpstream.java": "5aba97b770f6197b7da0cd26d068216dd4463aaf4a3b66f45205d49e56ff3638",
+    "src/main/resources/org/jlinalg/nsforest/LICENSE-NSForest.txt": "d4ce5c4144315fb9310dcb49ca76a8b7a5ede87499a86369925ae3bf6501385e",
+    "src/main/resources/org/jlinalg/nsforest/NOTICE.txt": "96e533b48a269e12c25301469634a7ca115f0a7de5a22ce34bae50959985e33e",
+    "src/main/resources/org/jlinalg/nsforest/Script_15.py": "6f52ef55f60fcf26d29e059bff9e50ae66b5856bfbcde7e19d5b43a7542c00fd",
+    "src/main/resources/org/jlinalg/nsforest/nsforest_upstream.py": "95671f7edd1ea6e5ac41f9bc2be039411ab6eb81820c1f345cf8412dcdac64fc",
+    "src/main/resources/org/jlinalg/nsforest/run_original.py": "63eea638cf42307228eb184c14a4d55598a424c4020f73d1b856e0bad3da5873",
+    "src/test/java/org/jlinalg/cli/NSForestNativeTest.java": "776eef3ccc28d7da58e2e55a6e6ad7ce9df169f96a2ee088d0f6f3b2e4f0ec7a",
+    "src/test/java/org/jlinalg/cli/NSForestStudyTest.java": "11391a428c38da0bfceb3ca67b7a1a725dbea0d64ba5f6c0bb927920c00e91ce",
+    "tools/literature/ns-forest/audit_article.py": "e50582bde9bae9c68141630da61cc2045646b4cd816671daa5c7042ac693e6b7",
+    "tools/literature/ns-forest/compare_published_panels.py": "2c307ed8ae42bf247cb1abf310c727f7d8ab23108cabd817c6a44b3743f7f414",
+    "tools/literature/ns-forest/native_reference.py": "89b22fe97c3fbd3e617667a31c1c0686e1ed80e749a3ee8a19ac41cd5f3adb49",
+    "tools/literature/ns-forest/prepare_p096_expression.R": "6f3ed1379662214f09d468fc39a2183b44cb92632b2218c62db738b61ef6afe7",
+    "tools/literature/ns-forest/qualify_package.py": "c0d81cdfe2aeecb84adef44e0c9798564183ebdcccb055a86fad7528f1324361",
+    "tools/literature/ns-forest/unpack_p096_seurat.R": "be038f76e46c75adea0f0917b7a0d8feacee1d2ac4715a444d1a5f6e913732c5",
+    "tools/literature/ns-forest/upstream_compare.py": "74b0e78c57fc6ad667c7fc4fa60232e73cb68fbb1e2e6551bfbc55dc40231781",
+    "tools/literature/ns-forest/upstream_direct.py": "ada5eec238a5fc3d0f085f445f84306383ba4205f684aaa7c8fe0dcc69e6d43e",
+    "tools/literature/ns-forest/verify_native.py": "d6b8a8a024bfccbf8f254a647e6cb6077093e0913ab8207b3b42669cb1e3c458",
+    "tools/literature/ns-forest/verify_p096_expression.py": "988f50d94326aa4bb86ea10581e03a5893f2ca556d1cea2d3b650af3067fb9b0",
+    "tools/literature/ns-forest/verify_p096_study.py": "3d9496a580a1317d8963b2037f8943d8b147bb41514cc35598924931acb9e75d",
+    "tools/literature/ns-forest/write_p096_h5ad.py": "17463c633760aede2e4c076b1f422a5ba3b2d3bcb2b2017f64266cdc1f3a33ad"
+  },
+  "qualified_scope": "The upstream adapter fits the original NS-Forest models. Java selects markers from ranked features, scores supplied panels, and reads the published age-specific marker workbooks. Across both reconstructed cohorts, every published panel produced the same confusion counts and F-beta in Java and Script 15.",
+  "summary": "The temporal cortex analysis reconstructed 28,026 nuclei per age group. Java and the original decision-tree procedure agreed on all 149 published panels. F-beta matched the workbook within 1e−12 for 74 of 74 pediatric panels and 75 of 75 adult panels. The all-gene 24-tree fit recovered both published markers for one pediatric astrocyte subtype. Other discovery runs are documented with their input cohorts, target clusters and tree counts.",
+  "native_commands": [
+    "nsforest select",
+    "nsforest score",
+    "nsforest study"
+  ],
+  "upstream_commands": [
+    "nsforest original"
+  ],
+  "full_study_workflows_reproduced": false,
+  "previous_catalog": "1447da38f32065e1e43e67334ba5ef8e7ef88b95",
+  "counts": {
+    "papers": 250,
+    "named_labels": 602,
+    "provider_definitions": 643,
+    "observations": 3078,
+    "reviewed_uses": 3078,
+    "pending_uses": 0,
+    "scoped_families": 441,
+    "native": 184,
+    "upstream": 257,
+    "missing_labels": 138,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P096"
+  ],
+  "applied_labels": [
+    "ns-forest"
+  ],
+  "new_observations": 0,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1,
+  "required_actions": "Supply labeled expression from the RNA assay and its data slot. Use the study engine for the released Script 15 defaults. The paper reports version 2.0 and 4,865 nuclei per sample, while Script 14 records 4,671. For SKIP3 restore the named input or install the listed runtime. For FAIL2 inspect WARNINGS.md, correct the reported error and use a new output directory."
+}

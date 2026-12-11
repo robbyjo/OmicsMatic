@@ -4039,8 +4039,12 @@
       "doi": "10.1038/s41588-024-01990-6",
       "tool_id": "ns-forest",
       "evidence_paragraph_sha256": "a10b1a51d23100f7d304a90f9efd252979be9a67742f3cbafec145acd5f24824",
-      "use_summary": "Selected NS-Forest marker genes for anchor-based integration comparisons against random anchor choices.",
-      "implementation_scope_note": "The marker classifier and integration experiment remain separate from SCT fitting."
+      "use_summary": "The authors used NS-Forest to select small combinations of marker genes for annotated temporal cortex cell types separately in pediatric and adult nuclei. They ranked genes by random-forest importance, filtered on median expression and evaluated marker combinations using F-beta with beta 0.5. The selected markers were then used as anchors in a separate Seurat integration comparison.",
+      "implementation_scope_note": "The upstream adapter fits the original NS-Forest models. Java selects markers from ranked features, scores supplied panels, and reads the published age-specific marker workbooks. Across both reconstructed cohorts, every published panel produced the same confusion counts and F-beta in Java and Script 15.",
+      "superseded_use_summary": "Selected NS-Forest marker genes for anchor-based integration comparisons against random anchor choices.",
+      "superseded_implementation_scope_note": "The marker classifier and integration experiment remain separate from SCT fitting.",
+      "version_reported_near_name": "2.0",
+      "nsforest_qualification": "docs/literature/ns-forest/CATALOG-SCOPE.json"
     },
     {
       "pmcid": "PMC12597831",

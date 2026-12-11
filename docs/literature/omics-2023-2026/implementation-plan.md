@@ -1,3 +1,17 @@
+# NS-Forest markers in the human temporal cortex
+
+250 papers · 615 distinct tool names · 441 validated families (184 native, 257 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 138 missing article-text labels.
+
+The temporal cortex analysis reconstructed 28,026 nuclei per age group. Java and the original decision-tree procedure agreed on all 149 published panels. F-beta matched the workbook within 1e−12 for 74 of 74 pediatric panels and 75 of 75 adult panels. The all-gene 24-tree fit recovered both published markers for one pediatric astrocyte subtype. Other discovery runs are documented with their input cohorts, target clusters and tree counts.
+
+**Warnings and required actions**
+
+Supply labeled expression from the RNA assay and its data slot. Use the study engine for the released Script 15 defaults. The paper reports version 2.0 and 4,865 nuclei per sample, while Script 14 records 4,671. For SKIP3 restore the named input or install the listed runtime. For FAIL2 inspect WARNINGS.md, correct the reported error and use a new output directory.
+
+[Command and comparison results](../../literature/ns-forest/README.md)
+
+---
+
 # MendelVar in the hypothyroidism GWAS
 
 250 papers · 615 distinct tool names · 440 validated families (184 native, 256 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 139 missing article-text labels.
@@ -4632,7 +4646,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | nf-core/eager | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
 | NGCHM | 1 | missing | Generate and open an original .ngchm export with a matched viewer to validate this workflow. |
 | NicheNet | 1 | native-subset-validated | NicheNet ranks ligand activities against an observed receiver gene set. Native Java detects expressed genes, intersects sender and receiver lists with ligand–receptor pairs, computes four activity measures and exports weighted target and receptor links. An adapter also runs the original R package. |
-| NS-Forest | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
+| NS-Forest | 1 | upstream-adapter-validated | The upstream adapter fits the original NS-Forest models. Java selects markers from ranked features, scores supplied panels, and reads the published age-specific marker workbooks. Across both reconstructed cohorts, every published panel produced the same confusion counts and F-beta in Java and Script 15. |
 | NucFreq | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | Numbat | 1 | upstream-adapter-validated | Numbat infers copy-number changes and clones from single-cell RNA measurements. The original 1.4.2 workflow performs complete fits. Seven native commands cover phased pseudobulk, allele phase and segmentation, joint genotype and clone probabilities, cluster composition and genomic concordance. |
 | oncoEnrichR | 1 | missing | Use omnipath tf-target for the TF-target reports and display networks from the validated global and pan-cancer collections. P169 also used oncoEnrichR v1.4.2.1 for cancer and drug associations, synthetic lethality, gene fitness and protein interactions. Those analyses remain pending for this package. |

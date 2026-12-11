@@ -1,3 +1,17 @@
+# NS-Forest markers in the human temporal cortex
+
+250 papers · 615 distinct tool names · 441 validated families (184 native, 257 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 138 missing article-text labels.
+
+The temporal cortex analysis reconstructed 28,026 nuclei per age group. Java and the original decision-tree procedure agreed on all 149 published panels. F-beta matched the workbook within 1e−12 for 74 of 74 pediatric panels and 75 of 75 adult panels. The all-gene 24-tree fit recovered both published markers for one pediatric astrocyte subtype. Other discovery runs are documented with their input cohorts, target clusters and tree counts.
+
+**Warnings and required actions**
+
+Supply labeled expression from the RNA assay and its data slot. Use the study engine for the released Script 15 defaults. The paper reports version 2.0 and 4,865 nuclei per sample, while Script 14 records 4,671. For SKIP3 restore the named input or install the listed runtime. For FAIL2 inspect WARNINGS.md, correct the reported error and use a new output directory.
+
+[Command and comparison results](../../literature/ns-forest/README.md)
+
+---
+
 # MendelVar in the hypothyroidism GWAS
 
 250 papers · 615 distinct tool names · 440 validated families (184 native, 256 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 139 missing article-text labels.

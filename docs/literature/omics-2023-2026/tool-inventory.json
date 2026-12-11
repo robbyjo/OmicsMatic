@@ -40120,17 +40120,49 @@
     "name": "NS-Forest",
     "pattern": "(?<![A-Za-z0-9_])(?:NS[- ]Forest)(?![A-Za-z0-9_])",
     "role": "Random-forest cell-type marker selection",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No validated equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/NSForestCli.java",
+    "coverage_note": "The upstream adapter fits the original NS-Forest models. Java selects markers from ranked features, scores supplied panels, and reads the published age-specific marker workbooks. Across both reconstructed cohorts, every published panel produced the same confusion counts and F-beta in Java and Script 15.",
     "paper_count": 1,
     "papers": [
       "P096"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No validated equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/NSForestCli.java",
+    "implementation_scope": "The upstream adapter fits the original NS-Forest models. Java selects markers from ranked features, scores supplied panels, and reads the published age-specific marker workbooks. Across both reconstructed cohorts, every published panel produced the same confusion counts and F-beta in Java and Script 15.",
+    "validation_note": "Supply labeled expression from the RNA assay and its data slot. Use the study engine for the released Script 15 defaults. The paper reports version 2.0 and 4,865 nuclei per sample, while Script 14 records 4,671. For SKIP3 restore the named input or install the listed runtime. For FAIL2 inspect WARNINGS.md, correct the reported error and use a new output directory.",
+    "superseded_coverage_notes": [
+      "No validated equivalent workflow identified in the current source inventory."
+    ],
+    "native_commands": [
+      "nsforest select",
+      "nsforest score",
+      "nsforest study"
+    ],
+    "upstream_commands": [
+      "nsforest original"
+    ],
+    "public_commands": [
+      "nsforest select",
+      "nsforest score",
+      "nsforest study",
+      "nsforest original"
+    ],
+    "current_qualification": "docs/literature/ns-forest/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/ns-forest/README.md",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P096": "The authors used NS-Forest to select small combinations of marker genes for annotated temporal cortex cell types separately in pediatric and adult nuclei. They ranked genes by random-forest importance, filtered on median expression and evaluated marker combinations using F-beta with beta 0.5. The selected markers were then used as anchors in a separate Seurat integration comparison."
+    },
+    "study_validation_note": "The temporal cortex analysis reconstructed 28,026 nuclei per age group. Java and the original decision-tree procedure agreed on all 149 published panels. F-beta matched the workbook within 1e−12 for 74 of 74 pediatric panels and 75 of 75 adult panels. The all-gene 24-tree fit recovered both published markers for one pediatric astrocyte subtype. Other discovery runs are documented with their input cohorts, target clusters and tree counts.",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "ccplotr",
