@@ -39,31 +39,8 @@ final class BclFastqCli {
                     sources.put(root.resolve("RunInfo.xml"),hash(root.resolve("RunInfo.xml")));sources.put(sheet,hash(sheet));
                     BclRun run=BclRun.open(root);
                     var samples=new BclSampleSheet(sheet,run,mismatch,o.get("i5-orientation"));
-                    BclCbcl cbcl=new BclCbcl();
-                    var aggregated = new HashMap<Integer,BclLaneInput>();
-                    List<BclRun.Tile> tiles=run.select(o.get("lanes"),o.get("tiles"),cbcl,sources,aggregated);
                     List<String> warnings=new ArrayList<>();
-                    Map<String,Long> sampleYield=new TreeMap<>();
-                    try(var tileStats=Files.newBufferedWriter(pending.resolve("tiles.tsv"));var outputs=new Outputs(pending)) {
-                        tileStats.write("lane\ttile\traw_clusters\tpassing_clusters\tassigned\tundetermined\tfilter\n");
-                        BclLaneInput.readSelected(run, tiles, aggregated, assume, sources, cbcl, (tile,input) -> {
-                            List<BclSampleSheet.Entry> entries=samples.lanes.get(tile.lane());
-                            if(entries==null) throw new IOException("No sample-sheet rows apply to lane "+tile.lane());
-                            for(var e:entries) sampleYield.putIfAbsent(tile.lane()+"\t"+e.sample().id(),0L);
-                            sampleYield.putIfAbsent(tile.lane()+"\tUndetermined",0L);
-                            long[] count=convert(run,tile,input,samples,entries,outputs,sampleYield);
-                            String pf=input.filter==null?"assumed-pass":"measured";
-                            if(input.filter==null) warnings.add("Lane "+tile.lane()+", tile "+tile.number()+": missing filter. All "+input.clusters+" clusters were treated as passing.");
-                            tileStats.write(tile.lane()+"\t"+tile.number()+"\t"+input.clusters+"\t"+count[0]+"\t"+(count[0]-count[1])+"\t"+count[1]+"\t"+pf+"\n");
-                            if(count[0]==0) warnings.add("No passing clusters in lane "+tile.lane()+", tile "+tile.number()+". Check the filter.");
-                        });
-                    }
-                    try(var report=Files.newBufferedWriter(pending.resolve("samples.tsv"))) {
-                        report.write("lane\tsample_id\tpassing_clusters\n");
-                        for(var entry:sampleYield.entrySet()) report.write(entry.getKey()+"\t"+entry.getValue()+"\n");
-                    }
-                    long unassigned=sampleYield.entrySet().stream().filter(e->e.getKey().endsWith("\tUndetermined")).mapToLong(Map.Entry::getValue).sum();
-                    if(unassigned>0) warnings.add(unassigned+" passing clusters were undetermined. Check index sequences, mismatch allowance and dual-index orientation before downstream analysis.");
+                    writeResults(run, run, samples, pending, o, assume, sources, warnings, true);
                     RegenieRuntime.verify(sources);
                     try(var sourceList=Files.newBufferedWriter(dir.resolve("inputs.tsv"))) {
                         sourceList.write("sha256\tfile\n");
@@ -80,6 +57,44 @@ final class BclFastqCli {
                 }
             });return status[0];
         } catch(Exception e){err.println("BCL-FASTQ FAILED. "+e.getMessage());return 2;}
+    }
+
+    static void writeResults(BclRun run, BclRun projected, BclSampleSheet samples, Path pending,
+                             Map<String,String> o, boolean assume, Map<Path,String> sources,
+                             List<String> warnings, boolean allowCbcl) throws IOException {
+        BclCbcl cbcl=new BclCbcl();
+        var aggregated = new HashMap<Integer,BclLaneInput>();
+        if (!allowCbcl) {
+            for (int lane : BclRun.numbers(o.get("lanes"))) {
+                Path cycle = run.lane(new BclRun.Tile(lane, 0)).resolve("C1.1");
+                if (Files.isDirectory(cycle)) try (var files=Files.newDirectoryStream(cycle,"*.cbcl")) {
+                    if (files.iterator().hasNext()) throw new VariantScoreAnalysis.Unavailable(
+                            "Native sample-sheet demultiplexing accepts per-tile BCL and NextSeq 500/550 lane BCL. Use an eligible BCL Convert runtime for CBCL");
+                }
+            }
+        }
+        List<BclRun.Tile> tiles=run.select(o.get("lanes"),o.get("tiles"),cbcl,sources,aggregated);
+        Map<String,Long> sampleYield=new TreeMap<>();
+        try(var tileStats=Files.newBufferedWriter(pending.resolve("tiles.tsv"));var outputs=new Outputs(pending)) {
+            tileStats.write("lane\ttile\traw_clusters\tpassing_clusters\tassigned\tundetermined\tfilter\n");
+            BclLaneInput.readSelected(run, tiles, aggregated, assume, sources, cbcl, (tile,input) -> {
+                List<BclSampleSheet.Entry> entries=samples.lanes.get(tile.lane());
+                if(entries==null) throw new IOException("No sample-sheet rows apply to lane "+tile.lane());
+                for(var e:entries) sampleYield.putIfAbsent(tile.lane()+"\t"+e.sample().id(),0L);
+                sampleYield.putIfAbsent(tile.lane()+"\tUndetermined",0L);
+                long[] count=convert(projected,tile,input,samples,entries,outputs,sampleYield);
+                String pf=input.filter==null?"assumed-pass":"measured";
+                if(input.filter==null) warnings.add("Lane "+tile.lane()+", tile "+tile.number()+": missing filter. All "+input.clusters+" clusters were treated as passing.");
+                tileStats.write(tile.lane()+"\t"+tile.number()+"\t"+input.clusters+"\t"+count[0]+"\t"+(count[0]-count[1])+"\t"+count[1]+"\t"+pf+"\n");
+                if(count[0]==0) warnings.add("No passing clusters in lane "+tile.lane()+", tile "+tile.number()+". Check the filter.");
+            });
+        }
+        try(var report=Files.newBufferedWriter(pending.resolve("samples.tsv"))) {
+            report.write("lane\tsample_id\tpassing_clusters\n");
+            for(var entry:sampleYield.entrySet()) report.write(entry.getKey()+"\t"+entry.getValue()+"\n");
+        }
+        long unassigned=sampleYield.entrySet().stream().filter(e->e.getKey().endsWith("\tUndetermined")).mapToLong(Map.Entry::getValue).sum();
+        if(unassigned>0) warnings.add(unassigned+" passing clusters were undetermined. Check index sequences, mismatch allowance and dual-index orientation before downstream analysis.");
     }
 
     private static long[] convert(BclRun run,BclRun.Tile tile,BclTile input,BclSampleSheet sheet,

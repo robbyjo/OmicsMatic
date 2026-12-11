@@ -1,0 +1,55 @@
+{
+  "scope": "Packaging, process arguments, input/output validation and warnings. The local stand-in only checks the process protocol.",
+  "vendor_software_downloaded": false,
+  "vendor_software_invoked": false,
+  "genuine_basecall_conversion": "skipped",
+  "jar_sha256": "e08dd303fa4c09cf636060ed0aa8bdf96ecb6bf5cc1f59408e45acf876a00222",
+  "runtime_availability": {
+    "BCL_CONVERT_EXECUTABLE_set": false,
+    "bcl_convert_on_path": false,
+    "standard_paths_present": {
+      "/usr/local/bin/bcl-convert": false,
+      "/usr/bin/bcl-convert": false,
+      "/opt/illumina/bin/bcl-convert": false,
+      "/opt/bcl-convert/bin/bcl-convert": false
+    }
+  },
+  "verifier_sha256": "e8bb9638dd10302fb373542d116a011c57796a4db2f6307574d6207a83d7893d",
+  "cases": {
+    "missing": {
+      "exit": 3,
+      "status": "skipped",
+      "fastq_output_present": false
+    },
+    "wrong-version": {
+      "exit": 3,
+      "status": "skipped",
+      "fastq_output_present": false
+    },
+    "nonzero": {
+      "exit": 2,
+      "status": "failed",
+      "fastq_output_present": false
+    },
+    "incomplete": {
+      "exit": 2,
+      "status": "failed",
+      "fastq_output_present": false
+    },
+    "complete": {
+      "exit": 0,
+      "status": "completed",
+      "fastq_output_present": true
+    },
+    "help-identification": {
+      "exit": 0,
+      "status": "completed",
+      "fastq_output_present": true
+    },
+    "warning": {
+      "exit": 0,
+      "status": "completed-with-warnings",
+      "fastq_output_present": true
+    }
+  }
+}

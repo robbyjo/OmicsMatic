@@ -10,11 +10,16 @@ final class BclSampleSheet {
     record Entry(Sample sample,String i7,String i5) {}
     static final Sample UNKNOWN=new Sample("Undetermined","Undetermined","",0);
     final Map<Integer,List<Entry>> lanes=new TreeMap<>();
-    final int mismatch;
+    final int mismatchI7, mismatchI5;
     final boolean reverseI5;
 
     BclSampleSheet(Path file,BclRun run,int mismatch,String orientation) throws IOException {
-        this.mismatch=mismatch;
+        this(Files.readAllLines(file), run, mismatch, mismatch, orientation);
+    }
+
+    BclSampleSheet(List<String> lines, BclRun run, int mismatchI7, int mismatchI5, String orientation) throws IOException {
+        this.mismatchI7=mismatchI7;
+        this.mismatchI5=mismatchI5;
         var indexes=run.reads().stream().filter(BclRun.Read::index).map(BclRun.Read::length).toList();
         if(indexes.size()==2 && orientation==null) throw new IOException("Choose --i5-orientation sequenced or reverse-complement for dual indexing");
         if(orientation!=null && (indexes.size()!=2 || !Set.of("sequenced","reverse-complement").contains(orientation)))
@@ -25,7 +30,7 @@ final class BclSampleSheet {
         String section="";
         Set<String> sections=new HashSet<>();
         List<String> header=null;
-        for(String line:Files.readAllLines(file)) {
+        for(String line:lines) {
             List<String> row=csv(line.replace("\ufeff",""));
             if(row.stream().allMatch(String::isBlank)) continue;
             String key=row.get(0);
@@ -78,14 +83,14 @@ final class BclSampleSheet {
             Entry a=entries.get(i), b=entries.get(j);
             boolean duplicate=a.i7.equals(b.i7) && a.i5.equals(b.i5);
             boolean overlap=a.i7.isEmpty() || b.i7.isEmpty() ||
-                (distance(a.i7,b.i7)<=2*mismatch && distance(a.i5,b.i5)<=2*mismatch);
+                (distance(a.i7,b.i7)<=2*mismatchI7 && distance(a.i5,b.i5)<=2*mismatchI5);
             if(duplicate || a.i7.isEmpty() || b.i7.isEmpty() || (overlap && !a.sample.equals(b.sample))) throw new IOException("Index collision between "+a.sample.id+" and "+b.sample.id+". Check indexes and mismatch tolerance.");
         }
     }
     Sample assign(List<Entry> entries,String i7,String i5) {
         if(entries.size()==1 && entries.get(0).i7.isEmpty()) return entries.get(0).sample;
         String matchI5=reverseI5?reverseComplement(i5):i5;
-        for(Entry e:entries) if(distance(e.i7,i7)<=mismatch && distance(e.i5,matchI5)<=mismatch) return e.sample;
+        for(Entry e:entries) if(distance(e.i7,i7)<=mismatchI7 && distance(e.i5,matchI5)<=mismatchI5) return e.sample;
         return UNKNOWN;
     }
     private static boolean validIndex(String seq,int length){return seq.length()==length && seq.matches("[ACGT]+");}
@@ -102,7 +107,7 @@ final class BclSampleSheet {
     private static String field(List<String> header,List<String> row,String key) {
         int i=header.indexOf(key);return i==-1 || i>=row.size()?"":row.get(i);
     }
-    private static List<String> csv(String line) throws IOException {
+    static List<String> csv(String line) throws IOException {
         List<String> fields=new ArrayList<>();StringBuilder field=new StringBuilder();
         boolean quoted=false,ended=false;
         for(int i=0;i<line.length();i++) {

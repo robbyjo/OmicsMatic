@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "jar_sha256": "e08dd303fa4c09cf636060ed0aa8bdf96ecb6bf5cc1f59408e45acf876a00222",
+  "original_archive_sha256": "f1f91cf58bbc67d22a30a2057dc6c86a681b21e9ce8cc49789e4cea031862330",
+  "original_sheet_sha256": "4d483f493e140b588bbbbc81ede2999e8c73b9655e304733b17e3a150ee2a06e",
+  "actual_miseq_raw_clusters": 673257,
+  "actual_miseq_passing_clusters": 617038,
+  "native_uncompressed_md5": "0675fb6365322eaafb33c0f8e862b54b",
+  "vendor_comparisons": {
+    "4.0.3": {
+      "commit": "bb0fc446bbf417c1fc48e5663e06cbb4e5e42b34",
+      "snapshot_sha256": "88774cdf06a076abae1ff893a3016a68ac43c2bdbebed080aa0038fd49adbe33",
+      "published_md5": "0a0341e2990b4fa1d9ad4b4c603144c1",
+      "matches_native_uncompressed_md5": false
+    },
+    "4.2.7": {
+      "commit": "29eb51e782b783b91f62302876c3b1d9dc336885",
+      "snapshot_sha256": "7dddc19f98b99cf616f1117afd641216b6d43a2842b14c0451ba5e82efb174e5",
+      "published_md5": "0675fb6365322eaafb33c0f8e862b54b",
+      "matches_native_uncompressed_md5": true
+    },
+    "4.3.6": {
+      "commit": "54cd970e633efbd6adab9fc5610dd280e50ab32c",
+      "snapshot_sha256": "93387fab6cc599acd02522cf434eb50d143c0c4b98ccfc8628e10473fd56156d",
+      "published_md5": "0675fb6365322eaafb33c0f8e862b54b",
+      "matches_native_uncompressed_md5": true
+    },
+    "4.3.13": {
+      "commit": "27cceb2eb8aa959d4a8819caab886386a59a3789",
+      "snapshot_sha256": "342af7b91c43a4636505e68cd144a2754d161f1110fc23be7d10b542fa968ec1",
+      "published_md5": "0675fb6365322eaafb33c0f8e862b54b",
+      "matches_native_uncompressed_md5": true
+    }
+  },
+  "independent_reference": "Original BCL bytes, PF bytes and LOCS decoded independently in Python",
+  "full_record_comparisons": {
+    "native-miseq": {
+      "samples": {
+        "Sample1": 617038
+      },
+      "pass_filter": 617038,
+      "uncompressed_fastq_sha256": {
+        "Sample1_S1_L001_R1_001.fastq.gz": "5f1bed192c3d3b7f68e677ff9b8369d122afa3a99b869e8553ea15346b86c462"
+      }
+    },
+    "native-masked-per-tile": {
+      "samples": {
+        "Undetermined": 616910,
+        "ControlB": 100,
+        "ControlA": 28
+      },
+      "pass_filter": 617038,
+      "uncompressed_fastq_sha256": {
+        "Undetermined_S0_L001_R1_001.fastq.gz": "efa1d54d52c6dac4eba5f9a8d417312bca8d8398c566d52b264302956b13d06d",
+        "Undetermined_S0_L001_R2_001.fastq.gz": "7c6538eb356045647f0400a09fde5542ae1a8dc6ba2a85f93068edf177a8bbaf",
+        "ControlB_S2_L001_R1_001.fastq.gz": "d160f9beb23ea76b5f3ea747a132328dc874e0b5a29b068c5a2f8d7836c228a0",
+        "ControlB_S2_L001_R2_001.fastq.gz": "df8f868ac3a97350492881c9de33e2f69afee514ee3f7554a7913be71d85fa8e",
+        "ControlA_S1_L001_R1_001.fastq.gz": "794cadfb51cd6030d2bc80de9f4237c58d226fb1c4a738252b5b983ad9645c3a",
+        "ControlA_S1_L001_R2_001.fastq.gz": "b05b98d2198a1ba79adacc1ffe8982ff92df681bd292268694f6e60e2d119487"
+      }
+    },
+    "native-masked-lane": {
+      "samples": {
+        "Undetermined": 616910,
+        "ControlB": 100,
+        "ControlA": 28
+      },
+      "pass_filter": 617038,
+      "uncompressed_fastq_sha256": {
+        "Undetermined_S0_L001_R1_001.fastq.gz": "d57f8981665e0baba79066613cf4de389fc5f9b437871297d73e66f116c18fb8",
+        "Undetermined_S0_L001_R2_001.fastq.gz": "29eddbfcf347309ee1298eaf963ae893e04cee447adbbac647f3f17b66a45552",
+        "ControlB_S2_L001_R1_001.fastq.gz": "e1057b2ed0b68ebd8d2a55ca8911fbee3315b45b9760c960e1049ea4d283dfb2",
+        "ControlB_S2_L001_R2_001.fastq.gz": "b32addb7935d3daecf4cc23dc8c2aea63386d0d31dddb9b0cafeae00012acb5d",
+        "ControlA_S1_L001_R1_001.fastq.gz": "600b03d97e247e0125f542e939da6824382a1b68818441c78b25c01fe51b8842",
+        "ControlA_S1_L001_R2_001.fastq.gz": "27d69339254ef0e0da1f51a6975aca2ddc49e2b4bafbf263225701d70432550f"
+      }
+    },
+    "native-reversed-tolerances": {
+      "samples": {
+        "Undetermined": 616939,
+        "ControlB": 50,
+        "ControlA": 49
+      },
+      "pass_filter": 617038,
+      "uncompressed_fastq_sha256": {
+        "Undetermined_S0_L001_R1_001.fastq.gz": "bdeba952a97e2f22d63f34e29b64f569fdba5d07c0b14d65bd69d1601db4b933",
+        "Undetermined_S0_L001_R2_001.fastq.gz": "25c0174c4989cde0a69bdb6a7c371217a77ac0db87006e0aafda8d4096b6cf4f",
+        "ControlB_S2_L001_R1_001.fastq.gz": "7caa210b5468a521f0502ded91b390bb7d0a93c01b6bbb53afebb3cbb0984a5b",
+        "ControlB_S2_L001_R2_001.fastq.gz": "b550b45a508030370e4fd4e336ccf3b7f5a6b221f6d775a8273ce712536d3629",
+        "ControlA_S1_L001_R1_001.fastq.gz": "90c57f8d9e4aab97bf85f863be6d1660294fa7fcf98828f79305cd8d445eed53",
+        "ControlA_S1_L001_R2_001.fastq.gz": "cb2ad8739510adb8321fb01f35afd3b91e545de4b0c9d7e285ab922fd16fc738"
+      }
+    },
+    "native-middle-tile": {
+      "samples": {
+        "Undetermined": 193841,
+        "ControlB": 56,
+        "ControlA": 6
+      },
+      "pass_filter": 193903,
+      "uncompressed_fastq_sha256": {
+        "Undetermined_S0_L001_R1_001.fastq.gz": "5031beeb9e35bcac5bf58993159981e25c481532e590e3f7d4527565dfac39f2",
+        "Undetermined_S0_L001_R2_001.fastq.gz": "db46ac83f0b1a93f0b2cf29d784d67e85325c3379a8e51c162ae78cc330669eb",
+        "ControlB_S2_L001_R1_001.fastq.gz": "4d6ab2207822e2c576b4ce995bbdcd7fa7d089dce41a951f995762b912725284",
+        "ControlB_S2_L001_R2_001.fastq.gz": "a7c17575cf5a6c32b868c9ef01ef82a93a6f0775472b31ee1775a1acaf20082c",
+        "ControlA_S1_L001_R1_001.fastq.gz": "d4b425e3512731a235c5c1cff45184bd322031e2821d1aaac20f6ac53fdf0bbc",
+        "ControlA_S1_L001_R2_001.fastq.gz": "a6fb43b6c6f7cb282d752d4e5494ad919c22a18df5449eb6b5b9562dc09c21d0"
+      }
+    }
+  },
+  "sample_index_scope": "Constructed comparative read layouts label genomic cycles as technical indexes; sample labels are controls.",
+  "picard_scope": "Earlier public NextSeq lane qualification agreed on all 617,038 sequences, qualities and order with Picard 3.4.0; no new Picard execution in this validation.",
+  "historical_study_vendor_runs": "skipped",
+  "historical_vendor_editions_qualified": false
+}
