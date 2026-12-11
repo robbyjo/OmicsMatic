@@ -58558,9 +58558,12 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "0876f6544d61b4752c7b0ec8d16ad276cd0c944edc68c1e52fa429f14cef05a7",
-        "use_summary": "Used MendelVar on lead-variant regions plus/minus1Mb with European1000Genomes,matching thyroid/immune keywords in OMIM,HPO and Disease Ontology.",
+        "use_summary": "The authors examined intervals extending 1 Mb on each side of the lead variants using MendelVar and a 1000 Genomes European reference. They searched OMIM disease descriptions and Human Phenotype Ontology or Disease Ontology descriptions for thyroid, immune or immuno.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695664/ (section: Methods / Gene mapping)",
-        "implementation_scope_note": "Ontology lookup/enrichment and its eligibility criteria are separate from MAGMA."
+        "implementation_scope_note": "Native Java intersects build-matched loci and gene intervals, searches disease text and versioned ontology terms, and reads the P120 GWAS workbook. The adapter runs the original MendelVar overlap stage. Its reconstructed Bristol dataset retains differences from the public archived overlap table. A complete rerun of the P120 historical disease database remains unavailable.",
+        "superseded_use_summary": "Used MendelVar on lead-variant regions plus/minus1Mb with European1000Genomes,matching thyroid/immune keywords in OMIM,HPO and Disease Ontology.",
+        "superseded_implementation_scope_note": "Ontology lookup/enrichment and its eligibility criteria are separate from MAGMA.",
+        "mendelvar_qualification": "docs/literature/mendelvar/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "metal",

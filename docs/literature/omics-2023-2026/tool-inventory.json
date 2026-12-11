@@ -40590,17 +40590,49 @@
     "name": "MendelVar",
     "pattern": "(?<![A-Za-z0-9_])(?:MendelVar)(?![A-Za-z0-9_])",
     "role": "Mendelian disease-gene enrichment",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Distinct source-named method/wrapper; integration and independent scientific validation pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MendelVarCli.java",
+    "coverage_note": "Native Java intersects build-matched loci and gene intervals, searches disease text and versioned ontology terms, and reads the P120 GWAS workbook. The adapter runs the original MendelVar overlap stage. Its reconstructed Bristol dataset retains differences from the public archived overlap table. A complete rerun of the P120 historical disease database remains unavailable.",
     "paper_count": 1,
     "papers": [
       "P120"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Distinct source-named method/wrapper; integration and independent scientific validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MendelVarCli.java",
+    "implementation_scope": "Native Java intersects build-matched loci and gene intervals, searches disease text and versioned ontology terms, and reads the P120 GWAS workbook. The adapter runs the original MendelVar overlap stage. Its reconstructed Bristol dataset retains differences from the public archived overlap table. A complete rerun of the P120 historical disease database remains unavailable.",
+    "validation_note": "Choose the correct genome build for each input. Table 7 uses GRCh38 and Table 17 uses GRCh37. Table 17 retains genes supported by at least two methods. Rebuilding OMIM annotations requires your own authorized access. For SKIP3 restore the missing input, annotation or runtime. For FAIL2 inspect WARNINGS.md and the original log, correct the identified problem and rerun in a new output directory.",
+    "superseded_coverage_notes": [
+      "Distinct source-named method/wrapper; integration and independent scientific validation pending."
+    ],
+    "native_commands": [
+      "mendelvar overlap",
+      "mendelvar review",
+      "mendelvar study"
+    ],
+    "upstream_commands": [
+      "mendelvar original-overlap"
+    ],
+    "public_commands": [
+      "mendelvar overlap",
+      "mendelvar review",
+      "mendelvar study",
+      "mendelvar original-overlap"
+    ],
+    "current_qualification": "docs/literature/mendelvar/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/mendelvar/README.md",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P120": "The authors examined intervals extending 1 Mb on each side of the lead variants using MendelVar and a 1000 Genomes European reference. They searched OMIM disease descriptions and Human Phenotype Ontology or Disease Ontology descriptions for thyroid, immune or immuno."
+    },
+    "study_validation_note": "Native Java intersects build-matched loci and gene intervals, searches disease text and versioned ontology terms, and reads the P120 GWAS workbook. The adapter runs the original MendelVar overlap stage. Its reconstructed Bristol dataset retains differences from the public archived overlap table. A complete rerun of the P120 historical disease database remains unavailable.",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "gwas-sumstats-harmoniser",

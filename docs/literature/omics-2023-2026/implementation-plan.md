@@ -1,3 +1,17 @@
+# MendelVar in the hypothyroidism GWAS
+
+250 papers · 615 distinct tool names · 440 validated families (184 native, 256 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 139 missing article-text labels.
+
+The hypothyroidism workbook has 350 lead variants. Its combined-evidence worksheet flags 107 Mendelian genes across 84 loci. The paper reports 278 Mendelian genes across 168 loci before the combined-evidence selection. All 350 lead rsIDs were found in the public GWAS release excluding 23andMe. Seven of the 202 comparable GRCh37 positions differ from the published gene table.
+
+**Warnings and required actions**
+
+Choose the correct genome build for each input. Table 7 uses GRCh38 and Table 17 uses GRCh37. Table 17 retains genes supported by at least two methods. Rebuilding OMIM annotations requires your own authorized access. For SKIP3 restore the missing input, annotation or runtime. For FAIL2 inspect WARNINGS.md and the original log, correct the identified problem and rerun in a new output directory.
+
+[Command and comparison results](../../literature/mendelvar/README.md)
+
+---
+
 # Human melanoma spatial imaging in P040
 
 250 papers · 615 distinct tool names · 439 validated families (184 native, 255 upstream) · 3,078 article-text uses plus 14 linked released-code uses · 3,092 documented observations · 140 missing article-text labels.
@@ -4599,7 +4613,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MaxDIA | 1 | missing | Embedded module of pending MaxQuant workflow; parent version is not an independently reported module edition; no extra family credit. |
 | MELODI Presto | 1 | upstream-adapter-validated | Project availability: standalone Java adapter to the live MELODI Presto service, with complete original request/payload/HTTP/response bytes, exact numeric lexemes and unknown fields retained. This is the literature-triple service, not the unrelated presto single-cell Wilcoxon/AUC R package. Live requests require explicit network permission and server_snapshot live-unversioned. Deployed source and database identities remain unknown; no current response replaces the paper access date3April2024. Exact sentence count metadata is retained; lower-bound, capped, inconsistent or Error-bearing responses admit no complete result. Saved-record verification checks all bytes and revalidates the full recorded response without sending another query or proving server authorship. SKIP3 skips missing/forbidden runtime/network/service prerequisites; FAIL2 admits no complete result, including recording failure after a server return. No native analytical, Wilcoxon, local SemMedDB, biological-novelty or paper-reproduction claim is made. |
 | MEME-ChIP | 1 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
-| MendelVar | 1 | missing | Distinct source-named method/wrapper; integration and independent scientific validation pending. |
+| MendelVar | 1 | upstream-adapter-validated | Native Java intersects build-matched loci and gene intervals, searches disease text and versioned ontology terms, and reads the P120 GWAS workbook. The adapter runs the original MendelVar overlap stage. Its reconstructed Bristol dataset retains differences from the public archived overlap table. A complete rerun of the P120 historical disease database remains unavailable. |
 | Meta-SAIGE | 1 | native-subset-validated | Meta-SAIGE tests gene-level rare-variant associations across cohorts. Native Java scans reported combined probabilities and reproduces the publication function for combining supplied mask probabilities. The original R adapter runs the publication workflow from cohort-level GWAS, marker info and sparse LD files. |
 | Metascape | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | METASOFT | 1 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |

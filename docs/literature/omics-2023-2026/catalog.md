@@ -1,3 +1,17 @@
+# MendelVar in the hypothyroidism GWAS
+
+250 papers · 615 distinct tool names · 440 validated families (184 native, 256 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 139 missing article-text labels.
+
+The hypothyroidism workbook has 350 lead variants. Its combined-evidence worksheet flags 107 Mendelian genes across 84 loci. The paper reports 278 Mendelian genes across 168 loci before the combined-evidence selection. All 350 lead rsIDs were found in the public GWAS release excluding 23andMe. Seven of the 202 comparable GRCh37 positions differ from the published gene table.
+
+**Warnings and required actions**
+
+Choose the correct genome build for each input. Table 7 uses GRCh38 and Table 17 uses GRCh37. Table 17 retains genes supported by at least two methods. Rebuilding OMIM annotations requires your own authorized access. For SKIP3 restore the missing input, annotation or runtime. For FAIL2 inspect WARNINGS.md and the original log, correct the identified problem and rerun in a new output directory.
+
+[Command and comparison results](../../literature/mendelvar/README.md)
+
+---
+
 # Human melanoma spatial imaging in P040
 
 250 papers · 615 distinct tool names · 439 validated families (184 native, 255 upstream) · 3,078 article-text uses plus 14 linked released-code uses · 3,092 documented observations · 140 missing article-text labels.
@@ -6864,7 +6878,7 @@ Nature Genetics · 2025-11-14 · [DOI](https://doi.org/10.1038/s41588-025-02410-
 | LDAK | Used the SumHer BLD-LDAK model for hypothyroidism, free T4 and TSH SNP heritability; converted hypothyroidism estimates to liability scale with sample/population prevalence correction. | Methods / Heritability |
 | LDSC | Used LD-score intercepts with HapMap3 CEU scores to assess meta-analysis inflation and correct reported cohort GWAS standard errors by square-root intercept factors. | Methods / Cohorts, association testing and meta-analysis |
 | MAGMA | Used MAGMA with1000Genomes European LD to generate gene-level associations/correlations and gene-feature enrichments as inputs to PoPS joint prioritization. | Methods / Gene mapping |
-| MendelVar | Used MendelVar on lead-variant regions plus/minus1Mb with European1000Genomes,matching thyroid/immune keywords in OMIM,HPO and Disease Ontology. | Methods / Gene mapping |
+| MendelVar | The authors examined intervals extending 1 Mb on each side of the lead variants using MendelVar and a 1000 Genomes European reference. They searched OMIM disease descriptions and Human Phenotype Ontology or Disease Ontology descriptions for thyroid, immune or immuno. | Methods / Gene mapping |
 | METAL | Meta-analyze hypothyroidism and thyroid-function GWAS using fixed-effect inverse-variance weighting. | Methods / Cohorts, association testing and meta-analysis |
 | MungeSumstats | Used the R package MungeSumstats for between-build harmonization of cohort GWAS summary statistics in thyroid-trait meta-analyses. | Methods / Cohorts, association testing and meta-analysis |
 | PLINK | Defines independent risk-locus SNPs by PLINK clumping using the reported 1-Mb window and r2 threshold 0.1, then defines loci around lowest-P leads. | Methods / Risk locus definition |
