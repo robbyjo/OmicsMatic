@@ -1,0 +1,83 @@
+{
+  "feature": "DRAGEN public human alignment using original Illumina DRAGMAP 1.3.0",
+  "publication": {
+    "scientific_commit": "72788363a0fb3bcb65a7c87db5a805d0f6f4b7cc",
+    "github_main_verified_before": "72788363a0fb3bcb65a7c87db5a805d0f6f4b7cc",
+    "github_main_verified_after": "5397cc7a168f5a453cc814747b9ce13616b5d469"
+  },
+  "linux_cleanup": {
+    "stage": "/tmp/omicsmatic-dragen-runtime-20261211",
+    "before_bytes": 1108928180224,
+    "after_bytes": 1109759488000,
+    "free_delta": 831307776,
+    "start_utc": "2026-12-11T16:46:18.497830+00:00",
+    "end_utc": "2026-12-11T16:46:18.835666+00:00",
+    "clone_clean_before_removal": true,
+    "stage_absent": true,
+    "files": 588,
+    "logical_bytes": 829982397,
+    "allocated_bytes": 831303680,
+    "sha256": "ff7ffa9cf7f22ef3d20f92affcd7291876f79daa74c00c4396696dda4e11f0a3",
+    "top": [
+      "DRAGMAP",
+      "build-compatible.log",
+      "build-final.log",
+      "build.log",
+      "direct-index",
+      "direct-index.log",
+      "direct-paired",
+      "direct-single",
+      "dragmap_reference.py",
+      "dragmap_reference_v2.py",
+      "omicsmatic.jar",
+      "qualified",
+      "qualified-final",
+      "trio"
+    ],
+    "allocation_note": "The file-tree allocated byte count excludes the stage root directory. Free-space measurements use f_bavail times f_frsize immediately before and after deletion.",
+    "inventory_sha256_definition": "Sorted relative file paths, each encoded as UTF-8 followed by a zero byte and the raw SHA-256 file digest.",
+    "open_processes_referencing_stage_before": 0,
+    "symlink_count": 0,
+    "ownership": "Every path owned by the SSH user.",
+    "source_checkout": {
+      "revision": "2e0ec6856bf88f869e89283b650ada53bac75d80",
+      "verified_persistent_tag": "2e0ec6856bf88f869e89283b650ada53bac75d80\trefs/tags/1.3.0",
+      "generated_untracked": 169,
+      "staged_and_tracked_diffs": 0,
+      "standalone_clone_with_linked_worktrees": 0
+    },
+    "preexisting_output_retirement": "169 generated untracked files were confined to DRAGMAP/build/release. No tracked entries occupied this directory. Removed compiler outputs first and then verified clean Git status and the original detached revision before retiring the standalone clone."
+  },
+  "recovery": {
+    "version_control": "https://github.com/Illumina/DRAGMAP/tree/1.3.0",
+    "human_input_archive": "gs://fhs-data/joehanes/omicsmatic/references/gatk-germline-studies/e76f7755adc6e0bc/gatk-germline-studies-reference.tar.gz#1796357696493910",
+    "human_input_verified_full_sha256": "e76f7755adc6e0bcc292784ea03aac9cf8397dbcb946b0b0e35b285ed8cf5371",
+    "human_input_bytes": 29382223,
+    "reference_restore": "docs/literature/dragen/ORIGINAL-REFERENCES.json",
+    "qualified_original_receipt": "docs/literature/dragen/ORIGINAL-ALIGNMENT.json",
+    "qualified_original_receipt_sha256": "97e3f5b039536dea15fec7d8efc627447391797f5afa31f92894b26cf3289bbf",
+    "verifier": "tools/literature/dragen/dragmap_reference.py",
+    "source_and_build_provenance": "docs/literature/dragen/ORIGINAL.md"
+  },
+  "preserved": {
+    "registered_project_worktrees": 7,
+    "original_checkout_before": {
+      "head": "653afaa99f6a64b59206791aea20592a89e90729",
+      "status_entries": 310,
+      "status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+      "source_and_index_sha256": "c483329a736ff8a543b2f2b8b780d2a29e7c039194307d94ae98ce12d31803e7",
+      "untracked_files": 264,
+      "untracked_bytes": 593848663
+    },
+    "original_checkout_after": {
+      "head": "653afaa99f6a64b59206791aea20592a89e90729",
+      "status_entries": 310,
+      "status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+      "source_and_index_sha256": "c483329a736ff8a543b2f2b8b780d2a29e7c039194307d94ae98ce12d31803e7",
+      "untracked_files": 264,
+      "untracked_bytes": 593848663
+    },
+    "P181_sha256_before_and_after": "6d7b1c397186fd971b495979fe3e7a12fe2ea55a51c92b062a13f12b39dc8d4d",
+    "other_work": "Only the explicit Linux runtime stage was removed. The Windows checkout, concurrent work, GCS references and other Linux locations were retained."
+  }
+}
