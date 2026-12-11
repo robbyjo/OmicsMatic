@@ -39,3 +39,5 @@ Rscript --vanilla tools/literature/p040-spatial/original_brush_boundaries.R spe_
 ```
 
 The lock lists exact URLs and SHA-256 checksums for 365 conda packages. Keep the Java tool’s `--rscript` path pointed at the environment containing the selected release. If an input or package is missing, install it or restore the original source data and repeat in a fresh directory. For an upstream execution failure, inspect the retained R error log and verify the image keys, assay, markers, input object and package versions. [Environment lock](ORIGINAL-ENVIRONMENT.lock)
+
+The complete-study scuttle means and mclust marker SNR fits, including the aggregate result tables, are available in the [marker summary report](MARKER-SUMMARIES.md).

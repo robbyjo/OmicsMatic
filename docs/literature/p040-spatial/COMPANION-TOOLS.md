@@ -16,3 +16,5 @@ Eight directly used packages supplement P040’s 33 article-text tool observatio
 The mixture SNR in the released Figure S1B code uses cell-level expression. The Methods also describe identifying signal and background pixels by Otsu thresholding. The two calculations have different inputs and definitions. [Study Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/)
 
 The graph accessor is SingleCellExperiment’s colPair. Graphics themes, grid layout, data reshaping, joins and statements that merely attach a package were outside this source-code count. Complete input hashes, file-and-line evidence and symbol provenance are available in the [structured audit](COMPANION-TOOLS.json).
+
+The complete-study scuttle means and mclust marker SNR fits, including the aggregate result tables, are available in the [marker summary report](MARKER-SUMMARIES.md).

@@ -1,6 +1,6 @@
 # cytomapper on human melanoma lymph-node images
 
-P040 used marker expression and labels projected onto segmentation masks to inspect cell phenotypes. Its figure code calls `plotPixels` for the marker channels and `plotCells` for annotations. The deposited cell-annotation R Markdown file is empty. The historical cytomapper version and interactive gate bounds remain unreported. The tested original R runtime is cytomapper 1.22.0. [Nature Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/) · [Author figure code](https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd) · [Original IMC data](https://zenodo.org/records/20038486) · [Bioconductor package](https://bioconductor.org/packages/cytomapper/)
+P040 used marker expression and labels projected onto segmentation masks to inspect cell phenotypes. Its figure code calls `plotPixels` for the marker channels and `plotCells` for annotations. The deposited cell-annotation R Markdown file is empty. The historical cytomapper version and interactive gate bounds remain unreported. The tested original R runtime is cytomapper 1.22.0. [Paper and methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/) · [Author figure code](https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd) · [Original IMC data](https://zenodo.org/records/20038486) · [Bioconductor package](https://bioconductor.org/packages/cytomapper/)
 
 **Warnings and required action.** A missing input, R executable or required package produces exit 3 (`SKIP3`). Restore the named RDS or TIFF, or install R and cytomapper with the matching Bioconductor release. Set `--rscript` or `--r-library` for a private runtime. A malformed table, dimension mismatch, unavailable ROI, original R failure or timeout produces exit 2 (`FAIL2`). Inspect `WARNINGS.md` and the original R operation’s `original.log`, correct the source object, options or available resources, and retry in a fresh output directory. The original operations can read full-study RDS files. Make sufficient memory available for R to deserialize those objects.
 
@@ -22,6 +22,8 @@ java -jar omicsmatic.jar cytomapper plot-cells \
 A single ROI produces `image.png` and `image.rds`. Multiple fields produce numbered PNG files and unrounded RGB arrays under `images/`. `runtime.tsv` maps each output prefix to the requested ROI, dimensions, and tested versions. `panel.pdf` retains the original package plot. A pixel-style TSV supplies the per-marker brightness, contrast, gamma, low color and high color. A named vector in cell metadata can provide colors for discrete cell annotations. Specify `--palette-metadata KEY:VARIABLE` when only one layer has an explicit palette. Additional options select image and mask metadata columns when list names do not identify the ROIs.
 
 For Figure 1J the authors looped over 59 stage III paracortical ROIs and rendered each separately. Use `--roi-mode separate` to reproduce that behavior in a single R session. The three-channel Figure 1J composite uses cyan for CD68. The CD11c-only view uses gamma 1.25. The study also provides binned cell-to-dyad distances. Its Figure 1J code adds a constant outline and a black outline palette before rendering. [Three-channel style](P040-FIG1J-PIXELS.tsv) · [CD11c-only style](P040-FIG1J-CD11C.tsv) · [Authors’ Figure 1J loop](https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd#L844-L921)
+
+**Keep the full-cohort cell annotations in their original order when reproducing Figure 1J.** Select the images and masks by ROI. The installed cytomapper 1.22.0 default palette uses the order in which values first appear in the cell metadata. The authors supplied the distance palette implicitly. The study-wide ordering starts with a missing distance followed by `(30, Inf]` and `(15,30]`. Within P001_17, the first observed bin is `(15,30]`. An ROI-only cell object therefore changed the distance fill and distance outlines in all three tested fields, even with each factor’s levels preserved. The phenotype and four marker-only views matched across those fields. Pass the complete study cell object, or use the supplied series preparation, which retains all source annotations used for rendering in the original cell order. [Three-field subset control](CYTOMAPPER-ROI-SUBSET-CONTROL.json)
 
 ## Review segmented cells and marker measurements with Java
 
@@ -47,12 +49,20 @@ java -jar omicsmatic.jar cytomapper brush-gate --cells spe_TDLN_Mela.rds \
 
 `gate.tsv` retains the coordinates and membership of every evaluated cell. `selected.tsv` contains the selected identifiers. `bounds.tsv` and `gate-metadata.tsv` specify the original rectangle, assay, field and runtime. Use this operation for assay-scale gates. The native TIFF measurements use the values supplied in the image files.
 
+## Results on the published study data
+
+The frozen full-object comparison covered the paired Figure 1E marker and phenotype views plus all seven Figure 1J views for 22 original fields. All 158 rasters matched the final JAR, including every one of their 118,500,000 full-precision RGB components. [Full-study controls with per-image checksums](CYTOMAPPER-PANEL-CONTROLS.json)
+
+The two explicit study-field brush rectangles selected 710 of 2,944 cells in P007_9 and 771 of 2,916 cells in P016_8. The original Shiny package and the packaged command agreed on every membership. A zero-width rectangle on an observed point selected one cell, and an out-of-range rectangle selected none. These four checks covered 11,748 memberships across 5,860 distinct cells. [Brush comparisons and thresholds](CYTOMAPPER-BRUSH-VALIDATION.json)
+
+For the third Figure 1E layer, direct original R and the packaged renderer agreed on all 1,500,000 RGB components across the two study fields when given the reconstructed k=10 assignments. The 171,085-cell reconstruction used stage III disease-free or relapsed samples with location equal to the string `Paracortex`. The authors’ figure source used an unbound symbol at that filter, and the authors’ derived neighborhood object was unavailable. Agreement therefore establishes how both renderers display the reconstructed labels. The original third layer remains unverified. [Reconstructed neighborhood comparison](CYTOMAPPER-K10-RECONSTRUCTION.json)
+
 ## Repeat the comparisons
 
 The study archive contains three RDS objects with MD5 checksums. Restore the source files using the project’s generation-pinned inventory and download the immutable Figure1.Rmd named above. The reference program verifies the published checksums and source hash, evaluates the original plotting expressions and records each RGB array’s dimensions and full-precision SHA-256. It checks the same human fields and mask-to-cell joins used by the released program. The separate series-preparation script retains every original value for the three marker channels and records the labeled object metadata needed for the Figure 1J views. [Study reference locations](STUDY-REFERENCES.json)
 
 ```sh
-Rscript --vanilla tools/literature/p040-spatial/study_cytomapper_reference.R study-data Figure1.Rmd direct-reference
+Rscript --vanilla tools/literature/p040-spatial/study_cytomapper_reference.R study-data Figure1.Rmd direct-reference 1 cohort
 Rscript --vanilla tools/literature/p040-spatial/prepare_cytomapper_series.R study-data fig1j-series
 python tools/literature/p040-spatial/qualify_cytomapper.py \
   --java /path/to/java --jar omicsmatic.jar --rscript /path/to/Rscript --workers 2 \
