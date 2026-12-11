@@ -1,3 +1,17 @@
+# Mondrian single-cell alignment and breakpoint analysis
+
+250 papers · 615 distinct tool names · 442 validated families (184 native, 258 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 137 missing article-text labels.
+
+The released Mondrian alignment workflow matched all 398 comparable metrics in its two-cell control. The joint breakpoint workflow recovered all 216 published somatic calls exactly and produced 350 indexed VCF records. Across four P011 BAM headers all 3,558 released run–cell entries were present, alongside 138 additional entries. The original four-population study configuration remains unavailable.
+
+**Warnings and required actions**
+
+For original alignment, supply the per-cell FASTQs, metadata and matching references. Joint calling requires the full BAMs, indexes, library metadata and a compatible reference. For SKIP3 restore the named prerequisite. For FAIL2 inspect WARNINGS.md and the engine logs, fix the cause and retry in a new directory.
+
+[Command and comparison results](../../literature/mondrian/README.md)
+
+---
+
 # NS-Forest markers in the human temporal cortex
 
 250 papers · 615 distinct tool names · 441 validated families (184 native, 257 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 138 missing article-text labels.
@@ -4386,7 +4400,7 @@ The 602 named article-text tools and five additional release-only names give 607
 | ICE Analysis | Estimated CRISPR-Cas9 FANCM knockout efficiency using ICE Analysis version 3 on Sanger sequencing of the targeted cut site, with weekly monitoring. | Methods / Direct library preparation |
 | Isabl | Used the Isabl platform to host/orchestrate the Mondrian single-cell DNA analysis workflow. | Methods / Direct library preparation |
 | MACS | Called END-seq peaks with MACS2 2.2.7.1 after hg19 alignment and BAM-to-BED conversion: keep all duplicates, no model, shift -50, extension 100, q-value 0.001 and fold-enrichment cutoff 5. | Methods / END-seq analysis |
-| Mondrian | Processed DLP+ single-cell whole-genome sequencing with the publicly available Mondrian pipeline, including BWA-MEM alignment and joint DeStruct calling within Isabl. | Methods / Direct library preparation |
+| Mondrian | The authors used Mondrian within Isabl to process DLP+ single-cell whole-genome data for four COLO320DM populations. BWA-MEM aligned reads and DeStruct called structural variants jointly across the four samples. The paper does not report a Mondrian version. | Methods / Direct library preparation |
 | RepeatMasker | Intersected amplicon junction coordinates with TA/AT-rich repeats from the UCSC RepeatMasker track using BEDTools 2.31.1 and each dataset's hg19 or hg38 reference. | Methods / Sequence analysis of the breakpoint of rearrangement junctions in human tumours |
 | Trimmomatic | Trimmed END-seq reads with Trimmomatic0.39 before Bowtie2 alignment to hg19. The paragraph does not specify trimming steps or thresholds. | Methods / END-seq analysis |
 

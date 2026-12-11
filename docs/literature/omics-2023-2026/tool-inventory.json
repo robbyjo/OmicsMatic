@@ -38763,17 +38763,53 @@
     "name": "Mondrian",
     "pattern": "(?<![A-Za-z0-9_])Mondrian(?![A-Za-z0-9_])",
     "role": "Single-cell whole-genome sequencing processing workflow",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MondrianCli.java",
+    "coverage_note": "The packaged CLI runs the pinned Mondrian v0.0.93 alignment and DeStruct entry points via Cromwell. Both completed on the authors’ public controls. Java reviews typed input manifests, counts breakpoint-supporting reads, converts breakpoints into VCF records, and compares study run and cell identifiers across deposits. On the P011 release the 266,806 VCF record bodies matched the original converter after explicit projection of the missing rearrangement annotation. The historical four-population run and its Isabl deployment require the original configuration and study inputs.",
     "paper_count": 1,
     "papers": [
       "P011"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MondrianCli.java",
+    "implementation_scope": "The packaged CLI runs the pinned Mondrian v0.0.93 alignment and DeStruct entry points via Cromwell. Both completed on the authors’ public controls. Java reviews typed input manifests, counts breakpoint-supporting reads, converts breakpoints into VCF records, and compares study run and cell identifiers across deposits. On the P011 release the 266,806 VCF record bodies matched the original converter after explicit projection of the missing rearrangement annotation. The historical four-population run and its Isabl deployment require the original configuration and study inputs.",
+    "validation_note": "For original alignment, supply the per-cell FASTQs, metadata and matching references. Joint calling requires the full BAMs, indexes, library metadata and a compatible reference. For SKIP3 restore the named prerequisite. For FAIL2 inspect WARNINGS.md and the engine logs, fix the cause and retry in a new directory.",
+    "superseded_coverage_notes": [
+      "Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed."
+    ],
+    "native_commands": [
+      "mondrian manifest",
+      "mondrian cell-counts",
+      "mondrian vcf-records",
+      "mondrian study",
+      "mondrian bam-audit"
+    ],
+    "upstream_commands": [
+      "mondrian run"
+    ],
+    "public_commands": [
+      "mondrian manifest",
+      "mondrian cell-counts",
+      "mondrian vcf-records",
+      "mondrian study",
+      "mondrian bam-audit",
+      "mondrian run"
+    ],
+    "current_qualification": "docs/literature/mondrian/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/mondrian/README.md",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P011": "The authors used Mondrian within Isabl to process DLP+ single-cell whole-genome data for four COLO320DM populations. BWA-MEM aligned reads and DeStruct called structural variants jointly across the four samples. The paper does not report a Mondrian version."
+    },
+    "study_validation_note": "The released Mondrian alignment workflow matched all 398 comparable metrics in its two-cell control. The joint breakpoint workflow recovered all 216 published somatic calls exactly and produced 350 indexed VCF records. Across four P011 BAM headers all 3,558 released run–cell entries were present, alongside 138 additional entries. The original four-population study configuration remains unavailable.",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "bedops",

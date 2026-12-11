@@ -815,9 +815,12 @@
       "doi": "10.1038/s41586-026-11048-8",
       "tool_id": "mondrian",
       "evidence_paragraph_sha256": "2bbad4d2026119391c56c3cff03a86e02a84e9ec8cfb7a5f8db2a35cd95f01d6",
-      "use_summary": "Processed DLP+ single-cell whole-genome sequencing with the publicly available Mondrian pipeline, including BWA-MEM alignment and joint DeStruct calling within Isabl.",
-      "implementation_scope_note": "The complete single-cell workflow is not replaced by a standalone aligner. Pipeline inputs, orchestration and downstream structural-variant filtering need separate integration.",
-      "usage_context": "workflow-orchestration"
+      "use_summary": "The authors used Mondrian within Isabl to process DLP+ single-cell whole-genome data for four COLO320DM populations. BWA-MEM aligned reads and DeStruct called structural variants jointly across the four samples. The paper does not report a Mondrian version.",
+      "implementation_scope_note": "The packaged CLI runs the pinned Mondrian v0.0.93 alignment and DeStruct entry points via Cromwell. Both completed on the authors’ public controls. Java reviews typed input manifests, counts breakpoint-supporting reads, converts breakpoints into VCF records, and compares study run and cell identifiers across deposits. On the P011 release the 266,806 VCF record bodies matched the original converter after explicit projection of the missing rearrangement annotation. The historical four-population run and its Isabl deployment require the original configuration and study inputs.",
+      "usage_context": "workflow-orchestration",
+      "superseded_use_summary": "Processed DLP+ single-cell whole-genome sequencing with the publicly available Mondrian pipeline, including BWA-MEM alignment and joint DeStruct calling within Isabl.",
+      "superseded_implementation_scope_note": "The complete single-cell workflow is not replaced by a standalone aligner. Pipeline inputs, orchestration and downstream structural-variant filtering need separate integration.",
+      "mondrian_qualification": "docs/literature/mondrian/CATALOG-SCOPE.json"
     },
     {
       "pmcid": "PMC13645644",

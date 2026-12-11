@@ -1,3 +1,17 @@
+# Mondrian single-cell alignment and breakpoint analysis
+
+250 papers · 615 distinct tool names · 442 validated families (184 native, 258 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 137 missing article-text labels.
+
+The released Mondrian alignment workflow matched all 398 comparable metrics in its two-cell control. The joint breakpoint workflow recovered all 216 published somatic calls exactly and produced 350 indexed VCF records. Across four P011 BAM headers all 3,558 released run–cell entries were present, alongside 138 additional entries. The original four-population study configuration remains unavailable.
+
+**Warnings and required actions**
+
+For original alignment, supply the per-cell FASTQs, metadata and matching references. Joint calling requires the full BAMs, indexes, library metadata and a compatible reference. For SKIP3 restore the named prerequisite. For FAIL2 inspect WARNINGS.md and the engine logs, fix the cause and retry in a new directory.
+
+[Command and comparison results](../../literature/mondrian/README.md)
+
+---
+
 # NS-Forest markers in the human temporal cortex
 
 250 papers · 615 distinct tool names · 441 validated families (184 native, 257 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 138 missing article-text labels.
@@ -4635,7 +4649,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MethylDackel | 1 | native-subset-validated | MethylDackel measures methylation from bisulfite alignments. The original adapter runs extraction, methylation-bias diagnostics, strand merging and per-read CpG summaries. Native Java combines strand counts, calculates three regional rate summaries, and audits per-read CpG fractions. |
 | metilene | 1 | native-subset-validated | metilene tests for differential methylation in two groups. Native Java prepares matrices from sorted bedGraphs, tests predefined regions and individual CpGs, and filters signed region calls. The original adapter runs the 0.2-8 binary for discovery, predefined regions and individual CpGs. |
 | MiXeR | 1 | native-subset-validated | MiXeR estimates trait-specific and shared causal variation from GWAS summary statistics and an LD reference. Its four original commands fit and test one- and two-trait models. Native Java derives architecture from original model parameters, combines replicate estimates, screens traits on effective sample size and heritability, computes overlap from published counts and effect correlations, and estimates the sample size needed to capture a specified fraction of heritability from original power curves. |
-| Mondrian | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
+| Mondrian | 1 | upstream-adapter-validated | The packaged CLI runs the pinned Mondrian v0.0.93 alignment and DeStruct entry points via Cromwell. Both completed on the authors’ public controls. Java reviews typed input manifests, counts breakpoint-supporting reads, converts breakpoints into VCF records, and compares study run and cell identifiers across deposits. On the P011 release the 266,806 VCF record bodies matched the original converter after explicit projection of the missing rearrangement annotation. The historical four-population run and its Isabl deployment require the original configuration and study inputs. |
 | MosCoverY | 1 | native-subset-validated | Build GRCh38 capture panels, measure matched Y-to-autosomal depth and apply cohort-specific thresholds. The original R commands run the released normalization and cohort calculations. |
 | MSstats | 1 | native-subset-validated | Java computes fixed-effects contrasts from eligible protein-run summaries. The original MSstats 4.8.7 runtime processes DDA feature intensities and fits contrasts with MSstatsConvert 1.10.5. |
 | mtPhyl | 1 | missing | The reported applications of mtPhyl await implementation and independent validation. |
