@@ -21920,13 +21920,16 @@
         "evidence_paragraph_sha256": "93ca8a6ce25cd8f6ab7f8f1b2a29272f9501e2d0ad2304fe28495025dd7d710a",
         "use_summary": "Built-in Harmony software on the Opera Phenix Plus identified nuclei and quantified condensed Ki67 puncta in images.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / Immunocytochemistry)",
-        "implementation_scope_note": "This is Revvity high-content image analysis. The images, instrument workflow and applicable software are required.",
+        "implementation_scope_note": "This is Revvity high-content image analysis. The images, instrument workflow and applicable software are required. The historical instrument image analysis was skipped. The native image command can count contained puncta and report marker-positive nuclei. The original image fields, masks and per-cell Ki67/GFP values were unavailable.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "operation": "Microscopy quantification of nuclear Ki67 puncta",
           "reported_edition": null,
           "attribution": "methods"
-        }
+        },
+        "superseded_implementation_scope_note": "This is Revvity high-content image analysis. The images, instrument workflow and applicable software are required.",
+        "harmony_imaging_qualification": "docs/literature/harmony-imaging/CATALOG-SCOPE.json",
+        "reviewed_imaging_edition": null
       },
       {
         "tool_id": "homer",
@@ -55087,13 +55090,16 @@
         "evidence_paragraph_sha256": "771560fdba4d95f74f4a2f33199be0b5f32bc4b15938a33c5ef11f8b7f3385ac",
         "use_summary": "Harmony 4.8 quantified microscopy images from a Phenix screening microscope. The pipeline included background correction, nuclear segmentation and image measurements.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695661/ (section: Methods / Microscopy and image-based cytometry)",
-        "implementation_scope_note": "This is high-content image analysis. Its version number does not identify a single-cell batch-correction package.",
+        "implementation_scope_note": "This is high-content image analysis. Its version number does not identify a single-cell batch-correction package. The historical instrument image analysis was skipped. Four released per-nucleus fluorescence tables were checked for all 40 grouped channel summaries. Original instrument segmentation and relative-threshold settings were unavailable.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "operation": "Image-based cytometry and nuclear segmentation",
           "reported_edition": "4.8",
           "attribution": "methods"
-        }
+        },
+        "superseded_implementation_scope_note": "This is high-content image analysis. Its version number does not identify a single-cell batch-correction package.",
+        "harmony_imaging_qualification": "docs/literature/harmony-imaging/CATALOG-SCOPE.json",
+        "reviewed_imaging_edition": "4.8"
       },
       {
         "tool_id": "htseq",
@@ -97778,13 +97784,16 @@
         "evidence_paragraph_sha256": "04f93fd29b0c37ec5150d467604865e3fc2822f7faa16dcb1a1edf647e1532cd",
         "use_summary": "Revvity Harmony 4.9 on the Opera Phenix high-content platform quantified fluorescence intensity in adipocyte images for the obesity study.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696503/ (section: Material and methods / Wet lab methods / Lipid staining with BODIPY)",
-        "implementation_scope_note": "Image quantification requires the instrument analysis settings and the underlying images.",
+        "implementation_scope_note": "Image quantification requires the instrument analysis settings and the underlying images. The historical instrument image analysis was skipped. The supplement and notebook agree on the 13 published contrasts and the separate Cas9 baseline. The source well intensities and images needed to repeat the measurement or refit were unavailable.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "operation": "Adipocyte fluorescence image analysis",
           "reported_edition": "4.9",
           "attribution": "methods"
-        }
+        },
+        "superseded_implementation_scope_note": "Image quantification requires the instrument analysis settings and the underlying images.",
+        "harmony_imaging_qualification": "docs/literature/harmony-imaging/CATALOG-SCOPE.json",
+        "reviewed_imaging_edition": "4.9"
       },
       {
         "tool_id": "ldsc",

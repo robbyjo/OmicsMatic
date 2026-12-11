@@ -1,3 +1,17 @@
+# Revvity Harmony imaging in three omics studies
+
+250 papers · 602 named tools · 434 validated families (182 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 145 missing labels.
+
+Native Java measures regional fluorescence, border-excluded nuclei and puncta in supported images, and reads original Harmony plate and object exports. It reproduced the released P113 fluorescence summaries across 43,055 rows. On a public human-cell reference the two filtered wells matched the authors' cell counts and median nuclear areas under both published selections. On two original image fields, native threshold segmentation detected 106 and 118 objects where Harmony reported 392 and 449. Historical licensed imaging workflows remain unverified.
+
+**Warnings and required actions**
+
+The historical instrument workflows were skipped. Replaying them requires the corresponding images, analysis sequence and licensed Harmony installation. For native measurement use the documented image channel, calibrated threshold or supplied labels. For SKIP3 restore the missing input. For FAIL2 inspect WARNINGS.md, correct the image dimensions or export settings and retry in a new directory.
+
+[Command and comparison results](../../literature/harmony-imaging/PAPERS.md)
+
+---
+
 # BCL Convert in three omics studies
 
 250 papers · 602 named tools · 433 validated families (181 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 146 missing labels.

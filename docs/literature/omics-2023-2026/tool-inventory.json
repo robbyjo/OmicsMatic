@@ -47067,14 +47067,14 @@
     "name": "Revvity Harmony",
     "role": "High-content microscopy image analysis",
     "pattern": "(?i)\\bHarmony(?:\\s+high.content analysis software|\\s+4\\.8 image analysis|\\s+software\\b)",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Microscope image quantification needs the applicable instrument software, image inputs and measurement settings.",
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Microscope image quantification needs the applicable instrument software, image inputs and measurement settings.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/HarmonyImagingCli.java",
+    "coverage_note": "Native Java measures regional fluorescence, border-excluded nuclei and puncta in supported images, and reads original Harmony plate and object exports. It reproduced the released P113 fluorescence summaries across 43,055 rows. On a public human-cell reference the two filtered wells matched the authors' cell counts and median nuclear areas under both published selections. On two original image fields, native threshold segmentation detected 106 and 118 objects where Harmony reported 392 and 449. Historical licensed imaging workflows remain unverified.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/HarmonyImagingCli.java",
+    "implementation_scope": "Native Java measures regional fluorescence, border-excluded nuclei and puncta in supported images, and reads original Harmony plate and object exports. It reproduced the released P113 fluorescence summaries across 43,055 rows. On a public human-cell reference the two filtered wells matched the authors' cell counts and median nuclear areas under both published selections. On two original image fields, native threshold segmentation detected 106 and 118 objects where Harmony reported 392 and 449. Historical licensed imaging workflows remain unverified.",
     "source_role_qualification": "docs/literature/harmony-embeddings/SOURCE-ROLES.json",
-    "validation_note": "Microscope image quantification needs the applicable instrument software, image inputs and measurement settings.",
+    "validation_note": "The historical instrument workflows were skipped. Replaying them requires the corresponding images, analysis sequence and licensed Harmony installation. For native measurement use the documented image channel, calibrated threshold or supplied labels. For SKIP3 restore the missing input. For FAIL2 inspect WARNINGS.md, correct the image dimensions or export settings and retry in a new directory.",
     "paper_count": 3,
     "papers": [
       "P046",
@@ -47082,10 +47082,35 @@
       "P220"
     ],
     "paper_role_coverage": {
-      "P046": "This is Revvity high-content image analysis. The images, instrument workflow and applicable software are required.",
-      "P113": "This is high-content image analysis. Its version number does not identify a single-cell batch-correction package.",
-      "P220": "Image quantification requires the instrument analysis settings and the underlying images."
-    }
+      "P046": "Built-in Harmony software on the Opera Phenix Plus identified nuclei and quantified condensed Ki67 puncta in images.",
+      "P113": "Harmony 4.8 quantified microscopy images from a Phenix screening microscope. The pipeline included background correction, nuclear segmentation and image measurements.",
+      "P220": "Revvity Harmony 4.9 on the Opera Phenix high-content platform quantified fluorescence intensity in adipocyte images for the obesity study."
+    },
+    "superseded_coverage_notes": [
+      "Microscope image quantification needs the applicable instrument software, image inputs and measurement settings."
+    ],
+    "native_commands": [
+      "harmony-imaging measure",
+      "harmony-imaging export"
+    ],
+    "upstream_commands": [],
+    "public_commands": [
+      "harmony-imaging measure",
+      "harmony-imaging export"
+    ],
+    "current_qualification": "docs/literature/harmony-imaging/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/harmony-imaging/PAPERS.md",
+    "source_roles_reviewed": 3,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": false,
+    "native_workflow_available": true,
+    "study_validation_note": "Native Java measures regional fluorescence, border-excluded nuclei and puncta in supported images, and reads original Harmony plate and object exports. It reproduced the released P113 fluorescence summaries across 43,055 rows. On a public human-cell reference the two filtered wells matched the authors' cell counts and median nuclear areas under both published selections. On two original image fields, native threshold segmentation detected 106 and 118 objects where Harmony reported 392 and 449. Historical licensed imaging workflows remain unverified.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "licensed_instrument_execution": "skipped",
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "harmony-pytorch",
