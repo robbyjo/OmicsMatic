@@ -25,7 +25,7 @@ final class WarpExomeCli {
         return p;
     }
 
-    private static void remove(Path root) throws IOException {
+    static void remove(Path root) throws IOException {
         Files.walkFileTree(root,new SimpleFileVisitor<>() {
             @Override public FileVisitResult visitFile(Path file,BasicFileAttributes attrs) throws IOException {
                 Files.delete(file);return FileVisitResult.CONTINUE;

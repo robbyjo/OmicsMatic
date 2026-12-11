@@ -100,7 +100,7 @@ final class WarpExomeOriginal {
         return o.has(key) && o.get(key).isJsonPrimitive() ? o.get(key).getAsString() : "";
     }
 
-    private static String tail(Path file,int limit) throws IOException {
+    static String tail(Path file,int limit) throws IOException {
         if (!Files.isRegularFile(file)) return "";
         try (var in=new RandomAccessFile(file.toFile(),"r")) {
             byte[] b=new byte[(int)Math.min(limit,in.length())];
@@ -123,7 +123,7 @@ final class WarpExomeOriginal {
             if (code!=0) {
                 String msg=tail(stderr,8192)+"\n"+tail(stdout,8192);
                 Path metadata=stage.resolve("cromwell-metadata.json");
-                String details=diagnostics(metadata);
+                String details=diagnostics(metadata,work);
                 if (!details.isBlank()) Files.writeString(stage.resolve("task-diagnostics.txt"),details);
                 String text=(msg+"\n"+details).toLowerCase(Locale.ROOT);
                 if (text.contains("docker: command not found") || text.contains("docker: not found") ||
@@ -144,7 +144,7 @@ final class WarpExomeOriginal {
         }
     }
 
-    private String diagnostics(Path metadata) throws IOException {
+    static String diagnostics(Path metadata,Path work) throws IOException {
         if (!Files.isRegularFile(metadata)) return "";
         StringBuilder b=new StringBuilder();
         JsonObject data;

@@ -95,11 +95,14 @@ final class WarpExomeData {
     }
 
     static JsonObject outputs(WarpExomeSource source,Path work,Path products,JsonObject raw,List<String> warnings) throws IOException {
+        return outputs(source.workflow, source.spec.getAsJsonObject("outputs"), work, products, raw, warnings);
+    }
+
+    static JsonObject outputs(String workflow,JsonObject spec,Path work,Path products,JsonObject raw,List<String> warnings) throws IOException {
         var result=new JsonObject();
         var locations=new LinkedHashMap<Path,Path>();
-        var spec=source.spec.getAsJsonObject("outputs");
         for (var f : spec.entrySet()) {
-            String key=source.workflow+"."+f.getKey(),type=f.getValue().getAsString();
+            String key=workflow+"."+f.getKey(),type=f.getValue().getAsString();
             JsonElement value=raw.get(key);
             if (value==null) throw new IOException("Cromwell omitted the declared output "+key);
             result.add(key,publish(work,products,locations,key,type,value,warnings));
