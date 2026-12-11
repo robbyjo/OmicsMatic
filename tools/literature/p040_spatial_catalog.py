@@ -189,7 +189,14 @@ if __name__ == "__main__":
     modes=parser.add_mutually_exclusive_group(required=True)
     for mode in ("plan","apply","check"):
         modes.add_argument("--"+mode,action="store_true")
+    parser.add_argument("--previous-study", help="Previously published P040 science commit when updating a scoped qualification")
     args=parser.parse_args()
     before,after=transition(args.study)
+    if args.previous_study:
+        if not args.apply:
+            parser.error("--previous-study applies only when advancing an existing P040 qualification")
+        _,prior=transition(args.previous_study)
+        require(set(prior)==set(after), "The previous and new publications cover different paths")
+        before=prior
     if not args.plan: update_outputs(ROOT,DATA,SUMS,before,after,args.apply)
     print(json.dumps(dict(study=args.study,counts=totals(),paths=sorted(after))))

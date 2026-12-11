@@ -174,6 +174,9 @@ def verify_original_methods(read, packaged, files):
                "Native marker review covered 15,604 segmented cells across 40 channels. Eight additional scientific "
                "packages have line-linked roles in the authors’ released imaging code. Standalone commands run scuttle phenotype means "
                "and mclust expression mixtures. The other six released-code entries document how the authors used those packages.")
+    if complete_series:
+        scopes["cytomapper"] += " All 417 original notebook rasters matched across the two Figure 1E regions and all 59 Figure 1J regions."
+        summary += " All 417 original image panels matched, including every Figure 1J region."
     return dict(qualified_scopes=scopes, summary=summary,
                 complete_image_series_in_this_commit=complete_series)
 

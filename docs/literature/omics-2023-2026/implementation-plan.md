@@ -2,7 +2,7 @@
 
 250 papers · 615 distinct tool names · 439 validated families (184 native, 255 upstream) · 3,078 article-text uses plus 14 linked released-code uses · 3,092 documented observations · 140 missing article-text labels.
 
-The P040 melanoma analysis recovered all 5,022,876 directed Delaunay edges across 870,277 deposited cells and reproduced all four Figure 1I comparisons to published precision using Welch tests. A reconstruction of Figure 1F gave p = 0.911 for neighborhood 2. The workbook reports 0.000082. Native marker review covered 15,604 segmented cells across 40 channels. Eight additional scientific packages have line-linked roles in the authors’ released imaging code. Standalone commands run scuttle phenotype means and mclust expression mixtures. The other six released-code entries document how the authors used those packages.
+The P040 melanoma analysis recovered all 5,022,876 directed Delaunay edges across 870,277 deposited cells and reproduced all four Figure 1I comparisons to published precision using Welch tests. A reconstruction of Figure 1F gave p = 0.911 for neighborhood 2. The workbook reports 0.000082. Native marker review covered 15,604 segmented cells across 40 channels. Eight additional scientific packages have line-linked roles in the authors’ released imaging code. Standalone commands run scuttle phenotype means and mclust expression mixtures. The other six released-code entries document how the authors used those packages. All 417 original image panels matched, including every Figure 1J region.
 
 **Warnings and required actions**
 
@@ -4507,7 +4507,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | CoverM | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | CTCFBSDB | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | CyTOF software | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
-| cytomapper | 1 | upstream-adapter-validated | Native marker measurement matched independent reductions for 624,160 object-marker records. The packaged original renderer reproduced source-selected composite, phenotype and distance images and the original brush operation on explicit rectangles. Historical manual gate thresholds are unavailable. |
+| cytomapper | 1 | upstream-adapter-validated | Native marker measurement matched independent reductions for 624,160 object-marker records. The packaged original renderer reproduced source-selected composite, phenotype and distance images and the original brush operation on explicit rectangles. Historical manual gate thresholds are unavailable. All 417 original notebook rasters matched across the two Figure 1E regions and all 59 Figure 1J regions. |
 | DAS Tool | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | DeepCell/Mesmer | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | deMULTIplex2 | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |

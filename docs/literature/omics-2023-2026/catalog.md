@@ -2,7 +2,7 @@
 
 250 papers · 615 distinct tool names · 439 validated families (184 native, 255 upstream) · 3,078 article-text uses plus 14 linked released-code uses · 3,092 documented observations · 140 missing article-text labels.
 
-The P040 melanoma analysis recovered all 5,022,876 directed Delaunay edges across 870,277 deposited cells and reproduced all four Figure 1I comparisons to published precision using Welch tests. A reconstruction of Figure 1F gave p = 0.911 for neighborhood 2. The workbook reports 0.000082. Native marker review covered 15,604 segmented cells across 40 channels. Eight additional scientific packages have line-linked roles in the authors’ released imaging code. Standalone commands run scuttle phenotype means and mclust expression mixtures. The other six released-code entries document how the authors used those packages.
+The P040 melanoma analysis recovered all 5,022,876 directed Delaunay edges across 870,277 deposited cells and reproduced all four Figure 1I comparisons to published precision using Welch tests. A reconstruction of Figure 1F gave p = 0.911 for neighborhood 2. The workbook reports 0.000082. Native marker review covered 15,604 segmented cells across 40 channels. Eight additional scientific packages have line-linked roles in the authors’ released imaging code. Standalone commands run scuttle phenotype means and mclust expression mixtures. The other six released-code entries document how the authors used those packages. All 417 original image panels matched, including every Figure 1J region.
 
 **Warnings and required actions**
 
@@ -5010,7 +5010,7 @@ XML SHA-256: `63233a1092cf7fe1c862864ab76af7f4c3ac6c2b5f8005998bc9c35f16eead1d`.
 
 ## P040: PLA2G2D in tumour-draining lymph nodes regulates anti-tumour immunity
 
-[Eight additional methods in the authors’ released code](https://github.com/robbyjo/OmicsMatic/blob/085ae96f9abaa83c5ec7889e0f11ec4257d53578/docs/literature/p040-spatial/COMPANION-TOOLS.md)
+[Eight additional methods in the authors’ released code](https://github.com/robbyjo/OmicsMatic/blob/6e2ab9208145c22ade1d82122e6f870d25957dcf/docs/literature/p040-spatial/COMPANION-TOOLS.md)
 
 Nature · 2026-09-09 · [DOI](https://doi.org/10.1038/s41586-026-10954-1) · [Primary full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/)
 

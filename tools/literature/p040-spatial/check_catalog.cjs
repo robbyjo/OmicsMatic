@@ -4,7 +4,7 @@ const path = require("node:path");
 const {pathToFileURL} = require("node:url");
 const {chromium} = require("playwright");
 
-async function check(executablePath, root, profile) {
+async function check(executablePath, root, profile = "") {
     const read = async file => JSON.parse(await fs.readFile(path.join(root, file), "utf8"));
     const browser = await chromium.launchPersistentContext(profile, {executablePath, headless:true});
     try {
@@ -25,6 +25,11 @@ async function check(executablePath, root, profile) {
         const counts = data.summary.integration_family_counts;
         assert.deepEqual([counts.native,counts.upstream,counts.scoped,data.summary.implementation_status_counts.missing],[184,255,439,140]);
         const paper = data.papers.find(p => p.paper_id === "P040");
+        const scope = await read("docs/literature/p040-spatial/CATALOG-SCOPE.json");
+        if (scope.complete_image_series_in_this_commit) {
+            assert.ok(scope.qualified_scopes.cytomapper.includes("417"));
+            assert.ok((await page.locator("#p040-spatial-notice").innerText()).includes("All 417 original image panels matched"));
+        }
         const source = await read("docs/literature/p040-spatial/STUDY-SOURCES.json");
         for (const id of ["imcrtools","cytomapper"]) {
             const use = paper.tools.find(u => u.tool_id===id);
