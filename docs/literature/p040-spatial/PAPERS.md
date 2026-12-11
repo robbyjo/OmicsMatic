@@ -22,3 +22,13 @@ All four Welch p-values agree with the published rounding. All four equal-varian
 The final packaged Java dyad analysis reproduced all 214 ROI percentages from the deposited annotations. Both sets of percentages produced byte-identical test tables. In six fields selected in the authors’ Figure 1E and Extended Data Figure 1 code, the Java marker review matched independent reductions of all 624,160 cell–marker records across 15,604 segmented objects and all 40 channels. The largest absolute mean difference was below 4 × 10⁻¹⁸ in the stored intensity units. [Figure 1I validation](FIG1I-VALIDATION.json) · [Marker comparison](MARKER-VALIDATION.json)
 
 The cell-annotation notebook is empty at the cited repository revision. The image notebooks provide plot calls, selected ROIs, channels and display settings. This allows a direct comparison of visualization and measurement. Inferring the operators’ historical thresholds or comparing their unreleased sequence of manual decisions would require their saved gates. [Cytomapper operations](CYTOMAPPER.md) · [imcRtools operations](IMCRTOOLS.md)
+
+## Figure 1F neighborhood areas
+
+The released clustering code gave the same numeric cluster assignments in direct R and in the packaged command for all 171,085 cells from 59 stage III paracortex ROIs. Cluster 2 occurred in 34 disease-free and 23 recurrence ROIs. The per-ROI area comparison gave Welch p = 0.911 and pooled Student p = 0.903. The workbook reports p = 0.000082. The original plot’s saved neighborhood object is unavailable. [Fixed-ID cluster comparisons](IMCRTOOLS-FIG1F.json)
+
+The source notebook’s P025 filter on `Patient.ID` leaves the cohort intact. Applying the filter to `ROI.ID` before clustering removes 12,770 cells and five ROIs. In that sensitivity analysis, cluster 2 occurred in 24 disease-free and 20 recurrence ROIs and gave Welch p = 0.691. Both comparisons retain the numeric cluster labels returned by R. The two reconstructed Figure 1E neighborhood overlays reproduced the original renderer on these reconstructed labels across 1,500,000 RGB values. [Cohort sensitivity](IMCRTOOLS-FIG1F.json) · [Overlay comparison](CYTOMAPPER-K10-RECONSTRUCTION.json)
+
+## Methods in the released analysis code
+
+Eight additional packages have line-linked scientific roles in the imaging scripts. These include scuttle for mean marker expression by phenotype and mclust for a two-component model fitted to per-cell marker expression. The article Methods describe an Otsu threshold applied to pixels for signal-to-noise estimation. Preserve that distinction when interpreting the code. [Package roles and source lines](COMPANION-TOOLS.md)

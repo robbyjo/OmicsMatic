@@ -1,0 +1,306 @@
+{
+  "scientific_scope": "Human melanoma tumor-draining lymph node imaging mass cytometry, P040",
+  "paper_doi": "10.1038/s41586-026-10954-1",
+  "cli_family": "imcrtools",
+  "packaged_jar_sha256": "20e0763ead0ce255ffa7cab940aa2c6fd2a8a7a5c601e1ca2437f4f96cb154d5",
+  "package_versions_in_packaged_upstream_comparisons": {
+    "R": "4.5.3",
+    "imcRtools": "1.8.0",
+    "SpatialExperiment": "1.20.0",
+    "SingleCellExperiment": "1.32.0",
+    "S4Vectors": "0.48.1",
+    "BiocParallel": "1.44.0"
+  },
+  "reported_imcRtools_version": "0.1.8",
+  "exact_reported_source_revision": "unresolved",
+  "source_project": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/tree/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d",
+  "source_data": "https://zenodo.org/records/20038486",
+  "input_reference_receipt": "STUDY-REFERENCES.json",
+  "two_published_image_command_statuses": {
+    "distances": {
+      "status": "completed",
+      "exit_code": 0
+    },
+    "dyads": {
+      "status": "completed",
+      "exit_code": 0
+    },
+    "graph": {
+      "status": "completed",
+      "exit_code": 0
+    },
+    "interactions": {
+      "status": "completed",
+      "exit_code": 0
+    },
+    "neighborhoods": {
+      "status": "completed",
+      "exit_code": 0
+    },
+    "neighbors": {
+      "status": "completed",
+      "exit_code": 0
+    }
+  },
+  "two_published_image_direct_original_comparisons": {
+    "status": "PASS",
+    "cells": 5860,
+    "matched_rebuilt_edges": 34482,
+    "deposited_edges": 34482,
+    "rebuilt_edges_also_deposited": 34482,
+    "raw_distance_values_checked": 23440,
+    "dyad_labels_and_bins_checked": 11720,
+    "neighbor_matrix_fields": {
+      "counts.tsv": 105480,
+      "proportions.tsv": 105480
+    },
+    "original_interactions": {
+      "rows": 242,
+      "data_fields": 1694
+    },
+    "original_kmeans": {
+      "assignments": 5860,
+      "centers": {
+        "rows": 10,
+        "data_fields": 180
+      }
+    },
+    "direct_sha256": {
+      "cells.tsv": "1b64834cc27ba629936e05a48d7d92c0f94d837d611118506d35ce9b3eb9357e",
+      "counts.tsv": "fbed18d06462817ed33c9dd761f48ab2d3bf872835a0fa5ec0b3da6c4db9a9d6",
+      "observed-classic.tsv": "a7a1676deb867e01c43d4f107ab88fbf52fa1c46f7e9e7fca84c93ba5205c8ff",
+      "proportions.tsv": "51ed5d89cd71e95b78e3a5016039f6355bfb5ca8803e87a28a8782d3be4c7e3b",
+      "rebuilt-edges.tsv": "c99144fa00900bcb285e90e13b4019dedf4f7a6566568ae85393928c9fc459ad",
+      "stored-edges.tsv": "c99144fa00900bcb285e90e13b4019dedf4f7a6566568ae85393928c9fc459ad",
+      "tested-classic.tsv": "fdf276a2cfbbdd3af19020dcb9c0698de2ada1ac9a9ec9240260069d3cfc7099"
+    },
+    "direct_kmeans_sha256": {
+      "centers.tsv": "72836ca9ad71baaa8dc8a418f5b1cf47589690dd399e4d7eb1b1e8eeca815e0a",
+      "clusters.tsv": "8a8a8362d0e586ef39c47c6ab2ceba860ad35845b652a4b0c5418cab5801d315"
+    },
+    "packaged_sha256": {
+      "graph": {
+        "edges.tsv": "c99144fa00900bcb285e90e13b4019dedf4f7a6566568ae85393928c9fc459ad",
+        "versions.tsv": "e3464e3f00f97d4679b0f20f48b668d40ff11d5f62596e97f07a98e390053503"
+      },
+      "distances": {
+        "distances.tsv": "0bdee3ca05fe15759593058c0b916c6782384c0eebcab9a7fa301689f7581b05"
+      },
+      "dyads": {
+        "dyads.tsv": "aca56f6f39236a94d56180df470dc68ed75d48cdfce1eeca5bbff38d484c5b9c"
+      },
+      "neighbors": {
+        "counts.tsv": "4ea8ee6139d98acaf8523d13f23223af67aedd1e63efc0166712ab1a9c9adf4b",
+        "proportions.tsv": "684fad6a1287f484073b96c76431fc9bcc79ee25468f40bcbdbb9651a678f56e"
+      },
+      "interactions": {
+        "interactions.tsv": "fdf276a2cfbbdd3af19020dcb9c0698de2ada1ac9a9ec9240260069d3cfc7099",
+        "versions.tsv": "e3464e3f00f97d4679b0f20f48b668d40ff11d5f62596e97f07a98e390053503"
+      },
+      "neighborhoods": {
+        "centers.tsv": "72836ca9ad71baaa8dc8a418f5b1cf47589690dd399e4d7eb1b1e8eeca815e0a",
+        "clusters.tsv": "ab224822e7a762562d77513b43dd0398190077e3847efd347c02ec664dde2dc1",
+        "versions.tsv": "e3464e3f00f97d4679b0f20f48b668d40ff11d5f62596e97f07a98e390053503"
+      }
+    }
+  },
+  "full_study_native_independent_comparisons": {
+    "status": "PASS",
+    "cells": 870277,
+    "images": 352,
+    "directed_edges": 5022876,
+    "phenotypes": [
+      "BEC",
+      "Bcell",
+      "CD4_Naive",
+      "CD4_nonNaive",
+      "CD8_Naive",
+      "CD8_nonNaive",
+      "Fibroblasts",
+      "HLADRhi_DC",
+      "HLADRlo_DC",
+      "LEC",
+      "M_CD163",
+      "M_CD169",
+      "M_Phag",
+      "Neutrophil",
+      "Stroma",
+      "Tregs_Naive",
+      "Tregs_nonNaive",
+      "Tumor",
+      "Undefined"
+    ],
+    "raw_neighbor_values": 16535263,
+    "proportion_values": 16535263,
+    "signed_distance_values": 3481108,
+    "dyad_cells": 43864,
+    "missing_dyads_promoted": 1759,
+    "dyad_distance_bins": {
+      "NA": 31553,
+      "(30, Inf]": 542252,
+      "(15,30]": 144121,
+      "(-Inf,0]": 43864,
+      "(0,15]": 108487
+    },
+    "source_sha256": {
+      "cells": "5a21bc4bf78b33518c9715bc2924e2c68079805e39913d1f4a434969e89a1a30",
+      "edges": "96077f445c136af04f805b2810d6d120dd9dcb2a398a518ee3c5cfdec8829c77"
+    },
+    "output_sha256": {
+      "counts.tsv": "0982c6db311d510767cfa66b4a34cf4bccca4f3ecaab17f39a3fff89a568551f",
+      "proportions.tsv": "286286022818af969759208f6bbb5ae33e93014405156de843e951fd5970a394",
+      "distances.tsv": "cf2950628b4e9ca7bfb9f545d1ba7cc285edbb622130b898bf849b9ff80f335e",
+      "dyads.tsv": "0fccfcfdb608722c9d40ba5d8f6a54c4df4a538b1a9ccf48ddfb0006c3b14710"
+    }
+  },
+  "full_study_original_delaunay_graph_comparison": {
+    "status": "compared",
+    "cells": 870277,
+    "images": 352,
+    "deposited": {
+      "unique_directed_edges": 5022876,
+      "duplicate_rows": 0,
+      "edges_over_cutoff": 0,
+      "max_distance": 19.999963702533123,
+      "sha256": "96077f445c136af04f805b2810d6d120dd9dcb2a398a518ee3c5cfdec8829c77"
+    },
+    "regenerated": {
+      "unique_directed_edges": 5022876,
+      "duplicate_rows": 0,
+      "edges_over_cutoff": 0,
+      "max_distance": 19.999963702533123,
+      "sha256": "96077f445c136af04f805b2810d6d120dd9dcb2a398a518ee3c5cfdec8829c77"
+    },
+    "matching": 5022876,
+    "deposited_only": 0,
+    "regenerated_only": 0,
+    "images_with_different_edges": 0
+  },
+  "full_study_deposited_distance_and_dyad_comparisons": {
+    "status": "compared",
+    "source": "Deposited P040 SpatialExperiment colData",
+    "targets": {
+      "Distance_to_CD8": {
+        "cells": 870277,
+        "counts": {
+          "matching_finite": 868213,
+          "matching_missing": 2064
+        },
+        "maximum_absolute_finite_difference": 1.6484591469634324e-12
+      },
+      "Distance_to_CD8_nonNaive": {
+        "cells": 870277,
+        "counts": {
+          "matching_finite": 831479,
+          "matching_missing": 38798
+        },
+        "maximum_absolute_finite_difference": 1.7053025658242404e-12
+      },
+      "Distance_to_CD8_Naive": {
+        "cells": 870277,
+        "counts": {
+          "matching_finite": 866227,
+          "matching_missing": 4050
+        },
+        "maximum_absolute_finite_difference": 1.6484591469634324e-12
+      },
+      "Distance_to_DC": {
+        "cells": 870277,
+        "counts": {
+          "matching_finite": 836718,
+          "matching_missing": 33559
+        },
+        "maximum_absolute_finite_difference": 1.7053025658242404e-12
+      },
+      "Distance_to_MO": {
+        "cells": 870277,
+        "counts": {
+          "matching_finite": 870277
+        },
+        "maximum_absolute_finite_difference": 1.5774048733874224e-12
+      },
+      "Distance_to_Treg": {
+        "cells": 870277,
+        "counts": {
+          "matching_finite": 845589,
+          "matching_missing": 24688
+        },
+        "maximum_absolute_finite_difference": 1.7905676941154525e-12
+      },
+      "Distance_to_Treg_nonNaive": {
+        "cells": 870277,
+        "counts": {
+          "matching_missing": 56149,
+          "matching_finite": 814128
+        },
+        "maximum_absolute_finite_difference": 1.7905676941154525e-12
+      },
+      "Distance_to_Treg_Naive": {
+        "cells": 870277,
+        "counts": {
+          "matching_finite": 783425,
+          "matching_missing": 86852
+        },
+        "maximum_absolute_finite_difference": 1.6768808563938364e-12
+      },
+      "Distance_to_CD4": {
+        "cells": 870277,
+        "counts": {
+          "matching_finite": 849289,
+          "matching_missing": 20988
+        },
+        "maximum_absolute_finite_difference": 1.6200374375330284e-12
+      },
+      "Distance_to_CD4_nonNaive": {
+        "cells": 870277,
+        "counts": {
+          "matching_missing": 49156,
+          "matching_finite": 821121
+        },
+        "maximum_absolute_finite_difference": 1.6200374375330284e-12
+      },
+      "Distance_to_CD4_Naive": {
+        "cells": 870277,
+        "counts": {
+          "matching_finite": 849289,
+          "matching_missing": 20988
+        },
+        "maximum_absolute_finite_difference": 1.5631940186722204e-12
+      },
+      "Distance_to_DC_CD8_dyad": {
+        "cells": 870277,
+        "counts": {
+          "matching_missing": 31553,
+          "matching_finite": 838724
+        },
+        "maximum_absolute_finite_difference": 1.7053025658242404e-12
+      },
+      "CD8_DC_dyad": {
+        "cells": 870277,
+        "counts": {
+          "matching": 870277
+        },
+        "maximum_absolute_finite_difference": null
+      },
+      "Distance_to_CD8_DC_dyad_binned": {
+        "cells": 870277,
+        "counts": {
+          "matching": 870277
+        },
+        "maximum_absolute_finite_difference": null
+      }
+    }
+  },
+  "deposited_cell_field_comparisons": 12183878,
+  "deposited_fields_with_differences": {},
+  "signed_distance_numerical_tolerance": {
+    "relative": 1e-10,
+    "absolute": 1e-08
+  },
+  "figure_1f": {
+    "packaged_vs_direct_agreement": "PASS",
+    "published_literal_NB2_contrast": "not reproduced",
+    "receipt": "IMCRTOOLS-FIG1F.json"
+  },
+  "private_scientific_output_receipt": "IMCRTOOLS-STUDY-ARCHIVE.json"
+}

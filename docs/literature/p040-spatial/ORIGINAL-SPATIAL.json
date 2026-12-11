@@ -1,0 +1,170 @@
+{
+  "status": "PASS",
+  "cross_version_permutations": {
+    "1.16.0": {
+      "differing_rows_by_shared_column": {
+        "ct": 0,
+        "from_label": 0,
+        "group_by": 0,
+        "interaction": 0,
+        "p": 0,
+        "p_gt": 0,
+        "p_lt": 0,
+        "sig": 0,
+        "sigval": 0,
+        "to_label": 0
+      },
+      "additional_columns": [
+        "zscore"
+      ]
+    }
+  },
+  "source_fields": [
+    "P007_9",
+    "P016_8"
+  ],
+  "deposited_sha256": "1f84d4e8d194ec4d6bf289ab57b529b9d2d05c06dbd2ee1962e0204a50178fbd",
+  "cases": [
+    {
+      "version": "1.8.0",
+      "distance_function": "minDistToCells",
+      "roi_cells": {
+        "P007_9": 2944,
+        "P016_8": 2916
+      },
+      "matched_directed_delaunay_edges": 34482,
+      "matched_neighborhood_counts": 105480,
+      "matched_neighborhood_proportions": 105480,
+      "coordinate_and_deposited_distance_comparisons": 17580,
+      "matched_dyad_membership_and_bin_rows": 5860,
+      "matched_classic_mean_rows": 242,
+      "direction_counts": {
+        "TRUE": 57,
+        "FALSE": 124,
+        "NA": 61
+      },
+      "significance_scores": {
+        "1": 17,
+        "-1": 42,
+        "0": 122,
+        "NA": 61
+      },
+      "permutations": 1000,
+      "rng": 221029,
+      "files_sha256": {
+        "cells.tsv": "1b64834cc27ba629936e05a48d7d92c0f94d837d611118506d35ce9b3eb9357e",
+        "counts.tsv": "fbed18d06462817ed33c9dd761f48ab2d3bf872835a0fa5ec0b3da6c4db9a9d6",
+        "observed-classic.tsv": "a7a1676deb867e01c43d4f107ab88fbf52fa1c46f7e9e7fca84c93ba5205c8ff",
+        "proportions.tsv": "51ed5d89cd71e95b78e3a5016039f6355bfb5ca8803e87a28a8782d3be4c7e3b",
+        "rebuilt-edges.tsv": "c99144fa00900bcb285e90e13b4019dedf4f7a6566568ae85393928c9fc459ad",
+        "stored-edges.tsv": "c99144fa00900bcb285e90e13b4019dedf4f7a6566568ae85393928c9fc459ad",
+        "tested-classic.tsv": "fdf276a2cfbbdd3af19020dcb9c0698de2ada1ac9a9ec9240260069d3cfc7099"
+      }
+    },
+    {
+      "version": "1.16.0",
+      "distance_function": "distToCells",
+      "roi_cells": {
+        "P007_9": 2944,
+        "P016_8": 2916
+      },
+      "matched_directed_delaunay_edges": 34482,
+      "matched_neighborhood_counts": 105480,
+      "matched_neighborhood_proportions": 105480,
+      "coordinate_and_deposited_distance_comparisons": 17580,
+      "matched_dyad_membership_and_bin_rows": 5860,
+      "matched_classic_mean_rows": 242,
+      "direction_counts": {
+        "TRUE": 57,
+        "FALSE": 124,
+        "NA": 61
+      },
+      "significance_scores": {
+        "1": 17,
+        "-1": 42,
+        "0": 122,
+        "NA": 61
+      },
+      "permutations": 1000,
+      "rng": 221029,
+      "files_sha256": {
+        "cells.tsv": "1b64834cc27ba629936e05a48d7d92c0f94d837d611118506d35ce9b3eb9357e",
+        "counts.tsv": "fbed18d06462817ed33c9dd761f48ab2d3bf872835a0fa5ec0b3da6c4db9a9d6",
+        "observed-classic.tsv": "a7a1676deb867e01c43d4f107ab88fbf52fa1c46f7e9e7fca84c93ba5205c8ff",
+        "proportions.tsv": "51ed5d89cd71e95b78e3a5016039f6355bfb5ca8803e87a28a8782d3be4c7e3b",
+        "rebuilt-edges.tsv": "c99144fa00900bcb285e90e13b4019dedf4f7a6566568ae85393928c9fc459ad",
+        "stored-edges.tsv": "c99144fa00900bcb285e90e13b4019dedf4f7a6566568ae85393928c9fc459ad",
+        "tested-classic.tsv": "f65bfecfab204b04d398c9f87856317e719a5a83772cf1118909cd99da8c6cfc"
+      }
+    }
+  ],
+  "confirmed_upstream_exit_codes": {
+    "1.8.0": 0,
+    "1.16.0": 0
+  },
+  "original_control_sha256": "c4feefefd7af5949e5fd464f50cc3f98cfacbbb45320917e13c3cc1d449ef3ef",
+  "source_cell_subset_sha256": "0c8f9a86eeba6927b93030d95401d2d8cabb6e030e44a4332ec3372f4027dd0b",
+  "original_input_spe_sha256": "e3bf8fc5d27a3c3c9bfebe4657ba14b5049bc9e84e2692fc5f001e73d7473bb6",
+  "original_comparator_sha256": "95a130bb6a585732acc6505a11aacd0bf58a78c2e41c7fe9dd969031733d9ea4",
+  "deposited_extractor_sha256": "cdc028ce274dcba498acb57439d8df7953f2283a13e5aa277c0c7d49c94dcdfd",
+  "runs": [
+    {
+      "scope": "Two Figure 1E fields with source-deposited annotations and graph",
+      "original_input": "user-selected-rois.rds",
+      "samples": [
+        "P007_9",
+        "P016_8"
+      ],
+      "cells": 5860,
+      "stored_edges": 34482,
+      "rebuilt_edges": 34482,
+      "permutations": 1000,
+      "permutation_rng_seed": 221029,
+      "r_version": "R version 4.5.3 (2026-03-11)",
+      "distance_api": "minDistToCells",
+      "versions": {
+        "imcRtools": "1.8.0",
+        "cytomapper": "1.22.0",
+        "SpatialExperiment": "1.20.0",
+        "RTriangle": "1.6.0.15",
+        "igraph": "2.3.4",
+        "data.table": "1.18.6.1",
+        "BiocParallel": "1.44.0",
+        "SingleCellExperiment": "1.32.0",
+        "EBImage": "4.52.0",
+        "MatrixGenerics": "1.22.0",
+        "distances": "0.1.13"
+      },
+      "interaction_rows": 242
+    },
+    {
+      "scope": "Two Figure 1E fields with source-deposited annotations and graph",
+      "original_input": "user-selected-rois.rds",
+      "samples": [
+        "P007_9",
+        "P016_8"
+      ],
+      "cells": 5860,
+      "stored_edges": 34482,
+      "rebuilt_edges": 34482,
+      "permutations": 1000,
+      "permutation_rng_seed": 221029,
+      "r_version": "R version 4.5.3 (2026-03-11)",
+      "distance_api": "distToCells",
+      "versions": {
+        "imcRtools": "1.16.0",
+        "cytomapper": "1.22.0",
+        "SpatialExperiment": "1.20.0",
+        "RTriangle": "1.6.0.15",
+        "igraph": "2.3.4",
+        "data.table": "1.18.6.1",
+        "BiocParallel": "1.44.0",
+        "SingleCellExperiment": "1.32.0",
+        "EBImage": "4.52.0",
+        "MatrixGenerics": "1.22.0",
+        "distances": "0.1.13"
+      },
+      "interaction_rows": 242
+    }
+  ]
+}
