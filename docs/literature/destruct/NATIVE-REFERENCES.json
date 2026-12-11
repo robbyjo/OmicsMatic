@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "original_source": "https://mondriantestdata.s3.amazonaws.com/breakpoint_calling_testdata.tar.gz",
+  "documented_by": "https://github.com/mondrian-scwgs/mondrian/blob/9f028c789c460e6b79c74765acee050629832d7a/docs/quickstart/breakpoint_calling.md",
+  "scope": "Official Mondrian test fixture. Chromosomes 20 and 21, tumour and normal library labels; the source read-comment strings resemble a read simulator. Refer to P011 study inputs for actual patient-derived cell-line validation.",
+  "gcs": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/destruct/mondrian/05034a61525bee60/breakpoint_calling_testdata.tar.gz",
+    "generation": "1797013359633704",
+    "crc32c": "Ri8mFw==",
+    "md5": "Tkh30egVLVhLROwv4ZOWtA==",
+    "bytes": 29100958,
+    "sha256": "05034a61525bee60ec050b67308900285e4a77648815f30e3db09c148a393a26",
+    "full_generation_readback": true
+  },
+  "members": {
+    "breakpoint_testdata/SA123_breakpoint_read_table.csv": {
+      "bytes": 5281378,
+      "sha256": "0af3ada28aec1bfa46a3d75b80b66cb457c9746cb138b5894f516d87fabc59e3"
+    },
+    "breakpoint_testdata/normal.bam.bai": {
+      "bytes": 7968,
+      "sha256": "4ea032cd23df476cf4b91f02e68c44edf1aa53cfdeafda57597d3a80f6c41ca1"
+    },
+    "breakpoint_testdata/medium.bam": {
+      "bytes": 22111792,
+      "sha256": "334b6273996e1184de95ac8c968da32ad1406892dcf58cdcbf1c7b2a7fe77f40"
+    },
+    "breakpoint_testdata/SA123_breakpoint_library_table.csv": {
+      "bytes": 5089,
+      "sha256": "2a268ea657dbbeb01253a4d21648188fddde617afabdcd2845c14642a58959b7"
+    },
+    "breakpoint_testdata/SA123.svaba.somatic.sv.vcf.gz": {
+      "bytes": 3363,
+      "sha256": "e2ba922a74c563d85dc475a42198f021e0119723bc1205917eff7c2428e158a5"
+    },
+    "breakpoint_testdata/metadata.yaml": {
+      "bytes": 1235,
+      "sha256": "7682918898568c04e225540d69df1dc4408685adaf1039fe736562ea80afd019"
+    },
+    "breakpoint_testdata/SA123_lumpy.vcf": {
+      "bytes": 7213,
+      "sha256": "847babcfc2da353302e4585190c26cb6b169d598547bc93d30f78bcc1d7131a8"
+    },
+    "breakpoint_testdata/SA123_gridss.vcf.gz": {
+      "bytes": 88794,
+      "sha256": "cdb811b76af5097fe8bc34c562b0551979d153dd8e959c7f036759da14e53b67"
+    },
+    "breakpoint_testdata/medium.bam.bai": {
+      "bytes": 15296,
+      "sha256": "29d7aefd2c482e0245d53e759e5371d37b1015d86a9c612c4a083b95888cb76c"
+    },
+    "breakpoint_testdata/SA123_breakpoint_table.csv": {
+      "bytes": 201345,
+      "sha256": "fe1c65ac74235f2219f31146cc323900ac1e2b66fa78ada54c3e3b375b1cfe9b"
+    },
+    "breakpoint_testdata/normal.bam": {
+      "bytes": 5349545,
+      "sha256": "2abe67bf4ed3ce1803a317e161520dfb9ce7f1d5a5653547cb2dad6d99b43136"
+    }
+  },
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/destruct/mondrian/05034a61525bee60/breakpoint_calling_testdata.tar.gz#1797013359633704",
+    "breakpoint_calling_testdata.tar.gz"
+  ]
+}

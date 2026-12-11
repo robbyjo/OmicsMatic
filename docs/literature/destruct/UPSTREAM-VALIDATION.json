@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "jar_sha256": "4c125c96eec8fbcf211ad6d2860860fe54b7475dace4fcc669aacb74c41b5037",
+  "exit_code": 0,
+  "original_study_bams_recalled": false,
+  "reference_scope": "Original GRCh37-lite chromosomes 20, 21 and 22. All mapped benchmark reads are on chromosome 20.",
+  "fixture": "Mondrian public two-library software benchmark, simulated reads aligned to the human reference",
+  "original_version": "0.4.22+3.gfb57c62",
+  "pypeliner_version": "0.5.18",
+  "ordered_libraries": [
+    "tumour",
+    "normal"
+  ],
+  "original_container_digest": "sha256:7af3525a764e25b36e6378cffd940b398f7f8b3286271b2437feb5a3f96f7cff",
+  "manifest_counts": {
+    "predictions": 313,
+    "library_rows": 314,
+    "read_end_rows": 8152,
+    "upstream_exit_code": 0,
+    "upstream_warning_lines": 0
+  },
+  "analysis_status": {
+    "status": "completed",
+    "exit_code": 0
+  },
+  "comparison": {
+    "packaged_vs_direct": {
+      "left_sha256": {
+        "breakpoints": "3fa3f96781e7ee8f05ffb7f940db85514e2772b883fa29a34235763498e485a8",
+        "libraries": "2a268ea657dbbeb01253a4d21648188fddde617afabdcd2845c14642a58959b7",
+        "reads": "fdbd7f0a1156208bb98ecca48b9bbba5a60e031deca9705f161ce1362c1f8a69"
+      },
+      "right_sha256": {
+        "breakpoints": "3fa3f96781e7ee8f05ffb7f940db85514e2772b883fa29a34235763498e485a8",
+        "libraries": "2a268ea657dbbeb01253a4d21648188fddde617afabdcd2845c14642a58959b7",
+        "reads": "fdbd7f0a1156208bb98ecca48b9bbba5a60e031deca9705f161ce1362c1f8a69"
+      },
+      "oriented_breakends": {
+        "left": 313,
+        "right": 313,
+        "identical": 313,
+        "left_only": 0,
+        "right_only": 0
+      },
+      "complete_rows_by_oriented_breakends": {
+        "breakpoints": {
+          "left": 313,
+          "right": 313,
+          "identical": 313,
+          "left_only": 0,
+          "right_only": 0
+        },
+        "libraries": {
+          "left": 314,
+          "right": 314,
+          "identical": 314,
+          "left_only": 0,
+          "right_only": 0
+        },
+        "reads": {
+          "left": 8152,
+          "right": 8152,
+          "identical": 8152,
+          "left_only": 0,
+          "right_only": 0
+        }
+      },
+      "left_orphan_read_ends": {},
+      "right_orphan_read_ends": {}
+    },
+    "direct_vs_deposited": {
+      "left_sha256": {
+        "breakpoints": "3fa3f96781e7ee8f05ffb7f940db85514e2772b883fa29a34235763498e485a8",
+        "libraries": "2a268ea657dbbeb01253a4d21648188fddde617afabdcd2845c14642a58959b7",
+        "reads": "fdbd7f0a1156208bb98ecca48b9bbba5a60e031deca9705f161ce1362c1f8a69"
+      },
+      "right_sha256": {
+        "breakpoints": "fe1c65ac74235f2219f31146cc323900ac1e2b66fa78ada54c3e3b375b1cfe9b",
+        "libraries": "2a268ea657dbbeb01253a4d21648188fddde617afabdcd2845c14642a58959b7",
+        "reads": "0af3ada28aec1bfa46a3d75b80b66cb457c9746cb138b5894f516d87fabc59e3"
+      },
+      "oriented_breakends": {
+        "left": 313,
+        "right": 313,
+        "identical": 313,
+        "left_only": 0,
+        "right_only": 0
+      },
+      "complete_rows_by_oriented_breakends": {
+        "breakpoints": {
+          "left": 313,
+          "right": 313,
+          "identical": 0,
+          "left_only": 313,
+          "right_only": 313
+        },
+        "libraries": {
+          "left": 314,
+          "right": 314,
+          "identical": 314,
+          "left_only": 0,
+          "right_only": 0
+        },
+        "reads": {
+          "left": 8152,
+          "right": 8152,
+          "identical": 32,
+          "left_only": 8120,
+          "right_only": 8120
+        }
+      },
+      "left_orphan_read_ends": {},
+      "right_orphan_read_ends": {}
+    }
+  },
+  "comparison_file_sha256": "0774557877762f3a83f21cb46236f23fe7b6cd70a3808ddd62c989000856f149",
+  "inputs_sha256": {
+    "normal.bam": "2abe67bf4ed3ce1803a317e161520dfb9ce7f1d5a5653547cb2dad6d99b43136",
+    "medium.bam": "334b6273996e1184de95ac8c968da32ad1406892dcf58cdcbf1c7b2a7fe77f40"
+  },
+  "config_sha256": "9322ee3f07195781e0a933f4163d5b992a23282f409e8c2e6cfeddd553799e67",
+  "outputs_sha256": {
+    "breakpoints.tsv": "3fa3f96781e7ee8f05ffb7f940db85514e2772b883fa29a34235763498e485a8",
+    "libraries.tsv": "2a268ea657dbbeb01253a4d21648188fddde617afabdcd2845c14642a58959b7",
+    "reads.tsv": "fdbd7f0a1156208bb98ecca48b9bbba5a60e031deca9705f161ce1362c1f8a69"
+  }
+}

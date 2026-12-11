@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "adapter": "tools/literature/destruct/run_study_figures.py",
+  "adapter_sha256": "384d32d0aa46a567b506b6037054a3176b34da0a9ed4e5a1e56a8871a82f6443",
+  "checked_cases": [
+    {
+      "check": "pinned author replay",
+      "exit_code": 0,
+      "message": "PASS. Seven author figures produced and six SVG measurements verified. See comparison.json and WARNINGS.md.",
+      "seconds": 77.1
+    },
+    {
+      "check": "missing packages or version",
+      "exit_code": 3,
+      "message": "SKIP3. Use Python 3.9.19 and install the authors\u2019 exact package versions. python expected 3.9.19, found 3.15.2. numpy expected 1.26.4, found missing. pandas expected 2.1.4, found missing. matplotlib expected 3.9.4, found missing. seaborn expected 0.13.2, found missing. pyranges expected 0.0.129, found missing. tqdm expected 4.66.2, found missing. scipy expected 1.13.1, found missing. pypalettes expected 0.1.4, found missing. statannotations expected 0.7.2, found missing. Run again with a fresh output directory.",
+      "seconds": 0.4
+    },
+    {
+      "check": "incorrect archive checksum",
+      "exit_code": 2,
+      "message": "FAIL2. Use the original Zenodo archive with SHA-256 dcf08127ed4a124988d8fd6a78da53bd8ecacdc5f524926f2e8a03030bf2ebcd.",
+      "seconds": 0.3
+    },
+    {
+      "check": "absent archive",
+      "exit_code": 3,
+      "message": "SKIP3. Restore mmej-ecdna.tar.gz from Zenodo or its pinned source in STUDY-REFERENCES.json.",
+      "seconds": 0.3
+    },
+    {
+      "check": "existing output",
+      "exit_code": 2,
+      "message": "FAIL2. Choose a fresh output directory. [WinError 183] Cannot create a file when that file already exists: 'D:\\\\projects\\\\JLinAlg\\\\build\\\\destruct-study-20261211\\\\adapter-pass'",
+      "seconds": 0.3
+    }
+  ],
+  "fresh_output_required": true,
+  "unmodified_author_inputs_sha256": {
+    "data/10kb_bin_info.csv": "577dfbaaeae629b7d6a7268f9b875c191bd5bc58b94cbcd552717ac6bbb2b6a6",
+    "data/TA_repeats_hg19.bed": "5e7c969f578d9c4baaa98efd04f61537159c410fde3d716ab7b20bedb4a26835",
+    "data/COLO320DM-destruct-reads-cells.csv.gz": "b3fe7225f1fe6077bc2591391e2b575ddebabb89e8cc9ae8c7f9deafaebeee21",
+    "data/COLO320DM__destruct_breakpoints.tsv": "12e51ba0a5ea684090abaa63e157238715da6078eefeafc7f6db0d0ca1ff235e",
+    "scripts/make_figures.py": "abb9ab0af233a5090410f224a9416932f6c569ab3f85ba656e73f5a3ce3d5566"
+  },
+  "archive_sha256": "dcf08127ed4a124988d8fd6a78da53bd8ecacdc5f524926f2e8a03030bf2ebcd",
+  "environment": {
+    "python": "3.9.19",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "matplotlib": "3.9.4",
+    "seaborn": "0.13.2",
+    "pyranges": "0.0.129",
+    "tqdm": "4.66.2",
+    "scipy": "1.13.1",
+    "pypalettes": "0.1.4",
+    "statannotations": "0.7.2"
+  },
+  "matched_svg_quantities": {
+    "deletions_fragile_overlap.svg": {
+      "totals": [
+        83,
+        55,
+        22,
+        30
+      ],
+      "highlighted": [
+        15,
+        14,
+        21,
+        24
+      ],
+      "annotations": [
+        "ns",
+        "****",
+        "***"
+      ]
+    },
+    "num_duplications.svg": {
+      "totals": [
+        4,
+        2,
+        49,
+        11
+      ],
+      "highlighted": [
+        2,
+        0,
+        11,
+        1
+      ]
+    },
+    "deletion_locations.svg": [
+      83,
+      55,
+      22,
+      30
+    ],
+    "smalldup_locations.svg": [
+      4,
+      2,
+      49,
+      11
+    ],
+    "sizes_by_type_nodots.svg": {
+      "deletion": [
+        111,
+        71,
+        23,
+        31
+      ],
+      "duplication": [
+        23,
+        24,
+        85,
+        34
+      ],
+      "inversion": [
+        181,
+        136,
+        179,
+        225
+      ]
+    },
+    "sizes_by_chrom_nodots.svg": {
+      "deletion": {
+        "6": [
+          15,
+          7,
+          0,
+          0
+        ],
+        "8": [
+          84,
+          56,
+          22,
+          30
+        ],
+        "13": [
+          12,
+          8,
+          1,
+          1
+        ]
+      },
+      "duplication": {
+        "6": [
+          1,
+          0,
+          4,
+          0
+        ],
+        "8": [
+          22,
+          24,
+          78,
+          32
+        ],
+        "13": [
+          0,
+          0,
+          3,
+          2
+        ]
+      }
+    }
+  },
+  "products_sha256": {
+    "deletions_fragile_overlap.svg": "47f65e95ffa67195b7a6f2e92fee7a875cbcc995f16ad0c6fd46d65e89ab82db",
+    "deletion_locations.svg": "08aff6b1436175679cefccd8b25dc137cfa039356a5752a0a26a8d0340dad312",
+    "num_duplications.pdf": "5b68c9e72533a1376bc89ed1e8bff3f2b7eeb3b93e45e37a6fcf4aa769fd5f1f",
+    "num_duplications.svg": "443f2f9ae2c57dc166e58587ffcc09ebc047ca0200c032f67fbda3d1912de781",
+    "sizes_by_chrom_nodots.svg": "d50c074739e96cadf5db074bef4352c78ee49721f107447ff29f69770c6c65a6",
+    "sizes_by_type_nodots.svg": "eec5ac96a68725cd648dc77453a9b1d15bf13f90d5ea60dd576bf2f93f8d3f03",
+    "smalldup_locations.svg": "7d06a87b566ca772db4e4cc5e0e0162989ff831ac52646bd518a4545408f0542"
+  },
+  "exit_codes": {
+    "completed": 0,
+    "missing_environment": 3,
+    "invalid_archive": 2,
+    "absent_archive": 3,
+    "existing_output": 2
+  },
+  "matched_svg_files": 6,
+  "figure_products": 7,
+  "author_script_sha256": "abb9ab0af233a5090410f224a9416932f6c569ab3f85ba656e73f5a3ce3d5566",
+  "verifier_sha256": "255c07631300d8cfb31bb19a12c86975f6193db7851e227bc246484147343c0a",
+  "counts_reader_sha256": "d3da3d5d9b9d1d3d62ca76f17111762101fb0b18bf37978371d2b749f354305f"
+}

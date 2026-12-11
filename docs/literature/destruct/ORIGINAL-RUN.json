@@ -1,0 +1,344 @@
+{
+  "original_image": "quay.io/mondrianscwgs/breakpoint_calling@sha256:7af3525a764e25b36e6378cffd940b398f7f8b3286271b2437feb5a3f96f7cff",
+  "image_tag": "v0.1.6",
+  "destruct_reported_version": "0.4.22+3.gfb57c62",
+  "pypeliner_reported_version": "0.5.18",
+  "python_source_commit": "fb57c62ba572af744f4f464581d20e85b3075907",
+  "original_help_exit_code": 0,
+  "source_binaries": [
+    {
+      "file": "/opt/conda/bin/destruct",
+      "bytes": 220,
+      "sha256": "637501289342f2bf6399349c9ae33b816e0d357e594b71f62f2a3d822e9166d6"
+    },
+    {
+      "file": "/opt/conda/bin/destruct_aligntrue",
+      "bytes": 3978592,
+      "sha256": "f2af4485dd81933c0327317a4e492c217bb290c715e1d2adbb6e093797effe79"
+    },
+    {
+      "file": "/opt/conda/bin/destruct_bamdiscordantfastq",
+      "bytes": 10684864,
+      "sha256": "0dcd8c130ad6d9338a699def6ae09ea9fa08e81c78488de10aff059cd1424be5"
+    },
+    {
+      "file": "/opt/conda/bin/destruct_mclustermatepairs",
+      "bytes": 4677208,
+      "sha256": "ea122c782884fd4bfc6e5e80615434a2bd7549acb2a7de8cfde7306b521ed3fb"
+    },
+    {
+      "file": "/opt/conda/bin/destruct_setcover",
+      "bytes": 1794424,
+      "sha256": "199b1ef245fbade38433a02298a3c24d6b4714c993fc0c3b611d83b770a29592"
+    },
+    {
+      "file": "/opt/conda/bin/destruct_realign2",
+      "bytes": 4827568,
+      "sha256": "d44599668510f91d34e0213c68da563d16c7ffbccd7aa6ee9d6318b35e8d4ee3"
+    },
+    {
+      "file": "/opt/conda/bin/destruct_realigntobreaks2",
+      "bytes": 3702904,
+      "sha256": "4a0299c0c9598cc0cda419850fe5d974d6f35dec534d2de889a4f63e75b1ed0d"
+    },
+    {
+      "file": "/opt/conda/bin/bowtie-align-s",
+      "bytes": 651160,
+      "sha256": "470973506854e50f9b8f4578a49d0b7f1c7fcb3ba246acf51efbaa708d62c830"
+    },
+    {
+      "file": "/opt/conda/bin/pypeliner_delegate",
+      "bytes": 418,
+      "sha256": "ea17ba58d63058474f0964f8ada59f54c7b8cf93b6cd846b86fdbc310d03efdc"
+    }
+  ],
+  "actual_reference_contigs": [
+    "20\t63025520\t77\t60\t61",
+    "21\t48129895\t64076100\t60\t61",
+    "22\t51304566\t113008237\t60\t61"
+  ],
+  "source_bam_inputs": {
+    "tumour": "inputs/medium.bam",
+    "normal": "inputs/normal.bam"
+  },
+  "partition_change": "The default chromosome list creates 277 bins with itertools.combinations_with_replacement and one catch-all. The three-chromosome fixture instead used the exact reference dictionary with six pairs and the same catch-all. No upstream source or scientific cutoff was modified.",
+  "full_direct_argv": [
+    "/tmp/omicsmatic-destruct-runtime-20261211/native-entry/destruct",
+    "run",
+    "/tmp/omicsmatic-destruct-runtime-20261211/reference",
+    "/tmp/omicsmatic-destruct-runtime-20261211/direct-native/breakpoints.tsv",
+    "/tmp/omicsmatic-destruct-runtime-20261211/direct-native/libraries.tsv",
+    "/tmp/omicsmatic-destruct-runtime-20261211/direct-native/reads.tsv",
+    "--bam_files",
+    "/tmp/omicsmatic-destruct-runtime-20261211/inputs/medium.bam",
+    "/tmp/omicsmatic-destruct-runtime-20261211/inputs/normal.bam",
+    "--lib_ids",
+    "tumour",
+    "normal",
+    "--tmpdir",
+    "/tmp/omicsmatic-destruct-runtime-20261211/direct-native/tmp",
+    "--pipelinedir",
+    "/tmp/omicsmatic-destruct-runtime-20261211/direct-native/pipeline",
+    "--submit",
+    "local",
+    "--config",
+    "/tmp/omicsmatic-destruct-runtime-20261211/chromosomes-20-22.config.py",
+    "--loglevel",
+    "DEBUG",
+    "--maxjobs",
+    "1"
+  ],
+  "full_direct_config": [
+    "genome_fasta = '/tmp/omicsmatic-destruct-runtime-20261211/reference/GRCh37-lite.fa'",
+    "genome_fai = '/tmp/omicsmatic-destruct-runtime-20261211/reference/GRCh37-lite.fa.fai'",
+    "gtf_filename = '/tmp/omicsmatic-destruct-runtime-20261211/reference/GRCh37-lite.gtf'",
+    "chromosomes = ['20', '21', '22']"
+  ],
+  "completed_job_messages": 60,
+  "last_completed_jobs": [
+    "/destruct_fastq/select_clusters",
+    "/destruct_fastq/select_predictions",
+    "/destruct_fastq/tabulate",
+    "/destruct_fastq/tabreads",
+    "/destruct_fastq/sortreads"
+  ],
+  "pypeliner_failure_markers": [],
+  "normal_end_of_log": "log file: /tmp/omicsmatic-destruct-runtime-20261211/direct-native/pipeline/log/20261211-183437/pipeline.log",
+  "wall_clock_bounds_utc": {
+    "first_timestamp": "2026-12-11 18:34:37,697",
+    "last_timestamp": "2026-12-11 18:39:19,995"
+  },
+  "direct_log_bytes": 143448,
+  "direct_log_sha256": "219fbbc5aac73db8c712a73dc93969dbaf368cf00f2b650a0fb18bb4e1b7534d",
+  "comparison": {
+    "breakpoints": {
+      "original": {
+        "rows": 313,
+        "columns": [
+          "prediction_id",
+          "chromosome_1",
+          "strand_1",
+          "position_1",
+          "chromosome_2",
+          "strand_2",
+          "position_2",
+          "homology",
+          "num_split",
+          "inserted",
+          "mate_score",
+          "log_likelihood",
+          "log_cdf",
+          "template_length_1",
+          "template_length_2",
+          "template_length_min",
+          "num_reads",
+          "num_unique_reads",
+          "type",
+          "num_inserted",
+          "sequence",
+          "gene_id_1",
+          "gene_name_1",
+          "gene_location_1",
+          "gene_id_2",
+          "gene_name_2",
+          "gene_location_2",
+          "dgv_ids"
+        ],
+        "width": 28,
+        "bytes": 201317,
+        "sha256": "3fa3f96781e7ee8f05ffb7f940db85514e2772b883fa29a34235763498e485a8",
+        "types": {
+          "deletion": 52,
+          "duplication": 44,
+          "inversion": 100,
+          "translocation": 117
+        }
+      },
+      "deposited": {
+        "rows": 313,
+        "columns": [
+          "prediction_id",
+          "chromosome_1",
+          "strand_1",
+          "position_1",
+          "chromosome_2",
+          "strand_2",
+          "position_2",
+          "homology",
+          "num_split",
+          "inserted",
+          "mate_score",
+          "log_likelihood",
+          "log_cdf",
+          "template_length_1",
+          "template_length_2",
+          "template_length_min",
+          "num_reads",
+          "num_unique_reads",
+          "type",
+          "num_inserted",
+          "sequence",
+          "gene_id_1",
+          "gene_name_1",
+          "gene_location_1",
+          "gene_id_2",
+          "gene_name_2",
+          "gene_location_2",
+          "dgv_ids"
+        ],
+        "width": 28,
+        "bytes": 201345,
+        "sha256": "fe1c65ac74235f2219f31146cc323900ac1e2b66fa78ada54c3e3b375b1cfe9b",
+        "types": {
+          "deletion": 52,
+          "duplication": 44,
+          "inversion": 100,
+          "translocation": 117
+        }
+      },
+      "same_rows_in_order": false,
+      "shared_exact_rows_counting_multiplicities": 0,
+      "by_ordered_breakend_pair": {
+        "shared_keys": 313,
+        "original_only_keys": 0,
+        "deposited_only_keys": 0,
+        "identical_rows_on_shared_keys": 0,
+        "changed_fields_on_shared_keys": {
+          "mate_score": 5,
+          "log_likelihood": 310,
+          "log_cdf": 312
+        }
+      },
+      "paired_score_differences": {
+        "mate_score": {
+          "compared": 313,
+          "maximum_absolute_difference": 8.326672684688674e-17,
+          "numerically_different": 5
+        },
+        "log_likelihood": {
+          "compared": 313,
+          "maximum_absolute_difference": 5.329070518200751e-15,
+          "numerically_different": 310
+        },
+        "log_cdf": {
+          "compared": 313,
+          "maximum_absolute_difference": 5.329070518200751e-15,
+          "numerically_different": 312
+        }
+      }
+    },
+    "libraries": {
+      "original": {
+        "rows": 314,
+        "columns": [
+          "prediction_id",
+          "num_reads",
+          "num_unique_reads",
+          "library"
+        ],
+        "width": 4,
+        "bytes": 5089,
+        "sha256": "2a268ea657dbbeb01253a4d21648188fddde617afabdcd2845c14642a58959b7",
+        "library_rows": {
+          "normal": 1,
+          "tumour": 313
+        }
+      },
+      "deposited": {
+        "rows": 314,
+        "columns": [
+          "prediction_id",
+          "num_reads",
+          "num_unique_reads",
+          "library"
+        ],
+        "width": 4,
+        "bytes": 5089,
+        "sha256": "2a268ea657dbbeb01253a4d21648188fddde617afabdcd2845c14642a58959b7",
+        "library_rows": {
+          "normal": 1,
+          "tumour": 313
+        }
+      },
+      "same_rows_in_order": true,
+      "shared_exact_rows_counting_multiplicities": 314,
+      "by_prediction_and_library": {
+        "shared_keys": 314,
+        "original_only_keys": 0,
+        "deposited_only_keys": 0,
+        "identical_rows_on_shared_keys": 314,
+        "changed_fields_on_shared_keys": {}
+      }
+    },
+    "reads": {
+      "original": {
+        "rows": 8152,
+        "columns": [],
+        "width": 8,
+        "bytes": 5354458,
+        "sha256": "fdbd7f0a1156208bb98ecca48b9bbba5a60e031deca9705f161ce1362c1f8a69",
+        "numeric_library_rows": {
+          "0": 32,
+          "1": 8120
+        }
+      },
+      "deposited": {
+        "rows": 8152,
+        "columns": [],
+        "width": 8,
+        "bytes": 5281378,
+        "sha256": "0af3ada28aec1bfa46a3d75b80b66cb457c9746cb138b5894f516d87fabc59e3",
+        "numeric_library_rows": {
+          "0": 32,
+          "1": 8120
+        }
+      },
+      "same_rows_in_order": false,
+      "shared_exact_rows_counting_multiplicities": 32,
+      "by_prediction_library_fragment_end": {
+        "shared_keys": 8152,
+        "original_only_keys": 0,
+        "deposited_only_keys": 0,
+        "identical_rows_on_shared_keys": 32,
+        "changed_fields_on_shared_keys": {
+          "comment": 8120
+        }
+      },
+      "shared_read_keys_same_order": true,
+      "comments_with_added_cell_barcode_suffix": 8120
+    }
+  },
+  "original_runtime_launcher_control": {
+    "normal_calibration": {
+      "tmp/destruct_fastq/bylibrary/normal/score.stats": {
+        "sha256": "21b60e5ce07071921bcd4f257cc95368172a17e5a01af7e125166c510ae61aab",
+        "compared_uncompressed_bytes": 6863
+      },
+      "tmp/bylibrary/normal/stats.txt": {
+        "sha256": "5a90733ca9bb11a78f1f19f2980fdd7f7411476bb2bedf5858c4cf5bd9a286c2",
+        "compared_uncompressed_bytes": 4134
+      },
+      "tmp/bylibrary/normal/sample1.fq.gz": {
+        "sha256": "6a084bbcbaa5f2761134ec30984b8f6130f391e23b31bbe84770d8363bde8983",
+        "compared_uncompressed_bytes": 6543206
+      },
+      "tmp/bylibrary/normal/sample2.fq.gz": {
+        "sha256": "c9c023a42e74ce3b6f191a61eb870b3ffdcdcd33ad1d19b502ef208bb52fb461",
+        "compared_uncompressed_bytes": 6542778
+      }
+    },
+    "normal_all_files_identical_to_native": true,
+    "tumour_score_prefix": {
+      "bytes": 4194304,
+      "sha256": "1961a3e44753b8bc7cf41e0abb53d9919f9a6791c75eb52e375abde7902b7982",
+      "identical": true
+    },
+    "normal_1000_seed_original_score_prefix": {
+      "records_in_seed_fastq": 1000,
+      "bytes": 2098423,
+      "sha256": "11daa6e05df27d345b1754a7c287be0406362c2524ece47859cbd96e653e9832",
+      "equal_to_traced_prefix": true
+    }
+  },
+  "qualification": "PASS original joint caller on published human-reference fixture, qualified by all original source keys, integrity of output tables and successful terminal workflow jobs. Differences in read comments and score strings are retained explicitly."
+}

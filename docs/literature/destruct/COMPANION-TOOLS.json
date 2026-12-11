@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "paper_id": "P011",
+  "title": "MMEJ repair of breaks at TA repeats maintains ecDNA and cancer fitness",
+  "paper_doi": "10.1038/s41586-026-11048-8",
+  "paper_url": "https://doi.org/10.1038/s41586-026-11048-8",
+  "scope": "Human COLO320DM DLP+ structural-variant postprocessing and figures in the released author code. DeStruct is the upstream joint caller.",
+  "source_release": {
+    "doi": "10.5281/zenodo.21725678",
+    "url": "https://doi.org/10.5281/zenodo.21725678",
+    "archive": "mmej-ecdna.tar.gz",
+    "archive_sha256": "dcf08127ed4a124988d8fd6a78da53bd8ecacdc5f524926f2e8a03030bf2ebcd",
+    "member": "mmej-ecdna-paper-repo/scripts/make_figures.py",
+    "sha256": "abb9ab0af233a5090410f224a9416932f6c569ab3f85ba656e73f5a3ce3d5566",
+    "bytes": 25477,
+    "gcs_generation_uri": "gs://fhs-data/joehanes/omicsmatic/references/destruct/published-studies/a93755b3748b8558/mmej-ecdna.tar.gz#1797013507857482",
+    "version_basis": "Package versions labelled tested by the authors at source lines 11-22. PyRanges is listed twice with the same version.",
+    "span_hash_basis": "SHA-256 of the original member bytes for the inclusive one-based line range, retaining original line endings."
+  },
+  "frozen_comparison": {
+    "source_commit": "cc61124ca9b6d15c440321a518586db486f6a38f",
+    "directory": "docs/literature/omics-2023-2026",
+    "papers_sha256": "b1bbab8b4576b28bf3bf3d5710302b676ea7157aa43ef69cffda5b34ffc7d5b4",
+    "tool_inventory_sha256": "54b833021df0ef686e3c5860472b7d3c24fcebcffca30ced66c8c85fb8a6e0e1",
+    "paper_count": 250,
+    "paper_tool_rows": 3078,
+    "p011_paper_tool_rows": 15,
+    "p011_tool_ids": [
+      "bamscale",
+      "bedtools",
+      "bowtie2",
+      "bwa",
+      "destruct",
+      "ice-analysis",
+      "isabl",
+      "macs",
+      "mondrian",
+      "repeatmasker",
+      "trimmomatic",
+      "fiji_imagej",
+      "flowjo",
+      "ampliconarchitect",
+      "ampliconclassifier"
+    ],
+    "match_rule": "Exact case-insensitive match on canonical inventory ID or name. A null ID means the snapshot has no named entry for that package. Project-wide implementation status applies only to the recorded family scope.",
+    "source_code_observations": 6,
+    "new_main_catalog_implementation_credits": 0
+  },
+  "direct_tools": [
+    {
+      "id": "pandas",
+      "name": "pandas",
+      "modules": [
+        "pandas",
+        "pandas.DataFrame"
+      ],
+      "tested_version": "2.1.4",
+      "version_line": 16,
+      "scientific_role": "Reads the breakpoint and cell-support tables, keeps the first row per read comment across libraries, counts reads and distinct cells per library and prediction, joins condition labels, counts distinct conditions and selects plotting subsets.",
+      "source_spans": [
+        {
+          "first_line": 32,
+          "last_line": 32,
+          "role": "Import",
+          "sha256": "d7a11d5edc0f0628b4a8d665a78db6dd1062d88065d316b4293c450edf76030b"
+        },
+        {
+          "first_line": 165,
+          "last_line": 176,
+          "role": "Global read-comment deduplication and library-support counts",
+          "sha256": "644c1e28e0d63e55263d0f49b6bd59220fcf5ccb8146ea8cc3976b81bc0c5079"
+        },
+        {
+          "first_line": 179,
+          "last_line": 193,
+          "role": "Condition assignment and distinct-condition counts",
+          "sha256": "437f55df4a05ff269b21de9aee56ff2b61f6d25b43600406fc5108124ac3c618"
+        },
+        {
+          "first_line": 245,
+          "last_line": 265,
+          "role": "Condition-exclusive and chromosome subsets",
+          "sha256": "d52c2a93e989d2424eaaaf2f3e6b2f8f91b72bb43609977f3678e60b999f38a4"
+        }
+      ],
+      "inventory": {
+        "id": null,
+        "implementation_status": null,
+        "paper_count": null,
+        "p011_attributed": false
+      }
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "modules": [
+        "numpy"
+      ],
+      "tested_version": "1.26.4",
+      "version_line": 13,
+      "scientific_role": "Orders paired coordinates before interval intersection, combines amplicon flags for individual and paired breakends, and computes span only for intrachromosomal predictions.",
+      "source_spans": [
+        {
+          "first_line": 29,
+          "last_line": 29,
+          "role": "Import",
+          "sha256": "d34aea06c990aeedd2f8f5ff809c1180b92fccca0381269b7c18654043b9a374"
+        },
+        {
+          "first_line": 104,
+          "last_line": 105,
+          "role": "Minimum and maximum endpoint",
+          "sha256": "d496abcd8726a918bc7ee9420746639e9d3fef35fa9c072872bb0fcdb2a4bf68"
+        },
+        {
+          "first_line": 146,
+          "last_line": 152,
+          "role": "Evaluate amplicon membership",
+          "sha256": "f7fd43f22e621ce69208a1806dd6f3c425b3acc4d27cf280a094f66656d75dd3"
+        },
+        {
+          "first_line": 156,
+          "last_line": 162,
+          "role": "Absolute intrachromosomal span",
+          "sha256": "b85e3226e66cc61e3b3817df07b699c44aacd4d9361aa671f8b01d10e4c8df14"
+        }
+      ],
+      "inventory": {
+        "id": null,
+        "implementation_status": null,
+        "paper_count": null,
+        "p011_attributed": false
+      }
+    },
+    {
+      "id": "pyranges",
+      "name": "PyRanges",
+      "modules": [
+        "pyranges",
+        "pyranges.PyRanges"
+      ],
+      "tested_version": "0.0.129",
+      "version_line": 17,
+      "scientific_role": "Intersects intrachromosomal structural-variant spans with the released hg19 TA-repeat intervals; the authors aggregate overlapping bases by prediction ID. A separate Python loop computes fragile-region overlap.",
+      "source_spans": [
+        {
+          "first_line": 36,
+          "last_line": 36,
+          "role": "Import",
+          "sha256": "43940c5e1e7381bfa67785950140fe2eab0895046c0f8d6465f69a676599be8e"
+        },
+        {
+          "first_line": 79,
+          "last_line": 85,
+          "role": "Source TA-repeat intervals",
+          "sha256": "97ae29450a445450d02f0aab5fd46edef8c78bfe1913a6400aedffaac3bc90a7"
+        },
+        {
+          "first_line": 100,
+          "last_line": 117,
+          "role": "Intersection and aggregation",
+          "sha256": "5b18213653ae6abb8ea02845aab4cbbfeca581df4797b238bc0f69c2a7ac48b3"
+        },
+        {
+          "first_line": 208,
+          "last_line": 216,
+          "role": "Create PyRanges intervals",
+          "sha256": "b0fc6a506c6ac870608c36211a5312ca59838438ed0d787c674034c1478fb68d"
+        },
+        {
+          "first_line": 276,
+          "last_line": 295,
+          "role": "Separate per-endpoint and overlap loop for fragile regions",
+          "sha256": "e15c52abe679ac7830b8d92db185d6b63e0724e0f42b6851a6a4d615776c6c48"
+        }
+      ],
+      "inventory": {
+        "id": null,
+        "implementation_status": null,
+        "paper_count": null,
+        "p011_attributed": false
+      }
+    },
+    {
+      "id": "statannotations",
+      "name": "statannotations",
+      "modules": [
+        "statannotations.Annotator.Annotator"
+      ],
+      "tested_version": "0.7.2",
+      "version_line": 22,
+      "scientific_role": "Compares the proportions of deletions overlapping fragile regions and structural-variant length distributions across author-defined group pairs, then adds significance stars to the figures.",
+      "source_spans": [
+        {
+          "first_line": 40,
+          "last_line": 40,
+          "role": "Import",
+          "sha256": "c00910dfd0d635d5d26780eedec3cfd686c9a3a25ac8b7efbe917add2c387b87"
+        },
+        {
+          "first_line": 354,
+          "last_line": 358,
+          "role": "Deletion-overlap proportions",
+          "sha256": "d1accf319169b0348e9c92f8567f278f2f1b480b251dcb744f95b71e5fc0b608"
+        },
+        {
+          "first_line": 482,
+          "last_line": 486,
+          "role": "Amplicon variant spans",
+          "sha256": "f729115ccf750c2c41de5e6292cbadf18e8e5f7aaa58d5f3a7f48a4d10b84c67"
+        },
+        {
+          "first_line": 522,
+          "last_line": 526,
+          "role": "Deletion spans by chromosome category",
+          "sha256": "2c8b0c62246949cbb443cc637dc0bf01722e189a3d747e93cf42d5930853a2a3"
+        },
+        {
+          "first_line": 544,
+          "last_line": 548,
+          "role": "Duplication spans by chromosome category",
+          "sha256": "8483ed666cf3e05c661010dfa87292080368863675691e9172f2abdd71c0eaf5"
+        }
+      ],
+      "inventory": {
+        "id": null,
+        "implementation_status": null,
+        "paper_count": null,
+        "p011_attributed": false
+      }
+    },
+    {
+      "id": "seaborn",
+      "name": "seaborn",
+      "modules": [
+        "seaborn"
+      ],
+      "tested_version": "0.13.2",
+      "version_line": 15,
+      "scientific_role": "Draws box and count plots for deletion overlap and variant length, bar plots for duplications, and a scatterplot for TA-repeat lengths in the positional figure.",
+      "source_spans": [
+        {
+          "first_line": 31,
+          "last_line": 31,
+          "role": "Import",
+          "sha256": "2b86d8f79f3adf41faafe8c00dc7667db6b9544e2f4e88b3c0834018c38662d0"
+        },
+        {
+          "first_line": 345,
+          "last_line": 352,
+          "role": "Box and count plots",
+          "sha256": "2fb717bcd6f7b9c720651a6900ceeda2dbf9ef96d136bd3daded127b4ad5ed45"
+        },
+        {
+          "first_line": 369,
+          "last_line": 378,
+          "role": "Duplication count bars",
+          "sha256": "c89ab269b3de8cda959bb0c69af848d82034dbda381a3e86a340c4b9cf692cd5"
+        },
+        {
+          "first_line": 433,
+          "last_line": 433,
+          "role": "TA-repeat scatterplot",
+          "sha256": "79a7c1b8557278f20f757044ecda8d15c2bd4003bb970b65c9faffd66aad92de"
+        },
+        {
+          "first_line": 473,
+          "last_line": 489,
+          "role": "SV lengths and counts",
+          "sha256": "6a359d4a038cec7056c1b4a5be8a3da8dbe85ab3dec95382326242f296f59969"
+        }
+      ],
+      "inventory": {
+        "id": "seaborn",
+        "implementation_status": "native-subset-validated",
+        "paper_count": 6,
+        "p011_attributed": false
+      }
+    },
+    {
+      "id": "matplotlib",
+      "name": "Matplotlib",
+      "modules": [
+        "matplotlib.pyplot",
+        "matplotlib.patches.Rectangle",
+        "matplotlib.patches"
+      ],
+      "tested_version": "3.9.4",
+      "version_line": 14,
+      "scientific_role": "Lays out the panels, sets axes and SVG fonts, marks genomic intervals and a hatched legend, and saves the structural-variant figures to SVG and the duplication plot to PDF.",
+      "source_spans": [
+        {
+          "first_line": 30,
+          "last_line": 35,
+          "role": "Pyplot and patch imports",
+          "sha256": "371355bb0f5099d26ca1bc14620bc3b09366e1ce39a3478baa646bd7f5b8c73d"
+        },
+        {
+          "first_line": 42,
+          "last_line": 42,
+          "role": "SVG text configuration",
+          "sha256": "a8cb74210dd58a433855bc28f7badc7329d85a45d6809a11494852b256aa1f1f"
+        },
+        {
+          "first_line": 379,
+          "last_line": 390,
+          "role": "Hatched legend and two figure exports",
+          "sha256": "94c92d38dcd80a676c1db8337a754c62fd207f34fec8814f3755373e0362e8e8"
+        },
+        {
+          "first_line": 425,
+          "last_line": 447,
+          "role": "Region patches and positional figure save",
+          "sha256": "4438d6ed2f6fb356490010bd722fe062db91e5fbc5b76d3068a0b70aea93d5ea"
+        }
+      ],
+      "inventory": {
+        "id": null,
+        "implementation_status": null,
+        "paper_count": null,
+        "p011_attributed": false
+      }
+    }
+  ],
+  "indirect_dependencies": [
+    {
+      "id": "scipy",
+      "name": "SciPy",
+      "tested_version": "1.13.1",
+      "version_line": 19,
+      "author_invocation": "Selected by statannotations; the author script has no direct SciPy import or call.",
+      "role": "Two-sided Mann-Whitney U test for the source configuration Mann-Whitney.",
+      "upstream_commit": "77747db44ee9a1d2cb211da008e4fc1589c4bbff",
+      "upstream_module": "statannotations/stats/StatTest.py",
+      "upstream_sha256": "b9d347ebe967d93c3849f550bcb3ed36102d7979080b5bed8bd407225fac5834",
+      "source_url": "https://github.com/trevismd/statannotations/blob/77747db44ee9a1d2cb211da008e4fc1589c4bbff/statannotations/stats/StatTest.py#L99-L101",
+      "source_lines": [
+        99,
+        101
+      ]
+    }
+  ],
+  "incidental_dependencies": [
+    {
+      "id": "python",
+      "version": "3.9.19",
+      "version_line": 12,
+      "role": "Interpreter"
+    },
+    {
+      "id": "tqdm",
+      "version": "4.66.2",
+      "version_line": 18,
+      "call_line": 277,
+      "role": "Progress display for the fragile-region loop"
+    },
+    {
+      "id": "pypalettes",
+      "version": "0.1.4",
+      "version_line": 21,
+      "call_line": 336,
+      "role": "Figure color palette"
+    }
+  ]
+}

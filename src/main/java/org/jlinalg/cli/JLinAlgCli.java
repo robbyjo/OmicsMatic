@@ -635,6 +635,8 @@ public final class JLinAlgCli {
             return LoupeToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("facsdiva"))
             return FacsDivaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("destruct"))
+            return DestructCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bionano"))
             return BionanoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("harmony-imaging"))
@@ -1090,6 +1092,7 @@ public final class JLinAlgCli {
                 java -jar omicsmatic-<version>.jar rtracklayer --help
                 java -jar omicsmatic-<version>.jar archr --help
                 java -jar omicsmatic-<version>.jar bcl-fastq --help
+                java -jar omicsmatic-<version>.jar destruct --help
                 java -jar omicsmatic-<version>.jar bionano --help
                 java -jar omicsmatic-<version>.jar harmony-imaging --help
                 java -jar omicsmatic-<version>.jar bcl-convert --help

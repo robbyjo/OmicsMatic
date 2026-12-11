@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "jar_sha256": "4c125c96eec8fbcf211ad6d2860860fe54b7475dace4fcc669aacb74c41b5037",
+  "source_study": "P011",
+  "scope": "Post-call review on original released joint predictions and read/cell assignments; threshold not explicitly implemented in the released plotting script.",
+  "source_inputs": {
+    "COLO320DM__destruct_breakpoints.tsv": "12e51ba0a5ea684090abaa63e157238715da6078eefeafc7f6db0d0ca1ff235e",
+    "COLO320DM-destruct-reads-cells.csv.gz": "b3fe7225f1fe6077bc2591391e2b575ddebabb89e8cc9ae8c7f9deafaebeee21"
+  },
+  "paper_global_comment_join": {
+    "raw_rows": 1420302,
+    "distinct_comments": 710151,
+    "duplicate_comments": 710151
+  },
+  "mondrian_raw_fragment_check": {
+    "total_end_rows": 8152,
+    "retained_end_rows": 7756,
+    "filtered_end_rows": 396,
+    "unfiltered_distinct_fragments": 3878,
+    "support_rows_matched": 314
+  },
+  "cases": [
+    {
+      "case": "mondrian-joint",
+      "metric": "num_reads",
+      "breakpoint_rows": 313,
+      "original_cells_verified": 8764,
+      "review_cells_verified": 3130,
+      "library_rows_verified": 314,
+      "selected_rows": 312,
+      "selected_by_population": {
+        "tumour": 312
+      },
+      "canonical_breakpoints": 313,
+      "canonical_by_supporting_populations": {
+        "1": 312,
+        "2": 1
+      },
+      "review_status_counts": {
+        "SELECTED": 312,
+        "SHARED": 1
+      },
+      "outputs": {
+        "library_support.tsv": "576c7153957bfd68c2264c8e36c12358c87a633db9cf07bf33036c3e13c704d3",
+        "predictions.tsv": "17f5e31fe159308840dc5bda2931184156c9a494d2a8b8b0442d2a7b2ac590fb",
+        "selected.tsv": "4ecaaede2ca32de373c20a000bcdc29e7bf51224de3e909c7270da32274e3d42",
+        "summary.tsv": "40e16dd46740d42c7fd0dd9163d9f604f0689828c92ea624c1254b2fd532de72"
+      }
+    },
+    {
+      "case": "p011-num_reads",
+      "metric": "num_reads",
+      "breakpoint_rows": 193899,
+      "original_cells_verified": 1938990,
+      "review_cells_verified": 1938990,
+      "library_rows_verified": 290634,
+      "selected_rows": 8769,
+      "selected_by_population": {
+        "T0": 3140,
+        "2month_DMSO": 2642,
+        "2month_RP2119": 1060,
+        "1month_sgFANCM": 1927
+      },
+      "canonical_breakpoints": 192013,
+      "canonical_by_supporting_populations": {
+        "2": 66888,
+        "1": 111746,
+        "4": 4975,
+        "3": 8404
+      },
+      "review_status_counts": {
+        "SHARED": 80267,
+        "BELOW_MINIMUM": 79498,
+        "SELECTED": 8769,
+        "MIXED_BREAKENDS": 9752,
+        "IMPLICATED_CHROMOSOMES": 13727,
+        "NONCANONICAL": 1886
+      },
+      "outputs": {
+        "library_support.tsv": "a90515552928330a206cf049b9684d9911ea56efac85e1991f4d02fc1f44eb88",
+        "predictions.tsv": "3357fa30180c9626f8e6f5df777887f4d516503cabb205ba5dbcd3b5fee0c7a4",
+        "selected.tsv": "12503b16decae278745aa588dceeb0466615851072f0f637ba5f909141fe51e4",
+        "summary.tsv": "f92923eab88e945c0b154c3ced7ac222319590a8e6176d867a6569c0201df6b9"
+      }
+    },
+    {
+      "case": "p011-evidence_reads",
+      "metric": "evidence_reads",
+      "breakpoint_rows": 193899,
+      "original_cells_verified": 1938990,
+      "review_cells_verified": 1938990,
+      "library_rows_verified": 290634,
+      "selected_rows": 10142,
+      "selected_by_population": {
+        "T0": 3825,
+        "2month_DMSO": 3178,
+        "2month_RP2119": 1127,
+        "1month_sgFANCM": 2012
+      },
+      "canonical_breakpoints": 192013,
+      "canonical_by_supporting_populations": {
+        "2": 66888,
+        "1": 111746,
+        "4": 4975,
+        "3": 8404
+      },
+      "review_status_counts": {
+        "SHARED": 80267,
+        "BELOW_MINIMUM": 78125,
+        "SELECTED": 10142,
+        "MIXED_BREAKENDS": 9752,
+        "IMPLICATED_CHROMOSOMES": 13727,
+        "NONCANONICAL": 1886
+      },
+      "outputs": {
+        "library_support.tsv": "a90515552928330a206cf049b9684d9911ea56efac85e1991f4d02fc1f44eb88",
+        "predictions.tsv": "b61846135cf9db70b0bce585a9f4ee7b3350545e78108b7deb3970c4b136d800",
+        "selected.tsv": "389140ec8f7daea0e4d2c9f93d7f8572a75ca78be3074008df6f06e1629c8d8c",
+        "summary.tsv": "463840338c444d41e2af91e482a5b180781fcb39283a55fc023bd98b3ed0be5e"
+      }
+    }
+  ],
+  "summed_prediction_checks": 388111,
+  "summed_original_cells": 3886744,
+  "summed_review_cells": 3881110,
+  "summed_library_rows": 581582
+}

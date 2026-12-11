@@ -1,0 +1,164 @@
+{
+  "study": "P011",
+  "status": "PASS",
+  "environment": {
+    "python": "3.9.19",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "matplotlib": "3.9.4",
+    "seaborn": "0.13.2",
+    "pyranges": "0.0.129",
+    "tqdm": "4.66.2",
+    "scipy": "1.13.1",
+    "pypalettes": "0.1.4",
+    "statannotations": "0.7.2"
+  },
+  "archive_sha256": "dcf08127ed4a124988d8fd6a78da53bd8ecacdc5f524926f2e8a03030bf2ebcd",
+  "input_sha256": {
+    "data/10kb_bin_info.csv": "577dfbaaeae629b7d6a7268f9b875c191bd5bc58b94cbcd552717ac6bbb2b6a6",
+    "data/TA_repeats_hg19.bed": "5e7c969f578d9c4baaa98efd04f61537159c410fde3d716ab7b20bedb4a26835",
+    "data/COLO320DM-destruct-reads-cells.csv.gz": "b3fe7225f1fe6077bc2591391e2b575ddebabb89e8cc9ae8c7f9deafaebeee21",
+    "data/COLO320DM__destruct_breakpoints.tsv": "12e51ba0a5ea684090abaa63e157238715da6078eefeafc7f6db0d0ca1ff235e",
+    "scripts/make_figures.py": "abb9ab0af233a5090410f224a9416932f6c569ab3f85ba656e73f5a3ce3d5566"
+  },
+  "products": {
+    "num_duplications.pdf": {
+      "deposited_sha256": "0c6c162f994527ef8ec8c16bc1124f96f316d8a0f8cf2188c50bbd3831d74523",
+      "replay_sha256": "9de2a82f61d60daa28acfb4b9698ba52ca024422e98586112810bc103494b413"
+    },
+    "sizes_by_chrom_nodots.svg": {
+      "deposited_sha256": "75af795094057b748891ea493b9d09d690ef15c5a9b73d08f5f5c7f313834dcd",
+      "replay_sha256": "c9c39e92d9f4d6a95de57f45926c51f0393f535ec2ef019ce2c9da43dee14f2f"
+    },
+    "deletions_fragile_overlap.svg": {
+      "deposited_sha256": "bf3dc686f5dc4d1e54c2f98423f097851319548ffc17c765edd2f450210d5f55",
+      "replay_sha256": "ddc8f8ffcc023e2693ff5fc68ffef328c1c1ed396f4eae16084b59819aefb8cf"
+    },
+    "smalldup_locations.svg": {
+      "deposited_sha256": "77f9cf36506923e04ae8a09c57050f70a5cadc35e9dafa38482c7ca8f285cac5",
+      "replay_sha256": "327e72b61732e96be8e92f1e09f914297b1504f51c21c87d6fbcae9fd619e4a8"
+    },
+    "deletion_locations.svg": {
+      "deposited_sha256": "8a445fcd689d21a001c63c2d4a6463d5e78347487bfacc66f6d3282036f2b519",
+      "replay_sha256": "d63a1e103d0d301ff873b281fedebb356e238317368e945cfd9282f178cfcfad"
+    },
+    "num_duplications.svg": {
+      "deposited_sha256": "3d0aa4e5f3f1d3a05b1b22bda4535b1118103b0824e89e6637d841847543b398",
+      "replay_sha256": "265314ccdb6bf2252615099425cea4f2a8a1813431535bc35815f840ca8014dc"
+    },
+    "sizes_by_type_nodots.svg": {
+      "deposited_sha256": "89a36ccd5d8b256c2777087b2e1aafffb5a3fdb9eaa3d1dfd6159e7a5df81784",
+      "replay_sha256": "0969167985bf80446d99b5d7f7c0a4551c49d320c7c9f98d7d0194e105efc402"
+    }
+  },
+  "matched_svg_quantities": {
+    "deletions_fragile_overlap.svg": {
+      "totals": [
+        83,
+        55,
+        22,
+        30
+      ],
+      "highlighted": [
+        15,
+        14,
+        21,
+        24
+      ],
+      "annotations": [
+        "ns",
+        "****",
+        "***"
+      ]
+    },
+    "num_duplications.svg": {
+      "totals": [
+        4,
+        2,
+        49,
+        11
+      ],
+      "highlighted": [
+        2,
+        0,
+        11,
+        1
+      ]
+    },
+    "deletion_locations.svg": [
+      83,
+      55,
+      22,
+      30
+    ],
+    "smalldup_locations.svg": [
+      4,
+      2,
+      49,
+      11
+    ],
+    "sizes_by_type_nodots.svg": {
+      "deletion": [
+        111,
+        71,
+        23,
+        31
+      ],
+      "duplication": [
+        23,
+        24,
+        85,
+        34
+      ],
+      "inversion": [
+        181,
+        136,
+        179,
+        225
+      ]
+    },
+    "sizes_by_chrom_nodots.svg": {
+      "deletion": {
+        "6": [
+          15,
+          7,
+          0,
+          0
+        ],
+        "8": [
+          84,
+          56,
+          22,
+          30
+        ],
+        "13": [
+          12,
+          8,
+          1,
+          1
+        ]
+      },
+      "duplication": {
+        "6": [
+          1,
+          0,
+          4,
+          0
+        ],
+        "8": [
+          22,
+          24,
+          78,
+          32
+        ],
+        "13": [
+          0,
+          0,
+          3,
+          2
+        ]
+      }
+    }
+  },
+  "pdf_comparison": "PDF produced; the parallel SVG supplies the quantitative check"
+}
