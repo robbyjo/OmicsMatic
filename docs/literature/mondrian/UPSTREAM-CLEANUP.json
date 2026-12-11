@@ -1,0 +1,65 @@
+{
+  "schema": "omicsmatic.mondrian.original-cleanup.v1",
+  "completed_utc": "2026-12-11T22:33:27Z",
+  "publication": "ecf343c8484c86abd7fb937733a59b4a44896f80",
+  "scope": "Original Mondrian software runtimes, two private OCI image expansions, workflow execution roots, downloaded software and developer-control copies.",
+  "status": "REMOVED",
+  "qualification_stage_absent": true,
+  "top_level_targets": 20,
+  "scratch_allocated_bytes": 27148185600,
+  "scratch_apparent_bytes": 26412086130,
+  "observed_shared_filesystem_free_change_bytes": 26140381184,
+  "owners_checked": 1,
+  "active_process_matches": 0,
+  "symlinks_unlinked_without_following": 21495,
+  "nested_mounts": 0,
+  "permission_limited_process_metadata": [
+    "environ",
+    "fd",
+    "maps"
+  ],
+  "embedded_upstream_checkouts": {
+    "tasks_embedded_in_release_zip": {
+      "head": "495db38366ef93012b9e97b0f24c1d00b46fc1ba",
+      "retained_refs": [
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/main",
+        "refs/tags/v0.0.93"
+      ],
+      "archived_files_byte_identical": 72
+    },
+    "blossomv_embedded_in_oci_image": {
+      "head": "7da1b60865cc5083da1d427cee86164baebea7a9",
+      "retained_refs": [
+        "refs/heads/master",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/master"
+      ],
+      "image_inventory_files": 124,
+      "byte_identical_to_oci_mtree": 123,
+      "verified_index_entries": 13,
+      "index_modes_paths_and_object_ids_equal_to_original_and_git_head": true,
+      "retained_changed_git_index_bytes": 1319,
+      "generated_extras": [
+        "src/blossomv/blossomv/__pycache__/__init__.cpython-37.pyc"
+      ]
+    }
+  },
+  "retained_index_metadata": {
+    "original_oci_layer": "sha256:d49207dba3ec1a2e8fe1c1903239128f316061ca298afe686fe9996fd346197a",
+    "normalized_index_sha256": "25f202db62297c3d9219e05de1ba549fe20f5dc4cb97b80ecf6d10aace8140a0",
+    "private_index_bytes_retained": 1319,
+    "all_unique_staged_paths_modes_and_blob_ids_match_original": true
+  },
+  "retained_inputs": {
+    "upstream_artifacts_in_git": 8,
+    "reusable_reference_generations_in_private_handover": 12,
+    "upstream_checkout_provenance": "IMPORTS-PROVENANCE.json",
+    "recoverable_workflow_source": "WDL-SOURCES.json",
+    "original_results_summary": "UPSTREAM-VALIDATION.json",
+    "developer_control_source": "https://mondriantestdata.s3.amazonaws.com/breakpoint_calling_testdata.tar.gz",
+    "author_release_imports": "https://mondriantestdata.s3.amazonaws.com/imports_v0.0.93.zip",
+    "author_reference_source": "https://mondriantestdata.s3.amazonaws.com/mondrian-ref-20-22.tar.gz"
+  },
+  "measurement_note": "Allocated scratch includes hardlinked source references also used by the independent study stage. Free-space change records the measured shared volume balance."
+}
