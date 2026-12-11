@@ -1,3 +1,17 @@
+# DeStruct joint breakpoint calling and P011 study review
+
+250 papers · 602 named article-text tools plus five release-only names · 607 distinct tools · 437 validated families (184 native, 253 upstream) · 3,078 reviewed article-text uses plus six linked P011 released-code observations · 3,084 documented observations · 0 pending article-text uses · 142 missing article-text labels.
+
+Java reviewed 193,899 joint COLO320DM breakpoint predictions across four populations. It reproduced 1,017 regional events, 256 plotted locations, 36 whole-amplicon counts and three two-sided deletion-overlap tests from the authors’ code. On the two-library human-reference software benchmark the packaged original caller matched the direct run across 313 predictions, 314 library-support rows and 8,152 read ends. All 313 oriented breakpoint pairs matched the deposit. Three score columns and some read comments differ.
+
+**Warnings and required actions**
+
+The original four-BAM P011 joint call was skipped. Its four public BAMs total 331,802,212,414 bytes. For a study rerun, obtain the BAMs, compatible reference and joint caller configuration. The Figure 5 caption specifies one-sided tests. Its released code runs two-sided tests. For SKIP3 restore the named input, runtime or reference. For FAIL2 inspect WARNINGS.md, correct the input or settings and use a fresh output directory.
+
+[Command and comparison results](../../literature/destruct/README.md) · [Six released-code tools](https://github.com/robbyjo/OmicsMatic/blob/3ec4ac10e4685ffb13205d392ca66edb16b8b9cc/docs/literature/destruct/COMPANION-TOOLS.md)
+
+---
+
 # Bionano human optical mapping in two studies
 
 250 papers · 602 named tools · 436 validated families (184 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 143 missing labels.
@@ -4483,7 +4497,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | DAS Tool | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | DeepCell/Mesmer | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | deMULTIplex2 | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
-| DeStruct | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
+| DeStruct | 1 | upstream-adapter-validated | Java reviewed 193,899 joint COLO320DM breakpoint predictions across four populations. It reproduced 1,017 regional events, 256 plotted locations, 36 whole-amplicon counts and three two-sided deletion-overlap tests from the authors’ code. On the two-library human-reference software benchmark the packaged original caller matched the direct run across 313 predictions, 314 library-support rows and 8,152 read ends. All 313 oriented breakpoint pairs matched the deposit. Three score columns and some read comments differ. Outside chromosomes 6, 8 and 13, three reported reads select 8,769 exclusive calls. Three distinct read comments select 10,142. The original four study BAMs are public. The study’s original joint call was skipped and its caller version is unreported. |
 | DEXSeq | 1 | native-subset-validated | DEXSeq tests differential exon or transcript usage. The Java commands prepare feature counts and within-gene alternatives, calculate exact per-gene q-values, summarize isoform fractions and evaluate published switches. The original Bioconductor adapter fits the negative-binomial model and supports the P201 transcript workflow, including robust abundance correction when covariates are supplied. |
 | DIRECT-NET | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
 | DiscoDivas | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |

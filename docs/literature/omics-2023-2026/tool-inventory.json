@@ -38681,17 +38681,48 @@
     "name": "DeStruct",
     "pattern": "(?<![A-Za-z0-9_])DeStruct(?![A-Za-z0-9_])",
     "role": "Structural-variant discovery from short-read sequencing",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/DestructCli.java",
+    "coverage_note": "Java reviewed 193,899 joint COLO320DM breakpoint predictions across four populations. It reproduced 1,017 regional events, 256 plotted locations, 36 whole-amplicon counts and three two-sided deletion-overlap tests from the authors’ code. On the two-library human-reference software benchmark the packaged original caller matched the direct run across 313 predictions, 314 library-support rows and 8,152 read ends. All 313 oriented breakpoint pairs matched the deposit. Three score columns and some read comments differ. Outside chromosomes 6, 8 and 13, three reported reads select 8,769 exclusive calls. Three distinct read comments select 10,142. The original four study BAMs are public. The study’s original joint call was skipped and its caller version is unreported.",
     "paper_count": 1,
     "papers": [
       "P011"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/DestructCli.java",
+    "implementation_scope": "Java reviewed 193,899 joint COLO320DM breakpoint predictions across four populations. It reproduced 1,017 regional events, 256 plotted locations, 36 whole-amplicon counts and three two-sided deletion-overlap tests from the authors’ code. On the two-library human-reference software benchmark the packaged original caller matched the direct run across 313 predictions, 314 library-support rows and 8,152 read ends. All 313 oriented breakpoint pairs matched the deposit. Three score columns and some read comments differ. Outside chromosomes 6, 8 and 13, three reported reads select 8,769 exclusive calls. Three distinct read comments select 10,142. The original four study BAMs are public. The study’s original joint call was skipped and its caller version is unreported.",
+    "validation_note": "The original four-BAM P011 joint call was skipped. Its four public BAMs total 331,802,212,414 bytes. For a study rerun, obtain the BAMs, compatible reference and joint caller configuration. The Figure 5 caption specifies one-sided tests. Its released code runs two-sided tests. For SKIP3 restore the named input, runtime or reference. For FAIL2 inspect WARNINGS.md, correct the input or settings and use a fresh output directory.",
+    "superseded_coverage_notes": [
+      "Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed."
+    ],
+    "upstream_commands": [
+      "destruct call"
+    ],
+    "native_commands": [
+      "destruct review",
+      "destruct region-summary"
+    ],
+    "public_commands": [
+      "destruct call",
+      "destruct review",
+      "destruct region-summary"
+    ],
+    "current_qualification": "docs/literature/destruct/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/destruct/README.md",
+    "paper_role_coverage": {
+      "P011": "Called structural variants jointly across four DLP+ populations with DeStruct, then retained sample-specific events and required at least three supporting reads outside specified amplicon chromosomes."
+    },
+    "source_roles_reviewed": 1,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "study_validation_note": "Java reviewed 193,899 joint COLO320DM breakpoint predictions across four populations. It reproduced 1,017 regional events, 256 plotted locations, 36 whole-amplicon counts and three two-sided deletion-overlap tests from the authors’ code. On the two-library human-reference software benchmark the packaged original caller matched the direct run across 313 predictions, 314 library-support rows and 8,152 read ends. All 313 oriented breakpoint pairs matched the deposit. Three score columns and some read comments differ. Outside chromosomes 6, 8 and 13, three reported reads select 8,769 exclusive calls. Three distinct read comments select 10,142. The original four study BAMs are public. The study’s original joint call was skipped and its caller version is unreported.",
+    "historical_p011_joint_call": "skipped",
+    "full_study_workflows_reproduced": false,
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
   },
   {
     "id": "ice-analysis",

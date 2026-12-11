@@ -4773,7 +4773,9 @@
         "evidence_paragraph_sha256": "2bbad4d2026119391c56c3cff03a86e02a84e9ec8cfb7a5f8db2a35cd95f01d6",
         "use_summary": "Called structural variants jointly across four DLP+ populations with DeStruct, then retained sample-specific events and required at least three supporting reads outside specified amplicon chromosomes.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645644/ (section: Methods / Direct library preparation)",
-        "implementation_scope_note": "Actual DeStruct calling, joint sample contracts and the reported post-call filters remain missing; BWA alignment alone does not implement these structural-variant analyses."
+        "implementation_scope_note": "Java reviewed 193,899 joint COLO320DM breakpoint predictions across four populations. It reproduced 1,017 regional events, 256 plotted locations, 36 whole-amplicon counts and three two-sided deletion-overlap tests from the authors’ code. On the two-library human-reference software benchmark the packaged original caller matched the direct run across 313 predictions, 314 library-support rows and 8,152 read ends. All 313 oriented breakpoint pairs matched the deposit. Three score columns and some read comments differ. Outside chromosomes 6, 8 and 13, three reported reads select 8,769 exclusive calls. Three distinct read comments select 10,142. The original four study BAMs are public. The study’s original joint call was skipped and its caller version is unreported.",
+        "superseded_implementation_scope_note": "Actual DeStruct calling, joint sample contracts and the reported post-call filters remain missing; BWA alignment alone does not implement these structural-variant analyses.",
+        "destruct_qualification": "docs/literature/destruct/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "ice-analysis",
@@ -5031,7 +5033,290 @@
       }
     ],
     "status": "extracted",
-    "paper_id": "P011"
+    "paper_id": "P011",
+    "released_code_tools": [
+      {
+        "id": "pandas",
+        "name": "pandas",
+        "modules": [
+          "pandas",
+          "pandas.DataFrame"
+        ],
+        "tested_version": "2.1.4",
+        "version_line": 16,
+        "scientific_role": "Reads the breakpoint and cell-support tables, keeps the first row per read comment across libraries, counts reads and distinct cells per library and prediction, joins condition labels, counts distinct conditions and selects plotting subsets.",
+        "source_spans": [
+          {
+            "first_line": 32,
+            "last_line": 32,
+            "role": "Import",
+            "sha256": "d7a11d5edc0f0628b4a8d665a78db6dd1062d88065d316b4293c450edf76030b"
+          },
+          {
+            "first_line": 165,
+            "last_line": 176,
+            "role": "Global read-comment deduplication and library-support counts",
+            "sha256": "644c1e28e0d63e55263d0f49b6bd59220fcf5ccb8146ea8cc3976b81bc0c5079"
+          },
+          {
+            "first_line": 179,
+            "last_line": 193,
+            "role": "Condition assignment and distinct-condition counts",
+            "sha256": "437f55df4a05ff269b21de9aee56ff2b61f6d25b43600406fc5108124ac3c618"
+          },
+          {
+            "first_line": 245,
+            "last_line": 265,
+            "role": "Condition-exclusive and chromosome subsets",
+            "sha256": "d52c2a93e989d2424eaaaf2f3e6b2f8f91b72bb43609977f3678e60b999f38a4"
+          }
+        ],
+        "inventory": {
+          "id": null,
+          "implementation_status": null,
+          "paper_count": null,
+          "p011_attributed": false
+        }
+      },
+      {
+        "id": "numpy",
+        "name": "NumPy",
+        "modules": [
+          "numpy"
+        ],
+        "tested_version": "1.26.4",
+        "version_line": 13,
+        "scientific_role": "Orders paired coordinates before interval intersection, combines amplicon flags for individual and paired breakends, and computes span only for intrachromosomal predictions.",
+        "source_spans": [
+          {
+            "first_line": 29,
+            "last_line": 29,
+            "role": "Import",
+            "sha256": "d34aea06c990aeedd2f8f5ff809c1180b92fccca0381269b7c18654043b9a374"
+          },
+          {
+            "first_line": 104,
+            "last_line": 105,
+            "role": "Minimum and maximum endpoint",
+            "sha256": "d496abcd8726a918bc7ee9420746639e9d3fef35fa9c072872bb0fcdb2a4bf68"
+          },
+          {
+            "first_line": 146,
+            "last_line": 152,
+            "role": "Evaluate amplicon membership",
+            "sha256": "f7fd43f22e621ce69208a1806dd6f3c425b3acc4d27cf280a094f66656d75dd3"
+          },
+          {
+            "first_line": 156,
+            "last_line": 162,
+            "role": "Absolute intrachromosomal span",
+            "sha256": "b85e3226e66cc61e3b3817df07b699c44aacd4d9361aa671f8b01d10e4c8df14"
+          }
+        ],
+        "inventory": {
+          "id": null,
+          "implementation_status": null,
+          "paper_count": null,
+          "p011_attributed": false
+        }
+      },
+      {
+        "id": "pyranges",
+        "name": "PyRanges",
+        "modules": [
+          "pyranges",
+          "pyranges.PyRanges"
+        ],
+        "tested_version": "0.0.129",
+        "version_line": 17,
+        "scientific_role": "Intersects intrachromosomal structural-variant spans with the released hg19 TA-repeat intervals; the authors aggregate overlapping bases by prediction ID. A separate Python loop computes fragile-region overlap.",
+        "source_spans": [
+          {
+            "first_line": 36,
+            "last_line": 36,
+            "role": "Import",
+            "sha256": "43940c5e1e7381bfa67785950140fe2eab0895046c0f8d6465f69a676599be8e"
+          },
+          {
+            "first_line": 79,
+            "last_line": 85,
+            "role": "Source TA-repeat intervals",
+            "sha256": "97ae29450a445450d02f0aab5fd46edef8c78bfe1913a6400aedffaac3bc90a7"
+          },
+          {
+            "first_line": 100,
+            "last_line": 117,
+            "role": "Intersection and aggregation",
+            "sha256": "5b18213653ae6abb8ea02845aab4cbbfeca581df4797b238bc0f69c2a7ac48b3"
+          },
+          {
+            "first_line": 208,
+            "last_line": 216,
+            "role": "Create PyRanges intervals",
+            "sha256": "b0fc6a506c6ac870608c36211a5312ca59838438ed0d787c674034c1478fb68d"
+          },
+          {
+            "first_line": 276,
+            "last_line": 295,
+            "role": "Separate per-endpoint and overlap loop for fragile regions",
+            "sha256": "e15c52abe679ac7830b8d92db185d6b63e0724e0f42b6851a6a4d615776c6c48"
+          }
+        ],
+        "inventory": {
+          "id": null,
+          "implementation_status": null,
+          "paper_count": null,
+          "p011_attributed": false
+        }
+      },
+      {
+        "id": "statannotations",
+        "name": "statannotations",
+        "modules": [
+          "statannotations.Annotator.Annotator"
+        ],
+        "tested_version": "0.7.2",
+        "version_line": 22,
+        "scientific_role": "Compares the proportions of deletions overlapping fragile regions and structural-variant length distributions across author-defined group pairs, then adds significance stars to the figures.",
+        "source_spans": [
+          {
+            "first_line": 40,
+            "last_line": 40,
+            "role": "Import",
+            "sha256": "c00910dfd0d635d5d26780eedec3cfd686c9a3a25ac8b7efbe917add2c387b87"
+          },
+          {
+            "first_line": 354,
+            "last_line": 358,
+            "role": "Deletion-overlap proportions",
+            "sha256": "d1accf319169b0348e9c92f8567f278f2f1b480b251dcb744f95b71e5fc0b608"
+          },
+          {
+            "first_line": 482,
+            "last_line": 486,
+            "role": "Amplicon variant spans",
+            "sha256": "f729115ccf750c2c41de5e6292cbadf18e8e5f7aaa58d5f3a7f48a4d10b84c67"
+          },
+          {
+            "first_line": 522,
+            "last_line": 526,
+            "role": "Deletion spans by chromosome category",
+            "sha256": "2c8b0c62246949cbb443cc637dc0bf01722e189a3d747e93cf42d5930853a2a3"
+          },
+          {
+            "first_line": 544,
+            "last_line": 548,
+            "role": "Duplication spans by chromosome category",
+            "sha256": "8483ed666cf3e05c661010dfa87292080368863675691e9172f2abdd71c0eaf5"
+          }
+        ],
+        "inventory": {
+          "id": null,
+          "implementation_status": null,
+          "paper_count": null,
+          "p011_attributed": false
+        }
+      },
+      {
+        "id": "seaborn",
+        "name": "seaborn",
+        "modules": [
+          "seaborn"
+        ],
+        "tested_version": "0.13.2",
+        "version_line": 15,
+        "scientific_role": "Draws box and count plots for deletion overlap and variant length, bar plots for duplications, and a scatterplot for TA-repeat lengths in the positional figure.",
+        "source_spans": [
+          {
+            "first_line": 31,
+            "last_line": 31,
+            "role": "Import",
+            "sha256": "2b86d8f79f3adf41faafe8c00dc7667db6b9544e2f4e88b3c0834018c38662d0"
+          },
+          {
+            "first_line": 345,
+            "last_line": 352,
+            "role": "Box and count plots",
+            "sha256": "2fb717bcd6f7b9c720651a6900ceeda2dbf9ef96d136bd3daded127b4ad5ed45"
+          },
+          {
+            "first_line": 369,
+            "last_line": 378,
+            "role": "Duplication count bars",
+            "sha256": "c89ab269b3de8cda959bb0c69af848d82034dbda381a3e86a340c4b9cf692cd5"
+          },
+          {
+            "first_line": 433,
+            "last_line": 433,
+            "role": "TA-repeat scatterplot",
+            "sha256": "79a7c1b8557278f20f757044ecda8d15c2bd4003bb970b65c9faffd66aad92de"
+          },
+          {
+            "first_line": 473,
+            "last_line": 489,
+            "role": "SV lengths and counts",
+            "sha256": "6a359d4a038cec7056c1b4a5be8a3da8dbe85ab3dec95382326242f296f59969"
+          }
+        ],
+        "inventory": {
+          "id": "seaborn",
+          "implementation_status": "native-subset-validated",
+          "paper_count": 6,
+          "p011_attributed": false
+        }
+      },
+      {
+        "id": "matplotlib",
+        "name": "Matplotlib",
+        "modules": [
+          "matplotlib.pyplot",
+          "matplotlib.patches.Rectangle",
+          "matplotlib.patches"
+        ],
+        "tested_version": "3.9.4",
+        "version_line": 14,
+        "scientific_role": "Lays out the panels, sets axes and SVG fonts, marks genomic intervals and a hatched legend, and saves the structural-variant figures to SVG and the duplication plot to PDF.",
+        "source_spans": [
+          {
+            "first_line": 30,
+            "last_line": 35,
+            "role": "Pyplot and patch imports",
+            "sha256": "371355bb0f5099d26ca1bc14620bc3b09366e1ce39a3478baa646bd7f5b8c73d"
+          },
+          {
+            "first_line": 42,
+            "last_line": 42,
+            "role": "SVG text configuration",
+            "sha256": "a8cb74210dd58a433855bc28f7badc7329d85a45d6809a11494852b256aa1f1f"
+          },
+          {
+            "first_line": 379,
+            "last_line": 390,
+            "role": "Hatched legend and two figure exports",
+            "sha256": "94c92d38dcd80a676c1db8337a754c62fd207f34fec8814f3755373e0362e8e8"
+          },
+          {
+            "first_line": 425,
+            "last_line": 447,
+            "role": "Region patches and positional figure save",
+            "sha256": "4438d6ed2f6fb356490010bd722fe062db91e5fbc5b76d3068a0b70aea93d5ea"
+          }
+        ],
+        "inventory": {
+          "id": null,
+          "implementation_status": null,
+          "paper_count": null,
+          "p011_attributed": false
+        }
+      }
+    ],
+    "released_code_source": {
+      "path": "docs/literature/destruct/COMPANION-TOOLS.json",
+      "sha256": "e36b6d81e382806b2c66763426590986271202c6a8b9e866f91eccd398b5e209",
+      "commit": "3ec4ac10e4685ffb13205d392ca66edb16b8b9cc",
+      "url": "https://github.com/robbyjo/OmicsMatic/blob/3ec4ac10e4685ffb13205d392ca66edb16b8b9cc/docs/literature/destruct/COMPANION-TOOLS.json",
+      "table_url": "https://github.com/robbyjo/OmicsMatic/blob/3ec4ac10e4685ffb13205d392ca66edb16b8b9cc/docs/literature/destruct/COMPANION-TOOLS.md"
+    }
   },
   {
     "pmcid": "PMC10794152",

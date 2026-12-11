@@ -1,3 +1,17 @@
+# DeStruct joint breakpoint calling and P011 study review
+
+250 papers · 602 named article-text tools plus five release-only names · 607 distinct tools · 437 validated families (184 native, 253 upstream) · 3,078 reviewed article-text uses plus six linked P011 released-code observations · 3,084 documented observations · 0 pending article-text uses · 142 missing article-text labels.
+
+Java reviewed 193,899 joint COLO320DM breakpoint predictions across four populations. It reproduced 1,017 regional events, 256 plotted locations, 36 whole-amplicon counts and three two-sided deletion-overlap tests from the authors’ code. On the two-library human-reference software benchmark the packaged original caller matched the direct run across 313 predictions, 314 library-support rows and 8,152 read ends. All 313 oriented breakpoint pairs matched the deposit. Three score columns and some read comments differ.
+
+**Warnings and required actions**
+
+The original four-BAM P011 joint call was skipped. Its four public BAMs total 331,802,212,414 bytes. For a study rerun, obtain the BAMs, compatible reference and joint caller configuration. The Figure 5 caption specifies one-sided tests. Its released code runs two-sided tests. For SKIP3 restore the named input, runtime or reference. For FAIL2 inspect WARNINGS.md, correct the input or settings and use a fresh output directory.
+
+[Command and comparison results](../../literature/destruct/README.md) · [Six released-code tools](https://github.com/robbyjo/OmicsMatic/blob/3ec4ac10e4685ffb13205d392ca66edb16b8b9cc/docs/literature/destruct/COMPANION-TOOLS.md)
+
+---
+
 # Bionano human optical mapping in two studies
 
 250 papers · 602 named tools · 436 validated families (184 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 143 missing labels.
@@ -4313,6 +4327,8 @@ XML SHA-256: `0a03a6d37c2754eeac3b5b2b5f04972b65fff7a274e54f3648db9ea255942a5e`.
 ## P011: MMEJ repair of breaks at TA repeats maintains ecDNA and cancer fitness
 
 Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-11048-8) · [Primary full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13645644/)
+
+The 602 named article-text tools and five additional release-only names give 607 distinct tools. The 3,078 reviewed article-text uses plus six linked P011 released-code observations give 3,084 documented observations. [Six released-code tools](https://github.com/robbyjo/OmicsMatic/blob/3ec4ac10e4685ffb13205d392ca66edb16b8b9cc/docs/literature/destruct/COMPANION-TOOLS.md)
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |

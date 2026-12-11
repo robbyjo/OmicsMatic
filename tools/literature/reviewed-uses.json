@@ -834,7 +834,9 @@
       "tool_id": "destruct",
       "evidence_paragraph_sha256": "2bbad4d2026119391c56c3cff03a86e02a84e9ec8cfb7a5f8db2a35cd95f01d6",
       "use_summary": "Called structural variants jointly across four DLP+ populations with DeStruct, then retained sample-specific events and required at least three supporting reads outside specified amplicon chromosomes.",
-      "implementation_scope_note": "Actual DeStruct calling, joint sample contracts and the reported post-call filters remain missing; BWA alignment alone does not implement these structural-variant analyses."
+      "implementation_scope_note": "Java reviewed 193,899 joint COLO320DM breakpoint predictions across four populations. It reproduced 1,017 regional events, 256 plotted locations, 36 whole-amplicon counts and three two-sided deletion-overlap tests from the authors’ code. On the two-library human-reference software benchmark the packaged original caller matched the direct run across 313 predictions, 314 library-support rows and 8,152 read ends. All 313 oriented breakpoint pairs matched the deposit. Three score columns and some read comments differ. Outside chromosomes 6, 8 and 13, three reported reads select 8,769 exclusive calls. Three distinct read comments select 10,142. The original four study BAMs are public. The study’s original joint call was skipped and its caller version is unreported.",
+      "superseded_implementation_scope_note": "Actual DeStruct calling, joint sample contracts and the reported post-call filters remain missing; BWA alignment alone does not implement these structural-variant analyses.",
+      "destruct_qualification": "docs/literature/destruct/CATALOG-SCOPE.json"
     },
     {
       "pmcid": "PMC13645644",
