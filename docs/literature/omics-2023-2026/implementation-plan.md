@@ -1,3 +1,17 @@
+# FragPipe in the P027 and P133 human proteomics studies
+
+250 papers · 602 named tools · 431 validated families (180 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 148 missing labels.
+
+Native Java extracts experiment-level values from FragPipe protein reports and generates REPRINT spectral-count and razor-intensity tables. The original FragPipe 24 reader classified independent centroided and profile spectrum controls. The headless adapter invokes the installed FragPipe for execution or planning and records missing engines. All 115,710 P133 measurement cells matched the five source projections. Both published REPRINT tables from independent PXD083610 matched the native output, covering 6,118 spectral-count rows and 5,816 intensity rows. The authors’ raw-to-protein searches in P027 and P133 were skipped.
+
+**Warnings and required actions**
+
+For SKIP3, restore the named input or configure your own licensed MSFragger for the chosen edition. P133’s deposited FASTA contains submission metadata. Obtain the authentic search database and workflow for a historical replay. Use the reviewed sample mapping for P133’s numbered runs. For FAIL2, inspect WARNINGS.md and original.log, correct the reported issue and retry in a new directory. An upstream dry run produces a plan.
+
+[Command and comparison results](../../literature/fragpipe/PAPERS.md)
+
+---
+
 # Weighted discovery and effect-size testing of splicing QTLs in P190
 
 250 papers · 602 named tools · 430 validated families (179 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 149 missing labels.
@@ -4291,7 +4305,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | fgbio | 2 | native-subset-validated | Native Java groups aligned, UMI-tagged templates by fgbio 1.3.0 adjacency and reports the family-size histogram. The paper profiles run the original tools for FASTQ conversion, UMI grouping, molecular or duplex consensus, and consensus filtering. The duplex profile also transfers alignment tags, clips reads and measures duplex families. |
 | fineSTRUCTURE | 2 | native-subset-validated | Native Java summarizes posterior co-assignment, relative copying and population composition on published trees. The original 0.0.2 release fits a population chain and tree and extracts saved results. |
 | FLASH | 2 | native-subset-validated | Native Java FLASH 1.2.11 ungapped paired-read merging, original binary32 scoring/ties and quality consensus, innies/optional outies, N exclusion, both Phred encodings and older capped mismatch qualities. Streaming paired/interleaved plain/gzip FASTQ retains merged and both unmerged streams, source hashes, every original/merged header, per-pair scores and normalization counts. Maximum overlap caps the scoring denominator; it is not a hard length exclusion. Original slash/barcode header changes and sequence cleanup produce actionable warnings. Strict mate identities are the default; original positional pairing is explicit. No external runtime. Worst-case quadratic search; no wrapped/tab input, original threading/text-report, historical-version or whole-paper parity. See FLASH_WORKFLOWS.md. |
-| FragPipe | 2 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
+| FragPipe | 2 | native-subset-validated | Native Java extracts experiment-level values from FragPipe protein reports and generates REPRINT spectral-count and razor-intensity tables. The original FragPipe 24 reader classified independent centroided and profile spectrum controls. The headless adapter invokes the installed FragPipe for execution or planning and records missing engines. All 115,710 P133 measurement cells matched the five source projections. Both published REPRINT tables from independent PXD083610 matched the native output, covering 6,118 spectral-count rows and 5,816 intensity rows. The authors’ raw-to-protein searches in P027 and P133 were skipped. |
 | ggraph | 2 | native-subset-validated | Native Java computes ordered linear and seeded Fruchterman–Reingold layouts, directed Bézier arcs and straight links. It interpolates colour scales and assembles the liver regulatory-network attributes. The original ggraph 2.1.0 renderer produces figures and plot-layer data from ordered graph tables. |
 | GISTIC | 2 | native-subset-validated | Native Java reads GISTIC lesion, gene, arm and score files, compares reported intervals and q-values, plots genomic score tracks, and computes marker frequencies and mean amplitude from segmented samples. The four qualified commands cover published outputs and descriptive marker profiles. GISTIC recurrence significance and peak calling require the original engine. |
 | GREAT | 2 | native-subset-validated | Native GREAT regulatory domains, peak-to-gene assignments and explicit-background region enrichment, with a separate count-table replay for published results. |

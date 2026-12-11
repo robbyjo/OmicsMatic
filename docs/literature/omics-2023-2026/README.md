@@ -1,3 +1,17 @@
+# FragPipe in the P027 and P133 human proteomics studies
+
+250 papers · 602 named tools · 431 validated families (180 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 148 missing labels.
+
+Native Java extracts experiment-level values from FragPipe protein reports and generates REPRINT spectral-count and razor-intensity tables. The original FragPipe 24 reader classified independent centroided and profile spectrum controls. The headless adapter invokes the installed FragPipe for execution or planning and records missing engines. All 115,710 P133 measurement cells matched the five source projections. Both published REPRINT tables from independent PXD083610 matched the native output, covering 6,118 spectral-count rows and 5,816 intensity rows. The authors’ raw-to-protein searches in P027 and P133 were skipped.
+
+**Warnings and required actions**
+
+For SKIP3, restore the named input or configure your own licensed MSFragger for the chosen edition. P133’s deposited FASTA contains submission metadata. Obtain the authentic search database and workflow for a historical replay. Use the reviewed sample mapping for P133’s numbered runs. For FAIL2, inspect WARNINGS.md and original.log, correct the reported issue and retry in a new directory. An upstream dry run produces a plan.
+
+[Command and comparison results](../../literature/fragpipe/PAPERS.md)
+
+---
+
 # Weighted discovery and effect-size testing of splicing QTLs in P190
 
 250 papers · 602 named tools · 430 validated families (179 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 149 missing labels.

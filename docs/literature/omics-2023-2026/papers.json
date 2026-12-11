@@ -13034,8 +13034,8 @@
         "evidence_paragraph_sha256": "37665a75df2e8b9ddc641b1d610fcc57e31dc0f2cc46912098cbeddfa491ccba",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / IP–MS)",
         "analysis_role": "Proteomics workflow orchestration",
-        "use_summary": "Used FragPipe 18.0 to run the search and postprocess spectra from the CAAP1 co-immunoprecipitation experiment.",
-        "implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "use_summary": "The authors used FragPipe 18.0 for the MSFragger search and PeptideProphet filtering of spectra from the human CAAP1 co-immunoprecipitation experiment. Supplementary Table 4 reports peptide counts for 2,041 proteins in the control and CAAP1 samples.",
+        "implementation_scope_note": "Native Java extracts experiment-level values from FragPipe protein reports and generates REPRINT spectral-count and razor-intensity tables. The original FragPipe 24 reader classified independent centroided and profile spectrum controls. The headless adapter invokes the installed FragPipe for execution or planning and records missing engines. All 115,710 P133 measurement cells matched the five source projections. Both published REPRINT tables from independent PXD083610 matched the native output, covering 6,118 spectral-count rows and 5,816 intensity rows. The authors’ raw-to-protein searches in P027 and P133 were skipped.",
         "evidence_paragraph_index": 49,
         "evidence_section": "Methods / IP–MS",
         "matched_text": "FragPipe",
@@ -13046,7 +13046,10 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "extraction_score": null
+        "extraction_score": null,
+        "superseded_use_summary": "Used FragPipe 18.0 to run the search and postprocess spectra from the CAAP1 co-immunoprecipitation experiment.",
+        "superseded_implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "fragpipe_qualification": "docs/literature/fragpipe/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "msfragger",
@@ -63608,8 +63611,8 @@
         "evidence_paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / Mass spectrometry)",
         "analysis_role": "Proteomics workflow orchestration",
-        "use_summary": "Used the FragPipe label-free quantification workflow with human UniProt, adding contaminants and decoys, to produce intensities for the downstream comparison.",
-        "implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "use_summary": "The authors used FragPipe’s default label-free workflow with human UniProt, contaminants and decoys. PeptideProphet and ProteinProphet validated identifications at 1% FDR. The released protein report contains five quantitative measures for 3,857 protein groups across six runs. The paper leaves the FragPipe and MSFragger editions unspecified.",
+        "implementation_scope_note": "Native Java extracts experiment-level values from FragPipe protein reports and generates REPRINT spectral-count and razor-intensity tables. The original FragPipe 24 reader classified independent centroided and profile spectrum controls. The headless adapter invokes the installed FragPipe for execution or planning and records missing engines. All 115,710 P133 measurement cells matched the five source projections. Both published REPRINT tables from independent PXD083610 matched the native output, covering 6,118 spectral-count rows and 5,816 intensity rows. The authors’ raw-to-protein searches in P027 and P133 were skipped.",
         "evidence_paragraph_index": 29,
         "evidence_section": "Methods / Mass spectrometry",
         "matched_text": "FragPipe",
@@ -63620,7 +63623,10 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "extraction_score": null
+        "extraction_score": null,
+        "superseded_use_summary": "Used the FragPipe label-free quantification workflow with human UniProt, adding contaminants and decoys, to produce intensities for the downstream comparison.",
+        "superseded_implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "fragpipe_qualification": "docs/literature/fragpipe/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "msfragger",

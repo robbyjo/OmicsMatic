@@ -1,3 +1,17 @@
+# FragPipe in the P027 and P133 human proteomics studies
+
+250 papers · 602 named tools · 431 validated families (180 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 148 missing labels.
+
+Native Java extracts experiment-level values from FragPipe protein reports and generates REPRINT spectral-count and razor-intensity tables. The original FragPipe 24 reader classified independent centroided and profile spectrum controls. The headless adapter invokes the installed FragPipe for execution or planning and records missing engines. All 115,710 P133 measurement cells matched the five source projections. Both published REPRINT tables from independent PXD083610 matched the native output, covering 6,118 spectral-count rows and 5,816 intensity rows. The authors’ raw-to-protein searches in P027 and P133 were skipped.
+
+**Warnings and required actions**
+
+For SKIP3, restore the named input or configure your own licensed MSFragger for the chosen edition. P133’s deposited FASTA contains submission metadata. Obtain the authentic search database and workflow for a historical replay. Use the reviewed sample mapping for P133’s numbered runs. For FAIL2, inspect WARNINGS.md and original.log, correct the reported issue and retry in a new directory. An upstream dry run produces a plan.
+
+[Command and comparison results](../../literature/fragpipe/PAPERS.md)
+
+---
+
 # Weighted discovery and effect-size testing of splicing QTLs in P190
 
 250 papers · 602 named tools · 430 validated families (179 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 149 missing labels.
@@ -4630,7 +4644,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09853-8) · [Pr
 | CLAPAnalysis | Processed paired RIP-seq through a Snakemake workflow based on CLAPAnalysis with modified alignment parameters: Trim Galore/FastQC, Bowtie2 repetitive-RNA subtraction, STAR genomic alignment and Picard duplicate removal. | Methods / RIP–seq |
 | FastQC | Used 0.11.8 for paired-end RIP-seq quality assessment and 0.12.1 in the separate nf-core RNA splicing workflow. Trim Galore handled trimming in both. | Methods / RIP–seq |
 | FlowJo | Flow-cytometry figures after CytExpert collection, with a supplementary gating scheme. | Methods / Flow cytometry |
-| FragPipe | Used FragPipe 18.0 to run the search and postprocess spectra from the CAAP1 co-immunoprecipitation experiment. | Methods / IP–MS |
+| FragPipe | The authors used FragPipe 18.0 for the MSFragger search and PeptideProphet filtering of spectra from the human CAAP1 co-immunoprecipitation experiment. Supplementary Table 4 reports peptide counts for 2,041 proteins in the control and CAAP1 samples. | Methods / IP–MS |
 | GATK | Genotyped mapping SNPs and identified mutations absent from the parental mapping strains. SAMtools and BCFtools contributed to the preceding variant analysis. | Methods / EMS screening and whole-genome sequencing |
 | GraphPad Prism | Prism computed unpaired two-tailed Student t tests for two groups and two-way ANOVA with Tukey follow-up for multiple groups. Biological replicates supplied the test units. | Methods / Statistics and reproducibility |
 | IsoQuant | P027 used IsoQuant 3.5.0 to identify transcript isoforms from mapped Nanopore reads. | Methods / Long-read nanopore sequencing and SOS splicing analysis |
@@ -7033,7 +7047,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02388-
 | FastQC | Evaluated trimming and overall read quality after Cutadapt in both RNA-seq and ATAC-seq libraries. | Methods / RNA sequencing |
 | fgsea | Ran preranked fgsea on DESeq2 Wald statistics against downloaded MSigDB Hallmark gene sets. | Methods / STRING and gene set enrichment analysis |
 | Fiji/ImageJ | Used Fiji densitometry for electrophoretic mobility-shift assay products before a separate GraphPad Prism two-phase binding fit and statistical analyses. | Methods / DNA-binding assays |
-| FragPipe | Used the FragPipe label-free quantification workflow with human UniProt, adding contaminants and decoys, to produce intensities for the downstream comparison. | Methods / Mass spectrometry |
+| FragPipe | The authors used FragPipe’s default label-free workflow with human UniProt, contaminants and decoys. PeptideProphet and ProteinProphet validated identifications at 1% FDR. The released protein report contains five quantitative measures for 3,857 protein groups across six runs. The paper leaves the FragPipe and MSFragger editions unspecified. | Methods / Mass spectrometry |
 | ggplot2 | The paper's text cites survminer for survival analysis. The authors' separate Extended Data Fig. 9 ATAC script directly uses ggplot2 for a volcano plot. | Released author analysis script |
 | GraphPad Prism | The authors fitted a two-phase specific-binding model in Prism to densitometry measurements. They also report a two-way ANOVA in that paragraph. | Methods / DNA-binding assays |
 | GSEA | Performed fgsea preranked enrichment of Hallmark sets using DESeq2 Wald statistics. | Methods / STRING and gene set enrichment analysis |

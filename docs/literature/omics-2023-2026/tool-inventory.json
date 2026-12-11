@@ -47567,25 +47567,54 @@
     "name": "FragPipe",
     "pattern": "\\bFragPipe\\b",
     "role": "Proteomics workflow orchestration",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Original-runtime integration pending. See the source-reviewed proteomics workflows.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/FragPipeCli.java",
+    "coverage_note": "Native Java extracts experiment-level values from FragPipe protein reports and generates REPRINT spectral-count and razor-intensity tables. The original FragPipe 24 reader classified independent centroided and profile spectrum controls. The headless adapter invokes the installed FragPipe for execution or planning and records missing engines. All 115,710 P133 measurement cells matched the five source projections. Both published REPRINT tables from independent PXD083610 matched the native output, covering 6,118 spectral-count rows and 5,816 intensity rows. The authors’ raw-to-protein searches in P027 and P133 were skipped.",
     "paper_count": 2,
     "papers": [
       "P027",
       "P133"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Original-runtime integration pending. See the source-reviewed proteomics workflows.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/FragPipeCli.java",
+    "implementation_scope": "Native Java extracts experiment-level values from FragPipe protein reports and generates REPRINT spectral-count and razor-intensity tables. The original FragPipe 24 reader classified independent centroided and profile spectrum controls. The headless adapter invokes the installed FragPipe for execution or planning and records missing engines. All 115,710 P133 measurement cells matched the five source projections. Both published REPRINT tables from independent PXD083610 matched the native output, covering 6,118 spectral-count rows and 5,816 intensity rows. The authors’ raw-to-protein searches in P027 and P133 were skipped.",
     "source_roles_reviewed": 2,
-    "public_CLI_available": false,
-    "global_CLI_dispatch_available": false,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
     "source_role_qualification": "docs/literature/metaboanalyst-proteomics/SOURCE-ROLES.json",
-    "current_documentation": "docs/metaboanalyst.md",
-    "new_scoped_integration_credit": 0,
-    "new_native_family_credit": 0,
-    "new_upstream_family_credit": 0
+    "current_documentation": "docs/literature/fragpipe/PAPERS.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "superseded_coverage_notes": [
+      "Original-runtime integration pending. See the source-reviewed proteomics workflows."
+    ],
+    "native_commands": [
+      "fragpipe protein-matrix",
+      "fragpipe reprint"
+    ],
+    "upstream_commands": [
+      "fragpipe check-centroid-original",
+      "fragpipe run-original",
+      "fragpipe dry-run-original"
+    ],
+    "public_commands": [
+      "fragpipe protein-matrix",
+      "fragpipe reprint",
+      "fragpipe check-centroid-original",
+      "fragpipe run-original",
+      "fragpipe dry-run-original"
+    ],
+    "current_qualification": "docs/literature/fragpipe/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P027": "The authors used FragPipe 18.0 for the MSFragger search and PeptideProphet filtering of spectra from the human CAAP1 co-immunoprecipitation experiment. Supplementary Table 4 reports peptide counts for 2,041 proteins in the control and CAAP1 samples.",
+      "P133": "The authors used FragPipe’s default label-free workflow with human UniProt, contaminants and decoys. PeptideProphet and ProteinProphet validated identifications at 1% FDR. The released protein report contains five quantitative measures for 3,857 protein groups across six runs. The paper leaves the FragPipe and MSFragger editions unspecified."
+    },
+    "project_adapter_available": true,
+    "validation_note": "For SKIP3, restore the named input or configure your own licensed MSFragger for the chosen edition. P133’s deposited FASTA contains submission metadata. Obtain the authentic search database and workflow for a historical replay. Use the reviewed sample mapping for P133’s numbered runs. For FAIL2, inspect WARNINGS.md and original.log, correct the reported issue and retry in a new directory. An upstream dry run produces a plan.",
+    "study_validation_note": "All 115,710 P133 measurement cells matched the five source projections. Both published REPRINT tables from independent PXD083610 matched the native output, covering 6,118 spectral-count rows and 5,816 intensity rows. The authors’ raw-to-protein searches in P027 and P133 were skipped.",
+    "raw_search_execution": "skipped",
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "msfragger",
