@@ -1,0 +1,83 @@
+{
+  "feature": "BCL Convert original adapter and public technical report references",
+  "publication": {
+    "scientific_commit": "852a922dd02867f8a8771fe8a4faac35faef9de9",
+    "github_main_before": "852a922dd02867f8a8771fe8a4faac35faef9de9",
+    "github_main_after": "6d01e6806b3d778c08923670b235fb8f575d6ee6"
+  },
+  "windows": {
+    "path": "D:\\projects\\JLinAlg\\build\\bcl-convert-runtime-20261211",
+    "before_free_bytes": 3274291527680,
+    "after_free_bytes": 3274291597312,
+    "free_delta": 69632,
+    "start_utc": "2026-12-11T17:10:50.7129691+00:00",
+    "end_utc": "2026-12-11T17:10:50.7494324+00:00",
+    "absent": true,
+    "open_files_or_referencing_processes": 0,
+    "reparse_points": 0,
+    "top": [
+      "bcl-convert-reports.tar.gz",
+      "references",
+      "sources.json"
+    ],
+    "files": 11,
+    "bytes": 56687,
+    "sha256": "e184efb14294e03dfaa864bf07de363b8a99bf58d291b4b7adc65c3f70d845d0",
+    "checks": "Resolved native PowerShell literal target beneath the feature build directory. Checked links, nested Git metadata, all nine individual references and the archive against the published GCS manifest, process references and exclusive opens of all eleven files before removal."
+  },
+  "linux": {
+    "path": "/tmp/omicsmatic-bcl-convert-runtime-20261211",
+    "before_free_bytes": 1109494247424,
+    "after_free_bytes": 1109750763520,
+    "free_delta": 256516096,
+    "stage_allocated_bytes": 256516096,
+    "start_utc": "2026-12-11T17:11:40.715315+00:00",
+    "end_utc": "2026-12-11T17:11:40.771952+00:00",
+    "absent": true,
+    "final_gcs_full_readback": true,
+    "top": [
+      "bcl-convert-reports.tar.gz",
+      "omicsmatic.jar",
+      "packaged",
+      "qualify_original_adapter.py"
+    ],
+    "files": 51,
+    "bytes": 256263455,
+    "sha256": "4251d762525125c8ac80a7dfdf4e3f43842d4c14cb0331edddcfaf3f2523f698",
+    "processes_using_stage": 0,
+    "symlink_count": 0,
+    "nested_git_count": 0,
+    "checks": "All paths owned by the authorized host user. The complete inventory hash was checked again immediately before deletion. The packaged receipt's SHA-256 corresponds to the published evidence. No vendor software was present.",
+    "qualified_receipt_sha256": "603dcd2ad3824ccca6eead6b70128dfe667f02be0f94216080773b983b3d7076"
+  },
+  "measured_free_bytes_total": 256585728,
+  "recovery": {
+    "archive": "gs://fhs-data/joehanes/omicsmatic/references/bcl-convert-reports/5fa03e5e8de23ad6/bcl-convert-reports.tar.gz#1797007854966678",
+    "archive_bytes": 6322,
+    "archive_sha256": "5fa03e5e8de23ad6cced76a1dfb2d4d427a1abe29cae8a14bd838e746691c530",
+    "restore_instructions": "docs/literature/bcl-convert/ORIGINAL-REFERENCES.json",
+    "packaged_adapter_results": "docs/literature/bcl-convert/ORIGINAL-ADAPTER.json",
+    "reproducible_protocol_verifier": "tools/literature/bcl-convert/qualify_original_adapter.py"
+  },
+  "preservation": {
+    "before": {
+      "head": "653afaa99f6a64b59206791aea20592a89e90729",
+      "status_entries": 310,
+      "status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+      "source_and_index_sha256": "c483329a736ff8a543b2f2b8b780d2a29e7c039194307d94ae98ce12d31803e7",
+      "untracked_files": 264,
+      "untracked_bytes": 593848663
+    },
+    "after": {
+      "head": "653afaa99f6a64b59206791aea20592a89e90729",
+      "status_entries": 310,
+      "status_sha256": "939adde684c5af62e14c974a13ea3505113d4674d7de96f2b4bf5e5347dc0202",
+      "source_and_index_sha256": "c483329a736ff8a543b2f2b8b780d2a29e7c039194307d94ae98ce12d31803e7",
+      "untracked_files": 264,
+      "untracked_bytes": 593848663
+    },
+    "registered_project_worktrees": 7,
+    "unrelated_P181_sha256_before_and_after": "6d7b1c397186fd971b495979fe3e7a12fe2ea55a51c92b062a13f12b39dc8d4d",
+    "other_jobs": "No process was stopped. Only the two named runtime stages were removed."
+  }
+}
