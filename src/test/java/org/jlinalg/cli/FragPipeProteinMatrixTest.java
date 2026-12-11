@@ -104,4 +104,12 @@ class FragPipeProteinMatrixTest {
         assertTrue(Files.readString(dir.resolve("ambiguous/WARNINGS.md")).contains("two declared experiments"));
         assertFalse(Files.exists(dir.resolve("ambiguous/matrix.tsv")));
     }
+    @Test void globalLoggingFlagsAreAcceptedByAllFivePublicOperations() {
+        for (String name : List.of("run-original", "dry-run-original", "check-centroid-original", "protein-matrix", "reprint")) {
+            var bytes = new ByteArrayOutputStream();
+            var output = new PrintStream(bytes);
+            assertEquals(0, FragPipeCli.run(new String[]{"--no-config", name, "--help", "--no-log"}, output, log));
+            assertTrue(bytes.toString(StandardCharsets.UTF_8).contains("fragpipe " + name));
+        }
+    }
 }

@@ -8,7 +8,9 @@ import java.util.Set;
 final class FragPipeCli {
     private FragPipeCli() {}
 
-    static int run(String[] args, PrintStream out, PrintStream err) {
+    static int run(String[] raw, PrintStream out, PrintStream err) {
+        String[] args = Arrays.stream(raw).filter(arg -> !arg.equals("--no-config") && !arg.equals("--no-log"))
+                .toArray(String[]::new);
         if (args.length == 0 || Set.of("help", "--help", "-h").contains(args[0])) {
             out.println("""
                     fragpipe run-original      Execute an installed FragPipe LFQ workflow
