@@ -1,3 +1,17 @@
+# DRAGEN across four papers, with public human DNA mapping and AJHG trio comparisons
+
+250 papers · 602 named tools · 432 validated families (180 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 147 missing labels.
+
+Illumina’s open-source DRAGMAP 1.3.0 built a DNA reference index and aligned public NA12878 reads. Native Java reviews trio DN and DQ annotations and reads both AJHG studies’ published variant tables. The packaged mapper matched direct DRAGMAP on 1,238 primary paired-end reads and 272 singletons. Across both workbooks, Java checked all 1,101 P208 observations and all 73 P222 observations. The native trio review was checked against a documented DRAGEN pedigree example and quality boundaries. Licensed DRAGEN 3.7.5 alignment, germline calling and pedigree inference were skipped. P029 RNA alignment and P073 pooled single-cell preprocessing remain unqualified.
+
+**Warnings and required actions**
+
+For SKIP3, supply the named input or runtime. For the licensed germline operations, supply your own compatible DRAGEN installation, processor, entitlement, hash table and eligible data. For FAIL2, review WARNINGS.md and the original log, correct the reported issue and retry in a new directory. Read the audit categories before interpreting a trio candidate with missing quality or frequency evidence.
+
+[Command and comparison results](../../literature/dragen/PAPERS.md)
+
+---
+
 # FragPipe in the P027 and P133 human proteomics studies
 
 250 papers · 602 named tools · 431 validated families (180 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 148 missing labels.

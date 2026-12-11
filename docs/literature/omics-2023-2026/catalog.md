@@ -1,3 +1,17 @@
+# DRAGEN across four papers, with public human DNA mapping and AJHG trio comparisons
+
+250 papers · 602 named tools · 432 validated families (180 native, 252 upstream) · 3,078 reviewed observations · 0 pending · 147 missing labels.
+
+Illumina’s open-source DRAGMAP 1.3.0 built a DNA reference index and aligned public NA12878 reads. Native Java reviews trio DN and DQ annotations and reads both AJHG studies’ published variant tables. The packaged mapper matched direct DRAGMAP on 1,238 primary paired-end reads and 272 singletons. Across both workbooks, Java checked all 1,101 P208 observations and all 73 P222 observations. The native trio review was checked against a documented DRAGEN pedigree example and quality boundaries. Licensed DRAGEN 3.7.5 alignment, germline calling and pedigree inference were skipped. P029 RNA alignment and P073 pooled single-cell preprocessing remain unqualified.
+
+**Warnings and required actions**
+
+For SKIP3, supply the named input or runtime. For the licensed germline operations, supply your own compatible DRAGEN installation, processor, entitlement, hash table and eligible data. For FAIL2, review WARNINGS.md and the original log, correct the reported issue and retry in a new directory. Read the audit categories before interpreting a trio candidate with missing quality or frequency evidence.
+
+[Command and comparison results](../../literature/dragen/PAPERS.md)
+
+---
+
 # FragPipe in the P027 and P133 human proteomics studies
 
 250 papers · 602 named tools · 431 validated families (180 native, 251 upstream) · 3,078 reviewed observations · 0 pending · 148 missing labels.
@@ -4687,7 +4701,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09834-x) · [Pr
 | BCLConvert | Demultiplexed the NextSeq 2000 paired 59-base reads before the DRAGEN RNA app aligned them to the R64-1-1 yeast reference. | Methods / Gene expression analysis |
 | DESeq2 | Used DESeq2 1.48.1 with described default settings for differential gene expression from featureCounts-derived RNA-seq counts. | Methods / Gene expression analysis |
 | DIA-NN | Generates a yeast predicted spectral library with DIA-NN2.0.2, optimizes individual-run mass/scan settings, and performs batch analysis before separate SAINTq and protein comparisons. | Methods / Sample processing for Mass Spectrometry (MS) analysis |
-| DRAGEN | Aligned demultiplexed yeast paired-end reads to S. cerevisiae R64-1-1 with the DRAGEN RNA app on BaseSpace. Rsubread featureCounts produced the gene counts. | Methods / Gene expression analysis |
+| DRAGEN | The authors aligned demultiplexed yeast RNA reads to S. cerevisiae R64-1-1 with the DRAGEN RNA app on BaseSpace and counted genes with Rsubread featureCounts. The RNA alignment remains unqualified. | Methods / Gene expression analysis |
 | featureCounts | Quantified yeast RNA-seq against R64-1-1 using Rsubread featureCounts after BCLConvert demultiplexing and DRAGEN RNA processing. The paragraph reports Rsubread 2.23.2 with R 4.4.1. | Methods / Gene expression analysis |
 | Fiji/ImageJ | Analyzed live-cell fluorescence microscopy images after induced protein expression. Individual ImageJ analysis commands are not specified. | Methods / Fluorescent microscopy |
 | GraphPad Prism | Prism 10.3.1 compared log intensities with unpaired t tests and Holm–Šidák adjustment; another intensity analysis used Benjamini–Hochberg. Prism 9 was used for additional ANOVA, Dunnett or t-test comparisons. Growth-curve fits used R. | Methods / RNA isolation and quantitative PCR |
@@ -5743,7 +5757,7 @@ Nature Genetics · 2024-12-03 · [DOI](https://doi.org/10.1038/s41588-024-02019-
 | Cell Ranger | Reported Cell Ranger v7.0.1 in the initial pooled 5-prime RNA-seq processing/QC workflow with DRAGEN and Freemuxlet, using GRCh38/GENCODE32. A Cell Ranger barcode whitelist was reused for separate STARsolo splicing alignment. | Methods / scRNA-seq data processing and QC |
 | coloc | Used coloc.abf with GWAS/sQTL beta estimates, at least ten variants and default priors; used sQTL MAFs to estimate quantitative-trait scale. Applied H4&gt;0.75, including cis/trans and dynamic sQTL comparisons. | Results / Dynamic intron use and sQTL across B cell development |
 | deepTools | Used deepTools3.5.1 to visualize read distribution after STARsolo two-pass/WASP alignment, barcode/UMI-aware duplicate handling and selection of unique proper pairs passing WASP. | Methods / Quantification of mRNA AS |
-| DRAGEN | Named DRAGEN 3.8.4 with Cell Ranger 7.0.1 and Freemuxlet in the preprocessing and QC workflow for pooled 10x 5-prime PBMC libraries, including doublet identification and demultiplexing. | Methods / scRNA-seq data processing and QC |
+| DRAGEN | The paper names DRAGEN 3.8.4, Cell Ranger 7.0.1 and Freemuxlet collectively for preprocessing and QC of pooled 10x 5-prime PBMC libraries. It leaves DRAGEN’s specific operation unspecified. | Methods / scRNA-seq data processing and QC |
 | freemuxlet | Used freemuxlet within the blood single-cell study’s preprocessing and doublet/donor demultiplexing workflow alongside DRAGEN and Cell Ranger. The methods identify the popscle v0.1-beta repository. | Methods / scRNA-seq data processing and QC |
 | ggplot2 | Box plots showing the median, IQR, whiskers and outliers. | Statistics and reproducibility |
 | HaploReg | Used HaploReg to examine the regulatory chromatin at rs6751481 and rs74258942. Reported a blood-associated promoter and enhancer, respectively. | Results / trans-sQTLs are highly cell-type-specific |
@@ -8565,7 +8579,7 @@ American journal of human genetics · 2025-10-06 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ANNOVAR | Annotated de novo variants with ANNOVAR and selected the exonic and splicing classes for analysis of protein-altering variants in cleft-palate trios. | Subjects and methods / Variant annotation |
-| DRAGEN | Used BaseSpace DRAGEN Germline 3.7.5 for alignment, calling and QC of CPSeq trios. The aligner and variant caller produced gVCFs, and the joint caller combined them with pedigree data to flag potential de novo variants in trio VCFs. | Subjects and methods / WGS |
+| DRAGEN | The authors used BaseSpace DRAGEN Germline 3.7.5 for CPSeq alignment, variant calling and QC. They generated individual gVCFs and joint-called trios with pedigrees to flag de novo candidates. The cleft-palate workbook reports 1,101 coding observations across cohorts. Other cohorts used distinct pipelines. | Subjects and methods / WGS |
 | g:Profiler | Submitted ranked genes carrying protein-altering de novo variants in ascending denovolyzeR gene-specific p-value order, using 22,321 exome-capture targets as custom background and examining GO BP, CC and MF enrichment in syndromic and nonsyndromic cleft palate. | Subjects and methods / Enrichment analyses and creation of gene sets |
 | GATK | Attributed hg38 alignment and GATK variant calling to the Broad Institute for the cleft-palate cohorts. The paper lists controlled study accessions. | Subjects and methods / WGS |
 
@@ -8820,7 +8834,7 @@ American Journal of Human Genetics · 2025-09-02 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | AlphaMissense | Used AlphaMissense, SIFT and PolyPhen-2 to assess rare protein-altering variants. Figure 1B groups variants by how many of the three tools predicted a deleterious effect. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
 | ANNOVAR | Annotated variants with ANNOVAR, retained rare protein-altering variants and removed synonymous variants in the orofacial-cleft analysis. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
-| DRAGEN | Used BaseSpace DRAGEN Germline 3.7.5 for alignment, calling and QC, reporting single-sample VCFs. For de novo analysis the authors separately joint-called gVCFs with trio pedigrees to generate candidate tags. | Material and methods / Sample preparation and whole-genome sequencing / VWS and CPSeq cohorts |
+| DRAGEN | DRAGEN Germline 3.7.5 on BaseSpace produced single-sample VCFs. The authors also used individual gVCFs and pedigree-aware joint calling to tag candidate de novo variants. The released Van der Woude syndrome workbook contains 73 published PRKCI observations at 49 sites. | Material and methods / Sample preparation and whole-genome sequencing / VWS and CPSeq cohorts |
 | GATK | Attributed hg38 sequencing analysis and GATK variant calling to the Broad Institute, referring to a separate publication for harmonization details. | Material and methods / Sample preparation and whole-genome sequencing / GMKF |
 | PolyPhen-2 | Used PolyPhen-2, SIFT and AlphaMissense to assess rare protein-altering PRKCI variants. Figure 1B colored variants by the number of predictors calling them damaging, from zero to three. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
 | PyMOL | Modelled PRKCI variants from PDB1ZRZ with a backbone-independent rotamer in PyMOL and measured them with the Wizard Measurement tool. | Material and methods / Protein 3D structure modeling |

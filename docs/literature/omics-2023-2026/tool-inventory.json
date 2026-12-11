@@ -30873,9 +30873,9 @@
     "name": "DRAGEN",
     "pattern": "(?<![A-Za-z0-9_])(?:DRAGEN)(?![A-Za-z0-9_])",
     "role": "Sequencing alignment, variant or RNA processing platform; named workflow must be identified",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Four studies report BaseSpace RNA alignment, jointly attributed single-cell preprocessing or germline/trio calling. Vendor execution is skipped pending a compatible licensed platform and inputs.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/DragenCli.java",
+    "coverage_note": "Illumina’s open-source DRAGMAP 1.3.0 built a DNA reference index and aligned public NA12878 reads. Native Java reviews trio DN and DQ annotations and reads both AJHG studies’ published variant tables. The packaged mapper matched direct DRAGMAP on 1,238 primary paired-end reads and 272 singletons. Across both workbooks, Java checked all 1,101 P208 observations and all 73 P222 observations. The native trio review was checked against a documented DRAGEN pedigree example and quality boundaries. Licensed DRAGEN 3.7.5 alignment, germline calling and pedigree inference were skipped. P029 RNA alignment and P073 pooled single-cell preprocessing remain unqualified.",
     "paper_count": 4,
     "papers": [
       "P029",
@@ -30883,15 +30883,52 @@
       "P208",
       "P222"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Four studies report BaseSpace RNA alignment, jointly attributed single-cell preprocessing or germline/trio calling. Vendor execution is skipped pending a compatible licensed platform and inputs.",
-    "validation_note": "Vendor runtime analysis skipped. See documented prerequisites.",
-    "current_documentation": "docs/illumina-study-workflows.md",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/DragenCli.java",
+    "implementation_scope": "Illumina’s open-source DRAGMAP 1.3.0 built a DNA reference index and aligned public NA12878 reads. Native Java reviews trio DN and DQ annotations and reads both AJHG studies’ published variant tables. The packaged mapper matched direct DRAGMAP on 1,238 primary paired-end reads and 272 singletons. Across both workbooks, Java checked all 1,101 P208 observations and all 73 P222 observations. The native trio review was checked against a documented DRAGEN pedigree example and quality boundaries. Licensed DRAGEN 3.7.5 alignment, germline calling and pedigree inference were skipped. P029 RNA alignment and P073 pooled single-cell preprocessing remain unqualified.",
+    "validation_note": "For SKIP3, supply the named input or runtime. For the licensed germline operations, supply your own compatible DRAGEN installation, processor, entitlement, hash table and eligible data. For FAIL2, review WARNINGS.md and the original log, correct the reported issue and retry in a new directory. Read the audit categories before interpreting a trio candidate with missing quality or frequency evidence.",
+    "current_documentation": "docs/literature/dragen/PAPERS.md",
     "source_role_qualification": "docs/literature/illumina-studies/SOURCE-ROLES.json",
     "superseded_coverage_notes": [
-      "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending."
-    ]
+      "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+      "Four studies report BaseSpace RNA alignment, jointly attributed single-cell preprocessing or germline/trio calling. Vendor execution is skipped pending a compatible licensed platform and inputs."
+    ],
+    "native_commands": [
+      "dragen trio-candidates",
+      "dragen released-variants"
+    ],
+    "upstream_commands": [
+      "dragen dragmap-index",
+      "dragen dragmap-align",
+      "dragen align-call-original",
+      "dragen joint-trio-original"
+    ],
+    "public_commands": [
+      "dragen trio-candidates",
+      "dragen released-variants",
+      "dragen dragmap-index",
+      "dragen dragmap-align",
+      "dragen align-call-original",
+      "dragen joint-trio-original"
+    ],
+    "current_qualification": "docs/literature/dragen/CATALOG-SCOPE.json",
+    "paper_role_coverage": {
+      "P029": "The authors aligned demultiplexed yeast RNA reads to S. cerevisiae R64-1-1 with the DRAGEN RNA app on BaseSpace and counted genes with Rsubread featureCounts. The RNA alignment remains unqualified.",
+      "P073": "The paper names DRAGEN 3.8.4, Cell Ranger 7.0.1 and Freemuxlet collectively for preprocessing and QC of pooled 10x 5-prime PBMC libraries. It leaves DRAGEN’s specific operation unspecified.",
+      "P208": "The authors used BaseSpace DRAGEN Germline 3.7.5 for CPSeq alignment, variant calling and QC. They generated individual gVCFs and joint-called trios with pedigrees to flag de novo candidates. The cleft-palate workbook reports 1,101 coding observations across cohorts. Other cohorts used distinct pipelines.",
+      "P222": "DRAGEN Germline 3.7.5 on BaseSpace produced single-sample VCFs. The authors also used individual gVCFs and pedigree-aware joint calling to tag candidate de novo variants. The released Van der Woude syndrome workbook contains 73 published PRKCI observations at 49 sites."
+    },
+    "source_roles_reviewed": 4,
+    "public_CLI_available": true,
+    "project_adapter_available": true,
+    "global_CLI_dispatch_available": true,
+    "study_validation_note": "The packaged mapper matched direct DRAGMAP on 1,238 primary paired-end reads and 272 singletons. Across both workbooks, Java checked all 1,101 P208 observations and all 73 P222 observations. The native trio review was checked against a documented DRAGEN pedigree example and quality boundaries. Licensed DRAGEN 3.7.5 alignment, germline calling and pedigree inference were skipped. P029 RNA alignment and P073 pooled single-cell preprocessing remain unqualified.",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1,
+    "licensed_germline_execution": "skipped",
+    "qualified_upstream_component": "Illumina DRAGMAP 1.3.0 DNA mapping",
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "popcorn",
