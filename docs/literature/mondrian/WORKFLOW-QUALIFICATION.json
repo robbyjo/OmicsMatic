@@ -1,0 +1,29 @@
+{
+  "upstream_credit_verified": true,
+  "historical_study_reproduced": false,
+  "jar_sha256": "030c654fa8bae6f36ff597875b08127106494f8608b9c4c3a72cff23fe2eab26",
+  "receipts": [
+    {
+      "name": "UPSTREAM-VALIDATION.json",
+      "sha256": "9a814bdb79d657fe49bd68e79b981aaba82fb8b4a9384a7340a7650e5e09c951"
+    },
+    {
+      "name": "ALIGNMENT-CONTROL.json",
+      "sha256": "2a6cc68a4c779d4be6f1f8208e981aa9d40ac6ea3ebafb222652cb0ac5428611"
+    },
+    {
+      "name": "STUDY-VALIDATION.json",
+      "sha256": "2da522f2f05810326d285966b3adcfcad657e152d3f6b5a85f4ec31eab10dab2"
+    },
+    {
+      "name": "NATIVE-VALIDATION.json",
+      "sha256": "91bebd44c7e7d31243e2753f398be99f3b008809922d656e312d496ddfafdec4"
+    },
+    {
+      "name": "BAM-AUDIT.json",
+      "sha256": "12a1d92ee145cd524a0e7e903e0047d1ff99ebfeb5eef7352b4e793322c0b95c"
+    }
+  ],
+  "qualified_scope": "The packaged CLI runs the pinned Mondrian v0.0.93 alignment and DeStruct entry points via Cromwell. Both completed on the authors’ public controls. Java reviews typed input manifests, counts breakpoint-supporting reads, converts breakpoints into VCF records, and compares study run and cell identifiers across deposits. On the P011 release the 266,806 VCF record bodies matched the original converter after explicit projection of the missing rearrangement annotation. The historical four-population run and its Isabl deployment require the original configuration and study inputs.",
+  "summary": "The released Mondrian alignment workflow matched all 398 comparable metrics in its two-cell control. The joint breakpoint workflow recovered all 216 published somatic calls exactly and produced 350 indexed VCF records. Across four P011 BAM headers all 3,558 released run–cell entries were present, alongside 138 additional entries. The original four-population study configuration remains unavailable."
+}

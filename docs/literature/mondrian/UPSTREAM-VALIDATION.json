@@ -1,0 +1,570 @@
+{
+  "schema": "omicsmatic.mondrian.original-validation.v1",
+  "scope": "Published source WDL, two-BAM developer fixture, original upstream execution and independent data checks.",
+  "frozen_jar_sha256": "030c654fa8bae6f36ff597875b08127106494f8608b9c4c3a72cff23fe2eab26",
+  "provenance": {
+    "workflow_release": "v0.0.93",
+    "release_commit": "ee04cc070212faea9ea6b7b3f83cfa97bf7b66cb",
+    "source_spans": "WDL-SOURCES.json",
+    "task_source_revision": "fd483ac603a1a001cca8bf8be4d66ac2e9e2c962",
+    "cromwell": {
+      "version": "66",
+      "bytes": 218197050,
+      "sha256": "1040a08ec56e21af93f07ae28de7435846285fd97f8233e74d5d155e573f95ee",
+      "url": "https://github.com/broadinstitute/cromwell/releases/download/66/cromwell-66.jar"
+    },
+    "breakpoint_image": {
+      "repository": "quay.io/mondrianscwgs/breakpoint_calling",
+      "tag": "v0.1.6",
+      "manifest_sha256": "7af3525a764e25b36e6378cffd940b398f7f8b3286271b2437feb5a3f96f7cff",
+      "configuration_sha256": "0553481840b32dd0a21a0afb1785183b3ca44f36b723434b8d577df007f1b113",
+      "verified_layers": 18,
+      "bytes_in_compressed_layers": 3901660294,
+      "destruct": "0.4.22+3.gfb57c62",
+      "pypeliner": "0.5.18",
+      "mondrianutils": "0.1.6",
+      "mondrianutils_release_revision": "6930bcb526ccb85542b6e9bb463065a699db3c08"
+    },
+    "fixture": {
+      "source": "https://mondriantestdata.s3.amazonaws.com/breakpoint_calling_testdata.tar.gz",
+      "archive_bytes": 29100958,
+      "archive_sha256": "05034a61525bee60ec050b67308900285e4a77648815f30e3db09c148a393a26",
+      "tumour_mapped_reads": 99995,
+      "normal_mapped_reads": 19995,
+      "contigs": [
+        "20",
+        "21",
+        "22"
+      ],
+      "observed_mapped_contigs": [
+        "20"
+      ],
+      "sample": "SA123",
+      "role": "Public developer quick-start validation data, external to the P011 study cohort."
+    },
+    "expected": {
+      "source": "https://mondriantestdata.s3.amazonaws.com/result_reference.tar.gz",
+      "bytes": 3812228,
+      "sha256": "249326513eabba4d4f56a116ddf4146b803d23e50788ac934a308defb47de415",
+      "table": "destruct.csv"
+    },
+    "reference_source": "https://mondriantestdata.s3.amazonaws.com/mondrian-ref-20-22.tar.gz",
+    "restoration_scope": "The pinned official entry files, their transitive imported WDL files, and all 16 reference inputs passed SHA-256 verification. Eleven reference files were independently matched to the prior protected DeStruct reference bundle."
+  },
+  "packaged_breakpoint": {
+    "source_workflow_status": "Succeeded",
+    "successful_physical_tasks": [
+      "run_destruct",
+      "extract_somatic",
+      "destruct_csv_to_vcf",
+      "destruct_extract_counts",
+      "metadata"
+    ],
+    "returned_files": {
+      "destruct_read_outfile": {
+        "name": "destruct_breakpoint_read_table.csv",
+        "bytes": 5354458,
+        "sha256": "fdbd7f0a1156208bb98ecca48b9bbba5a60e031deca9705f161ce1362c1f8a69"
+      },
+      "destruct_outfile": {
+        "name": "destruct_destruct_somatic_breakpoints.csv",
+        "bytes": 151143,
+        "sha256": "bf069591faf62fb56f6d1e36f43ae259984c5a1e0cd2250c17b278021af899fc"
+      },
+      "metadata_output": {
+        "name": "metadata.yaml",
+        "bytes": 905,
+        "sha256": "e88e6960061aafe77cd1e2e448a8d3e0f364e0158c0a25abe2bb4e6564fd8964"
+      },
+      "breakpoint_vcf": {
+        "name": "destruct.vcf.gz",
+        "bytes": 10507,
+        "sha256": "0a2e0d89e6d1f533a0443d0daae66554c54f0e075d83dfeb2aed9f90aba98471"
+      },
+      "breakpoint_vcf_tbi": {
+        "name": "destruct.vcf.gz.tbi",
+        "bytes": 324,
+        "sha256": "27f8388ed3a7a563b85408617b956430f3c29606e10ca1e30d5ab15bf8dc3c2a"
+      },
+      "destruct_library_outfile": {
+        "name": "destruct_destruct_somatic_library.csv",
+        "bytes": 5962,
+        "sha256": "320a11c4571facaa9c4ef6052a3b8e33768a73fbeb491ddee2647ee2319088f3"
+      }
+    },
+    "joint_before_somatic": {
+      "breakpoints": {
+        "original": {
+          "rows": 313,
+          "sha256": "3fa3f96781e7ee8f05ffb7f940db85514e2772b883fa29a34235763498e485a8"
+        },
+        "deposited": {
+          "rows": 313,
+          "sha256": "fe1c65ac74235f2219f31146cc323900ac1e2b66fa78ada54c3e3b375b1cfe9b"
+        },
+        "same_oriented_breakend_pairs": 313,
+        "changed_fields": {
+          "mate_score": 5,
+          "log_likelihood": 310,
+          "log_cdf": 312
+        },
+        "score_differences": {
+          "mate_score": {
+            "compared": 313,
+            "maximum_absolute_difference": 8.326672684688674e-17,
+            "numerically_different": 5
+          },
+          "log_likelihood": {
+            "compared": 313,
+            "maximum_absolute_difference": 5.329070518200751e-15,
+            "numerically_different": 310
+          },
+          "log_cdf": {
+            "compared": 313,
+            "maximum_absolute_difference": 5.329070518200751e-15,
+            "numerically_different": 312
+          }
+        }
+      },
+      "libraries": {
+        "original": {
+          "rows": 314,
+          "sha256": "2a268ea657dbbeb01253a4d21648188fddde617afabdcd2845c14642a58959b7"
+        },
+        "deposited": {
+          "rows": 314,
+          "sha256": "2a268ea657dbbeb01253a4d21648188fddde617afabdcd2845c14642a58959b7"
+        },
+        "identical_rows_in_order": true
+      },
+      "reads": {
+        "original": {
+          "rows": 8152,
+          "sha256": "fdbd7f0a1156208bb98ecca48b9bbba5a60e031deca9705f161ce1362c1f8a69"
+        },
+        "deposited": {
+          "rows": 8152,
+          "sha256": "0af3ada28aec1bfa46a3d75b80b66cb457c9746cb138b5894f516d87fabc59e3"
+        },
+        "matching_read_ids_in_source_order": true,
+        "field_differences": {
+          "comment": 8120
+        },
+        "new_cell_barcode_comments": 8120
+      }
+    },
+    "somatic_vs_authors_ci": {
+      "observed_rows": 216,
+      "published_rows": 216,
+      "shared_oriented_pairs": 216,
+      "observed_only_pairs": 0,
+      "published_only_pairs": 0,
+      "differing_columns_on_shared_pairs": {},
+      "maximum_numeric_differences": {},
+      "published_sha256": "bf069591faf62fb56f6d1e36f43ae259984c5a1e0cd2250c17b278021af899fc",
+      "whole_file_sha256_matches": true
+    },
+    "vcf": {
+      "records": 350,
+      "unique_predictions": 216,
+      "per_contig": {
+        "20": 264,
+        "21": 86
+      },
+      "sample": "SA123",
+      "all_call_support_and_types_match": true,
+      "tabix_index_header_verified": true,
+      "indexed_query_counts": {
+        "20": 264,
+        "21": 86,
+        "22": 0
+      },
+      "independent_original_vcf_and_index_byte_matches": true
+    },
+    "cell_counts": {
+      "rows": 313,
+      "unique_cells": 1,
+      "sum_read_count": 3868,
+      "table_sha256": "98ab4b40aa8d0c434d1fcd08320bb6c55183b73c2da043610d1edab7b81e6674",
+      "schema_sha256": "b18a28b1005af379cda67d7d4d784e0b424498034f31960ca65c8b557c8ba3ad"
+    }
+  },
+  "published_products": {
+    "product_count": 6,
+    "all_same_as_original": true,
+    "outputs": {
+      "destruct_outfile": {
+        "name": "destruct_destruct_somatic_breakpoints.csv",
+        "bytes": 151143,
+        "sha256": "bf069591faf62fb56f6d1e36f43ae259984c5a1e0cd2250c17b278021af899fc",
+        "matches_physical_task": true
+      },
+      "destruct_library_outfile": {
+        "name": "destruct_destruct_somatic_library.csv",
+        "bytes": 5962,
+        "sha256": "320a11c4571facaa9c4ef6052a3b8e33768a73fbeb491ddee2647ee2319088f3",
+        "matches_physical_task": true
+      },
+      "destruct_read_outfile": {
+        "name": "destruct_breakpoint_read_table.csv",
+        "bytes": 5354458,
+        "sha256": "fdbd7f0a1156208bb98ecca48b9bbba5a60e031deca9705f161ce1362c1f8a69",
+        "matches_physical_task": true
+      },
+      "breakpoint_vcf": {
+        "name": "destruct.vcf.gz",
+        "bytes": 10507,
+        "sha256": "0a2e0d89e6d1f533a0443d0daae66554c54f0e075d83dfeb2aed9f90aba98471",
+        "matches_physical_task": true
+      },
+      "breakpoint_vcf_tbi": {
+        "name": "destruct.vcf.gz.tbi",
+        "bytes": 324,
+        "sha256": "27f8388ed3a7a563b85408617b956430f3c29606e10ca1e30d5ab15bf8dc3c2a",
+        "matches_physical_task": true
+      },
+      "metadata_output": {
+        "name": "metadata.yaml",
+        "bytes": 905,
+        "sha256": "e88e6960061aafe77cd1e2e448a8d3e0f364e0158c0a25abe2bb4e6564fd8964",
+        "matches_physical_task": true
+      }
+    },
+    "recorded_workflow_start": "2026-12-11T21:59:26.789Z",
+    "recorded_workflow_end": "2026-12-11T22:23:55.910Z",
+    "original_caller_jobs": 600,
+    "original_caller_jobs_by_name": {
+      "create_lib_ids": 2,
+      "bamdisc": 2,
+      "destruct_fastq": 1,
+      "generate_chrom_args": 1,
+      "splitfastq1": 2,
+      "readstats": 2,
+      "splitfastq2": 2,
+      "prepseed": 2,
+      "prepseed_sample": 2,
+      "write_stats_table": 1,
+      "bwtrealign_sample": 2,
+      "scorestats": 2,
+      "bwtrealign": 2,
+      "merge_split_1": 2,
+      "merge_spanning_1": 2,
+      "filterreads": 2,
+      "merge_split_2": 1,
+      "merge_spanning_2": 1,
+      "cluster": 277,
+      "predict_breaks": 277,
+      "merge_clusters": 1,
+      "realigntobreaks": 2,
+      "calculate_realignment_likelihoods": 2,
+      "calc_weights": 1,
+      "merge_likelihoods_1": 2,
+      "setcover": 1,
+      "merge_likelihoods_2": 1,
+      "select_clusters": 1,
+      "select_predictions": 1,
+      "tabreads": 1,
+      "sortreads": 1,
+      "tabulate": 1
+    },
+    "metadata_top_keys": [
+      "files",
+      "meta"
+    ],
+    "workflow_graph": "All five WDL tasks executed on physical inputs, with no call cache."
+  },
+  "direct_original_postprocessing": {
+    "case": "Independently applied original somatic filter and VCF conversion to the authors deposited unfiltered breakpoint and library tables",
+    "somatic": {
+      "observed_rows": 216,
+      "published_rows": 216,
+      "shared_oriented_pairs": 216,
+      "observed_only_pairs": 0,
+      "published_only_pairs": 0,
+      "differing_columns_on_shared_pairs": {
+        "log_likelihood": 211,
+        "log_cdf": 216,
+        "mate_score": 4
+      },
+      "maximum_numeric_differences": {
+        "log_likelihood": 7.105427357601002e-15,
+        "log_cdf": 5.10702591327572e-15,
+        "mate_score": 5.551115123125783e-17
+      },
+      "published_sha256": "bf069591faf62fb56f6d1e36f43ae259984c5a1e0cd2250c17b278021af899fc"
+    },
+    "vcf": {
+      "records": 350,
+      "unique_predictions": 216,
+      "per_contig": {
+        "20": 264,
+        "21": 86
+      },
+      "sample": "SA123",
+      "all_call_support_and_types_match": true,
+      "tabix_index_header_verified": true,
+      "indexed_query_counts": {
+        "20": 264,
+        "21": 86,
+        "22": 0
+      }
+    },
+    "original_files": {
+      "somatic.tsv": "a69fd888f0f0fffa546803fa9b5cb4dd40f35e2c02cf2eabb0e25c2c302dfdbe",
+      "somatic-library.tsv": "320a11c4571facaa9c4ef6052a3b8e33768a73fbeb491ddee2647ee2319088f3",
+      "call.vcf.gz": "0a2e0d89e6d1f533a0443d0daae66554c54f0e075d83dfeb2aed9f90aba98471",
+      "call.vcf.gz.tbi": "27f8388ed3a7a563b85408617b956430f3c29606e10ca1e30d5ab15bf8dc3c2a"
+    }
+  },
+  "direct_proot": {
+    "status": "PARTIAL_RETIRED",
+    "scientific_reason": "The packaged full original workflow succeeded. The independent PRoot execution had already validated both original calibration paths; its remaining duplicate jobs were stopped.",
+    "caller_jobs_started": 69,
+    "caller_jobs_by_name_at_stop": {
+      "create_lib_ids": 2,
+      "bamdisc": 2,
+      "destruct_fastq": 1,
+      "generate_chrom_args": 1,
+      "readstats": 2,
+      "prepseed_sample": 2,
+      "splitfastq1": 2,
+      "splitfastq2": 2,
+      "bwtrealign_sample": 2,
+      "scorestats": 2,
+      "write_stats_table": 1,
+      "prepseed": 2,
+      "bwtrealign": 2,
+      "merge_spanning_1": 2,
+      "filterreads": 2,
+      "merge_split_1": 2,
+      "merge_split_2": 1,
+      "merge_spanning_2": 1,
+      "cluster": 33,
+      "predict_breaks": 5
+    },
+    "complete_score_calibrations_observed": {
+      "tumour": {
+        "bytes": 6970,
+        "sha256": "339f9469a6c8e60bf858e28b78833effc1d210cddc5fe6257939342cb77cb4b6"
+      },
+      "normal": {
+        "bytes": 6863,
+        "sha256": "21b60e5ce07071921bcd4f257cc95368172a17e5a01af7e125166c510ae61aab"
+      }
+    },
+    "all_8_cross_backend_measurements_verified": true,
+    "original_driver_and_backend_root_count": 2,
+    "validated_source_job_process_count": 10,
+    "outside_processes_in_group": 0,
+    "processes_by_program": {
+      "tee": 2,
+      "bash": 4,
+      "java": 1,
+      "proot": 1,
+      "destruct": 1,
+      "pypeliner_deleg": 1
+    },
+    "both_scientific_routes_confirmed_independent": true,
+    "no_other_shared_work_signalled": true,
+    "surviving_source_processes": 0,
+    "stopped_utc": "2026-12-11T22:26:27Z"
+  },
+  "cross_backend_calibration": {
+    "normal_score_calibration": {
+      "bytes_compared": 6863,
+      "sha256": "21b60e5ce07071921bcd4f257cc95368172a17e5a01af7e125166c510ae61aab",
+      "source_and_packaged_identical": true
+    },
+    "tumour_score_records_prefix": {
+      "bytes_compared": 33554432,
+      "sha256": "f6b461a373ce2172812f54329ca64bdc88d11625532754246a89579c959435b7",
+      "source_and_packaged_identical": true
+    },
+    "normal_bam_statistics": {
+      "bytes_compared": 4134,
+      "sha256": "5a90733ca9bb11a78f1f19f2980fdd7f7411476bb2bedf5858c4cf5bd9a286c2",
+      "source_and_packaged_identical": true
+    },
+    "normal_calibration_FASTQ_R1": {
+      "bytes_compared": 6543206,
+      "sha256": "6a084bbcbaa5f2761134ec30984b8f6130f391e23b31bbe84770d8363bde8983",
+      "source_and_packaged_identical": true
+    },
+    "normal_calibration_FASTQ_R2": {
+      "bytes_compared": 6542778,
+      "sha256": "c9c023a42e74ce3b6f191a61eb870b3ffdcdcd33ad1d19b502ef208bb52fb461",
+      "source_and_packaged_identical": true
+    },
+    "tumour_bam_statistics": {
+      "bytes_compared": 6840,
+      "sha256": "75afb6844c22c725e168ec781924523ccd350944fc0b3df53f45b2e03c232938",
+      "source_and_packaged_identical": true
+    },
+    "tumour_calibration_FASTQ_R1": {
+      "bytes_compared": 30416737,
+      "sha256": "5a289d54b53649108d65e34b622bb54f51bd4d9acfe6d55c9634409a5636b83d",
+      "source_and_packaged_identical": true
+    },
+    "tumour_calibration_FASTQ_R2": {
+      "bytes_compared": 30407337,
+      "sha256": "7f5f11e3bc414b2f4d7f8c208e2150abf28cb2f3ea66b5f1bdf875f9f5033d4b",
+      "source_and_packaged_identical": true
+    }
+  },
+  "status_controls": {
+    "missing_backend": {
+      "expected": 3,
+      "actual": 3,
+      "diagnostic_written": true,
+      "output_files": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml"
+      ]
+    },
+    "malformed_inputs": {
+      "expected": 2,
+      "actual": 2,
+      "diagnostic_written": true,
+      "output_files": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml"
+      ]
+    },
+    "invalid_backend": {
+      "expected": 2,
+      "actual": 2,
+      "diagnostic_written": true,
+      "output_files": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "cromwell.stderr",
+        "cromwell.stdout",
+        "manifest.yaml"
+      ]
+    },
+    "occupied_output": {
+      "expected": 2,
+      "actual": 2,
+      "diagnostic_written": true,
+      "output_files": [
+        "user.txt"
+      ]
+    }
+  },
+  "verified_reference_files": {
+    "input_reference_files": {
+      "GRCh37-lite.fa.1.ebwt": {
+        "bytes": 41197201,
+        "sha256": "c5c179fa8e586be61e45c3e474dad4e089f73b7e8d469d6824ebf00dc07de4a0"
+      },
+      "GRCh37-lite.gtf": {
+        "bytes": 532735659,
+        "sha256": "68faf47b93037603d12bda1e78adf8ba07fb48d3f5a331af8bb7a77c41ff53a7"
+      },
+      "GRCh37-lite.fa.rev.1.ebwt": {
+        "bytes": 41197201,
+        "sha256": "aed247e19b6e08c5c4c72a97d47413bcc93a10470fd5a4fadccf834eda62179f"
+      },
+      "GRCh37-lite.fa.2.ebwt": {
+        "bytes": 16188344,
+        "sha256": "b7a929918a550ec513e121be29899ad1fc574ba0fd0b9190eccd7a864035c9ab"
+      },
+      "GRCh37-lite.fa.3.ebwt": {
+        "bytes": 431,
+        "sha256": "6402fabe438eb758f7169040de0272e350c865d810d17f16f3d21b31837b77fb"
+      },
+      "GRCh37-lite.fa.fai": {
+        "bytes": 76,
+        "sha256": "00c83cf93e0a5c469fd3681e7724fc4e6f8c380438800fb45578ca3172ad6feb"
+      },
+      "dgv.txt": {
+        "bytes": 162088390,
+        "sha256": "7834b8818f351c39fee759d7aace95dd73b8cddadf5ff56345487a34f32ab217"
+      },
+      "GRCh37-lite.fa": {
+        "bytes": 165167880,
+        "sha256": "ecfb700a9daf8353792f6e0a871dd36e8789d33462ea6b83af3783798f4c5349"
+      },
+      "repeats.satellite.regions": {
+        "bytes": 195586,
+        "sha256": "62438430641d0a37190e080d40060c0bac6b8070b3fe33b009fc0cc6dd921d7a"
+      },
+      "GRCh37-lite.fa.4.ebwt": {
+        "bytes": 32376677,
+        "sha256": "ed5b27b57dfc179188c38d34b28f0c62bd0417a100ffe3a768cd1d7e0ed4356b"
+      },
+      "GRCh37-lite.fa.rev.2.ebwt": {
+        "bytes": 16188344,
+        "sha256": "46090309fb9096397df22c230c023ecc2d6ade2c77a8f839faacf269ad06da3c"
+      },
+      "GRCh37-lite.fa.amb": {
+        "bytes": 761,
+        "sha256": "63e3ca2fbf4770cc1d420b94967aadec889ea23f49c8158caa9982c9b933082c"
+      },
+      "GRCh37-lite.fa.ann": {
+        "bytes": 305,
+        "sha256": "d7102981638263e5d59ad6cd7ee5cb620483a490e0f02c2b1b40808f8061fde5"
+      },
+      "GRCh37-lite.fa.bwt": {
+        "bytes": 162460080,
+        "sha256": "79f72af9788b1d5eb2dace58425b0b721d37c6453266834ce4e0df704628de32"
+      },
+      "GRCh37-lite.fa.pac": {
+        "bytes": 40614997,
+        "sha256": "0b59b4f710b5b112c041a43865edb938477fccad7344d573a48f48f7e9f097a5"
+      },
+      "GRCh37-lite.fa.sa": {
+        "bytes": 81230040,
+        "sha256": "0fd66e541c7205ce5abe3aacf38a2cf9da2bc865c0a2a922082a939415fc5577"
+      }
+    },
+    "number_matching_prior_reference_bundle": 11,
+    "declared_file_fields": 16,
+    "source_archive_sha256": "23775254ef010127d1b9168820698a0470c9f940ba8a61ca049ebd167d0d5bdf"
+  },
+  "study_control_inputs": {
+    "medium.bam.bai": {
+      "bytes": 15296,
+      "sha256": "29d7aefd2c482e0245d53e759e5371d37b1015d86a9c612c4a083b95888cb76c"
+    },
+    "medium.bam": {
+      "bytes": 22111792,
+      "sha256": "334b6273996e1184de95ac8c968da32ad1406892dcf58cdcbf1c7b2a7fe77f40"
+    },
+    "normal.bam.bai": {
+      "bytes": 7968,
+      "sha256": "4ea032cd23df476cf4b91f02e68c44edf1aa53cfdeafda57597d3a80f6c41ca1"
+    },
+    "normal.bam": {
+      "bytes": 5349545,
+      "sha256": "2abe67bf4ed3ce1803a317e161520dfb9ce7f1d5a5653547cb2dad6d99b43136"
+    },
+    "metadata.yaml": {
+      "bytes": 1235,
+      "sha256": "7682918898568c04e225540d69df1dc4408685adaf1039fe736562ea80afd019"
+    }
+  },
+  "independent_java_comparison": {
+    "status": "PASS",
+    "jar_sha256": "030c654fa8bae6f36ff597875b08127106494f8608b9c4c3a72cff23fe2eab26",
+    "raw_caller_read_table_sha256": "fdbd7f0a1156208bb98ecca48b9bbba5a60e031deca9705f161ce1362c1f8a69",
+    "upstream_cell_file_sha256": "98ab4b40aa8d0c434d1fcd08320bb6c55183b73c2da043610d1edab7b81e6674",
+    "native_cell_file_sha256": "90d279ebc83fbaa1c6dfad0f61d5bc36a28bf8055b9e9211af711c8c8ce8488e",
+    "raw_read_rows": 8152,
+    "filtered_read_rows": 396,
+    "untagged_unfiltered_rows": 20,
+    "tagged_unfiltered_rows": 7736,
+    "matching_prediction_cell_groups": 313,
+    "prediction_ids": 313,
+    "distinct_cells": 1,
+    "matching_unique_read_count": 3868,
+    "cell_counts_in_source_order_exact": true,
+    "independent_set_counter_matches": true,
+    "fully_annotated_somatic_input_sha256": "bf069591faf62fb56f6d1e36f43ae259984c5a1e0cd2250c17b278021af899fc",
+    "somatic_input_rows": 216,
+    "matching_final_sorted_vcf_body_records_as_multiset": 350,
+    "upstream_vcf_gzip_sha256": "0a2e0d89e6d1f533a0443d0daae66554c54f0e075d83dfeb2aed9f90aba98471"
+  }
+}
