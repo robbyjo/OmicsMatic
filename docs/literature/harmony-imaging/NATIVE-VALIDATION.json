@@ -1,0 +1,311 @@
+{
+  "status": "PASS",
+  "jar_sha256": "72cb73eaeb0a8c1e1e839867592c4d562f9ae2d40e51c9885b931605d2666393",
+  "independent_versions": {
+    "python": "3.13.13",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "skimage": "0.26.0",
+    "tifffile": "2026.3.3",
+    "imagecodecs": "2026.11.11"
+  },
+  "cases": [
+    {
+      "case": "phenix-A01",
+      "options": {
+        "image": "8f9f96a7-46c3-44f4-b283-502dd9d8b336.tiff",
+        "nuclear-image": "0852ec5d-a8cd-4fd4-832a-90d7c5e602cc.tiff",
+        "nuclear-threshold": 1000,
+        "spot-image": "8f9f96a7-46c3-44f4-b283-502dd9d8b336.tiff",
+        "spot-threshold": 2400,
+        "min-area": 80,
+        "min-spot-area": 3
+      },
+      "field": {
+        "width": "1080",
+        "height": "1080",
+        "input_objects": "1831",
+        "below_min_area": "1717",
+        "border_excluded": "8",
+        "retained_objects": "106",
+        "retained_pixels": "37665",
+        "pooled_pixel_mean": "1091.0186645426788",
+        "mean_of_object_means": "1089.4441406615956",
+        "input_spots": "461",
+        "below_min_spot_area": "122",
+        "unassigned_spots": "334",
+        "assigned_spots": "5",
+        "positive_objects": "3",
+        "positive_fraction": "0.02830188679245283"
+      },
+      "matched_object_rows": 106,
+      "matched_object_cells": 954,
+      "matched_field_cells": 15,
+      "matched_mask_pixels": 1166400,
+      "output_sha256": {
+        "field.tsv": "e1620292d5ee4dad21d06313d9a106bd5f82aaeaa5fc433fe2e4a5b4d6f3b8c1",
+        "objects.tsv": "a47e71dc8c6668283dae5a7efe14fa1a9dd3853afe499b1f6b87a720e1fe37c2",
+        "regions.tsv": "96130132e19880dc6a75c06a3e1b22488c8ca0fc43e91b2d6e52e252ce036702"
+      }
+    },
+    {
+      "case": "phenix-A02",
+      "options": {
+        "image": "bd4e4729-f081-4121-9c2a-a1c840530cf4.tiff",
+        "nuclear-image": "0be5cbae-7d1d-4836-9703-c249e3a57d22.tiff",
+        "nuclear-threshold": 1000,
+        "spot-image": "bd4e4729-f081-4121-9c2a-a1c840530cf4.tiff",
+        "spot-threshold": 2400,
+        "min-area": 80,
+        "min-spot-area": 3
+      },
+      "field": {
+        "width": "1080",
+        "height": "1080",
+        "input_objects": "2021",
+        "below_min_area": "1896",
+        "border_excluded": "7",
+        "retained_objects": "118",
+        "retained_pixels": "51842",
+        "pooled_pixel_mean": "1270.2875081979862",
+        "mean_of_object_means": "1216.1997657695817",
+        "input_spots": "1543",
+        "below_min_spot_area": "324",
+        "unassigned_spots": "1206",
+        "assigned_spots": "13",
+        "positive_objects": "7",
+        "positive_fraction": "0.059322033898305086"
+      },
+      "matched_object_rows": 118,
+      "matched_object_cells": 1062,
+      "matched_field_cells": 15,
+      "matched_mask_pixels": 1166400,
+      "output_sha256": {
+        "field.tsv": "25e24623e18200451e85b5582192ca33137f6e72c71819f9274ccae3ae303b38",
+        "objects.tsv": "5f2ff0850a0b7661a747abcae1c0ed01aeceeabf272275562faf95cbd52f84b9",
+        "regions.tsv": "ab2c4394b08917a1707f955546d783b1982d3a47cc3b898b21660f09a02e75d9"
+      }
+    },
+    {
+      "case": "phenix-A02-supplied-labels",
+      "options": {
+        "image": "bd4e4729-f081-4121-9c2a-a1c840530cf4.tiff",
+        "labels": "A02-regions.tif",
+        "spot-labels": "A02-spots.tif",
+        "min-area": 80,
+        "min-spot-area": 3
+      },
+      "field": {
+        "width": "1080",
+        "height": "1080",
+        "input_objects": "2021",
+        "below_min_area": "1896",
+        "border_excluded": "7",
+        "retained_objects": "118",
+        "retained_pixels": "51842",
+        "pooled_pixel_mean": "1270.2875081979862",
+        "mean_of_object_means": "1216.1997657695817",
+        "input_spots": "1543",
+        "below_min_spot_area": "324",
+        "unassigned_spots": "1206",
+        "assigned_spots": "13",
+        "positive_objects": "7",
+        "positive_fraction": "0.059322033898305086"
+      },
+      "matched_object_rows": 118,
+      "matched_object_cells": 1062,
+      "matched_field_cells": 15,
+      "matched_mask_pixels": 1166400,
+      "output_sha256": {
+        "field.tsv": "25e24623e18200451e85b5582192ca33137f6e72c71819f9274ccae3ae303b38",
+        "objects.tsv": "5f2ff0850a0b7661a747abcae1c0ed01aeceeabf272275562faf95cbd52f84b9",
+        "regions.tsv": "ab2c4394b08917a1707f955546d783b1982d3a47cc3b898b21660f09a02e75d9"
+      }
+    },
+    {
+      "case": "bbbc039-manual",
+      "options": {
+        "image": "IXMtest_A02_s1_w1051DAA7C-7042-435F-99F0-1E847D9B42CB.tif",
+        "labels": "BBBC039-nuclei.tif",
+        "background": 50
+      },
+      "field": {
+        "width": "696",
+        "height": "520",
+        "input_objects": "110",
+        "below_min_area": "0",
+        "border_excluded": "23",
+        "retained_objects": "87",
+        "retained_pixels": "62749",
+        "pooled_pixel_mean": "561.9175763757191",
+        "mean_of_object_means": "559.272890079315",
+        "input_spots": "NA",
+        "below_min_spot_area": "NA",
+        "unassigned_spots": "NA",
+        "assigned_spots": "NA",
+        "positive_objects": "NA",
+        "positive_fraction": "NA"
+      },
+      "matched_object_rows": 87,
+      "matched_object_cells": 783,
+      "matched_field_cells": 15,
+      "matched_mask_pixels": 361920,
+      "output_sha256": {
+        "field.tsv": "21ff54bb3f7d2dd7aafa1c6c7cb8904f04461cfc644821eeb2d752affc9932cb",
+        "objects.tsv": "79852a1b730e780c92628cacd3d986e9f8c0f2b9b6e5465d4198e97833cf1741",
+        "regions.tsv": "bc8a08ab6fa57ff3d4fb2ee5b5e35aae18beea7341327edc99372454d07a5775"
+      }
+    },
+    {
+      "case": "bbbc039-raw",
+      "options": {
+        "image": "IXMtest_A02_s1_w1051DAA7C-7042-435F-99F0-1E847D9B42CB.tif",
+        "nuclear-image": "IXMtest_A02_s1_w1051DAA7C-7042-435F-99F0-1E847D9B42CB.tif",
+        "nuclear-threshold": 395
+      },
+      "field": {
+        "width": "696",
+        "height": "520",
+        "input_objects": "98",
+        "below_min_area": "0",
+        "border_excluded": "15",
+        "retained_objects": "83",
+        "retained_pixels": "55743",
+        "pooled_pixel_mean": "626.9591159428089",
+        "mean_of_object_means": "595.5854203202913",
+        "input_spots": "NA",
+        "below_min_spot_area": "NA",
+        "unassigned_spots": "NA",
+        "assigned_spots": "NA",
+        "positive_objects": "NA",
+        "positive_fraction": "NA"
+      },
+      "matched_object_rows": 83,
+      "matched_object_cells": 747,
+      "matched_field_cells": 15,
+      "matched_mask_pixels": 361920,
+      "output_sha256": {
+        "field.tsv": "3883a2313c2b9bd75a815312374c58927540ba1fe1e8cd055a3c026a334959dc",
+        "objects.tsv": "6306a64555a30bdbbac9b14110983d57055e912c5b9aa8f7ee7953b564c51de5",
+        "regions.tsv": "6a546f7a822d20354e9ff42ccb310d12035321e334ed29331b545048e68aa9df"
+      }
+    }
+  ],
+  "matched_object_cells": 4608,
+  "matched_field_cells": 75,
+  "matched_mask_pixels": 4223040,
+  "same_field_vendor_comparison": {
+    "A01": {
+      "field": 3,
+      "row": 1,
+      "column": 1,
+      "plane": 1,
+      "timepoint": 0,
+      "vendor_export_cells": 392,
+      "native_threshold_objects": 106,
+      "count_difference_native_minus_vendor": -286,
+      "authors_excluded_well_from_downstream_scoring": true,
+      "intensity_mean": {
+        "native": {
+          "min": 412.2841726618705,
+          "median": 1027.7242721790112,
+          "max": 2129.85393258427
+        },
+        "vendor": {
+          "min": 672.551,
+          "median": 1148.895,
+          "max": 3655.9
+        },
+        "vendor_column": "Cells - Intensity_Nucleus_Alexa 488 Mean"
+      },
+      "intensity_median": {
+        "native": {
+          "min": 389.0,
+          "median": 1010.5,
+          "max": 2177.0
+        },
+        "vendor": {
+          "min": 550.0,
+          "median": 1078.0,
+          "max": 3625.0
+        },
+        "vendor_column": "Cells - Intensity_Nucleus_Alexa 488 Median"
+      },
+      "intensity_sum": {
+        "native": {
+          "min": 53974.0,
+          "median": 180970.5,
+          "max": 4880838.0
+        },
+        "vendor": {
+          "min": 104918.0,
+          "median": 863024.0,
+          "max": 3590680.0
+        },
+        "vendor_column": "Cells - Intensity_Nucleus_Alexa 488 Sum"
+      }
+    },
+    "A02": {
+      "field": 3,
+      "row": 1,
+      "column": 2,
+      "plane": 1,
+      "timepoint": 0,
+      "vendor_export_cells": 449,
+      "native_threshold_objects": 118,
+      "count_difference_native_minus_vendor": -331,
+      "authors_excluded_well_from_downstream_scoring": false,
+      "intensity_mean": {
+        "native": {
+          "min": 379.8455284552846,
+          "median": 1143.9770613596534,
+          "max": 2518.4580152671756
+        },
+        "vendor": {
+          "min": 792.338,
+          "median": 1376.23,
+          "max": 3780.66
+        },
+        "vendor_column": "Cells - Intensity_Nucleus_Alexa 488 Mean"
+      },
+      "intensity_median": {
+        "native": {
+          "min": 360.0,
+          "median": 1121.5,
+          "max": 2510.0
+        },
+        "vendor": {
+          "min": 739.0,
+          "median": 1294.0,
+          "max": 3787.0
+        },
+        "vendor_column": "Cells - Intensity_Nucleus_Alexa 488 Median"
+      },
+      "intensity_sum": {
+        "native": {
+          "min": 53041.0,
+          "median": 216190.0,
+          "max": 6921465.0
+        },
+        "vendor": {
+          "min": 112512.0,
+          "median": 972973.0,
+          "max": 3285490.0
+        },
+        "vendor_column": "Cells - Intensity_Nucleus_Alexa 488 Sum"
+      }
+    }
+  },
+  "vendor_export_input_sha256": "3415325ee4e5e073a14d3aa3ccd099cea810696491582f7260ab1b01c6ab1c3c",
+  "vendor_scope": "Descriptive field distributions. The authors measured filtered cells after proprietary segmentation and registration. The native method thresholds cycle-1 Hoechst. The identically named Alexa 488 features need not have the same masks or preprocessing. No paired objects or vendor equivalence inferred.",
+  "bbbc039_foreground": {
+    "otsu_raw_threshold": 395,
+    "manual_foreground_pixels": 70682,
+    "threshold_foreground_pixels": 64349,
+    "intersection_pixels": 63658,
+    "whole_field_foreground_dice": 0.9428649717472284,
+    "native_components_before_filter": 98,
+    "annotated_objects_before_filter": 110
+  },
+  "historical_paper_image_replays": 0
+}

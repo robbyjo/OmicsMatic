@@ -1,0 +1,164 @@
+{
+  "metric": "Cells - Morphology_Nucleus Area [µm²]",
+  "plate": "MW00923052901",
+  "biological_replicate": 1,
+  "plane": 1,
+  "timepoint": 0,
+  "original_cell_slice": "objects_population - cells.first-three-wells.txt",
+  "slice_sha256": "3415325ee4e5e073a14d3aa3ccd099cea810696491582f7260ab1b01c6ab1c3c",
+  "slice_definition": "Exact source preamble, headers and consecutive rows from A01 through A03, ending before the first A04 row. All five fields in each well.",
+  "groups": {
+    "raw": {
+      "A01": {
+        "n": 1867,
+        "mean": 283.6079950187467,
+        "median": 274.694,
+        "min": 30.0502,
+        "max": 2290.88,
+        "sum": 529496.1267
+      },
+      "A02": {
+        "n": 1855,
+        "mean": 276.7387606469003,
+        "median": 263.381,
+        "min": 31.4643,
+        "max": 1085.34,
+        "sum": 513350.401
+      },
+      "A03": {
+        "n": 2009,
+        "mean": 261.8508787954206,
+        "median": 255.25,
+        "min": 31.4643,
+        "max": 1712.86,
+        "sum": 526058.4155
+      }
+    },
+    "complete": {
+      "A02": {
+        "n": 1840,
+        "mean": 277.57143619565215,
+        "median": 264.088,
+        "min": 31.4643,
+        "max": 1085.34,
+        "sum": 510731.4426,
+        "released_NumberCells": 1840,
+        "released_median": 264.088
+      },
+      "A03": {
+        "n": 1976,
+        "mean": 263.6377145242915,
+        "median": 256.8405,
+        "min": 31.4643,
+        "max": 1712.86,
+        "sum": 520948.1239,
+        "released_NumberCells": 1976,
+        "released_median": 256.8405
+      }
+    },
+    "area120to1000": {
+      "A02": {
+        "n": 1733,
+        "mean": 290.14432833237163,
+        "median": 268.684,
+        "min": 121.261,
+        "max": 973.272,
+        "sum": 502820.121,
+        "released_NumberCells": 1733,
+        "released_median": 268.684
+      },
+      "A03": {
+        "n": 1842,
+        "mean": 275.1204554831705,
+        "median": 261.967,
+        "min": 120.201,
+        "max": 994.837,
+        "sum": 506771.879,
+        "released_NumberCells": 1842,
+        "released_median": 261.967
+      }
+    }
+  },
+  "field_counts": {
+    "A01": {
+      "1": 429,
+      "2": 451,
+      "3": 392,
+      "4": 285,
+      "5": 310
+    },
+    "A02": {
+      "1": 365,
+      "2": 424,
+      "3": 449,
+      "4": 385,
+      "5": 232
+    },
+    "A03": {
+      "1": 439,
+      "2": 491,
+      "3": 535,
+      "4": 281,
+      "5": 263
+    }
+  },
+  "excluded_wells_for_this_plate": [
+    "A01",
+    "C09",
+    "C17",
+    "F09",
+    "I01",
+    "K17",
+    "N09"
+  ],
+  "working_features_after_name_filter": 861,
+  "actual_missing_tokens_in_selected_feature_values": {
+    "NaN": 3603
+  },
+  "nuclear_area_exactly_120_or_1000_in_slice": 0,
+  "original_plate_filtering": {
+    "observed_original_features": 861,
+    "features_retained_after_missing_filter": 861,
+    "full_plate_rows_before_filters": 766504,
+    "full_plate_rows_after_complete": 741398,
+    "full_plate_rows_after_complete_and_area": 669436,
+    "source": "Original Fig2_QC_sourcedata.zip FilteringReports/CellReportFiltering-mw00923052901_.csv for each analysis"
+  },
+  "source_tables": {
+    "complete": {
+      "file": "MW009_U2OS_UnNormalized_2025_12_19 11_37_03.csv",
+      "sha256": "2c57ccca4a7ecb64a486993abe4ea160b21669fdfe0a57b28475aa7df8ecbace"
+    },
+    "area120to1000": {
+      "file": "MW009_U2OS_UnNormalized_2025_12_16 15_23_37.csv",
+      "sha256": "e25c022c63b18ecf03f3512b5968a730aecd7ff2a2927718ef4ab5934bb624fb"
+    }
+  },
+  "plate_fixture": {
+    "file": "PlateResults.txt",
+    "sha256": "e7e854825de8a71bd2738249d4ef878a9725c789bd8be5df4b63b28b44abc1de",
+    "reference": "Independent compound-screening repository plate 1; separate experiment",
+    "rows": 308,
+    "columns": 288,
+    "distinct_well_timepoints": 308,
+    "timepoints": [
+      1
+    ],
+    "count_column": "Nuclei in confirmed total cell region - Number of Objects",
+    "count_sum": 671679,
+    "count_range": [
+      0,
+      4352
+    ],
+    "area_column": "Nuclei in confirmed total cell region - Nucleus Area [µm²] - Mean per Well",
+    "per_well_area_values": {
+      "n": 308,
+      "mean": NaN,
+      "median": 164.574630622,
+      "min": 54.9241853376,
+      "max": 234.398791622,
+      "sum": NaN
+    },
+    "positive_wells_at_least_1000_nuclei": 251
+  }
+}

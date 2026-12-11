@@ -1,0 +1,29 @@
+# Harmony imaging workstation and original exports
+
+**Original workstation analysis was skipped.** The checked Windows installation registry and standard program folders contained no Revvity or PerkinElmer Harmony installation. The authorized Linux host had no Harmony command or installation at the two checked vendor paths. Revvity documents a locally installed imaging application with a workflow interface and analysis sequences. Its Application Connector calls third-party tools from Harmony. The reviewed vendor materials did not identify a supported standalone command for rerunning a Harmony analysis sequence. [Revvity product](https://www.revvity.com/product/harmony-5-2-office-revvity-hh17000019) · [Revvity high-content screening workflow](https://resources.revvity.com/pdfs/wht-high-content-screeninig-in-three-dimensions.pdf)
+
+To rerun an original analysis, use an entitled Harmony workstation with the required building blocks, the instrument measurements and the authors’ analysis sequence. Record the installed version, analysis settings, site, plane and channel choices. Export per-object or per-well results as a tab-separated table for `harmony-imaging export`. Acquisition, segmentation and feature extraction remain separate from reading those measurements. [Revvity export and transfer documentation](https://support.revvitysignals.com/hc/en-us/articles/51886132263700-Image-Artist-Harmony-to-Image-Artist-integration-Key-differences-between-Harmony-5-2-and-earlier-and-Harmony-5-3) · [Authors’ detailed imaging and export protocol](https://pmc.ncbi.nlm.nih.gov/articles/PMC13112130/) · [Native export reader](EXPORT.md)
+
+P113's four published microscopy tables contain measurement-level results. P046 and P220 need additional original imaging inputs for their reported workflows. The U2OS cell-painting exports and separate plate 1 below are external technical controls. [Three cataloged studies and their source evidence](PAPERS.md)
+
+## U2OS single-cell results
+
+Wedler and colleagues released single-cell measurements from a Cell Painting PLUS screen of human U2OS cells. The reference slice retains the exact original metadata, all 880 tab-separated columns and 5,731 object records through the third well on the first plate. The next original record begins the fourth well. All 15 well/field combinations retain their recorded field identifiers, plane 1 and timepoint 0. The original source ZIP nests a multi-gigabyte per-plate ZIP. Bounded byte ranges allowed extraction of this prefix and independent image members. The outer and nested archive identifiers and selected-file checksums are recorded. [Authors’ measurements](https://doi.org/10.5281/zenodo.18184315) · [Reference and restore manifest](ORIGINAL-REFERENCES.json)
+
+Raw counts in wells A01, A02 and A03 were 1,867, 1,855 and 2,009. The authors exclude A01 from downstream scoring in their well-exclusion workbook. Their pipeline uses the selected plane and retains complete measurements among 861 eligible features on this plate. After those checks, the published A02 and A03 cell counts were 1,840 and 1,976 with median nuclear areas of 264.088 and 256.8405 µm². Applying their additional 120–1,000 µm² inclusive range gave 1,733 and 1,842 cells with medians of 268.684 and 261.967 µm². All four counts and all four medians matched independently. The selection manifest includes the raw means, field counts, original well rows and checksums for both figure-linked tables. [Original figure data](https://doi.org/10.5281/zenodo.18184315) · [Expected results](REFERENCE-COMPARISON.json) · [Independent verification](../../../tools/literature/harmony-imaging/compare_original_exports.py)
+
+The acquisition archive contains a measurement XML document, an SQLite lookup for image coordinates and individual TIFFs. Four complete raw TIFFs correspond to two fields, A01 and A02, each at field 3, plane 1, imaging cycle 1. Channels 1 and 2 are Hoechst 33342 and Alexa 488. The included A02 field has 449 original Harmony cells. The excluded A01 field has 392 and serves as a technical comparison. The original DNA intensity feature labelled with the suffix `_2` was derived from the second staining cycle. [Original U2OS imaging archive](https://doi.org/10.5281/zenodo.17414605) · [Authors’ analysis protocol](https://pmc.ncbi.nlm.nih.gov/articles/PMC13112130/) · [TIFF identifiers, member CRCs and SHA-256](ORIGINAL-REFERENCES.json)
+
+## Independent well-level results
+
+A separate compound-screening repository released its complete `PlateResults.txt` for plate 1. Its ODA metadata identifies `Measurement 1` and `Evaluation6`. The table has 308 distinct well/timepoint rows and 288 columns. Across these wells, the reported confirmed-cell nuclear counts sum to 671,679. The nuclear area column gives a mean per well. A mean across these values gives equal weight to wells, while a pooled cell-level estimate would require the number of eligible observations for each well. The author has not identified this plate as a study-cohort result. [Original public plate file](https://github.com/ArdalanMansouri/high-throughput-compound-screening/blob/75118eaf78dfa7cc5dc3781032236058b497f78f/data/plate1/PlateResults.txt) · [Verification results](REFERENCE-COMPARISON.json)
+
+## Restore the evidence
+
+```sh
+gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/harmony-imaging/cc9049da8c871ef9/harmony-imaging-references.tar.gz#1797010177936360' .
+sha256sum harmony-imaging-references.tar.gz
+tar -xzf harmony-imaging-references.tar.gz
+```
+
+Verify SHA-256 `cc9049da8c871ef986c96640fe4f9541d0cc12eeb93beaa7a8e8c006f816e107` before extraction. From the project, run `python tools/literature/harmony-imaging/compare_original_exports.py --refs <extracted-directory> --out <new-file.json>` to reproduce the independent comparison.

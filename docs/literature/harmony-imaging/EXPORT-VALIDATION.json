@@ -1,0 +1,80 @@
+{
+  "jar_sha256": "72cb73eaeb0a8c1e1e839867592c4d562f9ae2d40e51c9885b931605d2666393",
+  "cases": {
+    "objects": {
+      "input_sha256": "3415325ee4e5e073a14d3aa3ccd099cea810696491582f7260ab1b01c6ab1c3c",
+      "jar_sha256": "72cb73eaeb0a8c1e1e839867592c4d562f9ae2d40e51c9885b931605d2666393",
+      "metrics": [
+        "Cells - Morphology_Nucleus Area [\u00b5m\u00b2]",
+        "Cells - Morphology_Cell Area [\u00b5m\u00b2]",
+        "Cells - Intensity_Nucleus_HOECHST 33342_2 Mean",
+        "Cells - Intensity_Nucleus_HOECHST 33342_2 Median"
+      ],
+      "group_columns": [
+        "Row",
+        "Column",
+        "Timepoint",
+        "Plane"
+      ],
+      "source_rows_matched": 5731,
+      "source_metric_cells_matched": 22924,
+      "groups_matched": 3,
+      "metric_summaries_matched": 12,
+      "summary_sha256": "488574c38ea3d8e30f74abe171c2f69efb14de277216eb2a0ddef34e450263ca"
+    },
+    "plate": {
+      "input_sha256": "e7e854825de8a71bd2738249d4ef878a9725c789bd8be5df4b63b28b44abc1de",
+      "jar_sha256": "72cb73eaeb0a8c1e1e839867592c4d562f9ae2d40e51c9885b931605d2666393",
+      "metrics": [
+        "Nuclei in confirmed total cell region - Number of Objects",
+        "Nuclei in confirmed total cell region - Nucleus Area [\u00b5m\u00b2] - Mean per Well"
+      ],
+      "group_columns": [
+        "Row",
+        "Column",
+        "Timepoint"
+      ],
+      "source_rows_matched": 308,
+      "source_metric_cells_matched": 616,
+      "groups_matched": 308,
+      "metric_summaries_matched": 616,
+      "summary_sha256": "eb104edca4999cebbc1a93055e812c45e4ece68a2fbead9b32e1c60b9552dba2",
+      "source_nuclei_count_sum": 671679
+    }
+  },
+  "author_selections": {
+    "input_sha256": "3415325ee4e5e073a14d3aa3ccd099cea810696491582f7260ab1b01c6ab1c3c",
+    "complete_columns_sha256": "216a5e4ba1178b18398ad8aa5232391ca4f1c0599dd36079d892dd5f86e021ff",
+    "exclude_wells_sha256": "b930db72c78791ddfafbf7d48a0294dc6c67708ea3c5b10467b2963cae68a5d6",
+    "reference_comparison_sha256": "6c4d8509e895334fbba102c81b5a464399b067c6ba080fa58a670f22d6c8aa00",
+    "checks": {
+      "no-nucleus-filter": {
+        "matched_object_ids": 3816,
+        "matched_author_wells": {
+          "A02": {
+            "cells": 1840,
+            "median_nuclear_area_um2": "264.088"
+          },
+          "A03": {
+            "cells": 1976,
+            "median_nuclear_area_um2": "256.8405"
+          }
+        }
+      },
+      "nuclear-area-120-1000": {
+        "matched_object_ids": 3575,
+        "matched_author_wells": {
+          "A02": {
+            "cells": 1733,
+            "median_nuclear_area_um2": "268.684"
+          },
+          "A03": {
+            "cells": 1842,
+            "median_nuclear_area_um2": "261.967"
+          }
+        }
+      }
+    },
+    "jar_sha256": "72cb73eaeb0a8c1e1e839867592c4d562f9ae2d40e51c9885b931605d2666393"
+  }
+}

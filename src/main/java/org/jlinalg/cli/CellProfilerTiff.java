@@ -19,7 +19,9 @@ record CellProfilerTiff(Raster raster,int bits,int format) {
             try {
                 if (!reader.getFormatName().equalsIgnoreCase("tiff") && !reader.getFormatName().equalsIgnoreCase("tif"))
                     throw new IOException("Supply a grayscale TIFF for "+file);
-                reader.setInput(stream,false,false);
+                // Request only pixel-decoding metadata. Some Phenix images carry a longer optional
+                // DateTime tag than baseline TIFF specifies. Essential tags include 258, 262, 277 and 339.
+                reader.setInput(stream,false,true);
                 var tags=TIFFDirectory.createFromMetadata(reader.getImageMetadata(page-1));
                 int bits=tags.containsTIFFField(258)?tags.getTIFFField(258).getAsInt(0):1;
                 int format=tags.containsTIFFField(339)?tags.getTIFFField(339).getAsInt(0):1;
