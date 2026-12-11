@@ -56,6 +56,27 @@ def handover(original, description):
                      "NS-Forest (P096) can be checked against the authors’ reported 202 pediatric and 196 adult minimal marker genes and their F-beta scores in Supplementary Data 5.")
             .replace(" [P040 imaging objects](https://doi.org/10.5281/zenodo.20038486)", " [MendelVar reference input and output](https://mendelvar.mrcieu.ac.uk/submit/)")
             if b.startswith("**Remaining software priorities.**") else b for b in blocks]
+    priority = next(i for i, block in enumerate(blocks) if block.startswith("**Remaining software priorities.**"))
+    blocks[priority+1:priority+1] = [
+        "**MendelVar inputs.** P120 Supplementary Table 7 lists 319 hypothyroidism and 31 TSH index variants on GRCh38. Table 17 uses GRCh37 and "
+        "retains genes supported by at least two mapping methods. Column K flags 107 Mendelian genes at 84 index variants. "
+        "The article reports 278 Mendelian genes at 168 loci before this selection. Across all five methods combined, "
+        "the article reports 259 genes at 205 loci and Table 17 contains 256 genes at 202 loci. "
+        "Check the build and selection before comparing results. Building the OMIM annotation requires the user’s OMIM access. "
+        "[Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12695664/) · "
+        "[Supplement](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12695664/supplementaryFiles) · "
+        "[Original setup](https://github.com/MRCIEU/mendelvar_standalone/blob/3b06b9f957d319f6cf4cfdc8de13a505951e0de2/mendelvar_initial_setup.md)",
+        "**NS-Forest inputs.** P096 analysis scripts 14 and 15 are already in the project’s copy of the authors’ release. "
+        "Supplementary Data 5 contains 202 pediatric and 196 adult cell-type–gene pairs, covering 157 and 153 distinct symbols. "
+        "Sixty-eight pairs are shared. Supplementary Data 7 sums to 28,026 nuclei per age group. "
+        "Compare marker pairs, distinct symbols and subtype-level F-beta scores separately. The paper reports v2.0. "
+        "The five function bodies in Script 15 match upstream v3.9, with a study-specific cluster column and 30,000 trees "
+        "as the default. The archive contains the functions without their final invocation. "
+        "[Matching upstream code](https://github.com/NLM-DIR/NSForest/blob/f0b7bb8cdde3b1f6c5822ba594a7c78e0a4d5c76/nsforest/nsforest.py) · "
+        "[Author archive](gsea-catalog-sources/P096-author-code.zip) · "
+        "[Marker sheets](https://pmc-oa-opendata.s3.amazonaws.com/PMC11631765.1/41588_2024_1990_MOESM7_ESM.xlsx) · "
+        "[Cell counts](https://pmc-oa-opendata.s3.amazonaws.com/PMC11631765.1/41588_2024_1990_MOESM9_ESM.xlsx)",
+    ]
     blocks[1]=blocks[1].replace("The inventory lists 602 named tools, including 140 missing labels.",
         "The article-text inventory lists 602 named tools, including 140 missing labels. Fourteen additional uses in "
         "released study code bring the combined catalog to 615 distinct names and 3,092 documented observations.")
