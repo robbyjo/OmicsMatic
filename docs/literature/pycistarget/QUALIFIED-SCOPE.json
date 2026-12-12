@@ -1,0 +1,128 @@
+{
+  "summary": "On reconstructed Topic1 regions from one human donor, the original cisTarget analysis selected 111 epithelial and 116 mesenchymal motifs with all regions, and 65 and 99 after promoter exclusion. Native and original DEM both selected 20 and four epithelial motifs, respectively, and zero mesenchymal motifs in each mode. The authors’ cross-donor topic models and DAR sets were unavailable.",
+  "qualified_scope": "Java prepares named tissue-specific region sets, maps interval overlaps and computes differential motif enrichment for supplied effective foreground and background regions. A private pycisTarget 1.0a2 adapter runs original cisTarget and DEM. Qualification covers one donor’s independently reconstructed epithelial and mesenchymal Topic1, both with all regions and after promoter exclusion, plus complete interval mapping for all 42 reconstructed topics.",
+  "jar_sha256": "61c483b99d27a2da01007b7c2163632eac7e66adada36c31180429dc39991f63",
+  "original_study_jar_sha256": "9f39b670f1e0cc772c7766e6e19adae574e9feecc782542124f05e996e4d21c4",
+  "full_study_workflows_reproduced": false,
+  "human_cases": 8,
+  "cases": [
+    {
+      "tissue": "epithelium",
+      "method": "dem",
+      "region_mode": "all",
+      "selected_motifs": 20,
+      "database_foreground": 5377,
+      "database_background": 613,
+      "shared_database_regions": 0,
+      "native_foreground_motif_hits": 14569
+    },
+    {
+      "tissue": "epithelium",
+      "method": "dem",
+      "region_mode": "without-promoters",
+      "selected_motifs": 4,
+      "database_foreground": 3946,
+      "database_background": 31354,
+      "shared_database_regions": 1,
+      "native_foreground_motif_hits": 1757
+    },
+    {
+      "tissue": "epithelium",
+      "method": "cistarget",
+      "region_mode": "all",
+      "selected_motifs": 111
+    },
+    {
+      "tissue": "epithelium",
+      "method": "cistarget",
+      "region_mode": "without-promoters",
+      "selected_motifs": 65
+    },
+    {
+      "tissue": "mesenchyme",
+      "method": "dem",
+      "region_mode": "all",
+      "selected_motifs": 0,
+      "database_foreground": 4749,
+      "database_background": 668,
+      "shared_database_regions": 0,
+      "native_foreground_motif_hits": 0
+    },
+    {
+      "tissue": "mesenchyme",
+      "method": "dem",
+      "region_mode": "without-promoters",
+      "selected_motifs": 0,
+      "database_foreground": 2683,
+      "database_background": 41197,
+      "shared_database_regions": 4,
+      "native_foreground_motif_hits": 0
+    },
+    {
+      "tissue": "mesenchyme",
+      "method": "cistarget",
+      "region_mode": "all",
+      "selected_motifs": 116
+    },
+    {
+      "tissue": "mesenchyme",
+      "method": "cistarget",
+      "region_mode": "without-promoters",
+      "selected_motifs": 99
+    }
+  ],
+  "receipts": [
+    {
+      "name": "ARTICLE-SOURCE.json",
+      "sha256": "bb4e90a431b0a6df4369a2770526b85d3d217c7d99f1bc5a2471059109d6b749"
+    },
+    {
+      "name": "NOTEBOOK-CALLS.json",
+      "sha256": "af61841bfc3137dba80562a91327b93c86d8b755f448d05fcc5e4c834edcf077"
+    },
+    {
+      "name": "RUNTIME-PROVENANCE.json",
+      "sha256": "485d001082a489743fe512b43ec4dd392ba04ba8a029b0a5efc16bc1fd9d1577"
+    },
+    {
+      "name": "LOCAL-VALIDATION.json",
+      "sha256": "7c64994dce5219dfd3c3e00cd4c6772258daf83baa7906c2e258bc436b467212"
+    },
+    {
+      "name": "MAP-VALIDATION.json",
+      "sha256": "79830e288021ece4c78577b32154c7a1cf31f6c6888d9c94d11daa5a0e12190a"
+    },
+    {
+      "name": "MAP-ARCHIVE.json",
+      "sha256": "bf683a2048e32724654471c43977e37d998330d126f9f585fcabb8a839afc7fb"
+    },
+    {
+      "name": "STUDY-VALIDATION.json",
+      "sha256": "3b653f3f3513a41339654cff33bc6d9e34abde1fdf4d598aac6449e9e7f0def6"
+    },
+    {
+      "name": "STUDY-REFERENCES.json",
+      "sha256": "dad56b8871051c429475870319f3c608468bf7d67e4515dd27d88ccd70f6204b"
+    },
+    {
+      "name": "ORIGINAL-VALIDATION.json",
+      "sha256": "61625a429d0d09311d215df28544c0236a79628c2ed316e1f99cf3cef41cdbf5"
+    },
+    {
+      "name": "ORIGINAL-ARCHIVE.json",
+      "sha256": "9a49cb42a6d8e182431d1fa99384c088ae1356634169a4065b072369db2a2b8a"
+    },
+    {
+      "name": "ORIGINAL-ENTRY-EQUIVALENCE.json",
+      "sha256": "16511cf82e8c4e175ceedfa43991dd084d0187d0deceab3cc1adf61e19bff399"
+    },
+    {
+      "name": "DEM-VALIDATION.json",
+      "sha256": "d9eb92864e2d79a6cde3d757cca281834a57556b3493df0fd06ba91733ad2b1b"
+    },
+    {
+      "name": "DEM-STUDY-ARCHIVE.json",
+      "sha256": "11c0d8de32fb47815ae62941022ddfd9db21108e7be45a3b30b0305bf0b639e3"
+    }
+  ]
+}

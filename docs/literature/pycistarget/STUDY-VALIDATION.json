@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "study_id": "P008",
+  "doi": "10.1038/s41586-025-09875-2",
+  "accession": "E-MTAB-15479",
+  "donor": "HD_F_GON12877983",
+  "stage_pcw": 20,
+  "annotated_donor_cells": 4288,
+  "comparison_scope": "Donor-level reconstruction of the separate epithelial and mesenchymal topic sets, with Topic1 designated before testing. Historical cross-donor assignment and enrichment tables were unavailable.",
+  "source_annotated_cells_sha256": "2336346a14c75a910dd4d53923b784f06aedd47f3a4e9e699226c95091d0f406",
+  "jar_sha256": "61c483b99d27a2da01007b7c2163632eac7e66adada36c31180429dc39991f63",
+  "tissues": {
+    "epithelium": {
+      "cells": 181,
+      "cell_labels": {
+        "FallopianEpi": 72,
+        "UpperVaginaEpi": 102,
+        "UterusCervixEpi": 7
+      },
+      "topics": 18,
+      "memberships": 59510,
+      "distinct_query_regions": 44995,
+      "unmapped_unique_query": 1721,
+      "mapped_pairs": 76491,
+      "topic1_query": 4402,
+      "topic1_database": 5377,
+      "source_eligible_background_query": 40593,
+      "unbalanced_query_background_database": 51862,
+      "unbalanced_foreground_background_database_overlap": 2,
+      "packaged_intake_byte_identical": true,
+      "original_regional_otsu_equivalence": {
+        "method": "otsu",
+        "weight_sha256": "27e01613ccf59b491fa76fbc1967749cf0ea17bab224ea6d005098157380d531",
+        "members_v1_0_2": 59510,
+        "members_v2_0a0": 59510,
+        "only_v1_0_2": 0,
+        "only_v2_0a0": 0,
+        "common_scores": {
+          "values": 59510,
+          "finite_pairs": 59510,
+          "maximum_absolute_error": 0.0,
+          "exact_values": 59510,
+          "mismatched_missing": 0,
+          "pass": true
+        }
+      },
+      "packaged_intake": {
+        "jar_sha256": "61c483b99d27a2da01007b7c2163632eac7e66adada36c31180429dc39991f63",
+        "source_input_sha256": "fab5c2e2f9b536f0647ebed30dc4a4380984313412c324b50278784c2d4789b1",
+        "expected_coordinate_tsv_sha256": "ecb4ab1b41bc7a27b57c5e9330bd9981f3191b398fd4c37c205576172fa9b111",
+        "packaged_coordinate_tsv_sha256": "ecb4ab1b41bc7a27b57c5e9330bd9981f3191b398fd4c37c205576172fa9b111",
+        "packaged_intake_byte_identical": true,
+        "sets_tsv_sha256": "c936504ad6a03f9fc48c5a7948ed6c81643fd08f41341dc4d47fc8645a977856",
+        "groups": {
+          "Topic1": 4402,
+          "Topic2": 3505,
+          "Topic3": 4682,
+          "Topic4": 3448,
+          "Topic5": 2424,
+          "Topic6": 2523,
+          "Topic7": 4314,
+          "Topic8": 2592,
+          "Topic9": 4385,
+          "Topic10": 3914,
+          "Topic11": 2308,
+          "Topic12": 2276,
+          "Topic13": 2512,
+          "Topic14": 2870,
+          "Topic15": 2546,
+          "Topic16": 4322,
+          "Topic17": 2505,
+          "Topic18": 3982
+        },
+        "rows": 59510,
+        "status": {
+          "status": "completed-with-warnings",
+          "exit_code": 0
+        },
+        "dar_omission_reported": true
+      },
+      "scores_projection": {
+        "contrast": "epithelium-Topic1",
+        "foreground": 5377,
+        "background": 613,
+        "overlap": 0,
+        "unique_database_regions": 5990,
+        "all_motifs": 5876,
+        "verified_values": 35197240,
+        "binary32_values_sha256": "dcd5a207e0c42221632e652767303909eeae26b02a1d572e75f15023a39c579a",
+        "score_tsv_gz_sha256": "397ecdc2bf773b534beaeec0d15d405271a19bbcd7701707f9b80e1027c360df",
+        "membership_tsv_sha256": "a463b52040c4f181284d75a5adbe6fc718d837f693ee16e15debb1aadfc75ff8",
+        "source_groups": {
+          "foreground": {
+            "source_query": 4402,
+            "effective_database": 5377,
+            "query_ids_sha256": "64086e864cfc1ee0634c3fe55d1d244e69b4dcac5ce2ac370bf5ee0bac57139a",
+            "database_ids_sha256": "4e79b3381389cb728bd0e2cbfc6c631c581d1dbaf81b35163d4bad6d25718431"
+          },
+          "background": {
+            "source_query": 500,
+            "effective_database": 613,
+            "query_ids_sha256": "0d3e889e43a69565200820be9fdc0d5f802e4d85841f523167b8aaaad88d93ad",
+            "database_ids_sha256": "6b729c6c919f332558b20a1efd2b247be315b1a8c19cfdc1173a6c640dbc9c9b"
+          }
+        },
+        "score_file_hash_rechecked": true,
+        "source_memberships_rechecked": true
+      },
+      "distal_scores_projection": {
+        "contrast": "epithelium-Topic1-distal",
+        "foreground": 3946,
+        "background": 31354,
+        "overlap": 1,
+        "unique_database_regions": 35299,
+        "all_motifs": 5876,
+        "verified_values": 207416924,
+        "binary32_values_sha256": "3f8d17830c17ebe74632e494c2b0a51ff7e80d87f81eb9103ec4cf1c23c9e6d0",
+        "score_tsv_gz_sha256": "1b95bc0215f8ff2ba57689991e418ae74f86c089e9dd88aa79f770dc3e275c8a",
+        "membership_tsv_sha256": "9c5077af67506f08a666d32ce66cd7d2055f28e3e72a85278386312a684c7375",
+        "source_groups": {
+          "foreground": {
+            "source_query": 3391,
+            "effective_database": 3946,
+            "query_ids_sha256": "c36d96b19c5ad11f56aab9aa908daf98f59aa82880d4d1c9a072cf5de539dcd1",
+            "database_ids_sha256": "8987c4b363230f0327f0146985bbbc29e91104a99fe543627332c04a5e10fb15"
+          },
+          "background": {
+            "source_query": 26194,
+            "effective_database": 31354,
+            "query_ids_sha256": "5561ea39e48a0dc295831f2856771caa0a21b7825fde2414cc3e13acf29464ef",
+            "database_ids_sha256": "face05d8234707171e96f5103f774a2a8294996a52d7183fc30877023dac154f"
+          }
+        },
+        "score_file_hash_rechecked": true,
+        "source_memberships_rechecked": true
+      }
+    },
+    "mesenchyme": {
+      "cells": 668,
+      "cell_labels": {
+        "CervixMese": 19,
+        "FallopianMese": 125,
+        "UpperVaginaMese": 2,
+        "UterusMese": 522
+      },
+      "topics": 24,
+      "memberships": 76876,
+      "distinct_query_regions": 53381,
+      "unmapped_unique_query": 2088,
+      "mapped_pairs": 101792,
+      "topic1_query": 3542,
+      "topic1_database": 4749,
+      "source_eligible_background_query": 49839,
+      "unbalanced_query_background_database": 64904,
+      "unbalanced_foreground_background_database_overlap": 10,
+      "packaged_intake_byte_identical": true,
+      "original_regional_otsu_equivalence": {
+        "method": "otsu",
+        "weight_sha256": "b9e9e880018c64d3b173b56834d0c5709b1d63a949d4815a2536b32f66b4fd1c",
+        "members_v1_0_2": 76876,
+        "members_v2_0a0": 76876,
+        "only_v1_0_2": 0,
+        "only_v2_0a0": 0,
+        "common_scores": {
+          "values": 76876,
+          "finite_pairs": 76876,
+          "maximum_absolute_error": 0.0,
+          "exact_values": 76876,
+          "mismatched_missing": 0,
+          "pass": true
+        }
+      },
+      "packaged_intake": {
+        "jar_sha256": "61c483b99d27a2da01007b7c2163632eac7e66adada36c31180429dc39991f63",
+        "source_input_sha256": "bb618b0598672209337e60740409ab50dc226b4d967d2ce65aa8f1d8e1884ad9",
+        "expected_coordinate_tsv_sha256": "6635605b3c043310153020072cb2ca2d263ae08b83d5143e5407079fe2a1013c",
+        "packaged_coordinate_tsv_sha256": "6635605b3c043310153020072cb2ca2d263ae08b83d5143e5407079fe2a1013c",
+        "packaged_intake_byte_identical": true,
+        "sets_tsv_sha256": "33595b16c5eaa581a06dfa133e994b15c67d20206bf0257a1a5e77a630912450",
+        "groups": {
+          "Topic1": 3542,
+          "Topic2": 3876,
+          "Topic3": 4646,
+          "Topic4": 2185,
+          "Topic5": 3994,
+          "Topic6": 4574,
+          "Topic7": 2115,
+          "Topic8": 1918,
+          "Topic9": 1953,
+          "Topic10": 1930,
+          "Topic11": 2064,
+          "Topic12": 4387,
+          "Topic13": 2346,
+          "Topic14": 3864,
+          "Topic15": 2621,
+          "Topic16": 1983,
+          "Topic17": 3846,
+          "Topic18": 2114,
+          "Topic19": 4238,
+          "Topic20": 4246,
+          "Topic21": 2205,
+          "Topic22": 3964,
+          "Topic23": 4444,
+          "Topic24": 3821
+        },
+        "rows": 76876,
+        "status": {
+          "status": "completed-with-warnings",
+          "exit_code": 0
+        },
+        "dar_omission_reported": true
+      },
+      "scores_projection": {
+        "contrast": "mesenchyme-Topic1",
+        "foreground": 4749,
+        "background": 668,
+        "overlap": 0,
+        "unique_database_regions": 5417,
+        "all_motifs": 5876,
+        "verified_values": 31830292,
+        "binary32_values_sha256": "a26a2219644add28352555b796e99633648ad2a2934257da3d73dde4c954f837",
+        "score_tsv_gz_sha256": "d7acdf962fc4a975af44ca7e66c2feefbf902d8faed1cc64109094e9653c8506",
+        "membership_tsv_sha256": "353e2fffed7322b7dba12235997e64d78f835c843ecea72d7aa4224db6f49b2d",
+        "source_groups": {
+          "foreground": {
+            "source_query": 3542,
+            "effective_database": 4749,
+            "query_ids_sha256": "09dbd5ced40d3f61f325b6ee741df3bc5cd90f7f39d9b97f8c9ba7d098b61058",
+            "database_ids_sha256": "8d81abc772e422fcfe1c9d0d728968d97633543458159d7a7af579fc13ea5a27"
+          },
+          "background": {
+            "source_query": 500,
+            "effective_database": 668,
+            "query_ids_sha256": "cf8d436d9eb7489298b111205a4499d036a914d9296329af1419dc5e4de17b46",
+            "database_ids_sha256": "d3ae755a1dc0252ce8b3145aaa55b3e1664e4a612773d12fb017379d544e6984"
+          }
+        },
+        "score_file_hash_rechecked": true,
+        "source_memberships_rechecked": true
+      },
+      "distal_scores_projection": {
+        "contrast": "mesenchyme-Topic1-distal",
+        "foreground": 2683,
+        "background": 41197,
+        "overlap": 4,
+        "unique_database_regions": 43876,
+        "all_motifs": 5876,
+        "verified_values": 257815376,
+        "binary32_values_sha256": "066e67aa7b8374d664633b50c07b6df655738a98c3caed7b84c644358504f632",
+        "score_tsv_gz_sha256": "68a2ba631308c0730c367135231ab6bf992d6c7879773ba58ea69c0bc1085ecf",
+        "membership_tsv_sha256": "a02126d6a3dce89f03d0c59fd02b2c823489169c0276986987c6dcdbd763e3a0",
+        "source_groups": {
+          "foreground": {
+            "source_query": 2100,
+            "effective_database": 2683,
+            "query_ids_sha256": "04e81cea3fa246e45c757e95fcaa39d6b6757d5c21c5233b520031559daef2e9",
+            "database_ids_sha256": "c2cdf6cf2f551d4a8885425e3240e475fe4f498da6d72b8b3720840f4bd0758e"
+          },
+          "background": {
+            "source_query": 33447,
+            "effective_database": 41197,
+            "query_ids_sha256": "541dde829fce200bfb4fffbb4d33ac440893114535b259b863e48b63671731c0",
+            "database_ids_sha256": "f4cc631018b67c1f2b75a6cb2ab9b454581e0c3ca3c52406cd7a5fb7a8882eea"
+          }
+        },
+        "score_file_hash_rechecked": true,
+        "source_memberships_rechecked": true
+      }
+    }
+  },
+  "supplement_sources": [
+    {
+      "name": "41586_2025_9875_MOESM1_ESM.docx",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12893920.1/41586_2025_9875_MOESM1_ESM.docx",
+      "bytes": 1698932,
+      "sha256": "710a7d0043b9600e85db35882e637f61ded4871a149c3a89bd5d179ebf0111ee"
+    },
+    {
+      "name": "41586_2025_9875_MOESM6_ESM.zip",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12893920.1/41586_2025_9875_MOESM6_ESM.zip",
+      "bytes": 5454082,
+      "sha256": "7a130ecf7bb1f4753bc64934c9b858b3930fed000dc76e61d6516cd4d255649c",
+      "supplemental_workbooks": [
+        "SupplementaryTable1_revision.xlsx",
+        "SupplementaryTable10_revision.xlsx",
+        "SupplementaryTable2_revision.xlsx",
+        "SupplementaryTable3_revision.xlsx",
+        "SupplementaryTable4_revision.xlsx",
+        "SupplementaryTable5_revision.xlsx",
+        "SupplementaryTable6_revision.xlsx",
+        "SupplementaryTable7_revision.xlsx",
+        "SupplementaryTable8_revision.xlsx",
+        "SupplementaryTable9_revision.xlsx"
+      ]
+    },
+    {
+      "name": "41586_2025_9875_MOESM7_ESM.xlsx",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12893920.1/41586_2025_9875_MOESM7_ESM.xlsx",
+      "bytes": 1104462,
+      "sha256": "5a585ec185500d102853d0ec439f11706c22d7702fb3367ef5660ffabfd70537",
+      "worksheets": [
+        "panel_c",
+        "panel_d"
+      ]
+    },
+    {
+      "name": "41586_2025_9875_MOESM8_ESM.xlsx",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12893920.1/41586_2025_9875_MOESM8_ESM.xlsx",
+      "bytes": 717137,
+      "sha256": "60e117b96262c26b38909cdb16d2f6862cef074c98a731b7f9544b6dd90e2b6e",
+      "worksheets": [
+        "panel_e",
+        "panel_f"
+      ]
+    },
+    {
+      "name": "41586_2025_9875_MOESM9_ESM.xlsx",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12893920.1/41586_2025_9875_MOESM9_ESM.xlsx",
+      "bytes": 398640,
+      "sha256": "2e02571b7e54c350ab1a019f0dfc9e3cc19b9c9b5aa34c3422f3256ce3b4ae88",
+      "worksheets": [
+        "panel_i",
+        "panel_l"
+      ]
+    },
+    {
+      "name": "41586_2025_9875_MOESM10_ESM.xlsx",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12893920.1/41586_2025_9875_MOESM10_ESM.xlsx",
+      "bytes": 728389,
+      "sha256": "cf62a2ec9383b1e0fcd1a006a30802f782822307429d7af48dc2e91698f3669c",
+      "worksheets": [
+        "panel_g",
+        "panel_h"
+      ]
+    }
+  ],
+  "released_inputs": {
+    "study_accession": "E-MTAB-15479",
+    "release_date": "2025-08-07",
+    "source_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-15479",
+    "source_sha256": "ddc17c0939715bd9a601f0dba57f9f59dea3af319ae8ce57f51b5e7d07586e1e",
+    "scatac_archives": 39,
+    "metadata_files": [
+      "E-MTAB-15479.idf.txt",
+      "E-MTAB-15479.sdrf.txt"
+    ],
+    "total_files": 41,
+    "historical_topic_dar_menr_files": []
+  },
+  "score_projections": {
+    "cases": 4,
+    "motif_rows_per_case": 5876,
+    "total_source_values_verified": 532259832,
+    "input_score_format": "float32",
+    "round_trip": "Projected decimal scores were reread as original binary32 and all values compared by canonical matrix SHA-256. The serialized matrices and original effective query/database rosters were checked again before publication."
+  }
+}

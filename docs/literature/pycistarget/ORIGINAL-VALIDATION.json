@@ -1,0 +1,433 @@
+{
+  "status": "PASS",
+  "jar_sha256": "9f39b670f1e0cc772c7766e6e19adae574e9feecc782542124f05e996e4d21c4",
+  "final_control_jar_sha256": "61c483b99d27a2da01007b7c2163632eac7e66adada36c31180429dc39991f63",
+  "release_original_controls": {
+    "cistarget": {
+      "mapping_rows": 32,
+      "motif-hits_rows": 64,
+      "cistromes_rows": 128,
+      "enriched_motifs": 1,
+      "largest_enrichment_absolute_difference": 0,
+      "verified_fields": [
+        "motifs",
+        "numerical enrichment",
+        "direct and orthology annotations",
+        "target-database mapping",
+        "motif hits",
+        "cistromes"
+      ]
+    },
+    "dem": {
+      "mapping_rows": 64,
+      "motif-hits_rows": 160,
+      "cistromes_rows": 384,
+      "enriched_motifs": 5,
+      "largest_enrichment_absolute_difference": 0,
+      "verified_fields": [
+        "motifs",
+        "numerical enrichment",
+        "direct and orthology annotations",
+        "target-database mapping",
+        "motif hits",
+        "cistromes"
+      ]
+    }
+  },
+  "identical_original_entries_sha256": {
+    "org/jlinalg/cli/PyCisTargetOriginal.class": "3383a86de69d0d05d378cf66b021190d98cf7ae694f43ded812a41c1d6967d5e",
+    "org/jlinalg/pycistarget/original.py": "bbafa10dedd420dba337a1233dcbd53158085ac2df37e095ab71eee34f748a78",
+    "org/jlinalg/cli/FollowupSupport.class": "639ccd399a325ef4616de5488ab8023e6c3316f695de67ee66811f0929b48c23",
+    "org/jlinalg/cli/OwnedProcesses.class": "05a0206ff7564a9abdfea9e89809769fc61dfbaf22b52dd1c76b4ff226f8fe41"
+  },
+  "source_commit": "8cd78f110f4eeeb38d8f7006a1100a13d636d984",
+  "source_version": "1.0a2",
+  "packages": {
+    "pycistarget": "1.0a2",
+    "pyranges": "0.0.111",
+    "ctxcore": "0.2.0",
+    "pandas": "1.5.3",
+    "numpy": "1.26.4",
+    "numba": "0.59.1",
+    "pyarrow": "15.0.2",
+    "scipy": "1.11.4"
+  },
+  "python": "3.11.14",
+  "source_sha256": {
+    "utils.py": "c755cecdaa3e8e87d80a554f75e99bebd42fef9be783c1a5256661b52e67c512",
+    "motif_enrichment_dem.py": "4b20ae55ca0c7c86b0853d3e199d240be37fcfba9dbea4f480fe0a70aed0de7a",
+    "motif_enrichment_cistarget.py": "4c850d2a02090d7b1bde247dd9dd1333a7672e559fc54cdcdfef1cdc17c13776",
+    "motif_enrichment_result.py": "592fbf855b39f14911f87bd97f128ecac1d92572f1fbfd21a739a153867ddc30"
+  },
+  "scope": "Human donor-derived Topic1 region sets in two tissue models, all 5,876 human SCREEN v10 clustered motifs; conditional enrichment and cistromes.",
+  "human_runs": [
+    {
+      "tissue": "epithelium",
+      "method": "dem",
+      "region_mode": "all",
+      "collection": "Topics",
+      "target": "Topic1",
+      "actual_jar_sha256": "9f39b670f1e0cc772c7766e6e19adae574e9feecc782542124f05e996e4d21c4",
+      "packaged_exit": 0,
+      "foreground_queries": 4402,
+      "background_queries": 500,
+      "comparison": {
+        "mapping_rows": 5991,
+        "motif-hits_rows": 28982,
+        "cistromes_rows": 140991,
+        "enriched_motifs": 20,
+        "largest_enrichment_absolute_difference": 0,
+        "verified_fields": [
+          "motifs",
+          "numerical enrichment",
+          "direct and orthology annotations",
+          "target-database mapping",
+          "motif hits",
+          "cistromes"
+        ]
+      },
+      "foreground_db_regions": 5377,
+      "background_db_regions": 613,
+      "shared_db_regions": 0,
+      "zero_enrichment_reported": false
+    },
+    {
+      "tissue": "epithelium",
+      "method": "dem",
+      "region_mode": "without-promoters",
+      "collection": "Topics",
+      "target": "Topic1",
+      "actual_jar_sha256": "9f39b670f1e0cc772c7766e6e19adae574e9feecc782542124f05e996e4d21c4",
+      "packaged_exit": 0,
+      "foreground_queries": 3391,
+      "background_queries": 26194,
+      "comparison": {
+        "mapping_rows": 35309,
+        "motif-hits_rows": 3499,
+        "cistromes_rows": 7246,
+        "enriched_motifs": 4,
+        "largest_enrichment_absolute_difference": 0,
+        "verified_fields": [
+          "motifs",
+          "numerical enrichment",
+          "direct and orthology annotations",
+          "target-database mapping",
+          "motif hits",
+          "cistromes"
+        ]
+      },
+      "foreground_db_regions": 3946,
+      "background_db_regions": 31354,
+      "shared_db_regions": 1,
+      "zero_enrichment_reported": false
+    },
+    {
+      "tissue": "epithelium",
+      "method": "cistarget",
+      "region_mode": "all",
+      "collection": "Topics",
+      "target": "Topic1",
+      "actual_jar_sha256": "9f39b670f1e0cc772c7766e6e19adae574e9feecc782542124f05e996e4d21c4",
+      "packaged_exit": 0,
+      "foreground_queries": 4402,
+      "background_queries": 0,
+      "comparison": {
+        "mapping_rows": 5378,
+        "motif-hits_rows": 118604,
+        "cistromes_rows": 485383,
+        "enriched_motifs": 111,
+        "largest_enrichment_absolute_difference": 0,
+        "verified_fields": [
+          "motifs",
+          "numerical enrichment",
+          "direct and orthology annotations",
+          "target-database mapping",
+          "motif hits",
+          "cistromes"
+        ]
+      },
+      "rank_guard": {
+        "matched_target_regions": 4203,
+        "input_queries": 4402,
+        "mapped_pairs": 5378,
+        "requested_db_regions": 5377,
+        "universe_regions": 1837304,
+        "verified_requested_regions_sha256": "4e79b3381389cb728bd0e2cbfc6c631c581d1dbaf81b35163d4bad6d25718431"
+      },
+      "database_region_universe": 1837304,
+      "zero_enrichment_reported": false
+    },
+    {
+      "tissue": "epithelium",
+      "method": "cistarget",
+      "region_mode": "without-promoters",
+      "collection": "Topics",
+      "target": "Topic1",
+      "actual_jar_sha256": "9f39b670f1e0cc772c7766e6e19adae574e9feecc782542124f05e996e4d21c4",
+      "packaged_exit": 0,
+      "foreground_queries": 3391,
+      "background_queries": 0,
+      "comparison": {
+        "mapping_rows": 3946,
+        "motif-hits_rows": 66712,
+        "cistromes_rows": 180115,
+        "enriched_motifs": 65,
+        "largest_enrichment_absolute_difference": 0,
+        "verified_fields": [
+          "motifs",
+          "numerical enrichment",
+          "direct and orthology annotations",
+          "target-database mapping",
+          "motif hits",
+          "cistromes"
+        ]
+      },
+      "rank_guard": {
+        "matched_target_regions": 3198,
+        "input_queries": 3391,
+        "mapped_pairs": 3946,
+        "requested_db_regions": 3946,
+        "universe_regions": 1837304,
+        "verified_requested_regions_sha256": "8987c4b363230f0327f0146985bbbc29e91104a99fe543627332c04a5e10fb15"
+      },
+      "database_region_universe": 1837304,
+      "zero_enrichment_reported": false
+    },
+    {
+      "tissue": "mesenchyme",
+      "method": "dem",
+      "region_mode": "all",
+      "collection": "Topics",
+      "target": "Topic1",
+      "actual_jar_sha256": "9f39b670f1e0cc772c7766e6e19adae574e9feecc782542124f05e996e4d21c4",
+      "packaged_exit": 0,
+      "foreground_queries": 3542,
+      "background_queries": 500,
+      "comparison": {
+        "mapping_rows": 5417,
+        "motif-hits_rows": 0,
+        "cistromes_rows": 0,
+        "enriched_motifs": 0,
+        "largest_enrichment_absolute_difference": 0,
+        "verified_fields": [
+          "motifs",
+          "numerical enrichment",
+          "direct and orthology annotations",
+          "target-database mapping",
+          "motif hits",
+          "cistromes"
+        ]
+      },
+      "foreground_db_regions": 4749,
+      "background_db_regions": 668,
+      "shared_db_regions": 0,
+      "zero_enrichment_reported": true
+    },
+    {
+      "tissue": "mesenchyme",
+      "method": "dem",
+      "region_mode": "without-promoters",
+      "collection": "Topics",
+      "target": "Topic1",
+      "actual_jar_sha256": "9f39b670f1e0cc772c7766e6e19adae574e9feecc782542124f05e996e4d21c4",
+      "packaged_exit": 0,
+      "foreground_queries": 2100,
+      "background_queries": 33447,
+      "comparison": {
+        "mapping_rows": 43889,
+        "motif-hits_rows": 0,
+        "cistromes_rows": 0,
+        "enriched_motifs": 0,
+        "largest_enrichment_absolute_difference": 0,
+        "verified_fields": [
+          "motifs",
+          "numerical enrichment",
+          "direct and orthology annotations",
+          "target-database mapping",
+          "motif hits",
+          "cistromes"
+        ]
+      },
+      "foreground_db_regions": 2683,
+      "background_db_regions": 41197,
+      "shared_db_regions": 4,
+      "zero_enrichment_reported": true
+    },
+    {
+      "tissue": "mesenchyme",
+      "method": "cistarget",
+      "region_mode": "all",
+      "collection": "Topics",
+      "target": "Topic1",
+      "actual_jar_sha256": "9f39b670f1e0cc772c7766e6e19adae574e9feecc782542124f05e996e4d21c4",
+      "packaged_exit": 0,
+      "foreground_queries": 3542,
+      "background_queries": 0,
+      "comparison": {
+        "mapping_rows": 4749,
+        "motif-hits_rows": 129240,
+        "cistromes_rows": 513323,
+        "enriched_motifs": 116,
+        "largest_enrichment_absolute_difference": 0,
+        "verified_fields": [
+          "motifs",
+          "numerical enrichment",
+          "direct and orthology annotations",
+          "target-database mapping",
+          "motif hits",
+          "cistromes"
+        ]
+      },
+      "rank_guard": {
+        "matched_target_regions": 3453,
+        "input_queries": 3542,
+        "mapped_pairs": 4749,
+        "requested_db_regions": 4749,
+        "universe_regions": 1837304,
+        "verified_requested_regions_sha256": "8d81abc772e422fcfe1c9d0d728968d97633543458159d7a7af579fc13ea5a27"
+      },
+      "database_region_universe": 1837304,
+      "zero_enrichment_reported": false
+    },
+    {
+      "tissue": "mesenchyme",
+      "method": "cistarget",
+      "region_mode": "without-promoters",
+      "collection": "Topics",
+      "target": "Topic1",
+      "actual_jar_sha256": "9f39b670f1e0cc772c7766e6e19adae574e9feecc782542124f05e996e4d21c4",
+      "packaged_exit": 0,
+      "foreground_queries": 2100,
+      "background_queries": 0,
+      "comparison": {
+        "mapping_rows": 2683,
+        "motif-hits_rows": 48061,
+        "cistromes_rows": 241380,
+        "enriched_motifs": 99,
+        "largest_enrichment_absolute_difference": 0,
+        "verified_fields": [
+          "motifs",
+          "numerical enrichment",
+          "direct and orthology annotations",
+          "target-database mapping",
+          "motif hits",
+          "cistromes"
+        ]
+      },
+      "rank_guard": {
+        "matched_target_regions": 2018,
+        "input_queries": 2100,
+        "mapped_pairs": 2683,
+        "requested_db_regions": 2683,
+        "universe_regions": 1837304,
+        "verified_requested_regions_sha256": "c2cdf6cf2f551d4a8885425e3240e475fe4f498da6d72b8b3720840f4bd0758e"
+      },
+      "database_region_universe": 1837304,
+      "zero_enrichment_reported": false
+    }
+  ],
+  "numerical_controls": {
+    "dem": {
+      "mapping_rows": 64,
+      "motif-hits_rows": 160,
+      "cistromes_rows": 384,
+      "enriched_motifs": 5,
+      "largest_enrichment_absolute_difference": 0,
+      "verified_fields": [
+        "motifs",
+        "numerical enrichment",
+        "direct and orthology annotations",
+        "target-database mapping",
+        "motif hits",
+        "cistromes"
+      ]
+    },
+    "cistarget": {
+      "mapping_rows": 32,
+      "motif-hits_rows": 64,
+      "cistromes_rows": 128,
+      "enriched_motifs": 1,
+      "largest_enrichment_absolute_difference": 0,
+      "verified_fields": [
+        "motifs",
+        "numerical enrichment",
+        "direct and orthology annotations",
+        "target-database mapping",
+        "motif hits",
+        "cistromes"
+      ]
+    },
+    "dem_full": {
+      "motifs": 12,
+      "hits": 125
+    },
+    "dem_paper": {
+      "motifs": 5,
+      "hits": 80
+    },
+    "dem_equality": {
+      "motifs": 9,
+      "hits": 96
+    },
+    "dem_three-equalities": {
+      "motifs": 1,
+      "hits": 32
+    },
+    "background_cap_5": {
+      "False": 32,
+      "True": 5
+    }
+  },
+  "failure_controls": [
+    {
+      "case": "python-unavailable",
+      "actual_exit": 3,
+      "action_visible_in_stderr_and_warning": true
+    },
+    {
+      "case": "database-unavailable",
+      "actual_exit": 3,
+      "action_visible_in_stderr_and_warning": true
+    },
+    {
+      "case": "invalid-interval",
+      "actual_exit": 2,
+      "action_visible_in_stderr_and_warning": true
+    },
+    {
+      "case": "ambiguous-background",
+      "actual_exit": 2,
+      "action_visible_in_stderr_and_warning": true
+    },
+    {
+      "case": "missing-transcript-starts",
+      "actual_exit": 2,
+      "action_visible_in_stderr_and_warning": true
+    }
+  ],
+  "inputs": {
+    "study_code_revision": "6bf543f82433b792940b17acbe06b6acccdcf187",
+    "region_sets_sha256": {
+      "epithelium": "ecb4ab1b41bc7a27b57c5e9330bd9981f3191b398fd4c37c205576172fa9b111",
+      "mesenchyme": "6635605b3c043310153020072cb2ca2d263ae08b83d5143e5407079fe2a1013c"
+    },
+    "transcript_start_source": "Ensembl GRCh38 release 113 protein-coding transcript starts, unshifted",
+    "transcript_starts_sha256": "c59bddce4eefd118edc854d586d14343fcdfa234588bd5cce97b288189f66695",
+    "official_scores_sha1": "07b5e527d2ed082e081e439e68dffa77b5f6129c",
+    "motif_to_tf_annotations_sha256": "81eb754118e27e854974301b1400fcf519489f8be5249239671fb288cb501c31",
+    "rankings_cache": {
+      "complete_source_regions": 1837304,
+      "all_motifs": 5876,
+      "verified_fields": 10003,
+      "verified_spans_sha256": "13f86d8507260f7a6ca8102f31fd953520ed9123e78c4c689c8a730c23a1c079",
+      "selected_field_roster_sha256": "36b8cbbb2aa12b69e09fbb683b38f0d3f60b5fa0e1e4cc6b729e60e8d8de904d"
+    }
+  },
+  "limitations": [
+    "These reconstructed donor-derived topics differ from both original full-tissue models.",
+    "The study did not publish its installed pycisTarget commit or live Ensembl annotation release.",
+    "The source-region ranking cache covers only declared Topic1 requirements, with every used column verified.",
+    "The original unbalanced 1.0a2 background selector can return more than its nominal cap.",
+    "The results concern topic-set enrichment; additional differential-accessibility sets and full eGRN inference are outside this comparison."
+  ]
+}
