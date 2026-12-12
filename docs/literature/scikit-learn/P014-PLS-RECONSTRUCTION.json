@@ -1,0 +1,136 @@
+{
+  "raw_workbook_rows": 13495,
+  "usable_abundance_rows": 12911,
+  "distinct_nonempty_sample_feature_pairs": 12893,
+  "named_features_with_numeric_area": 5818,
+  "samples": 24,
+  "sample_counts": {
+    "Modern": 7,
+    "Fossil": 8,
+    "Diet": 1,
+    "Soil": 2,
+    "Soil Carbonate": 6
+  },
+  "class_codes": {
+    "Diet": 0,
+    "Fossil": 1,
+    "Modern": 2,
+    "Soil": 3,
+    "Soil Carbonate": 4
+  },
+  "predictors": 100,
+  "positive_cells_in_model_matrix": 355,
+  "selected_duplicate_cells": 0,
+  "raw_variance_top_100_overlap_with_published_100": 6,
+  "ANOVA_F_matches": 100,
+  "ANOVA_p_matches": 100,
+  "Kruskal_Wallis_H_matches": 100,
+  "Kruskal_Wallis_p_matches": 100,
+  "canonical_input_sha256": {
+    "labels.tsv": "9a6ef9dc8959b10f8a54016d223e59cd69dc9d76998e66f96dbcdfe5baa80c39",
+    "predictors.tsv": "2713580a29bdbd4475d6184b3c25d931b7d2d1dc081d889128ec63ea8815e5e6",
+    "published-pca.tsv": "2e818d51d24a502dd9a9cb520ad0a492c31f2362a6891b4dac1739b5bd10b073",
+    "published-vip.tsv": "221c3ec16b10c57cdcf49d9c87e2b8ed4c0080af2594956ee0051c6347a9ba0e",
+    "response.tsv": "fc18f1a48dc7491b27f04b95806a7d1e42a0cebeb86c907795531906efe879cf",
+    "standardized-predictors.tsv": "eb70be3274b21d111947d3e933b5ba0e2a88d7ccec2729bc794316e362893e83"
+  },
+  "reference_fits": {
+    "1.3.2": {
+      "scikit_learn": "1.3.2",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "iterations": [
+        1,
+        1
+      ],
+      "markers": 24,
+      "axes_calibrated_from_printed_ticks": 2,
+      "ticks_per_axis": 6,
+      "page_points_per_PLS_unit": [
+        24.584039960588754,
+        -16.778061349051335
+      ],
+      "class_constrained_minimum_distance_matching": true,
+      "marker_centres_within_one_quarter_of_smaller_marker_half_width": 24,
+      "max_marker_centre_error_page_points": 0.23448123386729794,
+      "min_smaller_marker_half_width_page_points": 1.657501220703125,
+      "max_absolute_axis_error": [
+        0.005244515895943991,
+        0.01167312205616522
+      ],
+      "published_VIP_scores": 20,
+      "max_absolute_VIP_error": 5.020039495207129e-09,
+      "VIP_scores_within_1e-8": 20,
+      "published_top_20_set_matches": true,
+      "PCA_loadings": {
+        "features": 100,
+        "components": 2,
+        "alignment_signs": [
+          1.0,
+          1.0
+        ],
+        "within_1e-9_up_to_axis_sign": 200,
+        "max_absolute_difference_up_to_axis_sign": [
+          3.2418984163840037e-11,
+          2.358815920366908e-11
+        ]
+      }
+    },
+    "1.7.1": {
+      "scikit_learn": "1.7.1",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "iterations": [
+        1,
+        1
+      ],
+      "markers": 24,
+      "axes_calibrated_from_printed_ticks": 2,
+      "ticks_per_axis": 6,
+      "page_points_per_PLS_unit": [
+        24.584039960588754,
+        -16.778061349051335
+      ],
+      "class_constrained_minimum_distance_matching": true,
+      "marker_centres_within_one_quarter_of_smaller_marker_half_width": 24,
+      "max_marker_centre_error_page_points": 0.23448123386729794,
+      "min_smaller_marker_half_width_page_points": 1.657501220703125,
+      "max_absolute_axis_error": [
+        0.005244515895943991,
+        0.01167312205616522
+      ],
+      "published_VIP_scores": 20,
+      "max_absolute_VIP_error": 5.020039495207129e-09,
+      "VIP_scores_within_1e-8": 20,
+      "published_top_20_set_matches": true,
+      "PCA_loadings": {
+        "features": 100,
+        "components": 2,
+        "alignment_signs": [
+          1.0,
+          1.0
+        ],
+        "within_1e-9_up_to_axis_sign": 200,
+        "max_absolute_difference_up_to_axis_sign": [
+          3.2418984163840037e-11,
+          2.358815920366908e-11
+        ]
+      }
+    }
+  },
+  "primary_reference": "Released Supplementary Table 14b predictor names, 14a Area (Max.) values, and a single ordinal-coded response; two components and PLS unit-variance scaling.",
+  "massive_public_inventory": {
+    "url": "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=e76ea3e3e2c945c8969d5cbd38c95aaf",
+    "total_files": 177,
+    "instrument_raw": 88,
+    "mzML": 88,
+    "parameters_XML": 1,
+    "analysis_scripts": 0
+  },
+  "limitations": [
+    "Literal zero-filled raw-area variance ranking reproduced 6 of the 100 published predictor names. The PLS validation uses every published predictor.",
+    "The paper reports Python 3.10.12. The scikit-learn version, score-file coordinates and numeric category encoding are unreported.",
+    "The figure check uses class-constrained minimum-distance matching of vector-marker centres. Sample-level marker identities are not supplied as an underlying table.",
+    "Single-response numeric classification depends on the category ordering. These are fitted sample projections. No held-out classification accuracy was reported or evaluated."
+  ]
+}
