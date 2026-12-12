@@ -61182,7 +61182,7 @@
       "tool_id": "statsmodels",
       "analysis_role": "Statistical modeling, inference and multiple-testing procedures",
       "use_summary": "Listed statsmodels among the analysis and plotting packages. The text assigns the named correlation and rank tests to SciPy.",
-      "implementation_scope_note": "The cited statsmodels article roles have been reviewed. Package-specific execution and independent validation are pending.",
+      "implementation_scope_note": "The paper lists statsmodels 0.13.2 among its packages. The authors attribute the named correlation and rank tests to SciPy. No function-specific statsmodels comparison was possible.",
       "usage_context": "software-inventory-attribution",
       "matched_text": "statsmodels",
       "evidence_section": "Methods / Statistics and reproducibility",
@@ -61200,13 +61200,17 @@
       "evidence_paragraph_index": 118,
       "pmcid": "PMC11798877",
       "doi": "10.1038/s41586-024-08334-8",
-      "version_reported": "0.13.2"
+      "version_reported": "0.13.2",
+      "statsmodels_qualification": {
+        "record": "docs/literature/statsmodels/CATALOG-SCOPE.json",
+        "coverage": "Library listing only"
+      }
     },
     {
       "tool_id": "statsmodels",
       "analysis_role": "Statistical modeling, inference and multiple-testing procedures",
       "use_summary": "Fit generalized estimating equations for excitatory-cluster cell counts. The paper also names statsmodels with SciPy for mixed-model and false-discovery-rate analysis, and with semopy for directed mediation.",
-      "implementation_scope_note": "The cited statsmodels article roles have been reviewed. Package-specific execution and independent validation are pending.",
+      "implementation_scope_note": "The paper used statsmodels 0.14.5 GEE for excitatory-cluster counts. Its figure tables give twelve fractions across two panels. A paper-specific refit still requires cluster assignments, denominators and the model specification. Mixed models and mediation remain outside this implementation.",
       "usage_context": "analysis-method-description",
       "matched_text": "statsmodels",
       "evidence_section": "Methods / Software and statistical analysis",
@@ -61224,13 +61228,17 @@
       "evidence_paragraph_index": 77,
       "pmcid": "PMC13668712",
       "doi": "10.1038/s41586-026-10964-z",
-      "version_reported": "0.14.5"
+      "version_reported": "0.14.5",
+      "statsmodels_qualification": {
+        "record": "docs/literature/statsmodels/CATALOG-SCOPE.json",
+        "coverage": "Published fractions and model requirements reviewed; GEE qualified on controls"
+      }
     },
     {
       "tool_id": "statsmodels",
       "analysis_role": "Statistical modeling, inference and multiple-testing procedures",
       "use_summary": "Fit covariate-adjusted binomial generalized linear models for binary clinical outcomes and ordinary least squares models for continuous outcomes in blood-trait association tests.",
-      "implementation_scope_note": "The cited statsmodels article roles have been reviewed. Package-specific execution and independent validation are pending.",
+      "implementation_scope_note": "All 33,543 published p-values across 3,727 selected blood-trait associations agreed at publication precision with inference from the reported statistics. The OLS residual df calculation assumes full rank. Participant-level refits require the controlled design.",
       "usage_context": "analysis-method-description",
       "matched_text": "statsmodels",
       "evidence_section": "Methods / Association with clinical phenotypes in the screening cohort",
@@ -61248,13 +61256,17 @@
       "evidence_paragraph_index": 52,
       "pmcid": "PMC10786715",
       "doi": "10.1038/s41588-023-01600-x",
-      "version_reported": "0.13.2"
+      "version_reported": "0.13.2",
+      "statsmodels_qualification": {
+        "record": "docs/literature/statsmodels/CATALOG-SCOPE.json",
+        "coverage": "Native and upstream inference from published statistics"
+      }
     },
     {
       "tool_id": "statsmodels",
       "analysis_role": "Statistical modeling, inference and multiple-testing procedures",
       "use_summary": "Fit linear regressions testing the association between predicted loss-of-function burden and polygenic risk scores in sex-stratified analyses.",
-      "implementation_scope_note": "The cited statsmodels article roles have been reviewed. Package-specific execution and independent validation are pending.",
+      "implementation_scope_note": "The published table contains 214 sex-specific regression rows. All 178 available one-sided nominal decisions agree with the reported 90% intervals. A separate descriptive OLS comparison uses published paired slopes. The original individual-level regressions remain access-controlled.",
       "usage_context": "analysis-method-description",
       "matched_text": "statsmodels",
       "evidence_section": "Methods / Burden testing on phenotype misalignment",
@@ -61272,13 +61284,17 @@
       "evidence_paragraph_index": 37,
       "pmcid": "PMC13504349",
       "doi": "10.1016/j.ajhg.2026.05.013",
-      "version_reported": "0.14.6"
+      "version_reported": "0.14.6",
+      "statsmodels_qualification": {
+        "record": "docs/literature/statsmodels/CATALOG-SCOPE.json",
+        "coverage": "Published results audited; secondary aggregate OLS comparison"
+      }
     },
     {
       "tool_id": "statsmodels",
       "analysis_role": "Statistical modeling, inference and multiple-testing procedures",
       "use_summary": "Fit univariate binomial generalized linear models to quantify associations between individual clinical features and enrollment in ATLAS.",
-      "implementation_scope_note": "The cited statsmodels article roles have been reviewed. Package-specific execution and independent validation are pending.",
+      "implementation_scope_note": "All 183 published enrollment odds ratios and their 95% interval endpoints are compatible with the public prevalence tables. For 38 contrasts rounding permits multiple count tables. Two default-fit p-values remain outside the declared tolerance after categorical sensitivity checks.",
       "usage_context": "analysis-method-description",
       "matched_text": "statsmodels",
       "evidence_section": "Subjects and methods / Univariate analyses",
@@ -61294,13 +61310,17 @@
       "evidence_paragraph_index": 8,
       "pmcid": "PMC13087405",
       "doi": "10.1016/j.ajhg.2026.02.011",
-      "version_reported": null
+      "version_reported": null,
+      "statsmodels_qualification": {
+        "record": "docs/literature/statsmodels/CATALOG-SCOPE.json",
+        "coverage": "Original binomial GLM fits on reconstructed aggregate counts"
+      }
     },
     {
       "tool_id": "statsmodels",
       "analysis_role": "Statistical modeling, inference and multiple-testing procedures",
       "use_summary": "Estimated directions of effect for CASR phenome-wide associations using logistic models adjusted for age, sex and ten genetic principal components.",
-      "implementation_scope_note": "The cited statsmodels article roles have been reviewed. Package-specific execution and independent validation are pending.",
+      "implementation_scope_note": "The supplementary tables give 1,020 matched phecodes with separate logistic betas and p-values and SKAT-O p-values. All 22 phecodes with SKAT-O p below 0.00001 have positive published logistic coefficients. Refitting the adjusted logistic models requires participant-level data.",
       "usage_context": "analysis-method-description",
       "matched_text": "statsmodels",
       "evidence_section": "Subjects, material, and methods / In vitro and computational analyses",
@@ -61318,7 +61338,11 @@
       "evidence_paragraph_index": 10,
       "pmcid": "PMC12414667",
       "doi": "10.1016/j.ajhg.2025.06.013",
-      "version_reported": "0.14.1"
+      "version_reported": "0.14.1",
+      "statsmodels_qualification": {
+        "record": "docs/literature/statsmodels/CATALOG-SCOPE.json",
+        "coverage": "Published logistic directions and SKAT-O statistics audited"
+      }
     }
   ]
 }

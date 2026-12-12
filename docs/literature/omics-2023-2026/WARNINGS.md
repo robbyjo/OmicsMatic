@@ -1,3 +1,17 @@
+# Regression with statsmodels
+
+250 papers · 620 distinct names · 449 validated families (189 native, 260 upstream) · 3,152 documented observations · 136 missing article-text labels.
+
+Native Java recovered all 33,543 reported blood-trait p-values to publication precision under the documented OLS rank assumption. For the ATLAS enrollment study, all 183 published odds ratios and their 95% interval endpoints fit within the ranges allowed by the public tables. Two default-fit p-values remain outside the specified tolerance.
+
+**Warnings and required actions**
+
+Supply the observed design for refitting. For summary inference, check the reference distribution, degrees of freedom and publication rounding. Inspect rank, separation and convergence warnings. For SKIP3 restore the missing input or select a matching interpreter with --python. For FAIL2 check the named model and rerun into a fresh output directory.
+
+[Command and comparison results](../../literature/statsmodels/README.md)
+
+---
+
 # HPRep concordance of human cortex PLAC-seq libraries
 
 250 papers · 620 distinct tool names · 448 validated families (188 native, 260 upstream) · 3,138 article-text uses plus 14 released-code uses · 3,152 documented observations · 137 missing article-text labels.

@@ -52684,9 +52684,9 @@
     "name": "statsmodels",
     "pattern": "(?i:(?<![A-Za-z0-9_])(?:statsmodels)(?![A-Za-z_]))",
     "role": "Statistical modeling, inference and multiple-testing procedures",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The cited statsmodels article roles have been reviewed. Package-specific execution and independent validation are pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/StatsmodelsCli.java",
+    "coverage_note": "Native unweighted OLS and published t or z contrasts. A version-checked upstream adapter runs OLS, binomial GLM with optional frequency weights, discrete logit and clustered GEE.",
     "papers": [
       "P009",
       "P062",
@@ -52696,11 +52696,11 @@
       "P246"
     ],
     "paper_count": 6,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The cited statsmodels article roles have been reviewed. Package-specific execution and independent validation are pending.",
-    "validation_note": "Each package still needs an independently validated implementation of its documented workflow. Use the paper-specific operation and release when preparing a comparison. A dependency list alone does not identify an estimator or justify a reproduction claim.",
-    "current_documentation": "docs/literature/numerical-package-review/README.md",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/StatsmodelsCli.java",
+    "implementation_scope": "Native unweighted OLS and published t or z contrasts. A version-checked upstream adapter runs OLS, binomial GLM with optional frequency weights, discrete logit and clustered GEE.",
+    "validation_note": "Supply the observed design for refitting. For summary inference, check the reference distribution, degrees of freedom and publication rounding. Inspect rank, separation and convergence warnings. For SKIP3 restore the missing input or select a matching interpreter with --python. For FAIL2 check the named model and rerun into a fresh output directory.",
+    "current_documentation": "docs/literature/statsmodels/README.md",
     "source_role_qualification": "docs/literature/numerical-package-review/FIVE-PACKAGES.json",
     "source_roles_reviewed": 6,
     "paper_role_coverage": {
@@ -52711,8 +52711,40 @@
       "P240": "Fit univariate binomial generalized linear models to quantify associations between individual clinical features and enrollment in ATLAS.",
       "P246": "Estimated directions of effect for CASR phenome-wide associations using logistic models adjusted for age, sex and ten genetic principal components."
     },
-    "new_scoped_integration_credit": 0,
-    "new_native_family_credit": 0,
-    "new_upstream_family_credit": 0
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "superseded_coverage_notes": [
+      "The cited statsmodels article roles have been reviewed. Package-specific execution and independent validation are pending."
+    ],
+    "native_commands": [
+      "statsmodels fit --method ols",
+      "statsmodels summary"
+    ],
+    "upstream_commands": [
+      "statsmodels fit --method ols --python EXE",
+      "statsmodels fit --method binomial --python EXE",
+      "statsmodels fit --method logit --python EXE",
+      "statsmodels fit --method gee --python EXE"
+    ],
+    "public_commands": [
+      "statsmodels fit",
+      "statsmodels summary"
+    ],
+    "current_qualification": "docs/literature/statsmodels/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "native_workflow_available": true,
+    "project_adapter_available": true,
+    "paper_comparison_scope": {
+      "P009": "Library listing only",
+      "P062": "Published fractions and model requirements reviewed; GEE qualified on controls",
+      "P084": "Native and upstream inference from published statistics",
+      "P194": "Published results audited; secondary aggregate OLS comparison",
+      "P240": "Original binomial GLM fits on reconstructed aggregate counts",
+      "P246": "Published logistic directions and SKAT-O statistics audited"
+    },
+    "whole_library_implemented": false,
+    "full_study_workflows_reproduced": false
   }
 ]
