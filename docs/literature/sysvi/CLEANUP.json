@@ -1,0 +1,103 @@
+{
+  "published_catalog": "dffa644921d93fa32a5dda3b6decead17f78d662",
+  "verified_utc": "2026-12-12T11:15:41.229288+00:00",
+  "measured_free_space_gain_bytes": 6468038656,
+  "windows": {
+    "directory": "build/sysvi-qualification-20261212",
+    "entries": [
+      "gradle",
+      "gradle.log",
+      "init.gradle",
+      "native-check",
+      "p062-clean-study.py",
+      "packaged-controls",
+      "pmc-deps-study",
+      "project-cache"
+    ],
+    "build_files_removed": 17747,
+    "build_file_bytes": 817351898,
+    "stopped_gradle_daemon_logs": [
+      "daemon-14884.out.log",
+      "daemon-28076.out.log"
+    ],
+    "d_free_before": 3206814015488,
+    "d_free_after": 3207665803264,
+    "c_free_before": 368873500672,
+    "c_free_after": 368873590784,
+    "measured_free_space_change": 851877888,
+    "checks": [
+      "literal paths, ownership and unique task entries",
+      "no nested worktree or reparse points",
+      "matching JAR and final daemon hashes",
+      "preflight and exclusive file access",
+      "no active owner"
+    ]
+  },
+  "linux_synthetic_native_controls": {
+    "directory": "omicsmatic-sysvi-native-control-20261212",
+    "files": 23,
+    "directories": 7,
+    "file_bytes": 434114,
+    "allocated_bytes": 520192,
+    "free_before": 1100750077952,
+    "free_after": 1100750598144,
+    "measured_free_change": 520192,
+    "source_and_controls": "960117eadef380fc83ccc0dd8d7e14f3c91b3aae"
+  },
+  "linux_pancreas_tutorial": {
+    "directory": "omicsmatic-sysvi-tutorial-20261212",
+    "entries": [
+      "compare.exit",
+      "compare.log",
+      "direct",
+      "direct.exit",
+      "direct.log",
+      "finish-tutorial.py",
+      "inputs",
+      "mpl",
+      "mpl-compare",
+      "omicsmatic.jar",
+      "package.exit",
+      "package.log",
+      "packaged",
+      "run-direct.py",
+      "run-package.py",
+      "sysvi_tutorial_compare.py",
+      "sysvi_tutorial_direct.py",
+      "sysvi_tutorial_package.py",
+      "sysvi_tutorial_reference.py",
+      "tutorial-comparison.json"
+    ],
+    "files": 44,
+    "directories": 11,
+    "file_bytes": 318612922,
+    "allocated_bytes": 318783488,
+    "free_before": 1101404344320,
+    "free_after": 1101723127808,
+    "measured_free_change": 318783488,
+    "checks": [
+      "Matched the retained data generation and input, package, and scientific result hashes.",
+      "No active owning commands, working directories or file descriptors seen.",
+      "Owned contents and stable inventory verified before removal."
+    ]
+  },
+  "linux_mouse_study": {
+    "receipt": "P062-STUDY-CLEANUP.json",
+    "measured_free_space_change": 3023101952
+  },
+  "linux_original_runtime": {
+    "receipt": "RUNTIME-CLEANUP.json",
+    "measured_free_space_change": 2273755136
+  },
+  "checks": {
+    "primary_git_status_entries_preserved": 310,
+    "registered_worktrees_preserved": 7,
+    "independent_local_edit_preserved": true,
+    "rebase_or_merge_in_progress": false
+  },
+  "recovery": [
+    "Rebuild the executable JAR from the published sources using Java 21 and the Gradle executableJar task. ORIGINAL.md documents the checked runtime installation.",
+    "TUTORIAL-REFERENCE.json identifies the immutable 10,000-cell matrix and verified storage generation. P062-REFERENCES.json and the private source receipt identify the 18 GEO source files and their storage generations.",
+    "TUTORIAL-ARCHIVE.json and P062-ARCHIVE.json identify the protected scientific archives. The private restore notes give their locations, SHA-256 digests and restoration commands."
+  ]
+}
