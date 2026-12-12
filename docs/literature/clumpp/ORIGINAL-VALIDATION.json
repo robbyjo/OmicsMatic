@@ -1,0 +1,138 @@
+{
+  "example_source": "https://rosenberglab.stanford.edu/software/CLUMPP_Windows.1.1.2b.zip",
+  "archive_sha256": "0a1e807b153476729c7364f03be7fa1c7cbb8522dd2d2faa9bbbd75490f80248",
+  "executable_sha256": "172d7ac3e1cae57c3bbbfe9945f866b177241f9be54a6768abe21501f8f10f3a",
+  "jar_sha256": "c9fc2820092cfaaa30f3a4290c24f19c1148015d367d472e3f773f67ea0a4f02",
+  "examples": [
+    {
+      "example": "arabid",
+      "member": "CLUMPP_Windows.1.1.2/example/arabid/arabid.popfile",
+      "member_sha256": "1f0c64386c6bbfa51c4b52d300229b8a31d334c108a3261e6b7059b41f59b067",
+      "rows": 95,
+      "clusters": 3,
+      "runs": 9,
+      "nonunit_membership_rows": 207,
+      "largest_row_sum_deviation": 0.001000000000000112,
+      "effective_sample_size": 104
+    },
+    {
+      "example": "chicken",
+      "member": "CLUMPP_Windows.1.1.2/example/chicken/chicken.indfile",
+      "member_sha256": "7bc5ed9d3f52da787bf2dc99d237e9614e4a5e071f8bf12b5ea2acc5e2c95b39",
+      "rows": 600,
+      "clusters": 19,
+      "runs": 100,
+      "nonunit_membership_rows": 42373,
+      "largest_row_sum_deviation": 0.006000000000000005,
+      "effective_sample_size": 600
+    }
+  ],
+  "comparisons": [
+    {
+      "example": "arabid",
+      "method": "full-search",
+      "metric": "g-prime",
+      "matched_permutation_labels": 27,
+      "matched_direct_original_report": true,
+      "configurations": 1679616,
+      "aligned_memberships": 2565,
+      "consensus_memberships": 285,
+      "original_objective": 0.98614839084287,
+      "native_objective": 0.9861483908428714,
+      "max_aligned_error": 0,
+      "max_consensus_error": 0.0,
+      "max_original_printed_mean_error": 4.998266109379479e-05,
+      "compared_pairwise_similarities": 36,
+      "max_pairwise_printed_error": 4.8377605056049156e-05,
+      "original_pairwise_rows_used_for_g_prime": 95
+    },
+    {
+      "example": "arabid",
+      "method": "greedy",
+      "metric": "g",
+      "matched_permutation_labels": 27,
+      "matched_direct_original_report": true,
+      "configurations": 1,
+      "aligned_memberships": 2565,
+      "consensus_memberships": 285,
+      "original_objective": 0.96901961711515,
+      "native_objective": 0.9690196171151454,
+      "max_aligned_error": 0,
+      "max_consensus_error": 0.0,
+      "max_original_printed_mean_error": 4.998266109379479e-05,
+      "compared_pairwise_similarities": 36,
+      "max_pairwise_printed_error": 4.848197238871421e-05,
+      "original_pairwise_rows_used_for_g_prime": 95
+    },
+    {
+      "example": "chicken",
+      "method": "large-k-greedy",
+      "metric": "g-prime",
+      "matched_permutation_labels": 1900,
+      "matched_direct_original_report": true,
+      "configurations": 1,
+      "aligned_memberships": 1140000,
+      "consensus_memberships": 11400,
+      "original_objective": 0.65684826111975,
+      "native_objective": 0.656848261119755,
+      "max_aligned_error": 0,
+      "max_consensus_error": 0.0,
+      "max_original_printed_mean_error": 4.999899963827785e-05,
+      "compared_pairwise_similarities": 4950,
+      "max_pairwise_printed_error": 4.999355313461962e-05,
+      "original_pairwise_rows_used_for_g_prime": 600
+    },
+    {
+      "example": "chicken",
+      "method": "large-k-greedy",
+      "metric": "g",
+      "matched_permutation_labels": 1900,
+      "matched_direct_original_report": true,
+      "configurations": 1,
+      "aligned_memberships": 1140000,
+      "consensus_memberships": 11400,
+      "original_objective": 0.47057840823372,
+      "native_objective": 0.4705784082337202,
+      "max_aligned_error": 0,
+      "max_consensus_error": 0.0,
+      "max_original_printed_mean_error": 4.999899963827785e-05,
+      "compared_pairwise_similarities": 4950,
+      "max_pairwise_printed_error": 4.9993477376220063e-05,
+      "original_pairwise_rows_used_for_g_prime": 600
+    }
+  ],
+  "packaged_controls": {
+    "missing-runtime": 3,
+    "missing-weights": 3,
+    "bad-metric": 2,
+    "invalid-order": 2,
+    "fast-original-success": 0,
+    "all-orders": 0,
+    "fixed-orders": 0,
+    "seeded-orders": 0
+  },
+  "original_windows_release": "1.1.2b",
+  "original_console_banner": "1.1.2 (May 2009)",
+  "reference_platform": "Windows",
+  "java_major": 21,
+  "source_manual_url": "https://rosenberglab.stanford.edu/software/CLUMPP_Manual.pdf",
+  "source_manual_sha256": "2d8df93c87160eafc27b97d874ab4d7223859f50a5a6807ae650517cd660805c",
+  "official_linux64_archive_sha256": "58cf3fe9e37f890621a76a244362256ffe4dde5e409346ae811d56af26cfe724",
+  "official_linux64_executable_sha256": "8769bac1f6682e7a6b77c1662460ec1abd4822b7f8ab58a3572288c819f3f548",
+  "original_row_sum_warning_control": {
+    "tested_totals": [
+      0.979,
+      0.98,
+      1.02,
+      1.021
+    ],
+    "warned": [
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "source_check": "The two distributed Windows and Linux example coefficient tables agreed after line-ending normalization.",
+  "verified_utc": "2026-12-12T10:11:36.393878+00:00"
+}
