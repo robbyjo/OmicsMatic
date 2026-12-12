@@ -52378,9 +52378,9 @@
     "name": "scikit-learn",
     "pattern": "(?i:(?<![A-Za-z0-9_])(?:scikit[\\s_\\-‐‑–—]*learn|sklearn)(?![A-Za-z_]))",
     "role": "Machine learning, dimensionality reduction, imputation and evaluation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The cited scikit-learn article roles have been reviewed. Package-specific execution and independent validation are pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SklearnCli.java",
+    "coverage_note": "Java computes centered dense full-SVD PCA, including scores, loadings, means and explained variance. The 1.3.2 convention uses sample-side signs and the 1.7.1 full solver uses feature-side signs.",
     "papers": [
       "P003",
       "P005",
@@ -52410,11 +52410,11 @@
       "P250"
     ],
     "paper_count": 26,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The cited scikit-learn article roles have been reviewed. Package-specific execution and independent validation are pending.",
-    "validation_note": "Each package still needs an independently validated implementation of its documented workflow. Use the paper-specific operation and release when preparing a comparison. A dependency list alone does not identify an estimator or justify a reproduction claim.",
-    "current_documentation": "docs/literature/numerical-package-review/README.md",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SklearnCli.java",
+    "implementation_scope": "Java computes centered dense full-SVD PCA, including scores, loadings, means and explained variance. The 1.3.2 convention uses sample-side signs and the 1.7.1 full solver uses feature-side signs.",
+    "validation_note": "Supply finite samples-by-features data with a sample header. Preserve the study's feature order, scaling and residualization choices. The Java operation runs full SVD. Version 1.7.1 can select covariance_eigh automatically for tall matrices. Treat null or tied axes as subspaces and inspect study-specific score scaling.",
+    "current_documentation": "docs/literature/scikit-learn/PCA.md",
     "source_role_qualification": "docs/literature/numerical-package-review/SCIKIT-LEARN.json",
     "source_roles_reviewed": 26,
     "paper_role_coverage": {
@@ -52445,9 +52445,55 @@
       "P240": "Fitted random forest models of biobank enrollment and used recursive feature elimination to select predictors.",
       "P250": "Listed scikit-learn as a MILTON pipeline dependency. The requirements paragraph gives no estimator or specific analysis step."
     },
-    "new_scoped_integration_credit": 0,
-    "new_native_family_credit": 0,
-    "new_upstream_family_credit": 0
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "superseded_coverage_notes": [
+      "The cited scikit-learn article roles have been reviewed. Package-specific execution and independent validation are pending."
+    ],
+    "current_qualification": "docs/literature/scikit-learn/CATALOG-SCOPE.json",
+    "native_commands": [
+      "sklearn pca"
+    ],
+    "public_commands": [
+      "sklearn pca"
+    ],
+    "study_validation_note": "The native PCA command was compared with scikit-learn on 883 P234 human whole-blood gene clusters and 670 samples, covering 1,977 principal components and 1,324,590 score values. Released P234 score vectors have unit L2 norm after covariate projection. The published helper scales each vector to unit population standard deviation.",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "native_workflow_available": true,
+    "paper_roles_with_tested_operation": [
+      "P234"
+    ],
+    "unvalidated_paper_package_roles": [
+      "P003",
+      "P005",
+      "P007",
+      "P009",
+      "P014",
+      "P017",
+      "P024",
+      "P037",
+      "P043",
+      "P060",
+      "P061",
+      "P062",
+      "P070",
+      "P083",
+      "P093",
+      "P095",
+      "P118",
+      "P148",
+      "P157",
+      "P173",
+      "P181",
+      "P184",
+      "P190",
+      "P240",
+      "P250"
+    ],
+    "whole_library_implemented": false,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "scipy",

@@ -1,3 +1,17 @@
+# scikit-learn PCA in P234
+
+250 papers · 620 distinct tool names · 445 validated families (185 native, 260 upstream) · 3,138 article-text uses plus 14 released-code uses · 3,152 documented observations · 140 missing article-text labels.
+
+The native PCA command was compared with scikit-learn on 883 P234 human whole-blood gene clusters and 670 samples, covering 1,977 principal components and 1,324,590 score values. Released P234 score vectors have unit L2 norm after covariate projection. The published helper scales each vector to unit population standard deviation.
+
+**Warnings and required actions**
+
+Supply finite samples-by-features data with a sample header. Preserve the study's feature order, scaling and residualization choices. The Java operation runs full SVD. Version 1.7.1 can select covariance_eigh automatically for tall matrices. Treat null or tied axes as subspaces and inspect study-specific score scaling.
+
+[Command and comparison results](../../literature/scikit-learn/PCA.md)
+
+---
+
 # Numerical and imaging packages in the source papers
 
 250 papers · 620 distinct tool names · 444 validated families (184 native, 260 upstream) · 3,138 article-text uses plus 14 released-code uses · 3,152 documented observations · 141 missing article-text labels.
