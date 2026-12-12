@@ -79798,10 +79798,13 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "e559e6007c9e6706b8413557c2479473cb7eaa8557da1615efcb330b34548f42",
-        "use_summary": "Reused the iTALK human ligand–receptor resource alongside CellChat and CellPhoneDB2.0 for a combined4028-pair set analyzed using Spyrrow0.1.",
+        "use_summary": "The authors combined iTALK human ligand–receptor interactions with CellChat and CellPhoneDB 2.0 into a 4,028-pair reference for scoring by Spyrrow 0.1.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597830/ (section: Methods / CosMx data analysis / Neighborhood-based cell–cell communication analysis)",
-        "implementation_scope_note": "No standalone iTALK execution or exact iTALK software/database version is stated. The combined pair count and Spyrrow neighborhood/activity calculations must not be credited to iTALK alone.",
-        "supporting_evidence": []
+        "implementation_scope_note": "Spyrrow’s ordered human reference has 4,028 rows and 4,026 distinct pairs. The released demo contains 728 common ligand–receptor pairs. The standalone iTALK lookup preserves all 2,649 original records and six fields, including 17 missing receptor symbols. P167 does not specify an iTALK revision or per-row provenance.",
+        "supporting_evidence": [],
+        "superseded_use_summary": "Reused the iTALK human ligand–receptor resource alongside CellChat and CellPhoneDB2.0 for a combined4028-pair set analyzed using Spyrrow0.1.",
+        "superseded_implementation_scope_note": "No standalone iTALK execution or exact iTALK software/database version is stated. The combined pair count and Spyrrow neighborhood/activity calculations must not be credited to iTALK alone.",
+        "spyrrow_qualification": "docs/literature/spyrrow/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "spyrrow",
@@ -79811,15 +79814,24 @@
         "evidence_paragraph_index": 27,
         "matched_text": "Spyrrow",
         "extraction_score": 15,
-        "usage_context": "spatial-neighborhood-activity",
+        "usage_context": "spatial-communication-and-cell-transcript-visualization",
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "0.1",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "e559e6007c9e6706b8413557c2479473cb7eaa8557da1615efcb330b34548f42",
-        "use_summary": "Executed Spyrrow0.1 commu.cn.call under Python3.10.5 to quantify cell-to-neighbor communication from the combined CellChat, CellPhoneDB and iTALK resources, using the reported sqrt(sender-ligand expression×receiver-receptor expression) activity; plotted results with ggplot2.",
+        "use_summary": "The authors used Spyrrow 0.1 commu.cn.call in Python 3.10.5 to score ligand–receptor activity between neighboring cells. They used plot_cell_patch for cell boundaries and plot_RNA_on_cell for selected transcript overlays. They plotted the communication results with ggplot2.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597830/ (section: Methods / CosMx data analysis / Neighborhood-based cell–cell communication analysis)",
-        "implementation_scope_note": "Preserve the declared spatial-neighborhood restriction and formula; the complete graph construction, gene/resource mapping and remaining function arguments are unstated. This is the executing software for the reported score, not standalone CellPhoneDB inference. Exact code commit is unspecified despite the code link; source/runtime validation remains required.",
-        "supporting_evidence": []
+        "implementation_scope_note": "The public demo covers 79,364 cells across 88 slide–specimen units. The archive includes self-pairs and two pairs exactly 200 pixels apart. The unmodified scoring function uses a strict distance cutoff and distinct cells. The full study’s post-QC RNA annotations and two Spyrrow plotting operations remain outstanding. The P167 plotting functions remain pending. Figure 2g uses cell boundaries and cell-type or niche labels. Figures 3f and 5j also require the individual RNA locations, target genes and selected cell states. Match the public GSE289194 polygons and transcript coordinates by slide, field of view and cell.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 29,
+            "section": "Methods / CosMx data analysis / CosMx SMI data visualization",
+            "paragraph_sha256": "adfa1ab7bea28bdef7fb2d6c7b1734976039dc70558261e83c6def93618e6edf"
+          }
+        ],
+        "superseded_use_summary": "Executed Spyrrow0.1 commu.cn.call under Python3.10.5 to quantify cell-to-neighbor communication from the combined CellChat, CellPhoneDB and iTALK resources, using the reported sqrt(sender-ligand expression×receiver-receptor expression) activity; plotted results with ggplot2.",
+        "superseded_implementation_scope_note": "Preserve the declared spatial-neighborhood restriction and formula; the complete graph construction, gene/resource mapping and remaining function arguments are unstated. This is the executing software for the reported score, not standalone CellPhoneDB inference. Exact code commit is unspecified despite the code link; source/runtime validation remains required.",
+        "spyrrow_qualification": "docs/literature/spyrrow/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "ggplot2",

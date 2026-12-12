@@ -41553,34 +41553,87 @@
     "name": "iTALK",
     "pattern": "\\biTALK\\b",
     "role": "Ligand-receptor interaction resource",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Primary P167 reuses iTALK interactions within a combined database and executes Spyrrow; no standalone iTALK analysis or specific database edition is established.",
+    "current_coverage": "existing-lookup",
+    "existing_source": "tools/literature/spyrrow_sources.py",
+    "coverage_note": "Spyrrow’s ordered human reference has 4,028 rows and 4,026 distinct pairs. The released demo contains 728 common ligand–receptor pairs. The standalone iTALK lookup preserves all 2,649 original records and six fields, including 17 missing receptor symbols. P167 does not specify an iTALK revision or per-row provenance.",
     "paper_count": 1,
     "papers": [
       "P167"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Primary P167 reuses iTALK interactions within a combined database and executes Spyrrow; no standalone iTALK analysis or specific database edition is established.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "existing-lookup",
+    "implementation_source": "tools/literature/spyrrow_sources.py",
+    "implementation_scope": "Spyrrow’s ordered human reference has 4,028 rows and 4,026 distinct pairs. The released demo contains 728 common ligand–receptor pairs. The standalone iTALK lookup preserves all 2,649 original records and six fields, including 17 missing receptor symbols. P167 does not specify an iTALK revision or per-row provenance.",
+    "validation_note": "The lookup exports all six fields of the 2,649-row 2019 human reference. P167 does not identify the exact iTALK data revision or report a standalone iTALK inference run.",
+    "superseded_coverage_notes": [
+      "Primary P167 reuses iTALK interactions within a combined database and executes Spyrrow; no standalone iTALK analysis or specific database edition is established."
+    ],
+    "paper_role_coverage": {
+      "P167": "The authors combined iTALK human ligand–receptor interactions with CellChat and CellPhoneDB 2.0 into a 4,028-pair reference for scoring by Spyrrow 0.1."
+    },
+    "source_roles_reviewed": 1,
+    "study_validation_note": "Spyrrow’s ordered human reference has 4,028 rows and 4,026 distinct pairs. The released demo contains 728 common ligand–receptor pairs. The standalone iTALK lookup preserves all 2,649 original records and six fields, including 17 missing receptor symbols. P167 does not specify an iTALK revision or per-row provenance.",
+    "lookup_commands": [
+      "python tools/literature/spyrrow_sources.py --italk-only --out NEW_DIR"
+    ],
+    "current_documentation": "docs/literature/spyrrow/README.md",
+    "database_role_qualification": "docs/literature/spyrrow/CATALOG-SCOPE.json",
+    "standalone_package_qualified": false,
+    "new_scoped_integration_credit": 0
   },
   {
     "id": "spyrrow",
     "name": "Spyrrow",
     "pattern": "\\bSpyrrow\\b",
     "role": "Neighborhood cell-communication activity",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Primary P167 executes commu.cn.call from Spyrrow0.1 on spatial neighborhoods. This is separate from the CellPhoneDB and iTALK databases and from standalone CellPhoneDB permutation/DEG methods.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SpyrrowCli.java",
+    "coverage_note": "Native Java and the original Spyrrow 0.1 communication function score both directions of every neighbor pair and return the four ligand and receptor totals. The packaged command accepts a cell-expression matrix, matching coordinates in one coordinate system, a ligand–receptor reference and an explicit distance in those units. The native P167 graph option also scores each cell itself and includes the distance boundary, as in the deposited human lymphoma table. The P167 plotting functions remain pending. Figure 2g uses cell boundaries and cell-type or niche labels. Figures 3f and 5j also require the individual RNA locations, target genes and selected cell states. Match the public GSE289194 polygons and transcript coordinates by slide, field of view and cell.",
     "paper_count": 1,
     "papers": [
       "P167"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Primary P167 executes commu.cn.call from Spyrrow0.1 on spatial neighborhoods. This is separate from the CellPhoneDB and iTALK databases and from standalone CellPhoneDB permutation/DEG methods.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SpyrrowCli.java",
+    "implementation_scope": "Native Java and the original Spyrrow 0.1 communication function score both directions of every neighbor pair and return the four ligand and receptor totals. The packaged command accepts a cell-expression matrix, matching coordinates in one coordinate system, a ligand–receptor reference and an explicit distance in those units. The native P167 graph option also scores each cell itself and includes the distance boundary, as in the deposited human lymphoma table. The P167 plotting functions remain pending. Figure 2g uses cell boundaries and cell-type or niche labels. Figures 3f and 5j also require the individual RNA locations, target genes and selected cell states. Match the public GSE289194 polygons and transcript coordinates by slide, field of view and cell.",
+    "validation_note": "Run each spatial coordinate system separately and supply its units and distance threshold. Distinct cells at the same coordinates can pair. The source graph excludes self pairs and the distance boundary. For the deposited graph, use --graph p167 with the reported 200-pixel radius. Use exact expression and reference gene names and check skipped rows and nonfinite scores. To run the original function, supply the interpreter and dependencies in the guide. For SKIP3 restore the named input or runtime. The iTALK reference export requires base R. If Rscript is unavailable, install base R or supply its executable with --rscript. For FAIL2 correct the reported data or threshold and retry in a new directory.",
+    "superseded_coverage_notes": [
+      "Primary P167 executes commu.cn.call from Spyrrow0.1 on spatial neighborhoods. This is separate from the CellPhoneDB and iTALK databases and from standalone CellPhoneDB permutation/DEG methods."
+    ],
+    "paper_role_coverage": {
+      "P167": "The authors used Spyrrow 0.1 commu.cn.call in Python 3.10.5 to score ligand–receptor activity between neighboring cells. They used plot_cell_patch for cell boundaries and plot_RNA_on_cell for selected transcript overlays. They plotted the communication results with ggplot2."
+    },
+    "source_roles_reviewed": 1,
+    "study_validation_note": "The public demo covers 79,364 cells across 88 slide–specimen units. The archive includes self-pairs and two pairs exactly 200 pixels apart. The unmodified scoring function uses a strict distance cutoff and distinct cells. The full study’s post-QC RNA annotations and two Spyrrow plotting operations remain outstanding.",
+    "current_qualification": "docs/literature/spyrrow/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/spyrrow/README.md",
+    "native_commands": [
+      "spyrrow communication",
+      "spyrrow communication --graph p167"
+    ],
+    "upstream_commands": [
+      "spyrrow communication --python EXE"
+    ],
+    "public_commands": [
+      "spyrrow communication"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "tested_paper_operations": {
+      "P167": [
+        "commu.cn.call"
+      ]
+    },
+    "pending_paper_operations": {
+      "P167": [
+        "plot_cell_patch",
+        "plot_RNA_on_cell"
+      ]
+    },
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "dorothea",

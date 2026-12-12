@@ -1,5 +1,7 @@
 # Native Spyrrow communication component
 
+**Current release.** The packaged communication operation and P167 study comparison are now available. The validation below describes the earlier development component. [Current Spyrrow guide](spyrrow/README.md)
+
 The Java API implements the entire published `spyrrow.commu.basic.cal_cell_communication` calculation on explicit floating expression, coordinates and ligand/receptor lists. It preserves neighbor selection, both interaction directions, four ligand/receptor sum families and complete source axes. **Spyrrow remains a missing integration in the catalog.** The reported `commu.cn.call` entrypoint and both paper-used plotting functions are not admitted by this component; the full project goal remains unfinished.
 
 Read [the exact development validation receipt](spyrrow-communication-development/VALIDATION.json) for the JAR path/SHA256, source bindings and controls. This additive development JAR preserves every parent entry and the canonical executable. Native execution requires Java17+ and no Python installation. Python is used only for the separately captured original-component reference.

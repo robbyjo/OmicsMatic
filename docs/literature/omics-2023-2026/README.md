@@ -1,3 +1,17 @@
+# Spyrrow communication in human lymphoma
+
+250 papers · 620 distinct names · 450 validated families (190 native, 260 upstream) · 3,152 documented observations · 134 missing article-text labels.
+
+With the six original assay panels, Java reproduced all 113,990 released lymphoma demo cell pairs and all 259,897,200 archived numeric values exactly. The P167 plotting functions remain pending. Figure 2g uses cell boundaries and cell-type or niche labels. Figures 3f and 5j also require the individual RNA locations, target genes and selected cell states. Match the public GSE289194 polygons and transcript coordinates by slide, field of view and cell.
+
+**Warnings and required actions**
+
+Run each spatial coordinate system separately and supply its units and distance threshold. Distinct cells at the same coordinates can pair. The source graph excludes self pairs and the distance boundary. For the deposited graph, use --graph p167 with the reported 200-pixel radius. Use exact expression and reference gene names and check skipped rows and nonfinite scores. To run the original function, supply the interpreter and dependencies in the guide. For SKIP3 restore the named input or runtime. The iTALK reference export requires base R. If Rscript is unavailable, install base R or supply its executable with --rscript. For FAIL2 correct the reported data or threshold and retry in a new directory.
+
+[Command and comparison results](../../literature/spyrrow/README.md)
+
+---
+
 # Partial least squares regression
 
 250 papers · 620 distinct names · 449 validated families (189 native, 260 upstream) · 3,152 documented observations · 136 missing article-text labels.

@@ -1,0 +1,87 @@
+{
+  "status": "verified",
+  "previous_catalog": "fff9192790ef52e48d5b65bc00b44db7f0d94fe9",
+  "counts": {
+    "papers": 250,
+    "named_labels": 608,
+    "provider_definitions": 649,
+    "observations": 3138,
+    "reviewed_uses": 3138,
+    "pending_uses": 0,
+    "scoped_families": 450,
+    "native": 190,
+    "upstream": 260,
+    "missing_labels": 134,
+    "whole_goal_complete": false
+  },
+  "prior_counts": {
+    "papers": 250,
+    "named_labels": 608,
+    "provider_definitions": 649,
+    "observations": 3138,
+    "reviewed_uses": 3138,
+    "pending_uses": 0,
+    "scoped_families": 449,
+    "native": 189,
+    "upstream": 260,
+    "missing_labels": 136,
+    "whole_goal_complete": false
+  },
+  "evidence": {
+    "status": "PASS",
+    "jar_sha256": "964d9f35db64d2f3d9c8c9e387609f70cfc18acab7f714cc7e1c94e02e4ce076",
+    "command": "spyrrow communication",
+    "comparison_operation": "--graph p167",
+    "native_source": "src/main/java/org/jlinalg/singlecell/SpyrrowTables.java",
+    "original_source": "src/main/java/org/jlinalg/cli/SpyrrowOriginal.java",
+    "headline": "With the six original assay panels, Java reproduced all 113,990 released lymphoma demo cell pairs and all 259,897,200 archived numeric values exactly.",
+    "study_note": "The public demo covers 79,364 cells across 88 slide–specimen units. The archive includes self-pairs and two pairs exactly 200 pixels apart. The unmodified scoring function uses a strict distance cutoff and distinct cells. The full study’s post-QC RNA annotations and two Spyrrow plotting operations remain outstanding.",
+    "database_note": "Spyrrow’s ordered human reference has 4,028 rows and 4,026 distinct pairs. The released demo contains 728 common ligand–receptor pairs. The standalone iTALK lookup preserves all 2,649 original records and six fields, including 17 missing receptor symbols. P167 does not specify an iTALK revision or per-row provenance.",
+    "evidence_sha256": {
+      "LOCAL-P167.json": "1fb43e57f682ed9b2e9f2566c97853e2644c4076bd0c749f0ca2578a4b33287a",
+      "LEGACY-P167.json": "c8b9e77f2a9c608c18f3f8b19aaaf445c95b294a15c60bd9a4d53ceada8b0d54",
+      "ORIGINAL-CONTROLS-P167.json": "afcfad72a3ce22f8baad868f3df439d06a11f59452ea468b8e5d38954a3058d1",
+      "P167-INPUTS.json": "f3a3a4a500061845bd593f3e66726e6bb96ff65477145b300de1aed8739da932",
+      "P167-REFERENCES.json": "1a93e381aa949e4f5ac140c20a447935f3ad41a566d695440857b29569d3af2f",
+      "P167-RESULTS.json": "7d45864fda4d2c7c562b05843e9eaee8f85f1fd8568e782ce1402f6ce9a4534b",
+      "P167-COMMON-PANEL.json": "50b620bf44469b96862249808bae4de9a5c6802927a592d47f227391eba9d6ca",
+      "P167-FIGURES.json": "e7245a0ce22e91adba98fc7156f41a34c2d66254bbc9da028e8ff1cb91af5d0a",
+      "P167-PLOTTING-SOURCES.json": "e38a79cbb3c84a79b19d1710f1e791557a43f95864dda2744832e09564ee9be1",
+      "ITALK-REFERENCE.json": "24f6f5d5cca86ff870d7965a7388262616a472c085c9d1d068c1282aa45dd261",
+      "REFERENCE.json": "e1edb1e32809813bc78bbbde262ac32c5928ed8525c3874802f7af4a95b794cc",
+      "P167-ARCHIVE.json": "52893fecebf81e62f9536bcf66ab02b0d49a4da8a3abf602cd003bbf0dc1dbd8"
+    },
+    "science_commit": "e4d4c78aaa155df5c4c872015e9f8abd86d6a9a8",
+    "qualification_sha256": "37fb3c72bc8444b783df9f8fe8550b2f670510e91c484236ff9c66c5a72082a4"
+  },
+  "plotting_source_inventory": "docs/literature/spyrrow/P167-PLOTTING-SOURCES.json",
+  "applied_papers": [
+    "P167"
+  ],
+  "applied_labels": [
+    "spyrrow",
+    "italk"
+  ],
+  "qualified_scope": "Native Java and the original Spyrrow 0.1 communication function score both directions of every neighbor pair and return the four ligand and receptor totals. The packaged command accepts a cell-expression matrix, matching coordinates in one coordinate system, a ligand–receptor reference and an explicit distance in those units. The native P167 graph option also scores each cell itself and includes the distance boundary, as in the deposited human lymphoma table.",
+  "source_anchors": [
+    {
+      "index": 27,
+      "sha256": "e559e6007c9e6706b8413557c2479473cb7eaa8557da1615efcb330b34548f42"
+    },
+    {
+      "index": 29,
+      "sha256": "adfa1ab7bea28bdef7fb2d6c7b1734976039dc70558261e83c6def93618e6edf"
+    }
+  ],
+  "database_contribution": "Spyrrow’s ordered human reference has 4,028 rows and 4,026 distinct pairs. The released demo contains 728 common ligand–receptor pairs. The standalone iTALK lookup preserves all 2,649 original records and six fields, including 17 missing receptor symbols. P167 does not specify an iTALK revision or per-row provenance.",
+  "pending_paper_operations": [
+    "plot_cell_patch",
+    "plot_RNA_on_cell"
+  ],
+  "required_actions": "Run each spatial coordinate system separately and supply its units and distance threshold. Distinct cells at the same coordinates can pair. The source graph excludes self pairs and the distance boundary. For the deposited graph, use --graph p167 with the reported 200-pixel radius. Use exact expression and reference gene names and check skipped rows and nonfinite scores. To run the original function, supply the interpreter and dependencies in the guide. For SKIP3 restore the named input or runtime. The iTALK reference export requires base R. If Rscript is unavailable, install base R or supply its executable with --rscript. For FAIL2 correct the reported data or threshold and retry in a new directory.",
+  "new_article_observations": 0,
+  "new_lookup_labels": 1,
+  "new_scoped_integration_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0
+}

@@ -1,3 +1,17 @@
+# Spyrrow communication in human lymphoma
+
+250 papers · 620 distinct names · 450 validated families (190 native, 260 upstream) · 3,152 documented observations · 134 missing article-text labels.
+
+With the six original assay panels, Java reproduced all 113,990 released lymphoma demo cell pairs and all 259,897,200 archived numeric values exactly. The P167 plotting functions remain pending. Figure 2g uses cell boundaries and cell-type or niche labels. Figures 3f and 5j also require the individual RNA locations, target genes and selected cell states. Match the public GSE289194 polygons and transcript coordinates by slide, field of view and cell.
+
+**Warnings and required actions**
+
+Run each spatial coordinate system separately and supply its units and distance threshold. Distinct cells at the same coordinates can pair. The source graph excludes self pairs and the distance boundary. For the deposited graph, use --graph p167 with the reported 200-pixel radius. Use exact expression and reference gene names and check skipped rows and nonfinite scores. To run the original function, supply the interpreter and dependencies in the guide. For SKIP3 restore the named input or runtime. The iTALK reference export requires base R. If Rscript is unavailable, install base R or supply its executable with --rscript. For FAIL2 correct the reported data or threshold and retry in a new directory.
+
+[Command and comparison results](../../literature/spyrrow/README.md)
+
+---
+
 # Partial least squares regression
 
 250 papers · 620 distinct names · 449 validated families (189 native, 260 upstream) · 3,152 documented observations · 136 missing article-text labels.
@@ -8085,12 +8099,12 @@ Nature Genetics · 2025-10-21 · [DOI](https://doi.org/10.1038/s41588-025-02353-
 | CellPhoneDB | Reused a reported CellPhoneDB2.0 human ligand–receptor database alongside CellChat and iTALK resources to form a combined4028-pair set for spatial-neighborhood analysis performed by Spyrrow0.1 commu.cn.call. | Methods / CosMx data analysis / Neighborhood-based cell–cell communication analysis |
 | ggplot2 | CosMx cell-state communication visualizations. | Neighborhood-based cell–cell communication analysis |
 | Harmony | R Harmony integrated samples in PCA space. A related analysis combined CosMx and single-nucleus data in a joint embedding and displayed both modalities together. | Methods / CosMx data analysis / Data quality control and processing |
-| iTALK | Reused the iTALK human ligand–receptor resource alongside CellChat and CellPhoneDB2.0 for a combined4028-pair set analyzed using Spyrrow0.1. | Methods / CosMx data analysis / Neighborhood-based cell–cell communication analysis |
+| iTALK | The authors combined iTALK human ligand–receptor interactions with CellChat and CellPhoneDB 2.0 into a 4,028-pair reference for scoring by Spyrrow 0.1. | Methods / CosMx data analysis / Neighborhood-based cell–cell communication analysis |
 | Leiden | Clustered a batch-balanced graph of CODEX protein measurements to assign cell types, followed by marker testing and gating checks. | Methods / CODEX data analysis / Cell typing |
 | Louvain | Used Seurat FindClusters at 0.1, producing 19 cell clusters on the expression neighbor graph. | Methods / CosMx data analysis / Data quality control and processing |
 | sctransform | Used Seurat 5.0.1 SCTransform and PCA on CosMx data before Harmony and Louvain; the dataset reports very sparse profiles. | Methods / CosMx data analysis / Data quality control and processing |
 | Seurat | Processes CosMx counts with SCT/PCA, Harmony, Louvain/UMAP, Seurat marker tests and plots; AddModuleScore supplies lineage/state signatures and figure legends identify Wilcoxon markers with Bonferroni correction. | Methods / CosMx data analysis / Data quality control and processing |
-| Spyrrow | Executed Spyrrow0.1 commu.cn.call under Python3.10.5 to quantify cell-to-neighbor communication from the combined CellChat, CellPhoneDB and iTALK resources, using the reported sqrt(sender-ligand expression×receiver-receptor expression) activity; plotted results with ggplot2. | Methods / CosMx data analysis / Neighborhood-based cell–cell communication analysis |
+| Spyrrow | The authors used Spyrrow 0.1 commu.cn.call in Python 3.10.5 to score ligand–receptor activity between neighboring cells. They used plot_cell_patch for cell boundaries and plot_RNA_on_cell for selected transcript overlays. They plotted the communication results with ggplot2. | Methods / CosMx data analysis / Neighborhood-based cell–cell communication analysis |
 
 XML SHA-256: `a82e0b2515908450887efb66565192b57b0c193f2ccde7217ade8d11e6f8e904`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
