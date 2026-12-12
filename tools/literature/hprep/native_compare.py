@@ -25,9 +25,10 @@ def original(path, wide_chromosomes=None):
     with path.open() as file:
         rows = csv.reader(file, delimiter="\t")
         first = next(rows)
-        if "chromosome" in first and "scc" in first:
+        if "chromosome" in first and ("scc" in first or "score" in first):
+            left,right,value = ("sample1","sample2","scc") if "scc" in first else ("sample_a","sample_b","score")
             for row in csv.DictReader(file, fieldnames=first, delimiter="\t"):
-                put(result, (row["sample1"], row["sample2"], row["chromosome"]), float(row["scc"]))
+                put(result, (row[left], row[right], row["chromosome"]), float(row[value]))
         else:
             def read_row(row):
                 if len(row) != len(first) or len(row) <= 2:
