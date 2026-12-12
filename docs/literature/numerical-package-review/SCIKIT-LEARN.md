@@ -6,6 +6,8 @@ The evidence record includes every section, paragraph index and text SHA-256, to
 
 Java t-SNE embedded all 15,453 distinct HFFc6 regions and shared 99.26–99.95% of the 30 nearest mapped neighbors with three matching scikit-learn refits. The original-runtime adapter reproduced all 92,718 reference coordinates. Figure 4f gene counts differed under the reconstructed thresholds. The separate P003 Yeo–Johnson transformation before SPIN state modeling still needs validation. [P003 comparison](../scikit-learn/TSNE.md)
 
+Java reproduced all 24 plotted P014 metabolite sample positions and all 20 published VIP scores. In P024, 2,612 held-out predictions on released donor-level expression agreed with scikit-learn 1.3.0 within 6.24 × 10⁻¹³. [PLS results](../scikit-learn/PLS.md)
+
 | Paper | Role | Reported scikit-learn | Computational use | Source paragraphs |
 |---|---|---|---|---|
 | P003 | Analysis | Unreported | Transformed TSA-seq and DamID scores with Yeo–Johnson before joint compartment modeling, and embedded chromatin structure features with t-SNE. | [106, 128](https://doi.org/10.1038/s41586-025-09890-3) |

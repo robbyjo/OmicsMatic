@@ -1,3 +1,17 @@
+# Partial least squares regression
+
+250 papers · 620 distinct names · 449 validated families (189 native, 260 upstream) · 3,152 documented observations · 136 missing article-text labels.
+
+Java reproduced all 24 plotted P014 metabolite sample positions and all 20 published VIP scores. In P024, 2,612 held-out predictions on released donor-level expression agreed with scikit-learn 1.3.0 within 6.24 × 10⁻¹³.
+
+**Warnings and required actions**
+
+For PLS-DA, record the numeric coding of each class. Use training observations to fit the scaling and components before evaluating held-out observations. In 1.3.0 and 1.3.2 the coefficients act on standardized predictors when scaling is enabled. In 1.7.1 the coefficients act on centered predictors. Inspect iteration-limit warnings and undefined VIPs for constant responses. For SKIP3 restore the named matrix or select an interpreter containing the requested scikit-learn release. For FAIL2 correct the reported sample, feature or component setting and rerun in a fresh output directory.
+
+[Command and comparison results](../../literature/scikit-learn/PLS.md)
+
+---
+
 # P003 chromatin structure t-SNE
 
 250 papers · 620 distinct names · 449 validated families (189 native, 260 upstream) · 3,152 documented observations · 136 missing article-text labels.

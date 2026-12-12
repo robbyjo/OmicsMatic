@@ -6958,7 +6958,7 @@
         "tool_id": "scikit-learn",
         "analysis_role": "Machine learning, dimensionality reduction, imputation and evaluation",
         "use_summary": "Scaled metabolite measurements before PCA and used PLSRegression with numerical group labels for partial least squares discriminant analysis.",
-        "implementation_scope_note": "The tested library subset covers dense full-SVD PCA in P234. The estimator, benchmark, or package-list attribution recorded for this article retains its separate unvalidated scope.",
+        "implementation_scope_note": "The native two-component PLS model on 24 published profiles and the 100 listed metabolites recovered all 24 Figure 2 markers and all 20 published VIPs within 5.03 × 10⁻⁹. The native PCA also reproduced all 200 published loadings. Choosing the 100 features by raw variance alone recovered only six of the printed features.",
         "usage_context": "analysis-method-description",
         "matched_text": "Scikit-learn",
         "evidence_section": "Methods / Statistical tests and data visualization",
@@ -6976,6 +6976,16 @@
         "version_reported_near_name": null,
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "estimator_qualification": {
+          "record": "docs/literature/sklearn-pls/CATALOG-SCOPE.json",
+          "status": "tested-PLSRegression-operation",
+          "tested_operation": "sklearn pls",
+          "method_paragraphs": [
+            76,
+            81
+          ]
+        },
+        "superseded_implementation_scope_note": "The tested library subset covers dense full-SVD PCA in P234. The estimator, benchmark, or package-list attribution recorded for this article retains its separate unvalidated scope.",
+        "superseded_estimator_qualification": {
           "record": "docs/literature/scikit-learn/CATALOG-SCOPE.json",
           "status": "unvalidated-paper-estimator-or-package-role"
         }
@@ -12039,7 +12049,7 @@
         "tool_id": "scikit-learn",
         "analysis_role": "Machine learning, dimensionality reduction, imputation and evaluation",
         "use_summary": "Evaluated partial least squares regression against a neural network for predicting neuropathology stage and dementia status from immune-cell data.",
-        "implementation_scope_note": "The tested library subset covers dense full-SVD PCA in P234. The estimator, benchmark, or package-list attribution recorded for this article retains its separate unvalidated scope.",
+        "implementation_scope_note": "The 148,049 released immune-cell predictions reproduce both printed Supplementary Fig. 15b correlations. Two independent ten-component donor-level refits covered 653 donors and 20 held-out folds each. Java agreed with PLSRegression 1.3.0 within 6.24 × 10⁻¹³ across 2,612 predictions. The original cell-level training inputs and fold assignments were unavailable.",
         "usage_context": "benchmark-or-comparison",
         "matched_text": "sklearn",
         "evidence_section": "Methods / Trajectory analysis using neural network models / Comparison to PLS regression",
@@ -12057,6 +12067,15 @@
         "version_reported_near_name": null,
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "estimator_qualification": {
+          "record": "docs/literature/sklearn-pls/CATALOG-SCOPE.json",
+          "status": "tested-PLSRegression-operation",
+          "tested_operation": "sklearn pls",
+          "method_paragraphs": [
+            106
+          ]
+        },
+        "superseded_implementation_scope_note": "The tested library subset covers dense full-SVD PCA in P234. The estimator, benchmark, or package-list attribution recorded for this article retains its separate unvalidated scope.",
+        "superseded_estimator_qualification": {
           "record": "docs/literature/scikit-learn/CATALOG-SCOPE.json",
           "status": "unvalidated-paper-estimator-or-package-role"
         }

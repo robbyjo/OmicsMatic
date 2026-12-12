@@ -1,0 +1,76 @@
+{
+  "status": "verified",
+  "previous_catalog": "1dbdefbd4f77385bd71cc589922d9c967c439fd3",
+  "prior_counts": {
+    "papers": 250,
+    "named_labels": 608,
+    "provider_definitions": 649,
+    "observations": 3138,
+    "reviewed_uses": 3138,
+    "pending_uses": 0,
+    "scoped_families": 449,
+    "native": 189,
+    "upstream": 260,
+    "missing_labels": 136,
+    "whole_goal_complete": false
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 608,
+    "provider_definitions": 649,
+    "observations": 3138,
+    "reviewed_uses": 3138,
+    "pending_uses": 0,
+    "scoped_families": 449,
+    "native": 189,
+    "upstream": 260,
+    "missing_labels": 136,
+    "whole_goal_complete": false
+  },
+  "previous_qualifications_by_command": {
+    "sklearn pca": "docs/literature/scikit-learn/CATALOG-SCOPE.json",
+    "sklearn tsne": "docs/literature/sklearn-p003/CATALOG-SCOPE.json"
+  },
+  "evidence": {
+    "status": "PASS",
+    "jar_sha256": "8ebe60629f65e4eecc548e88c6ef99f317777ff105d104cc5a9af926566399f3",
+    "implementation_commit": "88ce618586057bb72a30e98f1f2dd9bd2fc72dac",
+    "p014_science_commit": "eba11215e02e39fffb107cd1a895e90355f42b18",
+    "study_notes": {
+      "P014": "The native two-component PLS model on 24 published profiles and the 100 listed metabolites recovered all 24 Figure 2 markers and all 20 published VIPs within 5.03 × 10⁻⁹. The native PCA also reproduced all 200 published loadings. Choosing the 100 features by raw variance alone recovered only six of the printed features.",
+      "P024": "The 148,049 released immune-cell predictions reproduce both printed Supplementary Fig. 15b correlations. Two independent ten-component donor-level refits covered 653 donors and 20 held-out folds each. Java agreed with PLSRegression 1.3.0 within 6.24 × 10⁻¹³ across 2,612 predictions. The original cell-level training inputs and fold assignments were unavailable."
+    },
+    "headline": "Java reproduced all 24 plotted P014 metabolite sample positions and all 20 published VIP scores. In P024, 2,612 held-out predictions on released donor-level expression agreed with scikit-learn 1.3.0 within 6.24 × 10⁻¹³.",
+    "evidence_sha256": {
+      "P014-PLS-ARCHIVE.json": "110fa312c2fa32804f44cd444e46a144f2718324cfe3570f0ca6b55e661c495c",
+      "P014-PLS-PACKAGED.json": "09ed8097302ad03433fb6bd4d59787dcc4bba19209c15ddc4b78d2b92aa04284",
+      "P014-PLS-RECONSTRUCTION.json": "428aebcad8d29092e5daaecdde26241026830c201013c402dd3535be562f8ad2",
+      "P014-PLS-REFERENCES.json": "2dd9c4e127e6575061cbd9775f887a093006c4369dc73b58b36ea3fec03e8e6e",
+      "P024-PLS-NATIVE.json": "1a22b50f02ac9a0940ce386397a21d2a229094ca4dd06043797b3b7576ee26b6",
+      "P024-PLS-REFERENCES.json": "f8e341f48fb5e82d65f6cec0c01f65cb4df9b3571e7457fef9ca33392bf940fa",
+      "P024-PUBLIC-INPUTS.json": "92e3a3c7aee82c3c71c64ba63f0e3b309a60c438188f3d15fac0e7c3ccaf3bbe",
+      "P024-PUBLISHED-PREDICTIONS.json": "4c2dcdc0cc12d6af0f0a434c373f2297219d958eaaab15b7e3d4b40ca3c48c26",
+      "PLS-LOCAL.json": "fe3ea6d206bf4d8769a00d35f081a3edacc0ddf9df5c8ba1e983902b06d7dd13",
+      "PLS-CONTROLS.json": "de5f5ea041afa9aa9b11ea9cdd812787f8436b3239abc5787877106a8000b8c7",
+      "PLS-RUNTIME-SOURCES.json": "51e85486d8a4a91c40d0ce42d4dacf477daab3432cfa30ae298e3ce4136f1503"
+    },
+    "science_commit": "f914f69766fe201250ee2af2c8519e5ed82b2bdc",
+    "qualification_sha256": "b542fe946dbd9162f556db1b5fde93bf3b4ab70fa834a4043dd17d38ca9cb2d3"
+  },
+  "qualified_scope": "Java and version-checked scikit-learn 1.3.0, 1.3.2 and 1.7.1 fit dense partial least squares regression for one or more numeric responses. The command returns scores, loadings, weights, rotations, variable importance in projection, release-specific coefficients and predictions.",
+  "required_actions": "For PLS-DA, record the numeric coding of each class. Use training observations to fit the scaling and components before evaluating held-out observations. In 1.3.0 and 1.3.2 the coefficients act on standardized predictors when scaling is enabled. In 1.7.1 the coefficients act on centered predictors. Inspect iteration-limit warnings and undefined VIPs for constant responses. For SKIP3 restore the named matrix or select an interpreter containing the requested scikit-learn release. For FAIL2 correct the reported sample, feature or component setting and rerun in a fresh output directory.",
+  "applied_papers": [
+    "P014",
+    "P024"
+  ],
+  "applied_labels": [
+    "scikit-learn"
+  ],
+  "source_roles_preserved": {
+    "scikit-learn": 26
+  },
+  "new_article_observations": 0,
+  "new_scoped_integration_credit": 0,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 0
+}
