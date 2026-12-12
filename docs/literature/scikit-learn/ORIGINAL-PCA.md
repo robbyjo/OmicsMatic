@@ -1,0 +1,25 @@
+# Original full-SVD PCA references
+
+The comparison uses the original scikit-learn 1.3.2 and 1.7.1 estimators on finite, dense float64 matrices with labeled samples and features. The method centers each feature, fits the full SVD and obtains the training scores from `PCA(svd_solver="full", whiten=False).fit_transform(X)`. The comparison checks the score orientation without flipping it after the fact. Version 1.3.2 makes its sign decision from the left singular vectors. Version 1.7.1 uses the right singular vectors. The installed PCA, base-class and sign-helper source files matched the official source archives byte-for-byte for both releases. [Original source and wheel checksums](ORIGINAL-PCA-SOURCES.json) · [Scikit-learn 1.3.2 PCA](https://github.com/scikit-learn/scikit-learn/blob/1.3.2/sklearn/decomposition/_pca.py) · [Scikit-learn 1.7.1 PCA](https://github.com/scikit-learn/scikit-learn/blob/1.7.1/sklearn/decomposition/_pca.py)
+
+## Three public whole-blood panels from P234
+
+P234 applied scikit-learn 1.3.2 PCA with default settings to each cluster of genes. Three reconstructed author input panels provide 8, 2 and 3 features across the same 670 samples. On each input, an additional unmodified default `PCA()` fit selected the full solver. The three full-SVD fits produced 8,710 training score values. Their scientific archive also holds loadings, means, singular values, explained variances, variance ratios and labels for all 13 component axes. All six archive members passed a separate readback. The private recovery record provides the archive’s location. [P234 article](https://doi.org/10.1016/j.ajhg.2026.02.022) · [Verified original outputs](P234-ORIGINAL-FITS-ARCHIVE.json)
+
+For the same three tall matrices, the 1.7.1 default chooses `covariance_eigh`. The explicit 1.7.1 full-SVD comparison on these data tests the specified solver and sign convention. P184 names scikit-learn 1.7.1 for genotype training and projection, and 1.0.1 for a separate latent-vector analysis. The qualified operation accepts a prepared expression or numerical matrix. Its training scores do not establish a reconstruction of P184’s cross-validation, held-out projection or downstream predictor. [P184 article](https://doi.org/10.1016/j.ajhg.2026.06.003)
+
+## Numerical controls and interpretation
+
+Ten direct fits per version exercise tall and wide matrices, linear dependence, a single feature, constant input, repeated singular values, component caps and variance-fraction selection. On the controlled tall matrix, PCs 3 and 4 have opposite signs between the releases. Both versions retain two components when two equally weighted axes each explain one half and the requested fraction is exactly 0.5. The native comparator verifies individually signed scores and loadings only for identifiable nonzero axes. For repeated singular values it checks the fitted subspace and scores in the chosen orientation. For zero singular values it checks score magnitude and orthogonality to the positive singular subspace. [Direct release controls](ORIGINAL-PCA-SOURCES.json) · [Original source runner](../../../tools/literature/scikit-learn/original_pca.py) · [Native comparison](../../../tools/literature/scikit-learn/compare_original_pca.py)
+
+The packaged CLI passed all 26 direct comparisons and six additional singleton and zero-component cases. The 26 comparisons include the three study panels under both forced-full version profiles. Every sample, gene and component label matched. Across the study panels, the largest absolute differences were 1.11 × 10⁻¹⁵ for signed scores and 5.28 × 10⁻¹⁵ for signed loadings. No identifiable axis showed an opposing sign between Java and the matching source release. Constant and rank-deficient controls retained their separate variance and null-space checks. [Direct comparison](ORIGINAL-PCA-COMPARISON.json) · [Singleton and zero-component controls](ORIGINAL-PCA-BOUNDARIES.json)
+
+**Undefined variance needs interpretation.** Both original releases issue a runtime warning on all-constant inputs and return undefined explained-variance ratios. A one-observation input also gives undefined sample variance in the source runtime. Recheck sample count and feature variation before interpreting those outputs. Both original releases reject NaN, infinity and a requested component count larger than the smaller matrix dimension. A failed program invocation requires the reported input or requested component count to be corrected before retry.
+
+The original control environment used Python 3.12, NumPy 1.26.4 and SciPy 1.13.1. Set the BLAS thread count to one for the reference invocation. The runner records the original matrix SHA-256, default solver when requested and every warning. Inspect `source.json` and `source.npz` under the new destination directory.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/literature/scikit-learn/original_pca.py \
+  fit --matrix samples.tsv --out reference-fit --check-default
+python tools/literature/scikit-learn/compare_original_pca.py --reference reference-fit --native native-fit
+```

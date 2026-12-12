@@ -1,0 +1,2416 @@
+{
+  "status": "passed",
+  "jar_sha256": "4d0f0cb7e0b8d4eecb66d4ba9aaa4ae390763b4a5c35f15ebf57b1836f1fafab",
+  "native_command": "sklearn pca",
+  "profiles": [
+    "1.3.2",
+    "1.7.1"
+  ],
+  "direct_cases": 26,
+  "opposite_signed_extremum_ties": 0,
+  "reference_runner_sha256": "a45cd44c8d7a89dc571599474d73575baf2abeb34b0fc6a726ce04d42f1bed00",
+  "comparison_script_sha256": "a6ba4b63cdbf6e2953f71ce7be2545f728786e6a505a874621569be0c5689633",
+  "driver_sha256": "921fec8e0e57831312de41c89969342107bb4f29cd46cff617dd1366ac259f66",
+  "cases": {
+    "1.3.2": {
+      "boundary": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "fc127a70a9958adbedccb7da1fe442a07cf205f33408ce58762aaf08f6051ac5",
+        "rows": 4,
+        "features": 2,
+        "selected_components": 2,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance_ratio": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "orthonormal_native_loadings": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "repeated_nonzero_singular_value",
+            "checks": {
+              "subspace_inclusion": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              },
+              "scores_in_native_orientation": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          }
+        ]
+      },
+      "boundary_cap": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "fc127a70a9958adbedccb7da1fe442a07cf205f33408ce58762aaf08f6051ac5",
+        "rows": 4,
+        "features": 2,
+        "selected_components": 1,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance_ratio": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "orthonormal_native_loadings": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 2,
+            "kind": "repeated_nonzero_singular_value",
+            "checks": {
+              "subspace_inclusion": {
+                "entries": 2,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              },
+              "scores_in_native_orientation": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          }
+        ]
+      },
+      "constant": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "505cbe9608c5df7bd31ee5b703c66f1e2d7b1846fc36e606f23bcc5730e175e9",
+        "rows": 6,
+        "features": 3,
+        "selected_components": 3,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [
+          {
+            "type": "RuntimeWarning",
+            "message": "invalid value encountered in divide"
+          },
+          {
+            "type": "RuntimeWarning",
+            "message": "invalid value encountered in divide"
+          }
+        ],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance_ratio": {
+            "entries": 3,
+            "matching_nan": 3,
+            "maximum_absolute_error": 0.0
+          },
+          "orthonormal_native_loadings": {
+            "entries": 9,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "zero_singular_value",
+            "checks": {
+              "null_loadings_orthogonal_to_positive_axes": {
+                "entries": 0,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              },
+              "null_scores": {
+                "entries": 18,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "dependent": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "6fd3f66ea3b8b819757c7ac409decea08287452c46df9be88dadced9d0c21d05",
+        "rows": 12,
+        "features": 4,
+        "selected_components": 4,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 8.881784197001252e-16
+          },
+          "explained_variance": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 6.661338147750939e-16
+          },
+          "explained_variance_ratio": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.0408340855860843e-17
+          },
+          "orthonormal_native_loadings": {
+            "entries": 16,
+            "matching_nan": 0,
+            "maximum_absolute_error": 2.220446049250313e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 12,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4210854715202004e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.220446049250313e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 12,
+                "matching_nan": 0,
+                "maximum_absolute_error": 9.43689570931383e-16
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.452099717193846e-16
+              }
+            }
+          },
+          {
+            "first_component": 3,
+            "last_compared": 4,
+            "last_source_component": 4,
+            "kind": "zero_singular_value",
+            "checks": {
+              "null_loadings_orthogonal_to_positive_axes": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.6906035991223194e-16
+              },
+              "null_scores": {
+                "entries": 24,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4447584626385085e-15
+              }
+            }
+          }
+        ]
+      },
+      "p234-cluster-01": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "dd717a64b704ec4d71804a199201db5f4795bacfe80f0b34e14078e66896cd44",
+        "rows": 670,
+        "features": 8,
+        "selected_components": 8,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 8,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 8,
+            "matching_nan": 0,
+            "maximum_absolute_error": 2.220446049250313e-15
+          },
+          "explained_variance": {
+            "entries": 8,
+            "matching_nan": 0,
+            "maximum_absolute_error": 7.806255641895632e-18
+          },
+          "explained_variance_ratio": {
+            "entries": 8,
+            "matching_nan": 0,
+            "maximum_absolute_error": 6.938893903907228e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 64,
+            "matching_nan": 0,
+            "maximum_absolute_error": 8.881784197001252e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.0122792321330962e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.187894806610529e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 7.494005416219807e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.5265566588595902e-15
+              }
+            }
+          },
+          {
+            "first_component": 3,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.187894806610529e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 4.052314039881821e-15
+              }
+            }
+          },
+          {
+            "first_component": 4,
+            "last_compared": 4,
+            "last_source_component": 4,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.1102230246251565e-15
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 5.2735593669694936e-15
+              }
+            }
+          },
+          {
+            "first_component": 5,
+            "last_compared": 5,
+            "last_source_component": 5,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 6.175615574477433e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 4.9404924595819466e-15
+              }
+            }
+          },
+          {
+            "first_component": 6,
+            "last_compared": 6,
+            "last_source_component": 6,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 4.961309141293668e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.552713678800501e-15
+              }
+            }
+          },
+          {
+            "first_component": 7,
+            "last_compared": 7,
+            "last_source_component": 7,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.881784197001252e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.6914915568786455e-15
+              }
+            }
+          },
+          {
+            "first_component": 8,
+            "last_compared": 8,
+            "last_source_component": 8,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 4.839878497975292e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.3808398868775384e-15
+              }
+            }
+          }
+        ]
+      },
+      "p234-cluster-02": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "571904d6ef9e45effcf2f725d32e102001c9a7554df6fa7db8883a597b56ef1c",
+        "rows": 670,
+        "features": 2,
+        "selected_components": 2,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 5.551115123125783e-16
+          },
+          "explained_variance": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.3010426069826053e-18
+          },
+          "explained_variance_ratio": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 2.220446049250313e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.1102230246251565e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.942890293094024e-16
+              },
+              "signed_loadings": {
+                "entries": 2,
+                "matching_nan": 0,
+                "maximum_absolute_error": 5.551115123125783e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.229119666630197e-16
+              },
+              "signed_loadings": {
+                "entries": 2,
+                "matching_nan": 0,
+                "maximum_absolute_error": 5.551115123125783e-16
+              }
+            }
+          }
+        ]
+      },
+      "p234-cluster-03": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "30ddfdc94039e39ae1d0a2741cb886baf98b4de5b1ab504c4228dc4a734b18d2",
+        "rows": 670,
+        "features": 3,
+        "selected_components": 3,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 5.551115123125783e-16
+          },
+          "explained_variance": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.3010426069826053e-18
+          },
+          "explained_variance_ratio": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.1102230246251565e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 9,
+            "matching_nan": 0,
+            "maximum_absolute_error": 6.661338147750939e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.8622937353617317e-16
+              },
+              "signed_loadings": {
+                "entries": 3,
+                "matching_nan": 0,
+                "maximum_absolute_error": 9.992007221626409e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.86843335142828e-16
+              },
+              "signed_loadings": {
+                "entries": 3,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.326672684688674e-16
+              }
+            }
+          },
+          {
+            "first_component": 3,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.5612511283791264e-16
+              },
+              "signed_loadings": {
+                "entries": 3,
+                "matching_nan": 0,
+                "maximum_absolute_error": 7.771561172376096e-16
+              }
+            }
+          }
+        ]
+      },
+      "repeated": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "2f9a811e7f41f5d818e1343cdfbcc3aba8243012de6c34224c8b1560ddafd380",
+        "rows": 6,
+        "features": 3,
+        "selected_components": 3,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance_ratio": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "orthonormal_native_loadings": {
+            "entries": 9,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "repeated_nonzero_singular_value",
+            "checks": {
+              "subspace_inclusion": {
+                "entries": 9,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              },
+              "scores_in_native_orientation": {
+                "entries": 18,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          }
+        ]
+      },
+      "single_feature": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "0ad21b2c4a9fed16b6db7c613aa0dd2e634fab7934ab0154eea7fe01dc60f907",
+        "rows": 5,
+        "features": 1,
+        "selected_components": 1,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance_ratio": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "orthonormal_native_loadings": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 5,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.881784197001252e-16
+              },
+              "signed_loadings": {
+                "entries": 1,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "tall": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "e8129dda7fc97e2b44565351cc200de3bb55dad2d1040f6db10cf9cc82221446",
+        "rows": 23,
+        "features": 4,
+        "selected_components": 4,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.7763568394002505e-14
+          },
+          "explained_variance": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.552713678800501e-14
+          },
+          "explained_variance_ratio": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.3306690738754696e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 16,
+            "matching_nan": 0,
+            "maximum_absolute_error": 6.661338147750939e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4210854715202004e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.220446049250313e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.2434497875801753e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          },
+          {
+            "first_component": 3,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.2434497875801753e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.7763568394002505e-15
+              }
+            }
+          },
+          {
+            "first_component": 4,
+            "last_compared": 4,
+            "last_source_component": 4,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4210854715202004e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.8318679906315083e-15
+              }
+            }
+          }
+        ]
+      },
+      "tall_cap": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "e8129dda7fc97e2b44565351cc200de3bb55dad2d1040f6db10cf9cc82221446",
+        "rows": 23,
+        "features": 4,
+        "selected_components": 2,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.7763568394002505e-14
+          },
+          "explained_variance": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.552713678800501e-14
+          },
+          "explained_variance_ratio": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.3306690738754696e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 5.551115123125783e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4210854715202004e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.220446049250313e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.2434497875801753e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          }
+        ]
+      },
+      "tall_fraction": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "e8129dda7fc97e2b44565351cc200de3bb55dad2d1040f6db10cf9cc82221446",
+        "rows": 23,
+        "features": 4,
+        "selected_components": 2,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.7763568394002505e-14
+          },
+          "explained_variance": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.552713678800501e-14
+          },
+          "explained_variance_ratio": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.3306690738754696e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 5.551115123125783e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4210854715202004e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.220446049250313e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.2434497875801753e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          }
+        ]
+      },
+      "wide": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.3.2",
+        "input_sha256": "6e00ecdab311398b71ce27866612b9bfb5874e02b61f3141bf6b69806fad23f7",
+        "rows": 6,
+        "features": 10,
+        "selected_components": 6,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 10,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 6,
+            "matching_nan": 0,
+            "maximum_absolute_error": 7.105427357601002e-15
+          },
+          "explained_variance": {
+            "entries": 6,
+            "matching_nan": 0,
+            "maximum_absolute_error": 5.684341886080802e-14
+          },
+          "explained_variance_ratio": {
+            "entries": 6,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.942890293094024e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 36,
+            "matching_nan": 0,
+            "maximum_absolute_error": 8.881784197001252e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 7.105427357601002e-15
+              },
+              "signed_loadings": {
+                "entries": 10,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.608224830031759e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.0921125115359587e-13
+              },
+              "signed_loadings": {
+                "entries": 10,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.7192471324942744e-15
+              }
+            }
+          },
+          {
+            "first_component": 3,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 9.303668946358812e-14
+              },
+              "signed_loadings": {
+                "entries": 10,
+                "matching_nan": 0,
+                "maximum_absolute_error": 5.162537064506978e-15
+              }
+            }
+          },
+          {
+            "first_component": 4,
+            "last_compared": 4,
+            "last_source_component": 4,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.881784197001252e-15
+              },
+              "signed_loadings": {
+                "entries": 10,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.885780586188048e-16
+              }
+            }
+          },
+          {
+            "first_component": 5,
+            "last_compared": 5,
+            "last_source_component": 5,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 6.217248937900877e-15
+              },
+              "signed_loadings": {
+                "entries": 10,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          },
+          {
+            "first_component": 6,
+            "last_compared": 6,
+            "last_source_component": 6,
+            "kind": "zero_singular_value",
+            "checks": {
+              "null_loadings_orthogonal_to_positive_axes": {
+                "entries": 5,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.3877787807814457e-16
+              },
+              "null_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.0763169771228395e-15
+              }
+            }
+          }
+        ]
+      }
+    },
+    "1.7.1": {
+      "boundary": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "fc127a70a9958adbedccb7da1fe442a07cf205f33408ce58762aaf08f6051ac5",
+        "rows": 4,
+        "features": 2,
+        "selected_components": 2,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance_ratio": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "orthonormal_native_loadings": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "repeated_nonzero_singular_value",
+            "checks": {
+              "subspace_inclusion": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              },
+              "scores_in_native_orientation": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          }
+        ]
+      },
+      "boundary_cap": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "fc127a70a9958adbedccb7da1fe442a07cf205f33408ce58762aaf08f6051ac5",
+        "rows": 4,
+        "features": 2,
+        "selected_components": 1,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance_ratio": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "orthonormal_native_loadings": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 2,
+            "kind": "repeated_nonzero_singular_value",
+            "checks": {
+              "subspace_inclusion": {
+                "entries": 2,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              },
+              "scores_in_native_orientation": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          }
+        ]
+      },
+      "constant": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "505cbe9608c5df7bd31ee5b703c66f1e2d7b1846fc36e606f23bcc5730e175e9",
+        "rows": 6,
+        "features": 3,
+        "selected_components": 3,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [
+          {
+            "type": "RuntimeWarning",
+            "message": "invalid value encountered in divide"
+          },
+          {
+            "type": "RuntimeWarning",
+            "message": "invalid value encountered in divide"
+          }
+        ],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance_ratio": {
+            "entries": 3,
+            "matching_nan": 3,
+            "maximum_absolute_error": 0.0
+          },
+          "orthonormal_native_loadings": {
+            "entries": 9,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "zero_singular_value",
+            "checks": {
+              "null_loadings_orthogonal_to_positive_axes": {
+                "entries": 0,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              },
+              "null_scores": {
+                "entries": 18,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "dependent": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "6fd3f66ea3b8b819757c7ac409decea08287452c46df9be88dadced9d0c21d05",
+        "rows": 12,
+        "features": 4,
+        "selected_components": 4,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 8.881784197001252e-16
+          },
+          "explained_variance": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 6.661338147750939e-16
+          },
+          "explained_variance_ratio": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.0408340855860843e-17
+          },
+          "orthonormal_native_loadings": {
+            "entries": 16,
+            "matching_nan": 0,
+            "maximum_absolute_error": 2.220446049250313e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 12,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4210854715202004e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.220446049250313e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 12,
+                "matching_nan": 0,
+                "maximum_absolute_error": 9.43689570931383e-16
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.452099717193846e-16
+              }
+            }
+          },
+          {
+            "first_component": 3,
+            "last_compared": 4,
+            "last_source_component": 4,
+            "kind": "zero_singular_value",
+            "checks": {
+              "null_loadings_orthogonal_to_positive_axes": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.6906035991223194e-16
+              },
+              "null_scores": {
+                "entries": 24,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4447584626385085e-15
+              }
+            }
+          }
+        ]
+      },
+      "p234-cluster-01": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "dd717a64b704ec4d71804a199201db5f4795bacfe80f0b34e14078e66896cd44",
+        "rows": 670,
+        "features": 8,
+        "selected_components": 8,
+        "solver": "full",
+        "default_solver_checked": "covariance_eigh",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 8,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 8,
+            "matching_nan": 0,
+            "maximum_absolute_error": 2.220446049250313e-15
+          },
+          "explained_variance": {
+            "entries": 8,
+            "matching_nan": 0,
+            "maximum_absolute_error": 7.806255641895632e-18
+          },
+          "explained_variance_ratio": {
+            "entries": 8,
+            "matching_nan": 0,
+            "maximum_absolute_error": 6.938893903907228e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 64,
+            "matching_nan": 0,
+            "maximum_absolute_error": 8.881784197001252e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.0122792321330962e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.187894806610529e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 7.494005416219807e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.5265566588595902e-15
+              }
+            }
+          },
+          {
+            "first_component": 3,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.187894806610529e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 4.052314039881821e-15
+              }
+            }
+          },
+          {
+            "first_component": 4,
+            "last_compared": 4,
+            "last_source_component": 4,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.1102230246251565e-15
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 5.2735593669694936e-15
+              }
+            }
+          },
+          {
+            "first_component": 5,
+            "last_compared": 5,
+            "last_source_component": 5,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 6.175615574477433e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 4.9404924595819466e-15
+              }
+            }
+          },
+          {
+            "first_component": 6,
+            "last_compared": 6,
+            "last_source_component": 6,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 4.961309141293668e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.552713678800501e-15
+              }
+            }
+          },
+          {
+            "first_component": 7,
+            "last_compared": 7,
+            "last_source_component": 7,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.881784197001252e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.6914915568786455e-15
+              }
+            }
+          },
+          {
+            "first_component": 8,
+            "last_compared": 8,
+            "last_source_component": 8,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 4.839878497975292e-16
+              },
+              "signed_loadings": {
+                "entries": 8,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.3808398868775384e-15
+              }
+            }
+          }
+        ]
+      },
+      "p234-cluster-02": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "571904d6ef9e45effcf2f725d32e102001c9a7554df6fa7db8883a597b56ef1c",
+        "rows": 670,
+        "features": 2,
+        "selected_components": 2,
+        "solver": "full",
+        "default_solver_checked": "covariance_eigh",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 5.551115123125783e-16
+          },
+          "explained_variance": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.3010426069826053e-18
+          },
+          "explained_variance_ratio": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 2.220446049250313e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.1102230246251565e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.942890293094024e-16
+              },
+              "signed_loadings": {
+                "entries": 2,
+                "matching_nan": 0,
+                "maximum_absolute_error": 5.551115123125783e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.229119666630197e-16
+              },
+              "signed_loadings": {
+                "entries": 2,
+                "matching_nan": 0,
+                "maximum_absolute_error": 5.551115123125783e-16
+              }
+            }
+          }
+        ]
+      },
+      "p234-cluster-03": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "30ddfdc94039e39ae1d0a2741cb886baf98b4de5b1ab504c4228dc4a734b18d2",
+        "rows": 670,
+        "features": 3,
+        "selected_components": 3,
+        "solver": "full",
+        "default_solver_checked": "covariance_eigh",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 5.551115123125783e-16
+          },
+          "explained_variance": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.3010426069826053e-18
+          },
+          "explained_variance_ratio": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.1102230246251565e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 9,
+            "matching_nan": 0,
+            "maximum_absolute_error": 6.661338147750939e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.8622937353617317e-16
+              },
+              "signed_loadings": {
+                "entries": 3,
+                "matching_nan": 0,
+                "maximum_absolute_error": 9.992007221626409e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.86843335142828e-16
+              },
+              "signed_loadings": {
+                "entries": 3,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.326672684688674e-16
+              }
+            }
+          },
+          {
+            "first_component": 3,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 670,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.5612511283791264e-16
+              },
+              "signed_loadings": {
+                "entries": 3,
+                "matching_nan": 0,
+                "maximum_absolute_error": 7.771561172376096e-16
+              }
+            }
+          }
+        ]
+      },
+      "repeated": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "2f9a811e7f41f5d818e1343cdfbcc3aba8243012de6c34224c8b1560ddafd380",
+        "rows": 6,
+        "features": 3,
+        "selected_components": 3,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance_ratio": {
+            "entries": 3,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "orthonormal_native_loadings": {
+            "entries": 9,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "repeated_nonzero_singular_value",
+            "checks": {
+              "subspace_inclusion": {
+                "entries": 9,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              },
+              "scores_in_native_orientation": {
+                "entries": 18,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          }
+        ]
+      },
+      "single_feature": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "0ad21b2c4a9fed16b6db7c613aa0dd2e634fab7934ab0154eea7fe01dc60f907",
+        "rows": 5,
+        "features": 1,
+        "selected_components": 1,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "explained_variance_ratio": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "orthonormal_native_loadings": {
+            "entries": 1,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 5,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.881784197001252e-16
+              },
+              "signed_loadings": {
+                "entries": 1,
+                "matching_nan": 0,
+                "maximum_absolute_error": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "tall": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "e8129dda7fc97e2b44565351cc200de3bb55dad2d1040f6db10cf9cc82221446",
+        "rows": 23,
+        "features": 4,
+        "selected_components": 4,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.7763568394002505e-14
+          },
+          "explained_variance": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.552713678800501e-14
+          },
+          "explained_variance_ratio": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.3306690738754696e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 16,
+            "matching_nan": 0,
+            "maximum_absolute_error": 6.661338147750939e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4210854715202004e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.220446049250313e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.2434497875801753e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          },
+          {
+            "first_component": 3,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.2434497875801753e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.7763568394002505e-15
+              }
+            }
+          },
+          {
+            "first_component": 4,
+            "last_compared": 4,
+            "last_source_component": 4,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4210854715202004e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.8318679906315083e-15
+              }
+            }
+          }
+        ]
+      },
+      "tall_cap": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "e8129dda7fc97e2b44565351cc200de3bb55dad2d1040f6db10cf9cc82221446",
+        "rows": 23,
+        "features": 4,
+        "selected_components": 2,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.7763568394002505e-14
+          },
+          "explained_variance": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.552713678800501e-14
+          },
+          "explained_variance_ratio": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.3306690738754696e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 5.551115123125783e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4210854715202004e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.220446049250313e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.2434497875801753e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          }
+        ]
+      },
+      "tall_fraction": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "e8129dda7fc97e2b44565351cc200de3bb55dad2d1040f6db10cf9cc82221446",
+        "rows": 23,
+        "features": 4,
+        "selected_components": 2,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.7763568394002505e-14
+          },
+          "explained_variance": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.552713678800501e-14
+          },
+          "explained_variance_ratio": {
+            "entries": 2,
+            "matching_nan": 0,
+            "maximum_absolute_error": 3.3306690738754696e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 4,
+            "matching_nan": 0,
+            "maximum_absolute_error": 5.551115123125783e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.4210854715202004e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 2.220446049250313e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 23,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.2434497875801753e-14
+              },
+              "signed_loadings": {
+                "entries": 4,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          }
+        ]
+      },
+      "wide": {
+        "status": "passed",
+        "opposite_signed_extremum_ties": 0,
+        "reference_version": "1.7.1",
+        "input_sha256": "6e00ecdab311398b71ce27866612b9bfb5874e02b61f3141bf6b69806fad23f7",
+        "rows": 6,
+        "features": 10,
+        "selected_components": 6,
+        "solver": "full",
+        "default_solver_checked": "full",
+        "source_warnings": [],
+        "component_ids_verified": true,
+        "sample_and_feature_order_verified": true,
+        "statistics": {
+          "means": {
+            "entries": 10,
+            "matching_nan": 0,
+            "maximum_absolute_error": 0.0
+          },
+          "singular_values": {
+            "entries": 6,
+            "matching_nan": 0,
+            "maximum_absolute_error": 7.105427357601002e-15
+          },
+          "explained_variance": {
+            "entries": 6,
+            "matching_nan": 0,
+            "maximum_absolute_error": 5.684341886080802e-14
+          },
+          "explained_variance_ratio": {
+            "entries": 6,
+            "matching_nan": 0,
+            "maximum_absolute_error": 1.942890293094024e-16
+          },
+          "orthonormal_native_loadings": {
+            "entries": 36,
+            "matching_nan": 0,
+            "maximum_absolute_error": 8.881784197001252e-16
+          }
+        },
+        "component_comparisons": [
+          {
+            "first_component": 1,
+            "last_compared": 1,
+            "last_source_component": 1,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 7.105427357601002e-15
+              },
+              "signed_loadings": {
+                "entries": 10,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.608224830031759e-16
+              }
+            }
+          },
+          {
+            "first_component": 2,
+            "last_compared": 2,
+            "last_source_component": 2,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.0921125115359587e-13
+              },
+              "signed_loadings": {
+                "entries": 10,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.7192471324942744e-15
+              }
+            }
+          },
+          {
+            "first_component": 3,
+            "last_compared": 3,
+            "last_source_component": 3,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 9.303668946358812e-14
+              },
+              "signed_loadings": {
+                "entries": 10,
+                "matching_nan": 0,
+                "maximum_absolute_error": 5.162537064506978e-15
+              }
+            }
+          },
+          {
+            "first_component": 4,
+            "last_compared": 4,
+            "last_source_component": 4,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 8.881784197001252e-15
+              },
+              "signed_loadings": {
+                "entries": 10,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.885780586188048e-16
+              }
+            }
+          },
+          {
+            "first_component": 5,
+            "last_compared": 5,
+            "last_source_component": 5,
+            "kind": "unique_nonzero_axis",
+            "checks": {
+              "signed_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 6.217248937900877e-15
+              },
+              "signed_loadings": {
+                "entries": 10,
+                "matching_nan": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16
+              }
+            }
+          },
+          {
+            "first_component": 6,
+            "last_compared": 6,
+            "last_source_component": 6,
+            "kind": "zero_singular_value",
+            "checks": {
+              "null_loadings_orthogonal_to_positive_axes": {
+                "entries": 5,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.3877787807814457e-16
+              },
+              "null_scores": {
+                "entries": 6,
+                "matching_nan": 0,
+                "maximum_absolute_error": 1.0763169771228395e-15
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
