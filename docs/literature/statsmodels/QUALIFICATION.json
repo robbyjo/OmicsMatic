@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "jar_sha256": "3fb774ea43de74df660a898044a4412a82b7cf6c43cb46de576d36090e508cbe",
+  "original_releases": [
+    "0.13.2",
+    "0.14.1",
+    "0.14.5",
+    "0.14.6"
+  ],
+  "studies": {
+    "P009": "The paper lists statsmodels 0.13.2 among its packages. The authors attribute the named correlation and rank tests to SciPy. No function-specific statsmodels comparison was possible.",
+    "P062": "The paper used statsmodels 0.14.5 GEE for excitatory-cluster counts. Its figure tables give twelve fractions across two panels. A paper-specific refit still requires cluster assignments, denominators and the model specification. Mixed models and mediation remain outside this implementation.",
+    "P084": "All 33,543 published p-values across 3,727 selected blood-trait associations agreed at publication precision with inference from the reported statistics. The OLS residual df calculation assumes full rank. Participant-level refits require the controlled design.",
+    "P194": "The published table contains 214 sex-specific regression rows. All 178 available one-sided nominal decisions agree with the reported 90% intervals. A separate descriptive OLS comparison uses published paired slopes. The original individual-level regressions remain access-controlled.",
+    "P240": "All 183 published enrollment odds ratios and their 95% interval endpoints are compatible with the public prevalence tables. For 38 contrasts rounding permits multiple count tables. Two default-fit p-values remain outside the declared tolerance after categorical sensitivity checks.",
+    "P246": "The supplementary tables give 1,020 matched phecodes with separate logistic betas and p-values and SKAT-O p-values. All 22 phecodes with SKAT-O p below 0.00001 have positive published logistic coefficients. Refitting the adjusted logistic models requires participant-level data."
+  },
+  "study_coverage": {
+    "P009": "Library listing only",
+    "P062": "Published fractions and model requirements reviewed; GEE qualified on controls",
+    "P084": "Native and upstream inference from published statistics",
+    "P194": "Published results audited; secondary aggregate OLS comparison",
+    "P240": "Original binomial GLM fits on reconstructed aggregate counts",
+    "P246": "Published logistic directions and SKAT-O statistics audited"
+  },
+  "headline": "Native Java recovered all 33,543 reported blood-trait p-values to publication precision under the documented OLS rank assumption. For the ATLAS enrollment study, all 183 published odds ratios and their 95% interval endpoints fit within the ranges allowed by the public tables. Two default-fit p-values remain outside the specified tolerance.",
+  "evidence_sha256": {
+    "LOCAL-VALIDATION.json": "86c4d6559cb45b315e0b8801e37f2afdaa7e5d66eade8cb79bb92148d2ba54df",
+    "NIST-REFERENCES.json": "c331f936324a661e0287e31608a214b01fdbd48043d733402350a71a6428ede3",
+    "NIST-VALIDATION.json": "5206a7cf39c37214de36b590b1dfae5a7069074aa27c12f2ef8a172e6fa2c353",
+    "ORIGINAL-P062.json": "b29e8064e4ca906c7695cc5ba5f3b49e35c013531d247062a332de4064374f4f",
+    "ORIGINAL-SOURCES.json": "8b360c684df2ecaaca2994269649b6a04691a3a81018a722853ff5425b9d5df6",
+    "ORIGINAL-VALIDATION.json": "4dd82018abf8c5d0c53bab835016df99ac3b6b30d77898683fda07d322d29239",
+    "P084-CODE-REFERENCES.json": "55a30d15a08f0bd24639eb4002f4d0cd97a72cf5fc21151a68c4aac8db06e6d3",
+    "P084-REFERENCES.json": "e6de616e70408f64d5cda8cfc5170fc19773f33063151d1d8dd31949c4f45dc7",
+    "P084-RESULTS.json": "3d7ee6ecc31c2b9631814efcd9219275dfb6ad23853eb20709ad03f64fc92482",
+    "P194-AUDIT.json": "b49b45190f6872f393105f45d3339e3b04bfe414f5e08a377608dcb7ac4495d9",
+    "P194-P246-REFERENCE.json": "c0cd85f1c7eb5081b8f1eb5dfe240e84820066112f0719b46b9f874bbc7dc9ca",
+    "P194-SECONDARY-OLS.json": "25d7bc64e1e18f014a34871492a349591a1bbf8d9a65b8f10d2329ee6648bbb2",
+    "P240-REFERENCES.json": "65c1f01ea91138291a98b3592fcdeaaa4eeb972ed3ff33f16fa993298767bc22",
+    "P240-RESULTS.json": "ca669ac51e286b2b3ebdbc1fb81d7cffa061ba0ad6b47cc99cce9c8be67b65c7",
+    "P246-AUDIT.json": "01aa797cb19ac72d41325a22842a3d4018506e322e41d05310a647077b9f7390"
+  },
+  "p194_p246_archive": {
+    "archive_bytes": 60523,
+    "archive_sha256": "642130786ccc82af7830d17bab89041d5da450adf063e32b981c28cdebbeface",
+    "member_count": 16,
+    "full_archive_and_member_readback": true
+  }
+}

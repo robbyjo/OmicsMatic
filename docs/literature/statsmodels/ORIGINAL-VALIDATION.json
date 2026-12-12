@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "scope": "Packaged CLI upstream adapter compared against independent direct statsmodels calls on deterministic nonsensitive controls.",
+  "jar_sha256": "3fb774ea43de74df660a898044a4412a82b7cf6c43cb46de576d36090e508cbe",
+  "qualification_script": "tools/literature/statsmodels/original_regression_controls.py",
+  "qualification_script_sha256": "ffa42be7c990385f05485b0632d0f13e082db2e18d05cc64317d0034c9923bfe",
+  "resource_sha256": "ed5de0c2955fe5c2b02b9943c17ab3b70515fc6fc3c8438d24028bf6f71fb5e7",
+  "method_cases": {
+    "ols-adjusted": {
+      "model_groups": 2,
+      "terms": 3
+    },
+    "ols-no-intercept": {
+      "model_groups": 2,
+      "terms": 2
+    },
+    "ols-constant": {
+      "model_groups": 2,
+      "terms": 1
+    },
+    "ols-collinear": {
+      "model_groups": 2,
+      "terms": 3
+    },
+    "binomial-adjusted": {
+      "model_groups": 2,
+      "terms": 3
+    },
+    "binomial-frequencies": {
+      "model_groups": 2,
+      "terms": 3
+    },
+    "discrete-logit": {
+      "model_groups": 2,
+      "terms": 3
+    },
+    "gee-gaussian-independence": {
+      "model_groups": 2,
+      "terms": 3
+    },
+    "gee-gaussian-exchangeable": {
+      "model_groups": 2,
+      "terms": 3
+    },
+    "gee-poisson-independence": {
+      "model_groups": 2,
+      "terms": 3
+    },
+    "gee-poisson-exchangeable": {
+      "model_groups": 2,
+      "terms": 3
+    },
+    "gee-binomial-independence": {
+      "model_groups": 2,
+      "terms": 3
+    },
+    "gee-binomial-exchangeable": {
+      "model_groups": 2,
+      "terms": 3
+    }
+  },
+  "versions": {
+    "0.13.2": {
+      "status": "PASS",
+      "statsmodels": "0.13.2",
+      "python": "3.10.17",
+      "jar_sha256": "3fb774ea43de74df660a898044a4412a82b7cf6c43cb46de576d36090e508cbe",
+      "independent_method_cases": 13,
+      "fits_checked": 26,
+      "coefficient_fields_checked": 432,
+      "summary_fields_checked": 208,
+      "maximum_absolute_error": 0.0,
+      "expanded_frequency_rows": 252,
+      "frequency_replication_maximum_absolute_error": 2.220446049250313e-15,
+      "separation_exit": 2,
+      "separation_warning_or_error": [
+        "PerfectSeparationError"
+      ],
+      "invalid_input_exited_2": true,
+      "mismatched_release_exited_3": true,
+      "spaced_predictor_list_checked": true,
+      "missing_interpreter_exited_3": true,
+      "grouped_failure_discarded_partial_results": true,
+      "oracle_receipt_sha256": "89fe14e854fdcc1af6f94d1035b00bc78eb1e2ed8b12e914a69dbb9f13d609d7"
+    },
+    "0.14.1": {
+      "status": "PASS",
+      "statsmodels": "0.14.1",
+      "python": "3.10.17",
+      "jar_sha256": "3fb774ea43de74df660a898044a4412a82b7cf6c43cb46de576d36090e508cbe",
+      "independent_method_cases": 13,
+      "fits_checked": 26,
+      "coefficient_fields_checked": 432,
+      "summary_fields_checked": 208,
+      "maximum_absolute_error": 0.0,
+      "expanded_frequency_rows": 252,
+      "frequency_replication_maximum_absolute_error": 2.220446049250313e-15,
+      "separation_exit": 0,
+      "separation_warning_or_error": [
+        "PerfectSeparationWarning"
+      ],
+      "invalid_input_exited_2": true,
+      "mismatched_release_exited_3": true,
+      "spaced_predictor_list_checked": true,
+      "missing_interpreter_exited_3": true,
+      "grouped_failure_discarded_partial_results": true,
+      "oracle_receipt_sha256": "f44147892955bda71670f8101d7424fafb9b4b79f6e1bcdb0e94d62e57a45484"
+    },
+    "0.14.5": {
+      "status": "PASS",
+      "statsmodels": "0.14.5",
+      "python": "3.10.17",
+      "jar_sha256": "3fb774ea43de74df660a898044a4412a82b7cf6c43cb46de576d36090e508cbe",
+      "independent_method_cases": 13,
+      "fits_checked": 26,
+      "coefficient_fields_checked": 432,
+      "summary_fields_checked": 208,
+      "maximum_absolute_error": 0.0,
+      "expanded_frequency_rows": 252,
+      "frequency_replication_maximum_absolute_error": 2.220446049250313e-15,
+      "separation_exit": 0,
+      "separation_warning_or_error": [
+        "PerfectSeparationWarning"
+      ],
+      "invalid_input_exited_2": true,
+      "mismatched_release_exited_3": true,
+      "spaced_predictor_list_checked": true,
+      "missing_interpreter_exited_3": true,
+      "grouped_failure_discarded_partial_results": true,
+      "oracle_receipt_sha256": "0b303b3320d251c0f0a3653fc8c5fd4eee781133b3d8e0d63d2eb9008deffc93"
+    },
+    "0.14.6": {
+      "status": "PASS",
+      "statsmodels": "0.14.6",
+      "python": "3.10.17",
+      "jar_sha256": "3fb774ea43de74df660a898044a4412a82b7cf6c43cb46de576d36090e508cbe",
+      "independent_method_cases": 13,
+      "fits_checked": 26,
+      "coefficient_fields_checked": 432,
+      "summary_fields_checked": 208,
+      "maximum_absolute_error": 0.0,
+      "expanded_frequency_rows": 252,
+      "frequency_replication_maximum_absolute_error": 2.220446049250313e-15,
+      "separation_exit": 0,
+      "separation_warning_or_error": [
+        "PerfectSeparationWarning"
+      ],
+      "invalid_input_exited_2": true,
+      "mismatched_release_exited_3": true,
+      "spaced_predictor_list_checked": true,
+      "missing_interpreter_exited_3": true,
+      "grouped_failure_discarded_partial_results": true,
+      "oracle_receipt_sha256": "c967c8aa0c6770199de01257dddc5d64efe84a1632b7cdcb1b70da340ee0f29b"
+    }
+  },
+  "total_model_fits": 104,
+  "total_coefficient_fields": 1728,
+  "total_summary_fields": 832,
+  "maximum_absolute_difference": 0.0
+}

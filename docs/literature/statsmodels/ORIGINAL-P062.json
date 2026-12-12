@@ -1,0 +1,106 @@
+{
+  "paper": "P062",
+  "doi": "10.1038/s41586-026-10964-z",
+  "pmid": "42649291",
+  "pmcid_version": "PMC13668712.1",
+  "paper_operation": "GEE for excitatory-neuron cluster comparisons in Extended Data Fig. 5a and 5f",
+  "paper_software": {
+    "statsmodels": "0.14.5",
+    "python": "3.10"
+  },
+  "evidence_state": "Source files inspected. Exact paper GEE skipped.",
+  "observed_data": [
+    {
+      "panel": "Extended Data Fig. 5a",
+      "worksheet": "Ex Fig. 5a",
+      "range": "A2:C4",
+      "groups": [
+        "3m WT",
+        "2m 5XFAD",
+        "3m 5XFAD"
+      ],
+      "mice_per_group": 2,
+      "source_measure": "Fraction of the EREN population per mouse",
+      "measurements": 6
+    },
+    {
+      "panel": "Extended Data Fig. 5f",
+      "worksheet": "Ex Fig. 5f",
+      "range": "A2:B5",
+      "groups": [
+        "7m WT",
+        "7m 5XFAD"
+      ],
+      "mice_per_group": 3,
+      "source_measure": "Fraction of excitatory neurons in cluster 5 per mouse",
+      "measurements": 6,
+      "original_cortical_study": "10.1038/s41591-019-0695-9",
+      "reported_excitatory_cells_pooled": 17996
+    }
+  ],
+  "geo": {
+    "accession": "GSE292137",
+    "samples": "GSM8850983-GSM8851000",
+    "sample_count": 18,
+    "early_age_samples_for_panel_5a": 6,
+    "other_four_month_samples": 12,
+    "supplementary_files_per_class": {
+      "barcodes.tsv.gz": 18,
+      "features.tsv.gz": 18,
+      "matrix.mtx.gz": 18
+    },
+    "scope": "The public listing contains per-sample matrices and mouse descriptions. It lacks final cell-to-cluster assignments. Panel 5f uses a separately published seven-month dataset."
+  },
+  "reason_for_skip": "The observed mouse-level fractions and pooled cell total do not identify the per-mouse cell counts or fitted design. For these comparisons the article reports GEE without specifying its family, link or working correlation. A new analysis of the twelve fractions would answer a different question.",
+  "needed_to_reproduce": "Obtain analyzed cell memberships and mouse IDs or equivalent sufficient grouped counts, per-mouse denominators, model design, family and link, working correlation and contrast. Fit with statsmodels 0.14.5 and compare to a documented author result.",
+  "related_methods": "The article also attributes excitability mixed-model/FDR analyses to statsmodels with SciPy and mediation to semopy with statsmodels. These uses require separate validation.",
+  "verification_command": "python tools/literature/statsmodels/original_p062_audit.py --inputs RESTORED_FILES --record docs/literature/statsmodels/ORIGINAL-P062.json",
+  "references": [
+    {
+      "name": "PMC13668712.1.xml",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13668712.1/PMC13668712.1.xml",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/statsmodels/p062/PMC13668712.1.xml",
+      "generation": "1797058704278273",
+      "bytes": 237606,
+      "sha256": "3952660bec03ca8d005b321b2aa5f394a2f4d2e1be74f5852fa0ad2129b84a55",
+      "md5": "7wVKDJ3ThKkdF2sW5dEBsQ==",
+      "crc32c": "caXxPg==",
+      "full_generation_readback": true,
+      "restore": "gcloud storage cp \"gs://fhs-data/joehanes/omicsmatic/references/statsmodels/p062/PMC13668712.1.xml#1797058704278273\" ."
+    },
+    {
+      "name": "41586_2026_10964_MOESM13_ESM.xlsx",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13668712.1/41586_2026_10964_MOESM13_ESM.xlsx",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/statsmodels/p062/41586_2026_10964_MOESM13_ESM.xlsx",
+      "generation": "1797058848954593",
+      "bytes": 11785,
+      "sha256": "48fd04f9eb73851d1b65f85855860d49776307e1250fc3cada65d3c3cb15f450",
+      "md5": "oNvVML5Zv9b8xgczn3Arow==",
+      "crc32c": "jAQCGA==",
+      "full_generation_readback": true,
+      "restore": "gcloud storage cp \"gs://fhs-data/joehanes/omicsmatic/references/statsmodels/p062/41586_2026_10964_MOESM13_ESM.xlsx#1797058848954593\" ."
+    },
+    {
+      "name": "GSE292137-samples-quick.soft",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE292137&targ=gsm&form=text&view=quick",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/statsmodels/p062/GSE292137-samples-quick.soft",
+      "generation": "1797058957359340",
+      "bytes": 66561,
+      "sha256": "834330751d64d16820c51d3d89738d18e41f23e07430113ad95231293c06a65d",
+      "md5": "Ws6lvGC9O5OsuNs2ISz05A==",
+      "crc32c": "mm3g5w==",
+      "full_generation_readback": true,
+      "restore": "gcloud storage cp \"gs://fhs-data/joehanes/omicsmatic/references/statsmodels/p062/GSE292137-samples-quick.soft#1797058957359340\" ."
+    }
+  ],
+  "verified_source_audit": {
+    "status": "PASS",
+    "panel_measurements": {
+      "Ex Fig. 5a": 6,
+      "Ex Fig. 5f": 6
+    },
+    "GEO_samples": 18,
+    "GEO_supplementary_files": 54,
+    "study_fit": "skipped"
+  }
+}

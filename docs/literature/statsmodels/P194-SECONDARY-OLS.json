@@ -1,0 +1,107 @@
+{
+  "abs_tolerance": 1e-10,
+  "checked_values": 52,
+  "ci_abs_tolerance": 1e-09,
+  "design": "intercept only by trait and disease status",
+  "input_sha256": "327b433c73b186a07efb85c1655818919f9888ac314a784ee94e06b63ba2ab41",
+  "jar_sha256": "3fb774ea43de74df660a898044a4412a82b7cf6c43cb46de576d36090e508cbe",
+  "max_abs_error_by_field": {
+    "ci_high": 1.8993617789675454e-10,
+    "ci_low": 1.899366219859644e-10,
+    "df_model": 0,
+    "df_resid": 0,
+    "estimate": 2.220446049250313e-16,
+    "nobs": 0,
+    "pvalue": 8.326672684688674e-17,
+    "r_squared": 3.3306690738754696e-16,
+    "rank": 0,
+    "scale": 1.1102230246251565e-16,
+    "ssr": 3.552713678800501e-15,
+    "statistic": 2.220446049250313e-16,
+    "std_error": 1.1102230246251565e-16
+  },
+  "method": "unweighted OLS",
+  "models": [
+    {
+      "matched_published_gene_pairs": 6,
+      "model": "cad_case",
+      "original": {
+        "ci_high": 0.10389534294364655,
+        "ci_low": -0.8941286762769801,
+        "df_model": 0.0,
+        "df_resid": 5.0,
+        "estimate": -0.3951166666666668,
+        "nobs": 6.0,
+        "pvalue": 0.09744053633264156,
+        "r_squared": 2.220446049250313e-16,
+        "rank": 1.0,
+        "scale": 0.2261051096666667,
+        "ssr": 1.1305255483333334,
+        "statistic": -2.035381327736491,
+        "std_error": 0.19412414827744762
+      }
+    },
+    {
+      "matched_published_gene_pairs": 3,
+      "model": "cad_control",
+      "original": {
+        "ci_high": 0.3621497228045258,
+        "ci_low": -0.38062305613785913,
+        "df_model": 0.0,
+        "df_resid": 2.0,
+        "estimate": -0.009236666666666673,
+        "nobs": 3.0,
+        "pvalue": 0.9245479868307432,
+        "r_squared": 0.0,
+        "rank": 1.0,
+        "scale": 0.02235118903333333,
+        "ssr": 0.04470237806666666,
+        "statistic": -0.10701030025683408,
+        "std_error": 0.08631567843934522
+      }
+    },
+    {
+      "matched_published_gene_pairs": 23,
+      "model": "osteoporosis_case",
+      "original": {
+        "ci_high": 0.6424721042380891,
+        "ci_low": -0.11552340858591525,
+        "df_model": 0.0,
+        "df_resid": 22.0,
+        "estimate": 0.2634743478260869,
+        "nobs": 23.0,
+        "pvalue": 0.16346326261675423,
+        "r_squared": 0.0,
+        "rank": 1.0,
+        "scale": 0.7681336142256915,
+        "ssr": 16.898939512965214,
+        "statistic": 1.441729785455776,
+        "std_error": 0.18274877198489342
+      }
+    },
+    {
+      "matched_published_gene_pairs": 34,
+      "model": "t2d_case",
+      "original": {
+        "ci_high": 0.03259413125421043,
+        "ci_low": -0.4212108371365634,
+        "df_model": 0.0,
+        "df_resid": 33.0,
+        "estimate": -0.1943083529411765,
+        "nobs": 34.0,
+        "pvalue": 0.09077708578021108,
+        "r_squared": -2.220446049250313e-16,
+        "rank": 1.0,
+        "scale": 0.42289787135162926,
+        "ssr": 13.955629754603766,
+        "statistic": -1.742260856609193,
+        "std_error": 0.11152655597126913
+      }
+    }
+  ],
+  "relative_tolerance": 1e-10,
+  "response": "published male slope minus published female slope",
+  "scope": "secondary descriptive regression",
+  "source": "P194 Table S8, complete sex-paired single-gene estimates",
+  "statsmodels": "0.14.6"
+}

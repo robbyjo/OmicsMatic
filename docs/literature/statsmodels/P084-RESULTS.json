@@ -1,0 +1,119 @@
+{
+  "coverage": "Every term in the 3727 associations selected and published in Supplementary Data 2. Protected individual designs unavailable.",
+  "doi": "10.1038/s41588-023-01600-x",
+  "fit_model": "Reported-statistic tail probabilities only. OLS t with n_total-9 df or disease GLM z.",
+  "jar_sha256": "3fb774ea43de74df660a898044a4412a82b7cf6c43cb46de576d36090e508cbe",
+  "package_comparison": {
+    "max_abs_p": 2.7755575615628914e-16,
+    "max_relative_p_above_1e-300": 3.4131600326974e-13,
+    "models_and_terms": 33543
+  },
+  "paper": "P084",
+  "private_study_archive": {
+    "complete_member_readback": true,
+    "members": {
+      "packaged/analysis-status.json": {
+        "sha256": "f2d681da8371cf782d10334f1efee6fa475c19d5a61c336da460048a969a91f1",
+        "size": 37
+      },
+      "packaged/inference.tsv": {
+        "sha256": "7ad8ae504195fd566cff68fd592b6dbfef9d4f128dddfaeb615f8b4c973fa89f",
+        "size": 2683670
+      },
+      "packaged/manifest.yaml": {
+        "sha256": "356b391d7abc3889b92124e0f83eee1050d356e48a6788da2e7fd91b67c01c9e",
+        "size": 696
+      },
+      "sources/P084-CODE-REFERENCES.json": {
+        "sha256": "55a30d15a08f0bd24639eb4002f4d0cd97a72cf5fc21151a68c4aac8db06e6d3",
+        "size": 1628
+      },
+      "sources/P084-REFERENCES.json": {
+        "sha256": "e6de616e70408f64d5cda8cfc5170fc19773f33063151d1d8dd31949c4f45dc7",
+        "size": 979
+      },
+      "study/original.tsv": {
+        "sha256": "4a1ef9a381b8f38a583c433d73f2b9fc2559ab08e4bcaeb59771b9f5bc4034b5",
+        "size": 4871042
+      },
+      "study/package-summary.json": {
+        "sha256": "84b610218792e35d656ff9f6b37d1932964923bd6745995cffbbb0d07acefd6a",
+        "size": 125
+      },
+      "study/reference-summary.json": {
+        "sha256": "17d2d58b6e08edf60974feac24e71f491ceed0e4079c48b34e470cac366e6284",
+        "size": 1304
+      },
+      "study/summaries.tsv": {
+        "sha256": "b7fb602a90d82b06e50b501f3ce2bb27672cb19555532e02e195ad6f47e7ecb7",
+        "size": 1863336
+      },
+      "verifier/p084_study.py": {
+        "sha256": "0c876f82ffdbf17fb45e4eb5bebb3a8f4a00418f562c08a46beff8fb80e0c7e1",
+        "size": 6024
+      },
+      "verifier/study_workbook.py": {
+        "sha256": "cd29b04f7258c5eb0ad221414696446b7a9922ce4a70cb129c9806b6f35f1842",
+        "size": 2363
+      }
+    },
+    "sha256": "85cb3af2f5bab09f421e51f712089f6db0821ab0db20ce523c9a624203055afb",
+    "size": 2944234
+  },
+  "release_comparison": {
+    "assumption": "The authors\u2019 notebooks export results.nobs as n total. Lab df_resid = n total minus nine under the full-rank assumption.",
+    "distinct_blood_readouts": 313,
+    "distinct_clinical_traits": {
+      "disease": 24,
+      "lab": 26
+    },
+    "failed_model_counts": {},
+    "failed_terms_by_name": {},
+    "input": 33543,
+    "max_abs_difference": {
+      "disease": 4.9864733515410245e-08,
+      "lab": 4.99378014577861e-08
+    },
+    "models": {
+      "disease": 1396,
+      "lab": 2331
+    },
+    "source_columns": [
+      "clinical trait",
+      "clinical trait type",
+      "blood trait",
+      "q-value blood trait",
+      "n cases",
+      "n total",
+      "p_Intercept",
+      "p_Race[T.Black ]",
+      "p_Race[T.Hispanic ]",
+      "p_Race[T.Other]",
+      "p_Race[T.White]",
+      "p_blood_trait",
+      "p_age",
+      "p_is_male",
+      "p_draw_analysis_hours",
+      "t_Intercept",
+      "t_Race[T.Black ]",
+      "t_Race[T.Hispanic ]",
+      "t_Race[T.Other]",
+      "t_Race[T.White]",
+      "t_blood_trait",
+      "t_age",
+      "t_is_male",
+      "t_draw_analysis_hours",
+      "beta_Intercept",
+      "beta_Race[T.Black ]",
+      "beta_Race[T.Hispanic ]",
+      "beta_Race[T.Other]",
+      "beta_Race[T.White]",
+      "beta_blood_trait",
+      "beta_age",
+      "beta_is_male",
+      "beta_draw_analysis_hours"
+    ],
+    "statsmodels": "0.13.2",
+    "terms_per_model": 9
+  }
+}

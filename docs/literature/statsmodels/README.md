@@ -44,4 +44,15 @@ stats-env/bin/python -m pip install "numpy==1.24.4" "scipy==1.10.1" "pandas==1.5
 
 The Java least-squares solver follows statsmodels' unscaled SVD pseudoinverse, including separate thresholds for coefficient estimation and reported rank. The comparisons include an ill-conditioned multivariable regression, a simple calibration and a regression through the origin. All 32 NIST certified fields agreed within their prespecified tolerances. Six further designs exercise implicit intercepts, collinearity, rank cutoffs, wide matrices, intercept-only fits and a zero predictor. [Numerical results](NIST-VALIDATION.json) · [Versioned references and restore locations](NIST-REFERENCES.json) · [Comparison script](../../../tools/literature/statsmodels/qualify_ols.py)
 
-For the six article attributions and their reported software versions, see the [paper-by-paper numerical review](../numerical-package-review/README.md).
+## Results on public study data
+
+| Paper | What the public material supports |
+|---|---|
+| P084, blood traits | All 33,543 reported term p-values agree at publication precision under the documented full-rank assumption. [Study results](P084.md) |
+| P240, biobank enrollment | All 183 odds ratios and their 95% interval endpoints fall within the feasible ranges. Thirty-eight contrasts allow multiple count tables. Two p-values remain outside the comparison tolerance after the categorical-model check. The article does not report a statsmodels release. The comparison used 0.14.6. [Study results](P240.md) |
+| P194, polygenic risk | The reported nominal decisions agree with all 178 available 90% intervals. Java and original OLS also agree in a separate descriptive analysis of 66 pairs of published slopes. [Study results](P194-STUDY.md) |
+| P246, CASR | The public tables distinguish adjusted logistic effect directions from SKAT-O association tests for 1,020 phenotypes. Individual designs are required to repeat the fits. [Study results](P246-STUDY.md) |
+| P062, excitatory-cell counts | Two source-data panels contain twelve fractions. The fitted cluster design and denominators are still needed to reproduce the paper's GEE. [Original regression methods](ORIGINAL.md) |
+| P009, spatial aging | The paper lists the library and attributes its named rank and correlation tests to SciPy. [Article attributions](../numerical-package-review/README.md) |
+
+[Packaged upstream commands and validation](ORIGINAL.md) · [Reviewed roles and paper versions](../numerical-package-review/README.md)
