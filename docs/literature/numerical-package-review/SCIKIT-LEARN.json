@@ -1,0 +1,746 @@
+{
+  "package": "scikit-learn",
+  "corpus_papers_verified": 250,
+  "matched_papers": 26,
+  "canonical_evidence_paragraphs": 46,
+  "unique_evidence_text_hashes": 44,
+  "list_item_anchors": 0,
+  "paper_role_counts": {
+    "analysis": 20,
+    "comparison-only": 3,
+    "library-list-only": 3
+  },
+  "papers_with_reported_package_version": 10,
+  "wholly_unrelated_paragraph_matches": 0,
+  "source_screen": "SOURCE-MATCHES.json",
+  "method": "Verified the decompressed XML SHA-256 of every frozen paper against papers.json. Used collect_omics_review.paragraphs and list_item_paragraphs, stripped bibliography markers for the lexical screen and hashed the original normalized paragraph text. Assigned each evidence role from its context. Comparator-only means the package was used for a study baseline. Library-list-only means the publication names the package as software used without identifying a particular operation.",
+  "papers": [
+    {
+      "paper_id": "P003",
+      "doi": "10.1038/s41586-025-09890-3",
+      "pmcid": "PMC12804090",
+      "title": "An integrated view of the structure and function of the human 4D nucleome",
+      "xml_sha256": "ba8bdba91bac062550a30b47fa2f0dba8a5caef915fedf15ee341d4c5bda6370",
+      "role_class": "analysis",
+      "scientific_role": "Transformed TSA-seq and DamID scores with Yeo–Johnson before joint compartment modeling, and embedded chromatin structure features with t-SNE.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Identifying SPIN states for large-scale genome compartmentalization",
+          "paragraph_index": 106,
+          "paragraph_sha256": "d4e62ddf010a30cf293384992a576d11d1522afabd0e436bf4f763c3b702881a",
+          "role_class": "analysis",
+          "role": "Standardized assay tracks with the scikit-learn Yeo–Johnson power transform before SPIN compartment-state modeling."
+        },
+        {
+          "section": "Methods / Dimension reduction of structural features with t-SNE",
+          "paragraph_index": 128,
+          "paragraph_sha256": "560ac5d2bf7bd0d360368be3db40d7da3cbeea427efe856f562781f8ef714a14",
+          "role_class": "analysis",
+          "role": "Applied scikit-learn t-SNE to the structural feature vectors of chromatin regions."
+        }
+      ]
+    },
+    {
+      "paper_id": "P005",
+      "doi": "10.1038/s41586-025-09887-y",
+      "pmcid": "PMC12823418",
+      "title": "Lesion-remote astrocytes govern microglia-mediated white matter repair",
+      "xml_sha256": "e77488573a78e002932ba5dd67336204b01eed1e60235a00b4e57c442179e74e",
+      "role_class": "analysis",
+      "scientific_role": "Factorized cell2location abundance estimates to identify spatially co-occurring cell types.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Spatial transcriptomics analysis",
+          "paragraph_index": 60,
+          "paragraph_sha256": "c6639e8338a0058e466f6893d99c09e0c5756151696cc803a24f955e6650d729",
+          "role_class": "analysis",
+          "role": "Used sklearn NMF on the spatial cell-type abundance matrix."
+        }
+      ]
+    },
+    {
+      "paper_id": "P007",
+      "doi": "10.1038/s41586-026-11053-x",
+      "pmcid": "PMC13668659",
+      "title": "The gene-regulatory evolution of the human skeleton",
+      "xml_sha256": "43d758034dbfdfb6c544ff9c48b4fea6d41503aac53586732200e568af88c25c",
+      "role_class": "analysis",
+      "scientific_role": "Applied isotonic regression to make an imputed event–age trajectory monotone before interpolation.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Comparison of GAG composition between humans and non-human great apes / Confounder analysis: age",
+          "paragraph_index": 114,
+          "paragraph_sha256": "6bc8b14b643c16b6d3375d42856b41c67c402141c778b9305ff5f46cabe10648",
+          "role_class": "analysis",
+          "role": "Used sklearn.isotonic.IsotonicRegression on the event–age pairs."
+        }
+      ]
+    },
+    {
+      "paper_id": "P009",
+      "doi": "10.1038/s41586-024-08334-8",
+      "pmcid": "PMC11798877",
+      "title": "Spatial transcriptomic clocks reveal cell proximity effects in brain ageing",
+      "xml_sha256": "2941b45e600f691aa74a50fd21aab7fdaedc8334713e21b88e5762361df94686",
+      "role_class": "analysis",
+      "scientific_role": "Standardized and clustered spatial gene-expression trajectories, then fitted cell-type-specific LassoCV age predictors.",
+      "reported_versions": {
+        "1.0.2": [
+          118
+        ]
+      },
+      "evidence": [
+        {
+          "section": "Methods / Spatiotemporal gene expression trajectory analysis",
+          "paragraph_index": 73,
+          "paragraph_sha256": "adea0594bbd1c570a6b2681f73084a9b2a1e5bf4f50f25ba30b0b2a435ff6af0",
+          "role_class": "analysis",
+          "role": "Scaled trajectories with StandardScaler and clustered the scaled profiles with KMeans."
+        },
+        {
+          "section": "Methods / Training and cross-validated evaluation of spatial ageing clocks",
+          "paragraph_index": 76,
+          "paragraph_sha256": "aa49618cc5c980d070753ec50ed73a93e4281aaad1787c162d6e635c92a16a78",
+          "role_class": "analysis",
+          "role": "Selected the lasso regularization parameter with fivefold LassoCV for prediction of sample age from cell-type expression."
+        },
+        {
+          "section": "Methods / Statistics and reproducibility",
+          "paragraph_index": 118,
+          "paragraph_sha256": "7e78c4eca6888b3b9013446157e1d2745221e2ed6a58797232bcea4deea48d68",
+          "role_class": "version-list",
+          "role": "Listed sklearn 1.0.2 among software used for other analysis and plotting.",
+          "reported_package_version": "1.0.2"
+        }
+      ],
+      "attribution_note": {
+        "summary": "The package list reports 1.0.2. The trajectory paragraph specifies KMeans n_init='auto', which the upstream API dates to 1.2. The exact KMeans runtime remains unresolved.",
+        "authority": "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html"
+      }
+    },
+    {
+      "paper_id": "P014",
+      "doi": "10.1038/s41586-025-09843-w",
+      "pmcid": "PMC12851940",
+      "title": "Palaeometabolomes yield biological and ecological profiles at early human sites",
+      "xml_sha256": "3113c865c0d28488d22c790f0a412262f0f14d1492d46e5c9a5bbf898eb64b76",
+      "role_class": "analysis",
+      "scientific_role": "Scaled metabolite measurements before PCA and used PLSRegression with numerical group labels for partial least squares discriminant analysis.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Statistical tests and data visualization",
+          "paragraph_index": 76,
+          "paragraph_sha256": "1ceaacbd1d860eab6f799b005cb828a4aaddc1eba4cc55bc7fe1ba0865027b03",
+          "role_class": "analysis",
+          "role": "Applied PLSRegression to numerically coded categories for discriminant analysis."
+        },
+        {
+          "section": "Methods / Statistical tests and data visualization / Principal component analysis",
+          "paragraph_index": 78,
+          "paragraph_sha256": "5d136346096147c1f707e2f68d02680194f1925d440e89d727b890ebf538025c",
+          "role_class": "analysis",
+          "role": "Identified StandardScaler as the preprocessing step before PCA of the top metabolites."
+        },
+        {
+          "section": "Methods / Statistical tests and data visualization / PLS-DA",
+          "paragraph_index": 81,
+          "paragraph_sha256": "28c3e8bb2ed920ec85042878bc163711a7fd390770034120807442671d198811",
+          "role_class": "analysis",
+          "role": "Described the same PLSRegression-based supervised group discrimination."
+        }
+      ]
+    },
+    {
+      "paper_id": "P017",
+      "doi": "10.1038/s41586-023-06955-z",
+      "pmcid": "PMC10849945",
+      "title": "Functional and evolutionary significance of unknown genes from uncultivated taxa",
+      "xml_sha256": "30ec0e5d53a74c8542bbad741265fdc9b5cce616a96020c80a8c67d81b29bf1c",
+      "role_class": "analysis",
+      "scientific_role": "Computed a t-SNE embedding of log-transformed gene-family abundance profiles across samples.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Ecological distribution of gene families",
+          "paragraph_index": 56,
+          "paragraph_sha256": "e1e29bb674963357dc506e66153af57951ae05a17bbc25d1b2740dd45845f49f",
+          "role_class": "analysis",
+          "role": "Used the scikit-learn manifold implementation for the gene-family abundance embedding."
+        }
+      ]
+    },
+    {
+      "paper_id": "P024",
+      "doi": "10.1038/s41586-025-09573-z",
+      "pmcid": "PMC13600946",
+      "title": "Single-cell atlas of transcriptomic vulnerability across brain disorders",
+      "xml_sha256": "95f294a27bf20b44f42ea8b780e347b1cd16849df0e48ee9745ac43600cd7c07",
+      "role_class": "comparison-only",
+      "scientific_role": "Evaluated partial least squares regression against a neural network for predicting neuropathology stage and dementia status from immune-cell data.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Trajectory analysis using neural network models / Comparison to PLS regression",
+          "paragraph_index": 106,
+          "paragraph_sha256": "2f092fb92f3c37b08fb088c1408649a02f1f396351971f1b20063ce325846c4d",
+          "role_class": "executed-comparator",
+          "role": "Fitted sklearn.cross_decomposition.PLSRegression as the linear comparator."
+        }
+      ]
+    },
+    {
+      "paper_id": "P037",
+      "doi": "10.1038/s41586-023-06838-3",
+      "pmcid": "PMC10764277",
+      "title": "Bioactive glycans in a microbiome-directed food for children with malnutrition",
+      "xml_sha256": "812e36432230a2cb9fdad7c98df03a2ab9131acdee41ba0847b8aa9c9aa312f7",
+      "role_class": "analysis",
+      "scientific_role": "Used DBSCAN clustering and kernel-density estimation in computational protein-domain annotation.",
+      "reported_versions": {
+        "0.22.1": [
+          66
+        ]
+      },
+      "evidence": [
+        {
+          "section": "Methods / Subsystem-based annotation and prediction of functional capabilities (inferred metabolic phenotypes) of MAGs and cultured P. copri strains",
+          "paragraph_index": 66,
+          "paragraph_sha256": "2b57d8ec8a06a0a3834bae48489464447ac932ef254dfd4683a425eef952ca8c",
+          "role_class": "analysis-with-attribution-error",
+          "role": "Reported DBSCAN for clustering alignment coordinates and KernelDensity for evaluating match distributions. A third function attributed to this package belongs to SciPy.",
+          "reported_package_version": "0.22.1"
+        }
+      ],
+      "attribution_note": {
+        "summary": "The authors also attribute argrelextrema to a scikit-learn signal module. SciPy documents scipy.signal.argrelextrema. Only DBSCAN and KernelDensity are admitted as scikit-learn operations.",
+        "authority": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.argrelextrema.html"
+      }
+    },
+    {
+      "paper_id": "P043",
+      "doi": "10.1038/s41586-023-06824-9",
+      "pmcid": "PMC10719105",
+      "title": "Single-cell analysis of chromatin accessibility in the adult mouse brain",
+      "xml_sha256": "f8770e7b1232faedccba9e6bc4ddb1fb4db75a536adeff8473458534dab4d5a1",
+      "role_class": "analysis",
+      "scientific_role": "Used silhouette scores to choose a graph-clustering resolution and nonnegative matrix factorization to derive cis-regulatory modules.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Iterative cell clustering / Graph-based clustering",
+          "paragraph_index": 37,
+          "paragraph_sha256": "a04f97e408d0f1e36b75032ae771e58e6a41a722b5fce146a4d2fa0e21cb7a45",
+          "role_class": "analysis",
+          "role": "Compared graph-clustering resolutions using the scikit-learn silhouette coefficient."
+        },
+        {
+          "section": "Methods / Identification of cis-regulatory modules",
+          "paragraph_index": 47,
+          "paragraph_sha256": "eaa2cca3e8aba793c442720ee19155f27978bb2d21442128734ba3ecbd315a7a",
+          "role_class": "analysis",
+          "role": "Used scikit-learn NMF to decompose chromatin accessibility across regulatory elements and cell clusters."
+        }
+      ]
+    },
+    {
+      "paper_id": "P060",
+      "doi": "10.1038/s41586-023-06808-9",
+      "pmcid": "PMC10719103",
+      "title": "Molecularly defined and spatially resolved cell atlas of the whole mouse brain",
+      "xml_sha256": "4755512c20301eedc928e213114e8280d3d6b216d1dcd7a6c1bb830aa4c4ade6",
+      "role_class": "analysis",
+      "scientific_role": "Found each cell’s nearest spatial neighbors to construct local cell-type composition profiles.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Spatial module analysis",
+          "paragraph_index": 76,
+          "paragraph_sha256": "0a0a414f170e6fe27b92d347480e8d3718e8d0543be1ab1ba1095148e69dbc67",
+          "role_class": "analysis",
+          "role": "Used scikit-learn to identify the 50 nearest spatial neighbors for each cell."
+        }
+      ]
+    },
+    {
+      "paper_id": "P061",
+      "doi": "10.1038/s41586-023-06805-y",
+      "pmcid": "PMC10719113",
+      "title": "Single-cell DNA methylome and 3D multi-omic atlas of the adult mouse brain",
+      "xml_sha256": "f95adca75114b3a845747d11afb578d29e9272a860b2b5161493c841a0f19107",
+      "role_class": "analysis",
+      "scientific_role": "Applied incremental PCA to chromatin contact data, robust scaling to methylation values, and univariate feature selection with random forest regression to predict transcript or exon measurements.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Methylome clustering analysis / Methylome clustering",
+          "paragraph_index": 61,
+          "paragraph_sha256": "1632da5cd38f2482fb61bfef5eaeb70c04226e266a806c9c0271944ebca44a11",
+          "role_class": "workflow-library-list",
+          "role": "Included scikit-learn among the packages supporting iterative methylome clustering without assigning an individual step."
+        },
+        {
+          "section": "Methods / Cell and cluster-level chromatin conformation analysis / Compartment analysis",
+          "paragraph_index": 85,
+          "paragraph_sha256": "1313ba0aefb9d616f6df04ad1ded2180195549a4366717817e3b235b4dbe7d45",
+          "role_class": "analysis",
+          "role": "Fitted one IncrementalPCA model per chromosome using the subclass matrices."
+        },
+        {
+          "section": "Methods / GRN analysis / PageRank analysis on weighted networks",
+          "paragraph_index": 96,
+          "paragraph_sha256": "0c4f05612f7a683804ef837fd08fad8bad6c324293324d9deb58662f22d3de12",
+          "role_class": "analysis",
+          "role": "Applied RobustScaler to subclass methylation measurements before network scoring."
+        },
+        {
+          "section": "Methods / Intragenic epigenetic and transcriptomic isoform analysis / Prediction model training",
+          "paragraph_index": 102,
+          "paragraph_sha256": "c659d84fc588ad8dae0b7ba2d4ec0973cf4c7b9fc51a7e9a6a7aaadc9832758d",
+          "role_class": "analysis",
+          "role": "Selected features using SelectKBest with f_regression and evaluated RandomForestRegressor with fivefold cross-validation."
+        }
+      ]
+    },
+    {
+      "paper_id": "P062",
+      "doi": "10.1038/s41586-026-10964-z",
+      "pmcid": "PMC13668712",
+      "title": "Aberrant excitatory neuronal ERBB4 promotes Alzheimer’s disease pathology",
+      "xml_sha256": "bcbebc68b9d568732820eb94dd23b42e575f6d5d037d28d9eabf64e4ad83d61f",
+      "role_class": "analysis",
+      "scientific_role": "Used linear regression in the neuronal study’s statistical analysis.",
+      "reported_versions": {
+        "1.6.1": [
+          41,
+          77
+        ]
+      },
+      "evidence": [
+        {
+          "section": "Methods / Python packages for data analysis",
+          "paragraph_index": 41,
+          "paragraph_sha256": "fc94f72e4021ea383417332ae0708c3b1a9e051c304f71add3b322564f8d0502",
+          "role_class": "version-list",
+          "role": "Listed scikit-learn 1.6.1 in the Python environment.",
+          "reported_package_version": "1.6.1"
+        },
+        {
+          "section": "Methods / Software and statistical analysis",
+          "paragraph_index": 77,
+          "paragraph_sha256": "8d1a1f4b1d20238eb5f0a1238ae5f191a8907870b9ac428bf8cfe5b444bc34ca",
+          "role_class": "analysis",
+          "role": "Explicitly assigned linear regression to scikit-learn 1.6.1.",
+          "reported_package_version": "1.6.1"
+        }
+      ]
+    },
+    {
+      "paper_id": "P070",
+      "doi": "10.1038/s41586-023-06806-x",
+      "pmcid": "PMC7616500",
+      "title": "A human embryonic limb cell atlas resolved in space and time",
+      "xml_sha256": "95a862241ab6a0d94e137e32fdddf4cf5e54469a860271c361cca3ce01a0578f",
+      "role_class": "analysis",
+      "scientific_role": "Used the cell2location wrapper around scikit-learn NMF to identify spatial microenvironments of colocalizing cell clusters.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Deconvolution of human Visium data using cell2location",
+          "paragraph_index": 38,
+          "paragraph_sha256": "f74dee507a4cc18861c82d83821b907a1f57477d9a44104f9a58c292756e3df5",
+          "role_class": "analysis",
+          "role": "Applied scikit-learn NMF through cell2location to spatial cell-cluster abundance estimates."
+        }
+      ]
+    },
+    {
+      "paper_id": "P083",
+      "doi": "10.1038/s41588-026-02756-y",
+      "pmcid": "PMC13649598",
+      "title": "ArchMap is a web-based platform for reference-based analysis of single-cell datasets",
+      "xml_sha256": "f02f643499d1a41663176713673b15200b1b4478947d7f7f0d3ad1785ff804f0",
+      "role_class": "library-list-only",
+      "scientific_role": "Listed scikit-learn for ArchMap query-to-reference mapping and downstream analyses. The paper gives no specific scikit-learn estimator.",
+      "reported_versions": {
+        "1.5.2": [
+          48
+        ]
+      },
+      "evidence": [
+        {
+          "section": "Methods / Framework architecture / Software tools for analysis",
+          "paragraph_index": 48,
+          "paragraph_sha256": "b9b54b48d6a1abe38a559b63f95180e45c535e66165297f5aaaedb698459b015",
+          "role_class": "workflow-library-list",
+          "role": "Included scikit-learn 1.5.2 in the mapping and downstream software stack.",
+          "reported_package_version": "1.5.2"
+        }
+      ]
+    },
+    {
+      "paper_id": "P093",
+      "doi": "10.1038/s41588-024-01993-3",
+      "pmcid": "PMC11631762",
+      "title": "Consensus prediction of cell type labels in single-cell data with popV",
+      "xml_sha256": "0a78b34e5fe4c639ecae089b6c3b4b31a82b993a03d669827ce1c1651ef6a4b9",
+      "role_class": "analysis",
+      "scientific_role": "Used nearest-neighbor, random forest and calibrated linear SVM classifiers to annotate cells. Calculated classification metrics and configured a one-versus-rest comparator.",
+      "reported_versions": {
+        "0.24.2": [
+          31
+        ]
+      },
+      "evidence": [
+        {
+          "section": "Methods",
+          "paragraph_index": 31,
+          "paragraph_sha256": "86543236edfda9f9de24c5710da403bb099314e8a899b6d2c5788517ed87e3ed",
+          "role_class": "version-list",
+          "role": "Listed scikit-learn 0.24.2 among the popV implementation dependencies.",
+          "reported_package_version": "0.24.2"
+        },
+        {
+          "section": "Methods / Model parameters",
+          "paragraph_index": 37,
+          "paragraph_sha256": "eef6d7d980f9712716e01296bbb615b957c43be5bfcf02a02e0e387bc5e77e15",
+          "role_class": "analysis",
+          "role": "Used KNeighborsClassifier for reference-to-query label prediction and a scikit-learn pipeline for neighbor search."
+        },
+        {
+          "section": "Methods / Model parameters / BBKNN",
+          "paragraph_index": 41,
+          "paragraph_sha256": "88f08991652352a3c1fcbe3df0563001b12916663c96c573f687efd4eef7d3f7",
+          "role_class": "analysis",
+          "role": "Passed a BBKNN-derived neighbor graph to KNeighborsClassifier as precomputed distances."
+        },
+        {
+          "section": "Methods / Model parameters / RF",
+          "paragraph_index": 45,
+          "paragraph_sha256": "28a20d1daaa1a9bd8ee7edc803a5234e83d75cd2c60fd0ade02ae3a1b7afdc21",
+          "role_class": "analysis",
+          "role": "Used RandomForestClassifier to predict cell labels from normalized counts."
+        },
+        {
+          "section": "Methods / Model parameters / SVM",
+          "paragraph_index": 46,
+          "paragraph_sha256": "eeea86b8e76aa486613314a180c9e451555e8ef86805d0ac8e06d71c7149718d",
+          "role_class": "analysis",
+          "role": "Used LinearSVC for cell-type prediction and CalibratedClassifierCV for class probabilities."
+        },
+        {
+          "section": "Methods / Evaluation metrics / Confusion matrix",
+          "paragraph_index": 55,
+          "paragraph_sha256": "2c3105aba68a778e4992760f5fd3f26fa2c4531bf8183314c5f42aac02bf32c7",
+          "role_class": "analysis",
+          "role": "Calculated normalized confusion matrices comparing predicted, reference and consensus labels."
+        },
+        {
+          "section": "Methods / Evaluation metrics / Precision–recall curves",
+          "paragraph_index": 57,
+          "paragraph_sha256": "1b4289bb68354e1d134351ef0b06f0ac2c125fa2ba2f71de77e0c112b29d16ea",
+          "role_class": "analysis",
+          "role": "Used average_precision_score and f1_score to evaluate precision–recall and select a decision boundary."
+        },
+        {
+          "section": "Methods / Evaluation metrics / Comparison to majority voting of SVM classifiers",
+          "paragraph_index": 59,
+          "paragraph_sha256": "63edf4780ac043bdeaf4e4398de5688fc28052a97e3c626c728b5293cd6e4328",
+          "role_class": "executed-comparator",
+          "role": "Wrapped cuML support-vector classifiers with scikit-learn OneVsRestClassifier in a comparison with consensus voting."
+        }
+      ],
+      "attribution_note": {
+        "summary": "The confusion-matrix paragraph prints a singular metric namespace. The documented implementation is sklearn.metrics.confusion_matrix.",
+        "authority": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html"
+      }
+    },
+    {
+      "paper_id": "P095",
+      "doi": "10.1038/s41588-023-01574-w",
+      "pmcid": "PMC10703684",
+      "title": "Personal transcriptome variation is poorly explained by current genomic deep learning models",
+      "xml_sha256": "bc4b0bc8bde6e9a1ab0b70d6e4befeb1e91943bfe86a03c342b69a0ced96e2f4",
+      "role_class": "comparison-only",
+      "scientific_role": "Used ElasticNetCV to train a PrediXcan-style expression predictor for each gene as a comparator for sequence-based models.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Elastic net (PrediXcan-style) gene expression model",
+          "paragraph_index": 18,
+          "paragraph_sha256": "809d38ad1c193dd4000b1786160014b06fcdc9520065a4280c03a12744d56299",
+          "role_class": "executed-comparator",
+          "role": "Selected the elastic net penalty with tenfold cross-validation to predict held-out Geuvadis expression from cis variants."
+        }
+      ]
+    },
+    {
+      "paper_id": "P118",
+      "doi": "10.1038/s41588-023-01558-w",
+      "pmcid": "PMC10703681",
+      "title": "Deep learning-based phenotype imputation on population-scale biobank data increases genetic discoveries",
+      "xml_sha256": "4ee3ecc695ec0c2f48cfc01eb20fbd2840f16a40ef8edaf51e4c0f30b6112b66",
+      "role_class": "comparison-only",
+      "scientific_role": "Used the linked KNNImputer as a phenotype-imputation comparator to AutoComplete.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Code availability",
+          "paragraph_index": 59,
+          "paragraph_sha256": "554053bd87503c87981074fc3dde28146992a3d0fc49d55fa434d30d0f5d38e0",
+          "role_class": "comparator-software-link",
+          "role": "Linked the KNN comparator to the sklearn.impute.KNNImputer implementation. The results and tuning sections confirm evaluation."
+        },
+        {
+          "section": "Associated Data / Data Availability Statement",
+          "paragraph_index": 64,
+          "paragraph_sha256": "554053bd87503c87981074fc3dde28146992a3d0fc49d55fa434d30d0f5d38e0",
+          "role_class": "repeated-comparator-link",
+          "role": "Repeated the same KNNImputer link in the data-availability material."
+        }
+      ],
+      "attribution_note": {
+        "summary": "Paragraphs 59 and 64 have identical evidence hashes. The results and tuning paragraphs establish that KNN was used as a comparator."
+      },
+      "corroborating_paragraphs": [
+        {
+          "section": "Results / Experiment overview",
+          "paragraph_index": 8,
+          "paragraph_sha256": "829dffa0932a0d9c45bf729b23e73023b904bc1cad6829fd9a28b7d3894425e1",
+          "role": "Identifies KNN among the phenotype imputation comparators."
+        },
+        {
+          "section": "Methods / Hyperparameter tuning",
+          "paragraph_index": 41,
+          "paragraph_sha256": "07538debf537224357ed60a3d42916354218bd3e45b364659b0c32857b4b9f67",
+          "role": "Describes KNN hyperparameter handling and the selected neighbor count."
+        }
+      ]
+    },
+    {
+      "paper_id": "P148",
+      "doi": "10.1038/s41588-026-02692-x",
+      "pmcid": "PMC13553305",
+      "title": "Prevalence and chronology of colibactin-associated mutational processes and their microbiome spectra in Japanese colorectal cancer",
+      "xml_sha256": "3e088144a4ff911be8ee86605fa795c24a7aa68fc0c04533d55ea445706bc287",
+      "role_class": "analysis",
+      "scientific_role": "Trained and cross-validated a random forest classifier to estimate colorectal cancer likelihood from existing metagenomic profiles.",
+      "reported_versions": {
+        "1.2.2": [
+          44
+        ]
+      },
+      "evidence": [
+        {
+          "section": "Methods / Identification of CRC subtypes based on metagenome-derived SHAP values / Construction of a CRC classifier using a random forest model",
+          "paragraph_index": 44,
+          "paragraph_sha256": "ff3a3d1082f557e0da8fed3a326804507914e67bdd86eda963e6d514f360c971",
+          "role_class": "analysis",
+          "role": "Used scikit-learn 1.2.2 for random forest model fitting and tenfold evaluation.",
+          "reported_package_version": "1.2.2"
+        }
+      ]
+    },
+    {
+      "paper_id": "P157",
+      "doi": "10.1038/s41588-024-01896-3",
+      "pmcid": "PMC11525184",
+      "title": "Statistically and functionally fine-mapped blood eQTLs and pQTLs from 1,405 humans reveal distinct regulation patterns and disease relevance",
+      "xml_sha256": "98edf86475be2175e390999f6b7b6cd2ec2d2aefd39c79956a91384df78b59d1",
+      "role_class": "library-list-only",
+      "scientific_role": "Listed scikit-learn among software used for human blood eQTL and pQTL analysis. The package list gives no individual estimator or operation.",
+      "reported_versions": {
+        "0.24.1": [
+          71,
+          79
+        ]
+      },
+      "evidence": [
+        {
+          "section": "Code availability",
+          "paragraph_index": 71,
+          "paragraph_sha256": "0b0cc3122806c5d4f9a36985a6f22667adb18baa3db9827cf03f6a7476bedc98",
+          "role_class": "version-list",
+          "role": "Listed the package and its release in code availability.",
+          "reported_package_version": "0.24.1"
+        },
+        {
+          "section": "Associated Data / Data Availability Statement",
+          "paragraph_index": 79,
+          "paragraph_sha256": "0b0cc3122806c5d4f9a36985a6f22667adb18baa3db9827cf03f6a7476bedc98",
+          "role_class": "repeated-version-list",
+          "role": "Repeated the identical package list in the associated-data statement.",
+          "reported_package_version": "0.24.1"
+        }
+      ],
+      "attribution_note": {
+        "summary": "Paragraphs 71 and 79 have identical evidence hashes. They establish one library-list mention for the paper."
+      }
+    },
+    {
+      "paper_id": "P173",
+      "doi": "10.1016/j.ajhg.2024.11.012",
+      "pmcid": "PMC11739919",
+      "title": "DNA methylation-based predictors of metabolic traits in Scottish and Singaporean cohorts",
+      "xml_sha256": "d3ad7541e92e9533104ca41da682f538b83ed875da92748104b80845c6dd6650",
+      "role_class": "analysis",
+      "scientific_role": "Calculated principal components of significantly associated CpGs to estimate independent signals for each metabolic trait.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / EWASs of six metabolic traits in GS",
+          "paragraph_index": 10,
+          "paragraph_sha256": "5a945fcd910489cfd89b4c2582ae4839ef532c4ab6906128131b8104f79a79f3",
+          "role_class": "analysis",
+          "role": "Counted the number of components required to explain at least 80% of variation among associated CpG sites. The reported 2.7.17 is a Python version."
+        }
+      ]
+    },
+    {
+      "paper_id": "P181",
+      "doi": "10.1016/j.ajhg.2026.06.005",
+      "pmcid": "PMC13361010",
+      "title": "Data-driven RNA phenotyping captures genetically regulated dimensions of the transcriptome",
+      "xml_sha256": "1bf57e8fc7856dd285a55fcae868bd9496d7940ada31f88b80a86897fe0af37b",
+      "role_class": "analysis",
+      "scientific_role": "Fitted a separate PCA to standardized binned RNA coverage for each gene to obtain transcriptomic phenotypes.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / LaDDR phenotyping",
+          "paragraph_index": 9,
+          "paragraph_sha256": "2f5aee47f187e7cc64c96d6941b5ab544736dabec910569af1d725043d552ef7",
+          "role_class": "analysis",
+          "role": "Used scikit-learn gene-wise PCA on normalized or residualized coverage profiles."
+        }
+      ]
+    },
+    {
+      "paper_id": "P184",
+      "doi": "10.1016/j.ajhg.2026.06.003",
+      "pmcid": "PMC13504326",
+      "title": "A transparent and generalizable deep-learning framework for genomic ancestry prediction",
+      "xml_sha256": "d39ae77884b8c3c248835c92978263f3e618aef2396e982a6595447a57b75998",
+      "role_class": "analysis",
+      "scientific_role": "Used PCA and a random forest ancestry classifier for benchmarking, then used PCA separately to examine population structure in learned representations.",
+      "reported_versions": {
+        "1.7.1": [
+          28
+        ],
+        "1.0.1": [
+          31
+        ]
+      },
+      "evidence": [
+        {
+          "section": "Methods / Benchmarking",
+          "paragraph_index": 28,
+          "paragraph_sha256": "ca63b9862fff953f1f538833fbce969bf31ddcf5e8198599fa6e0ba62bae920c",
+          "role_class": "executed-comparator",
+          "role": "Fitted PCA on the training set and used those components in a RandomForestClassifier ancestry baseline.",
+          "reported_package_version": "1.7.1"
+        },
+        {
+          "section": "Methods / Generalizability analyses",
+          "paragraph_index": 31,
+          "paragraph_sha256": "868f36b83c19e1d5bb2d25be0c8833e84072822abbcaadeb83c7ad1fda94559e",
+          "role_class": "analysis",
+          "role": "Fitted PCA to 1KGP latent vectors and projected external ancestry cohorts into the fitted space.",
+          "reported_package_version": "1.0.1"
+        }
+      ],
+      "attribution_note": {
+        "summary": "The paper reports 1.7.1 for benchmarking and 1.0.1 for the subsequent latent-space PCA."
+      }
+    },
+    {
+      "paper_id": "P190",
+      "doi": "10.1016/j.ajhg.2025.10.012",
+      "pmcid": "PMC12626415",
+      "title": "A deep dive into statistical modeling of RNA splicing QTLs reveals variants that explain neurodegenerative disease",
+      "xml_sha256": "44f6ab09c1f38e8f26fa9d8f37c3c88fde3a61efa85113a67259d2bb9927fb71",
+      "role_class": "analysis",
+      "scientific_role": "Used Gaussian process regression to estimate covariate-dependent weights for splicing-QTL discovery.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Methods / Weight optimization",
+          "paragraph_index": 19,
+          "paragraph_sha256": "66775f5ee79e618d64f71328439ac0dce939c28ea8346da4b270e7072675b794",
+          "role_class": "analysis",
+          "role": "Fitted a Gaussian process on bootstrap-derived targets and used posterior predictive means to determine testing weights."
+        }
+      ]
+    },
+    {
+      "paper_id": "P234",
+      "doi": "10.1016/j.ajhg.2026.02.022",
+      "pmcid": "PMC13087463",
+      "title": "Focus on single-gene effects limits discovery and interpretation of complex-trait-associated variants",
+      "xml_sha256": "e9f518b47ea11fda0d58555e269e27a83b3a27a62a1491b07f1c17646ebf4d2f",
+      "role_class": "analysis",
+      "scientific_role": "Used PCA within each gene cluster to summarize shared axes of normalized, residualized expression.",
+      "reported_versions": {
+        "1.3.2": [
+          12
+        ]
+      },
+      "evidence": [
+        {
+          "section": "Methods / Cluster PCs",
+          "paragraph_index": 12,
+          "paragraph_sha256": "064123e38e583d487f45a6173adab80da2c3b5720d2dbd10c215523a809840d2",
+          "role_class": "analysis",
+          "role": "Applied scikit-learn PCA with default settings to each cluster of genes.",
+          "reported_package_version": "1.3.2"
+        }
+      ]
+    },
+    {
+      "paper_id": "P240",
+      "doi": "10.1016/j.ajhg.2026.02.011",
+      "pmcid": "PMC13087405",
+      "title": "Inclusion bias affects common variant discovery and replication in a health-system linked biobank",
+      "xml_sha256": "3cd64ce1cee66f9120aed378f77ea739c9e019906cc4c4cadaff26f22ca9e52e",
+      "role_class": "analysis",
+      "scientific_role": "Fitted random forest models of biobank enrollment and used recursive feature elimination to select predictors.",
+      "reported_versions": {},
+      "evidence": [
+        {
+          "section": "Subjects and methods / Multivariate random forest models",
+          "paragraph_index": 9,
+          "paragraph_sha256": "d8151d14d16f5522aad9e807311bc47b7bff51ea6deea357f1d653752965a5e2",
+          "role_class": "analysis",
+          "role": "Assigned both the enrollment classifiers and recursive feature elimination to sklearn."
+        }
+      ]
+    },
+    {
+      "paper_id": "P250",
+      "doi": "10.1038/s41588-024-01898-1",
+      "pmcid": "PMC11390475",
+      "title": "Disease prediction with multi-omics and biomarkers empowers case–control genetic discoveries in the UK Biobank",
+      "xml_sha256": "82d090d17841f2642bebd8890f39681ec9ce41c4710f53bcd44ada946fc418c9",
+      "role_class": "library-list-only",
+      "scientific_role": "Listed scikit-learn as a MILTON pipeline dependency. The requirements paragraph gives no estimator or specific analysis step.",
+      "reported_versions": {
+        "1.3.0": [
+          51
+        ]
+      },
+      "evidence": [
+        {
+          "section": "Methods / Package requirements",
+          "paragraph_index": 51,
+          "paragraph_sha256": "e62746ae63bf04ef217f48c8c934910e991ad8a231344c4c4c557cc12a8a2fd5",
+          "role_class": "version-list",
+          "role": "Included scikit-learn in the MILTON development environment.",
+          "reported_package_version": "1.3.0"
+        }
+      ]
+    }
+  ]
+}
