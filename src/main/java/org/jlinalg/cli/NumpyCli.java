@@ -28,11 +28,13 @@ final class NumpyCli {
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || Arrays.asList(args).contains("--help") || Arrays.asList(args).contains("-h")) {
-            out.print(HELP);
+            if (args.length == 0 || !"gene-ld".equals(args[0])) out.print(HELP);
+            if (args.length == 0 || !"polyfit".equals(args[0])) out.print(NumpyGeneLdCli.HELP);
             return 0;
         }
+        if (args[0].equals("gene-ld")) return NumpyGeneLdCli.run(args,out,err);
         if (!args[0].equals("polyfit")) {
-            err.println("FAIL2. Choose numpy polyfit. See numpy --help.");
+            err.println("FAIL2. Choose numpy polyfit or gene-ld. See numpy --help.");
             return 2;
         }
         try {
