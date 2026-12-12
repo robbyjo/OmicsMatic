@@ -1,6 +1,7 @@
 """Reconcile the P046 HPRep method and its validated Java operations and upstream workflow."""
 import argparse
 import json
+import re
 from collections import Counter
 
 import pycistarget_catalog as previous
@@ -13,7 +14,7 @@ from paper_role_publication import publish_review_views, require, update_outputs
 
 
 ROOT, DATA, META, SUMS, HANDOVER = previous.ROOT, previous.DATA, previous.META, previous.SUMS, previous.HANDOVER
-BASE = "f931d002170ba01849e6e9ab8b575bb96e754410"
+BASE = "602c00004d137b82085f6478a7aba95921fb4b59"
 DIR = "docs/literature/hprep/"
 GUIDE = "literature/hprep/README.md"
 SCOPE, REGISTRY = DIR + "CATALOG-SCOPE.json", DIR + "REGISTRY.json"
@@ -29,41 +30,52 @@ ACTION = ("Supply normalized contacts and one anchor list per library. Use hprep
           "the model or chromosome diagnostic, correct the cause and retry in a fresh output directory.")
 
 
-def totals():
-    t = previous.totals()
-    return dict(t, scoped_families=t["scoped_families"] + 1, native=t["native"] + 1,
-                missing_labels=t["missing_labels"] - 1)
+def totals(prior):
+    return dict(prior, scoped_families=prior["scoped_families"] + 1, native=prior["native"] + 1,
+                missing_labels=prior["missing_labels"] - 1)
 
 
-def handover(before, summary):
+def handover(before, summary, prior, census, registry):
     blocks = before.decode().split("\n\n")
-    require(blocks[2].startswith("**HPRep validation in progress.**"),"Published interim HPRep handover is missing")
-    del blocks[2]
-    for a,b in (("**443 tool families**","**444 tool families**"),("184 native Java families","185 native Java families"),
-                ("136 missing labels","135 missing labels"),("pycistarget/REGISTRY.json","hprep/REGISTRY.json")):
-        require(blocks[1].count(a)==1, "Unexpected base handover")
-        blocks[1] = blocks[1].replace(a,b)
+    interim = [i for i, text in enumerate(blocks) if text.startswith("**HPRep validation in progress.**")]
+    require(len(interim) == 1, "Expected exactly one pending HPRep study notice")
+    del blocks[interim[0]]
+    for old, new in (
+        (f'**{prior["scoped_families"]} tool families**', f'**{census["scoped_families"]} tool families**'),
+        (f'{prior["native"]} native Java families', f'{census["native"]} native Java families'),
+        (f'{prior["missing_labels"]} missing labels', f'{census["missing_labels"]} missing labels'),
+        (registry.removeprefix("docs/literature/"), "hprep/REGISTRY.json")
+    ):
+        require(blocks[1].count(old) == 1, "Unexpected base handover field: " + old)
+        blocks[1] = blocks[1].replace(old, new)
     blocks[2:2] = [summary + " [Study evidence](hprep/README.md)",
                    ACTION + " [Commands and required inputs](hprep/README.md)"]
-    priorities = next(i for i,b in enumerate(blocks) if b.startswith("**Remaining software priorities.**"))
-    blocks[priorities] = (
-        "**Remaining software priorities.** In the Alzheimer’s study P062, the authors used PyWGCNA 2.2.1 "
-        "to identify ten coexpression modules in mouse excitatory neurons. Start with the study’s GEO deposit "
-        "GSE292137, which lists 18 mouse samples with count matrices, and compare the reconstructed modules with "
-        "Extended Data Fig. 5c,d. The source workbook covers panels a, f, j and n. Record the selected cells, "
-        "expression matrix and network settings. The authors link the package tutorial and report no custom analysis "
-        "code. [Methods and figure](https://doi.org/10.1038/s41586-026-10964-z) · "
-        "[Study data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE292137)")
+    for i, block in enumerate(blocks):
+        if block.startswith("**Remaining software priorities.** HPRep (P046)"):
+            blocks[i] = ("**Remaining software priorities.** Use the paper-level review to prioritize the "
+                         "most frequently named numerical workflows. It identifies the exact methods and "
+                         "versions where the authors provide them. [Reviewed workloads](numerical-package-review/README.md)")
     return "\n\n".join(blocks).encode()
 
 
-def transition(commit):
+def read_baseline(base):
+    require(re.fullmatch(r"[0-9a-f]{40}", base), "Supply an immutable catalog commit")
+    before = {p: raw_git(base, p) for p in [*META, SUMS, HANDOVER]}
+    papers, tools, summary, ledger = (json.loads(before[p]) for p in (*META[:3], META[7]))
+    registry = summary["current_effective_registry"]
+    require(re.fullmatch(r"docs/literature/[a-zA-Z0-9_-]+/REGISTRY\.json", registry), "Unexpected registry path")
+    before[registry] = raw_git(base, registry)
+    providers = json.loads(before[registry])
+    prior = validate(papers, tools, summary, ledger, providers)
+    notice = re.search(rb'<body><aside id="([a-z0-9_-]+)"', before[META[8]])
+    require(notice is not None, "Missing previous browser notice")
+    return before, papers, tools, summary, ledger, providers, registry, prior, notice[1].decode()
+
+
+def transition(commit, base):
     from hprep_evidence import verify_evidence
-    before = {p: raw_git(BASE,p) for p in [*META,SUMS,previous.REGISTRY]}
-    # The handover reports measured HPRep milestones between the two catalog admissions.
-    before[HANDOVER] = raw_git(commit, HANDOVER)
-    papers, tools, summary, ledger, providers = (json.loads(before[p]) for p in (*META[:3],META[7],previous.REGISTRY))
-    require(validate(papers,tools,summary,ledger,providers) == previous.totals(), "Previous coverage changed")
+    before, papers, tools, summary, ledger, providers, registry, prior, notice_id = read_baseline(base)
+    old_extension = dict(summary["released_code_extension"])
     verify_fixed_cohort(ROOT, ROOT / DATA, papers)
     proof = verify_evidence(commit)
     paper, = (p for p in papers if p["paper_id"] == "P046")
@@ -96,7 +108,7 @@ def transition(commit):
                 new_scoped_integration_credit=1, new_native_family_credit=1, new_upstream_family_credit=0,
                 full_study_workflows_reproduced=proof["full_study_workflows_reproduced"])
     counts=Counter(t["implementation_status"] for t in tools)
-    census=totals()
+    census=totals(prior)
     summary.update(current_effective_registry=REGISTRY, hprep_scope=SCOPE, implementation_status_counts=dict(counts))
     summary["integration_family_counts"].update(native=census["native"], upstream=census["upstream"],
         scoped=census["scoped_families"], including_existing_adapters=census["scoped_families"]+counts["existing-adapter"])
@@ -104,30 +116,33 @@ def transition(commit):
     require(not any(corrected["provider_fields_corrected"].values())
             and validate(papers,tools,summary,ledger,providers) == census, "New inventory counts differ")
     extension=summary["released_code_extension"]
-    require(extension["combined_distinct_tools"] == 615 and extension["combined_documented_observations"] == 3092,
+    require(extension == old_extension,
             "Released-code census changed")
-    scope=dict(proof, previous_catalog=BASE, counts=census, applied_papers=["P046"], applied_labels=["hprep"],
+    scope=dict(proof, previous_catalog=base, counts=census, applied_papers=["P046"], applied_labels=["hprep"],
                new_observations=0, new_native_family_credit=1, new_upstream_family_credit=0, required_actions=ACTION)
     values=(papers,tools,summary,ledger,providers,scope)
     after={p:encode(v) for p,v in zip([*META[:3],META[7],REGISTRY,SCOPE],values)}
-    after[HANDOVER]=handover(before[HANDOVER],proof["summary"])
-    headline=("250 papers · 615 distinct tool names · 444 validated families (185 native, 259 upstream) · "
-              "3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 135 missing article-text labels")
+    after[HANDOVER]=handover(before[HANDOVER],proof["summary"],prior,census,registry)
+    headline=(f"{census['papers']} papers · {extension['combined_distinct_tools']} distinct tool names · "
+              f"{census['scoped_families']} validated families ({census['native']} native, {census['upstream']} upstream) · "
+              f"{census['observations']:,} article-text uses plus {extension['combined_documented_observations'] - census['observations']} released-code uses · "
+              f"{extension['combined_documented_observations']:,} documented observations · {census['missing_labels']} missing article-text labels")
     roles={"P046":{"use_summary":ROLE, "primary":{"section":source["methods"]["section"],"sha256":source["methods"]["sha256"]}}}
-    notice=("HPRep concordance of human cortex PLAC-seq libraries",headline,proof["summary"],ACTION,GUIDE,NOTICE,previous.NOTICE)
+    notice=("HPRep concordance of human cortex PLAC-seq libraries",headline,proof["summary"],ACTION,GUIDE,NOTICE,notice_id)
     after.update(publish_review_views(before,META,papers,tools,summary,[(tool,roles)],None,notice))
     update_checksums(before,after)
-    return before,after
+    return before,after,census
 
 
 if __name__ == "__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--study",required=True)
+    ap.add_argument("--base", default=BASE, help="Immutable current catalog snapshot before HPRep admission")
     mode=ap.add_mutually_exclusive_group(required=True)
     for s in ("plan","apply","check"):
         mode.add_argument("--"+s,action="store_true")
     opts=ap.parse_args()
-    before,after=transition(opts.study)
+    before,after,census=transition(opts.study,opts.base)
     if not opts.plan:
         update_outputs(ROOT, DATA, SUMS, before, after, opts.apply)
-    print(json.dumps(dict(scientific_commit=opts.study,counts=totals(),paths=sorted(after))))
+    print(json.dumps(dict(scientific_commit=opts.study,counts=census,paths=sorted(after))))
