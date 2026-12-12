@@ -1,0 +1,1225 @@
+{
+  "study_doi": "10.1038/s41586-025-09890-3",
+  "source_reconstruction": "Five available HFF expression libraries, GENCODE v29 nonoverlapping exon lengths and author gene-to-domain region assignments. Group I and II use the upper and lower genome-wide SAF quartiles among reconstructed high-expression genes.",
+  "interpretation": "Descriptive local composition of refitted embeddings. SAF and the speckle-distance input measure related features. The authors\u2019 per-locus embedding coordinates, expression ranks and plotted gene memberships were unavailable for direct figure-level replication.",
+  "figures": {
+    "Fig4f": "Neighbors are restricted to the distinct high-expression group I/II loci. Each query gene has unit weight in the gene-weighted estimate; co-located genes have the same neighbor list. The housekeeping subset uses the full labeled neighbor set.",
+    "ED6m": "All 13,896 deposited domain regions are candidate neighbors. Query high/low expression is weighted by mapped gene count; each region without an author-listed gene has unit weight. A neighbor counts once per category present. High- and low-expression genes may share a region; an unlisted gene field describes the deposited source table."
+  },
+  "baseline": "Expected category fraction in a uniformly drawn different candidate locus, averaged with the same query weights. The query locus and all genes there are excluded from every neighbor list. This background is descriptive and makes no spatial independence assumption.",
+  "fit_sensitivity": "Genome-wide fits and domain refits are scored on the identical labeled domain loci. Only the observations used to fit the coordinates differ.",
+  "neighbors": [
+    10,
+    30,
+    80
+  ],
+  "exhaustive_neighbor_checks_per_fit_and_candidate_universe": 17,
+  "distance": "Euclidean in two embedding dimensions",
+  "ties": "Earlier eligible source row wins an equal-distance tie.",
+  "software": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "script_sha256": "ac55f01f3088a2e02502003fc3be4ddba5a629b882f0a48ea45ff013bf430518"
+  },
+  "inputs_sha256": {
+    "HFFc6-loci.tsv": "9ece1f54c1bc6d73f18fdfc6b81bb59e5d2c9637ac2ec6b0b79734561be17938",
+    "HFFc6-reconstructed-classes.tsv": "54a15b0415f5a04a06ba590eb958d2549c6d566a5bdead7470c0777fa580b137",
+    "HFFc6-reconstructed-expression.tsv": "30b5a87dc69d5bd79ed93f2b1553ab55494d2c874cb37f39de6f6bbea4953689",
+    "HFFc6-author-unlabelled-gene-regions.tsv": "9a920705af1f47374dda9034c6b1e54d23c2ffc71e27e5b38efcdf58aa9b11fc",
+    "P003-STUDY-GENE-COMPARISON.json": "f3ad64fa55b6c369bbe8221b449e13468d65de2876a8499721eef37203bdf304"
+  },
+  "groups": {
+    "I": {
+      "genes": 3866,
+      "housekeeping": 1355,
+      "distinct_loci": 1957,
+      "printed_genes": 2275,
+      "printed_housekeeping": 846
+    },
+    "II": {
+      "genes": 182,
+      "housekeeping": 57,
+      "distinct_loci": 161,
+      "printed_genes": 659,
+      "printed_housekeeping": 123
+    }
+  },
+  "expression": {
+    "high_genes": 5529,
+    "low_genes": 3432,
+    "high_loci": 3288,
+    "low_loci": 2739,
+    "loci_with_high_and_low": 1031,
+    "regions_without_author_listed_gene": 5327
+  },
+  "fits": {
+    "genome-original-1.1.3": {
+      "embedding_sha256": "74c8bb5f94431f51951487b5654852986ede2a92f459ba7cb920a05de591f992",
+      "fitted_loci": 15453,
+      "fig4f": {
+        "labeled_loci": 2118,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "groups": {
+          "I": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9980600103466115,
+                "30": 0.9941024314536989,
+                "80": 0.9952049922400413
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.9239489844119038,
+              "local_fraction": {
+                "10": 0.9973428717424629,
+                "30": 0.9937830011923011,
+                "80": 0.9949029126213591
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9984501845018451,
+                "30": 0.9953013530135301,
+                "80": 0.9961900369003691
+              }
+            }
+          },
+          "II": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9615384615384617,
+                "30": 0.9406593406593406,
+                "80": 0.8953296703296703
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.07557864903164856,
+              "local_fraction": {
+                "10": 0.9590062111801243,
+                "30": 0.936231884057971,
+                "80": 0.890139751552795
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9736842105263157,
+                "30": 0.9444444444444445,
+                "80": 0.9017543859649124
+              }
+            }
+          }
+        }
+      },
+      "ed6m": {
+        "domain_loci": 13896,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "query_category_to_neighbor_category": {
+          "high_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23655991363799928,
+              "local_fraction": {
+                "10": 0.5201302224633749,
+                "30": 0.5186833062036535,
+                "80": 0.5125180864532465
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.197094478646433,
+              "local_fraction": {
+                "10": 0.3129318140712606,
+                "30": 0.3087297281003195,
+                "80": 0.3054666304937602
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38337531486146104,
+              "local_fraction": {
+                "10": 0.1485621269669018,
+                "30": 0.1506119250015072,
+                "80": 0.15326686561765235
+              }
+            }
+          },
+          "low_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23660239844118935,
+              "local_fraction": {
+                "10": 0.35830419580419576,
+                "30": 0.3551670551670552,
+                "80": 0.3504152097902098
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19704929830874415,
+              "local_fraction": {
+                "10": 0.25842074592074593,
+                "30": 0.25656565656565655,
+                "80": 0.2541666666666667
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.383375314861461,
+              "local_fraction": {
+                "10": 0.2561480186480186,
+                "30": 0.26047008547008543,
+                "80": 0.26425917832167833
+              }
+            }
+          },
+          "without_author_listed_gene": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23663188197193236,
+              "local_fraction": {
+                "10": 0.11349727801764596,
+                "30": 0.11509292284587949,
+                "80": 0.11649145860709592
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19712126664267723,
+              "local_fraction": {
+                "10": 0.14081096301858456,
+                "30": 0.14266316250547523,
+                "80": 0.1430964895813779
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38330334652752784,
+              "local_fraction": {
+                "10": 0.5280458043927164,
+                "30": 0.526149802890933,
+                "80": 0.522805988361179
+              }
+            }
+          }
+        }
+      }
+    },
+    "genome-original-1.3.2": {
+      "embedding_sha256": "cab3bda43daab0b08ffeab6f9498d365162b6185bf9a2883b28d32e0153cdaf4",
+      "fitted_loci": 15453,
+      "fig4f": {
+        "labeled_loci": 2118,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "groups": {
+          "I": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9980082772891878,
+                "30": 0.9971115709605106,
+                "80": 0.996792550439731
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.9239489844119038,
+              "local_fraction": {
+                "10": 0.9972917731221256,
+                "30": 0.9963549650826095,
+                "80": 0.9962187020950434
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9985239852398524,
+                "30": 0.9977613776137761,
+                "80": 0.9975184501845017
+              }
+            }
+          },
+          "II": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9631868131868132,
+                "30": 0.943956043956044,
+                "80": 0.8975274725274724
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.07557864903164856,
+              "local_fraction": {
+                "10": 0.960248447204969,
+                "30": 0.9401656314699793,
+                "80": 0.8925465838509316
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9736842105263157,
+                "30": 0.9514619883040936,
+                "80": 0.9074561403508772
+              }
+            }
+          }
+        }
+      },
+      "ed6m": {
+        "domain_loci": 13896,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "query_category_to_neighbor_category": {
+          "high_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23655991363799928,
+              "local_fraction": {
+                "10": 0.5422318683306203,
+                "30": 0.5383613673358654,
+                "80": 0.5340861819497196
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.197094478646433,
+              "local_fraction": {
+                "10": 0.3192078133478025,
+                "30": 0.31970820522095617,
+                "80": 0.31743986254295536
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38337531486146104,
+              "local_fraction": {
+                "10": 0.13760173629951167,
+                "30": 0.1373485259540604,
+                "80": 0.1391164767589076
+              }
+            }
+          },
+          "low_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23660239844118935,
+              "local_fraction": {
+                "10": 0.36745337995338,
+                "30": 0.3661713286713287,
+                "80": 0.3626311188811189
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19704929830874415,
+              "local_fraction": {
+                "10": 0.2620337995337995,
+                "30": 0.2598096348096348,
+                "80": 0.2588578088578089
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.383375314861461,
+              "local_fraction": {
+                "10": 0.2530885780885781,
+                "30": 0.2552350427350427,
+                "80": 0.25503350815850817
+              }
+            }
+          },
+          "without_author_listed_gene": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23663188197193236,
+              "local_fraction": {
+                "10": 0.10876666040923598,
+                "30": 0.10958638383079908,
+                "80": 0.11172798948751642
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19712126664267723,
+              "local_fraction": {
+                "10": 0.13707527689130844,
+                "30": 0.13872723859583255,
+                "80": 0.1385911394781303
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38330334652752784,
+              "local_fraction": {
+                "10": 0.5363056129153368,
+                "30": 0.5335460859770977,
+                "80": 0.5279707152243289
+              }
+            }
+          }
+        }
+      }
+    },
+    "genome-original-1.7.1": {
+      "embedding_sha256": "2964a9f2118aeced158607f9bd5fc4387c62d8166420668e34b6df1ad971cd03",
+      "fitted_loci": 15453,
+      "fig4f": {
+        "labeled_loci": 2118,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "groups": {
+          "I": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9980082772891878,
+                "30": 0.9971115709605106,
+                "80": 0.996792550439731
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.9239489844119038,
+              "local_fraction": {
+                "10": 0.9972917731221256,
+                "30": 0.9963549650826095,
+                "80": 0.9962187020950434
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9985239852398524,
+                "30": 0.9977613776137761,
+                "80": 0.9975184501845017
+              }
+            }
+          },
+          "II": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9631868131868132,
+                "30": 0.943956043956044,
+                "80": 0.8975274725274724
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.07557864903164856,
+              "local_fraction": {
+                "10": 0.960248447204969,
+                "30": 0.9401656314699793,
+                "80": 0.8925465838509316
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9736842105263157,
+                "30": 0.9514619883040936,
+                "80": 0.9074561403508772
+              }
+            }
+          }
+        }
+      },
+      "ed6m": {
+        "domain_loci": 13896,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "query_category_to_neighbor_category": {
+          "high_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23655991363799928,
+              "local_fraction": {
+                "10": 0.5420148308916621,
+                "30": 0.5383613673358654,
+                "80": 0.5341879182492314
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.197094478646433,
+              "local_fraction": {
+                "10": 0.31926207270754203,
+                "30": 0.31963585940797007,
+                "80": 0.317455688189546
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38337531486146104,
+              "local_fraction": {
+                "10": 0.13776451437873033,
+                "30": 0.13722794959908363,
+                "80": 0.13906899981913548
+              }
+            }
+          },
+          "low_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23660239844118935,
+              "local_fraction": {
+                "10": 0.3673076923076923,
+                "30": 0.3661421911421912,
+                "80": 0.36269667832167835
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19704929830874415,
+              "local_fraction": {
+                "10": 0.2617424242424242,
+                "30": 0.25978049728049724,
+                "80": 0.25885780885780885
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.383375314861461,
+              "local_fraction": {
+                "10": 0.2532634032634033,
+                "30": 0.2552836052836053,
+                "80": 0.2550444347319347
+              }
+            }
+          },
+          "without_author_listed_gene": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23663188197193236,
+              "local_fraction": {
+                "10": 0.10884174957762342,
+                "30": 0.10961141355359491,
+                "80": 0.11176084099868594
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19712126664267723,
+              "local_fraction": {
+                "10": 0.13688755397033978,
+                "30": 0.13865840685814404,
+                "80": 0.13858175333208186
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38330334652752784,
+              "local_fraction": {
+                "10": 0.5363807020837245,
+                "30": 0.533508541392904,
+                "80": 0.5280059132720105
+              }
+            }
+          }
+        }
+      }
+    },
+    "genome-java-1.1.3": {
+      "embedding_sha256": "fcbcf4287a8436489d0aab554ccff61abd909196a635033b55f2c7b3fd6ea295",
+      "fitted_loci": 15453,
+      "fig4f": {
+        "labeled_loci": 2118,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "groups": {
+          "I": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9980600103466115,
+                "30": 0.9940075875150888,
+                "80": 0.9952049922400413
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.9239489844119038,
+              "local_fraction": {
+                "10": 0.9973428717424629,
+                "30": 0.9937148696985182,
+                "80": 0.9949029126213591
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9984501845018451,
+                "30": 0.9953013530135301,
+                "80": 0.9961900369003691
+              }
+            }
+          },
+          "II": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9615384615384617,
+                "30": 0.9406593406593406,
+                "80": 0.8953296703296703
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.07557864903164856,
+              "local_fraction": {
+                "10": 0.9590062111801243,
+                "30": 0.936231884057971,
+                "80": 0.890139751552795
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9736842105263157,
+                "30": 0.9444444444444445,
+                "80": 0.9017543859649124
+              }
+            }
+          }
+        }
+      },
+      "ed6m": {
+        "domain_loci": 13896,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "query_category_to_neighbor_category": {
+          "high_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23655991363799928,
+              "local_fraction": {
+                "10": 0.5191716404413095,
+                "30": 0.5183517212274672,
+                "80": 0.5125926930728885
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.197094478646433,
+              "local_fraction": {
+                "10": 0.3124615662868511,
+                "30": 0.30859709410984504,
+                "80": 0.3057447097124254
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38337531486146104,
+              "local_fraction": {
+                "10": 0.14877916440586,
+                "30": 0.15038885874480015,
+                "80": 0.15314252125158256
+              }
+            }
+          },
+          "low_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23660239844118935,
+              "local_fraction": {
+                "10": 0.3583041958041958,
+                "30": 0.3550407925407925,
+                "80": 0.3504844114219114
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19704929830874415,
+              "local_fraction": {
+                "10": 0.25824592074592073,
+                "30": 0.2571969696969697,
+                "80": 0.25420308857808854
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.383375314861461,
+              "local_fraction": {
+                "10": 0.2558857808857809,
+                "30": 0.2603923853923854,
+                "80": 0.26410984848484853
+              }
+            }
+          },
+          "without_author_listed_gene": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23663188197193236,
+              "local_fraction": {
+                "10": 0.11353482260183968,
+                "30": 0.11507415055378262,
+                "80": 0.1164515674863901
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19712126664267723,
+              "local_fraction": {
+                "10": 0.14058569551342218,
+                "30": 0.14255052875289403,
+                "80": 0.14305659846067204
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38330334652752784,
+              "local_fraction": {
+                "10": 0.5280082598085226,
+                "30": 0.5263124960891059,
+                "80": 0.5227543645579126
+              }
+            }
+          }
+        }
+      }
+    },
+    "genome-java-1.3.2": {
+      "embedding_sha256": "be5be584e226e54fd0f7b91f53b7ceede375f2591219a061b2cbaaf59c3ff0cc",
+      "fitted_loci": 15453,
+      "fig4f": {
+        "labeled_loci": 2118,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "groups": {
+          "I": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9980082772891878,
+                "30": 0.9971115709605106,
+                "80": 0.996792550439731
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.9239489844119038,
+              "local_fraction": {
+                "10": 0.9972917731221256,
+                "30": 0.9963549650826095,
+                "80": 0.9962187020950434
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9985239852398524,
+                "30": 0.9977613776137761,
+                "80": 0.9975184501845017
+              }
+            }
+          },
+          "II": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9631868131868132,
+                "30": 0.943956043956044,
+                "80": 0.8975274725274724
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.07557864903164856,
+              "local_fraction": {
+                "10": 0.960248447204969,
+                "30": 0.9401656314699793,
+                "80": 0.8925465838509316
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9736842105263157,
+                "30": 0.9514619883040936,
+                "80": 0.9074561403508772
+              }
+            }
+          }
+        }
+      },
+      "ed6m": {
+        "domain_loci": 13896,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "query_category_to_neighbor_category": {
+          "high_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23655991363799928,
+              "local_fraction": {
+                "10": 0.5422680412371134,
+                "30": 0.5383493097003679,
+                "80": 0.5340613130765057
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.197094478646433,
+              "local_fraction": {
+                "10": 0.3192439862542955,
+                "30": 0.3197564357629469,
+                "80": 0.31747151383613675
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38337531486146104,
+              "local_fraction": {
+                "10": 0.1375293904865256,
+                "30": 0.13724603605233016,
+                "80": 0.13909839030566107
+              }
+            }
+          },
+          "low_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23660239844118935,
+              "local_fraction": {
+                "10": 0.36727855477855476,
+                "30": 0.3661227661227661,
+                "80": 0.3626238344988345
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19704929830874415,
+              "local_fraction": {
+                "10": 0.26212121212121214,
+                "30": 0.25992618492618497,
+                "80": 0.25886873543123545
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.383375314861461,
+              "local_fraction": {
+                "10": 0.25314685314685315,
+                "30": 0.25524475524475526,
+                "80": 0.2550590034965035
+              }
+            }
+          },
+          "without_author_listed_gene": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23663188197193236,
+              "local_fraction": {
+                "10": 0.10874788811713912,
+                "30": 0.10958638383079908,
+                "80": 0.11174441524310119
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19712126664267723,
+              "local_fraction": {
+                "10": 0.13698141543082412,
+                "30": 0.13867717915024091,
+                "80": 0.1385653275764971
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38330334652752784,
+              "local_fraction": {
+                "10": 0.5362305237469495,
+                "30": 0.5335523434077967,
+                "80": 0.5280199924910831
+              }
+            }
+          }
+        }
+      }
+    },
+    "genome-java-1.7.1": {
+      "embedding_sha256": "28abdc1fe387df8b21aa49f75434a5c5c9d61b58d4550cf80b8dc3bbe8a58734",
+      "fitted_loci": 15453,
+      "fig4f": {
+        "labeled_loci": 2118,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "groups": {
+          "I": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9980082772891878,
+                "30": 0.9971115709605106,
+                "80": 0.996799017071909
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.9239489844119038,
+              "local_fraction": {
+                "10": 0.9972917731221256,
+                "30": 0.9963549650826095,
+                "80": 0.9962250894225856
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9985239852398524,
+                "30": 0.9977613776137761,
+                "80": 0.9975184501845017
+              }
+            }
+          },
+          "II": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9631868131868132,
+                "30": 0.943956043956044,
+                "80": 0.8975274725274724
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.07557864903164856,
+              "local_fraction": {
+                "10": 0.960248447204969,
+                "30": 0.9401656314699793,
+                "80": 0.8925465838509316
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9736842105263157,
+                "30": 0.9514619883040936,
+                "80": 0.9074561403508772
+              }
+            }
+          }
+        }
+      },
+      "ed6m": {
+        "domain_loci": 13896,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "query_category_to_neighbor_category": {
+          "high_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23655991363799928,
+              "local_fraction": {
+                "10": 0.5422680412371134,
+                "30": 0.53833725206487,
+                "80": 0.5341698317959848
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.197094478646433,
+              "local_fraction": {
+                "10": 0.3189907759088443,
+                "30": 0.3198227527581841,
+                "80": 0.3174398625429553
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38337531486146104,
+              "local_fraction": {
+                "10": 0.13769216856574426,
+                "30": 0.13716766142159525,
+                "80": 0.1390938686923494
+              }
+            }
+          },
+          "low_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23660239844118935,
+              "local_fraction": {
+                "10": 0.36727855477855476,
+                "30": 0.3660644910644911,
+                "80": 0.36272581585081587
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19704929830874415,
+              "local_fraction": {
+                "10": 0.2617715617715618,
+                "30": 0.25975135975135977,
+                "80": 0.2588323135198135
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.383375314861461,
+              "local_fraction": {
+                "10": 0.25335081585081587,
+                "30": 0.25526418026418024,
+                "80": 0.2549898018648019
+              }
+            }
+          },
+          "without_author_listed_gene": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23663188197193236,
+              "local_fraction": {
+                "10": 0.10889806645391403,
+                "30": 0.10958638383079908,
+                "80": 0.11173268256054066
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19712126664267723,
+              "local_fraction": {
+                "10": 0.13686878167824293,
+                "30": 0.13862711970464928,
+                "80": 0.13857940679556974
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38330334652752784,
+              "local_fraction": {
+                "10": 0.536305612915337,
+                "30": 0.5335961454226894,
+                "80": 0.5280528440022527
+              }
+            }
+          }
+        }
+      }
+    },
+    "domain-original-1.7.1": {
+      "embedding_sha256": "59329b688b44e65e6adf072bae02d2cb4d81d233a38a86cd7b4aa58603c86001",
+      "fitted_loci": 13896,
+      "fig4f": {
+        "labeled_loci": 2118,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "groups": {
+          "I": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9974909467149508,
+                "30": 0.9975081910674255,
+                "80": 0.997817511639938
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.9239489844119038,
+              "local_fraction": {
+                "10": 0.9964741951967296,
+                "30": 0.9966445239311872,
+                "80": 0.9970107307102709
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9980811808118082,
+                "30": 0.9980319803198033,
+                "80": 0.9982933579335793
+              }
+            }
+          },
+          "II": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9527472527472526,
+                "30": 0.9326007326007327,
+                "80": 0.8828983516483516
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.07557864903164856,
+              "local_fraction": {
+                "10": 0.9496894409937887,
+                "30": 0.9296066252587991,
+                "80": 0.8784161490683231
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9649122807017544,
+                "30": 0.9432748538011696,
+                "80": 0.8912280701754386
+              }
+            }
+          }
+        }
+      },
+      "ed6m": {
+        "domain_loci": 13896,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "query_category_to_neighbor_category": {
+          "high_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23655991363799928,
+              "local_fraction": {
+                "10": 0.5402242720202568,
+                "30": 0.5345993850605897,
+                "80": 0.5315405136552722
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.197094478646433,
+              "local_fraction": {
+                "10": 0.31678422861276906,
+                "30": 0.31869536383915115,
+                "80": 0.3166711882799783
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38337531486146104,
+              "local_fraction": {
+                "10": 0.13944655453065655,
+                "30": 0.1384819436908422,
+                "80": 0.14128232953517814
+              }
+            }
+          },
+          "low_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23660239844118935,
+              "local_fraction": {
+                "10": 0.36716200466200466,
+                "30": 0.36283022533022535,
+                "80": 0.3616732226107226
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19704929830874415,
+              "local_fraction": {
+                "10": 0.2639277389277389,
+                "30": 0.2637917637917638,
+                "80": 0.25969187062937066
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.383375314861461,
+              "local_fraction": {
+                "10": 0.25387529137529136,
+                "30": 0.2546134421134421,
+                "80": 0.25735358391608393
+              }
+            }
+          },
+          "without_author_listed_gene": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23663188197193236,
+              "local_fraction": {
+                "10": 0.10970527501407924,
+                "30": 0.11061885989612665,
+                "80": 0.11286371315937677
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19712126664267723,
+              "local_fraction": {
+                "10": 0.137413178149052,
+                "30": 0.14014141793379636,
+                "80": 0.13938426881922283
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38330334652752784,
+              "local_fraction": {
+                "10": 0.5315186784306364,
+                "30": 0.5287028346161067,
+                "80": 0.5263703773230712
+              }
+            }
+          }
+        }
+      }
+    },
+    "domain-java-1.7.1": {
+      "embedding_sha256": "5e4e64564097479e0496f72801b9e5c92e31b81cfb2709d8ebf4d2a39483f17a",
+      "fitted_loci": 13896,
+      "fig4f": {
+        "labeled_loci": 2118,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "groups": {
+          "I": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9974909467149508,
+                "30": 0.9975081910674255,
+                "80": 0.997817511639938
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.9239489844119038,
+              "local_fraction": {
+                "10": 0.9964741951967296,
+                "30": 0.9966445239311872,
+                "80": 0.9970107307102709
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.9239489844119037,
+              "local_fraction": {
+                "10": 0.9980811808118082,
+                "30": 0.9980319803198033,
+                "80": 0.9982933579335793
+              }
+            }
+          },
+          "II": {
+            "gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9527472527472526,
+                "30": 0.9326007326007327,
+                "80": 0.8828296703296704
+              }
+            },
+            "locus_weighted": {
+              "other_loci_prevalence": 0.07557864903164856,
+              "local_fraction": {
+                "10": 0.9496894409937887,
+                "30": 0.9296066252587991,
+                "80": 0.8783385093167702
+              }
+            },
+            "housekeeping_gene_weighted": {
+              "other_loci_prevalence": 0.07557864903164854,
+              "local_fraction": {
+                "10": 0.9649122807017544,
+                "30": 0.9432748538011696,
+                "80": 0.8912280701754386
+              }
+            }
+          }
+        }
+      },
+      "ed6m": {
+        "domain_loci": 13896,
+        "neighborhoods_requiring_expanded_80th_distance_search": 0,
+        "query_category_to_neighbor_category": {
+          "high_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23655991363799928,
+              "local_fraction": {
+                "10": 0.5402061855670104,
+                "30": 0.5346114426960873,
+                "80": 0.5314478205823838
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.197094478646433,
+              "local_fraction": {
+                "10": 0.31627780792186655,
+                "30": 0.3186772773859046,
+                "80": 0.3166734490866341
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38337531486146104,
+              "local_fraction": {
+                "10": 0.1393199493579309,
+                "30": 0.13851208777958643,
+                "80": 0.14131398082835955
+              }
+            }
+          },
+          "low_expression": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23660239844118935,
+              "local_fraction": {
+                "10": 0.36713286713286714,
+                "30": 0.3628205128205128,
+                "80": 0.3616659382284383
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19704929830874415,
+              "local_fraction": {
+                "10": 0.2639277389277389,
+                "30": 0.26373348873348873,
+                "80": 0.2597355769230769
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.383375314861461,
+              "local_fraction": {
+                "10": 0.25375874125874126,
+                "30": 0.2546717171717171,
+                "80": 0.25736451048951053
+              }
+            }
+          },
+          "without_author_listed_gene": {
+            "high_expression": {
+              "other_loci_prevalence": 0.23663188197193236,
+              "local_fraction": {
+                "10": 0.10964895813778863,
+                "30": 0.11060008760402978,
+                "80": 0.1128730993054252
+              }
+            },
+            "low_expression": {
+              "other_loci_prevalence": 0.19712126664267723,
+              "local_fraction": {
+                "10": 0.13733808898066455,
+                "30": 0.1401101307803016,
+                "80": 0.1393748826731744
+              }
+            },
+            "without_author_listed_gene": {
+              "other_loci_prevalence": 0.38330334652752784,
+              "local_fraction": {
+                "10": 0.5314999061385396,
+                "30": 0.528790438645892,
+                "80": 0.52634691195795
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

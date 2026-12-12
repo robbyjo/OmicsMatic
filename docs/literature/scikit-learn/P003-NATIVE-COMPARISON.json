@@ -1,0 +1,471 @@
+{
+  "paper": "P003",
+  "jar_sha256": "bbef00dc3a73628edec26d76e6c106c5558eaae28326ccd35c5ef0da357017d0",
+  "reference": "Independent scikit-learn refits on released HFFc6 region data. Published individual coordinates are unavailable.",
+  "geometry": "Each of 512 uniformly sampled query regions is compared against the full applicable matrix, with exact ranks. Domain comparisons restrict the whole-genome fits to the same 13,896 labelled intervals before calculating ranks.",
+  "fit_status": [
+    {
+      "label": "native-1.7.1",
+      "exit": 0,
+      "elapsed_seconds": 51.14110589027405
+    },
+    {
+      "label": "native-1.1.3",
+      "exit": 0,
+      "elapsed_seconds": 78.92224192619324
+    },
+    {
+      "label": "native-1.3.2",
+      "exit": 0,
+      "elapsed_seconds": 55.17137789726257
+    },
+    {
+      "label": "domain-java",
+      "exit": 0,
+      "elapsed_seconds": 79.41758131980896
+    },
+    {
+      "label": "domain-original",
+      "exit": 0,
+      "elapsed_seconds": 125.30321907997131
+    }
+  ],
+  "terminal": {
+    "native-1.7.1": {
+      "n_samples": "15453",
+      "n_features": "6",
+      "kl_divergence": "2.485393762588501",
+      "n_iter": "299",
+      "learning_rate": "321.9375"
+    },
+    "native-1.1.3": {
+      "n_samples": "15453",
+      "n_features": "6",
+      "kl_divergence": "2.67484188079834",
+      "n_iter": "299",
+      "learning_rate": "200.0"
+    },
+    "native-1.3.2": {
+      "n_samples": "15453",
+      "n_features": "6",
+      "kl_divergence": "2.4854018688201904",
+      "n_iter": "299",
+      "learning_rate": "321.9375"
+    },
+    "domain-java": {
+      "n_samples": "13896",
+      "n_features": "6",
+      "kl_divergence": "2.4646146297454834",
+      "n_iter": "299",
+      "learning_rate": "289.5"
+    },
+    "domain-original": {
+      "n_samples": "13896",
+      "n_features": "6",
+      "kl_divergence": "2.464616298675537",
+      "n_iter": "299",
+      "learning_rate": "289.5"
+    }
+  },
+  "all_loci": {
+    "loci": 15453,
+    "features": [
+      "RAD",
+      "LAF",
+      "TransAB",
+      "RG",
+      "SpD",
+      "ICP"
+    ],
+    "matrix_sha256": "9b2de22db5ec3ec970d6e46ac74a6c786b0481ba5308b5a4057eb6fbb93d443a",
+    "anchor_count": 512,
+    "anchor_rng": "NumPy default_rng PCG64, seed 123",
+    "anchor_index_sha256": "0263ba4f1dae7f0b704560bb0c5a90db7b3c869bf59a126be9c2a3fc41f9964d",
+    "distance_pairs": 50000,
+    "tie_order": "source row",
+    "fits": {
+      "Java 1.1.3": {
+        "embedding_sha256": "fcbcf4287a8436489d0aab554ccff61abd909196a635033b55f2c7b3fd6ea295",
+        "input_geometry": {
+          "10": {
+            "mean_neighbor_recall": 0.21113281250000004,
+            "mean_trustworthiness": 0.9624663081983805
+          },
+          "30": {
+            "mean_neighbor_recall": 0.2895833333333333,
+            "mean_trustworthiness": 0.9636122618516414
+          },
+          "80": {
+            "mean_neighbor_recall": 0.37619628906249997,
+            "mean_trustworthiness": 0.9623014758147521
+          }
+        }
+      },
+      "scikit-learn 1.1.3": {
+        "embedding_sha256": "74c8bb5f94431f51951487b5654852986ede2a92f459ba7cb920a05de591f992",
+        "input_geometry": {
+          "10": {
+            "mean_neighbor_recall": 0.21132812500000003,
+            "mean_trustworthiness": 0.9625689397773279
+          },
+          "30": {
+            "mean_neighbor_recall": 0.28912760416666666,
+            "mean_trustworthiness": 0.9636220607523392
+          },
+          "80": {
+            "mean_neighbor_recall": 0.3762939453125,
+            "mean_trustworthiness": 0.9623153671097953
+          }
+        }
+      },
+      "Java 1.3.2": {
+        "embedding_sha256": "be5be584e226e54fd0f7b91f53b7ceede375f2591219a061b2cbaaf59c3ff0cc",
+        "input_geometry": {
+          "10": {
+            "mean_neighbor_recall": 0.24453125000000003,
+            "mean_trustworthiness": 0.9716672191295547
+          },
+          "30": {
+            "mean_neighbor_recall": 0.3267578125,
+            "mean_trustworthiness": 0.970886147675645
+          },
+          "80": {
+            "mean_neighbor_recall": 0.4128662109375,
+            "mean_trustworthiness": 0.9688708386622574
+          }
+        }
+      },
+      "scikit-learn 1.3.2": {
+        "embedding_sha256": "cab3bda43daab0b08ffeab6f9498d365162b6185bf9a2883b28d32e0153cdaf4",
+        "input_geometry": {
+          "10": {
+            "mean_neighbor_recall": 0.24453125000000003,
+            "mean_trustworthiness": 0.9716373608299596
+          },
+          "30": {
+            "mean_neighbor_recall": 0.3268229166666667,
+            "mean_trustworthiness": 0.9708567171696685
+          },
+          "80": {
+            "mean_neighbor_recall": 0.412939453125,
+            "mean_trustworthiness": 0.9688639519301321
+          }
+        }
+      },
+      "Java 1.7.1": {
+        "embedding_sha256": "28abdc1fe387df8b21aa49f75434a5c5c9d61b58d4550cf80b8dc3bbe8a58734",
+        "input_geometry": {
+          "10": {
+            "mean_neighbor_recall": 0.24472656250000002,
+            "mean_trustworthiness": 0.9716842484817814
+          },
+          "30": {
+            "mean_neighbor_recall": 0.32688802083333335,
+            "mean_trustworthiness": 0.9708907323273297
+          },
+          "80": {
+            "mean_neighbor_recall": 0.4130859375,
+            "mean_trustworthiness": 0.968866658853742
+          }
+        }
+      },
+      "scikit-learn 1.7.1": {
+        "embedding_sha256": "2964a9f2118aeced158607f9bd5fc4387c62d8166420668e34b6df1ad971cd03",
+        "input_geometry": {
+          "10": {
+            "mean_neighbor_recall": 0.244140625,
+            "mean_trustworthiness": 0.9715971659919029
+          },
+          "30": {
+            "mean_neighbor_recall": 0.3270833333333333,
+            "mean_trustworthiness": 0.9709331181716155
+          },
+          "80": {
+            "mean_neighbor_recall": 0.41301269531250007,
+            "mean_trustworthiness": 0.9688792126100603
+          }
+        }
+      }
+    },
+    "pairwise": {
+      "Java 1.1.3 vs scikit-learn 1.1.3": {
+        "neighbor_overlap": {
+          "10": 0.984765625,
+          "30": 0.9926432291666667,
+          "80": 0.995458984375
+        },
+        "procrustes_disparity": 3.508036262034331e-06,
+        "pair_distance_spearman": 0.9999964695261746
+      },
+      "Java 1.1.3 vs Java 1.3.2": {
+        "neighbor_overlap": {
+          "10": 0.5087890625,
+          "30": 0.6123697916666667,
+          "80": 0.6902099609375
+        },
+        "procrustes_disparity": 0.3238931084770722,
+        "pair_distance_spearman": 0.8892784468457062
+      },
+      "Java 1.1.3 vs scikit-learn 1.3.2": {
+        "neighbor_overlap": {
+          "10": 0.5087890625,
+          "30": 0.6124348958333334,
+          "80": 0.6902832031249999
+        },
+        "procrustes_disparity": 0.3238844990726414,
+        "pair_distance_spearman": 0.8892777546914659
+      },
+      "Java 1.1.3 vs Java 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.5080078125,
+          "30": 0.6123697916666667,
+          "80": 0.68994140625
+        },
+        "procrustes_disparity": 0.32388522967466926,
+        "pair_distance_spearman": 0.8892744225382806
+      },
+      "Java 1.1.3 vs scikit-learn 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.5083984374999999,
+          "30": 0.6123697916666667,
+          "80": 0.6900146484375
+        },
+        "procrustes_disparity": 0.32386203251997425,
+        "pair_distance_spearman": 0.889278005272106
+      },
+      "scikit-learn 1.1.3 vs Java 1.3.2": {
+        "neighbor_overlap": {
+          "10": 0.508984375,
+          "30": 0.6126302083333333,
+          "80": 0.6906982421875
+        },
+        "procrustes_disparity": 0.323624674610979,
+        "pair_distance_spearman": 0.8893564289604574
+      },
+      "scikit-learn 1.1.3 vs scikit-learn 1.3.2": {
+        "neighbor_overlap": {
+          "10": 0.508984375,
+          "30": 0.6126953125,
+          "80": 0.690771484375
+        },
+        "procrustes_disparity": 0.3236160014751409,
+        "pair_distance_spearman": 0.8893557326512411
+      },
+      "scikit-learn 1.1.3 vs Java 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.508203125,
+          "30": 0.6126302083333333,
+          "80": 0.6904052734375
+        },
+        "procrustes_disparity": 0.3236167221943771,
+        "pair_distance_spearman": 0.8893523702691919
+      },
+      "scikit-learn 1.1.3 vs scikit-learn 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.50859375,
+          "30": 0.6126302083333333,
+          "80": 0.690478515625
+        },
+        "procrustes_disparity": 0.32359348467004023,
+        "pair_distance_spearman": 0.8893559659289372
+      },
+      "Java 1.3.2 vs scikit-learn 1.3.2": {
+        "neighbor_overlap": {
+          "10": 0.998828125,
+          "30": 0.9995442708333333,
+          "80": 0.999267578125
+        },
+        "procrustes_disparity": 3.5393342145972895e-08,
+        "pair_distance_spearman": 0.9999999684093759
+      },
+      "Java 1.3.2 vs Java 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.996484375,
+          "30": 0.9972005208333334,
+          "80": 0.9981933593750001
+        },
+        "procrustes_disparity": 1.0369475589300237e-07,
+        "pair_distance_spearman": 0.9999999002427519
+      },
+      "Java 1.3.2 vs scikit-learn 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.994921875,
+          "30": 0.9969401041666667,
+          "80": 0.9980224609375
+        },
+        "procrustes_disparity": 1.839961574212623e-07,
+        "pair_distance_spearman": 0.999999828754528
+      },
+      "scikit-learn 1.3.2 vs Java 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.9976562499999999,
+          "30": 0.9973958333333334,
+          "80": 0.9982421875
+        },
+        "procrustes_disparity": 7.902484022714873e-08,
+        "pair_distance_spearman": 0.999999912716416
+      },
+      "scikit-learn 1.3.2 vs scikit-learn 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.9953125,
+          "30": 0.9973958333333333,
+          "80": 0.998095703125
+        },
+        "procrustes_disparity": 1.538856621019491e-07,
+        "pair_distance_spearman": 0.9999998431252479
+      },
+      "Java 1.7.1 vs scikit-learn 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.995703125,
+          "30": 0.9981119791666667,
+          "80": 0.9988037109375001
+        },
+        "procrustes_disparity": 1.0126057825576851e-07,
+        "pair_distance_spearman": 0.9999999004710399
+      }
+    }
+  },
+  "domain_loci": {
+    "loci": 13896,
+    "features": [
+      "RAD",
+      "LAF",
+      "TransAB",
+      "RG",
+      "SpD",
+      "ICP"
+    ],
+    "matrix_sha256": "518c1808f943cf0ce51c11d24dab7909cce3bd5b7ac392c17bc06102e9040397",
+    "anchor_count": 512,
+    "anchor_rng": "NumPy default_rng PCG64, seed 123",
+    "anchor_index_sha256": "111748b1246aef89f2465b66c1ffa13cda78bebd64c7fbbb176269dce872a389",
+    "distance_pairs": 50000,
+    "tie_order": "source row",
+    "fits": {
+      "full Java 1.7.1": {
+        "embedding_sha256": "28abdc1fe387df8b21aa49f75434a5c5c9d61b58d4550cf80b8dc3bbe8a58734",
+        "input_geometry": {
+          "10": {
+            "mean_neighbor_recall": 0.2447265625,
+            "mean_trustworthiness": 0.9678973256096682
+          },
+          "30": {
+            "mean_neighbor_recall": 0.31914062499999996,
+            "mean_trustworthiness": 0.9659604224200691
+          },
+          "80": {
+            "mean_neighbor_recall": 0.39775390625,
+            "mean_trustworthiness": 0.9652708609572929
+          }
+        }
+      },
+      "full scikit-learn 1.7.1": {
+        "embedding_sha256": "2964a9f2118aeced158607f9bd5fc4387c62d8166420668e34b6df1ad971cd03",
+        "input_geometry": {
+          "10": {
+            "mean_neighbor_recall": 0.2451171875,
+            "mean_trustworthiness": 0.9678894458502936
+          },
+          "30": {
+            "mean_neighbor_recall": 0.3192057291666667,
+            "mean_trustworthiness": 0.9659798213512147
+          },
+          "80": {
+            "mean_neighbor_recall": 0.3978271484375,
+            "mean_trustworthiness": 0.9652934398223976
+          }
+        }
+      },
+      "domain Java 1.7.1": {
+        "embedding_sha256": "5e4e64564097479e0496f72801b9e5c92e31b81cfb2709d8ebf4d2a39483f17a",
+        "input_geometry": {
+          "10": {
+            "mean_neighbor_recall": 0.2419921875,
+            "mean_trustworthiness": 0.9671904830517633
+          },
+          "30": {
+            "mean_neighbor_recall": 0.3194661458333333,
+            "mean_trustworthiness": 0.9665516456235033
+          },
+          "80": {
+            "mean_neighbor_recall": 0.3916259765625,
+            "mean_trustworthiness": 0.9656366527502405
+          }
+        }
+      },
+      "domain scikit-learn 1.7.1": {
+        "embedding_sha256": "59329b688b44e65e6adf072bae02d2cb4d81d233a38a86cd7b4aa58603c86001",
+        "input_geometry": {
+          "10": {
+            "mean_neighbor_recall": 0.24179687500000002,
+            "mean_trustworthiness": 0.9671915383766795
+          },
+          "30": {
+            "mean_neighbor_recall": 0.31953125,
+            "mean_trustworthiness": 0.9665824808520752
+          },
+          "80": {
+            "mean_neighbor_recall": 0.3915771484375,
+            "mean_trustworthiness": 0.9656265436571041
+          }
+        }
+      }
+    },
+    "pairwise": {
+      "full Java 1.7.1 vs full scikit-learn 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.9982421874999999,
+          "30": 0.9979817708333334,
+          "80": 0.9991699218750001
+        },
+        "procrustes_disparity": 1.143634212885658e-07,
+        "pair_distance_spearman": 0.999999891447136
+      },
+      "full Java 1.7.1 vs domain Java 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.474609375,
+          "30": 0.6041015625,
+          "80": 0.705126953125
+        },
+        "procrustes_disparity": 0.011676097804298347,
+        "pair_distance_spearman": 0.988219325043985
+      },
+      "full Java 1.7.1 vs domain scikit-learn 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.474609375,
+          "30": 0.6041015624999999,
+          "80": 0.7049560546875
+        },
+        "procrustes_disparity": 0.011676176322411247,
+        "pair_distance_spearman": 0.9882185468752807
+      },
+      "full scikit-learn 1.7.1 vs domain Java 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.474609375,
+          "30": 0.6038411458333334,
+          "80": 0.7052978515624999
+        },
+        "procrustes_disparity": 0.011670746689933287,
+        "pair_distance_spearman": 0.9882205023088814
+      },
+      "full scikit-learn 1.7.1 vs domain scikit-learn 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.474609375,
+          "30": 0.60390625,
+          "80": 0.705126953125
+        },
+        "procrustes_disparity": 0.011670826138006074,
+        "pair_distance_spearman": 0.988219724280433
+      },
+      "domain Java 1.7.1 vs domain scikit-learn 1.7.1": {
+        "neighbor_overlap": {
+          "10": 0.998046875,
+          "30": 0.9991536458333334,
+          "80": 0.99951171875
+        },
+        "procrustes_disparity": 1.9289176367287553e-08,
+        "pair_distance_spearman": 0.9999999808518398
+      }
+    }
+  }
+}
