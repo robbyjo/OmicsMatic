@@ -1,0 +1,466 @@
+{
+  "tool": "Spyrrow",
+  "version": "0.1",
+  "revision": "18cf78611c22bfb5ea7a6373a9e1c0bb5bec9b77",
+  "license": "Apache-2.0",
+  "source_url": "https://github.com/liuyunho/Spyrrow/tree/18cf78611c22bfb5ea7a6373a9e1c0bb5bec9b77/spyrrow/commu",
+  "runner_scope": "Validated the original communication function defined before the private script's import-time NameError; this qualified no other Spyrrow functionality.",
+  "original_interpreter": {
+    "python": "3.10.5",
+    "python_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20220630/cpython-3.10.5%2B20220630-x86_64-unknown-linux-gnu-install_only.tar.gz",
+    "python_sha256": "460f87a389be28c953c24c6f942f172f9ce7f331367b4daf89cb450baedd51d7",
+    "versions": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "scipy": "1.13.1",
+      "opencv-python-headless": "4.10.0.84",
+      "matplotlib": "3.9.4",
+      "networkx": "3.3",
+      "shapely": "2.0.6"
+    },
+    "policy": "Isolated disposable validation runtime using the paper-reported interpreter version. Companions are pinned for these tests."
+  },
+  "hash_seed": 0,
+  "hash_algorithm": "siphash24",
+  "jar_sha256": "964d9f35db64d2f3d9c8c9e387609f70cfc18acab7f714cc7e1c94e02e4ce076",
+  "frozen_reference_zip_sha256": "c9315e9684e74de8c5919a4caa75aa764343269bdf87b598a04f5c49d60f8855",
+  "raw_summary_sha256": "0258ebaca2d66750bc469eeee1ce0e9c11329ab0dde26d68d014a97ca9d74a43",
+  "command": "tools/literature/spyrrow_original_controls.py",
+  "source_pins": {
+    "src/main/java/org/jlinalg/cli/SpyrrowOriginal.java": "53063d2dd61896799b5d81584c78411efb96a3dd611e1208e2f5df3a48e7e7d5",
+    "src/main/resources/org/jlinalg/omics/spyrrow-communication/original-runner.py": "dbcba391a47cfbf463ba0ca65b67986ef7c863a250f260ec63dd546b70412546",
+    "tools/literature/spyrrow_original_controls.py": "09eec483c725435e8009fa9ad8987b58d7ed53e45f36f4d7bf1a6f79381d9232"
+  },
+  "verification": {
+    "cases": 22,
+    "compared_fields_per_engine": 331498,
+    "maximum_absolute_difference": 0,
+    "reordered_columns_between_original_3105_and_native": 0,
+    "independent_frozen_cases": 21,
+    "independent_frozen_fields_per_engine": 331480,
+    "independent_frozen_maximum_absolute_difference": 0,
+    "frozen_311_column_positions_differing": 1012,
+    "frozen_311_cases_with_changed_order": 15,
+    "interpretation": "Rows were compared in original order and columns by name. Positions of set-derived columns were also checked independently. Nonfinite values and the signs of exact zeros were compared explicitly."
+  },
+  "cases": [
+    {
+      "case": "directional-six-families",
+      "native_vs_original": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      },
+      "native_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      }
+    },
+    {
+      "case": "strict-five-boundary",
+      "native_vs_original": {
+        "values": 70,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 70,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      },
+      "native_vs_frozen_311": {
+        "values": 70,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      }
+    },
+    {
+      "case": "nextafter-five-up",
+      "native_vs_original": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      },
+      "native_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      }
+    },
+    {
+      "case": "nextafter-five-down",
+      "native_vs_original": {
+        "values": 70,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 70,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      },
+      "native_vs_frozen_311": {
+        "values": 70,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      }
+    },
+    {
+      "case": "coincident-distinct-cells",
+      "native_vs_original": {
+        "values": 14,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 14,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      },
+      "native_vs_frozen_311": {
+        "values": 14,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      }
+    },
+    {
+      "case": "duplicate-gene-first-column",
+      "native_vs_original": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "native_vs_frozen_311": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      }
+    },
+    {
+      "case": "duplicate-and-unmapped-database",
+      "native_vs_original": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      },
+      "native_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      }
+    },
+    {
+      "case": "zip-truncated-ligands",
+      "native_vs_original": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      },
+      "native_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      }
+    },
+    {
+      "case": "zip-truncated-receptors",
+      "native_vs_original": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      },
+      "native_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      }
+    },
+    {
+      "case": "finite-product-overflow",
+      "native_vs_original": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "native_vs_frozen_311": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      }
+    },
+    {
+      "case": "subnormal-product-underflow",
+      "native_vs_original": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "native_vs_frozen_311": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      }
+    },
+    {
+      "case": "source-sequential-positive-sums",
+      "native_vs_original": {
+        "values": 18,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 18,
+        "max_absolute_difference": 0,
+        "reordered_columns": 8
+      },
+      "native_vs_frozen_311": {
+        "values": 18,
+        "max_absolute_difference": 0,
+        "reordered_columns": 8
+      }
+    },
+    {
+      "case": "extreme-coordinate-subtraction",
+      "native_vs_original": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "native_vs_frozen_311": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      }
+    },
+    {
+      "case": "subnormal-coordinate-distance",
+      "native_vs_original": {
+        "values": 42,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 42,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      },
+      "native_vs_frozen_311": {
+        "values": 42,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      }
+    },
+    {
+      "case": "unicode-native-hash-storage",
+      "native_vs_original": {
+        "values": 72,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 72,
+        "max_absolute_difference": 0,
+        "reordered_columns": 12
+      },
+      "native_vs_frozen_311": {
+        "values": 72,
+        "max_absolute_difference": 0,
+        "reordered_columns": 12
+      }
+    },
+    {
+      "case": "many-source-set-resizes",
+      "native_vs_original": {
+        "values": 4320,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 4320,
+        "max_absolute_difference": 0,
+        "reordered_columns": 474
+      },
+      "native_vs_frozen_311": {
+        "values": 4320,
+        "max_absolute_difference": 0,
+        "reordered_columns": 474
+      }
+    },
+    {
+      "case": "random-complete-family",
+      "native_vs_original": {
+        "values": 19740,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 19740,
+        "max_absolute_difference": 0,
+        "reordered_columns": 280
+      },
+      "native_vs_frozen_311": {
+        "values": 19740,
+        "max_absolute_difference": 0,
+        "reordered_columns": 280
+      }
+    },
+    {
+      "case": "larger-complete-family",
+      "native_vs_original": {
+        "values": 306600,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 306600,
+        "max_absolute_difference": 0,
+        "reordered_columns": 198
+      },
+      "native_vs_frozen_311": {
+        "values": 306600,
+        "max_absolute_difference": 0,
+        "reordered_columns": 198
+      }
+    },
+    {
+      "case": "no-surviving-interactions",
+      "native_vs_original": {
+        "values": 0,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 0,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "native_vs_frozen_311": {
+        "values": 0,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      }
+    },
+    {
+      "case": "source-float32-dataframe-values",
+      "native_vs_original": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      },
+      "native_vs_frozen_311": {
+        "values": 84,
+        "max_absolute_difference": 0,
+        "reordered_columns": 4
+      }
+    },
+    {
+      "case": "signed-zero-expression",
+      "native_vs_original": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "original_vs_frozen_311": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      },
+      "native_vs_frozen_311": {
+        "values": 6,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      }
+    },
+    {
+      "case": "signed-nonfinite",
+      "native_vs_original": {
+        "values": 18,
+        "max_absolute_difference": 0,
+        "reordered_columns": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "case": "strict-empty-neighborhood",
+      "engine": "native",
+      "exit": 2
+    },
+    {
+      "case": "strict-empty-neighborhood",
+      "engine": "original",
+      "exit": 2
+    },
+    {
+      "case": "source-negative-root",
+      "engine": "native",
+      "exit": 2
+    },
+    {
+      "case": "source-negative-root",
+      "engine": "original",
+      "exit": 2
+    },
+    {
+      "case": "missing-executable",
+      "engine": "original",
+      "exit": 3
+    },
+    {
+      "case": "missing-dependencies",
+      "engine": "original",
+      "exit": 3
+    }
+  ]
+}

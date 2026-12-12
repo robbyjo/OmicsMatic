@@ -1,0 +1,368 @@
+{
+  "paper": "P167",
+  "status": "source_roles_and_input_headers_verified",
+  "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597830/",
+  "methods_paragraph": 29,
+  "paragraph_sha256": "adfa1ab7bea28bdef7fb2d6c7b1734976039dc70558261e83c6def93618e6edf",
+  "roles": [
+    {
+      "function": "plot_cell_patch",
+      "use": "Draw a cell from its ordered segmentation boundary vertices. Representative Fig. 2g colors FOVs by cell type and cellular neighborhood.",
+      "required": "Identify the slide, FOV and exact cells. Join the polygon vertices by slide/FOV/cell ID to the paper’s cell-state or niche annotations and match the panel colors."
+    },
+    {
+      "function": "plot_RNA_on_cell",
+      "use": "Overlay individual RNA molecules at their measured positions on the corresponding cell polygons. Fig. 3f displays CXCL9 and CXCR3, and Fig. 5j displays GZMB and HAVCR2 in T cells.",
+      "required": "Join molecule target and pixel coordinates to the matching slide, FOV, cell and annotation. Select the panel genes and cell states. Use one coordinate frame for polygons and molecules and obtain the original crop and colors for exact panel replay."
+    }
+  ],
+  "script_interpretation": "The authors’ scripts name the FOV image panels and attribute them to Spyrrow. Their comments omit exact Python function arguments, selected FOV IDs and plotting calls. Gene overlays are identified from the Methods and figure captions. R scripts summarize the communication scores for panels including 3g, 4d and 7j–k.",
+  "measurement": "A byte-range request read up to 2,048 compressed bytes of each of 18 public GEO files. These hashes identify the compressed prefixes. Header inspection does not establish the contents or integrity of the unread rows. Three slides give FOV positions in millimeters and three use pixel coordinates. All polygon and molecule files include local and global pixel coordinates.",
+  "script_commit": "f9aca9628c773baa0655c67f28ae3f08496b7dad",
+  "scripts": [
+    {
+      "url": "https://raw.githubusercontent.com/Coolgenome/Lymphoma-spatial/f9aca9628c773baa0655c67f28ae3f08496b7dad/R/Figure%201.r",
+      "sha256": "3d6ff6e6fb4961b1e89b0efca696b14c4b300f58a226fa962bf01e90be22d8be",
+      "sections": [
+        {
+          "line": 53,
+          "section": "Figure 1d and Extended Data Figure 1"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Coolgenome/Lymphoma-spatial/f9aca9628c773baa0655c67f28ae3f08496b7dad/R/Figure%202.r",
+      "sha256": "ff3401f55161a2aefad9529702fe464eb663510b235dc039063f2a6ad6818374",
+      "sections": [
+        {
+          "line": 189,
+          "section": "Figure 2g"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Coolgenome/Lymphoma-spatial/f9aca9628c773baa0655c67f28ae3f08496b7dad/R/Figure%203.r",
+      "sha256": "e76dda6a2130e6ced02ffeb90d3d6fe0a922585ce707bcf2c33e367782a85770",
+      "sections": [
+        {
+          "line": 26,
+          "section": "Figure 3b"
+        },
+        {
+          "line": 33,
+          "section": "Figure 3f"
+        },
+        {
+          "line": 123,
+          "section": "Figure 3h"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Coolgenome/Lymphoma-spatial/f9aca9628c773baa0655c67f28ae3f08496b7dad/R/Figure%204.r",
+      "sha256": "500474e57970650fd51451e4be85b8584c2271642d1522558bfcd6682365652d",
+      "sections": [
+        {
+          "line": 45,
+          "section": "Figure 4b-4c"
+        },
+        {
+          "line": 116,
+          "section": "Figure 4f"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Coolgenome/Lymphoma-spatial/f9aca9628c773baa0655c67f28ae3f08496b7dad/R/Figure%205.r",
+      "sha256": "2a0ffab64787f3d87d2567d65e55bd1b05f9b1b2f256ce6926a0ba7665dc7d7b",
+      "sections": [
+        {
+          "line": 82,
+          "section": "Figure 5d"
+        },
+        {
+          "line": 202,
+          "section": "Figure 5j"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Coolgenome/Lymphoma-spatial/f9aca9628c773baa0655c67f28ae3f08496b7dad/R/Figure%206-7.r",
+      "sha256": "a72cb408cbf36e86283a77b6d50adecb87c45c9ecd94c977038bd82ab2eab7d2",
+      "sections": [
+        {
+          "line": 121,
+          "section": "Figure 6f"
+        },
+        {
+          "line": 163,
+          "section": "Figure 7e"
+        }
+      ]
+    }
+  ],
+  "source_base": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289194/suppl/",
+  "slide_files": [
+    {
+      "name": "GSE289194_F1_6-polygons.csv.gz",
+      "full_bytes": 31634830,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "cb11b773192bf01d25fb0671472401863c3948c0e9f8aaeff7275f7112422755",
+      "fields": [
+        "fov",
+        "cellID",
+        "x_local_px",
+        "y_local_px",
+        "x_global_px",
+        "y_global_px"
+      ]
+    },
+    {
+      "name": "GSE289194_F1_6_tx_file.csv.gz",
+      "full_bytes": 1488021183,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "6835c4f8bed59d4133f632561d41ec784185ade573758f8acb7f0ba3600c6d55",
+      "fields": [
+        "fov",
+        "cell_ID",
+        "x_global_px",
+        "y_global_px",
+        "x_local_px",
+        "y_local_px",
+        "z",
+        "target",
+        "CellComp"
+      ]
+    },
+    {
+      "name": "GSE289194_F1_6_fov_positions_file.csv.gz",
+      "full_bytes": 582,
+      "prefix_bytes": 582,
+      "prefix_sha256": "3a2c5365fed1a0f2db1674738d14bd7e6fd42055dc7b5f5671007bbeefb3dd9a",
+      "fields": [
+        "fov",
+        "x_global_px",
+        "y_global_px"
+      ]
+    },
+    {
+      "name": "GSE289194_F2_1-polygons.csv.gz",
+      "full_bytes": 180831369,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "fd3c5354828fb3ddf45731d499d97bebdccf991c3a5c511abef65ba9a16b313f",
+      "fields": [
+        "fov",
+        "cellID",
+        "cell",
+        "x_local_px",
+        "y_local_px",
+        "x_global_px",
+        "y_global_px"
+      ]
+    },
+    {
+      "name": "GSE289194_F2_1_tx_file.csv.gz",
+      "full_bytes": 801775597,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "5eaf75bb19fb522d7366a14d999c1de34e0d609690e88298fe7d8dcfe48fdea2",
+      "fields": [
+        "fov",
+        "cell_ID",
+        "cell",
+        "x_local_px",
+        "y_local_px",
+        "x_global_px",
+        "y_global_px",
+        "z",
+        "target",
+        "CellComp"
+      ]
+    },
+    {
+      "name": "GSE289194_F2_1_fov_positions_file.csv.gz",
+      "full_bytes": 2403,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "a63cb34eed3db1a9903f64c8839a673a79a737dc2702d7d79ea92e134a5f88be",
+      "fields": [
+        "Slide",
+        "FOV",
+        "X_mm",
+        "Y_mm"
+      ]
+    },
+    {
+      "name": "GSE289194_F3_1-polygons.csv.gz",
+      "full_bytes": 138464663,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "5a5cba09be27d359d92874051a34e2c945caec90641de4eb60b13cbc708338fd",
+      "fields": [
+        "fov",
+        "cellID",
+        "cell",
+        "x_local_px",
+        "y_local_px",
+        "x_global_px",
+        "y_global_px"
+      ]
+    },
+    {
+      "name": "GSE289194_F3_1_tx_file.csv.gz",
+      "full_bytes": 1087787407,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "11fbc75c2167314c934ca39c18c765dc3d089bcad1d617b6439b4722ef8f96fa",
+      "fields": [
+        "fov",
+        "cell_ID",
+        "cell",
+        "x_local_px",
+        "y_local_px",
+        "x_global_px",
+        "y_global_px",
+        "z",
+        "target",
+        "CellComp"
+      ]
+    },
+    {
+      "name": "GSE289194_F3_1_fov_positions_file.csv.gz",
+      "full_bytes": 1907,
+      "prefix_bytes": 1907,
+      "prefix_sha256": "54dea686dc160b26299674a4b82e725c336b23da411403d3664ad7be33f9b492",
+      "fields": [
+        "Slide",
+        "FOV",
+        "X_mm",
+        "Y_mm"
+      ]
+    },
+    {
+      "name": "GSE289194_F4_1-polygons.csv.gz",
+      "full_bytes": 36881612,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "ed41b94e28359816ebee7a363058c1665e74a65879f9dde5832b4e016050d2c1",
+      "fields": [
+        "fov",
+        "cellID",
+        "cell",
+        "x_local_px",
+        "y_local_px",
+        "x_global_px",
+        "y_global_px"
+      ]
+    },
+    {
+      "name": "GSE289194_F4_1_tx_file.csv.gz",
+      "full_bytes": 300122797,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "630d5f8c3a335d4b03152d7dcc5c5c84f179559bb2790609ce1f961efad9306a",
+      "fields": [
+        "fov",
+        "cell_ID",
+        "cell",
+        "x_local_px",
+        "y_local_px",
+        "x_global_px",
+        "y_global_px",
+        "z",
+        "target",
+        "CellComp"
+      ]
+    },
+    {
+      "name": "GSE289194_F4_1_fov_positions_file.csv.gz",
+      "full_bytes": 673,
+      "prefix_bytes": 673,
+      "prefix_sha256": "297aa484e4f408fb6995f3e2d04bd7b199bba8b525c4fa83786b1145b6eb3875",
+      "fields": [
+        "Slide",
+        "FOV",
+        "X_mm",
+        "Y_mm"
+      ]
+    },
+    {
+      "name": "GSE289194_F5_5-polygons.csv.gz",
+      "full_bytes": 26383917,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "fdcc4c48529bb72a4d16f350c415590acbb4f3166368c7ca2de0bdb154c890f9",
+      "fields": [
+        "fov",
+        "cellID",
+        "x_local_px",
+        "y_local_px",
+        "x_global_px",
+        "y_global_px"
+      ]
+    },
+    {
+      "name": "GSE289194_F5_5_tx_file.csv.gz",
+      "full_bytes": 1471313064,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "2e9d54b07161817451e58cc60535f0a58387eeaddd7699d6a314f18c8c5af0d8",
+      "fields": [
+        "fov",
+        "cell_ID",
+        "x_global_px",
+        "y_global_px",
+        "x_local_px",
+        "y_local_px",
+        "z",
+        "target",
+        "CellComp"
+      ]
+    },
+    {
+      "name": "GSE289194_F5_5_fov_positions_file.csv.gz",
+      "full_bytes": 525,
+      "prefix_bytes": 525,
+      "prefix_sha256": "29e85af25df00aa09dea593e9f2df0924b315b14fe275703461f9af656d99054",
+      "fields": [
+        "fov",
+        "x_global_px",
+        "y_global_px"
+      ]
+    },
+    {
+      "name": "GSE289194_F6_3-polygons.csv.gz",
+      "full_bytes": 33958197,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "808135dc73c7f4cd6baec50731c34566e914c81f25dbd214f43321c12a87d2fc",
+      "fields": [
+        "fov",
+        "cellID",
+        "x_local_px",
+        "y_local_px",
+        "x_global_px",
+        "y_global_px"
+      ]
+    },
+    {
+      "name": "GSE289194_F6_3_tx_file.csv.gz",
+      "full_bytes": 1556266364,
+      "prefix_bytes": 2048,
+      "prefix_sha256": "2b81363afd57842f309235d8d3ec953cf69eaefd0af719151693bd4a5aacaa0f",
+      "fields": [
+        "fov",
+        "cell_ID",
+        "x_global_px",
+        "y_global_px",
+        "x_local_px",
+        "y_local_px",
+        "z",
+        "target",
+        "CellComp"
+      ]
+    },
+    {
+      "name": "GSE289194_F6_3_fov_positions_file.csv.gz",
+      "full_bytes": 648,
+      "prefix_bytes": 648,
+      "prefix_sha256": "e45ff8e21502c624cbbc8c2d97fe9ade8425d4af27b9b33114b4fcfc6c7b6fa0",
+      "fields": [
+        "fov",
+        "x_global_px",
+        "y_global_px"
+      ]
+    }
+  ]
+}

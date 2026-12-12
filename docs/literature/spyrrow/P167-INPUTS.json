@@ -1,0 +1,222 @@
+{
+  "paper": "P167",
+  "demo": {
+    "cells": 79364,
+    "demo_genes": 949,
+    "augmented_genes": 950,
+    "slides": 6,
+    "specimens": 82,
+    "slide_specimen_units": 88,
+    "fovs": 918,
+    "paper_edges": 113990,
+    "self_edges": 79364,
+    "cross_fov": 643,
+    "cross_specimen": 0,
+    "cross_slide": 0,
+    "pairs": 728,
+    "ligands": 218,
+    "receptors": 194,
+    "score_columns": 2280
+  },
+  "geo_count_comparison": {
+    "F1": {
+      "source_rows": 155694,
+      "rows_missing_final_column": 0,
+      "demo_cells": 6375,
+      "genes_compared": 949,
+      "genes_missing_from_raw": [],
+      "fields": 6049875,
+      "different_fields": 0,
+      "maximum_difference": 0,
+      "ramp2_nonzero": 458
+    },
+    "F2": {
+      "source_rows": 780661,
+      "rows_missing_final_column": 4832,
+      "demo_cells": 29255,
+      "genes_compared": 949,
+      "genes_missing_from_raw": [],
+      "fields": 27762995,
+      "different_fields": 0,
+      "maximum_difference": 0,
+      "ramp2_nonzero": 473
+    },
+    "F3": {
+      "source_rows": 584742,
+      "rows_missing_final_column": 0,
+      "demo_cells": 24471,
+      "genes_compared": 949,
+      "genes_missing_from_raw": [],
+      "fields": 23222979,
+      "different_fields": 0,
+      "maximum_difference": 0,
+      "ramp2_nonzero": 324
+    },
+    "F4": {
+      "source_rows": 166061,
+      "rows_missing_final_column": 0,
+      "demo_cells": 5603,
+      "genes_compared": 949,
+      "genes_missing_from_raw": [],
+      "fields": 5317247,
+      "different_fields": 0,
+      "maximum_difference": 0,
+      "ramp2_nonzero": 103
+    },
+    "F5": {
+      "source_rows": 135185,
+      "rows_missing_final_column": 0,
+      "demo_cells": 6624,
+      "genes_compared": 949,
+      "genes_missing_from_raw": [],
+      "fields": 6286176,
+      "different_fields": 0,
+      "maximum_difference": 0,
+      "ramp2_nonzero": 484
+    },
+    "F6": {
+      "source_rows": 167868,
+      "rows_missing_final_column": 0,
+      "demo_cells": 7036,
+      "genes_compared": 949,
+      "genes_missing_from_raw": [],
+      "fields": 6677164,
+      "different_fields": 0,
+      "maximum_difference": 0,
+      "ramp2_nonzero": 542
+    }
+  },
+  "raw_count_fields_compared": 75316436,
+  "different_raw_count_fields": 0,
+  "ramp2_nonzero_cells": 2384,
+  "interaction_mapping": {
+    "reference_rows": 4028,
+    "distinct_ref": 4026,
+    "demo_gene_space": 950,
+    "mapped_pairs": 728,
+    "archived_pairs": 728,
+    "shared": 728,
+    "mapped_only": [],
+    "archived_only": [],
+    "order_identical": true
+  },
+  "graph": {
+    "paper_edges": 113990,
+    "paper_self_edges": 79364,
+    "unique_slides_specimens": 88,
+    "paper_nonself": 34626,
+    "published_boundary_edges": 2,
+    "computed_boundary_edges": 2,
+    "strict_below_200_without_self": {
+      "computed": 34624,
+      "shared": 34624,
+      "computed_only": 0,
+      "paper_only": 79366
+    },
+    "inclusive_200_with_self": {
+      "computed": 113990,
+      "shared": 113990,
+      "computed_only": 0,
+      "paper_only": 0
+    },
+    "normalization": "undirected cell IDs; score direction must be swapped when row orientation is reversed"
+  },
+  "geo_metadata": {
+    "files": 6,
+    "header_widths": [
+      20,
+      57,
+      57,
+      57,
+      20,
+      20
+    ],
+    "study_cell_state_and_CN_labels": "Absent from the six raw metadata headers. Three slides contain instrument clustering columns. The labeled demo is the source of all released RNA cell-state and niche labels used here."
+  },
+  "protein_deposit": {
+    "schemas": [
+      {
+        "file": "TMA_DLBCL_F1_expr_metadata.parquet",
+        "rows": 1385191,
+        "column_count": 42
+      },
+      {
+        "file": "TMA_DLBCL_F2_expr_metadata.parquet",
+        "rows": 1262740,
+        "column_count": 42
+      },
+      {
+        "file": "TMA_DLBCL_F3_expr_metadata.parquet",
+        "rows": 1324234,
+        "column_count": 42
+      },
+      {
+        "file": "TMA_DLBCL_F4_expr_metadata.parquet",
+        "rows": 364074,
+        "column_count": 42
+      },
+      {
+        "file": "TMA_DLBCL_F5_expr_metadata.parquet",
+        "rows": 634198,
+        "column_count": 42
+      },
+      {
+        "file": "TMA_DLBCL_F6_expr_metadata.parquet",
+        "rows": 625857,
+        "column_count": 42
+      }
+    ],
+    "shared_column_names": [
+      "DAPI",
+      "Bcl6",
+      "CD23",
+      "Myc",
+      "Bcl-2",
+      "CD30",
+      "PD-1",
+      "CD19",
+      "CD10",
+      "PD-L1",
+      "CD56",
+      "CD31",
+      "ICOS",
+      "CD138",
+      "SMA",
+      "FOXP3",
+      "CD8",
+      "CD79a",
+      "CD206",
+      "CD21",
+      "CD20",
+      "CD4",
+      "Ki67",
+      "CD45",
+      "FN1",
+      "CD3e",
+      "NaK",
+      "HLA-DR",
+      "Granzyme B",
+      "CD11c",
+      "CD68",
+      "y0",
+      "x0",
+      "y1",
+      "x1",
+      "center_y",
+      "center_x",
+      "TMA_core_label",
+      "patient_id",
+      "cohort_cell_type_base",
+      "cohort_cell_type_subtypes_with_b_cells",
+      "cell_index"
+    ],
+    "all_schemas_identical": true
+  },
+  "missing_gene_recovery": "The deposited sparse count matrix lacks RAMP2. Each demo cell was matched to the original GEO raw count row by the source-specific slide/cell/FOV barcode convention. The four-column F2 records lacked the final assay column and were excluded before the one-to-one matches. The reconstruction uses the recovered measured counts.",
+  "sources": [
+    "https://github.com/Coolgenome/Lymphoma-spatial/tree/f9aca9628c773baa0655c67f28ae3f08496b7dad",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597830/",
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289194",
+    "https://zenodo.org/records/18883133"
+  ]
+}

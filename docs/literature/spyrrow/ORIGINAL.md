@@ -21,7 +21,7 @@ Supply one tissue coordinate system per invocation. The example's distance is in
 
 **If execution is skipped**, read `WARNINGS.md` and inspect the exit code. Exit 3 identifies a missing input, interpreter or scientific dependency. Supply the missing file or use the environment above. When installation is unavailable, omit `--python` to run the native Java operation. Exit 2 identifies an invalid input or failed calculation. For an empty neighborhood, check coordinate units and the distance cutoff. For a square-root domain error, inspect the signs of the mapped sender and receiver expression values. Each retry uses a new output directory.
 
-The original runner sets `PYTHONHASHSEED=0` so order is reproducible. CPython 3.10.5 uses SipHash24 for strings. Other Python versions can change the order of set-derived columns and floating-point reductions. Match by full column name when comparing different releases. [Source comparison](ORIGINAL-CONTROLS.json)
+The original runner sets `PYTHONHASHSEED=0` so order is reproducible. CPython 3.10.5 uses SipHash24 for strings. Other Python versions can change the order of set-derived columns and floating-point reductions. Match by full column name when comparing different releases. [Original comparison](ORIGINAL-CONTROLS.json) · [Repeat on the publication JAR](ORIGINAL-CONTROLS-P167.json)
 
 To repeat the comparisons, run the committed control script with the distributed JAR and an empty output location. Its input archive contains the earlier independent original matrices for 21 cases. The script also checks signed and nonfinite expression, strict boundaries, missing executables and source error handling. Supply `--missing-deps-python` to exercise a Python interpreter without the scientific dependencies.
 
