@@ -1,0 +1,88 @@
+{
+  "feature": "Partial least squares regression in scikit-learn and the native Java CLI",
+  "publication": {
+    "estimator_and_controls": "88ce618586057bb72a30e98f1f2dd9bd2fc72dac",
+    "fossil_metabolomics": "eba11215e02e39fffb107cd1a895e90355f42b18",
+    "brain_immune_study": "f914f69766fe201250ee2af2c8519e5ed82b2bdc",
+    "catalog": "f44f59499a5e7c33d724e7a541654937907892a0"
+  },
+  "scope": [
+    {
+      "scope": "P014 study on Linux",
+      "removed": [
+        "omicsmatic-pls-p014-20261212"
+      ],
+      "measured_free_change_bytes": 403980288
+    },
+    {
+      "scope": "P024 study on Linux",
+      "removed": [
+        "omicsmatic-pls-p024-20261212"
+      ],
+      "measured_free_change_bytes": 1829834752
+    },
+    {
+      "scope": "P024 metadata dependencies on Windows",
+      "removed": [
+        "pmc-metadata-deps"
+      ],
+      "measured_free_change_bytes": 3624960
+    },
+    {
+      "scope": "Three-release estimator validation on Linux",
+      "removed": [
+        "omicsmatic-pls-runtime-20261212"
+      ],
+      "measured_free_change_bytes": 1024659456
+    },
+    {
+      "scope": "Packaged build and rendered catalog validation on Windows",
+      "removed": [
+        "build/pls-qualification-20261212",
+        "daemon-4292.out.log",
+        "daemon-19728.out.log"
+      ],
+      "measured_free_change_bytes": 771612672
+    },
+    {
+      "scope": "One-use Windows validation and cleanup files",
+      "removed": [
+        "browser-validation.json",
+        "P024-PMC-lookup.json",
+        "remove-scoped-windows-build.ps1",
+        "windows-plan.json"
+      ],
+      "measured_free_change_bytes": -4096
+    }
+  ],
+  "total_measured_free_change_bytes": 4033708032,
+  "measurement": "Sum of the free-space changes measured on the affected filesystems immediately around each scoped removal.",
+  "recovery": {
+    "records": [
+      "P014-PLS-REFERENCES.json",
+      "P014-PLS-ARCHIVE.json",
+      "P024-PLS-REFERENCES.json",
+      "P024-PUBLIC-INPUTS.json",
+      "P024-PLS-NATIVE.json",
+      "PLS-RUNTIME-SOURCES.json"
+    ],
+    "study_archives": [
+      {
+        "paper": "P014",
+        "sha256": "719de5e496cc2bb81039b2b759a57d29634d0039bd787bed32d3aeb806009dc6",
+        "members_read": 124
+      },
+      {
+        "paper": "P024",
+        "sha256": "0c1426bcce89dccea8b1c3435cfe00caecc08dbb21a837ad21fa3d3325d6f0e2",
+        "members_read": 699
+      }
+    ],
+    "note": "The source manifests and archive digests identify the retained study inputs and results. Private restoration records include their exact locations. Estimator builds and temporary validation environments can be recreated from the committed sources."
+  },
+  "checks": [
+    "Verified publication before retiring each stage.",
+    "Checked ownership, active processes, working-tree state and retained study copies.",
+    "Rechecked all seven registered Git worktrees. The primary checkout retained all 310 original status entries. The existing independent study edit retained its original checksum."
+  ]
+}
