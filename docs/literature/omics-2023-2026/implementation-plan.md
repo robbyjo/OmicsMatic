@@ -1,3 +1,17 @@
+# NumPy age fits
+
+250 papers · 620 distinct names · 447 validated families (187 native, 260 upstream) · 3,152 documented observations · 138 missing article-text labels.
+
+Across two reconstructed event grids for four ape species and the human control (20,000 points), the ten Java line fits agreed with NumPy within 4.18 × 10⁻¹⁴ per coefficient. All 28 published ape age corrections agreed with the digitized figure within 0.024 years. Exact conversion inputs are missing, and the two grid reconstructions differed from the table by up to 12.005 and 0.992 years. For 360 plotted mouse medians across 18 cell types, the Java slopes and intercepts agreed with three original NumPy releases within 3.34 × 10⁻¹⁶ and 8.89 × 10⁻¹⁵ months, respectively. All 18 printed correlations agreed at figure precision. Replaying the authors’ held-out T-cell clock on 1,042 cells from 20 mice independently reproduced the displayed mouse medians within 0.000738 months. The separate coordinate-permutation role remains pending.
+
+**Warnings and required actions**
+
+Supply series, x and y in a tab-delimited file. Check predictor direction and units. Inspect rank warnings before interpreting slopes, and restore missing input after exit 3. To compare an ill-conditioned result with original NumPy, supply --python with the stated version. Read the named series diagnostic after exit 2.
+
+[Command and comparison results](../../literature/numpy/README.md)
+
+---
+
 # SciPy correlations and group tests
 
 250 papers · 620 distinct names · 446 validated families (186 native, 260 upstream) · 3,152 documented observations · 139 missing article-text labels.
@@ -4292,7 +4306,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | ANNOVAR | 10 | existing-adapter | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | AUCell | 10 | native-subset-validated | Normalized recovery AUC; deterministic input-order ties differ from randomized R ties |
 | Nextflow | 10 | upstream-adapter-validated | Current-source nextflow-tools runs exact original Linux x86_64 engines 21.04.1, 22.10.6 and 24.04.4. Complete declared workflow/data trees, explicit author configs/profiles, lossless JSON parameters, pinned required executables and complete published output families are captured. Stable sessions retain original cache and hash-bound whole-workspace resume. Every completed attempt carries all immutable input/output/runtime evidence blobs and verifies independently on Windows Java. Original logs/trace retain retries and failure counts; ignored failures cannot admit results. Pure dataflow requires explicit require_tasks=false and valid outputs. Runtime setup is separate and analysis never installs. Remote scheduler/service lifecycles, undeclared external resources, unresolved paper settings and full biological pipelines require separate admission. Read NEXTFLOW_DEVELOPMENT.md and examples/nextflow-workflow/README.md. |
-| NumPy | 10 | missing | The cited NumPy article roles have been reviewed. Package-specific execution and independent validation are pending. |
+| NumPy | 10 | native-subset-validated | Java fits an unweighted float64 degree-one polynomial using NumPy's scaled design and default rank cutoff. An optional typed adapter runs the selected original NumPy release in a user-supplied interpreter. |
 | PolyPhen-2 | 10 | existing-lookup | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | REVEL | 10 | existing-lookup | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | RSEM | 10 | upstream-adapter-validated | Original alignment-mode expression fitting through rsem-tools with native Java protected input, CRAM reference, complete parser/count/model/theta and full gene/isoform result audits. Exact source profiles 1.2.28,1.3.0,1.3.1,1.3.2,1.3.3 retain their historical failure behavior. Supplied ordinary transcript references and unmodified SAM/BAM/CRAM are required; CRAM requires an explicit local FASTA plus its .fai with no URI/cache fallback. Typed single/paired, quality/no-quality, strand, auxiliary tag, seed, fragment, posterior and read-start settings preserve original semantics. Native abundance/file audit APIs remain available. Permitted owned source compilation, receipt-pinned source reopening, CLI limits and runnable synthetic examples are provided. Missing/forbidden dependencies produce prominent SKIP3 with recovery; invalid input/integrity/capacity produces FAIL2 with retained evidence. Scope excludes genome/aligner reference preparation, allele-specific and pRSEM workflows, convergence, biological accuracy and whole-paper equivalence. Precomputed Xena and previously published comparator use are distinguished from new quantification. Read examples/rsem-workflow/README.md and RSEM_WORKFLOWS.md. |

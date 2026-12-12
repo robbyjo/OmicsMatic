@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "celltype": "OPC",
+  "cells": 35452,
+  "mice": 20,
+  "genes": 300,
+  "versions": {
+    "anndata": "0.8.0",
+    "numpy": "1.22.4",
+    "scikit-learn": "1.2.2",
+    "scanpy": "1.9.3",
+    "squidpy": "1.2.3"
+  },
+  "maximum_absolute_mouse_median_difference_months": 0.0021794118267504103,
+  "mean_absolute_mouse_median_difference_months": 0.0006438483225271963,
+  "original_polyfit": [
+    0.6182603428043353,
+    7.08275482969917
+  ],
+  "figure_polyfit": [
+    0.6182427929496238,
+    7.082449098090211
+  ],
+  "original_r": 0.9271204659044295,
+  "figure_r": 0.9271141321158433,
+  "original_points_sha256": "ed9378998dba2f083fec2e2dd492aec612567beb1b7f5f385ece0bf306559006",
+  "predictions_sha256": "42646151d67c2cd5a8eb00851c61803bd46ccffca18e66ee3d8fd84849a21832",
+  "jar_sha256": "24de8d93d143531050f02dd97954e6613762f7b9ee4456cb300afe2f7e5cc7c9",
+  "packaged_fit": {
+    "slope": {
+      "original": 0.6182603428043353,
+      "native": 0.6182603428043354,
+      "passed": true
+    },
+    "intercept": {
+      "original": 7.08275482969917,
+      "native": 7.082754829699164,
+      "passed": true
+    },
+    "rank": {
+      "original": 2.0,
+      "native": 2.0,
+      "passed": true
+    },
+    "singular_1": {
+      "original": 1.3688076116923762,
+      "native": 1.3688076116923764,
+      "passed": true
+    },
+    "singular_2": {
+      "original": 0.35547956646340834,
+      "native": 0.35547956646340834,
+      "passed": true
+    },
+    "rcond": {
+      "original": 4.440892098500626e-15,
+      "native": 4.440892098500626e-15,
+      "passed": true
+    },
+    "residual_ss": {
+      "original": 134.0588703247922,
+      "native": 134.05887032479205,
+      "passed": true
+    }
+  },
+  "source_figure_scope": "The source replay uses the complete OPC public panel. The figure comparison uses its 20 independently extracted mouse markers.",
+  "scientific_archive": {
+    "status": "PASS",
+    "archive": "opc-clock-heldout.tar.gz",
+    "bytes": 460673,
+    "sha256": "eb0349d73d6e1b5636200c583f34f16e5cf3b06b496cba48ca601cebe9f56bdb",
+    "members": {
+      "opc-replay/replay.json": {
+        "bytes": 789,
+        "sha256": "ecb1a59aabeea885ac54f89de04c8342b8fc5ecd5712e09103cdb3f4f18d94c2"
+      },
+      "opc-replay/points.tsv": {
+        "bytes": 552,
+        "sha256": "ed9378998dba2f083fec2e2dd492aec612567beb1b7f5f385ece0bf306559006"
+      },
+      "opc-replay/cell-predictions.tsv": {
+        "bytes": 1326868,
+        "sha256": "42646151d67c2cd5a8eb00851c61803bd46ccffca18e66ee3d8fd84849a21832"
+      },
+      "opc-replay/comparison.json": {
+        "bytes": 1447,
+        "sha256": "38db820b731b37b3fc4de9a43545ea6d132afbc096f0e92f35ee2cf6f484a9b2"
+      },
+      "opc-replay/native/fits.tsv": {
+        "bytes": 196,
+        "sha256": "f84f4c971bb94d12451617d7b467ddfcb687ac1801d891ae2af8b910b2773aad"
+      }
+    },
+    "complete_member_readback": true,
+    "verification": "Every member was read back and rehashed. Source-row identities and all held-out ages and predictions in the OPC export were compared to the cell-level H5AD at float64 precision."
+  }
+}

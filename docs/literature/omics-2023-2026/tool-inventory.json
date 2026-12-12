@@ -52334,9 +52334,9 @@
     "name": "NumPy",
     "pattern": "(?i:(?<![A-Za-z0-9_])(?:numpy)(?![A-Za-z_]))",
     "role": "Numerical array operations, linear algebra and polynomial fitting",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The cited NumPy article roles have been reviewed. Package-specific execution and independent validation are pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/NumpyCli.java",
+    "coverage_note": "Java fits an unweighted float64 degree-one polynomial using NumPy's scaled design and default rank cutoff. An optional typed adapter runs the selected original NumPy release in a user-supplied interpreter.",
     "papers": [
       "P003",
       "P007",
@@ -52350,11 +52350,11 @@
       "P250"
     ],
     "paper_count": 10,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The cited NumPy article roles have been reviewed. Package-specific execution and independent validation are pending.",
-    "validation_note": "Each package still needs an independently validated implementation of its documented workflow. Use the paper-specific operation and release when preparing a comparison. A dependency list alone does not identify an estimator or justify a reproduction claim.",
-    "current_documentation": "docs/literature/numerical-package-review/README.md",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/NumpyCli.java",
+    "implementation_scope": "Java fits an unweighted float64 degree-one polynomial using NumPy's scaled design and default rank cutoff. An optional typed adapter runs the selected original NumPy release in a user-supplied interpreter.",
+    "validation_note": "Supply series, x and y in a tab-delimited file. Check predictor direction and units. Inspect rank warnings before interpreting slopes, and restore missing input after exit 3. To compare an ill-conditioned result with original NumPy, supply --python with the stated version. Read the named series diagnostic after exit 2.",
+    "current_documentation": "docs/literature/numpy/README.md",
     "source_role_qualification": "docs/literature/numerical-package-review/FIVE-PACKAGES.json",
     "source_roles_reviewed": 10,
     "paper_role_coverage": {
@@ -52369,9 +52369,42 @@
       "P204": "Computed cohort minor allele frequencies and within-gene linkage disequilibrium matrices for summary-statistic analyses.",
       "P250": "The MILTON software lists NumPy in its development and analysis/visualization environments. The article does not isolate an individual NumPy operation."
     },
-    "new_scoped_integration_credit": 0,
-    "new_native_family_credit": 0,
-    "new_upstream_family_credit": 0
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "superseded_coverage_notes": [
+      "The cited NumPy article roles have been reviewed. Package-specific execution and independent validation are pending."
+    ],
+    "native_commands": [
+      "numpy polyfit"
+    ],
+    "upstream_commands": [
+      "numpy polyfit --python EXE"
+    ],
+    "public_commands": [
+      "numpy polyfit"
+    ],
+    "current_qualification": "docs/literature/numpy/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "native_workflow_available": true,
+    "project_adapter_available": true,
+    "paper_roles_with_tested_operation": [
+      "P007",
+      "P009"
+    ],
+    "unvalidated_paper_package_roles": [
+      "P003",
+      "P038",
+      "P062",
+      "P065",
+      "P121",
+      "P157",
+      "P204",
+      "P250"
+    ],
+    "whole_library_implemented": false,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "scikit-learn",
