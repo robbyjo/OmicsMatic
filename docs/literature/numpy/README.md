@@ -1,4 +1,11 @@
-# NumPy degree-one polynomial fitting
+# NumPy methods
+
+| Command | Study use |
+|---|---|
+| `numpy gene-ld` | Compute counted and minor allele frequencies and signed within-gene dosage correlations for COAST-SS. [P204 inputs, outputs and study comparisons](P204.md) |
+| `numpy polyfit` | Fit degree-one polynomials for cross-species age conversion and mouse aging analyses. [P007](P007.md) · [P009](P009.md) |
+
+## Degree-one polynomial fitting
 
 `numpy polyfit` fits an unweighted straight line separately for each named series. The first coefficient is the slope and the second is the intercept. This is the float64, degree-one operation used by the two aging studies. [NumPy 1.21 manual](https://numpy.org/doc/1.21/reference/generated/numpy.polyfit.html) · [NumPy 1.24 manual](https://numpy.org/doc/1.24/reference/generated/numpy.polyfit.html)
 

@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "source_sha256": "cd3914184dbd729c19d4a0e10c536f8b6427cdb65e8910e036f6e58df1ba39ac",
+  "jar_sha256": "8bdf9105df9df681aa9a5f1402f0bb190c19daa1b025a04f4cb1110d4a2b008f",
+  "numpy": "1.23.5",
+  "tolerance": 1e-12,
+  "source_kind": "Authors' simulated package vignette",
+  "samples": 100,
+  "variants": 300,
+  "comparison": {
+    "published-vignette-java": {
+      "frequency_max_abs": 0.0,
+      "maf_max_abs": 0.0,
+      "ld_max_abs": 3.4416913763379853e-15,
+      "frequency_rows": 300,
+      "signed_ld_cells": 90000,
+      "finite_ld_cells": 90000,
+      "identity_completed": 0,
+      "undefined_diagonals": 0,
+      "original_r_maf.f64le_max_abs": 0.0,
+      "original_r_ld.row-major.f64le_max_abs": 2.0539125955565396e-15
+    },
+    "published-vignette-numpy": {
+      "frequency_max_abs": 0.0,
+      "maf_max_abs": 0.0,
+      "ld_max_abs": 2.220446049250313e-16,
+      "frequency_rows": 300,
+      "signed_ld_cells": 90000,
+      "finite_ld_cells": 90000,
+      "identity_completed": 0,
+      "undefined_diagonals": 0,
+      "original_r_maf.f64le_max_abs": 0.0,
+      "original_r_ld.row-major.f64le_max_abs": 3.3306690738754696e-15
+    },
+    "subset-with-absence-java": {
+      "frequency_max_abs": 0.0,
+      "maf_max_abs": 0.0,
+      "ld_max_abs": 8.881784197001252e-16,
+      "frequency_rows": 300,
+      "signed_ld_cells": 90000,
+      "finite_ld_cells": 90000,
+      "identity_completed": 121,
+      "undefined_diagonals": 0
+    },
+    "subset-with-absence-numpy": {
+      "frequency_max_abs": 0.0,
+      "maf_max_abs": 0.0,
+      "ld_max_abs": 2.220446049250313e-16,
+      "frequency_rows": 300,
+      "signed_ld_cells": 90000,
+      "finite_ld_cells": 90000,
+      "identity_completed": 121,
+      "undefined_diagonals": 0
+    },
+    "missing-propagation-java": {
+      "frequency_max_abs": 0.0,
+      "maf_max_abs": 0.0,
+      "ld_max_abs": 8.881784197001252e-16,
+      "frequency_rows": 300,
+      "signed_ld_cells": 90000,
+      "finite_ld_cells": 31329,
+      "identity_completed": 0,
+      "undefined_diagonals": 123
+    },
+    "missing-propagation-numpy": {
+      "frequency_max_abs": 0.0,
+      "maf_max_abs": 0.0,
+      "ld_max_abs": 2.220446049250313e-16,
+      "frequency_rows": 300,
+      "signed_ld_cells": 90000,
+      "finite_ld_cells": 31329,
+      "identity_completed": 0,
+      "undefined_diagonals": 123
+    },
+    "subset-mean-imputation-java": {
+      "frequency_max_abs": 0.0,
+      "maf_max_abs": 0.0,
+      "ld_max_abs": 1.3322676295501878e-15,
+      "frequency_rows": 300,
+      "signed_ld_cells": 90000,
+      "finite_ld_cells": 90000,
+      "identity_completed": 121,
+      "undefined_diagonals": 0
+    },
+    "subset-mean-imputation-numpy": {
+      "frequency_max_abs": 0.0,
+      "maf_max_abs": 0.0,
+      "ld_max_abs": 2.42861286636753e-16,
+      "frequency_rows": 300,
+      "signed_ld_cells": 90000,
+      "finite_ld_cells": 90000,
+      "identity_completed": 121,
+      "undefined_diagonals": 0
+    }
+  },
+  "diagnostics": [
+    "missing-input SKIP3",
+    "missing-runtime SKIP3",
+    "native and upstream missing error FAIL2"
+  ]
+}
