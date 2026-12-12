@@ -6,7 +6,7 @@
 java -jar omicsmatic.jar numpy polyfit --input ages.tsv --reference-version 1.21.6 --out age-fit
 ```
 
-Supply a tab-delimited file, optionally gzip-compressed, with the header `series`, `x`, `y`. Each row is one observation. Use the same series value for all points in a fit. The command preserves their input order and accepts interleaved series. For mouse clock validation, a point is one mouse’s median predicted age for one cell type. For cross-species age conversion, the paired ages come from a developmental-event model. Identify the paper’s predictor and response before fitting a line.
+Supply a tab-delimited file, optionally gzip-compressed, with the header `series`, `x`, `y`. Use plain decimal or scientific notation for finite numbers in both execution modes. Each row is one observation. Use the same series value for all points in a fit. The command preserves their input order and accepts interleaved series. For mouse clock validation, a point is one mouse’s median predicted age for one cell type. For cross-species age conversion, the paired ages come from a developmental-event model. Identify the paper’s predictor and response before fitting a line.
 
 The fit scales both columns of the degree-one Vandermonde matrix, applies a singular value decomposition, discards singular values below the relative cutoff of the number of rows times float64 epsilon, and rescales the coefficients. The selected reference version is recorded in the manifest. Supported labels are 1.21.6, 1.22.4 and 1.24.4. The P009 paper and its released environment list different versions.
 
