@@ -1,3 +1,17 @@
+# CLUMPP alignment of ancestry estimates
+
+250 papers · 620 distinct names · 451 validated families (191 native, 260 upstream) · 3,152 documented observations · 133 missing article-text labels.
+
+Five fresh ADMIXTURE fits per K were aligned for 36 Armenian participants at K=2 through K=5. Native and original CLUMPP agreed on all 504 consensus coefficients for the fixed input order and for a search of all 120 orders. The public genotypes yielded 199,597 pruned variants, compared with 199,955 reported in the article. The authors’ original Q matrices were absent from the examined files. All aligned labels matched the original program on 59 public 1000 Genomes Q matrices with 2,426 rows each. The Java command aligns replicate Q matrices and averages their aligned coefficients. It supports FullSearch, Greedy and LargeKGreedy, G and G-prime, run-order selection and population-size weighting. An adapter also runs the original executable. P180 does not specify the search, objective or run order.
+
+**Warnings and required actions**
+
+Supply replicate Q matrices from one K and the same individuals. Include sample identifiers to reconcile different row orders. Inspect the pairwise scores for runs with distinct solutions, and check the reported warnings for renormalized Q rows. For an undefined similarity, select a supported whole-matrix G-prime analysis. For SKIP3 supply the missing files or configured upstream executable. For FAIL2 correct the indicated matrix, sample IDs or search setting and use a fresh output directory.
+
+[Command and comparison results](../../literature/clumpp/NATIVE.md)
+
+---
+
 # SPRINTER clone proliferation in human tumors
 
 250 papers · 620 distinct names · 450 validated families (190 native, 260 upstream) · 3,152 documented observations · 134 missing article-text labels.

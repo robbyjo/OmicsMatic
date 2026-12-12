@@ -8,6 +8,10 @@ does not mean that every underlying analysis is absent.
 
 ## December handover
 
+Five fresh ADMIXTURE fits per K were aligned for 36 Armenian participants at K=2 through K=5. Native and original CLUMPP agreed on all 504 consensus coefficients for the fixed input order and for a search of all 120 orders. The public genotypes yielded 199,597 pruned variants, compared with 199,955 reported in the article. The authors’ original Q matrices were absent from the examined files. All aligned labels matched the original program on 59 public 1000 Genomes Q matrices with 2,426 rows each. [P180 results](clumpp/P180.md)
+
+P062 used SysVI on Pearson-normalized highly variable genes in an Alzheimer’s disease single-cell study. The authors report 100–200 training epochs for the combined clusters and 5–30 for individual cell types. Check public inputs and training configuration for this integration model. [P062 methods](https://doi.org/10.1038/s41586-026-10964-z)
+
 Java now summarizes the P079 lung, breast and ovarian tumor clone annotations. Both public read-count demo inputs are archived and verified. Confirm eligibility for the private SPRINTER runtime, then compare the new phase calls with the independent sorted-cell labels. HPRep and PyWGCNA have separate study qualifications. [Live handover](HANDOVER_CURRENT.md) · [Verified demo inputs](sprinter/P079-REFERENCES.json) · [SPRINTER study](sprinter/P079.md) · [HPRep results](hprep/README.md) · [PyWGCNA results](pywgcna/PAPERS.md)
 
 MaxQuant (six papers) and MSFragger (three) retain the requested licensed-execution skips. Andromeda (two) is bundled with MaxQuant. Guppy (five) has native support for filtering already-basecalled reads using the reported quality scores. Qualifying signal-to-sequence basecalling would require a compatible vendor runtime, signal data and model. BCL Convert’s public sequencing and report comparisons are available, and licensed instrument conversion remains skipped. [Tool inventory](omics-2023-2026/tool-inventory.json) · [Guppy study roles](guppy-studies/SOURCE-ROLES.json) · [BCL Convert public comparisons](bcl-convert/PAPERS.md)

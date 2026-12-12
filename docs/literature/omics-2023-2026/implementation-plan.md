@@ -1,3 +1,17 @@
+# CLUMPP alignment of ancestry estimates
+
+250 papers · 620 distinct names · 451 validated families (191 native, 260 upstream) · 3,152 documented observations · 133 missing article-text labels.
+
+Five fresh ADMIXTURE fits per K were aligned for 36 Armenian participants at K=2 through K=5. Native and original CLUMPP agreed on all 504 consensus coefficients for the fixed input order and for a search of all 120 orders. The public genotypes yielded 199,597 pruned variants, compared with 199,955 reported in the article. The authors’ original Q matrices were absent from the examined files. All aligned labels matched the original program on 59 public 1000 Genomes Q matrices with 2,426 rows each. The Java command aligns replicate Q matrices and averages their aligned coefficients. It supports FullSearch, Greedy and LargeKGreedy, G and G-prime, run-order selection and population-size weighting. An adapter also runs the original executable. P180 does not specify the search, objective or run order.
+
+**Warnings and required actions**
+
+Supply replicate Q matrices from one K and the same individuals. Include sample identifiers to reconcile different row orders. Inspect the pairwise scores for runs with distinct solutions, and check the reported warnings for renormalized Q rows. For an undefined similarity, select a supported whole-matrix G-prime analysis. For SKIP3 supply the missing files or configured upstream executable. For FAIL2 correct the indicated matrix, sample IDs or search setting and use a fresh output directory.
+
+[Command and comparison results](../../literature/clumpp/NATIVE.md)
+
+---
+
 # SPRINTER clone proliferation in human tumors
 
 250 papers · 620 distinct names · 450 validated families (190 native, 260 upstream) · 3,152 documented observations · 134 missing article-text labels.
@@ -4730,7 +4744,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | CIRI2 | 1 | upstream-adapter-validated | The original CIRI2 2.0.6 caller detects circular RNA junctions from alignments. Java applies the cortex study’s separate candidate filter to the resulting calls. |
 | CIRIquant | 1 | native-subset-validated | Java reproduces CIRIquant 1.1.3 junction counting from the genomic and pseudo-circular alignments and combines per-library GTFs into BSJ and junction-ratio matrices. The original paired-read workflow also runs through the adapter. |
 | CLAPAnalysis | 1 | missing | Named workflow remains missing; independently validated tool stages do not reproduce its complete orchestration or study modifications. |
-| CLUMPP | 1 | missing | P180 passes membership coefficients from five ADMIXTURE runs;no equivalent validated CLUMPP workflow is available. |
+| CLUMPP | 1 | native-subset-validated | The Java command aligns replicate Q matrices and averages their aligned coefficients. It supports FullSearch, Greedy and LargeKGreedy, G and G-prime, run-order selection and population-size weighting. An adapter also runs the original executable. P180 does not specify the search, objective or run order. |
 | ConstructASCATFiles | 1 | missing | SKIP3: ConstructASCATFiles/PREASCAT runtime analyses are skipped pending applicable license or permission from their own analysis-code rights holders. Obtain that permission before preparing and validating a private runtime, or retain the skip. Neither was installed, executed or redistributed. A bundled third-party license does not cover the authors' own code. Paper versions are unreported; inspected repository commits are not asserted author versions. The PDF parser reports a cross-reference table correction; original PDF bytes are unchanged, and the diagnostic identities/counts are retained. Raw PDFs/page text remain private. Missing permitted PDF/XML/parser prerequisites skip source validation (exit 3); changed evidence fails (exit 2). Restore the exact source/parser or correct a new reviewed locator in NEW paths; do not refresh old seals. Cell Ranger remains excluded; MaxQuant runtime remains skipped/pending. Literature HTMLs remain withheld from Pages. |
 | corto | 1 | native-subset-validated | Native unweighted corto 1.2.2/1.2.4 ssGSEA with cohort gene scaling, average ranks, inverse-normal scores and minimum measured signature size. |
 | CoverM | 1 | missing | A tested implementation of this paper's workflow remains pending. |

@@ -1,3 +1,17 @@
+# CLUMPP alignment of ancestry estimates
+
+250 papers · 620 distinct names · 451 validated families (191 native, 260 upstream) · 3,152 documented observations · 133 missing article-text labels.
+
+Five fresh ADMIXTURE fits per K were aligned for 36 Armenian participants at K=2 through K=5. Native and original CLUMPP agreed on all 504 consensus coefficients for the fixed input order and for a search of all 120 orders. The public genotypes yielded 199,597 pruned variants, compared with 199,955 reported in the article. The authors’ original Q matrices were absent from the examined files. All aligned labels matched the original program on 59 public 1000 Genomes Q matrices with 2,426 rows each. The Java command aligns replicate Q matrices and averages their aligned coefficients. It supports FullSearch, Greedy and LargeKGreedy, G and G-prime, run-order selection and population-size weighting. An adapter also runs the original executable. P180 does not specify the search, objective or run order.
+
+**Warnings and required actions**
+
+Supply replicate Q matrices from one K and the same individuals. Include sample identifiers to reconcile different row orders. Inspect the pairwise scores for runs with distinct solutions, and check the reported warnings for renormalized Q rows. For an undefined similarity, select a supported whole-matrix G-prime analysis. For SKIP3 supply the missing files or configured upstream executable. For FAIL2 correct the indicated matrix, sample IDs or search setting and use a fresh output directory.
+
+[Command and comparison results](../../literature/clumpp/NATIVE.md)
+
+---
+
 # SPRINTER clone proliferation in human tumors
 
 250 papers · 620 distinct names · 450 validated families (190 native, 260 upstream) · 3,152 documented observations · 134 missing article-text labels.
@@ -8376,7 +8390,7 @@ American Journal of Human Genetics · 2024-11-25 · [DOI](https://doi.org/10.101
 | BWA | BWA aligned whole-genome reads to hs37d5 before clonal-read removal with SAMBLASTER. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | ChromoCombine | Used ChromoCombine to combine chromosome-specific paintings before analysis of genome-wide haplotype similarity. The paper gives no standalone release. | Material and methods / Population genomic analyses |
 | ChromoPainter | Estimated recombination and mutation parameters with CHROMOPAINTER version 2 on four chromosomes and used the averages for all-against-all genome-wide painting. | Material and methods / Population genomic analyses |
-| CLUMPP | Analyzed cluster-membership coefficient matrices from five ADMIXTURE runs with CLUMPP. | Material and methods / Population genomic analyses |
+| CLUMPP | The authors used CLUMPP to combine cluster-membership coefficients from five ADMIXTURE runs at a given K. | Material and methods / Population genomic analyses |
 | Ensembl VEP | VEP consequences were accessed through Vcftomaf VCF-to-MAF conversion and used in seven author loss-of-function MAF categories before maftools analysis. | Material and methods / Variant annotation |
 | fineSTRUCTURE | Used fineSTRUCTURE 4.1.1 on a combined coancestry matrix to infer a hierarchical population tree. | Material and methods / Population genomic analyses |
 | GATK | Calibrated bases, called per-person gVCFs, imported them into GenomicsDB and used GenotypeGVCFs for joint calls. Separate SNP and indel recalibration and SelectVariants filtering followed. Syrian comparisons used a distinct Long Ranger workflow. | Material and methods / Data processing for population genomics analyses with WGS samples |

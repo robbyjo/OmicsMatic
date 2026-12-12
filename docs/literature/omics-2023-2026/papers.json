@@ -84614,9 +84614,12 @@
         "version_reported_near_name": "",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "62d9f1b1cfcafc09efadfebf831fd3aa5b41d3755bffe0f26e8ca8483ece52e4",
-        "use_summary": "Analyzed cluster-membership coefficient matrices from five ADMIXTURE runs with CLUMPP.",
+        "use_summary": "The authors used CLUMPP to combine cluster-membership coefficients from five ADMIXTURE runs at a given K.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739871/ (section: Material and methods / Population genomic analyses)",
-        "implementation_scope_note": "CLUMPP is a separate replicate-result processing step; no version, alignment algorithm, permutation search, repetition or similarity settings are reported. ADMIXTURE fitting and label processing are not interchangeable implementations."
+        "implementation_scope_note": "The Java command aligns replicate Q matrices and averages their aligned coefficients. It supports FullSearch, Greedy and LargeKGreedy, G and G-prime, run-order selection and population-size weighting. An adapter also runs the original executable. P180 does not specify the search, objective or run order. Five fresh ADMIXTURE fits per K were aligned for 36 Armenian participants at K=2 through K=5. Native and original CLUMPP agreed on all 504 consensus coefficients for the fixed input order and for a search of all 120 orders. The public genotypes yielded 199,597 pruned variants, compared with 199,955 reported in the article. The authors’ original Q matrices were absent from the examined files. All aligned labels matched the original program on 59 public 1000 Genomes Q matrices with 2,426 rows each.",
+        "superseded_implementation_scope_note": "CLUMPP is a separate replicate-result processing step; no version, alignment algorithm, permutation search, repetition or similarity settings are reported. ADMIXTURE fitting and label processing are not interchangeable implementations.",
+        "superseded_use_summary": "Analyzed cluster-membership coefficient matrices from five ADMIXTURE runs with CLUMPP.",
+        "clumpp_qualification": "docs/literature/clumpp/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "finestructure",
