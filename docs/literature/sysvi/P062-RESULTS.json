@@ -1,0 +1,533 @@
+{
+  "paper": "P062",
+  "data_source": "GSE292137",
+  "jar_sha256": "ae9aa50f2ff12f6086a1e68240f7dee65bb675382ca2f08f34db337365cc8070",
+  "paper_reported_model_and_latent_coordinates": "Unavailable in the examined paper and GEO deposit",
+  "cases": {
+    "glut5": {
+      "method": "scvi.external.SysVI",
+      "fit": {
+        "coordinates": 11520,
+        "rmse": 3.3526852033015653e-09,
+        "max_abs": 4.914550721935029e-08,
+        "tolerance": 1e-05
+      },
+      "saved_embed": {
+        "coordinates": 190230,
+        "rmse": 2.72094100286638e-09,
+        "max_abs": 4.993896496330308e-08,
+        "tolerance": 1e-05
+      },
+      "native_all": {
+        "coordinates": 190230,
+        "rmse": 4.3045566603019154e-07,
+        "max_abs": 6.67572021484375e-06,
+        "tolerance": 0.0001
+      },
+      "native_training": {
+        "coordinates": 11520,
+        "rmse": 4.6748218291900155e-07,
+        "max_abs": 6.67572021484375e-06,
+        "tolerance": 0.0001
+      },
+      "native_heldout": {
+        "coordinates": 178710,
+        "rmse": 4.2796877875749516e-07,
+        "max_abs": 6.67572021484375e-06,
+        "tolerance": 0.0001
+      },
+      "history": {
+        "coordinates": 66,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "tolerance": 1e-05
+      },
+      "reconstruction_gap": {
+        "epochs_compared": 5,
+        "epoch_at_minimum_one_based": 5,
+        "minimum_absolute_gap": 167.32568359375,
+        "train_at_minimum": 4208.53955078125,
+        "validation_at_minimum": 4041.2138671875,
+        "final_absolute_gap": 167.32568359375
+      },
+      "model": {
+        "epochs": 5,
+        "training_input": 768,
+        "full_cohort": 12682,
+        "genes": 3000,
+        "fitted_cells": 692,
+        "validation_cells": 76,
+        "heldout": 11914,
+        "versions": {
+          "scvi-tools": "1.3.0",
+          "torch": "2.6.0+cpu",
+          "anndata": "0.11.4",
+          "numpy": "2.0.2",
+          "pandas": "2.2.3",
+          "lightning": "2.5.0.post0"
+        }
+      },
+      "epoch_metrics": {
+        "cycle_loss_train": {
+          "epochs_reported": 5,
+          "last": 1.583187222480774,
+          "minimum": 1.583187222480774,
+          "epoch_at_minimum": 4
+        },
+        "cycle_loss_validation": {
+          "epochs_reported": 5,
+          "last": 0.9934115409851074,
+          "minimum": 0.9934115409851074,
+          "epoch_at_minimum": 4
+        },
+        "elbo_train": {
+          "epochs_reported": 5,
+          "last": 4230.13623046875,
+          "minimum": 4230.13623046875,
+          "epoch_at_minimum": 4
+        },
+        "elbo_validation": {
+          "epochs_reported": 5,
+          "last": 4071.53125,
+          "minimum": 4071.53125,
+          "epoch_at_minimum": 4
+        },
+        "kl_global_train": {
+          "epochs_reported": 5,
+          "last": 0.0,
+          "minimum": 0.0,
+          "epoch_at_minimum": 0
+        },
+        "kl_global_validation": {
+          "epochs_reported": 5,
+          "last": 0.0,
+          "minimum": 0.0,
+          "epoch_at_minimum": 0
+        },
+        "kl_local_train": {
+          "epochs_reported": 5,
+          "last": 21.59658432006836,
+          "minimum": 2.719611644744873,
+          "epoch_at_minimum": 0
+        },
+        "kl_local_validation": {
+          "epochs_reported": 5,
+          "last": 30.317358016967773,
+          "minimum": 3.0134084224700928,
+          "epoch_at_minimum": 0
+        },
+        "kl_weight": {
+          "epochs_reported": 3,
+          "last": 1.0,
+          "minimum": 1.0,
+          "epoch_at_minimum": 1
+        },
+        "reconstruction_loss_train": {
+          "epochs_reported": 5,
+          "last": 4208.53955078125,
+          "minimum": 4208.53955078125,
+          "epoch_at_minimum": 4
+        },
+        "reconstruction_loss_validation": {
+          "epochs_reported": 5,
+          "last": 4041.2138671875,
+          "minimum": 4041.2138671875,
+          "epoch_at_minimum": 4
+        },
+        "train_loss_epoch": {
+          "epochs_reported": 5,
+          "last": 4238.0517578125,
+          "minimum": 4238.0517578125,
+          "epoch_at_minimum": 4
+        },
+        "train_loss_step": {
+          "epochs_reported": 3,
+          "last": 3938.176025390625,
+          "minimum": 3938.176025390625,
+          "epoch_at_minimum": 4
+        },
+        "validation_loss": {
+          "epochs_reported": 5,
+          "last": 4076.498291015625,
+          "minimum": 4076.498291015625,
+          "epoch_at_minimum": 4
+        }
+      },
+      "descriptive_neighbors": {
+        "cells": 768,
+        "neighbors": 15,
+        "selection": "Independently hashed, balanced held-out nuclei per library",
+        "pca": {
+          "library": {
+            "mean_same_label": 0.23515625000000004,
+            "random_neighbor_expectation": 0.16558018252933507
+          },
+          "condition": {
+            "mean_same_label": 0.4092881944444445,
+            "random_neighbor_expectation": 0.3324641460234681
+          }
+        },
+        "sysvi": {
+          "library": {
+            "mean_same_label": 0.21085069444444446,
+            "random_neighbor_expectation": 0.16558018252933507
+          },
+          "condition": {
+            "mean_same_label": 0.38116319444444446,
+            "random_neighbor_expectation": 0.3324641460234681
+          }
+        }
+      }
+    },
+    "all100": {
+      "method": "scvi.external.SysVI",
+      "fit": {
+        "coordinates": 46080,
+        "rmse": 2.682361680768531e-09,
+        "max_abs": 4.956054766580564e-08,
+        "tolerance": 1e-05
+      },
+      "saved_embed": {
+        "coordinates": 1160130,
+        "rmse": 1.8860951481830035e-09,
+        "max_abs": 4.9963379211703796e-08,
+        "tolerance": 1e-05
+      },
+      "native_all": {
+        "coordinates": 1160130,
+        "rmse": 2.9542066651167737e-07,
+        "max_abs": 1.1444091796875e-05,
+        "tolerance": 0.0001
+      },
+      "native_training": {
+        "coordinates": 46080,
+        "rmse": 3.593122929629475e-07,
+        "max_abs": 9.5367431640625e-06,
+        "tolerance": 0.0001
+      },
+      "native_heldout": {
+        "coordinates": 1114050,
+        "rmse": 2.9247750683658653e-07,
+        "max_abs": 1.1444091796875e-05,
+        "tolerance": 0.0001
+      },
+      "history": {
+        "coordinates": 1400,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "tolerance": 1e-05
+      },
+      "reconstruction_gap": {
+        "epochs_compared": 100,
+        "epoch_at_minimum_one_based": 17,
+        "minimum_absolute_gap": 1.464599609375,
+        "train_at_minimum": 3959.51904296875,
+        "validation_at_minimum": 3958.054443359375,
+        "final_absolute_gap": 1399.6044921875
+      },
+      "model": {
+        "epochs": 100,
+        "training_input": 3072,
+        "full_cohort": 77342,
+        "genes": 3000,
+        "fitted_cells": 2765,
+        "validation_cells": 307,
+        "heldout": 74270,
+        "versions": {
+          "scvi-tools": "1.3.0",
+          "torch": "2.6.0+cpu",
+          "anndata": "0.11.4",
+          "numpy": "2.0.2",
+          "pandas": "2.2.3",
+          "lightning": "2.5.0.post0"
+        }
+      },
+      "epoch_metrics": {
+        "cycle_loss_train": {
+          "epochs_reported": 100,
+          "last": 1.138180375099182,
+          "minimum": 0.8227788805961609,
+          "epoch_at_minimum": 4
+        },
+        "cycle_loss_validation": {
+          "epochs_reported": 100,
+          "last": 0.7931262850761414,
+          "minimum": 0.4072912633419037,
+          "epoch_at_minimum": 13
+        },
+        "elbo_train": {
+          "epochs_reported": 100,
+          "last": 2687.641357421875,
+          "minimum": 2687.641357421875,
+          "epoch_at_minimum": 99
+        },
+        "elbo_validation": {
+          "epochs_reported": 100,
+          "last": 4083.18994140625,
+          "minimum": 3800.743896484375,
+          "epoch_at_minimum": 42
+        },
+        "kl_global_train": {
+          "epochs_reported": 100,
+          "last": 0.0,
+          "minimum": 0.0,
+          "epoch_at_minimum": 0
+        },
+        "kl_global_validation": {
+          "epochs_reported": 100,
+          "last": 0.0,
+          "minimum": 0.0,
+          "epoch_at_minimum": 0
+        },
+        "kl_local_train": {
+          "epochs_reported": 100,
+          "last": 32.322628021240234,
+          "minimum": 12.683958053588867,
+          "epoch_at_minimum": 0
+        },
+        "kl_local_validation": {
+          "epochs_reported": 100,
+          "last": 28.26648330688477,
+          "minimum": 22.4912166595459,
+          "epoch_at_minimum": 8
+        },
+        "kl_weight": {
+          "epochs_reported": 100,
+          "last": 1.0,
+          "minimum": 1.0,
+          "epoch_at_minimum": 0
+        },
+        "reconstruction_loss_train": {
+          "epochs_reported": 100,
+          "last": 2655.31884765625,
+          "minimum": 2655.31884765625,
+          "epoch_at_minimum": 99
+        },
+        "reconstruction_loss_validation": {
+          "epochs_reported": 100,
+          "last": 4054.92333984375,
+          "minimum": 3772.720703125,
+          "epoch_at_minimum": 42
+        },
+        "train_loss_epoch": {
+          "epochs_reported": 100,
+          "last": 2693.332275390625,
+          "minimum": 2693.332275390625,
+          "epoch_at_minimum": 99
+        },
+        "train_loss_step": {
+          "epochs_reported": 100,
+          "last": 2086.095703125,
+          "minimum": 1673.8345947265625,
+          "epoch_at_minimum": 89
+        },
+        "validation_loss": {
+          "epochs_reported": 100,
+          "last": 4087.156005859375,
+          "minimum": 3804.385498046875,
+          "epoch_at_minimum": 42
+        }
+      },
+      "descriptive_neighbors": {
+        "cells": 1536,
+        "neighbors": 15,
+        "selection": "Independently hashed, balanced held-out nuclei per library",
+        "pca": {
+          "library": {
+            "mean_same_label": 0.23580729166666667,
+            "random_neighbor_expectation": 0.16612377850162866
+          },
+          "condition": {
+            "mean_same_label": 0.40933159722222223,
+            "random_neighbor_expectation": 0.33289902280130296
+          }
+        },
+        "sysvi": {
+          "library": {
+            "mean_same_label": 0.21358506944444447,
+            "random_neighbor_expectation": 0.16612377850162866
+          },
+          "condition": {
+            "mean_same_label": 0.37890625,
+            "random_neighbor_expectation": 0.33289902280130296
+          }
+        }
+      }
+    },
+    "glut30": {
+      "method": "scvi.external.SysVI",
+      "fit": {
+        "coordinates": 11520,
+        "rmse": 2.379814713140893e-09,
+        "max_abs": 4.816894616510581e-08,
+        "tolerance": 1e-05
+      },
+      "saved_embed": {
+        "coordinates": 190230,
+        "rmse": 1.9235831141948638e-09,
+        "max_abs": 4.816894616510581e-08,
+        "tolerance": 1e-05
+      },
+      "native_all": {
+        "coordinates": 190230,
+        "rmse": 2.404595249675075e-07,
+        "max_abs": 1.1444091796875e-05,
+        "tolerance": 0.0001
+      },
+      "native_training": {
+        "coordinates": 11520,
+        "rmse": 3.1268452607579566e-07,
+        "max_abs": 1.1444091796875e-05,
+        "tolerance": 0.0001
+      },
+      "native_heldout": {
+        "coordinates": 178710,
+        "rmse": 2.3504938490233628e-07,
+        "max_abs": 5.7220458984375e-06,
+        "tolerance": 0.0001
+      },
+      "history": {
+        "coordinates": 396,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "tolerance": 1e-05
+      },
+      "reconstruction_gap": {
+        "epochs_compared": 30,
+        "epoch_at_minimum_one_based": 9,
+        "minimum_absolute_gap": 11.76171875,
+        "train_at_minimum": 3905.52734375,
+        "validation_at_minimum": 3893.765625,
+        "final_absolute_gap": 617.724365234375
+      },
+      "model": {
+        "epochs": 30,
+        "training_input": 768,
+        "full_cohort": 12682,
+        "genes": 3000,
+        "fitted_cells": 692,
+        "validation_cells": 76,
+        "heldout": 11914,
+        "versions": {
+          "scvi-tools": "1.3.0",
+          "torch": "2.6.0+cpu",
+          "anndata": "0.11.4",
+          "numpy": "2.0.2",
+          "pandas": "2.2.3",
+          "lightning": "2.5.0.post0"
+        }
+      },
+      "epoch_metrics": {
+        "cycle_loss_train": {
+          "epochs_reported": 30,
+          "last": 1.2109222412109375,
+          "minimum": 1.1169183254241943,
+          "epoch_at_minimum": 23
+        },
+        "cycle_loss_validation": {
+          "epochs_reported": 30,
+          "last": 0.9421151876449584,
+          "minimum": 0.839830219745636,
+          "epoch_at_minimum": 24
+        },
+        "elbo_train": {
+          "epochs_reported": 30,
+          "last": 3057.1044921875,
+          "minimum": 3057.1044921875,
+          "epoch_at_minimum": 29
+        },
+        "elbo_validation": {
+          "epochs_reported": 30,
+          "last": 3665.920654296875,
+          "minimum": 3665.920654296875,
+          "epoch_at_minimum": 29
+        },
+        "kl_global_train": {
+          "epochs_reported": 30,
+          "last": 0.0,
+          "minimum": 0.0,
+          "epoch_at_minimum": 0
+        },
+        "kl_global_validation": {
+          "epochs_reported": 30,
+          "last": 0.0,
+          "minimum": 0.0,
+          "epoch_at_minimum": 0
+        },
+        "kl_local_train": {
+          "epochs_reported": 30,
+          "last": 32.74746322631836,
+          "minimum": 2.719611644744873,
+          "epoch_at_minimum": 0
+        },
+        "kl_local_validation": {
+          "epochs_reported": 30,
+          "last": 23.839448928833008,
+          "minimum": 3.0134084224700928,
+          "epoch_at_minimum": 0
+        },
+        "kl_weight": {
+          "epochs_reported": 18,
+          "last": 1.0,
+          "minimum": 1.0,
+          "epoch_at_minimum": 1
+        },
+        "reconstruction_loss_train": {
+          "epochs_reported": 30,
+          "last": 3024.35693359375,
+          "minimum": 3024.35693359375,
+          "epoch_at_minimum": 29
+        },
+        "reconstruction_loss_validation": {
+          "epochs_reported": 30,
+          "last": 3642.081298828125,
+          "minimum": 3642.081298828125,
+          "epoch_at_minimum": 29
+        },
+        "train_loss_epoch": {
+          "epochs_reported": 30,
+          "last": 3063.158935546875,
+          "minimum": 3063.158935546875,
+          "epoch_at_minimum": 29
+        },
+        "train_loss_step": {
+          "epochs_reported": 18,
+          "last": 2293.118408203125,
+          "minimum": 2293.118408203125,
+          "epoch_at_minimum": 29
+        },
+        "validation_loss": {
+          "epochs_reported": 30,
+          "last": 3670.631591796875,
+          "minimum": 3670.631591796875,
+          "epoch_at_minimum": 29
+        }
+      },
+      "descriptive_neighbors": {
+        "cells": 768,
+        "neighbors": 15,
+        "selection": "Independently hashed, balanced held-out nuclei per library",
+        "pca": {
+          "library": {
+            "mean_same_label": 0.23515625000000004,
+            "random_neighbor_expectation": 0.16558018252933507
+          },
+          "condition": {
+            "mean_same_label": 0.4092881944444445,
+            "random_neighbor_expectation": 0.3324641460234681
+          }
+        },
+        "sysvi": {
+          "library": {
+            "mean_same_label": 0.22048611111111108,
+            "random_neighbor_expectation": 0.16558018252933507
+          },
+          "condition": {
+            "mean_same_label": 0.38628472222222227,
+            "random_neighbor_expectation": 0.3324641460234681
+          }
+        }
+      }
+    }
+  }
+}

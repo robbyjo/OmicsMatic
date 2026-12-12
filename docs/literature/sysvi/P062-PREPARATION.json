@@ -1,0 +1,109 @@
+{
+  "paper": "P062",
+  "data_source": "GSE292137",
+  "scanpy_version": "1.10.4",
+  "preprocessing_versions": {
+    "scanpy": "1.10.4",
+    "pynndescent": "0.5.13",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "scikit-learn": "1.5.2",
+    "anndata": "0.11.4",
+    "numba": "0.61.2"
+  },
+  "gene_filter": "Detected in at least 3 deposited nuclei before cell QC",
+  "cell_filter": "200 to 8000 detected genes; at most 5% mitochondrial UMIs",
+  "doublet_filter": "Independent default Scanpy Scrublet per library, random_state 0",
+  "libraries": {
+    "GSM8850983": {
+      "deposited": 11525,
+      "qc_cells": 11524,
+      "predicted_doublets": 471,
+      "singlets": 11053,
+      "scrublet_threshold": 0.19712212740509485
+    },
+    "GSM8850984": {
+      "deposited": 11193,
+      "qc_cells": 11191,
+      "predicted_doublets": 3,
+      "singlets": 11188,
+      "scrublet_threshold": 0.6338862755180873
+    },
+    "GSM8850985": {
+      "deposited": 15434,
+      "qc_cells": 15433,
+      "predicted_doublets": 1065,
+      "singlets": 14368,
+      "scrublet_threshold": 0.16227693981689922
+    },
+    "GSM8850986": {
+      "deposited": 7783,
+      "qc_cells": 7780,
+      "predicted_doublets": 389,
+      "singlets": 7391,
+      "scrublet_threshold": 0.18542802749541162
+    },
+    "GSM8850987": {
+      "deposited": 15050,
+      "qc_cells": 15045,
+      "predicted_doublets": 984,
+      "singlets": 14061,
+      "scrublet_threshold": 0.16872233224603964
+    },
+    "GSM8850988": {
+      "deposited": 20985,
+      "qc_cells": 20982,
+      "predicted_doublets": 1701,
+      "singlets": 19281,
+      "scrublet_threshold": 0.14668058012678753
+    }
+  },
+  "retained_total": 77342,
+  "raw_total": 81970,
+  "all_types": {
+    "cells": 77342,
+    "genes": 3000,
+    "training_cells": 3072,
+    "held_out_cells": 74270,
+    "retained_by_library": {
+      "GSM8850983": 11053,
+      "GSM8850984": 11188,
+      "GSM8850985": 14368,
+      "GSM8850986": 7391,
+      "GSM8850987": 14061,
+      "GSM8850988": 19281
+    },
+    "training_per_library": 512,
+    "training_roster_sha256": "859f30c76b32320287482b0117dd15344c8de6b542dad8fafd02ae28ef51a03c",
+    "gene_roster_sha256": "48fad29d1fa04c516c5c993279b409c3b885b80cd869e169dd4a7c99e76233b4",
+    "residual_values_checked": 232026000,
+    "max_float32_residual_difference": 0.0,
+    "residual_min": -8.557479858398438,
+    "residual_max": 278.10430908203125,
+    "full_h5ad_sha256": "0e6b52759c4e9a4d4445b69d18a2f755fd20d5dfc86ba52e3518c8ed7cc6be72",
+    "train_h5ad_sha256": "ee923c80dd5dc37f8ce55b8f1c687887a6cc25963f052508145f6ed9000f62d7"
+  },
+  "glutamatergic_enriched": {
+    "cells": 12682,
+    "genes": 3000,
+    "training_cells": 768,
+    "held_out_cells": 11914,
+    "retained_by_library": {
+      "GSM8850983": 1357,
+      "GSM8850984": 1445,
+      "GSM8850985": 2910,
+      "GSM8850986": 2349,
+      "GSM8850987": 1625,
+      "GSM8850988": 2996
+    },
+    "training_per_library": 128,
+    "training_roster_sha256": "cdc8ef1a5f20ff1350e699402333772cb6a446ffc8f7394e0791ef4c2cef15ac",
+    "gene_roster_sha256": "b6b0bd4b6200db93727485528e968f7ccd4be3951c26589dc8d7221a37dc9d95",
+    "residual_values_checked": 38046000,
+    "max_float32_residual_difference": 0.0,
+    "residual_min": -8.266918182373047,
+    "residual_max": 112.61438751220703,
+    "full_h5ad_sha256": "f465174d09367aeefe457171a212392f84ebca685bb69c1329952a2eecce7738",
+    "train_h5ad_sha256": "eaff90822f3884fbcb9112be9e2b936c0dc9a8ef4e1eb6a83560bff02756e256"
+  }
+}
