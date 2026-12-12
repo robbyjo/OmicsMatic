@@ -1,0 +1,228 @@
+{
+  "study": "P062",
+  "status": "passed",
+  "paper_evidence": {
+    "version": "PMC13668712.1",
+    "doi": "10.1038/s41586-026-10964-z",
+    "figure": "Extended Data Fig. 5c,d",
+    "pywgcna_version": "2.2.1",
+    "historical_exact_inputs_available": false,
+    "paper_cells": {
+      "two_month_5xFAD": {
+        "all": 22718,
+        "excitatory": 10231
+      },
+      "three_month_WT": {
+        "all": 23217,
+        "excitatory": 9069
+      },
+      "three_month_5xFAD": {
+        "all": 33623,
+        "excitatory": 14044
+      }
+    },
+    "figure2_all_nuclei_total": 79558,
+    "figure2_excitatory_total": 33344,
+    "public_barcodes": 81970,
+    "three_month_5xfad_column_difference": 2412,
+    "discovery_biological_replicates": 6,
+    "mice_per_group": 2,
+    "historical_reported_modules": 10,
+    "external_validation_series": "GSE140510",
+    "external_validation_mice": 6,
+    "external_validation_exc_neurons": 17996,
+    "external_age_months": 7,
+    "supplement_ed5_sheets": [
+      "Ex Fig. 5a",
+      "Ex Fig. 5f",
+      "Ex Fig. 5j",
+      "Ex Fig. 5n"
+    ],
+    "supplement_main_fig2_sheets": [
+      "Fig. 2h"
+    ]
+  },
+  "reference_receipt_sha256": "08c3c0b10ad50d3a06304b6cd53207d426784fd673e36bfc7ccf52df7bd2983c",
+  "selection": {
+    "study": "P062",
+    "accessions": [
+      "GSM8850983",
+      "GSM8850984",
+      "GSM8850985",
+      "GSM8850986",
+      "GSM8850987",
+      "GSM8850988"
+    ],
+    "scope": "Independent reconstruction from six discovery libraries",
+    "filter": "marker",
+    "max_nuclei_per_mouse": 128,
+    "selected_features": 512,
+    "candidate_features": 8328,
+    "retained_nuclei": 768,
+    "hash_seed": 20261212,
+    "normalized": "Natural log1p of whole-library counts per ten thousand",
+    "donors": [
+      {
+        "accession": "GSM8850983",
+        "group": "2m_5xFAD",
+        "deposited_barcodes": 11525,
+        "features": 32285,
+        "input_nonzero": 21428491,
+        "passed_qc": 11524,
+        "passed_qc_and_markers": 1450,
+        "eligible": 1450,
+        "retained": 128
+      },
+      {
+        "accession": "GSM8850984",
+        "group": "2m_5xFAD",
+        "deposited_barcodes": 11193,
+        "features": 32285,
+        "input_nonzero": 21425540,
+        "passed_qc": 11191,
+        "passed_qc_and_markers": 1445,
+        "eligible": 1445,
+        "retained": 128
+      },
+      {
+        "accession": "GSM8850985",
+        "group": "3m_WT",
+        "deposited_barcodes": 15434,
+        "features": 32285,
+        "input_nonzero": 33276412,
+        "passed_qc": 15433,
+        "passed_qc_and_markers": 3249,
+        "eligible": 3249,
+        "retained": 128
+      },
+      {
+        "accession": "GSM8850986",
+        "group": "3m_WT",
+        "deposited_barcodes": 7783,
+        "features": 32285,
+        "input_nonzero": 23627333,
+        "passed_qc": 7780,
+        "passed_qc_and_markers": 2512,
+        "eligible": 2512,
+        "retained": 128
+      },
+      {
+        "accession": "GSM8850987",
+        "group": "3m_5xFAD",
+        "deposited_barcodes": 15050,
+        "features": 32285,
+        "input_nonzero": 28131824,
+        "passed_qc": 15045,
+        "passed_qc_and_markers": 1787,
+        "eligible": 1787,
+        "retained": 128
+      },
+      {
+        "accession": "GSM8850988",
+        "group": "3m_5xFAD",
+        "deposited_barcodes": 20985,
+        "features": 32285,
+        "input_nonzero": 40230529,
+        "passed_qc": 20982,
+        "passed_qc_and_markers": 3414,
+        "eligible": 3414,
+        "retained": 128
+      }
+    ],
+    "eligible_definition": "200 to 8000 detected genes inclusive, at most five percent mitochondrial UMIs; marker filter also requires Slc17a7 >= 2, Gad1 = 0, Gad2 = 0.",
+    "rank": "Per mouse, restrict to genes detected in at least max(3, ceil(0.05*n)) selected nuclei of every mouse; remove mitochondrial and gate genes. Standardize sample variance/mean of log-normalized expression in 20 equal-count abundance bins. Rank the mean of six standardized values, breaking ties by Ensembl ID. With --genes 0 keep input gene order and omit variable-gene filtering.",
+    "input_rows": "One row per nucleus; mouse is the biological replicate.",
+    "source_sha256": "87590fdc9059bb5586abb76193bfca55b5d81acc3b8520f8dd87241aa21a24e7",
+    "files": {
+      "expression.tsv": {
+        "bytes": 2324960,
+        "sha256": "b34a866506f36543f6dad4cdd076c229ff0c6d2747901a52f5db7c1b9e37eda0"
+      },
+      "nuclei.tsv": {
+        "bytes": 66391,
+        "sha256": "1050277dff245d2f0ad262ae25ccf1bff6bc8de88ec4316281e0d67f4f620141"
+      },
+      "features.tsv": {
+        "bytes": 20369,
+        "sha256": "82ab056433c9a1398d84932279849d89be42ac02b8baf195b052035190595fac"
+      }
+    }
+  },
+  "independent": {
+    "study": "P062",
+    "status": "passed",
+    "rows": 768,
+    "columns": 512,
+    "values": 393216,
+    "ordered_features_exact": true,
+    "candidate_features": 8328,
+    "all_nucleus_selection_ranks_exact": true,
+    "max_abs_expression_difference": 5.000000413701855e-12,
+    "max_abs_gene_dispersion_difference": 4.9746873287404014e-12,
+    "independently_computed": "Raw COO counts, integer mitochondrial criterion, barcode hash order, direct dense log1p normalization, within-mouse dense variance and mean-abundance bins.",
+    "cohort": [
+      {
+        "accession": "GSM8850983",
+        "nuclei": 11525,
+        "eligible": 1450,
+        "selected": 128,
+        "numeric_values": 65536,
+        "max_abs_error": 5.000000413701855e-12
+      },
+      {
+        "accession": "GSM8850984",
+        "nuclei": 11193,
+        "eligible": 1445,
+        "selected": 128,
+        "numeric_values": 65536,
+        "max_abs_error": 4.998224056862455e-12
+      },
+      {
+        "accession": "GSM8850985",
+        "nuclei": 15434,
+        "eligible": 3249,
+        "selected": 128,
+        "numeric_values": 65536,
+        "max_abs_error": 5.000000413701855e-12
+      },
+      {
+        "accession": "GSM8850986",
+        "nuclei": 7783,
+        "eligible": 2512,
+        "selected": 128,
+        "numeric_values": 65536,
+        "max_abs_error": 4.990896584899929e-12
+      },
+      {
+        "accession": "GSM8850987",
+        "nuclei": 15050,
+        "eligible": 1787,
+        "selected": 128,
+        "numeric_values": 65536,
+        "max_abs_error": 4.999112235282155e-12
+      },
+      {
+        "accession": "GSM8850988",
+        "nuclei": 20985,
+        "eligible": 3414,
+        "selected": 128,
+        "numeric_values": 65536,
+        "max_abs_error": 4.994227253973804e-12
+      }
+    ],
+    "expression_sha256": "b34a866506f36543f6dad4cdd076c229ff0c6d2747901a52f5db7c1b9e37eda0",
+    "verifier_sha256": "5fe78595d8622ccd5649bcdc1fee22223397f7ae4fdbd01735a3c05310fba858"
+  },
+  "scientific_archive": {
+    "name": "P062-bounded-observational-input.zip",
+    "bytes": 356984,
+    "sha256": "88203531ab463c6b83016547fcfe359b503e4e2c4a71f747c18d19985ae10b23",
+    "member_sha256": {
+      "expression.tsv": "b34a866506f36543f6dad4cdd076c229ff0c6d2747901a52f5db7c1b9e37eda0",
+      "features.tsv": "82ab056433c9a1398d84932279849d89be42ac02b8baf195b052035190595fac",
+      "nuclei.tsv": "1050277dff245d2f0ad262ae25ccf1bff6bc8de88ec4316281e0d67f4f620141",
+      "selection.json": "592028890506e7278e2cb721a54a25bd4ee5967f825abe5b79d9509c094d811c"
+    },
+    "all_members_read_back": true
+  }
+}

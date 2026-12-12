@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "jar_sha256": "65442ad0c5cb468cc79900d92d7148a0b3c76168c2aa1d408616f2b32e2c9979",
+  "one_group_input_sha256": "b983800d8edd2604ebcc22e80581ce56787c2b55a86a8567e66cbd493c76f1ca",
+  "source_version": "2.2.1",
+  "rows": {
+    "source-minimum-24": {
+      "status": "failed",
+      "exit": 2,
+      "message_verified": "SystemExit: Error!",
+      "stderr_and_warning": true,
+      "complete_scientific_outputs_present": false,
+      "partial_fit_rows": 6,
+      "compared_fit_values": 42,
+      "maximum_absolute_error": 2.842170943040401e-14
+    },
+    "source-minimum-32": {
+      "status": "failed",
+      "exit": 2,
+      "message_verified": "AttributeError: 'DataFrame' object has no attribute 'Value'",
+      "stderr_and_warning": true,
+      "complete_scientific_outputs_present": false,
+      "partial_fit_rows": 6,
+      "compared_fit_values": 42,
+      "maximum_absolute_error": 2.842170943040401e-14
+    },
+    "duplicate-genes": {
+      "status": "failed",
+      "exit": 2,
+      "message_verified": "Gene IDs must be nonempty and unique",
+      "stderr_and_warning": true,
+      "complete_scientific_outputs_present": false
+    },
+    "duplicate-samples": {
+      "status": "failed",
+      "exit": 2,
+      "message_verified": "Duplicate or empty sample ID",
+      "stderr_and_warning": true,
+      "complete_scientific_outputs_present": false
+    },
+    "infinite-expression": {
+      "status": "failed",
+      "exit": 2,
+      "message_verified": "Infinite expression",
+      "stderr_and_warning": true,
+      "complete_scientific_outputs_present": false
+    },
+    "invalid-powers": {
+      "status": "failed",
+      "exit": 2,
+      "message_verified": "distinct positive integers",
+      "stderr_and_warning": true,
+      "complete_scientific_outputs_present": false
+    },
+    "absent-expression": {
+      "status": "skipped",
+      "exit": 3,
+      "message_verified": "Supply a readable --expression",
+      "stderr_and_warning": true,
+      "complete_scientific_outputs_present": false
+    },
+    "absent-executable": {
+      "status": "skipped",
+      "exit": 3,
+      "message_verified": "Supply --python",
+      "stderr_and_warning": true,
+      "complete_scientific_outputs_present": false
+    },
+    "uninstalled-package": {
+      "status": "skipped",
+      "exit": 3,
+      "message_verified": "PyWGCNA could not load",
+      "stderr_and_warning": true,
+      "complete_scientific_outputs_present": false
+    },
+    "version-guard-metadata-fixture": {
+      "status": "skipped",
+      "exit": 3,
+      "message_verified": "Found PyWGCNA 0.0.0",
+      "stderr_and_warning": true,
+      "complete_scientific_outputs_present": false
+    }
+  }
+}
