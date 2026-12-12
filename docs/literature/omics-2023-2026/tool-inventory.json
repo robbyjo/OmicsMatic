@@ -39917,17 +39917,47 @@
     "name": "SysVI",
     "pattern": "(?<![A-Za-z0-9_])(?:SysVI)(?![A-Za-z0-9_])",
     "role": "Variational single-cell integration",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No validated equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SysviCli.java",
+    "coverage_note": "The adapter trains the original scvi-tools SysVI model, saves its checkpoint and computes posterior-mean embeddings for reference and query cells. The native Java encoder applies exported weights and the training batch and covariate mappings to normalized H5AD inputs.",
     "paper_count": 1,
     "papers": [
       "P062"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No validated equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SysviCli.java",
+    "implementation_scope": "The adapter trains the original scvi-tools SysVI model, saves its checkpoint and computes posterior-mean embeddings for reference and query cells. The native Java encoder applies exported weights and the training batch and covariate mappings to normalized H5AD inputs.",
+    "validation_note": "Supply normalized expression for every training gene and the registered batch and covariate columns. Use a matching upstream Python environment for fit or embed, and a fitted encoder for Java inference. For SKIP3 supply the missing file, runtime or device. For FAIL2 correct the reported identifiers, category, model configuration or numerical inputs, then retry in a fresh directory.",
+    "superseded_coverage_notes": [
+      "No validated equivalent workflow identified in the current source inventory."
+    ],
+    "native_commands": [
+      "sysvi encode"
+    ],
+    "upstream_commands": [
+      "sysvi fit",
+      "sysvi embed"
+    ],
+    "public_commands": [
+      "sysvi fit",
+      "sysvi embed",
+      "sysvi encode"
+    ],
+    "current_qualification": "docs/literature/sysvi/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/sysvi/ORIGINAL.md",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P062": "The authors used SysVI to integrate nuclei on Pearson-normalized highly variable genes. They trained for 100–200 epochs across clusters and 5–30 epochs within individual cell types."
+    },
+    "study_validation_note": "Using GSE292137, the combined 100-epoch model used 3,072 nuclei for training and validation and embedded 77,342 nuclei. The 5- and 30-epoch models each embedded 12,682 nuclei selected by a glutamatergic marker screen. Java and independent original-runtime fits had a maximum absolute difference of approximately 0.0000114 across 1,540,590 full-cohort latent coordinates. The authors’ fitted checkpoint and latent coordinates were unavailable for direct comparison. In a separate mouse–human pancreas tutorial, the Java encoder agreed with the original model within 0.000004 across all 150,000 latent coordinates.",
+    "project_adapter_available": true,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "native_workflow_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "hifiadapterfilt",

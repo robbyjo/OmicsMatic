@@ -1,3 +1,17 @@
+# SysVI single-cell integration
+
+250 papers · 620 distinct names · 452 validated families (191 native, 261 upstream) · 3,152 documented observations · 132 missing article-text labels.
+
+Using GSE292137, the combined 100-epoch model used 3,072 nuclei for training and validation and embedded 77,342 nuclei. The 5- and 30-epoch models each embedded 12,682 nuclei selected by a glutamatergic marker screen. Java and independent original-runtime fits had a maximum absolute difference of approximately 0.0000114 across 1,540,590 full-cohort latent coordinates. The authors’ fitted checkpoint and latent coordinates were unavailable for direct comparison. In a separate mouse–human pancreas tutorial, the Java encoder agreed with the original model within 0.000004 across all 150,000 latent coordinates. The adapter trains the original scvi-tools SysVI model, saves its checkpoint and computes posterior-mean embeddings for reference and query cells. The native Java encoder applies exported weights and the training batch and covariate mappings to normalized H5AD inputs.
+
+**Warnings and required actions**
+
+Supply normalized expression for every training gene and the registered batch and covariate columns. Use a matching upstream Python environment for fit or embed, and a fitted encoder for Java inference. For SKIP3 supply the missing file, runtime or device. For FAIL2 correct the reported identifiers, category, model configuration or numerical inputs, then retry in a fresh directory.
+
+[Command and comparison results](../../literature/sysvi/ORIGINAL.md)
+
+---
+
 # CLUMPP alignment of ancestry estimates
 
 250 papers · 620 distinct names · 451 validated families (191 native, 260 upstream) · 3,152 documented observations · 133 missing article-text labels.
@@ -5888,7 +5902,7 @@ Nature · 2026-08-26 · [DOI](https://doi.org/10.1038/s41586-026-10964-z) · [Pr
 | scVI | Reported scvi-tools 1.3.0 and applied SysVI to Pearson-normalized expression and about 3000 highly variable genes, using 100-200 epochs for all-cell integrations and 5-30 epochs for individual cell types selected by reconstruction-loss behavior. | Methods / Python packages for data analysis |
 | semopy | The authors used semopy together with statsmodels for directed mediation in their observational human analysis. The contribution of each package is unspecified. | Methods / Software and statistical analysis |
 | statsmodels | Fit generalized estimating equations for excitatory-cluster cell counts. The paper also names statsmodels with SciPy for mixed-model and false-discovery-rate analysis, and with semopy for directed mediation. | Methods / Software and statistical analysis |
-| SysVI | Used SysVI on Pearson-normalized highly variable genes, with 100-200 training epochs for total clusters and 5-30 for individual cell types. | Methods / snRNA-seq analysis |
+| SysVI | The authors used SysVI to integrate nuclei on Pearson-normalized highly variable genes. They trained for 100–200 epochs across clusters and 5–30 epochs within individual cell types. | Methods / snRNA-seq analysis |
 | UMAP | Ran default Scanpy UMAP analysis in the snRNA-seq workflow after Pearson normalization, variable-gene selection and SysVI integration. Square-root-normalized expression values were used for UMAP plots and other expression analyses. | Methods / snRNA-seq analysis |
 | WGCNA | The article describes WGCNA coexpression modules in results, but its Python package list, snRNA-seq Methods and code-availability statements identify Python pyWGCNA2.2.1 and the PyWGCNA Quick Start. Scanpy/Pearson-residual and SysVI processing are separate steps. | Methods / snRNA-seq analysis |
 

@@ -33638,9 +33638,12 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "fdf34b81ceb66604bbc42478f2d06eb90c29805d1215bf9ec6862d0afe7f7af9",
-        "use_summary": "Used SysVI on Pearson-normalized highly variable genes, with 100-200 training epochs for total clusters and 5-30 for individual cell types.",
+        "use_summary": "The authors used SysVI to integrate nuclei on Pearson-normalized highly variable genes. They trained for 100–200 epochs across clusters and 5–30 epochs within individual cell types.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668712/ (section: Methods / snRNA-seq analysis)",
-        "implementation_scope_note": "A Scrublet run does not provide this scvi-tools integration model."
+        "implementation_scope_note": "The adapter trains the original scvi-tools SysVI model, saves its checkpoint and computes posterior-mean embeddings for reference and query cells. The native Java encoder applies exported weights and the training batch and covariate mappings to normalized H5AD inputs. Using GSE292137, the combined 100-epoch model used 3,072 nuclei for training and validation and embedded 77,342 nuclei. The 5- and 30-epoch models each embedded 12,682 nuclei selected by a glutamatergic marker screen. Java and independent original-runtime fits had a maximum absolute difference of approximately 0.0000114 across 1,540,590 full-cohort latent coordinates. The authors’ fitted checkpoint and latent coordinates were unavailable for direct comparison. In a separate mouse–human pancreas tutorial, the Java encoder agreed with the original model within 0.000004 across all 150,000 latent coordinates.",
+        "superseded_use_summary": "Used SysVI on Pearson-normalized highly variable genes, with 100-200 training epochs for total clusters and 5-30 for individual cell types.",
+        "superseded_implementation_scope_note": "A Scrublet run does not provide this scvi-tools integration model.",
+        "sysvi_qualification": "docs/literature/sysvi/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "umap",

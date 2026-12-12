@@ -1,0 +1,52 @@
+{
+  "science_commit": "26edd58d518f1e6cff61a7546ea59ef8d510d7fb",
+  "jar_sha256": "ae9aa50f2ff12f6086a1e68240f7dee65bb675382ca2f08f34db337365cc8070",
+  "study": "Using GSE292137, the combined 100-epoch model used 3,072 nuclei for training and validation and embedded 77,342 nuclei. The 5- and 30-epoch models each embedded 12,682 nuclei selected by a glutamatergic marker screen. Java and independent original-runtime fits had a maximum absolute difference of approximately 0.0000114 across 1,540,590 full-cohort latent coordinates. The authors’ fitted checkpoint and latent coordinates were unavailable for direct comparison. In a separate mouse–human pancreas tutorial, the Java encoder agreed with the original model within 0.000004 across all 150,000 latent coordinates.",
+  "original_study_manifest_sha256": "08c3c0b10ad50d3a06304b6cd53207d426784fd673e36bfc7ccf52df7bd2983c",
+  "evidence_sha256": {
+    "PACKAGED-VALIDATION.json": "f1867a21bf40bfe134d2182c0d1cd9e1ef1f8d3f1ecbeb84d757141eaf0bd50e",
+    "NATIVE-CONTROLS.json": "9b9cba5c7edff578b86596b261dfa6257985db0150ae5b338732a088556ed15d",
+    "TUTORIAL-RESULTS.json": "c370c01ef3ec3acea4ef991b030554a23eb81af74604afa4ad46ed84e2b1be2a",
+    "TUTORIAL-REFERENCE.json": "502b3b48fc8f7a39b659851ae5b194f8d4abf15b2975b24252becfeaaf6a884e",
+    "P062-RESULTS.json": "75960656115adf8ddf7222f6fd3f8f9cccc3f0b5f226f4f8daa0e3c7c4c4eb50",
+    "P062-PREPARATION.json": "7093399c5f224f56a56a703be9595182fc9d753a41ecaf37ea2a458a2c38f887",
+    "P062-REFERENCES.json": "3aa3d032345d993da41de15aec58a4b7679caa0fbd44cbf6fa36e6d02ff3e920",
+    "ORIGINAL-VALIDATION.json": "66df77753da8204886107f37bec86665aa5b26d42da1b3c92f1efbed7da9879e",
+    "P062-ARCHIVE.json": "0d7cfe304fac2d13348c8fa14d083a275cf6f701ad160996b69ef7915557afb9"
+  },
+  "previous_catalog": "0cb0f13871f0de4f01d52516e78ae2ed469bbb79",
+  "applied_papers": [
+    "P062"
+  ],
+  "applied_labels": [
+    "sysvi"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 608,
+    "provider_definitions": 649,
+    "observations": 3138,
+    "reviewed_uses": 3138,
+    "pending_uses": 0,
+    "scoped_families": 452,
+    "native": 191,
+    "upstream": 261,
+    "missing_labels": 132,
+    "whole_goal_complete": false
+  },
+  "source_anchor": {
+    "pmcid": "PMC13668712",
+    "doi": "10.1038/s41586-026-10964-z",
+    "index": 43,
+    "sha256": "fdf34b81ceb66604bbc42478f2d06eb90c29805d1215bf9ec6862d0afe7f7af9",
+    "frozen_europe_pmc_xml_sha256": "bcbebc68b9d568732820eb94dd23b42e575f6d5d037d28d9eabf64e4ad83d61f",
+    "independent_nlm_xml_sha256": "3952660bec03ca8d005b321b2aa5f394a2f4d2e1be74f5852fa0ad2129b84a55"
+  },
+  "qualified_scope": "The adapter trains the original scvi-tools SysVI model, saves its checkpoint and computes posterior-mean embeddings for reference and query cells. The native Java encoder applies exported weights and the training batch and covariate mappings to normalized H5AD inputs.",
+  "required_actions": "Supply normalized expression for every training gene and the registered batch and covariate columns. Use a matching upstream Python environment for fit or embed, and a fitted encoder for Java inference. For SKIP3 supply the missing file, runtime or device. For FAIL2 correct the reported identifiers, category, model configuration or numerical inputs, then retry in a fresh directory.",
+  "new_article_observations": 0,
+  "new_scoped_integration_credit": 1,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1,
+  "full_study_workflows_reproduced": false
+}

@@ -1,3 +1,17 @@
+# SysVI single-cell integration
+
+250 papers · 620 distinct names · 452 validated families (191 native, 261 upstream) · 3,152 documented observations · 132 missing article-text labels.
+
+Using GSE292137, the combined 100-epoch model used 3,072 nuclei for training and validation and embedded 77,342 nuclei. The 5- and 30-epoch models each embedded 12,682 nuclei selected by a glutamatergic marker screen. Java and independent original-runtime fits had a maximum absolute difference of approximately 0.0000114 across 1,540,590 full-cohort latent coordinates. The authors’ fitted checkpoint and latent coordinates were unavailable for direct comparison. In a separate mouse–human pancreas tutorial, the Java encoder agreed with the original model within 0.000004 across all 150,000 latent coordinates. The adapter trains the original scvi-tools SysVI model, saves its checkpoint and computes posterior-mean embeddings for reference and query cells. The native Java encoder applies exported weights and the training batch and covariate mappings to normalized H5AD inputs.
+
+**Warnings and required actions**
+
+Supply normalized expression for every training gene and the registered batch and covariate columns. Use a matching upstream Python environment for fit or embed, and a fitted encoder for Java inference. For SKIP3 supply the missing file, runtime or device. For FAIL2 correct the reported identifiers, category, model configuration or numerical inputs, then retry in a fresh directory.
+
+[Command and comparison results](../../literature/sysvi/ORIGINAL.md)
+
+---
+
 # CLUMPP alignment of ancestry estimates
 
 250 papers · 620 distinct names · 451 validated families (191 native, 260 upstream) · 3,152 documented observations · 133 missing article-text labels.
@@ -4936,7 +4950,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Subjunc | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | SUPPA2 | 1 | native-subset-validated | SUPPA2 quantifies alternative splicing from transcript annotations and abundances. Java generates strict and variable-boundary event definitions, creates Salmon expression matrices and estimates event or transcript PSI. The original 2.3 and 2.4 workflows also run differential splicing and event clustering. |
 | sylph | 1 | missing | A tested implementation of this paper's workflow remains pending. |
-| SysVI | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
+| SysVI | 1 | upstream-adapter-validated | The adapter trains the original scvi-tools SysVI model, saves its checkpoint and computes posterior-mean embeddings for reference and query cells. The native Java encoder applies exported weights and the training batch and covariate mappings to normalized H5AD inputs. |
 | TEMR | 1 | native-subset-validated | Native Java ranks exposure associations by P177's sum of unsigned normal quantiles before target-specific LD clumping. The conditional estimator supports the published equations and the original 0.1.0 package convention. Its adapter runs the original R optimizer. |
 | tidygraph | 1 | missing | P100 calls as_tbl_graph on an attributed igraph before plotting. A qualified tidygraph conversion awaits implementation. |
 | TISSUE | 1 | native-subset-validated | TISSUE estimates uncertainty in spatial gene predictions from held-out measured genes and a spatial neighbor graph. Java supports SpaGE cross-fitting, graph construction, calibration, prediction intervals, multiple-imputation t-tests, held-out coverage and P009 concordance. The original command invokes the selected Python source. |
