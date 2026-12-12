@@ -1,3 +1,17 @@
+# SciPy correlations and group tests
+
+250 papers · 620 distinct names · 446 validated families (186 native, 260 upstream) · 3,152 documented observations · 139 missing article-text labels.
+
+Native Spearman tests matched every one of 5,647,666 distinct intrachromosomal gene pairs across 22 autosomes and all 1,512 intracluster pairs in the deposited expression. The shared tests used 670 whole-blood samples. Compared native Pearson r, two-sided p and the authors’ 95% Fisher intervals for all 18 whole-coronal cell types against their original SciPy 1.8.0 analysis. All 50 readable rounded annotations matched the saved notebook figure. Compared the original SciPy adapter against the supplementary table for all 100 metabolites, including ANOVA F and p and Kruskal–Wallis H and p. The paper omits the exact SciPy version.
+
+**Warnings and required actions**
+
+For correlations supply a labeled samples-by-features matrix and choose the historical release. SciPy 1.10.0 used the magnitude of the Pearson coefficient in one-sided tests. For corrected one-sided inference choose 1.10.1. For group tests supply feature, group, sample and value and an interpreter with the requested SciPy version. Restore missing inputs after exit 3. After exit 2 inspect the named pair, group or runtime diagnostic.
+
+[Command and comparison results](../../literature/scipy/README.md)
+
+---
+
 # scikit-learn PCA in P234
 
 250 papers · 620 distinct tool names · 445 validated families (185 native, 260 upstream) · 3,138 article-text uses plus 14 released-code uses · 3,152 documented observations · 140 missing article-text labels.

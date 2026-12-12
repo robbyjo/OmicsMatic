@@ -1,0 +1,55 @@
+{
+  "status": "verified",
+  "previous_catalog": "70e7d8ad94aa3a67c52c9eaa0bac0d302efa3c95",
+  "counts": {
+    "papers": 250,
+    "named_labels": 608,
+    "provider_definitions": 649,
+    "observations": 3138,
+    "reviewed_uses": 3138,
+    "pending_uses": 0,
+    "scoped_families": 446,
+    "native": 186,
+    "upstream": 260,
+    "missing_labels": 139,
+    "whole_goal_complete": false
+  },
+  "prior_counts": {
+    "papers": 250,
+    "named_labels": 608,
+    "provider_definitions": 649,
+    "observations": 3138,
+    "reviewed_uses": 3138,
+    "pending_uses": 0,
+    "scoped_families": 445,
+    "native": 185,
+    "upstream": 260,
+    "missing_labels": 140,
+    "whole_goal_complete": false
+  },
+  "evidence": {
+    "science_commit": "e9f06217498e7c389256bfba0097ec0a26ff32a0",
+    "jar_sha256": "b32ae03ec87d85f3a0b9e8024adfcc0c79e3ca2bcce6f0c62aba7220fcddb52b",
+    "source_sha256": {
+      "docs/literature/scipy/LOCAL-VALIDATION.json": "e0d9ddb2c42957455d5dd6a1c5c8cb610f1c58e5232b874fd3f3bf9c8399ed8f",
+      "docs/literature/scipy/ORIGINAL-COMPARISON.json": "712920993bc53038083c70ff2595d859d1064f08bdecfbb524508faed282f87d",
+      "docs/literature/scipy/GROUP-VALIDATION.json": "ca42cd4450edfee9a3d2aefd3fccee399b25f88345389cd31f7d835a5687d3a4",
+      "docs/literature/scipy/P009-STUDY.json": "85d98730f8c0f6f532d721a4ba928f6d6a704f0d3454c2c58ba9d85510343c8c",
+      "docs/literature/scipy/P014-REFERENCE.json": "cb25cdd41d54333150743f3e09daba35b2090e550230f87085b54dc82413fd72",
+      "docs/literature/scipy/P014-ARCHIVE.json": "d4699d9c46c686a2e85af1cc19c7cb10bef0b089979469f09ee5f907f151b04b",
+      "docs/literature/scipy/P234-STUDY.json": "5a5170299689b55f81aec0272b688e1870fd119849be38a38085850aafaf78db",
+      "docs/literature/scipy/P234-NATIVE-GENOME.json": "c8316392b06fa254e8ce1613068ac8081c78a3bb524bfe640a48b2ecc995a58f",
+      "docs/literature/scipy/P234-NATIVE-DEPOSITED.json": "2b890c9e851dc5802b6dd500c8f55496514f48ae618335ef0eb792215277731c",
+      "docs/literature/scipy/NATIVE-STUDY-ARCHIVE.json": "74b7a91e6ae9c3121267eb4d4eab6af55daf0848b0497ebfeeee6299d4218e63"
+    },
+    "measured_notes": {
+      "P009": "Compared native Pearson r, two-sided p and the authors’ 95% Fisher intervals for all 18 whole-coronal cell types against their original SciPy 1.8.0 analysis. All 50 readable rounded annotations matched the saved notebook figure.",
+      "P014": "Compared the original SciPy adapter against the supplementary table for all 100 metabolites, including ANOVA F and p and Kruskal–Wallis H and p. The paper omits the exact SciPy version.",
+      "P234": "Native Spearman tests matched every one of 5,647,666 distinct intrachromosomal gene pairs across 22 autosomes and all 1,512 intracluster pairs in the deposited expression. The shared tests used 670 whole-blood samples."
+    }
+  },
+  "qualified_scope": "Java implements two-vector Pearson and Spearman tests and the P009 Fisher interval. The version-checked adapter runs seven original SciPy group tests. SciPy receives one family credit for its native operations.",
+  "required_actions": "For correlations supply a labeled samples-by-features matrix and choose the historical release. SciPy 1.10.0 used the magnitude of the Pearson coefficient in one-sided tests. For corrected one-sided inference choose 1.10.1. For group tests supply feature, group, sample and value and an interpreter with the requested SciPy version. Restore missing inputs after exit 3. After exit 2 inspect the named pair, group or runtime diagnostic.",
+  "source_roles_preserved": 15,
+  "new_article_observations": 0
+}

@@ -52500,9 +52500,9 @@
     "name": "SciPy",
     "pattern": "(?i:(?<![A-Za-z0-9_])(?:scipy)(?![A-Za-z_]))",
     "role": "Scientific algorithms and statistical tests",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The cited SciPy article roles have been reviewed. Package-specific execution and independent validation are pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ScipyStatsCli.java",
+    "coverage_note": "Java implements two-vector Pearson and Spearman tests and the P009 Fisher interval. The version-checked adapter runs seven original SciPy group tests. SciPy receives one family credit for its native operations.",
     "papers": [
       "P009",
       "P014",
@@ -52521,11 +52521,11 @@
       "P250"
     ],
     "paper_count": 15,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The cited SciPy article roles have been reviewed. Package-specific execution and independent validation are pending.",
-    "validation_note": "Each package still needs an independently validated implementation of its documented workflow. Use the paper-specific operation and release when preparing a comparison. A dependency list alone does not identify an estimator or justify a reproduction claim.",
-    "current_documentation": "docs/literature/numerical-package-review/README.md",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ScipyStatsCli.java",
+    "implementation_scope": "Java implements two-vector Pearson and Spearman tests and the P009 Fisher interval. The version-checked adapter runs seven original SciPy group tests. SciPy receives one family credit for its native operations.",
+    "validation_note": "For correlations supply a labeled samples-by-features matrix and choose the historical release. SciPy 1.10.0 used the magnitude of the Pearson coefficient in one-sided tests. For corrected one-sided inference choose 1.10.1. For group tests supply feature, group, sample and value and an interpreter with the requested SciPy version. Restore missing inputs after exit 3. After exit 2 inspect the named pair, group or runtime diagnostic.",
+    "current_documentation": "docs/literature/scipy/README.md",
     "source_role_qualification": "docs/literature/numerical-package-review/FIVE-PACKAGES.json",
     "source_roles_reviewed": 15,
     "paper_role_coverage": {
@@ -52545,9 +52545,48 @@
       "P234": "Calculated within-chromosome Spearman correlations for pairs of genes using normalized, residualized expression.",
       "P250": "SciPy appears in the MILTON software and analysis/visualization dependency lists. An individual SciPy operation is unspecified."
     },
-    "new_scoped_integration_credit": 0,
-    "new_native_family_credit": 0,
-    "new_upstream_family_credit": 0
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "superseded_coverage_notes": [
+      "The cited SciPy article roles have been reviewed. Package-specific execution and independent validation are pending."
+    ],
+    "native_commands": [
+      "scipy-stats correlate"
+    ],
+    "upstream_commands": [
+      "scipy-stats test"
+    ],
+    "public_commands": [
+      "scipy-stats correlate",
+      "scipy-stats test"
+    ],
+    "current_qualification": "docs/literature/scipy/CATALOG-SCOPE.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "native_workflow_available": true,
+    "project_adapter_available": true,
+    "paper_roles_with_tested_operation": [
+      "P009",
+      "P014",
+      "P234"
+    ],
+    "unvalidated_paper_package_roles": [
+      "P016",
+      "P024",
+      "P062",
+      "P065",
+      "P075",
+      "P079",
+      "P098",
+      "P121",
+      "P157",
+      "P161",
+      "P193",
+      "P250"
+    ],
+    "whole_library_implemented": false,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "semopy",

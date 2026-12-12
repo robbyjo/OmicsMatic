@@ -11,7 +11,7 @@ Across 39 of the 250 frozen papers, the authors named six additional packages in
 | semopy | 1 | 1 | 0 | 0 |
 | DiAna | 1 | 1 | 0 | 0 |
 
-**Current software coverage.** OmicsMatic’s native full-SVD PCA has been validated against scikit-learn for every deposited whole-blood gene cluster in P234. SciPy, NumPy, statsmodels, semopy and DiAna still need paper-specific implementations or validated adapters. The other scikit-learn observations require their own estimator and input checks. Use the paper’s reported operation and release where available. [Native PCA and qualification](../scikit-learn/PCA.md)
+**Current software coverage.** Native full-SVD PCA reproduced every deposited whole-blood gene cluster in P234. Native SciPy correlations and seven original group tests have been qualified, with paper-specific comparisons in P009, P014 and P234. The remaining 25 scikit-learn and 12 SciPy attributions require their own operation and input checks. NumPy, statsmodels, semopy and DiAna remain pending. [Native PCA](../scikit-learn/PCA.md) · [SciPy methods and study comparisons](../scipy/README.md)
 
 NumPy already appeared in the released analysis code for P011. Its ten article-text observations span other papers, so this admission contributes six article labels and five additional names across the combined catalog. The fourteen previously documented released-code observations retain their original provenance. [P011 released-code sources](../destruct/COMPANION-TOOLS.md)
 
