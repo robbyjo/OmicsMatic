@@ -19,6 +19,17 @@ java -jar omicsmatic.jar hprep original-normalize --reg-dir library-regression-t
   --sample library_A.10k --script /path/to/HPRep/bin/HPRep/normalize_bins.R \
   --resolution 10000 --chromosomes 22 --out normalized-A
 
+```
+
+Repeat the preparation, anchor export and normalization for `library_B`, using its own input and output directories. Save the following as `samples.tsv` alongside both result directories and anchor exports. The separators are tabs.
+
+```tsv
+sample	normalized	anchors
+library_A	normalized-A/normalized.txt	library_A.anchors.txt
+library_B	normalized-B/normalized.txt	library_B.anchors.txt
+```
+
+```sh
 java -jar omicsmatic.jar hprep score --samples samples.tsv --resolution 10000 \
   --range 1000000 --chromosomes 22 --tune-first library_A --tune-second library_B \
   --seed 12345 --out native-scores
@@ -49,5 +60,7 @@ The developers supply a reference table for four mouse PLAC-seq libraries at 10-
 ## What the paper provides
 
 The Methods distinguish the replicate comparison at roughly ten million usable reads per library from significant-interaction calling on roughly 60 million usable AND/XOR reads per merged cell type. The reported 2-kb resolution and 2-Mb range apply to MAPS interaction calling. The paper leaves the HPRep bin width, smoothing width, calibration pair, software version and random seed unspecified. The original HPRep script accepts a minimum bin width of 5 kb. [Study methods](https://doi.org/10.1038/s41586-026-10987-6) · [Original software](https://github.com/yunliUNC/HPRep/tree/e4182f2cd828cfba46c9587a3894f752fafbfa82)
+
+All 12 replicate libraries have public 4DN processed contact files on GRCh38. The reconstruction used autosomal cis contacts, the study’s universal peak set, a declared eligibility rule and a recorded random seed per library. It selected ten million eligible contacts per library, 120 million across 264 chromosome–library combinations. The authors’ sampled records and random seeds remain unavailable. The study guide lists the input accessions, sampling population, normalization parameters and restore commands. [Study guide](PAPERS.md) · [Public library and contact accessions](P046-SOURCE.json) · [Per-library counts and sampling audit](P046-STUDY.json)
 
 Extended Data Fig. 1f shows a 12-by-12 heatmap with a color scale. It displays library labels and clustering, without numerical coefficients in the cells. The authors’ code README calls the panel 1d. Supplementary Table 1 connects the published replicate labels to all 12 public library identifiers. The first microglia library, IJ361, pooled material from three individuals. The table records processing depth and MAPS settings. An exact comparison for the 66 distinct library pairs shown would require the authors’ numerical HPRep output. [Panel audit](P046-FIGURE.json) · [Figure-label and library crosswalk](P046-LIBRARIES.tsv) · [Source PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC13668669.1/PMC13668669.1.pdf)
