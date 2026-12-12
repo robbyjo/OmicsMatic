@@ -6,7 +6,15 @@ existing project code and practical runtime availability. A family marked
 missing in the admitted catalog may already have tested components; the status
 does not mean that every underlying analysis is absent.
 
-The current 18 November tranche prioritizes LDSC, with 42 reviewed family roles,
+## December handover
+
+The current handover tracks the HPRep comparison in the developing cortex study. PyWGCNA 2.2.1 is next among the publicly testable analyses. The Alzheimer’s study reports ten coexpression modules in mouse excitatory neurons and identifies its sequencing deposit and package tutorial. A useful comparison will record the exact nuclei, gene set and network settings used for the reconstruction. [Live handover](HANDOVER_CURRENT.md) · [HPRep results](hprep/README.md) · [PyWGCNA study](https://doi.org/10.1038/s41586-026-10964-z) · [Study data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE292137)
+
+MaxQuant (six papers) and MSFragger (three) retain the requested licensed-execution skips. Andromeda (two) is bundled with MaxQuant. Guppy (five) has native support for filtering already-basecalled reads using the reported quality scores. Qualifying signal-to-sequence basecalling would require a compatible vendor runtime, signal data and model. BCL Convert’s public sequencing and report comparisons are available, and licensed instrument conversion remains skipped. [Tool inventory](omics-2023-2026/tool-inventory.json) · [Guppy study roles](guppy-studies/SOURCE-ROLES.json) · [BCL Convert public comparisons](bcl-convert/PAPERS.md)
+
+## November implementation record
+
+The 18 November tranche prioritized LDSC, with 42 reviewed family roles,
 after the separately qualified common-statistics and cytometry components.
 The [new native Hsq command](../vignettes/ldsc-heritability.md) supplies prepared
 unpartitioned one-step, fixed-intercept and two-step heritability fits, with

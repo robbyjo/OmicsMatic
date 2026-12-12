@@ -13,7 +13,7 @@ from paper_role_publication import publish_review_views, require, update_outputs
 
 
 ROOT, DATA, META, SUMS, HANDOVER = previous.ROOT, previous.DATA, previous.META, previous.SUMS, previous.HANDOVER
-BASE = "34f70d9647baf3f855e0fb64f0e475c22252dfaa"
+BASE = "f931d002170ba01849e6e9ab8b575bb96e754410"
 DIR = "docs/literature/hprep/"
 GUIDE = "literature/hprep/README.md"
 SCOPE, REGISTRY = DIR + "CATALOG-SCOPE.json", DIR + "REGISTRY.json"

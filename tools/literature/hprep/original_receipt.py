@@ -55,6 +55,10 @@ if __name__=="__main__":
     assert int(official["tuning"]["smooth"])==tuning(s/"official.log")
     example=s/"example/example.results.txt"
     official["author_result_sha256"]=sha(example)
+    official["direct_source_result_sha256"]=sha(s/"example/direct.results.txt")
+    official["packaged_score_table_sha256"]=sha(s/"pkg-official/official/scores.tsv")
+    official["original_selected_h"]=tuning(s/"official.log")
+    official["packaged_original_tuning_sha256"]=sha(s/"pkg-official/official/tuning.tsv")
     official["source_numeric_training_trace"]=[{"h":int(r["h"]),"mean_score":float(r["mean_score"])} for r in table(s/"official-tuning-trace.tsv")]
     small["source_numeric_training_trace"]=[{"h":int(r["h"]),"mean_score":float(r["mean_score"])} for r in table(s/"numerical/tuning-trace.tsv")]
     hist=load(s/"human-historical/normalization.json")
@@ -76,7 +80,11 @@ if __name__=="__main__":
             wanted=s/"human-historical"/c/"fits/IJ351"/reference
             assert sha(data/test)==sha(wanted)
         norm_checks.append(dict(sample="IJ351",physical_chromosome=c,normalized_and_information_criteria_byte_identical=True))
+    actual_chr21=table(s/"observed-original-chr21.tsv")
+    assert len(actual_chr21)==66 and all(row["chromosome"]=="chr21" and math.isfinite(float(row["scc"])) for row in actual_chr21)
     obs=dict(normalizations=counted,chr1_packaged_vs_direct=direct,
+        physical_chr21_original_fixed_scores=dict(rows=66,sha256=sha(s/"observed-original-chr21.tsv"),
+            smoothing_learned_on_physical_chr1=int(direct["tuning"]["smooth"])),
         physical_chr21_function_checks=dict(comparisons=len(affirmation),matched_information_criteria=sum(int(r["matching_stratum_AIC_BIC"]) for r in affirmation),
             maximum_expected_absolute_difference=max(float(r["max_expected_abs_difference"]) for r in affirmation),
             maximum_normalized_absolute_difference=max(float(r["max_normalized_abs_difference"]) for r in affirmation)),

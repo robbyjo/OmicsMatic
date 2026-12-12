@@ -57,3 +57,9 @@ A separate three-library control used original stage-2 normalized counts. All th
 The private human result archive preserves the complete per-distance and tuning tables for the observed-depth chromosome subset and the depth-matched whole-genome reconstruction. Every archived table was read back at full length and checked by SHA-256. [Recovery verification](NATIVE-STUDY-ARCHIVE.json)
 
 The observed-depth human chromosome 21 comparison used the smoothing width of six selected independently by the original program on chromosome 1. All 66 library-pair scores matched the direct original functions within 2.00 × 10⁻¹⁵. For IJ351 and IJ356, all 200 distance-stratum counts matched, with a maximum Pearson correlation difference of 1.67 × 10⁻¹⁵. [Measured reference comparisons](NATIVE-VALIDATION.json)
+
+## Human study comparisons
+
+On 5,392,557 normalized human contacts at observed sequencing depth, all 66 pairs of the 12 libraries were compared on physical chromosomes 1 and 21. Using physical chromosome 1 to tune on IJ356 and IJ351 with seed 12345, Java and the original selected six bins. All 132 chromosome-by-pair scores matched the original within 2.00 × 10⁻¹⁵. An independent base-R calculation on the two source-built chr21 matrices recovered all 200 distance-stratum observation counts, Pearson correlations within 1.67 × 10⁻¹⁵, and weights within 5.69 × 10⁻¹³.
+
+A separate depth-matched real-data run produced 1,452 native scores across all 22 autosomes and 290,400 stratum records. Both original and native calibrations selected six bins. The complete original genome-wide score comparison is pending. [Numerical comparisons](NATIVE-VALIDATION.json) · [Reconstructed cell-type comparisons](P046-GROUPS.json)
