@@ -635,6 +635,8 @@ public final class JLinAlgCli {
             return LoupeToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("facsdiva"))
             return FacsDivaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("scipy-stats"))
+            return ScipyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sklearn"))
             return SklearnCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pywgcna"))
@@ -1111,6 +1113,7 @@ public final class JLinAlgCli {
                 java -jar omicsmatic-<version>.jar archr --help
                 java -jar omicsmatic-<version>.jar bcl-fastq --help
                 java -jar omicsmatic-<version>.jar destruct --help
+                java -jar omicsmatic-<version>.jar scipy-stats --help
                 java -jar omicsmatic-<version>.jar sklearn pca --help
                 java -jar omicsmatic-<version>.jar pywgcna --help
                 java -jar omicsmatic-<version>.jar hprep --help

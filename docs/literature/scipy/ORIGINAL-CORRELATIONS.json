@@ -1,0 +1,3946 @@
+{
+  "status": "complete",
+  "correlation_versions": [
+    "1.8.0",
+    "1.10.0",
+    "1.10.1"
+  ],
+  "source_script_sha256": "9422e546d5db1e67f2bcad26053a23f0384e1339d28af7eed0c0d5514c6d5d9e",
+  "independent_pair_calls": 284,
+  "diagnostic_calls": 36,
+  "patch_release_comparison": {
+    "cases": 98,
+    "equal_return_status_warnings_nan_patterns": true,
+    "maximum_absolute_difference": {
+      "statistic": 0.0,
+      "pvalue": 0.9999999865842415
+    }
+  },
+  "suites": {
+    "1.8.0": {
+      "total": 88,
+      "status_counts": {
+        "returned": 62,
+        "exception": 26
+      },
+      "warning_categories": {
+        "PearsonRConstantInputWarning": 2,
+        "SpearmanRConstantInputWarning": 2,
+        "PearsonRNearConstantInputWarning": 1,
+        "RuntimeWarning": 5
+      },
+      "diagnostic_conditions": 12,
+      "diagnostics": {
+        "column_variables": {
+          "status": "returned",
+          "statistic": [
+            [
+              0.9999999999999999,
+              -0.8999999999999998,
+              -0.7
+            ],
+            [
+              -0.8999999999999998,
+              0.9999999999999999,
+              0.8999999999999998
+            ],
+            [
+              -0.7,
+              0.8999999999999998,
+              0.9999999999999999
+            ]
+          ],
+          "pvalue": [
+            [
+              1.4042654220543672e-24,
+              0.03738607346849874,
+              0.1881204043741873
+            ],
+            [
+              0.03738607346849874,
+              1.4042654220543672e-24,
+              0.03738607346849874
+            ],
+            [
+              0.1881204043741873,
+              0.03738607346849874,
+              1.4042654220543672e-24
+            ]
+          ],
+          "warnings": []
+        },
+        "row_variables": {
+          "status": "returned",
+          "statistic": [
+            [
+              0.9999999999999999,
+              -0.8999999999999998,
+              -0.7
+            ],
+            [
+              -0.8999999999999998,
+              0.9999999999999999,
+              0.8999999999999998
+            ],
+            [
+              -0.7,
+              0.8999999999999998,
+              0.9999999999999999
+            ]
+          ],
+          "pvalue": [
+            [
+              1.4042654220543672e-24,
+              0.03738607346849874,
+              0.1881204043741873
+            ],
+            [
+              0.03738607346849874,
+              1.4042654220543672e-24,
+              0.03738607346849874
+            ],
+            [
+              0.1881204043741873,
+              0.03738607346849874,
+              1.4042654220543672e-24
+            ]
+          ],
+          "warnings": []
+        },
+        "flatten_two_arrays": {
+          "status": "returned",
+          "statistic": -0.01094890510948905,
+          "pvalue": 0.969108190465009,
+          "warnings": []
+        },
+        "matrix_nan_propagate": {
+          "status": "returned",
+          "statistic": [
+            [
+              0.9999999999999999,
+              -0.8999999999999998,
+              "NaN"
+            ],
+            [
+              -0.8999999999999998,
+              0.9999999999999999,
+              "NaN"
+            ],
+            [
+              "NaN",
+              "NaN",
+              "NaN"
+            ]
+          ],
+          "pvalue": [
+            [
+              1.4042654220543672e-24,
+              0.03738607346849874,
+              0.8728885715695383
+            ],
+            [
+              0.03738607346849874,
+              1.4042654220543672e-24,
+              1.0
+            ],
+            [
+              0.8728885715695383,
+              1.0,
+              1.4042654220543672e-24
+            ]
+          ],
+          "warnings": []
+        },
+        "matrix_nan_omit": {
+          "status": "returned",
+          "statistic": [
+            [
+              1.0,
+              -0.9,
+              -0.8
+            ],
+            [
+              -0.9,
+              1.0,
+              1.0
+            ],
+            [
+              -0.8,
+              1.0,
+              1.0
+            ]
+          ],
+          "pvalue": [
+            [
+              0.0,
+              0.03738607346849863,
+              0.1999999999999999
+            ],
+            [
+              0.03738607346849863,
+              0.0,
+              0.0
+            ],
+            [
+              0.1999999999999999,
+              0.0,
+              0.0
+            ]
+          ],
+          "warnings": []
+        },
+        "matrix_nan_raise": {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": []
+        },
+        "masked_array_pearson": {
+          "status": "returned",
+          "statistic": -0.8483652297013435,
+          "pvalue": 0.0692466529916137,
+          "warnings": []
+        },
+        "masked_array_spearman": {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": []
+        },
+        "mstats_masked_spearman": {
+          "status": "returned",
+          "statistic": -0.8,
+          "pvalue": 0.1999999999999999,
+          "warnings": []
+        },
+        "physically_removed_spearman": {
+          "status": "returned",
+          "statistic": -0.7999999999999999,
+          "pvalue": 0.20000000000000007,
+          "warnings": []
+        },
+        "pearson_less_keyword": {
+          "status": "exception",
+          "exception": "TypeError",
+          "message": "pearsonr() got an unexpected keyword argument 'alternative'",
+          "warnings": []
+        },
+        "pearson_result_ci": {
+          "status": "exception",
+          "exception": "AttributeError",
+          "message": "'tuple' object has no attribute 'confidence_interval'"
+        }
+      },
+      "pairs": [
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.46003032896571966,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.46003032896571994,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.76998483551714,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.23001516448285997,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2239519870614692,
+          "pvalue": 0.5624093485748247,
+          "warnings": [],
+          "case": "ties",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2684007833627636,
+          "pvalue": 0.48498816689566693,
+          "warnings": [],
+          "case": "ties",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2684007833627636,
+          "pvalue": 0.7575059165521665,
+          "warnings": [],
+          "case": "ties",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2684007833627636,
+          "pvalue": 0.24249408344783346,
+          "warnings": [],
+          "case": "ties",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "PearsonRConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "SpearmanRConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.5134542615198286,
+          "pvalue": 0.1930964941189791,
+          "warnings": [
+            {
+              "category": "PearsonRNearConstantInputWarning",
+              "message": "An input array is nearly constant; the computed correlation coefficient may be inaccurate."
+            }
+          ],
+          "case": "near_constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 8
+        },
+        {
+          "status": "returned",
+          "statistic": -0.4761904761904762,
+          "pvalue": 0.23293553465009798,
+          "warnings": [],
+          "case": "near_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 8
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_positive",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_positive",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_negative",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_negative",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_negative",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_negative",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "PearsonRConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "two_constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "SpearmanRConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "two_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999999999998,
+          "pvalue": 1.3415758552508151e-08,
+          "warnings": [],
+          "case": "three_exact_positive",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "three_exact_positive",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999998,
+          "pvalue": 1.3415758552508151e-08,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999951028802,
+          "pvalue": 3.597267374971923e-17,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999951028802,
+          "pvalue": 3.597267374971923e-17,
+          "warnings": [],
+          "case": "near_negative",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "near_negative",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19867985355975656,
+          "pvalue": 0.7487072063904893,
+          "warnings": [],
+          "case": "huge_finite",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19999999999999998,
+          "pvalue": 0.747060078104662,
+          "warnings": [],
+          "case": "huge_finite",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19867985355975654,
+          "pvalue": 0.7487072063904894,
+          "warnings": [],
+          "case": "tiny_finite",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19999999999999998,
+          "pvalue": 0.747060078104662,
+          "warnings": [],
+          "case": "tiny_finite",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "x and y must have length at least 2.",
+          "warnings": [],
+          "case": "one",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 1
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "x and y must have length at least 2.",
+          "warnings": [],
+          "case": "zero",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 0
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 0
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.4,
+          "pvalue": 0.6,
+          "warnings": [],
+          "case": "nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 0.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input must have at least 3 entries!",
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 2
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_two",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_two",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in divide"
+            }
+          ],
+          "case": "nan_to_two",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 2
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_two",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input must have at least 3 entries!",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 0
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "returned",
+          "statistic": 0.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in subtract"
+            }
+          ],
+          "case": "positive_inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": [],
+          "case": "positive_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": [],
+          "case": "positive_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": [],
+          "case": "positive_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in subtract"
+            }
+          ],
+          "case": "negative_inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": 0.09999999999999999,
+          "pvalue": 0.8728885715695383,
+          "warnings": [],
+          "case": "negative_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": 0.09999999999999999,
+          "pvalue": 0.8728885715695383,
+          "warnings": [],
+          "case": "negative_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": 0.09999999999999999,
+          "pvalue": 0.8728885715695383,
+          "warnings": [],
+          "case": "negative_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in reduce"
+            }
+          ],
+          "case": "inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in reduce"
+            }
+          ],
+          "case": "inf_to_one",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "inf_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input must have at least 3 entries!",
+          "warnings": [],
+          "case": "inf_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "inf_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 4
+        }
+      ]
+    },
+    "1.10.0": {
+      "total": 98,
+      "status_counts": {
+        "returned": 72,
+        "exception": 26
+      },
+      "warning_categories": {
+        "ConstantInputWarning": 4,
+        "NearConstantInputWarning": 1,
+        "RuntimeWarning": 5
+      },
+      "diagnostic_conditions": 12,
+      "diagnostics": {
+        "column_variables": {
+          "status": "returned",
+          "statistic": [
+            [
+              0.9999999999999999,
+              -0.8999999999999998,
+              -0.7
+            ],
+            [
+              -0.8999999999999998,
+              0.9999999999999999,
+              0.8999999999999998
+            ],
+            [
+              -0.7,
+              0.8999999999999998,
+              0.9999999999999999
+            ]
+          ],
+          "pvalue": [
+            [
+              1.4042654220543672e-24,
+              0.03738607346849874,
+              0.1881204043741873
+            ],
+            [
+              0.03738607346849874,
+              1.4042654220543672e-24,
+              0.03738607346849874
+            ],
+            [
+              0.1881204043741873,
+              0.03738607346849874,
+              1.4042654220543672e-24
+            ]
+          ],
+          "warnings": []
+        },
+        "row_variables": {
+          "status": "returned",
+          "statistic": [
+            [
+              0.9999999999999999,
+              -0.8999999999999998,
+              -0.7
+            ],
+            [
+              -0.8999999999999998,
+              0.9999999999999999,
+              0.8999999999999998
+            ],
+            [
+              -0.7,
+              0.8999999999999998,
+              0.9999999999999999
+            ]
+          ],
+          "pvalue": [
+            [
+              1.4042654220543672e-24,
+              0.03738607346849874,
+              0.1881204043741873
+            ],
+            [
+              0.03738607346849874,
+              1.4042654220543672e-24,
+              0.03738607346849874
+            ],
+            [
+              0.1881204043741873,
+              0.03738607346849874,
+              1.4042654220543672e-24
+            ]
+          ],
+          "warnings": []
+        },
+        "flatten_two_arrays": {
+          "status": "returned",
+          "statistic": -0.01094890510948905,
+          "pvalue": 0.969108190465009,
+          "warnings": []
+        },
+        "matrix_nan_propagate": {
+          "status": "returned",
+          "statistic": [
+            [
+              0.9999999999999999,
+              -0.8999999999999998,
+              "NaN"
+            ],
+            [
+              -0.8999999999999998,
+              0.9999999999999999,
+              "NaN"
+            ],
+            [
+              "NaN",
+              "NaN",
+              "NaN"
+            ]
+          ],
+          "pvalue": [
+            [
+              1.4042654220543672e-24,
+              0.03738607346849874,
+              "NaN"
+            ],
+            [
+              0.03738607346849874,
+              1.4042654220543672e-24,
+              "NaN"
+            ],
+            [
+              "NaN",
+              "NaN",
+              "NaN"
+            ]
+          ],
+          "warnings": []
+        },
+        "matrix_nan_omit": {
+          "status": "returned",
+          "statistic": [
+            [
+              1.0,
+              -0.9,
+              -0.8
+            ],
+            [
+              -0.9,
+              1.0,
+              1.0
+            ],
+            [
+              -0.8,
+              1.0,
+              1.0
+            ]
+          ],
+          "pvalue": [
+            [
+              0.0,
+              0.03738607346849863,
+              0.1999999999999999
+            ],
+            [
+              0.03738607346849863,
+              0.0,
+              0.0
+            ],
+            [
+              0.1999999999999999,
+              0.0,
+              0.0
+            ]
+          ],
+          "warnings": []
+        },
+        "matrix_nan_raise": {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": []
+        },
+        "masked_array_pearson": {
+          "status": "returned",
+          "statistic": -0.8483652297013435,
+          "pvalue": 0.0692466529916137,
+          "warnings": []
+        },
+        "masked_array_spearman": {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": []
+        },
+        "mstats_masked_spearman": {
+          "status": "returned",
+          "statistic": -0.8,
+          "pvalue": 0.1999999999999999,
+          "warnings": []
+        },
+        "physically_removed_spearman": {
+          "status": "returned",
+          "statistic": -0.7999999999999999,
+          "pvalue": 0.20000000000000007,
+          "warnings": []
+        },
+        "pearson_less_keyword": {
+          "status": "returned",
+          "statistic": -0.8483652297013435,
+          "pvalue": 0.9653766735041931,
+          "warnings": []
+        },
+        "pearson_result_ci": {
+          "status": "returned",
+          "confidence_level": 0.95,
+          "low": -0.9897897253447342,
+          "high": 0.13478751822845136
+        }
+      },
+      "pairs": [
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.46003032896571966,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.7699848355171401,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "pearson",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.23001516448285983,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "pearson",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.46003032896571994,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.76998483551714,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.23001516448285997,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2239519870614692,
+          "pvalue": 0.5624093485748247,
+          "warnings": [],
+          "case": "ties",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2239519870614692,
+          "pvalue": 0.7187953257125876,
+          "warnings": [],
+          "case": "ties",
+          "method": "pearson",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2239519870614692,
+          "pvalue": 0.28120467428741236,
+          "warnings": [],
+          "case": "ties",
+          "method": "pearson",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2684007833627636,
+          "pvalue": 0.48498816689566693,
+          "warnings": [],
+          "case": "ties",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2684007833627636,
+          "pvalue": 0.7575059165521665,
+          "warnings": [],
+          "case": "ties",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2684007833627636,
+          "pvalue": 0.24249408344783346,
+          "warnings": [],
+          "case": "ties",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "ConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "ConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.5134542615198286,
+          "pvalue": 0.1930964941189791,
+          "warnings": [
+            {
+              "category": "NearConstantInputWarning",
+              "message": "An input array is nearly constant; the computed correlation coefficient may be inaccurate."
+            }
+          ],
+          "case": "near_constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 8
+        },
+        {
+          "status": "returned",
+          "statistic": -0.4761904761904762,
+          "pvalue": 0.23293553465009798,
+          "warnings": [],
+          "case": "near_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 8
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_positive",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_positive",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_negative",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_negative",
+          "method": "pearson",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_negative",
+          "method": "pearson",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_negative",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_negative",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_negative",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "ConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "two_constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "ConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "two_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999999999998,
+          "pvalue": 1.3415758552508151e-08,
+          "warnings": [],
+          "case": "three_exact_positive",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "three_exact_positive",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999998,
+          "pvalue": 1.3415758552508151e-08,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999998,
+          "pvalue": 0.9999999932921207,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "pearson",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999998,
+          "pvalue": 6.707879276254076e-09,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "pearson",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999951028802,
+          "pvalue": 3.597267374971923e-17,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999951028802,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "pearson",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999951028802,
+          "pvalue": 1.7986336874859614e-17,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "pearson",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999951028802,
+          "pvalue": 3.597267374971923e-17,
+          "warnings": [],
+          "case": "near_negative",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "near_negative",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19867985355975656,
+          "pvalue": 0.7487072063904893,
+          "warnings": [],
+          "case": "huge_finite",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19999999999999998,
+          "pvalue": 0.747060078104662,
+          "warnings": [],
+          "case": "huge_finite",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19867985355975654,
+          "pvalue": 0.7487072063904894,
+          "warnings": [],
+          "case": "tiny_finite",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19999999999999998,
+          "pvalue": 0.747060078104662,
+          "warnings": [],
+          "case": "tiny_finite",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "x and y must have length at least 2.",
+          "warnings": [],
+          "case": "one",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 1
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "x and y must have length at least 2.",
+          "warnings": [],
+          "case": "zero",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 0
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 0
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.4,
+          "pvalue": 0.6,
+          "warnings": [],
+          "case": "nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 0.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input must have at least 3 entries!",
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 2
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_two",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_two",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in divide"
+            }
+          ],
+          "case": "nan_to_two",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 2
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_two",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input must have at least 3 entries!",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 0
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "returned",
+          "statistic": 0.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in subtract"
+            }
+          ],
+          "case": "positive_inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": [],
+          "case": "positive_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": [],
+          "case": "positive_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": [],
+          "case": "positive_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in subtract"
+            }
+          ],
+          "case": "negative_inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": 0.09999999999999999,
+          "pvalue": 0.8728885715695383,
+          "warnings": [],
+          "case": "negative_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": 0.09999999999999999,
+          "pvalue": 0.8728885715695383,
+          "warnings": [],
+          "case": "negative_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": 0.09999999999999999,
+          "pvalue": 0.8728885715695383,
+          "warnings": [],
+          "case": "negative_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in reduce"
+            }
+          ],
+          "case": "inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in reduce"
+            }
+          ],
+          "case": "inf_to_one",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "inf_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input must have at least 3 entries!",
+          "warnings": [],
+          "case": "inf_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "inf_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 4
+        }
+      ]
+    },
+    "1.10.1": {
+      "total": 98,
+      "status_counts": {
+        "returned": 72,
+        "exception": 26
+      },
+      "warning_categories": {
+        "ConstantInputWarning": 4,
+        "NearConstantInputWarning": 1,
+        "RuntimeWarning": 5
+      },
+      "diagnostic_conditions": 12,
+      "diagnostics": {
+        "column_variables": {
+          "status": "returned",
+          "statistic": [
+            [
+              0.9999999999999999,
+              -0.8999999999999998,
+              -0.7
+            ],
+            [
+              -0.8999999999999998,
+              0.9999999999999999,
+              0.8999999999999998
+            ],
+            [
+              -0.7,
+              0.8999999999999998,
+              0.9999999999999999
+            ]
+          ],
+          "pvalue": [
+            [
+              1.4042654220543672e-24,
+              0.03738607346849874,
+              0.1881204043741873
+            ],
+            [
+              0.03738607346849874,
+              1.4042654220543672e-24,
+              0.03738607346849874
+            ],
+            [
+              0.1881204043741873,
+              0.03738607346849874,
+              1.4042654220543672e-24
+            ]
+          ],
+          "warnings": []
+        },
+        "row_variables": {
+          "status": "returned",
+          "statistic": [
+            [
+              0.9999999999999999,
+              -0.8999999999999998,
+              -0.7
+            ],
+            [
+              -0.8999999999999998,
+              0.9999999999999999,
+              0.8999999999999998
+            ],
+            [
+              -0.7,
+              0.8999999999999998,
+              0.9999999999999999
+            ]
+          ],
+          "pvalue": [
+            [
+              1.4042654220543672e-24,
+              0.03738607346849874,
+              0.1881204043741873
+            ],
+            [
+              0.03738607346849874,
+              1.4042654220543672e-24,
+              0.03738607346849874
+            ],
+            [
+              0.1881204043741873,
+              0.03738607346849874,
+              1.4042654220543672e-24
+            ]
+          ],
+          "warnings": []
+        },
+        "flatten_two_arrays": {
+          "status": "returned",
+          "statistic": -0.01094890510948905,
+          "pvalue": 0.969108190465009,
+          "warnings": []
+        },
+        "matrix_nan_propagate": {
+          "status": "returned",
+          "statistic": [
+            [
+              0.9999999999999999,
+              -0.8999999999999998,
+              "NaN"
+            ],
+            [
+              -0.8999999999999998,
+              0.9999999999999999,
+              "NaN"
+            ],
+            [
+              "NaN",
+              "NaN",
+              "NaN"
+            ]
+          ],
+          "pvalue": [
+            [
+              1.4042654220543672e-24,
+              0.03738607346849874,
+              "NaN"
+            ],
+            [
+              0.03738607346849874,
+              1.4042654220543672e-24,
+              "NaN"
+            ],
+            [
+              "NaN",
+              "NaN",
+              "NaN"
+            ]
+          ],
+          "warnings": []
+        },
+        "matrix_nan_omit": {
+          "status": "returned",
+          "statistic": [
+            [
+              1.0,
+              -0.9,
+              -0.8
+            ],
+            [
+              -0.9,
+              1.0,
+              1.0
+            ],
+            [
+              -0.8,
+              1.0,
+              1.0
+            ]
+          ],
+          "pvalue": [
+            [
+              0.0,
+              0.03738607346849863,
+              0.1999999999999999
+            ],
+            [
+              0.03738607346849863,
+              0.0,
+              0.0
+            ],
+            [
+              0.1999999999999999,
+              0.0,
+              0.0
+            ]
+          ],
+          "warnings": []
+        },
+        "matrix_nan_raise": {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": []
+        },
+        "masked_array_pearson": {
+          "status": "returned",
+          "statistic": -0.8483652297013435,
+          "pvalue": 0.06924665299161367,
+          "warnings": []
+        },
+        "masked_array_spearman": {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": []
+        },
+        "mstats_masked_spearman": {
+          "status": "returned",
+          "statistic": -0.8,
+          "pvalue": 0.1999999999999999,
+          "warnings": []
+        },
+        "physically_removed_spearman": {
+          "status": "returned",
+          "statistic": -0.7999999999999999,
+          "pvalue": 0.20000000000000007,
+          "warnings": []
+        },
+        "pearson_less_keyword": {
+          "status": "returned",
+          "statistic": -0.8483652297013435,
+          "pvalue": 0.034623326495806836,
+          "warnings": []
+        },
+        "pearson_result_ci": {
+          "status": "returned",
+          "confidence_level": 0.95,
+          "low": -0.9897897253447342,
+          "high": 0.13478751822845136
+        }
+      },
+      "pairs": [
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.46003032896572044,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.7699848355171399,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "pearson",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.23001516448286022,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "pearson",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.46003032896571994,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.76998483551714,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2833333333333333,
+          "pvalue": 0.23001516448285997,
+          "warnings": [],
+          "case": "ordinary",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2239519870614692,
+          "pvalue": 0.5624093485748246,
+          "warnings": [],
+          "case": "ties",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2239519870614692,
+          "pvalue": 0.7187953257125876,
+          "warnings": [],
+          "case": "ties",
+          "method": "pearson",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2239519870614692,
+          "pvalue": 0.2812046742874123,
+          "warnings": [],
+          "case": "ties",
+          "method": "pearson",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2684007833627636,
+          "pvalue": 0.48498816689566693,
+          "warnings": [],
+          "case": "ties",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2684007833627636,
+          "pvalue": 0.7575059165521665,
+          "warnings": [],
+          "case": "ties",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": 0.2684007833627636,
+          "pvalue": 0.24249408344783346,
+          "warnings": [],
+          "case": "ties",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 9
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "ConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "ConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.5134542615198286,
+          "pvalue": 0.19309649411897903,
+          "warnings": [
+            {
+              "category": "NearConstantInputWarning",
+              "message": "An input array is nearly constant; the computed correlation coefficient may be inaccurate."
+            }
+          ],
+          "case": "near_constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 8
+        },
+        {
+          "status": "returned",
+          "statistic": -0.4761904761904762,
+          "pvalue": 0.23293553465009798,
+          "warnings": [],
+          "case": "near_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 8
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_positive",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_positive",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_negative",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_negative",
+          "method": "pearson",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_negative",
+          "method": "pearson",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_negative",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_negative",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999999,
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_negative",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "ConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "two_constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "ConstantInputWarning",
+              "message": "An input array is constant; the correlation coefficient is not defined."
+            }
+          ],
+          "case": "two_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999999999998,
+          "pvalue": 1.3415758552508148e-08,
+          "warnings": [],
+          "case": "three_exact_positive",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "three_exact_positive",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999998,
+          "pvalue": 1.3415758552508148e-08,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999998,
+          "pvalue": 6.707879276254074e-09,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "pearson",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999999999998,
+          "pvalue": 0.9999999905136262,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "pearson",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "three_exact_negative",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999951028802,
+          "pvalue": 3.597267374971922e-17,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999951028802,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "pearson",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 0.9999999951028802,
+          "pvalue": 1.798633687485961e-17,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "pearson",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "spearman",
+          "alternative": "less",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "near_perfect",
+          "method": "spearman",
+          "alternative": "greater",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": -0.9999999951028802,
+          "pvalue": 3.597267374971922e-17,
+          "warnings": [],
+          "case": "near_negative",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "near_negative",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19867985355975656,
+          "pvalue": 0.748707206390489,
+          "warnings": [],
+          "case": "huge_finite",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19999999999999998,
+          "pvalue": 0.747060078104662,
+          "warnings": [],
+          "case": "huge_finite",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19867985355975654,
+          "pvalue": 0.748707206390489,
+          "warnings": [],
+          "case": "tiny_finite",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.19999999999999998,
+          "pvalue": 0.747060078104662,
+          "warnings": [],
+          "case": "tiny_finite",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "x and y must have length at least 2.",
+          "warnings": [],
+          "case": "one",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 1
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "x and y must have length at least 2.",
+          "warnings": [],
+          "case": "zero",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 0
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 0
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.4,
+          "pvalue": 0.6,
+          "warnings": [],
+          "case": "nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": 0.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_both_sides",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 6
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 2
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input must have at least 3 entries!",
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "two_with_nan",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 2
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_two",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_two",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": "NaN",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in divide"
+            }
+          ],
+          "case": "nan_to_two",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 2
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_two",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input must have at least 3 entries!",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 3
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 0
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_zero",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "returned",
+          "statistic": 0.0,
+          "pvalue": 1.0,
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_to_constant",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in subtract"
+            }
+          ],
+          "case": "positive_inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": [],
+          "case": "positive_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": [],
+          "case": "positive_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -0.8999999999999998,
+          "pvalue": 0.03738607346849874,
+          "warnings": [],
+          "case": "positive_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in subtract"
+            }
+          ],
+          "case": "negative_inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": 0.09999999999999999,
+          "pvalue": 0.8728885715695383,
+          "warnings": [],
+          "case": "negative_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": 0.09999999999999999,
+          "pvalue": 0.8728885715695383,
+          "warnings": [],
+          "case": "negative_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": 0.09999999999999999,
+          "pvalue": 0.8728885715695383,
+          "warnings": [],
+          "case": "negative_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in reduce"
+            }
+          ],
+          "case": "inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 5
+        },
+        {
+          "status": "returned",
+          "statistic": -1.0,
+          "pvalue": 0.0,
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 3
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "nan_and_inf",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 5
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "array must not contain infs or NaNs",
+          "warnings": [
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in reduce"
+            }
+          ],
+          "case": "inf_to_one",
+          "method": "pearson",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "returned",
+          "statistic": "NaN",
+          "pvalue": "NaN",
+          "warnings": [],
+          "case": "inf_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "propagate",
+          "n": 4
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input must have at least 3 entries!",
+          "warnings": [],
+          "case": "inf_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "omit",
+          "n": 1
+        },
+        {
+          "status": "exception",
+          "exception": "ValueError",
+          "message": "The input contains nan values",
+          "warnings": [],
+          "case": "inf_to_one",
+          "method": "spearman",
+          "alternative": "two-sided",
+          "nan_policy": "raise",
+          "n": 4
+        }
+      ]
+    }
+  }
+}

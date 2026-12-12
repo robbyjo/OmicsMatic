@@ -1,0 +1,103 @@
+{
+  "study_doi": "10.1016/j.ajhg.2026.02.022",
+  "deposition_doi": "10.5281/zenodo.18320563",
+  "deposition_license": "CC BY 4.0",
+  "author_revision": "60f0d295d11b58bdf4035b4bbf8493828d09dd7f",
+  "study_sources": {
+    "expression_inputs.tar.gz": {
+      "source_url": "https://zenodo.org/api/records/18320563/files/expression_inputs.tar.gz/content",
+      "sha256": "340e0a95f68e2de207953d2f261efc30a8614fed1f735d3634fd6696319b2aa3",
+      "md5": "51f2594e3d252b3612f83fca278efbd6",
+      "bytes": 71565576,
+      "project_reference_generation": "1797052618479098",
+      "full_generation_readback": true
+    },
+    "clusters.tar.gz": {
+      "source_url": "https://zenodo.org/api/records/18320563/files/clusters.tar.gz/content",
+      "sha256": "6b15d1ff7a766fa2300abc7322b1aa56dc529bbb144f771fd7a424c5e3d9a5f7",
+      "md5": "ba45279c3097e03e5c08a08f56e6c357",
+      "bytes": 423366,
+      "project_reference_generation": "1797052946775706",
+      "full_generation_readback": true
+    }
+  },
+  "covariates": {
+    "uri": "gs://adult-gtex/bulk-qtl/v8/single-tissue-cis-qtl/GTEx_Analysis_v8_eQTL_covariates.tar.gz",
+    "generation": "1675875494556271",
+    "bytes": 6561321,
+    "sha256": "704a0aa10550aeda93dd92e7d36c757b50bd1bd5f0a754445300bb1edfd1fa46",
+    "md5_base64": "96UBf3E1HjIlOl0NTSb/iw==",
+    "crc32c_base64": "5siZ0A==",
+    "member": "GTEx_Analysis_v8_eQTL_covariates/Whole_Blood.v8.covariates.txt",
+    "member_bytes": 815416,
+    "member_sha256": "d645936acec464e0f03a468da3fbcaeef29ffce5aeeac3f66e045971b9da8186"
+  },
+  "normalized_expression": {
+    "bucket": "adult-gtex",
+    "object": "bulk-qtl/v8/single-tissue-cis-qtl/GTEx_Analysis_v8_eQTL_expression_matrices.tar",
+    "generation": "1675875512765905",
+    "object_bytes": 1134960640,
+    "object_md5_base64": "co+rZS63/h3MtNiiM7qMuQ==",
+    "object_crc32c_base64": "ueRBlw==",
+    "member": "GTEx_Analysis_v8_eQTL_expression_matrices/Whole_Blood.v8.normalized_expression.bed.gz",
+    "member_offset_bytes": 1087070208,
+    "member_bytes": 47689296,
+    "member_sha256": "00066912062aa6507973e8420d8ced0464bc466359813602aa3bcf5da46f9f04",
+    "member_md5": "be9e4a08b49e2f27a2ac70e959c3ab6a"
+  },
+  "gencode": {
+    "source_url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_26/gencode.v26.annotation.gtf.gz",
+    "release_md5_manifest": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_26/MD5SUMS",
+    "project_reference_generation": "1797054266130881",
+    "full_generation_readback": true,
+    "bytes": 37607127,
+    "md5": "3cfe0c4c63a51a31034accf262cbb76b",
+    "sha256": "e84157bb3ddfe6b1dd0b8816ec71b553074ed162ab0940ac48b80375f6cb18bd",
+    "crc32c_base64": "tDUl6A=="
+  },
+  "author_files": {
+    "environment.yml": {
+      "source_url": "https://raw.githubusercontent.com/kal26/pcqtls/60f0d295d11b58bdf4035b4bbf8493828d09dd7f/environment.yml",
+      "sha256": "59605fe7b554043ad737ac2fc6dfed90ca74d5fe66af03788efd7833fcfe08dd",
+      "bytes": 25097
+    },
+    "workflow/scripts/call_clusters.py": {
+      "source_url": "https://raw.githubusercontent.com/kal26/pcqtls/60f0d295d11b58bdf4035b4bbf8493828d09dd7f/workflow/scripts/call_clusters.py",
+      "sha256": "119bc7be3bac8e2dc03a812266c909798ded2200bac0875e7c3046768e32db8d",
+      "bytes": 18673
+    },
+    "workflow/scripts/filter_expression_clusters.py": {
+      "source_url": "https://raw.githubusercontent.com/kal26/pcqtls/60f0d295d11b58bdf4035b4bbf8493828d09dd7f/workflow/scripts/filter_expression_clusters.py",
+      "sha256": "f8597fdae5213830188aec2171fca0e4b70b365694ff17521e35c26ba9ceafb7",
+      "bytes": 6650
+    },
+    "workflow/scripts/residualize.py": {
+      "source_url": "https://raw.githubusercontent.com/kal26/pcqtls/60f0d295d11b58bdf4035b4bbf8493828d09dd7f/workflow/scripts/residualize.py",
+      "sha256": "eebf2e8613ddadca2e28d29c2021dcc822277bfb7d6a16f05542768d57a63297",
+      "bytes": 2444
+    },
+    "workflow/rules/clusters.smk": {
+      "source_url": "https://raw.githubusercontent.com/kal26/pcqtls/60f0d295d11b58bdf4035b4bbf8493828d09dd7f/workflow/rules/clusters.smk",
+      "sha256": "933c42b2f9c00b4999cc1f12d257e596882e389f3f4a5c1ab4c7689c28e59087",
+      "bytes": 1517
+    },
+    "config/config_example.yaml": {
+      "source_url": "https://raw.githubusercontent.com/kal26/pcqtls/60f0d295d11b58bdf4035b4bbf8493828d09dd7f/config/config_example.yaml",
+      "sha256": "c655ef0117637fae1bd7436be3de1491b0cffbfdccc1463396899822cf5a9a16",
+      "bytes": 1754
+    },
+    "README.md": {
+      "source_url": "https://raw.githubusercontent.com/kal26/pcqtls/60f0d295d11b58bdf4035b4bbf8493828d09dd7f/README.md",
+      "sha256": "233b6db2c89bcfc090677223a6dcdde9e3c91215732e4152b8537b1f0a4a819f",
+      "bytes": 8166
+    }
+  },
+  "primary_article": {
+    "pmcid": "PMC13087463",
+    "xml_sha256": "e9f518b47ea11fda0d58555e269e27a83b3a27a62a1491b07f1c17646ebf4d2f",
+    "paragraph": 7,
+    "paragraph_sha256": "e9ddb5ca6e84193aabf8c32f6710ba6ab029f98248dd0463e376a5e57583e595",
+    "reported_version": "scipy v.1.10",
+    "locked_version": "scipy=1.10.1=py38h59b608b_3"
+  }
+}

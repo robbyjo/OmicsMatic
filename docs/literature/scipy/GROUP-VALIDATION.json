@@ -1,0 +1,965 @@
+{
+  "status": "PASS",
+  "jar_sha256": "b32ae03ec87d85f3a0b9e8024adfcc0c79e3ca2bcce6f0c62aba7220fcddb52b",
+  "versions": [
+    "1.8.0",
+    "1.10.0",
+    "1.10.1",
+    "1.11.4"
+  ],
+  "methods": [
+    "f-oneway",
+    "kruskal",
+    "levene",
+    "mannwhitneyu",
+    "ttest-ind",
+    "ttest-rel",
+    "wilcoxon"
+  ],
+  "direct_parameter_cases": 56,
+  "source_test_results_checked": 112,
+  "source_control_statistics_and_p_values_checked": 224,
+  "paired_omission_statistics_and_p_values_checked": 8,
+  "independent_source_controls": {
+    "1.8.0": {
+      "original_constant_kruskal_exit": 2,
+      "original_constant_kruskal_error": "All numbers are identical in kruskal",
+      "source_undefined_result_status": "undefined",
+      "mismatched_runtime_exit": 3,
+      "status": "passed",
+      "scipy": "1.8.0",
+      "jar_sha256": "b32ae03ec87d85f3a0b9e8024adfcc0c79e3ca2bcce6f0c62aba7220fcddb52b",
+      "methods": [
+        "f-oneway",
+        "kruskal",
+        "levene",
+        "mannwhitneyu",
+        "ttest-ind",
+        "ttest-rel",
+        "wilcoxon"
+      ],
+      "direct_parameter_cases": [
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "alternative": "greater",
+            "calculation": "asymptotic",
+            "continuity": "false"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "calculation": "exact"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "levene",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "levene",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {
+            "center": "trimmed",
+            "proportion-to-cut": ".125"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-ind",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-ind",
+          "groups": [
+            "A",
+            "C"
+          ],
+          "options": {
+            "equal-variance": "false",
+            "alternative": "less"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-rel",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-rel",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "alternative": "greater"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "f-oneway",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "kruskal",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 4
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "calculation": "asymptotic",
+            "zero-method": "pratt",
+            "continuity": "true",
+            "alternative": "greater"
+          },
+          "values_checked": 4,
+          "source_warnings": 2
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "calculation": "exact",
+            "zero-method": "zsplit"
+          },
+          "values_checked": 4,
+          "source_warnings": 4
+        }
+      ],
+      "test_results_checked": 28,
+      "statistics_and_p_values_checked": 56,
+      "missing_paired_source_values_checked": 2,
+      "partial_failure_statuses": {
+        "U": "failed",
+        "V": "ok"
+      },
+      "invalid_method_option_exit": 2
+    },
+    "1.10.0": {
+      "original_constant_kruskal_exit": 2,
+      "original_constant_kruskal_error": "All numbers are identical in kruskal",
+      "source_undefined_result_status": "undefined",
+      "mismatched_runtime_exit": 3,
+      "status": "passed",
+      "scipy": "1.10.0",
+      "jar_sha256": "b32ae03ec87d85f3a0b9e8024adfcc0c79e3ca2bcce6f0c62aba7220fcddb52b",
+      "methods": [
+        "f-oneway",
+        "kruskal",
+        "levene",
+        "mannwhitneyu",
+        "ttest-ind",
+        "ttest-rel",
+        "wilcoxon"
+      ],
+      "direct_parameter_cases": [
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "alternative": "greater",
+            "calculation": "asymptotic",
+            "continuity": "false"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "calculation": "exact"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "levene",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "levene",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {
+            "center": "trimmed",
+            "proportion-to-cut": ".125"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-ind",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-ind",
+          "groups": [
+            "A",
+            "C"
+          ],
+          "options": {
+            "equal-variance": "false",
+            "alternative": "less"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-rel",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-rel",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "alternative": "greater"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "f-oneway",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "kruskal",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 4
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "calculation": "asymptotic",
+            "zero-method": "pratt",
+            "continuity": "true",
+            "alternative": "greater"
+          },
+          "values_checked": 4,
+          "source_warnings": 2
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "calculation": "exact",
+            "zero-method": "zsplit"
+          },
+          "values_checked": 4,
+          "source_warnings": 4
+        }
+      ],
+      "test_results_checked": 28,
+      "statistics_and_p_values_checked": 56,
+      "missing_paired_source_values_checked": 2,
+      "partial_failure_statuses": {
+        "U": "failed",
+        "V": "ok"
+      },
+      "invalid_method_option_exit": 2
+    },
+    "1.10.1": {
+      "original_constant_kruskal_exit": 2,
+      "original_constant_kruskal_error": "All numbers are identical in kruskal",
+      "source_undefined_result_status": "undefined",
+      "mismatched_runtime_exit": 3,
+      "status": "passed",
+      "scipy": "1.10.1",
+      "jar_sha256": "b32ae03ec87d85f3a0b9e8024adfcc0c79e3ca2bcce6f0c62aba7220fcddb52b",
+      "methods": [
+        "f-oneway",
+        "kruskal",
+        "levene",
+        "mannwhitneyu",
+        "ttest-ind",
+        "ttest-rel",
+        "wilcoxon"
+      ],
+      "direct_parameter_cases": [
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "alternative": "greater",
+            "calculation": "asymptotic",
+            "continuity": "false"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "calculation": "exact"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "levene",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "levene",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {
+            "center": "trimmed",
+            "proportion-to-cut": ".125"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-ind",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-ind",
+          "groups": [
+            "A",
+            "C"
+          ],
+          "options": {
+            "equal-variance": "false",
+            "alternative": "less"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-rel",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-rel",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "alternative": "greater"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "f-oneway",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "kruskal",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 4
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "calculation": "asymptotic",
+            "zero-method": "pratt",
+            "continuity": "true",
+            "alternative": "greater"
+          },
+          "values_checked": 4,
+          "source_warnings": 2
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "calculation": "exact",
+            "zero-method": "zsplit"
+          },
+          "values_checked": 4,
+          "source_warnings": 4
+        }
+      ],
+      "test_results_checked": 28,
+      "statistics_and_p_values_checked": 56,
+      "missing_paired_source_values_checked": 2,
+      "partial_failure_statuses": {
+        "U": "failed",
+        "V": "ok"
+      },
+      "invalid_method_option_exit": 2
+    },
+    "1.11.4": {
+      "original_constant_kruskal_exit": 2,
+      "original_constant_kruskal_error": "All numbers are identical in kruskal",
+      "source_undefined_result_status": "undefined",
+      "mismatched_runtime_exit": 3,
+      "status": "passed",
+      "scipy": "1.11.4",
+      "jar_sha256": "b32ae03ec87d85f3a0b9e8024adfcc0c79e3ca2bcce6f0c62aba7220fcddb52b",
+      "methods": [
+        "f-oneway",
+        "kruskal",
+        "levene",
+        "mannwhitneyu",
+        "ttest-ind",
+        "ttest-rel",
+        "wilcoxon"
+      ],
+      "direct_parameter_cases": [
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "alternative": "greater",
+            "calculation": "asymptotic",
+            "continuity": "false"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "mannwhitneyu",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "calculation": "exact"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "levene",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "levene",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {
+            "center": "trimmed",
+            "proportion-to-cut": ".125"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-ind",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-ind",
+          "groups": [
+            "A",
+            "C"
+          ],
+          "options": {
+            "equal-variance": "false",
+            "alternative": "less"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-rel",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "ttest-rel",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "alternative": "greater"
+          },
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "f-oneway",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "kruskal",
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 0
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {},
+          "values_checked": 4,
+          "source_warnings": 4
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "B",
+            "A"
+          ],
+          "options": {
+            "calculation": "asymptotic",
+            "zero-method": "pratt",
+            "continuity": "true",
+            "alternative": "greater"
+          },
+          "values_checked": 4,
+          "source_warnings": 2
+        },
+        {
+          "method": "wilcoxon",
+          "groups": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "calculation": "exact",
+            "zero-method": "zsplit"
+          },
+          "values_checked": 4,
+          "source_warnings": 4
+        }
+      ],
+      "test_results_checked": 28,
+      "statistics_and_p_values_checked": 56,
+      "missing_paired_source_values_checked": 2,
+      "partial_failure_statuses": {
+        "U": "failed",
+        "V": "ok"
+      },
+      "invalid_method_option_exit": 2
+    }
+  },
+  "P014": {
+    "source_doi": "10.1038/s41586-025-09843-w",
+    "tables": [
+      "14a",
+      "14b",
+      "14c"
+    ],
+    "paper_python_version": "3.10.12",
+    "paper_scipy_version": "unspecified",
+    "reconstruction": {
+      "source_sha256": "1b0846c6c80ffa50e353ab398ff25254c09638f7985905c0d73b80c6123f74b0",
+      "raw_peak_records": 13495,
+      "selected_features": 100,
+      "sample_profiles": 24,
+      "categories": {
+        "Fossil": 8,
+        "Modern": 7,
+        "Diet": 1,
+        "Soil Carbonate": 6,
+        "Soil": 2
+      },
+      "observed_areas": 355,
+      "zero_filled_unreported_feature_profiles": 2045,
+      "rows": 2400,
+      "observed_zeros": 0
+    },
+    "tested_python": "3.10.17",
+    "tested_numpy": "1.23.5",
+    "published_unique_feature_test_pairs": 200,
+    "published_unique_statistic_p_value_coordinates": 400,
+    "packaged_feature_test_pairs_across_versions": 800,
+    "results_by_release": {
+      "1.8.0": {
+        "f-oneway": {
+          "features": 100,
+          "source_max_absolute_error": {
+            "statistic": 0.0,
+            "p_value": 0.0
+          },
+          "published_max_relative_error": {
+            "statistic": 7.509847666898031e-10,
+            "p_value": 6.407726072108231e-09
+          },
+          "p_less_than_0_01": 8,
+          "published_p_less_than_0_01": 8,
+          "source_warnings_or_errors": 0,
+          "group_denominator_records_checked": 500
+        },
+        "kruskal": {
+          "features": 100,
+          "source_max_absolute_error": {
+            "statistic": 0.0,
+            "p_value": 0.0
+          },
+          "published_max_relative_error": {
+            "statistic": 8.687741323564779e-15,
+            "p_value": 7.55728733133345e-15
+          },
+          "p_less_than_0_01": 3,
+          "published_p_less_than_0_01": 3,
+          "source_warnings_or_errors": 0,
+          "group_denominator_records_checked": 500
+        }
+      },
+      "1.10.0": {
+        "f-oneway": {
+          "features": 100,
+          "source_max_absolute_error": {
+            "statistic": 0.0,
+            "p_value": 0.0
+          },
+          "published_max_relative_error": {
+            "statistic": 7.509847666898031e-10,
+            "p_value": 6.407726072108231e-09
+          },
+          "p_less_than_0_01": 8,
+          "published_p_less_than_0_01": 8,
+          "source_warnings_or_errors": 0,
+          "group_denominator_records_checked": 500
+        },
+        "kruskal": {
+          "features": 100,
+          "source_max_absolute_error": {
+            "statistic": 0.0,
+            "p_value": 0.0
+          },
+          "published_max_relative_error": {
+            "statistic": 8.687741323564779e-15,
+            "p_value": 7.55728733133345e-15
+          },
+          "p_less_than_0_01": 3,
+          "published_p_less_than_0_01": 3,
+          "source_warnings_or_errors": 0,
+          "group_denominator_records_checked": 500
+        }
+      },
+      "1.10.1": {
+        "f-oneway": {
+          "features": 100,
+          "source_max_absolute_error": {
+            "statistic": 0.0,
+            "p_value": 0.0
+          },
+          "published_max_relative_error": {
+            "statistic": 7.509847666898031e-10,
+            "p_value": 6.407726072108231e-09
+          },
+          "p_less_than_0_01": 8,
+          "published_p_less_than_0_01": 8,
+          "source_warnings_or_errors": 0,
+          "group_denominator_records_checked": 500
+        },
+        "kruskal": {
+          "features": 100,
+          "source_max_absolute_error": {
+            "statistic": 0.0,
+            "p_value": 0.0
+          },
+          "published_max_relative_error": {
+            "statistic": 8.687741323564779e-15,
+            "p_value": 7.55728733133345e-15
+          },
+          "p_less_than_0_01": 3,
+          "published_p_less_than_0_01": 3,
+          "source_warnings_or_errors": 0,
+          "group_denominator_records_checked": 500
+        }
+      },
+      "1.11.4": {
+        "f-oneway": {
+          "features": 100,
+          "source_max_absolute_error": {
+            "statistic": 0.0,
+            "p_value": 0.0
+          },
+          "published_max_relative_error": {
+            "statistic": 7.509847666898031e-10,
+            "p_value": 6.407726072108231e-09
+          },
+          "p_less_than_0_01": 8,
+          "published_p_less_than_0_01": 8,
+          "source_warnings_or_errors": 0,
+          "group_denominator_records_checked": 500
+        },
+        "kruskal": {
+          "features": 100,
+          "source_max_absolute_error": {
+            "statistic": 0.0,
+            "p_value": 0.0
+          },
+          "published_max_relative_error": {
+            "statistic": 8.687741323564779e-15,
+            "p_value": 7.55728733133345e-15
+          },
+          "p_less_than_0_01": 3,
+          "published_p_less_than_0_01": 3,
+          "source_warnings_or_errors": 0,
+          "group_denominator_records_checked": 500
+        }
+      }
+    },
+    "public_workbook_reference": "P014-REFERENCE.json",
+    "private_result_archive_evidence": "P014-ARCHIVE.json"
+  }
+}
