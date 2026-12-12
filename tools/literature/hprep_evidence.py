@@ -51,6 +51,11 @@ def verify_evidence(commit):
     require(official["jar_sha256"]==jar and official["upstream_commit"]==ORIGINAL
             and official["compared_scc"]==114 and official["h"]==7
             and official["maximum_absolute_scc_difference"]<2e-15,"Published reference table differed")
+    direct = official["direct_original"]
+    require(direct["original_selected_h"] == 7 and direct["compared_chromosome_scores"] == 114
+            and direct["chromosomes_completed"] == 19 and direct["maximum_absolute_score_difference"] == 0
+            and direct["direct_table_sha256"] == direct["published_table_sha256"] == official["original_table_sha256"],
+            "Fresh upstream run differs from the published mouse benchmark")
     require(all(r["full_byte_readback"] and r["generation"] for r in read("P046-REFERENCES")),
             "Unverified article references")
     native = read("NATIVE-VALIDATION")
@@ -118,6 +123,26 @@ def verify_evidence(commit):
     require(groups["groups"]["within"]["chromosome_scores"]["count"]==264 and
             groups["groups"]["between"]["chromosome_scores"]["count"]==1188 and
             not groups["published_numerical_matrix_available"],"Invalid within- and between-type comparison")
+    comparison = groups["reference_comparison"]
+    require(comparison["reference_input_sha256"] != groups["input_scores_sha256"]
+            and comparison["chromosome_count"] == 22 and comparison["all_threshold_counts_match"]
+            and set(comparison["maximum_absolute_summary_difference"]) == {"within", "between"}
+            and all(0 <= delta <= 1e-10 for delta in comparison["maximum_absolute_summary_difference"].values()),
+            "Depth-matched group summaries differ between native and original score tables")
+    figure_classes = read("P046-FIGURE-THRESHOLDS")
+    figure_summary = read("P046-FIGURE-COMPARISON")
+    require(figure_classes["article_pdf_sha256"] == paper["figure_pdf_sha256"]
+            and figure_classes["script_sha256"] == hashes[CODE + "study_figure_colors.py"]
+            and figure_classes["class_tsv_sha256"] == hashes[DOC + "P046-DISPLAYED-THRESHOLDS.tsv"]
+            and figure_summary["class_tsv_sha256"] == figure_classes["class_tsv_sha256"]
+            and figure_summary["scores_sha256"] == groups["input_scores_sha256"]
+            and figure_summary["pair_count"] == 66 and figure_summary["chromosome_count"] == 22,
+            "Paper figure comparison does not match the confirmed inputs and score table")
+    for method in ("mean", "median"):
+        counts = figure_summary["counts_by_figure_class_then_reconstructed_class"][method]
+        matching = sum(g[k][k] for g in counts.values() for k in ("above", "below"))
+        ambiguous = sum(sum(g["indeterminate"].values()) for g in counts.values())
+        require(matching == 41 and ambiguous == 22, "Unexpected comparison to printed heatmap classes")
     article=dict(paper_id=paper["paper_id"],pmcid=paper["pmcid"],doi=paper["doi"],xml_sha256=paper["fulltext_xml_sha256"],
                  methods=dict(index=paper["methods_paragraph_index"],sha256=paper["methods_sha256"],
                               section="Methods / PLAC-seq library creation and analysis"))

@@ -45,10 +45,13 @@ def handover(before, summary):
     blocks[2:2] = [summary + " [Study evidence](hprep/README.md)",
                    ACTION + " [Commands and required inputs](hprep/README.md)"]
     priorities = next(i for i,b in enumerate(blocks) if b.startswith("**Remaining software priorities.**"))
-    blocks[priorities] = ("**Remaining software priorities.** PyWGCNA (P062) contributed coexpression "
-                          "analysis to the single-cell Alzheimer’s study. Verify the available expression matrices "
-                          "and the authors’ network-analysis settings before qualifying that use. "
-                          "[Coexpression study](https://doi.org/10.1038/s41586-026-10964-z)")
+    blocks[priorities] = (
+        "**Remaining software priorities.** In the Alzheimer’s study P062, the authors used PyWGCNA 2.2.1 "
+        "to identify ten coexpression modules in mouse excitatory neurons. Start with the study’s GEO deposit "
+        "GSE292137 and compare the reconstructed modules with Extended Data Fig. 5c,d. Record the selected cells, "
+        "expression matrix and network settings. The authors link the package tutorial and report no custom analysis "
+        "code. [Methods and figure](https://doi.org/10.1038/s41586-026-10964-z) · "
+        "[Study data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE292137)")
     return "\n\n".join(blocks).encode()
 
 

@@ -457,5 +457,41 @@
     "interpretation": "Each reconstructed score is for one autosome and library pair. The unweighted mean per pair is descriptive. The paper did not report how chromosome scores were aggregated for its single heatmap cell per pair.",
     "published_numerical_matrix_available": false
   },
-  "measurement": "Reconstructed native HPRep chromosome-level results. Comparison with the original on these same inputs is tracked separately in NATIVE-VALIDATION.json."
+  "measurement": "Reconstructed native HPRep chromosome-level results. Comparison with the original on these same inputs is tracked separately in NATIVE-VALIDATION.json.",
+  "observed_chr21_original_comparison": {
+    "printed_summary_maximum_difference": {
+      "within": 1.7763568394002505e-15,
+      "between": 1.3322676295501878e-15
+    },
+    "greater_than_0_9_counts": {
+      "within": {
+        "count": 12,
+        "greater_than_0_9": 10
+      },
+      "between": {
+        "count": 54,
+        "greater_than_0_9": 9
+      }
+    },
+    "original_input_sha256": "31f052f1afe189e9606f8262ee52bb16a44e4c9308d9155c0be6cc520ec6f235",
+    "scope": "Observed-depth chromosome 21; both score table formats checked using the original functions and the measured donor crosswalk.",
+    "independent_summary_check": {
+      "reference_input_sha256": "31f052f1afe189e9606f8262ee52bb16a44e4c9308d9155c0be6cc520ec6f235",
+      "absolute_tolerance": 1e-10,
+      "chromosome_count": 1,
+      "all_threshold_counts_match": true,
+      "maximum_absolute_summary_difference": {
+        "within": 1.7763568394002505e-15,
+        "between": 1.3322676295501878e-15
+      },
+      "native_selected_input_sha256": "1ceae62ebaded49e6ff11d6e391610a13e9a2e96244bb3e0baafb440b5e1fa92",
+      "reference_format": "direct original function output",
+      "adapter_format_projection_matches": true,
+      "deliberate_mismatches_rejected": [
+        "count",
+        "number_above_threshold",
+        "median"
+      ]
+    }
+  }
 }

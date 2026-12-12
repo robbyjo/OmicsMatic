@@ -64,3 +64,16 @@ The Methods distinguish the replicate comparison at roughly ten million usable r
 All 12 replicate libraries have public 4DN processed contact files on GRCh38. The reconstruction used autosomal cis contacts, the study’s universal peak set, a declared eligibility rule and a recorded random seed per library. It selected ten million eligible contacts per library, 120 million across 264 chromosome–library combinations. The authors’ sampled records and random seeds remain unavailable. The study guide lists the input accessions, sampling population, normalization parameters and restore commands. [Study guide](PAPERS.md) · [Public library and contact accessions](P046-SOURCE.json) · [Per-library counts and sampling audit](P046-STUDY.json)
 
 Extended Data Fig. 1f shows a 12-by-12 heatmap with a color scale. It displays library labels and clustering, without numerical coefficients in the cells. The authors’ code README calls the panel 1d. Supplementary Table 1 connects the published replicate labels to all 12 public library identifiers. The first microglia library, IJ361, pooled material from three individuals. The table records processing depth and MAPS settings. An exact comparison for the 66 distinct library pairs shown would require the authors’ numerical HPRep output. [Panel audit](P046-FIGURE.json) · [Figure-label and library crosswalk](P046-LIBRARIES.tsv) · [Source PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC13668669.1/PMC13668669.1.pdf)
+
+## Comparison with the published heatmap
+
+The published image supports a comparison at 0.9 for 44 of the 66 library pairs. For each reconstructed pair, we took the unweighted mean of its 22 autosome scores. Among eight same-cell-type pairs visibly above 0.9 in the paper, seven also exceeded 0.9 in the reconstruction. Among different-cell-type pairs, three of five visibly above the threshold and all 31 visibly below it were on the same side in the reconstruction. Overall, 41 of the 44 classifiable pairs agreed. The other 22 plotted colors were indeterminate at the conservative color tolerance. Using the median across autosomes produced the same counts. [Figure extraction and sensitivity](P046-FIGURE-THRESHOLDS.json) · [Classes for all 66 pairs](P046-DISPLAYED-THRESHOLDS.tsv) · [Reconstructed comparison](P046-FIGURE-COMPARISON.json)
+
+The authors’ original sample draw, numerical score matrix and chromosome aggregation would be needed to explain the three differences. Two off-diagonal cells have the same red as the diagonal, so that color alone does not establish a coefficient of one. The figure extraction uses the embedded image at its original resolution. To reproduce the comparison with depth-matched scores and the public class table, run the following from the repository root.
+
+```sh
+python tools/literature/hprep/compare_figure_classes.py \
+  --libraries docs/literature/hprep/P046-LIBRARIES.tsv --scores native-scores/scores.tsv \
+  --classes docs/literature/hprep/P046-DISPLAYED-THRESHOLDS.tsv \
+  --figure-receipt docs/literature/hprep/P046-FIGURE-THRESHOLDS.json --out figure-comparison.json
+```
