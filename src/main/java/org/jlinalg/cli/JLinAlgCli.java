@@ -1121,6 +1121,7 @@ public final class JLinAlgCli {
                 java -jar omicsmatic-<version>.jar numpy --help
                 java -jar omicsmatic-<version>.jar scipy-stats --help
                 java -jar omicsmatic-<version>.jar sklearn pca --help
+                java -jar omicsmatic-<version>.jar sklearn tsne --help
                 java -jar omicsmatic-<version>.jar pywgcna --help
                 java -jar omicsmatic-<version>.jar hprep --help
                 java -jar omicsmatic-<version>.jar pycistarget --help

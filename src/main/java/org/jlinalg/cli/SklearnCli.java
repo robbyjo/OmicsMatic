@@ -26,12 +26,14 @@ final class SklearnCli {
             """;
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length > 0 && args[0].equals("tsne")) return SklearnTsneCli.run(args, out, err);
         if (args.length == 0 || Arrays.stream(args).anyMatch(s -> s.equals("--help") || s.equals("-h"))) {
             out.print(HELP);
+            if (args.length == 0 || !args[0].equals("pca")) out.print(SklearnTsneCli.HELP);
             return 0;
         }
         try {
-            if (!args[0].equals("pca")) throw new IllegalArgumentException("Choose the pca operation");
+            if (!args[0].equals("pca")) throw new IllegalArgumentException("Choose pca or tsne");
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length),
                     Set.of("matrix", "out", "components", "variance", "reference-version"));
             return VariantScoreAnalysis.execute("sklearn", "pca", options, out, err,
@@ -81,9 +83,9 @@ final class SklearnCli {
         manifest.put("matrix_sha256", FollowupSupport.hash(path));
     }
 
-    private record Matrix(List<String> samples, List<String> features, double[][] values) {}
+    record Matrix(List<String> samples, List<String> features, double[][] values) {}
 
-    private static Matrix read(Path path) throws IOException {
+    static Matrix read(Path path) throws IOException {
         try (var reader = FollowupSupport.textReader(path)) {
             String line = reader.readLine();
             if (line == null) throw new IOException("The matrix is empty");
@@ -117,7 +119,7 @@ final class SklearnCli {
         }
     }
 
-    private static void writeCoordinates(Path out, String name, String id, List<String> labels, String[] pcs,
+    static void writeCoordinates(Path out, String name, String id, List<String> labels, String[] pcs,
                                          double[][] values) throws IOException {
         String[] header = new String[pcs.length + 1];
         header[0] = id;
