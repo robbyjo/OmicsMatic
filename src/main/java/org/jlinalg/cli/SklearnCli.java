@@ -26,14 +26,18 @@ final class SklearnCli {
             """;
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length > 0 && args[0].equals("pls")) return SklearnPlsCli.run(args, out, err);
         if (args.length > 0 && args[0].equals("tsne")) return SklearnTsneCli.run(args, out, err);
         if (args.length == 0 || Arrays.stream(args).anyMatch(s -> s.equals("--help") || s.equals("-h"))) {
             out.print(HELP);
-            if (args.length == 0 || !args[0].equals("pca")) out.print(SklearnTsneCli.HELP);
+            if (args.length == 0 || !args[0].equals("pca")) {
+                out.print(SklearnTsneCli.HELP);
+                out.print(SklearnPlsCli.HELP);
+            }
             return 0;
         }
         try {
-            if (!args[0].equals("pca")) throw new IllegalArgumentException("Choose pca or tsne");
+            if (!args[0].equals("pca")) throw new IllegalArgumentException("Choose pca, pls or tsne");
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length),
                     Set.of("matrix", "out", "components", "variance", "reference-version"));
             return VariantScoreAnalysis.execute("sklearn", "pca", options, out, err,
