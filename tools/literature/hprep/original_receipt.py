@@ -88,7 +88,7 @@ if __name__=="__main__":
         physical_chr21_function_checks=dict(comparisons=len(affirmation),matched_information_criteria=sum(int(r["matching_stratum_AIC_BIC"]) for r in affirmation),
             maximum_expected_absolute_difference=max(float(r["max_expected_abs_difference"]) for r in affirmation),
             maximum_normalized_absolute_difference=max(float(r["max_normalized_abs_difference"]) for r in affirmation)),
-        packaged_stage2_same_input=norm_checks,selection="All qualifying observed-depth chromosome 1 and 21 contacts, processed independently per donor.",
+        packaged_stage2_same_input=norm_checks,selection="All qualifying observed-depth chromosome 1 and 21 contacts, processed independently per library. The 12 libraries draw on eight named specimens, including one pooled library.",
         physical_chr21_handling="Original top-level one-chromosome regression used a reversible chr1 alias. Independent calls to the original regression functions with true chr21 labels matched for every sample. Smoothing was trained on physical chr1.")
     states={c:dict(collections.Counter(r["status"] for r in modern if r["physical_chromosome"]==c)) for c in ["chr1","chr21"]}
     whole=s/"whole"

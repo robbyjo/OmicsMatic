@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "paper_id": "P046",
+  "jar_sha256": "97f86c4de414df9bbf68f5b88ba2cc744418c59d0e8f45384961a69078d4c3a2",
+  "source_commit": "e4182f2cd828cfba46c9587a3894f752fafbfa82",
+  "qualified_scope": "Java maps peak intervals to anchor bins and computes fixed or trained HPRep scores. The upstream adapter runs the original positive-Poisson normalization and R scoring.",
+  "summary": "Native Java and the original R workflow agreed on all 1,452 chromosome-level concordance scores for 66 pairs of developing human cortex libraries across 22 autosomes. The maximum absolute difference was 2.78e-15. Both selected a smoothing half-width of six bins. Reconstructed pair means agreed with 41 of 44 readable threshold classes in Extended Data Fig. 1f. The other 22 printed classes were indeterminate.",
+  "depth_matching": "Ten million eligible contacts per library from a reproducible draw.",
+  "depth_matched": {
+    "chromosomes": 22,
+    "libraries": 12,
+    "named_specimens": 8,
+    "shared_specimen_library_pairs": {
+      "within": 0,
+      "between": 6
+    },
+    "library_pairs": 66,
+    "max_absolute_score_difference": 2.7755575615628914e-15,
+    "scores": 1452,
+    "smoothing_half_width_bins": 6,
+    "threshold_disagreements": 0,
+    "within_type_chromosome_scores": 264,
+    "between_type_chromosome_scores": 1188
+  },
+  "figure_comparison_at_0_9": {
+    "mean": {
+      "classified": 44,
+      "agreed": 41,
+      "differed": 3,
+      "indeterminate": 22
+    },
+    "median": {
+      "classified": 44,
+      "agreed": 41,
+      "differed": 3,
+      "indeterminate": 22
+    }
+  },
+  "study_limits": "The authors' exact random draw, HPRep release, smoothing seed, normalized inputs, numerical heatmap matrix and chromosome aggregation are unavailable. Several libraries share specimens, and one library pools three. Group summaries are descriptive.",
+  "full_study_workflows_reproduced": false,
+  "receipts": {
+    "LOCAL-VALIDATION.json": "c0fafe7ad465db360d8c0665f59d1fc4abb927f9e31d7c4ebfb37f5b8bcbe6d7",
+    "P046-FIGURE.json": "d86683c8466981c654bb80cb2a2cbd6816847dd69455a6728c2230eb2a4d58f0",
+    "P046-STUDY.json": "b27bcd4986cec2c67632b9f987eb6859f280f6df5f30e35f6c5bf9b8b315d212",
+    "P046-CONTACT-REFERENCES.json": "59439b0897c313ab8480d85dc24dbbe585c7597e99d56bc9d8f14a9fa52436b2",
+    "NATIVE-VALIDATION.json": "72d68f8aa8f2c8e64c798f5f2f0bfacc704acbf05820d21691ecd964c740dea7",
+    "ORIGINAL-VALIDATION.json": "817e0f60d0245eba9ebdda49b6dbf9b5b6e63574a4f46c7c55284d1bd80e0b2d",
+    "ORIGINAL-STUDY-ARCHIVES.json": "f5a03050771139654078288a0c31e376324da4b8bcdbd2e14e8db38e0a16369c",
+    "ORIGINAL-BENCHMARK-REFERENCE.json": "713d02a196a9004783683a748289e3865b4a9913fd3d4aa46d65591ad507d65b",
+    "ORIGINAL-METHOD-ARCHIVE.json": "29419270019d04a76b58aecb57640ad714641583f9ddc333efc7ed3ece717a89",
+    "P046-GROUPS.json": "1fd4fad251bfd2569b4323b2b7794f5cd50d6a6889a87ee467e738e6a4938ec0",
+    "P046-FIGURE-THRESHOLDS.json": "f5af60f53016eaffdee25fc10c23aee3d51eddf1019e8d44ea6bce1dcabbc85e",
+    "P046-FIGURE-COMPARISON.json": "3e666e58fd4011fd141a43d8b747d1255f6ed0cf5a6fa4e69c846eae8d7b00be",
+    "ANCHOR-VALIDATION.json": "c5f60b2e9a4adf072870b872d865bc3821ae4cd5df9318a9b47db1cad7375955",
+    "PUBLISHED-BENCHMARK.json": "fea917a983b5cd5aa9896364bc181b15565d745910162c83dbf4e0f84307baa2",
+    "PREPARATION-QC-ARCHIVE.json": "0c58fdf01306dd9a654076d0318e48340007a9dd60910130a39ea9f78dfc3f1a",
+    "NATIVE-BENCHMARK-ARCHIVE.json": "d00a004df98c9945eb7640b13c1081a37555bd4a65458e0fb53bbfa7d405890b",
+    "ORIGINAL-RUNTIME-COMPARISON.json": "7a532ed7141101e08f06722fbcbb3305817ff846382643d1f10a4ae720c45637",
+    "PREPARATION-FIT.json": "364dc9ae25a5c6cbbd66128dd3dfa309e02ea03b6156ffdfb6490501724d60b8",
+    "PREPARATION-ARCHIVE.json": "a2e5c6308706871b664c2032656dc74b377ce200500f89ff5a084464eec54aa2",
+    "NATIVE-STUDY-SCORES-ARCHIVE.json": "9618b938debc6ebf36ef534e4080cc6465599eee71e23a866f978fa94be431d2",
+    "P046-LIBRARIES.tsv": "bbf26cbe231b8699395865a5e93bcbf6e98d8bc62756f7094b68fe21629e76c0"
+  }
+}

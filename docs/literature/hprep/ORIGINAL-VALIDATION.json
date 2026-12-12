@@ -1,0 +1,333 @@
+{
+  "status": "PASS",
+  "source_commit": "e4182f2cd828cfba46c9587a3894f752fafbfa82",
+  "jar_sha256": "97f86c4de414df9bbf68f5b88ba2cc744418c59d0e8f45384961a69078d4c3a2",
+  "original_scripts": {
+    "HPRep.R": "135c84b843791294269b48726e12baf9b04cfbf9e9c91924a9e668ebb29a8b3d",
+    "normalize_bins.R": "46a152ee504054b28f4e83640415e4a8c49d6ce4dc435b9bda7ef5d0185b7c6a"
+  },
+  "upstream": "https://github.com/yunliUNC/HPRep/tree/e4182f2cd828cfba46c9587a3894f752fafbfa82",
+  "study_doi": "10.1038/s41586-026-10987-6",
+  "study_author_revision": "353b9a93ec420b20c7cf2e2f3949e36759a3af04",
+  "numerical_controls": {
+    "regression": {
+      "pospoisson": {
+        "normalized.txt": {
+          "rows": 945,
+          "sha256": "b9a1e1ce64358411d7e11a3636f291469a6d8de75f1c4a1810cd37859d985830"
+        },
+        "information-criteria.tsv": {
+          "rows": 2,
+          "sha256": "75079954d34a816523282d053c6d2137079776fa3a478d5a57a34ac7eb41246c"
+        }
+      },
+      "negbinom": {
+        "normalized.txt": {
+          "rows": 945,
+          "sha256": "cbecb80a5457b2378c255b16dc432d29862aa39497b0333bc23e4197d78c1071"
+        },
+        "information-criteria.tsv": {
+          "rows": 2,
+          "sha256": "cbfed852a016d85d627ce0e093f43943efcc9c5f44401a4959c1cba8cc7e00b0"
+        }
+      }
+    },
+    "numerical_scores": {
+      "scores": 3,
+      "pairs": 3,
+      "chromosomes": 1,
+      "tuning": {
+        "tune_first": "A",
+        "tune_second": "B",
+        "seed": "12345",
+        "resolution": "5000",
+        "range": "60000",
+        "chromosomes": "1",
+        "smooth": "6"
+      },
+      "maximum_direct_difference": 0.0
+    },
+    "failures": [
+      {
+        "probe": "missing-source",
+        "exit": 3,
+        "visible_warning": true
+      },
+      {
+        "probe": "wrong-source",
+        "exit": 3,
+        "visible_warning": true
+      },
+      {
+        "probe": "missing-r",
+        "exit": 3,
+        "visible_warning": true
+      },
+      {
+        "probe": "unsupported-2kb",
+        "exit": 2,
+        "visible_warning": true
+      },
+      {
+        "probe": "missing-tuning-sample",
+        "exit": 2,
+        "visible_warning": true
+      },
+      {
+        "probe": "empty-regression",
+        "exit": 2,
+        "visible_warning": true
+      }
+    ],
+    "jar_sha256": "97f86c4de414df9bbf68f5b88ba2cc744418c59d0e8f45384961a69078d4c3a2",
+    "source_numeric_training_trace": [
+      {
+        "h": 0,
+        "mean_score": 0.376453643180285
+      },
+      {
+        "h": 1,
+        "mean_score": 0.65897996574248
+      },
+      {
+        "h": 2,
+        "mean_score": 0.762420472799685
+      },
+      {
+        "h": 3,
+        "mean_score": 0.783754927689507
+      },
+      {
+        "h": 4,
+        "mean_score": 0.805513868202886
+      },
+      {
+        "h": 5,
+        "mean_score": 0.814531265253931
+      },
+      {
+        "h": 6,
+        "mean_score": 0.839086553424875
+      },
+      {
+        "h": 7,
+        "mean_score": 0.83878990232787
+      }
+    ]
+  },
+  "official_example": {
+    "scores": 114,
+    "pairs": 6,
+    "chromosomes": 19,
+    "tuning": {
+      "tune_first": "mESC_sample1.10k",
+      "tune_second": "mouse_brain_sample1.10k",
+      "seed": "12345",
+      "resolution": "10000",
+      "range": "1000000",
+      "chromosomes": "19",
+      "smooth": "7"
+    },
+    "maximum_direct_difference": 0.0,
+    "maximum_published_difference": 0.0,
+    "jar_sha256": "97f86c4de414df9bbf68f5b88ba2cc744418c59d0e8f45384961a69078d4c3a2",
+    "author_result_sha256": "9b3415bcbcf88ec91be3173474546713c18e3b62cfb3d39fbb766968c9a38971",
+    "direct_source_result_sha256": "9b3415bcbcf88ec91be3173474546713c18e3b62cfb3d39fbb766968c9a38971",
+    "packaged_score_table_sha256": "2aa85da3e9b43096c8c6b10d31b479be2f428f65429fa4269f4595767eb481ea",
+    "original_selected_h": 7,
+    "packaged_original_tuning_sha256": "a6d1fee1b2aa38f70eb99ea0d3747fbbaef2e2a5722fb05e9195472a8085c7b8",
+    "source_numeric_training_trace": [
+      {
+        "h": 0,
+        "mean_score": 0.208888061267114
+      },
+      {
+        "h": 1,
+        "mean_score": 0.367793071885725
+      },
+      {
+        "h": 2,
+        "mean_score": 0.42310337408443
+      },
+      {
+        "h": 3,
+        "mean_score": 0.456079736027717
+      },
+      {
+        "h": 4,
+        "mean_score": 0.469650128605384
+      },
+      {
+        "h": 5,
+        "mean_score": 0.479400031041247
+      },
+      {
+        "h": 6,
+        "mean_score": 0.486538206075099
+      },
+      {
+        "h": 7,
+        "mean_score": 0.492470008971348
+      },
+      {
+        "h": 8,
+        "mean_score": 0.484446667747059
+      }
+    ]
+  },
+  "historical_runtime": {
+    "R": "3.6.3",
+    "VGAM": "1.1.3",
+    "MASS": "7.3.51.4",
+    "data.table": "1.12.8"
+  },
+  "current_runtime": {
+    "R": "4.6.2",
+    "VGAM": "1.1.14",
+    "MASS": "7.3.65",
+    "data.table": "1.18.99"
+  },
+  "current_runtime_failures": {
+    "observed": {
+      "chr1": {
+        "failed": 12
+      },
+      "chr21": {
+        "passed": 9,
+        "failed": 3
+      }
+    },
+    "failed_total": 15,
+    "diagnostic": "vglm.fitter: missing value where TRUE/FALSE needed",
+    "resolution": "The same source positive-Poisson fits passed for all 24 profiles under historical VGAM, MASS and data.table."
+  },
+  "observed_depth": {
+    "normalizations": {
+      "chr1": {
+        "samples": 12,
+        "contact_rows": 4906741,
+        "and_xor_fits": 24
+      },
+      "chr21": {
+        "samples": 12,
+        "contact_rows": 485816,
+        "and_xor_fits": 24
+      }
+    },
+    "chr1_packaged_vs_direct": {
+      "scores": 66,
+      "pairs": 66,
+      "chromosomes": 1,
+      "tuning": {
+        "tune_first": "IJ356",
+        "tune_second": "IJ351",
+        "seed": "12345",
+        "resolution": "5000",
+        "range": "1000000",
+        "chromosomes": "1",
+        "smooth": "6"
+      },
+      "maximum_direct_difference": 0.0
+    },
+    "physical_chr21_original_fixed_scores": {
+      "rows": 66,
+      "sha256": "31f052f1afe189e9606f8262ee52bb16a44e4c9308d9155c0be6cc520ec6f235",
+      "smoothing_learned_on_physical_chr1": 6
+    },
+    "physical_chr21_function_checks": {
+      "comparisons": 12,
+      "matched_information_criteria": 24,
+      "maximum_expected_absolute_difference": 4.54747350886464e-13,
+      "maximum_normalized_absolute_difference": 5.32907051820075e-15
+    },
+    "packaged_stage2_same_input": [
+      {
+        "sample": "IJ351",
+        "physical_chromosome": "chr1",
+        "normalized_and_information_criteria_byte_identical": true
+      },
+      {
+        "sample": "IJ351",
+        "physical_chromosome": "chr21",
+        "normalized_and_information_criteria_byte_identical": true
+      }
+    ],
+    "selection": "All qualifying observed-depth chromosome 1 and 21 contacts, processed independently per library. The 12 libraries draw on eight named specimens, including one pooled library.",
+    "physical_chr21_handling": "Original top-level one-chromosome regression used a reversible chr1 alias. Independent calls to the original regression functions with true chr21 labels matched for every sample. Smoothing was trained on physical chr1."
+  },
+  "depth_matched_autosomes": {
+    "samples": 12,
+    "chromosomes": 22,
+    "normalization_fits": 528,
+    "pairs": 66,
+    "scores": 1452,
+    "regression": "pospoisson",
+    "tuning": {
+      "tune_first": "IJ356",
+      "tune_second": "IJ351",
+      "seed": "12345",
+      "resolution": "5000",
+      "range": "1000000",
+      "chromosomes": "22",
+      "smooth": "6"
+    },
+    "anchor_bins": 31045,
+    "true_chromosome_labels": [
+      "chr1",
+      "chr2",
+      "chr3",
+      "chr4",
+      "chr5",
+      "chr6",
+      "chr7",
+      "chr8",
+      "chr9",
+      "chr10",
+      "chr11",
+      "chr12",
+      "chr13",
+      "chr14",
+      "chr15",
+      "chr16",
+      "chr17",
+      "chr18",
+      "chr19",
+      "chr20",
+      "chr21",
+      "chr22"
+    ],
+    "selected_contacts_per_sample": 10000000,
+    "normalized_rows": 30831157,
+    "normalized_contact_table_sha256": {
+      "IJ351": "ed9a78bdc6b4a50daad08cd0062077f7a49ad0db25c5883f333aca7d066b4480",
+      "IJ356": "4f09b2f1da845afe9715510d6fab148945b363918a5fda612dce9c59395304e8",
+      "IJ361": "542c0db1c08f81a2073a184d4581d934a46f88bec47bc29bdc6427c0d30fed4a",
+      "IJ362": "9cc3f54e77543878b02f45e203574532567d88e81b992fe1f589d6be2c491b41",
+      "IJ363": "21b73c5510d014fd289e03fb1e62e22a2ace968c25dc3dab015e5da4b5dc402f",
+      "IJ372": "291922c8f47d87c811956cfa1caad92b0a7e3f8e9a89199d2adc754ca915c7e0",
+      "IJ373": "858b16805ccfa4bd711b177802b916fb9304b820acaac5008887896baf78712d",
+      "IJ374": "be57fe9febe3aeefcf368198ed1b0f12a0d8e2a4aa28bfa99e5fe30fcd81c487",
+      "IJ375": "a965d59fe829c5e2adc841577491f9cdcbc395068ecdc25a9e067a86d2319702",
+      "IJ385": "070a981e16a2ba50821940c6fddaa8d921f934969bffa613a3598bf7a9cae24a",
+      "IJ386": "9d11034035518c87bf6d24fe2d0bd162bc8d267130dd9bb45711dc16ab10d19a",
+      "IJ394": "ee65400cd10fe3eca33c822105a2f7e836d35afdb34f89a782964c26bf692bee"
+    },
+    "criteria_table_sha256": {
+      "IJ351": "77969af32404d8a4e6f19e95beae3d7278c09232e44401e46c216dbf1ce0b2fe",
+      "IJ356": "9378fbf13f8a5177b4262a64edcf15092f5995cdc0084370e8d8186d4dc9416c",
+      "IJ361": "842a10efc9313b615a0e20c8ec04648ff14faf822751f898d3b5b6314b7f179e",
+      "IJ362": "6827e8280b61362fb29775b12e68116a2f0489c783cdef1a5be944f4e450e085",
+      "IJ363": "5df2c01e00e8d113f4e3f7e6f6a329d0ce4156acb8a0cd45e31b0c4e935ad3bb",
+      "IJ372": "10ce064e34a6bd467d101c247922abe7caebe2052d44cc23b9d9863f822839f2",
+      "IJ373": "e9ba631404dbf234b63304919c190bdca111aab6afd65946b17b31a9a5ca5d73",
+      "IJ374": "e5afa497c947be0fb67ba9531f772ed1386bbb169f585ae82dbae89cecf19269",
+      "IJ375": "a588bea871c06baf37d9369ad352ece93c49397cdad4ead9be592afe1e3666a9",
+      "IJ385": "6c0133be9174357008d0785c5f9063f6bf83808642e128bb14d9f113f23f8a2e",
+      "IJ386": "4e8ab3c9a2bb7a86a3a564144b82b33b1441c3e3ba5b2effde2eea3473140ea2",
+      "IJ394": "a5676ba257ea16d541e77ad5e1669fd521a59850395e9873e8267b17787fe883"
+    },
+    "score_table_sha256": "a08b6c5a756d614148e777d0ee4d6c7160490b1add5d52cd81a00d0acb0b6942",
+    "anchor_table_sha256": "66a7f8f833c152fe6dc900a2146c7fb06fc46b858ddf6275c3b94a74efb93023",
+    "comparison_scope": "Entire packaged original code path. Independent native verification checks the same 1,452 chromosome-level scores. The authors did not deposit their exact normalized matrices, depth selection or tuning seed."
+  }
+}
