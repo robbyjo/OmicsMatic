@@ -641,6 +641,8 @@ public final class JLinAlgCli {
             return NumpyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("scipy-stats"))
             return ScipyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("sysvi"))
+            return SysviCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("clumpp"))
             return ClumppCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sprinter"))
@@ -1126,6 +1128,7 @@ public final class JLinAlgCli {
                 java -jar omicsmatic-<version>.jar statsmodels --help
                 java -jar omicsmatic-<version>.jar numpy --help
                 java -jar omicsmatic-<version>.jar scipy-stats --help
+                java -jar omicsmatic-<version>.jar sysvi --help
                 java -jar omicsmatic-<version>.jar clumpp --help
                 java -jar omicsmatic-<version>.jar sprinter --help
                 java -jar omicsmatic-<version>.jar spyrrow communication --help

@@ -14,7 +14,7 @@ final class CliRunLogging {
     private static final Set<String> COMMANDS = Set.of("ld-db", "mr-instruments", "mr-linked", "clump",
         "mr-xwas", "mr-estimate", "mr-mvmr", "mr-multivariate", "coloc-clpp",
         "beta-regression", "penalized-regression",
-        "statsmodels", "numpy", "scipy-stats", "sklearn", "clumpp", "sprinter", "spyrrow", "ldsc", "twas", "pwas", "genomic-factor", "score-train", "score-apply",
+        "statsmodels", "numpy", "scipy-stats", "sklearn", "sysvi", "clumpp", "sprinter", "spyrrow", "ldsc", "twas", "pwas", "genomic-factor", "score-train", "score-apply",
         "conditional-score", "censored-regression", "ordinal-regression", "rare-events-logit", "survey-regression");
 
     static boolean accepts(String command) { return COMMANDS.contains(command); }
