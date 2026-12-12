@@ -1,3 +1,17 @@
+# Numerical and imaging packages in the source papers
+
+250 papers · 620 distinct tool names · 444 validated families (184 native, 260 upstream) · 3,138 article-text uses plus 14 released-code uses · 3,152 documented observations · 141 missing article-text labels.
+
+The frozen articles identify six additional packages in 59 paper–package observations across 39 papers. Forty-eight describe analysis, three describe executed comparators, and eight identify a library without assigning it a specific method.
+
+**Warnings and required actions**
+
+Each package still needs an independently validated implementation of its documented workflow. Use the paper-specific operation and release when preparing a comparison. A dependency list alone does not identify an estimator or justify a reproduction claim.
+
+[Paper roles and evidence](../../literature/numerical-package-review/README.md)
+
+---
+
 # PyWGCNA expression-network analysis
 
 250 papers · 615 distinct tool names · 444 validated families (184 native, 260 upstream) · 3,079 article-text uses plus 14 released-code uses · 3,093 documented observations · 135 missing article-text labels.
@@ -4238,9 +4252,11 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09890-3) · [Pr
 | Leiden | Partitioned chromatin-loop neighbor graphs at resolution 0.5, varying k from 50 to 2,000 in steps of 50, then combined the partitions. | Methods / UMAP projection and clustering of chromatin loops |
 | MACS | Generated CUT&amp;RUN peaks and P-value tracks with MACS3 after hg38 Bowtie2 alignment. Compared SPIN-state signal with the genome-wide expectation using log2(mean state signal / mean genome signal). | Methods / Processing other epigenomic data |
 | MAPS | Called H3K4me3 PLAC-seq loops at 10-kb resolution with default MAPS settings for H1 embryonic stem cells and foreskin fibroblasts; the study combined these calls with a separate 5-kb ChiaSig-Peakachu analysis. | Methods / Identification of chromatin loops in different platforms |
+| NumPy | Found the leading eigenvector of the standardized chromosome contact correlation matrix to identify A/B compartments. | Methods / Methods for analysis of relation among A/B compartments, SPIN states, TADs/subTADs, loops and replication timing / A/B compartment detection |
 | Peakachu | Peakachu learned chromatin contact patterns from GM12878 loops and predicted loops in H1 and HFFc6 Hi-C and Micro-C maps at 2, 5 and 10 kb. The ChIA-PET analysis trained chromosome-held-out models on ChiaSig loops at 2 and 5 kb, and the PLAC-seq analysis used 5-kb predictions. | Methods / Identification of chromatin loops in different platforms |
 | RSEM | Estimated gene-level expected counts from alignment BAM files using RSEM; NOIseq separately normalized them to RPKM. | Methods / Categorization of genes by expression levels |
 | SAMtools | The authors used SAMtools for alignment quality filtering in both assays and for duplicate and blacklist filtering in CUT&amp;Run. They attributed coverage calculations to other tools. | Methods / Chromatin dataset processing |
+| scikit-learn | Transformed TSA-seq and DamID scores with Yeo–Johnson before joint compartment modeling, and embedded chromatin structure features with t-SNE. | Methods / Identifying SPIN states for large-scale genome compartmentalization |
 | SHAP | Computed nucleotide contribution scores with DeepExplainer/DeepSHAP for motif logos in Akita sequence-to-genome-folding analyses. | Methods / Methods for predicting Hi-C maps from sequence (Akita) |
 | t-SNE | Mapped six standardized chromatin-structure measurements into two dimensions with scikit-learn; perplexity 80, 300 iterations, seed 123. | Methods / Dimension reduction of structural features with t-SNE |
 | UMAP | Projected standardized chromatin-loop anchor-state profiles into two dimensions with UMAP, using 60 neighbours for H1 cells or 65 for HFFc6 cells, min_dist=0 and Euclidean distance. | Methods / UMAP projection and clustering of chromatin loops |
@@ -4283,6 +4299,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09887-y) · [Pr
 | Loupe Browser | Used Loupe to annotate spots lying on tissue before Space Ranger processing. | Methods / Spatial transcriptomics analysis |
 | MetaboAnalyst | Compared DIA-NN protein groups from CCN1 and control co-immunoprecipitates with unadjusted two-sided t-tests in MetaboAnalyst 6.0. The two reported significance thresholds select different proteins in Supplementary Data 5. | Methods / CCN1 co-immunoprecipitation / Proteomic data analysis |
 | NicheNet | P005 ranked candidate astrocyte ligands using receiver signatures from mouse spinal cord after injury. The four panels in Figure 2h and Extended Data Figure 4k,l,s report Pearson correlation, AUROC and AUPR for microglial, neuronal and endothelial receiver populations. | Methods / snRNA-seq data analysis |
+| scikit-learn | Factorized cell2location abundance estimates to identify spatially co-occurring cell types. | Methods / Spatial transcriptomics analysis |
 | Scrublet | Removed predicted doublets independently per sample, after mitochondrial/count and gene-prevalence QC; concatenation, normalization to 10000, logarithm and Harmony followed. | Methods / snRNA-seq data analysis |
 | Space Ranger | Processed manually annotated tissue spots and aligned mouse spinal-cord reads against mm10-2020-A. Loupe supplied the initial spot annotation. | Methods / Spatial transcriptomics analysis |
 | STAR | Aligned astrocyte ribosome-associated RNA reads to mm10 with STAR 2.4.0j; a separate microglial bulk RNA workflow used STAR 2.7.11b against mm39. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
@@ -4320,8 +4337,10 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-11053-x) · [Pr
 | Hornet | Ran the Hornet modified-WASP workflow linked by the paper to filter allele-swapped reads for stable remapping positions in hybrid human/chimpanzee or human/gorilla expression analysis. | Methods / Identification of gene expression differences |
 | MACS | Called ATAC-seq and CUT&amp;Tag peaks using MACS3 3.0.1 on GRCh38 paired-end alignments after fastp, Bowtie2 and Picard duplicate removal; reported BAMPE, human genome shortcut, nomodel and q-value 0.05. | Methods / Chondrocyte ATAC-seq and CUT&amp;Tag |
 | MEME | Downloaded JASPAR 2024 CORE vertebrate nonredundant frequency matrices in MEME format. Chose one representative per TF by assay provenance, then original nsites and motif length. | Methods / TF-binding sites / Predicted-motif-based approach (FIMO) |
+| NumPy | Fit a degree-one least-squares polynomial to align ages inferred for humans and each nonhuman great ape species. | Methods / Comparison of GAG composition between humans and non-human great apes / Confounder analysis: age |
 | Picard | Removed duplicate ATAC-seq and CUT&amp;Tag reads with MarkDuplicates 3.0.0. The allele-specific expression analysis used Picard 2.18.27 with RANDOM duplicate scoring. | Methods / Chondrocyte ATAC-seq and CUT&amp;Tag |
 | RepeatMasker | Excluded candidate human substitutions overlapping low-complexity, simple and satellite RepeatMasker regions downloaded from UCSC, alongside separate TRF and ENCODE region filters. | Methods / MPRA design / Library design |
+| scikit-learn | Applied isotonic regression to make an imputed event–age trajectory monotone before interpolation. | Methods / Comparison of GAG composition between humans and non-human great apes / Confounder analysis: age |
 | STAR | Aligned hybrid-cell reads independently against the human/chimpanzee or human/gorilla references using STAR 2.7.11b, MD/NH tags, unique mapping, GTF junctions and sjdbOverhang 149. Repeated mapping with first-round splice junctions before separate duplicate removal and allele-swap mapping-bias controls. | Methods / Identification of gene expression differences |
 | UCSC liftOver | Converted coordinates between genome assemblies during MPRA library design; GRCh37 was otherwise the stated reference. | Methods / MPRA design / Library design |
 | WASP | Used a modified WASP pipeline to retain reads mapping to the same position after in silico allele swapping in cross-species hybrid-cell allele-specific expression analysis; indel-overlapping reads were discarded separately. | Methods / Identification of gene expression differences |
@@ -4375,12 +4394,16 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08334-8) · [Pr
 | Fiji/ImageJ | Adjusted image brightness and contrast with the same settings across each antibody panel after microscopy acquisition and tile stitching in Zeiss ZEN Blue. | Methods / Immunofluorescence staining of brain sections |
 | gseapy | Used GSEApy1.0.4 Enrichr with GO_Biological_Process_2023 on separately upregulated/downregulated TISSUE differential-expression lists; the later Methods passage specifies mouse organism and all imputed genes as background. | Methods / TISSUE differential gene expression analysis and pathway enrichment |
 | Leiden | Used Scanpy Leiden at 0.5 for initial cell clusters and recursively subdivided clusters with mixed cell-type markers, using batch-balanced neighborhoods. | Methods / Cell-type clustering and identification |
+| NumPy | Fit a line to median predicted age and permuted cell coordinates within each spatial subregion for a null comparison. | Methods / Visualization of spatial ageing clock predictions |
 | QuPath | Segmented DAPI nuclei, expanded cells by2 micrometers, applied manual marker thresholds and measured cell/nuclear intensities. Centroid distances defined T-cell proximity and nearest-NSC comparisons. | Methods / Immunofluorescence quantification of T cell proximity effect via interferon response |
 | Scanpy | Scaled log-normalized MERFISH expression with max_value=10, used Leiden and BBKNN/UMAP, and used 20 PCs/15 neighbors for the single-batch reprogramming branch. Trajectories first divided counts by segmentation volume, then used normalize_total defaults. | Methods / Cell-type clustering and identification |
+| scikit-learn | Standardized and clustered spatial gene-expression trajectories, then fitted cell-type-specific LassoCV age predictors. | Methods / Spatiotemporal gene expression trajectory analysis |
+| SciPy | Used Pearson and Spearman correlations, the two-sided Mann–Whitney U test, a median-centered Levene test and B-spline smoothing in analyses of spatial aging. | Methods / Cell-type composition analysis |
 | Scrublet | Applied Scrublet separately per MERFISH experiment with a score cutoff of 0.18, before segmentation-volume and expression filters and volume/total-count normalization. | Methods / Cell segmentation and MERFISH data preprocessing |
 | seaborn | Used regression plots with 95% confidence intervals for cell-type proportions against age and kernel-density plots for age predictions. | Methods / Cell-type composition analysis |
 | SpaGE | SpaGE supplied missing clock genes using the training expression reference and 15 principal vectors. The authors floored the entire assembled clock matrix at zero after combining measured and predicted genes. SpaGE also served as a separate predictor alongside Tangram in TISSUE. | Methods / TISSUE imputation |
 | Squidpy | Built per-sample centroid Delaunay graphs with Squidpy spatial_neighbors. Broader software provenance reports Squidpy1.1.2 and Python3.8.13. | Methods / Cell proximity effects of ageing and rejuvenation |
+| statsmodels | Listed statsmodels among the analysis and plotting packages. The text assigns the named correlation and rank tests to SciPy. | Methods / Statistics and reproducibility |
 | Tangram | TISSUE ran Tangram and SpaGE as separate expression predictors with single-cell RNA references. For differential genes the authors required P &lt; 0.05 and the same effect direction with both imputations. | Methods / TISSUE imputation |
 | TISSUE | TISSUE calibrated SpaGE and Tangram mouse spatial-expression predictions in ten folds with four gene groups. P009 applied 100 multiple imputations to compare near and far cells, retained directionally concordant differential genes, and reported SpaGE-based statistics for targeted signatures. | Methods / TISSUE imputation |
 | UMAP | Generated Scanpy UMAP views of MERFISH cells using BBKNN batch-balanced neighbourhood graphs. The single-batch partial-reprogramming dataset instead used a graph with 20 PCs and 15 neighbours. | Methods / Cell-type clustering and identification |
@@ -4502,6 +4525,8 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09843-w) · [Pr
 | Andromeda | Uses the Andromeda engine bundled with the reported MaxQuant2.5.1.0 workflow for rodent-protein DDA spectral search. | Methods / Proteomics analysis |
 | MaxDIA | Uses MaxDIA embedded in MaxQuant2.5.1.0 to search DIA files against spectral libraries derived from the DDA experiment. | Methods / Proteomics analysis |
 | MaxQuant | Uses MaxQuant2.5.1.0 and Andromeda for DDA search of rodent proteins/contaminants, then searches DIA data with the embedded MaxDIA module using DDA-derived spectral libraries. | Methods / Proteomics analysis |
+| scikit-learn | Scaled metabolite measurements before PCA and used PLSRegression with numerical group labels for partial least squares discriminant analysis. | Methods / Statistical tests and data visualization |
+| SciPy | Performed ANOVA and Kruskal–Wallis group comparisons. | Methods / Statistical tests and data visualization |
 | seaborn | Used seaborn for PCA scatter plots and hierarchically clustered heatmaps of metabolomics measurements. | Methods / Statistical tests and data visualization |
 
 XML SHA-256: `3113c865c0d28488d22c790f0a412262f0f14d1492d46e5c9a5bbf898eb64b76`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -4542,6 +4567,7 @@ Nature · 2023-12-20 · [DOI](https://doi.org/10.1038/s41586-023-06845-4) · [Pr
 | Picard | Identified PCR duplicates with Picard. SAMtools removed the marked reads and applied the mapping-quality filter. | Methods / ATAC-seq / ATAC-seq data processing |
 | PyMOL | Reported three-dimensional reconstruction of Dip-C models in PyMOL v2.5.3, following a cited prior procedure. | Methods / Dip-C generation / Dip-C and data preprocessing |
 | SAMtools | RNA-seq and ATAC-seq used a MAPQ threshold of 30. Picard identified PCR duplicates and SAMtools removed them in the latter workflow. | Methods / RNA-seq / RNA-seq data processing and analysis |
+| SciPy | Applied hierarchical linkage to Euclidean distances among simulated spatial coordinates to identify clusters. | Methods / Molecular dynamics simulations of GI hubs in OSNs / Phase diagram and symmetry-breaking dynamics |
 | Seurat | Analyzes paired olfactory RNA/accessibility data with Seurat and Signac; combines modalities by weighted nearest neighbors, visualizes UMAP and reports SCT-normalized RNA expression. | Methods / Multiome generation / Generation of aligned multiome data |
 | Signac | Used Signac 1.6.0 with Seurat 4.1.0 for downstream analysis of joint single-nucleus accessibility and expression data after Cell Ranger ARC processing. | Methods / Multiome generation / Generation of aligned multiome data |
 | STAR | Aligned adapter-trimmed RNA-seq reads to mm10 with STAR before SAMtools filtering at mapping quality30 and separate DESeq2 analyses. | Methods / RNA-seq / RNA-seq data processing and analysis |
@@ -4560,6 +4586,7 @@ Nature · 2023-12-18 · [DOI](https://doi.org/10.1038/s41586-023-06955-z) · [Pr
 | ETE3 | The authors used ETE3 to run their workflow for gene-family phylogenies. This produced trees used with codon alignments for downstream selection analyses. | Methods / Calculation of dN/dS |
 | FastTree | The article reports default FastTree2 on aligned proteins and describes trees from back-translated codon alignments. The authors' release explicitly calls default FastTree on proteins and ETE for back-translation. Its displayed ETE command selects no tree builder. | Methods / Deep-homology clustering and phylogenetic tree reconstruction |
 | HyPhy | Ran HyPhy BUSTED with the paper’s stated default settings on back-translated codon alignments and previously reconstructed FastTree2 trees. Retrieved the reported full-codon-model dN/dS summary and discarded gene families with values above 0.5. | Methods / Calculation of dN/dS |
+| scikit-learn | Computed a t-SNE embedding of log-transformed gene-family abundance profiles across samples. | Methods / Ecological distribution of gene families |
 | t-SNE | Visualized log-transformed gene-family abundances with scikit-learn after DIAMOND-based homologue mapping and prevalence-based family/sample selection. | Methods / Ecological distribution of gene families |
 
 XML SHA-256: `30ec0e5d53a74c8542bbad741265fdc9b5cce616a96020c80a8c67d81b29bf1c`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -4736,6 +4763,8 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-025-09573-z) · [Pr
 | QuPath | Selected tissue ROIs, detected DAPI nuclei/cell borders and RNAscope puncta, and exported per-cell measurements for custom cell-type/count summaries. | Methods / Validation of compositional variation using RNAscope / Image processing and result analysis |
 | Scanpy | Reported Scanpy 1.9.1 alongside Pegasus 1.7.0 for downstream processing of an 8,898,978-cell by 60,605-gene snRNA-seq matrix. | Methods / Processing of snRNA-seq data / Alignment |
 | scDRS | Applied scDRS after MAGMA across neurological and other GWAS traits, using the top1000 gene weights sorted by z-score and reported default scDRS settings. The AD GWAS excluded APOE; MAGMA annotation used35kb upstream/10kb downstream windows with named1000Genomes EUR and NCBI38 files. | Methods / Genetic heritability analysis of polygenic risk |
+| scikit-learn | Evaluated partial least squares regression against a neural network for predicting neuropathology stage and dementia status from immune-cell data. | Methods / Trajectory analysis using neural network models / Comparison to PLS regression |
+| SciPy | Filled holes in spatial domain masks and applied the paired Wilcoxon test to subtype densities. The article calls it a paired rank-sum test and identifies the scipy wilcoxon routine. | Methods / Spatial validation of cellular taxonomy / Definition of rough laminar layers within tissue |
 | Scrublet | Applied Scrublet to infer further doublets after initial quality filtering, normalization/log transformation and an initial Leiden clustering. | Methods / Processing of snRNA-seq data / Doublet detection |
 | scVI | Used scANVI for RADC-to-Xenium label transfer after restricting the reference to shared panel genes: five layers,30 latent variables,20 reference epochs with at least 100 cells/cluster/epoch and 100 transfer epochs. | Methods / Spatial validation of cellular taxonomy / Class label prediction |
 | Squidpy | Built spatial neighborhoods using30 nearest neighbors per nucleus and sample before manual composition/image-based layer annotation. | Methods / Spatial validation of cellular taxonomy / Definition of rough laminar layers within tissue |
@@ -5032,6 +5061,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06838-3) · [Pr
 | MEGAHIT | Coassembled seven or eight samples per participant using reported MEGAHIT 1.1.4, producing 118 assemblies before contig quantification and binning. | Methods / MAGs / Short-read shotgun sequencing |
 | MetaBAT2 | Binned contigs with MetaBAT2 2.12.1 and MaxBin2, then merged and dereplicated the per-participant binning results with DAS Tool. | Methods / MAGs / Short-read shotgun sequencing |
 | QUAST | QUAST provided assembly summary statistics for reconstructed stool microbial genomes. The authors aggregated them with CheckM measurements for their supplementary results. | Methods / MAGs / MAG dereplication, curation and abundance calculations |
+| scikit-learn | Used DBSCAN clustering and kernel-density estimation in computational protein-domain annotation. | Methods / Subsystem-based annotation and prediction of functional capabilities (inferred metabolic phenotypes) of MAGs and cultured P. copri strains |
 | Trim Galore | Removed adapters and low-quality sequence using TrimGalore 0.6.4 for shotgun microbial DNA and RNA. Discarded the entire paired observation if either mate was shorter than 50 bases for DNA or 100 bases for RNA; used separate pre/post FastQC checks. | Methods / MAGs / Short-read shotgun sequencing |
 | variancePartition | Used TMM normalization, voomWithDreamWeights and dream to estimate treatment and treatment-by-week effects on MAG abundance, with a participant random intercept. The authors used span 0.8 and tested both coefficients with BH adjustment. | Methods / Determining the effects of MDCF-2 supplementation on the abundances of WLZ-associated MAGs |
 
@@ -5049,6 +5079,7 @@ Nature · 2026-09-09 · [DOI](https://doi.org/10.1038/s41586-026-10993-8) · [Pr
 | Fiji/ImageJ | Performed immunoblot densitometry and calculated construct-expression fold changes relative to corresponding control signals. | Methods / Immunoblotting from cell lines |
 | GraphPad Prism | Prism ran unpaired two-tailed Welch tests and one- or two-way ANOVA for different panels. ROUT screening used Q = 1% before the reported image-score comparisons. | Methods / Statistics and reproducibility |
 | MSFragger | Searched human SwissProt using the collision-induced dissociation spectra collected in the experiment. | Methods / MS data acquisition and analysis from gel |
+| NumPy | Used custom Python programs built with OpenCV and NumPy to quantify vesicle colocalization, connectivity and transfer in microscopy images. The paper attributes the programs jointly to the two libraries. | Methods / Automated quantification of co-localization (vesicle co-localization software) |
 | PyMOL | Listed PyMOL v3.4.19 among the software used in the study. | Methods / Software used |
 
 XML SHA-256: `ccafee9b75be7412b12beb07f4a3ac0883682a5b40f0389d3c96f6f09d5e909a`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5191,6 +5222,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06824-9) · [Pr
 | MACS | Called peaks from Tn5-corrected cell-cluster pseudobulks, biological replicates, half-read pseudoreplicates and their pool using MACS2 with shift -75, extension 150, no model, summits, SPMR and q-value 0.01. Extended summits to 501 bases and filtered reproducible peaks with score per million at least 5. | Methods / Identification of reproducible peak sets in each cell cluster |
 | Monocle | Used Cicero for Monocle 3 to infer cis-co-accessible cCRE pairs per cell subclass, using mm10, default Cicero parameters and 500 kb genomic windows. | Methods / Inference of cis-co-accessible cCREs |
 | RepeatMasker | Used HOMER with UCSC mm10 refGene and RepeatMasker annotations to annotate transposable-element overlap at cCREs before separate mixture-model analyses. | Methods / TE analysis |
+| scikit-learn | Used silhouette scores to choose a graph-clustering resolution and nonnegative matrix factorization to derive cis-regulatory modules. | Methods / Iterative cell clustering / Graph-based clustering |
 | Scrublet | Called doublets with the modified Scrublet workflow in SnapATAC2 on selected 500-bp accessibility tiles, with expected rate 0.08 and score cutoff 0.5. | Methods / Doublet removal |
 | Seurat | Integrates SnapATAC2-derived gene activity with RNA references using CCA/anchors; tests k.anchor values and selects 50 for label transfer, co-embeds UMAP, and selects variable RNA genes for CellOracle inputs. | Methods / Integration analysis with scRNA-seq data |
 | SnapATAC | Before iterative clustering, the authors used legacy SnapATAC with 5-kb genomic-bin features to produce a global UMAP of mouse brain nuclei (Fig. 1c). They separately used SnapATAC2 for iterative clustering with 500-bp features. The paper cites Fang et al. for the legacy visualization and gives no version for that use. | Clustering and cell type annotation |
@@ -5641,6 +5673,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06808-9) · [Pr
 | CellChat | Used CellChat ligand-receptor database entries for subclass-level analysis after restricting transferred labels to confidence above0.8; calculated a custom communication score on imputed expression. | Methods / Ligand–receptor analysis and analysis of other genes upregulating in interacting cell pairs |
 | Leiden | Clustered cells by normalized local vectors of subclass composition to identify spatial modules, then curated boundaries manually. | Methods / Spatial module analysis |
 | Scanpy | Normalized selected scRNA-seq/MERFISH genes to 1,000, applied log1p/scaling, computed 100 PCs and 15-neighbor graphs for integration partitions. The second round retained genes with log dispersions greater than zero from highly_variable_genes. | Methods / Integration of MERFISH data with scRNA-seq data |
+| scikit-learn | Found each cell’s nearest spatial neighbors to construct local cell-type composition profiles. | Methods / Spatial module analysis |
 | Scrublet | Applied Scrublet to MERFISH profiles after volume correction and normalization to 250, using a score cutoff greater than 0.25 and removing about four percent. | Methods / Preprocessing of MERFISH data |
 
 XML SHA-256: `4755512c20301eedc928e213114e8280d3d6b216d1dcd7a6c1bb830aa4c4ade6`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5669,6 +5702,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06805-y) · [Pr
 | Scanpy | Supported iterative Leiden clustering at reported low resolutions. | Methods / Methylome clustering analysis / Methylome clustering |
 | SCENIC+ | Scanned DMRs with the SCENIC+ motif-cluster resource and Cluster-Buster, then applied cisTarget enrichment separately to positively and negatively correlated DMRs using NES &gt; 3 and leading-edge motif assignment. | Methods / GRN analysis / DMR motif scan and TF motif enrichment analysis |
 | scHiCluster | The authors used scHiCluster 1.3.2 to smooth single-cell cis matrices and apply random walk with restart. The 100, 25 and 10 kb maps supported compartment, domain-boundary and variable-interaction analyses, respectively. | Methods / Cell and cluster-level chromatin conformation analysis / Generation of the chromatin contact matrix and imputation |
+| scikit-learn | Applied incremental PCA to chromatin contact data, robust scaling to methylation values, and univariate feature selection with random forest regression to predict transcript or exon measurements. | Methods / Cell and cluster-level chromatin conformation analysis / Compartment analysis |
 | Seurat | Adapted anchor finding/scoring for methylome–transcriptome integration. | Methods / Atlas-level data integration and cluster annotation / Integration of methylome and transcriptome profiles |
 | SkyPilot | Provisioned cloud analysis environments for large tensor workflows. | Methods / Analysis infrastructures |
 | Snakemake | Constructed pipelines for large-scale computation alongside ALLCools, Xarray and dask; the tensor datasets were stored as Zarr on Google Cloud Platform. | Methods / Analysis infrastructures |
@@ -5684,16 +5718,22 @@ Nature · 2026-08-26 · [DOI](https://doi.org/10.1038/s41586-026-10964-z) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Cell Ranger | Used Cell Ranger v8.0.1 mkfastq to demultiplex BCL files, count against mm10-2020-A for barcode/UMI expression processing and reported clustering/differential expression, then aggr for multiple sequencing runs. | Methods / snRNA-seq analysis |
+| DiAna | Measured colocalized areas in multichannel microscopy images using the ImageJ DiAna plugin across several marker comparisons. | Methods / Immunohistochemistry, FISH, antigen retrieval and image analysis |
 | Fiji/ImageJ | Measured excitatory/inhibitory synapse-associated areas with the reported ImageJ Analyze Particle function and their colocalization with the DiAna plugin. | Methods / Immunohistochemistry, FISH, antigen retrieval and image analysis |
 | GraphPad Prism | Prism used Shapiro–Wilk tests to assess normality. The authors describe t or Mann–Whitney comparisons, distinguish paired from independent measurements, and use Tukey follow-up after one- or two-way ANOVA. | Methods / Software and statistical analysis |
 | GSEA | Used GSEApy 1.1.8 for GSEA after Scanpy processing. Reported provider label: GSEApy 1.1.8. | Methods / snRNA-seq analysis |
 | gseapy | Reported GSEA through GSEApy1.1.8 after single-cell integration and differential-expression processing, referring to the general package tutorial. | Methods / snRNA-seq analysis |
 | Leiden | Used Scanpy Leiden and UMAP defaults to cluster and visualize nuclei after fitting the study representation. | Methods / snRNA-seq analysis |
 | MAGIC | P062 used magic-impute 3.0.0 to impute single-nucleus expression for violin plots. | Methods / snRNA-seq analysis |
+| NumPy | Took square roots of Scanpy total-normalized counts for expression plots and differential expression analysis. | Methods / snRNA-seq analysis |
 | PyWGCNA | Used PyWGCNA 2.2.1 for coexpression-module discovery in excitatory hippocampal neurons from six mice. Extended Data Fig. 5c,d shows the discovery modules. The seven-month cortical validation used a separate cohort. | Methods / snRNA-seq analysis |
 | Scanpy | Used Scanpy 1.10.4 for nuclear QC/Scrublet, Pearson-residual normalization and experimental HVGs before SysVI, then Leiden/UMAP and Wilcoxon markers. Separately used square-rooted normalize_total output for plots and DEG analysis. | Methods / snRNA-seq analysis |
+| scikit-learn | Used linear regression in the neuronal study’s statistical analysis. | Methods / Software and statistical analysis |
+| SciPy | The paper jointly attributes its excitability linear mixed-model analysis and Benjamini–Hochberg adjustment to statsmodels and SciPy. It does not assign each step to a particular library. | Methods / Software and statistical analysis |
 | Scrublet | Called doublets using scanpy.pp.scrublet with defaults in Scanpy 1.10.4; later Pearson residuals and SysVI analyses were separate. | Methods / snRNA-seq analysis |
 | scVI | Reported scvi-tools 1.3.0 and applied SysVI to Pearson-normalized expression and about 3000 highly variable genes, using 100-200 epochs for all-cell integrations and 5-30 epochs for individual cell types selected by reconstruction-loss behavior. | Methods / Python packages for data analysis |
+| semopy | The authors used semopy together with statsmodels for directed mediation in their observational human analysis. The contribution of each package is unspecified. | Methods / Software and statistical analysis |
+| statsmodels | Fit generalized estimating equations for excitatory-cluster cell counts. The paper also names statsmodels with SciPy for mixed-model and false-discovery-rate analysis, and with semopy for directed mediation. | Methods / Software and statistical analysis |
 | SysVI | Used SysVI on Pearson-normalized highly variable genes, with 100-200 training epochs for total clusters and 5-30 for individual cell types. | Methods / snRNA-seq analysis |
 | UMAP | Ran default Scanpy UMAP analysis in the snRNA-seq workflow after Pearson normalization, variable-gene selection and SysVI integration. Square-root-normalized expression values were used for UMAP plots and other expression analyses. | Methods / snRNA-seq analysis |
 | WGCNA | The article describes WGCNA coexpression modules in results, but its Python package list, snRNA-seq Methods and code-availability statements identify Python pyWGCNA2.2.1 and the PyWGCNA Quick Start. Scanpy/Pearson-residual and SysVI processing are separate steps. | Methods / snRNA-seq analysis |
@@ -5746,8 +5786,10 @@ Nature · 2023-12-12 · [DOI](https://doi.org/10.1038/s41586-023-06936-2) · [Pr
 | Cluster-Buster | Scanned TF-MoDISco-derived .cb patterns on every mutational step and random sequences using Cluster-Buster -c 0 -m 3; selected motif instances for overlap merging and per-motif random-score thresholds. | Methods / Motif annotation |
 | deepTools | Generated RPGC-normalized ATAC and ChIP bigWigs with deepTools3.5.0 bamCoverage after BWA-MEM2 alignment to ordinary/custom hg38 and SAMtools cleanup. A different paragraph uses the pyBigWig stats library for fly-window means. | Methods / OmniATAC-seq |
 | MACS | Called peaks with MACS2 2.1.2.1 callpeak after bwa-mem2 alignment, SAMtools sorting/deduplication and blacklist removal; generated separate RPGC-normalized bigWig tracks with deepTools. | Methods / ChIP–seq |
+| NumPy | Used numerical random sampling and array maximum-index calculations in the authors’ computational analysis. | Methods / Random sequence generation |
 | pyBigWig | The authors scored γ-KC accessibility with pyBigWig stats in 2,750,893 full 500-base fly-genome windows at 50-base steps. | Methods / Scoring the fly genome |
 | SAMtools | The authors attributed sorting, deduplication and removal of blacklisted regions to SAMtools in two chromatin workflows. | Methods / OmniATAC-seq |
+| SciPy | Calculated statistics in SciPy. The software attribution does not identify the individual SciPy functions. | Methods / Statistics and reproducibility |
 | SHAP | Used DeepExplainer to attribute the chosen deep-model output class to nucleotides, initializing the explainer with250 randomly selected genomic regions. | Methods / Nucleotide contribution scores |
 | Tomtom | Matched TF-Modisco patterns to similar TF-binding motifs with Tomtom using the cisTarget motif collection. | Methods / Motif annotation |
 | Trim Galore | Removed adapters with TrimGalore 0.6.7 in separate Omni-ATAC-seq and ChIP-seq workflows before bwa-mem2 mapping and subsequent assay-specific processing. | Methods / OmniATAC-seq |
@@ -5830,6 +5872,7 @@ Nature · 2023-12-06 · [DOI](https://doi.org/10.1038/s41586-023-06806-x) · [Pr
 | Louvain | Partitioned normalized Visium spots in the digit-region analysis to select spatial clusters for follow-up. | Methods / Digit region analysis of Visium data |
 | Scanpy | Used Scanpy 1.8.2 for per-batch 10,000-count normalization/log1p/HVG selection, scaling/cell-cycle regression, 100-PC/BBKNN integration, Leiden/PAGA/UMAP and diffusion-map/force-directed trajectories. Also reported Visium Wilcoxon marker tests and a custom Scrublet overclustering screen. | Methods / Data preprocessing and integration of scRNA-seq data |
 | SCENIC | Used reported pySCENIC0.10.3 grn/ctx/aucell after removing genes expressed in less than10percent of cells in each cluster. | Methods / Regulon analysis of transcription factors |
+| scikit-learn | Used the cell2location wrapper around scikit-learn NMF to identify spatial microenvironments of colocalizing cell clusters. | Methods / Deconvolution of human Visium data using cell2location |
 | Scrublet | Computed Scrublet scores per 10x lane, then replaced scores by medians within Scanpy clusters/reclusters and used a right-tail normal approximation, MAD-derived spread and BH adjustment; marker review removed further clusters. | Methods / Doublet detection of scRNA-seq data |
 | scVelo | Runs RNA velocity in the PCW7.2 mesenchymal subset using the named scVelo preprocessing, moments, stochastic velocity, velocity graph and graph plotting functions. | Methods / RNA velocity calculations for mesenchymal compartment |
 | Space Ranger | Processed sample FASTQs and histology with the GRCh38-3.0.0 reference and the reported internal STAR 2.5.1b. Spot positions from three capture areas were later transformed and stitched. | Methods / Alignment and quantification of human Visium data |
@@ -5960,6 +6003,7 @@ Nature Genetics · 2026-10-02 · [DOI](https://doi.org/10.1038/s41588-026-02776-
 | Fiji/ImageJ | Performed western-blot densitometry following co-immunoprecipitation and chemiluminescent acquisition, selecting a representative blot for presentation. | Methods / Co-immunoprecipitation and western blotting |
 | FLASH | After adapter removal with Trim Galore 0.3.1, reconstructed full paired reads using FLASH 1.2.11 in single-allele MCC analysis. Subsequent stages used BLAT 35 on capture-site mini-chromosomes, custom splitting and Bowtie2 alignment, allele assignment and ligation-junction analysis. | Methods / Single-allele MCC analysis |
 | GraphPad Prism | Prism and SciPy are listed together for Shapiro–Wilk testing, paired or independent Student tests, signed-rank or Mann–Whitney comparisons, and a weighted survival comparison. | Methods / Statistics and reproducibility |
+| SciPy | Used SciPy and GraphPad Prism for statistical comparisons, including normality, paired and independent group tests. The paper does not assign individual tests to one of the two packages. | Methods / Statistics and reproducibility |
 | Trim Galore | Removed sequencing adapters with Trim Galore 0.3.1 before FLASH 1.2.11 paired-read reconstruction in single-allele MCC analysis; BLAT and custom SNP/ligation-junction analysis followed. | Methods / Single-allele MCC analysis |
 
 XML SHA-256: `51f441979443877ef800499f784778a4450928a334b6f10eec6c1b41230ac93e`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -6022,6 +6066,7 @@ Nature Genetics · 2024-11-29 · [DOI](https://doi.org/10.1038/s41588-024-01989-
 | --- | --- | --- |
 | DESeq2 | Used DESeq2 for expression differences between clone-specific ART-related and expected unrelated samples, referring to a TRACERx method and Supplementary Note 31 for details. | Methods / Identifying clone-specific ART |
 | gseapy | Reported GSEApy gene set variation analysis supporting altered replication-timing classifications with matched bulk expression and comparison against915 samples from347 other patients; a separate GSEApy enrichment analysis used selected amplifications in high-proliferation clones. | Methods / Identifying clone-specific ART |
+| SciPy | The authors attribute the statistical tests in the Results to SciPy in Python 3.10.13. The individual tests are reported in the corresponding sections and figure legends. | Methods / Statistics and reproducibility |
 | SPRINTER | SPRINTER combined single-cell read counts and replication timing to infer copy-number clones and assign S- and G2-phase cells to them. The authors compared phase fractions across tumor clones. | Methods / The SPRINTER algorithm |
 
 XML SHA-256: `7caba2fdd0455dc9c05e509ae46a0a19b3f1db1d22b2cab66bd75ebe3c8312a5`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -6095,6 +6140,7 @@ Nature Genetics · 2026-09-30 · [DOI](https://doi.org/10.1038/s41588-026-02756-
 | Leiden | Compared local entropy of query Leiden cluster labels before and after reference mapping to score cluster preservation. | Methods / Performance metrics |
 | Scanpy | Reported Scanpy 1.9.1 in the ArchMap query-to-reference mapping and downstream-analysis software stack, alongside scArches, XGBoost, scvi-tools and scIB. | Methods / Framework architecture / Software tools for analysis |
 | scArches | ArchMap updated the atlas model for 100 query epochs. It used scArches distance-weighted votes on the 15 nearest reference cells in latent space to estimate uncertainty. A separate classifier supplied the label that ArchMap filtered at uncertainty above 0.5. | Methods / Label transfer and uncertainty quantification |
+| scikit-learn | Listed scikit-learn for ArchMap query-to-reference mapping and downstream analyses. The paper gives no specific scikit-learn estimator. | Methods / Framework architecture / Software tools for analysis |
 | scVI | Prepared atlas query data for scVI/scANVI by zero-padding missing genes and sorting to reference order, registering data fields and loading query data into the reference model. | Methods / Mapping procedure |
 | UMAP | Generated UMAP views of joint reference/query mappings for CELL×GENE after reference-cell subsampling that preserves cell-type proportions and a reference:query ratio of at least 5:1. Also inspected embeddings when choosing model fine-tuning duration. | Methods / Visualization and data download |
 
@@ -6115,6 +6161,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01600-
 | PLINK | Processed screening-cohort genotype data using both PLINK1.9 and PLINK2. The shared workflow excludes sample/variant missingness above 10%, sex mismatches and variants with HWE P&lt;1e-50, followed by a separate Michigan-server imputation workflow. | Methods / Genotyping, quality control and imputation in screening cohort |
 | PLINK 2 | Used PLINK2 in the shared genotype-processing workflow, then estimated ten genetic PCs and KING-robust kinship in PLINK2. Removed five individuals with kinship greater than 0.177. PLINK1.9 is separately named in the same paragraph. | Methods / Genotyping, quality control and imputation in screening cohort |
 | SHAPEIT | Described UKBB genotypes produced by a two-step SHAPEIT pre-phasing and IMPUTE2 imputation process using HRC and UK10K haplotype resources, followed by the stated cohort and variant quality control. | Methods / Genotyping, quality control and imputation in UKBB cohort |
+| statsmodels | Fit covariate-adjusted binomial generalized linear models for binary clinical outcomes and ordinary least squares models for continuous outcomes in blood-trait association tests. | Methods / Association with clinical phenotypes in the screening cohort |
 
 XML SHA-256: `b3f14dd0f3ad7e6c7ddd94237f00324876e5f04afce55ee61158cb6905927334`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -6330,6 +6377,7 @@ Nature Genetics · 2024-11-20 · [DOI](https://doi.org/10.1038/s41588-024-01993-
 | popV | Mapped query cell types to a labeled reference with eight predictors. Compared majority voting with ontology-aware OnClass aggregation and used agreement across methods to flag uncertain annotations. | Methods |
 | Scanpy | Used Scanpy 1.9.3 in popV 0.2.2: seurat_v3 HVGs (default 4,000), 10K normalization, separate log1p layer, scaling/PCA, BBKNN/UMAP, default marker ranking and marker dotplots. UMAP min_dist was 0.3. | Methods / Model parameters / Preprocessing |
 | scArches | popV mapped new cells to pretrained scVI and scANVI references. The scVI embedding fed a kNN classifier. The scANVI branch used its trained classifier. The paper reports scvi-tools 1.0.3 and popV 0.2.2. | Methods / Model parameters / scVI |
+| scikit-learn | Used nearest-neighbor, random forest and calibrated linear SVM classifiers to annotate cells. Calculated classification metrics and configured a one-versus-rest comparator. | Methods / Model parameters |
 | scVI | Used scvi-tools 1.0.3 in popV: scVI embeddings for downstream kNN and scANVI reference/query label prediction, with pretrained reference mappings through scArches. Reported scVI settings include dropout 0.05, three layers,20 latent variables, NB likelihood, encoded covariates, layer normalization on both networks and 20 KL-warmup epochs. | Methods |
 | Seurat | Runs Seurat as a popV comparison baseline: VST selection of 2,000 genes, CCA integration anchors, scaled/PCA embeddings, transfer anchors and TransferData label prediction. | Methods / Model parameters / Seurat label transfer |
 | UMAP | Used Scanpy UMAP with min_dist=0.3 to visualize integrated reference/query representations from BBKNN, Scanorama and scVI in popV's annotation workflow. | Methods / Model parameters |
@@ -6379,6 +6427,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01574-
 | --- | --- | --- |
 | BCFtools | Applied consensus to SNVs to construct both personal haplotypes around transcription start sites for expression prediction. For the negative-strand Xpresso window, the authors extracted an asymmetric interval and reverse-complemented the resulting sequence. | Methods / Constructing personalized input sequences |
 | SAMtools | SAMtools extracted a strand-dependent genomic interval near each transcription start site before BCFtools applied variants. Negative-strand sequences were reverse complemented. | Methods / Constructing personalized input sequences |
+| scikit-learn | Used ElasticNetCV to train a PrediXcan-style expression predictor for each gene as a comparator for sequence-based models. | Methods / Elastic net (PrediXcan-style) gene expression model |
 | SuSiE | Reused GTEx v8 SuSiE-fine-mapped eQTLs from Avsec et al. to benchmark Enformer effect direction; selected EBV-transformed lymphocyte variants with PIP greater than 0.9 and removed conflicting cis-gene directions. | Methods / QTL effect direction classification |
 
 XML SHA-256: `bc4b0bc8bde6e9a1ab0b70d6e4befeb1e91943bfe86a03c342b69a0ced96e2f4`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -6443,6 +6492,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02745-
 | gseapy | Reported GSEApy1.1.3 enrichment of regulators in Group4 EnhBiv-enriched promoters using human-relevant ChEA regulator-target associations, with a two-tailed hypergeometric test and FDR correction. | Methods / Identification of Group 4 EnhBiv and Group 3 ReprPC signature genes |
 | QuPath | Imaging scientists quantified tumor-sample immunohistochemistry images in a blinded manner. | Methods / Statistics and reproducibility |
 | rstatix | Used t_test for pairwise comparisons of VST-normalized gene expression between medulloblastoma subgroups, with Holm adjustment. | Methods / Gene expression analysis |
+| SciPy | Applied k-means to chromatin states across Group 4 EnhBiv-enriched promoters. | Methods / Identification of Group 4 EnhBiv and Group 3 ReprPC signature genes |
 
 XML SHA-256: `49f9874fb22a1e420c6cfbf330d7623514fe91d1d983d9dcc8940967836b7214`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -6903,6 +6953,7 @@ Nature Genetics · 2023-11-20 · [DOI](https://doi.org/10.1038/s41588-023-01558-
 | FlashPCA | FlashPCA computes twenty PCs plus eigenvalues, loadings and variance explained for 337,126 unrelated white British UK Biobank participants using 68,619 LD-pruned common SNPs. | Methods / Details of GWAS analysis |
 | LDSC | Estimated genetic correlations between selected imputed UK Biobank phenotypes and external GWAS using European 1000 Genomes LD scores. | Methods / Additional analysis of imputed phenotypes |
 | PLINK 2 | Used PLINK v.2 for GWAS of observed UKBB phenotypes with 5776313 imputed SNPs after MAF&gt;5% and INFO&gt;0.9 selection. Chose logistic or linear regression according to the observed phenotype type; GWAS of imputed phenotypes used linear regression. | Methods / GWAS on AutoComplete-imputed phenotypes |
+| scikit-learn | Used the linked KNNImputer as a phenotype-imputation comparator to AutoComplete. | Code availability |
 | SoftImpute | Compared SoftImpute with the nonlinear autoencoder for missing phenotypes. Used fivefold cross-validation to tune the nuclear-norm penalty. | Methods / Hyperparameter tuning |
 
 XML SHA-256: `4ee3ecc695ec0c2f48cfc01eb20fbd2840f16a40ef8edaf51e4c0f30b6112b66`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -6957,8 +7008,10 @@ Nature Genetics · 2023-11-16 · [DOI](https://doi.org/10.1038/s41588-023-01565-
 | GATK | Identified variants with HaplotypeCaller on hg19 exomes. Sites failing the QD2 filter or with fewer than five alternate-supporting reads were excluded. | Methods / Genetic analysis |
 | HTSeq | Used HTSeq 0.13.5 to count reads intersecting ChIP-seq intervals after requiring properly paired reads with MAPQ greater than 20. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
 | MACS | Called MACS2 2.2.7.1 peaks with matched input datasets as background for MER11 chromatin-state comparisons, before peak MAPQ selection, read counting, overlap-based WT/KO selection and signal clustering. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
+| NumPy | Processed ChIP-seq tables and other numerical data with pandas and NumPy. The individual operations assigned to each library are unspecified. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
 | RSEM | Quantified stranded paired-end RNA-seq using the RSEM-STAR pipeline against GENCODE 36 lifted to hg19, with seed 1618, posterior mean estimates, credibility intervals and estimated read-start distributions. | Methods / Gene expression analysis by RNA-seq |
 | SAMtools | The authors stored mapped reads as compressed BAM and indexed them before calling peaks. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
+| SciPy | The authors attribute six-group k-means clustering to SciPy. Their reported argument names leave the exact callable uncertain. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
 | STAR | Aligned paired-end RNA-seq to hg19 using STAR 2.7.3a within an RSEM-STAR pipeline, with RSEM 1.3.2 quantification against the stated GENCODE 36 hg19-lifted annotation. | Methods / Gene expression analysis by RNA-seq |
 
 XML SHA-256: `2b5c9891a379642aacfce6ee39013edc58e16aaa0a788151acd7864c742fd680`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -7508,6 +7561,7 @@ Nature Genetics · 2026-08-10 · [DOI](https://doi.org/10.1038/s41588-026-02692-
 | dndscv | Used dNdScv alongside activation-bias and inactivation-bias methods to find significantly mutated genes, admitting a gene if any method yielded q&lt;0.1. | Methods / Significantly mutated gene analysis |
 | HTSeq | Used HTSeq to quantify gene-level read counts against a UCSC human transcriptome reference after STAR alignment to GRCh37/hg19. Described strand-aware FPKM calculation and Wilcoxon differential testing separately. | Methods / Transcriptome sequencing (RNA-seq) |
 | SAMtools | The authors generated pileups after removing coordinate-duplicate read pairs, then applied separate somatic mutation criteria. | Methods / Mutation calling |
+| scikit-learn | Trained and cross-validated a random forest classifier to estimate colorectal cancer likelihood from existing metagenomic profiles. | Methods / Identification of CRC subtypes based on metagenome-derived SHAP values / Construction of a CRC classifier using a random forest model |
 | SHAP | Used SHAP through shapmat to interpret a microbiome random-forest CRC classifier and subsequently cluster attribution-derived profiles into subtypes. | Methods / Identification of CRC subtypes based on metagenome-derived SHAP values / SHAP analysis and subtype identification |
 | SHAPMAT | Used the shapmat Python workflow for SHAP-based microbiome random-forest interpretation and subsequent CRC subtype identification. | Methods / Identification of CRC subtypes based on metagenome-derived SHAP values / SHAP analysis and subtype identification |
 | STAR | Aligned101-base paired-end tumor RNA-seq reads to GRCh37/hg19 with STAR before HTSeq gene counting against a UCSC transcriptome and strand-aware expression calculation. | Methods / Transcriptome sequencing (RNA-seq) |
@@ -7697,9 +7751,12 @@ Nature Genetics · 2024-09-24 · [DOI](https://doi.org/10.1038/s41588-024-01896-
 | GATK | Used LiftoverVcf to move hg19 genotype records to hg38 before QTL analyses. Removed records without unique mapping and later applied MAC and imputation-quality filters. | Methods / Genotyping, RNA-seq and protein expression measurement |
 | GTEx pipeline | Filtered low-expression whole-blood genes and used TMM normalization after study-specific sample QC. Adapted the separate splicing workflow by omitting GTEx WASP and z-score filters. | Methods / eQTL and sQTL fine-mapping |
 | LeafCutter | Quantified splicing levels using LeafCutter0.2.7 for an sQTL calling/fine-mapping pipeline that included15 PEER factors. | Methods / eQTL and sQTL fine-mapping |
+| NumPy | The code-availability inventory gives the NumPy version. It does not identify a specific NumPy calculation. | Code availability |
 | PEER | Used 60 PEER factors with sex and five genotype PCs for blood eQTL mapping, 15 factors for sQTL mapping, and recalculated 60 factors from the protein/genotype matrices for pQTL mapping. Retained factor terms in COVID-19 severity interaction-QTL models. | Methods / eQTL and sQTL fine-mapping |
 | PyWGCNA | Reported PyWGCNA 1.20.3. The authors’ released script fits separate human blood mRNA and plasma protein networks on shared genes and compares their modules using Jaccard overlap. | Code availability |
 | RSEM | Quantified transcripts with RSEM 1.3.0 after STAR 2.5.3a alignment to hg38 in a GTEx-based expression/eQTL workflow. | Methods / eQTL and sQTL fine-mapping |
+| scikit-learn | Listed scikit-learn among software used for human blood eQTL and pQTL analysis. The package list gives no individual estimator or operation. | Code availability |
+| SciPy | The code-availability inventory lists the SciPy version without assigning a particular calculation to it. | Code availability |
 | seaborn | Reported seaborn 0.11.1. Released eQTL and pQTL analyses call seaborn for heatmaps and kernel-density ridgeline plots. | Code availability |
 | STAR | Aligned RNA-seq to hg38 with STAR 2.5.3a before RSEM 1.3.0 transcript quantification, sample QC, TMM normalization and separate fastQTL association testing. | Methods / eQTL and sQTL fine-mapping |
 | SuSiE | Used susieR 0.11.43 with summary statistics and in-sample covariate-adjusted LD, five effects, and no minimum-P screening of genes. Reported the minimum FINEMAP/SuSiE PIP and used pure credible-set combinations for SuSiE-coloc comparisons. | Methods / eQTL and sQTL fine-mapping |
@@ -7781,6 +7838,7 @@ Nature Genetics · 2026-07-30 · [DOI](https://doi.org/10.1038/s41588-026-02665-
 | Leiden | Used leidenalg 0.8.10 with 15 neighbors at resolution 1 for RNA annotation. Repeated clustering across spatial, corrected latent and histologic neighborhood representations, including neighborhood resolution 0.3. | Methods / Bioinformatic analysis: scRNA-seq |
 | QuPath | Aligned H&amp;E slide images and supported pathologist histologic-neighborhood annotations, whose locations were used downstream in spatial analysis. | Methods / Histologic neighborhood annotation |
 | Scanpy | Used Scanpy 1.9.1 for RNA HVGs with sample batches and explicit mean/dispersion cuts, then neighbor/Leiden/UMAP analysis. Separate CosMx and ligand-neighborhood branches used expression/latent representations and Wilcoxon rank-gene comparisons across cell types or neighborhoods. | Methods / Bioinformatic analysis: scRNA-seq |
+| SciPy | Used a two-sided independent-samples t-test to compare groups. | Methods / Statistics and reproducibility |
 | Scrublet | Used Scrublet 0.2.3 to remove predicted doublets in the single-cell preprocessing workflow. | Methods / Bioinformatic analysis: scRNA-seq |
 | scVelo | Uses scVelo0.2.5 with a dynamical RNA-velocity model; the resulting information feeds a separately described CellRank analysis. | Methods / Bioinformatic analysis: scRNA-seq |
 | scVI | Used raw CosMx counts for scVI batch correction with five layers,30 latent variables,max 1000 epochs and learning rate 0.001, then used scANVI with reference/CosMx annotations to recalculate the latent representation for further neighbor calling and annotation. | Methods / Bioinformatic analysis: spatial single-cell transcriptomics |
@@ -8060,6 +8118,7 @@ American Journal of Human Genetics · 2024-12-19 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | minfi | Used minfi for background/control normalization of LBC1936 whole-blood450K data and bead-intensity extraction/detection calling in HELIOS EPIC data. HELIOS used whole-cohort quantile normalization, detection p&lt;0.02 for marker calling and exclusion of probes with call rates&lt;95%. | Methods / DNAm in the LBC1936 |
+| scikit-learn | Calculated principal components of significantly associated CpGs to estimate independent signals for each metabolic trait. | Methods / EWASs of six metabolic traits in GS |
 
 XML SHA-256: `d3ad7541e92e9533104ca41da682f538b83ed875da92748104b80845c6dd6650`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -8209,6 +8268,7 @@ American Journal of Human Genetics · 2026-07-01 · [DOI](https://doi.org/10.101
 | LaDDR | Ran LaDDR again on each truncated/subsampled read dataset before mapping cis-QTLs with tensorQTL, using the same main-pipeline procedure. | Methods / Read-length and -depth simulations |
 | MAJIQ | The authors ran MAJIQ v3 with intron retention enabled, quantified sample PSI and compared retained-intron phenotypes with RNA phenotypes by Spearman correlation. | Methods / Intron retention quantification using MAJIQ |
 | pyBigWig | The authors used pyBigWig to compute mean RNA coverage per sample and bin, then scaled it by relative sample depth, added eight and took log₂. | Methods / LaDDR phenotyping |
+| scikit-learn | Fitted a separate PCA to standardized binned RNA coverage for each gene to obtain transcriptomic phenotypes. | Methods / LaDDR phenotyping |
 | seqtk | Used trimfq to truncate paired 75-bp RNA-seq reads to 50 bp, then sample to create 50% and 25% depth datasets with a fixed seed shared across mates before rerunning alignment, coverage analysis, LaDDR and tensorQTL. | Methods / Read-length and -depth simulations |
 | Snakemake | Used Snakemake benchmark reports to compare LaDDR and Pantry resource use for 100 Geuvadis samples: summed cpu_time and took maximum max_rss per pipeline. | Methods / Method and parameter comparisons |
 | STAR | Aligned Geuvadis RNA-seq to GRCh38 with STAR 2.7.11b using Pantry pipeline parameters before one-base-bin bamCoverage tracks; the same alignment/coverage workflow was applied to read-length/depth simulations. | Methods / RNA-seq datasets |
@@ -8294,6 +8354,7 @@ American Journal of Human Genetics · 2026-07-01 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | PLINK | Filters the harmonized CaG/MHIB/1000 Genomes SNP set for missingness and 1000 Genomes MAF, then LD-prunes with indep-pairwise 50 5 0.5 and excludes the stated HLA interval. | Methods / Data processing / Construction of a harmonized SNP set |
 | RFMix | Used RFMix v2 genetic-ancestry estimates during MHIB cohort curation to exclude participants whose inferred ancestry disagreed with self-reported ethnicity. RFMix was explicitly excluded from the Diet Network performance benchmark; introductory/discussion comparisons are separate from this curation role. | Methods / Data processing / MHIB dataset |
+| scikit-learn | Used PCA and a random forest ancestry classifier for benchmarking, then used PCA separately to examine population structure in learned representations. | Methods / Benchmarking |
 | SHAPEIT | Filled missing genotypes with SHAPEIT5 in cohort-only mode, without an external reference, after constructing the 229,986-SNP harmonized ancestry-prediction input set. | Methods / Data processing / Construction of a harmonized SNP set |
 
 XML SHA-256: `d39ae77884b8c3c248835c92978263f3e618aef2396e982a6595447a57b75998`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -8409,6 +8470,7 @@ American Journal of Human Genetics · 2025-11-12 · [DOI](https://doi.org/10.101
 | QTLtools | Supplement Note S1.7 explicitly uses QTLtools for baseline sGene discovery: a 1 Mb cis window, --permute 1000 and --grp-best on prepared MAJIQ/LeafCutter BED phenotypes, with no additional QTLtools normalization and BH control across genes at 0.05. The main text also discusses MaxT and compatibility. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
 | rMATS | Discussed rMATS as an example of event-based splicing quantification and described compatibility with MAJIQTL. The study does not establish that the authors ran rMATS. | Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis |
 | Salmon | Used Salmon transcript TPM and normalized isoform abundance within each gene to form percentage phenotypes for sQTL comparisons. MAJIQTL combines these isoform representations with MAJIQ splice-junction/event quantifications. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
+| scikit-learn | Used Gaussian process regression to estimate covariate-dependent weights for splicing-QTL discovery. | Methods / Weight optimization |
 | Snakemake | Provides a Snakemake pipeline with MAJIQTL code to facilitate running the method; author contributions independently identify development of the pipeline. | Data and code availability |
 | SpliceAI | SpliceAI scores above0.2 at the relevant5-prime or3-prime junctions contributed to enrichment analyses of MAJIQTL-associated variants. | Results / MAJIQTL improves sQTL enrichment in functional annotation and identifies sQTLs that explain the GWAS signal for neurodegenerative disorders |
 
@@ -8475,6 +8537,7 @@ American Journal of Human Genetics · 2025-11-04 · [DOI](https://doi.org/10.101
 | coloc | Used coloc with GWAS Catalog associations, locally generated linear-model irQTL summary statistics and GTEx v8 eQTLs, checking robustness using an independent eQTL dataset. | Methods / Colocalization analysis |
 | GCTA | Estimate narrow-sense irQTL heritability by GCTA-GREML using intron PI and GTEx genotypes. | Methods / Narrow-sense heritability estimates of irQTL |
 | PEER | Used the original GTEx covariate set, including 15 PEER factors, in a covariate-adjusted sensitivity analysis of intron-retention QTL results; the primary regression used no covariates. | Methods / irQTL analysis |
+| SciPy | Numerically integrated differential equations for RNA-splicing kinetics using scipy.integrate. | Methods / Mathematical modeling |
 | STAR | Aligned public perturbation RNA-seq datasets to hg38 with STAR 2.7.0d before merging replicates and applying SIRI intron-retention quantification with Ensembl 87 annotation. | Methods / Perturbation experiments |
 
 XML SHA-256: `8611f79305c31cde3c28ee50d799c8652e494c8d089878a3403ea284c2b12703`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -8494,6 +8557,7 @@ American Journal of Human Genetics · 2026-06-22 · [DOI](https://doi.org/10.101
 | REVEL | Read REVEL scores through VEP 105 and the dbNSFP 4.3 plugin. For eligible protein-altering consequences, REVEL ≥ 0.773 or CADD ≥ 28.1 supported the damaging category. | Methods / Variant consequence annotation |
 | SAIGE | Used a SAIGE array-genotype GRM as input to phenotype-specific greedy maximal-unrelated-set selection,excluding third-degree-or-closer relationships with G&gt;2^-3.5. | Methods / Misaligned phenotype classification / Filtering to unrelated individuals |
 | SpliceAI | SpliceAI1.3 with a GENCODE39 gene definition contributed splice-impact annotations within the BRaVa VEP105 gene-test workflow. | Methods / Variant consequence annotation |
+| statsmodels | Fit linear regressions testing the association between predicted loss-of-function burden and polygenic risk scores in sex-stratified analyses. | Methods / Burden testing on phenotype misalignment |
 
 XML SHA-256: `c2a5cbd8fc6f6234e930a0c736a47423455b1c2e40dba96e20ffeb306737a2fd`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -8670,6 +8734,7 @@ American Journal of Human Genetics · 2025-10-13 · [DOI](https://doi.org/10.101
 | Ensembl VEP | VEP109.3 annotated any transcript of a gene, with four protein-truncating terms, a broader missense class, SIFT/PolyPhen qualitative masks and exclusion of LOFTEE low-confidence calls. Consequence reduction was at the variant–gene unit. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
 | Hail | Used Hail0.2.116 for UKB WES preprocessing and QC, including the LD-pruned high-confidence sample-QC set and QC metrics residualized on20 genotype PCs. Hail with Python also calculated per-gene LD matrices and per-variant MAFs reused by COAST-SS. | Material and methods / Preparation of UKB data / Quality control |
 | LOFTEE | Filtered low-confidence LOFTEE calls from protein-truncating variants annotated with VEP109.3, then retained the most severe consequence per variant-gene pair. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
+| NumPy | Computed cohort minor allele frequencies and within-gene linkage disequilibrium matrices for summary-statistic analyses. | Material and methods / Preparation of UKB data / Association analysis |
 | PolyPhen-2 | Required probably or possibly damaging PolyPhen together with deleterious SIFT for the damaging mask, and benign PolyPhen together with tolerated SIFT for the benign mask. Both SIFT conditions included their low-confidence labels. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
 | SAIGE | Calculated per-variant lipid-trait effects and standard errors with SAIGE1.3.0 among390,865UKB participants,using inverse-normalized traits and a sparse GRM. | Material and methods / Preparation of UKB data / Association analysis |
 | SIFT | Required deleterious SIFT, including low-confidence deleterious, together with probably or possibly damaging PolyPhen for the damaging mask. Tolerated SIFT, including low-confidence tolerated, together with benign PolyPhen defined the benign mask. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
@@ -9236,6 +9301,8 @@ American Journal of Human Genetics · 2026-03-23 · [DOI](https://doi.org/10.101
 | Ensembl VEP | VEP114 consequence indicators were combined with posterior inclusion probabilities across credible sets for annotation probabilities and logistic enrichment analyses. | Methods / PIP-weighted variant annotations |
 | PEER | Residualized GTEx expression using the original public covariates, including 60 PEER factors, five genotype PCs, sequencing platform/protocol and sex, to study local co-expression and single-gene effects. | Methods / Processing of GTEx RNA-seq data |
 | PLINK | Constructs GTEx-sample LD reference matrices for GWAS summary data used in coloc.SuSiE analyses, with settings described as defaults. | Methods / Colocalization of pcQTL, eQTL, and GWAS hits |
+| scikit-learn | Used PCA within each gene cluster to summarize shared axes of normalized, residualized expression. | Methods / Cluster PCs |
+| SciPy | Calculated within-chromosome Spearman correlations for pairs of genes using normalized, residualized expression. | Methods / Calling clusters of neighboring, correlated genes from RNA-seq data |
 | SuSiE | Ran susieR 0.12.35 on individual-level genotype and PC/expression phenotypes with uniform priors, L=10 and minimum absolute correlation 0.5, without prefiltering phenotype significance; repeated the workflow after genotype shuffling and used coloc.SuSiE for colocalization. | Methods / Discovery and fine-mapping of pcQTLs and eQTLs |
 | tensorQTL | Used tensorQTL cis permutation mode to obtain empirical p-values/q-values and phenotype-level 5-percent FDR, and cis_nominal mode for complete variant-phenotype statistics used in allelic-fold-change and PIP-weighted summaries. | Methods / Phenotype-level permutation-based FDR |
 
@@ -9333,7 +9400,9 @@ American Journal of Human Genetics · 2026-03-10 · [DOI](https://doi.org/10.101
 | FlashPCA | FlashPCA2.0 computes ATLAS genetic PCs after genotype QC; the source explicitly describes MAF &lt;15% and HWE p&gt;0.001, followed by a separate K-nearest-neighbor ancestry assignment using 1000 Genomes. | Subjects and methods / Genetic and phenotypic data collection and preprocessing |
 | PLINK | Extracts pgrm replication SNPs that intersect available ATLAS genotypes before applying phenotype-prevalence and association selections. | Subjects and methods / Replication of variant-level associations with select phenotypes |
 | SBayesR | Used SBayesR with MDD meta-analysis summary statistics to generate the MDD polygenic score; weights for four other traits were taken from the PGS Catalog. | Subjects and methods / Phenome-wide association studies using PGSs |
+| scikit-learn | Fitted random forest models of biobank enrollment and used recursive feature elimination to select predictors. | Subjects and methods / Multivariate random forest models |
 | SHAP | Used TreeExplainer for feature attribution in random-forest biobank-enrolment models after ten-fold evaluation and recursive feature elimination of5,10 or15 predictors; the five-feature model was the usual downstream choice. | Subjects and methods / Multivariate random forest models |
+| statsmodels | Fit univariate binomial generalized linear models to quantify associations between individual clinical features and enrollment in ATLAS. | Subjects and methods / Univariate analyses |
 
 XML SHA-256: `3cd64ce1cee66f9120aed378f77ea739c9e019906cc4c4cadaff26f22ca9e52e`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -9422,6 +9491,7 @@ American Journal of Human Genetics · 2025-07-14 · [DOI](https://doi.org/10.101
 | PLINK 2 | Used explicitly named PLINK v.2.00a3.1LM alongside HAIL v.0.2.78 for QC of qualifying CASR variants in the MANE transcript within UKB. | Subjects, material, and methods / UKB |
 | SKAT | The CASR PheWAS reports SKAT R package 2.2.5 and its SKAT() function for SKAT-O, adjusting for age, sex and ten genetic PCs; separate statsmodels logistic regression estimates direction. | Subjects, material, and methods / In vitro and computational analyses |
 | SKAT-O | Performed the CASR phenome-wide SKAT-O analysis using SKAT() from SKAT R package 2.2.5, with age, sex and ten PCs. | Subjects, material, and methods / In vitro and computational analyses |
+| statsmodels | Estimated directions of effect for CASR phenome-wide associations using logistic models adjusted for age, sex and ten genetic principal components. | Subjects, material, and methods / In vitro and computational analyses |
 | SuSiE | Fine-mapped common CASR signals with SuSiE, reporting ten independent causal sets, and tested colocalization with 55 phenotypes using Coloc-SuSiE. | Subjects, material, and methods / In vitro and computational analyses |
 
 XML SHA-256: `ee8566722fcb23f987013f28182d693347f6013ae3df653212feb758f564a5ea`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -9499,9 +9569,12 @@ Nature Genetics · 2024-09-11 · [DOI](https://doi.org/10.1038/s41588-024-01898-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | biomaRt | Annotated the closest gene for GWAS results using Ensembl GRCh37 BioMart through the biomaRt package. | Methods / GWAS analysis on case–control cohorts |
+| NumPy | The MILTON software lists NumPy in its development and analysis/visualization environments. The article does not isolate an individual NumPy operation. | Methods / Package requirements |
 | PLINK 2 | LD-prunes the high-quality genotyped marker set used for REGENIE step 1, with reported r2 below 0.8, a 1-Mb window and 100-kb step. | Methods / GWAS analysis on case–control cohorts |
 | PyArrow | Lists PyArrow 14.0.2 among the Python packages used for MILTON development; this requirements paragraph does not establish a specific analysis operation, input format or Arrow API call. | Methods / Package requirements |
 | REGENIE | Ran REGENIE 3.1 binary GWAS for 20 phenotypes across baseline and MILTON-defined cohorts, using QCed LD-pruned array markers for step 1 and imputed SNPs with INFO &gt;0.7/MAC &gt;=400 in step 2; approximate Firth controlled imbalance. | Methods / GWAS analysis on case–control cohorts |
+| scikit-learn | Listed scikit-learn as a MILTON pipeline dependency. The requirements paragraph gives no estimator or specific analysis step. | Methods / Package requirements |
+| SciPy | SciPy appears in the MILTON software and analysis/visualization dependency lists. An individual SciPy operation is unspecified. | Methods / Package requirements |
 | seaborn | Reported seaborn 0.12.2 in the Python analysis environment. | Methods / Package requirements |
 
 XML SHA-256: `82d090d17841f2642bebd8890f39681ec9ce41c4710f53bcd44ada946fc418c9`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

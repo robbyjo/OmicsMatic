@@ -1,3 +1,17 @@
+# Numerical and imaging packages in the source papers
+
+250 papers · 620 distinct tool names · 444 validated families (184 native, 260 upstream) · 3,138 article-text uses plus 14 released-code uses · 3,152 documented observations · 141 missing article-text labels.
+
+The frozen articles identify six additional packages in 59 paper–package observations across 39 papers. Forty-eight describe analysis, three describe executed comparators, and eight identify a library without assigning it a specific method.
+
+**Warnings and required actions**
+
+Each package still needs an independently validated implementation of its documented workflow. Use the paper-specific operation and release when preparing a comparison. A dependency list alone does not identify an estimator or justify a reproduction claim.
+
+[Paper roles and evidence](../../literature/numerical-package-review/README.md)
+
+---
+
 # PyWGCNA expression-network analysis
 
 250 papers · 615 distinct tool names · 444 validated families (184 native, 260 upstream) · 3,079 article-text uses plus 14 released-code uses · 3,093 documented observations · 135 missing article-text labels.
