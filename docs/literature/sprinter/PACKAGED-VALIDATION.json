@@ -1,0 +1,31 @@
+{
+  "command": "sprinter clone-proliferation",
+  "upstream_command": "sprinter run-original",
+  "jar_sha256": "0c3085b06603ca96768c05f0784728c1b3aac920ad061dca99c01d757d3e197e",
+  "java_major": 21,
+  "targeted_junit_tests": {
+    "org.jlinalg.cli.SprinterCliTest": 3,
+    "org.jlinalg.singlecell.SprinterCloneProliferationTest": 5
+  },
+  "packaged_cli_exit_codes": {
+    "main-help": 0,
+    "original-help": 0,
+    "custom-columns": 0,
+    "refused-overwrite": 2,
+    "missing-input": 3
+  },
+  "mixed_sample_check": {
+    "sample_clone_groups": 2,
+    "included_cells": 3,
+    "unassigned_cells": 1
+  },
+  "benchmark_check": {
+    "ploidies": 2,
+    "methods": 4,
+    "sorted_phases": 5,
+    "deposited_method_observations": 1200000,
+    "base_r_independent_count_comparisons": 80,
+    "base_r_independent_fraction_comparisons": 160,
+    "absolute_fraction_tolerance": 1e-12
+  }
+}

@@ -1,0 +1,472 @@
+{
+  "paper_doi": "10.1038/s41588-024-01989-z",
+  "data_doi": "10.5281/zenodo.13754279",
+  "operation": "Binary S-phase identification in released sorted HCT116 resampling tables",
+  "scope": "All deposited rows. Figure 2a describes 500 cells per population. The released tables contain 1,500. The plotted subset is unresolved.",
+  "datasets": {
+    "diploid": {
+      "file": "diploid_identification_exp.tsv.gz",
+      "sha256": "b8099a849c514bf6fc1b9c4973d5140dd513ca7512fecde170f611ce55c05fbb",
+      "unique_sorted_cells": 3077,
+      "resampling_populations": 100,
+      "populations_by_number_of_cells": {
+        "1500": 100
+      },
+      "method_observations": 600000,
+      "results": [
+        {
+          "method": "sprinter",
+          "sorted_phase": "G1",
+          "classification_target": "non-S",
+          "correct": 29162,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9720666666666666,
+          "p25": 0.9666666666666667,
+          "median": 0.97,
+          "p75": 0.9766666666666667
+        },
+        {
+          "method": "sprinter",
+          "sorted_phase": "earlyS",
+          "classification_target": "S",
+          "correct": 11205,
+          "observations": 30000,
+          "mean_population_accuracy": 0.3735,
+          "p25": 0.36,
+          "median": 0.37333333333333335,
+          "p75": 0.38666666666666666
+        },
+        {
+          "method": "sprinter",
+          "sorted_phase": "midS",
+          "classification_target": "S",
+          "correct": 29625,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9874999999999999,
+          "p25": 0.9833333333333333,
+          "median": 0.9866666666666667,
+          "p75": 0.99
+        },
+        {
+          "method": "sprinter",
+          "sorted_phase": "lateS",
+          "classification_target": "S",
+          "correct": 29543,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9847666666666667,
+          "p25": 0.98,
+          "median": 0.9833333333333333,
+          "p75": 0.9866666666666667
+        },
+        {
+          "method": "sprinter",
+          "sorted_phase": "G2",
+          "classification_target": "non-S",
+          "correct": 29529,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9843,
+          "p25": 0.98,
+          "median": 0.9833333333333333,
+          "p75": 0.9866666666666667
+        },
+        {
+          "method": "cell_cycle_classifier",
+          "sorted_phase": "G1",
+          "classification_target": "non-S",
+          "correct": 29948,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9982666666666666,
+          "p25": 0.9966666666666667,
+          "median": 0.9966666666666667,
+          "p75": 1.0
+        },
+        {
+          "method": "cell_cycle_classifier",
+          "sorted_phase": "earlyS",
+          "classification_target": "S",
+          "correct": 260,
+          "observations": 30000,
+          "mean_population_accuracy": 0.008666666666666666,
+          "p25": 0.006666666666666667,
+          "median": 0.006666666666666667,
+          "p75": 0.01
+        },
+        {
+          "method": "cell_cycle_classifier",
+          "sorted_phase": "midS",
+          "classification_target": "S",
+          "correct": 23277,
+          "observations": 30000,
+          "mean_population_accuracy": 0.7759,
+          "p25": 0.7625,
+          "median": 0.7766666666666666,
+          "p75": 0.7866666666666666
+        },
+        {
+          "method": "cell_cycle_classifier",
+          "sorted_phase": "lateS",
+          "classification_target": "S",
+          "correct": 410,
+          "observations": 30000,
+          "mean_population_accuracy": 0.013666666666666667,
+          "p25": 0.01,
+          "median": 0.013333333333333334,
+          "p75": 0.016666666666666666
+        },
+        {
+          "method": "cell_cycle_classifier",
+          "sorted_phase": "G2",
+          "classification_target": "non-S",
+          "correct": 30000,
+          "observations": 30000,
+          "mean_population_accuracy": 1.0,
+          "p25": 1.0,
+          "median": 1.0,
+          "p75": 1.0
+        },
+        {
+          "method": "mmapd",
+          "sorted_phase": "G1",
+          "classification_target": "non-S",
+          "correct": 29749,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9916333333333334,
+          "p25": 0.99,
+          "median": 0.9933333333333333,
+          "p75": 0.9933333333333333
+        },
+        {
+          "method": "mmapd",
+          "sorted_phase": "earlyS",
+          "classification_target": "S",
+          "correct": 6019,
+          "observations": 30000,
+          "mean_population_accuracy": 0.20063333333333333,
+          "p25": 0.19,
+          "median": 0.2,
+          "p75": 0.21
+        },
+        {
+          "method": "mmapd",
+          "sorted_phase": "midS",
+          "classification_target": "S",
+          "correct": 19587,
+          "observations": 30000,
+          "mean_population_accuracy": 0.6529,
+          "p25": 0.6366666666666667,
+          "median": 0.65,
+          "p75": 0.6708333333333334
+        },
+        {
+          "method": "mmapd",
+          "sorted_phase": "lateS",
+          "classification_target": "S",
+          "correct": 3891,
+          "observations": 30000,
+          "mean_population_accuracy": 0.1297,
+          "p25": 0.12,
+          "median": 0.13,
+          "p75": 0.14
+        },
+        {
+          "method": "mmapd",
+          "sorted_phase": "G2",
+          "classification_target": "non-S",
+          "correct": 28842,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9614,
+          "p25": 0.9566666666666667,
+          "median": 0.9633333333333334,
+          "p75": 0.9666666666666667
+        },
+        {
+          "method": "rtmmapd",
+          "sorted_phase": "G1",
+          "classification_target": "non-S",
+          "correct": 29603,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9867666666666667,
+          "p25": 0.9833333333333333,
+          "median": 0.9866666666666667,
+          "p75": 0.99
+        },
+        {
+          "method": "rtmmapd",
+          "sorted_phase": "earlyS",
+          "classification_target": "S",
+          "correct": 11612,
+          "observations": 30000,
+          "mean_population_accuracy": 0.38706666666666667,
+          "p25": 0.37,
+          "median": 0.38333333333333336,
+          "p75": 0.4066666666666667
+        },
+        {
+          "method": "rtmmapd",
+          "sorted_phase": "midS",
+          "classification_target": "S",
+          "correct": 26858,
+          "observations": 30000,
+          "mean_population_accuracy": 0.8952666666666667,
+          "p25": 0.8866666666666667,
+          "median": 0.8966666666666666,
+          "p75": 0.9066666666666666
+        },
+        {
+          "method": "rtmmapd",
+          "sorted_phase": "lateS",
+          "classification_target": "S",
+          "correct": 11164,
+          "observations": 30000,
+          "mean_population_accuracy": 0.3721333333333333,
+          "p25": 0.36,
+          "median": 0.37333333333333335,
+          "p75": 0.38666666666666666
+        },
+        {
+          "method": "rtmmapd",
+          "sorted_phase": "G2",
+          "classification_target": "non-S",
+          "correct": 28631,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9543666666666667,
+          "p25": 0.95,
+          "median": 0.9550000000000001,
+          "p75": 0.96
+        }
+      ]
+    },
+    "tetraploid": {
+      "file": "tetraploid_identification_exp.tsv.gz",
+      "sha256": "1f66c23fae0ee50dc5b791ac785922027cb093619cd14e15bb0713f30f12d333",
+      "unique_sorted_cells": 3087,
+      "resampling_populations": 100,
+      "populations_by_number_of_cells": {
+        "1500": 100
+      },
+      "method_observations": 600000,
+      "results": [
+        {
+          "method": "sprinter",
+          "sorted_phase": "G1",
+          "classification_target": "non-S",
+          "correct": 29941,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9980333333333333,
+          "p25": 0.9966666666666667,
+          "median": 0.9966666666666667,
+          "p75": 1.0
+        },
+        {
+          "method": "sprinter",
+          "sorted_phase": "earlyS",
+          "classification_target": "S",
+          "correct": 3702,
+          "observations": 30000,
+          "mean_population_accuracy": 0.1234,
+          "p25": 0.11333333333333333,
+          "median": 0.12333333333333334,
+          "p75": 0.13333333333333333
+        },
+        {
+          "method": "sprinter",
+          "sorted_phase": "midS",
+          "classification_target": "S",
+          "correct": 30000,
+          "observations": 30000,
+          "mean_population_accuracy": 1.0,
+          "p25": 1.0,
+          "median": 1.0,
+          "p75": 1.0
+        },
+        {
+          "method": "sprinter",
+          "sorted_phase": "lateS",
+          "classification_target": "S",
+          "correct": 29538,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9846,
+          "p25": 0.9833333333333333,
+          "median": 0.9833333333333333,
+          "p75": 0.9866666666666667
+        },
+        {
+          "method": "sprinter",
+          "sorted_phase": "G2",
+          "classification_target": "non-S",
+          "correct": 29893,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9964333333333333,
+          "p25": 0.9933333333333333,
+          "median": 0.9966666666666667,
+          "p75": 0.9966666666666667
+        },
+        {
+          "method": "cell_cycle_classifier",
+          "sorted_phase": "G1",
+          "classification_target": "non-S",
+          "correct": 30000,
+          "observations": 30000,
+          "mean_population_accuracy": 1.0,
+          "p25": 1.0,
+          "median": 1.0,
+          "p75": 1.0
+        },
+        {
+          "method": "cell_cycle_classifier",
+          "sorted_phase": "earlyS",
+          "classification_target": "S",
+          "correct": 0,
+          "observations": 30000,
+          "mean_population_accuracy": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0
+        },
+        {
+          "method": "cell_cycle_classifier",
+          "sorted_phase": "midS",
+          "classification_target": "S",
+          "correct": 27198,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9066,
+          "p25": 0.9,
+          "median": 0.9066666666666666,
+          "p75": 0.9133333333333333
+        },
+        {
+          "method": "cell_cycle_classifier",
+          "sorted_phase": "lateS",
+          "classification_target": "S",
+          "correct": 2400,
+          "observations": 30000,
+          "mean_population_accuracy": 0.08,
+          "p25": 0.07333333333333333,
+          "median": 0.08,
+          "p75": 0.08666666666666667
+        },
+        {
+          "method": "cell_cycle_classifier",
+          "sorted_phase": "G2",
+          "classification_target": "non-S",
+          "correct": 30000,
+          "observations": 30000,
+          "mean_population_accuracy": 1.0,
+          "p25": 1.0,
+          "median": 1.0,
+          "p75": 1.0
+        },
+        {
+          "method": "mmapd",
+          "sorted_phase": "G1",
+          "classification_target": "non-S",
+          "correct": 29999,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9999666666666667,
+          "p25": 1.0,
+          "median": 1.0,
+          "p75": 1.0
+        },
+        {
+          "method": "mmapd",
+          "sorted_phase": "earlyS",
+          "classification_target": "S",
+          "correct": 729,
+          "observations": 30000,
+          "mean_population_accuracy": 0.024300000000000002,
+          "p25": 0.02,
+          "median": 0.023333333333333334,
+          "p75": 0.0275
+        },
+        {
+          "method": "mmapd",
+          "sorted_phase": "midS",
+          "classification_target": "S",
+          "correct": 12575,
+          "observations": 30000,
+          "mean_population_accuracy": 0.4191666666666667,
+          "p25": 0.4,
+          "median": 0.42,
+          "p75": 0.4341666666666667
+        },
+        {
+          "method": "mmapd",
+          "sorted_phase": "lateS",
+          "classification_target": "S",
+          "correct": 6900,
+          "observations": 30000,
+          "mean_population_accuracy": 0.23,
+          "p25": 0.21666666666666667,
+          "median": 0.23,
+          "p75": 0.24333333333333335
+        },
+        {
+          "method": "mmapd",
+          "sorted_phase": "G2",
+          "classification_target": "non-S",
+          "correct": 26781,
+          "observations": 30000,
+          "mean_population_accuracy": 0.8927,
+          "p25": 0.8833333333333333,
+          "median": 0.8933333333333333,
+          "p75": 0.9
+        },
+        {
+          "method": "rtmmapd",
+          "sorted_phase": "G1",
+          "classification_target": "non-S",
+          "correct": 29785,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9928333333333333,
+          "p25": 0.99,
+          "median": 0.9933333333333333,
+          "p75": 0.9933333333333333
+        },
+        {
+          "method": "rtmmapd",
+          "sorted_phase": "earlyS",
+          "classification_target": "S",
+          "correct": 941,
+          "observations": 30000,
+          "mean_population_accuracy": 0.03136666666666667,
+          "p25": 0.02666666666666667,
+          "median": 0.03333333333333333,
+          "p75": 0.03666666666666667
+        },
+        {
+          "method": "rtmmapd",
+          "sorted_phase": "midS",
+          "classification_target": "S",
+          "correct": 25185,
+          "observations": 30000,
+          "mean_population_accuracy": 0.8395,
+          "p25": 0.83,
+          "median": 0.84,
+          "p75": 0.85
+        },
+        {
+          "method": "rtmmapd",
+          "sorted_phase": "lateS",
+          "classification_target": "S",
+          "correct": 11103,
+          "observations": 30000,
+          "mean_population_accuracy": 0.3701,
+          "p25": 0.35333333333333333,
+          "median": 0.37,
+          "p75": 0.3841666666666667
+        },
+        {
+          "method": "rtmmapd",
+          "sorted_phase": "G2",
+          "classification_target": "non-S",
+          "correct": 27084,
+          "observations": 30000,
+          "mean_population_accuracy": 0.9028,
+          "p25": 0.8966666666666666,
+          "median": 0.9016666666666666,
+          "p75": 0.91
+        }
+      ]
+    }
+  }
+}
