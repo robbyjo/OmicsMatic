@@ -1,0 +1,71 @@
+{
+  "jar_sha256": "cbe6ca7d1541eecdb55c232f7c90e2228e308c2f79f644f80020ab927afd28aa",
+  "versions": {
+    "r_version": "4.6.2",
+    "Rphenograph": "0.99.1",
+    "RANN": "2.6.2",
+    "igraph": "2.3.1",
+    "Rcpp": "1.1.1.1.1",
+    "ggplot2": "4.0.3"
+  },
+  "source_commit": "0298487f0ee13aac55eb77d19992f6bd878ba2fc",
+  "cases": {
+    "iris": {
+      "cells": 149,
+      "features": 4,
+      "graph_vertices": 149,
+      "omitted_cells": 0,
+      "graph_edges": 6705,
+      "repeated_edges": 2768,
+      "self_loops": 0,
+      "neighbor_ranks_compared": 6705,
+      "communities": 3,
+      "modularity": 0.5636626184989475,
+      "k": 45,
+      "seed": 1,
+      "tables": "full"
+    },
+    "ties": {
+      "cells": 100,
+      "features": 5,
+      "graph_vertices": 55,
+      "omitted_cells": 45,
+      "graph_edges": 67,
+      "repeated_edges": 19,
+      "self_loops": 2,
+      "neighbor_ranks_compared": 200,
+      "communities": 18,
+      "modularity": 0.8163265306122459,
+      "k": 2,
+      "seed": 17,
+      "tables": "full"
+    },
+    "compact": {
+      "cells": 100,
+      "features": 5,
+      "graph_vertices": 100,
+      "omitted_cells": 0,
+      "graph_edges": 558,
+      "repeated_edges": 181,
+      "self_loops": 4,
+      "neighbor_ranks_compared": 0,
+      "communities": 8,
+      "modularity": 0.7188505056640753,
+      "k": 6,
+      "seed": 99,
+      "tables": "membership"
+    }
+  },
+  "comparison": "All graph endpoints, weights, cluster labels, modularity and full-profile neighbor ranks checked by direct upstream execution.",
+  "negative_controls": {
+    "missing-input": 3,
+    "missing-rscript": 3,
+    "missing-library": 3,
+    "too-many-neighbors": 2,
+    "empty-graph": 2,
+    "upstream-k-one": 2,
+    "duplicate-cell": 2,
+    "nonfinite": 2,
+    "ragged-input": 2
+  }
+}
