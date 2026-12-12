@@ -4,6 +4,8 @@ HPRep compares protein-anchored chromatin contacts measured by HiChIP or PLAC-se
 
 Use a locally authorized copy of the authors' unmodified revision `e4182f2cd828cfba46c9587a3894f752fafbfa82`. Its repository provides example commands and datasets and has no declared software license. OmicsMatic ships an independent process launcher and checks the two script fingerprints. Each analysis requires a fresh output directory. [Original scoring script](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/bin/HPRep/HPRep.R) [Original normalization script](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/bin/HPRep/normalize_bins.R)
 
+For an anchor list from peak coordinates, the native `hprep anchors` command exports the table consumed by both scoring engines. [Peak input and endpoint rules](ANCHORS.md)
+
 ## Normalize each sample
 
 ```sh

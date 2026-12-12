@@ -22,7 +22,8 @@ STATUS = "native-subset-validated"
 ROLE = ("The authors used HPRep to assess concordance among biological replicates of H3K4me3 PLAC-seq libraries "
         "from four developing human cortex cell types. They compared libraries after sampling roughly ten million usable "
         "reads per sample. Extended Data Fig. 1f shows their 12-library correlation heatmap.")
-ACTION = ("Supply normalized contacts and one anchor list per library. For trained Java or original scoring, "
+ACTION = ("Supply normalized contacts and one anchor list per library. Use hprep anchors to generate the list from a "
+          "peak BED with matching autosomes and resolution. For trained Java or original scoring, "
           "record the chromosome 1 calibration pair and seed. Original normalization requires the specified HPRep R "
           "source and compatible statistical packages. If the positive-Poisson fit fails with VGAM 1.1-14, use the verified R 3.6.3 / VGAM 1.1-3 environment. For SKIP3 restore the named input or runtime. For FAIL2 inspect "
           "the model or chromosome diagnostic, correct the cause and retry in a fresh output directory.")
@@ -57,7 +58,9 @@ def handover(before, summary):
 
 def transition(commit):
     from hprep_evidence import verify_evidence
-    before = {p: raw_git(BASE,p) for p in [*META,SUMS,HANDOVER,previous.REGISTRY]}
+    before = {p: raw_git(BASE,p) for p in [*META,SUMS,previous.REGISTRY]}
+    # The handover reports measured HPRep milestones between the two catalog admissions.
+    before[HANDOVER] = raw_git(commit, HANDOVER)
     papers, tools, summary, ledger, providers = (json.loads(before[p]) for p in (*META[:3],META[7],previous.REGISTRY))
     require(validate(papers,tools,summary,ledger,providers) == previous.totals(), "Previous coverage changed")
     verify_fixed_cohort(ROOT, ROOT / DATA, papers)

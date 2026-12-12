@@ -4,7 +4,7 @@ HPRep measures how similarly two HiChIP or PLAC-seq libraries capture contacts a
 
 ## Run HPRep
 
-1. Run the existing `maps prepare` or `maps prepare-original` operation on each library’s long and short FEATHER contacts, genome build covariates and peak BED. The project’s original MAPS splitter and HPRep’s stage-one splitter are byte-identical. Generate the scored anchor list from the same peak BED with the original `find_anchor_bins.R` helper. Each chromosome needs separate AND and XOR tables. In the AND class both bins overlap anchors. In the XOR class one bin does.
+1. Run the existing `maps prepare` or `maps prepare-original` operation on each library’s long and short FEATHER contacts, genome build covariates and peak BED. The project’s original MAPS splitter and HPRep’s stage-one splitter are byte-identical. Use `hprep anchors` to generate the scored anchor list from the same peak BED. Each chromosome needs separate AND and XOR tables. In the AND class both bins overlap anchors. In the XOR class one bin does.
 2. Normalize each library using the original positive-Poisson model or the explicitly requested negative-binomial model. Supply the original R script and its required packages. Inspect the fitted counts and diagnostics before scoring.
 3. Create a tab-separated manifest with columns `sample`, `normalized` and `anchors`. Each row describes one library. Relative paths resolve from the manifest directory.
 4. Run Java scoring with a documented fixed smoothing width, or train the width on chromosome 1 using two named libraries and a seed. Compare each pair within each chromosome. [Scoring inputs, examples and output columns](NATIVE.md)
@@ -13,7 +13,8 @@ HPRep measures how similarly two HiChIP or PLAC-seq libraries capture contacts a
 java -jar omicsmatic.jar maps prepare --dataset library_A --bin-size 10000 --autosomes 22 \
   --range 1000000 --peaks peaks.bed --features genome-features.txt \
   --long-dir long-contacts --short-dir short-contacts --out library-regression-tables
-Rscript /path/to/HPRep/bin/HPRep/find_anchor_bins.R peaks.bed 10000 22 library_A.anchors
+java -jar omicsmatic.jar hprep anchors --peaks peaks.bed --resolution 10000 \
+  --chromosomes 22 --out anchors-A
 
 java -jar omicsmatic.jar hprep original-normalize --reg-dir library-regression-tables \
   --sample library_A.10k --script /path/to/HPRep/bin/HPRep/normalize_bins.R \
@@ -25,8 +26,8 @@ Repeat the preparation, anchor export and normalization for `library_B`, using i
 
 ```tsv
 sample	normalized	anchors
-library_A	normalized-A/normalized.txt	library_A.anchors.txt
-library_B	normalized-B/normalized.txt	library_B.anchors.txt
+library_A	normalized-A/normalized.txt	anchors-A/anchors.txt
+library_B	normalized-B/normalized.txt	anchors-B/anchors.txt
 ```
 
 ```sh
@@ -39,7 +40,7 @@ java -jar omicsmatic.jar hprep original --samples samples.tsv --resolution 10000
   --seed 12345 --script /path/to/HPRep/bin/HPRep/HPRep.R --out original-scores
 ```
 
-Use the dataset suffix in the generated regression-table names, and put `library_A.anchors.txt` in the anchors column of the manifest. Supply a chromosome-matched peak set. The original R helper includes the bin containing each interval endpoint and can fail if a requested autosome has no peak crossing a bin boundary. [MAPS input columns and file names](../maps/WORKFLOW.md) · [Verified original stage-one source](PREPARATION-SOURCE.json)
+Use the dataset suffix from the generated regression-table names. For each library, set the manifest’s anchors column to its generated `anchors.txt`. The HPRep helper includes the bin containing each peak endpoint. A peak ending exactly at coordinate 10,000 therefore includes the bin starting at 10,000. Each requested autosome needs at least one peak that crosses a bin boundary. [Anchor preparation and input diagnostics](ANCHORS.md) [MAPS input columns and file names](../maps/WORKFLOW.md) · [Verified original stage-one source](PREPARATION-SOURCE.json)
 
 The seed, tuning pair and bin width above are example settings. The upstream authors recommend a pair from different biological conditions for tuning when available. Within each distance stratum HPRep drops entries where both samples are zero. The final score is a weighted average across strata. Java writes the actual trials used to choose the smoothing width, so runs with different tuning settings can be compared. [Original manual](https://github.com/yunliUNC/HPRep/tree/e4182f2cd828cfba46c9587a3894f752fafbfa82)
 

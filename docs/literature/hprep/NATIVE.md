@@ -4,6 +4,8 @@ The developing human cortex study used HPRep to compare H3K4me3 PLAC-seq biologi
 
 ## Score a set of libraries
 
+Generate each library’s anchor list with `hprep anchors` from its peak BED, or supply an existing compatible anchor file. [Anchor preparation](ANCHORS.md)
+
 Prepare a tab-separated manifest with the exact header below. Each path may be absolute or relative to the manifest directory. The sample names also set the order in the wide result. Input files with a `.gz` extension are decompressed on read. Tabs or spaces can separate columns inside HPRep’s normalized and anchor files.
 
 ```text
@@ -54,7 +56,9 @@ The four-library example distributed with HPRep covers two mouse embryonic stem 
 
 A separate three-library control used original stage-2 normalized counts. All three chromosome scores matched within 5.0 × 10⁻¹⁶. The eight tested widths had matching mean scores within 4.45 × 10⁻¹⁶ and both implementations selected six bins. Eighteen fixed-width comparisons against the original R functions cover clipped smoothing, reversed and duplicated contacts, anchor union, negative correlations, joint zeros and constant strata. [Validation receipt](NATIVE-VALIDATION.json)
 
-The private human result archive preserves the complete per-distance and tuning tables for the observed-depth chromosome subset and the depth-matched whole-genome reconstruction. Every archived table was read back at full length and checked by SHA-256. [Recovery verification](NATIVE-STUDY-ARCHIVE.json)
+The private human result archive preserves the complete per-distance and tuning tables for the observed-depth chromosome subset and the depth-matched whole-genome reconstruction. Every archived table was read back at full length and checked by SHA-256. [Stratum and tuning archive](NATIVE-STUDY-ARCHIVE.json)
+
+The native long and wide chromosome scores are retained in a second private archive. Both long tables match the precise input digests used for the figure comparison. [Score-table recovery verification](NATIVE-STUDY-SCORES-ARCHIVE.json)
 
 The observed-depth human chromosome 21 comparison used the smoothing width of six selected independently by the original program on chromosome 1. All 66 library-pair scores matched the direct original functions within 2.00 × 10⁻¹⁵. For IJ351 and IJ356, all 200 distance-stratum counts matched, with a maximum Pearson correlation difference of 1.67 × 10⁻¹⁵. [Measured reference comparisons](NATIVE-VALIDATION.json)
 

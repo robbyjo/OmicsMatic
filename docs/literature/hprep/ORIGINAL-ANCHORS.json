@@ -1,0 +1,217 @@
+{
+  "status": "passed",
+  "scope": "Four constructed BED3 controls, independently executed with the original find_anchor_bins.R entry point.",
+  "source": {
+    "url": "https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/bin/HPRep/find_anchor_bins.R",
+    "sha256": "77eb74de0a8a864a44726f31000c0125cc569fcc2efad07511aa1a5a5238ff62",
+    "r_version": "3.6.3"
+  },
+  "resolution_bp": 5000,
+  "autosomes": 2,
+  "input_format": "Headerless TSV, LF, newline after last row.",
+  "examples": {
+    "mixed": {
+      "input_bed3": [
+        [
+          "chr2",
+          "12001",
+          "15000"
+        ],
+        [
+          "chr1",
+          "14800",
+          "20500"
+        ],
+        [
+          "chrX",
+          "1000",
+          "28000"
+        ],
+        [
+          "chr2",
+          "400",
+          "4999"
+        ],
+        [
+          "chr1",
+          "5001",
+          "9999"
+        ],
+        [
+          "chr1",
+          "14800",
+          "20500"
+        ],
+        [
+          "chr2",
+          "33000",
+          "40500"
+        ],
+        [
+          "chr1",
+          "19999",
+          "25000"
+        ],
+        [
+          "chr2",
+          "18001",
+          "18999"
+        ],
+        [
+          "chr1",
+          "30800",
+          "30900"
+        ],
+        [
+          "chr2",
+          "34000",
+          "36001"
+        ]
+      ],
+      "input_sha256": "88b75c54e7a09c22c68d85d74ad9affeb8565cae9de025a8deefa218916ac298",
+      "input_rows": 11,
+      "unique_in_scope_intervals": 9,
+      "within_bin": 4,
+      "across_bins": 5,
+      "upstream_exit": 0,
+      "product_present": true,
+      "output_sha256": "6e0c44f08a71d3e77f69bd826938dad015568393f3b37f8eaea3728b6d1c5c02",
+      "output_bytes": 212,
+      "output_header": [
+        "chr",
+        "start",
+        "end"
+      ],
+      "unique_bins": 12,
+      "ordered_bin_starts": {
+        "chr1": [
+          5000,
+          10000,
+          15000,
+          20000,
+          25000,
+          30000
+        ],
+        "chr2": [
+          0,
+          10000,
+          15000,
+          30000,
+          35000,
+          40000
+        ]
+      }
+    },
+    "autosome_with_only_within_bin_peaks": {
+      "input_bed3": [
+        [
+          "chr2",
+          "800",
+          "900"
+        ],
+        [
+          "chr1",
+          "300",
+          "6001"
+        ],
+        [
+          "chr2",
+          "14200",
+          "14500"
+        ],
+        [
+          "chrX",
+          "500",
+          "6000"
+        ]
+      ],
+      "input_sha256": "30b60fca27cade583f709cacf388f84a4959dc3224d6913b3c381b527c37ca7f",
+      "input_rows": 4,
+      "unique_in_scope_intervals": 3,
+      "within_bin": 2,
+      "across_bins": 1,
+      "upstream_exit": 1,
+      "product_present": false,
+      "source_function": "seq.default",
+      "error": "'from' must be a finite number"
+    },
+    "coordinates_above_32_bit": {
+      "input_bed3": [
+        [
+          "chr1",
+          "2999999999",
+          "3000000000"
+        ]
+      ],
+      "input_sha256": "c4fb09d24d271e8259b96a4dea1123a756255c8cf3d04c8911fa2df655c345ef",
+      "input_rows": 1,
+      "autosomes": 1,
+      "resolution_bp": 5000,
+      "unique_in_scope_intervals": 1,
+      "within_bin": 0,
+      "across_bins": 1,
+      "upstream_exit": 0,
+      "product_present": true,
+      "output_sha256": "10e84c1d7713b43119d212c340e7545a96635a461fdfe14a83430e0860cc1c67",
+      "output_bytes": 68,
+      "output_header": [
+        "chr",
+        "start",
+        "end"
+      ],
+      "unique_bins": 2,
+      "output_rows": [
+        [
+          "chr1",
+          "2999995000",
+          "3000000000"
+        ],
+        [
+          "chr1",
+          "3000000000",
+          "3000005000"
+        ]
+      ]
+    },
+    "exact_endpoints_near_double_integer_ceiling": {
+      "input_bed3": [
+        [
+          "chr1",
+          "9007199254740988",
+          "9007199254740989"
+        ]
+      ],
+      "input_sha256": "1fcb679d7d702decd3f311b0f12ef3f1ae3dc92c24b77ebb35d8113f175533ce",
+      "input_rows": 1,
+      "autosomes": 1,
+      "resolution_bp": 1,
+      "unique_in_scope_intervals": 1,
+      "within_bin": 0,
+      "across_bins": 1,
+      "upstream_exit": 0,
+      "product_present": true,
+      "output_sha256": "d6cd28cf194c1b563c28b2dca0eb1f8aea12da1f0aaf88f1d91027b4c6d91db5",
+      "output_bytes": 53,
+      "output_header": [
+        "chr",
+        "start",
+        "end"
+      ],
+      "unique_bins": 1,
+      "output_rows": [
+        [
+          "chr1",
+          "9007199254740988",
+          "9007199254740989"
+        ]
+      ],
+      "base_r_probe": {
+        "parsed_end_minus_start": 1,
+        "end_equals_start": false,
+        "seq_from_to_by_one_length": 1,
+        "seq_first": "9007199254740988"
+      },
+      "interpretation": "The pinned R runtime retained distinct endpoints when reading the BED. Its seq.default returned the starting position alone for this small relative span, before TSV formatting."
+    }
+  }
+}

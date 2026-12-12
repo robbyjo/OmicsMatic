@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "new_jar_sha256": "01d608c80fd533b485bd9e1d74349c38401b97bf6a92c12802fb25dea5d1a601",
+  "new_jar_bytes": 256675206,
+  "old_score_jar_sha256": "97f86c4de414df9bbf68f5b88ba2cc744418c59d0e8f45384961a69078d4c3a2",
+  "class_and_resource_entries_compared": 29902,
+  "unchanged_score_normalization_and_tuning_class_files": 14,
+  "changed_entries": [
+    "org/jlinalg/cli/HpRepCli.class"
+  ],
+  "added_entries": [
+    "org/jlinalg/cli/HpRepAnchors$Span.class",
+    "org/jlinalg/cli/HpRepAnchors.class"
+  ],
+  "removed_entries": [],
+  "junit_counts": {
+    "org.jlinalg.cli.HpRepAnchorsTest": 7,
+    "org.jlinalg.cli.HpRepNativeTest": 6,
+    "org.jlinalg.cli.HpRepTuningTest": 2
+  },
+  "smoke_expected_anchor_bins": 4,
+  "smoke_output_sha256": "e0357415b1ef2096ded4289ba8347f548507a38e5b317867caf5fe1c51c7712b",
+  "missing_endpoint_code": 3,
+  "no_crossing_region_code": 2,
+  "wide_3gb_output_sha256": "2375e5cb0a3ba012be69f865069a1cbcdee9a372220606473067f54a50c01750",
+  "r_near_equality_output_sha256": "d6cd28cf194c1b563c28b2dca0eb1f8aea12da1f0aaf88f1d91027b4c6d91db5",
+  "r_step_limit_exit": 2,
+  "validation_environment": "Windows, OpenJDK 21, local offline Gradle regression and packaged CLI checks",
+  "normal_control_exit": 0,
+  "wide_control_exit": 0,
+  "public_cli": "hprep anchors --peaks PEAKS.bed[.gz] --resolution BP --chromosomes N --out NEW_DIR",
+  "windows_packaged_controls": {
+    "ordinary": {
+      "resolution_bp": 10,
+      "autosomes": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "input_present": true,
+      "bed_rows": [
+        "chr1\t13\t20",
+        "chr1\t0\t10",
+        "chr1\t0\t10",
+        "chr1\t40\t41",
+        "chrX\t0\t10"
+      ],
+      "bed_sha256": "3df6e646201bc1cc590a820acc73dc722b753e1ad2169a3c8750f1258ec6b7c3",
+      "output_present": true,
+      "output_rows": [
+        "chr1\t0\t10",
+        "chr1\t10\t20",
+        "chr1\t20\t30",
+        "chr1\t40\t50"
+      ],
+      "output_sha256": "e0357415b1ef2096ded4289ba8347f548507a38e5b317867caf5fe1c51c7712b"
+    },
+    "missing_peaks": {
+      "resolution_bp": 10,
+      "autosomes": 1,
+      "status": "skipped",
+      "exit_code": 3,
+      "input_present": false,
+      "output_present": false
+    },
+    "no_cross_bin_peak": {
+      "resolution_bp": 10,
+      "autosomes": 1,
+      "status": "failed",
+      "exit_code": 2,
+      "input_present": true,
+      "bed_rows": [
+        "chr1 10 15"
+      ],
+      "bed_sha256": "0b46e9f1f66f3c2c5eb85d6f31861deeccbd05c1cd2c07fd9d4dddd13dbfeeff",
+      "output_present": false
+    },
+    "wide_3gb": {
+      "resolution_bp": 10,
+      "autosomes": 1,
+      "status": "completed-with-warnings",
+      "exit_code": 0,
+      "input_present": true,
+      "bed_rows": [
+        "chr1 2999999999 3000000000"
+      ],
+      "bed_sha256": "838334843a70199bb16cd0f521cabd6878550a89c87a544a4eeb2028bcdfc672",
+      "output_present": true,
+      "output_rows": [
+        "chr1\t2999999990\t3000000000",
+        "chr1\t3000000000\t3000000010"
+      ],
+      "output_sha256": "2375e5cb0a3ba012be69f865069a1cbcdee9a372220606473067f54a50c01750"
+    },
+    "near_equal_double": {
+      "resolution_bp": 1,
+      "autosomes": 1,
+      "status": "completed-with-warnings",
+      "exit_code": 0,
+      "input_present": true,
+      "bed_rows": [
+        "chr1 9007199254740988 9007199254740989"
+      ],
+      "bed_sha256": "e4c607f01d87a2fd4eda7bce876d73a520a6e808efeac4b4e882053c834bc56a",
+      "output_present": true,
+      "output_rows": [
+        "chr1\t9007199254740988\t9007199254740989"
+      ],
+      "output_sha256": "d6cd28cf194c1b563c28b2dca0eb1f8aea12da1f0aaf88f1d91027b4c6d91db5"
+    },
+    "r_sequence_limit": {
+      "resolution_bp": 1,
+      "autosomes": 1,
+      "status": "failed",
+      "exit_code": 2,
+      "input_present": true,
+      "bed_rows": [
+        "chr1 0 2147483648"
+      ],
+      "bed_sha256": "f058da00b2ccea6fab21663fbe82bdfad9eb211c5be2542df76cf0543e24e914",
+      "output_present": false
+    }
+  },
+  "scope": "The listed Windows inputs were designed for this package. Independent original R boundary and study validations use their own inputs.",
+  "source_sha256": {
+    "HpRepAnchors.java": "bb1a0b36202ea13e951fac730458db5a1d241b7cc18233d96b48219f0fee2e98",
+    "HpRepCli.java": "3600629506ab001c215d53699c4ee5a5ef206741893bfe55e419d5baad2e20b7",
+    "HpRepAnchorsTest.java": "beeb5f97624a9bfb8e497af20954007a7ab90448690451f31614faf121a460ec"
+  }
+}

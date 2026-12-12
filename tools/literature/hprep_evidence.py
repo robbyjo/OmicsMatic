@@ -47,6 +47,23 @@ def verify_evidence(commit):
             and all(all(s[k]==0 for k in ("failures","errors","skipped")) for s in local["tests"])
             and hashes["src/test/resources/hprep/tuning-original.tsv"]==local["r_controls_sha256"],
             "Missing packaged controls or changed tuning fixture")
+    anchors = read("ANCHOR-VALIDATION")
+    anchor_package = read("ANCHOR-PACKAGE")
+    anchor_study = anchors["study_replay"]
+    anchor_coords = anchor_study["coordinate_comparison"]
+    anchor_tables = anchor_study["scoring_tables_with_identical_bytes"]
+    require(anchors["status"] == "PASS" and anchor_study["source_reference_jar_sha256"] == jar
+            and anchors["anchor_jar_sha256"] == anchor_study["jar_sha256"]
+            and anchor_package["new_jar_sha256"] == anchors["anchor_jar_sha256"]
+            and anchor_package["old_score_jar_sha256"] == jar
+            and anchor_package["changed_entries"] == ["org/jlinalg/cli/HpRepCli.class"]
+            and sum(anchor_package["junit_counts"].values()) == 15
+            and anchor_coords["native_bytes_identical_to_original"] and anchor_coords["anchor_bins"] == 31045
+            and [anchor_tables[k]["data_rows"] for k in ("scores.tsv", "strata.tsv", "tuning.tsv", "results.tsv")]
+                == [1452, 290400, 80, 66]
+            and anchors["public_original_controls_sha256"] == hashes[DOC + "ORIGINAL-ANCHORS.json"]
+            and anchors["verifier_sha256"] == hashes[CODE + "check_anchor_bins.py"],
+            "Native anchor preparation or the end-to-end study score comparison is incomplete")
     official = read("PUBLISHED-BENCHMARK")
     require(official["jar_sha256"]==jar and official["upstream_commit"]==ORIGINAL
             and official["compared_scc"]==114 and official["h"]==7
@@ -147,5 +164,6 @@ def verify_evidence(commit):
                  methods=dict(index=paper["methods_paragraph_index"],sha256=paper["methods_sha256"],
                               section="Methods / PLAC-seq library creation and analysis"))
     return dict(scientific_commit=commit,jar_sha256=jar,article=article,files_sha256=hashes,
-                qualified_scope=detail["qualified_scope"],summary=detail["summary"],native_commands=["hprep score"],
+                qualified_scope=detail["qualified_scope"],summary=detail["summary"],
+                anchor_jar_sha256=anchors["anchor_jar_sha256"], native_commands=["hprep anchors","hprep score"],
                 upstream_commands=["hprep original-normalize","hprep original"],full_study_workflows_reproduced=False)
