@@ -1,3 +1,17 @@
+# PyWGCNA expression-network analysis
+
+250 papers · 615 distinct tool names · 444 validated families (184 native, 260 upstream) · 3,079 article-text uses plus 14 released-code uses · 3,093 documented observations · 135 missing article-text labels.
+
+A balanced reconstruction from six P062 discovery mice retained 768 nuclei and 512 genes. Direct and packaged PyWGCNA 2.2.1 returned identical gene assignments and 1,536 eigengene values. Java matched the two 512-by-512 source adjacency and topological-overlap matrices. P157 reports PyWGCNA 1.20.3 for separate blood mRNA and plasma protein networks. Historical reconstruction of the published networks remains unverified.
+
+**Warnings and required actions**
+
+Supply an observations-by-genes expression matrix. For original module discovery, use a Python environment with PyWGCNA 2.2.1. Exit 3 identifies a missing or mismatched dependency. For exit 2, inspect the recorded source exception or input error, correct the input or disclosed settings and retry in a new directory.
+
+[Command and comparison results](../../literature/pywgcna/README.md)
+
+---
+
 # pycisTarget motif enrichment in human developmental chromatin
 
 250 papers · 615 distinct tool names · 443 validated families (184 native, 259 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 136 missing article-text labels.
@@ -4481,6 +4495,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | PRS-CSx | 2 | upstream-adapter-validated | Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination. |
 | pyBigWig | 2 | native-subset-validated | Native indexed BigWig means with raw and zoom access, full-width sliding windows and unstranded LaDDR v1.0.0 depth-scaled coverage. |
 | pycisTopic | 2 | upstream-adapter-validated | Fit candidate topic counts to a named sparse accessibility matrix with original pycisTopic 2.0a0 using MALLET or Ray/lda, inspect four model-selection statistics and export region and cell weights. Use native Java for Otsu, Yen, Li or top-rank binarization, or run original pycisTopic binarization and consensus peak calling with supplied peaks and genome references. |
+| PyWGCNA | 2 | upstream-adapter-validated | Java calculates fixed-power adjacency, connectivity and topological overlap. The tested upstream adapter runs original PyWGCNA 2.2.1 module discovery from a supplied expression matrix. This earns one upstream family credit for end-to-end module discovery. The native operations earn no additional family credit. |
 | RCTD | 2 | upstream-adapter-validated | Original spacexr 2.2.1 full-mode spatial cell-type weights and doublet-mode fitting, including classification, rejection and filtering. Accepts original RDS objects or labeled raw counts in TSV and Matrix Market formats. |
 | rMATS | 2 | upstream-adapter-validated | Original rMATS-Turbo 4.1.2 BAM counting and independent-group fits for five alternative-splicing event types, with native Java selection for JC and JCEC result sets. |
 | RSeQC | 2 | native-subset-validated | Native RNA alignment counts, library strandness inference and read-distribution QC independently compared with RSeQC 3.0.1 and 4.0.0. |
@@ -4697,7 +4712,6 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | py-monocle | 1 | missing | Separate Python implementation; original R/native Monocle controls do not establish py-monocle equivalence. |
 | PyArrow | 1 | missing | P250 declares 14.0.2 in MILTON development requirements; no specific analysis operation is established by that paragraph. No implementation credit. |
 | pycisTarget | 1 | upstream-adapter-validated | Java prepares named tissue-specific region sets, maps interval overlaps and computes differential motif enrichment for supplied effective foreground and background regions. A private pycisTarget 1.0a2 adapter runs original cisTarget and DEM. Qualification covers one donor’s independently reconstructed epithelial and mesenchymal Topic1, both with all regions and after promoter exclusion, plus complete interval mapping for all 42 reconstructed topics. |
-| PyWGCNA | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | qnorm | 1 | native-subset-validated | Native finite float64 column-wise rank-target normalization, default rank means or supplied sorted target, tied-rank averages and exact input/output order. 500actual original0.8.0cases/61403values, independent API/CLI/error/precision checks and20packaged runs. Explicit raw/estimated/continuous input units; raw integer text limited to2^53-1. No float32/int32 casting, ndarray axis0 transpose, pandas/incremental/multiprocessing, inverse-normal scoring, bitwise or downstream/full-paper parity. See QNORM_WORKFLOWS.md |
 | QUAST | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | RANN | 1 | native-subset-validated | Search for nearest neighbors of numeric coordinates and export ranked IDs, indices and physical distances. Build weighted undirected graphs from self-queries with explicit distance, self-edge and reciprocal-edge settings. |

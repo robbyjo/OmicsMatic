@@ -39788,17 +39788,47 @@
     "name": "PyWGCNA",
     "pattern": "(?<![A-Za-z0-9_])(?:PyWGCNA)(?![A-Za-z0-9_])",
     "role": "Python coexpression network analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No validated equivalent workflow identified in the current source inventory.",
-    "paper_count": 1,
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/PyWgcnaCli.java",
+    "coverage_note": "Java calculates fixed-power adjacency, connectivity and topological overlap. The tested upstream adapter runs original PyWGCNA 2.2.1 module discovery from a supplied expression matrix. This earns one upstream family credit for end-to-end module discovery. The native operations earn no additional family credit.",
+    "paper_count": 2,
     "papers": [
-      "P062"
+      "P062",
+      "P157"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No validated equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/PyWgcnaCli.java",
+    "implementation_scope": "Java calculates fixed-power adjacency, connectivity and topological overlap. The tested upstream adapter runs original PyWGCNA 2.2.1 module discovery from a supplied expression matrix. This earns one upstream family credit for end-to-end module discovery. The native operations earn no additional family credit.",
+    "validation_note": "Supply an observations-by-genes expression matrix. For original module discovery, use a Python environment with PyWGCNA 2.2.1. Exit 3 identifies a missing or mismatched dependency. For exit 2, inspect the recorded source exception or input error, correct the input or disclosed settings and retry in a new directory.",
+    "superseded_coverage_notes": [
+      "No validated equivalent workflow identified in the current source inventory."
+    ],
+    "native_commands": [
+      "pywgcna network"
+    ],
+    "upstream_commands": [
+      "pywgcna modules"
+    ],
+    "public_commands": [
+      "pywgcna network",
+      "pywgcna modules"
+    ],
+    "current_qualification": "docs/literature/pywgcna/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/pywgcna/README.md",
+    "source_roles_reviewed": 2,
+    "paper_role_coverage": {
+      "P062": "Used PyWGCNA 2.2.1 for coexpression-module discovery in excitatory hippocampal neurons from six mice. Extended Data Fig. 5c,d shows the discovery modules. The seven-month cortical validation used a separate cohort.",
+      "P157": "Reported PyWGCNA 1.20.3. The authors’ released script fits separate human blood mRNA and plasma protein networks on shared genes and compares their modules using Jaccard overlap."
+    },
+    "study_validation_note": "A balanced reconstruction from six P062 discovery mice retained 768 nuclei and 512 genes. Direct and packaged PyWGCNA 2.2.1 returned identical gene assignments and 1,536 eigengene values. Java matched the two 512-by-512 source adjacency and topological-overlap matrices. P157 reports PyWGCNA 1.20.3 for separate blood mRNA and plasma protein networks. Historical reconstruction of the published networks remains unverified.",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "sysvi",

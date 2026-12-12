@@ -3957,8 +3957,11 @@
       "doi": "10.1038/s41586-026-10964-z",
       "tool_id": "pywgcna",
       "evidence_paragraph_sha256": "fdf34b81ceb66604bbc42478f2d06eb90c29805d1215bf9ec6862d0afe7f7af9",
-      "use_summary": "Used PyWGCNA for coexpression-network analysis in the single-cell workflow.",
-      "implementation_scope_note": "Existing Java network methods do not establish PyWGCNA package equivalence."
+      "use_summary": "Used PyWGCNA 2.2.1 for coexpression-module discovery in excitatory hippocampal neurons from six mice. Extended Data Fig. 5c,d shows the discovery modules. The seven-month cortical validation used a separate cohort.",
+      "implementation_scope_note": "Java calculates fixed-power adjacency, connectivity and topological overlap. The tested upstream adapter runs original PyWGCNA 2.2.1 module discovery from a supplied expression matrix. This earns one upstream family credit for end-to-end module discovery. The native operations earn no additional family credit. Published discovery barcode labels and full historical module memberships are unavailable.",
+      "superseded_use_summary": "Used PyWGCNA for coexpression-network analysis in the single-cell workflow.",
+      "superseded_implementation_scope_note": "Existing Java network methods do not establish PyWGCNA package equivalence.",
+      "pywgcna_qualification": "docs/literature/pywgcna/CATALOG-SCOPE.json"
     },
     {
       "pmcid": "PMC13668712",
@@ -59739,6 +59742,15 @@
       "pmcid": "PMC7618714",
       "doi": "10.1038/s41586-025-09834-x",
       "reported_settings": "BFDR < 0.0025 (n=194 as reported); source attribution only."
+    },
+    {
+      "pmcid": "PMC11525184",
+      "doi": "10.1038/s41588-024-01896-3",
+      "tool_id": "pywgcna",
+      "evidence_paragraph_sha256": "0b0cc3122806c5d4f9a36985a6f22667adb18baa3db9827cf03f6a7476bedc98",
+      "use_summary": "Reported PyWGCNA 1.20.3. The authors’ released script fits separate human blood mRNA and plasma protein networks on shared genes and compares their modules using Jaccard overlap.",
+      "implementation_scope_note": "The verified source script fits separate RNA and protein networks. The module-discovery adapter is qualified against 2.2.1. A version-matched historical 1.20.3 replication is unverified.",
+      "pywgcna_qualification": "docs/literature/pywgcna/CATALOG-SCOPE.json"
     }
   ]
 }

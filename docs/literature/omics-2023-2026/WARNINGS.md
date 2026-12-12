@@ -1,3 +1,17 @@
+# PyWGCNA expression-network analysis
+
+250 papers · 615 distinct tool names · 444 validated families (184 native, 260 upstream) · 3,079 article-text uses plus 14 released-code uses · 3,093 documented observations · 135 missing article-text labels.
+
+A balanced reconstruction from six P062 discovery mice retained 768 nuclei and 512 genes. Direct and packaged PyWGCNA 2.2.1 returned identical gene assignments and 1,536 eigengene values. Java matched the two 512-by-512 source adjacency and topological-overlap matrices. P157 reports PyWGCNA 1.20.3 for separate blood mRNA and plasma protein networks. Historical reconstruction of the published networks remains unverified.
+
+**Warnings and required actions**
+
+Supply an observations-by-genes expression matrix. For original module discovery, use a Python environment with PyWGCNA 2.2.1. Exit 3 identifies a missing or mismatched dependency. For exit 2, inspect the recorded source exception or input error, correct the input or disclosed settings and retry in a new directory.
+
+[Command and comparison results](../../literature/pywgcna/README.md)
+
+---
+
 # pycisTarget motif enrichment in human developmental chromatin
 
 250 papers · 615 distinct tool names · 443 validated families (184 native, 259 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 136 missing article-text labels.

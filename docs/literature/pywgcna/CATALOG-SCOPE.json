@@ -1,0 +1,58 @@
+{
+  "scientific_commit": "8149889539afec41a90b255184fcf1e28156d1e8",
+  "qualified_scope": "Java calculates fixed-power adjacency, connectivity and topological overlap. The tested upstream adapter runs original PyWGCNA 2.2.1 module discovery from a supplied expression matrix. This earns one upstream family credit for end-to-end module discovery. The native operations earn no additional family credit.",
+  "summary": "A balanced reconstruction from six P062 discovery mice retained 768 nuclei and 512 genes. Direct and packaged PyWGCNA 2.2.1 returned identical gene assignments and 1,536 eigengene values. Java matched the two 512-by-512 source adjacency and topological-overlap matrices. P157 reports PyWGCNA 1.20.3 for separate blood mRNA and plasma protein networks. Historical reconstruction of the published networks remains unverified.",
+  "jar_sha256": "65442ad0c5cb468cc79900d92d7148a0b3c76168c2aa1d408616f2b32e2c9979",
+  "evidence_sha256": {
+    "docs/literature/pywgcna/PAPER-ROLES.json": "c93ad54624078923e8dc3846e91039d2b0534920afebf53170ad3ecaa467e978",
+    "docs/literature/pywgcna/P062-STUDY.json": "a174f3808e06bdba981bbbec270a19bd8b37ea43fbc36c2054e0a9566c0e18f5",
+    "docs/literature/pywgcna/P062-REFERENCES.json": "08c3c0b10ad50d3a06304b6cd53207d426784fd673e36bfc7ccf52df7bd2983c",
+    "docs/literature/pywgcna/DIRECT-VALIDATION.json": "0e0fc70812c93d651e113781d8250e958ba4554c834692b4f61ce1cdba88da5e",
+    "docs/literature/pywgcna/NATIVE-VALIDATION.json": "4a48d1f770e6169426c6b710356b1df598cd4facce63be3720bcc93adcc7cf79",
+    "docs/literature/pywgcna/ADAPTER-CONTROLS.json": "8a1555ef4bef29ba2ca60380199c89c1b07666e8d45bc693480984b2da881a5a",
+    "docs/literature/pywgcna/LOCAL-VALIDATION.json": "e02623b6be8ed43d50131396575e89f40ee074352b27418cc5dc54fa3acaf2cf",
+    "docs/literature/pywgcna/P062-NETWORK-ARCHIVE.json": "4a2a5d1915c6a6bd8fdcac4ee85675c041ee7cad5d930b475348c2493ee0f57e",
+    "docs/literature/pywgcna/DIRECT-STUDY-ARCHIVE.json": "5a6039d682fd98858a194213a0374fbc35d10391f5854e5b62c003a921379a71"
+  },
+  "native_commands": [
+    "pywgcna network"
+  ],
+  "upstream_commands": [
+    "pywgcna modules"
+  ],
+  "source_versions": {
+    "P062": "2.2.1",
+    "P157": "1.20.3"
+  },
+  "original_qualification_version": "2.2.1",
+  "full_study_workflows_reproduced": false,
+  "previous_catalog": "2c622513a781b63f4523ebe3a7a7cd4dd134a1e0",
+  "counts": {
+    "papers": 250,
+    "named_labels": 602,
+    "provider_definitions": 643,
+    "observations": 3079,
+    "reviewed_uses": 3079,
+    "pending_uses": 0,
+    "scoped_families": 444,
+    "native": 184,
+    "upstream": 260,
+    "missing_labels": 135,
+    "whole_goal_complete": false
+  },
+  "applied_papers": [
+    "P062",
+    "P157"
+  ],
+  "applied_labels": [
+    "pywgcna"
+  ],
+  "new_observations": 1,
+  "new_observation_papers": [
+    "P157"
+  ],
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 1,
+  "family_credit_rationale": "Java calculates fixed-power adjacency, connectivity and topological overlap. The tested upstream adapter runs original PyWGCNA 2.2.1 module discovery from a supplied expression matrix. This earns one upstream family credit for end-to-end module discovery. The native operations earn no additional family credit.",
+  "required_actions": "Supply an observations-by-genes expression matrix. For original module discovery, use a Python environment with PyWGCNA 2.2.1. Exit 3 identifies a missing or mismatched dependency. For exit 2, inspect the recorded source exception or input error, correct the input or disclosed settings and retry in a new directory."
+}

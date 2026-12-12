@@ -1,3 +1,17 @@
+# PyWGCNA expression-network analysis
+
+250 papers · 615 distinct tool names · 444 validated families (184 native, 260 upstream) · 3,079 article-text uses plus 14 released-code uses · 3,093 documented observations · 135 missing article-text labels.
+
+A balanced reconstruction from six P062 discovery mice retained 768 nuclei and 512 genes. Direct and packaged PyWGCNA 2.2.1 returned identical gene assignments and 1,536 eigengene values. Java matched the two 512-by-512 source adjacency and topological-overlap matrices. P157 reports PyWGCNA 1.20.3 for separate blood mRNA and plasma protein networks. Historical reconstruction of the published networks remains unverified.
+
+**Warnings and required actions**
+
+Supply an observations-by-genes expression matrix. For original module discovery, use a Python environment with PyWGCNA 2.2.1. Exit 3 identifies a missing or mismatched dependency. For exit 2, inspect the recorded source exception or input error, correct the input or disclosed settings and retry in a new directory.
+
+[Command and comparison results](../../literature/pywgcna/README.md)
+
+---
+
 # pycisTarget motif enrichment in human developmental chromatin
 
 250 papers · 615 distinct tool names · 443 validated families (184 native, 259 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 136 missing article-text labels.
@@ -5676,7 +5690,7 @@ Nature · 2026-08-26 · [DOI](https://doi.org/10.1038/s41586-026-10964-z) · [Pr
 | gseapy | Reported GSEA through GSEApy1.1.8 after single-cell integration and differential-expression processing, referring to the general package tutorial. | Methods / snRNA-seq analysis |
 | Leiden | Used Scanpy Leiden and UMAP defaults to cluster and visualize nuclei after fitting the study representation. | Methods / snRNA-seq analysis |
 | MAGIC | P062 used magic-impute 3.0.0 to impute single-nucleus expression for violin plots. | Methods / snRNA-seq analysis |
-| PyWGCNA | Used PyWGCNA for coexpression-network analysis in the single-cell workflow. | Methods / snRNA-seq analysis |
+| PyWGCNA | Used PyWGCNA 2.2.1 for coexpression-module discovery in excitatory hippocampal neurons from six mice. Extended Data Fig. 5c,d shows the discovery modules. The seven-month cortical validation used a separate cohort. | Methods / snRNA-seq analysis |
 | Scanpy | Used Scanpy 1.10.4 for nuclear QC/Scrublet, Pearson-residual normalization and experimental HVGs before SysVI, then Leiden/UMAP and Wilcoxon markers. Separately used square-rooted normalize_total output for plots and DEG analysis. | Methods / snRNA-seq analysis |
 | Scrublet | Called doublets using scanpy.pp.scrublet with defaults in Scanpy 1.10.4; later Pearson residuals and SysVI analyses were separate. | Methods / snRNA-seq analysis |
 | scVI | Reported scvi-tools 1.3.0 and applied SysVI to Pearson-normalized expression and about 3000 highly variable genes, using 100-200 epochs for all-cell integrations and 5-30 epochs for individual cell types selected by reconstruction-loss behavior. | Methods / Python packages for data analysis |
@@ -7684,6 +7698,7 @@ Nature Genetics · 2024-09-24 · [DOI](https://doi.org/10.1038/s41588-024-01896-
 | GTEx pipeline | Filtered low-expression whole-blood genes and used TMM normalization after study-specific sample QC. Adapted the separate splicing workflow by omitting GTEx WASP and z-score filters. | Methods / eQTL and sQTL fine-mapping |
 | LeafCutter | Quantified splicing levels using LeafCutter0.2.7 for an sQTL calling/fine-mapping pipeline that included15 PEER factors. | Methods / eQTL and sQTL fine-mapping |
 | PEER | Used 60 PEER factors with sex and five genotype PCs for blood eQTL mapping, 15 factors for sQTL mapping, and recalculated 60 factors from the protein/genotype matrices for pQTL mapping. Retained factor terms in COVID-19 severity interaction-QTL models. | Methods / eQTL and sQTL fine-mapping |
+| PyWGCNA | Reported PyWGCNA 1.20.3. The authors’ released script fits separate human blood mRNA and plasma protein networks on shared genes and compares their modules using Jaccard overlap. | Code availability |
 | RSEM | Quantified transcripts with RSEM 1.3.0 after STAR 2.5.3a alignment to hg38 in a GTEx-based expression/eQTL workflow. | Methods / eQTL and sQTL fine-mapping |
 | seaborn | Reported seaborn 0.11.1. Released eQTL and pQTL analyses call seaborn for heatmaps and kernel-density ridgeline plots. | Code availability |
 | STAR | Aligned RNA-seq to hg38 with STAR 2.5.3a before RSEM 1.3.0 transcript quantification, sample QC, TMM normalization and separate fastQTL association testing. | Methods / eQTL and sQTL fine-mapping |
