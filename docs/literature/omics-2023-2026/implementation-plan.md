@@ -1,3 +1,17 @@
+# SPRINTER clone proliferation in human tumors
+
+250 papers · 620 distinct names · 450 validated families (190 native, 260 upstream) · 3,152 documented observations · 134 missing article-text labels.
+
+All 11,504 observed counts, fractions and ratios matched an independent calculation across seven analyses. The released lung cancer table contains 14,994 cells. Its 9,713 assigned cells include 5,977 G1, 2,184 S and 1,552 G2 cells. Another 5,281 cells have no assigned clone. For breast and ovarian cancer, the authors’ 475 reported G2/S entries agree with the medians of their released bootstrap ratios. The Java command reports the ratio of observed cell counts. Java counts G1, S and G2 cells within each annotated sample and clone. It reports the observed S, G2 and S + G2 fractions and G2/S ratio. Inferring copy numbers, clones and phases from genomic read counts remains pending.
+
+**Warnings and required actions**
+
+Supply one annotation row per cell and preserve each sample's clone identifiers. Inspect the counts of unassigned cells and unresolved phases before interpreting the fractions. Read G2/S as undefined when both counts are zero and infinite when only S is zero. For SKIP3 supply the missing file or licensed runtime named in the warning. For FAIL2 correct the reported schema, duplicate cell ID or upstream error and retry in a fresh output directory.
+
+[Command and comparison results](../../literature/sprinter/NATIVE.md)
+
+---
+
 # Spyrrow communication in human lymphoma
 
 250 papers · 620 distinct names · 450 validated families (190 native, 260 upstream) · 3,152 documented observations · 134 missing article-text labels.
@@ -4897,7 +4911,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Spectronaut | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | splitpipe | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | SPOTlight | 1 | upstream-adapter-validated | Project availability: complete unchanged original SPOTlight1.0.3 R/C++ deconvolution from upstream commit0a85246f93167f869de704166627fe6679fe03b5, selected by the project. Complete SPOTlight, trainNMF and runDeconvolution calls and an explicit training/deconvolution composition preserve full original objects, conditions, RNG, IDs and NA/NaN/Inf. In this source, model ns/std use the same routine, min_prop does not filter proportions and extra arguments may be ignored; the original return does not certify NMF convergence. Original zero-signal spot NaN values and source errors remain unchanged. The reported &gt;=10% neutrophil labeling is a separate downstream choice with no inferred reference column. Both full process-specific C++ backtraces are retained; source-origin frames and all other condition fields/calls are compared, without requiring ASLR addresses or wrapper frames to match. Analysis runs offline and installs nothing. SKIP3 skips dependent analysis for missing/forbidden prerequisites; FAIL2 admits no complete result, including recording failure after an original return. Exact author commit, references, markers, settings, seed and environment remain unknown. SingleR annotation and celldex retrieval are separate operations. Whole-tool validity, model convergence, biological accuracy and paper reproduction remain unqualified. |
-| SPRINTER | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
+| SPRINTER | 1 | missing | Java counts G1, S and G2 cells within each annotated sample and clone. It reports the observed S, G2 and S + G2 fractions and G2/S ratio. Inferring copy numbers, clones and phases from genomic read counts remains pending. |
 | Spyrrow | 1 | native-subset-validated | Native Java and the original Spyrrow 0.1 communication function score both directions of every neighbor pair and return the four ligand and receptor totals. The packaged command accepts a cell-expression matrix, matching coordinates in one coordinate system, a ligand–receptor reference and an explicit distance in those units. The native P167 graph option also scores each cell itself and includes the distance boundary, as in the deposited human lymphoma table. The P167 plotting functions remain pending. Figure 2g uses cell boundaries and cell-type or niche labels. Figures 3f and 5j also require the individual RNA locations, target genes and selected cell states. Match the public GSE289194 polygons and transcript coordinates by slide, field of view and cell. |
 | STAAR | 1 | native-subset-validated | STAAR tests rare-variant sets for association using functional annotations. Java calculates Burden, SKAT and ACAT-V from keyed scores and covariance, combines their weighted components, and applies the P154 corrections. The original R adapter fits quantitative or binary null models, supports kinship in the standard profile, and runs each requested gene and mask. |
 | StainedGlass | 1 | missing | The exact repeat-structure visualization workflow remains missing. |

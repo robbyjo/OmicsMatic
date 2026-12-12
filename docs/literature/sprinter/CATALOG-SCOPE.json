@@ -1,0 +1,50 @@
+{
+  "status": "verified-downstream-component",
+  "previous_catalog": "f433a7a7b9e91cc5a716230baf95cc2bbb70b9f0",
+  "counts": {
+    "papers": 250,
+    "named_labels": 608,
+    "provider_definitions": 649,
+    "observations": 3138,
+    "reviewed_uses": 3138,
+    "pending_uses": 0,
+    "scoped_families": 450,
+    "native": 190,
+    "upstream": 260,
+    "missing_labels": 134,
+    "whole_goal_complete": false
+  },
+  "evidence": {
+    "science_commit": "4acaa09a210e36c0a2c732929b8ce6ab15f869ae",
+    "jar_sha256": "0c3085b06603ca96768c05f0784728c1b3aac920ad061dca99c01d757d3e197e",
+    "sha256": {
+      "PACKAGED-VALIDATION.json": "4d2a46cb41bbfe0d5f6532151b6aae9362280d95602b96d243f54734f9d0f954",
+      "ORIGINAL-VALIDATION.json": "1d2645caa94acca5134383f3be304cdfde526832d259f6c2f9240626f0121e33",
+      "P079-RESULTS.json": "ff7cc0a8565ff11429a02748d8d9858a15f7d22f846640a9be48156a23e601ad",
+      "P079-ARCHIVE.json": "9f23bfd52b2bcd308bcc13732194ec5dd22a9e31a62cae46eaebef373f29b6ac",
+      "P079-SORTED-CELLS.json": "60e8ef1ccc08fe40b58164343815b0019d5b3fb65ab49133316c7169cb92e883",
+      "P079-REFERENCES.json": "54461a841084fde62e96d385ae29f18dffd1e0ab82fdb87bdb60cce06f1501a9"
+    }
+  },
+  "applied_papers": [
+    "P079"
+  ],
+  "applied_labels": [
+    "sprinter"
+  ],
+  "qualified_scope": "Java counts G1, S and G2 cells within each annotated sample and clone. It reports the observed S, G2 and S + G2 fractions and G2/S ratio. Inferring copy numbers, clones and phases from genomic read counts remains pending.",
+  "source_anchor": {
+    "index": 29,
+    "sha256": "72f445e15cfa9d5ee716355ce32a125b3c4be19bb80f9c120efb2f12858d98c0"
+  },
+  "study": "All 11,504 observed counts, fractions and ratios matched an independent calculation across seven analyses. The released lung cancer table contains 14,994 cells. Its 9,713 assigned cells include 5,977 G1, 2,184 S and 1,552 G2 cells. Another 5,281 cells have no assigned clone. For breast and ovarian cancer, the authors’ 475 reported G2/S entries agree with the medians of their released bootstrap ratios. The Java command reports the ratio of observed cell counts.",
+  "required_actions": "Supply one annotation row per cell and preserve each sample's clone identifiers. Inspect the counts of unassigned cells and unresolved phases before interpreting the fractions. Read G2/S as undefined when both counts are zero and infinite when only S is zero. For SKIP3 supply the missing file or licensed runtime named in the warning. For FAIL2 correct the reported schema, duplicate cell ID or upstream error and retry in a fresh output directory.",
+  "pending_operations": [
+    "read-count-to-phase inference",
+    "de novo clone and copy-number inference"
+  ],
+  "new_article_observations": 0,
+  "new_scoped_integration_credit": 0,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 0
+}

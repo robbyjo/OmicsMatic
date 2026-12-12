@@ -40218,11 +40218,13 @@
         "evidence_paragraph_sha256": "72f445e15cfa9d5ee716355ce32a125b3c4be19bb80f9c120efb2f12858d98c0",
         "use_summary": "SPRINTER combined single-cell read counts and replication timing to infer copy-number clones and assign S- and G2-phase cells to them. The authors compared phase fractions across tumor clones.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735394/ (section: Methods / The SPRINTER algorithm)",
-        "implementation_scope_note": "Discovered during per-paper completeness review; integration and independent validation pending.",
+        "implementation_scope_note": "Java counts G1, S and G2 cells within each annotated sample and clone. It reports the observed S, G2 and S + G2 fractions and G2/S ratio. Inferring copy numbers, clones and phases from genomic read counts remains pending. All 11,504 observed counts, fractions and ratios matched an independent calculation across seven analyses. The released lung cancer table contains 14,994 cells. Its 9,713 assigned cells include 5,977 G1, 2,184 S and 1,552 G2 cells. Another 5,281 cells have no assigned clone. For breast and ovarian cancer, the authors’ 475 reported G2/S entries agree with the medians of their released bootstrap ratios. The Java command reports the ratio of observed cell counts.",
         "source_role_qualification": {
           "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
           "attribution": "individually reviewed primary study"
-        }
+        },
+        "superseded_implementation_scope_note": "Discovered during per-paper completeness review; integration and independent validation pending.",
+        "sprinter_component_qualification": "docs/literature/sprinter/CATALOG-SCOPE.json"
       }
     ],
     "status": "extracted",
