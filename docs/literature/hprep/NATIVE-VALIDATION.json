@@ -1,5 +1,5 @@
 {
-  "status": "IN_PROGRESS_HUMAN",
+  "status": "PENDING_MATCHED_DEPTH_ORIGINAL_SCORES",
   "jar_sha256": "97f86c4de414df9bbf68f5b88ba2cc744418c59d0e8f45384961a69078d4c3a2",
   "upstream_commit": "e4182f2cd828cfba46c9587a3894f752fafbfa82",
   "original_stage3_sha256": "135c84b843791294269b48726e12baf9b04cfbf9e9c91924a9e668ebb29a8b3d",
@@ -208,10 +208,84 @@
         "original_strata_sha256": "f39544376b020739c35b9939914ccdd73eb264ecba2a2027637a37015134c068",
         "tolerance": 1e-10
       }
+    },
+    "human": {
+      "sample_pairs": 66,
+      "chromosomes": 2,
+      "compared_scc": 132,
+      "compared_strata_reconstructions": 26400,
+      "zero_scc": 0,
+      "negative_scc": 0,
+      "original_scc_range": [
+        0.604591123675508,
+        0.930738904816186
+      ],
+      "maximum_absolute_scc_difference": 1.9984014443252818e-15,
+      "mean_absolute_scc_difference": 6.080994293969608e-16,
+      "tolerance": 1e-10,
+      "original_table_sha256": "b73812e49df111b2d241c3bc8d9a76dd13bcfd1fdde7f6a53943caf0ca125492",
+      "native_table_sha256": {
+        "scores.tsv": "bf900801c8d89e74054992c24e1dd25a9dada6ddc833c2bab211b6138b1135b1",
+        "strata.tsv": "a9438f2d37ecfd42d14f372d736e4fedb80317cb46ee0933503bf4a159f31e44",
+        "results.tsv": "9f147e0413ce4f20f8a208e7bf4acb10fda9b697bc52e2f85b8e4c64efe5fab5"
+      },
+      "packaged_original_chr1_sha256": "726fb8217da008b2ac90b87eac4c8febe1f03bc33d2d4d3e23febd90b83123de",
+      "status": "PASS",
+      "h": 6,
+      "original_selected_h": 6,
+      "tuning_trials": 80,
+      "tuning_sha256": "045ff3b0695766229f91cf426cee455031a6bc7a35086982eca525437e4130eb",
+      "seed": 12345,
+      "tune_first": "IJ356",
+      "tune_second": "IJ351",
+      "resolution": 5000,
+      "range_bp": 1000000,
+      "normalized_contacts": 5392557,
+      "physical_autosomes": [
+        1,
+        21
+      ],
+      "elapsed_seconds": 34.11,
+      "reference": "Original stage-2 positive-Poisson reconstruction at observed depth. Packaged original stage 3 scored all chr1 pairs. The original functions scored physical chr21 at the chr1-trained width.",
+      "original_files_sha256": {
+        "observed_depth_packaged_original_chr1_sha256": "726fb8217da008b2ac90b87eac4c8febe1f03bc33d2d4d3e23febd90b83123de",
+        "observed_depth_original_chr21_sha256": "31f052f1afe189e9606f8262ee52bb16a44e4c9308d9155c0be6cc520ec6f235"
+      },
+      "original_strata": {
+        "directly_compared_strata": 200,
+        "maximum_absolute_pearson_error": 1.6653345369377348e-15,
+        "maximum_absolute_weight_error": 5.684341886080801e-13,
+        "maximum_scaled_weight_error": 4.9749837825645406e-15,
+        "original_strata_sha256": "f39544376b020739c35b9939914ccdd73eb264ecba2a2027637a37015134c068",
+        "tolerance": 1e-10
+      },
+      "original_combined_table_sha256": "b73812e49df111b2d241c3bc8d9a76dd13bcfd1fdde7f6a53943caf0ca125492"
     }
   },
   "verifier_sha256": {
     "fixed_reference.R": "b1a9481a7264471e91923dbe1be265881d01dbddc256a3166871dce061539085",
     "native_compare.py": "a3dcbff5114feb73dcecbd6f724889842c43d5506acb639eb783f5fa8a6f7554"
+  },
+  "completed_human_tuning": {
+    "human": {
+      "original_selected_h": 6,
+      "native_selected_h": 6,
+      "training_pair": [
+        "IJ356",
+        "IJ351"
+      ],
+      "seed": 12345,
+      "native_trials": 80
+    },
+    "human-depth-matched": {
+      "original_selected_h": 6,
+      "native_selected_h": 6,
+      "training_pair": [
+        "IJ356",
+        "IJ351"
+      ],
+      "seed": 12345,
+      "native_trials": 80
+    }
   }
 }

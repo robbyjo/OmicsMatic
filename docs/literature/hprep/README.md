@@ -55,7 +55,11 @@ Applying original positive-Poisson normalization to both preparations produced t
 
 ## Published software benchmark
 
-The developers supply a reference table for four mouse PLAC-seq libraries at 10-kb resolution. Java selected smoothing width seven with the supplied seed and calibration pair. All 114 chromosome-specific scores matched the published table within 1.56 × 10⁻¹⁵. The comparison covers six library pairs and 19 autosomes. [Original example results](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/example/example.results.txt) · [Measured comparison](PUBLISHED-BENCHMARK.json)
+The developers supply a reference table for four mouse PLAC-seq libraries at 10-kb resolution. Java selected smoothing width seven with the supplied seed and calibration pair. All 114 chromosome-specific scores matched the published table within 1.56 × 10⁻¹⁵. The direct R run reproduced the published file byte for byte. The packaged original command produced the same 114 coefficients after matching its long-format output to the published table by library pair and autosome. [Original example results](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/example/example.results.txt) · [Measured comparison](PUBLISHED-BENCHMARK.json)
+
+## Observed-depth comparison
+
+Across physical chromosomes 1 and 21, Java agreed with the original procedures on all 132 scores for the 66 pairs of public cortex libraries. The largest absolute score difference was 2.00 × 10⁻¹⁵. The original chromosome 1 run selected a smoothing half-width of six. The chromosome 21 source functions used that same width. All counts above 0.9 agreed, both within and between cell types. These two chromosomes used the observed library depths. The separate whole-autosome reconstruction sampled ten million eligible contacts per library. [Score verification](NATIVE-VALIDATION.json) · [Group comparison](P046-GROUPS.json)
 
 ## What the paper provides
 
