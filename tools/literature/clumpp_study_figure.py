@@ -79,7 +79,27 @@ def raster_bars(pdf, counts):
     if len(axis) != 2:
         raise ValueError("Could not identify upper and lower plot borders")
     top, bottom = axis[0][1], axis[1][0]
-    pitch = (rules[-1] - rules[0]) / sum(counts.values())
+    # Estimate bar width from color transitions inside the four blocks.
+    gaps = []
+    for lo, hi in itertools.pairwise(rules):
+        changes = []
+        previous = None
+        for x in range(int(lo) + 7, int(hi) - 6):
+            height = sum(color(image.getpixel((x, y))) == "orange" for y in range(top, bottom))
+            if previous is not None and abs(height - previous) > 7:
+                if changes and x - changes[-1][-1] <= 2:
+                    changes[-1].append(x)
+                else:
+                    changes.append([x])
+            previous = height
+        centers = [statistics.mean(edge) for edge in changes]
+        gaps.extend(b - a for a, b in itertools.pairwise(centers))
+    median_gap = statistics.median(gaps)
+    observed_pitch = sum(gaps) / sum(round(gap / median_gap) for gap in gaps)
+    measured_n = round((rules[-1] - rules[0]) / observed_pitch)
+    if measured_n != sum(counts.values()):
+        raise ValueError("Observed color transitions and WGS group sizes differ")
+    pitch = (rules[-1] - rules[0]) / measured_n
     inferred = [round((hi - lo) / pitch) for lo, hi in itertools.pairwise(rules)]
     if inferred != [counts[g] for g in GROUPS]:
         raise ValueError("Figure group widths and Table S1 have different sample counts")
@@ -97,7 +117,9 @@ def raster_bars(pdf, counts):
     metadata = dict(raster_size=list(image.size), page_number=4, panel="Figure S3B",
                     plotted_group_order=list(GROUPS), horizontal_rule_centers=rules,
                     first_colored_row=top, last_colored_row=bottom-1,
-                    usable_vertical_pixels=bottom-top, sort_within_group=True,
+                    usable_vertical_pixels=bottom-top, measured_total_bars=measured_n,
+                    measured_bar_pitch_pixels=observed_pitch, informative_interedge_distances=len(gaps),
+                    sort_within_group=True,
                     component="orange", expected_graphical_precision="approximately one colored pixel")
     return values, metadata
 
