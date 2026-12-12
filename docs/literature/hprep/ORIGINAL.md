@@ -18,6 +18,8 @@ Supply upstream MAPS/HPRep `reg_raw.chrN.Sample1.5k.and` and `.xor` files for ev
 
 The default fit is `pospoisson`. The documented alternative is `--regression negbinom`. The unchanged script computes `log2(1 + observed/expected)` and writes the original six-field `normalized.txt` plus per-chromosome and per-stratum `information-criteria.tsv`. The R interpreter must have VGAM, MASS and data.table installed. Convergence and numerical behavior vary with data and package version. The launcher preserves original fit failures and their diagnostics.
 
+**P046 runtime warning.** On the observed-depth glial contact profiles, R 4.6.2 with VGAM 1.1-14 returned `vglm.fitter: missing value where TRUE/FALSE needed` in the original positive-Poisson model for all 12 chromosome-1 inputs and three of 12 chromosome-21 inputs. Both covariate designs for the inspected IJ351 chromosome-1 fit were full rank and contained finite values. Repeating the same unmodified original call on the same files with R 3.6.3, VGAM 1.1-3, MASS 7.3-51.4 and data.table 1.12.8 completed all 24 fits. Point `--rscript` to a compatible user-space historical installation if this error occurs. The authors documented R 3.6.0 and these three package versions. Restore the tested Linux environment with `micromamba create -p /path/to/private-r36 --file ORIGINAL-R36-LINUX.lock`. [Exact historical Linux package lock](ORIGINAL-R36-LINUX.lock) [Author dependency list](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/README.md#dependencies)
+
 ## Tune and score the samples
 
 Use a tab-separated manifest. Relative paths resolve against the manifest's directory.

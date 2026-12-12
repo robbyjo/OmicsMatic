@@ -4,14 +4,19 @@ HPRep measures how similarly two HiChIP or PLAC-seq libraries capture contacts a
 
 ## Run HPRep
 
-1. Prepare chromosome-specific MAPS `reg_raw` tables and the peak anchor list for each library. Each chromosome needs separate AND and XOR tables. In the AND class both bins overlap anchors. In the XOR class one bin does.
+1. Run the existing `maps prepare` or `maps prepare-original` operation on each library’s long and short FEATHER contacts, genome build covariates and peak BED. The project’s original MAPS splitter and HPRep’s stage-one splitter are byte-identical. Generate the scored anchor list from the same peak BED with the original `find_anchor_bins.R` helper. Each chromosome needs separate AND and XOR tables. In the AND class both bins overlap anchors. In the XOR class one bin does.
 2. Normalize each library using the original positive-Poisson model or the explicitly requested negative-binomial model. Supply the original R script and its required packages. Inspect the fitted counts and diagnostics before scoring.
 3. Create a tab-separated manifest with columns `sample`, `normalized` and `anchors`. Each row describes one library. Relative paths resolve from the manifest directory.
 4. Run Java scoring with a documented fixed smoothing width, or train the width on chromosome 1 using two named libraries and a seed. Compare each pair within each chromosome. [Scoring inputs, examples and output columns](NATIVE.md)
 
 ```sh
+java -jar omicsmatic.jar maps prepare --dataset library_A --bin-size 10000 --autosomes 22 \
+  --range 1000000 --peaks peaks.bed --features genome-features.txt \
+  --long-dir long-contacts --short-dir short-contacts --out library-regression-tables
+Rscript /path/to/HPRep/bin/HPRep/find_anchor_bins.R peaks.bed 10000 22 library_A.anchors
+
 java -jar omicsmatic.jar hprep original-normalize --reg-dir library-regression-tables \
-  --sample library_A --script /path/to/HPRep/bin/HPRep/normalize_bins.R \
+  --sample library_A.10k --script /path/to/HPRep/bin/HPRep/normalize_bins.R \
   --resolution 10000 --chromosomes 22 --out normalized-A
 
 java -jar omicsmatic.jar hprep score --samples samples.tsv --resolution 10000 \
@@ -23,9 +28,19 @@ java -jar omicsmatic.jar hprep original --samples samples.tsv --resolution 10000
   --seed 12345 --script /path/to/HPRep/bin/HPRep/HPRep.R --out original-scores
 ```
 
+Use the dataset suffix in the generated regression-table names, and put `library_A.anchors.txt` in the anchors column of the manifest. Supply a chromosome-matched peak set. The original R helper includes the bin containing each interval endpoint and can fail if a requested autosome has no peak crossing a bin boundary. [MAPS input columns and file names](../maps/WORKFLOW.md) · [Verified original stage-one source](PREPARATION-SOURCE.json)
+
 The seed, tuning pair and bin width above are example settings. The upstream authors recommend a pair from different biological conditions for tuning when available. Within each distance stratum HPRep drops entries where both samples are zero. The final score is a weighted average across strata. Java writes the actual trials used to choose the smoothing width, so runs with different tuning settings can be compared. [Original manual](https://github.com/yunliUNC/HPRep/tree/e4182f2cd828cfba46c9587a3894f752fafbfa82)
 
 **Skipped analysis (exit 3).** Read the run diagnostic and restore the named input, script or R package. For an original run, use source from the documented revision and an R installation that can load its dependencies. **Failed analysis (exit 2).** Check the reported chromosome and library, input columns, model fit, and whether both tuning libraries contain usable chromosome 1 data. Correct the cause and retry in a fresh output directory. Record any change of regression family.
+
+**Positive-Poisson model failure.** On the reconstructed chromosome 1 cortex inputs, VGAM 1.1-14 raised a missing-value error during estimation. The original positive-Poisson model completed for those same libraries with R 3.6.3, VGAM 1.1-3, MASS 7.3-51.4 and data.table 1.12.8. If the error occurs, run the original script in that documented environment and keep the same regression family for a comparable analysis. A negative-binomial run answers a separate model comparison. [Original requirements](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/README.md)
+
+## Prepared-contact comparison
+
+For chromosome 1 of the depth-matched human oRG library IJ356, native MAPS and the author’s HPRep splitter produced the same 28,750 AND and 224,328 XOR bin pairs. Every scientific field agreed within the declared tolerance when matched by genomic coordinates. The native table and pandas 2.2.3 use different row order and unnamed dataframe indexes. Join on the two genomic bin coordinates and anchor class when comparing outputs. [Preparation comparison](PREPARATION-COMPARISON.json)
+
+Applying original positive-Poisson normalization to both preparations produced the same 248,335 fitted contacts. Observed counts were identical. Maximum absolute differences were 3.70 × 10⁻¹³ for expected counts and 2.16 × 10⁻¹³ for normalized counts. Both classes had identical printed AIC and BIC values. [Fit comparison](PREPARATION-FIT.json) · [Scientific archive](PREPARATION-ARCHIVE.json)
 
 ## Published software benchmark
 
