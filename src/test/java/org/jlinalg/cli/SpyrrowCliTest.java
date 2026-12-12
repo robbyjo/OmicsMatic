@@ -58,6 +58,20 @@ class SpyrrowCliTest {
         assertFalse(Files.exists(dir.resolve("boundary/scores.tsv.gz")));
     }
 
+    @Test void paperGraphIncludesBoundaryAndSelfPairsAndProtectsOriginalSemantics() throws Exception {
+        inputs();
+        Files.writeString(dir.resolve("coordinates.tsv"), "cell\tx\ty\nb\t200\t0\na\t0\t0\n");
+        assertEquals(0, run("paper", "--graph", "p167"));
+        try (var input = new GZIPInputStream(Files.newInputStream(dir.resolve("paper/scores.tsv.gz")))) {
+            var keys = new String(input.readAllBytes(), StandardCharsets.UTF_8).lines()
+                    .skip(1).map(row -> row.substring(0, row.indexOf('\t'))).toList();
+            assertEquals(List.of("a|a", "a|b", "b|b"), keys);
+        }
+        assertEquals(2, run("unknown", "--graph", "other"));
+        assertEquals(2, run("conflict", "--graph", "p167", "--python", "python3"));
+        assertTrue(Files.readString(dir.resolve("conflict/WARNINGS.md")).contains("without --python"));
+    }
+
     private void inputs() throws Exception {
         Files.writeString(dir.resolve("expression.tsv"), "cell\tL\tR\na\t4\t9\nb\t25\t16\n");
         Files.writeString(dir.resolve("coordinates.tsv"), "cell\tx\ty\nb\t1\t0\na\t0\t0\n");

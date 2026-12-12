@@ -151,6 +151,35 @@ class SpyrrowTablesTest {
         assertFalse(Files.exists(dir.resolve("zero.tsv")));
     }
 
+    @Test void depositedGraphIncludesBothSelfAndBoundaryWithNoDuplicateCellPairs() throws Exception {
+        Path x = table("x.tsv", "cell\tL\tR\nA\t4\t9\nB\t16\t25\nC\t36\t49\n");
+        Path xy = table("xy.tsv", "cell\tx\ty\nC\t3\t4\nB\t0\t0\nA\t0\t0\n");
+        Path db = table("db.tsv", "ligand\treceptor\nL\tR\n");
+        Path out = dir.resolve("historical.tsv");
+        var inclusive = SpyrrowTables.run(x, xy, db, 5, out, true);
+        var lines = Files.readAllLines(out);
+        assertEquals(6, inclusive.pairs());
+        assertEquals(List.of("A|A", "A|B", "A|C", "B|B", "B|C", "C|C"),
+                lines.stream().skip(1).map(s -> s.split("\t", 2)[0]).toList());
+        assertEquals(6d, scores(lines, 1).get("L:R_a2b"));
+        assertEquals(6d, scores(lines, 1).get("L:R_b2a"));
+        assertEquals(14d, scores(lines, 3).get("L:R_a2b"));
+        assertEquals(18d, scores(lines, 3).get("L:R_b2a"));
+        assertEquals(1, SpyrrowTables.run(x, xy, db, 5, dir.resolve("source.tsv")).pairs());
+        assertEquals(4, SpyrrowTables.run(x, xy, db, 0, dir.resolve("zero.tsv"), true).pairs());
+    }
+
+    @Test void depositedGraphScoresASingletonEvenAtZeroRadius() throws Exception {
+        var x = table("x.tsv", "cell\tL\tR\nA\t4\t9\n");
+        var xy = table("xy.tsv", "cell\tx\ty\nA\t12\t9\n");
+        var db = table("db.tsv", "ligand\treceptor\nL\tR\n");
+        var out = dir.resolve("out.tsv");
+        assertEquals(1, SpyrrowTables.run(x, xy, db, 0, out, true).pairs());
+        assertTrue(Files.readAllLines(out).get(1).startsWith("A|A\t6.0\t6.0"));
+        assertThrows(IllegalArgumentException.class,
+                () -> SpyrrowTables.run(x, xy, db, 100, dir.resolve("source.tsv")));
+    }
+
     @Test void coordinateAndExpressionAxesCannotSilentlyShift() throws Exception {
         var x = table("x.tsv", "cell\tL\na\t4\nb\t1\n");
         var db = table("db.tsv", "ligand\treceptor\nL\tL\n");

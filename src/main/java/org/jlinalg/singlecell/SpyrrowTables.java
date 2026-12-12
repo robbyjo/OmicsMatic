@@ -103,6 +103,12 @@ public final class SpyrrowTables {
     /** Writes one row per unordered pair. Publishes a complete new file only after every score succeeds. */
     public static Summary run(Path expression, Path coordinates, Path interactions, double distance, Path output)
             throws IOException {
+        return run(expression, coordinates, interactions, distance, output, false);
+    }
+
+    /** The released P167 graph includes each cell itself and cells exactly on the radius. */
+    public static Summary run(Path expression, Path coordinates, Path interactions, double distance, Path output,
+                              boolean includeSelfAndBoundary) throws IOException {
         require(Double.isFinite(distance) && distance >= 0, "Provide a finite nonnegative distance in coordinate units.");
         require(!Files.exists(output), "Output already exists. Choose a new path: " + output);
         var input = read(expression, coordinates, interactions);
@@ -123,7 +129,7 @@ public final class SpyrrowTables {
                 var cells = input.counts.cells();
                 for (int i = 0; i < cells.size(); i++) {
                     if (Thread.currentThread().isInterrupted()) throw new IOException("Spyrrow analysis interrupted.");
-                    for (int j : index.neighbors(i, distance)) {
+                    for (int j : index.neighbors(i, distance, includeSelfAndBoundary)) {
                         String key = cells.get(i) + "|" + cells.get(j);
                         try {
                             input.counts.scorePair(layout, i, j, scores);
@@ -182,20 +188,21 @@ public final class SpyrrowTables {
             return Arrays.stream(rows).mapToInt(Integer::intValue).toArray();
         }
 
-        /** First index where signed point-minus-center reaches limit, including its lower-bound tie. */
-        private static int bound(int[] rows, double[] axis, double center, double limit) {
+        /** First delta >= limit, or first delta > limit when retaining an inclusive upper boundary. */
+        private static int bound(int[] rows, double[] axis, double center, double limit, boolean afterEqual) {
             int low = 0, high = rows.length;
             while (low < high) {
                 int mid = low + ((high - low) >>> 1);
-                if (axis[rows[mid]] - center < limit) low = mid + 1;
+                double delta = axis[rows[mid]] - center;
+                if (delta < limit || (afterEqual && delta == limit)) low = mid + 1;
                 else high = mid;
             }
             return low;
         }
 
-        int[] neighbors(int first, double distance) {
-            int xl = bound(byX, x, x[first], -distance), xh = bound(byX, x, x[first], distance);
-            int yl = bound(byY, y, y[first], -distance), yh = bound(byY, y, y[first], distance);
+        int[] neighbors(int first, double distance, boolean inclusive) {
+            int xl = bound(byX, x, x[first], -distance, false), xh = bound(byX, x, x[first], distance, inclusive);
+            int yl = bound(byY, y, y[first], -distance, false), yh = bound(byY, y, y[first], distance, inclusive);
             boolean useX = xh - xl <= yh - yl;
             int[] axis = useX ? byX : byY;
             int low = useX ? xl : yl, high = useX ? xh : yh;
@@ -203,9 +210,11 @@ public final class SpyrrowTables {
             int count = 0;
             for (int k = low; k < high; k++) {
                 int j = axis[k];
-                if (j <= first || Math.abs(x[first] - x[j]) >= distance
-                        || Math.abs(y[first] - y[j]) >= distance) continue;
-                if (SpyrrowSourceSemantics.distance(x[first], y[first], x[j], y[j]) < distance) {
+                if (j < first || (!inclusive && j == first)) continue;
+                double dx = Math.abs(x[first] - x[j]), dy = Math.abs(y[first] - y[j]);
+                if (dx > distance || dy > distance) continue;
+                double norm = SpyrrowSourceSemantics.distance(x[first], y[first], x[j], y[j]);
+                if (norm < distance || (inclusive && norm == distance)) {
                     if (count == selected.length) selected = Arrays.copyOf(selected, count + Math.max(8, count / 2));
                     selected[count++] = j;
                 }

@@ -19,11 +19,13 @@ final class SpyrrowCli {
 
     private static final String HELP = """
             spyrrow communication --expression CELLS_BY_GENES.tsv[.gz] --coordinates XY.tsv[.gz]
-              --interactions PAIRS.tsv[.gz] --out NEW_DIR [--distance NUMBER] [--python INTERPRETER]
+              --interactions PAIRS.tsv[.gz] --out NEW_DIR [--distance NUMBER] [--graph source|p167]
+              [--python INTERPRETER]
             Supply one spatial coordinate system per run. Expression starts with cell, then gene names.
             Coordinates have cell, x and y columns. Interaction rows have ligand and receptor columns.
             Use tools/literature/spyrrow_reference.py to export the authors' 4,028 human pairs.
-            The distance cutoff is strict. The upstream default is 0.04 in the supplied coordinate units.
+            The default source graph excludes self-pairs and uses distance < cutoff (default 0.04).
+            The native p167 graph includes self-pairs and uses distance <= cutoff (default 200 global pixels).
             Native Java writes scores.tsv.gz with both directions and four per-cell gene score blocks.
             --python runs the original Spyrrow 0.1 function in that interpreter. See the guide for Python dependencies.
             Review WARNINGS.md for the cause and required action on a failed or skipped run.
@@ -37,7 +39,7 @@ final class SpyrrowCli {
         try {
             if (!args[0].equals("communication")) throw new IllegalArgumentException("Choose communication");
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length),
-                    Set.of("expression", "coordinates", "interactions", "distance", "out", "python"));
+                    Set.of("expression", "coordinates", "interactions", "distance", "graph", "out", "python"));
             return VariantScoreAnalysis.execute("spyrrow", "communication", options, out, err,
                     (dir, manifest, warnings) -> score(options, dir, manifest, warnings));
         } catch (IllegalArgumentException ex) {
@@ -48,7 +50,16 @@ final class SpyrrowCli {
 
     private static void score(Map<String,String> options, Path dir, Map<String,Object> manifest,
                               List<String> warnings) throws IOException {
-        double distance = FollowupSupport.number(options, "distance", 0.04);
+        String graph = options.getOrDefault("graph", "source");
+        boolean p167 = switch (graph) {
+            case "source" -> false;
+            case "p167" -> true;
+            default -> throw new IllegalArgumentException("Choose --graph source or p167");
+        };
+        if (p167 && options.containsKey("python")) {
+            throw new IllegalArgumentException("The original Python function uses the source graph. For the archived P167 graph, run Java without --python");
+        }
+        double distance = FollowupSupport.number(options, "distance", p167 ? 200.0 : 0.04);
         if (distance < 0) throw new IllegalArgumentException("Supply a nonnegative --distance in the coordinate units");
         Map<String,String> hashes = new LinkedHashMap<>();
         manifest.put("input_sha256", hashes);
@@ -58,8 +69,15 @@ final class SpyrrowCli {
         Path output = dir.resolve("scores.tsv.gz");
         manifest.put("reference_version", "0.1");
         manifest.put("reference_commit", "18cf78611c22bfb5ea7a6373a9e1c0bb5bec9b77");
-        manifest.put("distance_strictly_below", distance);
-        if (!options.containsKey("distance")) {
+        manifest.put("graph", graph);
+        manifest.put(p167 ? "distance_at_most" : "distance_strictly_below", distance);
+        manifest.put("include_self", p167);
+        if (p167) {
+            manifest.put("graph_provenance", "P167 released cell-pair table, inclusive radius and self-pairs");
+            if (!options.containsKey("distance")) {
+                warnings.add("The P167 graph uses the study radius of 200 global pixels. Confirm that the supplied coordinates have this scale.");
+            }
+        } else if (!options.containsKey("distance")) {
             warnings.add("Using the Spyrrow source default distance of 0.04. Check the units of your coordinates before interpreting the neighborhood.");
         }
         if (options.containsKey("python")) {
@@ -76,7 +94,7 @@ final class SpyrrowCli {
             if (!message.isEmpty()) warnings.add(message);
         } else {
             manifest.put("engine", "native-java");
-            var result = SpyrrowTables.run(expression, coordinates, interactions, distance, output);
+            var result = SpyrrowTables.run(expression, coordinates, interactions, distance, output, p167);
             manifest.put("cells", result.cells());
             manifest.put("genes", result.genes());
             manifest.put("database_rows", result.databaseRows());
