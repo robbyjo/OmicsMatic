@@ -1,0 +1,111 @@
+{
+  "upstream_revision": "18cf78611c22bfb5ea7a6373a9e1c0bb5bec9b77",
+  "source_rows": 4028,
+  "unique_pairs": 4026,
+  "duplicate_rows": [
+    {
+      "ligand": "HLA-E",
+      "receptor": "CD94",
+      "occurrences": 3
+    }
+  ],
+  "distinct_ligands": 967,
+  "distinct_receptors": 904,
+  "inputs": {
+    "CellChatDB_cellphoneDB_iTALK.pickle": {
+      "url": "https://raw.githubusercontent.com/liuyunho/Spyrrow/18cf78611c22bfb5ea7a6373a9e1c0bb5bec9b77/spyrrow/commu/database/CellChatDB_cellphoneDB_iTALK.pickle",
+      "bytes": 62871,
+      "sha256": "21bd16623a9e2df9fc58c902dd524ee0bda1f193952ed3d74dab509f78d26c11"
+    },
+    "CellChatDB.human_unique.pickle": {
+      "url": "https://raw.githubusercontent.com/liuyunho/Spyrrow/18cf78611c22bfb5ea7a6373a9e1c0bb5bec9b77/spyrrow/commu/database/CellChatDB.human_unique.pickle",
+      "bytes": 31178,
+      "sha256": "8ea347fd679dd7aa6ce0279c41ce61d8b018e135d3fc143ab46ddabadb4e97c7"
+    },
+    "CellChatDB.human_orgininal.csv": {
+      "url": "https://raw.githubusercontent.com/liuyunho/Spyrrow/18cf78611c22bfb5ea7a6373a9e1c0bb5bec9b77/spyrrow/commu/database/CellChatDB.human_orgininal.csv",
+      "bytes": 283595,
+      "sha256": "88fd4582a908faae7a0c66e391d7530a1d2d25f9b6f8c0c05adf4d041e85a8af"
+    },
+    "LR_database.rda": {
+      "url": "https://raw.githubusercontent.com/Coolgenome/iTALK/6d9b3907f00004fcac9514d2726ad68d524a952b/data/LR_database.rda",
+      "bytes": 43207,
+      "sha256": "ab41438722409d37fd697a48fcf75c9e5711df756f77f1c36eadd81087b86a1e"
+    },
+    "complex_input.csv": {
+      "url": "https://raw.githubusercontent.com/ventolab/cellphonedb-data/05d95adc6ebb3546f302c8ec422d1b86594cd8df/data/complex_input.csv",
+      "bytes": 16038,
+      "sha256": "8f6585073d7c49fe2dfd3c2fc028fc028b7f1e7f5c336342b5563d2b0e0c6c16"
+    },
+    "gene_input.csv": {
+      "url": "https://raw.githubusercontent.com/ventolab/cellphonedb-data/05d95adc6ebb3546f302c8ec422d1b86594cd8df/data/gene_input.csv",
+      "bytes": 44156,
+      "sha256": "090685d914a9f722955ca9140acebca789587b11e3995ef3ac160c181cf18c1a"
+    },
+    "interaction_input.csv": {
+      "url": "https://raw.githubusercontent.com/ventolab/cellphonedb-data/05d95adc6ebb3546f302c8ec422d1b86594cd8df/data/interaction_input.csv",
+      "bytes": 104812,
+      "sha256": "8e5fdcd3e08e3b1690457fda6b06c088f100674cabde7ff62711d9d09a239956"
+    },
+    "protein_input.csv": {
+      "url": "https://raw.githubusercontent.com/ventolab/cellphonedb-data/05d95adc6ebb3546f302c8ec422d1b86594cd8df/data/protein_input.csv",
+      "bytes": 99547,
+      "sha256": "031a05672f105bda97aab1fc5facf0d79ee6849e4ddd01c065d0b5d12c9fb929"
+    }
+  },
+  "cellchat_paired_pickle": 1978,
+  "cellchat_input_csv_distinct_pairs": 1938,
+  "cellchat_pickle_pairs_absent_from_combined": [
+    {
+      "ligand": "HLA-E",
+      "receptor": "CD94:NKG2A"
+    },
+    {
+      "ligand": "HLA-E",
+      "receptor": "CD94:NKG2C"
+    },
+    {
+      "ligand": "HLA-E",
+      "receptor": "CD94:NKG2E"
+    }
+  ],
+  "italk_rows": 2649,
+  "italk_distinct_pairs": 2587,
+  "cellphonedb_interactions": 1396,
+  "exact_matches_among_unique_spyrrow_pairs": {
+    "cellchat_unique": 1975,
+    "cellchat_csv": 1003,
+    "italk": 2572,
+    "cpdb_a_b": 454,
+    "cpdb_b_a": 302,
+    "cpdb_ligand_receptor": 616
+  },
+  "matched_any": 3685,
+  "no_exact_match": 341,
+  "interpretation": "Counts describe overlapping identifier pairs and do not establish which database supplied a row. CellPhoneDB 2.0.0 accessions use the HGNC symbols in gene_input.csv, retaining literal complex names. Both partner orientations are reported. The directed subset requires exactly one receptor flag. Aliases and complex subunits were not expanded.",
+  "output_sha256": {
+    "interactions.tsv": "7f2f420b199ec184aa5c2bc9a17be5c55fa90eeb2f5f0afed823cb7bb89a90f0",
+    "membership.tsv": "a8070647a5a2d66ed505b499bc4053713a3a1ae801009bc4e7b4b07238953cd1"
+  },
+  "reference_archive": {
+    "bytes": 212566,
+    "sha256": "6ac3948c5ae816a2cfb9fc063801cf6be9f5b4f7e2d63fb7731be715294f4ff5",
+    "verified_members": 11,
+    "member_sha256": {
+      "original/CellChatDB.human_orgininal.csv": "88fd4582a908faae7a0c66e391d7530a1d2d25f9b6f8c0c05adf4d041e85a8af",
+      "original/CellChatDB.human_unique.pickle": "8ea347fd679dd7aa6ce0279c41ce61d8b018e135d3fc143ab46ddabadb4e97c7",
+      "original/CellChatDB_cellphoneDB_iTALK.pickle": "21bd16623a9e2df9fc58c902dd524ee0bda1f193952ed3d74dab509f78d26c11",
+      "original/LR_database.rda": "ab41438722409d37fd697a48fcf75c9e5711df756f77f1c36eadd81087b86a1e",
+      "original/complex_input.csv": "8f6585073d7c49fe2dfd3c2fc028fc028b7f1e7f5c336342b5563d2b0e0c6c16",
+      "original/gene_input.csv": "090685d914a9f722955ca9140acebca789587b11e3995ef3ac160c181cf18c1a",
+      "original/interaction_input.csv": "8e5fdcd3e08e3b1690457fda6b06c088f100674cabde7ff62711d9d09a239956",
+      "original/protein_input.csv": "031a05672f105bda97aab1fc5facf0d79ee6849e4ddd01c065d0b5d12c9fb929",
+      "derived/sources.json": "b9b8e4fb220bc6928ad572331a17599dc4a08e9a4e7605532598671a8667f3ec",
+      "derived/interactions.tsv": "7f2f420b199ec184aa5c2bc9a17be5c55fa90eeb2f5f0afed823cb7bb89a90f0",
+      "derived/membership.tsv": "a8070647a5a2d66ed505b499bc4053713a3a1ae801009bc4e7b4b07238953cd1"
+    },
+    "md5_base64": "xbzF4iJY/eTUEGG9XKEGww==",
+    "crc32c_base64": "TEGKXQ==",
+    "generation_verified": true
+  }
+}

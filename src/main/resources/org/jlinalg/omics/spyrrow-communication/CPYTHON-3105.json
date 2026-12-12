@@ -1,0 +1,52 @@
+{
+  "release": "CPython 3.10.5",
+  "commit": "f37715396786fd4055f5891aa16774ede26392ff",
+  "platform": "64-bit little-endian, PYTHONHASHSEED=0",
+  "hash": "SipHash24, zero secret, using the native-width PEP 393 Unicode data.",
+  "meaning": "The Java TSV operation uses this reproducible reference column order. The authors did not report their PYTHONHASHSEED. Pair scores and partner-gene totals are compared by column label independently of that seed.",
+  "comparison": "The vector_norm, set_add_entry, set_insert_clean and siphash24 function bodies match the bundled CPython 3.11.17 reference. math_dist_impl differs in cleanup on rejected dimensions or allocation errors. Existing callers of the component API keep the 3.11.17 default SipHash13 profile.",
+  "sources": [
+    {
+      "path": "Include/pyhash.h",
+      "url": "https://raw.githubusercontent.com/python/cpython/f37715396786fd4055f5891aa16774ede26392ff/Include/pyhash.h",
+      "bytes": 4223,
+      "sha256": "f6746833402decba260d9d83f98111a0088de3f00bd44ee205b89140027f62e3"
+    },
+    {
+      "path": "Python/pyhash.c",
+      "url": "https://raw.githubusercontent.com/python/cpython/f37715396786fd4055f5891aa16774ede26392ff/Python/pyhash.c",
+      "bytes": 13769,
+      "sha256": "c09ef3581ff1d2dac423f00e536603aa2211ea3ef17bd01e2fd0cd8d210fbfa7"
+    },
+    {
+      "path": "Objects/setobject.c",
+      "url": "https://raw.githubusercontent.com/python/cpython/f37715396786fd4055f5891aa16774ede26392ff/Objects/setobject.c",
+      "bytes": 74447,
+      "sha256": "9805f9d115ab08852ad14e85f6ca75f827ff46ee44c0ae8657072785dad48b1f"
+    },
+    {
+      "path": "Modules/mathmodule.c",
+      "url": "https://raw.githubusercontent.com/python/cpython/f37715396786fd4055f5891aa16774ede26392ff/Modules/mathmodule.c",
+      "bytes": 108728,
+      "sha256": "f7ed43614a1b03e44e0bbd353a42fa365ab2f56083d7500f80300aca5ad10084"
+    },
+    {
+      "path": "Python/bootstrap_hash.c",
+      "url": "https://raw.githubusercontent.com/python/cpython/f37715396786fd4055f5891aa16774ede26392ff/Python/bootstrap_hash.c",
+      "bytes": 18619,
+      "sha256": "cd9c3fb2dce8a6a781ea6e68bded48b025a64ab6a4fa75960c7cd75ddae43ee0"
+    },
+    {
+      "path": "Objects/unicodeobject.c",
+      "url": "https://raw.githubusercontent.com/python/cpython/f37715396786fd4055f5891aa16774ede26392ff/Objects/unicodeobject.c",
+      "bytes": 487142,
+      "sha256": "bce4ceb2ad7ac1b3cacb7777ee8797e8e873a522092dab4f939448df42f7392e"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/python/cpython/f37715396786fd4055f5891aa16774ede26392ff/LICENSE",
+      "bytes": 13931,
+      "sha256": "f03e17cd594c2085f66a454e695c7ebe5b4d3c0eff534f4f194abc2fd164621b"
+    }
+  ]
+}

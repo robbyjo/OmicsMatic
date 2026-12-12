@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "role": "original human ligand and receptor lookup",
+  "source": {
+    "url": "https://raw.githubusercontent.com/Coolgenome/iTALK/6d9b3907f00004fcac9514d2726ad68d524a952b/data/LR_database.rda",
+    "bytes": 43207,
+    "sha256": "ab41438722409d37fd697a48fcf75c9e5711df756f77f1c36eadd81087b86a1e"
+  },
+  "source_revision": "6d9b3907f00004fcac9514d2726ad68d524a952b",
+  "original_rows": 2649,
+  "original_fields": 6,
+  "identical_cells": 15894,
+  "missing_encoding": "NA (the source contains no literal NA strings)",
+  "missing_fields": {
+    "Pair.Name": 0,
+    "Ligand.ApprovedSymbol": 0,
+    "Ligand.Name": 0,
+    "Receptor.ApprovedSymbol": 17,
+    "Receptor.Name": 0,
+    "Classification": 0
+  },
+  "header": [
+    "Pair.Name",
+    "Ligand.ApprovedSymbol",
+    "Ligand.Name",
+    "Receptor.ApprovedSymbol",
+    "Receptor.Name",
+    "Classification"
+  ],
+  "classification_counts": {
+    "other": 2063,
+    "checkpoint": 32,
+    "cytokine": 327,
+    "growth factor": 227
+  },
+  "distinct_pairs": 2587,
+  "matched_distinct_spyrrow_pairs": 2572,
+  "export_sha256": "6be3cfe27b02351b09c8e5446559a882b6e80efe0637bfe203fd9be56fa64889",
+  "export_bytes": 257375,
+  "verified_generation_readback": true,
+  "comparison": "An independent base R read of the export compared every cell, column and row order to the original R data frame after factor-to-character conversion. The standalone and full audit commands produced identical bytes.",
+  "paper_limit": "P167 identifies iTALK as a source for the combined database. It gives no iTALK revision or row-level attribution.",
+  "complete_symbol_rows": 2632,
+  "distinct_complete_symbol_pairs": 2575
+}
