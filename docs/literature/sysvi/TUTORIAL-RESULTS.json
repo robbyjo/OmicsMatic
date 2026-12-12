@@ -1,0 +1,173 @@
+{
+  "dataset": "SysVI public mouse-human pancreas tutorial",
+  "jar_sha256": "ae9aa50f2ff12f6086a1e68240f7dee65bb675382ca2f08f34db337365cc8070",
+  "history_comparisons": {
+    "kl_weight": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "train_loss_step": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "validation_loss": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "elbo_validation": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "reconstruction_loss_validation": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "kl_local_validation": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "kl_global_validation": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "cycle_loss_validation": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "train_loss_epoch": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "elbo_train": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "reconstruction_loss_train": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "kl_local_train": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "kl_global_train": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    },
+    "cycle_loss_train": {
+      "fields": 200,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0,
+      "matched_within_tolerance": true
+    }
+  },
+  "history_relative_tolerance": 2e-05,
+  "history_absolute_tolerance": 0.0002,
+  "train_cells": 9000,
+  "validation_cells": 1000,
+  "annotated_cells": 10000,
+  "direct": {
+    "versions": {
+      "scvi-tools": "1.3.0",
+      "torch": "2.6.0+cpu",
+      "anndata": "0.11.4",
+      "lightning": "2.5.0.post0",
+      "numpy": "2.0.2"
+    },
+    "source_sha256": "e2c058d47cfc0026ed150e37bbef70cac4c30af2863bfd2c9824aea9a7ac1a54",
+    "rows": 10000,
+    "genes": 1768,
+    "latent_dimensions": 15,
+    "seed": 0,
+    "epochs": 200,
+    "cycle_weight": 5.0,
+    "prior": "vamp",
+    "threads": 2,
+    "batches": 117,
+    "systems": 2,
+    "elapsed_seconds": 1172.7338796490803,
+    "reload_max_absolute_difference": 0.0,
+    "cell_order_sha256": "2435618b925d68f41de65a2631cf0a27e465e82ad5922341c29de38850e0868a",
+    "row_counts_by_system": {
+      "0": 5823,
+      "1": 4177
+    }
+  },
+  "comparisons": {
+    "independent_fit": {
+      "fields": 150000,
+      "maximum": 4.999999969612645e-09,
+      "mean": 4.5500171630160237e-10,
+      "root_mean_square": 1.0922336863942094e-09
+    },
+    "restored_model": {
+      "fields": 150000,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "root_mean_square": 0.0
+    },
+    "native_java_encoder": {
+      "fields": 150000,
+      "maximum": 3.341069335860425e-06,
+      "mean": 7.762246257339872e-08,
+      "root_mean_square": 2.040277290441249e-07
+    }
+  },
+  "absolute_tolerance": 0.0002,
+  "neighbor_comparison": {
+    "normalized_expression_pca": {
+      "k": 15,
+      "annotated_directed_neighbor_pairs": 150000,
+      "same_cell_type_fraction": 0.9434333333333333,
+      "cross_system_fraction": 0.0020733333333333333,
+      "same_cell_type_and_cross_system_fraction": 0.0016466666666666667
+    },
+    "fitted_posterior_mean": {
+      "k": 15,
+      "annotated_directed_neighbor_pairs": 150000,
+      "same_cell_type_fraction": 0.9430666666666667,
+      "cross_system_fraction": 0.22582666666666668,
+      "same_cell_type_and_cross_system_fraction": 0.20514666666666667
+    }
+  }
+}
