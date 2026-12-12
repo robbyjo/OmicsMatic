@@ -49,7 +49,8 @@ def handover(before, summary):
     blocks[priorities] = (
         "**Remaining software priorities.** In the Alzheimer’s study P062, the authors used PyWGCNA 2.2.1 "
         "to identify ten coexpression modules in mouse excitatory neurons. Start with the study’s GEO deposit "
-        "GSE292137 and compare the reconstructed modules with Extended Data Fig. 5c,d. Record the selected cells, "
+        "GSE292137, which lists 18 mouse samples with count matrices, and compare the reconstructed modules with "
+        "Extended Data Fig. 5c,d. The source workbook covers panels a, f, j and n. Record the selected cells, "
         "expression matrix and network settings. The authors link the package tutorial and report no custom analysis "
         "code. [Methods and figure](https://doi.org/10.1038/s41586-026-10964-z) · "
         "[Study data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE292137)")

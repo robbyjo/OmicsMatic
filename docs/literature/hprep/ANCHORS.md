@@ -30,3 +30,9 @@ python tools/literature/hprep/check_anchor_bins.py --peaks library.bed.gz \
   --reference original-anchors.txt --native library-anchors/anchors.txt \
   --resolution 5000 --chromosomes 22 --out anchor-check.json
 ```
+
+## Cleanup
+
+After publication, the dedicated Windows build and its two daemon logs, the Linux study replay and the synthetic R controls were removed. Those cleanups increased free space by 1,083,215,872 bytes across the measured filesystems. The public study inputs and exact scientific score tables have verified recovery records. [Windows build cleanup](CLEANUP-ANCHORS-WINDOWS.json) · [Study replay cleanup](ANCHOR-STUDY-CLEANUP.json) · [Original controls cleanup](ANCHOR-ORIGINAL-CLEANUP.json) · [Score archive](NATIVE-STUDY-SCORES-ARCHIVE.json)
+
+The superseded Windows HPRep qualification build was also removed after its executable and reference files were verified against retained copies. This recovered another 831,299,584 bytes. [Superseded build cleanup and restoration](SUPERSEDED-BUILD-CLEANUP.json)
