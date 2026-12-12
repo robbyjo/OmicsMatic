@@ -1,0 +1,47 @@
+# Running the original HPRep analysis
+
+HPRep compares protein-anchored chromatin contacts measured by HiChIP or PLAC-seq. The normalization command runs the original positive-Poisson or negative-binomial regression in each chromosome's AND and XOR strata. The scoring command runs the original chromosome-1 smoothing selection and reports a separate distance-stratified concordance for each sample pair and autosome. [HPRep method](https://doi.org/10.3390/cimb43020082) [Author manual](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/README.md)
+
+Use a locally authorized copy of the authors' unmodified revision `e4182f2cd828cfba46c9587a3894f752fafbfa82`. Its repository provides example commands and datasets and has no declared software license. OmicsMatic ships an independent process launcher and checks the two script fingerprints. Each analysis requires a fresh output directory. [Original scoring script](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/bin/HPRep/HPRep.R) [Original normalization script](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/bin/HPRep/normalize_bins.R)
+
+## Normalize each sample
+
+```sh
+java -jar omicsmatic.jar hprep original-normalize \
+  --reg-dir sample1-regression-inputs --sample Sample1.5k \
+  --script /path/to/HPRep/bin/HPRep/normalize_bins.R \
+  --chromosomes 22 --resolution 5000 --regression pospoisson \
+  --rscript /path/to/Rscript --out sample1-normalized
+```
+
+Supply upstream MAPS/HPRep `reg_raw.chrN.Sample1.5k.and` and `.xor` files for every requested autosome. Change the filename prefix with `--prefix`. The header must include `bin1_mid`, `bin2_mid`, `dist`, `count`, `logl`, `loggc`, `logm` and `logShortCount`. HPRep writes the first two as genomic bin starts and measures distance in bin units. AND means both ends overlap anchor bins. XOR means one end does. The original removes adjacent bin pairs and zero counts, fits the two strata separately, and uses effective length, GC, mappability and short-contact enrichment as covariates. A caller can supply an optional `--filter FILE` with the original `chr` and `bin` columns. [Original preprocessing](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/bin/HPRep/split_and_xor.py)
+
+The default fit is `pospoisson`. The documented alternative is `--regression negbinom`. The unchanged script computes `log2(1 + observed/expected)` and writes the original six-field `normalized.txt` plus per-chromosome and per-stratum `information-criteria.tsv`. The R interpreter must have VGAM, MASS and data.table installed. Convergence and numerical behavior vary with data and package version. The launcher preserves original fit failures and their diagnostics.
+
+## Tune and score the samples
+
+Use a tab-separated manifest. Relative paths resolve against the manifest's directory.
+
+```tsv
+sample	normalized	anchors
+Sample1	sample1-normalized/normalized.txt	Sample1.anchors.txt
+Sample2	sample2-normalized/normalized.txt	Sample2.anchors.txt
+```
+
+```sh
+java -jar omicsmatic.jar hprep original \
+  --samples samples.tsv --script /path/to/HPRep/bin/HPRep/HPRep.R \
+  --tune-first Sample1 --tune-second Sample2 --chromosomes 22 \
+  --resolution 5000 --range 1000000 --seed 12345 \
+  --rscript /path/to/Rscript --out original-scores
+```
+
+The normalized file uses the fields `Chr Bin1 Bin2 Obs_count Exp_count Normalized_count`, in that order. The anchor file uses `chr start end`. Either stage-3 input may be gzip-compressed with a `.gz` filename. Base R and data.table are required. Some data.table builds also require R.utils for compressed input.
+
+The original selects smoothing on chromosome 1, combining anchor positions across every supplied sample. A non-replicate tuning pair is recommended when available. The chosen width applies to every requested autosome and sample pair. The source accepts resolutions of 5, 10, 20, 25, 40, 50, 80 or 100 kb and labels autosomes consecutively from `chr1` through `chrN`. The range in bases must be divisible by resolution. `scores.tsv` reports one score per pair per chromosome; `tuning.tsv` records both tuning samples, seed, window and selected width. [Original scoring algorithm](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/bin/HPRep/HPRep.R#L174-L247)
+
+## Warnings and recovery
+
+**SKIP3** means a required source file, input, R interpreter or R package is missing or incompatible. Follow the action shown on stderr and in `WARNINGS.md`, then rerun into a new directory. **FAIL2** means the inputs are invalid or the actual original procedure failed. Inspect `original.log`, `runtime.log`, the sample manifest and the stage-2 covariates. Source validation failures that exit zero without producing a result are surfaced as failures. A completed run with an undefined score emits a warning and preserves that score in the result.
+
+The authors' positive upstream example uses four mouse libraries, 19 autosomes, 10-kb bins, 1-Mb range, `mESC_sample1.10k` and `mouse_brain_sample1.10k` for tuning, and seed 12345. Their released table contains 114 sample-pair/chromosome scores. [Example settings](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/bin/run_pipeline_stage_3_example.sh) [Author result table](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/example/example.results.txt)

@@ -1,0 +1,49 @@
+# Native HPRep replicate similarity
+
+The developing human cortex study used HPRep to compare H3K4me3 PLAC-seq biological replicates after sampling roughly 10 million usable reads per library. The authors report correlations above 0.9. The published 12-library heatmap shows a colour scale and sample order without exact printed pairwise coefficients. The publication labels the heatmap Extended Data Fig. 1f. Its released script index labels the panel 1d. The deposited code does not give the HPRep stage-3 invocation, smoothing width, tuning seed or rule for combining chromosome scores in the heatmap. The publication reports 2 kb bins and a 2 Mb range for MAPS interaction calling. The original HPRep executable accepts bin widths starting at 5 kb. [Study methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/) · [Published figure](https://www.nature.com/articles/s41586-026-10987-6/figures/6) · [Authors’ script index](https://github.com/enrach21/3D-Epigenome-of-Glial-Cell-Types-in-Developing-Human-Cortex-Scripts/blob/353b9a93ec420b20c7cf2e2f3949e36759a3af04/ExtFig/README.md)
+
+## Score a set of libraries
+
+Prepare a tab-separated manifest with the exact header below. Each path may be absolute or relative to the manifest directory. The sample names also set the order in the wide result. Input files with a `.gz` extension are decompressed on read. Tabs or spaces can separate columns inside HPRep’s normalized and anchor files.
+
+```text
+sample	normalized	anchors
+donor_A	A.10k.normalized.txt.gz	A.10k.anchors.txt
+donor_B	B.10k.normalized.txt.gz	B.10k.anchors.txt
+```
+
+Each normalized input has the original header `Chr Bin1 Bin2 Obs_count Exp_count Normalized_count`. Use normalized counts from upstream stage 2 or a documented equivalent. HPRep stage 2 derives the counts from the log base 2 of one plus observed divided by expected contacts. Anchor lists have the header `chr start` or `chr start end`; use the same columns and genome build for all libraries. The range must be a positive integer multiple of the resolution. Upstream accepts bin widths of 5, 10, 20, 25, 40, 50, 80 and 100 kb. [Original manual and example](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/README.md)
+
+Supply a fixed smoothing half-width in bins when it is already known.
+
+```sh
+java -jar omicsmatic.jar hprep score --samples samples.tsv --resolution 10000 \
+  --range 1000000 --chromosomes 22 --smooth 3 --out fixed-scores
+```
+
+For a new analysis, the authors recommend tuning with samples from different biological conditions. Specify both sample names and an integer seed to select a width on chromosome 1 and apply it to all requested chromosomes.
+
+```sh
+java -jar omicsmatic.jar hprep score --samples samples.tsv --resolution 10000 \
+  --range 1000000 --chromosomes 22 --tune-first donor_A --tune-second donor_B \
+  --seed 12345 --out tuned-scores
+```
+
+To score an explicitly scoped set of autosomes, add `--include-chromosomes chr1,chr21` with `--chromosomes 22`. This preserves original coordinates and labels and writes chromosomes in numeric order. Tuning requires chromosome 1. For a later score of chromosome 21 alone, supply the previously selected half-width with `--smooth`.
+
+## Read the results
+
+- **scores.tsv** has one stratum-adjusted correlation coefficient (SCC) per sample pair and chromosome. It also reports the union anchor row count, number of informative distance strata and sample-pair observations retained over those strata.
+- **strata.tsv** gives Pearson correlation, unnormalized weight and retained observations at each genomic separation. **results.tsv** presents the SCCs in the original headerless wide format, with numeric chromosomes in ascending order. These outputs allow users to apply their own documented chromosome aggregation if a downstream plot requires one.
+- **tuning.tsv** records the individual trials and mean SCC by width when tuning is requested. The run manifest records the chromosome column order, effective width and SHA-256 checksums of every sample’s input files.
+- **WARNINGS.md** identifies duplicates and degenerate results. When a pair has no informative stratum, HPRep returns zero. Check the observation counts before interpreting a zero. A chromosome with no union anchors, or only one anchor row when positive smoothing is requested, cannot be scored by the original procedure. A missing input produces exit 3; provide the missing file and rerun in a new output directory. Malformed inputs or an unsupported setting produce exit 2 and a diagnostic.
+
+## Calculation
+
+For each numbered autosome the scorer takes the union of full anchor rows across **every** sample in the manifest. Each row holds normalized contacts at the negative offsets followed by the positive offsets, omitting the anchor itself. A pair of anchor bins can contribute once from each endpoint. Missing contacts are zero. If a given anchor–partner slot has several assignments, the original uses the first row with this anchor in `Bin1` ahead of the first with this anchor in `Bin2`. Smoothing uses a symmetric moving mean clipped at both ends. It can span the join between the nearest upstream and downstream contacts.
+
+For a distance stratum, the two signed offsets are pooled. Joint zeros are removed after smoothing. Each stratum Pearson coefficient contributes in proportion to its retained count multiplied by the geometric mean of the two population variances. The weight uses the original uncentered second-moment formula, which can give zero for nearly constant data. The reported score divides the weighted sum by the sum of valid weights; undefined terms receive the same zero contribution as the original R summation. The Java code accumulates centered covariances online, so minor floating-point differences are expected. [Method paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8929028/) · [Pinned stage-3 implementation](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/bin/HPRep/HPRep.R)
+
+The scoring command partitions normalized contacts by chromosome while reading the source files. Within a chromosome it constructs one sample’s full matrix at a time and streams all smoothed rows for pairwise comparison. Tuning additionally requires both chromosome 1 matrices in memory. Temporary chromosome files are removed on exit. Allow sufficient disk space for the normalized input contact rows and the current chromosome’s smoothed matrices.
+
+The reproducible control uses `tools/literature/hprep/fixed_reference.R` to evaluate the original functions on the repository’s small input fixture. Use `tools/literature/hprep/native_compare.py` to compare the resulting table, or an original wide result file, with a packaged scoring directory. The checker verifies all input/output keys and reconstructs the SCC of each pair and chromosome from every output stratum. [Numerical comparisons](NATIVE-VALIDATION.json)
