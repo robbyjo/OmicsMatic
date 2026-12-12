@@ -50,11 +50,21 @@ def handover(before, summary, prior, census, registry):
         blocks[1] = blocks[1].replace(old, new)
     blocks[2:2] = [summary + " [Study evidence](hprep/README.md)",
                    ACTION + " [Commands and required inputs](hprep/README.md)"]
-    for i, block in enumerate(blocks):
-        if block.startswith("**Remaining software priorities.** HPRep (P046)"):
-            blocks[i] = ("**Remaining software priorities.** Use the paper-level review to prioritize the "
-                         "most frequently named numerical workflows. It identifies the exact methods and "
-                         "versions where the authors provide them. [Reviewed workloads](numerical-package-review/README.md)")
+    priority = [i for i, block in enumerate(blocks) if block.startswith("**Remaining software priorities.** HPRep (P046)")]
+    require(len(priority) == 1, "Expected one interim priority for HPRep")
+    del blocks[priority[0]]
+    blocks.insert(4, "**Next implementation priority.** Statsmodels appears in six papers. Start with P084’s "
+                  "covariate-adjusted binomial and ordinary least-squares models using statsmodels 0.13.2. "
+                  "P240 provides a second binomial enrollment analysis. P009 lists the package without assigning "
+                  "it a specific calculation. Within NumPy, P062’s square-root transformation of normalized "
+                  "counts and P204’s allele-frequency and linkage-disequilibrium calculations still need "
+                  "study-specific implementations or validation. [Paper roles and versions](numerical-package-review/README.md)")
+    blocks.insert(5, "**Runs skipped by request.** BCL Convert’s original demultiplexing was skipped in three "
+                  "papers. Public FASTQs support checks of 512 read pairs across four runs. Repeating the original "
+                  "conversion requires an eligible installation, an instrument run folder and its sample sheet. "
+                  "MaxQuant and MSFragger remain pending licensed execution. CIBERSORTx users supply their own "
+                  "license and private runtime configuration. [BCL Convert public-data checks](bcl-convert/PAPERS.md) · "
+                  "[CIBERSORTx requirements](cibersortx/README.md)")
     return "\n\n".join(blocks).encode()
 
 
