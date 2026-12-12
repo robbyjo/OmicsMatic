@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "statsmodels": "0.14.6",
+  "jar_sha256": "3fb774ea43de74df660a898044a4412a82b7cf6c43cb46de576d36090e508cbe",
+  "certified": [
+    {
+      "dataset": "Longley",
+      "observations": 16,
+      "parameters": 7,
+      "intercept": true,
+      "nist_fields": 18,
+      "original_coefficient_fields": 42,
+      "max_nist_relative_difference": 8.665191976410927e-10,
+      "max_original_relative_difference": 8.857408246438416e-10,
+      "relative_tolerance": 1e-07,
+      "sha256": "c58ef65a2699826d55f134ddef27d09b9fb6ab4499fdd49a408b4cd5a63dc890"
+    },
+    {
+      "dataset": "Norris",
+      "observations": 36,
+      "parameters": 2,
+      "intercept": true,
+      "nist_fields": 8,
+      "original_coefficient_fields": 12,
+      "max_nist_relative_difference": 1.2919015220093116e-12,
+      "max_original_relative_difference": 2.093796217273484e-12,
+      "relative_tolerance": 1e-10,
+      "sha256": "cc3fd14d1c5fa891d5653000c9d7732c30db842cca49fc051abde1c19d67ab7d"
+    },
+    {
+      "dataset": "NoInt1",
+      "observations": 11,
+      "parameters": 1,
+      "intercept": false,
+      "nist_fields": 6,
+      "original_coefficient_fields": 6,
+      "max_nist_relative_difference": 1.4985799232788936e-15,
+      "max_original_relative_difference": 1.7261829570028186e-13,
+      "relative_tolerance": 1e-10,
+      "sha256": "4fc3255e9f2553e8961aafb23d0fa2b50899e898c43a29d486d80c4a28049913"
+    }
+  ],
+  "design_controls": [
+    {
+      "design": "implicit-constant",
+      "observations": 5,
+      "rank": 2,
+      "df_model": 1,
+      "df_resid": 3,
+      "coefficient_fields": 12
+    },
+    {
+      "design": "duplicate-column",
+      "observations": 4,
+      "rank": 1,
+      "df_model": 1,
+      "df_resid": 3,
+      "coefficient_fields": 12
+    },
+    {
+      "design": "zero-column",
+      "observations": 3,
+      "rank": 0,
+      "df_model": 0,
+      "df_resid": 3,
+      "coefficient_fields": 6
+    },
+    {
+      "design": "distinct-rank-cutoffs",
+      "observations": 4,
+      "rank": 2,
+      "df_model": 2,
+      "df_resid": 2,
+      "coefficient_fields": 12
+    },
+    {
+      "design": "wide-design",
+      "observations": 2,
+      "rank": 2,
+      "df_model": 1,
+      "df_resid": 0,
+      "coefficient_fields": 18
+    },
+    {
+      "design": "intercept-only",
+      "observations": 4,
+      "rank": 1,
+      "df_model": 0,
+      "df_resid": 3,
+      "coefficient_fields": 6
+    }
+  ]
+}
