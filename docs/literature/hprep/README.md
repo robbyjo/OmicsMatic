@@ -27,6 +27,10 @@ The seed, tuning pair and bin width above are example settings. The upstream aut
 
 **Skipped analysis (exit 3).** Read the run diagnostic and restore the named input, script or R package. For an original run, use source from the documented revision and an R installation that can load its dependencies. **Failed analysis (exit 2).** Check the reported chromosome and library, input columns, model fit, and whether both tuning libraries contain usable chromosome 1 data. Correct the cause and retry in a fresh output directory. Record any change of regression family.
 
+## Published software benchmark
+
+The developers supply a reference table for four mouse PLAC-seq libraries at 10-kb resolution. Java selected smoothing width seven with the supplied seed and calibration pair. All 114 chromosome-specific scores matched the published table within 1.56 × 10⁻¹⁵. The comparison covers six library pairs and 19 autosomes. [Original example results](https://github.com/yunliUNC/HPRep/blob/e4182f2cd828cfba46c9587a3894f752fafbfa82/example/example.results.txt) · [Measured comparison](PUBLISHED-BENCHMARK.json)
+
 ## What the paper provides
 
 The Methods distinguish the replicate comparison at roughly ten million usable reads per library from significant-interaction calling on roughly 60 million usable AND/XOR reads per merged cell type. The reported 2-kb resolution and 2-Mb range apply to MAPS interaction calling. The paper leaves the HPRep bin width, smoothing width, calibration pair, software version and random seed unspecified. The original HPRep script accepts a minimum bin width of 5 kb. [Study methods](https://doi.org/10.1038/s41586-026-10987-6) · [Original software](https://github.com/yunliUNC/HPRep/tree/e4182f2cd828cfba46c9587a3894f752fafbfa82)
