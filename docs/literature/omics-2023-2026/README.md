@@ -1,3 +1,17 @@
+# NumPy allele frequency and signed LD
+
+250 papers · 620 distinct names · 449 validated families (189 native, 260 upstream) · 3,152 documented observations · 136 missing article-text labels.
+
+For P204, Java agreed with the authors' example for 300 allele frequencies and 90,000 signed LD entries. In an independent 2,504-person LDLR reference, all 1,457 allele counts and all reported frequencies agreed at publication precision. The 390,865-participant UK Biobank analysis remains access-controlled.
+
+**Warnings and required actions**
+
+Preserve variant order and allele coding when combining signed LD with effect estimates. Inspect the called-sample counts, undefined correlations and any identity completion. Check the missing-dosage policy before interpreting the matrix. For SKIP3 restore the named input or supply a NumPy 1.23.5 interpreter with --python. For FAIL2 correct the input or sample selection and use a fresh output directory. The 390,865-participant UK Biobank refit was skipped because the study genotypes and harmonized inputs require controlled access.
+
+[Command and comparison results](../../literature/numpy/P204.md)
+
+---
+
 # Regression with statsmodels
 
 250 papers · 620 distinct names · 449 validated families (189 native, 260 upstream) · 3,152 documented observations · 136 missing article-text labels.

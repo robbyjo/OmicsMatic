@@ -1,3 +1,17 @@
+# NumPy allele frequency and signed LD
+
+250 papers · 620 distinct names · 449 validated families (189 native, 260 upstream) · 3,152 documented observations · 136 missing article-text labels.
+
+For P204, Java agreed with the authors' example for 300 allele frequencies and 90,000 signed LD entries. In an independent 2,504-person LDLR reference, all 1,457 allele counts and all reported frequencies agreed at publication precision. The 390,865-participant UK Biobank analysis remains access-controlled.
+
+**Warnings and required actions**
+
+Preserve variant order and allele coding when combining signed LD with effect estimates. Inspect the called-sample counts, undefined correlations and any identity completion. Check the missing-dosage policy before interpreting the matrix. For SKIP3 restore the named input or supply a NumPy 1.23.5 interpreter with --python. For FAIL2 correct the input or sample selection and use a fresh output directory. The 390,865-participant UK Biobank refit was skipped because the study genotypes and harmonized inputs require controlled access.
+
+[Command and comparison results](../../literature/numpy/P204.md)
+
+---
+
 # Regression with statsmodels
 
 250 papers · 620 distinct names · 449 validated families (189 native, 260 upstream) · 3,152 documented observations · 136 missing article-text labels.
@@ -4334,7 +4348,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | ANNOVAR | 10 | existing-adapter | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | AUCell | 10 | native-subset-validated | Normalized recovery AUC; deterministic input-order ties differ from randomized R ties |
 | Nextflow | 10 | upstream-adapter-validated | Current-source nextflow-tools runs exact original Linux x86_64 engines 21.04.1, 22.10.6 and 24.04.4. Complete declared workflow/data trees, explicit author configs/profiles, lossless JSON parameters, pinned required executables and complete published output families are captured. Stable sessions retain original cache and hash-bound whole-workspace resume. Every completed attempt carries all immutable input/output/runtime evidence blobs and verifies independently on Windows Java. Original logs/trace retain retries and failure counts; ignored failures cannot admit results. Pure dataflow requires explicit require_tasks=false and valid outputs. Runtime setup is separate and analysis never installs. Remote scheduler/service lifecycles, undeclared external resources, unresolved paper settings and full biological pipelines require separate admission. Read NEXTFLOW_DEVELOPMENT.md and examples/nextflow-workflow/README.md. |
-| NumPy | 10 | native-subset-validated | Java fits an unweighted float64 degree-one polynomial using NumPy's scaled design and default rank cutoff. An optional typed adapter runs the selected original NumPy release in a user-supplied interpreter. |
+| NumPy | 10 | native-subset-validated | Java fits an unweighted float64 degree-one polynomial using NumPy's scaled design and default rank cutoff. An optional typed adapter runs the selected original NumPy release in a user-supplied interpreter. Java and a version-checked NumPy 1.23.5 adapter calculate counted-allele frequency, minor allele frequency and signed within-gene dosage correlations. An optional sample subset estimates LD while retaining the full cohort's frequencies. |
 | PolyPhen-2 | 10 | existing-lookup | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | REVEL | 10 | existing-lookup | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | RSEM | 10 | upstream-adapter-validated | Original alignment-mode expression fitting through rsem-tools with native Java protected input, CRAM reference, complete parser/count/model/theta and full gene/isoform result audits. Exact source profiles 1.2.28,1.3.0,1.3.1,1.3.2,1.3.3 retain their historical failure behavior. Supplied ordinary transcript references and unmodified SAM/BAM/CRAM are required; CRAM requires an explicit local FASTA plus its .fai with no URI/cache fallback. Typed single/paired, quality/no-quality, strand, auxiliary tag, seed, fragment, posterior and read-start settings preserve original semantics. Native abundance/file audit APIs remain available. Permitted owned source compilation, receipt-pinned source reopening, CLI limits and runnable synthetic examples are provided. Missing/forbidden dependencies produce prominent SKIP3 with recovery; invalid input/integrity/capacity produces FAIL2 with retained evidence. Scope excludes genome/aligner reference preparation, allele-specific and pRSEM workflows, convergence, biological accuracy and whole-paper equivalence. Precomputed Xena and previously published comparator use are distinguished from new quantification. Read examples/rsem-workflow/README.md and RSEM_WORKFLOWS.md. |

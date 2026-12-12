@@ -52368,7 +52368,7 @@
     "role": "Numerical array operations, linear algebra and polynomial fitting",
     "current_coverage": "native-subset-validated",
     "existing_source": "src/main/java/org/jlinalg/cli/NumpyCli.java",
-    "coverage_note": "Java fits an unweighted float64 degree-one polynomial using NumPy's scaled design and default rank cutoff. An optional typed adapter runs the selected original NumPy release in a user-supplied interpreter.",
+    "coverage_note": "Java fits an unweighted float64 degree-one polynomial using NumPy's scaled design and default rank cutoff. An optional typed adapter runs the selected original NumPy release in a user-supplied interpreter. Java and a version-checked NumPy 1.23.5 adapter calculate counted-allele frequency, minor allele frequency and signed within-gene dosage correlations. An optional sample subset estimates LD while retaining the full cohort's frequencies.",
     "papers": [
       "P003",
       "P007",
@@ -52384,9 +52384,9 @@
     "paper_count": 10,
     "implementation_status": "native-subset-validated",
     "implementation_source": "src/main/java/org/jlinalg/cli/NumpyCli.java",
-    "implementation_scope": "Java fits an unweighted float64 degree-one polynomial using NumPy's scaled design and default rank cutoff. An optional typed adapter runs the selected original NumPy release in a user-supplied interpreter.",
-    "validation_note": "Supply series, x and y in a tab-delimited file. Check predictor direction and units. Inspect rank warnings before interpreting slopes, and restore missing input after exit 3. To compare an ill-conditioned result with original NumPy, supply --python with the stated version. Read the named series diagnostic after exit 2.",
-    "current_documentation": "docs/literature/numpy/README.md",
+    "implementation_scope": "Java fits an unweighted float64 degree-one polynomial using NumPy's scaled design and default rank cutoff. An optional typed adapter runs the selected original NumPy release in a user-supplied interpreter. Java and a version-checked NumPy 1.23.5 adapter calculate counted-allele frequency, minor allele frequency and signed within-gene dosage correlations. An optional sample subset estimates LD while retaining the full cohort's frequencies.",
+    "validation_note": "Supply series, x and y in a tab-delimited file. Check predictor direction and units. Inspect rank warnings before interpreting slopes, and restore missing input after exit 3. To compare an ill-conditioned result with original NumPy, supply --python with the stated version. Read the named series diagnostic after exit 2. Preserve variant order and allele coding when combining signed LD with effect estimates. Inspect the called-sample counts, undefined correlations and any identity completion. Check the missing-dosage policy before interpreting the matrix. For SKIP3 restore the named input or supply a NumPy 1.23.5 interpreter with --python. For FAIL2 correct the input or sample selection and use a fresh output directory. The 390,865-participant UK Biobank refit was skipped because the study genotypes and harmonized inputs require controlled access.",
+    "current_documentation": "docs/literature/numpy/P204.md",
     "source_role_qualification": "docs/literature/numerical-package-review/FIVE-PACKAGES.json",
     "source_roles_reviewed": 10,
     "paper_role_coverage": {
@@ -52401,29 +52401,34 @@
       "P204": "Computed cohort minor allele frequencies and within-gene linkage disequilibrium matrices for summary-statistic analyses.",
       "P250": "The MILTON software lists NumPy in its development and analysis/visualization environments. The article does not isolate an individual NumPy operation."
     },
-    "new_scoped_integration_credit": 1,
-    "new_native_family_credit": 1,
+    "new_scoped_integration_credit": 0,
+    "new_native_family_credit": 0,
     "new_upstream_family_credit": 0,
     "superseded_coverage_notes": [
-      "The cited NumPy article roles have been reviewed. Package-specific execution and independent validation are pending."
+      "The cited NumPy article roles have been reviewed. Package-specific execution and independent validation are pending.",
+      "Java fits an unweighted float64 degree-one polynomial using NumPy's scaled design and default rank cutoff. An optional typed adapter runs the selected original NumPy release in a user-supplied interpreter."
     ],
     "native_commands": [
-      "numpy polyfit"
+      "numpy polyfit",
+      "numpy gene-ld"
     ],
     "upstream_commands": [
-      "numpy polyfit --python EXE"
+      "numpy polyfit --python EXE",
+      "numpy gene-ld --python EXE"
     ],
     "public_commands": [
-      "numpy polyfit"
+      "numpy polyfit",
+      "numpy gene-ld"
     ],
-    "current_qualification": "docs/literature/numpy/CATALOG-SCOPE.json",
+    "current_qualification": "docs/literature/numpy-p204/CATALOG-SCOPE.json",
     "public_CLI_available": true,
     "global_CLI_dispatch_available": true,
     "native_workflow_available": true,
     "project_adapter_available": true,
     "paper_roles_with_tested_operation": [
       "P007",
-      "P009"
+      "P009",
+      "P204"
     ],
     "unvalidated_paper_package_roles": [
       "P003",
@@ -52432,11 +52437,18 @@
       "P065",
       "P121",
       "P157",
-      "P204",
       "P250"
     ],
     "whole_library_implemented": false,
-    "full_study_workflows_reproduced": false
+    "full_study_workflows_reproduced": false,
+    "qualification_by_command": {
+      "numpy polyfit": "docs/literature/numpy/CATALOG-SCOPE.json",
+      "numpy gene-ld": "docs/literature/numpy-p204/CATALOG-SCOPE.json"
+    },
+    "documentation_by_command": {
+      "numpy polyfit": "docs/literature/numpy/README.md",
+      "numpy gene-ld": "docs/literature/numpy/P204.md"
+    }
   },
   {
     "id": "scikit-learn",

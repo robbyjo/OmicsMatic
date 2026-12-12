@@ -1,0 +1,58 @@
+{
+  "status": "verified",
+  "previous_catalog": "af6c24f0e85faf0ef1310bad3f5f2d3660ad665d",
+  "previous_numpy_scope": "docs/literature/numpy/CATALOG-SCOPE.json",
+  "prior_counts": {
+    "papers": 250,
+    "named_labels": 608,
+    "provider_definitions": 649,
+    "observations": 3138,
+    "reviewed_uses": 3138,
+    "pending_uses": 0,
+    "scoped_families": 449,
+    "native": 189,
+    "upstream": 260,
+    "missing_labels": 136,
+    "whole_goal_complete": false
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 608,
+    "provider_definitions": 649,
+    "observations": 3138,
+    "reviewed_uses": 3138,
+    "pending_uses": 0,
+    "scoped_families": 449,
+    "native": 189,
+    "upstream": 260,
+    "missing_labels": 136,
+    "whole_goal_complete": false
+  },
+  "evidence": {
+    "status": "PASS",
+    "jar_sha256": "8bdf9105df9df681aa9a5f1402f0bb190c19daa1b025a04f4cb1110d4a2b008f",
+    "observed_data_evidence": "P204-PHASE3.json",
+    "author_example_evidence": "P204-AUTHOR-EXAMPLE.json",
+    "study_note": "P204 reports NumPy 1.23.5 for allele frequencies and within-gene LD. The authors' example, two independent public human reference comparisons and the published figure support the documented numerical scope. The original UK Biobank genotypes and Python preprocessing are unavailable.",
+    "headline": "For P204, Java agreed with the authors' example for 300 allele frequencies and 90,000 signed LD entries. In an independent 2,504-person LDLR reference, all 1,457 allele counts and all reported frequencies agreed at publication precision. The 390,865-participant UK Biobank analysis remains access-controlled.",
+    "evidence_sha256": {
+      "P204-LOCAL.json": "91ac60cd2216d8ccf3d5c4be042977891c15959f1f50372bea6aae11b0faa448",
+      "P204-GEUVADIS.json": "8956bef98390c8705b2bf43a9e49594aa727706e57fe570c9a934bfd41e91fa7",
+      "P204-PHASE3.json": "49e6f1046bb3f623bf65a05833989148202b5d3567192795fd537f019b8a841f",
+      "P204-SCALE.json": "30cc47dd83c062515d72511b7576c955f3a8f4ef22781a6b049bcf0f582e8627",
+      "P204-AUTHOR-EXAMPLE.json": "3f05e5c4d0e7bbe6c076f9995df47abe51db2686dba1e17f9701aa3a06223255",
+      "P204-STUDY-REFERENCES.json": "b6892035e3b905d0b53959c013d468fd82a953bd99f13437ec102f4cedb7a14f",
+      "P204-STUDY-RESULTS.json": "8996d07d990e2db9e35333ea511714187aff434c56ee7f98b8bd7604598de2ba",
+      "P204-STUDY-ARCHIVE.json": "aca2c5111d544456d4318f114f4a0d6076df79d4db32cb4f8e05892285ecc09a"
+    },
+    "science_commit": "63feb5aaec0df3bfdb1302f3982c02731f927cbb",
+    "qualification_sha256": "dcf5a80b9488a71bbe9eece6425e6b553148677bcd5cb08e6823e67beec53f34"
+  },
+  "qualified_scope": "Java and a version-checked NumPy 1.23.5 adapter calculate counted-allele frequency, minor allele frequency and signed within-gene dosage correlations. An optional sample subset estimates LD while retaining the full cohort's frequencies.",
+  "required_actions": "Preserve variant order and allele coding when combining signed LD with effect estimates. Inspect the called-sample counts, undefined correlations and any identity completion. Check the missing-dosage policy before interpreting the matrix. For SKIP3 restore the named input or supply a NumPy 1.23.5 interpreter with --python. For FAIL2 correct the input or sample selection and use a fresh output directory. The 390,865-participant UK Biobank refit was skipped because the study genotypes and harmonized inputs require controlled access.",
+  "source_roles_preserved": 10,
+  "new_article_observations": 0,
+  "new_scoped_integration_credit": 0,
+  "new_native_family_credit": 0,
+  "new_upstream_family_credit": 0
+}
