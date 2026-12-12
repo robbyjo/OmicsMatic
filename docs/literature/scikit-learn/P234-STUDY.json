@@ -1,0 +1,114 @@
+{
+  "status": "passed",
+  "tissue": "Whole_Blood",
+  "sklearn": "1.3.2",
+  "numpy": "1.26.4",
+  "solver": "full",
+  "whiten": false,
+  "sample_count": 670,
+  "input_clusters": 883,
+  "completed_clusters": 883,
+  "input_axes": 1977,
+  "completed_axes": 1977,
+  "compared_sample_axis_values": 1324590,
+  "source_covariates": 68,
+  "design_columns_including_intercept": 69,
+  "covariate_design_rank": 69,
+  "positive_axis_correlations": 1977,
+  "negative_axis_correlations": 0,
+  "axes_absolute_correlation_ge_0_99999": 1977,
+  "axes_native_sign_l2_max_abs_error_le_1e_6": 1977,
+  "axes_sign_aligned_l2_max_abs_error_le_1e_6": 1977,
+  "all_source_ids_and_order_matched": true,
+  "sample_order_sha256": "f13a84c25301eed4d90a84f51c55af708ab5d7f6211ec6760e20a2ac9ae3b9cc",
+  "covariate_member_sha256": "d645936acec464e0f03a468da3fbcaeef29ffce5aeeac3f66e045971b9da8186",
+  "panel_order_and_inputs_sha256": "2f73d117c3508e8ebedc59420851b7aee7efff812d31e6b2b8e0227731ea23bb",
+  "axis_table_sha256": "7c17eea8efd1cf127d618cf8c95d9069253542be9e13a7badb1fb5fb301ca606",
+  "metrics": {
+    "raw_signed_correlation": {
+      "min": 0.9999999999960912,
+      "max": 0.9999999999999862,
+      "median": 0.9999999999997816
+    },
+    "postprojection_signed_correlation": {
+      "min": 0.9999999999999901,
+      "max": 0.9999999999999974,
+      "median": 0.9999999999999944
+    },
+    "published_l2_norm": {
+      "min": 0.9999998868012859,
+      "max": 1.0000001473812539,
+      "median": 0.9999999987275782
+    },
+    "raw_absolute_difference": {
+      "min": 0.00026123736614308557,
+      "max": 0.21049165154699376,
+      "median": 0.023154430607522064
+    },
+    "source_population_sd_absolute_difference": {
+      "min": 2.634495915026668,
+      "max": 10.403528066869095,
+      "median": 3.6728286927440554
+    },
+    "l2_absolute_difference": {
+      "min": 1.063071258800008e-08,
+      "max": 3.950454685597293e-08,
+      "median": 1.8176916416479116e-08
+    },
+    "sign_aligned_l2_absolute_difference": {
+      "min": 1.063071258800008e-08,
+      "max": 3.950454685597293e-08,
+      "median": 1.8176916416479116e-08
+    }
+  },
+  "exclusions_or_errors": [],
+  "input_members": [
+    {
+      "archive": "clusters.tar.gz",
+      "member": "clusters/Whole_Blood.clusters.txt",
+      "bytes": 111131,
+      "sha256": "30a1b52b88c8374a424d55d9e56865b0a20b044a56e808f4aea8e341eeadb03b"
+    },
+    {
+      "archive": "expression_inputs.tar.gz",
+      "member": "expression_inputs/Whole_Blood.v8.cluster_genes.bed",
+      "bytes": 16544894,
+      "sha256": "6e7a7c0f22301db6118322fe5eee83ff779797eaeb997e5860a57d45711ae530"
+    },
+    {
+      "archive": "pc_inputs.tar.gz",
+      "member": "pc_inputs/Whole_Blood.pcs.bed",
+      "bytes": 16526476,
+      "sha256": "6da775bb4dcff1b70ab35f96e660bbf2647b0f11c520517aabf1a077f981ef08"
+    }
+  ],
+  "selected_from_deposited_tissues": 13,
+  "study_doi": "10.1016/j.ajhg.2026.02.022",
+  "frozen_evidence": {
+    "paragraph_index": 12,
+    "package": "scikit-learn",
+    "release": "1.3.2",
+    "xml_sha256": "e9f518b47ea11fda0d58555e269e27a83b3a27a62a1491b07f1c17646ebf4d2f",
+    "paragraph_sha256": "064123e38e583d487f45a6173adab80da2c3b5720d2dbd10c215523a809840d2",
+    "section": "Methods / Cluster PCs"
+  },
+  "author_source": {
+    "repository": "https://github.com/kal26/pcqtls",
+    "article_linked_revision": "60f0d295d11b58bdf4035b4bbf8493828d09dd7f",
+    "subsequent_revision_with_identical_files": "58ba1a9e3cfdfcd60dd127896622faa65af10dea",
+    "files_sha256": {
+      "workflow/scripts/get_pcs.py": "f9cc50915b91765e16b949957383c94795b83fa07cef9b3e14ca523015043afe",
+      "workflow/scripts/residualize.py": "eebf2e8613ddadca2e28d29c2021dcc822277bfb7d6a16f05542768d57a63297",
+      "workflow/scripts/filter_expression_clusters.py": "f8597fdae5213830188aec2171fca0e4b70b365694ff17521e35c26ba9ceafb7",
+      "workflow/rules/pcqtl.smk": "44907f8c34622f7eddf92df8b9ec4338e09d16123eba05b639e1af688bfdea30"
+    }
+  },
+  "score_comparison": "Actual scikit-learn PCA().fit_transform on each author-ordered public gene matrix. The second projection used actual LinearRegression with the aligned GTEx covariate design. Numerical controls compare the raw scores, centered residuals divided by population SD (released helper), and centered residuals divided by Euclidean length (deposited PC scale).",
+  "private_original_result_archive": {
+    "bytes": 17984361,
+    "sha256": "0e786348fb2ce1efb368e48a9d56deb8de009b936b9a9466f8f71cbe16484bc4",
+    "member_count": 1772,
+    "all_members_read_back": true
+  },
+  "public_input_index_sha256": "fc826a9bc6b557621399e29d9e3e18dd5978898995dbaf28692b8034bc01d3dc"
+}
