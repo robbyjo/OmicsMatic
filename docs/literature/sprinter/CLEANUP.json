@@ -1,0 +1,64 @@
+{
+  "feature": "SPRINTER observed clone proliferation and public study comparisons",
+  "verified_utc": "2026-12-12T09:46:08.013558+00:00",
+  "released_catalog_commit": "e6ee11a870dc9ceea452259d27ca323f95746087",
+  "measured_total_free_space_increase_bytes": 3116228608,
+  "windows": {
+    "removed_build_directory": "build/sprinter-qualification-20261212",
+    "removed_build_entries": [
+      "browser-profile",
+      "cli-check",
+      "cli-check-final",
+      "cli-check-two",
+      "gradle",
+      "gradle.log",
+      "init.gradle",
+      "original-controls",
+      "pmc-deps",
+      "project-cache"
+    ],
+    "removed_build_files": 17631,
+    "removed_build_logical_bytes": 784958035,
+    "removed_stopped_gradle_daemon_logs": [
+      "daemon-18172.out.log",
+      "daemon-23700.out.log",
+      "daemon-5240.out.log"
+    ],
+    "measured_volume_change_bytes": 821723136,
+    "checks": [
+      "literal paths, ownership and unique task entries",
+      "no nested worktree or reparse points",
+      "matching JAR and final daemon hashes",
+      "preflight and exclusive file access",
+      "no active owner"
+    ]
+  },
+  "linux_study": {
+    "receipt": "P079-CLEANUP.json",
+    "removed_files": 110,
+    "removed_directories": 22,
+    "measured_volume_change_bytes": 2294472704
+  },
+  "linux_sorted_benchmark": {
+    "removed_files": [
+      "sorted-cells.json",
+      "sprinter_sorted_cells.py",
+      "sprinter_sorted_cells_check.R"
+    ],
+    "measured_volume_change_bytes": 32768,
+    "checks": [
+      "No open file or directory owners",
+      "Temporary file hashes match the published source or result"
+    ]
+  },
+  "preservation": {
+    "registered_worktrees": 7,
+    "main_checkout_status_entries_unchanged": 310,
+    "unrelated_publication_checkout_edit_unchanged": true
+  },
+  "recovery": [
+    "The Java sources, verification scripts, aggregate studies and tests are on main. Rebuild the executable with the Gradle executableJar task using Java 21.",
+    "The P079-REFERENCES.json inventory identifies 20 files, their checksums and the verified reference generation. The private receipt on the research host provides the exact restore command.",
+    "P079-ARCHIVE.json identifies the protected seven-run result archive and its checksum. P079-COPY-NUMBER.json and P079-SORTED-CELLS.json contain the two additional aggregate checks."
+  ]
+}
