@@ -32,3 +32,9 @@ The packaged original option returned the same numerical results as direct NumPy
 - **Exit 3** identifies a missing input, unavailable interpreter or mismatched NumPy version. Restore the stated file or pass an interpreter with the named release installed, then use a new output directory.
 
 The catalog lists ten NumPy article attributions and a separate use in P011’s released software. The line-fitting command covers a specific operation shared by P007 and P009. [Article roles](../numerical-package-review/README.md) · [P011 released-code inventory](../destruct/COMPANION-TOOLS.md)
+
+## Comparisons with published studies
+
+Across two reconstructed event grids for four ape species and the human control (20,000 points), the ten Java line fits agreed with NumPy within 4.18 × 10⁻¹⁴ per coefficient. All 28 published ape age corrections agreed with the digitized figure within 0.024 years. Exact conversion inputs are missing, and the two grid reconstructions differed from the table by up to 12.005 and 0.992 years. [Data, limits and reproduction](P007.md)
+
+For 360 plotted mouse medians across 18 cell types, the Java slopes and intercepts agreed with three original NumPy releases within 3.34 × 10⁻¹⁶ and 8.89 × 10⁻¹⁵ months, respectively. All 18 printed correlations agreed at figure precision. Replaying the authors’ held-out T-cell clock on 1,042 cells from 20 mice independently reproduced the displayed mouse medians within 0.000738 months. The separate coordinate-permutation role remains pending. [Figure, clock inputs and reproduction](P009.md)
