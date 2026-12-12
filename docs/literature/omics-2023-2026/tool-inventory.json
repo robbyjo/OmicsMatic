@@ -23377,7 +23377,7 @@
     "role": "Low-dimensional exploratory embedding",
     "current_coverage": "native-subset-validated",
     "existing_source": "src/main/java/org/jlinalg/embedding/Tsne.java",
-    "coverage_note": "Exact seeded 2D t-SNE on supplied components, <=2000 observations; independent affinity/KL/gradient checks; quadratic implementation, no Barnes-Hut or FFT approximation",
+    "coverage_note": "The cell-embed command supplies seeded exact t-SNE for up to 2,000 observations. Its affinities, KL divergence and gradient have independent reference checks. Java and a version-checked scikit-learn adapter fit two-dimensional Euclidean Barnes–Hut t-SNE on labeled observations. The original adapter also supports exact t-SNE. Versions 1.1.3, 1.3.2 and 1.7.1 provide reference settings for initialization and learning rate.",
     "paper_count": 6,
     "papers": [
       "P003",
@@ -23389,11 +23389,61 @@
     ],
     "implementation_status": "native-subset-validated",
     "implementation_source": "src/main/java/org/jlinalg/embedding/Tsne.java",
-    "implementation_scope": "Exact seeded 2D t-SNE on supplied components, <=2000 observations; independent affinity/KL/gradient checks; quadratic implementation, no Barnes-Hut or FFT approximation",
-    "validation_note": "New native subset has reference/property/CLI tests; complete upstream software parity is not claimed.",
+    "implementation_scope": "The cell-embed command supplies seeded exact t-SNE for up to 2,000 observations. Its affinities, KL divergence and gradient have independent reference checks. Java and a version-checked scikit-learn adapter fit two-dimensional Euclidean Barnes–Hut t-SNE on labeled observations. The original adapter also supports exact t-SNE. Versions 1.1.3, 1.3.2 and 1.7.1 provide reference settings for initialization and learning rate.",
+    "validation_note": "New native subset has reference/property/CLI tests; complete upstream software parity is not claimed. For P003 supply one row per genomic region with RAD, LAF, TransAB, RG, SpD and ICP, and standardize each feature once. Use perplexity 80, 300 iterations and seed 123. Report the selected scikit-learn release, initialization and learning rate because the paper omits them. Inspect neighborhood preservation and the recorded iteration status before interpreting clusters. For SKIP3 restore the named input or select an interpreter containing the requested release with --python. For FAIL2 correct the reported problem and retry in a fresh output directory.",
     "superseded_coverage_notes": [
-      "No equivalent workflow identified in the current source inventory."
-    ]
+      "No equivalent workflow identified in the current source inventory.",
+      "Exact seeded 2D t-SNE on supplied components, <=2000 observations; independent affinity/KL/gradient checks; quadratic implementation, no Barnes-Hut or FFT approximation"
+    ],
+    "native_commands": [
+      "cell-embed --method tsne",
+      "sklearn tsne"
+    ],
+    "public_commands": [
+      "cell-embed --method tsne",
+      "sklearn tsne"
+    ],
+    "upstream_commands": [
+      "sklearn tsne --python EXE"
+    ],
+    "qualification_by_command": {
+      "cell-embed --method tsne": "src/test/resources/tsne/provenance.json",
+      "sklearn tsne": "docs/literature/sklearn-p003/CATALOG-SCOPE.json"
+    },
+    "documentation_by_command": {
+      "cell-embed --method tsne": "docs/literature/omics-2023-2026/README.md",
+      "sklearn tsne": "docs/literature/scikit-learn/TSNE.md"
+    },
+    "current_qualification": "docs/literature/sklearn-p003/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/scikit-learn/TSNE.md",
+    "study_validation_note": "For P003, dense Euclidean Barnes–Hut t-SNE embedded 15,453 human HFFc6 genomic regions using six standardized structural features, perplexity 80, 300 iterations and seed 123. Java shared 99.26–99.95% of the 30 nearest mapped neighbors with the matching original release across 512 query loci. The original release and input mask are unspecified. Reconstructed expression and SAF classes differed from the published Figure 4f counts.",
+    "paper_role_coverage": {
+      "P003": "Mapped six standardized chromatin-structure measurements into two dimensions with scikit-learn; perplexity 80, 300 iterations, seed 123.",
+      "P017": "Visualized log-transformed gene-family abundances with scikit-learn after DIAMOND-based homologue mapping and prevalence-based family/sample selection.",
+      "P047": "Visualized integrated principal components from three neuronal epigenomic/transcriptomic datasets; graph construction and Leiden clustering were separate steps.",
+      "P053": "Used openTSNE to visualize principal components from selected cluster-enriched methylome features, alongside a UMAP view.",
+      "P055": "Visualized 250 principal components of cluster-subsampled nuclei using openTSNE 1.0.0, perplexity 350 and exaggeration four.",
+      "P069": "Visualized single-cell cytokine-response profiles using 75 principal components selected after variable-gene filtering; Louvain supplied the global clusters."
+    },
+    "paper_roles_with_tested_operation": [
+      "P003"
+    ],
+    "unvalidated_paper_package_roles": [
+      "P017",
+      "P047",
+      "P053",
+      "P055",
+      "P069"
+    ],
+    "source_roles_reviewed": 6,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "full_study_workflows_reproduced": false,
+    "new_scoped_integration_credit": 0,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "cell2location",
@@ -52457,7 +52507,7 @@
     "role": "Machine learning, dimensionality reduction, imputation and evaluation",
     "current_coverage": "native-subset-validated",
     "existing_source": "src/main/java/org/jlinalg/cli/SklearnCli.java",
-    "coverage_note": "Java computes centered dense full-SVD PCA, including scores, loadings, means and explained variance. The 1.3.2 convention uses sample-side signs and the 1.7.1 full solver uses feature-side signs.",
+    "coverage_note": "Java computes centered dense full-SVD PCA, including scores, loadings, means and explained variance. The 1.3.2 convention uses sample-side signs and the 1.7.1 full solver uses feature-side signs. Java and a version-checked scikit-learn adapter fit two-dimensional Euclidean Barnes–Hut t-SNE on labeled observations. The original adapter also supports exact t-SNE. Versions 1.1.3, 1.3.2 and 1.7.1 provide reference settings for initialization and learning rate.",
     "papers": [
       "P003",
       "P005",
@@ -52489,9 +52539,9 @@
     "paper_count": 26,
     "implementation_status": "native-subset-validated",
     "implementation_source": "src/main/java/org/jlinalg/cli/SklearnCli.java",
-    "implementation_scope": "Java computes centered dense full-SVD PCA, including scores, loadings, means and explained variance. The 1.3.2 convention uses sample-side signs and the 1.7.1 full solver uses feature-side signs.",
-    "validation_note": "Supply finite samples-by-features data with a sample header. Preserve the study's feature order, scaling and residualization choices. The Java operation runs full SVD. Version 1.7.1 can select covariance_eigh automatically for tall matrices. Treat null or tied axes as subspaces and inspect study-specific score scaling.",
-    "current_documentation": "docs/literature/scikit-learn/PCA.md",
+    "implementation_scope": "Java computes centered dense full-SVD PCA, including scores, loadings, means and explained variance. The 1.3.2 convention uses sample-side signs and the 1.7.1 full solver uses feature-side signs. Java and a version-checked scikit-learn adapter fit two-dimensional Euclidean Barnes–Hut t-SNE on labeled observations. The original adapter also supports exact t-SNE. Versions 1.1.3, 1.3.2 and 1.7.1 provide reference settings for initialization and learning rate.",
+    "validation_note": "Supply finite samples-by-features data with a sample header. Preserve the study's feature order, scaling and residualization choices. The Java operation runs full SVD. Version 1.7.1 can select covariance_eigh automatically for tall matrices. Treat null or tied axes as subspaces and inspect study-specific score scaling. For P003 supply one row per genomic region with RAD, LAF, TransAB, RG, SpD and ICP, and standardize each feature once. Use perplexity 80, 300 iterations and seed 123. Report the selected scikit-learn release, initialization and learning rate because the paper omits them. Inspect neighborhood preservation and the recorded iteration status before interpreting clusters. For SKIP3 restore the named input or select an interpreter containing the requested release with --python. For FAIL2 correct the reported problem and retry in a fresh output directory.",
+    "current_documentation": "docs/literature/scikit-learn/TSNE.md",
     "source_role_qualification": "docs/literature/numerical-package-review/SCIKIT-LEARN.json",
     "source_roles_reviewed": 26,
     "paper_role_coverage": {
@@ -52522,28 +52572,31 @@
       "P240": "Fitted random forest models of biobank enrollment and used recursive feature elimination to select predictors.",
       "P250": "Listed scikit-learn as a MILTON pipeline dependency. The requirements paragraph gives no estimator or specific analysis step."
     },
-    "new_scoped_integration_credit": 1,
-    "new_native_family_credit": 1,
+    "new_scoped_integration_credit": 0,
+    "new_native_family_credit": 0,
     "new_upstream_family_credit": 0,
     "superseded_coverage_notes": [
-      "The cited scikit-learn article roles have been reviewed. Package-specific execution and independent validation are pending."
+      "The cited scikit-learn article roles have been reviewed. Package-specific execution and independent validation are pending.",
+      "Java computes centered dense full-SVD PCA, including scores, loadings, means and explained variance. The 1.3.2 convention uses sample-side signs and the 1.7.1 full solver uses feature-side signs."
     ],
-    "current_qualification": "docs/literature/scikit-learn/CATALOG-SCOPE.json",
+    "current_qualification": "docs/literature/sklearn-p003/CATALOG-SCOPE.json",
     "native_commands": [
-      "sklearn pca"
+      "sklearn pca",
+      "sklearn tsne"
     ],
     "public_commands": [
-      "sklearn pca"
+      "sklearn pca",
+      "sklearn tsne"
     ],
-    "study_validation_note": "The native PCA command was compared with scikit-learn on 883 P234 human whole-blood gene clusters and 670 samples, covering 1,977 principal components and 1,324,590 score values. Released P234 score vectors have unit L2 norm after covariate projection. The published helper scales each vector to unit population standard deviation.",
+    "study_validation_note": "The native PCA command was compared with scikit-learn on 883 P234 human whole-blood gene clusters and 670 samples, covering 1,977 principal components and 1,324,590 score values. Released P234 score vectors have unit L2 norm after covariate projection. The published helper scales each vector to unit population standard deviation. For P003, dense Euclidean Barnes–Hut t-SNE embedded 15,453 human HFFc6 genomic regions using six standardized structural features, perplexity 80, 300 iterations and seed 123. Java shared 99.26–99.95% of the 30 nearest mapped neighbors with the matching original release across 512 query loci. The original release and input mask are unspecified. Reconstructed expression and SAF classes differed from the published Figure 4f counts.",
     "public_CLI_available": true,
     "global_CLI_dispatch_available": true,
     "native_workflow_available": true,
     "paper_roles_with_tested_operation": [
+      "P003",
       "P234"
     ],
     "unvalidated_paper_package_roles": [
-      "P003",
       "P005",
       "P007",
       "P009",
@@ -52570,7 +52623,19 @@
       "P250"
     ],
     "whole_library_implemented": false,
-    "full_study_workflows_reproduced": false
+    "full_study_workflows_reproduced": false,
+    "upstream_commands": [
+      "sklearn tsne --python EXE"
+    ],
+    "qualification_by_command": {
+      "sklearn pca": "docs/literature/scikit-learn/CATALOG-SCOPE.json",
+      "sklearn tsne": "docs/literature/sklearn-p003/CATALOG-SCOPE.json"
+    },
+    "documentation_by_command": {
+      "sklearn pca": "docs/literature/scikit-learn/PCA.md",
+      "sklearn tsne": "docs/literature/scikit-learn/TSNE.md"
+    },
+    "project_adapter_available": true
   },
   {
     "id": "scipy",

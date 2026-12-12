@@ -1,3 +1,17 @@
+# P003 chromatin structure t-SNE
+
+250 papers · 620 distinct names · 449 validated families (189 native, 260 upstream) · 3,152 documented observations · 136 missing article-text labels.
+
+Java t-SNE embedded all 15,453 distinct HFFc6 regions and shared 99.26–99.95% of the 30 nearest mapped neighbors with three matching scikit-learn refits. The original-runtime adapter reproduced all 92,718 reference coordinates. Figure 4f gene counts differed under the reconstructed thresholds.
+
+**Warnings and required actions**
+
+For P003 supply one row per genomic region with RAD, LAF, TransAB, RG, SpD and ICP, and standardize each feature once. Use perplexity 80, 300 iterations and seed 123. Report the selected scikit-learn release, initialization and learning rate because the paper omits them. Inspect neighborhood preservation and the recorded iteration status before interpreting clusters. For SKIP3 restore the named input or select an interpreter containing the requested release with --python. For FAIL2 correct the reported problem and retry in a fresh output directory.
+
+[Command and comparison results](../../literature/scikit-learn/TSNE.md)
+
+---
+
 # NumPy allele frequency and signed LD
 
 250 papers · 620 distinct names · 449 validated families (189 native, 260 upstream) · 3,152 documented observations · 136 missing article-text labels.

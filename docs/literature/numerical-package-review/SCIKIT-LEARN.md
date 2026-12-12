@@ -4,6 +4,8 @@ The frozen XML screen identified 46 source paragraphs in 26 papers. Twenty paper
 
 The evidence record includes every section, paragraph index and text SHA-256, together with each XML checksum and DOI. [Machine-readable adjudication](SCIKIT-LEARN.json) · [Canonical source matches](SOURCE-MATCHES.json)
 
+Java t-SNE embedded all 15,453 distinct HFFc6 regions and shared 99.26–99.95% of the 30 nearest mapped neighbors with three matching scikit-learn refits. The original-runtime adapter reproduced all 92,718 reference coordinates. Figure 4f gene counts differed under the reconstructed thresholds. The separate P003 Yeo–Johnson transformation before SPIN state modeling still needs validation. [P003 comparison](../scikit-learn/TSNE.md)
+
 | Paper | Role | Reported scikit-learn | Computational use | Source paragraphs |
 |---|---|---|---|---|
 | P003 | Analysis | Unreported | Transformed TSA-seq and DamID scores with Yeo–Johnson before joint compartment modeling, and embedded chromatin structure features with t-SNE. | [106, 128](https://doi.org/10.1038/s41586-025-09890-3) |

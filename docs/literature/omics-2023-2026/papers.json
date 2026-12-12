@@ -1339,7 +1339,7 @@
         "tool_id": "scikit-learn",
         "analysis_role": "Machine learning, dimensionality reduction, imputation and evaluation",
         "use_summary": "Transformed TSA-seq and DamID scores with Yeo–Johnson before joint compartment modeling, and embedded chromatin structure features with t-SNE.",
-        "implementation_scope_note": "The tested library subset covers dense full-SVD PCA in P234. The estimator, benchmark, or package-list attribution recorded for this article retains its separate unvalidated scope.",
+        "implementation_scope_note": "For P003, dense Euclidean Barnes–Hut t-SNE embedded 15,453 human HFFc6 genomic regions using six standardized structural features, perplexity 80, 300 iterations and seed 123. Java shared 99.26–99.95% of the 30 nearest mapped neighbors with the matching original release across 512 query loci. The original release and input mask are unspecified. Reconstructed expression and SAF classes differed from the published Figure 4f counts. The separate P003 Yeo–Johnson transformation before SPIN state modeling still needs validation.",
         "usage_context": "analysis-method-description",
         "matched_text": "scikit-learn",
         "evidence_section": "Methods / Identifying SPIN states for large-scale genome compartmentalization",
@@ -1357,6 +1357,18 @@
         "version_reported_near_name": null,
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "estimator_qualification": {
+          "record": "docs/literature/sklearn-p003/CATALOG-SCOPE.json",
+          "status": "tested-t-SNE-operation",
+          "pending_operation": "Yeo-Johnson power transformation"
+        },
+        "superseded_implementation_scope_note": "The tested library subset covers dense full-SVD PCA in P234. The estimator, benchmark, or package-list attribution recorded for this article retains its separate unvalidated scope.",
+        "tsne_qualification": {
+          "record": "docs/literature/sklearn-p003/CATALOG-SCOPE.json",
+          "tested_operation": "sklearn tsne",
+          "evidence_paragraph_index": 128,
+          "evidence_paragraph_sha256": "560ac5d2bf7bd0d360368be3db40d7da3cbeea427efe856f562781f8ef714a14"
+        },
+        "superseded_estimator_qualification": {
           "record": "docs/literature/scikit-learn/CATALOG-SCOPE.json",
           "status": "unvalidated-paper-estimator-or-package-role"
         }
@@ -1376,7 +1388,14 @@
         "evidence_paragraph_sha256": "560ac5d2bf7bd0d360368be3db40d7da3cbeea427efe856f562781f8ef714a14",
         "use_summary": "Mapped six standardized chromatin-structure measurements into two dimensions with scikit-learn; perplexity 80, 300 iterations, seed 123.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / Dimension reduction of structural features with t-SNE)",
-        "implementation_scope_note": "Prepare the six standardized features explicitly. Native exact optimization is a method implementation, not coordinate parity with the published scikit-learn optimizer."
+        "implementation_scope_note": "For P003, dense Euclidean Barnes–Hut t-SNE embedded 15,453 human HFFc6 genomic regions using six standardized structural features, perplexity 80, 300 iterations and seed 123. Java shared 99.26–99.95% of the 30 nearest mapped neighbors with the matching original release across 512 query loci. The original release and input mask are unspecified. Reconstructed expression and SAF classes differed from the published Figure 4f counts.",
+        "superseded_implementation_scope_note": "Prepare the six standardized features explicitly. Native exact optimization is a method implementation, not coordinate parity with the published scikit-learn optimizer.",
+        "tsne_qualification": {
+          "record": "docs/literature/sklearn-p003/CATALOG-SCOPE.json",
+          "tested_operation": "sklearn tsne",
+          "evidence_paragraph_index": 128,
+          "evidence_paragraph_sha256": "560ac5d2bf7bd0d360368be3db40d7da3cbeea427efe856f562781f8ef714a14"
+        }
       },
       {
         "tool_id": "umap",
