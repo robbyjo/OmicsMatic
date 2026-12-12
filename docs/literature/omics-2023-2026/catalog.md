@@ -1,3 +1,17 @@
+# HPRep concordance of human cortex PLAC-seq libraries
+
+250 papers · 620 distinct tool names · 448 validated families (188 native, 260 upstream) · 3,138 article-text uses plus 14 released-code uses · 3,152 documented observations · 137 missing article-text labels.
+
+Native Java and the original R workflow agreed on all 1,452 chromosome-level concordance scores for 66 pairs of developing human cortex libraries across 22 autosomes. The maximum absolute difference was 2.78e-15. Both selected a smoothing half-width of six bins. Reconstructed pair means agreed with 41 of 44 readable threshold classes in Extended Data Fig. 1f. The other 22 printed classes were indeterminate.
+
+**Warnings and required actions**
+
+Supply normalized contacts and one anchor list per library. Use hprep anchors to generate the list from a peak BED with matching autosomes and resolution. For trained Java or original scoring, record the chromosome 1 calibration pair and seed. Original normalization requires the specified HPRep R source and compatible statistical packages. If the positive-Poisson fit fails with VGAM 1.1-14, use the verified R 3.6.3 / VGAM 1.1-3 environment. For SKIP3 restore the named input or runtime. For FAIL2 inspect the model or chromosome diagnostic, correct the cause and retry in a fresh output directory.
+
+[Command and comparison results](../../literature/hprep/README.md)
+
+---
+
 # NumPy age fits
 
 250 papers · 620 distinct names · 447 validated families (187 native, 260 upstream) · 3,152 documented observations · 138 missing article-text labels.
@@ -5343,7 +5357,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 | fastp | Trimmed RNA-seq reads to 100 bp with fastp 0.22.0 before STAR/RSEM. | Methods / RNA-seq library creation and analysis |
 | FastQC | Compared raw and trimmed whole-genome bisulfite sequencing reads when checking for end-repair bias in developing human cortex libraries. | Methods / WGBS library creation and analysis |
 | HOMER | Ran HOMER findMotifsGenome.pl on cell-type-specific cCREs and differentially accessible regions with -size given and otherwise stated defaults, then retained significant-motif TFs with matching-cell-type RPKM greater than 10. | Methods / TF motif enrichment analysis |
-| HPRep | Assessed biological-replicate concordance of chromatin-interaction data with HPRep after roughly ten-million-read sample matching. | Methods / PLAC-seq library creation and analysis |
+| HPRep | The authors used HPRep to assess concordance among biological replicates of H3K4me3 PLAC-seq libraries from four developing human cortex cell types. They compared libraries after sampling roughly ten million usable reads per sample. Extended Data Fig. 1f shows their 12-library correlation heatmap. | Methods / PLAC-seq library creation and analysis |
 | Intervene | The paper credits Intervene for UpSet plots of candidate cis-regulatory elements and additional UpSet plots. The Figure 1 script runs both upset and venn with --save-overlaps on four peak sets in vRG, oRG, OPC and MG order. | Methods / Defining cCREs |
 | LDSC | Fit joint stratified LD-score models containing chromatin-interaction or accessibility annotations and baseline annotations for neuropsychiatric-trait heritability enrichment. | Methods / LDSC regression |
 | limma | Used limma 3.46.0 removeBatchEffect to remove genotype/individual effects from regularized-log expression before hierarchical sample-distance clustering. Differential expression testing was performed separately with DESeq2. Reported limma edition: 3.46.0. | Methods / RNA-seq library creation and analysis |

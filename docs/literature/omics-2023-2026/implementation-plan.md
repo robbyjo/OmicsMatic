@@ -1,3 +1,17 @@
+# HPRep concordance of human cortex PLAC-seq libraries
+
+250 papers · 620 distinct tool names · 448 validated families (188 native, 260 upstream) · 3,138 article-text uses plus 14 released-code uses · 3,152 documented observations · 137 missing article-text labels.
+
+Native Java and the original R workflow agreed on all 1,452 chromosome-level concordance scores for 66 pairs of developing human cortex libraries across 22 autosomes. The maximum absolute difference was 2.78e-15. Both selected a smoothing half-width of six bins. Reconstructed pair means agreed with 41 of 44 readable threshold classes in Extended Data Fig. 1f. The other 22 printed classes were indeterminate.
+
+**Warnings and required actions**
+
+Supply normalized contacts and one anchor list per library. Use hprep anchors to generate the list from a peak BED with matching autosomes and resolution. For trained Java or original scoring, record the chromosome 1 calibration pair and seed. Original normalization requires the specified HPRep R source and compatible statistical packages. If the positive-Poisson fit fails with VGAM 1.1-14, use the verified R 3.6.3 / VGAM 1.1-3 environment. For SKIP3 restore the named input or runtime. For FAIL2 inspect the model or chromosome diagnostic, correct the cause and retry in a fresh output directory.
+
+[Command and comparison results](../../literature/hprep/README.md)
+
+---
+
 # NumPy age fits
 
 250 papers · 620 distinct names · 447 validated families (187 native, 260 upstream) · 3,152 documented observations · 138 missing article-text labels.
@@ -4689,7 +4703,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | HMMRATAC | 1 | validated-family-alias | P023 names the MACS3 3.0.3 hmmratac subcommand for RPE1 and Jurkat accessibility peaks. This label shares the MACS family. The standalone Java HMMRATAC program has no paper attribution here. |
 | HOPS | 1 | upstream-adapter-validated | Owned unchanged HOPS_Main me_po from the declared GPL HOPS0.35 distribution, original MaltExtract1.7 under pinned Java8 and original AMPS under public R4.0.5. Complete classified RMA6/resource capture, literal target lookup, original extraction/summary/damage tables, candidate PDFs, heatmap/TSV/RData and native complete-field checks. Explicit source-def-anc retains original sampling/destacking/deduplication; complete-def-anc deliberately disables them and changes the method. Manual authentication, upstream MALT index/alignment, author settings and historical database reconstruction remain separate. Read HOPS_INTEGRATION.md. |
 | Hornet | 1 | missing | Study-specific modified WASP pipeline remains missing; source/version, allele swaps and species-specific variants require separate integration. |
-| HPRep | 1 | missing | The specific contact-reproducibility metric and sampling/normalization contracts remain missing. |
+| HPRep | 1 | native-subset-validated | Java maps peak intervals to anchor bins and computes fixed or trained HPRep scores. The upstream adapter runs the original positive-Poisson normalization and R scoring. |
 | ibd-ends | 1 | upstream-adapter-validated | Original ibd-ends quantile and sampled endpoint estimation, cohort-specific mismatch rates, error diagnostics and source-tested effective population size. |
 | IBDseq | 1 | native-subset-validated | Java computes IBDseq marker LODs, LD exclusions and segments for selected sample pairs and prepares diploid genotype panels. The bundled source-built r1206 caller detects IBD between all sample pairs and HBD within individuals. |
 | IBIS | 1 | native-subset-validated | IBIS calls long identity-by-descent segments from unphased diploid genotypes. Java detects IBD1, IBD2 and individual HBD, prepares genetic maps, estimates pairwise kinship and evaluates segment overlap. The original IBIS 1.20.9 executable is also available through a validated adapter. |

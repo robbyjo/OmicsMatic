@@ -22,6 +22,7 @@ async function check(executablePath, root) {
         const paper = db.papers.find(p => p.paper_id === "P046");
         const use = paper.tools.find(t => t.tool_id === "hprep");
         const tool = db.tools.find(t => t.id === "hprep");
+        const admitted = (await read("docs/literature/hprep/CATALOG-SCOPE.json")).counts;
         assert.equal(use.version_reported_near_name,null);
         const source = await read("docs/literature/hprep/P046-FIGURE.json");
         assert.equal(use.evidence_paragraph_sha256,source.methods_sha256);
@@ -42,9 +43,9 @@ async function check(executablePath, root) {
         assert.equal(await family.count(),0);
         for (const file of ["literature-review.html","literature-warnings.html"]) {
             await open(file);
-            assert.equal(await page.locator('[id$="-notice"]').first().getAttribute("id"),"hprep-notice");
-            const notice = await page.locator("#hprep-notice").innerText();
-            for (const word of ["444 validated families","135 missing","chromosome 1","HPRep R","SKIP3","FAIL2"])
+            assert.equal(await page.locator("#hprep-notice").count(),1);
+            const notice = await page.locator("#hprep-notice").textContent();
+            for (const word of [admitted.scoped_families+" validated families",admitted.missing_labels+" missing","chromosome 1","HPRep R","SKIP3","FAIL2"])
                 assert.ok(notice.includes(word),word);
         }
         assert.deepEqual(errors,[]);

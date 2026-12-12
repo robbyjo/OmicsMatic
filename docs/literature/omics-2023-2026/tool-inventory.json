@@ -39470,17 +39470,49 @@
     "name": "HPRep",
     "pattern": "(?<![A-Za-z0-9_])(?:HPRep)(?![A-Za-z0-9_])",
     "role": "Biological-replicate concordance of chromatin interaction data",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The specific contact-reproducibility metric and sampling/normalization contracts remain missing.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/HpRepCli.java",
+    "coverage_note": "Java maps peak intervals to anchor bins and computes fixed or trained HPRep scores. The upstream adapter runs the original positive-Poisson normalization and R scoring.",
     "paper_count": 1,
     "papers": [
       "P046"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The specific contact-reproducibility metric and sampling/normalization contracts remain missing.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/HpRepCli.java",
+    "implementation_scope": "Java maps peak intervals to anchor bins and computes fixed or trained HPRep scores. The upstream adapter runs the original positive-Poisson normalization and R scoring.",
+    "validation_note": "Supply normalized contacts and one anchor list per library. Use hprep anchors to generate the list from a peak BED with matching autosomes and resolution. For trained Java or original scoring, record the chromosome 1 calibration pair and seed. Original normalization requires the specified HPRep R source and compatible statistical packages. If the positive-Poisson fit fails with VGAM 1.1-14, use the verified R 3.6.3 / VGAM 1.1-3 environment. For SKIP3 restore the named input or runtime. For FAIL2 inspect the model or chromosome diagnostic, correct the cause and retry in a fresh output directory.",
+    "superseded_coverage_notes": [
+      "The specific contact-reproducibility metric and sampling/normalization contracts remain missing."
+    ],
+    "native_commands": [
+      "hprep anchors",
+      "hprep score"
+    ],
+    "upstream_commands": [
+      "hprep original-normalize",
+      "hprep original"
+    ],
+    "public_commands": [
+      "hprep anchors",
+      "hprep score",
+      "hprep original-normalize",
+      "hprep original"
+    ],
+    "current_qualification": "docs/literature/hprep/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/hprep/README.md",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P046": "The authors used HPRep to assess concordance among biological replicates of H3K4me3 PLAC-seq libraries from four developing human cortex cell types. They compared libraries after sampling roughly ten million usable reads per sample. Extended Data Fig. 1f shows their 12-library correlation heatmap."
+    },
+    "study_validation_note": "Native Java and the original R workflow agreed on all 1,452 chromosome-level concordance scores for 66 pairs of developing human cortex libraries across 22 autosomes. The maximum absolute difference was 2.78e-15. Both selected a smoothing half-width of six bins. Reconstructed pair means agreed with 41 of 44 readable threshold classes in Extended Data Fig. 1f. The other 22 printed classes were indeterminate.",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "ls-gkm",

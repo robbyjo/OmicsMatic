@@ -23234,9 +23234,12 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "be45e1d92e47a160bc97cc21a6cdc81a0884080aa2c028d7350532bdcf9e2471",
-        "use_summary": "Assessed biological-replicate concordance of chromatin-interaction data with HPRep after roughly ten-million-read sample matching.",
+        "use_summary": "The authors used HPRep to assess concordance among biological replicates of H3K4me3 PLAC-seq libraries from four developing human cortex cell types. They compared libraries after sampling roughly ten million usable reads per sample. Extended Data Fig. 1f shows their 12-library correlation heatmap.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / PLAC-seq library creation and analysis)",
-        "implementation_scope_note": "The metric and the exact read-sampling/normalization context remain missing."
+        "implementation_scope_note": "Java maps peak intervals to anchor bins and computes fixed or trained HPRep scores. The upstream adapter runs the original positive-Poisson normalization and R scoring.",
+        "superseded_use_summary": "Assessed biological-replicate concordance of chromatin-interaction data with HPRep after roughly ten-million-read sample matching.",
+        "superseded_implementation_scope_note": "The metric and the exact read-sampling/normalization context remain missing.",
+        "hprep_qualification": "docs/literature/hprep/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "ldsc",

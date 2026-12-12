@@ -58,3 +58,5 @@ python "$scripts/study_restore.py" --references docs/literature/hprep/P046-CONTA
 From the restored directory, resume the command sequence at `study_prepare.py`. The four original inputs and the emitted scientific selection ledgers have separate checksums.
 
 The source anchor utility writes `autosomal-anchors.txt` with its header. Each `full-depth/IJ*/READY.json` records the emission hashes and row counts for the 44 original AND and XOR tables from one library. Use all original expected-count and anchor inputs for scoring. The 4DN data carry their source laboratory's [data-use guidance](https://data.4dnucleome.org/experiment-set-replicates/4DNESHHY41CA/).
+
+The private study archive retains the exact 528 depth-matched model inputs and 48 observed-depth model inputs used for the comparison, together with the library quality counts, configurations and sampling records. All 672 members were read back and their hashes verified. [Input archive inventory](P046-SOURCE-INPUT-ARCHIVE.json)
