@@ -1,0 +1,186 @@
+{
+  "donors": 695,
+  "expression_gene_columns": 17265,
+  "distinct_gene_names": 17262,
+  "published_figure_geometry": {
+    "pdf_sha256": "f7cc32ae487d5a92f004d8b7d6b92f5b77dfa8fb7825d780e849edbc4003be04",
+    "printed_correlations": [
+      "R=0.626",
+      "R=0.908"
+    ],
+    "neural_network": {
+      "balanced_accuracy": 0.6511686277032646,
+      "braak_r": 0.5534080432090271
+    },
+    "pls": {
+      "balanced_accuracy": 0.5790827703453802,
+      "braak_r": 0.5655151713224164
+    },
+    "rendering": "Original vector rectangle heights calibrated against each axis tick spacing. The figure plots bootstrap means, and the original resampling seed is unspecified."
+  },
+  "bootstrap_repeats": 500,
+  "verification_seed": 42,
+  "models": {
+    "neural_network": {
+      "file": "Immune.h5ad",
+      "sha256": "4f9e2b10b8055a70898bbffcee520718ca1ac64fadf60ed43dc099b9ab292fce",
+      "cells": 148049,
+      "cell_count_at_least_five": 687,
+      "eligible_braak": 685,
+      "eligible_dementia": 655,
+      "braak_r": 0.5533398634913863,
+      "balanced_accuracy": 0.6511927351585796,
+      "correlation_of_predictions": 0.6262128080370359,
+      "cell_averages_vs_archived_donor_max_abs": [
+        2.9742717742031743e-06,
+        8.145358665334612e-07
+      ],
+      "bootstrap_mean_braak_r_and_balanced_accuracy": [
+        0.5564742526994385,
+        0.650557508624765
+      ],
+      "bootstrap_sd_braak_r_and_balanced_accuracy": [
+        0.027253326184141204,
+        0.019172772694381317
+      ],
+      "printed_bar_minus_point_estimate": {
+        "braak_r": 6.817971764083719e-05,
+        "balanced_accuracy": -2.4107455315003357e-05
+      },
+      "printed_correlation_at_three_decimals_agrees": true
+    },
+    "pls": {
+      "file": "ImmunePLS.h5ad",
+      "sha256": "60c3b5b025593aa2363af48f6284ac6406f36de328ef26d0925d460a0cda8223",
+      "cells": 148049,
+      "cell_count_at_least_five": 687,
+      "eligible_braak": 685,
+      "eligible_dementia": 655,
+      "braak_r": 0.5646322131487366,
+      "balanced_accuracy": 0.5777832224701295,
+      "correlation_of_predictions": 0.9077392054771931,
+      "cell_averages_vs_archived_donor_max_abs": [
+        5.410510707015703e-06,
+        6.440081584679902e-07
+      ],
+      "bootstrap_mean_braak_r_and_balanced_accuracy": [
+        0.5651798956709373,
+        0.578059799125184
+      ],
+      "bootstrap_sd_braak_r_and_balanced_accuracy": [
+        0.026482340520089305,
+        0.013553701232980275
+      ],
+      "printed_bar_minus_point_estimate": {
+        "braak_r": 0.000882958173679782,
+        "balanced_accuracy": 0.0012995478752507728
+      },
+      "printed_correlation_at_three_decimals_agrees": true
+    }
+  },
+  "supplementary_data_1_vs_nn": {
+    "cells": 148049,
+    "exact_outcome_rows": 148049,
+    "matched_donor_counts": 695,
+    "donor_prediction_pearson": [
+      0.9344297817639153,
+      0.9146992957563242
+    ],
+    "max_abs_donor_prediction": [
+      1.072145697687378,
+      0.2830051557151032
+    ]
+  },
+  "early_stage_pathways": {
+    "reference_sha256": "6a61b06b80aa13835d9a66e7863c06422b0042c43bd4476f3e31de3396714993",
+    "union_of_tables": 5266,
+    "any_fdr_below_0_05": 217,
+    "sign_groups": {
+      "braak_1_resilience_1": {
+        "pathways": 70,
+        "mean_network_minus_pls": -0.18232629801096534,
+        "paired_wilcoxon_p": 0.014554188483744153,
+        "printed_mean_difference": -0.18,
+        "printed_p": 0.015,
+        "agrees_at_display_precision": true
+      },
+      "braak_-1_resilience_-1": {
+        "pathways": 22,
+        "mean_network_minus_pls": 0.2669738605926486,
+        "paired_wilcoxon_p": 0.03907346725463867,
+        "printed_mean_difference": 0.27,
+        "printed_p": 0.039,
+        "agrees_at_display_precision": true
+      },
+      "braak_1_resilience_-1": {
+        "pathways": 87,
+        "mean_network_minus_pls": 0.6513515445321724,
+        "paired_wilcoxon_p": 2.6305194812141423e-12,
+        "printed_mean_difference": 0.65,
+        "printed_p": 2.6e-12,
+        "agrees_at_display_precision": true
+      },
+      "braak_-1_resilience_1": {
+        "pathways": 38,
+        "mean_network_minus_pls": -0.5600013276024446,
+        "paired_wilcoxon_p": 2.4010660126805305e-10,
+        "printed_mean_difference": -0.56,
+        "printed_p": 2.4e-10,
+        "agrees_at_display_precision": true
+      }
+    },
+    "largest_signed_network_minus_pls": [
+      {
+        "pathway": "GO0002181: cytoplasmic translation",
+        "network_braak_z": 2.355193204319524,
+        "pls_braak_z": -0.19664605789452375
+      },
+      {
+        "pathway": "GO0002827: positive regulation of T-helper 1 type immune response",
+        "network_braak_z": 3.628871463726408,
+        "pls_braak_z": 1.7248369932364633
+      },
+      {
+        "pathway": "GO0002577: regulation of antigen processing and presentation",
+        "network_braak_z": 3.6748521903798537,
+        "pls_braak_z": 2.040623790062966
+      },
+      {
+        "pathway": "GO0019886: antigen processing and presentation of exogenous peptide antigen via MHC class II",
+        "network_braak_z": 0.22854696745069475,
+        "pls_braak_z": -1.3251331861145665
+      },
+      {
+        "pathway": "GO0042088: T-helper 1 type immune response",
+        "network_braak_z": 2.8144037551965364,
+        "pls_braak_z": 1.2635238099740198
+      },
+      {
+        "pathway": "GO0016045: detection of bacterium",
+        "network_braak_z": 4.2889854330620025,
+        "pls_braak_z": 2.8261111231400387
+      },
+      {
+        "pathway": "GO0048002: antigen processing and presentation of peptide antigen",
+        "network_braak_z": 2.562146700601211,
+        "pls_braak_z": 1.104368782261759
+      },
+      {
+        "pathway": "GO0000413: protein peptidyl-prolyl isomerization",
+        "network_braak_z": 5.565407392088954,
+        "pls_braak_z": 4.110251971904867
+      },
+      {
+        "pathway": "GO0015802: basic amino acid transport",
+        "network_braak_z": 2.9640202068483075,
+        "pls_braak_z": 1.5484321637992318
+      },
+      {
+        "pathway": "GO0042116: macrophage activation",
+        "network_braak_z": 3.402852978568912,
+        "pls_braak_z": 2.0994927104110532
+      }
+    ]
+  },
+  "source_method": "The released cell-level predictions were evaluated before the independent donor-level refits."
+}

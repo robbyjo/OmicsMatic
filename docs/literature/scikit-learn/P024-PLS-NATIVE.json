@@ -1,0 +1,992 @@
+{
+  "status": "PASS",
+  "jar_sha256": "8ebe60629f65e4eecc548e88c6ef99f317777ff105d104cc5a9af926566399f3",
+  "paper": "P024",
+  "reference_version": "1.3.0",
+  "comparison": "20 independent donor-exclusive folds for two jointly fitted outcomes. Separate fits with all 17,265 deposited expression columns or 10,000 selected in each training fold.",
+  "fit_count": 40,
+  "held_out_numeric_predictions": 2612,
+  "script_sha256": "12845973ff4cfd175d740812971df3071be7057a6e397af0e21f94a8aa09ed2d",
+  "profiles": {
+    "all": {
+      "input_sha256": "60c3b5b025593aa2363af48f6284ac6406f36de328ef26d0925d460a0cda8223",
+      "scikit_learn": "1.3.0",
+      "numpy": "1.24.4",
+      "fold_seed": 42,
+      "donor_count": 653,
+      "clinical_labels_complete": true,
+      "minimum_immune_cells": 5,
+      "features": "all",
+      "upstream_metrics": {
+        "braak_r": 0.6082181412857629,
+        "dementia_balanced_accuracy": 0.6478165022044929,
+        "prediction_correlation": 0.8119903361020457
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            8,
+            13,
+            23,
+            7,
+            8,
+            8
+          ],
+          "held_indices_sha256": "dd7a28bfb3d14368829c9921b33a4ae6224a9137b7d6ccb80e154cc54931e94b",
+          "max_abs_prediction_difference": [
+            3.907985046680551e-14,
+            1.1435297153639112e-14
+          ]
+        },
+        {
+          "fold": 2,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            8,
+            11,
+            15,
+            8,
+            11,
+            13
+          ],
+          "held_indices_sha256": "7a3d345541288f493c1c35a2179049a0dacfb4611552a4a060df53d1adc35ac0",
+          "max_abs_prediction_difference": [
+            4.8405723873656825e-14,
+            1.2434497875801753e-14
+          ]
+        },
+        {
+          "fold": 3,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            9,
+            10,
+            18,
+            10,
+            7,
+            13
+          ],
+          "held_indices_sha256": "ce68c22d9076290b7bcbe9771bd3199fa534f308e8d19aaed7f5fdd6394ed06a",
+          "max_abs_prediction_difference": [
+            3.8191672047105385e-14,
+            5.88418203051333e-15
+          ]
+        },
+        {
+          "fold": 4,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            10,
+            10,
+            20,
+            9,
+            7,
+            15
+          ],
+          "held_indices_sha256": "2bd3d71f2a5eac24a3b7ae4d734e471fa13118669b512b1cc06a6fbb1167c41f",
+          "max_abs_prediction_difference": [
+            4.263256414560601e-14,
+            1.8984813721090177e-14
+          ]
+        },
+        {
+          "fold": 5,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            9,
+            10,
+            17,
+            10,
+            10,
+            8
+          ],
+          "held_indices_sha256": "f4704fc684d5e966861b0070d13ed633ddf93d22da21260923d817422641b894",
+          "max_abs_prediction_difference": [
+            2.708944180085382e-14,
+            6.439293542825908e-15
+          ]
+        },
+        {
+          "fold": 6,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            9,
+            11,
+            19,
+            8,
+            9,
+            8
+          ],
+          "held_indices_sha256": "4ebac0618de051d0de23b6c31dd6aa554aecd2e82a9e68847d81f3467a368e2b",
+          "max_abs_prediction_difference": [
+            5.1514348342607263e-14,
+            2.2426505097428162e-14
+          ]
+        },
+        {
+          "fold": 7,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            11,
+            10,
+            16,
+            11,
+            15,
+            7
+          ],
+          "held_indices_sha256": "e92e6515257daf0d10d6c057fb7b45448bc74de35d359dfbf1e95621cfd35053",
+          "max_abs_prediction_difference": [
+            2.531308496145357e-14,
+            7.771561172376096e-15
+          ]
+        },
+        {
+          "fold": 8,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            10,
+            9,
+            12,
+            24,
+            8,
+            8,
+            12
+          ],
+          "held_indices_sha256": "39b4ac7c037d7836fc291f9765ad90d8418e87de3a25d6d3bc0a812e98dfe1fc",
+          "max_abs_prediction_difference": [
+            3.952393967665557e-14,
+            6.8833827526759706e-15
+          ]
+        },
+        {
+          "fold": 9,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            9,
+            10,
+            21,
+            8,
+            8,
+            12
+          ],
+          "held_indices_sha256": "8f11f5fba326458d1b83fa69e9306d6d53193732bc73c9b55d6969a37ac4e48e",
+          "max_abs_prediction_difference": [
+            6.217248937900877e-14,
+            1.1546319456101628e-14
+          ]
+        },
+        {
+          "fold": 10,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            9,
+            11,
+            21,
+            8,
+            7,
+            18
+          ],
+          "held_indices_sha256": "144975559dc1db21f7f8ebcf4bec77bb8273c3f4987796165a3ba441dd2b7acf",
+          "max_abs_prediction_difference": [
+            6.88338275267597e-14,
+            1.5487611193520934e-14
+          ]
+        },
+        {
+          "fold": 11,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            10,
+            11,
+            19,
+            9,
+            7,
+            12
+          ],
+          "held_indices_sha256": "5622ac1866e4abe5e5067a239d81139de757692ba89338d6a0292c980e8ef6c5",
+          "max_abs_prediction_difference": [
+            6.217248937900877e-14,
+            1.7541523789077473e-14
+          ]
+        },
+        {
+          "fold": 12,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            10,
+            12,
+            32,
+            11,
+            9,
+            8,
+            7
+          ],
+          "held_indices_sha256": "12eee1c25d3fcbcb69e27b25413a8167824fb7ddf0397d51295ad096a64ef7fd",
+          "max_abs_prediction_difference": [
+            6.394884621840902e-14,
+            2.3037127760971998e-14
+          ]
+        },
+        {
+          "fold": 13,
+          "training": 620,
+          "held_out": 33,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            10,
+            12,
+            18,
+            13,
+            7,
+            24
+          ],
+          "held_indices_sha256": "7c6faf93f780b3209f8ee8e847f23e537786f82f4adc46eebc6737b5a8421ba1",
+          "max_abs_prediction_difference": [
+            5.551115123125783e-14,
+            1.8596235662471372e-14
+          ]
+        },
+        {
+          "fold": 14,
+          "training": 621,
+          "held_out": 32,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            11,
+            11,
+            15,
+            11,
+            13,
+            7
+          ],
+          "held_indices_sha256": "f1c2b7ffc2a4af778950f6f14eb197d426e9e8ce63581fcdee7c47a430d4ac01",
+          "max_abs_prediction_difference": [
+            5.3290705182007514e-14,
+            1.5654144647214707e-14
+          ]
+        },
+        {
+          "fold": 15,
+          "training": 621,
+          "held_out": 32,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            9,
+            10,
+            18,
+            10,
+            16,
+            8
+          ],
+          "held_indices_sha256": "da0be9019fd27980940a18cf945f39c8b9f96acec85a126a4199a3a5545a1f14",
+          "max_abs_prediction_difference": [
+            3.108624468950438e-14,
+            9.936496070395151e-15
+          ]
+        },
+        {
+          "fold": 16,
+          "training": 621,
+          "held_out": 32,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            11,
+            11,
+            18,
+            9,
+            10,
+            6
+          ],
+          "held_indices_sha256": "659e8cdd58e78bc4f214917cdaf375eebb394e9cf130c69ad5ed5864295b8878",
+          "max_abs_prediction_difference": [
+            6.039613253960852e-14,
+            1.0325074129013956e-14
+          ]
+        },
+        {
+          "fold": 17,
+          "training": 621,
+          "held_out": 32,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            10,
+            10,
+            10,
+            18,
+            11,
+            9,
+            65
+          ],
+          "held_indices_sha256": "f8ddf82de3e8de0bd9ac5ad404c58c330f732bd8ed7cd28e77610eb7f0a16197",
+          "max_abs_prediction_difference": [
+            5.5067062021407764e-14,
+            9.992007221626409e-15
+          ]
+        },
+        {
+          "fold": 18,
+          "training": 621,
+          "held_out": 32,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            10,
+            10,
+            18,
+            15,
+            7,
+            16
+          ],
+          "held_indices_sha256": "7a0c89c94d45ebd1dc306e1179f4d91a34e9cb34523543a81d8e09f8ae8495fb",
+          "max_abs_prediction_difference": [
+            2.842170943040401e-14,
+            1.2212453270876722e-14
+          ]
+        },
+        {
+          "fold": 19,
+          "training": 621,
+          "held_out": 32,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            11,
+            10,
+            16,
+            8,
+            11,
+            42
+          ],
+          "held_indices_sha256": "1a149fff82fe63403b307bbd039e3feec60fcee69de95be889ac0eea3bb8f1b2",
+          "max_abs_prediction_difference": [
+            6.306066779870889e-14,
+            1.6542323066914832e-14
+          ]
+        },
+        {
+          "fold": 20,
+          "training": 621,
+          "held_out": 32,
+          "features": 17265,
+          "iterations": [
+            5,
+            5,
+            6,
+            9,
+            9,
+            10,
+            19,
+            13,
+            7,
+            8
+          ],
+          "held_indices_sha256": "79bc518ea3ba8abe44e78f608ee44f52b29397d56a8fc4e58a340ecd6a80b368",
+          "max_abs_prediction_difference": [
+            5.861977570020827e-14,
+            6.994405055138486e-15
+          ]
+        }
+      ],
+      "jar_sha256": "8ebe60629f65e4eecc548e88c6ef99f317777ff105d104cc5a9af926566399f3",
+      "java_metrics": {
+        "braak_r": 0.6082181412857622,
+        "dementia_balanced_accuracy": 0.6478165022044929,
+        "prediction_correlation": 0.8119903361020464
+      },
+      "max_abs_prediction_difference": [
+        6.88338275267597e-14,
+        2.3037127760971998e-14
+      ]
+    },
+    "top10000": {
+      "input_sha256": "60c3b5b025593aa2363af48f6284ac6406f36de328ef26d0925d460a0cda8223",
+      "scikit_learn": "1.3.0",
+      "numpy": "1.24.4",
+      "fold_seed": 42,
+      "donor_count": 653,
+      "clinical_labels_complete": true,
+      "minimum_immune_cells": 5,
+      "features": "top10000",
+      "upstream_metrics": {
+        "braak_r": 0.613805868433265,
+        "dementia_balanced_accuracy": 0.6886888515641403,
+        "prediction_correlation": 0.8049714883173177
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            6,
+            8,
+            14,
+            10,
+            22,
+            11
+          ],
+          "held_indices_sha256": "dd7a28bfb3d14368829c9921b33a4ae6224a9137b7d6ccb80e154cc54931e94b",
+          "max_abs_prediction_difference": [
+            2.398081733190338e-14,
+            6.106226635438361e-15
+          ]
+        },
+        {
+          "fold": 2,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            7,
+            6,
+            7,
+            10,
+            9,
+            20,
+            12
+          ],
+          "held_indices_sha256": "7a3d345541288f493c1c35a2179049a0dacfb4611552a4a060df53d1adc35ac0",
+          "max_abs_prediction_difference": [
+            2.3092638912203256e-14,
+            5.88418203051333e-15
+          ]
+        },
+        {
+          "fold": 3,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            7,
+            7,
+            13,
+            12,
+            14,
+            11
+          ],
+          "held_indices_sha256": "ce68c22d9076290b7bcbe9771bd3199fa534f308e8d19aaed7f5fdd6394ed06a",
+          "max_abs_prediction_difference": [
+            2.708944180085382e-14,
+            6.661338147750939e-15
+          ]
+        },
+        {
+          "fold": 4,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            7,
+            7,
+            14,
+            17,
+            13,
+            11
+          ],
+          "held_indices_sha256": "2bd3d71f2a5eac24a3b7ae4d734e471fa13118669b512b1cc06a6fbb1167c41f",
+          "max_abs_prediction_difference": [
+            2.930988785010413e-14,
+            4.107825191113079e-15
+          ]
+        },
+        {
+          "fold": 5,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            7,
+            7,
+            14,
+            25,
+            12,
+            8
+          ],
+          "held_indices_sha256": "f4704fc684d5e966861b0070d13ed633ddf93d22da21260923d817422641b894",
+          "max_abs_prediction_difference": [
+            5.950795411990839e-14,
+            1.4765966227514582e-14
+          ]
+        },
+        {
+          "fold": 6,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            6,
+            7,
+            14,
+            26,
+            10,
+            11
+          ],
+          "held_indices_sha256": "4ebac0618de051d0de23b6c31dd6aa554aecd2e82a9e68847d81f3467a368e2b",
+          "max_abs_prediction_difference": [
+            3.2862601528904634e-14,
+            3.3306690738754696e-15
+          ]
+        },
+        {
+          "fold": 7,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            8,
+            8,
+            12,
+            20,
+            11,
+            12
+          ],
+          "held_indices_sha256": "e92e6515257daf0d10d6c057fb7b45448bc74de35d359dfbf1e95621cfd35053",
+          "max_abs_prediction_difference": [
+            4.1300296516055823e-14,
+            1.2434497875801753e-14
+          ]
+        },
+        {
+          "fold": 8,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            8,
+            7,
+            16,
+            30,
+            9,
+            9
+          ],
+          "held_indices_sha256": "39b4ac7c037d7836fc291f9765ad90d8418e87de3a25d6d3bc0a812e98dfe1fc",
+          "max_abs_prediction_difference": [
+            1.687538997430238e-14,
+            4.9960036108132044e-15
+          ]
+        },
+        {
+          "fold": 9,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            7,
+            7,
+            13,
+            12,
+            12,
+            12
+          ],
+          "held_indices_sha256": "8f11f5fba326458d1b83fa69e9306d6d53193732bc73c9b55d6969a37ac4e48e",
+          "max_abs_prediction_difference": [
+            1.865174681370263e-14,
+            5.995204332975845e-15
+          ]
+        },
+        {
+          "fold": 10,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            6,
+            8,
+            13,
+            10,
+            19,
+            11
+          ],
+          "held_indices_sha256": "144975559dc1db21f7f8ebcf4bec77bb8273c3f4987796165a3ba441dd2b7acf",
+          "max_abs_prediction_difference": [
+            1.7319479184152442e-14,
+            4.773959005888173e-15
+          ]
+        },
+        {
+          "fold": 11,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            7,
+            7,
+            12,
+            21,
+            11,
+            12
+          ],
+          "held_indices_sha256": "5622ac1866e4abe5e5067a239d81139de757692ba89338d6a0292c980e8ef6c5",
+          "max_abs_prediction_difference": [
+            2.0872192862952943e-14,
+            6.661338147750939e-15
+          ]
+        },
+        {
+          "fold": 12,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            8,
+            7,
+            13,
+            12,
+            13,
+            11
+          ],
+          "held_indices_sha256": "12eee1c25d3fcbcb69e27b25413a8167824fb7ddf0397d51295ad096a64ef7fd",
+          "max_abs_prediction_difference": [
+            1.687538997430238e-14,
+            7.66053886991358e-15
+          ]
+        },
+        {
+          "fold": 13,
+          "training": 620,
+          "held_out": 33,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            6,
+            8,
+            10,
+            10,
+            28,
+            10
+          ],
+          "held_indices_sha256": "7c6faf93f780b3209f8ee8e847f23e537786f82f4adc46eebc6737b5a8421ba1",
+          "max_abs_prediction_difference": [
+            1.4654943925052066e-14,
+            7.993605777301127e-15
+          ]
+        },
+        {
+          "fold": 14,
+          "training": 621,
+          "held_out": 32,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            8,
+            7,
+            11,
+            30,
+            26,
+            6
+          ],
+          "held_indices_sha256": "f1c2b7ffc2a4af778950f6f14eb197d426e9e8ce63581fcdee7c47a430d4ac01",
+          "max_abs_prediction_difference": [
+            6.235012506294879e-13,
+            7.210898544940392e-14
+          ]
+        },
+        {
+          "fold": 15,
+          "training": 621,
+          "held_out": 32,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            7,
+            7,
+            13,
+            11,
+            14,
+            11
+          ],
+          "held_indices_sha256": "da0be9019fd27980940a18cf945f39c8b9f96acec85a126a4199a3a5545a1f14",
+          "max_abs_prediction_difference": [
+            1.3766765505351941e-14,
+            4.107825191113079e-15
+          ]
+        },
+        {
+          "fold": 16,
+          "training": 621,
+          "held_out": 32,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            9,
+            9,
+            11,
+            29,
+            19,
+            10
+          ],
+          "held_indices_sha256": "659e8cdd58e78bc4f214917cdaf375eebb394e9cf130c69ad5ed5864295b8878",
+          "max_abs_prediction_difference": [
+            2.398081733190338e-14,
+            6.772360450213455e-15
+          ]
+        },
+        {
+          "fold": 17,
+          "training": 621,
+          "held_out": 32,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            7,
+            7,
+            14,
+            11,
+            17,
+            11
+          ],
+          "held_indices_sha256": "f8ddf82de3e8de0bd9ac5ad404c58c330f732bd8ed7cd28e77610eb7f0a16197",
+          "max_abs_prediction_difference": [
+            1.9095836023552692e-14,
+            5.773159728050814e-15
+          ]
+        },
+        {
+          "fold": 18,
+          "training": 621,
+          "held_out": 32,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            7,
+            7,
+            13,
+            9,
+            18,
+            12
+          ],
+          "held_indices_sha256": "7a0c89c94d45ebd1dc306e1179f4d91a34e9cb34523543a81d8e09f8ae8495fb",
+          "max_abs_prediction_difference": [
+            1.7319479184152442e-14,
+            3.9968028886505635e-15
+          ]
+        },
+        {
+          "fold": 19,
+          "training": 621,
+          "held_out": 32,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            7,
+            7,
+            15,
+            10,
+            18,
+            10
+          ],
+          "held_indices_sha256": "1a149fff82fe63403b307bbd039e3feec60fcee69de95be889ac0eea3bb8f1b2",
+          "max_abs_prediction_difference": [
+            2.3092638912203256e-14,
+            5.88418203051333e-15
+          ]
+        },
+        {
+          "fold": 20,
+          "training": 621,
+          "held_out": 32,
+          "features": 10000,
+          "iterations": [
+            4,
+            4,
+            5,
+            8,
+            7,
+            7,
+            15,
+            24,
+            10,
+            11
+          ],
+          "held_indices_sha256": "79bc518ea3ba8abe44e78f608ee44f52b29397d56a8fc4e58a340ecd6a80b368",
+          "max_abs_prediction_difference": [
+            1.1102230246251565e-14,
+            5.88418203051333e-15
+          ]
+        }
+      ],
+      "jar_sha256": "8ebe60629f65e4eecc548e88c6ef99f317777ff105d104cc5a9af926566399f3",
+      "java_metrics": {
+        "braak_r": 0.6138058684332638,
+        "dementia_balanced_accuracy": 0.6886888515641403,
+        "prediction_correlation": 0.8049714883173202
+      },
+      "max_abs_prediction_difference": [
+        6.235012506294879e-13,
+        7.210898544940392e-14
+      ]
+    }
+  },
+  "retained_study_archive": {
+    "bytes": 225851518,
+    "sha256": "0c1426bcce89dccea8b1c3435cfe00caecc08dbb21a837ad21fa3d3325d6f0e2",
+    "members": 699,
+    "member_inventory_sha256": "0ccb1a48b90866f38bec6796dc5d64273149ae2c350a083b8cd9ee9c00d546ad"
+  }
+}
