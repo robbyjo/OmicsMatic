@@ -38620,17 +38620,49 @@
     "name": "pycisTarget",
     "pattern": "(?<![A-Za-z0-9_])(?:pycistarget)(?![A-Za-z0-9_])",
     "role": "Regulatory motif enrichment from ranked region/gene resources",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The specific Python motif workflow and its supplied databases remain missing.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/PyCisTargetCli.java",
+    "coverage_note": "Java prepares named tissue-specific region sets, maps interval overlaps and computes differential motif enrichment for supplied effective foreground and background regions. A private pycisTarget 1.0a2 adapter runs original cisTarget and DEM. Qualification covers one donor’s independently reconstructed epithelial and mesenchymal Topic1, both with all regions and after promoter exclusion, plus complete interval mapping for all 42 reconstructed topics.",
     "paper_count": 1,
     "papers": [
       "P008"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The specific Python motif workflow and its supplied databases remain missing.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/PyCisTargetCli.java",
+    "implementation_scope": "Java prepares named tissue-specific region sets, maps interval overlaps and computes differential motif enrichment for supplied effective foreground and background regions. A private pycisTarget 1.0a2 adapter runs original cisTarget and DEM. Qualification covers one donor’s independently reconstructed epithelial and mesenchymal Topic1, both with all regions and after promoter exclusion, plus complete interval mapping for all 42 reconstructed topics.",
+    "validation_note": "Supply named regions in the same genome build as the motif database. For native DEM, record the effective foreground and background. The original methods require an authorized academic runtime, a matching Feather database and motif annotations. For SKIP3 restore the named prerequisite. For FAIL2 inspect the recorded diagnostic, correct the input and retry in a new directory.",
+    "superseded_coverage_notes": [
+      "The specific Python motif workflow and its supplied databases remain missing."
+    ],
+    "native_commands": [
+      "pycistarget study",
+      "pycistarget map",
+      "pycistarget dem"
+    ],
+    "upstream_commands": [
+      "pycistarget original"
+    ],
+    "public_commands": [
+      "pycistarget study",
+      "pycistarget map",
+      "pycistarget dem",
+      "pycistarget original"
+    ],
+    "current_qualification": "docs/literature/pycistarget/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/pycistarget/README.md",
+    "source_roles_reviewed": 1,
+    "paper_role_coverage": {
+      "P008": "The authors used pycisTarget to find transcription-factor motifs in accessible chromatin. Their epithelial and mesenchymal notebooks each kept binarized topics and differential-accessibility regions in named sets, used the hg38 SCREEN rankings and scores, and requested analyses with all regions and with promoter regions removed."
+    },
+    "study_validation_note": "On reconstructed Topic1 regions from one human donor, the original cisTarget analysis selected 111 epithelial and 116 mesenchymal motifs with all regions, and 65 and 99 after promoter exclusion. Native and original DEM both selected 20 and four epithelial motifs, respectively, and zero mesenchymal motifs in each mode. The authors’ cross-donor topic models and DAR sets were unavailable.",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "project_adapter_available": true,
+    "native_workflow_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1,
+    "full_study_workflows_reproduced": false
   },
   {
     "id": "bamscale",

@@ -1,3 +1,17 @@
+# pycisTarget motif enrichment in human developmental chromatin
+
+250 papers · 615 distinct tool names · 443 validated families (184 native, 259 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 136 missing article-text labels.
+
+On reconstructed Topic1 regions from one human donor, the original cisTarget analysis selected 111 epithelial and 116 mesenchymal motifs with all regions, and 65 and 99 after promoter exclusion. Native and original DEM both selected 20 and four epithelial motifs, respectively, and zero mesenchymal motifs in each mode. The authors’ cross-donor topic models and DAR sets were unavailable.
+
+**Warnings and required actions**
+
+Supply named regions in the same genome build as the motif database. For native DEM, record the effective foreground and background. The original methods require an authorized academic runtime, a matching Feather database and motif annotations. For SKIP3 restore the named prerequisite. For FAIL2 inspect the recorded diagnostic, correct the input and retry in a new directory.
+
+[Command and comparison results](../../literature/pycistarget/README.md)
+
+---
+
 # Mondrian single-cell alignment and breakpoint analysis
 
 250 papers · 615 distinct tool names · 442 validated families (184 native, 258 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 137 missing article-text labels.

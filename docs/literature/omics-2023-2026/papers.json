@@ -3180,9 +3180,12 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "685a26e0c55eabc0cf8d6338cb734c1c60a118959533dc71b3308c71e590b2cc",
-        "use_summary": "Searched transcription-factor motifs in the union of differential-accessibility regions and binarized topic regions.",
+        "use_summary": "The authors used pycisTarget to find transcription-factor motifs in accessible chromatin. Their epithelial and mesenchymal notebooks each kept binarized topics and differential-accessibility regions in named sets, used the hg38 SCREEN rankings and scores, and requested analyses with all regions and with promoter regions removed.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data)",
-        "implementation_scope_note": "Python motif-enrichment code, ranked resources and version/parameter contracts remain missing."
+        "implementation_scope_note": "Java prepares named tissue-specific region sets, maps interval overlaps and computes differential motif enrichment for supplied effective foreground and background regions. A private pycisTarget 1.0a2 adapter runs original cisTarget and DEM. Qualification covers one donor’s independently reconstructed epithelial and mesenchymal Topic1, both with all regions and after promoter exclusion, plus complete interval mapping for all 42 reconstructed topics.",
+        "superseded_use_summary": "Searched transcription-factor motifs in the union of differential-accessibility regions and binarized topic regions.",
+        "superseded_implementation_scope_note": "Python motif-enrichment code, ranked resources and version/parameter contracts remain missing.",
+        "pycistarget_qualification": "docs/literature/pycistarget/CATALOG-SCOPE.json"
       },
       {
         "tool_id": "pycistopic",

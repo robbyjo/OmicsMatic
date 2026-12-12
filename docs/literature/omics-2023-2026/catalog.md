@@ -1,3 +1,17 @@
+# pycisTarget motif enrichment in human developmental chromatin
+
+250 papers · 615 distinct tool names · 443 validated families (184 native, 259 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 136 missing article-text labels.
+
+On reconstructed Topic1 regions from one human donor, the original cisTarget analysis selected 111 epithelial and 116 mesenchymal motifs with all regions, and 65 and 99 after promoter exclusion. Native and original DEM both selected 20 and four epithelial motifs, respectively, and zero mesenchymal motifs in each mode. The authors’ cross-donor topic models and DAR sets were unavailable.
+
+**Warnings and required actions**
+
+Supply named regions in the same genome build as the motif database. For native DEM, record the effective foreground and background. The original methods require an authorized academic runtime, a matching Feather database and motif annotations. For SKIP3 restore the named prerequisite. For FAIL2 inspect the recorded diagnostic, correct the input and retry in a new directory.
+
+[Command and comparison results](../../literature/pycistarget/README.md)
+
+---
+
 # Mondrian single-cell alignment and breakpoint analysis
 
 250 papers · 615 distinct tool names · 442 validated families (184 native, 258 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 137 missing article-text labels.
@@ -4319,7 +4333,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09875-2) · [Pr
 | MACS | Called cell-type pseudobulk ATAC peaks with MACS2 through pycisTopic, then constructed consensus regions for topic modelling, donor correction and motif analyses. | Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data |
 | Milo | Constructed Milo neighbourhoods on per-species Harmony embeddings for a human-mouse genital-tubercle comparison; separately used neighbourhood differential abundance and neighbourhood-associated expression analysis for organoid perturbations. | Methods / Analysis of scRNA-seq data / Human–mouse comparison of external genitalia |
 | Nextflow | Wrapped per-library scRNA-seq preprocessing in a two-process Nextflow pipeline and per-sample scATAC-seq analyses in another Nextflow script for parallelization and reproducibility. A separate ISS pipeline performs projection/stitching, optical-flow registration, CellPose segmentation and PoSTcode decoding into expression matrices. | Methods / Analysis of ISS data / Preprocessing |
-| pycisTarget | Searched transcription-factor motifs in the union of differential-accessibility regions and binarized topic regions. | Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data |
+| pycisTarget | The authors used pycisTarget to find transcription-factor motifs in accessible chromatin. Their epithelial and mesenchymal notebooks each kept binarized topics and differential-accessibility regions in named sets, used the hg38 SCREEN rankings and scores, and requested analyses with all regions and with promoter regions removed. | Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data |
 | pycisTopic | The authors pooled ATAC fragments by cell type, called pseudobulk MACS2 peaks in the pycisTopic workflow, constructed consensus peaks and fitted LDA models to accessibility. They evaluated the models, binarized region probabilities and combined the selected regions with differential accessibility results for motif analysis. | Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data |
 | Scanpy | Scored a 15-gene fetal fallopian-tube signature in adult Visium epithelial spots using score_genes, then tested rostrocaudal trends separately. | Methods / Analysis of 10x Visium data / Scoring of the fetal fallopian tube decreasing signature in adult data |
 | SCENIC+ | Inferred enhancer-driven gene regulatory networks from unpaired RNA/ATAC using SCENIC+ same-label random-cell pseudo-multiome metacells, GBM/correlation region-gene and TF-gene inference within 150 kb. | Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data |

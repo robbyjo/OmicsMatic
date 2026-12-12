@@ -1,3 +1,17 @@
+# pycisTarget motif enrichment in human developmental chromatin
+
+250 papers · 615 distinct tool names · 443 validated families (184 native, 259 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 136 missing article-text labels.
+
+On reconstructed Topic1 regions from one human donor, the original cisTarget analysis selected 111 epithelial and 116 mesenchymal motifs with all regions, and 65 and 99 after promoter exclusion. Native and original DEM both selected 20 and four epithelial motifs, respectively, and zero mesenchymal motifs in each mode. The authors’ cross-donor topic models and DAR sets were unavailable.
+
+**Warnings and required actions**
+
+Supply named regions in the same genome build as the motif database. For native DEM, record the effective foreground and background. The original methods require an authorized academic runtime, a matching Feather database and motif annotations. For SKIP3 restore the named prerequisite. For FAIL2 inspect the recorded diagnostic, correct the input and retry in a new directory.
+
+[Command and comparison results](../../literature/pycistarget/README.md)
+
+---
+
 # Mondrian single-cell alignment and breakpoint analysis
 
 250 papers · 615 distinct tool names · 442 validated families (184 native, 258 upstream) · 3,078 article-text uses plus 14 released-code uses · 3,092 documented observations · 137 missing article-text labels.
@@ -4682,7 +4696,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | PUMICE | 1 | missing | The essential/nonessential predictor and regulatory-region modeling workflow remains missing. |
 | py-monocle | 1 | missing | Separate Python implementation; original R/native Monocle controls do not establish py-monocle equivalence. |
 | PyArrow | 1 | missing | P250 declares 14.0.2 in MILTON development requirements; no specific analysis operation is established by that paragraph. No implementation credit. |
-| pycisTarget | 1 | missing | The specific Python motif workflow and its supplied databases remain missing. |
+| pycisTarget | 1 | upstream-adapter-validated | Java prepares named tissue-specific region sets, maps interval overlaps and computes differential motif enrichment for supplied effective foreground and background regions. A private pycisTarget 1.0a2 adapter runs original cisTarget and DEM. Qualification covers one donor’s independently reconstructed epithelial and mesenchymal Topic1, both with all regions and after promoter exclusion, plus complete interval mapping for all 42 reconstructed topics. |
 | PyWGCNA | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | qnorm | 1 | native-subset-validated | Native finite float64 column-wise rank-target normalization, default rank means or supplied sorted target, tied-rank averages and exact input/output order. 500actual original0.8.0cases/61403values, independent API/CLI/error/precision checks and20packaged runs. Explicit raw/estimated/continuous input units; raw integer text limited to2^53-1. No float32/int32 casting, ndarray axis0 transpose, pandas/incremental/multiprocessing, inverse-normal scoring, bitwise or downstream/full-paper parity. See QNORM_WORKFLOWS.md |
 | QUAST | 1 | missing | A tested implementation of this paper's workflow remains pending. |
