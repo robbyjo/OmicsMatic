@@ -1,0 +1,99 @@
+{
+  "feature": "CLUMPP replicate ancestry coefficient alignment",
+  "verified_utc": "2026-12-12T10:22:20.934048+00:00",
+  "catalog_commit": "ac3dd58b81e22fe3b2cdf41fc8f277ec92448bf2",
+  "measured_build_and_study_staging_free_space_increase_bytes": 2998370304,
+  "windows": {
+    "build_directory": "build/clumpp-qualification-20261212",
+    "removed_top_level_entries": [
+      "1000g",
+      "browser-profile",
+      "gradle",
+      "gradle.log",
+      "init.gradle",
+      "native-check",
+      "original",
+      "package-controls",
+      "package-controls-final",
+      "pmc-deps",
+      "pmc-deps-study",
+      "preflight-science",
+      "project-cache"
+    ],
+    "removed_build_files": 20082,
+    "removed_build_logical_bytes": 1090553331,
+    "removed_stopped_gradle_logs": [
+      "daemon-13136.out.log",
+      "daemon-26816.out.log",
+      "daemon-30260.out.log",
+      "daemon-5124.out.log"
+    ],
+    "measured_volume_change_bytes": 625258496,
+    "checks": [
+      "literal paths, ownership and unique task entries",
+      "no nested worktree or reparse points",
+      "matching JAR and final daemon hashes",
+      "preflight and exclusive file access",
+      "no active owner"
+    ]
+  },
+  "linux_armenian_study": {
+    "receipt": "P180-CLEANUP.json",
+    "removed_files": 1721,
+    "removed_directories": 203,
+    "measured_volume_change_bytes": 2371907584
+  },
+  "linux_reference_staging": {
+    "removed_files": [
+      "published-reference.zip",
+      "reference.json"
+    ],
+    "measured_volume_change_bytes": 1204224,
+    "checks": [
+      "No open owners.",
+      "Regular files matched the verified reference bundle and its inventory."
+    ]
+  },
+  "historical_1000G_comparison": {
+    "shared_payload_members": 302,
+    "historical_distinct_members": [
+      "exact-k2/align/manifest.yaml",
+      "exact-k2/run-original/manifest.yaml",
+      "greedy-five-k3/align/manifest.yaml",
+      "greedy-five-k3/run-original/manifest.yaml",
+      "mapped-k2/align/manifest.yaml",
+      "mapped-k2/run-original/manifest.yaml",
+      "mapped-k3/align/manifest.yaml",
+      "mapped-k3/run-original/manifest.yaml",
+      "mapped-k4/align/manifest.yaml",
+      "mapped-k4/run-original/manifest.yaml",
+      "mapped-k5/align/manifest.yaml",
+      "mapped-k5/run-original/manifest.yaml",
+      "mapped-k5/run-original/original.log",
+      "mapped-k6/align/manifest.yaml",
+      "mapped-k6/run-original/manifest.yaml",
+      "mapped-k7/align/manifest.yaml",
+      "mapped-k7/run-original/manifest.yaml",
+      "mapped-k8/align/manifest.yaml",
+      "mapped-k8/run-original/manifest.yaml",
+      "summary.json",
+      "unmapped-k9/align/manifest.yaml",
+      "unmapped-k9/run-original/manifest.yaml",
+      "inventory.json"
+    ],
+    "previous_archive_sha256": "709c75b8fb297b7c0f2f8923c04e7342913f6851860b12615bafdab8c4ccf48c",
+    "final_archive_sha256": "b2fec68b441b803cc0e6f5c5f6c009327de723b40557f6fbddb80d919a7dccba",
+    "compact_delta_bytes": 49385,
+    "observation": "Byte-for-byte recovery of the first 1000 Genomes result archive was verified before retiring its redundant ZIP. Concurrent volume activity affected this separate measurement."
+  },
+  "preservation": {
+    "main_checkout_status_entries_unchanged": 310,
+    "registered_worktrees": 7,
+    "unrelated_edit_preserved": true
+  },
+  "recovery": [
+    "Rebuild the published Java sources using Java 21 and the Gradle executableJar task. ORIGINAL.md documents how to obtain the original executable.",
+    "P180-REFERENCES.json and 1000G-REFERENCE.json identify the 9 Armenian and 63 external reference files and their verified cloud generations. The private reference receipts contain the restoration commands.",
+    "P180-ARCHIVE.json identifies the protected Armenian results on the research host. 1000G-ARCHIVE.json identifies the final external results retained in the private Windows recovery directory. The earlier Windows comparison can also be reconstructed byte for byte."
+  ]
+}
