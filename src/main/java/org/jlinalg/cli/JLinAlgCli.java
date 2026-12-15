@@ -765,6 +765,8 @@ public final class JLinAlgCli {
             return Strelka2ToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("gentrain"))
             return GentrainCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("artms"))
+            return ArtmsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("steinbock"))
             return SteinbockCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ccplotr"))
@@ -1086,6 +1088,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar gentrain --help
               java -jar omicsmatic-<version>.jar zcall --help
               java -jar omicsmatic-<version>.jar isafe --help
+              java -jar omicsmatic-<version>.jar artms --help
               java -jar omicsmatic-<version>.jar steinbock --help
               java -jar omicsmatic-<version>.jar ccplotr --help
               java -jar omicsmatic-<version>.jar ggdist --help
