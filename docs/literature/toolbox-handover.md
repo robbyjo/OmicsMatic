@@ -6,7 +6,7 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 The integrated toolbox has qualified operations for 539 labels, including 275 native Java and 264 upstream-adapter labels. Another 21 entries are aliases of qualified families. The status table lists 106 missing labels and 199 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 457 of the 539 recorded implementation paths in this snapshot. The remaining 82 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv)
+Public main contains 460 of the 539 recorded implementation paths in this snapshot. The remaining 79 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -26,7 +26,7 @@ Matplotlib now has four public commands covering cluster agreement, QTL discover
 
 The historical forearm-fracture PASCAL follow-up compared public memberships for every pathway shown in Figure S4. Nine of 20 scores fell within figure-reading precision under each historical Reactome definition. Exact membership replay remains skipped. [Public references, results and required inputs](pascal/FOREARM-PUBLIC-REFERENCES.md)
 
-The survival commands cover 15 recorded uses in 11 papers. Both the Java and original R Cox commands accept named contrasts. The original adapter can also test proportional hazards by term and export event-level residuals. [Survival commands](../r-survival.md) · [Study settings and results](r-survival/PUBLIC-STUDY-USES.md)
+The survival commands cover 15 recorded uses in 11 papers. The same public entry point also supplies previously qualified operations for survminer, maxstat and ggsurvfit. Both the Java and original R Cox commands accept named contrasts. The original adapter can also test proportional hazards by term and export event-level residuals. [Survival commands](../r-survival.md) · [Study settings and results](r-survival/PUBLIC-STUDY-USES.md)
 
 The multcomp commands compare treatments with a control or test a family of correlated model contrasts. Three studies document its use. In the liver paper the Methods and figure caption specify different statistical tests. [multcomp commands](../multcomp.md) · [Paper comparisons and warnings](multcomp/STUDIES.md)
 
