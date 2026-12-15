@@ -1,0 +1,1716 @@
+{
+  "source": {
+    "NCI60": "ISLR 1.4, human cell lines, DOI 10.1038/73432",
+    "profiles": 64,
+    "source_features": 6830,
+    "heatmap_features": 24,
+    "heatmap_histologies": [
+      "CNS",
+      "RENAL",
+      "BREAST"
+    ],
+    "selected_scatter_labels": 5,
+    "prior_generation": "1797281139224011",
+    "prior_archive_sha256": "c56a9408506c945c8ea18eb8fbca125a6f524a6a22459a71fb75d93a13015ca7"
+  },
+  "cli": "matplotlib render-original",
+  "release_environments": {
+    "3.8.0": {
+      "numpy": "1.23.5",
+      "python_version": "3.10.22",
+      "supports_public_mesh_coordinates": true
+    },
+    "3.8.4": {
+      "numpy": "1.23.5",
+      "python_version": "3.10.22",
+      "supports_public_mesh_coordinates": true
+    },
+    "3.5.1": {
+      "numpy": "1.23.5",
+      "python_version": "3.10.22",
+      "supports_public_mesh_coordinates": true
+    },
+    "3.9.4": {
+      "numpy": "1.26.4",
+      "python_version": "3.12.3",
+      "supports_public_mesh_coordinates": true
+    },
+    "3.6.3": {
+      "numpy": "1.23.5",
+      "python_version": "3.10.22",
+      "supports_public_mesh_coordinates": true
+    },
+    "3.3.4": {
+      "numpy": "1.19.5",
+      "python_version": "3.6.15",
+      "supports_public_mesh_coordinates": false
+    },
+    "3.9.2": {
+      "numpy": "1.26.4",
+      "python_version": "3.12.3",
+      "supports_public_mesh_coordinates": true
+    }
+  },
+  "packages": {
+    "public": {
+      "jar_sha256": "2cca9a4cef9fcb9406baa08ed7db74fa1c851a0d6ff523796359b8b90f4d03da",
+      "NCI60_and_boundary_cases": {
+        "3.3.4-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "57986ad8930ab3162f09283d748767d6c76cc3e8f59ac982f3ae3f5df5283f81",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.3.4-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "653e6e9aac5a7da6f924e520b20034a05d709e7af7077dc05c31dee08f0e3c3b",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.3.4-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "cad42de34afe4026ea9df84a292afa36fdfdb883fb2ddb2c05d246b3c6f620b0",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.3.4-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "6a070466972ca37053901949e28b9da55db4bd66fcd4a0840a735bf7dd83c786",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.3.4-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "e1910c6b0e76fb2ee3ce533c1ec62117b83b95d7b4223478d07a4b15bfeec6b6",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.5.1-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "1de7f2dd419a3090e92fa53ad285a1c11c71e83492c256affe66ab514cab9c3c",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.5.1-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "325199eabe063129d806f8ec63f4e7c40450bc7746c304a7ced68a412b82a529",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.5.1-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "54f4a8b601cf18ce327a8300d1fe201c90fb57f0c3867953cc22892b141a0289",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.5.1-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "2027168ee53f605168598d1538b7d382a7d1d97f3488994d520dc3717a912964",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.5.1-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "14cce669ca81cc301528baa760d0347d87d9b11fc5bf11b6e0b2f38b1c601833",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.6.3-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "11edeff3cf4ed7c3e295fe0d7f8e15d055b57b13b1b1bd20b04e3f49f90d7835",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.6.3-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "666854bee674ae1d83c39a9e7fbda3ee472d459341392d02ab94df39e4328b0a",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.6.3-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "437bafc7669e9a35c619e61627527e29183c7e43e203fbb1b557a39f129ee897",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.6.3-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "233395cdbdec3cd46f0878e7d532784221ada9700de57722478fb792cfc8c393",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.6.3-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "7eb2c9709df69d85ff065f58a7a887989505893b5fa78b3f0b2a79837336f3df",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.8.0-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "50af062ad07d5172f23e3f1177b2ac59ee11b90ff2f3121f77828c7201cdee5b",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.8.0-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "caee0d46f6fd14905ee9d8a05c380c1af742441fcf5a37c75452bacf10004009",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.8.0-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "8460f09b74c50b649fca1498773796bf885e4fe6f4f76b16b91c94c22cd82d17",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.8.0-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "d6bacca640004e86633afd50cd396d48e18ebfe2ee8d6a2c2d2e9517ae8f8718",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.8.0-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "c5c511604a07d359e1143d2b11914cc6656e4b7746e1af64d36a4211f15e32c4",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.8.4-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "89a2a00efb324ed6a3351f22e8618b64568d0a4a0ad49f890dbd84ed7f74157f",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.8.4-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "dbfee63e82883405d79953f13d65e8c3b64f265521130261a0e2e6979a96cd65",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.8.4-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "9e5afac56ad7b190e3e1ab78a5e098dce904776c7b1a1aa53f0aa26d6315b0f2",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.8.4-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "2118ecb2af5fe81a5b84d3b8525d40e48d52b7317e91b98a245a2e2da7866edd",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.8.4-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "348d8c834a04d53e639a29e367548de861da54c61ac2d9467bc661d70b93f50e",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.9.2-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "4eeb9c9f5842cb600c1de64dec074c6afb094416e0835d0b0bbc23f4df982ba2",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.9.2-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "85dbee8246a346833e078bb65518e160f7702e47543ab09f0e65f4af056b0c99",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.9.2-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "b892a79f4820cc506ac90a00f7d67b12e8fde325271306c5a099d4884b86d48c",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.9.2-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "1894b82a572a6494ed80ee2e7e8fa980cb0dd2a30b61006a5831ac0b868dd6f3",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.9.2-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "8525501ab02eb37d36a486615224c08282341839e48b3e0eb875da09203424a2",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.9.4-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "9856ed53027eba3bee46a0edd9868709a57afd54be42b6cc43fea3bc59e44711",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.9.4-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "25b3a4b1059368e73efc8ee542b1575b08a5d1627e6082cf2f5c01f81482035e",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.9.4-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "1afba4eea516374c74c1a4dd1879ec42caca2e4e0cdcd488f308c15f250575e2",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.9.4-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "c4ebeba8903eca1d8384c67a5b3215a1da0e2355b1948803ba34ce5321430e17",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.9.4-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "efc22e1b9cbc3171310595431b058548601a376f2119b9184c04a422423dac44",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        }
+      },
+      "comparisons": 35,
+      "artist_rows": 1911,
+      "same_graphic_bytes_all": true,
+      "unchanged_legacy_outputs": {
+        "scatter": {
+          "plot.png": "e186e215321d9ecef80af3a7ea82116bd6ac610ef27538c082f481e7d55fc4c3",
+          "artists.tsv": "46a49a5933723f40ea6c5d04bbbbd89acca70e28a742f8abe33612a1df6100d0"
+        },
+        "line": {
+          "plot.svg": "f8ed483af52f131157acdfe7e0f7d777c6aaa80a19c7d5087ae30de164b12e5e",
+          "artists.tsv": "49c08732e35f2c0a54cdf03dbcbba4e20c603b9532d3de72fe26758ee3fdf1c6"
+        },
+        "grouped": {
+          "plot.svg": "d439df6b0f2b710052597f666af52f156756630f59531aed8c9efe190c090d16",
+          "artists.tsv": "087096f7273e6ad0004925b1fc4ff680309c0ba2a9f8b08da8db7cff608ecfe2"
+        },
+        "stacked": {
+          "plot.pdf": "438fbb0502eada3238182f22dda4eb3508095f4f9a5301faa5b1eb78bfedb960",
+          "artists.tsv": "0daeed7c06d2043db4bf9cfcd6d27db760813391e047148bd51520e4e2401b1a"
+        },
+        "horizontal": {
+          "plot.png": "218c442c7db0975fe45d19635562e809e6217caa4888a5f5e69bc10435d345cc",
+          "artists.tsv": "8e13f17c47faac0eda1094bc12d5e29c6c20301b141a52d72ddab0d0ba981bb2"
+        },
+        "forest": {
+          "plot.svg": "3f450c6388ec612b146ca1893bf052d5690cb869132c2f2f305ad4dfc7841149",
+          "artists.tsv": "63db196c184d171177aa6e5f21126d23d74f88767c5073a30638e690eaebb63f"
+        },
+        "interval": {
+          "plot.pdf": "7ea20b7be83b0c7fd4814952110f37d7ab3e0fd8c2c200784e93414b2c5c8d95",
+          "artists.tsv": "94fea3639d211b6d1008d4962a525517d8c4a12a4d55d07fa47245d8ad0063e1"
+        }
+      },
+      "warning_cases": {
+        "duplicate": {
+          "exit": 2,
+          "status": "failed",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        },
+        "incomplete": {
+          "exit": 2,
+          "status": "failed",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        },
+        "nonfinite": {
+          "exit": 2,
+          "status": "failed",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        },
+        "bad-cmap": {
+          "exit": 2,
+          "status": "failed",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        },
+        "wrong-version": {
+          "exit": 3,
+          "status": "skipped",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        },
+        "missing-python": {
+          "exit": 3,
+          "status": "skipped",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        }
+      },
+      "R008": {
+        "captured": {
+          "rows": 361,
+          "matplotlib": "3.8.0",
+          "numpy": "1.23.5",
+          "input_sha256": "16c77985b96806373608f54c2b5a21a0b67dc5be22231a8231192725d3bc3286",
+          "figure_sha256": "ce7c80c4df163bba573c1146f3cfde745d726917c9a1967bff9330c7fcbd096e",
+          "xlim": [
+            0.0,
+            19.0
+          ],
+          "ylim": [
+            0.0,
+            19.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 361,
+          "artist_sha256": "516275573dc44aca86bfc9b9ff32ef1e02361664fc687c70f84cefe40614a8cc",
+          "format": "png",
+          "jar_sha256": "2cca9a4cef9fcb9406baa08ed7db74fa1c851a0d6ff523796359b8b90f4d03da"
+        },
+        "region": {
+          "rows": 361,
+          "matplotlib": "3.8.0",
+          "numpy": "1.23.5",
+          "input_sha256": "965108d3974faec9fc632cd242294ffa3b9f1a9f7b8f9d6f1b9cc1d8b681a3b5",
+          "figure_sha256": "d9ef644bc789592da4105030a24c92558130d7ffae291a2a8a37d040c98d9e23",
+          "xlim": [
+            0.0,
+            19.0
+          ],
+          "ylim": [
+            0.0,
+            19.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 361,
+          "artist_sha256": "632a6c61414d0c1da5b162b6c502971514880646ccfae5935afbff5712adde5d",
+          "format": "svg",
+          "jar_sha256": "2cca9a4cef9fcb9406baa08ed7db74fa1c851a0d6ff523796359b8b90f4d03da"
+        }
+      },
+      "R008_native": {
+        "rows": 6373,
+        "clusterings": 19,
+        "pairs": 361,
+        "maximum_absolute_difference_against_sklearn": 0.0,
+        "minimum_ARI": 0.3704319074362036,
+        "maximum_ARI": 1.0,
+        "jar_sha256": "2cca9a4cef9fcb9406baa08ed7db74fa1c851a0d6ff523796359b8b90f4d03da",
+        "agreement_sha256": "5868f7c4912116043ea7d03c7d65cc3bcd56d4acad8405d761bf138d5f6ee45b"
+      }
+    },
+    "cumulative": {
+      "jar_sha256": "ac0b74ef7ecf5b846897ed84c9ef9ac3189fb7efba91e0cbd7438df310139f8d",
+      "NCI60_and_boundary_cases": {
+        "3.3.4-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "57986ad8930ab3162f09283d748767d6c76cc3e8f59ac982f3ae3f5df5283f81",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.3.4-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "653e6e9aac5a7da6f924e520b20034a05d709e7af7077dc05c31dee08f0e3c3b",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.3.4-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "cad42de34afe4026ea9df84a292afa36fdfdb883fb2ddb2c05d246b3c6f620b0",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.3.4-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "6a070466972ca37053901949e28b9da55db4bd66fcd4a0840a735bf7dd83c786",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.3.4-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "e1910c6b0e76fb2ee3ce533c1ec62117b83b95d7b4223478d07a4b15bfeec6b6",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.5.1-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "1de7f2dd419a3090e92fa53ad285a1c11c71e83492c256affe66ab514cab9c3c",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.5.1-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "325199eabe063129d806f8ec63f4e7c40450bc7746c304a7ced68a412b82a529",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.5.1-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "54f4a8b601cf18ce327a8300d1fe201c90fb57f0c3867953cc22892b141a0289",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.5.1-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "2027168ee53f605168598d1538b7d382a7d1d97f3488994d520dc3717a912964",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.5.1-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "14cce669ca81cc301528baa760d0347d87d9b11fc5bf11b6e0b2f38b1c601833",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.6.3-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "11edeff3cf4ed7c3e295fe0d7f8e15d055b57b13b1b1bd20b04e3f49f90d7835",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.6.3-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "666854bee674ae1d83c39a9e7fbda3ee472d459341392d02ab94df39e4328b0a",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.6.3-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "437bafc7669e9a35c619e61627527e29183c7e43e203fbb1b557a39f129ee897",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.6.3-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "233395cdbdec3cd46f0878e7d532784221ada9700de57722478fb792cfc8c393",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.6.3-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "7eb2c9709df69d85ff065f58a7a887989505893b5fa78b3f0b2a79837336f3df",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.8.0-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "50af062ad07d5172f23e3f1177b2ac59ee11b90ff2f3121f77828c7201cdee5b",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.8.0-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "caee0d46f6fd14905ee9d8a05c380c1af742441fcf5a37c75452bacf10004009",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.8.0-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "8460f09b74c50b649fca1498773796bf885e4fe6f4f76b16b91c94c22cd82d17",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.8.0-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "d6bacca640004e86633afd50cd396d48e18ebfe2ee8d6a2c2d2e9517ae8f8718",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.8.0-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "c5c511604a07d359e1143d2b11914cc6656e4b7746e1af64d36a4211f15e32c4",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.8.4-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "89a2a00efb324ed6a3351f22e8618b64568d0a4a0ad49f890dbd84ed7f74157f",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.8.4-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "dbfee63e82883405d79953f13d65e8c3b64f265521130261a0e2e6979a96cd65",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.8.4-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "9e5afac56ad7b190e3e1ab78a5e098dce904776c7b1a1aa53f0aa26d6315b0f2",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.8.4-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "2118ecb2af5fe81a5b84d3b8525d40e48d52b7317e91b98a245a2e2da7866edd",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.8.4-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "348d8c834a04d53e639a29e367548de861da54c61ac2d9467bc661d70b93f50e",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.9.2-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "4eeb9c9f5842cb600c1de64dec074c6afb094416e0835d0b0bbc23f4df982ba2",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.9.2-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "85dbee8246a346833e078bb65518e160f7702e47543ab09f0e65f4af056b0c99",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.9.2-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "b892a79f4820cc506ac90a00f7d67b12e8fde325271306c5a099d4884b86d48c",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.9.2-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "1894b82a572a6494ed80ee2e7e8fa980cb0dd2a30b61006a5831ac0b868dd6f3",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.9.2-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "8525501ab02eb37d36a486615224c08282341839e48b3e0eb875da09203424a2",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        },
+        "3.9.4-matrix": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "9856ed53027eba3bee46a0edd9868709a57afd54be42b6cc43fea3bc59e44711",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            0.0,
+            3.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "1fc43c4544a35d1d60706e4946549bb04e801327a5522c9cf4ea6814d5c30a91",
+          "format": "png"
+        },
+        "3.9.4-matrix-auto": {
+          "rows": 72,
+          "input_sha256": "fffd5d81d41276383f4a09af7d8a05b2680851ecc725b049c7975ef8bfbe71b1",
+          "figure_sha256": "25b3a4b1059368e73efc8ee542b1575b08a5d1627e6082cf2f5c01f81482035e",
+          "xlim": [
+            0.0,
+            24.0
+          ],
+          "ylim": [
+            3.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 72,
+          "artist_sha256": "ab40157841042650748bffed75895e5c1f99841b7e8e6018eea9d756f17cec87",
+          "format": "pdf"
+        },
+        "3.9.4-scatter": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "1afba4eea516374c74c1a4dd1879ec42caca2e4e0cdcd488f308c15f250575e2",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -6.0,
+            6.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "1d3a168e026231e1f99b395f305e5e04850794ab35cbf12b99318da608329401",
+          "format": "svg"
+        },
+        "3.9.4-scatter-initial": {
+          "rows": 64,
+          "input_sha256": "9b4d0428550a9ad5cf80d22a47d89b4739cb5f16ba837c3c44652855457e79ec",
+          "figure_sha256": "c4ebeba8903eca1d8384c67a5b3215a1da0e2355b1948803ba34ce5321430e17",
+          "xlim": [
+            -1.1600000000000001,
+            1.04
+          ],
+          "ylim": [
+            -5.0,
+            5.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 5,
+          "exact_graphic_bytes": true,
+          "rows_checked": 64,
+          "artist_sha256": "663b0cc1388b16c46c9659ef21af254248a89ea55a859806b91143828eac8d3b",
+          "format": "pdf"
+        },
+        "3.9.4-single": {
+          "rows": 1,
+          "input_sha256": "fd3efb2ebf591bf3e4872630da9a8656826f392d06bd82ec69ab0b8a4a3c0f73",
+          "figure_sha256": "efc22e1b9cbc3171310595431b058548601a376f2119b9184c04a422423dac44",
+          "xlim": [
+            0.0,
+            1.0
+          ],
+          "ylim": [
+            1.0,
+            0.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 1,
+          "artist_sha256": "0e698ad49fb4e37e89f83514cf334e4cb4a6fd099651d6153d0b14ed688bd12c",
+          "format": "svg"
+        }
+      },
+      "comparisons": 35,
+      "artist_rows": 1911,
+      "same_graphic_bytes_all": true,
+      "unchanged_legacy_outputs": {
+        "scatter": {
+          "plot.png": "e186e215321d9ecef80af3a7ea82116bd6ac610ef27538c082f481e7d55fc4c3",
+          "artists.tsv": "46a49a5933723f40ea6c5d04bbbbd89acca70e28a742f8abe33612a1df6100d0"
+        },
+        "line": {
+          "plot.svg": "f8ed483af52f131157acdfe7e0f7d777c6aaa80a19c7d5087ae30de164b12e5e",
+          "artists.tsv": "49c08732e35f2c0a54cdf03dbcbba4e20c603b9532d3de72fe26758ee3fdf1c6"
+        },
+        "grouped": {
+          "plot.svg": "d439df6b0f2b710052597f666af52f156756630f59531aed8c9efe190c090d16",
+          "artists.tsv": "087096f7273e6ad0004925b1fc4ff680309c0ba2a9f8b08da8db7cff608ecfe2"
+        },
+        "stacked": {
+          "plot.pdf": "438fbb0502eada3238182f22dda4eb3508095f4f9a5301faa5b1eb78bfedb960",
+          "artists.tsv": "0daeed7c06d2043db4bf9cfcd6d27db760813391e047148bd51520e4e2401b1a"
+        },
+        "horizontal": {
+          "plot.png": "218c442c7db0975fe45d19635562e809e6217caa4888a5f5e69bc10435d345cc",
+          "artists.tsv": "8e13f17c47faac0eda1094bc12d5e29c6c20301b141a52d72ddab0d0ba981bb2"
+        },
+        "forest": {
+          "plot.svg": "3f450c6388ec612b146ca1893bf052d5690cb869132c2f2f305ad4dfc7841149",
+          "artists.tsv": "63db196c184d171177aa6e5f21126d23d74f88767c5073a30638e690eaebb63f"
+        },
+        "interval": {
+          "plot.pdf": "7ea20b7be83b0c7fd4814952110f37d7ab3e0fd8c2c200784e93414b2c5c8d95",
+          "artists.tsv": "94fea3639d211b6d1008d4962a525517d8c4a12a4d55d07fa47245d8ad0063e1"
+        }
+      },
+      "warning_cases": {
+        "duplicate": {
+          "exit": 2,
+          "status": "failed",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        },
+        "incomplete": {
+          "exit": 2,
+          "status": "failed",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        },
+        "nonfinite": {
+          "exit": 2,
+          "status": "failed",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        },
+        "bad-cmap": {
+          "exit": 2,
+          "status": "failed",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        },
+        "wrong-version": {
+          "exit": 3,
+          "status": "skipped",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        },
+        "missing-python": {
+          "exit": 3,
+          "status": "skipped",
+          "output_files": [
+            "WARNINGS.md",
+            "analysis-status.json",
+            "manifest.yaml"
+          ]
+        }
+      },
+      "R008": {
+        "captured": {
+          "rows": 361,
+          "matplotlib": "3.8.0",
+          "numpy": "1.23.5",
+          "input_sha256": "16c77985b96806373608f54c2b5a21a0b67dc5be22231a8231192725d3bc3286",
+          "figure_sha256": "ce7c80c4df163bba573c1146f3cfde745d726917c9a1967bff9330c7fcbd096e",
+          "xlim": [
+            0.0,
+            19.0
+          ],
+          "ylim": [
+            0.0,
+            19.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 361,
+          "artist_sha256": "516275573dc44aca86bfc9b9ff32ef1e02361664fc687c70f84cefe40614a8cc",
+          "format": "png",
+          "jar_sha256": "ac0b74ef7ecf5b846897ed84c9ef9ac3189fb7efba91e0cbd7438df310139f8d"
+        },
+        "region": {
+          "rows": 361,
+          "matplotlib": "3.8.0",
+          "numpy": "1.23.5",
+          "input_sha256": "965108d3974faec9fc632cd242294ffa3b9f1a9f7b8f9d6f1b9cc1d8b681a3b5",
+          "figure_sha256": "d9ef644bc789592da4105030a24c92558130d7ffae291a2a8a37d040c98d9e23",
+          "xlim": [
+            0.0,
+            19.0
+          ],
+          "ylim": [
+            0.0,
+            19.0
+          ],
+          "max_abs_artist_coordinate_or_value": 0.0,
+          "labels": 0,
+          "exact_graphic_bytes": true,
+          "rows_checked": 361,
+          "artist_sha256": "632a6c61414d0c1da5b162b6c502971514880646ccfae5935afbff5712adde5d",
+          "format": "svg",
+          "jar_sha256": "ac0b74ef7ecf5b846897ed84c9ef9ac3189fb7efba91e0cbd7438df310139f8d"
+        }
+      },
+      "R008_native": {
+        "rows": 6373,
+        "clusterings": 19,
+        "pairs": 361,
+        "maximum_absolute_difference_against_sklearn": 0.0,
+        "minimum_ARI": 0.3704319074362036,
+        "maximum_ARI": 1.0,
+        "jar_sha256": "ac0b74ef7ecf5b846897ed84c9ef9ac3189fb7efba91e0cbd7438df310139f8d",
+        "agreement_sha256": "5868f7c4912116043ea7d03c7d65cc3bcd56d4acad8405d761bf138d5f6ee45b"
+      }
+    }
+  },
+  "R008_independent_integer_ARI": {
+    "cells": 6373,
+    "clusterings": 19,
+    "pairs": 361,
+    "max_absolute_ARI_error": 0.0,
+    "assignments_sha256": "ded83a6334a592c59feb7a764a4b837223394f11781df178b4f6644521da71a3",
+    "ari_sha256": "965108d3974faec9fc632cd242294ffa3b9f1a9f7b8f9d6f1b9cc1d8b681a3b5",
+    "formula": "Integer contingency-table pair counts; no upstream sklearn metrics imported."
+  },
+  "R008_lut_and_labels": {
+    "public": {
+      "published_colors": 361,
+      "distinct_original_RGBs": 63,
+      "direct_png_matches_packaged": true,
+      "archived_input_sha256": "16c77985b96806373608f54c2b5a21a0b67dc5be22231a8231192725d3bc3286",
+      "matrix_SHA256": "516275573dc44aca86bfc9b9ff32ef1e02361664fc687c70f84cefe40614a8cc"
+    },
+    "cumulative": {
+      "published_colors": 361,
+      "distinct_original_RGBs": 63,
+      "direct_png_matches_packaged": true,
+      "archived_input_sha256": "16c77985b96806373608f54c2b5a21a0b67dc5be22231a8231192725d3bc3286",
+      "matrix_SHA256": "516275573dc44aca86bfc9b9ff32ef1e02361664fc687c70f84cefe40614a8cc"
+    }
+  },
+  "qualifications": {
+    "R008_full_numeric": "A complete single published region, 6,373 cells, with 19 reclusterings. This independently calculated matrix is distinct from the authors combined three-array matrix.",
+    "R008_figure": "Exact interior cell colors of the authors 19 by 19 published image; 8-bit colormap bins cannot determine exact continuous input ARIs.",
+    "R046": "Recovered marker coordinates are documented by the separate paper-specific qualification."
+  }
+}

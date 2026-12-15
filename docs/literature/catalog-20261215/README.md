@@ -2,7 +2,7 @@
 
 The December 15, 2026 edition contains 66 papers from *Nature*, 104 from *Nature Genetics* and 80 from the *American Journal of Human Genetics*. First publication had to fall between December 15, 2023 and December 15, 2026, inclusive. The selected articles span December 18, 2023 through October 2, 2026. [Bibliography](papers.tsv)
 
-The methods table describes 3,907 observations across 937 software, method and resource labels and 3,638 distinct paper–label pairs. Join the files by paper_id or tool_id. A paper can contribute several observations for a tool when the source documents different uses or editions. Each observation links to its article, supplementary document or released analysis code. [Paper methods](tool-uses.tsv)
+The methods table describes 3,913 observations across 937 software, method and resource labels and 3,639 distinct paper–label pairs. Join the files by paper_id or tool_id. A paper can contribute several observations for a tool when the source documents different uses or editions. Each observation links to its article, supplementary document or released analysis code. [Paper methods](tool-uses.tsv)
 
 A blank version field means the primary observation does not establish a release. The edition table supplies 120 separate citations. Its observation_row counts methods-table data rows from one, excluding the header. The source type pdf-visual identifies text read directly from a PDF page whose letters are rendered as outlines. [Additional version evidence](version-evidence.tsv)
 
@@ -12,4 +12,4 @@ R046 adds a human single-cell study of intestinal health and inflammatory diseas
 
 AnnData has five public commands for working with H5AD matrices. The study crosswalk describes the 29 cataloged uses and the evidence for each one. [AnnData commands](../anndata/README.md) · [Methods in 16 papers](../anndata/PUBLIC-STUDY-USES.md)
 
-For the 538 validated native or upstream-adapter labels, the implementation index also reports source publication. Its 454 source links open the recorded command, guide or implementation file on GitHub main. The other 84 labels are listed in the [publication backlog](../public-source-backlog-20261215.tsv). A dash marks an unavailable link. An empty publication status identifies a label outside those two validation categories.
+For the 538 validated native or upstream-adapter labels, the implementation index also reports source publication. Its 455 source links open the recorded command, guide or implementation file on GitHub main. The other 83 labels are listed in the [publication backlog](../public-source-backlog-20261215.tsv). A dash marks an unavailable link. An empty publication status identifies a label outside those two validation categories.

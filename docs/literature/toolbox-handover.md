@@ -1,12 +1,12 @@
 # Omics toolbox handover, 15 December 2026
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 3,907 uses across 3,638 paper–tool pairs and 937 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 3,913 uses across 3,639 paper–tool pairs and 937 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
 
 ## Implementation and publication
 
 The integrated toolbox has qualified operations for 538 labels, including 275 native Java and 263 upstream-adapter labels. Another 21 entries are aliases of qualified families. The status table lists 106 missing labels and 200 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 454 of the 538 recorded implementation paths in this snapshot. The remaining 84 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv)
+Public main contains 455 of the 538 recorded implementation paths in this snapshot. The remaining 83 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -16,11 +16,15 @@ GRNBoost2 now ranks expression-based TF–target links with the original Arboret
 
 GLnexus now has a command for joint genotyping with the original 1.4.1 binary. The three catalog papers differ in how they chose the cohort and filtered alleles. [Installation and usage](../glnexus.md) · [Study settings](glnexus/STUDIES.md)
 
-AnnData supports creating, round-tripping, concatenating, subsetting and aligning H5AD matrices through the original Python library. The catalog identifies which of the 16 studies used those operations and which described AnnData as a data container. Matplotlib now leads the unpublished source queue with 13 papers. [Commands and warnings](anndata/README.md) · [Study-by-study uses](anndata/PUBLIC-STUDY-USES.md) · [Public data and validation](anndata/QUALIFICATION.md)
+AnnData supports creating, round-tripping, concatenating, subsetting and aligning H5AD matrices through the original Python library. The catalog identifies which of the 16 studies used those operations and which described AnnData as a data container. [Commands and warnings](anndata/README.md) · [Study-by-study uses](anndata/PUBLIC-STUDY-USES.md) · [Public data and validation](anndata/QUALIFICATION.md)
 
 Pegasus now has native Java count normalization and commands for the original single-cell software. Five studies account for 22 uses across four reported versions. The P024 comparison covers all 959 nuclei from one published donor and quantifies the difference between the Methods and the released code. [Commands and warnings](../pegasus.md) · [Five-study crosswalk](pegasus/STUDIES.md) · [Public count comparison](pegasus/P024-NORMALIZATION.md)
 
 CellRank now exposes native CytoTRACE scores and transition matrices with hard or soft thresholds. Five studies used CellRank, including three that specifically used its CytoTRACE method. Across 295,141 cells from the facial-development atlas, the 56 cluster means reproduced the reported age correlation to four decimal places. P161’s CellRank 1.5.1 absorption-probability workflow and R046’s combined-kernel GPCCA, fate and driver workflows remain separate implementation tasks. [Commands](../cytotrace.md) · [Study crosswalk](cytotrace/STUDIES.md) · [R046 public-data comparison](cytotrace/R046.md)
+
+Matplotlib now has four public commands covering cluster agreement, QTL discovery curves, spatial concordance and original rendering. All 361 Java adjusted Rand scores matched independent calculations on 6,373 lung-tumor cells. The released Pan-GI sample counts matched the 14 plotted locations to within half a sample. Survival and VCFtools lead the remaining source-publication queue with 11 papers each. [Command guide](../matplotlib.md) · [All 13 papers](matplotlib/PUBLIC-STUDY-USES.md) · [Atlas precision and comparison](matplotlib/R046.md)
+
+The historical forearm-fracture PASCAL follow-up compared public memberships for every pathway shown in Figure S4. Nine of 20 scores fell within figure-reading precision under each historical Reactome definition. Exact membership replay remains skipped. [Public references, results and required inputs](pascal/FOREARM-PUBLIC-REFERENCES.md)
 
 ## Priorities for new integrations
 

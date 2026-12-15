@@ -773,6 +773,8 @@ public final class JLinAlgCli {
             return ShortreadCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("cellrank"))
             return CellrankCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("matplotlib"))
+            return MatplotlibCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pegasus"))
             return PegasusCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("anndata"))
@@ -1124,6 +1126,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar pmdtools --help
               java -jar omicsmatic-<version>.jar shortread --help
               java -jar omicsmatic-<version>.jar pegasus --help
+              java -jar omicsmatic-<version>.jar matplotlib --help
               java -jar omicsmatic-<version>.jar cellrank --help
               java -jar omicsmatic-<version>.jar anndata --help
               java -jar omicsmatic-<version>.jar glnexus --help

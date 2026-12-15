@@ -1,0 +1,90 @@
+[
+  {
+    "observation": {
+      "paper_id": "R008",
+      "tool_id": "review-phenograph",
+      "tool": "PhenoGraph",
+      "version": "",
+      "use_summary": "Ran PhenoGraph on Harmony-adjusted principal components for 19 neighborhood sizes from 10 to 100, then compared cell assignments across settings.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "scripts/PCF_Celltyping.ipynb#L927-L938",
+      "paragraph": "",
+      "anchor": "phenograph.cluster(PCA, k=k)",
+      "paragraph_sha256": "",
+      "source_span_sha256": "ad50f5d098b6d1a0809e46e41c149d674d22c5ebfd91550946e237821823b9b8",
+      "source_url": "https://github.com/tznaung/NSCLC_SpatialOmics/blob/7cb78392967696fc5a6ec44d05e687a11052f94f/scripts/PCF_Celltyping.ipynb#L927-L938"
+    },
+    "source": {
+      "kind": "git",
+      "repository": "tznaung/NSCLC_SpatialOmics",
+      "commit": "7cb78392967696fc5a6ec44d05e687a11052f94f",
+      "source_path": "scripts/PCF_Celltyping.ipynb",
+      "source_file": "R008/PCF_Celltyping.ipynb",
+      "git_blob": "7249c4e5cd34d144831104233781678afd2c6ae6",
+      "sha256": "03294a354519e5f9932edb73a83c36f279cfb499540e93db4a914cb19a492245",
+      "bytes": 11332193,
+      "first_line": 927,
+      "last_line": 938,
+      "supporting_line_ranges": [
+        {
+          "first_line": 959,
+          "last_line": 978,
+          "sha256": "2d6c5c30702289b73fbb8047f30836e582c2b49da27b1c8109d93aa5a25d1506"
+        }
+      ],
+      "zero_based_notebook_cell": 41,
+      "execution_count": 7,
+      "code_cell_sha256": "9bb394b070d3d3d7bd564eaa5558ee569276e40930bee9923d4996bd3ed3f836",
+      "public_aggregate_figure": {
+        "zero_based_notebook_cell": 42,
+        "execution_count": 8,
+        "mime": "image/png",
+        "bytes": 29616,
+        "sha256": "d352a109fa491762fba1ad4544746eadedcc346ef2b9e5e7a89bbb46b0d1039a"
+      }
+    }
+  },
+  {
+    "observation": {
+      "paper_id": "R008",
+      "tool_id": "review-phenograph",
+      "tool": "PhenoGraph",
+      "version": "",
+      "use_summary": "Fit the final broad cell clusters using the Leiden backend, k = 15 and resolution 0.2. A separate CD4-cell subclustering call used k = 60 and resolution 0.08.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "scripts/PCF_Celltyping.ipynb#L1018-L1021",
+      "paragraph": "",
+      "anchor": "sce.tl.phenograph(adata",
+      "paragraph_sha256": "",
+      "source_span_sha256": "5f4afb2b38577999ceb6dbf4b7a81df71d03dd0fd07cbd21206542c876334433",
+      "source_url": "https://github.com/tznaung/NSCLC_SpatialOmics/blob/7cb78392967696fc5a6ec44d05e687a11052f94f/scripts/PCF_Celltyping.ipynb#L1018-L1021"
+    },
+    "source": {
+      "kind": "git",
+      "repository": "tznaung/NSCLC_SpatialOmics",
+      "commit": "7cb78392967696fc5a6ec44d05e687a11052f94f",
+      "source_path": "scripts/PCF_Celltyping.ipynb",
+      "source_file": "R008/PCF_Celltyping.ipynb",
+      "git_blob": "7249c4e5cd34d144831104233781678afd2c6ae6",
+      "sha256": "03294a354519e5f9932edb73a83c36f279cfb499540e93db4a914cb19a492245",
+      "bytes": 11332193,
+      "first_line": 1018,
+      "last_line": 1021,
+      "supporting_line_ranges": [
+        {
+          "first_line": 1848,
+          "last_line": 1850,
+          "sha256": "f64d8460630c60652cf40de722f84488548bbbe9a891bfa7cf2647c4800e4ac2"
+        },
+        {
+          "first_line": 1953,
+          "last_line": 1956,
+          "sha256": "f163bc755b7a2a1e1d16eb402f468db2644af9ac450d1955a5e263e82bad4755"
+        }
+      ],
+      "zero_based_notebook_cell": 45,
+      "execution_count": 25,
+      "code_cell_sha256": "c63aaba1fb25539b3b2b9966513a4f63f0b7af69089e68233d8b35090c807d2d"
+    }
+  }
+]
