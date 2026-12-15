@@ -108,6 +108,27 @@ final class BgenLayout2 {
         }
     }
 
+    static void createIndexTables(Connection db) throws SQLException {
+        try (var sql = db.createStatement()) {
+            sql.execute(
+                    "CREATE TABLE Metadata (filename TEXT NOT NULL,file_size INT NOT"
+                        + " NULL,last_write_time INT NOT NULL,first_1000_bytes BLOB NOT"
+                        + " NULL,index_creation_time INT NOT NULL)");
+            sql.execute(
+                    "CREATE TABLE Variant (chromosome TEXT NOT NULL,position INT NOT NULL,rsid"
+                        + " TEXT NOT NULL,number_of_alleles INT NOT NULL,allele1 TEXT NOT"
+                        + " NULL,allele2 TEXT,file_start_position INT NOT NULL,size_in_bytes"
+                        + " INT NOT NULL,PRIMARY"
+                        + " KEY(chromosome,position,rsid,allele1,allele2,file_start_position))"
+                        + " WITHOUT ROWID");
+            for (String[] spec :
+                    new String[][] {
+                        {"chrom", "chromosome"}, {"pos", "position"}, {"rsid", "rsid"}
+                    })
+                sql.execute("CREATE INDEX " + spec[0] + "_index ON Variant(" + spec[1] + ")");
+        }
+    }
+
     static long write(
             Path output,
             List<String> samples,
@@ -137,24 +158,7 @@ final class BgenLayout2 {
                         DriverManager.getConnection(
                                 "jdbc:sqlite:" + output.toAbsolutePath() + ".bgi")) {
             db.setAutoCommit(false);
-            try (var sql = db.createStatement()) {
-                sql.execute(
-                        "CREATE TABLE Metadata (filename TEXT NOT NULL,file_size INT NOT"
-                            + " NULL,last_write_time INT NOT NULL,first_1000_bytes BLOB NOT"
-                            + " NULL,index_creation_time INT NOT NULL)");
-                sql.execute(
-                        "CREATE TABLE Variant (chromosome TEXT NOT NULL,position INT NOT NULL,rsid"
-                            + " TEXT NOT NULL,number_of_alleles INT NOT NULL,allele1 TEXT NOT"
-                            + " NULL,allele2 TEXT,file_start_position INT NOT NULL,size_in_bytes"
-                            + " INT NOT NULL,PRIMARY"
-                            + " KEY(chromosome,position,rsid,allele1,allele2,file_start_position))"
-                            + " WITHOUT ROWID");
-                for (String[] spec :
-                        new String[][] {
-                            {"chrom", "chromosome"}, {"pos", "position"}, {"rsid", "rsid"}
-                        })
-                    sql.execute("CREATE INDEX " + spec[0] + "_index ON Variant(" + spec[1] + ")");
-            }
+            createIndexTables(db);
             byte[] free = metadata.getBytes(StandardCharsets.UTF_8);
             long header = 20L + free.length, sampleBlock = 8;
             for (String s : samples) sampleBlock += 2L + shortUtf8(s).length;

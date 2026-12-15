@@ -26,12 +26,19 @@ public final class HardyWeinberg {
         }
         int samples = homRef + heterozygous + homAlt;
         if (samples == 0) return new Result(Double.NaN, 0, "no-calls");
-        return new Result(exact(homRef, heterozygous, homAlt),
+        return new Result(exact(homRef, heterozygous, homAlt, false),
             samples, "exact-hard-calls");
     }
 
+    /** Probability-ordering exact test retaining the strict floating-point comparison in SNPHWE. */
+    public static double exactStrict(int hom0, int heterozygotes, int hom1) {
+        if (hom0 < 0 || heterozygotes < 0 || hom1 < 0) throw new IllegalArgumentException("Negative genotype count");
+        if (hom0 == 0 && hom1 == 0 && heterozygotes == 0) return Double.NaN;
+        return exact(hom0, heterozygotes, hom1, true);
+    }
+
     private static double exact(int firstHomozygotes, int heterozygotes,
-            int secondHomozygotes) {
+            int secondHomozygotes, boolean strict) {
         int rareHomozygotes = Math.min(firstHomozygotes, secondHomozygotes);
         int rareCopies = 2 * rareHomozygotes + heterozygotes;
         int genotypes = firstHomozygotes + heterozygotes + secondHomozygotes;
@@ -66,6 +73,13 @@ public final class HardyWeinberg {
             heterozygote += 2;
             rare--;
             common--;
+        }
+        if (strict) {
+            double tail = 0;
+            for (double mass : probabilities) {
+                if (mass <= probabilities[heterozygotes]) tail += mass / sum;
+            }
+            return Math.min(1.0, tail);
         }
         for (int index = 0; index < probabilities.length; index++)
             probabilities[index] /= sum;

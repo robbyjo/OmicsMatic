@@ -555,6 +555,16 @@ public final class JLinAlgCli {
             return AtaqvCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("fit-hichip"))
             return FitHiChIPCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("bgenix"))
+            return BgenixCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("impute5"))
+            return Impute5Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("michigan-imputation"))
+            return MichiganImputationCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("shapeit4"))
+            return Shapeit4Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("topmed-imputation"))
+            return TopmedImputationCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bgen-writer"))
             return BgenWriterCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("peakachu"))
@@ -1293,6 +1303,11 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar bowtie1 --help
               java -jar omicsmatic-<version>.jar ataqv --help
               java -jar omicsmatic-<version>.jar fit-hichip --help
+              java -jar omicsmatic-<version>.jar bgenix --help
+              java -jar omicsmatic-<version>.jar impute5 --help
+              java -jar omicsmatic-<version>.jar michigan-imputation --help
+              java -jar omicsmatic-<version>.jar shapeit4 --help
+              java -jar omicsmatic-<version>.jar topmed-imputation --help
               java -jar omicsmatic-<version>.jar bgen-writer --help
               java -jar omicsmatic-<version>.jar peakachu --help
               java -jar omicsmatic-<version>.jar mendelian-randomization --help
