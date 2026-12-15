@@ -11,7 +11,7 @@ import java.util.function.ToIntFunction;
 /** Run lifecycle for subcommands that do not have a command-specific log. */
 final class CliRunLogging {
     private CliRunLogging() { }
-    private static final Set<String> COMMANDS = Set.of("gentrain", "zcall", "ld-db", "mr-instruments", "mr-linked", "clump",
+    private static final Set<String> COMMANDS = Set.of("gentrain", "zcall", "isafe", "ld-db", "mr-instruments", "mr-linked", "clump",
         "mr-xwas", "mr-estimate", "mr-mvmr", "mr-multivariate", "coloc-clpp",
         "beta-regression", "penalized-regression",
         "statsmodels", "numpy", "scipy-stats", "sklearn", "rphenograph", "sysvi", "clumpp", "sprinter", "spyrrow", "ldsc", "twas", "pwas", "genomic-factor", "score-train", "score-apply",
