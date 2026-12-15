@@ -9,3 +9,7 @@ A blank version field means the primary observation does not establish a release
 The implementation index records 275 labels with validated native operations, 262 with validated upstream adapters and 20 validated names for operations shared with another label. Counts describe the cumulative project checkout. Check the documented command and prerequisites for the operation you need. Users supply their own licenses and permitted runtimes for restricted software. [Implementation index](implementation-status.tsv)
 
 R046 adds a human single-cell study of intestinal health and inflammatory disease. P030’s December 14, 2023 publication remains in the preceding edition. [R046 article](https://pubmed.ncbi.nlm.nih.gov/39567783/) · [December 14 catalog](../catalog-20261214/README.md)
+
+AnnData has five public commands for working with H5AD matrices. The study crosswalk describes the 29 cataloged uses and the evidence for each one. [AnnData commands](../anndata/README.md) · [Methods in 16 papers](../anndata/PUBLIC-STUDY-USES.md)
+
+For the 537 validated native or upstream-adapter labels, the implementation index also reports source publication. Its 452 source links open the recorded command, guide or implementation file on GitHub main. The other 85 labels are listed in the [publication backlog](../public-source-backlog-20261215.tsv). A dash marks an unavailable link. An empty publication status identifies a label outside those two validation categories.

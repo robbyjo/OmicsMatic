@@ -6,7 +6,7 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 The integrated toolbox has qualified operations for 537 labels, including 275 native Java and 262 upstream-adapter labels. Another 20 entries are aliases of qualified families. The status table lists 106 missing labels and 202 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 451 of the 537 recorded implementation paths in this snapshot. The remaining 86 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv)
+Public main contains 452 of the 537 recorded implementation paths in this snapshot. The remaining 85 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -15,6 +15,8 @@ R stats now has a public command for the 40-paper catalog label. The native grou
 GRNBoost2 now ranks expression-based TF–target links with the original Arboreto 0.1.6 package. It accepts dense and sparse expression matrices and runs independently of downstream motif pruning. [Installation, warnings and examples](../grnboost2.md) · [Settings from all four studies](grnboost2/STUDIES.md)
 
 GLnexus now has a command for joint genotyping with the original 1.4.1 binary. The three catalog papers differ in how they chose the cohort and filtered alleles. [Installation and usage](../glnexus.md) · [Study settings](glnexus/STUDIES.md)
+
+AnnData supports creating, round-tripping, concatenating, subsetting and aligning H5AD matrices through the original Python library. The catalog identifies which of the 16 studies used those operations and which described AnnData as a data container. Matplotlib now leads the unpublished source queue with 13 papers. [Commands and warnings](anndata/README.md) · [Study-by-study uses](anndata/PUBLIC-STUDY-USES.md) · [Public data and validation](anndata/QUALIFICATION.md)
 
 ## Priorities for new integrations
 
