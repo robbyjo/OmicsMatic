@@ -203,7 +203,7 @@ final class HarmonyPytorchNative {
         }
         for(int b=0;b<theta.length;b++) for(int g=0;g<centers.length;g++)
             diversity+=theta[b]*observed[b][g]*(float)Math.log((observed[b][g]+1)/(expected[b][g]+1));
-        return (float)((float)error+sigma*(float)entropy+sigma*(float)diversity);
+        return (float)error+sigma*(float)entropy+sigma*(float)diversity;
     }
     /** Correct original (un-normalized) coordinates with intercept-exempt ridge regression for each cluster. */
     private static float[][] correct(float[][] input, float[][] r, int[] batch, float[][] trackedObserved,

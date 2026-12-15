@@ -6,9 +6,11 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 The integrated toolbox has qualified operations for 535 labels, including 275 native Java and 260 upstream-adapter labels. Another 19 entries are aliases of qualified families. The status table lists 106 missing labels and 205 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-With the GeneOverlap source in this snapshot, 448 of the 535 recorded implementation paths are present on public main. The other 87 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv)
+Public main contains 449 of the 535 recorded implementation paths in this snapshot. The remaining 86 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
+
+R stats now has a public command for the 40-paper catalog label. The native group comparison fits Gaussian common-mean and group-specific models with optional prior weights. Specify the ANOVA test and dispersion when comparing historical results. [R stats commands](../r-stats.md) · [Diabetes GWAS](https://doi.org/10.1038/s41586-024-07019-6)
 
 ## Priorities for new integrations
 

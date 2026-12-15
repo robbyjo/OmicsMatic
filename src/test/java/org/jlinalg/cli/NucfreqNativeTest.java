@@ -93,7 +93,7 @@ class NucfreqNativeTest {
         var a = run(f,Map.of("minobed","20"),temp.resolve("a"),warnings);
         assertEquals(3L,a.get("positions"));
         assertEquals(0L,a.get("discordant_rows"));
-        assertTrue(warnings.getFirst().contains("No position"));
+        assertTrue(warnings.get(0).contains("No position"));
         var b = run(f,Map.of("all","true"),temp.resolve("b"),new ArrayList<>());
         assertEquals(100L,b.get("positions"));
     }

@@ -19,6 +19,11 @@ import static org.junit.jupiter.api.Assertions.*;
 class ShortreadNativeTest {
     @TempDir Path temp;
 
+    private static String lastLine(Path file) throws IOException {
+        List<String> lines = Files.readAllLines(file);
+        return lines.get(lines.size() - 1);
+    }
+
     private Path qa(String name, String fastq, Map<String,String> options) throws Exception {
         Path file = temp.resolve(name + ".fq.gz");
         try (var out = new GZIPOutputStream(Files.newOutputStream(file))) {
@@ -38,10 +43,10 @@ class ShortreadNativeTest {
         assertEquals("lane\tA\tC\tG\tT\tN\nlane\t0\t2\t1\t0\t2\n",Files.readString(dir.resolve("base-calls.tsv")));
         assertEquals(List.of("sequence\tcount\ttype\tlane","C\t2\tread\tlane","M-\t1\tread\tlane","G\t1\tread\tlane"),Files.readAllLines(dir.resolve("frequent-sequences.tsv")));
         assertEquals(List.of("nOccurrences\tnReads\ttype\tlane","1\t2\tread\tlane","2\t1\tread\tlane"),Files.readAllLines(dir.resolve("sequence-distribution.tsv")));
-        assertEquals("2\t\"\t1\t1\tlane",Files.readAllLines(dir.resolve("per-cycle-quality.tsv")).getLast());
+        assertEquals("2\t\"\t1\t1\tlane",lastLine(dir.resolve("per-cycle-quality.tsv")));
         assertEquals(96,Files.readAllLines(dir.resolve("base-quality.tsv")).size());
         assertEquals(1,Files.readAllLines(dir.resolve("per-tile-read-counts.tsv")).size());
-        assertEquals("lane\tNA",Files.readAllLines(dir.resolve("adapter-contamination.tsv")).getLast());
+        assertEquals("lane\tNA",lastLine(dir.resolve("adapter-contamination.tsv")));
         assertEquals(513,Files.readAllLines(dir.resolve("read-quality-score.tsv")).size());
     }
 
@@ -50,7 +55,7 @@ class ShortreadNativeTest {
         assertTrue(Files.readAllLines(dir.resolve("per-cycle-quality.tsv")).contains("1\th\t71\t1\tlate"));
         Path solexa = qa("solexa","@a\nGT\n+\n;~\n",Map.of());
         assertEquals("1\t;\t-5\t1\tsolexa",Files.readAllLines(solexa.resolve("per-cycle-quality.tsv")).get(1));
-        assertEquals("NA\tNA\tsolexa\tread",Files.readAllLines(solexa.resolve("read-quality-score.tsv")).getLast());
+        assertEquals("NA\tNA\tsolexa\tread",lastLine(solexa.resolve("read-quality-score.tsv")));
         Path phred = qa("phred","@a\nGT\n+\n;~\n",Map.of("quality-type","phred"));
         assertEquals("1\t;\t26\t1\tphred",Files.readAllLines(phred.resolve("per-cycle-quality.tsv")).get(1));
     }
@@ -72,7 +77,7 @@ class ShortreadNativeTest {
                 spilled.add(sequence);
             }
             assertEquals(small.summarize(),spilled.summarize());
-            assertEquals(new ShortreadNativeSequences.Hit("C",3),spilled.summarize().top().getFirst());
+            assertEquals(new ShortreadNativeSequences.Hit("C",3),spilled.summarize().top().get(0));
         }
         try (var files = Files.list(temp)) { assertEquals(0,files.count()); }
     }

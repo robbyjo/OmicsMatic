@@ -127,6 +127,10 @@ dependencies {
     implementation 'com.nimbusds:nimbus-jose-jwt:10.10'
     implementation 'org.apache.commons:commons-compress:1.28.0'
     implementation 'org.apache.commons:commons-csv:1.14.1'
+    // Commons CSV uses these optional annotations in its class files.
+    def csvAnnotations = 'com.github.spotbugs:spotbugs-annotations:4.9.3'
+    compileOnly csvAnnotations
+    testCompileOnly csvAnnotations
     implementation 'io.jhdf:jhdf:0.16.0'
     // The HDF5 writer works independently of Nujan's optional NetCDF conversion API.
     implementation('eu.hoefel:nujan:1.4.7') { exclude group: 'edu.ucar', module: 'cdm-core' }
