@@ -771,6 +771,8 @@ public final class JLinAlgCli {
             return PmdtoolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("shortread"))
             return ShortreadCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("grnboost2"))
+            return GrnBoost2Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("r-stats"))
             return RStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("geneoverlap"))
@@ -1113,6 +1115,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar artms --help
               java -jar omicsmatic-<version>.jar pmdtools --help
               java -jar omicsmatic-<version>.jar shortread --help
+              java -jar omicsmatic-<version>.jar grnboost2 --help
               java -jar omicsmatic-<version>.jar r-stats --help
               java -jar omicsmatic-<version>.jar geneoverlap --help
               java -jar omicsmatic-<version>.jar drug2cell --help
