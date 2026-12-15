@@ -19,30 +19,37 @@ final class Ggplot2Density {
         if (!(spread>0)) spread=sd>0?sd:Math.abs(values[0]);
         if (!(spread>0)) spread=1;
         double bw=.9*spread*Math.pow(values.length,-.2)*adjustment;
-        double low=from-4*bw,high=to+4*bw,step=(high-low)/(N-1);
+        return withBandwidth(values,from,to,bw,N,oldCoordinates);
+    }
+
+    /** R stats::density with explicit Gaussian bandwidth and requested output grid. */
+    static Grid withBandwidth(double[] values,double from,double to,double bw,int outputPoints,boolean oldCoordinates) {
+        if (outputPoints < 2 || outputPoints > (1 << 24)) throw new IllegalArgumentException("Unsupported density grid size");
+        int fftSize = Math.max(N,Integer.highestOneBit(outputPoints-1) << 1);
+        double low=from-4*bw,high=to+4*bw,step=(high-low)/(fftSize-1);
         if (!(step>0) || !Double.isFinite(step) || !(bw>0)) throw new IllegalArgumentException("Density grid outside numerical range");
-        double[] mass=new double[2*N],kernel=new double[2*N];
+        double[] mass=new double[2*fftSize],kernel=new double[2*fftSize];
         for (double v:values) {
             double position=(v-low)/step;
             int k=(int)Math.floor(position);
             double fraction=position-k;
-            if(k>=0 && k<N) mass[k]+=(1-fraction)/values.length;
-            if(k>=-1 && k<N-1) mass[k+1]+=fraction/values.length;
+            if(k>=0 && k<fftSize) mass[k]+=(1-fraction)/values.length;
+            if(k>=-1 && k<fftSize-1) mass[k+1]+=fraction/values.length;
         }
-        double kernelSpacing=oldCoordinates?2*(high-low)/(2*N-1):step;
+        double kernelSpacing=oldCoordinates?2*(high-low)/(2*fftSize-1):step;
         for (int k=0;k<kernel.length;k++) {
-            double z=Math.min(k,2*N-k)*kernelSpacing/bw;
+            double z=Math.min(k,2*fftSize-k)*kernelSpacing/bw;
             kernel[k]=Math.exp(-.5*z*z)/(Math.sqrt(2*Math.PI)*bw);
         }
         var fft=new FastFourierTransformer(DftNormalization.STANDARD);
         Complex[] a=fft.transform(mass,TransformType.FORWARD),b=fft.transform(kernel,TransformType.FORWARD);
         for(int i=0;i<a.length;i++) a[i]=a[i].multiply(b[i].conjugate());
         a=fft.transform(a,TransformType.INVERSE);
-        double[] density=new double[N],x=new double[N];
-        for(int i=0;i<N;i++) {
-            x[i]=i==N-1?to:from+i*((to-from)/(N-1));
-            double position=Math.max(0,Math.min(N-1,(x[i]-low)/step));
-            int k=Math.min(N-2,(int)position);
+        double[] density=new double[outputPoints],x=new double[outputPoints];
+        for(int i=0;i<outputPoints;i++) {
+            x[i]=i==outputPoints-1?to:from+i*((to-from)/(outputPoints-1));
+            double position=Math.max(0,Math.min(fftSize-1,(x[i]-low)/step));
+            int k=Math.min(fftSize-2,(int)position);
             double f=position-k;
             density[i]=(1-f)*Math.max(0,a[k].getReal())+f*Math.max(0,a[k+1].getReal());
         }
@@ -50,10 +57,10 @@ final class Ggplot2Density {
     }
 
     static double interpolate(Grid g,double value) {
-        if(g.x[0]==g.x[N-1]) return g.density[0];
+        if(g.x[0]==g.x[g.x.length-1]) return g.density[0];
         int k=Arrays.binarySearch(g.x,value);
         if(k>=0) return g.density[k];
-        k=Math.max(0,Math.min(N-2,-k-2));
+        k=Math.max(0,Math.min(g.x.length-2,-k-2));
         double f=(value-g.x[k])/(g.x[k+1]-g.x[k]);
         return (1-f)*g.density[k]+f*g.density[k+1];
     }
