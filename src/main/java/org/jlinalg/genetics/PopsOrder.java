@@ -8,10 +8,10 @@
 package org.jlinalg.genetics;
 
 /** NumPy 1.19.5 indirect quicksort, retaining the original behavior for tied p-values. */
-final class PopsOrder {
+public final class PopsOrder {
     private PopsOrder() { }
 
-    static int[] argsort(double[] values) {
+    public static int[] argsort(double[] values) {
         int finite = 0;
         for (double value : values) if (!Double.isNaN(value)) finite++;
         int[] order = new int[values.length];

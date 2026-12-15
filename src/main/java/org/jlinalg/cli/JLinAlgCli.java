@@ -771,6 +771,8 @@ public final class JLinAlgCli {
             return PmdtoolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("shortread"))
             return ShortreadCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("milopy"))
+            return MilopyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bbknn"))
             return BbknnCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("decoupler"))
@@ -1101,6 +1103,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar artms --help
               java -jar omicsmatic-<version>.jar pmdtools --help
               java -jar omicsmatic-<version>.jar shortread --help
+              java -jar omicsmatic-<version>.jar milopy --help
               java -jar omicsmatic-<version>.jar bbknn --help
               java -jar omicsmatic-<version>.jar decoupler --help
               java -jar omicsmatic-<version>.jar nucfreq --help
