@@ -129,6 +129,22 @@ public final class FumaFisherExact {
         if(distribution.roots.stream().anyMatch(r->r.bracketWidth()>Math.abs(r.root())*.01))warnings.add("COARSE ROOT RESOLUTION: at least one remaining parameter bracket is large relative to its root. Required action: review the retained inverse/ordinary root audit before interpreting odds/interval precision; no more accurate source reproduction is claimed.");
         work.check();return new Result(counts,tested,options.pseudocount(),p[0],p[1],estimate,lower,upper,options.confidenceLevel(),distribution.logDensity.length,distribution.roots,work.operations,warnings);
     }
+    /**
+     * Fixed-margin conditional odds estimate using the same discrete distribution and
+     * root tolerance as R's fisher.test. Counts are in row-major 2-by-2 order.
+     */
+    public static double conditionalOddsRatio(Counts counts) {
+        int total = Math.toIntExact(counts.total());
+        int x = Math.toIntExact(counts.finerNovel());
+        int firstRow = Math.toIntExact(counts.finerNovel() + counts.finerKnown());
+        int firstColumn = Math.toIntExact(counts.finerNovel() + counts.comparatorNovel());
+        int lower = Math.max(0, firstRow - (total - firstColumn));
+        if (x == lower) return 0;
+        if (x == Math.min(firstRow, firstColumn)) return Double.POSITIVE_INFINITY;
+        Limits limits = new Limits(Integer.MAX_VALUE, Integer.MAX_VALUE, Long.MAX_VALUE, 1000);
+        return new Distribution(counts, new Work(limits, () -> { })).estimate();
+    }
+
     // R_zeroin2 interpolation and stopping protocol, R4.2.3; original GPL source:
     // https://svn.r-project.org/R/tags/R-4-2-3/src/library/stats/src/zeroin.c
     private static Root root(DoubleUnaryOperator function,double ax,double bx,Work work){
