@@ -120,6 +120,8 @@ tasks.register('nativeCholmodJar', Jar) {
 dependencies {
     implementation 'org.yaml:snakeyaml:2.5'
     implementation 'com.google.code.gson:gson:2.13.2'
+    // LAPACK economy SVD for native scib-metrics principal component regression.
+    implementation 'net.sourceforge.f2j:arpack_combined_all:0.1'
     implementation 'tw.edu.ntu.csie:libsvm:3.35'
     // Maintained JOSE implementation for OAuth ID-token signature verification.
     implementation 'com.nimbusds:nimbus-jose-jwt:10.10'

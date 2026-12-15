@@ -13,6 +13,11 @@ record MilopyMatrix(int rows, int columns, int[] offsets, int[] indices, double[
     private record Header(int rows, int columns, int entries, boolean pattern, boolean symmetric) {}
 
     static MilopyMatrix read(Path path, int rows, int columns) throws IOException {
+        return read(path, rows, columns, false);
+    }
+
+    /** Preserve structural zero-distance edges when a kNN consumer uses stored entries. */
+    static MilopyMatrix read(Path path, int rows, int columns, boolean keepZeros) throws IOException {
         int[] offsets = new int[Math.addExact(rows, 1)];
         Header header;
         try (var in = FollowupSupport.textReader(path)) {
@@ -50,7 +55,7 @@ record MilopyMatrix(int rows, int columns, int[] offsets, int[] indices, double[
                     total += raw[(int) order[j++]];
                 } while (j < offsets[r + 1] && (int) (order[j] >>> 32) == column);
                 if (!Double.isFinite(total)) throw new IOException("Nonfinite summed matrix entry");
-                if (total != 0) {
+                if (keepZeros || total != 0) {
                     indices[written] = column;
                     data[written++] = total;
                 }
