@@ -1,12 +1,12 @@
 # Omics toolbox handover, 15 December 2026
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 3,913 uses across 3,639 paper–tool pairs and 937 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 3,920 uses across 3,641 paper–tool pairs and 937 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
 
 ## Implementation and publication
 
-The integrated toolbox has qualified operations for 538 labels, including 275 native Java and 263 upstream-adapter labels. Another 21 entries are aliases of qualified families. The status table lists 106 missing labels and 200 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 539 labels, including 275 native Java and 264 upstream-adapter labels. Another 21 entries are aliases of qualified families. The status table lists 106 missing labels and 199 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 455 of the 538 recorded implementation paths in this snapshot. The remaining 83 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv)
+Public main contains 457 of the 539 recorded implementation paths in this snapshot. The remaining 82 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -22,13 +22,17 @@ Pegasus now has native Java count normalization and commands for the original si
 
 CellRank now exposes native CytoTRACE scores and transition matrices with hard or soft thresholds. Five studies used CellRank, including three that specifically used its CytoTRACE method. Across 295,141 cells from the facial-development atlas, the 56 cluster means reproduced the reported age correlation to four decimal places. P161’s CellRank 1.5.1 absorption-probability workflow and R046’s combined-kernel GPCCA, fate and driver workflows remain separate implementation tasks. [Commands](../cytotrace.md) · [Study crosswalk](cytotrace/STUDIES.md) · [R046 public-data comparison](cytotrace/R046.md)
 
-Matplotlib now has four public commands covering cluster agreement, QTL discovery curves, spatial concordance and original rendering. All 361 Java adjusted Rand scores matched independent calculations on 6,373 lung-tumor cells. The released Pan-GI sample counts matched the 14 plotted locations to within half a sample. Survival and VCFtools lead the remaining source-publication queue with 11 papers each. [Command guide](../matplotlib.md) · [All 13 papers](matplotlib/PUBLIC-STUDY-USES.md) · [Atlas precision and comparison](matplotlib/R046.md)
+Matplotlib now has four public commands covering cluster agreement, QTL discovery curves, spatial concordance and original rendering. All 361 Java adjusted Rand scores matched independent calculations on 6,373 lung-tumor cells. The released Pan-GI sample counts matched the 14 plotted locations to within half a sample. VCFtools leads the remaining source-publication queue with 11 papers, followed by Imaris, MATLAB and the Michigan Imputation Server with nine each. [Command guide](../matplotlib.md) · [All 13 papers](matplotlib/PUBLIC-STUDY-USES.md) · [Atlas precision and comparison](matplotlib/R046.md)
 
 The historical forearm-fracture PASCAL follow-up compared public memberships for every pathway shown in Figure S4. Nine of 20 scores fell within figure-reading precision under each historical Reactome definition. Exact membership replay remains skipped. [Public references, results and required inputs](pascal/FOREARM-PUBLIC-REFERENCES.md)
 
+The survival commands cover 15 recorded uses in 11 papers. Both the Java and original R Cox commands accept named contrasts. The original adapter can also test proportional hazards by term and export event-level residuals. [Survival commands](../r-survival.md) · [Study settings and results](r-survival/PUBLIC-STUDY-USES.md)
+
+The multcomp commands compare treatments with a control or test a family of correlated model contrasts. Three studies document its use. In the liver paper the Methods and figure caption specify different statistical tests. [multcomp commands](../multcomp.md) · [Paper comparisons and warnings](multcomp/STUDIES.md)
+
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 106 missing and 200 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 106 missing and 199 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |
