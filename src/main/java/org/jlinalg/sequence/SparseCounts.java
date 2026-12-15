@@ -15,7 +15,7 @@ import java.util.zip.GZIPInputStream;
 /** Bounded-memory canonicalization of sparse gene-by-cell Matrix Market counts and 10x ID tables. */
 public final class SparseCounts {
     private SparseCounts() { }
-    public enum Kind { RAW_UMI, NONNEGATIVE_ESTIMATE }
+    public enum Kind { RAW_UMI, NONNEGATIVE_ESTIMATE, FINITE_VALUE }
     public record Feature(String id,String name,String type) { }
     public record Summary(List<Feature> features,List<String> cells,long inputEntries,long outputEntries,
                           long selectedInputEntries,long zeroInputEntries,int excludedFeatures,
@@ -61,10 +61,10 @@ public final class SparseCounts {
                 Entry pending=null;double sum=0,c=0;
                 while(it.hasNext()){
                     Entry e=it.next();
-                    if(pending!=null&&(e.cell()!=pending.cell()||e.gene()!=pending.gene())){write(out,pending,sum,kind,totals,compensation,detected);unique++;sum=0;c=0;}
+                    if(pending!=null&&(e.cell()!=pending.cell()||e.gene()!=pending.gene())){if(sum!=0){write(out,pending,sum,kind,totals,compensation,detected);unique++;}sum=0;c=0;}
                     double adjusted=e.value()-c,newSum=sum+adjusted;c=(newSum-sum)-adjusted;sum=newSum;pending=e;
                 }
-                if(pending!=null){write(out,pending,sum,kind,totals,compensation,detected);unique++;}
+                if(pending!=null && sum!=0){write(out,pending,sum,kind,totals,compensation,detected);unique++;}
             }
             try(var target=Files.newOutputStream(output.resolve("matrix.mtx"),StandardOpenOption.CREATE_NEW)){
                 target.write(("%%MatrixMarket matrix coordinate "+(kind==Kind.RAW_UMI?"integer":"real")+" general\n% Canonical gene-by-cell counts; duplicate coordinates summed\n"+selected.size()+" "+cells.size()+" "+unique+"\n").getBytes(StandardCharsets.US_ASCII));Files.copy(body,target);
@@ -83,7 +83,8 @@ public final class SparseCounts {
         out.write((e.gene()+1)+" "+(e.cell()+1)+" "+(kind==Kind.RAW_UMI?Long.toString((long)value):Double.toString(value))+"\n");
     }
     private static void validate(double value,Kind kind)throws IOException{
-        if(!Double.isFinite(value)||value<0)throw new IOException("Counts/estimates must be finite and nonnegative");
+        if(!Double.isFinite(value))throw new IOException("Matrix values and sums must be finite");
+        if(kind!=Kind.FINITE_VALUE && value<0)throw new IOException("Counts/estimates must be finite and nonnegative");
         if(kind==Kind.RAW_UMI&&(value!=Math.rint(value)||value>MAX_EXACT_INTEGER))throw new IOException("Raw UMI counts and cell totals require exact nonnegative integers <=2^53-1; fractional estimates must be explicitly declared");
     }
     private static int positive(String value)throws IOException{int n=Integer.parseInt(value);if(n<1)throw new IOException("Matrix dimensions/coordinates must be positive integers");return n;}
