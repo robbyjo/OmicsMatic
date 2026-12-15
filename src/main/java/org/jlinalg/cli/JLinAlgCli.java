@@ -769,6 +769,8 @@ public final class JLinAlgCli {
             return ArtmsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pmdtools"))
             return PmdtoolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("shortread"))
+            return ShortreadCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("steinbock"))
             return SteinbockCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ccplotr"))
@@ -1092,6 +1094,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar isafe --help
               java -jar omicsmatic-<version>.jar artms --help
               java -jar omicsmatic-<version>.jar pmdtools --help
+              java -jar omicsmatic-<version>.jar shortread --help
               java -jar omicsmatic-<version>.jar steinbock --help
               java -jar omicsmatic-<version>.jar ccplotr --help
               java -jar omicsmatic-<version>.jar ggdist --help
