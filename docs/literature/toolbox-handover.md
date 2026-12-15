@@ -1,14 +1,16 @@
 # Omics toolbox handover, 15 December 2026
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 3,927 uses across 3,647 paper–tool pairs and 937 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 3,934 uses across 3,651 paper–tool pairs and 937 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
 
 ## Implementation and publication
 
+The [imaging commands](../imaging-workflows.md) cover calibrated image export and measurement, longitudinal registration, contour and landmark operations, nonnegative fitting and multiplex background correction. Imaris and MATLAB each appear in nine papers. Six newly qualified labels support these workflows. Review the [20-study crosswalk](imaging-workflows/PUBLIC-STUDY-USES.md) for the operations that still need external measurements or manual decisions. The next publication priorities by distinct paper count are metafor, pheatmap and qvalue, with seven papers each.
+
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 540 labels, including 276 native Java and 264 upstream-adapter labels. Another 21 entries are aliases of qualified families. The status table lists 106 missing labels and 198 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 546 labels, including 279 native Java and 267 upstream-adapter labels. Another 21 entries are aliases of qualified families. The status table lists 103 missing labels and 195 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 466 of the 540 recorded implementation paths in this snapshot. The remaining 74 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 474 of the 546 recorded implementation paths in this snapshot. The remaining 72 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -32,11 +34,11 @@ The survival commands cover 15 recorded uses in 11 papers. The same public entry
 
 The multcomp commands compare treatments with a control or test a family of correlated model contrasts. Three studies document its use. In the liver paper the Methods and figure caption specify different statistical tests. [multcomp commands](../multcomp.md) · [Paper comparisons and warnings](multcomp/STUDIES.md)
 
-VCFtools now computes overlapping-window FST and nucleotide diversity in Java, alongside per-site FST, named-pair LD and four original-tool adapters. Eleven papers used VCFtools. The measured human reference panels distinguish within-study validation from comparisons across differently selected marker sets. Imaris and MATLAB now lead the remaining source-publication queue with nine papers each. [Commands](../vcftools.md) · [Study crosswalk](vcftools/PUBLIC-STUDY-USES.md) · [Window definitions and limits](vcftools/WINDOWS.md)
+VCFtools now computes overlapping-window FST and nucleotide diversity in Java, alongside per-site FST, named-pair LD and four original-tool adapters. Eleven papers used VCFtools. The measured human reference panels distinguish within-study validation from comparisons across differently selected marker sets. [Commands](../vcftools.md) · [Study crosswalk](vcftools/PUBLIC-STUDY-USES.md) · [Window definitions and limits](vcftools/WINDOWS.md)
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 106 missing and 198 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 103 missing and 195 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |

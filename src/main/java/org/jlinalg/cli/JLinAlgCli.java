@@ -555,6 +555,22 @@ public final class JLinAlgCli {
             return AtaqvCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("fit-hichip"))
             return FitHiChIPCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("imaris"))
+            return ImarisCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("matlab"))
+            return MatlabCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("opencv-image"))
+            return OpenCvImageCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ome-correction"))
+            return OmeCorrectionCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("matlab-morphology"))
+            return MatlabMorphologyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pracma"))
+            return PracmaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("roimatchpub"))
+            return RoiMatchPubCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("matlab-synapses"))
+            return MatlabSynapsesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bgenix"))
             return BgenixCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("impute5"))
@@ -1303,6 +1319,14 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar bowtie1 --help
               java -jar omicsmatic-<version>.jar ataqv --help
               java -jar omicsmatic-<version>.jar fit-hichip --help
+              java -jar omicsmatic-<version>.jar imaris --help
+              java -jar omicsmatic-<version>.jar matlab --help
+              java -jar omicsmatic-<version>.jar opencv-image --help
+              java -jar omicsmatic-<version>.jar ome-correction --help
+              java -jar omicsmatic-<version>.jar matlab-morphology --help
+              java -jar omicsmatic-<version>.jar pracma --help
+              java -jar omicsmatic-<version>.jar roimatchpub --help
+              java -jar omicsmatic-<version>.jar matlab-synapses --help
               java -jar omicsmatic-<version>.jar bgenix --help
               java -jar omicsmatic-<version>.jar impute5 --help
               java -jar omicsmatic-<version>.jar michigan-imputation --help
