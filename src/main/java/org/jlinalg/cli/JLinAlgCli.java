@@ -775,6 +775,8 @@ public final class JLinAlgCli {
             return CellrankCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("multcomp"))
             return MultcompCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("vcftools"))
+            return VcftoolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("r-survival"))
             return RSurvivalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("matplotlib"))
@@ -1130,6 +1132,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar pmdtools --help
               java -jar omicsmatic-<version>.jar shortread --help
               java -jar omicsmatic-<version>.jar pegasus --help
+              java -jar omicsmatic-<version>.jar vcftools --help
               java -jar omicsmatic-<version>.jar r-survival --help
               java -jar omicsmatic-<version>.jar multcomp --help
               java -jar omicsmatic-<version>.jar matplotlib --help
