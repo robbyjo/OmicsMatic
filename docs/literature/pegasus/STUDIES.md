@@ -25,3 +25,29 @@ The R045 authors released count matrices, cell names and feature names on Zenodo
 The public RADC dataset contains 693,682 nuclei and 34,176 features. A comparison used all 959 nuclei from its first deposited donor and all 34,176 input features. Pegasus 1.7.0 retained 31,138 expressed features and 3,021,218 stored entries. The packaged upstream adapter reproduced all transformed float32 values, backed-up counts, axis labels, cell scale factors and the robust-feature mask exactly. Native Java normalization matched 2,874,824 transformed values exactly. Every other value was within one float32 step of upstream. [Original RADC H5AD](https://datasets.cellxgene.cziscience.com/ece85f2f-a73a-439a-8d83-f07cb763ea54.h5ad)
 
 Pegasus used its default scale target of 100,000. The released Scanpy 1.9.1 procedure used the donor panel’s median positive library size of 5,927. All 3,021,218 transformed entries therefore differed between those two procedures. This comparison establishes the numerical effect of the two choices on one complete donor panel. [Published normalization code](https://github.com/DiseaseNeuroGenomics/PsychADxD/blob/168c2435f9ed026b2fd38ad34681bca41853d884/2_taxonomy/PsychAD_pegasus_end2end_1_qc.py#L176-L184)
+
+## Comparison on the R045 sample
+
+The first sample listed in the public count release has 7,596 retained nuclei. Its barcodes occur throughout the cohort, so the extractor matches the sample prefix across all 935,371 barcodes. It retains all 27,982 deposited features in order. The resulting matrix contains 20,104,651 nonzero measurements and 58,011,806 counts. The complete H5AD readback matched the selected source values, cell IDs and Ensembl feature IDs. [Published count release](https://doi.org/10.5281/zenodo.15186498) · [Sparse extractor](../../../tools/literature/pegasus_r045_sample.py)
+
+Pegasus 1.5.0 retained 27,851 expressed genes, including 27,348 robust genes. Native Java normalization reproduced all cell scales, gene detection counts, robust flags and sparse coordinates. It matched 19,115,724 transformed float32 values exactly. The remaining 988,927 differed by one float32 step, with a maximum absolute difference of 9.54 × 10⁻⁷.
+
+**The published feature-selection call fails under the reported release.** Direct Pegasus 1.5.0 raised a `TypeError` for `consider_batch`, and the packaged command reported the same failure. With the explicit `--hvf-mode channel` substitution, both selected 2,000 highly variable genes and yielded 14 Leiden clusters. Upstream Harmony returned the original PCA representation because the sample has one channel. Direct Pegasus, the public package and the cumulative package each wrote the same 101,795,695-byte H5AD, with SHA-256 `fee909c998a492612127de7e8756474a55a0ab8478424958adfcad35d448f9f1`. The comparison begins with retained study nuclei and does not reproduce the decision to exclude six samples. [Original clustering calls](https://github.com/mjgirgenti/PTSDsnDLPFC/blob/147df49c4551eee49bd2535b056d4efbbabd29ff/RNA/onesample_clustering.py#L112-L125)
+
+### Reproduce the comparisons
+
+Download `snRNA-seq.zip` from the R045 deposit. Use an installed PegasusPy 1.5.0 environment with PegasusIO, AnnData, pandas, SciPy and NumPy. Set `PEGASUS_150_PYTHON` to its interpreter and `OMICS_JAR` to the package being tested. Run the commands from the repository root and use new output directories. The extractor verifies the SHA-256 of the 5,802,204,864-byte archive and its inner NPZ before gathering the sparse counts. It needs space for the temporary 5.9 GB NPZ and the output panel. [Source ZIP](https://zenodo.org/records/15186498/files/snRNA-seq.zip) · [Direct and packaged comparator](../../../tools/literature/pegasus_upstream_validation.py)
+
+```sh
+"$PEGASUS_150_PYTHON" tools/literature/pegasus_r045_sample.py \
+  --archive snRNA-seq.zip --out r045-panel
+"$PEGASUS_150_PYTHON" tools/literature/pegasus_upstream_validation.py \
+  --jar "$OMICS_JAR" --r045-counts r045-panel/counts.h5ad --out r045-comparison
+
+java -jar "$OMICS_JAR" pegasus log-norm \
+  --matrix r045-panel/matrix.mtx.gz --features r045-panel/features.tsv.gz \
+  --barcodes r045-panel/barcodes.tsv.gz --percent-cells 0.05 \
+  --norm-count 100000 --out r045-native
+```
+
+The comparator prepares the sample with direct Pegasus robust-gene identification and log-normalization. It runs both the literal published keyword and the explicit channel adaptation with one worker and seed zero. It compares the full expression matrices, cell and feature metadata, PCA and UMAP embeddings, graph and cluster assignments. For the native normalization comparison, read the Java Matrix Market output as genes by cells, transpose to cell by gene and compare its CSR indices, pointers and float32 data with the direct normalized object. Compare `features.tsv`, `gene-qc.tsv` and `cell-scales.tsv` against the corresponding direct feature axis, robust flags and observation scales.

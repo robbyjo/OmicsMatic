@@ -2,7 +2,8 @@
 
 Run with an isolated Python containing pegasuspy 1.5.0, 1.7.0, 1.8.1 or 1.10.1.
 Supply the original 10x filtered PBMC3k and PBMC6k matrix archives from Cell
-Ranger 1.1.0. A single CPU thread and seed 0 are used for numerical comparisons.
+Ranger 1.1.0, or use --r045-counts to replay the original study sample. A
+single CPU thread and seed 0 are used for numerical comparisons.
 """
 
 # Set thread counts before importing numerical libraries that initialize thread pools.
@@ -231,11 +232,37 @@ def direct_cluster(path, dest, method):
     return files[0]
 
 
+def prepare_r045(path, dest):
+    """Verify the deposited MS0007NN count matrix and prepare the source workflow input."""
+    data = pio.read_input(str(path))
+    if data.shape != (7596, 27982) or "Channel" not in data.obs or set(data.obs["Channel"]) != {"MS0007NN"}:
+        raise ValueError(
+            "Expected the complete deposited MS0007NN sample and its Channel observation label"
+        )
+    matrix = data.X
+    if not sparse.issparse(matrix) or matrix.nnz != 20104651:
+        raise ValueError("Expected 20,104,651 stored raw measurements")
+    for start in range(0, matrix.nnz, 500000):
+        block = matrix.data[start : start + 500000]
+        if not np.all(np.isfinite(block)) or np.any(block < 0) or not np.all(block == np.floor(block)):
+            raise ValueError("Expected nonnegative integral UMI counts")
+    if int(matrix.sum()) != 58011806:
+        raise ValueError("The source count total differs from the deposited sample")
+    pg.identify_robust_genes(data)
+    pg.log_norm(data)
+    path = dest / "R045-MS0007NN-normalized.h5ad"
+    write_control(data, path)
+    return path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", required=True, type=Path)
-    parser.add_argument("--pbmc3k", required=True, type=Path)
-    parser.add_argument("--pbmc6k", required=True, type=Path)
+    parser.add_argument("--pbmc3k", type=Path)
+    parser.add_argument("--pbmc6k", type=Path)
+    parser.add_argument(
+        "--r045-counts", type=Path, help="Extracted MS0007NN H5AD with original Channel labels"
+    )
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--cases", help="Run only these comma-separated case names")
     parser.add_argument("--java", default="java")
@@ -246,8 +273,18 @@ def main():
     jar = args.jar.resolve(strict=True)
     dest = args.out.resolve()
     dest.mkdir(parents=True, exist_ok=False)
-    raw, normalized = prepare(args.pbmc3k, args.pbmc6k, dest)
     selected = set(args.cases.split(",")) if args.cases else None
+    if args.r045_counts:
+        paper_cases = {"r045-published", "r045-channel"}
+        if edition != "1.5.0" or args.pbmc3k or args.pbmc6k or (selected and not selected <= paper_cases):
+            parser.error("--r045-counts requires Pegasus 1.5.0 and the two paper-specific cases")
+        selected = selected or paper_cases
+        raw = args.r045_counts.resolve(strict=True)
+        normalized = prepare_r045(raw, dest)
+    else:
+        if not args.pbmc3k or not args.pbmc6k:
+            parser.error("Supply both 10x archives or use --r045-counts")
+        raw, normalized = prepare(args.pbmc3k, args.pbmc6k, dest)
     attempted = set()
     report = {
         "package_sha256": digest(jar),
