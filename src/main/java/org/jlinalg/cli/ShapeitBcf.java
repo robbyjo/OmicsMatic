@@ -134,6 +134,12 @@ final class ShapeitBcf {
     private static final byte[] EOF_BLOCK = HexFormat.of().parseHex("1f8b08040000000000ff0600424302001b0003000000000000000000");
 
     static Report read(Path supplied, Limits limits, Visitor visitor, Runnable check) throws IOException {
+        return read(supplied, limits, visitor, check, null);
+    }
+
+    /** GLnexus 1.4.1 can emit storage after the terminator of an entirely missing FORMAT/AD. */
+    static Report read(Path supplied, Limits limits, Visitor visitor, Runnable check,
+                       Runnable glnexusMissingAdPadding) throws IOException {
         Objects.requireNonNull(limits); Objects.requireNonNull(visitor); Objects.requireNonNull(check);
         Path source = supplied.toAbsolutePath().normalize();
         String original = fingerprint(source, limits.inputBytes(), check);
@@ -197,7 +203,7 @@ final class ShapeitBcf {
                     String name = name(shared, header.names()); Declaration declaration = header.info().get(name);
                     if (declaration == null || info.containsKey(name)) throw new IOException("Undeclared or duplicate BCF INFO field");
                     Shape shape = shape(shared); recordValues = Math.addExact(recordValues, shape.length()); capacity(recordValues, limits);
-                    Field field = field(name, shared, shape, 1); validate(field, declaration, false, alleleCount);
+                    Field field = field(name, shared, shape, 1); validate(field, declaration, false, alleleCount, null);
                     info.put(name, field);
                 }
                 if (shared.hasRemaining()) throw new IOException("Unconsumed bytes in BCF shared record");
@@ -208,7 +214,8 @@ final class ShapeitBcf {
                     Shape shape = shape(individual); long count = Math.multiplyExact((long)shape.length(), sampleCount);
                     recordValues = Math.addExact(recordValues, count); capacity(recordValues, limits);
                     if (name.equals("GT") && shape.length() > limits.genotypeWidth()) throw new IOException("BCF GT storage width exceeds capacity; increase the declared limit");
-                    Field field = field(name, individual, shape, sampleCount); validate(field, declaration, name.equals("GT"), alleleCount);
+                    Field field = field(name, individual, shape, sampleCount); validate(field, declaration, name.equals("GT"), alleleCount,
+                            name.equals("AD") ? glnexusMissingAdPadding : null);
                     formats.add(field); if (name.equals("GT")) gt = field;
                 }
                 if (individual.hasRemaining()) throw new IOException("Unconsumed bytes in BCF individual record");
@@ -248,7 +255,7 @@ final class ShapeitBcf {
         if (size > data.remaining() || size > Integer.MAX_VALUE) throw new IOException("BCF field exceeds its complete payload block");
         byte[] raw = new byte[(int)size]; data.get(raw); return new Field(name, shape.type(), shape.length(), cells, raw);
     }
-    private static void validate(Field field, Declaration declared, boolean gt, int alleles) throws IOException {
+    private static void validate(Field field, Declaration declared, boolean gt, int alleles, Runnable glnexusMissingAdPadding) throws IOException {
         if (gt) {
             if (field.type() < 1 || field.type() > 3 || field.width() < 1) throw new IOException("BCF GT requires an explicit integer storage frame");
         } else if (field.width() == 0) return;
@@ -265,6 +272,12 @@ final class ShapeitBcf {
                 for (int i = 0; i < field.width(); i++) {
                     int code = codes[cell * field.width() + i];
                     if (code == VECTOR_END) { ended = true; continue; }
+                    if (ended && glnexusMissingAdPadding != null && declared.type().equals("Integer")
+                            && codes[cell * field.width()] == MISSING && codes[cell * field.width() + 1] == VECTOR_END) {
+                        // HTSlib stops at the first terminator in this sample. Keep the original bytes.
+                        glnexusMissingAdPadding.run();
+                        break;
+                    }
                     if (ended || code >= MISSING + 2 && code <= MISSING + 7) throw new IOException("Reserved integer or data after BCF vector end");
                     if (gt && code != MISSING && (code < 0 || (code >>> 1) - 1 >= alleles)) throw new IOException("BCF GT exceeds declared alleles");
                     if (declared.type().equals("Flag") && code == MISSING) throw new IOException("Missing BCF INFO flag");
