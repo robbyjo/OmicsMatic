@@ -771,6 +771,8 @@ public final class JLinAlgCli {
             return PmdtoolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("shortread"))
             return ShortreadCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("drug2cell"))
+            return Drug2CellCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("harmony-pytorch"))
             return HarmonyPytorchCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("scib-metrics"))
@@ -1107,6 +1109,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar artms --help
               java -jar omicsmatic-<version>.jar pmdtools --help
               java -jar omicsmatic-<version>.jar shortread --help
+              java -jar omicsmatic-<version>.jar drug2cell --help
               java -jar omicsmatic-<version>.jar harmony-pytorch --help
               java -jar omicsmatic-<version>.jar scib-metrics --help
               java -jar omicsmatic-<version>.jar milopy --help

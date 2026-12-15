@@ -54,7 +54,7 @@ final class SawH5adCells {
         }
     }
 
-    private static String stringAttribute(Group g,String current,String legacy) throws IOException {
+    static String stringAttribute(Group g,String current,String legacy) throws IOException {
         Attribute attr=g.getAttribute(current);
         if (attr==null) attr=g.getAttribute(legacy);
         if (attr==null) throw new IOException("Missing matrix encoding at "+g.getPath());
