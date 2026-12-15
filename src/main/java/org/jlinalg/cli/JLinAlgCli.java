@@ -559,6 +559,20 @@ public final class JLinAlgCli {
             return ImarisCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("matlab"))
             return MatlabCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("study-stats"))
+            return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("metafor"))
+            return MetaforCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("qvalue"))
+            return QvalueCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pheatmap"))
+            return PheatmapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("complexheatmap"))
+            return ComplexHeatmapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mast"))
+            return MastCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("lme4"))
+            return Lme4Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("opencv-image"))
             return OpenCvImageCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ome-correction"))
@@ -1321,6 +1335,13 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar fit-hichip --help
               java -jar omicsmatic-<version>.jar imaris --help
               java -jar omicsmatic-<version>.jar matlab --help
+              java -jar omicsmatic-<version>.jar study-stats --help
+              java -jar omicsmatic-<version>.jar metafor --help
+              java -jar omicsmatic-<version>.jar qvalue --help
+              java -jar omicsmatic-<version>.jar pheatmap --help
+              java -jar omicsmatic-<version>.jar complexheatmap --help
+              java -jar omicsmatic-<version>.jar mast --help
+              java -jar omicsmatic-<version>.jar lme4 --help
               java -jar omicsmatic-<version>.jar opencv-image --help
               java -jar omicsmatic-<version>.jar ome-correction --help
               java -jar omicsmatic-<version>.jar matlab-morphology --help

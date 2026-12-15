@@ -1,0 +1,81 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+
+import java.io.PrintStream;
+import java.util.*;
+import static org.jlinalg.cli.AnalysisFileSupport.*;
+
+/** Statistical operations on study tables. Each analysis records the exact input digest. */
+final class StudyStatsCli {
+    private StudyStatsCli() { }
+
+    static final String HELP = """
+            study-stats OPERATION --input TSV --out NEW
+              ranknorm --values COL[,COL...] [--by COL[,COL...]] [--offset 0.375] [--ties average|min|max|first|last]
+                RNOmni inverse normal scores per column within each stratum.
+              sumz --p COL [--weight COL | --sample-size COL] [--by COL[,COL...]] [--log-input true|false]
+                metap weighted Stouffer combination of independent, aligned upper-tail probabilities.
+              pcor --values COL,COL[,COL...] [--method pearson|spearman|kendall] [--by COL[,COL...]]
+                ppcor partial correlations for every pair, conditioning on every other listed column.
+              simplem [--quant 0.995]
+                hscovar effective test count. Supply a labelled square correlation matrix with row IDs first.
+              ptdt --child COL --mother COL --father COL [--by COL[,COL...]] [--id COL]
+                Trio deviations in units of the sample SD of midparent scores. Two-sided t test within group.
+              ptdt-summary --mean COL --se COL --n COL
+                Two-sided t tests and intervals from published standardized deviations and standard errors.
+              auc-se --auc COL --positive COL --negative COL
+                auctestr Hanley-McNeil standard errors for published AUC estimates.
+              compare --outcome COL --add COL[,COL...] [--adjust COL[,COL...]] [--family gaussian|binomial]
+                Fit nested models on the same observations. Gaussian partial R-squared and likelihood ratio,
+                or logistic likelihood ratio with AUC and standard errors. Enter numeric predictors, no intercept.
+              fisher --counts A,B,C,D
+                Two-sided Fisher exact test on 2 x 2 counts in row order. One comparison per input row.
+              Use one observation per row and finite numeric fields. Supply a new output directory.
+              Review WARNINGS.md when present. Fix invalid inputs after FAIL2 and restore missing inputs after SKIP3.
+            """;
+
+    static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length == 0 || "help".equals(args[0]) || Arrays.asList(args).contains("--help")) {
+            out.print(HELP);
+            out.print(StudyStatsEnFusion.HELP);
+            return 0;
+        }
+        try {
+            String op = args[0];
+            if ("enfusion".equals(op)) return StudyStatsEnFusion.run(args,out,err);
+            String fields = switch (op) {
+                case "ranknorm" -> "values by offset ties";
+                case "sumz" -> "p weight sample-size by log-input";
+                case "pcor" -> "values method by";
+                case "simplem" -> "quant";
+                case "ptdt" -> "child mother father by id";
+                case "ptdt-summary" -> "mean se n";
+                case "auc-se" -> "auc positive negative";
+                case "compare" -> "outcome add adjust family";
+                case "fisher" -> "counts";
+                default -> throw new IllegalArgumentException("Unknown statistical operation " + op);
+            };
+            var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),
+                    Set.of(("input out "+fields).split(" ")));
+            return VariantScoreAnalysis.execute("study-stats",op,opts,out,err,(dir,manifest,warnings) -> {
+                var pin = input(opts,"input");
+                manifest.put("input_sha256",pin.sha256());
+                if (op.equals("simplem")) StudyStatsMatrix.effective(pin.path(),dir,opts,warnings);
+                else {
+                    var t = StudyStatsTable.read(pin.path(),opts,op);
+                    manifest.put("rows",t.rows());
+                    manifest.put("strata",t.groups().size());
+                    switch (op) {
+                        case "pcor" -> StudyStatsMatrix.partial(t,dir,warnings);
+                        case "compare" -> StudyStatsModels.compare(t,dir,warnings);
+                        default -> StudyStatsTests.calculate(op,t,dir,warnings);
+                    }
+                }
+                pin.check();
+            });
+        } catch (IllegalArgumentException e) {
+            err.println("FAIL2. " + e.getMessage() + ". See study-stats --help.");
+            return 2;
+        }
+    }
+}

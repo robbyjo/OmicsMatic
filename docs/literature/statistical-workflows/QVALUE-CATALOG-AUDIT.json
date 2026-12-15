@@ -1,0 +1,83 @@
+{
+  "tool_id": "review-qvalue",
+  "edition": "2026-12-15",
+  "papers_screened": 250,
+  "public_and_private_wording": [
+    {
+      "observation_row": 790,
+      "locator": {
+        "paper_id": "P073",
+        "tool_id": "review-qvalue",
+        "tool": "qvalue",
+        "version": "2.30.0",
+        "evidence_kind": "current article body",
+        "evidence_section": "Methods / cis-sQTL mapping",
+        "paragraph": "59",
+        "anchor": "qvalue",
+        "paragraph_sha256": "6d4d5fb1d5152a31ff92291ae57b96be909683cd70b2b65776f3ae57aa307a0f",
+        "source_span_sha256": "",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/"
+      },
+      "previous_summary": "Adjusted beta-approximated permutation P values from cis-splicing QTL mapping to identify discoveries at FDR below 5%.",
+      "previous_public_summary": "Controlled false discoveries among cis-splicing QTL tests.",
+      "use_summary": "Adjusted beta-approximated permutation P values from cis-splicing QTL mapping to identify discoveries at FDR below 5%."
+    },
+    {
+      "observation_row": 982,
+      "locator": {
+        "paper_id": "P090",
+        "tool_id": "review-qvalue",
+        "tool": "qvalue",
+        "version": "",
+        "evidence_kind": "current article body",
+        "evidence_section": "Methods / Locus identification",
+        "paragraph": "30",
+        "anchor": "qvalue",
+        "paragraph_sha256": "e4d203e15bae366d25e082e0550bb3f83c461dc632a98f2559b54d4b1bb2cd08",
+        "source_span_sha256": "",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631752/"
+      },
+      "previous_summary": "Selected dilated-cardiomyopathy GWAS variants at 1% FDR for locus identification, in addition to the genome-wide significance threshold.",
+      "previous_public_summary": "Controlled the false discovery rate when selecting association loci for dilated cardiomyopathy.",
+      "use_summary": "Selected dilated-cardiomyopathy GWAS variants at 1% FDR for locus identification, in addition to the genome-wide significance threshold."
+    },
+    {
+      "observation_row": 2725,
+      "locator": {
+        "paper_id": "R002",
+        "tool_id": "review-qvalue",
+        "tool": "qvalue",
+        "version": "",
+        "evidence_kind": "primary-author-code",
+        "evidence_section": "analysis/20220623_CalculatePi1_AllTraits.Rmd, lines 126–136",
+        "paragraph": "",
+        "anchor": "empPvals(",
+        "paragraph_sha256": "",
+        "source_span_sha256": "93015e500fa1713d7d35c2734324fc17130294c2e7328c28391a1c06de787185",
+        "source_url": "https://raw.githubusercontent.com/bfairkun/ChromatinSplicingQTLs/8ccd94865dd673c15b2d4b32e335a57fc038abd9/analysis/20220623_CalculatePi1_AllTraits.Rmd#L126-L136"
+      },
+      "previous_summary": "Used pooled empirical P values from observed and simulated null statistics to account for the number of candidate traits in cross-phenotype QTL sharing comparisons.",
+      "previous_public_summary": "Adjusted empirical significance estimates for the number of candidate tests.",
+      "use_summary": "Used pooled empirical P values from observed and simulated null statistics to account for the number of candidate traits in cross-phenotype QTL sharing comparisons."
+    },
+    {
+      "observation_row": 3475,
+      "locator": {
+        "paper_id": "R043",
+        "tool_id": "review-qvalue",
+        "tool": "qvalue",
+        "version": "",
+        "evidence_kind": "primary-author-code",
+        "evidence_section": "QTLight/bin/tensorqtl_analyse.py, lines 267–281",
+        "paragraph": "",
+        "anchor": "qvalue_lambda=0.85",
+        "paragraph_sha256": "",
+        "source_span_sha256": "665a0c58fb2d03475a357d11fa63acec87bc34c1187fc53b02f414709b23b405",
+        "source_url": "https://raw.githubusercontent.com/wtsi-hgi/QTLight/4bbe1d0d2b6b2162a44ff0f3dc50a1d63bd62ac6/bin/tensorqtl_analyse.py#L267-L281"
+      },
+      "previous_summary": "The study-linked QTLight discovery workflow passed lambda = 0.85 to TensorQTL for q-values after missing permutation estimates were dropped. Its container installs Bioconductor qvalue without a package version pin.",
+      "previous_public_summary": "Estimated false discovery rates in the study’s QTL discovery workflow.",
+      "use_summary": "The study-linked QTLight discovery workflow passed lambda = 0.85 to TensorQTL for q-values after missing permutation estimates were dropped. Its container installs Bioconductor qvalue without a package version pin."
+    }
+  ]
+}

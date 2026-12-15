@@ -40,6 +40,12 @@ public final class Formula {
     public static CompiledFormula compile(
             String formula, ModelTable table, FormulaOptions options,
             MissingDataPolicy missingDataPolicy) {
+        return compile(formula, table, options, missingDataPolicy, null);
+    }
+
+    /** Compile with a factor-level comparator, or preserve first-observation order if it is null. */
+    public static CompiledFormula compile(String formula, ModelTable table, FormulaOptions options,
+            MissingDataPolicy missingDataPolicy, java.util.Comparator<String> factorOrder) {
         if (formula == null || table == null || options == null
                 || missingDataPolicy == null) {
             throw new IllegalArgumentException("formula, table, and options are required");
@@ -86,10 +92,10 @@ public final class Formula {
         }
         for (String term : terms) {
             String[] factors = term.split(":", -1);
-            Encoded value = encode(factors[0], table, options.contrastCoding());
+            Encoded value = encode(factors[0], table, options.contrastCoding(), factorOrder);
             for (int index = 1; index < factors.length; index++) {
                 value = interact(value,
-                    encode(factors[index], table, options.contrastCoding()),
+                    encode(factors[index], table, options.contrastCoding(), factorOrder),
                     table.rows());
             }
             encoded.add(value);
@@ -147,7 +153,7 @@ public final class Formula {
     }
 
     private static Encoded encode(
-            String name, ModelTable table, ContrastCoding coding) {
+            String name, ModelTable table, ContrastCoding coding, java.util.Comparator<String> factorOrder) {
         if (table.isNumeric(name)) {
             return new Encoded(List.of(name), table.numeric(name).clone(), 1);
         }
@@ -159,6 +165,7 @@ public final class Formula {
         for (String value : values) {
             if (value != null && !levels.contains(value)) levels.add(value);
         }
+        if (factorOrder != null) levels.sort(factorOrder);
         if (levels.size() < 2) {
             throw new IllegalArgumentException(
                 "categorical term requires at least two observed levels: " + name);

@@ -33,8 +33,39 @@ public final class GlmmQuadrature {
             List<String> groups, GlmFamily family, double[] trials, double[] offsets,
             GlmmQuadratureOptions options) {
         Data data = new Data(y, x, groups, family, trials, offsets, options);
+        return fit(data, y.length, family, options);
+    }
+
+    /** A fixed-order fit and its observed groups' conditional modes, repeated in input row order. */
+    public record ConditionalFit(GlmmQuadratureResult fit, double[] conditionalIntercepts) {
+        public ConditionalFit { conditionalIntercepts = conditionalIntercepts.clone(); }
+        @Override public double[] conditionalIntercepts() { return conditionalIntercepts.clone(); }
+    }
+
+    /** Fits an explicit node count (one for Laplace) without estimating a refinement error. */
+    public static ConditionalFit fitFixedOrder(double[] y, double[][] x, List<String> groups,
+            GlmFamily family, double[] trials, double[] offsets, int nodes) {
+        if (nodes < 1 || nodes > 512) throw new IllegalArgumentException("Hermite node count must be within 1 to 512");
+        GlmmQuadratureOptions controls = GlmmQuadratureOptions.defaults();
+        Data data = new Data(y, x, groups, family, trials, offsets, controls);
+        data.fixedNodes = nodes;
+        GlmmQuadratureResult fit = fit(data, y.length, family, controls);
+        double[] coefficients = fit.fixedEffects();
+        for (int j = 0; j < coefficients.length; j++) coefficients[j] *= data.scales[j];
+        double[] eta = data.eta(coefficients);
+        double sd = fit.randomStandardDeviation();
+        double[] intercepts = new double[y.length];
+        if (sd > 0) for (int[] rows : data.rows) {
+            double[] mode = data.mode(rows, eta, sd);
+            if (mode == null) throw new IllegalStateException("Conditional group mode failed to converge");
+            for (int row : rows) intercepts[row] = sd * mode[0];
+        }
+        return new ConditionalFit(fit, intercepts);
+    }
+
+    private static GlmmQuadratureResult fit(Data data, int n, GlmFamily family, GlmmQuadratureOptions options) {
         if (data.rows.size() < 2) throw new IllegalArgumentException("fitting needs at least two independent groups");
-        if (data.p >= y.length) throw new IllegalArgumentException("fixed design must have fewer columns than observations");
+        if (data.p >= n) throw new IllegalArgumentException("fixed design must have fewer columns than observations");
         data.checkRank();
         QuadratureOptimizer.Objective objective = new QuadratureOptimizer.Objective() {
             @Override public double value(double[] parameters) {
@@ -127,6 +158,7 @@ public final class GlmmQuadrature {
         final List<int[]> rows = new ArrayList<>();
         final GlmmQuadratureOptions options;
         int evaluations;
+        int fixedNodes;
 
         Data(double[] y, double[][] design, List<String> groups, GlmFamily family,
                 double[] trialCounts, double[] offset, GlmmQuadratureOptions controls) {
@@ -255,6 +287,10 @@ public final class GlmmQuadrature {
             }
             double[] mode = mode(group, eta, sd);
             if (mode == null) return failed();
+            if (fixedNodes > 0) {
+                double value = integrate(group, eta, sd, mode, fixedNodes);
+                return new GlmmQuadratureEvaluation(value, fixedNodes, Double.NaN, Double.isFinite(value));
+            }
             int n = options.initialNodes(), stable = 0;
             double previous = integrate(group, eta, sd, mode, n), lastError = Double.POSITIVE_INFINITY;
             while (n < options.maximumNodes()) {
