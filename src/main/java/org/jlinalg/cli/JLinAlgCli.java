@@ -763,6 +763,10 @@ public final class JLinAlgCli {
             return Mutect2ToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("strelka2-tools"))
             return Strelka2ToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gentrain"))
+            return GentrainCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("zcall"))
+            return ZcallCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bismark-tools"))
             return BismarkToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("yap168-tools"))
@@ -1071,6 +1075,8 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar scdblfinder-tools --help
               java -jar omicsmatic-<version>.jar mutect2-tools --help
               java -jar omicsmatic-<version>.jar strelka2-tools --help
+              java -jar omicsmatic-<version>.jar gentrain --help
+              java -jar omicsmatic-<version>.jar zcall --help
               java -jar omicsmatic-<version>.jar bismark-tools --help
               java -jar omicsmatic-<version>.jar yap168-tools --help
               java -jar omicsmatic-<version>.jar whatshap-tools --help
