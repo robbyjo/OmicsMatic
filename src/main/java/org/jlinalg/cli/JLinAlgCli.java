@@ -771,6 +771,8 @@ public final class JLinAlgCli {
             return PmdtoolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("shortread"))
             return ShortreadCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pegasus"))
+            return PegasusCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("anndata"))
             return AnnDataCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("glnexus"))
@@ -1119,6 +1121,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar artms --help
               java -jar omicsmatic-<version>.jar pmdtools --help
               java -jar omicsmatic-<version>.jar shortread --help
+              java -jar omicsmatic-<version>.jar pegasus --help
               java -jar omicsmatic-<version>.jar anndata --help
               java -jar omicsmatic-<version>.jar glnexus --help
               java -jar omicsmatic-<version>.jar grnboost2 --help

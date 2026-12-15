@@ -32,6 +32,12 @@ public final class SparseCounts {
      */
     public static Summary canonicalize(Path matrix,Path featureFile,Path cellFile,Path output,
                                        Kind kind,String featureType,int maximumInMemory) throws IOException {
+        return canonicalize(matrix, featureFile, cellFile, output, kind, featureType, maximumInMemory, false);
+    }
+
+    /** Keep explicitly stored zero coordinates when downstream algorithms count sparse storage positions. */
+    public static Summary canonicalize(Path matrix,Path featureFile,Path cellFile,Path output,
+                                       Kind kind,String featureType,int maximumInMemory, boolean keepStoredZeros) throws IOException {
         Objects.requireNonNull(kind);if(maximumInMemory<1)throw new IllegalArgumentException("Positive sparse sort memory capacity required");
         var all=features(featureFile);var cells=cells(cellFile);var selected=new ArrayList<Feature>();int[] remap=new int[all.size()];Arrays.fill(remap,-1);
         for(int i=0;i<all.size();i++)if(featureType==null||all.get(i).type().isEmpty()||all.get(i).type().equals(featureType)){remap[i]=selected.size();selected.add(all.get(i));}
@@ -51,7 +57,7 @@ public final class SparseCounts {
                     if(++inputEntries>declared)throw new IOException("Matrix contains more entries than declared");
                     if(line.length()>2_000_000)throw new IOException("Excessive Matrix Market row length");String[] f=line.trim().split("\\s+");if(f.length!=3)throw new IOException("Require gene, cell and count on each sparse row");
                     int gene=positive(f[0])-1,cell=positive(f[1])-1;if(gene>=rows||cell>=cols)throw new IOException("Sparse coordinate is outside the declared gene/cell bounds");double value=Double.parseDouble(f[2]);validate(value,kind);
-                    if(value==0){zeros++;continue;}if(remap[gene]<0)continue;selectedEntries++;entries.add(new Entry(cell,remap[gene],value));
+                    if(value==0){zeros++;if(!keepStoredZeros)continue;}if(remap[gene]<0)continue;selectedEntries++;entries.add(new Entry(cell,remap[gene],value));
                 }
             }
             if(inputEntries!=declared)throw new IOException("Matrix contains fewer entries than declared");entries.doneAdding();
@@ -61,10 +67,10 @@ public final class SparseCounts {
                 Entry pending=null;double sum=0,c=0;
                 while(it.hasNext()){
                     Entry e=it.next();
-                    if(pending!=null&&(e.cell()!=pending.cell()||e.gene()!=pending.gene())){if(sum!=0){write(out,pending,sum,kind,totals,compensation,detected);unique++;}sum=0;c=0;}
+                    if(pending!=null&&(e.cell()!=pending.cell()||e.gene()!=pending.gene())){if(sum!=0||keepStoredZeros){write(out,pending,sum,kind,totals,compensation,detected);unique++;}sum=0;c=0;}
                     double adjusted=e.value()-c,newSum=sum+adjusted;c=(newSum-sum)-adjusted;sum=newSum;pending=e;
                 }
-                if(pending!=null && sum!=0){write(out,pending,sum,kind,totals,compensation,detected);unique++;}
+                if(pending!=null && (sum!=0||keepStoredZeros)){write(out,pending,sum,kind,totals,compensation,detected);unique++;}
             }
             try(var target=Files.newOutputStream(output.resolve("matrix.mtx"),StandardOpenOption.CREATE_NEW)){
                 target.write(("%%MatrixMarket matrix coordinate "+(kind==Kind.RAW_UMI?"integer":"real")+" general\n% Canonical gene-by-cell counts; duplicate coordinates summed\n"+selected.size()+" "+cells.size()+" "+unique+"\n").getBytes(StandardCharsets.US_ASCII));Files.copy(body,target);
@@ -79,7 +85,7 @@ public final class SparseCounts {
         finally{entries.cleanup();Files.deleteIfExists(spill);}
     }
     private static void write(BufferedWriter out,Entry e,double value,Kind kind,double[] totals,double[] compensation,int[] detected)throws IOException{
-        validate(value,kind);double adjusted=value-compensation[e.cell()],next=totals[e.cell()]+adjusted;compensation[e.cell()]=(next-totals[e.cell()])-adjusted;totals[e.cell()]=next;validate(next,kind);detected[e.cell()]=Math.addExact(detected[e.cell()],1);
+        validate(value,kind);double adjusted=value-compensation[e.cell()],next=totals[e.cell()]+adjusted;compensation[e.cell()]=(next-totals[e.cell()])-adjusted;totals[e.cell()]=next;validate(next,kind);if(value!=0)detected[e.cell()]=Math.addExact(detected[e.cell()],1);
         out.write((e.gene()+1)+" "+(e.cell()+1)+" "+(kind==Kind.RAW_UMI?Long.toString((long)value):Double.toString(value))+"\n");
     }
     private static void validate(double value,Kind kind)throws IOException{
