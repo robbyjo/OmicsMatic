@@ -1,0 +1,22 @@
+{
+  "tool_id": "rrscale",
+  "public_and_private_wording": [
+    {
+      "observation_row": 526,
+      "locator": {
+        "paper_id": "P040",
+        "tool_id": "rrscale",
+        "evidence_section": "Methods / Processing and normalization of IMC data",
+        "paragraph": "28",
+        "paragraph_sha256": "5c7694140a5b174f4432e138890d7e19a0503c83d3e2ba3d30e2ad92a6e73dc7",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/"
+      },
+      "previous_summary": "The paper attributes the inverse-hyperbolic-sine transformation of IMC measurements to the asinh function in rrscale1.0. Its precise package source and any cofactor are not recovered; do not silently substitute a similarly named package or another transform.",
+      "previous_public_summary": "The paper attributes the inverse-hyperbolic-sine transformation of IMC measurements to the asinh function in rrscale1.0. Its precise package source and any cofactor are not recovered; do not silently substitute a similarly named package or another transform.",
+      "use_summary": "Transformed IMC marker counts and image-level means with inverse hyperbolic sine. The paper credits rrscale 1.0. The released notebook uses unqualified asinh(counts/1) and asinh of raw image means."
+    }
+  ],
+  "source": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/DataProcessing/R/01_Processing_and_QC.Rmd#L174",
+  "sha256": "7b78a562f7e8c41c04455f7788fff3e63478f6e0a1eab3ad724b1bc74797f388",
+  "reason": "See also lines 428 to 433. The released script establishes the transformation and unit cofactor. Its unqualified function call does not establish an rrscale namespace invocation."
+}

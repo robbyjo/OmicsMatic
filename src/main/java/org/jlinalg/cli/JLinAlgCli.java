@@ -793,6 +793,18 @@ public final class JLinAlgCli {
             return GutPlotsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("lipid-heatmap"))
             return LipidHeatmapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("bone-enrichment"))
+            return BoneEnrichmentCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("genwin"))
+            return GenwinCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("rrscale"))
+            return RrscaleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mofa"))
+            return MofaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("seriation"))
+            return SeriationCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("coco-conditional"))
+            return CocoConditionalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1685,6 +1697,12 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar nebula --help
               java -jar omicsmatic-<version>.jar gut-plots --help
               java -jar omicsmatic-<version>.jar lipid-heatmap --help
+              java -jar omicsmatic-<version>.jar bone-enrichment --help
+              java -jar omicsmatic-<version>.jar genwin --help
+              java -jar omicsmatic-<version>.jar rrscale --help
+              java -jar omicsmatic-<version>.jar mofa --help
+              java -jar omicsmatic-<version>.jar seriation --help
+              java -jar omicsmatic-<version>.jar coco-conditional --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
