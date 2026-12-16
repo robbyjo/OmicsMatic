@@ -667,6 +667,36 @@ public final class JLinAlgCli {
             return MacsiqViewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pascal"))
             return PascalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gpu-coloc"))
+            return GpuColocCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mr-link-2"))
+            return MrLink2Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mrlocus"))
+            return MrLocusCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("megaprs"))
+            return MegaPrsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("hornet"))
+            return HornetRemapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("xpclr"))
+            return XpClrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ape"))
+            return ApeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("bedops"))
+            return BedopsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("phylip"))
+            return PhylipCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("psmc"))
+            return PsmcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("selscan"))
+            return SelscanOriginal.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("tassel"))
+            return TasselCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("treemix"))
+            return TreeMixCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("tskibd"))
+            return TskibdCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("hornet-remap"))
+            return HornetRemapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1496,6 +1526,21 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar vistoseg --help
               java -jar omicsmatic-<version>.jar macs-iq-view --help
               java -jar omicsmatic-<version>.jar pascal --help
+              java -jar omicsmatic-<version>.jar gpu-coloc --help
+              java -jar omicsmatic-<version>.jar mr-link-2 --help
+              java -jar omicsmatic-<version>.jar mrlocus --help
+              java -jar omicsmatic-<version>.jar megaprs --help
+              java -jar omicsmatic-<version>.jar hornet --help
+              java -jar omicsmatic-<version>.jar xpclr --help
+              java -jar omicsmatic-<version>.jar ape --help
+              java -jar omicsmatic-<version>.jar bedops --help
+              java -jar omicsmatic-<version>.jar phylip --help
+              java -jar omicsmatic-<version>.jar psmc --help
+              java -jar omicsmatic-<version>.jar selscan --help
+              java -jar omicsmatic-<version>.jar tassel --help
+              java -jar omicsmatic-<version>.jar treemix --help
+              java -jar omicsmatic-<version>.jar tskibd --help
+              java -jar omicsmatic-<version>.jar hornet-remap --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help

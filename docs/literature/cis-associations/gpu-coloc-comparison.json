@@ -1,0 +1,32 @@
+{
+  "source": "tools/literature/cis_associations/gpu-coloc.json",
+  "example": "Chromosome X HDL and eQTL test tables",
+  "reference": "coloc_bf_bf_torch plus trim, CPU",
+  "java": "native double precision, one signal block per side",
+  "relative_to": "provided public example only",
+  "settings": {
+    "p1": 0.0001,
+    "p2": 0.0001,
+    "p12": 5e-06,
+    "overlap": 0.5,
+    "strict_h4_above": 0.9
+  },
+  "torch": "2.6.0+cpu",
+  "pandas": "2.2.3",
+  "numpy": "2.2.3",
+  "device": "cpu",
+  "signal_counts": [
+    26,
+    1
+  ],
+  "block_variants": [
+    3079,
+    12791
+  ],
+  "pairs": 26,
+  "passed_overlap": 9,
+  "finite_comparisons": 9,
+  "undefined_upstream": [],
+  "max_absolute_error_h3_h4": 1.609643547340056e-06,
+  "java_h4_above_0_9": 2
+}

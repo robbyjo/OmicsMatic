@@ -1,0 +1,16 @@
+Hornet remapping workflow attribution
+
+The Fraser Lab's Hornet project builds on WASP by the Pritchard and
+McVicker groups. Source revision e642ac0ee9ed6625ce415305b9ced4d686403c79:
+https://github.com/TheFraserLab/Hornet
+Original files: mapping/find_intersecting_snps.py and mapping/filter_remapped_reads.py.
+The original repository license is Apache License 2.0. The complete text is
+included in this directory as Hornet-Apache-2.0.txt.
+
+OmicsMatic implements modified Java versions of the original read selection,
+allele FASTQ emission and alignment-count filter. Differences include explicit
+study profiles, streaming grouped remap counts, selectable single-end indexing,
+transactional BAM output and warning reports. Study-specific options were
+checked against the deposited analysis workflows, including the edited files
+in the Gokhman Lab human skeleton pipeline (4d62ffc49a9c7498c0acb990511ad9c970744925).
+The original Hornet-alleles component retains its separate notice.

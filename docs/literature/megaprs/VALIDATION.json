@@ -1,0 +1,61 @@
+{
+  "scope": "Synthetic human autosomes only. No TPMI data, model selection, held-out individual scores, or h2gene estimates.",
+  "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12675292/",
+  "method": "https://doi.org/10.1038/s41467-021-24485-y",
+  "executable": "https://raw.githubusercontent.com/dougspeed/LDAK/78573c112d47e1a5e93fa1aa9764cebcf1ad74a4/ldak7.01.linux",
+  "executable_bytes": 35337448,
+  "upstream_banner": "Version 6",
+  "executable_git_blob": "61955d94096f679aaecb49ff14662b6ccb07e3cc",
+  "comparator": "Original LDAK executable on mixed-allele summaries vs Java-harmonized summaries. Exact printed fields, equal parameters and architecture, equal probabilities after negating Z, every nonzero Mega effect negated.",
+  "warning": "Fixture inflation is high. These synthetic data are designed for software checks only. Upstream .imputed flags do not agree with complete input and that auxiliary file is excluded.",
+  "results": {
+    "source": "R037 synthetic verification only",
+    "samples": 512,
+    "snps": 1000,
+    "reverse_coded": 143,
+    "model_grids": {
+      "mega": {
+        "comparisons_per_matrix": 45000,
+        "absolute_difference": 0,
+        "architecture": [
+          "Heritability 0.2000",
+          "Power -0.7500",
+          "Inflation 7.5353"
+        ],
+        "sha256": {
+          "results.tsv": "bc432950f16a341650164f0516bb253d68a3ec495cf0eed227d5fc59267b65c4",
+          "probabilities.tsv": "9b74283b19115ad6f33d67b9cb603af7d6eb0e81dcbdb3195a7cd7eb21a81056",
+          "parameters.tsv": "3b1f9f872bf6067f5b66f43eebe56808c0410f38117d81ec8ef5fbf1452106ac"
+        }
+      },
+      "bayesr": {
+        "comparisons_per_matrix": 35000,
+        "absolute_difference": 0,
+        "architecture": [
+          "Heritability 0.2000",
+          "Power -0.7500",
+          "Inflation 7.5353"
+        ],
+        "sha256": {
+          "results.tsv": "5e2065343b6c306759b2e643e313b94bdb3dc7ed85b60cd9d4dd414aafc10605",
+          "probabilities.tsv": "b5dc5694ed599cec79e8b2a9d70b50e7e18393549a2476020a4af06bdfd1fff6",
+          "parameters.tsv": "466c7b8161e4c578f2e49185b491445bab36447d2b22cac7824edc3397bb0ea9"
+        }
+      }
+    },
+    "negated_nonzero_effects": 45000,
+    "missing_runtime": 3,
+    "allele_mismatch": 2,
+    "wrong_runtime": 2,
+    "binary_sha256": "c40268ad5e24d4de6ba64876e22411181f894e45637aad2f7ed89babcef7cbec",
+    "input_sha256": {
+      "panel.bed": "a4c8048fbba928875906ee121c5d74a114696fb7d2a9db1c1df95cbecee50dc2",
+      "panel.bim": "0334d68fe652967560605b7f08c7c915e3051c9edcf3fe505ab55dd601a137e0",
+      "panel.fam": "c3c5a8bc8b9723b5e29dc24b863d30377d373a6ba36e97c24248b7b4475894dc",
+      "summary.tsv": "3b294fba99da9ab0273bc601973c8b9700854b52de34a60da2d2fa8c0305b83c"
+    },
+    "script_sha256": "657bdce940e62ad41d348b30bc5ae10cec7f39ca56e23a5bee358c4c352004b2",
+    "python": "3.12.3",
+    "jvm": "openjdk version \"21.0.13.1\" 2026-11-17"
+  }
+}
