@@ -24,6 +24,12 @@ final class StudyStatsCli {
               unrelated --roster TSV (--degree N | --threshold X) [--max-states 1000000]
                 Exact maximum unrelated set. Roster header id. Pair columns id1,id2 and either degree (<=N)
                 or relatedness (>X). Unlisted pairs count as unrelated. Include isolated samples in the roster.
+              he | greml-ldms | mph-original --outcome COL [--adjust COL[,COL...]] --grms TSV
+                Trait table needs id. Supply disjoint, precomputed MPH GRM strata in name,prefix order.
+                he uses one zero-start MINQUE step. greml-ldms fits joint unconstrained REML in Java.
+                mph-original additionally requires --binary FILE --release 0.53.2|0.54.0 on Linux x86-64.
+                Optional --start 0.5 --iterations 20 --tolerance 0.01 --vectors 100 --seed 42 --threads 1
+                --timeout-seconds 3600. Keep original output private. See docs/trait-models.md.
               regions --polygons TSV [--scale X]
                 Cells with image, cell, x, y. Vertices with image, region, x, y. Scale vertices to cell units.
               nb-counts --reference LABEL [--adjust COL]
@@ -70,6 +76,8 @@ final class StudyStatsCli {
                 case "ranknorm" -> "values by offset ties";
                 case "sumz" -> "p weight sample-size by log-input";
                 case "pcor" -> "values method by";
+                case "he", "greml-ldms" -> "grms outcome adjust";
+                case "mph-original" -> "grms outcome adjust binary release start iterations tolerance vectors seed threads timeout-seconds";
                 case "regions" -> "polygons scale";
                 case "nb-counts" -> "reference adjust";
                 case "vqtl" -> "outcome genotype adjust by id";
@@ -97,6 +105,8 @@ final class StudyStatsCli {
                 if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
                 else if (op.equals("eigenmt")) StudyEigenMt.run(pin.path(),dir,opts,manifest);
                 else if (op.equals("unrelated")) StudyUnrelated.run(pin.path(),dir,opts,manifest,warnings);
+                else if (Set.of("he","greml-ldms","mph-original").contains(op))
+                    StudyHeritability.run(op,pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("regions")) StudyRegions.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("nb-counts")) StudyRegionCounts.run(pin.path(),dir,opts,manifest);
                 else if (op.equals("mr-pca")) StudyMrPca.run(pin.path(),dir,opts,manifest,warnings);

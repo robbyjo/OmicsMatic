@@ -587,6 +587,12 @@ public final class JLinAlgCli {
             return CellposeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("freebayes"))
             return FreeBayesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("genabel"))
+            return GenabelOriginal.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("haploview"))
+            return HaploviewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("david"))
+            return DavidCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1376,6 +1382,9 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar ampliconclassifier --help
               java -jar omicsmatic-<version>.jar cellpose --help
               java -jar omicsmatic-<version>.jar freebayes --help
+              java -jar omicsmatic-<version>.jar genabel --help
+              java -jar omicsmatic-<version>.jar haploview --help
+              java -jar omicsmatic-<version>.jar david --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help

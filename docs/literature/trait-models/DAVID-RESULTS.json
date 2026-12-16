@@ -1,0 +1,616 @@
+{
+  "scope": "Selected human study counts and published chart fields. No historical server replay.",
+  "public_jar_sha256": "145e9fb42df5052abe75c16055cc69c91cd870eb7375c0aeb8a20156d6d7c0ea",
+  "additional_builds_agree": true,
+  "article_anchors": {
+    "P098": {
+      "doi": "10.1038/s41588-026-02745-1",
+      "pmcid": "PMC13649585",
+      "article_xml_sha256": "49f9874fb22a1e420c6cfbf330d7623514fe91d1d983d9dcc8940967836b7214",
+      "paragraph_text_sha256": "94ca88a94557e0045fa60b449aabf43e5bb1aa963eccb6ca63a56020ce1f7df2"
+    },
+    "P103": {
+      "doi": "10.1038/s41588-025-02400-1",
+      "pmcid": "PMC12695638",
+      "article_xml_sha256": "5995c0b15ea643adfbc7123beb9a9017aca518e4052c92088a5b5ae26e7781be",
+      "paragraph_text_sha256": "a50368fc8e09d8f3645332ce9397d5a768dc667b2e15da631aa78eeb2e20e45e"
+    },
+    "R020": {
+      "doi": "10.1038/s41586-024-08172-8",
+      "pmcid": "PMC11578878",
+      "article_xml_sha256": "15e428fe73b480114e6fda35a902b726bd2ecdd14fdddc062618e434b23e5453",
+      "paragraph_text_sha256": "f8dc2a03f2cbdd26e5c14b8f7462f042cb611f439bad8d499318dccbd25f7b8d"
+    }
+  },
+  "inputs_sha256": {
+    "P098/supp.xlsx": "7870835088d62e7d892d8915eb975b8e3c646c932dc3bee0d2406218162f5870",
+    "P098/paper.pdf": "d6a8648f5cea0de38a8c5c1b994187bc6b7966aa97498106ccaaff8ebf0ce96d",
+    "P103/41588_2025_2400_MOESM3_ESM.xlsx": "b96a8377080ee66d777120e2bebe794d0c2773c9c77eb9cad016a7b1674473d1",
+    "P103/PMC12695638.1.pdf": "3fd53007679a892f0db657f82d0dd89f87b70a1bdd47684f5ffe6bfd8178a70c",
+    "P098-ANNOTATION": {
+      "NIH-retired-knowledgebase.html": "570503e02d4397bcaaf9a5643468079a88bd144ae740003c98be3578f13e64a9",
+      "QuickGO-GO0140694-history.json": "0b5e9537b65b1a2a70b01d975c57f03e502f208af0c799329a93f69e4aaa2050",
+      "OLS-GO0140694.json": "38920e61299b7145ce600d235313642f84ec9420a36c7bec98685cd570e33f73"
+    },
+    "NATIVE-HUMAN": {
+      "annotations.tsv.gz": "962d776233f71a3bbd5ba914ed2e89011422fd6b2203b38367f4aeec39d213a0",
+      "background.txt": "917fb01a14f35acfca7262cba5463f2a179a6b49508bc4f6f0236b7e42c4acb5",
+      "genes.txt": "38e755b1a5d25973b38c1f7d79217b61bd46affee3e24b615db2e8b82a79a29d",
+      "mapping.tsv": "2ce1f2f9b0012b2c12f2f35e9655fb94511b8016895b0d0b912ef9fdc4468623",
+      "reference.json": "ddb8b24c76ddc0b986ece404ba4aee8a058dc1f8c20081a20869b6108887e107"
+    },
+    "ORIGINAL": {
+      "functionalAnnotationChartReport1.tab": "5c51bf48b194160398cf8bb8a241eb6c641a427a2d5f964f1ae44a2e005e1ee6",
+      "functionalAnnotationChartReport2.tab": "d0ce90c1126a82e87e65d108d26afcda0931004214f53651f42dc256388b0d70",
+      "termClusterReport1.tab": "a2ba7b06fad493ef40a568e817550fa1673693224b1195779f7b829a2d02de7a",
+      "termClusterReport2.tab": "e2aaafb38db0badc6eac4ab82adad399b6a54b22d9e373bca45313b0307e88b6",
+      "DAVID_clustering_example.doc": "5874b6342b5d4c22e55e24c92e75fcf40fb40bd65a90c678f9ed7a6805f94329"
+    },
+    "org.Hs.eg.sqlite": "bbdf1a4d9181ac0873d8993b6c25742d6658eaa6c14a10b2df1a19dfba1f3dba",
+    "P098_source_symbols": "a76b87fe20ec2d99c3df32ad0f7834c3ccb083d73da3fc22bb81d8b87ca24e8d"
+  },
+  "runtime": {
+    "client": "RDAVIDWebService 1.28.0",
+    "r": "4.0.5",
+    "figure_reader": "PyMuPDF 1.26.7",
+    "python": "3.12"
+  },
+  "integer_comparisons": {
+    "relative_tolerance": 1e-08,
+    "absolute_floor": 1e-300,
+    "tested_probabilities": 6135,
+    "study_rows": 2045,
+    "P098_and_P103": {
+      "P098": {
+        "rows": 362,
+        "max_absolute_error": {
+          "ease_p": 1.942890293094024e-16,
+          "fisher_p": 1.6653345369377348e-16,
+          "jackknife_mass_p": 1.3877787807814457e-16
+        }
+      },
+      "P103/ddg2p": {
+        "rows": 976,
+        "max_absolute_error": {
+          "ease_p": 2.914335439641036e-16,
+          "fisher_p": 3.608224830031759e-16,
+          "jackknife_mass_p": 1.249000902703301e-16
+        }
+      },
+      "P103/dnw": {
+        "rows": 433,
+        "max_absolute_error": {
+          "ease_p": 2.3592239273284576e-16,
+          "fisher_p": 1.1102230246251565e-16,
+          "jackknife_mass_p": 6.938893903907228e-17
+        }
+      },
+      "P103/denovo_novel": {
+        "rows": 157,
+        "max_absolute_error": {
+          "ease_p": 4.163336342344337e-16,
+          "fisher_p": 1.3877787807814457e-16,
+          "jackknife_mass_p": 8.326672684688674e-17
+        }
+      },
+      "P103/no-trios_novel": {
+        "rows": 112,
+        "max_absolute_error": {
+          "ease_p": 1.8041124150158794e-16,
+          "fisher_p": 2.498001805406602e-16,
+          "jackknife_mass_p": 6.938893903907228e-17
+        }
+      }
+    },
+    "R020": {
+      "rows": 5,
+      "max_absolute_error": {
+        "ease_p": 1.6940658945086007e-21,
+        "fisher_p": 7.940933880509066e-22,
+        "jackknife_mass_p": 2.0117032497289633e-21
+      }
+    }
+  },
+  "P098": {
+    "signature_symbols": 666,
+    "term_statistics": {
+      "occurrences": 370,
+      "unique_terms": 362,
+      "cluster_count": 53,
+      "percentage_max_absolute_difference": 9.947598300641403e-14,
+      "fold_max_absolute_difference": 1.0125233984581428e-13,
+      "base_r_exact_ease_log10_ratio_tolerance": 1e-07,
+      "base_r_exact_ease_agree": 183,
+      "base_r_single_mass_agree": 21,
+      "base_r_exact_ease_max_absolute_log10_ratio": 0.2199173705810264,
+      "base_r_exact_ease_max_absolute_difference": 0.00018525823163659944,
+      "bonferroni_sidak_inferred_tests": 5855,
+      "bonferroni_sidak_max_absolute_difference": 3.24274171830465e-13,
+      "full_tested_bh_family_available": false
+    },
+    "deposited_scores": {
+      "tolerance": 1e-10,
+      "agree_all": 49,
+      "agree_first_ten": 6,
+      "disagreements": [
+        {
+          "rank": 1,
+          "terms": 9,
+          "source_score": 28.092367373874175,
+          "from_all_published_term_p": 25.730485563504025,
+          "absolute_difference": 2.36188181037015
+        },
+        {
+          "rank": 6,
+          "terms": 24,
+          "source_score": 10.298328070428253,
+          "from_all_published_term_p": 10.594584273672933,
+          "absolute_difference": 0.2962562032446794
+        },
+        {
+          "rank": 8,
+          "terms": 2,
+          "source_score": 9.554564817176523,
+          "from_all_published_term_p": 10.569099083416802,
+          "absolute_difference": 1.014534266240279
+        },
+        {
+          "rank": 10,
+          "terms": 6,
+          "source_score": 7.963335370996272,
+          "from_all_published_term_p": 8.789692939016032,
+          "absolute_difference": 0.8263575680197599
+        }
+      ]
+    },
+    "figure2j_max_absolute_difference": 0.0009122546194717529,
+    "reader": {
+      "historical_saved_report": "P098 Supplementary Table 6; paper reports DAVID 6.8; exact annotation release unresolved",
+      "offline_client": "RDAVIDWebService 1.28.0",
+      "groups": 53,
+      "term_occurrences": 370,
+      "original_text_cells_exact": 1110,
+      "numeric_elementwise_tolerance_relative": 2e-14,
+      "numeric_cells_checked": 3700,
+      "largest_absolute_numeric_difference_by_field": {
+        "Count": 0.0,
+        "%": 0.0,
+        "PValue": 0.0,
+        "List Total": 0.0,
+        "Pop Hits": 0.0,
+        "Pop Total": 0.0,
+        "Fold Enrichment": 0.0,
+        "Bonferroni": 1.3877787807814457e-17,
+        "Benjamini": 0.0,
+        "FDR": 0.0
+      },
+      "max_reported_score_difference": 4.618527782440651e-14,
+      "direct_adapter_byte_identity": {
+        "clusters.tsv": true,
+        "clustermembers.tsv": true
+      }
+    },
+    "rescore": {
+      "supplied_margin_occurrences": 370,
+      "unique_chart_terms": 362,
+      "source_cluster_memberships_preserved": 370,
+      "groups_scored": 53,
+      "numeric_differences": {
+        "ease_p": 1.53810230915252e-14,
+        "fisher_p": 1.451312837162721e-14,
+        "jackknife_mass_p": 1.653821605138919e-14,
+        "fold_enrichment": 9.592326932761353e-14,
+        "percent": 9.947598300641403e-14,
+        "native_vs_historical_ease_log10": 0.2199173705810132
+      },
+      "independent_exact_group_score_max_absolute_difference": 7.105427357601002e-15,
+      "original_ease_matches_at_log10_tolerance_1e_7": 183,
+      "comparison_basis": "Base R full reduced upper tail and boundary probability; source-assigned groups.",
+      "adjustments_unavailable_for_partial_family": [
+        "benjamini",
+        "bonferroni_sidak"
+      ]
+    },
+    "annotation_history": {
+      "study": "P098",
+      "paper_reported_version": "6.8",
+      "term": "GO:0140694~non-membrane-bounded organelle assembly",
+      "table_6_row": 530,
+      "cluster": 53,
+      "retired_6_8_go_source_month": "2016-04",
+      "retired_6_8_david_update_month": "2016-05",
+      "go_ontology_creation_time": "2021-08-09T15:30:06Z",
+      "quickgo_first_added_term": "2021-08-13",
+      "finding": "The released table contains an identifier created after the documented retired 6.8 Gene Ontology snapshot. The exact annotation release and any later processing of the table remain unknown.",
+      "sources": {
+        "NIH-retired-knowledgebase.html": {
+          "url": "https://davidbioinformatics.nih.gov/documentation/tools/kbUpdate.html",
+          "bytes": 36636,
+          "sha256": "570503e02d4397bcaaf9a5643468079a88bd144ae740003c98be3578f13e64a9"
+        },
+        "QuickGO-GO0140694-history.json": {
+          "url": "https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO%3A0140694/history",
+          "bytes": 2146,
+          "sha256": "0b5e9537b65b1a2a70b01d975c57f03e502f208af0c799329a93f69e4aaa2050"
+        },
+        "OLS-GO0140694.json": {
+          "url": "https://www.ebi.ac.uk/ols4/api/ontologies/go/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FGO_0140694",
+          "bytes": 3789,
+          "sha256": "38920e61299b7145ce600d235313642f84ec9420a36c7bec98685cd570e33f73"
+        }
+      }
+    },
+    "deposited_ease_agreement": {
+      "occurrences": 370,
+      "terms": 362,
+      "agreement_by_occurrence": 183,
+      "agreement_by_unique_term": 179
+    }
+  },
+  "contemporary_P098_control": {
+    "tested_terms": 2619,
+    "category_annotated_background": 18842,
+    "category_annotated_query": 561,
+    "verified_gene_memberships": 5850,
+    "statistic_absolute_errors": {
+      "ease_p": 1.0130785099704553e-15,
+      "jackknife_mass_p": 1.1102230246251565e-15,
+      "fisher_p": 1.2490009027033011e-15,
+      "percent": 0.0,
+      "fold_enrichment": 0.0,
+      "benjamini": 1.4432899320127035e-15,
+      "bonferroni_sidak": 1.1102230246251565e-15
+    },
+    "cluster_chart_terms": 62,
+    "unique_kappa_comparisons": 1891,
+    "passing_kappa_edges": 8,
+    "groups": 1,
+    "group_membership_rows": 3,
+    "archived_historical_run": false,
+    "scope": "Contemporary reference sensitivity with exact P098 submitted symbols; original 6.8 mappings and clustering are unavailable."
+  },
+  "P103": {
+    "mapped_groups": {
+      "ddg2p": {
+        "scored_rows_by_category": {
+          "GOTERM_BP_4": 936,
+          "GOTERM_MF_2": 40
+        },
+        "population_totals_by_category": {
+          "GOTERM_BP_4": [
+            19068
+          ],
+          "GOTERM_MF_2": [
+            19124
+          ]
+        },
+        "unique_term_members": 2226,
+        "mapped_total": 2230
+      },
+      "dnw": {
+        "scored_rows_by_category": {
+          "GOTERM_BP_4": 409,
+          "GOTERM_MF_2": 24
+        },
+        "population_totals_by_category": {
+          "GOTERM_BP_4": [
+            19068
+          ],
+          "GOTERM_MF_2": [
+            19124
+          ]
+        },
+        "unique_term_members": 279,
+        "mapped_total": 280
+      },
+      "denovo_novel": {
+        "scored_rows_by_category": {
+          "GOTERM_BP_4": 135,
+          "GOTERM_MF_2": 22
+        },
+        "population_totals_by_category": {
+          "GOTERM_BP_4": [
+            19068
+          ],
+          "GOTERM_MF_2": [
+            19124
+          ]
+        },
+        "unique_term_members": 123,
+        "mapped_total": 124
+      },
+      "no-trios_novel": {
+        "scored_rows_by_category": {
+          "GOTERM_BP_4": 95,
+          "GOTERM_MF_2": 17
+        },
+        "population_totals_by_category": {
+          "GOTERM_BP_4": [
+            19068
+          ],
+          "GOTERM_MF_2": [
+            19124
+          ]
+        },
+        "unique_term_members": 202,
+        "mapped_total": 203
+      }
+    },
+    "source_rows": 1055,
+    "reported": 1678,
+    "unscored": 2542,
+    "terms_by_minimum_count": {
+      "223": {
+        "GOTERM_BP_4": 49,
+        "GOTERM_MF_2": 9
+      },
+      "224": {
+        "GOTERM_BP_4": 49,
+        "GOTERM_MF_2": 9
+      }
+    },
+    "original_reader": {
+      "original_fields": 21814
+    },
+    "native": {
+      "reference_fisher": 1678,
+      "reference_ease": 1678,
+      "reference_mass": 1678,
+      "reference_fold": 1678,
+      "deposited_fold_matches": 1678,
+      "deposited_raw_matches_upper_tail": 1144,
+      "deposited_raw_matches_mass": 114,
+      "deposited_raw_matches_neither": 420,
+      "deposited_bh_matches_reconstruction_abs1e-9": 819
+    },
+    "figure6d": [
+      {
+        "category": "BP",
+        "group": "ddg2p",
+        "terms": 49,
+        "unscored_with_zero_count": 0,
+        "figure_value": 1.830651477597613,
+        "log10_ratio_of_mean_term_frequencies": 0.23361570535966747
+      },
+      {
+        "category": "BP",
+        "group": "dnw",
+        "terms": 49,
+        "unscored_with_zero_count": 3,
+        "figure_value": 2.1814414301105503,
+        "log10_ratio_of_mean_term_frequencies": 0.3216910173459278
+      },
+      {
+        "category": "BP",
+        "group": "denovo_novel",
+        "terms": 49,
+        "unscored_with_zero_count": 10,
+        "figure_value": 1.6312609044318314,
+        "log10_ratio_of_mean_term_frequencies": 0.25288741719010616
+      },
+      {
+        "category": "BP",
+        "group": "no-trios_novel",
+        "terms": 49,
+        "unscored_with_zero_count": 18,
+        "figure_value": 1.0087027565572113,
+        "log10_ratio_of_mean_term_frequencies": 0.11490918044289926
+      },
+      {
+        "category": "MF",
+        "group": "ddg2p",
+        "terms": 9,
+        "unscored_with_zero_count": 0,
+        "figure_value": 1.2977070354341738,
+        "log10_ratio_of_mean_term_frequencies": 0.11701069583581161
+      },
+      {
+        "category": "MF",
+        "group": "dnw",
+        "terms": 9,
+        "unscored_with_zero_count": 0,
+        "figure_value": 1.7386543235991005,
+        "log10_ratio_of_mean_term_frequencies": 0.22119881988413284
+      },
+      {
+        "category": "MF",
+        "group": "denovo_novel",
+        "terms": 9,
+        "unscored_with_zero_count": 1,
+        "figure_value": 1.6435242811845312,
+        "log10_ratio_of_mean_term_frequencies": 0.22474782909048277
+      },
+      {
+        "category": "MF",
+        "group": "no-trios_novel",
+        "terms": 9,
+        "unscored_with_zero_count": 1,
+        "figure_value": 1.3361613177672922,
+        "log10_ratio_of_mean_term_frequencies": 0.1551840438669163
+      }
+    ]
+  },
+  "R020": {
+    "source": "https://raw.githubusercontent.com/theislab/neural_organoid_atlas/2d4d16c7cfd0c900d64f5a3f56496d2e2c25c5f8/Fig3_DE_to_primary/single_cell_cortical_DE_to_primary.ipynb",
+    "notebook_sha256": "aea8d558ce96aa3631d9a6ac13164f819da6e4777fd3c568e29767ad2ae75a69",
+    "cell_index": 271,
+    "inferred_mapped_total": 121,
+    "displayed_statistics_verified": 15,
+    "complete_gene_lists": false,
+    "full_enrichment_rerun": false
+  },
+  "examples": {
+    "archives": {
+      "functionalAnnotationChartReport1.tab": {
+        "source_sha256": "5c51bf48b194160398cf8bb8a241eb6c641a427a2d5f964f1ae44a2e005e1ee6",
+        "positive_term_rows": 149,
+        "distinct_terms": 149,
+        "groups": 0,
+        "mapped_ids": 155,
+        "package_exact_fisher_ease_mass_checks": 447,
+        "historical_ease_matching_upper_tail_within_1e_7_log10": 149,
+        "historical_ease_matching_mass_within_1e_7_log10": 0,
+        "maximum_historical_ease_log10_difference": 1.766169210881685e-08,
+        "historical_scores_matching_geometric_mean_of_displayed_p": 0
+      },
+      "termClusterReport1.tab": {
+        "source_sha256": "a2ba7b06fad493ef40a568e817550fa1673693224b1195779f7b829a2d02de7a",
+        "positive_term_rows": 457,
+        "distinct_terms": 407,
+        "groups": 28,
+        "mapped_ids": 155,
+        "package_exact_fisher_ease_mass_checks": 1371,
+        "historical_ease_matching_upper_tail_within_1e_7_log10": 453,
+        "historical_ease_matching_mass_within_1e_7_log10": 0,
+        "maximum_historical_ease_log10_difference": 5.575412294545057e-05,
+        "historical_scores_matching_geometric_mean_of_displayed_p": 28
+      },
+      "functionalAnnotationChartReport2.tab": {
+        "source_sha256": "d0ce90c1126a82e87e65d108d26afcda0931004214f53651f42dc256388b0d70",
+        "positive_term_rows": 606,
+        "distinct_terms": 606,
+        "groups": 0,
+        "mapped_ids": 379,
+        "package_exact_fisher_ease_mass_checks": 1818,
+        "historical_ease_matching_upper_tail_within_1e_7_log10": 344,
+        "historical_ease_matching_mass_within_1e_7_log10": 0,
+        "maximum_historical_ease_log10_difference": 0.013568070737246307,
+        "historical_scores_matching_geometric_mean_of_displayed_p": 0
+      },
+      "termClusterReport2.tab": {
+        "source_sha256": "e2aaafb38db0badc6eac4ab82adad399b6a54b22d9e373bca45313b0307e88b6",
+        "positive_term_rows": 989,
+        "distinct_terms": 882,
+        "groups": 61,
+        "mapped_ids": 379,
+        "package_exact_fisher_ease_mass_checks": 2967,
+        "historical_ease_matching_upper_tail_within_1e_7_log10": 526,
+        "historical_ease_matching_mass_within_1e_7_log10": 0,
+        "maximum_historical_ease_log10_difference": 0.01663084587818381,
+        "historical_scores_matching_geometric_mean_of_displayed_p": 61
+      }
+    },
+    "fuzzy_worked_example": {
+      "source_sha256": "5874b6342b5d4c22e55e24c92e75fcf40fb40bd65a90c678f9ed7a6805f94329",
+      "entities": 8,
+      "features": 15,
+      "positive_kappa_edges": 12,
+      "groups": [
+        "abcd",
+        "defg"
+      ],
+      "group_membership_rows": 8,
+      "shared_entity": "d",
+      "unassigned_entity": "h",
+      "bridge_edges": 6,
+      "bridge_kappa": 0.34782608695652173,
+      "published_kappa": 0.35,
+      "exact_groups": [
+        "abc",
+        "efg"
+      ]
+    }
+  },
+  "reader_examples": [
+    {
+      "operation": "chart",
+      "reference": "functionalAnnotationChartReport1.tab",
+      "source_sha256": "5c51bf48b194160398cf8bb8a241eb6c641a427a2d5f964f1ae44a2e005e1ee6",
+      "direct_s4_values_match_packaged": true,
+      "products": {
+        "chart": {
+          "rows": 149,
+          "fields": 1937,
+          "maximum_relative_error": 4.294243483134673e-15
+        }
+      }
+    },
+    {
+      "operation": "clusters",
+      "reference": "termClusterReport1.tab",
+      "source_sha256": "a2ba7b06fad493ef40a568e817550fa1673693224b1195779f7b829a2d02de7a",
+      "direct_s4_values_match_packaged": true,
+      "products": {
+        "clusters": {
+          "rows": 28,
+          "fields": 84,
+          "maximum_relative_error": 3.4205763357584274e-15
+        },
+        "members": {
+          "rows": 457,
+          "fields": 6398,
+          "maximum_relative_error": 4.632357593764687e-15
+        }
+      }
+    },
+    {
+      "operation": "chart",
+      "reference": "functionalAnnotationChartReport2.tab",
+      "source_sha256": "d0ce90c1126a82e87e65d108d26afcda0931004214f53651f42dc256388b0d70",
+      "direct_s4_values_match_packaged": true,
+      "products": {
+        "chart": {
+          "rows": 606,
+          "fields": 7878,
+          "maximum_relative_error": 4.553811194220333e-15
+        }
+      }
+    },
+    {
+      "operation": "clusters",
+      "reference": "termClusterReport2.tab",
+      "source_sha256": "e2aaafb38db0badc6eac4ab82adad399b6a54b22d9e373bca45313b0307e88b6",
+      "direct_s4_values_match_packaged": true,
+      "products": {
+        "clusters": {
+          "rows": 61,
+          "fields": 183,
+          "maximum_relative_error": 4.086860958367324e-15
+        },
+        "members": {
+          "rows": 989,
+          "fields": 13846,
+          "maximum_relative_error": 4.83059589228317e-15
+        }
+      }
+    }
+  ],
+  "reader_diagnostics": {
+    "empty-chart": {
+      "exit_code": 0,
+      "status": "completed-with-warnings"
+    },
+    "empty-clusters": {
+      "exit_code": 0,
+      "status": "completed-with-warnings"
+    },
+    "bad-chart": {
+      "exit_code": 2,
+      "status": "failed"
+    },
+    "bad-clusters": {
+      "exit_code": 2,
+      "status": "failed"
+    },
+    "missing-chart": {
+      "exit_code": 3,
+      "status": "skipped"
+    },
+    "restored_terminal_separator": {
+      "exit_code": 0,
+      "status": "completed-with-warnings",
+      "all_members_unchanged": true
+    },
+    "original_numeric_coercion": {
+      "exit_code": 0,
+      "status": "completed-with-warnings",
+      "PValue": "NA"
+    }
+  },
+  "runtime_check": {
+    "jar_sha256": "145e9fb42df5052abe75c16055cc69c91cd870eb7375c0aeb8a20156d6d7c0ea",
+    "missing_rscript_exit": 3,
+    "chart_created": false,
+    "historical_service_invoked": false
+  }
+}
