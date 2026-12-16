@@ -19,8 +19,44 @@ public final class LdscToolsCli {
     public static int run(String[] args,PrintStream output,PrintStream error) {
         Path owned=null;
         try {
+            if (args.length > 0) {
+                String operation = args[0];
+                Set<String> options = switch (operation) {
+                    case "h2-original", "rg-original" -> LdscOriginal.OPTIONS;
+                    case "effective-traits" -> LdscEffectiveTraits.OPTIONS;
+                    case "wgs-ld-scores" -> LdscWgsScores.OPTIONS;
+                    case "h2-contrast" -> LdscStudyStatistics.CONTRAST;
+                    case "intercept-adjust" -> LdscStudyStatistics.INTERCEPT;
+                    default -> null;
+                };
+                if (options != null) {
+                    if (Arrays.asList(args).contains("--help") || Arrays.asList(args).contains("-h")) {
+                        output.print(LdscStudyStatistics.HELP);
+                        output.print(LdscEffectiveTraits.HELP);
+                        output.print(LdscWgsScores.HELP);
+                        output.print(LdscOriginal.HELP);
+                        return 0;
+                    }
+                    var values = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), options);
+                    return VariantScoreAnalysis.execute("ldsc-tools", operation, values, output, error,
+                            (dir, manifest, warnings) -> {
+                        switch (operation) {
+                            case "h2-original", "rg-original" -> LdscOriginal.run(operation, values, dir, manifest, warnings);
+                            case "wgs-ld-scores" -> LdscWgsScores.run(values, dir, manifest, warnings);
+                            case "effective-traits" -> LdscEffectiveTraits.run(values, dir, manifest, warnings);
+                            case "h2-contrast" -> LdscStudyStatistics.contrast(values, dir, manifest, warnings);
+                            case "intercept-adjust" -> LdscStudyStatistics.intercept(values, dir, manifest, warnings);
+                            default -> throw new IllegalStateException(operation);
+                        }
+                    });
+                }
+            }
             if(args.length>0&&args[0].equals("rg"))return LdscRgCli.run(Arrays.copyOfRange(args,1,args.length),output,error);
             if(args.length==0||args.length==1&&args[0].equals("--help")||args.length==2&&args[0].equals("h2")&&args[1].equals("--help")) {
+                output.print(LdscStudyStatistics.HELP);
+                output.print(LdscEffectiveTraits.HELP);
+                output.print(LdscWgsScores.HELP);
+                output.print(LdscOriginal.HELP);
                 output.println("ldsc-tools rg --request UTF8_JSON\n  Native prepared two-trait Hsq/Gencov/RG with explicit allele alignment, three intercept choices and correlation-reportability policy. Use rg --help.\n");
                 output.println("ldsc-tools h2 --request UTF8_JSON\nRequired request: schema_version=1,input (UTF-8 literal TSV),out NEW,reference_variants (positive finite M),n_blocks (2..10000),intercept (JSON number or string free),two_step (positive JSON number or null),data_provenance,row_order_declaration. Declare both intercept and two_step explicitly; a fixed intercept and two-step are mutually exclusive.\nInput header: variant<TAB>chi_square<TAB>ld_score<TAB>weight_ld_score<TAB>n. Unique literal variant IDs; complete finite rows; chi-square>=0,N>0. Signed LD estimates are retained as regressors. Only weighting floors LD/weight-LD below1, following the selected original method. Paths resolve against the request.\nWhole-input refusal limits: 64MiB,2million rows; no population truncation. Two-step intercept rows must support every declared delete fit. Outputs preserve exact request/input, estimates/NA diagnostics, complete block deletes/covariance, row weights/cutoff membership, weight-update trace, warnings and checksummed completion.\n"+SCOPE+"\n"+ACTION);output.flush();return output.checkError()?2:0;
             }

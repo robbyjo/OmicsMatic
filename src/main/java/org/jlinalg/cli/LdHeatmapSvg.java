@@ -5,6 +5,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Base64;
+import java.io.ByteArrayOutputStream;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
 import java.util.Locale;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamException;
@@ -52,6 +57,11 @@ final class LdHeatmapSvg {
         x.writeCharacters(label); x.writeEndElement();
     }
     static void write(Path path,LdHeatmapData data,String measure,boolean flip,String[] palette) throws Exception {
+        write(path, data, measure, flip, palette, List.of(), false);
+    }
+
+    static void write(Path path,LdHeatmapData data,String measure,boolean flip,String[] palette,
+                      List<int[]> blocks,boolean compact) throws Exception {
         int n=data.markers.size();
         int height=flip ? 570 : 735;
         String label=measure.equals("r2") ? "r²" : "|D′|";
@@ -73,12 +83,36 @@ final class LdHeatmapSvg {
                 x.writeAttribute("transform","matrix("+a+" "+(-a)+" "+(-a)+" "+(-a)+" "
                         +(flippedLeft+a*(base-left))+" "+(flippedTop+a*(base+left))+")");
             }
-            for (int i=0;i<n;i++) for (int j=i+1;j<n;j++) {
-                int bin=bin(data.values[i][j-i-1],palette.length);
-                x.writeEmptyElement("rect");
-                attrs(x,"x",Double.toString(left+i*cell),"y",Double.toString(base-(j+1)*cell),
-                        "width",Double.toString(cell),"height",Double.toString(cell),
-                        "data-i",Integer.toString(i+1),"data-j",Integer.toString(j+1),"fill",bin<0 ? "none" : palette[bin]);
+            if (compact && n>300) {
+                var image=new BufferedImage(n,n,BufferedImage.TYPE_INT_ARGB);
+                int[] colors=new int[palette.length];
+                for (int k=0;k<colors.length;k++) colors[k]=0xff000000 | Integer.parseInt(palette[k].substring(1),16);
+                for (int i=0;i<n;i++) for (int j=i+1;j<n;j++) {
+                    int bin=bin(data.values[i][j-i-1],palette.length);
+                    if (bin>=0) image.setRGB(i,n-1-j,colors[bin]);
+                }
+                var encoded=new ByteArrayOutputStream();
+                ImageIO.write(image,"PNG",encoded);
+                x.writeEmptyElement("image");
+                attrs(x,"x",Double.toString(left),"y",Double.toString(base-side),
+                        "width",Double.toString(side),"height",Double.toString(side),
+                        "preserveAspectRatio","none","image-rendering","pixelated",
+                        "href","data:image/png;base64,"+Base64.getEncoder().encodeToString(encoded.toByteArray()));
+            } else {
+                for (int i=0;i<n;i++) for (int j=i+1;j<n;j++) {
+                    int bin=bin(data.values[i][j-i-1],palette.length);
+                    x.writeEmptyElement("rect");
+                    attrs(x,"x",Double.toString(left+i*cell),"y",Double.toString(base-(j+1)*cell),
+                            "width",Double.toString(cell),"height",Double.toString(cell),
+                            "data-i",Integer.toString(i+1),"data-j",Integer.toString(j+1),"fill",bin<0 ? "none" : palette[bin]);
+                }
+            }
+            for (int[] bounds : blocks) {
+                double start=left+bounds[0]*cell, end=left+(bounds[1]+1)*cell;
+                double top=base-(bounds[1]+1)*cell, bottom=base-bounds[0]*cell;
+                x.writeEmptyElement("polygon");
+                attrs(x,"points",start+","+top+" "+end+","+top+" "+start+","+bottom,
+                        "fill","none","stroke","#262626","stroke-width","1.5");
             }
             x.writeEndElement();
             x.writeStartElement("g"); attrs(x,"id","map");

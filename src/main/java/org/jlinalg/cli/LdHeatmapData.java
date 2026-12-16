@@ -16,7 +16,7 @@ final class LdHeatmapData {
     final int inputMarkers;
     final int samples;
 
-    private LdHeatmapData(List<Marker> markers, boolean assumedMap, int inputMarkers, int samples) throws IOException {
+    LdHeatmapData(List<Marker> markers, boolean assumedMap, int inputMarkers, int samples) throws IOException {
         this.markers = List.copyOf(markers);
         this.assumedMap = assumedMap;
         this.inputMarkers = inputMarkers;

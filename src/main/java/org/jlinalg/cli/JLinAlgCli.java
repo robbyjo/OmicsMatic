@@ -609,6 +609,64 @@ public final class JLinAlgCli {
             return EmmaxCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("iranges"))
             return IRangesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("growth-models"))
+            return GrowthModelsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("robust-eqtl"))
+            return RobustEqtlCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("rmpfr"))
+            return RmpfrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("deepvariant"))
+            return DeepVariantCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("macsiqview"))
+            return MacsiqViewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("msmc"))
+            return MsmcOriginal.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("poplddecay"))
+            return PopLdDecayCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("demultiplex2"))
+            return Demultiplex2Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("dropest"))
+            return DropEstOriginal.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gaston"))
+            return GastonCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("genorm"))
+            return GeNormFamily.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("geomxtools"))
+            return GeomxCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gepia2"))
+            return Gepia2Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("hapcon"))
+            return HapconCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("hapgen2"))
+            return Hapgen2Original.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("lcmlkin"))
+            return LcmlkinOriginal.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ldblockshow"))
+            return LdBlockShowOriginal.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("metasoft"))
+            return MetasoftCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("msprime"))
+            return MsprimeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("oncoscore"))
+            return OncoScoreCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pesca"))
+            return PescaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("scater"))
+            return ScaterCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("scikit-allel"))
+            return ScikitAllelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("semopy"))
+            return SemopyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("xena"))
+            return XenaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("vcffilter"))
+            return VcfFilterOriginal.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("vistoseg"))
+            return VistosegCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("macs-iq-view"))
+            return MacsiqViewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pascal"))
+            return PascalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1409,6 +1467,35 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar iranges --help
               java -jar omicsmatic-<version>.jar verifybamid --help
               java -jar omicsmatic-<version>.jar verifybamid2 --help
+              java -jar omicsmatic-<version>.jar growth-models --help
+              java -jar omicsmatic-<version>.jar robust-eqtl --help
+              java -jar omicsmatic-<version>.jar rmpfr --help
+              java -jar omicsmatic-<version>.jar deepvariant --help
+              java -jar omicsmatic-<version>.jar macsiqview --help
+              java -jar omicsmatic-<version>.jar msmc --help
+              java -jar omicsmatic-<version>.jar poplddecay --help
+              java -jar omicsmatic-<version>.jar demultiplex2 --help
+              java -jar omicsmatic-<version>.jar dropest --help
+              java -jar omicsmatic-<version>.jar gaston --help
+              java -jar omicsmatic-<version>.jar genorm --help
+              java -jar omicsmatic-<version>.jar geomxtools --help
+              java -jar omicsmatic-<version>.jar gepia2 --help
+              java -jar omicsmatic-<version>.jar hapcon --help
+              java -jar omicsmatic-<version>.jar hapgen2 --help
+              java -jar omicsmatic-<version>.jar lcmlkin --help
+              java -jar omicsmatic-<version>.jar ldblockshow --help
+              java -jar omicsmatic-<version>.jar metasoft --help
+              java -jar omicsmatic-<version>.jar msprime --help
+              java -jar omicsmatic-<version>.jar oncoscore --help
+              java -jar omicsmatic-<version>.jar pesca --help
+              java -jar omicsmatic-<version>.jar scater --help
+              java -jar omicsmatic-<version>.jar scikit-allel --help
+              java -jar omicsmatic-<version>.jar semopy --help
+              java -jar omicsmatic-<version>.jar xena --help
+              java -jar omicsmatic-<version>.jar vcffilter --help
+              java -jar omicsmatic-<version>.jar vistoseg --help
+              java -jar omicsmatic-<version>.jar macs-iq-view --help
+              java -jar omicsmatic-<version>.jar pascal --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help

@@ -29,6 +29,14 @@ final class StudyStatsCli {
                 LD variant1,variant2,r with unit diagonals and signed correlations in one triangle.
               winnerscurse --rscript FILE [--seed 1998] [--timeout-seconds 3600]
                 Original winnerscurse 0.1.1 BR_ss bootstrap on variant,beta,se discovery statistics.
+              multinom [--control WT] [--reference SITE] [--adjust COL,...] [--maxiter 100]
+                Independent rows with id, site, group and numeric covariates. Default reference is the
+                unique modal control site. Returns Wald intervals, contrasts and fitted probabilities.
+              multinom-adjust --across sites|genes
+                BH within tumor and group over sites per gene or genes per site. Input tumor,gene,site,group,p.
+              mice --rscript FILE [--imputations 5] [--iterations 5] [--donors 5] [--seed 1998]
+                Numeric features and id. Mark missing cells NA. Requires mice 3.20.0.
+                Optional --timeout-seconds 3600. See docs/quant-methods.md for both analyses.
               mediation [--adjust COL,...] [--sims 500] [--seed 1998] [--control 0] [--treat 1]
                 Numeric exposure, mediator and outcome. Ordinary pairs bootstrap for two linear regressions.
               car --outcome COL --add COL[,COL...] [--adjust COL[,COL...]]
@@ -100,6 +108,9 @@ final class StudyStatsCli {
                 case "sumz" -> "p weight sample-size by log-input";
                 case "pcor" -> "values method by";
                 case "lassosum2" -> "ld delta nlambda lambda-min-ratio dfmax maxiter tol";
+                case "multinom-adjust" -> "across";
+                case "multinom" -> "adjust control reference maxiter";
+                case "mice" -> "rscript seed iterations imputations donors timeout-seconds";
                 case "mediation" -> "adjust sims seed control treat";
                 case "car" -> "outcome add adjust";
                 case "clustimpute" -> "rscript seed clusters iterations timeout-seconds";
@@ -141,6 +152,9 @@ final class StudyStatsCli {
                 else if (Set.of("he","greml-ldms","mph-original").contains(op))
                     StudyHeritability.run(op,pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("lassosum2")) StudyLassosum2.run(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("multinom-adjust")) StudyMultinom.adjust(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("multinom")) StudyMultinom.run(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("mice")) StudyMice.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("mediation")) StudyMediation.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("car")) {
                     var nested=new HashMap<>(opts);

@@ -11,9 +11,9 @@
 package org.jlinalg.differential;
 
 /** Binary logarithm with split-precision reduction, rather than log(x)/log(2). */
-final class EdgeRLog2 {
+public final class EdgeRLog2 {
     private EdgeRLog2() { }
-    static double value(double x) {
+    public static double value(double x) {
         long bits=Double.doubleToRawLongBits(x);int hx=(int)(bits>>>32),lx=(int)bits,k=0;
         if(hx<0x00100000) {
             if(((hx&0x7fffffff)|lx)==0)return Double.NEGATIVE_INFINITY;
