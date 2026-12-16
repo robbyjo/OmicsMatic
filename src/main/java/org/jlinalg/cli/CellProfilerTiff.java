@@ -43,6 +43,15 @@ record CellProfilerTiff(Raster raster,int bits,int format) {
 
     double[] samples() {
         double[] data=raster.getSamples(raster.getMinX(),raster.getMinY(),width(),height(),0,(double[])null);
+        return correctSampleStorage(data);
+    }
+
+    double[] sampleRow(int row, double[] buffer) {
+        double[] data = raster.getSamples(raster.getMinX(), raster.getMinY() + row, width(), 1, 0, buffer);
+        return correctSampleStorage(data);
+    }
+
+    private double[] correctSampleStorage(double[] data) {
         if (bits==8 && format==2 && raster.getDataBuffer().getDataType()==java.awt.image.DataBuffer.TYPE_BYTE) {
             // The JDK exposes signed-byte TIFF samples through its unsigned byte raster.
             for (int i=0;i<data.length;i++) if (data[i]>=128) data[i]-=256;

@@ -581,6 +581,12 @@ public final class JLinAlgCli {
             return UkbnmrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("locuszoom"))
             return LocusZoomCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ampliconclassifier"))
+            return AmpliconClassifierCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("cellpose"))
+            return CellposeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("freebayes"))
+            return FreeBayesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1367,6 +1373,9 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar hyprcoloc --help
               java -jar omicsmatic-<version>.jar locuszoom --help
               java -jar omicsmatic-<version>.jar ukbnmr --help
+              java -jar omicsmatic-<version>.jar ampliconclassifier --help
+              java -jar omicsmatic-<version>.jar cellpose --help
+              java -jar omicsmatic-<version>.jar freebayes --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
