@@ -1,0 +1,106 @@
+{
+  "scope": "Human cell atlas operations in P040 and R046. Synthetic fixtures and public human gene identifiers. No participant-level conclusions.",
+  "builds": "The cumulative and public builds agreed on both comparisons. The PDFs produced the same two rendered pages at 96 dpi.",
+  "study_code_sha256": {
+    "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/Figure1.Rmd": "12294a81aa1d92a4c80a1c18dcff4334378c3d6b6f81823528a3a2c1520b3248",
+    "https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/7_Trajectory_analysis/megagutTrajectoryMonocle3.Rmd": "afb78eb24342cad60dec400c1bd845099ca7f0f1cff5fea00539c40f72161e5c",
+    "https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/scripts/Rscript/run_dge_deseq2_per_celltype.R": "b254c1b26ab5aa517e82e3b94c4be06f7e583910e10b9aaf4f10c828ffd689ce",
+    "https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/1_QC_and_integration/2_Integration_benchmarking/03_scIB_fullrun.ipynb": "359b0b2cdddb599ad7ea427bc0254f9b27cfef821643f81abe0830c69480a246"
+  },
+  "verification_sha256": {
+    "reference.R": "80720d69b25e679cbdca4f91d96a72105b73cca8848c53e11187e4990f92c600",
+    "verify-cells.py": "0e2dafa02274c2617f05283569e189261d5bc085ebd734d20ccb922fd04463ee",
+    "symbols.R": "fab397c75aad11610fedecebd8acb14cfdfbf46ebef430838adea151ab60613a",
+    "scib-fixture.py": "acf5c33a2f4d138ccb1632112a596c38cb45e899d8bcc657d312211bb5961d6c",
+    "verify-bench.py": "54f87334a4b69ca62b22a70d761830019efd7390ffa4d39f6d69041c35824d13"
+  },
+  "cells": {
+    "platform": "Windows",
+    "versions": {
+      "R": "4.6.1",
+      "SingleCellExperiment": "1.36.0",
+      "scuttle": "1.24.0",
+      "S4Vectors": "0.52.1",
+      "EnhancedVolcano": "1.32.0",
+      "ggplot2": "4.0.5",
+      "ggrepel": "0.9.8",
+      "SummarizedExperiment": "1.44.0"
+    },
+    "absolute_tolerance": 1e-11,
+    "comparison": {
+      "tsv_means": {
+        "rows": 28,
+        "max_absolute_error": 8.326672684688674e-16
+      },
+      "tsv_degree": {
+        "rows": 73,
+        "max_absolute_error": 0.0
+      },
+      "tsv_spatial": {
+        "rows": 4,
+        "max_absolute_error": 4.796163466380676e-14
+      },
+      "tsv_barcodes": 18,
+      "sce_means": {
+        "rows": 28,
+        "max_absolute_error": 8.326672684688674e-16
+      },
+      "sce_degree": {
+        "rows": 73,
+        "max_absolute_error": 0.0
+      },
+      "sce_spatial": {
+        "rows": 4,
+        "max_absolute_error": 4.618527782440651e-14
+      },
+      "sce_barcodes": 18,
+      "volcano": {
+        "rows": 16,
+        "max_absolute_error": 3.9968028886505635e-15
+      },
+      "missing": 3,
+      "malformed": 2
+    }
+  },
+  "benchmark_and_symbols": {
+    "platform": "Linux",
+    "python": "3.11",
+    "R": "4.6.2",
+    "scib_wheel_sha256": "63dfe0920d661c6b815fe7c1e18e36240586422ce266dfda13466a7e7b243157",
+    "absolute_tolerance": 1e-07,
+    "comparison": {
+      "versions": {
+        "scib": "1.1.4",
+        "scanpy": "1.9.8",
+        "anndata": "0.9.2",
+        "numpy": "1.26.4",
+        "pandas": "1.5.3",
+        "scipy": "1.12.0",
+        "scikit-learn": "1.4.2",
+        "AnnotationDbi": "1.74.0",
+        "org.Hs.eg.db": "3.23.1"
+      },
+      "errors": {
+        "ASW_label": 0.0,
+        "ASW_label/batch": 0.0,
+        "PCR_batch": 0.0,
+        "isolated_label_silhouette": 0.0,
+        "graph_conn": 0.0,
+        "hvg_overlap": 0.0
+      },
+      "aligned_symbols": 6,
+      "unmapped_rows": 2,
+      "scib_codes": [
+        0,
+        2,
+        3
+      ]
+    }
+  },
+  "notes": [
+    "The direct scuttle call reported deprecation. R reported locale, build and plotting warnings. Poppler warned about Symbol and ArialUnicode. Plain-text axis labels retained the negative sign on both visually checked pages. See the commands guide for required packages.",
+    "Gene identifiers matched exactly in original order, including two Unknown rows. The precomputed mapping gave the same symbols.",
+    "The scIB metrics_fast preset is a scoped application of the reported package. The study notebook also uses scib_metrics, a different package. The synthetic small panel is a control for overlap.",
+    "Exit 3 indicates a missing dependency. Exit 2 covers invalid inputs or failed execution."
+  ]
+}

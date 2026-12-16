@@ -727,6 +727,16 @@ public final class JLinAlgCli {
             return GenoPredCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("cotwas"))
             return CoTwasCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("atlas-cells"))
+            return AtlasCellsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("scib"))
+            return ScibAtlasCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("scautoqc"))
+            return ScAutoQcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("optbinning"))
+            return OptBinningCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("bayesprism"))
+            return BayesPrismCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1586,6 +1596,11 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar snipar --help
               java -jar omicsmatic-<version>.jar genopred --help
               java -jar omicsmatic-<version>.jar cotwas --help
+              java -jar omicsmatic-<version>.jar atlas-cells --help
+              java -jar omicsmatic-<version>.jar scib --help
+              java -jar omicsmatic-<version>.jar scautoqc --help
+              java -jar omicsmatic-<version>.jar optbinning --help
+              java -jar omicsmatic-<version>.jar bayesprism --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
