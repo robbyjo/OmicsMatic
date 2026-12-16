@@ -6,11 +6,13 @@ The methods table describes 4,051 observations across 958 software, method and r
 
 A blank version field means the primary observation does not establish a release. The edition table supplies 120 separate citations. Its observation_row counts methods-table data rows from one, excluding the header. The source type pdf-visual identifies text read directly from a PDF page whose letters are rendered as outlines. [Additional version evidence](version-evidence.tsv)
 
-The implementation index records 315 labels with validated native operations, 285 with validated upstream adapters and 23 validated names for operations shared with another label. Counts describe the cumulative project checkout. Check the documented command and prerequisites for the operation you need. Users supply their own licenses and permitted runtimes for restricted software. [Implementation index](implementation-status.tsv)
+The implementation index records 320 labels with validated native operations, 286 with validated upstream adapters and 23 validated names for operations shared with another label. Counts describe the cumulative project checkout. Check the documented command and prerequisites for the operation you need. Users supply their own licenses and permitted runtimes for restricted software. [Implementation index](implementation-status.tsv)
 
 R046 adds a human single-cell study of intestinal health and inflammatory disease. P030’s December 14, 2023 publication remains in the preceding edition. [R046 article](https://pubmed.ncbi.nlm.nih.gov/39567783/) · [December 14 catalog](../catalog-20261214/README.md)
 
 ## GWAS models and sample checks
+
+The [family and genetic model guide](../../gwas-models-family.md) covers sibling IBD, cohort assignment, gene and SNP heritability, and the training and testing of expression predictors. It describes required inputs and the limits of each comparison.
 
 The [GWAS reference guide](../../gwas-reference.md) documents R010’s LDscore and LDstore naming difference, reference panel filtering, signed dosage correlations, GWAS Catalog queries, family heritability and PICS fine-mapping.
 
@@ -48,4 +50,4 @@ The [statistical methods](../../statistical-workflows.md) cover 17 labels across
 
 AnnData has five public commands for working with H5AD matrices. The study crosswalk describes the 29 cataloged uses and the evidence for each one. [AnnData commands](../anndata/README.md) · [Methods in 16 papers](../anndata/PUBLIC-STUDY-USES.md)
 
-For the 600 validated native or upstream-adapter labels, the implementation index also reports source publication. Its 594 source links open the recorded command, guide or implementation file on GitHub main. The other 6 labels are listed in the [publication backlog](../public-source-backlog-20261215.tsv). A dash marks an unavailable link. An empty publication status identifies a label outside those two validation categories.
+For the 606 validated native or upstream-adapter labels, the implementation index also reports source publication. Its 600 source links open the recorded command, guide or implementation file on GitHub main. The other 6 labels are listed in the [publication backlog](../public-source-backlog-20261215.tsv). A dash marks an unavailable link. An empty publication status identifies a label outside those two validation categories.

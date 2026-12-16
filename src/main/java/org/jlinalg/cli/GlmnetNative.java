@@ -7,7 +7,7 @@ import java.util.Arrays;
 import org.jlinalg.penalized.ElasticNetOptions;
 import org.jlinalg.penalized.PenalizedRegression;
 
-/** Dense, unweighted glmnet fits at supplied lambda values on fixed folds. */
+/** Dense glmnet fits at supplied lambda values on fixed folds. */
 final class GlmnetNative {
     private GlmnetNative() {}
 
@@ -98,6 +98,13 @@ final class GlmnetNative {
     }
 
     static Model[] train(GlmnetInput d, int leaveOut) throws IOException {
+        return train(d, leaveOut, null);
+    }
+
+    /** Gaussian penalty factors use the glmnet normalization (sum to the number of predictors). */
+    static Model[] train(GlmnetInput d, int leaveOut, double[] factors) throws IOException {
+        if (factors != null && !d.family().equals("gaussian"))
+            throw new IOException("Feature penalties are only supported for Gaussian fits");
         int n = 0;
         for (int f : d.folds()) if (f != leaveOut) n++;
         int p = d.featureNames().length;
@@ -129,7 +136,7 @@ final class GlmnetNative {
         Model[] path;
         try {
             path = d.family().equals("binomial") ? GlmnetBinomial.path(x, y, d.lambdas(), d.alpha(), d.intercept())
-                    : gaussian(x, y, d.lambdas(), d.alpha(), d.intercept());
+                    : gaussian(x, y, d.lambdas(), d.alpha(), d.intercept(), factors);
         } catch (IllegalArgumentException | IOException e) {
             throw new IOException(label + ": " + e.getMessage(), e);
         }
@@ -148,7 +155,7 @@ final class GlmnetNative {
     }
 
     private static Model[] gaussian(double[][] x, double[] y, double[] lambdas,
-                                    double alpha, boolean intercept) throws IOException {
+                                    double alpha, boolean intercept, double[] factors) throws IOException {
         // glmnet's Gaussian driver rescales *both* y and supplied lambda. Omitting
         // this changes the effective L2 penalty when the response SD differs from 1.
         double mean = intercept ? Arrays.stream(y).average().orElseThrow() : 0;
@@ -161,8 +168,14 @@ final class GlmnetNative {
         if (!(sd > 0) || !Double.isFinite(sd)) throw new IOException("Gaussian response has invalid or zero scale");
         for (int i = 0; i < y.length; i++) y[i] /= sd;
         double[] penalties = Arrays.stream(lambdas).map(l -> l / sd).toArray();
-        var options = ElasticNetOptions.builder().alpha(alpha).fitIntercept(false).standardize(false)
-                .relativeTolerance(1e-14).maximumIterations(100000).parallelism(1).build();
+        var builder = ElasticNetOptions.builder().alpha(alpha).fitIntercept(false).standardize(false)
+                .relativeTolerance(1e-14).maximumIterations(100000).parallelism(1);
+        if (factors != null) {
+            double meanFactor = Arrays.stream(factors).average().orElseThrow();
+            if (!Double.isFinite(meanFactor) || meanFactor <= 0) throw new IOException("Invalid mean penalty factor");
+            builder.penaltyFactors(Arrays.stream(factors).map(v -> v / meanFactor).toArray());
+        }
+        var options = builder.build();
         var fits = PenalizedRegression.path(y, x, penalties, options);
         Model[] result = new Model[lambdas.length];
         for (int l = 0; l < lambdas.length; l++) {

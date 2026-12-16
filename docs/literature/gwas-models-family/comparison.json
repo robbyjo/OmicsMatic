@@ -1,0 +1,81 @@
+{
+  "scope": "Prepared human statistical models on synthetic matrices only",
+  "r": "4.6.1",
+  "susieR": "0.14.2",
+  "glmnet": "5.2",
+  "GCTB": "2.5.5 Linux x86_64",
+  "reference_checks": {
+    "results": {
+      "h2gene_draws": {
+        "rows": 2500,
+        "max_absolute_error": {
+          "hsq": 6.439293542825908e-15,
+          "ncausal": 0
+        },
+        "absolute_tolerance": 1e-12
+      },
+      "h2gene_summary": {
+        "rows": 5,
+        "max_absolute_error": {
+          "mean": 1.1102230246251565e-15,
+          "sd": 9.71445146547012e-17,
+          "causes": 0
+        },
+        "absolute_tolerance": 1e-12
+      },
+      "epixcan_weights": {
+        "rows": 12,
+        "max_absolute_error": {
+          "penalty_factor": 7.771561172376096e-16,
+          "weight": 2.891499162327449e-08
+        },
+        "absolute_tolerance": 1e-06
+      },
+      "epixcan_cv": {
+        "rows": 10,
+        "max_absolute_error": {
+          "lambda": 0,
+          "mse": 8.54489068391473e-09,
+          "se": 6.62994072142542e-09
+        },
+        "absolute_tolerance": 1e-06
+      },
+      "epixcan_model": {
+        "rows": 1,
+        "max_absolute_error": {
+          "lambda": 0,
+          "intercept": 1.1470851213335465e-08
+        },
+        "absolute_tolerance": 1e-06
+      },
+      "epixcan_predictions": {
+        "rows": 80,
+        "max_absolute_error": {
+          "held_out": 5.070560113451528e-08,
+          "fitted": 5.830948540674896e-08
+        },
+        "absolute_tolerance": 1e-06
+      }
+    },
+    "provider_sha256": "649123c2fefacc23aa71c6537c9226b5a69f06f6045863672118009cbe680346",
+    "source_hashes": {
+      "parRes": "fd8f8537abc21fe02ae66793a651270962752df77859483141d6066ff1189084",
+      "snpRes": "c49111aa52d83dff318fc1a8fefd796b062f2ed80454d1355cc9dfa194262794",
+      "skepticalSNPs": "43361c1f3452df16e676f202a8eca57474ce9768008f2477fddfe59d21dec494"
+    },
+    "posterior_rows": 7,
+    "status_codes": [
+      0,
+      3,
+      2
+    ],
+    "markers": 400,
+    "skeptical": 9
+  },
+  "source_files": {
+    "check-epixcan.R": "ef7512c5b971caa2361c029b5678642ccc9733501d2f409d03805ec46d8df023",
+    "check-h2gene.R": "3eb21986d35e0dda1ad7b8fb493bade920970ce70b7a486e79bf4bb76d809a02",
+    "verify-sbayess.py": "9dab65c0b3b68843616b687a3df1468bbbda4d28f68b0da467703bced0031f14",
+    "verify.py": "241023b8ea3084ce144faf4d612f160857f69369bf4cb278cea3bce75e7d0d54"
+  }
+}

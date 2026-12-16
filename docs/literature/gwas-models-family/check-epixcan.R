@@ -1,0 +1,33 @@
+# Synthetic, fixed-fold / fixed-grid test of the final R015 penalized fit.
+library(glmnet)
+helper <- commandArgs(TRUE)[1]
+src <- readLines(helper,warn=FALSE)
+stopifnot(any(grepl("CMCx2",src[659:673])))
+options(digits=17,scipen=99)
+set.seed(70892)
+x <- matrix(rbinom(960,2,.44),80,12)
+colnames(x) <- paste0("rs",1:12)
+expr <- 4 + x[,1]*2.2 - x[,9]*1.5 + x[,3]*.4 + rnorm(80,sd=1.3)
+prior <- c(0,.1,1.3,.5,NA,-.4,1,2.1,3.8,4.1,4.5,4.69)
+xall <- cbind(x,outside=x[,1],fixed=2)
+annot_results <- data.frame(Weight=c(prior[!is.na(prior)],4.69))
+pfac <- pmax(0,prior)
+pfac[is.na(pfac)] <- 0
+eval(parse(text=src[659:678]))
+stopifnot(length(pfac)==12,pfac[1]==1,abs(pfac[12]-.7)<1e-12)
+set.seed(212)
+fold <- sample(rep(1:4,20))
+grid <- c(1,.5,.25,.12,.08,.04,.02,.01,.005,.001)
+y <- as.numeric(scale(expr))
+model <- cv.glmnet(x,y,penalty.factor=pfac,alpha=.5,foldid=fold,nfolds=4,
+                   lambda=grid,type.measure="mse",keep=TRUE,control=list(thresh=1e-14))
+j <- which.min(model$cvm)
+emit <- function(x,f) write.table(x,file=f,sep="\t",quote=FALSE,row.names=FALSE,na=".")
+emit(data.frame(sample_id=paste0("s",1:80),fold=fold,response=expr,xall),"samples.tsv")
+emit(data.frame(variant=colnames(xall),position=c(1000000,seq(2000000,3000000,100000),3000001,1600000),
+                ref="C",effect="T",prior=c(prior,1,0))[14:1,],"priors.tsv")
+emit(data.frame(variant=colnames(x),penalty_factor=pfac,weight=as.numeric(model$glmnet.fit$beta[,j])),"weights.tsv")
+emit(data.frame(lambda=grid,mse=model$cvm,se=model$cvsd),"cv.tsv")
+emit(data.frame(lambda=grid[j],intercept=model$glmnet.fit$a0[j]),"model.tsv")
+emit(data.frame(held_out=model$fit.preval[,j],fitted=as.numeric(predict(model,x,s="lambda.min"))),"predictions.tsv")
+print(packageVersion("glmnet"))

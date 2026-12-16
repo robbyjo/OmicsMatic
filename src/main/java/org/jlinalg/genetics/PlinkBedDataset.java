@@ -213,11 +213,17 @@ public final class PlinkBedDataset implements AutoCloseable {
     public byte[] readPackedRow(Variant variant) throws IOException {
         Objects.requireNonNull(variant,"Selected variant");
         if (!variant.equals(selected.get(variant.id()))) throw new IOException("Variant is not in the admitted selected metadata");
+        return readPackedRow(variant.ordinal());
+    }
+
+    /** Reads original variant-major calls by BIM row, including rows with repeated marker IDs. */
+    public byte[] readPackedRow(long ordinal) throws IOException {
+        if (ordinal < 0 || ordinal >= variants) throw new IOException("BED row outside BIM: " + ordinal);
         ByteBuffer packed = ByteBuffer.allocate(bytesPerVariant);
-        read(channel,packed,Math.addExact(3,Math.multiplyExact(variant.ordinal(),bytesPerVariant)));
+        read(channel,packed,Math.addExact(3,Math.multiplyExact(ordinal,bytesPerVariant)));
         int remainder = samples.size() % 4;
         if (remainder != 0 && ((packed.array()[bytesPerVariant - 1] & 0xff) >>> (2 * remainder)) != 0)
-            throw new IOException("Nonzero unused BED padding bits at selected variant " + variant.id());
+            throw new IOException("Nonzero unused BED padding bits at BIM row " + ordinal);
         return packed.array();
     }
 
