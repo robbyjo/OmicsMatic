@@ -771,6 +771,16 @@ public final class JLinAlgCli {
             return RrhoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("gwas-liftover"))
             return GwasLiftoverCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pgrm"))
+            return PgrmCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("otargen"))
+            return OtargenCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("rbcor"))
+            return RbcorCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ukbtools"))
+            return UkbtoolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mapit"))
+            return MapitCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1652,6 +1662,11 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar boostrfe --help
               java -jar omicsmatic-<version>.jar rrho --help
               java -jar omicsmatic-<version>.jar gwas-liftover --help
+              java -jar omicsmatic-<version>.jar pgrm --help
+              java -jar omicsmatic-<version>.jar otargen --help
+              java -jar omicsmatic-<version>.jar rbcor --help
+              java -jar omicsmatic-<version>.jar ukbtools --help
+              java -jar omicsmatic-<version>.jar mapit --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
