@@ -1,0 +1,271 @@
+{
+  "overview": "Native and original CCGWAS comparisons. Tables 39 through 43 of P035 supply lead summaries, separate from both the historical benchmark and two genome-wide sensitivity runs.",
+  "public_title": "Mapping the genetic landscape across 14 psychiatric disorders",
+  "sources": {
+    "publications": [
+      {
+        "file": "41586_2025_9820_MOESM3_ESM.xlsx",
+        "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779569.1/41586_2025_9820_MOESM3_ESM.xlsx",
+        "sha256": "fd849f24da3744d8a57c40b16fb5afb6e1968d33a68544aa1c548c1509a6d765",
+        "bytes": 3271298
+      },
+      {
+        "file": "article.xml",
+        "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779569.1/PMC12779569.1.xml",
+        "sha256": "10aa594789c55d0c3a1a2700463dbacaccf945c49458aa0d7d78dca230b257e1",
+        "bytes": 624275
+      },
+      {
+        "file": "NIHMS1663271-supplement-2.xlsx",
+        "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8038973.1/NIHMS1663271-supplement-2.xlsx",
+        "sha256": "2cd42834410afc1884df6a393f25e5ddb1e0b12f0881c3548e552ff0d8e6218c",
+        "bytes": 288939
+      }
+    ],
+    "summary_releases": [
+      {
+        "file": "pgc-bip2021-all.vcf.tsv.gz",
+        "doi": "10.6084/m9.figshare.14102594.v2",
+        "sha256": "3bf42353fd8fcd832986c3ad122747fba458e9712556659fe73b16a91b3081dd",
+        "bytes": 385014083
+      },
+      {
+        "file": "PGC3_SCZ_wave3.european.autosome.public.v3.vcf.tsv.gz",
+        "doi": "10.6084/m9.figshare.19426775.v7",
+        "sha256": "dbba3a85575c99fd1c2e3497d0c7a44539ccfdbf2e69742f8bdbda879230bcd7",
+        "bytes": 239710564
+      }
+    ],
+    "code_lf_sha256": {
+      "ccgwas_native_controls.py": "898ec609013f096aa52f3a0c12401ec8588eee18331d713b49d931d6d3d1512b",
+      "ccgwas_original_controls.py": "63b1223075d2d097bd0222df5aaa6f04309cfffce9fec21c2cc9b65cf498aa78",
+      "ccgwas_original_install.R": "d5778115a0e54b2f126a136e893922a055e324f8f5191d4189a7adcb8d83800d",
+      "ccgwas_p035_study.py": "816369d74d00c7d7a9580a92df88e4ce5502c2f928a9152202af530f4980b672",
+      "ccgwas_p035_study_original.R": "baea611ad457b8032188d8e1e4f639d054a6c70f75a19446012762df4c093cf6",
+      "ccgwas_method_reference.py": "2915d5ae4ef1ab937667c70f4ec771590ee64f4170d03bbfbbcc19edd0d31710",
+      "ccgwas_p035_release_inputs.py": "0de4463b2dcd001088d5877daa10004c763727b5d6a9634755556530970a4bcd",
+      "ccgwas_p035_prepare.py": "062aec59e10ef25d0a923e639df40bcf8c9b722bfb2c1d26b930c1b493e4f800",
+      "ccgwas_p035_packaged.py": "356ab4288c63ac608c396c5ac2ad401a296dc04deb4d83bdaf0bf3edaf2cfd04",
+      "ccgwas_p035_genome_compare.py": "61dd89d50a5e0dce8ca8147b885969b0090a812373b7a73ee634d2d9554b9425",
+      "gwas_models/ccgwas_check.py": "1e41ca04bc16b31616284227795189c43fc61ced6140c8506d6e52693accc5da"
+    }
+  },
+  "published_jar_sha256": "da3f6d6e99f12d8c662f4d55c646b91f81950f51a90a00c1cb7f84c74ea45197",
+  "cumulative_jar_sha256": "a61cd88029e499a78e249ddccaf0ac5539891c564f63ad86beaa46f08b52e443",
+  "replay": {
+    "study": {
+      "effects": {
+        "OLS": {
+          "verified": 412,
+          "max_java_vs_r": 6.938893903907228e-18,
+          "max_java_vs_python": 0.0,
+          "max_java_vs_printed": 0.00010220000000000021
+        },
+        "Exact": {
+          "verified": 412,
+          "max_java_vs_r": 1.3877787807814457e-17,
+          "max_java_vs_python": 0.0,
+          "max_java_vs_printed": 0.0001004999999999999
+        }
+      },
+      "fst_pairs": 78,
+      "fst_max_abs_error_at_m_10000": 4.1335207826009857e-19,
+      "loci": {
+        "distance_bp": 100000,
+        "count": 109,
+        "total_members": 412,
+        "unique_printed_groups_with_single_overlap": 109,
+        "printed_and_merged_sets_equal": 105,
+        "distinct_unions_hit": 109,
+        "all_specific": 6
+      },
+      "omitted_lead_keys": 11,
+      "thresholds": {
+        "ols": 5.494505494505494e-10,
+        "exact": 0.0001,
+        "ols_pass": 412,
+        "exact_pass": 412,
+        "joint_pass": 412,
+        "largest_ols_p": 5.45e-10,
+        "largest_exact_p": 4.01e-05
+      },
+      "distance": {
+        "rows": 78,
+        "pearson_r_fst_rg": -0.7915758088489321,
+        "implied_m_from_rounded_parameters": {
+          "n": 78,
+          "minimum": 9950.17349336351,
+          "median": 10002.843842349048,
+          "maximum": 10552.416192856634
+        },
+        "estimated_m_method": "Source 50:50 observed-scale SNP heritabilities; solve m from the printed Fst, rounded h2, K and rg. This is an inference.",
+        "included_pairs_over_point_eight": {
+          "AUD_OUD": 0.802
+        },
+        "excluded_full_rg": {
+          "ANX_MD": 0.894,
+          "ANX_PTSD": 0.871,
+          "MD_PTSD": 0.994
+        }
+      }
+    },
+    "contrast_diagnostics": {
+      "missing": 3,
+      "invalid": 2
+    },
+    "authors_2021": {
+      "S14_pairs": 28,
+      "S13_leads": 313,
+      "S13_pairs_with_leads": 24,
+      "outside_printed_rounding_bounds": {
+        "OLS": [],
+        "Exact": []
+      },
+      "maximum_native_python_difference": {
+        "OLS": 0.0,
+        "Exact": 0.0
+      },
+      "missing_uncertainty_rows": 313
+    },
+    "adapter": {
+      "runtime": {
+        "R": "4.6.2",
+        "platform": "x86_64-pc-linux-gnu",
+        "CCGWAS": "0.1.0",
+        "data.table": "1.18.99",
+        "R.utils": "2.13.0",
+        "source_commit": "ce9764da946189623a0164f156ad119773bc32f5"
+      },
+      "historical_teaching_cells": 230,
+      "matched_with_2020_settings": 230,
+      "matched_with_2022_settings": 153,
+      "direct_cases": [
+        "official",
+        "trimmed",
+        "subtypes",
+        "plus"
+      ],
+      "diagnostics": {
+        "missing-input": {
+          "exit": 3,
+          "diagnostic_contains": "--a"
+        },
+        "missing-interpreter": {
+          "exit": 3,
+          "diagnostic_contains": "--rscript"
+        },
+        "missing-package": {
+          "exit": 3,
+          "diagnostic_contains": "--r-library"
+        },
+        "original-correlation-guard": {
+          "exit": 2,
+          "diagnostic_contains": "genetic correlation"
+        },
+        "invalid-parameters": {
+          "exit": 2,
+          "diagnostic_contains": "parameter"
+        },
+        "original-column-guard": {
+          "exit": 2,
+          "diagnostic_contains": "column names"
+        }
+      }
+    },
+    "native": {
+      "checks": 5,
+      "markers": 1256,
+      "independent_numeric_fields": 7546,
+      "largest_independent_error": 2.6645352591003757e-15,
+      "original_printed_numbers": 20096,
+      "original_printed_tolerance_relative": 0.005,
+      "largest_relative_error": 0.004997721495145102,
+      "matched_identifiers_and_flags": true
+    }
+  },
+  "public_gwas_sensitivity": {
+    "scope": "Fresh Java runs compared to separately archived direct CCGWAS 0.1.0 results. Shared controls and double-NEFF assumptions are scenario inputs.",
+    "output_validation": "Each fresh Java genome table matched the other builds byte for byte. Marker comparison with R used the rounded precision of the archived association tables.",
+    "literal_schizophrenia_neff": {
+      "exit_code": 2,
+      "association_table": false,
+      "median_ratio": 1.346060339673737
+    },
+    "doubled_schizophrenia_neff": [
+      {
+        "exit_code": 0,
+        "shared_controls": 0,
+        "parameter_tsv_sha256": "2508b55477f5a617cb47003bb1266d303315431e0294b81e341f3736dde3f0b3",
+        "rows": {
+          "joined": 6179638,
+          "position_or_allele_difference": 0,
+          "significance_difference": 0,
+          "upstream_positive": 435,
+          "native_positive": 435,
+          "native_below_paper_threshold_and_upstream_filter": 22
+        },
+        "numeric_fields": 37077828,
+        "outside_original_rounding": {
+          "OLS_beta": 0,
+          "OLS_se": 0,
+          "OLS_pval": 0,
+          "Exact_beta": 0,
+          "Exact_se": 0,
+          "Exact_pval": 0
+        },
+        "max_absolute_differences": {
+          "OLS_beta": 4.9964706669524545e-05,
+          "OLS_se": 4.9999936301385606e-06,
+          "OLS_pval": 0.0004999999024636881,
+          "Exact_beta": 4.999963105402523e-05,
+          "Exact_se": 4.999995057694551e-06,
+          "Exact_pval": 0.0004999999742441585
+        },
+        "native_sha256": "cfd648aa38a90cd5e79a40d04ca12ad22ed012758ded3e678aaa783aa63f8bae",
+        "original_gzip_sha256": "ab4c83867ed80e74aeba54d3d1595b0455498fef07dae4eced74715d84da2548",
+        "java_weights": [
+          "0.48020071181804747",
+          "-0.5814572044893388"
+        ],
+        "paper_index_variants_above_threshold": 2
+      },
+      {
+        "exit_code": 0,
+        "shared_controls": 77258,
+        "parameter_tsv_sha256": "bf3d1a78904d0c7b9e9b8f89b7bad561b83c48b838c9fccdd7e7bf9ab2b90c7f",
+        "rows": {
+          "joined": 6179638,
+          "position_or_allele_difference": 0,
+          "significance_difference": 0,
+          "upstream_positive": 2385,
+          "native_positive": 2385,
+          "native_below_paper_threshold_and_upstream_filter": 51
+        },
+        "numeric_fields": 37077828,
+        "outside_original_rounding": {
+          "OLS_beta": 0,
+          "OLS_se": 0,
+          "OLS_pval": 0,
+          "Exact_beta": 0,
+          "Exact_se": 0,
+          "Exact_pval": 0
+        },
+        "max_absolute_differences": {
+          "OLS_beta": 4.997194195755124e-05,
+          "OLS_se": 4.999993472307781e-06,
+          "OLS_pval": 0.0004999999764527807,
+          "Exact_beta": 4.999963105402523e-05,
+          "Exact_se": 4.999998635572128e-06,
+          "Exact_pval": 0.0004999999925718868
+        },
+        "native_sha256": "8f12c3d5908b04f8b8c201a26246ff0d5e0b383aa52063c9c8570cbd046024bf",
+        "original_gzip_sha256": "aafeb71be95dc99e2012f05fac08e7fb4680a5fd65d98d63f40b354a4758db5b",
+        "java_weights": [
+          "0.5063416971161504",
+          "-0.6026769944440254"
+        ],
+        "paper_index_variants_above_threshold": 2
+      }
+    ]
+  }
+}

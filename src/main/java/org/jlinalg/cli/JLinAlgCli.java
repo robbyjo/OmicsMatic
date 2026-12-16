@@ -593,6 +593,16 @@ public final class JLinAlgCli {
             return HaploviewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("david"))
             return DavidCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ccgwas"))
+            return CcGwasCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("verifybamid2"))
+            return VerifyBamId2Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("verifybamid"))
+            return VerifyBamIdCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("emmax"))
+            return EmmaxCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("iranges"))
+            return IRangesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1385,6 +1395,11 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar genabel --help
               java -jar omicsmatic-<version>.jar haploview --help
               java -jar omicsmatic-<version>.jar david --help
+              java -jar omicsmatic-<version>.jar ccgwas --help
+              java -jar omicsmatic-<version>.jar emmax --help
+              java -jar omicsmatic-<version>.jar iranges --help
+              java -jar omicsmatic-<version>.jar verifybamid --help
+              java -jar omicsmatic-<version>.jar verifybamid2 --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help

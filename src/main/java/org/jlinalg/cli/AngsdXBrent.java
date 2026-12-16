@@ -40,10 +40,17 @@ final class AngsdXBrent {
             }
             a=b;b=c;c=u;fa=fb;fb=fc;fc=fu;
         }
+        return bracketed(f,a,b,c,fb,tolerance,TINY,GOLDEN,100);
+    }
+
+    // Shared Brent iteration. Callers choose their original absolute tolerance, golden step
+    // and iteration cap; some historical optimizers deliberately started outside the bracket.
+    static double bracketed(DoubleUnaryOperator f,double a,double b,double c,double fb,
+                            double tolerance,double absolute,double golden,int maxIterations) {
         double left=Math.min(a,c), right=Math.max(a,c);
         double w=b,v=b,fw=fb,fv=fb,previousSpan=0,delta=0;
-        for (int iteration=0;iteration<100;iteration++) {
-            double mid=(left+right)/2, tol=tolerance*Math.abs(b)+TINY;
+        for (int iteration=0;iteration<maxIterations;iteration++) {
+            double mid=(left+right)/2, tol=tolerance*Math.abs(b)+absolute;
             if (Math.abs(b-mid)<=2*tol-(right-left)/2) break;
             boolean interpolate=false;
             if (Math.abs(previousSpan)>tol) {
@@ -64,7 +71,7 @@ final class AngsdXBrent {
             }
             if (!interpolate) {
                 previousSpan=b>=mid ? left-b : right-b;
-                delta=GOLDEN*previousSpan;
+                delta=golden*previousSpan;
             }
             double u=b+(Math.abs(delta)>=tol ? delta : (delta>0 ? tol : -tol)), fu=f.applyAsDouble(u);
             if (fu<=fb) {

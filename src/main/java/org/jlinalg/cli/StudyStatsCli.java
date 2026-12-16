@@ -24,6 +24,14 @@ final class StudyStatsCli {
               unrelated --roster TSV (--degree N | --threshold X) [--max-states 1000000]
                 Exact maximum unrelated set. Roster header id. Pair columns id1,id2 and either degree (<=N)
                 or relatedness (>X). Unlisted pairs count as unrelated. Include isolated samples in the roster.
+              lassosum2 --ld TSV [--delta 0.001,0.01,0.1,1] [--nlambda 30] [--lambda-min-ratio 0.01]
+                Options --dfmax 200000 --tol 0.00001 --maxiter 1000. Input variant,beta,beta_se,n_eff.
+                LD variant1,variant2,r with unit diagonals and signed correlations in one triangle.
+              winnerscurse --rscript FILE [--seed 1998] [--timeout-seconds 3600]
+                Original winnerscurse 0.1.1 BR_ss bootstrap on variant,beta,se discovery statistics.
+              genpwr
+                Scenario columns id,family,n,maf,effect,alpha,true_model,test_model. Add sd_y for linear
+                or case_rate for logistic. Logistic effect is an odds ratio. See docs/gwas-models.md.
               he | greml-ldms | mph-original --outcome COL [--adjust COL[,COL...]] --grms TSV
                 Trait table needs id. Supply disjoint, precomputed MPH GRM strata in name,prefix order.
                 he uses one zero-start MINQUE step. greml-ldms fits joint unconstrained REML in Java.
@@ -76,6 +84,9 @@ final class StudyStatsCli {
                 case "ranknorm" -> "values by offset ties";
                 case "sumz" -> "p weight sample-size by log-input";
                 case "pcor" -> "values method by";
+                case "lassosum2" -> "ld delta nlambda lambda-min-ratio dfmax maxiter tol";
+                case "genpwr" -> "";
+                case "winnerscurse" -> "rscript seed timeout-seconds";
                 case "he", "greml-ldms" -> "grms outcome adjust";
                 case "mph-original" -> "grms outcome adjust binary release start iterations tolerance vectors seed threads timeout-seconds";
                 case "regions" -> "polygons scale";
@@ -107,6 +118,9 @@ final class StudyStatsCli {
                 else if (op.equals("unrelated")) StudyUnrelated.run(pin.path(),dir,opts,manifest,warnings);
                 else if (Set.of("he","greml-ldms","mph-original").contains(op))
                     StudyHeritability.run(op,pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("lassosum2")) StudyLassosum2.run(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("genpwr")) StudyGenpwr.run(pin.path(),dir,manifest,warnings);
+                else if (op.equals("winnerscurse")) StudyWinnersCurse.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("regions")) StudyRegions.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("nb-counts")) StudyRegionCounts.run(pin.path(),dir,opts,manifest);
                 else if (op.equals("mr-pca")) StudyMrPca.run(pin.path(),dir,opts,manifest,warnings);

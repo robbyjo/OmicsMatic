@@ -1,0 +1,739 @@
+{
+  "method_checks": {
+    "R": "R version 4.6.1 (2026-06-24 ucrt)",
+    "versions": {
+      "bigsnpr": "1.12.21",
+      "bigsparser": "0.7.3",
+      "genpwr": "1.0.4",
+      "winnerscurse": "0.1.1"
+    },
+    "lassosum2": {
+      "weights": 7200,
+      "models": 120,
+      "status": {
+        "converged": 95,
+        "diverged": 25
+      },
+      "max_abs_error": 1.9038590148845458e-16
+    },
+    "bootstrap": [
+      {
+        "rows": 1500,
+        "seed": 1998,
+        "max_abs_error": 0
+      },
+      {
+        "rows": 1500,
+        "seed": 963,
+        "max_abs_error": 0
+      }
+    ],
+    "power": {
+      "rows": 432,
+      "max_abs_error": 0.0008179145874430485,
+      "comparisons": [
+        {
+          "family": "linear",
+          "true_model": "additive",
+          "test_model": "2df",
+          "diff": 2.3748697453029877e-11
+        },
+        {
+          "family": "logistic",
+          "true_model": "additive",
+          "test_model": "2df",
+          "diff": 8.664680084535803e-11
+        },
+        {
+          "family": "linear",
+          "true_model": "dominant",
+          "test_model": "2df",
+          "diff": 2.5115153012844615e-12
+        },
+        {
+          "family": "logistic",
+          "true_model": "dominant",
+          "test_model": "2df",
+          "diff": 9.145684209954652e-12
+        },
+        {
+          "family": "linear",
+          "true_model": "recessive",
+          "test_model": "2df",
+          "diff": 4.219792917870002e-13
+        },
+        {
+          "family": "logistic",
+          "true_model": "recessive",
+          "test_model": "2df",
+          "diff": 3.346278809601699e-11
+        },
+        {
+          "family": "linear",
+          "true_model": "additive",
+          "test_model": "additive",
+          "diff": 9.224560004739146e-11
+        },
+        {
+          "family": "logistic",
+          "true_model": "additive",
+          "test_model": "additive",
+          "diff": 1.561147986839373e-05
+        },
+        {
+          "family": "linear",
+          "true_model": "dominant",
+          "test_model": "additive",
+          "diff": 7.673080920644892e-12
+        },
+        {
+          "family": "logistic",
+          "true_model": "dominant",
+          "test_model": "additive",
+          "diff": 4.363941973450913e-06
+        },
+        {
+          "family": "linear",
+          "true_model": "recessive",
+          "test_model": "additive",
+          "diff": 4.205672810876637e-13
+        },
+        {
+          "family": "logistic",
+          "true_model": "recessive",
+          "test_model": "additive",
+          "diff": 0.0008179145874430485
+        },
+        {
+          "family": "linear",
+          "true_model": "additive",
+          "test_model": "dominant",
+          "diff": 4.3083828171752714e-11
+        },
+        {
+          "family": "logistic",
+          "true_model": "additive",
+          "test_model": "dominant",
+          "diff": 1.0724771071224382e-10
+        },
+        {
+          "family": "linear",
+          "true_model": "dominant",
+          "test_model": "dominant",
+          "diff": 1.3328282921776236e-11
+        },
+        {
+          "family": "logistic",
+          "true_model": "dominant",
+          "test_model": "dominant",
+          "diff": 2.2134995225631116e-11
+        },
+        {
+          "family": "linear",
+          "true_model": "recessive",
+          "test_model": "dominant",
+          "diff": 4.63504234993195e-13
+        },
+        {
+          "family": "logistic",
+          "true_model": "recessive",
+          "test_model": "dominant",
+          "diff": 3.1395361570901725e-13
+        },
+        {
+          "family": "linear",
+          "true_model": "additive",
+          "test_model": "recessive",
+          "diff": 2.640866691994148e-11
+        },
+        {
+          "family": "logistic",
+          "true_model": "additive",
+          "test_model": "recessive",
+          "diff": 2.298019552426922e-10
+        },
+        {
+          "family": "linear",
+          "true_model": "dominant",
+          "test_model": "recessive",
+          "diff": 3.355093980417223e-13
+        },
+        {
+          "family": "logistic",
+          "true_model": "dominant",
+          "test_model": "recessive",
+          "diff": 1.330868358226378e-12
+        },
+        {
+          "family": "linear",
+          "true_model": "recessive",
+          "test_model": "recessive",
+          "diff": 2.5272462074454882e-12
+        },
+        {
+          "family": "logistic",
+          "true_model": "recessive",
+          "test_model": "recessive",
+          "diff": 9.19654352671273e-11
+        }
+      ],
+      "discrepancies": [
+        {
+          "family": "logistic",
+          "n": 1000,
+          "maf": 0.03,
+          "effect": 1.55,
+          "alpha": 0.05,
+          "true_model": "recessive",
+          "test_model": "additive",
+          "case_rate": 0.22,
+          "reference": 0.050245327907294635,
+          "id": "x225",
+          "actual": 0.05024714983355661,
+          "diff": 1.8219262619759147e-06
+        },
+        {
+          "family": "logistic",
+          "n": 8200,
+          "maf": 0.03,
+          "effect": 0.7,
+          "alpha": 0.05,
+          "true_model": "dominant",
+          "test_model": "additive",
+          "case_rate": 0.4,
+          "reference": 0.9500677548165732,
+          "id": "x235",
+          "actual": 0.9500689390677183,
+          "diff": 1.1842511450366189e-06
+        },
+        {
+          "family": "logistic",
+          "n": 8200,
+          "maf": 0.03,
+          "effect": 0.7,
+          "alpha": 0.05,
+          "true_model": "additive",
+          "test_model": "additive",
+          "case_rate": 0.4,
+          "reference": 0.9595711433006829,
+          "id": "x236",
+          "actual": 0.9595748508539518,
+          "diff": 3.707553268839092e-06
+        },
+        {
+          "family": "logistic",
+          "n": 8200,
+          "maf": 0.03,
+          "effect": 0.7,
+          "alpha": 0.05,
+          "true_model": "recessive",
+          "test_model": "additive",
+          "case_rate": 0.4,
+          "reference": 0.050556705475987125,
+          "id": "x237",
+          "actual": 0.051374620063430174,
+          "diff": 0.0008179145874430485
+        },
+        {
+          "family": "logistic",
+          "n": 8200,
+          "maf": 0.03,
+          "effect": 0.7,
+          "alpha": 0.001,
+          "true_model": "dominant",
+          "test_model": "additive",
+          "case_rate": 0.4,
+          "reference": 0.623599453630664,
+          "id": "x259",
+          "actual": 0.6236038175726375,
+          "diff": 4.363941973450913e-06
+        },
+        {
+          "family": "logistic",
+          "n": 8200,
+          "maf": 0.03,
+          "effect": 0.7,
+          "alpha": 0.001,
+          "true_model": "additive",
+          "test_model": "additive",
+          "case_rate": 0.4,
+          "reference": 0.6609905842381184,
+          "id": "x260",
+          "actual": 0.6610061957179868,
+          "diff": 1.561147986839373e-05
+        },
+        {
+          "family": "logistic",
+          "n": 8200,
+          "maf": 0.03,
+          "effect": 0.7,
+          "alpha": 0.001,
+          "true_model": "recessive",
+          "test_model": "additive",
+          "case_rate": 0.4,
+          "reference": 0.001028500731641133,
+          "id": "x261",
+          "actual": 0.0010706659428141362,
+          "diff": 4.216521117300317e-05
+        },
+        {
+          "family": "logistic",
+          "n": 8200,
+          "maf": 0.03,
+          "effect": 0.7,
+          "alpha": 5e-08,
+          "true_model": "additive",
+          "test_model": "additive",
+          "case_rate": 0.4,
+          "reference": 0.04043888639156083,
+          "id": "x284",
+          "actual": 0.04044259499014893,
+          "diff": 3.7085985881007977e-06
+        },
+        {
+          "family": "logistic",
+          "n": 8200,
+          "maf": 0.44,
+          "effect": 0.7,
+          "alpha": 0.001,
+          "true_model": "recessive",
+          "test_model": "additive",
+          "case_rate": 0.4,
+          "reference": 0.9291981411985765,
+          "id": "x405",
+          "actual": 0.9292001902203272,
+          "diff": 2.0490217507163067e-06
+        },
+        {
+          "family": "logistic",
+          "n": 8200,
+          "maf": 0.44,
+          "effect": 0.7,
+          "alpha": 5e-08,
+          "true_model": "recessive",
+          "test_model": "additive",
+          "case_rate": 0.4,
+          "reference": 0.24480205428295046,
+          "id": "x429",
+          "actual": 0.24480680797809723,
+          "diff": 4.75369514676971e-06
+        }
+      ],
+      "logistic_glm_checked": 216,
+      "max_abs_error_against_glm": 2.2037927038809357e-13
+    },
+    "jar_sha256": "da3f6d6e99f12d8c662f4d55c646b91f81950f51a90a00c1cb7f84c74ea45197",
+    "verifier_sha256": "129dd6ebd19d97bd277848b370956a9d519b58b2e00bd8e4bdb3cf3964c68cd6"
+  },
+  "original_genpwr": {
+    "script": "72db31411386702552e53ebd1be721414a9b766f8eed0060fd3791d8a4042c97",
+    "checks": {
+      "grid": {
+        "code": 0,
+        "rows": 432,
+        "max_error": 8.137970297639185e-10,
+        "reference": "reference"
+      },
+      "publication": {
+        "code": 0,
+        "rows": 63,
+        "max_error": 4.409461684673488e-11,
+        "reference": "power"
+      },
+      "missing": {
+        "code": 3
+      },
+      "error": {
+        "code": 2
+      }
+    }
+  },
+  "public_table_checks": {
+    "sha256": "da3f6d6e99f12d8c662f4d55c646b91f81950f51a90a00c1cb7f84c74ea45197",
+    "checker": "74a75133cd9db56d6ec12543d3a4f1d65eecaba8fc2c6bdda89c206cf2c371bb",
+    "tables": {
+      "sources": {
+        "R009": [
+          "PMC12513836.1/41588_2025_2364_MOESM4_ESM.xlsx",
+          "87006b41762ad6c8ede3902bd0adf1c6ab44f00997f8435d6c65c6d26fb6e113"
+        ],
+        "R037": [
+          "PMC12675292.1/41586_2025_9350_MOESM3_ESM.xlsx",
+          "40854e9ee36bdce7ed60e923180addc21fa514eaeaa328e28ce7ebdc361001f7"
+        ],
+        "P102": [
+          "PMC11549052.1/41588_2024_1957_MOESM3_ESM.xlsx",
+          "feda1143a43689b5c44d044dfa68a9d4dd16a71903c9adf48db7e526b39648a1"
+        ],
+        "P248": [
+          "PMC13447089.1/41588_2026_2682_MOESM4_ESM.xlsx",
+          "30c54a0dbfd8c7af7a5b67fad877cdb8c0912f9f821d0c3ba825c04099702640"
+        ]
+      },
+      "R009": {
+        "linked": 27,
+        "replication_status": {
+          "BMI/Yes": 9,
+          "BMI/No": 3,
+          "T2D/No": 7,
+          "T2D/Yes": 8
+        },
+        "assumptions": "N 219015, 32462 T2D cases. MAC divided by 2N. Dominant truth and test. BMI SD varied from 5 to 8. Rounded published effects.",
+        "sensitivity": {
+          "BMI_sd_5": {
+            "rows": 12,
+            "within_half_percentage_point": 2,
+            "median_absolute_difference": 0.03407279810204289,
+            "max_absolute_difference": 0.046729346728984655
+          },
+          "BMI_sd_6": {
+            "rows": 12,
+            "within_half_percentage_point": 2,
+            "median_absolute_difference": 0.1099630555112425,
+            "max_absolute_difference": 0.12057116912371035
+          },
+          "BMI_sd_7": {
+            "rows": 12,
+            "within_half_percentage_point": 1,
+            "median_absolute_difference": 0.22519892026075766,
+            "max_absolute_difference": 0.24456640326895474
+          },
+          "BMI_sd_8": {
+            "rows": 12,
+            "within_half_percentage_point": 0,
+            "median_absolute_difference": 0.303646954783055,
+            "max_absolute_difference": 0.3512614716324731
+          },
+          "T2D": {
+            "rows": 15,
+            "within_half_percentage_point": 5,
+            "median_absolute_difference": 0.08144057962906082,
+            "max_absolute_difference": 0.2877037280603397
+          }
+        }
+      },
+      "R037": {
+        "binary_auc": {
+          "traits": 265,
+          "LDpred2_median": 0.540529291578353,
+          "lassosum2_median": 0.533494899843585,
+          "LDpred2_larger": 206,
+          "equal": 0,
+          "lassosum2_larger": 59
+        },
+        "quantitative_r_squared": {
+          "traits": 24,
+          "LDpred2_median": 0.06506654583413696,
+          "lassosum2_median": 0.0593985089623468,
+          "LDpred2_larger": 19,
+          "equal": 0,
+          "lassosum2_larger": 5
+        }
+      },
+      "P102": {
+        "literal": {
+          "rows": 278,
+          "pairs_found": 157,
+          "p_agree": 156
+        },
+        "table_14": {
+          "rows": 278,
+          "pairs_found": 182,
+          "p_agree": 180
+        }
+      },
+      "P248": {
+        "S30_rows": 143552,
+        "source_genes": 4182,
+        "source_eQTLs": 13334,
+        "observed_counts_by_reported_and_reconstructed_class": {
+          "cis / cis": 103008,
+          "trans / trans": 40544
+        },
+        "S30_distance_comparison": {
+          "distinct_contig_distance_NA": 26650,
+          "same_contig_distance_equal": 116902
+        },
+        "number_of_unplaced_eQTL_contigs": 15,
+        "classification": "same chromosome and within 2,000,000 bases of either gene boundary, per article Methods",
+        "source_units": "Table 30 headers assign kb to marker position and minimum distance. Their values are base-scale.",
+        "S39_eQTL_input_p_rows": 3,
+        "S39_distinct_marker_gene_combinations": 1,
+        "S39_eqtl_p_recomputed_from_coloc_z_max_abs_log10_difference": 1.4210854715202004e-14,
+        "S39_eqtl_input_N_frequencies": {
+          "97": 1,
+          "226": 1,
+          "243": 1
+        },
+        "S39_interpretation": "Released coloc script assigns eQTL p-values to dataset2. The conversion from its reported z score checks the published summary, without refitting expression."
+      }
+    }
+  },
+  "emmax": {
+    "benchmark": {
+      "documentation": "https://kwstat.github.io/agridat/reference/steptoe.morex.pheno.html",
+      "trait": "Plant height (cm), environment MN92, first environmental entry in the archived phenotype file.",
+      "source_genotypes": "https://raw.githubusercontent.com/cran/agridat/522df4238c4cb7ba731c20fddccc99bf8fd04e03/data/steptoe.morex.geno.rda",
+      "source_phenotypes": "https://raw.githubusercontent.com/cran/agridat/522df4238c4cb7ba731c20fddccc99bf8fd04e03/data/steptoe.morex.pheno.txt",
+      "source_genotypes_sha256": "7f66212f2941ab28a433d7d72a7485bdc9ecbb51ac5a39b0db18db181b43a608",
+      "source_phenotypes_sha256": "caf60f0582703b1049b1ab91225c1a0ebc51c1862eb0f616207a6f85ed698a8d",
+      "genotyped_lines": 150,
+      "exact_matched_phenotypes": 149,
+      "markers_compared": 223,
+      "max_absolute_errors": {
+        "beta_vs_original": 4.531663932993979e-11,
+        "p_vs_original": 8.410286356230756e-12,
+        "beta_vs_independent": 4.947153797729698e-13,
+        "se_vs_independent": 8.992806499463768e-14,
+        "p_vs_independent": 6.1420868391337535e-12
+      },
+      "leading_marker": {
+        "id": "MWG858",
+        "original_beta": 10.3763513093,
+        "original_p": 1.39779745688e-11,
+        "native_beta": 10.376351309345317,
+        "native_p": 1.3977974568799105e-11
+      },
+      "emmax_sha256": "6f6313f3ae2f82125fb3fa563d6e1c1947aff1413ce01dba9800292bff9ad04f",
+      "emmax_kin_sha256": "52b62135a0a1662fbda36d0a29bc38da4188f9a312404745260eae4f86b7b96f",
+      "verifier_sha256": "859388178476cac54717c8d2766970618a6880184f3ead9983161e06480b68da"
+    },
+    "kinship": {
+      "comparison_count": 20,
+      "matrix_cells_compared": 94288,
+      "upstream": "https://csg.sph.umich.edu/kang/emmax/download/index",
+      "original_executable_sha256": "52b62135a0a1662fbda36d0a29bc38da4188f9a312404745260eae4f86b7b96f",
+      "verifier_sha256": "950317a28fc22821c9ca0f3ef8bcd955b8b6b1fea3cf22850efaea87e5108e39"
+    },
+    "association": {
+      "package_sha256": "da3f6d6e99f12d8c662f4d55c646b91f81950f51a90a00c1cb7f84c74ea45197",
+      "original_release": "beta-07Mar2010",
+      "cases": [
+        {
+          "method": "bn",
+          "design": "plain",
+          "rows": 96,
+          "estimable": 95,
+          "max_abs_beta": 4.835405409409077e-10,
+          "max_abs_p": 4.9270754143293516e-11,
+          "singular": [
+            {
+              "marker": "mark096",
+              "original_beta": "-nan",
+              "native_beta": "NaN",
+              "p": 1
+            }
+          ],
+          "null_fit_scaled_errors": {
+            "reml": 8.909720282068648e-11,
+            "residual_only_reml": 4.8799436894997835e-11,
+            "delta": 2.1822472849089805e-10,
+            "genetic_variance": 2.9993911000725237e-15,
+            "residual_variance": 2.859832024869317e-10,
+            "pseudo_heritability": 3.413844321164053e-15
+          },
+          "kinship_sha256": "2ce34fb3e972b56b2632ff2ad001ab7181a0bf568fb889f1208541a849df23ab",
+          "original_ps_sha256": "5257a95636f2341a21d380b3a8eb3257a494ea89b25a9e8071f6fff75e541c01",
+          "original_reml_sha256": "5a8fe78ac83b82134f42bf4c826eb3001e27f1897f1bde97488b724e76de1148",
+          "native_ps_sha256": "28eaefe374ab442bcd328cdb1232ab688423a9c309766a86ecce90c7653b14d0",
+          "native_reml_sha256": "fe0a1be1cf6cf1bdbe89c1f680e216375066f9d55c2b1a28eee142eda518da15"
+        },
+        {
+          "method": "bn",
+          "design": "adjusted",
+          "rows": 96,
+          "estimable": 95,
+          "max_abs_beta": 4.973305101074743e-11,
+          "max_abs_p": 4.9803827728567285e-11,
+          "singular": [
+            {
+              "marker": "mark096",
+              "original_beta": "0",
+              "native_beta": "NaN",
+              "p": 1
+            }
+          ],
+          "null_fit_scaled_errors": {
+            "reml": 2.6467277565031203e-11,
+            "residual_only_reml": 3.986492815917483e-11,
+            "delta": 3.082173405388744e-11,
+            "genetic_variance": 4.638034400983315e-11,
+            "residual_variance": 1.0609318978893612e-11,
+            "pseudo_heritability": 3.414968308135258e-11
+          },
+          "kinship_sha256": "2ce34fb3e972b56b2632ff2ad001ab7181a0bf568fb889f1208541a849df23ab",
+          "original_ps_sha256": "d4a09e45eca36b4d74ce10edfe67b21ffdac90322e54ed703c3ed71f1349299e",
+          "original_reml_sha256": "2ee0e7ce10dd24458d6d4aadf850d580824d58ada53e76e82a78a062b4bccb34",
+          "native_ps_sha256": "ade825ce44e7864eee98c036b03c8ea6f391d76f041993701bbc038349d24927",
+          "native_reml_sha256": "94cb2dfbb8ed0fc05b8b94ba535766636717a2e37cbed1105b1401fc721d60ce"
+        },
+        {
+          "method": "bn",
+          "design": "missing",
+          "rows": 96,
+          "estimable": 95,
+          "max_abs_beta": 4.003160025689567e-10,
+          "max_abs_p": 5.045941442460844e-11,
+          "singular": [
+            {
+              "marker": "mark096",
+              "original_beta": "-nan",
+              "native_beta": "NaN",
+              "p": 1
+            }
+          ],
+          "null_fit_scaled_errors": {
+            "reml": 6.676302607739858e-11,
+            "residual_only_reml": 7.572379094691586e-11,
+            "delta": 8.284962067631391e-11,
+            "genetic_variance": 3.6266406544527285e-12,
+            "residual_variance": 1.1493954746853618e-10,
+            "pseudo_heritability": 3.101841700159369e-12
+          },
+          "kinship_sha256": "2ce34fb3e972b56b2632ff2ad001ab7181a0bf568fb889f1208541a849df23ab",
+          "original_ps_sha256": "885a17e6b370b19d4d1ead150c8570a36be7c1123e4ff18bd00365efee4d2f23",
+          "original_reml_sha256": "0ccbbee90cbc3381c5065960ce900ec7121425ac98fff1bafc1d73240250a144",
+          "native_ps_sha256": "754a8d57fa518b88de9194ee30334630fafadcc9f319e8770ea19987709139fe",
+          "native_reml_sha256": "530c54ad0ee20cda787d8725c0da4b497002744ca696fda61610a2831a8aa0ba"
+        },
+        {
+          "method": "bn",
+          "design": "quantitative",
+          "rows": 5,
+          "estimable": 5,
+          "max_abs_beta": 4.031726341668929e-12,
+          "max_abs_p": 3.856426289416959e-11,
+          "singular": [],
+          "null_fit_scaled_errors": {
+            "reml": 8.909720282068648e-11,
+            "residual_only_reml": 4.8799436894997835e-11,
+            "delta": 2.1822472849089805e-10,
+            "genetic_variance": 2.9993911000725237e-15,
+            "residual_variance": 2.859832024869317e-10,
+            "pseudo_heritability": 3.413844321164053e-15
+          },
+          "kinship_sha256": "2ce34fb3e972b56b2632ff2ad001ab7181a0bf568fb889f1208541a849df23ab",
+          "original_ps_sha256": "acd9b32175c611207c0f9c99f8f34204a27dd6a46a42c1b49474e6001082bd90",
+          "original_reml_sha256": "5a8fe78ac83b82134f42bf4c826eb3001e27f1897f1bde97488b724e76de1148",
+          "native_ps_sha256": "0ac2beff0164d0346b1ae4a42d1a72f61a2a4d62014719183545fb3bb1a01f30",
+          "native_reml_sha256": "fe0a1be1cf6cf1bdbe89c1f680e216375066f9d55c2b1a28eee142eda518da15"
+        },
+        {
+          "method": "ibs",
+          "design": "plain",
+          "rows": 96,
+          "estimable": 95,
+          "max_abs_beta": 2.8901325777042075e-10,
+          "max_abs_p": 5.016109749789166e-11,
+          "singular": [
+            {
+              "marker": "mark096",
+              "original_beta": "-nan",
+              "native_beta": "NaN",
+              "p": 1
+            }
+          ],
+          "null_fit_scaled_errors": {
+            "reml": 3.782976240674461e-11,
+            "residual_only_reml": 4.8799579662307533e-11,
+            "delta": 2.1822472849089805e-10,
+            "genetic_variance": 3.608441670466256e-15,
+            "residual_variance": 2.7538676277915543e-10,
+            "pseudo_heritability": 2.8958379341388965e-15
+          },
+          "kinship_sha256": "807f1123874a3fd586170d0c53a806fc87bcd83dec5c50914cc71dcd06fcda88",
+          "original_ps_sha256": "0e6a2efb51cd13e2256982d4c6ed9266f5927ba55c30ec1102a46a537afa6958",
+          "original_reml_sha256": "0b87ba5a1776eabacd34b9fd62e39edc1d1580543c0c79414c794283c7b56ea4",
+          "native_ps_sha256": "cd6cfa47d501b89467f01dc073ccc50e353f50f92b10c072ec34e88a46bf942d",
+          "native_reml_sha256": "8097ef90698f7920cb7df4a25372e7f14cee5b4be291e44e9eb6d38034d36f2c"
+        },
+        {
+          "method": "ibs",
+          "design": "adjusted",
+          "rows": 96,
+          "estimable": 95,
+          "max_abs_beta": 4.8490184090255184e-11,
+          "max_abs_p": 5.211107934055548e-11,
+          "singular": [
+            {
+              "marker": "mark096",
+              "original_beta": "0",
+              "native_beta": "NaN",
+              "p": 1
+            }
+          ],
+          "null_fit_scaled_errors": {
+            "reml": 3.779581379912649e-11,
+            "residual_only_reml": 3.986553218544039e-11,
+            "delta": 1.94009530662953e-11,
+            "genetic_variance": 2.3346843311332017e-10,
+            "residual_variance": 1.5069612224749562e-12,
+            "pseudo_heritability": 2.411448818406825e-11
+          },
+          "kinship_sha256": "807f1123874a3fd586170d0c53a806fc87bcd83dec5c50914cc71dcd06fcda88",
+          "original_ps_sha256": "a074115f585516eb9a4ed6f8602a4c0c090b553edbbfc914f290f9b5f3603baf",
+          "original_reml_sha256": "038e7603b3f5b75a2788c3802499b00e46f9f0033498c34ba7e716ec1cfa8654",
+          "native_ps_sha256": "5c700fc79ebf96cdb9b780a7d4df25566a41e38026da569f22eebc4bb5dc8829",
+          "native_reml_sha256": "770472445c97c9b5927e1b1096d137a7c1f4fcd5d5cbbede45bd169ccb9aba8c"
+        },
+        {
+          "method": "ibs",
+          "design": "missing",
+          "rows": 96,
+          "estimable": 95,
+          "max_abs_beta": 4.2418024648327446e-10,
+          "max_abs_p": 4.7779002976255924e-11,
+          "singular": [
+            {
+              "marker": "mark096",
+              "original_beta": "-nan",
+              "native_beta": "NaN",
+              "p": 1
+            }
+          ],
+          "null_fit_scaled_errors": {
+            "reml": 3.2734285152079545e-11,
+            "residual_only_reml": 7.572363308937049e-11,
+            "delta": 2.1822472849089805e-10,
+            "genetic_variance": 1.906474652625667e-15,
+            "residual_variance": 9.58321712792084e-11,
+            "pseudo_heritability": 3.0763863949779396e-15
+          },
+          "kinship_sha256": "807f1123874a3fd586170d0c53a806fc87bcd83dec5c50914cc71dcd06fcda88",
+          "original_ps_sha256": "48e52ae2e07175150c8a1495fc5c3af0da57f2d16b7b3f9b586c0c3fed485edf",
+          "original_reml_sha256": "7ae20a3c8cb3b2b91602b20d10f10b384d418f2c6c36dbcf8c8a75e9e7065872",
+          "native_ps_sha256": "d02379a780437b7ec533587b36c1a7ee31b1224d039b9c1181b86c3335da1b44",
+          "native_reml_sha256": "dbfcf5b30e7665ec6a7b145a90d01d6c05cf191b5394b11f27aa98517ebd15a2"
+        },
+        {
+          "method": "ibs",
+          "design": "quantitative",
+          "rows": 5,
+          "estimable": 5,
+          "max_abs_beta": 1.5283607712746061e-12,
+          "max_abs_p": 3.60641516650162e-11,
+          "singular": [],
+          "null_fit_scaled_errors": {
+            "reml": 3.782976240674461e-11,
+            "residual_only_reml": 4.8799579662307533e-11,
+            "delta": 2.1822472849089805e-10,
+            "genetic_variance": 3.608441670466256e-15,
+            "residual_variance": 2.7538676277915543e-10,
+            "pseudo_heritability": 2.8958379341388965e-15
+          },
+          "kinship_sha256": "807f1123874a3fd586170d0c53a806fc87bcd83dec5c50914cc71dcd06fcda88",
+          "original_ps_sha256": "5391830671106e5e46617129af6e81c89fe73625e7e4aec4f9610129307fe1f0",
+          "original_reml_sha256": "0b87ba5a1776eabacd34b9fd62e39edc1d1580543c0c79414c794283c7b56ea4",
+          "native_ps_sha256": "0b2c362dcb7c9f2ffb2f74a216f8c35471f799f8e1b20f9de73f187e9b418e8d",
+          "native_reml_sha256": "8097ef90698f7920cb7df4a25372e7f14cee5b4be291e44e9eb6d38034d36f2c"
+        }
+      ],
+      "thresholds": {
+        "max_abs_beta": 1e-07,
+        "max_abs_p": 1e-07,
+        "null_fit_scaled": 1e-07
+      },
+      "passed": true
+    }
+  }
+}
