@@ -763,6 +763,14 @@ public final class JLinAlgCli {
             return CnmfCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("doubletdetection"))
             return DoubletDetectionCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("scent"))
+            return ScentCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("boostrfe"))
+            return BoostRfeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("rrho"))
+            return RrhoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gwas-liftover"))
+            return GwasLiftoverCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1640,6 +1648,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar drc --help
               java -jar omicsmatic-<version>.jar cnmf --help
               java -jar omicsmatic-<version>.jar doubletdetection --help
+              java -jar omicsmatic-<version>.jar scent --help
+              java -jar omicsmatic-<version>.jar boostrfe --help
+              java -jar omicsmatic-<version>.jar rrho --help
+              java -jar omicsmatic-<version>.jar gwas-liftover --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
