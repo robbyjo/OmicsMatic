@@ -21,7 +21,9 @@ final class LdstoreToolsCli {
     private LdstoreToolsCli() {}
 
     static int run(String[] args, PrintStream out, PrintStream err) {
-        if (args.length == 1 && args[0].equals("--help")) { out.print(HELP); return 0; }
+        if (args.length > 0 && args[0].equals("from-bgen"))
+            return LdstoreBgen.run(args,out,err);
+        if (args.length == 1 && args[0].equals("--help")) { out.print(HELP+LdstoreBgen.HELP); return 0; }
         try {
             var options = FollowupSupport.options(args, Set.of("bcor", "rsids", "out", "timeout"));
             int result = NativeToolSupport.run(options, "ldstore-bcor-to-text", (dir, manifest) -> export(options, dir, manifest), out, err);

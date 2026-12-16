@@ -1,0 +1,104 @@
+{
+  "scope": "QCTOOL participant filtering on synthetic inputs. Signed dosage LD compared independently to NumPy. No UK Biobank data or LDstore binary.",
+  "verifier_sha256": "208f245b460f5bc87287adf8e3ca8fb9ede8ae45a3688ffa389c95356538d4b6",
+  "dependencies": {
+    "python": "3.14",
+    "numpy": "2.5.5",
+    "bgen-reader": "4.0.9"
+  },
+  "upstream_qctool": {
+    "2.0.7": {
+      "source": "https://github.com/gavinband/qctool/tree/11b9e129526b58e152ab2fd1ebd1fe010535897e",
+      "archive_sha256": "1a2e23c525084f39599d1056cae6f85f98d555c9d6aedcfd5c8b63b39f4847c5",
+      "invocation": "qctool_v2.0.7 -g raw.bgen -s raw.sample -incl-samples keep -og original.bgen -os original.sample",
+      "compared_to_java": {
+        "embedded": {
+          "rows": 106,
+          "samples_equal": true,
+          "axes_equal": true,
+          "probabilities": 8586,
+          "missing": 29,
+          "max_abs_error": 0.0
+        },
+        "oxford": {
+          "rows": 50000,
+          "samples_equal": true,
+          "axes_equal": true,
+          "probabilities": 4800000,
+          "missing": 21915,
+          "max_abs_error": 0.0
+        }
+      }
+    },
+    "2.0.8": {
+      "source": "https://github.com/gavinband/qctool/tree/f056c3da12ad67e0f5b736ec99a650afca2adba0",
+      "archive_sha256": "1f164625eb3a24b38a0d20bb3d95d1c66e01dc244d8b18d62edb660c2b520448",
+      "invocation": "qctool_v2.0.8 -g raw.bgen -s raw.sample -incl-samples keep -og original.bgen -os original.sample",
+      "compared_to_java": {
+        "embedded": {
+          "rows": 106,
+          "samples_equal": true,
+          "axes_equal": true,
+          "probabilities": 8586,
+          "missing": 29,
+          "max_abs_error": 0.0
+        },
+        "oxford": {
+          "rows": 50000,
+          "samples_equal": true,
+          "axes_equal": true,
+          "probabilities": 4800000,
+          "missing": 21915,
+          "max_abs_error": 0.0
+        }
+      }
+    }
+  },
+  "independent_reader_and_correlation": {
+    "embedded": {
+      "input_samples": 127,
+      "selected": 106,
+      "variants": 27,
+      "probabilities": 8586,
+      "missing": 29,
+      "max_probability_error": 0.0,
+      "matrix_cells": 729,
+      "max_ld_error": 1.2212453270876722e-15
+    },
+    "oxford": {
+      "input_samples": 60000,
+      "selected": 50000,
+      "variants": 32,
+      "probabilities": 4800000,
+      "missing": 21915,
+      "max_probability_error": 0.0,
+      "matrix_cells": 1024,
+      "max_ld_error": 4.71289673953379e-13
+    },
+    "chain": {
+      "eligible": 60000,
+      "selected": 50000,
+      "variants": 8,
+      "seed": 9724,
+      "ordered_probabilities": 1200000,
+      "matrix_cells": 64,
+      "max_ld_error": 2.5768276401549883e-13
+    },
+    "example.bgen": {
+      "input_sha256": "514fad37a5f9a575d2077130cedd74bffb88e37d150686175978960b9253f814",
+      "selected": 400,
+      "variants": 1000,
+      "ordered_probabilities": 1200000,
+      "matrix_cells": 16384,
+      "max_ld_error": 2.067790383364354e-15
+    },
+    "example_3chr.bgen": {
+      "input_sha256": "f7860162ba0f29e23e74ebcbbaaaf0e2d8d2db8a836550f62d4ef94d1cfcc612",
+      "selected": 400,
+      "variants": 500,
+      "ordered_probabilities": 600000,
+      "matrix_cells": 16384,
+      "max_ld_error": 2.4424906541753444e-15
+    }
+  }
+}

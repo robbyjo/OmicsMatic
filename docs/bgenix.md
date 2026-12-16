@@ -1,6 +1,6 @@
 # BGENIX variant indexing and extraction
 
-Use this Java command to select reference markers from an existing BGEN file. The [R003 methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC11387196/) credit BGENIX 1.1.7 and QCTOOLS 2.0.8 together in preparing BGEN files for an LD reference from 50,000 individuals. The commands below retain every sample in its original order. Select an authorized sample set separately before extracting loci.
+Use this Java command to select reference markers from an existing BGEN file. The [R003 methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC11387196/) credit BGENIX 1.1.7 and QCTOOLS 2.0.8 together in preparing BGEN files for an LD reference from 50,000 individuals. The commands below retain every sample in its original order. For an authorized participant subset, use [qctool subset](qctool.md) on the extracted regional BGEN and rebuild its index. The [R010 workflow](gwas-reference.md) follows this order.
 
 ```sh
 java -jar omicsmatic.jar bgenix index --input reference.bgen --out indexed

@@ -707,6 +707,14 @@ public final class JLinAlgCli {
             return GemGwasCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("consensusclusterplus"))
             return ConsensusClusterPlusCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("qctool"))
+            return QctoolCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gwasrapidd"))
+            return GwasRapiddCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pics"))
+            return PicsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("sparse-reml"))
+            return SparseRemlCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1556,6 +1564,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar prsmix --help
               java -jar omicsmatic-<version>.jar gem-gwas --help
               java -jar omicsmatic-<version>.jar consensusclusterplus --help
+              java -jar omicsmatic-<version>.jar qctool --help
+              java -jar omicsmatic-<version>.jar gwasrapidd --help
+              java -jar omicsmatic-<version>.jar pics --help
+              java -jar omicsmatic-<version>.jar sparse-reml --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
