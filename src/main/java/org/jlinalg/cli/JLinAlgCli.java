@@ -753,6 +753,16 @@ public final class JLinAlgCli {
             return AnnoyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("emptydropmultiome"))
             return EmptyDropMultiomeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ggbeeswarm"))
+            return GgBeeswarmCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("tcgabiolinks"))
+            return TcgaBiolinksCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("drc"))
+            return DrcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("cnmf"))
+            return CnmfCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("doubletdetection"))
+            return DoubletDetectionCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1625,6 +1635,11 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar amulet --help
               java -jar omicsmatic-<version>.jar annoy --help
               java -jar omicsmatic-<version>.jar emptydropmultiome --help
+              java -jar omicsmatic-<version>.jar ggbeeswarm --help
+              java -jar omicsmatic-<version>.jar tcgabiolinks --help
+              java -jar omicsmatic-<version>.jar drc --help
+              java -jar omicsmatic-<version>.jar cnmf --help
+              java -jar omicsmatic-<version>.jar doubletdetection --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
