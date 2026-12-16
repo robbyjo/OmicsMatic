@@ -1,0 +1,597 @@
+{
+  "description": "Public human study tables and independent model controls. The regional nonconvergence and the deliberate overflow probe are separate from the measured study effects.",
+  "checker_sha256": "b60ea3a6bc53da42bc0228adb36f2f54395074b7e5024ff7a759013d44127e7d",
+  "published_studies": {
+    "studies": {
+      "R021": {
+        "rows": 240,
+        "groups": {
+          "boerHipOA": {
+            "rows": 30,
+            "fdr_below_0_1": 12,
+            "positive_below_0_1": 6
+          },
+          "boerTHR": {
+            "rows": 30,
+            "fdr_below_0_1": 11,
+            "positive_below_0_1": 6
+          },
+          "boerGOTHR": {
+            "rows": 30,
+            "fdr_below_0_1": 0,
+            "positive_below_0_1": 0
+          },
+          "GCST90129635": {
+            "rows": 30,
+            "fdr_below_0_1": 0,
+            "positive_below_0_1": 0
+          },
+          "boerKneeOA": {
+            "rows": 30,
+            "fdr_below_0_1": 21,
+            "positive_below_0_1": 8
+          },
+          "boerTKR": {
+            "rows": 30,
+            "fdr_below_0_1": 25,
+            "positive_below_0_1": 8
+          },
+          "boerAllOA": {
+            "rows": 60,
+            "fdr_below_0_1": 0,
+            "positive_below_0_1": 0
+          }
+        },
+        "max_abs_bh_vs_original_R": 5.551115123125783e-16,
+        "max_abs_bh_vs_deposited": 7.070000000000188e-07,
+        "decisions_matching": 240,
+        "figure": {
+          "comparable_coordinates": 52,
+          "positive_estimates": 39,
+          "drawn": 38,
+          "matched_presence": 51,
+          "positive_without_marker": [
+            [
+              "boerTKR",
+              "ChondroPro1"
+            ]
+          ],
+          "nonpositive_with_marker": [],
+          "spearman_marker_diameter_vs_log_or": 0.999945287922268
+        }
+      },
+      "R035": {
+        "rows": 150,
+        "groups": {
+          "FINGER": {
+            "rows": 30,
+            "fdr_below_0_1": 10,
+            "positive_below_0_1": 6
+          },
+          "HIP": {
+            "rows": 30,
+            "fdr_below_0_1": 21,
+            "positive_below_0_1": 11
+          },
+          "KNEE": {
+            "rows": 30,
+            "fdr_below_0_1": 14,
+            "positive_below_0_1": 6
+          },
+          "THR": {
+            "rows": 30,
+            "fdr_below_0_1": 22,
+            "positive_below_0_1": 11
+          },
+          "TKR": {
+            "rows": 30,
+            "fdr_below_0_1": 14,
+            "positive_below_0_1": 6
+          }
+        },
+        "max_abs_bh_vs_original_R": 4.440892098500626e-16,
+        "max_abs_bh_vs_deposited": 1.0547118733938987e-15,
+        "decisions_matching": 150,
+        "figure": {
+          "comparable_coordinates": 150,
+          "positive_estimates": 67,
+          "drawn": 67,
+          "matched_presence": 150,
+          "positive_without_marker": [],
+          "nonpositive_with_marker": [],
+          "spearman_marker_diameter_vs_log_or": 0.9999700689909691,
+          "drawn_significance_colors_matching_FDR": 67
+        }
+      }
+    },
+    "R004_six_public_notebook_rows": {
+      "rows": 6,
+      "max_abs_wald_p_vs_deposited": 1.3161199663089262e-08,
+      "max_abs_ci_vs_deposited": 5.499999998770377e-07,
+      "source_FDR_comparable": false,
+      "source_SE": "reconstructed from rounded 95% interval width / 3.92"
+    },
+    "matched_osteoarthritis_traits": {
+      "HIP": {
+        "cell_types": 30,
+        "effect_spearman": 0.742825361512792,
+        "same_sign": 25,
+        "positive_FDR_both": 6
+      },
+      "KNEE": {
+        "cell_types": 30,
+        "effect_spearman": 0.7027808676307008,
+        "same_sign": 26,
+        "positive_FDR_both": 6
+      },
+      "THR": {
+        "cell_types": 30,
+        "effect_spearman": 0.825139043381535,
+        "same_sign": 28,
+        "positive_FDR_both": 5
+      },
+      "TKR": {
+        "cell_types": 30,
+        "effect_spearman": 0.7971078976640712,
+        "same_sign": 24,
+        "positive_FDR_both": 6
+      }
+    }
+  },
+  "conversions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "cases": {
+      "R035-finger": {
+        "primary": {
+          "input_rows": 1000,
+          "kept": 1000,
+          "rejected": 0,
+          "distinct_chromosomes": 22,
+          "negative_beta": 498,
+          "max_abs_beta_diff": 5.551115123125783e-17,
+          "max_abs_se_diff": 2.7755575615628914e-17,
+          "gwas_tsv_sha256": "a9d234e9a5ad27901e5238c2ea57e9a5749d6ce33fb093afddb8fde5328c6b2a"
+        },
+        "ci-width": {
+          "input_rows": 1000,
+          "kept": 1000,
+          "rejected": 0,
+          "distinct_chromosomes": 22,
+          "negative_beta": 498,
+          "max_abs_beta_diff": 5.551115123125783e-17,
+          "max_abs_se_diff": 3.469446951953614e-18,
+          "gwas_tsv_sha256": "937c1cf945a375566b63f73029fe5b8f81f9fcd8a487e5ce26f97d3e853e8a84"
+        },
+        "beta-p": {
+          "input_rows": 1000,
+          "kept": 1000,
+          "rejected": 0,
+          "distinct_chromosomes": 22,
+          "negative_beta": 498,
+          "max_abs_beta_diff": 5.551115123125783e-17,
+          "max_abs_se_diff": 9.992007221626409e-16,
+          "gwas_tsv_sha256": "ed3b1131bde658369bd1cfa58d7eac4573212882498906de9365997ac9236f92"
+        },
+        "source_ci_vs_width": {
+          "protective": {
+            "n": 498,
+            "median_se_ratio": 0.5193703894855866,
+            "min_se_ratio": 0.0005900169207838483,
+            "max_se_ratio": 1.9944670509497262,
+            "outside_twofold": 240
+          },
+          "risk": {
+            "n": 502,
+            "median_se_ratio": 1.0000000000000007,
+            "min_se_ratio": 0.9999999999997752,
+            "max_se_ratio": 1.0000000000001774,
+            "outside_twofold": 0
+          }
+        }
+      },
+      "R035-hip": {
+        "primary": {
+          "input_rows": 1000,
+          "kept": 1000,
+          "rejected": 0,
+          "distinct_chromosomes": 22,
+          "negative_beta": 512,
+          "max_abs_beta_diff": 3.469446951953614e-18,
+          "max_abs_se_diff": 1.3877787807814457e-17,
+          "gwas_tsv_sha256": "9f79258fa0c7351399052cb79a6092762dffcb68d6fbeadf43064566d7a80d6c"
+        },
+        "ci-width": {
+          "input_rows": 1000,
+          "kept": 1000,
+          "rejected": 0,
+          "distinct_chromosomes": 22,
+          "negative_beta": 512,
+          "max_abs_beta_diff": 3.469446951953614e-18,
+          "max_abs_se_diff": 1.3877787807814457e-17,
+          "gwas_tsv_sha256": "2e7c8ec6e6b1e23d8fe1ea0e73c3b3bfde5c4cae0f9c3e937ec20f36407a96f0"
+        },
+        "beta-p": {
+          "input_rows": 1000,
+          "kept": 998,
+          "rejected": 2,
+          "distinct_chromosomes": 22,
+          "negative_beta": 512,
+          "max_abs_beta_diff": 3.469446951953614e-18,
+          "max_abs_se_diff": 1.3877787807814457e-15,
+          "gwas_tsv_sha256": "d3db82d38fb5c64741168c2e0c61472c5755f598e0586f0aa1a5b0fbc6723ccb"
+        },
+        "source_ci_vs_width": {
+          "protective": {
+            "n": 512,
+            "median_se_ratio": 0.5113524548117245,
+            "min_se_ratio": 0.0025246793826447667,
+            "max_se_ratio": 3.704168035739478,
+            "outside_twofold": 258
+          },
+          "risk": {
+            "n": 486,
+            "median_se_ratio": 0.999999999999998,
+            "min_se_ratio": 0.9999999999995121,
+            "max_se_ratio": 1.0000000000005196,
+            "outside_twofold": 0
+          }
+        }
+      },
+      "R035-knee": {
+        "primary": {
+          "input_rows": 1000,
+          "kept": 1000,
+          "rejected": 0,
+          "distinct_chromosomes": 22,
+          "negative_beta": 513,
+          "max_abs_beta_diff": 2.7755575615628914e-17,
+          "max_abs_se_diff": 1.3877787807814457e-17,
+          "gwas_tsv_sha256": "9e8d73ff5e2bbb831a6418fc8cc430284719c0a1719db404db62dfe5347a112e"
+        },
+        "ci-width": {
+          "input_rows": 1000,
+          "kept": 1000,
+          "rejected": 0,
+          "distinct_chromosomes": 22,
+          "negative_beta": 513,
+          "max_abs_beta_diff": 2.7755575615628914e-17,
+          "max_abs_se_diff": 1.3877787807814457e-17,
+          "gwas_tsv_sha256": "c0622cce88733a154c78617f887a7dd55b249273b6e581eb2c034d1a994ecdbd"
+        },
+        "beta-p": {
+          "input_rows": 1000,
+          "kept": 995,
+          "rejected": 5,
+          "distinct_chromosomes": 22,
+          "negative_beta": 513,
+          "max_abs_beta_diff": 2.7755575615628914e-17,
+          "max_abs_se_diff": 5.793976409762536e-16,
+          "gwas_tsv_sha256": "79d313fb24606ee051cca96dffa235ea6e6907488b41aba880146617936acc71"
+        },
+        "source_ci_vs_width": {
+          "protective": {
+            "n": 513,
+            "median_se_ratio": 0.5300665565392946,
+            "min_se_ratio": 0.00127680301048505,
+            "max_se_ratio": 3.4725094169119926,
+            "outside_twofold": 256
+          },
+          "risk": {
+            "n": 482,
+            "median_se_ratio": 0.9999999999999988,
+            "min_se_ratio": 0.9999999999991963,
+            "max_se_ratio": 1.0000000000007747,
+            "outside_twofold": 0
+          }
+        }
+      },
+      "R035-thr": {
+        "primary": {
+          "input_rows": 1000,
+          "kept": 1000,
+          "rejected": 0,
+          "distinct_chromosomes": 22,
+          "negative_beta": 520,
+          "max_abs_beta_diff": 5.551115123125783e-17,
+          "max_abs_se_diff": 5.551115123125783e-17,
+          "gwas_tsv_sha256": "5773d0e5f21549c1ef1042b3b20a045997b2586e954d5eb98d3e720cdf07234d"
+        },
+        "ci-width": {
+          "input_rows": 1000,
+          "kept": 1000,
+          "rejected": 0,
+          "distinct_chromosomes": 22,
+          "negative_beta": 520,
+          "max_abs_beta_diff": 5.551115123125783e-17,
+          "max_abs_se_diff": 3.469446951953614e-18,
+          "gwas_tsv_sha256": "9996c79656479b9ccb1f939b5f650b2768b5d25bcaea5ada852348276f3161b4"
+        },
+        "beta-p": {
+          "input_rows": 1000,
+          "kept": 997,
+          "rejected": 3,
+          "distinct_chromosomes": 22,
+          "negative_beta": 520,
+          "max_abs_beta_diff": 5.551115123125783e-17,
+          "max_abs_se_diff": 1.4099832412739488e-14,
+          "gwas_tsv_sha256": "621a38aaa1bd78c2542197d6e61016eda47fae13004d7646cdaa33e796064126"
+        },
+        "source_ci_vs_width": {
+          "protective": {
+            "n": 520,
+            "median_se_ratio": 0.49460030998443694,
+            "min_se_ratio": 0.006448455035937666,
+            "max_se_ratio": 3.768176632557788,
+            "outside_twofold": 270
+          },
+          "risk": {
+            "n": 477,
+            "median_se_ratio": 0.9999999999999986,
+            "min_se_ratio": 0.9999999999995941,
+            "max_se_ratio": 1.000000000000457,
+            "outside_twofold": 0
+          }
+        }
+      },
+      "R035-tkr": {
+        "primary": {
+          "input_rows": 1000,
+          "kept": 1000,
+          "rejected": 0,
+          "distinct_chromosomes": 22,
+          "negative_beta": 487,
+          "max_abs_beta_diff": 1.3877787807814457e-17,
+          "max_abs_se_diff": 2.7755575615628914e-17,
+          "gwas_tsv_sha256": "c0833665fe7349c3571b1b35efd516a1a2af5f6e6c13ff99666516bf7c4edaa7"
+        },
+        "ci-width": {
+          "input_rows": 1000,
+          "kept": 1000,
+          "rejected": 0,
+          "distinct_chromosomes": 22,
+          "negative_beta": 487,
+          "max_abs_beta_diff": 1.3877787807814457e-17,
+          "max_abs_se_diff": 2.7755575615628914e-17,
+          "gwas_tsv_sha256": "5e85cf19b9990eac66764bed9b8cb741cc2a4f783a6bcfeda2ddf3df7cfec695"
+        },
+        "beta-p": {
+          "input_rows": 1000,
+          "kept": 999,
+          "rejected": 1,
+          "distinct_chromosomes": 22,
+          "negative_beta": 487,
+          "max_abs_beta_diff": 1.3877787807814457e-17,
+          "max_abs_se_diff": 4.08006961549745e-15,
+          "gwas_tsv_sha256": "7d67fd2eadc7516a784351ef272d8b3b3f3b5813eba0e97725b037199b66c427"
+        },
+        "source_ci_vs_width": {
+          "protective": {
+            "n": 487,
+            "median_se_ratio": 0.5461547118785134,
+            "min_se_ratio": 0.001989795105134411,
+            "max_se_ratio": 3.8408056872721072,
+            "outside_twofold": 232
+          },
+          "risk": {
+            "n": 512,
+            "median_se_ratio": 0.9999999999999973,
+            "min_se_ratio": 0.9999999999995473,
+            "max_se_ratio": 1.0000000000004334,
+            "outside_twofold": 0
+          }
+        }
+      },
+      "R021-knee": {
+        "input_rows": 2200,
+        "kept": 2198,
+        "rejected": 2,
+        "distinct_chromosomes": 22,
+        "negative_beta": 1055,
+        "max_abs_beta_diff": 0.0,
+        "max_abs_se_diff": 6.716849298982197e-15,
+        "gwas_tsv_sha256": "8e08bc13f229b8240bd999a29ff18fd13ddd16fd3970ed16b293342fa00c9316"
+      },
+      "R021-alpha-angle": {
+        "input_rows": 1000,
+        "kept": 1000,
+        "rejected": 0,
+        "distinct_chromosomes": 1,
+        "negative_beta": 491,
+        "max_abs_beta_diff": 0.0,
+        "max_abs_se_diff": 0.0,
+        "gwas_tsv_sha256": "cd6a61bae1a48d76e485ee45b0bb5a1c7da0365efe8b1742cad9f1ab5aa90269"
+      }
+    },
+    "R035_combined": {
+      "protective": {
+        "n": 2530,
+        "outside_twofold": 1256,
+        "median": 0.5216905981037876,
+        "min": 0.0005900169207838483,
+        "max": 3.8408056872721072
+      },
+      "risk": {
+        "n": 2459,
+        "outside_twofold": 0,
+        "median": 0.9999999999999991,
+        "min": 0.9999999999991963,
+        "max": 1.0000000000007747
+      },
+      "zero": {
+        "n": 11,
+        "outside_twofold": 0,
+        "median": 1.0000000000000064,
+        "min": 0.9999999999998678,
+        "max": 1.0000000000001472
+      },
+      "EA_matches_CPTID_REF": 2312,
+      "EA_matches_CPTID_ALT": 2688
+    }
+  },
+  "adapter": {
+    "features": 29,
+    "fitted_features": 28,
+    "associations": 10997,
+    "accessible_associations": 291,
+    "expression_maximum_wald_difference": 1.4210854715202004e-14,
+    "joint_maximum_wald_difference": 1.4210854715202004e-14,
+    "perturbed_first_log_bf": {
+      "original_710_matches_500": true,
+      "original_600_distinct": true,
+      "original_overflow_warning": true,
+      "java_710_exit": 2
+    }
+  },
+  "native": {
+    "converged": 10,
+    "failed_as_expected": 2,
+    "variant_rows": 208098,
+    "feature_rows": 554,
+    "worst_errors": {
+      "max_coef_diff": 7.993605777301127e-15,
+      "max_conditional_SNP_diff": 2.4868995751603507e-14,
+      "max_gene_posterior_diff": 4.973922299589262e-07,
+      "max_information_diff": 4.884981308350689e-15,
+      "max_interval_and_p_diff": 4.085620730620576e-14,
+      "max_log_RBF_diff": 2.842170943040401e-14,
+      "max_peak_coef_diff": 3.170796958329447e-13,
+      "max_prior_diff": 1.1934897514720433e-15,
+      "max_variant_posterior_diff": 4.999885232382512e-07,
+      "max_variant_prior_diff": 4.999860009451129e-07
+    },
+    "max_bh_diff": 1.3322676295501878e-15,
+    "panels": {
+      "full": [
+        {
+          "profile": "Hepatocytes",
+          "iterations": 11
+        },
+        {
+          "profile": "monocytes",
+          "iterations": 11
+        },
+        {
+          "profile": "Macrophages",
+          "iterations": 11
+        },
+        {
+          "profile": "Hepatocytes-binary",
+          "iterations": -10000
+        }
+      ],
+      "ldlr": [
+        {
+          "profile": "Hepatocytes",
+          "iterations": 11
+        },
+        {
+          "profile": "monocytes",
+          "iterations": 11
+        },
+        {
+          "profile": "Macrophages",
+          "iterations": 11
+        },
+        {
+          "profile": "Hepatocytes-binary",
+          "iterations": -10000
+        }
+      ],
+      "moderate": [
+        {
+          "profile": "Hepatocytes",
+          "iterations": 20
+        },
+        {
+          "profile": "monocytes",
+          "iterations": 20
+        },
+        {
+          "profile": "Macrophages",
+          "iterations": 21
+        },
+        {
+          "profile": "Hepatocytes-binary",
+          "iterations": 133
+        }
+      ]
+    }
+  },
+  "regional": {
+    "selection": {
+      "atlas": {
+        "cells": 12095,
+        "matched_genes": 22,
+        "selected_genes": 11,
+        "groups": [
+          "CranialMes",
+          "HHIP+PreOB",
+          "Osteoblast",
+          "Osteocyte",
+          "SutureMes1",
+          "SutureMes2"
+        ]
+      },
+      "reference_variants": 470,
+      "reference_samples": 96,
+      "GWAS": {
+        "scanned": 22173239,
+        "regional_grch37": 57955,
+        "unique_lift_grch38": 8060,
+        "usable_stats": 8050,
+        "panel_coordinate_matches": 463,
+        "allele_matches": 463
+      }
+    },
+    "counts": {
+      "cells": 512,
+      "genes": 33949,
+      "mean_features": 12,
+      "cell_types": 6,
+      "normalization_target": 6680.5,
+      "max_expression_error": 1.3877787807814457e-17,
+      "max_baseline_error": 6.938893903907228e-18,
+      "min_cells": 5
+    },
+    "500000": [
+      4536,
+      4461
+    ],
+    "50000": [
+      536,
+      519
+    ],
+    "control": {
+      "reference_rows": 470,
+      "gene_ld_rows": 536,
+      "max_ld_abs_error": 4.987461732497422e-07,
+      "joined_rows": 519,
+      "max_log_bf_abs_error": 0.0,
+      "max_log_prior_abs_error": 0.0,
+      "expression_fields": 77,
+      "max_expression_abs_error": 9.71445146547012e-17,
+      "window_each_side_bp": 50000,
+      "reference_samples": 96,
+      "phased_gt_cells": 45120,
+      "normalized_variant_and_gt_sha256": "9281bd0ebf3c66fea8f34ccd16acd7abe60d9fac1cccd5f1875c021c1fa7a5b9",
+      "index_names_identical": true,
+      "features": 11,
+      "exact_log_bfs": 519,
+      "exact_log_priors": 519,
+      "public_script_sha256": {
+        "getLDSC.sh": "58e8447238e0da9a86e06efa507dd27e8537ccbec24edbecad51277e993482c9",
+        "collect.sh": "4266b7ff11914950229ace2c41dec66a011c0d0f83ab26ea388a6d6840acab9c"
+      }
+    },
+    "unconverged_per_runtime": 6
+  },
+  "public_jar_sha256": "1830523b0882f3e27b1b718c871c1212e68a862e85310326a309c3566b61dbf7",
+  "archive_table_readback": {
+    "study": 3,
+    "gwas": 34,
+    "native": 24,
+    "regional": 14
+  }
+}

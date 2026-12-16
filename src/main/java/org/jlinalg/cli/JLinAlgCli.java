@@ -593,6 +593,12 @@ public final class JLinAlgCli {
             return HaploviewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("david"))
             return DavidCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("oncokb"))
+            return OncoKbCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("phm"))
+            return PhmCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("peacok"))
+            return PeacokCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ccgwas"))
             return CcGwasCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("verifybamid2"))
@@ -1395,6 +1401,9 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar genabel --help
               java -jar omicsmatic-<version>.jar haploview --help
               java -jar omicsmatic-<version>.jar david --help
+              java -jar omicsmatic-<version>.jar oncokb --help
+              java -jar omicsmatic-<version>.jar phm --help
+              java -jar omicsmatic-<version>.jar peacok --help
               java -jar omicsmatic-<version>.jar ccgwas --help
               java -jar omicsmatic-<version>.jar emmax --help
               java -jar omicsmatic-<version>.jar iranges --help

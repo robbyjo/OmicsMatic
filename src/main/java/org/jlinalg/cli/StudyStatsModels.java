@@ -116,6 +116,15 @@ final class StudyStatsModels {
         double lr=2*(full.logLik-base.logLik);
         if (!Double.isFinite(lr) || lr < -1e-8) throw new IOException("Unstable likelihood comparison. Check predictor scales");
         lr=Math.max(0,lr);
+        if (t.options().containsKey("nested-f")) {
+            double delta=Math.max(0,base.rss-full.rss);
+            double f=delta/k/(full.rss/(n-p));
+            if (!Double.isFinite(f)) throw new IOException("Nonfinite F statistic. Check predictor scales and residual variance");
+            try (var a=t.writer(dir,"anova.tsv","n","rss_reduced","rss_full","df_num","df_den","F","p_f")) {
+                a.printRecord(n,base.rss,full.rss,k,n-p,f,jdistlib.F.cumulative(f,k,n-p,false,false));
+            }
+            warnings.add("The nested F test is in anova.tsv. The likelihood-ratio P value in results.tsv uses a different reference distribution.");
+        }
         if (!gaussian) warnings.add("AUC describes the fitted observations. Interpret as validation only when the analysis design supports this.");
         try (var results=t.writer(dir,"results.tsv","family","n","logLik_reduced","logLik_full","df","lr","p",
                         "r2_reduced","r2_full","partial_r2","adjusted_partial_r2","auc_reduced","se_reduced","auc_full","se_full");

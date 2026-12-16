@@ -29,6 +29,21 @@ final class StudyStatsCli {
                 LD variant1,variant2,r with unit diagonals and signed correlations in one triangle.
               winnerscurse --rscript FILE [--seed 1998] [--timeout-seconds 3600]
                 Original winnerscurse 0.1.1 BR_ss bootstrap on variant,beta,se discovery statistics.
+              mediation [--adjust COL,...] [--sims 500] [--seed 1998] [--control 0] [--treat 1]
+                Numeric exposure, mediator and outcome. Ordinary pairs bootstrap for two linear regressions.
+              car --outcome COL --add COL[,COL...] [--adjust COL[,COL...]]
+                Partial F test in anova.tsv and ML likelihood ratio in results.tsv for nested linear models.
+              clustimpute --rscript FILE [--clusters 8] [--iterations 10] [--seed 150519]
+                ID column id and numeric features. Use NA for missing cells. Writes imputed.tsv.
+              nbclust --rscript FILE [--max-clusters 8] [--seed 150519]
+                Votes across k-means cluster counts for complete id and feature columns.
+              factoextra --rscript FILE
+                Centered and scaled PCA of complete features after id. Writes scores, variables and variance.
+              mclust --rscript FILE [--seed 220224]
+                ID column id and marker intensities. Two-component mixture and signal-to-noise per marker.
+              gxeprs --rscript FILE [--family quantitative|binary] [--iterations 1000] [--seed 150519]
+                id, outcome, environment, additive, interaction and optional numeric covariates.
+                All five R operations allow --timeout-seconds 3600. See docs/trait-evidence.md for versions.
               genpwr
                 Scenario columns id,family,n,maf,effect,alpha,true_model,test_model. Add sd_y for linear
                 or case_rate for logistic. Logistic effect is an odds ratio. See docs/gwas-models.md.
@@ -85,6 +100,13 @@ final class StudyStatsCli {
                 case "sumz" -> "p weight sample-size by log-input";
                 case "pcor" -> "values method by";
                 case "lassosum2" -> "ld delta nlambda lambda-min-ratio dfmax maxiter tol";
+                case "mediation" -> "adjust sims seed control treat";
+                case "car" -> "outcome add adjust";
+                case "clustimpute" -> "rscript seed clusters iterations timeout-seconds";
+                case "nbclust" -> "rscript seed max-clusters timeout-seconds";
+                case "factoextra" -> "rscript timeout-seconds";
+                case "mclust" -> "rscript seed timeout-seconds";
+                case "gxeprs" -> "rscript seed family iterations timeout-seconds";
                 case "genpwr" -> "";
                 case "winnerscurse" -> "rscript seed timeout-seconds";
                 case "he", "greml-ldms" -> "grms outcome adjust";
@@ -119,6 +141,16 @@ final class StudyStatsCli {
                 else if (Set.of("he","greml-ldms","mph-original").contains(op))
                     StudyHeritability.run(op,pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("lassosum2")) StudyLassosum2.run(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("mediation")) StudyMediation.run(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("car")) {
+                    var nested=new HashMap<>(opts);
+                    nested.put("nested-f","true");
+                    var t=StudyStatsTable.read(pin.path(),nested,"compare");
+                    manifest.put("rows",t.rows());
+                    StudyStatsModels.compare(t,dir,warnings);
+                }
+                else if (Set.of("clustimpute","nbclust","factoextra","mclust","gxeprs").contains(op))
+                    StudyEvidenceR.run(op,pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("genpwr")) StudyGenpwr.run(pin.path(),dir,manifest,warnings);
                 else if (op.equals("winnerscurse")) StudyWinnersCurse.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("regions")) StudyRegions.run(pin.path(),dir,opts,manifest,warnings);

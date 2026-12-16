@@ -1,6 +1,6 @@
 # Omics toolbox handover, 16 December 2026
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,033 uses across 3,727 paper–tool pairs and 958 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,044 uses across 3,727 paper–tool pairs and 958 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
 
 ## Implementation and publication
 
@@ -20,15 +20,17 @@ The [statistical commands](../statistical-workflows.md) cover 17 labels in [43 p
 
 [GWAS models and sample checks](../gwas-models.md) cover CC-GWAS, EMMAX, IRanges, VerifyBamID, VerifyBamID2, winnerscurse, genpwr and lassosum2. Inspect the original version, effect scale, LD alignment, convergence and study-specific exclusion rules. The public table checks retain the discrepancies in replication power.
 
+[Trait evidence and clustering](../trait-evidence.md) covers PHM, PEACOK, OncoKB, linear mediation, nested model tests, polygenic score permutations, marker mixtures and variant clustering. The guide distinguishes the public study summaries from the original sample-level analyses. Check the PHM convergence diagnostics and the SelectSim scope before using results.
+
 The [source backlog](public-source-backlog-20261215.tsv) includes one three-paper label and several two-paper human analysis tools. Prioritize workflows with accessible study data. Check the original software version, permissions, controls and dependencies before moving a label to public main.
 
 The [imaging commands](../imaging-workflows.md) cover calibrated image export and measurement, longitudinal registration, contour and landmark operations, nonnegative fitting and multiplex background correction. Imaris and MATLAB each appear in nine papers. Six newly qualified labels support these workflows. Review the [20-study crosswalk](imaging-workflows/PUBLIC-STUDY-USES.md) for the operations that still need external measurements or manual decisions.
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 573 labels, including 304 native Java and 269 upstream-adapter labels. Another 21 entries are aliases of qualified families. The status table lists 102 missing labels and 187 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 580 labels, including 306 native Java and 274 upstream-adapter labels. Another 21 entries are aliases of qualified families. The status table lists 102 missing labels and 180 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 529 of the 573 recorded implementation paths in this snapshot. The remaining 44 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 539 of the 580 recorded implementation paths in this snapshot. The remaining 41 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -56,7 +58,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 102 missing and 187 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 102 missing and 180 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |
