@@ -781,6 +781,18 @@ public final class JLinAlgCli {
             return UkbtoolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("mapit"))
             return MapitCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("rsqlite"))
+            return RsqliteCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("bretigea"))
+            return BretigeaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("atlas-neighbors"))
+            return AtlasNeighborsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("nebula"))
+            return NebulaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gut-plots"))
+            return GutPlotsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("lipid-heatmap"))
+            return LipidHeatmapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1667,6 +1679,12 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar rbcor --help
               java -jar omicsmatic-<version>.jar ukbtools --help
               java -jar omicsmatic-<version>.jar mapit --help
+              java -jar omicsmatic-<version>.jar rsqlite --help
+              java -jar omicsmatic-<version>.jar bretigea --help
+              java -jar omicsmatic-<version>.jar atlas-neighbors --help
+              java -jar omicsmatic-<version>.jar nebula --help
+              java -jar omicsmatic-<version>.jar gut-plots --help
+              java -jar omicsmatic-<version>.jar lipid-heatmap --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
