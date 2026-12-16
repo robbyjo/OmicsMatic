@@ -17,6 +17,13 @@ final class StudyStatsCli {
                 metap weighted Stouffer combination of independent, aligned upper-tail probabilities.
               pcor --values COL,COL[,COL...] [--method pearson|spearman|kendall] [--by COL[,COL...]]
                 ppcor partial correlations for every pair, conditioning on every other listed column.
+              eigenmt [--window 200] [--variance 0.99]
+                Effective test count for one cis region. Put variant first and diploid sample dosages in order.
+              eigenmt-adjust
+                Input gene, variant, nominal_p and effective_tests. Minimum per gene then BH across genes.
+              unrelated --roster TSV (--degree N | --threshold X) [--max-states 1000000]
+                Exact maximum unrelated set. Roster header id. Pair columns id1,id2 and either degree (<=N)
+                or relatedness (>X). Unlisted pairs count as unrelated. Include isolated samples in the roster.
               simplem [--quant 0.995]
                 hscovar effective test count. Supply a labelled square correlation matrix with row IDs first.
               ptdt --child COL --mother COL --father COL [--by COL[,COL...]] [--id COL]
@@ -48,6 +55,9 @@ final class StudyStatsCli {
                 case "sumz" -> "p weight sample-size by log-input";
                 case "pcor" -> "values method by";
                 case "simplem" -> "quant";
+                case "eigenmt-adjust" -> "";
+                case "eigenmt" -> "window variance";
+                case "unrelated" -> "roster degree threshold max-states";
                 case "ptdt" -> "child mother father by id";
                 case "ptdt-summary" -> "mean se n";
                 case "auc-se" -> "auc positive negative";
@@ -60,7 +70,10 @@ final class StudyStatsCli {
             return VariantScoreAnalysis.execute("study-stats",op,opts,out,err,(dir,manifest,warnings) -> {
                 var pin = input(opts,"input");
                 manifest.put("input_sha256",pin.sha256());
-                if (op.equals("simplem")) StudyStatsMatrix.effective(pin.path(),dir,opts,warnings);
+                if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
+                else if (op.equals("eigenmt")) StudyEigenMt.run(pin.path(),dir,opts,manifest);
+                else if (op.equals("unrelated")) StudyUnrelated.run(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("simplem")) StudyStatsMatrix.effective(pin.path(),dir,opts,warnings);
                 else {
                     var t = StudyStatsTable.read(pin.path(),opts,op);
                     manifest.put("rows",t.rows());

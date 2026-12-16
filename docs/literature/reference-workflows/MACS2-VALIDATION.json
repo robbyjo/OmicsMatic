@@ -1,0 +1,1011 @@
+{
+  "edition": "2026-12-15",
+  "coverage": {
+    "macs": 25,
+    "review-macs2": 5,
+    "unique_papers": 26,
+    "observations": 32
+  },
+  "scope": "Checks against original software, archived original ArchR tables and published aggregate intervals. Individual study reconstructions have additional limitations in MACS2.md.",
+  "benchmark_sha256": {
+    "macs2_ctcf.json": "b0debf72320a41e13fb289293224811f791fed458aa0196ae2334e90aa7ea2b0",
+    "macs2_ctcf.py": "56e31e04fbc1208fedef0720bba07796e1fc50593c39f5c5c8abf855870810e4"
+  },
+  "chip_products": {
+    "2.2.7.1": {
+      "se-narrow": {
+        "peaks_peaks.narrowPeak": {
+          "rows": 719,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "6577789a7bb66b2cc97cf7f591a711143d21a9abf94ac038e33c0630e2a31b15"
+        },
+        "peaks_summits.bed": {
+          "rows": 719,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "f323c02dec57523027a2a0f8ea60bb0f39a6333ffa136d61c74acb2a3b36adbb"
+        },
+        "peaks_treat_pileup.bdg": {
+          "rows": 90597,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "5d30717f12a393e5b5fdb8b202ece80af41de226335be52983b3d5ce6a3ae7a1"
+        },
+        "peaks_control_lambda.bdg": {
+          "rows": 204995,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "bd03f7d221bfb9d465392f6cc3819dd34e002bc562401b173b2fda73ac2d700c"
+        },
+        "peaks_peaks.xls": {
+          "rows": 719,
+          "data_sha256": "3f22ba32025ad177b51854c287011fe80146771336b6bccfe7d57e45871aa591"
+        }
+      },
+      "se-broad": {
+        "peaks_peaks.broadPeak": {
+          "rows": 922,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "4795cf95ab8744a8ab4fc6aa1483f80f1c7df2d4ab3313778ecbc17b3270de0a"
+        },
+        "peaks_peaks.gappedPeak": {
+          "rows": 922,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "149010a8fdeb38a2a46902f3d622c46fe56364adbae62ddad93cb6c8351cecae"
+        },
+        "peaks_peaks.xls": {
+          "rows": 922,
+          "data_sha256": "d42def3e6365169577e042caac5717f60a44bfe124aa07ae531a6f74cfbd5844"
+        }
+      },
+      "pe-bam-narrow": {
+        "peaks_peaks.narrowPeak": {
+          "rows": 685,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "67055c4448984a9a37c9ded3fb8d4b3f13b9470e6d2a66956cdde0a7951570e1"
+        },
+        "peaks_summits.bed": {
+          "rows": 685,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "ab3ec6c379471227972e332d760b12cf2686ef3af45ee8fa27336bfc803b0ed7"
+        },
+        "peaks_peaks.xls": {
+          "rows": 685,
+          "data_sha256": "51a2b93149330080d5789f9c30934a667dd6eb1d500a624f3a9261a4b2cd7040"
+        }
+      },
+      "pe-bam-broad": {
+        "peaks_peaks.broadPeak": {
+          "rows": 748,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "d0ed185ebd9c23816b9c170879fb92b4f3ed09ea7f3b27e7543af957060f435d"
+        },
+        "peaks_peaks.gappedPeak": {
+          "rows": 748,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "687d2c82aab0ece91196629f2a4d9e0f23c046f363dd6016bb180324c6881b4f"
+        },
+        "peaks_peaks.xls": {
+          "rows": 748,
+          "data_sha256": "c88a6cacfcc1dfbbfc5b6dabb750b1106b62cc8bfe8ce93df985a90f0724d37e"
+        }
+      },
+      "pe-bed-narrow": {
+        "peaks_peaks.narrowPeak": {
+          "rows": 685,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "67055c4448984a9a37c9ded3fb8d4b3f13b9470e6d2a66956cdde0a7951570e1"
+        },
+        "peaks_summits.bed": {
+          "rows": 685,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "ab3ec6c379471227972e332d760b12cf2686ef3af45ee8fa27336bfc803b0ed7"
+        },
+        "peaks_peaks.xls": {
+          "rows": 685,
+          "data_sha256": "51a2b93149330080d5789f9c30934a667dd6eb1d500a624f3a9261a4b2cd7040"
+        }
+      },
+      "encode-rep1": {
+        "peaks_peaks.narrowPeak": {
+          "rows": 61,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "ffb7ccabfdd58c4759e43da4a2034be6f7bd6c920460cd2878353802f03b0e5a"
+        },
+        "peaks_summits.bed": {
+          "rows": 61,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "cb8ab98dbad1d3795652574f55bb160989b7f4e1e7fe5a4aece7a2a23e6ebf8f"
+        },
+        "peaks_peaks.xls": {
+          "rows": 61,
+          "data_sha256": "d3cad772d14c006031ee03b42fe4a325343479f336cb7d09bf6f46d1c9f50415"
+        }
+      },
+      "encode-rep2": {
+        "peaks_peaks.narrowPeak": {
+          "rows": 70,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "5aece7cb51fa2ad4e02756e511b225ecf14947680b63face95af6898613e6a9c"
+        },
+        "peaks_summits.bed": {
+          "rows": 70,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "9c5f4ad1d3312f05fe1bc70e1fa4978a709bec9c11f34dd45e8125a68d488c6a"
+        },
+        "peaks_peaks.xls": {
+          "rows": 70,
+          "data_sha256": "a0c468686e84b4ffdca0a55f7fae635ae9ec4273534a7b5fa2ccf9e8b807fb2a"
+        }
+      }
+    },
+    "2.2.9.1": {
+      "se-narrow": {
+        "peaks_peaks.narrowPeak": {
+          "rows": 719,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "6577789a7bb66b2cc97cf7f591a711143d21a9abf94ac038e33c0630e2a31b15"
+        },
+        "peaks_summits.bed": {
+          "rows": 719,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "f323c02dec57523027a2a0f8ea60bb0f39a6333ffa136d61c74acb2a3b36adbb"
+        },
+        "peaks_treat_pileup.bdg": {
+          "rows": 90597,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "5d30717f12a393e5b5fdb8b202ece80af41de226335be52983b3d5ce6a3ae7a1"
+        },
+        "peaks_control_lambda.bdg": {
+          "rows": 204995,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "bd03f7d221bfb9d465392f6cc3819dd34e002bc562401b173b2fda73ac2d700c"
+        },
+        "peaks_peaks.xls": {
+          "rows": 719,
+          "data_sha256": "3f22ba32025ad177b51854c287011fe80146771336b6bccfe7d57e45871aa591"
+        }
+      },
+      "se-broad": {
+        "peaks_peaks.broadPeak": {
+          "rows": 922,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "4795cf95ab8744a8ab4fc6aa1483f80f1c7df2d4ab3313778ecbc17b3270de0a"
+        },
+        "peaks_peaks.gappedPeak": {
+          "rows": 922,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "149010a8fdeb38a2a46902f3d622c46fe56364adbae62ddad93cb6c8351cecae"
+        },
+        "peaks_peaks.xls": {
+          "rows": 922,
+          "data_sha256": "d42def3e6365169577e042caac5717f60a44bfe124aa07ae531a6f74cfbd5844"
+        }
+      },
+      "pe-bam-narrow": {
+        "peaks_peaks.narrowPeak": {
+          "rows": 685,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "67055c4448984a9a37c9ded3fb8d4b3f13b9470e6d2a66956cdde0a7951570e1"
+        },
+        "peaks_summits.bed": {
+          "rows": 685,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "ab3ec6c379471227972e332d760b12cf2686ef3af45ee8fa27336bfc803b0ed7"
+        },
+        "peaks_peaks.xls": {
+          "rows": 685,
+          "data_sha256": "51a2b93149330080d5789f9c30934a667dd6eb1d500a624f3a9261a4b2cd7040"
+        }
+      },
+      "pe-bam-broad": {
+        "peaks_peaks.broadPeak": {
+          "rows": 748,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "d0ed185ebd9c23816b9c170879fb92b4f3ed09ea7f3b27e7543af957060f435d"
+        },
+        "peaks_peaks.gappedPeak": {
+          "rows": 748,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "687d2c82aab0ece91196629f2a4d9e0f23c046f363dd6016bb180324c6881b4f"
+        },
+        "peaks_peaks.xls": {
+          "rows": 748,
+          "data_sha256": "c88a6cacfcc1dfbbfc5b6dabb750b1106b62cc8bfe8ce93df985a90f0724d37e"
+        }
+      },
+      "pe-bed-narrow": {
+        "peaks_peaks.narrowPeak": {
+          "rows": 685,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "67055c4448984a9a37c9ded3fb8d4b3f13b9470e6d2a66956cdde0a7951570e1"
+        },
+        "peaks_summits.bed": {
+          "rows": 685,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "ab3ec6c379471227972e332d760b12cf2686ef3af45ee8fa27336bfc803b0ed7"
+        },
+        "peaks_peaks.xls": {
+          "rows": 685,
+          "data_sha256": "51a2b93149330080d5789f9c30934a667dd6eb1d500a624f3a9261a4b2cd7040"
+        }
+      },
+      "encode-rep1": {
+        "peaks_peaks.narrowPeak": {
+          "rows": 61,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "ffb7ccabfdd58c4759e43da4a2034be6f7bd6c920460cd2878353802f03b0e5a"
+        },
+        "peaks_summits.bed": {
+          "rows": 61,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "cb8ab98dbad1d3795652574f55bb160989b7f4e1e7fe5a4aece7a2a23e6ebf8f"
+        },
+        "peaks_peaks.xls": {
+          "rows": 61,
+          "data_sha256": "d3cad772d14c006031ee03b42fe4a325343479f336cb7d09bf6f46d1c9f50415"
+        }
+      },
+      "encode-rep2": {
+        "peaks_peaks.narrowPeak": {
+          "rows": 70,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "5aece7cb51fa2ad4e02756e511b225ecf14947680b63face95af6898613e6a9c"
+        },
+        "peaks_summits.bed": {
+          "rows": 70,
+          "chromosomes": [
+            "chr22"
+          ],
+          "sha256": "9c5f4ad1d3312f05fe1bc70e1fa4978a709bec9c11f34dd45e8125a68d488c6a"
+        },
+        "peaks_peaks.xls": {
+          "rows": 70,
+          "data_sha256": "a0c468686e84b4ffdca0a55f7fae635ae9ec4273534a7b5fa2ccf9e8b807fb2a"
+        }
+      }
+    }
+  },
+  "atac_products": {
+    "2.2.5": {
+      "peaks_peaks.narrowPeak": {
+        "rows": 174,
+        "chromosomes": [
+          "chr22"
+        ],
+        "sha256": "6ab81ad5086d09431e65820c8059c0edbd33b7dce3bd5d5e264df5a3448e180b"
+      },
+      "peaks_summits.bed": {
+        "rows": 174,
+        "chromosomes": [
+          "chr22"
+        ],
+        "sha256": "f7805ed28083aa16b5969776e24101858d1e09dbd22eff8a4b6084af58d7b1ea"
+      },
+      "peaks_peaks.xls": {
+        "rows": 174,
+        "data_sha256": "609b7eda2bbac77e119ef3cb7a49fcc989500ba2b684a99b5177c4dfd028295b"
+      }
+    },
+    "2.2.6": {
+      "peaks_peaks.narrowPeak": {
+        "rows": 174,
+        "chromosomes": [
+          "chr22"
+        ],
+        "sha256": "6ab81ad5086d09431e65820c8059c0edbd33b7dce3bd5d5e264df5a3448e180b"
+      },
+      "peaks_summits.bed": {
+        "rows": 174,
+        "chromosomes": [
+          "chr22"
+        ],
+        "sha256": "f7805ed28083aa16b5969776e24101858d1e09dbd22eff8a4b6084af58d7b1ea"
+      },
+      "peaks_peaks.xls": {
+        "rows": 174,
+        "data_sha256": "609b7eda2bbac77e119ef3cb7a49fcc989500ba2b684a99b5177c4dfd028295b"
+      }
+    },
+    "2.2.7.1": {
+      "peaks_peaks.narrowPeak": {
+        "rows": 174,
+        "chromosomes": [
+          "chr22"
+        ],
+        "sha256": "bd90f0f69f9def86bb2e0d3c35ef6ee1bf7c94ea3f4ef0a64af8fe2c82e94111"
+      },
+      "peaks_summits.bed": {
+        "rows": 174,
+        "chromosomes": [
+          "chr22"
+        ],
+        "sha256": "25058384a331972e1efba150df6dd52123067d2401bb0f542e0ffe2958a0f1bb"
+      },
+      "peaks_peaks.xls": {
+        "rows": 174,
+        "data_sha256": "cd6eeec762341c178a4a5e8a12355a417802486c7fd4101fc1d42be4751a667b"
+      }
+    },
+    "2.2.9": {
+      "peaks_peaks.narrowPeak": {
+        "rows": 174,
+        "chromosomes": [
+          "chr22"
+        ],
+        "sha256": "bd90f0f69f9def86bb2e0d3c35ef6ee1bf7c94ea3f4ef0a64af8fe2c82e94111"
+      },
+      "peaks_summits.bed": {
+        "rows": 174,
+        "chromosomes": [
+          "chr22"
+        ],
+        "sha256": "25058384a331972e1efba150df6dd52123067d2401bb0f542e0ffe2958a0f1bb"
+      },
+      "peaks_peaks.xls": {
+        "rows": 174,
+        "data_sha256": "cd6eeec762341c178a4a5e8a12355a417802486c7fd4101fc1d42be4751a667b"
+      }
+    },
+    "2.2.9.1": {
+      "peaks_peaks.narrowPeak": {
+        "rows": 174,
+        "chromosomes": [
+          "chr22"
+        ],
+        "sha256": "bd90f0f69f9def86bb2e0d3c35ef6ee1bf7c94ea3f4ef0a64af8fe2c82e94111"
+      },
+      "peaks_summits.bed": {
+        "rows": 174,
+        "chromosomes": [
+          "chr22"
+        ],
+        "sha256": "25058384a331972e1efba150df6dd52123067d2401bb0f542e0ffe2958a0f1bb"
+      },
+      "peaks_peaks.xls": {
+        "rows": 174,
+        "data_sha256": "cd6eeec762341c178a4a5e8a12355a417802486c7fd4101fc1d42be4751a667b"
+      }
+    }
+  },
+  "upstream_releases": [
+    "2.2.5",
+    "2.2.6",
+    "2.2.7.1",
+    "2.2.9",
+    "2.2.9.1"
+  ],
+  "public_ctcf_cases_per_release": 5,
+  "liver": {
+    "accession": "GSE296875",
+    "build": "GRCh38",
+    "core": "chr22:30000000-31000000 (zero-based half-open)",
+    "padded_each_side": 10000,
+    "caller_control": "2.2.7.1",
+    "published_caller": "2016-02-15 (unresolved)",
+    "profiles": {
+      "Hepatocytes": {
+        "1020000": {
+          "source_peaks": 154,
+          "called_peaks": 98,
+          "called_overlapping_source": 98,
+          "source_overlapping_called": 90,
+          "summits_inside_source": 98,
+          "overlap_bp": 53008,
+          "union_bp": 87455,
+          "bp_jaccard": 0.6061174318220799,
+          "raw_narrowpeak_sha256": "74bc62e5805e6a5613ed803aa0162a6c9b52cb37f012f8f9c8c97649de877803",
+          "stock_package_byte_equal": true
+        },
+        "hs": {
+          "source_peaks": 154,
+          "called_peaks": 161,
+          "called_overlapping_source": 129,
+          "source_overlapping_called": 122,
+          "summits_inside_source": 129,
+          "overlap_bp": 67851,
+          "union_bp": 97095,
+          "bp_jaccard": 0.6988104433801946,
+          "raw_narrowpeak_sha256": "b05d494b0c542d4b569f780d41cff800d2d1895907ae21d4d60d8b35a679a4d1",
+          "stock_package_byte_equal": true
+        }
+      },
+      "Kupffer": {
+        "1020000": {
+          "source_peaks": 77,
+          "called_peaks": 54,
+          "called_overlapping_source": 54,
+          "source_overlapping_called": 52,
+          "summits_inside_source": 54,
+          "overlap_bp": 24088,
+          "union_bp": 55138,
+          "bp_jaccard": 0.4368674961006928,
+          "raw_narrowpeak_sha256": "f31187b5cb2d78b9053be91fd679ce2bb411adb179719e17c1b1d459c2dda428",
+          "stock_package_byte_equal": true
+        },
+        "hs": {
+          "source_peaks": 77,
+          "called_peaks": 64,
+          "called_overlapping_source": 64,
+          "source_overlapping_called": 60,
+          "summits_inside_source": 64,
+          "overlap_bp": 27522,
+          "union_bp": 55148,
+          "bp_jaccard": 0.4990570827591209,
+          "raw_narrowpeak_sha256": "5f1443d057198f072c1942d9ab2b9607e5409ae7c4eef2505ccd36e4cc8fa447",
+          "stock_package_byte_equal": true
+        }
+      },
+      "LSEC": {
+        "1020000": {
+          "source_peaks": 90,
+          "called_peaks": 65,
+          "called_overlapping_source": 65,
+          "source_overlapping_called": 62,
+          "summits_inside_source": 65,
+          "overlap_bp": 29623,
+          "union_bp": 62403,
+          "bp_jaccard": 0.4747047417592103,
+          "raw_narrowpeak_sha256": "965564b32c302031536a71457b3689b9bdf75950fd606b2b2cf74107453ca1ba",
+          "stock_package_byte_equal": true
+        },
+        "hs": {
+          "source_peaks": 90,
+          "called_peaks": 74,
+          "called_overlapping_source": 74,
+          "source_overlapping_called": 70,
+          "summits_inside_source": 74,
+          "overlap_bp": 32812,
+          "union_bp": 62403,
+          "bp_jaccard": 0.5258080540999631,
+          "raw_narrowpeak_sha256": "77383ff509ad9e68b70c2a5696f361180a3d07c046ba021da6d9c3a0f10f8352",
+          "stock_package_byte_equal": true
+        }
+      },
+      "Mesenchymal": {
+        "1020000": {
+          "source_peaks": 76,
+          "called_peaks": 64,
+          "called_overlapping_source": 64,
+          "source_overlapping_called": 58,
+          "summits_inside_source": 64,
+          "overlap_bp": 29751,
+          "union_bp": 57062,
+          "bp_jaccard": 0.5213802530580772,
+          "raw_narrowpeak_sha256": "8c2b96753d2cdffe60b18af85acb492a96ff0cb0cd59a910ff3bbdbfa7c687de",
+          "stock_package_byte_equal": true
+        },
+        "hs": {
+          "source_peaks": 76,
+          "called_peaks": 74,
+          "called_overlapping_source": 74,
+          "source_overlapping_called": 68,
+          "summits_inside_source": 74,
+          "overlap_bp": 33186,
+          "union_bp": 57062,
+          "bp_jaccard": 0.5815779327748765,
+          "raw_narrowpeak_sha256": "0c82ca3cb7be1b7d205e53ab4da61e60d6193d61366e32288858d6c9235a4164",
+          "stock_package_byte_equal": true
+        }
+      },
+      "NK-T": {
+        "1020000": {
+          "source_peaks": 50,
+          "called_peaks": 38,
+          "called_overlapping_source": 38,
+          "source_overlapping_called": 36,
+          "summits_inside_source": 38,
+          "overlap_bp": 17145,
+          "union_bp": 40581,
+          "bp_jaccard": 0.42248835662009315,
+          "raw_narrowpeak_sha256": "4977ccca26cd47e266e05bd1857c826d9f31ac4caa6b5fac5d9db827730a0cc0",
+          "stock_package_byte_equal": true
+        },
+        "hs": {
+          "source_peaks": 50,
+          "called_peaks": 39,
+          "called_overlapping_source": 39,
+          "source_overlapping_called": 37,
+          "summits_inside_source": 39,
+          "overlap_bp": 17553,
+          "union_bp": 40581,
+          "bp_jaccard": 0.43254232276188365,
+          "raw_narrowpeak_sha256": "0e9110843e74d19ea56c38114cae2de5495e7d0e8bf3eb8cb890a59d189f4738",
+          "stock_package_byte_equal": true
+        }
+      },
+      "Cholangiocytes": {
+        "1020000": {
+          "source_peaks": 73,
+          "called_peaks": 60,
+          "called_overlapping_source": 60,
+          "source_overlapping_called": 53,
+          "summits_inside_source": 60,
+          "overlap_bp": 23717,
+          "union_bp": 52653,
+          "bp_jaccard": 0.45043967105388105,
+          "raw_narrowpeak_sha256": "027e75fe78bbb9b23b3111f6c4dff7866cbba71adcca33d6929924a3f7a8ba82",
+          "stock_package_byte_equal": true
+        },
+        "hs": {
+          "source_peaks": 73,
+          "called_peaks": 63,
+          "called_overlapping_source": 63,
+          "source_overlapping_called": 57,
+          "summits_inside_source": 63,
+          "overlap_bp": 24952,
+          "union_bp": 52653,
+          "bp_jaccard": 0.4738951246842535,
+          "raw_narrowpeak_sha256": "ddc33d1b954ad7df9d034992daef76673e80c5e4bc59d4c38a9509218cfca3a3",
+          "stock_package_byte_equal": true
+        }
+      }
+    }
+  },
+  "archr": {
+    "version": "1.0.3",
+    "build": "hg19",
+    "input": "GM12878 H3K27ac and H3K4me3",
+    "interval": "chr22:20000000-22000000 (zero-based half-open)",
+    "columns": 12,
+    "comparison": {
+      "baseline": {
+        "groups.tsv": {
+          "rows": 50,
+          "groups": {
+            "H3K27ac": 30,
+            "H3K4me3": 20
+          },
+          "missing_support": 0,
+          "maximum_numeric_differences": {
+            "score": 0.0,
+            "start": 0.0,
+            "gc": 0.0,
+            "summit": 0.0,
+            "end": 0.0,
+            "replicate_quantile": 0.0,
+            "support": 0.0,
+            "group_quantile": 0.0
+          }
+        },
+        "union.tsv": {
+          "rows": 40,
+          "groups": {
+            "H3K4me3": 15,
+            "H3K27ac": 25
+          },
+          "missing_support": 0,
+          "maximum_numeric_differences": {
+            "score": 0.0,
+            "start": 0.0,
+            "gc": 0.0,
+            "summit": 0.0,
+            "end": 0.0,
+            "replicate_quantile": 0.0,
+            "support": 0.0,
+            "group_quantile": 0.0
+          }
+        },
+        "union_bed_rows": 40,
+        "native_filter_counts": [
+          {
+            "group": "H3K27ac",
+            "replicates": "2",
+            "cells": "1",
+            "summits": "131",
+            "excluded_chr": "0",
+            "blacklisted_summits": "0",
+            "reproducible": "30",
+            "outside_reference": "0",
+            "n_filter": "0",
+            "capped": "0",
+            "retained": "30"
+          },
+          {
+            "group": "H3K4me3",
+            "replicates": "2",
+            "cells": "1",
+            "summits": "100",
+            "excluded_chr": "0",
+            "blacklisted_summits": "0",
+            "reproducible": "20",
+            "outside_reference": "0",
+            "n_filter": "0",
+            "capped": "0",
+            "retained": "20"
+          }
+        ]
+      },
+      "limited": {
+        "groups.tsv": {
+          "rows": 12,
+          "groups": {
+            "H3K27ac": 6,
+            "H3K4me3": 6
+          },
+          "missing_support": 0,
+          "maximum_numeric_differences": {
+            "score": 0.0,
+            "start": 0.0,
+            "gc": 0.0,
+            "summit": 0.0,
+            "end": 0.0,
+            "replicate_quantile": 0.0,
+            "support": 0.0,
+            "group_quantile": 0.0
+          }
+        },
+        "union.tsv": {
+          "rows": 11,
+          "groups": {
+            "H3K4me3": 6,
+            "H3K27ac": 5
+          },
+          "missing_support": 0,
+          "maximum_numeric_differences": {
+            "score": 0.0,
+            "start": 0.0,
+            "gc": 0.0,
+            "summit": 0.0,
+            "end": 0.0,
+            "replicate_quantile": 0.0,
+            "support": 0.0,
+            "group_quantile": 0.0
+          }
+        },
+        "union_bed_rows": 11,
+        "native_filter_counts": [
+          {
+            "group": "H3K27ac",
+            "replicates": "2",
+            "cells": "1",
+            "summits": "131",
+            "excluded_chr": "0",
+            "blacklisted_summits": "1",
+            "reproducible": "42",
+            "outside_reference": "0",
+            "n_filter": "0",
+            "capped": "36",
+            "retained": "6"
+          },
+          {
+            "group": "H3K4me3",
+            "replicates": "2",
+            "cells": "1",
+            "summits": "100",
+            "excluded_chr": "0",
+            "blacklisted_summits": "0",
+            "reproducible": "21",
+            "outside_reference": "0",
+            "n_filter": "0",
+            "capped": "15",
+            "retained": "6"
+          }
+        ]
+      },
+      "individual": {
+        "groups.tsv": {
+          "rows": 39,
+          "groups": {
+            "H3K27ac": 39
+          },
+          "missing_support": 39,
+          "maximum_numeric_differences": {
+            "score": 0.0,
+            "start": 0.0,
+            "gc": 0.0,
+            "summit": 0.0,
+            "end": 0.0,
+            "replicate_quantile": 0.0,
+            "support": 0.0,
+            "group_quantile": 0.0
+          }
+        },
+        "union.tsv": {
+          "rows": 39,
+          "groups": {
+            "H3K27ac": 39
+          },
+          "missing_support": 39,
+          "maximum_numeric_differences": {
+            "score": 0.0,
+            "start": 0.0,
+            "gc": 0.0,
+            "summit": 0.0,
+            "end": 0.0,
+            "replicate_quantile": 0.0,
+            "support": 0.0,
+            "group_quantile": 0.0
+          }
+        },
+        "union_bed_rows": 39,
+        "native_filter_counts": [
+          {
+            "group": "H3K27ac",
+            "replicates": "1",
+            "cells": "1",
+            "summits": "61",
+            "excluded_chr": "0",
+            "blacklisted_summits": "0",
+            "reproducible": "39",
+            "outside_reference": "0",
+            "n_filter": "0",
+            "capped": "0",
+            "retained": "39"
+          }
+        ]
+      },
+      "singleton": {
+        "groups.tsv": {
+          "rows": 154,
+          "groups": {
+            "H3K27ac_rep1": 39,
+            "H3K27ac_rep2": 50,
+            "H3K4me3_rep1": 23,
+            "H3K4me3_rep2": 42
+          },
+          "missing_support": 154,
+          "maximum_numeric_differences": {
+            "score": 0.0,
+            "start": 0.0,
+            "gc": 0.0,
+            "summit": 0.0,
+            "end": 0.0,
+            "replicate_quantile": 0.0,
+            "support": 0.0,
+            "group_quantile": 0.0
+          }
+        },
+        "union.tsv": {
+          "rows": 73,
+          "groups": {
+            "H3K4me3_rep2": 19,
+            "H3K27ac_rep2": 30,
+            "H3K27ac_rep1": 17,
+            "H3K4me3_rep1": 7
+          },
+          "missing_support": 73,
+          "maximum_numeric_differences": {
+            "score": 0.0,
+            "start": 0.0,
+            "gc": 0.0,
+            "summit": 0.0,
+            "end": 0.0,
+            "replicate_quantile": 0.0,
+            "support": 0.0,
+            "group_quantile": 0.0
+          }
+        },
+        "union_bed_rows": 73,
+        "native_filter_counts": [
+          {
+            "group": "H3K27ac_rep1",
+            "replicates": "1",
+            "cells": "1",
+            "summits": "61",
+            "excluded_chr": "0",
+            "blacklisted_summits": "0",
+            "reproducible": "39",
+            "outside_reference": "0",
+            "n_filter": "0",
+            "capped": "0",
+            "retained": "39"
+          },
+          {
+            "group": "H3K27ac_rep2",
+            "replicates": "1",
+            "cells": "1",
+            "summits": "70",
+            "excluded_chr": "0",
+            "blacklisted_summits": "0",
+            "reproducible": "50",
+            "outside_reference": "0",
+            "n_filter": "0",
+            "capped": "0",
+            "retained": "50"
+          },
+          {
+            "group": "H3K4me3_rep1",
+            "replicates": "1",
+            "cells": "1",
+            "summits": "29",
+            "excluded_chr": "0",
+            "blacklisted_summits": "0",
+            "reproducible": "23",
+            "outside_reference": "0",
+            "n_filter": "0",
+            "capped": "0",
+            "retained": "23"
+          },
+          {
+            "group": "H3K4me3_rep2",
+            "replicates": "1",
+            "cells": "1",
+            "summits": "71",
+            "excluded_chr": "0",
+            "blacklisted_summits": "0",
+            "reproducible": "42",
+            "outside_reference": "0",
+            "n_filter": "0",
+            "capped": "0",
+            "retained": "42"
+          }
+        ]
+      },
+      "sentinel": {
+        "groups.tsv": {
+          "rows": 30,
+          "groups": {
+            "H3K27ac": 30
+          },
+          "missing_support": 0,
+          "maximum_numeric_differences": {
+            "score": 0.0,
+            "start": 0.0,
+            "gc": 0.0,
+            "summit": 0.0,
+            "end": 0.0,
+            "replicate_quantile": 0.0,
+            "support": 0.0,
+            "group_quantile": 0.0
+          }
+        },
+        "union.tsv": {
+          "rows": 30,
+          "groups": {
+            "H3K27ac": 30
+          },
+          "missing_support": 0,
+          "maximum_numeric_differences": {
+            "score": 0.0,
+            "start": 0.0,
+            "gc": 0.0,
+            "summit": 0.0,
+            "end": 0.0,
+            "replicate_quantile": 0.0,
+            "support": 0.0,
+            "group_quantile": 0.0
+          }
+        },
+        "union_bed_rows": 30,
+        "native_filter_counts": [
+          {
+            "group": "H3K27ac",
+            "replicates": "2",
+            "cells": "1",
+            "summits": "135",
+            "excluded_chr": "0",
+            "blacklisted_summits": "0",
+            "reproducible": "32",
+            "outside_reference": "1",
+            "n_filter": "1",
+            "capped": "0",
+            "retained": "30"
+          }
+        ]
+      }
+    }
+  },
+  "macs3_filterdup": {
+    "version": "3.0.3",
+    "cases": {
+      "BEDPE-auto": {
+        "counts": {
+          "parsed_fragments": "49622",
+          "retained_fragments": "49617",
+          "removed_fragments": "5",
+          "keep_dup": "auto",
+          "effective_cap": "1",
+          "genome_size": "2.913022398E9"
+        },
+        "distinct": 49617,
+        "sorted_multiset_equal": true,
+        "raw_equal": true
+      },
+      "BEDPE-all": {
+        "counts": {
+          "parsed_fragments": "49622",
+          "retained_fragments": "49622",
+          "removed_fragments": "0",
+          "keep_dup": "all",
+          "effective_cap": "all",
+          "genome_size": "2.913022398E9"
+        },
+        "distinct": 49617,
+        "sorted_multiset_equal": true,
+        "raw_equal": true
+      },
+      "BAMPE-auto": {
+        "counts": {
+          "parsed_fragments": "49622",
+          "retained_fragments": "49617",
+          "removed_fragments": "5",
+          "keep_dup": "auto",
+          "effective_cap": "1",
+          "genome_size": "2.913022398E9"
+        },
+        "distinct": 49617,
+        "sorted_multiset_equal": true,
+        "raw_equal": true
+      },
+      "BAMPE-all": {
+        "counts": {
+          "parsed_fragments": "49622",
+          "retained_fragments": "49622",
+          "removed_fragments": "0",
+          "keep_dup": "all",
+          "effective_cap": "all",
+          "genome_size": "2.913022398E9"
+        },
+        "distinct": 49617,
+        "sorted_multiset_equal": true,
+        "raw_equal": true
+      }
+    },
+    "input": "CTCF_PE_ChIP_chr22_50k",
+    "interval_and_multiplicity_checked": true
+  },
+  "runtime_failures": {
+    "missing_benchmark_exit": 3,
+    "unexpected_benchmark_exit": 2
+  }
+}

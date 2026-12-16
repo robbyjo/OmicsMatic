@@ -10,7 +10,10 @@ final class ArchrCli {
     private ArchrCli() {}
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length > 0 && args[0].equals("reproducible-peaks"))
+            return ArchrSummitCli.run(Arrays.copyOfRange(args,1,args.length),out,err);
         if (args.length == 0 || Arrays.asList(args).contains("--help")) {
+            out.print(ArchrSummitCli.HELP);
             out.println("""
                     archr --method filter --cells CELLS.tsv --profile PROFILE --out NEW_DIR
                     archr --method fragments --fragments FRAGMENTS.tsv.gz --sample SAMPLE --profile PROFILE --out NEW_DIR

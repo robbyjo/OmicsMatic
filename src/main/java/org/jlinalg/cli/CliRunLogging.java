@@ -12,7 +12,7 @@ import java.util.function.ToIntFunction;
 final class CliRunLogging {
     private CliRunLogging() { }
     private static final Set<String> COMMANDS = Set.of("gentrain", "zcall", "isafe", "ggdist", "ccplotr", "steinbock", "r-stats", "geneoverlap", "drug2cell", "harmony-pytorch", "scib-metrics", "milopy", "bbknn", "decoupler", "nucfreq", "shortread", "pmdtools", "artms", "ld-db", "mr-instruments", "mr-linked", "clump",
-        "mr-xwas", "mr-estimate", "mr-mvmr", "mr-multivariate", "coloc-clpp", "grnboost2", "glnexus", "anndata", "pegasus", "imaris", "matlab", "study-stats", "metafor", "qvalue", "pheatmap", "complexheatmap", "mast", "lme4", "opencv-image", "ome-correction", "matlab-morphology", "pracma", "roimatchpub", "matlab-synapses", "bgenix", "impute5", "michigan-imputation", "shapeit4", "topmed-imputation", "vcftools", "r-survival", "multcomp", "matplotlib", "cellrank",
+        "mr-xwas", "mr-estimate", "mr-mvmr", "mr-multivariate", "coloc-clpp", "grnboost2", "glnexus", "anndata", "pegasus", "imaris", "matlab", "ldlink", "ldlinkr", "cbioportal", "macs2", "study-stats", "metafor", "qvalue", "pheatmap", "complexheatmap", "mast", "lme4", "opencv-image", "ome-correction", "matlab-morphology", "pracma", "roimatchpub", "matlab-synapses", "bgenix", "impute5", "michigan-imputation", "shapeit4", "topmed-imputation", "vcftools", "r-survival", "multcomp", "matplotlib", "cellrank",
         "beta-regression", "penalized-regression",
         "statsmodels", "numpy", "scipy-stats", "sklearn", "rphenograph", "sysvi", "clumpp", "sprinter", "spyrrow", "ldsc", "twas", "pwas", "genomic-factor", "score-train", "score-apply",
         "conditional-score", "censored-regression", "ordinal-regression", "rare-events-logit", "survey-regression");
@@ -24,6 +24,9 @@ final class CliRunLogging {
         Path explicitLog = null, output = null;
         boolean disabled = false, overwrite = false;
         try {
+            if ((arguments[0].equals("ldlinkr") || arguments[0].equals("ldlink")) && Arrays.stream(arguments)
+                    .anyMatch(arg -> arg.equals("--token") || arg.startsWith("--token=")))
+                throw new IllegalArgumentException("Set LDLINK_TOKEN in the process environment; remove the token option");
             if (Arrays.stream(arguments).anyMatch(a -> Set.of("--help", "-h", "--version").contains(a))
                     || arguments.length == 2 && arguments[1].equals("help"))
                 return action.applyAsInt(arguments);

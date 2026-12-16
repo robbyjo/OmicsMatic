@@ -421,7 +421,9 @@ public final class JLinAlgCli {
     }
 
     private static int runConfigured(String[] arguments, PrintStream output, PrintStream errorOutput) {
-        if (arguments.length > 0 && CliRunLogging.accepts(arguments[0]))
+        boolean archrConsensus = arguments.length > 1 && arguments[0].equals("archr")
+                && arguments[1].equals("reproducible-peaks");
+        if (arguments.length > 0 && (CliRunLogging.accepts(arguments[0]) || archrConsensus))
             return CliRunLogging.run(arguments, errorOutput,
                 forwarded -> dispatch(forwarded, output, errorOutput));
         return dispatch(arguments, output, errorOutput);
@@ -559,6 +561,14 @@ public final class JLinAlgCli {
             return ImarisCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("matlab"))
             return MatlabCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("cbioportal"))
+            return CbioportalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("macs2"))
+            return Macs2Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ldlink"))
+            return LdlinkCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ldlinkr"))
+            return LdlinkrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1335,6 +1345,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar fit-hichip --help
               java -jar omicsmatic-<version>.jar imaris --help
               java -jar omicsmatic-<version>.jar matlab --help
+              java -jar omicsmatic-<version>.jar cbioportal --help
+              java -jar omicsmatic-<version>.jar ldlink --help
+              java -jar omicsmatic-<version>.jar ldlinkr --help
+              java -jar omicsmatic-<version>.jar macs2 --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help

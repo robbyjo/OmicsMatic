@@ -6,12 +6,16 @@ The methods table describes 3,995 observations across 958 software, method and r
 
 A blank version field means the primary observation does not establish a release. The edition table supplies 120 separate citations. Its observation_row counts methods-table data rows from one, excluding the header. The source type pdf-visual identifies text read directly from a PDF page whose letters are rendered as outlines. [Additional version evidence](version-evidence.tsv)
 
-The implementation index records 289 labels with validated native operations, 267 with validated upstream adapters and 21 validated names for operations shared with another label. Counts describe the cumulative project checkout. Check the documented command and prerequisites for the operation you need. Users supply their own licenses and permitted runtimes for restricted software. [Implementation index](implementation-status.tsv)
+The implementation index records 291 labels with validated native operations, 267 with validated upstream adapters and 21 validated names for operations shared with another label. Counts describe the cumulative project checkout. Check the documented command and prerequisites for the operation you need. Users supply their own licenses and permitted runtimes for restricted software. [Implementation index](implementation-status.tsv)
 
 R046 adds a human single-cell study of intestinal health and inflammatory disease. P030’s December 14, 2023 publication remains in the preceding edition. [R046 article](https://pubmed.ncbi.nlm.nih.gov/39567783/) · [December 14 catalog](../catalog-20261214/README.md)
+
+## Reference comparisons
+
+The [reference commands](../../reference-workflows.md) cover cohort selection, effective genetic test counts, population linkage disequilibrium, cancer cohort queries and human chromatin peak comparisons. Read the study guides for [cBioPortal](../reference-workflows/CBIOPORTAL.md), [LDlink and LDlinkR](../reference-workflows/LDLINKR.md) and [the MACS family](../reference-workflows/MACS2.md). The MACS and MACS2 rows overlap. Count distinct articles when summarizing this family.
 
 The [statistical methods](../../statistical-workflows.md) cover 17 labels across [43 papers](../statistical-workflows/PUBLIC-STUDY-USES.md). The [additional sources](../statistical-workflows/CATALOG-SOURCES.json) identify new article paragraphs, supplementary pages and released analysis code. The [published table checks](../statistical-workflows/NATIVE.md) explain the R022 column ambiguity and the separate comparison of sex-specific results.
 
 AnnData has five public commands for working with H5AD matrices. The study crosswalk describes the 29 cataloged uses and the evidence for each one. [AnnData commands](../anndata/README.md) · [Methods in 16 papers](../anndata/PUBLIC-STUDY-USES.md)
 
-For the 556 validated native or upstream-adapter labels, the implementation index also reports source publication. Its 491 source links open the recorded command, guide or implementation file on GitHub main. The other 65 labels are listed in the [publication backlog](../public-source-backlog-20261215.tsv). A dash marks an unavailable link. An empty publication status identifies a label outside those two validation categories.
+For the 558 validated native or upstream-adapter labels, the implementation index also reports source publication. Its 497 source links open the recorded command, guide or implementation file on GitHub main. The other 61 labels are listed in the [publication backlog](../public-source-backlog-20261215.tsv). A dash marks an unavailable link. An empty publication status identifies a label outside those two validation categories.
