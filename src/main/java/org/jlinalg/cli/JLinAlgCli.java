@@ -737,6 +737,14 @@ public final class JLinAlgCli {
             return OptBinningCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bayesprism"))
             return BayesPrismCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("selectsim"))
+            return SelectSimCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("genes2genes"))
+            return Genes2GenesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("liana-plus"))
+            return LianaPlusCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("phenograph"))
+            return PhenoGraphCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1601,6 +1609,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar scautoqc --help
               java -jar omicsmatic-<version>.jar optbinning --help
               java -jar omicsmatic-<version>.jar bayesprism --help
+              java -jar omicsmatic-<version>.jar selectsim --help
+              java -jar omicsmatic-<version>.jar genes2genes --help
+              java -jar omicsmatic-<version>.jar liana-plus --help
+              java -jar omicsmatic-<version>.jar phenograph --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
