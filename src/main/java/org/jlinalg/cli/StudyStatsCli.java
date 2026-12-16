@@ -24,6 +24,12 @@ final class StudyStatsCli {
               unrelated --roster TSV (--degree N | --threshold X) [--max-states 1000000]
                 Exact maximum unrelated set. Roster header id. Pair columns id1,id2 and either degree (<=N)
                 or relatedness (>X). Unlisted pairs count as unrelated. Include isolated samples in the roster.
+              balance --id COL --target COL --values COL[,COL...]
+                Entropy balance controls (0) to target means (1). Use numeric columns and unique IDs.
+              dominance
+                General dominance from a labelled correlation matrix, outcome first and 2 to 16 predictors.
+              forest [--pool none|fixed]
+                Supply group, effect and se for one contrast. Draw 95% intervals. No pooling by default.
               simplem [--quant 0.995]
                 hscovar effective test count. Supply a labelled square correlation matrix with row IDs first.
               ptdt --child COL --mother COL --father COL [--by COL[,COL...]] [--id COL]
@@ -54,6 +60,9 @@ final class StudyStatsCli {
                 case "ranknorm" -> "values by offset ties";
                 case "sumz" -> "p weight sample-size by log-input";
                 case "pcor" -> "values method by";
+                case "balance" -> "id target values";
+                case "dominance" -> "";
+                case "forest" -> "pool";
                 case "simplem" -> "quant";
                 case "eigenmt-adjust" -> "";
                 case "eigenmt" -> "window variance";
@@ -73,6 +82,9 @@ final class StudyStatsCli {
                 if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
                 else if (op.equals("eigenmt")) StudyEigenMt.run(pin.path(),dir,opts,manifest);
                 else if (op.equals("unrelated")) StudyUnrelated.run(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("balance")) StudyBalance.run(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("dominance")) StudyDominance.run(pin.path(),dir,manifest,warnings);
+                else if (op.equals("forest")) StudyForest.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("simplem")) StudyStatsMatrix.effective(pin.path(),dir,opts,warnings);
                 else {
                     var t = StudyStatsTable.read(pin.path(),opts,op);

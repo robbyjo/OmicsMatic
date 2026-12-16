@@ -104,12 +104,18 @@ public final class FirthLogistic {
             return new Fit(coefficients,covariance,current.penalized+logScale,current.logLikelihood,converged,iteration,reason,score);
         }
         State state(double[] beta) {
-            double[] probability=new double[n],weight=new double[n],information=new double[p*p];double ll=0;
+            double[] probability=new double[n],weight=new double[n],information=new double[p*p];
+            double ll=0, llCompensation=0;
             for(int i=0;i<n;i++) {
                 double eta=offset[i];for(int j=0;j<p;j++)eta=Math.fma(x[i][j],beta[j],eta);
                 if(!Double.isFinite(eta))throw new ArithmeticException("Nonfinite Firth linear predictor");
                 double e=Math.exp(-Math.abs(eta));probability[i]=eta>=0?1/(1+e):e/(1+e);weight[i]=e/((1+e)*(1+e));
-                ll-=y[i]==1?softplus(-eta):softplus(eta);
+                // The step acceptance compares nearby log likelihoods. Ordinary summation can
+                // hide an improving step on thousands of repeated observations.
+                double contribution=-(y[i]==1?softplus(-eta):softplus(eta))-llCompensation;
+                double next=ll+contribution;
+                llCompensation=(next-ll)-contribution;
+                ll=next;
                 for(int j=0;j<p;j++)for(int k=0;k<=j;k++)information[j*p+k]+=weight[i]*x[i][j]*x[i][k];
             }
             for(int j=0;j<p;j++)for(int k=0;k<j;k++)information[k*p+j]=information[j*p+k];

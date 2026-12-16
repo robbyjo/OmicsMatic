@@ -569,6 +569,12 @@ public final class JLinAlgCli {
             return LdlinkCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ldlinkr"))
             return LdlinkrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("genomestudio"))
+            return GenomeStudioCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("logistf"))
+            return LogistfCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("glmnet"))
+            return GlmnetCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1349,6 +1355,9 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar ldlink --help
               java -jar omicsmatic-<version>.jar ldlinkr --help
               java -jar omicsmatic-<version>.jar macs2 --help
+              java -jar omicsmatic-<version>.jar genomestudio --help
+              java -jar omicsmatic-<version>.jar glmnet --help
+              java -jar omicsmatic-<version>.jar logistf --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
