@@ -24,6 +24,12 @@ final class StudyStatsCli {
               unrelated --roster TSV (--degree N | --threshold X) [--max-states 1000000]
                 Exact maximum unrelated set. Roster header id. Pair columns id1,id2 and either degree (<=N)
                 or relatedness (>X). Unlisted pairs count as unrelated. Include isolated samples in the roster.
+              vqtl --outcome COL --genotype COL [--adjust COL[,COL...]] [--by COL[,COL...]] [--id COL]
+                Brown-Forsythe and deviation regression on genotype calls 0,1,2. Adjust traits before testing.
+              pair-meta --effect COL --se COL --id COHORT [--by COL[,COL...]]
+                Two independent cohort estimates per contrast. Fixed and random (REML) effects.
+              mr-pca --ld TSV
+                Supply variant, beta_x, beta_y and se_y in signed LD matrix order. One harmonized region per run.
               balance --id COL --target COL --values COL[,COL...]
                 Entropy balance controls (0) to target means (1). Use numeric columns and unique IDs.
               dominance
@@ -60,6 +66,9 @@ final class StudyStatsCli {
                 case "ranknorm" -> "values by offset ties";
                 case "sumz" -> "p weight sample-size by log-input";
                 case "pcor" -> "values method by";
+                case "vqtl" -> "outcome genotype adjust by id";
+                case "pair-meta" -> "effect se id by";
+                case "mr-pca" -> "ld";
                 case "balance" -> "id target values";
                 case "dominance" -> "";
                 case "forest" -> "pool";
@@ -82,6 +91,7 @@ final class StudyStatsCli {
                 if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
                 else if (op.equals("eigenmt")) StudyEigenMt.run(pin.path(),dir,opts,manifest);
                 else if (op.equals("unrelated")) StudyUnrelated.run(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("mr-pca")) StudyMrPca.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("balance")) StudyBalance.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("dominance")) StudyDominance.run(pin.path(),dir,manifest,warnings);
                 else if (op.equals("forest")) StudyForest.run(pin.path(),dir,opts,manifest,warnings);
@@ -91,6 +101,8 @@ final class StudyStatsCli {
                     manifest.put("rows",t.rows());
                     manifest.put("strata",t.groups().size());
                     switch (op) {
+                        case "vqtl" -> StudyVariance.run(t,dir,warnings);
+                        case "pair-meta" -> StudyPairMeta.run(t,dir,warnings);
                         case "pcor" -> StudyStatsMatrix.partial(t,dir,warnings);
                         case "compare" -> StudyStatsModels.compare(t,dir,warnings);
                         default -> StudyStatsTests.calculate(op,t,dir,warnings);

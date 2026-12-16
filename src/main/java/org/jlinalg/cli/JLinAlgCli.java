@@ -575,6 +575,12 @@ public final class JLinAlgCli {
             return LogistfCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("glmnet"))
             return GlmnetCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("hyprcoloc"))
+            return HyprcolocCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ukbnmr"))
+            return UkbnmrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("locuszoom"))
+            return LocusZoomCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1358,6 +1364,9 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar genomestudio --help
               java -jar omicsmatic-<version>.jar glmnet --help
               java -jar omicsmatic-<version>.jar logistf --help
+              java -jar omicsmatic-<version>.jar hyprcoloc --help
+              java -jar omicsmatic-<version>.jar locuszoom --help
+              java -jar omicsmatic-<version>.jar ukbnmr --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help

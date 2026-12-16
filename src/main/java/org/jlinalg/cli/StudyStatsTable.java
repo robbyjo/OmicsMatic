@@ -26,6 +26,8 @@ record StudyStatsTable(Map<String,String> options, List<String> names, List<Stri
             case "auc-se" -> "auc positive negative";
             case "fisher" -> "counts";
             case "compare" -> "outcome add";
+            case "vqtl" -> "outcome genotype";
+            case "pair-meta" -> "effect se";
             default -> throw new IOException("Unknown operation " + op);
         };
         if (map.containsKey("weight") && map.containsKey("sample-size"))

@@ -1,0 +1,659 @@
+{
+  "scope": "Public workbook counts and measured assay comparisons. Correction tested with the official package example and controlled calibration. No individual correction or association analysis of the three biobank cohorts.",
+  "tested_jars_sha256": {
+    "public": "41eb8d9a7fca1c742f469bb73a267e1c5cb040381741399ce1726b7c1fe8923c",
+    "cumulative": "053c7441eb6b1623175b34b48a49b5c85a615b0e66f26eaa72256eef6faf6d48"
+  },
+  "source_files_sha256_LF": {
+    "tools/literature/ukbnmr_study.py": "786d0aca704bac8262d9f075588a2c3c634bb04f98a237d70f2f68f1a4b0140c",
+    "tools/literature/ukbnmr_study_stock.R": "42ae3aa990b46728b5c156600e630cacc59333d0d8703e7218fafe28f0d7ad09",
+    "tools/literature/ukbnmr_extract_verify.py": "50b64cca88f804846f3ade2acb1f3fccd46db9d83fa8f64dcb58601a78f0a37a",
+    "tools/literature/ukbnmr_extract_verify.R": "6ac933217641675d6535299ea7a356b263cec4170d959758ac67f7bdf6af0b6e",
+    "tools/literature/ukbnmr_original_verify.py": "bd4ea93cedc6cbfecb591b74d25d6814a39641d1e09a50fc86db97cb49e919b1",
+    "tools/literature/human_panels/ukbnmr_check.py": "e14dc4a8625be323877667c4b520bdc74cf4533bcc5d7a45ab8b4c31d80065ff",
+    "tools/literature/human_panels/ukbnmr_direct.R": "f71c0d1b3b6d8b59adf243245c9a92620ed0fea5c8452b9b3b927d6e11d0e0ca",
+    "tools/literature/human_panels/ukbnmr_profiles.py": "05de6594f30e8e3df31b7ff462470bed1bfbbbec66672d4b3c3732f2ee45e8c4",
+    "tools/literature/human_panels/ukbnmr_ratios.py": "6daced07a2c884fdd5ab1e061e9f37b80112c48198209f690f64dc31a9e39e47",
+    "tools/literature/human_panels/ukbnmr_sources.json": "8fe9ae020a677204019427c8e68d81d0bdbec887793e400c330ad0489121640a"
+  },
+  "environment": {
+    "os": "Linux x86_64",
+    "Java": "21",
+    "Python": "3.12.3",
+    "openpyxl": "3.1.5",
+    "R": "4.3.2",
+    "ukbnmr": "2.2",
+    "data_table": "1.14.8",
+    "MASS": "7.3-60",
+    "foreign": "0.8-85",
+    "bit": "4.0.5",
+    "bit64": "4.0.5"
+  },
+  "package_sources": [
+    {
+      "file": "bit64_4.0.5.tar.gz",
+      "bytes": 135091,
+      "sha256": "25df6826ea5e93241c4874cad4fa8dadc87a40f4ff74c9107aa12a9e033e1578",
+      "url": "https://cran.r-project.org/src/contrib/Archive/bit64/bit64_4.0.5.tar.gz"
+    },
+    {
+      "file": "bit_4.0.5.tar.gz",
+      "bytes": 827745,
+      "sha256": "f0f2536a8874b6a30b80baefbc68cb21f0ffbf51f3877bda8038c3f9f354bfbc",
+      "url": "https://cran.r-project.org/src/contrib/Archive/bit/bit_4.0.5.tar.gz"
+    },
+    {
+      "file": "data.table_1.14.8.tar.gz",
+      "bytes": 5338582,
+      "sha256": "14b2ce5367df9c9bb58f373555066f5dcb629c156149b5565de36d69557139fd",
+      "url": "https://cran.r-project.org/src/contrib/Archive/data.table/data.table_1.14.8.tar.gz"
+    },
+    {
+      "file": "r-4.3.2_1_amd64.deb",
+      "bytes": 61965956,
+      "sha256": "ddde96383dfd46d9203c70564b6ea41c0279419cdf5a7938428fb58bfcda47d1",
+      "url": "https://cdn.posit.co/r/ubuntu-2404/pkgs/r-4.3.2_1_amd64.deb"
+    },
+    {
+      "file": "ukbnmr_2.2.tar.gz",
+      "bytes": 3034669,
+      "sha256": "dc188abef1143c71f7f67a8cc47d70b5a6df89fcf16c9b662ed12b45ced76c15",
+      "url": "https://cran.r-project.org/src/contrib/Archive/ukbnmr/ukbnmr_2.2.tar.gz"
+    }
+  ],
+  "confirmed_article_ids": [
+    "R010",
+    "R040",
+    "R042"
+  ],
+  "method_citation_only": [
+    "R034"
+  ],
+  "formulas": {
+    "nightingale": 81,
+    "extended": 76,
+    "operands_scaling_and_order_agree": true
+  },
+  "comparisons_identical_across_both_jars": true,
+  "primary_output_tables_byte_equal": 50,
+  "per_jar": {
+    "correction_warnings": {
+      "default": [],
+      "early-algorithm": [
+        "'rlm' failed to converge in 20 steps"
+      ],
+      "keep-outliers-and-skip-flags": [],
+      "batch-fallback": [
+        "Processing.Batch missing (Field 20282), inferring from Shipment.Plate (Field 23649)",
+        "Inference of Processing.Batch from Shipment.Plate failed, reverting to algorithm version 1",
+        "'rlm' failed to converge in 20 steps"
+      ],
+      "calibration": [
+        "Processing.Batch missing (Field 20282), inferring from Shipment.Plate (Field 23649)"
+      ]
+    },
+    "correction": {
+      "public_input": "ukbnmr 2.2 independently sampled test_data and the empirical 3,189-plate/19-batch key",
+      "cases": [
+        {
+          "case": "default",
+          "algorithm_requested": 2,
+          "algorithm_used": 2,
+          "status": "completed",
+          "tables": {
+            "biomarkers": [
+              12,
+              12
+            ],
+            "sample_processing": [
+              12,
+              17
+            ],
+            "log_offset": [
+              1,
+              5
+            ],
+            "outlier_plate_detection": [
+              5,
+              4
+            ],
+            "biomarker_qc_flags": [
+              12,
+              5
+            ]
+          },
+          "all_table_bytes_equal": true,
+          "different_numeric_cells": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        {
+          "case": "early-algorithm",
+          "algorithm_requested": 1,
+          "algorithm_used": 1,
+          "status": "completed-with-warnings",
+          "tables": {
+            "biomarkers": [
+              12,
+              12
+            ],
+            "sample_processing": [
+              12,
+              17
+            ],
+            "log_offset": [
+              1,
+              5
+            ],
+            "outlier_plate_detection": [
+              5,
+              4
+            ],
+            "biomarker_qc_flags": [
+              12,
+              5
+            ]
+          },
+          "all_table_bytes_equal": true,
+          "different_numeric_cells": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        {
+          "case": "keep-outliers-and-skip-flags",
+          "algorithm_requested": 2,
+          "algorithm_used": 2,
+          "status": "completed",
+          "tables": {
+            "biomarkers": [
+              12,
+              12
+            ],
+            "sample_processing": [
+              12,
+              17
+            ],
+            "log_offset": [
+              1,
+              5
+            ],
+            "outlier_plate_detection": [
+              5,
+              4
+            ]
+          },
+          "all_table_bytes_equal": true,
+          "different_numeric_cells": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        {
+          "case": "batch-fallback",
+          "algorithm_requested": 2,
+          "algorithm_used": 1,
+          "status": "completed-with-warnings",
+          "tables": {
+            "biomarkers": [
+              12,
+              12
+            ],
+            "sample_processing": [
+              12,
+              17
+            ],
+            "log_offset": [
+              1,
+              5
+            ],
+            "outlier_plate_detection": [
+              5,
+              4
+            ],
+            "biomarker_qc_flags": [
+              12,
+              5
+            ]
+          },
+          "all_table_bytes_equal": true,
+          "different_numeric_cells": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        {
+          "case": "calibration",
+          "algorithm_requested": 2,
+          "algorithm_used": 2,
+          "status": "completed-with-warnings",
+          "tables": {
+            "biomarkers": [
+              25512,
+              4
+            ],
+            "sample_processing": [
+              25512,
+              17
+            ],
+            "log_offset": [
+              1,
+              5
+            ],
+            "outlier_plate_detection": [
+              2,
+              4
+            ]
+          },
+          "all_table_bytes_equal": false,
+          "different_numeric_cells": 132,
+          "maximum_absolute_difference": 1.1102230246251565e-16,
+          "real_plate_mappings": 3189,
+          "empirical_batches": 19,
+          "checked_control_rows": 25512,
+          "concentrations_and_other_covariates": "controlled design using sampled package test values"
+        }
+      ],
+      "diagnostics": [
+        {
+          "case": "missing-runtime",
+          "exit_code": 3,
+          "status": "skipped",
+          "no_scientific_product": true
+        },
+        {
+          "case": "missing-input",
+          "exit_code": 3,
+          "status": "skipped",
+          "no_scientific_product": true
+        },
+        {
+          "case": "unrecognized-fields",
+          "exit_code": 2,
+          "status": "failed",
+          "no_scientific_product": true
+        },
+        {
+          "case": "missing-processing",
+          "exit_code": 2,
+          "status": "failed",
+          "no_scientific_product": true
+        },
+        {
+          "case": "missing-library",
+          "exit_code": 3,
+          "status": "skipped",
+          "no_scientific_product": true
+        },
+        {
+          "case": "incompatible-data-table",
+          "exit_code": 3,
+          "status": "skipped",
+          "no_scientific_product": true
+        }
+      ]
+    },
+    "rap_to_correction_to_ratios": {
+      "example_rows": 10,
+      "fields": 39,
+      "correction_tables_byte_identical": 5,
+      "participant_visits": 12,
+      "recomputed_columns_including_ids": 12,
+      "cells_compared": 144
+    },
+    "ratios": {
+      "measured": {
+        "samples": 844,
+        "compared_ratios": 5,
+        "compared_values": 4220,
+        "max_abs_differences": {
+          "native_vs_independent": 1.1368683772161603e-13,
+          "stock_vs_independent": 4.547473508864641e-12,
+          "native_vs_stock": 4.547473508864641e-12
+        },
+        "ranges": {
+          "ApoB_by_ApoA1": [
+            0.16043087513544524,
+            0.5896584768522259,
+            1.8481776068525482
+          ],
+          "HDL_FC_pct_C": [
+            12.121212121212121,
+            20.503831148955896,
+            39.27576601671309
+          ],
+          "IDL_FC_pct_C": [
+            2.127659574468085,
+            28.741628514132202,
+            1700.0
+          ],
+          "LDL_FC_pct_C": [
+            20.70205765906429,
+            25.642147575795388,
+            73.96556931440652
+          ],
+          "VLDL_FC_pct_C": [
+            20.350877192982452,
+            59.02801339620595,
+            1495.4545454545455
+          ]
+        },
+        "observed_values": 4044,
+        "classifications": {
+          "matching_missing_cells": 176,
+          "percentages_outside_0_100": 99
+        }
+      },
+      "derived": {
+        "samples": 844,
+        "compared_ratios": 13,
+        "compared_values": 10972,
+        "max_abs_differences": {
+          "native_vs_independent": 2.2168933355715126e-12,
+          "stock_vs_independent": 4.547473508864641e-12,
+          "native_vs_stock": 4.547473508864641e-12
+        },
+        "ranges": {
+          "ApoB_by_ApoA1": [
+            0.16043087513544524,
+            0.5896584768522259,
+            1.8481776068525482
+          ],
+          "HDL_CE_pct_C": [
+            60.724233983286915,
+            79.4961688510441,
+            87.87878787878788
+          ],
+          "HDL_FC_by_CE": [
+            0.13793103448275862,
+            0.25792227546855806,
+            0.6467889908256881
+          ],
+          "HDL_FC_pct_C": [
+            12.121212121212121,
+            20.503831148955896,
+            39.27576601671309
+          ],
+          "IDL_CE_pct_C": [
+            -1600.0,
+            71.2583714858678,
+            97.87234042553192
+          ],
+          "IDL_FC_by_CE": [
+            -18.499999999999993,
+            0.4031558294219664,
+            6.125000000000003
+          ],
+          "IDL_FC_pct_C": [
+            2.127659574468085,
+            28.741628514132202,
+            1700.0
+          ],
+          "LDL_CE_pct_C": [
+            26.034430685593478,
+            74.35785242420462,
+            79.2979423409357
+          ],
+          "LDL_FC_by_CE": [
+            0.26106676980415594,
+            0.3448478855841609,
+            2.8410672853828305
+          ],
+          "LDL_FC_pct_C": [
+            20.70205765906429,
+            25.642147575795388,
+            73.96556931440652
+          ],
+          "VLDL_CE_pct_C": [
+            -1395.4545454545455,
+            40.97198660379405,
+            79.64912280701755
+          ],
+          "VLDL_FC_by_CE": [
+            -131.600000000001,
+            1.1940090469177362,
+            233.00000000000304
+          ],
+          "VLDL_FC_pct_C": [
+            20.350877192982452,
+            59.02801339620595,
+            1495.4545454545455
+          ]
+        },
+        "observed_values": 10444,
+        "classifications": {
+          "matching_missing_cells": 528,
+          "percentages_outside_0_100": 198
+        }
+      }
+    },
+    "donor_tables": {
+      "groups": {
+        "men": 661,
+        "women": 183
+      },
+      "table2_mean_at_printed_precision": 20,
+      "sensitivity_table2_mean_blank_zero_at_printed_precision": 38,
+      "sensitivity_table2_mean_blank_zero_max_difference_mg_dl": 0.09658093797276868,
+      "sensitivity_table3_blank_zero_auc_within_0.0005": 21,
+      "sensitivity_table3_blank_zero_auc_max_difference": 0.000498731016922549,
+      "table2_median_within_0.05_mg_dl": 4,
+      "table2_values": 42,
+      "table2_max_mean_difference_mg_dl": 4.038881987577643,
+      "table2_max_median_difference_mg_dl": 5.009999999999998,
+      "table3_auc_values": 21,
+      "table3_auc_within_0.0005": 10,
+      "table3_max_auc_difference": 0.0401070468796656
+    },
+    "extract": {
+      "correction_package": "2.2",
+      "measured_input_sha256": "9716fde7755207f39c376952adda7a5e28b4f41e144cf85a2f43dc7af1ee2bc9",
+      "published_R010_rewrite_agreement": true,
+      "cases": {
+        "release": {
+          "rows": 12,
+          "columns": 10,
+          "all_cells": 120,
+          "reference_sha256": "5c8eae08ecc32630ae1e6567d72d90654e5b67cae955aa57ca7356ba3add1c50"
+        },
+        "donors": {
+          "rows": 844,
+          "columns": 12,
+          "all_cells": 10128,
+          "reference_sha256": "12d27cf3968a68940aa781abbcda7617a2aad630ff53b917c6608e9877fb520d"
+        },
+        "ukbtools": {
+          "rows": 844,
+          "columns": 12,
+          "all_cells": 10128,
+          "reference_sha256": "12d27cf3968a68940aa781abbcda7617a2aad630ff53b917c6608e9877fb520d"
+        },
+        "r010": {
+          "rows": 844,
+          "columns": 12,
+          "all_cells": 10128,
+          "reference_sha256": "12d27cf3968a68940aa781abbcda7617a2aad630ff53b917c6608e9877fb520d"
+        },
+        "processed": {
+          "rows": 844,
+          "columns": 12,
+          "all_cells": 10128,
+          "reference_sha256": "12d27cf3968a68940aa781abbcda7617a2aad630ff53b917c6608e9877fb520d"
+        },
+        "dictionary": {
+          "rows": 6,
+          "columns": 253,
+          "all_cells": 1518,
+          "reference_sha256": "6bce3932b2b03c799fa2d117af2165ccecef7975e756b019ab5f1a8ccd8a73c6"
+        }
+      }
+    },
+    "study_workbooks": {
+      "ukbnmr_dictionary": {
+        "rows": 327,
+        "nightingale": 251
+      },
+      "R010": {
+        "traits": 249,
+        "package_primary_only": [
+          "Corrected_Ala",
+          "Glucose_Lactate"
+        ],
+        "workbook_only": [],
+        "association_rows": 29824,
+        "regions": 753,
+        "association_phenotypes": 249,
+        "first_row": {
+          "rsid": "rs2340592",
+          "pheno": "Citrate",
+          "Effect": -0.0166,
+          "StdErr": 0.0026,
+          "logP": 9.88
+        }
+      },
+      "R040": {
+        "BBJ1": {
+          "rows": 325,
+          "distinct_traits": 325,
+          "reference_ids_found": 325,
+          "absent_ids": [],
+          "missing_from_table": [
+            "Corrected_Ala",
+            "Glucose_Lactate"
+          ],
+          "nmax_range": [
+            35284.0,
+            89040.0
+          ],
+          "extended_rows": 76
+        },
+        "UKB1": {
+          "rows": 325,
+          "distinct_traits": 325,
+          "reference_ids_found": 325,
+          "absent_ids": [],
+          "missing_from_table": [
+            "Corrected_Ala",
+            "Glucose_Lactate"
+          ],
+          "nmax_range": [
+            134570.0,
+            153410.0
+          ],
+          "extended_rows": 76
+        }
+      },
+      "R042": {
+        "traits": 249,
+        "package_primary_only": [
+          "Corrected_Ala",
+          "Glucose_Lactate"
+        ],
+        "workbook_only": [],
+        "representative": 56,
+        "genetic_correlation_rows": 249,
+        "rg_range": [
+          0.5279,
+          0.9687
+        ],
+        "rg_median": 0.9101,
+        "ala_his": {
+          "Ala": {
+            "trait": "Ala",
+            "rg": 0.922,
+            "se": 0.02109,
+            "z": 43.72,
+            "p": 0.0
+          },
+          "His": {
+            "trait": "His",
+            "rg": 0.9687,
+            "se": 0.05263,
+            "z": 18.41,
+            "p": 1.17e-75
+          }
+        }
+      }
+    },
+    "profile_ratios": {
+      "showcase": {
+        "rows": 4,
+        "input_columns": 120,
+        "output_columns": 277,
+        "recomputed_columns": 157,
+        "ratio_values_checked": 628,
+        "by_group": {
+          "EXTENDED": 304,
+          "NIGHTINGALE": 324
+        },
+        "value_classes": {
+          "finite": 628,
+          "NA": 0,
+          "NaN": 0,
+          "+Inf": 0,
+          "-Inf": 0
+        },
+        "max_finite_absolute_difference": 0
+      },
+      "nhanes": {
+        "rows": 1778,
+        "input_columns": 9,
+        "output_columns": 20,
+        "recomputed_columns": 11,
+        "ratio_values_checked": 19558,
+        "by_group": {
+          "EXTENDED": 3556,
+          "NIGHTINGALE": 16002
+        },
+        "value_classes": {
+          "finite": 16572,
+          "NA": 2986,
+          "NaN": 0,
+          "+Inf": 0,
+          "-Inf": 0
+        },
+        "max_finite_absolute_difference": 0
+      },
+      "upstream-example": {
+        "rows": 12,
+        "input_columns": 10,
+        "output_columns": 12,
+        "recomputed_columns": 2,
+        "ratio_values_checked": 24,
+        "by_group": {
+          "EXTENDED": 24,
+          "NIGHTINGALE": 0
+        },
+        "value_classes": {
+          "finite": 24,
+          "NA": 0,
+          "NaN": 0,
+          "+Inf": 0,
+          "-Inf": 0
+        },
+        "max_finite_absolute_difference": 0
+      },
+      "edges": {
+        "rows": 10,
+        "input_columns": 6,
+        "output_columns": 5,
+        "recomputed_columns": 1,
+        "ratio_values_checked": 10,
+        "by_group": {
+          "EXTENDED": 10,
+          "NIGHTINGALE": 0
+        },
+        "value_classes": {
+          "finite": 2,
+          "NA": 3,
+          "NaN": 3,
+          "+Inf": 1,
+          "-Inf": 1
+        },
+        "max_finite_absolute_difference": 0
+      }
+    },
+    "calibration_comparison": {
+      "byte_identical_correction_tables": 22,
+      "compared_tables": 23,
+      "differing_table": "biomarkers.tsv",
+      "differing_field": "Ile",
+      "scaled_tolerance": 1e-12,
+      "criterion": "Absolute difference <= 1e-12 times the larger of 1 and the absolute reference value",
+      "pilot_and_both_current_package_results_byte_identical": true
+    }
+  }
+}
