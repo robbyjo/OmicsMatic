@@ -28,6 +28,7 @@ import java.util.zip.InflaterInputStream;
 public final class BgenVariantSource implements VariantSource {
     private final Path path;
     private final Header header;
+    private final boolean requireRsid;
     private final VariantSourceMetadata metadata;
 
     public BgenVariantSource(Path path) throws IOException {
@@ -36,6 +37,17 @@ public final class BgenVariantSource implements VariantSource {
 
     public BgenVariantSource(Path path, List<String> externalSampleIds)
             throws IOException {
+        this(path, externalSampleIds, false);
+    }
+
+    /** Read by the second BGEN identifier (rsID) with no fallback to variant ID. */
+    public static BgenVariantSource byRsid(Path path, List<String> externalSampleIds) throws IOException {
+        return new BgenVariantSource(path, externalSampleIds, true);
+    }
+
+    private BgenVariantSource(Path path, List<String> externalSampleIds, boolean requireRsid)
+            throws IOException {
+        this.requireRsid = requireRsid;
         this.path = path.toAbsolutePath().normalize();
         try (RandomAccessFile input = new RandomAccessFile(this.path.toFile(), "r")) {
             header = readHeader(input, externalSampleIds);
@@ -123,7 +135,9 @@ public final class BgenVariantSource implements VariantSource {
                 selected[index] = decoded.dosages()[order[index]];
                 selectedPloidies[index]=decoded.ploidies()[order[index]];
             }
-            String id = displayId(variantId, rsid, chromosome, position, alleles);
+            if (requireRsid && (rsid.isBlank() || rsid.equals(".")))
+                throw new IOException("Missing BGEN rsID at " + chromosome + ":" + position);
+            String id = requireRsid ? rsid : displayId(variantId, rsid, chromosome, position, alleles);
             return new VariantRecord(id, chromosome, position,
                 alleles.get(0), alleles.get(1), selected, Double.NaN,
                 new VariantGenotypeMetadata(VariantGenotypeMetadata.Origin.DOSAGE,false,selectedPloidies));

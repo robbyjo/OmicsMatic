@@ -1,0 +1,93 @@
+{
+  "study": "R040",
+  "doi": "10.1038/s41586-025-10054-6",
+  "methods": "Environmental factors",
+  "series": "Extended Data Fig. 2",
+  "scope": "Reproducibility of study operations on synthetic data and USArrests. Original participants unavailable.",
+  "supplement": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12999510.1/41586_2025_10054_MOESM3_ESM.xlsx",
+    "sha256": "6579f2cc213a01e08d9bba442b79b01a88ce6df42d3e2e424b5ac2e3847d376c",
+    "table": "TableS4",
+    "counts": {
+      "UKB1": {
+        "items": 21,
+        "groups": 4,
+        "sizes": [
+          2,
+          3,
+          8,
+          8
+        ],
+        "rows": "9-26,38-40"
+      },
+      "BBJ1": {
+        "items": 15,
+        "groups": 4,
+        "sizes": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "rows": "27-37,41-44"
+      }
+    }
+  },
+  "runtime": {
+    "R": "4.6.1",
+    "ConsensusClusterPlus": "1.50.0",
+    "Biobase": "2.74.1",
+    "BiocGenerics": "0.60.1",
+    "generics": "0.1.4",
+    "ALL": "1.56.0",
+    "cluster": "2.1.8.2",
+    "rng": "Mersenne-Twister/Inversion/Rejection"
+  },
+  "upstream": "https://bioconductor.org/packages/3.10/bioc/src/contrib/ConsensusClusterPlus_1.50.0.tar.gz",
+  "upstream_sha256": "e4668aeb05de5e8d836df37bb3bb864e1537c7fdc536d93b31838d66fc2fd05e",
+  "verifier_sha256": "e9f9f96e17c3eb3a0a875d865044317909f348391457d2226e68fc8c30af3bf4",
+  "controls": [
+    {
+      "control": "states",
+      "rows": 50,
+      "items": 4,
+      "class_checks": 8,
+      "pair_checks": 12,
+      "cdf_checks": 200,
+      "score_checks": 100,
+      "excluded": 0,
+      "max_cluster_error": 4.44089209850063e-16,
+      "max_pc_error": 4.88498130835069e-15
+    },
+    {
+      "control": "uk_like",
+      "rows": 500,
+      "items": 21,
+      "class_checks": 189,
+      "pair_checks": 1890,
+      "cdf_checks": 900,
+      "score_checks": 2000,
+      "excluded": 5,
+      "max_cluster_error": 1.15879528195251e-15,
+      "max_pc_error": 5.55111512312578e-15
+    },
+    {
+      "control": "jp_like",
+      "rows": 360,
+      "items": 15,
+      "class_checks": 135,
+      "pair_checks": 945,
+      "cdf_checks": 900,
+      "score_checks": 1440,
+      "excluded": 5,
+      "max_cluster_error": 2.56045185054177e-15,
+      "max_pc_error": 7.105427357601e-15
+    }
+  ],
+  "method": "Each pair and membership checked against direct ConsensusClusterPlus. CDF and area checked against R hist, age/sex regression via formula and PC1 against a covariance or correlation eigendecomposition.",
+  "negative_controls": {
+    "missing_executable": "SKIP3",
+    "rank_deficient": "FAIL2",
+    "outputs_after_error": false
+  }
+}

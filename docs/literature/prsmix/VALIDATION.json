@@ -1,0 +1,105 @@
+{
+  "scope": "Independent PRSmix and PRSmix+ statistical operations. Fixed synthetic inputs only.",
+  "upstream_software": "PRSmix package not downloaded or executed. No comparison against original software or study participants.",
+  "source_method": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019356/",
+  "source_study": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12675292/",
+  "study_driver": "https://github.com/TPMI-Taiwan/tpmi/blob/4095899922ba9a49e1bf6727b55b6558a6ebac51/5.2-MultiPRS/run_PRSmix_by_phecode.R",
+  "study_driver_sha256": "4f1b1dc383c36d1f73e406c7c9bd25d8d9ddd2f43c369dcdefb24933c29f402d",
+  "reference": "R 4.6.1 with glmnet 5.2. Original methods paper reports glmnet 4.1.",
+  "training": 500,
+  "validation": 100,
+  "folds": 5,
+  "seed": 310447,
+  "alpha": 0.5,
+  "input_scores": 4,
+  "selected": {
+    "plus": 3,
+    "target": 2
+  },
+  "covariates": 2,
+  "variants": 6,
+  "tolerance": 1e-06,
+  "verifier_sha256": "14925a937eaceb735a74a86baadf522780c7a2ec99b7ac6a555dd1be7bc7af4e",
+  "comparisons": [
+    {
+      "family": "binomial",
+      "mode": "plus",
+      "selected_lambda": 0.005,
+      "validation_prs": 0.6494391025641025,
+      "validation_full": 0.6574519230769231,
+      "max_absolute_errors": {
+        "loss": 1.43529188534e-09,
+        "se": 1.62362295136e-09,
+        "standardized": 1.40931937787e-08,
+        "raw": 2.8897004789e-08,
+        "intercept": 4.4408308808e-08,
+        "allele": 1.87830531129e-08,
+        "prs": 8.07832838401e-08,
+        "lp": 4.76590853449e-08,
+        "prediction": 1.11047795959e-08,
+        "prs_metric": 0.0,
+        "full_metric": 0.0
+      }
+    },
+    {
+      "family": "binomial",
+      "mode": "target",
+      "selected_lambda": 0.01,
+      "validation_prs": 0.6272035256410257,
+      "validation_full": 0.6430288461538461,
+      "max_absolute_errors": {
+        "loss": 1.73417391558e-09,
+        "se": 8.27065520237e-10,
+        "standardized": 9.91681181617e-11,
+        "raw": 4.35164349e-10,
+        "intercept": 2.72311062588e-11,
+        "allele": 1.30549349109e-10,
+        "prs": 3.91786159071e-10,
+        "lp": 2.53966181418e-10,
+        "prediction": 4.14788203784e-11,
+        "prs_metric": 0.0,
+        "full_metric": 0.0
+      }
+    },
+    {
+      "family": "gaussian",
+      "mode": "plus",
+      "selected_lambda": 0.001,
+      "validation_prs": 0.3769473526858698,
+      "validation_full": 0.44837568735214606,
+      "max_absolute_errors": {
+        "loss": 8.43905612058e-10,
+        "se": 1.54031763733e-09,
+        "standardized": 4.59182936119e-09,
+        "raw": 2.014968703e-08,
+        "intercept": 6.53332810074e-09,
+        "allele": 4.29460733642e-09,
+        "prs": 2.17952047521e-08,
+        "lp": 1.28587587245e-08,
+        "prediction": 1.28587587245e-08,
+        "prs_metric": 1.56366752879e-10,
+        "full_metric": 2.82968426468e-10
+      }
+    },
+    {
+      "family": "gaussian",
+      "mode": "target",
+      "selected_lambda": 0.001,
+      "validation_prs": 0.20893758921332198,
+      "validation_full": 0.2508920741676727,
+      "max_absolute_errors": {
+        "loss": 1.92457383363e-10,
+        "se": 1.26852278681e-10,
+        "standardized": 2.17739160036e-11,
+        "raw": 9.55457934992e-11,
+        "intercept": 6.53388454452e-11,
+        "allele": 2.86637380498e-11,
+        "prs": 9.76414504805e-11,
+        "lp": 6.43474162842e-11,
+        "prediction": 6.43474162842e-11,
+        "prs_metric": 6.92723656215e-13,
+        "full_metric": 6.89504009443e-13
+      }
+    }
+  ]
+}

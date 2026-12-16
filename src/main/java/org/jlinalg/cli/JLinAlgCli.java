@@ -697,6 +697,16 @@ public final class JLinAlgCli {
             return TskibdCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("hornet-remap"))
             return HornetRemapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("brainxcan"))
+            return BrainXcanCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("plsrglm"))
+            return PlsRglmCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("prsmix"))
+            return PrsMixCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gem-gwas"))
+            return GemGwasCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("consensusclusterplus"))
+            return ConsensusClusterPlusCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1541,6 +1551,11 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar treemix --help
               java -jar omicsmatic-<version>.jar tskibd --help
               java -jar omicsmatic-<version>.jar hornet-remap --help
+              java -jar omicsmatic-<version>.jar brainxcan --help
+              java -jar omicsmatic-<version>.jar plsrglm --help
+              java -jar omicsmatic-<version>.jar prsmix --help
+              java -jar omicsmatic-<version>.jar gem-gwas --help
+              java -jar omicsmatic-<version>.jar consensusclusterplus --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help

@@ -1,0 +1,81 @@
+{
+  "study": "R037",
+  "validation": "R 4.6.1, plsRglm 1.7.1, synthetic data. Errors are maximum absolute differences.",
+  "results": {
+    "scenarios": {
+      "strong": {
+        "aic_error": 0.0,
+        "component_error": 1.0200174038743626e-13,
+        "summary_error": 4.019838123978662e-48,
+        "values": {
+          "n": "420",
+          "components": "3",
+          "null_loglik": "-284.085723291723",
+          "full_loglik": "-203.839127324631",
+          "lr": "160.493191934185",
+          "df": "3",
+          "p_value": "1.4344839721738e-34",
+          "partial_cox_snell_r2": "0.317591377587925"
+        }
+      },
+      "weak": {
+        "aic_error": 1.0231815394945443e-12,
+        "component_error": 8.33000335376255e-13,
+        "summary_error": 1.0061396160665481e-16,
+        "values": {
+          "n": "420",
+          "components": "1",
+          "null_loglik": "-286.010544201442",
+          "full_loglik": "-281.906380056406",
+          "lr": "8.20832829007236",
+          "df": "1",
+          "p_value": "0.00416985504542351",
+          "partial_cox_snell_r2": "0.0193538999502815"
+        }
+      },
+      "binary": {
+        "aic_error": 0.0,
+        "component_error": 1.0700329511337259e-12,
+        "summary_error": 0.0,
+        "values": {
+          "n": "420",
+          "components": "2",
+          "null_loglik": "-279.638188059129",
+          "full_loglik": "-242.312008244514",
+          "lr": "74.65235962923",
+          "df": "2",
+          "p_value": "6.15809062660704e-17",
+          "partial_cox_snell_r2": "0.162843051896854"
+        }
+      },
+      "confounded": {
+        "aic_error": 0.0,
+        "component_error": 4.5005665860742283e-14,
+        "summary_error": 0.0,
+        "values": {
+          "n": "420",
+          "components": "2",
+          "null_loglik": "-220.170131343455",
+          "full_loglik": "-209.586093112894",
+          "lr": "21.168076461122",
+          "df": "2",
+          "p_value": "2.5316904316081e-05",
+          "partial_cox_snell_r2": "0.0491511642832003"
+        }
+      }
+    },
+    "zero_components": {
+      "n": "420",
+      "components": "0",
+      "null_loglik": "-286.010544201442",
+      "full_loglik": "-286.010544201442",
+      "lr": "0",
+      "df": "0",
+      "p_value": "1",
+      "partial_cox_snell_r2": "0"
+    },
+    "constant": 2,
+    "duplicate": 2,
+    "missing_library": 3
+  }
+}

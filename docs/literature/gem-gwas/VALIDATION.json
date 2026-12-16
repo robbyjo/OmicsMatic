@@ -1,0 +1,59 @@
+{
+  "scope": "GEM 1.1 robust quantitative and binary GxE score tests with one to three exposures on two synthetic panels",
+  "study": "https://www.nature.com/articles/s41586-025-10054-6",
+  "reference": "https://github.com/large-scale-gxe-methods/GEM/tree/58476a913f47093d28a096539ef9c2b21c0f4d44",
+  "release": "GEM v1.1",
+  "source_archive_sha256": "00f52a30ddb6c9bb40d6868002029cdf7eddf86c72bd7fc44477a09aeb38312d",
+  "cpp": {
+    "GEM.cpp": "610f1d40b8450f86b1abdc331e7272c9df93fe443de3d09980fd0910ea86abc6",
+    "ReadParameters.cpp": "0313a7392cb1092f3226eb98c255d790bfaca34ecdb607a120cb13d3a1067a90",
+    "ReadBGEN.cpp": "a2a341cd25fc31d3dd218febe2a84fb72cf03da1f2191c68f4dd0eb42bf6d0c1",
+    "MatrixUtils.cpp": "af26a0ea5c231c2433db665fe30c3acd2af2df7cc02154981e562496cd783363"
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "build": "Upstream C++11 makefile flags with -include math.h and documented LAPACK/BLAS link choice",
+  "observations": [
+    "An initial build with alternate compiler flags terminated during BGEN partitioning. Those results were excluded. The makefile build passed all generated checks.",
+    "The version-only invocation prints 1.1 and exits 1. Successful scans exit 0.",
+    "GEM 1.1 assigns unweighted means at missing logistic dosage entries after observed genotypes are weighted. The native scan warns on these tests.",
+    "Only synthetic data were used. No biobank estimates or Firth follow-up were reproduced."
+  ],
+  "reference_outputs": {
+    "version": "1.1",
+    "exe_sha256": "43d5ba1faaa7af2520fc3b2a4d1b4051ed1332211afa061759b717ed715cdbe7",
+    "examples": {
+      "hard": {
+        "panel.bgen": "423473ab8b52d36dd0305afdf1b0fddc3de5d601f6ae5aec1730e614c50f4387",
+        "traits.tsv": "18d323a35cc2a04387f641bb38660896f10c008043582bc8587ced58d4861d10",
+        "reference-case0.tsv": "263ae1930053aba8642c7befd180464a783e2500223b525bba1bc70768b569b6",
+        "reference-case1.tsv": "a375492865d2080b06618bf09e87e6115070a0f5d8592b2bd8c3c58f86302eea",
+        "reference-case2.tsv": "72dde4933f540fd0342c87a73be89e1d2d9a94cd25fd1269aa85171998dea9d9",
+        "reference-trait0.tsv": "5a7e51f1cbd343044f89498b228f33967a9dc005a65d2a502b3d0ba307aa0225",
+        "reference-trait1.tsv": "2bed9965e6564ea0b8a58344a05e2b131c8789b2a5266b121e0293830604e2d4",
+        "reference-trait2.tsv": "405e21a47e2dc32293355af7ff5058070699d23808073ae44784dfb9c692967f"
+      },
+      "prob": {
+        "panel.bgen": "e5c1de8f8febb737fa2eec8d9a7a4f471a363244c43c63ab2106f01cacd92d27",
+        "traits.tsv": "18d323a35cc2a04387f641bb38660896f10c008043582bc8587ced58d4861d10",
+        "reference-case0.tsv": "4f99681d84d9c0f57d570b688d71068dbc1ec6484496961b512fda4ae54901fc",
+        "reference-case1.tsv": "e2ed74d58166a1e7cc4dd58a5c90f7d459a6a5b8b7cf239db2d4f7f44d720ea5",
+        "reference-case2.tsv": "20c4719e7ca73bcc968b8a875378b4bee5e48729c5427897c9ffcbccc607c504",
+        "reference-trait0.tsv": "4484cf59b97c78dfd476fff10ea63d356d563985110618fba05a54fdc44692a1",
+        "reference-trait1.tsv": "7f02a2697d21b9bf22265b38d7e86c52ad14c7211dfa723ebbac5fdb9ac69300",
+        "reference-trait2.tsv": "c1d90a7677fdfe3e9efdc5c6d8d4b1bb40368b20d335934b4919b77472e4b89f"
+      }
+    }
+  },
+  "java_sources": {
+    "GemGwasModel.java": "5520629fbebc8b95bf02703065f37b8963be50393a5b550db0ec8f5a53e30364",
+    "GemGwasCli.java": "16b66b8f482d52ee8a1bea8545f8decf80b81bdac8f6ebf106768a22c15c7c49",
+    "GemGwasCliTest.java": "8153b53cd3f816698a8c9ada4fbaeeefceb56a3c02114f085b104e5b48ebc506",
+    "verify.py": "638bacac1f7c3474d9ef3dd5b70a255b0c26a44f2dcb6bd9d4b7a56af0cc62ac"
+  },
+  "relative_tolerance": 5.1e-06,
+  "runs": 12,
+  "tested_variants": 48,
+  "numeric_comparisons": 608,
+  "max_relative_error": 4.181797048086189e-06,
+  "max_p_absolute_error": 4.98125610232103e-07
+}
