@@ -52,3 +52,7 @@ It checks every packaged TSV byte against the local edition, verifies the comple
 ## Perseus search
 
 For the four Perseus uses, search with `--id perseus`. Add `--edition 1.6.15.0` for P020 and P144 or `--edition 2.0.11` for P230. P155 specifies neither a version nor a test. Read the [numerical workflow guide](perseus.md) before choosing a comparison.
+
+## Model comparison searches
+
+Search with `--id proc`, `--id fmsb`, `--id cocor` or `--id boot`. P076 has separate method and software version observations. See the [model comparison guide](model-compare.md) for the inputs, validation data and limitations.
