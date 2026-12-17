@@ -815,6 +815,20 @@ public final class JLinAlgCli {
             return IncommonCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pyclone-vi"))
             return PycloneViCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("scimap"))
+            return ScimapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("cell-neighborhood"))
+            return CellNeighborhoodCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("hmmcopy"))
+            return HmmcopyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("cellhint"))
+            return CellHintCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("forceatlas2"))
+            return ForceAtlas2Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("strtree"))
+            return StrtreeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ditto-seq"))
+            return DittoSeqCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1718,6 +1732,13 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar pumice --help
               java -jar omicsmatic-<version>.jar incommon --help
               java -jar omicsmatic-<version>.jar pyclone-vi --help
+              java -jar omicsmatic-<version>.jar scimap --help
+              java -jar omicsmatic-<version>.jar cell-neighborhood --help
+              java -jar omicsmatic-<version>.jar hmmcopy --help
+              java -jar omicsmatic-<version>.jar cellhint --help
+              java -jar omicsmatic-<version>.jar forceatlas2 --help
+              java -jar omicsmatic-<version>.jar strtree --help
+              java -jar omicsmatic-<version>.jar ditto-seq --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
