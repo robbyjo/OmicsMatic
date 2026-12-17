@@ -923,6 +923,14 @@ public final class JLinAlgCli {
             return DuoNovoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ngchm"))
             return NgchmCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("sitka"))
+            return SitkaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("adiposoft"))
+            return AdiposoftCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("fish-quant"))
+            return FishQuantCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("vasometrics"))
+            return VasometricsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1880,6 +1888,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar tissuetag --help
               java -jar omicsmatic-<version>.jar duonovo --help
               java -jar omicsmatic-<version>.jar ngchm --help
+              java -jar omicsmatic-<version>.jar sitka --help
+              java -jar omicsmatic-<version>.jar adiposoft --help
+              java -jar omicsmatic-<version>.jar fish-quant --help
+              java -jar omicsmatic-<version>.jar vasometrics --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help

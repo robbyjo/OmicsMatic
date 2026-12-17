@@ -1,8 +1,22 @@
-# Omics toolbox handover, 16 December 2026
+# Omics toolbox handover, 17 December 2026
 
 The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,051 uses across 3,731 paper–tool pairs and 958 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
 
+## Check the exit status before using results
+
+| Terminal status | What to do |
+| --- | --- |
+| **SKIP3 · analysis skipped** | Restore the named file or install the required program in a permitted environment. If installation or licensing is unavailable, leave this analysis skipped and continue with independent work. |
+| **FAIL2 · analysis failed** | Read the diagnostic and run log. Correct the input, configuration or runtime error, then rerun in a fresh output directory. Discard incomplete results. |
+| **Exit 0 · completed** | Review the warnings and the command guide. Check which data, settings and outputs the comparison covers before interpreting the result. |
+
+**An output folder alone does not indicate success.** Check `analysis-status.json` and read `WARNINGS.md`. In missing-file and invalid-input checks for the four commands below, those files and `manifest.yaml` were the only outputs. The status file gives the exit code for automated runs.
+
+For the four commands below, run `java -jar omicsmatic.jar COMMAND --help` with your JAR path and the command name. Sitka inference needs the original library and Java 8. Adiposoft automatic segmentation needs the verified ImageJ and plugin files and a working display. You can process archived Sitka trees, measure reviewed Adiposoft labels, fit prepared FISH-quant candidates and measure VasoMetrics widths with Java alone.
+
 ## Implementation and publication
+
+[Sitka](sitka.md) processes published copy-number trees and runs the original inference model. Fresh estimates differed from archived trees. [Adiposoft](adiposoft.md) measures segmented objects and reviewed masks. [FISH-quant](fish-quant.md) fits three-dimensional spot candidates. [VasoMetrics](vasometrics.md) measures widths from line profiles. The image comparisons used synthetic data.
 
 [sfaira](sfaira.md) harmonizes observation tables and applies optional HNOCA filters. [TissueTag](tissuetag.md) transfers grid annotations to Visium spots. [duoNovo](duonovo.md) classifies candidate variants in phased parent–child data. [NGCHM and infercnvNGCHM](ngchm.md) render fitted copy-number matrices as an interactive map. Check the guides for differences between the papers and the original packages.
 
@@ -82,9 +96,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 722 labels, including 378 native Java and 344 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 71 missing labels and 67 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 726 labels, including 380 native Java and 346 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 71 missing labels and 63 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 716 of the 722 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 720 of the 726 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -112,10 +126,13 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 71 missing and 67 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 71 missing and 63 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |
+| RAPIDS and cuML | 1 each | Check neighbor selection and clustering on the GPU against the atlas code. Keep CPU results separate. [R020](https://pmc.ncbi.nlm.nih.gov/articles/PMC11578878/) |
+| camel | 1 | Verify version 0.4.7 and the study's region calls on human methylation data. [R031](https://pmc.ncbi.nlm.nih.gov/articles/PMC11179423/) |
+| Spot Tracker | 1 | Compare tracked positions on released or synthetic images. Verify displacement separately from the study's force calculation. [R011](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597818/) |
 | Flagger | 1 | Qualify coverage-based assembly classification on P235 human assembly inputs. [P235](https://pubmed.ncbi.nlm.nih.gov/38991590/) |
 
-**Runtime prerequisites.** Cell Ranger was excluded by request. MaxQuant and MSFragger execution remains pending a licensed installation. CIBERSORTx users supply their own license and private runtime configuration. Preserve the original tool and edition in the catalog when a run is skipped. Inspect the command’s warning file for the required installation, input or reference.
+**Licensed analyses skipped.** The pending labels reported by multiple papers are MaxQuant (4), MSFragger (3) and Andromeda (2). The two Andromeda papers also used MaxQuant. Protein-table analysis does not establish search-engine execution. Keep these searches and BCL Convert skipped without a permitted runtime and eligible inputs. Cell Ranger was excluded by request. CIBERSORTx users supply their own license and private runtime configuration. Preserve the original tool and edition in the catalog when a run is skipped. Inspect the command’s warning file for the required installation, input or reference.
