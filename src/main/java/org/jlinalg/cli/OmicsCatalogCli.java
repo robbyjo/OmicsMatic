@@ -144,6 +144,10 @@ final class OmicsCatalogCli {
                     + "Confirm the report layout and version in docs/literature/fusion-reports.md.";
             case "review-enfusion" -> "Use fusion-reports published for grouped lists, fusion-reports combine for "
                     + "single-sample caller reports, or study-stats enfusion for exact ordered breakpoint review.";
+            case "review-modkit" -> "Use modcalls run with a private research installation of Modkit 0.4.2. "
+                    + "Skip execution if unavailable. Use modcalls summarize for existing 18-column tables.";
+            case "review-modbam2bed" -> "Use modcalls run with modbam2bed 0.9.1. "
+                    + "Skip execution if unavailable. Use modcalls summarize for existing extended 16-column tables.";
             case "review-gurobi" -> "Skip Gurobi without your own licensed installation and private GRB_LICENSE_FILE. "
                     + "Licensed execution remains unverified. Choose --solver scipy explicitly for the separate solver.";
             case "review-liana-plus" -> "Choose the solver explicitly. LIANA+ validation does not verify Gurobi.";
