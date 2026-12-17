@@ -883,6 +883,14 @@ public final class JLinAlgCli {
             return NeuronChatCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("mocha"))
             return MochaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("multivi"))
+            return MultiViCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("scimilarity"))
+            return ScimilarityCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("tosica"))
+            return TosicaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("scpoli"))
+            return ScPoliCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1820,6 +1828,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar giotto --help
               java -jar omicsmatic-<version>.jar neuronchat --help
               java -jar omicsmatic-<version>.jar mocha --help
+              java -jar omicsmatic-<version>.jar multivi --help
+              java -jar omicsmatic-<version>.jar scimilarity --help
+              java -jar omicsmatic-<version>.jar tosica --help
+              java -jar omicsmatic-<version>.jar scpoli --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
