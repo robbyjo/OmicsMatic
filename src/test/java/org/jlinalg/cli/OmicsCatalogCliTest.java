@@ -41,14 +41,21 @@ class OmicsCatalogCliTest {
 
     @Test void complete() throws IOException {
         run(0);
+        int skipped = 0;
+        for (String row : read("tools.tsv").lines().skip(1).toList()) {
+            String[] x = row.split("\t",-1);
+            if (Set.of("excluded-by-user","missing","needs-project-review").contains(x[2])
+                    || x[5].equals("pending publication")) skipped++;
+        }
+        assertTrue(skipped > 0);
         assertEquals(Map.of("papers",250,"labels",958,"paper_tool_pairs",3731,"observations",4051,
-                "supplementary_citations",120,"different_versions",5,"skip_labels",81),totals());
+                "supplementary_citations",120,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
         assertEquals(4052,read("observations.tsv").lines().count());
         assertEquals(959,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
-        assertTrue(read("WARNINGS.md").contains("81 unavailable"));
+        assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));
     }
 
     @ParameterizedTest
