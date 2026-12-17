@@ -939,6 +939,14 @@ public final class JLinAlgCli {
             return SpotTrackerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("corneto"))
             return CornetoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("xenium-view"))
+            return XeniumViewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("causal-fit"))
+            return CausalFitCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("signals"))
+            return SignalsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("postcode"))
+            return PostcodeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1904,6 +1912,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar camel --help
               java -jar omicsmatic-<version>.jar spot-tracker --help
               java -jar omicsmatic-<version>.jar corneto --help
+              java -jar omicsmatic-<version>.jar xenium-view --help
+              java -jar omicsmatic-<version>.jar causal-fit --help
+              java -jar omicsmatic-<version>.jar signals --help
+              java -jar omicsmatic-<version>.jar postcode --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
