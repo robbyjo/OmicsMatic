@@ -863,6 +863,14 @@ public final class JLinAlgCli {
             return ScampCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pertpy"))
             return PertpyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("speaqeasy"))
+            return SpeaqeasyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("recount"))
+            return RecountCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("snapseed"))
+            return SnapseedCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("spatialdata"))
+            return SpatialDataCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1790,6 +1798,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar go-elite --help
               java -jar omicsmatic-<version>.jar scamp --help
               java -jar omicsmatic-<version>.jar pertpy --help
+              java -jar omicsmatic-<version>.jar speaqeasy --help
+              java -jar omicsmatic-<version>.jar recount --help
+              java -jar omicsmatic-<version>.jar snapseed --help
+              java -jar omicsmatic-<version>.jar spatialdata --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
