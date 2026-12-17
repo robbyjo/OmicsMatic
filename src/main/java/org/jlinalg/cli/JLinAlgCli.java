@@ -1073,6 +1073,8 @@ public final class JLinAlgCli {
             return TableToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pca-project"))
             return PcaProjectCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("factorial"))
+            return FactorialCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -2105,6 +2107,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar flow-plots --help
               java -jar omicsmatic-<version>.jar table-tools --help
               java -jar omicsmatic-<version>.jar pca-project --help
+              java -jar omicsmatic-<version>.jar factorial --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help

@@ -74,11 +74,11 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",979,"paper_tool_pairs",3787,"observations",4114,
+        assertEquals(Map.of("papers",250,"labels",981,"paper_tool_pairs",3789,"observations",4116,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4115,read("observations.tsv").lines().count());
-        assertEquals(980,read("tools.tsv").lines().count());
+        assertEquals(4117,read("observations.tsv").lines().count());
+        assertEquals(982,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
         assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));
@@ -277,6 +277,20 @@ class OmicsCatalogCliTest {
         String records=read("observations.tsv");
         assertEquals(2,records.lines().count());
         assertTrue(records.contains("P074") && records.contains("1.6.1"));
+    }
+
+    @Test void distinguishesMarginalMeansFromModelFitting() throws Exception {
+        run(0,"--id","emmeans");
+        String records=read("observations.tsv");
+        assertEquals(2,records.lines().count());
+        assertTrue(records.contains("P005") && records.contains("Tukey"));
+    }
+
+    @Test void preservesCompactLetterVersion() throws Exception {
+        run(0,"--id","multcompview");
+        String records=read("observations.tsv");
+        assertEquals(2,records.lines().count());
+        assertTrue(records.contains("0.1-10") && records.contains("multcompLetters"));
     }
 
     @Test void indexesReleasedBootstrapVersionAndBothUses() throws Exception {

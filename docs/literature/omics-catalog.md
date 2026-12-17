@@ -72,3 +72,7 @@ Search for `--id dplyr`, `--id tidyr`, `--id data-table`, `--id readxl`, `--id r
 ## Reference PCA
 
 Search for `--id bigsnpr` and `--id bigstatsr`. P116 describes seven components and OADP projection. P074, P125 and P128 discuss score models. The [PCA guide](pca-project.md) distinguishes the numerical comparisons from those models and explains how to supply a fixed reference.
+
+## Two-factor analyses
+
+Search for `--id emmeans`, `--id multcompview` or `--id graphpad_prism`. P005 reports estimated marginal means after a mixed model. P054 gives a version and threshold for a compact letter display. See the [factorial guide](factorial.md) for numerical scope, an independent comparison to R and conflicts within the P006 source tables.
