@@ -74,11 +74,11 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",977,"paper_tool_pairs",3782,"observations",4109,
+        assertEquals(Map.of("papers",250,"labels",979,"paper_tool_pairs",3787,"observations",4114,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4110,read("observations.tsv").lines().count());
-        assertEquals(978,read("tools.tsv").lines().count());
+        assertEquals(4115,read("observations.tsv").lines().count());
+        assertEquals(980,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
         assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));
@@ -262,6 +262,21 @@ class OmicsCatalogCliTest {
         assertEquals(2,records.lines().count());
         assertTrue(records.contains("R043") && records.contains("helper_functions.R#L56-L58"));
         assertTrue(records.contains("upstream-adapter-validated"));
+    }
+
+    @Test void distinguishesReferenceProjectionFromScoreModels() throws Exception {
+        run(0,"--id","bigsnpr");
+        String records=read("observations.tsv");
+        assertEquals(5,records.lines().count());
+        assertTrue(records.contains("P116") && records.contains("OADP"));
+        assertTrue(records.contains("1.12.2") && records.contains("1.9.11"));
+    }
+
+    @Test void countsRepeatedSoftwareListOnce() throws Exception {
+        run(0,"--id","bigstatsr");
+        String records=read("observations.tsv");
+        assertEquals(2,records.lines().count());
+        assertTrue(records.contains("P074") && records.contains("1.6.1"));
     }
 
     @Test void indexesReleasedBootstrapVersionAndBothUses() throws Exception {

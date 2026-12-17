@@ -68,3 +68,7 @@ Search for `--id ggalluvial`, `--id circlize` or `--id circos`. P073 has a versi
 ## Table tools
 
 Search for `--id dplyr`, `--id tidyr`, `--id data-table`, `--id readxl`, `--id readr`, `--id reshape2` or `--id matrixstats`. P153, R019 and R043 include links to specific lines of released code. Other studies report package names or versions with varying detail. The [table guide](table-tools.md) separates these attributions from the operations tested against R.
+
+## Reference PCA
+
+Search for `--id bigsnpr` and `--id bigstatsr`. P116 describes seven components and OADP projection. P074, P125 and P128 discuss score models. The [PCA guide](pca-project.md) distinguishes the numerical comparisons from those models and explains how to supply a fixed reference.
