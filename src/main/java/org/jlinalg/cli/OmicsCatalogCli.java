@@ -147,6 +147,8 @@ final class OmicsCatalogCli {
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. For tasks requiring original PLINK, "
                     + "install only where permitted and skip those tasks when the runtime is unavailable.";
+            case "alistat" -> "Use alistat summarize with existing aligned FASTA files. P017 reports mean identity, "
+                    + "the least similar pair and the most distant member without a version. See docs/literature/alistat.md.";
             case "review-nanofilt" -> "Use nanofilt filter --length 800 --maxlength 1800 --quality 10 for P217. "
                     + "Review the unrounded scores in decisions.tsv. The paper does not specify the quality source. "
                     + "See docs/literature/nanofilt.md.";

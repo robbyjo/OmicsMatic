@@ -14,6 +14,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
+**[Alistat](alistat.md) summarizes identity within previously aligned families.** P017 reports the mean, least similar pair and most distant member. The separate aggregate command weights each family equally. Check singleton and gap-only warnings.
+
 **[NanoFilt](nanofilt.md) filters existing reads by length and quality in Java.** P217 used 800–1,800 bases and Q10. Check unrounded scores and summary fallback decisions before counting retained reads.
 
 **[rustybam](rustybam.md) maps target intervals to query coordinates in Java.** P235 reports version 0.1.29. Supply existing BED and PAF files. Review every clipped, multiple and unmapped request before using any projected interval.
