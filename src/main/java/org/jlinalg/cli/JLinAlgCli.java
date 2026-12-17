@@ -1025,6 +1025,12 @@ public final class JLinAlgCli {
             return GoodPeaksCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("nrsa"))
             return NrsaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("srapath"))
+            return SraPathCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("saffire"))
+            return SafFireCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pretext-view"))
+            return PretextViewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -2033,6 +2039,9 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar stare --help
               java -jar omicsmatic-<version>.jar good-peaks --help
               java -jar omicsmatic-<version>.jar nrsa --help
+              java -jar omicsmatic-<version>.jar srapath --help
+              java -jar omicsmatic-<version>.jar saffire --help
+              java -jar omicsmatic-<version>.jar pretext-view --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
