@@ -839,6 +839,14 @@ public final class JLinAlgCli {
             return MastrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("snptracker"))
             return SnpTrackerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gwas-to-genes"))
+            return GwasToGenesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("poibm"))
+            return PoibmCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mutation-cutoff"))
+            return MutationCutoffCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("graph-tables"))
+            return GraphTablesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1754,6 +1762,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar variant-maps --help
               java -jar omicsmatic-<version>.jar mastr --help
               java -jar omicsmatic-<version>.jar snptracker --help
+              java -jar omicsmatic-<version>.jar gwas-to-genes --help
+              java -jar omicsmatic-<version>.jar poibm --help
+              java -jar omicsmatic-<version>.jar mutation-cutoff --help
+              java -jar omicsmatic-<version>.jar graph-tables --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
