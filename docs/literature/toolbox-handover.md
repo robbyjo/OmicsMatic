@@ -16,6 +16,10 @@ For each command, run `java -jar omicsmatic.jar COMMAND --help` with your JAR pa
 
 ## Implementation and publication
 
+[GPU atlas](gpu-atlas.md) uses two OpenCL searches from R020. The reference mapping command selects 100 Euclidean neighbors and scores labels with squared Jaccard weights. The clustering command builds 30-neighbor cosine graphs in RSS principal component space and uses CPU UMAP and Leiden. **The project has verified GPU neighbor searches. Original cuML and GPU Leiden remain unverified.** Supply a GPU with OpenCL 1.2 and double precision. Missing hardware or software skips the run.
+
+[Tile projection](tile-projection.md) reconstructs mosaics from positioned TIFF tiles by channel and cycle. Review coverage and overlap settings. [TRAP histomorphometry](trap-histo.md) reports supervised osteoclast measurements and intermediate masks. [Micro-CT](micro-ct.md) computes cortical and trabecular measurements on calibrated isotropic label volumes. Review the measurement assumptions and labels before interpreting any of these results. The comparisons use synthetic images or volumes and publicly documented methods.
+
 [SNVstory](snvstory.md) scores human germline VCFs against the published reference models. Compare the three continental probabilities separately. **Check the XGBoost integer profile before comparing runs.** The Linux and historical Windows input paths can produce different scores. [MuCor](mucor.md) summarizes prepared mutation calls with an explicit sample roster. All 24 [AML categorical comparisons](aml-statistics.md) matched published results. The authors list SAS, R and Spotfire S+ jointly, so the comparison leaves individual package attribution open.
 
 [SNPolisher](snp-polisher.md) classifies prepared Axiom probeset metrics and applies the published Japonica NEO quality filters. [The gland annotation tool](gland-roi.md) supports manual tracing and calibrated counting on already measured cells.
@@ -106,9 +110,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 738 labels, including 388 native Java and 350 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 70 missing labels and 52 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 743 labels, including 393 native Java and 350 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 70 missing labels and 47 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 732 of the 738 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 737 of the 743 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -136,11 +140,11 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 70 missing and 52 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 70 missing and 47 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |
-| RAPIDS and cuML | 1 each | Verify neighbor selection and Leiden clustering on a supported GPU host. The CPU scPoli check does not cover either RAPIDS operation. [R020](https://pmc.ncbi.nlm.nih.gov/articles/PMC11578878/) |
+| RAPIDS and cuML | 1 each | [OpenCL searches](gpu-atlas.md) matched the mapping and cosine graph checks. UMAP and Leiden used CPU. Testing original RAPIDS requires a separate compatible runtime. [R020](https://pmc.ncbi.nlm.nih.gov/articles/PMC11578878/) |
 | Flagger | 1 | Qualify coverage-based assembly classification on P235 human assembly inputs. [P235](https://pubmed.ncbi.nlm.nih.gov/38991590/) |
 
 **Licensed analyses skipped.** The pending labels reported by multiple papers are MaxQuant (4), MSFragger (3) and Andromeda (2). The two Andromeda papers also used MaxQuant. Protein-table analysis does not establish search-engine execution. Keep these searches and BCL Convert skipped without a permitted runtime and eligible inputs. Cell Ranger was excluded by request. CIBERSORTx users supply their own license and private runtime configuration. Preserve the original tool and edition in the catalog when a run is skipped. Inspect the command’s warning file for the required installation, input or reference.

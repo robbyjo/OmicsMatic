@@ -955,6 +955,14 @@ public final class JLinAlgCli {
             return MucorCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("gland-roi"))
             return GlandRoiCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gpu-atlas"))
+            return GpuAtlasCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("tile-projection"))
+            return TileProjectionCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("trap-histo"))
+            return TrapHistoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("micro-ct"))
+            return MicroCtCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1928,6 +1936,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar snp-polisher --help
               java -jar omicsmatic-<version>.jar mucor --help
               java -jar omicsmatic-<version>.jar gland-roi --help
+              java -jar omicsmatic-<version>.jar gpu-atlas --help
+              java -jar omicsmatic-<version>.jar tile-projection --help
+              java -jar omicsmatic-<version>.jar trap-histo --help
+              java -jar omicsmatic-<version>.jar micro-ct --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
