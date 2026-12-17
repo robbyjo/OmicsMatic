@@ -4,6 +4,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 ## Implementation and publication
 
+[Giotto](giotto.md) prepares count matrices under distinct paper and script profiles. [cellHarmony](cellharmony.md) matches expression profiles to a reference. [NeuronChat](neuronchat.md) estimates and compares communication networks. [MoChA](mocha.md) calls mosaic chromosomal alterations from prepared arrays and analyzes reviewed serial events. The public caller version could not be matched exactly to R019.
+
 [ieugwasr](ieugwasr.md) computes signed LD matrices in Java and supports local clumping through PLINK 1.9. [plinkbinr](plinkbinr.md) locates an installed package binary. P177 lists both packages without identifying specific calls. The operations were checked independently on public and synthetic data.
 
 [SPEAQeasy](speaqeasy.md) checks genotype concordance within and between assays. [recount](recount.md) quantifies gene expression and applies the coTWAS filters. [snapseed](snapseed.md) assigns hierarchical cell labels and distinguishes the paper’s scoring rule from the released code. [SpatialData](spatialdata.md) plots annotated boundaries and transcript coordinates and checks normalized expression in Java.
@@ -70,9 +72,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 696 labels, including 364 native Java and 332 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 81 missing labels and 83 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 700 labels, including 366 native Java and 334 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 81 missing labels and 79 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 690 of the 696 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 694 of the 700 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -100,7 +102,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 81 missing and 83 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 81 missing and 79 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |

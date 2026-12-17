@@ -875,6 +875,14 @@ public final class JLinAlgCli {
             return IeugwasrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("plinkbinr"))
             return PlinkbinrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("cellharmony"))
+            return CellHarmonyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("giotto"))
+            return GiottoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("neuronchat"))
+            return NeuronChatCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mocha"))
+            return MochaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1808,6 +1816,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar spatialdata --help
               java -jar omicsmatic-<version>.jar ieugwasr --help
               java -jar omicsmatic-<version>.jar plinkbinr --help
+              java -jar omicsmatic-<version>.jar cellharmony --help
+              java -jar omicsmatic-<version>.jar giotto --help
+              java -jar omicsmatic-<version>.jar neuronchat --help
+              java -jar omicsmatic-<version>.jar mocha --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
