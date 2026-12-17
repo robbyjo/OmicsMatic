@@ -74,11 +74,11 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",983,"paper_tool_pairs",3794,"observations",4126,
+        assertEquals(Map.of("papers",250,"labels",985,"paper_tool_pairs",3799,"observations",4133,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4127,read("observations.tsv").lines().count());
-        assertEquals(984,read("tools.tsv").lines().count());
+        assertEquals(4134,read("observations.tsv").lines().count());
+        assertEquals(986,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
         assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));
@@ -292,6 +292,22 @@ class OmicsCatalogCliTest {
         String records=read("observations.tsv");
         assertEquals(2,records.lines().count());
         assertTrue(records.contains("0.1-10") && records.contains("multcompLetters"));
+    }
+
+    @Test void indexesBothReleasedCaretTuningFunctions() throws Exception {
+        run(0,"--id","caret");
+        String records=read("observations.tsv");
+        assertEquals(5,records.lines().count());
+        assertTrue(records.contains("tree_model_binary.R#L37-L64"));
+        assertTrue(records.contains("tree_within_platform_corr.R#L29-L55"));
+        assertTrue(records.contains("P017") && records.contains("P168"));
+    }
+
+    @Test void preservesSeparateForestVersions() throws Exception {
+        run(0,"--id","randomforest");
+        String records=read("observations.tsv");
+        assertEquals(4,records.lines().count());
+        assertTrue(records.contains("4.7-1.2") && records.contains("4.6") && records.contains("P220"));
     }
 
     @Test void indexesThreeMixedModelFamilies() throws Exception {

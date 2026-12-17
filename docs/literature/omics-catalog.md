@@ -80,3 +80,7 @@ Search for `--id emmeans`, `--id multcompview` or `--id graphpad_prism`. P005 re
 ## Mixed models for counts and proportions
 
 Search for `--id glmmtmb`, `--id dharma` or `--id emmeans`. The [mixed-model guide](mixed-counts.md) compares P005 and P018 source tables with direct R fits. P170 has a controlled numerical check only. P018 has distinct adult and juvenile code citations in the same archive.
+
+## Random forest models
+
+Search for `--id caret` or `--id randomforest`. P168 has two separate code citations that specify inner tuning for classification and regression. See the [forest-model guide](forest-model.md) for the validation design, numeric scope and P086 discrepancies.

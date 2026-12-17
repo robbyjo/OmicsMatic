@@ -1077,6 +1077,8 @@ public final class JLinAlgCli {
             return FactorialCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("mixed-counts"))
             return MixedCountsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("forest-model"))
+            return ForestModelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -2111,6 +2113,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar pca-project --help
               java -jar omicsmatic-<version>.jar factorial --help
               java -jar omicsmatic-<version>.jar mixed-counts --help
+              java -jar omicsmatic-<version>.jar forest-model --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
