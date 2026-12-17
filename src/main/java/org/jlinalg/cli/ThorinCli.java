@@ -38,7 +38,9 @@ final class ThorinCli {
                     thorin map --input families.vcf.gz --unrelated background.vcf.gz
                       --groups families.txt --map map.txt --chromosome 20
                       --profile paper|pipeline --out NEW [--effective-size 15000]
-                    Use phased diploid GT, one autosome at a time, and unrelated background samples.
+                      [--scaffold-format vcf|bcf|both]
+                    Supply VCF, gzipped VCF or BCF 2.2 (.bcf) for either panel. BCF output includes
+                    a CSI index. Default output is VCF. Use phased diploid GT, one autosome at a time, and unrelated background samples.
                     Group lines contain target G1=id;id G2=id (one or two groups). Map columns are
                     bp, rate, cM with a header. Check genome build and group order across chromosomes.
                     Paper phases A/B segments longer than 3 cM. Pipeline phases all A/B segments
@@ -49,7 +51,7 @@ final class ThorinCli {
         try {
             if (!args[0].equals("map")) throw new IOException("Select map");
             var opts=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),
-                    Set.of("input","unrelated","groups","map","chromosome","profile","effective-size","out"));
+                    Set.of("input","unrelated","groups","map","chromosome","profile","effective-size","scaffold-format","out"));
             return VariantScoreAnalysis.execute("thorin","map",opts,out,err,
                     (dir,m,w)->analyse(dir,m,w,opts));
         } catch (Exception e) {
@@ -61,9 +63,17 @@ final class ThorinCli {
     record Marker(int bp, String id, String ref, String alt, BitSet alleles) {}
     record Family(String name, int target, List<String> groups, int[] donor, int[] label) {}
     record Segment(int first, int last, char state, double cm, String upd) {}
-    record Counts(int familyOnly, int backgroundOnly) {}
+    record Counts(int familyOnly, int backgroundOnly, int differingIds) {}
+
+    private static Path panelPath(Path input, Path projection, String chr) throws IOException {
+        if (!input.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".bcf")) return input;
+        ThorinBcfInput.convert(input,projection,chr);
+        return projection;
+    }
 
     static final class Panel implements Closeable {
+        private static final java.util.regex.Pattern BASES=java.util.regex.Pattern.compile("[ACGTNacgtn]+");
+        private static final java.util.regex.Pattern END_KEY=java.util.regex.Pattern.compile("\\s*END(?![a-zA-Z0-9_.])");
         final BufferedReader reader;
         final String chromosome;
         final Map<String,Integer> ids=new LinkedHashMap<>();
@@ -86,6 +96,25 @@ final class ThorinCli {
             }
         }
         public void close() throws IOException { reader.close(); }
+
+        // The GT-only scaffold derives its indexed span entirely from POS and REF.
+        static long referenceEnd(int pos,String ref,String alt) throws IOException {
+            if (!BASES.matcher(ref).matches() || !BASES.matcher(alt).matches() || ref.equalsIgnoreCase(alt))
+                throw new IOException("Provide biallelic records with distinct literal A/C/G/T/N sequences at "+pos);
+            return (long)pos+ref.length()-1;
+        }
+
+        private static void checkEnd(int pos,long expected,String info) throws IOException {
+            if (!info.contains("END")) return;
+            boolean seen=false;
+            for (String field:info.split(";",-1)) {
+                if (!END_KEY.matcher(field).lookingAt()) continue;
+                if (seen || !field.matches("END=[0-9]+") || positive(field.substring(4),"INFO/END")!=expected)
+                    throw new IOException("Require a single integer INFO/END matching the REF span at "+pos);
+                seen=true;
+            }
+        }
+
         Marker next() throws IOException {
             String line;
             while ((line=reader.readLine())!=null) {
@@ -95,9 +124,7 @@ final class ThorinCli {
                 int pos=positive(f[1],"position");
                 if (pos<=previous) throw new IOException("Sort VCF records and resolve duplicate positions at "+pos);
                 previous=pos;
-                if (f[3].isBlank() || f[4].isBlank() || f[3].equals(f[4]) || f[3].equals(".")
-                        || f[4].equals(".") || f[4].contains(","))
-                    throw new IOException("Provide biallelic records at "+pos);
+                checkEnd(pos,referenceEnd(pos,f[3],f[4]),f[7]);
                 if (!(f[8].equals("GT") || f[8].startsWith("GT:")))
                     throw new IOException("Expected GT as first FORMAT field at "+pos);
                 BitSet bits=new BitSet(2*ids.size());
@@ -121,19 +148,21 @@ final class ThorinCli {
             throw new IOException("Separate the unrelated panel from family samples");
         int offset=2*left.ids.size();
         Marker a=left.next(),b=right.next();
-        int onlyA=0,onlyB=0;
+        int onlyA=0,onlyB=0,differingIds=0;
         while (a!=null || b!=null) {
             if (b==null || (a!=null && a.bp<b.bp)) { onlyA++; a=left.next(); continue; }
             if (a==null || b.bp<a.bp) { onlyB++; b=right.next(); continue; }
             if (!a.ref.equals(b.ref) || !a.alt.equals(b.alt))
                 throw new IOException("Harmonize REF/ALT at shared position "+a.bp);
             for (int j=b.alleles.nextSetBit(0);j>=0;j=b.alleles.nextSetBit(j+1)) a.alleles.set(j+offset);
-            rows.add(a);
+            // THORIN's genotype_reader takes the marker ID from the background panel.
+            if (!a.id.equals(b.id)) differingIds++;
+            rows.add(new Marker(a.bp,b.id,a.ref,a.alt,a.alleles));
             a=left.next();
             b=right.next();
         }
         if (rows.size()<2) throw new IOException("Need at least two matching positions for this chromosome");
-        return new Counts(onlyA,onlyB);
+        return new Counts(onlyA,onlyB,differingIds);
     }
 
     static Family family(String line,Map<String,Integer> ids,int backgrounds) throws IOException {
@@ -333,14 +362,23 @@ final class ThorinCli {
         String profile=FollowupSupport.required(opts,"profile");
         if (!Set.of("paper","pipeline").contains(profile)) throw new IOException("Choose paper or pipeline");
         boolean paper=profile.equals("paper");
+        String format=opts.getOrDefault("scaffold-format","vcf");
+        if (!Set.of("vcf","bcf","both").contains(format))
+            throw new IOException("Choose --scaffold-format vcf, bcf or both");
+        meta.put("scaffold_format",format);
         int ne=FollowupSupport.integer(opts,"effective-size",15000,1,Integer.MAX_VALUE);
         var sites=new ArrayList<Marker>();
         var families=new ArrayList<Family>();
         int haplotypes;
-        try (var left=new Panel(inputs.get("input").path(),chr);
-             var right=new Panel(inputs.get("unrelated").path(),chr);
+        Path familyVcf=dir.resolve("family-projection.vcf");
+        Path backgroundVcf=dir.resolve("background-projection.vcf");
+        try (var left=new Panel(panelPath(inputs.get("input").path(),familyVcf,chr),chr);
+             var right=new Panel(panelPath(inputs.get("unrelated").path(),backgroundVcf,chr),chr);
              var groups=new BufferedReader(FollowupSupport.textReader(inputs.get("groups").path()))) {
             var counts=join(left,right,sites);
+            meta.put("differing_ids",counts.differingIds);
+            if (counts.differingIds!=0)
+                warnings.add("Marker IDs differ at "+counts.differingIds+" shared sites. Check the background IDs used for the scaffold.");
             meta.put("family_only",counts.familyOnly);
             meta.put("background_only",counts.backgroundOnly);
             if (counts.familyOnly!=0 || counts.backgroundOnly!=0)
@@ -353,8 +391,14 @@ final class ThorinCli {
                 if (!targets.add(f.name)) throw new IOException("Duplicate focal individual");
                 families.add(f);
             }
+        } finally {
+            try { Files.deleteIfExists(familyVcf); }
+            finally { Files.deleteIfExists(backgroundVcf); }
         }
         if (families.isEmpty()) throw new IOException("Provide at least one surrogate grouping");
+        if (families.stream().anyMatch(f->f.groups.size()==2))
+            warnings.add("Single surrogate group detected. This command follows the THORIN v1.2.0 source. "
+                    +"Its bundled static executable gave different single-group segments. Check your reference build.");
         double[] cm=distances(inputs.get("map").path(),sites,warnings);
         double[] changes=transitions(cm,ne,haplotypes);
         meta.put("tag","THORIN v1.2.0");
@@ -414,6 +458,12 @@ final class ThorinCli {
                 }
                 out.write("\n");
             }
+        }
+        if (!format.equals("vcf")) {
+            Path vcf=dir.resolve("scaffold.vcf"), bcf=dir.resolve("scaffold.bcf");
+            ThorinBcfWriter.write(vcf,bcf);
+            ThorinCsi.index(bcf,dir.resolve("scaffold.bcf.csi"));
+            if (format.equals("bcf")) Files.delete(vcf);
         }
         for (var file:inputs.values()) file.check();
     }

@@ -108,7 +108,9 @@ The [mixed-model guide](mixed-counts.md) covers count and proportion responses w
 
 [LIANA+ causal fitting](causal-fit.md) accepts a signed prior graph and prepared scores. **Gurobi users must supply their own licensed installation** and set `GRB_LICENSE_FILE` privately. If it is missing, the analysis skips. To run the separately tested SciPy solver, choose `--solver scipy` explicitly. The licensed solver remains unverified.
 
-[THORIN](thorin.md) estimates identity by descent in phased family data. Select the paper or pipeline profile explicitly because they apply the 3 cM cutoff at different stages. [camel](camel.md) calls differentially methylated regions from existing HDF5 files. [Spot Tracker](spot-tracker.md) follows a single bead and measures displacement. [CORNETO](corneto.md) draws signed networks from fitted edges. Use a private copy of SpotTracker2D and ImageJ for tracking, and Graphviz for rendering.
+**[THORIN](thorin.md) now accepts VCF and BCF panels and can write indexed BCF scaffolds.** Select the paper or pipeline profile explicitly because they apply the 3 cM cutoff at different stages. For single-group targets, record the upstream build used. Java matched the compiled source. The bundled static executable produced different single-group segments on the synthetic tests.
+
+[camel](camel.md) calls differentially methylated regions from existing HDF5 files. [Spot Tracker](spot-tracker.md) follows a single bead and measures displacement. [CORNETO](corneto.md) draws signed networks from fitted edges. Use a private copy of SpotTracker2D and ImageJ for tracking, and Graphviz for rendering.
 
 [Sitka](sitka.md) processes published copy-number trees and runs the original inference model. Fresh estimates differed from archived trees. [Adiposoft](adiposoft.md) measures segmented objects and reviewed masks. [FISH-quant](fish-quant.md) fits three-dimensional spot candidates. [VasoMetrics](vasometrics.md) measures widths from line profiles. The image comparisons used synthetic data.
 
