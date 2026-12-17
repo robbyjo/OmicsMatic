@@ -14,6 +14,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
+**[Human atlas imports](atlas-fastq.md)** use the original 10x bamtofastq 1.3.2 or NCBI fastq-dump 2.11.0 to recover paired files. For R046, confirm whether the SRA retained the barcode read before selecting a route. Missing programs skip the conversion.
+
 **[JAFFA](jaffa.md) processes prepared report fields.** Rebuild a final table or audit the confidence labels and ranking of an existing CSV. Review omissions and changed rows before comparing callers. Raw caller execution remains skipped.
 
 **[StainedGlass](stainedglass.md) displays identity heatmaps from existing self-comparisons.** P171 reports a 10,000-base window. Java writes square and triangular SVGs. The original R plotter is optional. Review boundary warnings before interpreting any panel.

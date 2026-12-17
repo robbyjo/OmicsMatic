@@ -139,6 +139,10 @@ final class OmicsCatalogCli {
         String special = switch (t.get("tool_id")) {
             case "cibersort" -> "For original CIBERSORTx supply your own licensed local image and private "
                     + "CIBERSORTX_EMAIL and CIBERSORTX_TOKEN. Skip original execution if unavailable.";
+            case "review-10x-bamtofastq" -> "Use atlas-fastq bam with 10x bamtofastq 1.3.2 and a local 10x GEX BAM. "
+                    + "See docs/literature/atlas-fastq.md for supported read groups and tags.";
+            case "review-fastq-dump" -> "Use atlas-fastq sra with fastq-dump 2.11.0 on a paired archive retaining the "
+                    + "barcode read. See docs/literature/atlas-fastq.md.";
             case "review-jaffa" -> "Use jaffa report for JAFFA 1.09 final tables or jaffa audit for existing CSV files. "
                     + "Skip original caller execution. See docs/literature/jaffa.md.";
             case "review-cicero-fusion","review-fusionmap","review-fusioncatcher","review-mapsplice" ->

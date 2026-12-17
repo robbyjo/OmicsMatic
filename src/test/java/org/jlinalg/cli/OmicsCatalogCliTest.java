@@ -87,6 +87,20 @@ class OmicsCatalogCliTest {
         assertTrue(observations.lines().anyMatch(s->s.contains("P180\t") && s.contains("samblaster\t\t")));
     }
 
+    @Test void findAtlasImportTools() throws IOException {
+        run(0,"--id","review-10x-bamtofastq");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("atlas-fastq bam"));
+        assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains("R046\t") && s.contains("10x bamtofastq\t1.3.2\t")));
+    }
+
+    @Test void findAtlasSraImport() throws IOException {
+        run(0,"--id","review-fastq-dump");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("atlas-fastq sra"));
+        assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains("R046\t") && s.contains("fastq-dump\t2.11.0\t")));
+    }
+
     @Test void findJaffaReporting() throws IOException {
         run(0,"--id","review-jaffa");
         assertEquals(0,totals().get("skip_labels"));

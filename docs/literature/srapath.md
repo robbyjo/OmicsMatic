@@ -4,6 +4,8 @@
 
 **Check status and warnings before using a result.** SKIP3 means the XML is missing or no public 10x location qualifies. Check that you have a full experiment package for the correct runs and that the original file has an anonymous location. FAIL2 means there is an input or processing error. Check file syntax, identifiers, versions and duplicate records. Read `WARNINGS.md` and `analysis-status.json` before retrying in a fresh directory. A partial match succeeds with warnings. Review `runs.tsv` for missing and unresolved entries before relying on the list.
 
+For local files see [paired atlas imports](atlas-fastq.md). Choose the submitted BAM route when the SRA omitted the barcode read. Confirm the layout before conversion.
+
 ## Use a public metadata export
 
 Save [the example EFetch XML](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&retmode=xml&id=5778643,5778644,5778645,5778646,5778647,5778648,5778649,5778650,5778651) as `efetch.xml`. These numeric IDs identify SRA experiment records. A single experiment can include several runs. The Java command uses run accessions to select and order the output.
