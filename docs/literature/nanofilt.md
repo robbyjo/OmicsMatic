@@ -6,6 +6,8 @@ quality of Q10. The authors applied the filters to human transcript reads.
 They do not specify the quality source or exact command. Their downstream
 counts cannot establish how many records passed NanoFilt.
 
+P217 first removed adapters with [Porechop 0.2.4](longread-qc.md). Use its audited reads.fastq.gz as the input below. Confirm the status before continuing.
+
 ## Run the native Java command
 
 ```text

@@ -139,6 +139,10 @@ final class OmicsCatalogCli {
         String special = switch (t.get("tool_id")) {
             case "cibersort" -> "For original CIBERSORTx supply your own licensed local image and private "
                     + "CIBERSORTX_EMAIL and CIBERSORTX_TOKEN. Skip original execution if unavailable.";
+            case "review-porechop" -> "Use longread-qc porechop with the built v0.2.4 source for P217. "
+                    + "See docs/literature/longread-qc.md before applying NanoFilt.";
+            case "hifiadapterfilt" -> "Use longread-qc hifi for whole-read exclusion. P068 did not specify a release. "
+                    + "See docs/literature/longread-qc.md for the tested version.";
             case "review-10x-bamtofastq" -> "Use atlas-fastq bam with 10x bamtofastq 1.3.2 and a local 10x GEX BAM. "
                     + "See docs/literature/atlas-fastq.md for supported read groups and tags.";
             case "review-fastq-dump" -> "Use atlas-fastq sra with fastq-dump 2.11.0 on a paired archive retaining the "

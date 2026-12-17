@@ -14,6 +14,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
+**[Long-read quality control](longread-qc.md)** runs Porechop 0.2.4 for trimming or HiFiAdapterFilt for whole-read exclusion. The latter checks for unintended losses from partial identifier matches. Review decisions.tsv before downstream use.
+
 **[Human atlas imports](atlas-fastq.md)** use the original 10x bamtofastq 1.3.2 or NCBI fastq-dump 2.11.0 to recover paired files. For R046, confirm whether the SRA retained the barcode read before selecting a route. Missing programs skip the conversion.
 
 **[JAFFA](jaffa.md) processes prepared report fields.** Rebuild a final table or audit the confidence labels and ranking of an existing CSV. Review omissions and changed rows before comparing callers. Raw caller execution remains skipped.

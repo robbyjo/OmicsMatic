@@ -87,6 +87,20 @@ class OmicsCatalogCliTest {
         assertTrue(observations.lines().anyMatch(s->s.contains("P180\t") && s.contains("samblaster\t\t")));
     }
 
+    @Test void findPorechop() throws IOException {
+        run(0,"--id","review-porechop");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("longread-qc porechop"));
+        assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains("P217\t") && s.contains("Porechop\t0.2.4\t")));
+    }
+
+    @Test void findHiFiAdapterFiltWithoutAttributingOurReleaseToThePaper() throws IOException {
+        run(0,"--id","hifiadapterfilt");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("longread-qc hifi"));
+        assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains("P068\t") && s.contains("HiFiAdapterFilt\t\t")));
+    }
+
     @Test void findAtlasImportTools() throws IOException {
         run(0,"--id","review-10x-bamtofastq");
         assertEquals(0,totals().get("skip_labels"));
