@@ -963,6 +963,16 @@ public final class JLinAlgCli {
             return TrapHistoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("micro-ct"))
             return MicroCtCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pathway-groups"))
+            return PathwayGroupsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("cancer-profiles"))
+            return CancerProfilesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("nanowell"))
+            return NanowellCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("xenium-nuclei"))
+            return XeniumNucleiCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("reporter-quant"))
+            return ReporterQuantCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1940,6 +1950,11 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar tile-projection --help
               java -jar omicsmatic-<version>.jar trap-histo --help
               java -jar omicsmatic-<version>.jar micro-ct --help
+              java -jar omicsmatic-<version>.jar pathway-groups --help
+              java -jar omicsmatic-<version>.jar cancer-profiles --help
+              java -jar omicsmatic-<version>.jar nanowell --help
+              java -jar omicsmatic-<version>.jar xenium-nuclei --help
+              java -jar omicsmatic-<version>.jar reporter-quant --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
