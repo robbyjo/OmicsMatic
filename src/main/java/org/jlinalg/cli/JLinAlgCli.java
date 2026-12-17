@@ -855,6 +855,14 @@ public final class JLinAlgCli {
             return SvRareCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sigprofiler"))
             return SigProfilerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ricopili"))
+            return RicopiliCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("go-elite"))
+            return GoEliteCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("scamp"))
+            return ScampCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pertpy"))
+            return PertpyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1778,6 +1786,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar cellsnp --help
               java -jar omicsmatic-<version>.jar svrare --help
               java -jar omicsmatic-<version>.jar sigprofiler --help
+              java -jar omicsmatic-<version>.jar ricopili --help
+              java -jar omicsmatic-<version>.jar go-elite --help
+              java -jar omicsmatic-<version>.jar scamp --help
+              java -jar omicsmatic-<version>.jar pertpy --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
