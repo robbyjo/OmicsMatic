@@ -87,6 +87,13 @@ class OmicsCatalogCliTest {
         assertTrue(observations.lines().anyMatch(s->s.contains("P180\t") && s.contains("samblaster\t\t")));
     }
 
+    @Test void findPretextMapContrast() throws IOException {
+        run(0,"--id","pretextmap");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("pretext-map contrast"));
+        assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains("P164\t") && s.contains("PretextMap\t0.1.9\t")));
+    }
+
     @Test void findAlistatWithoutAscribingAnUpstreamVersion() throws IOException {
         run(0,"--id","alistat");
         assertEquals(0,totals().get("skip_labels"));
