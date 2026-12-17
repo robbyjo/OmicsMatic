@@ -12,7 +12,9 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 | **FAIL2 · analysis failed** | Read the diagnostic and run log. Correct the input, configuration or runtime error, then rerun in a fresh output directory. Discard incomplete results. |
 | **Exit 0 · completed** | Review the warnings and the command guide. Check which data, settings and outputs the comparison covers before interpreting the result. |
 
-**An output folder alone does not indicate success.** Check `analysis-status.json` and read `WARNINGS.md`. In missing-file and invalid-input checks for the first four workflows below, those files and `manifest.yaml` were the only outputs. The status file gives the exit code for automated runs.
+**For `ldsc-tools rg-batch`, exit 2 or 3 can mean partial success.** Check `pairs.tsv` for each failure or skip. Use only the `OK` pairs in `correlations.tsv`. A diagnostic estimate alone does not qualify.
+
+**An output folder alone does not indicate success.** Check `analysis-status.json` and read `WARNINGS.md`. In missing-file and invalid-input checks for Sitka, Adiposoft, FISH-quant and VasoMetrics, those files and `manifest.yaml` were the only outputs. The status file gives the exit code for automated runs.
 
 For each command, run `java -jar omicsmatic.jar COMMAND --help` with your JAR path and the command name. Sitka inference needs the original library and Java 8. Adiposoft automatic segmentation needs the verified ImageJ and plugin files and a working display. You can process archived Sitka trees, measure reviewed Adiposoft labels, fit prepared FISH-quant candidates and measure VasoMetrics widths with Java alone.
 
@@ -107,6 +109,8 @@ The [mixed-model guide](mixed-counts.md) covers count and proportion responses w
 [SIGNALS](signals.md) estimates allele-specific copy numbers from prepared bins. [PoSTcode](postcode.md) decodes measured spot intensities. [Imaris conversion](imaris-convert.md) writes calibrated IMS stacks using the vendor’s open writer. [Xenium transcript maps](xenium-view.md) show spatial positions with quality filters.
 
 [LIANA+ causal fitting](causal-fit.md) accepts a signed prior graph and prepared scores. **Gurobi users must supply their own licensed installation** and set `GRB_LICENSE_FILE` privately. If it is missing, the analysis skips. To run the separately tested SciPy solver, choose `--solver scipy` explicitly. The licensed solver remains unverified.
+
+[Batch genetic correlations with LDSC](ldsc-batch.md) compare all trait pairs or a specified list from separate GWAS tables. Each comparison uses its own SNP intersection and allele checks. The default estimates three free intercepts in one step. Select `--model two-step` explicitly to estimate intercepts with a cutoff of 30. Read `pairs.tsv` before using results. Only reportable fits enter `correlations.tsv`.
 
 **[THORIN](thorin.md) now accepts VCF and BCF panels and can write indexed BCF scaffolds.** Select the paper or pipeline profile explicitly because they apply the 3 cM cutoff at different stages. For single-group targets, record the upstream build used. Java matched the compiled source. The bundled static executable produced different single-group segments on the synthetic tests.
 
