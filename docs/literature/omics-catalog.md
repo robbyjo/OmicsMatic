@@ -76,3 +76,7 @@ Search for `--id bigsnpr` and `--id bigstatsr`. P116 describes seven components 
 ## Two-factor analyses
 
 Search for `--id emmeans`, `--id multcompview` or `--id graphpad_prism`. P005 reports estimated marginal means after a mixed model. P054 gives a version and threshold for a compact letter display. See the [factorial guide](factorial.md) for numerical scope, an independent comparison to R and conflicts within the P006 source tables.
+
+## Mixed models for counts and proportions
+
+Search for `--id glmmtmb`, `--id dharma` or `--id emmeans`. The [mixed-model guide](mixed-counts.md) compares P005 and P018 source tables with direct R fits. P170 has a controlled numerical check only. P018 has distinct adult and juvenile code citations in the same archive.

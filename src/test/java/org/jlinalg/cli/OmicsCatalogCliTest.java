@@ -74,11 +74,11 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",981,"paper_tool_pairs",3789,"observations",4116,
+        assertEquals(Map.of("papers",250,"labels",983,"paper_tool_pairs",3794,"observations",4126,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4117,read("observations.tsv").lines().count());
-        assertEquals(982,read("tools.tsv").lines().count());
+        assertEquals(4127,read("observations.tsv").lines().count());
+        assertEquals(984,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
         assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));
@@ -282,8 +282,9 @@ class OmicsCatalogCliTest {
     @Test void distinguishesMarginalMeansFromModelFitting() throws Exception {
         run(0,"--id","emmeans");
         String records=read("observations.tsv");
-        assertEquals(2,records.lines().count());
+        assertEquals(4,records.lines().count());
         assertTrue(records.contains("P005") && records.contains("Tukey"));
+        assertTrue(records.contains("P018") && records.contains("Sidak"));
     }
 
     @Test void preservesCompactLetterVersion() throws Exception {
@@ -291,6 +292,23 @@ class OmicsCatalogCliTest {
         String records=read("observations.tsv");
         assertEquals(2,records.lines().count());
         assertTrue(records.contains("0.1-10") && records.contains("multcompLetters"));
+    }
+
+    @Test void indexesThreeMixedModelFamilies() throws Exception {
+        run(0,"--id","glmmtmb");
+        String records=read("observations.tsv");
+        assertEquals(6,records.lines().count());
+        assertTrue(records.contains("P005") && records.contains("P018") && records.contains("P170"));
+        assertTrue(records.contains("Code_Adult_updated.Rmd") && records.contains("Code_Juvenile.Rmd"));
+    }
+
+    @Test void retainsBothResidualSimulationCalls() throws Exception {
+        run(0,"--id","dharma");
+        String records=read("observations.tsv");
+        assertEquals(4,records.lines().count());
+        assertTrue(records.contains("MicrogliaMorphologyAnalysis-main/Code_Juvenile.Rmd#L446-L450"));
+        assertTrue(records.contains("MicrogliaMorphologyAnalysis-main/Code_Adult_updated.Rmd#L511-L515"));
+        assertEquals(2, records.lines().filter(line -> line.contains("17156454")).count());
     }
 
     @Test void indexesReleasedBootstrapVersionAndBothUses() throws Exception {
