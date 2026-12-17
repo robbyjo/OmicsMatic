@@ -114,6 +114,8 @@ The [mixed-model guide](mixed-counts.md) covers count and proportion responses w
 
 [LIANA+ causal fitting](causal-fit.md) accepts a signed prior graph and prepared scores. **Gurobi users must supply their own licensed installation** and set `GRB_LICENSE_FILE` privately. If it is missing, the analysis skips. To run the separately tested SciPy solver, choose `--solver scipy` explicitly. The licensed solver remains unverified.
 
+[Genetic and transcriptomic concordance](ldsc-expression.md) compares signed LDSC estimates and raw expression similarities across the same trait pairs. For P024, the mean across available subclasses matches the published aggregate ranks. Read the Figure 5 caveats before interpreting medians or subclass estimates.
+
 [Batch genetic correlations with LDSC](ldsc-batch.md) compare all trait pairs or a specified list from separate GWAS tables. Each comparison uses its own SNP intersection and allele checks. The default estimates three free intercepts in one step. Select `--model two-step` explicitly to estimate intercepts with a cutoff of 30. Read `pairs.tsv` before using results. Only reportable fits enter `correlations.tsv`.
 
 **[THORIN](thorin.md) now accepts VCF and BCF panels and can write indexed BCF scaffolds.** Select the paper or pipeline profile explicitly because they apply the 3 cM cutoff at different stages. For single-group targets, record the upstream build used. Java matched the compiled source. The bundled static executable produced different single-group segments on the synthetic tests.

@@ -21,6 +21,8 @@ public final class LdscToolsCli {
         try {
             if (args.length > 0) {
                 String operation = args[0];
+                if (operation.equals("rg-expression"))
+                    return LdscExpression.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 if (operation.equals("rg-batch"))
                     return LdscBatch.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 Set<String> options = switch (operation) {
@@ -60,6 +62,7 @@ public final class LdscToolsCli {
                 output.print(LdscWgsScores.HELP);
                 output.print(LdscOriginal.HELP);
                 output.print(LdscBatch.HELP);
+                output.print(LdscExpression.HELP);
                 output.println("ldsc-tools rg --request UTF8_JSON\n  Native prepared two-trait Hsq/Gencov/RG with explicit allele alignment, three intercept choices and correlation-reportability policy. Use rg --help.\n");
                 output.println("ldsc-tools h2 --request UTF8_JSON\nRequired request: schema_version=1,input (UTF-8 literal TSV),out NEW,reference_variants (positive finite M),n_blocks (2..10000),intercept (JSON number or string free),two_step (positive JSON number or null),data_provenance,row_order_declaration. Declare both intercept and two_step explicitly; a fixed intercept and two-step are mutually exclusive.\nInput header: variant<TAB>chi_square<TAB>ld_score<TAB>weight_ld_score<TAB>n. Unique literal variant IDs; complete finite rows; chi-square>=0,N>0. Signed LD estimates are retained as regressors. Only weighting floors LD/weight-LD below1, following the selected original method. Paths resolve against the request.\nWhole-input refusal limits: 64MiB,2million rows; no population truncation. Two-step intercept rows must support every declared delete fit. Outputs preserve exact request/input, estimates/NA diagnostics, complete block deletes/covariance, row weights/cutoff membership, weight-update trace, warnings and checksummed completion.\n"+SCOPE+"\n"+ACTION);output.flush();return output.checkError()?2:0;
             }

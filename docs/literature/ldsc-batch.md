@@ -7,7 +7,7 @@ Use `ldsc-tools rg-batch` to estimate genetic correlations for all pairs of trai
 ## Study uses
 
 * [P019](https://pmc.ncbi.nlm.nih.gov/articles/PMC13600940/) compared brain-disorder GWAS after matching HapMap3 alleles and using European LD weights. Optional reference alleles provide an additional compatibility check here. Prepare the appropriate variant panel and weights separately.
-* [P024](https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/) assessed the 15 pairwise correlations among six disorders. Give the command six traits and select `--pairs all`. Each pair can have different missing SNPs. The subsequent comparison with expression similarity is a separate analysis.
+* [P024](https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/) assessed the 15 pairwise correlations among six disorders. Give the command six traits and select `--pairs all`. Each pair can have different missing SNPs. Use [rg-expression](ldsc-expression.md) for the subsequent comparison with expression similarity. Check the distinction between the mean and median in Figure 5.
 * [R039](https://pmc.ncbi.nlm.nih.gov/articles/PMC12571882/) used a zero cross-trait intercept for particular comparisons with independent samples ([supplementary notes](https://pmc-oa-opendata.s3.amazonaws.com/PMC12571882.1/41586_2025_9542_MOESM1_ESM.docx), Note 6). The explicit plan below shows how to set that intercept selectively. Do not assume independence across other comparisons in the same study.
 
 The numerical reference is [CBIIT LDSC](https://github.com/CBIIT/ldsc/tree/6c673952cee74bd5c57aef1555a03b1c015399a0). Historical package versions, original participant data and downstream study analyses were not reproduced.
