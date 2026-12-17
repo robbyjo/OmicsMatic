@@ -48,3 +48,7 @@ python docs/literature/omics-catalog/verify.py --jar omicsmatic.jar --out new-co
 ```
 
 It checks every packaged TSV byte against the local edition, verifies the complete export including each citation and repeats targeted queries outside the source tree. The Java search itself does not require Python.
+
+## Perseus search
+
+For the four Perseus uses, search with `--id perseus`. Add `--edition 1.6.15.0` for P020 and P144 or `--edition 2.0.11` for P230. P155 specifies neither a version nor a test. Read the [numerical workflow guide](perseus.md) before choosing a comparison.

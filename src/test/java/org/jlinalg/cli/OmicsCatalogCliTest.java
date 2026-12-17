@@ -74,11 +74,11 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",958,"paper_tool_pairs",3731,"observations",4051,
+        assertEquals(Map.of("papers",250,"labels",959,"paper_tool_pairs",3735,"observations",4055,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4052,read("observations.tsv").lines().count());
-        assertEquals(959,read("tools.tsv").lines().count());
+        assertEquals(4056,read("observations.tsv").lines().count());
+        assertEquals(960,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
         assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));
@@ -216,5 +216,14 @@ class OmicsCatalogCliTest {
         assertTrue(run(2,"--catalog",catalog.toString()).contains("FAIL2"));
         assertTrue(read("WARNINGS.md").contains("FAIL2"));
         assertFalse(Files.exists(target.resolve("tools.tsv")));
+    }
+
+    @Test void indexesAllFourExplicitPerseusUses() throws Exception {
+        run(0,"--id","perseus");
+        String records=read("observations.tsv");
+        assertEquals(5,records.lines().count());
+        for (var id : List.of("P020","P144","P155","P230")) assertTrue(records.contains(id));
+        assertTrue(records.contains("1.6.15.0") && records.contains("2.0.11"));
+        assertFalse(records.contains("P013"));
     }
 }
