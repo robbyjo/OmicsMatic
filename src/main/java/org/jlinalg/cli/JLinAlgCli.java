@@ -1009,6 +1009,14 @@ public final class JLinAlgCli {
             return SpliceEvidenceCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("heritability-partition"))
             return HeritabilityPartitionCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("cohort-burden"))
+            return CohortBurdenCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("clone-tracking"))
+            return CloneTrackingCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("blood-ensemble"))
+            return BloodEnsembleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("array-genotyping"))
+            return ArrayGenotypingCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -2009,6 +2017,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar tumor-origin --help
               java -jar omicsmatic-<version>.jar splice-evidence --help
               java -jar omicsmatic-<version>.jar heritability-partition --help
+              java -jar omicsmatic-<version>.jar cohort-burden --help
+              java -jar omicsmatic-<version>.jar clone-tracking --help
+              java -jar omicsmatic-<version>.jar blood-ensemble --help
+              java -jar omicsmatic-<version>.jar array-genotyping --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
