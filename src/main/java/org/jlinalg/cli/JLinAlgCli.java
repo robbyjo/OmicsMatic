@@ -989,6 +989,10 @@ public final class JLinAlgCli {
             return AtlasDiagramCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("spin-tracks"))
             return SpinTracksCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("cohort-ranks"))
+            return CohortRanksCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("prs-validation"))
+            return PrsValidationCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1979,6 +1983,8 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar population-diversity --help
               java -jar omicsmatic-<version>.jar atlas-diagram --help
               java -jar omicsmatic-<version>.jar spin-tracks --help
+              java -jar omicsmatic-<version>.jar cohort-ranks --help
+              java -jar omicsmatic-<version>.jar prs-validation --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
