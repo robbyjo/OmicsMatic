@@ -973,6 +973,14 @@ public final class JLinAlgCli {
             return XeniumNucleiCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("reporter-quant"))
             return ReporterQuantCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("chia-loops"))
+            return ChiaLoopsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("imc-prepare"))
+            return ImcPrepareCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mesmer-masks"))
+            return MesmerMasksCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("omero-review"))
+            return OmeroReviewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1955,6 +1963,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar nanowell --help
               java -jar omicsmatic-<version>.jar xenium-nuclei --help
               java -jar omicsmatic-<version>.jar reporter-quant --help
+              java -jar omicsmatic-<version>.jar chia-loops --help
+              java -jar omicsmatic-<version>.jar imc-prepare --help
+              java -jar omicsmatic-<version>.jar mesmer-masks --help
+              java -jar omicsmatic-<version>.jar omero-review --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
