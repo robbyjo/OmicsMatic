@@ -87,6 +87,13 @@ class OmicsCatalogCliTest {
         assertTrue(observations.lines().anyMatch(s->s.contains("P180\t") && s.contains("samblaster\t\t")));
     }
 
+    @Test void findStainedGlassVisualization() throws IOException {
+        run(0,"--id","stainedglass");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("stainedglass plot"));
+        assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains("P171\t") && s.contains("StainedGlass\t0.6\t")));
+    }
+
     @Test void findPretextMapContrast() throws IOException {
         run(0,"--id","pretextmap");
         assertEquals(0,totals().get("skip_labels"));

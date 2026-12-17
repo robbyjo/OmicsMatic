@@ -147,6 +147,8 @@ final class OmicsCatalogCli {
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. For tasks requiring original PLINK, "
                     + "install only where permitted and skip those tasks when the runtime is unavailable.";
+            case "stainedglass" -> "Use stainedglass plot on prepared self-comparisons or stainedglass original with "
+                    + "the v0.6 R plotter. P171 used 10,000-base windows. See docs/literature/stainedglass.md.";
             case "pretextmap" -> "Use pretext-map contrast on a symmetric count matrix for P164 single-level "
                     + "display, then pretext-view render. No raw data or binary map export. See docs/literature/pretext-map.md.";
             case "alistat" -> "Use alistat summarize with existing aligned FASTA files. P017 reports mean identity, "

@@ -1590,6 +1590,8 @@ public final class JLinAlgCli {
         if (arguments.length > 0 && arguments[0].equals("coloc-clpp"))
             return CredibleSetClppCli.run(Arrays.copyOfRange(
                 arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("stainedglass"))
+            return StainedGlassCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pretext-map"))
             return PretextMapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("alistat"))
@@ -2495,6 +2497,7 @@ public final class JLinAlgCli {
                 --exposures NAME[,NAME...] --outcomes NAME1,NAME2
                 --outcome-correlation MATRIX [--method ivw-fixed|ivw-random|presso]
               java -jar omicsmatic-<version>.jar coloc-clpp --xqtl FILE --finngen FILE
+              java -jar omicsmatic-<version>.jar stainedglass --help
               java -jar omicsmatic-<version>.jar pretext-map --help
               java -jar omicsmatic-<version>.jar alistat --help
               java -jar omicsmatic-<version>.jar nanofilt --help

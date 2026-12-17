@@ -14,6 +14,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
+**[StainedGlass](stainedglass.md) displays identity heatmaps from existing self-comparisons.** P171 reports a 10,000-base window. Java writes square and triangular SVGs. The original R plotter is optional. Review boundary warnings before interpreting any panel.
+
 **[PretextMap](pretext-map.md) converts binned counts into display levels.** Run single-level contrast, then [PretextView](pretext-view.md) for a static image. Check for undefined contrast before rendering. P164 also used binary map generation and manual review, which remain outside this scope.
 
 **[Alistat](alistat.md) summarizes identity within previously aligned families.** P017 reports the mean, least similar pair and most distant member. The separate aggregate command weights each family equally. Check singleton and gap-only warnings.
