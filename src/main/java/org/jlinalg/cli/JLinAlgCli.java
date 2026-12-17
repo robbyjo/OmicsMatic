@@ -993,6 +993,14 @@ public final class JLinAlgCli {
             return CohortRanksCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("prs-validation"))
             return PrsValidationCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("imputed-panel"))
+            return ImputedPanelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mutpred2-scores"))
+            return Mutpred2ScoresCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("laddr"))
+            return LaddrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("metabolite-masks"))
+            return MetaboliteMasksCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1985,6 +1993,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar spin-tracks --help
               java -jar omicsmatic-<version>.jar cohort-ranks --help
               java -jar omicsmatic-<version>.jar prs-validation --help
+              java -jar omicsmatic-<version>.jar imputed-panel --help
+              java -jar omicsmatic-<version>.jar mutpred2-scores --help
+              java -jar omicsmatic-<version>.jar laddr --help
+              java -jar omicsmatic-<version>.jar metabolite-masks --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
