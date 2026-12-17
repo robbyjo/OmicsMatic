@@ -871,6 +871,10 @@ public final class JLinAlgCli {
             return SnapseedCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("spatialdata"))
             return SpatialDataCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ieugwasr"))
+            return IeugwasrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("plinkbinr"))
+            return PlinkbinrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1802,6 +1806,8 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar recount --help
               java -jar omicsmatic-<version>.jar snapseed --help
               java -jar omicsmatic-<version>.jar spatialdata --help
+              java -jar omicsmatic-<version>.jar ieugwasr --help
+              java -jar omicsmatic-<version>.jar plinkbinr --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
