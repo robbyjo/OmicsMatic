@@ -87,6 +87,13 @@ class OmicsCatalogCliTest {
         assertTrue(observations.lines().anyMatch(s->s.contains("P180\t") && s.contains("samblaster\t\t")));
     }
 
+    @Test void findHaplotypeCoordinateProjection() throws IOException {
+        run(0,"--id","rustybam","--edition","0.1.29");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("rustybam liftover"));
+        assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains("P235\t") && s.contains("rustybam\t0.1.29\t")));
+    }
+
     @Test void filterByReportedSamblasterVersion() throws IOException {
         run(0,"--id","review-samblaster","--edition","0.1.25");
         assertEquals(1,totals().get("observations"));

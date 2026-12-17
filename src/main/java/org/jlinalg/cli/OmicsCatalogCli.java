@@ -147,6 +147,9 @@ final class OmicsCatalogCli {
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. For tasks requiring original PLINK, "
                     + "install only where permitted and skip those tasks when the runtime is unavailable.";
+            case "rustybam" -> "Use rustybam liftover with existing target BED and PAF coordinates. "
+                    + "Inspect all hits in mappings.tsv and unmapped requests in requests.tsv. P235 names 0.1.29. "
+                    + "See docs/literature/rustybam.md.";
             case "review-samblaster" -> "Use samblaster remove on query-grouped SAM. Check WARNINGS.md for 0.1.25 signature limits. "
                     + "R006 names 0.1.25. P180 does not give a version. See docs/literature/samblaster.md.";
             case "review-modkit" -> "Use modcalls run with a private research installation of Modkit 0.4.2. "

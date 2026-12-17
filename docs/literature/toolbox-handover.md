@@ -14,6 +14,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
+**[rustybam](rustybam.md) maps target intervals to query coordinates in Java.** P235 reports version 0.1.29. Supply existing BED and PAF files. Review every clipped, multiple and unmapped request before using any projected interval.
+
 **[SAMBLASTER](samblaster.md) removes duplicates from grouped SAM files in Java.** R006 names version 0.1.25. P180 reports the operation without a version and describes a separate Picard step. Check the reference dictionary warning and existing 0x400 bits before interpreting removal counts.
 
 **For [modcalls](modcalls.md), select the correct program and sequencing batch.** Use modbam2bed 0.9.1 for the separate 6mA and 5mC extractions. The Modkit 0.4.2 threshold applies to the later 6mA batch only. Use a permitted research runtime. When execution is unavailable, skip it and use the Java summary command for existing compatible tables. No valid coverage yields an undefined fraction.
