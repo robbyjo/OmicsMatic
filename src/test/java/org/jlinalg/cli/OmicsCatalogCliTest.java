@@ -87,6 +87,13 @@ class OmicsCatalogCliTest {
         assertTrue(observations.lines().anyMatch(s->s.contains("P180\t") && s.contains("samblaster\t\t")));
     }
 
+    @Test void findReadQualityThresholds() throws IOException {
+        run(0,"--id","review-nanofilt","--edition","2.8.0");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("nanofilt filter --length 800 --maxlength 1800 --quality 10"));
+        assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains("P217\t") && s.contains("NanoFilt\t2.8.0\t")));
+    }
+
     @Test void findHaplotypeCoordinateProjection() throws IOException {
         run(0,"--id","rustybam","--edition","0.1.29");
         assertEquals(0,totals().get("skip_labels"));

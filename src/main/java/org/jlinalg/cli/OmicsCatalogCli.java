@@ -147,6 +147,9 @@ final class OmicsCatalogCli {
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. For tasks requiring original PLINK, "
                     + "install only where permitted and skip those tasks when the runtime is unavailable.";
+            case "review-nanofilt" -> "Use nanofilt filter --length 800 --maxlength 1800 --quality 10 for P217. "
+                    + "Review the unrounded scores in decisions.tsv. The paper does not specify the quality source. "
+                    + "See docs/literature/nanofilt.md.";
             case "rustybam" -> "Use rustybam liftover with existing target BED and PAF coordinates. "
                     + "Inspect all hits in mappings.tsv and unmapped requests in requests.tsv. P235 names 0.1.29. "
                     + "See docs/literature/rustybam.md.";
