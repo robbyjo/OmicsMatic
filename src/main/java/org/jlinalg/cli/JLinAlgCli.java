@@ -1039,6 +1039,14 @@ public final class JLinAlgCli {
             return LoFreqCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pisces"))
             return PiscesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ampliconsuite"))
+            return AmpliconSuiteCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mutect"))
+            return MuTectCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("flagger"))
+            return FlaggerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mitohpc"))
+            return MitoHpcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -2054,6 +2062,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar varscan --help
               java -jar omicsmatic-<version>.jar lofreq --help
               java -jar omicsmatic-<version>.jar pisces --help
+              java -jar omicsmatic-<version>.jar ampliconsuite --help
+              java -jar omicsmatic-<version>.jar mutect --help
+              java -jar omicsmatic-<version>.jar flagger --help
+              java -jar omicsmatic-<version>.jar mitohpc --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
