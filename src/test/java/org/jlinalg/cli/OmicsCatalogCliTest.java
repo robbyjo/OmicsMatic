@@ -74,11 +74,11 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",963,"paper_tool_pairs",3743,"observations",4064,
+        assertEquals(Map.of("papers",250,"labels",967,"paper_tool_pairs",3754,"observations",4080,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4065,read("observations.tsv").lines().count());
-        assertEquals(964,read("tools.tsv").lines().count());
+        assertEquals(4081,read("observations.tsv").lines().count());
+        assertEquals(968,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
         assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));
@@ -216,6 +216,21 @@ class OmicsCatalogCliTest {
         assertTrue(run(2,"--catalog",catalog.toString()).contains("FAIL2"));
         assertTrue(read("WARNINGS.md").contains("FAIL2"));
         assertFalse(Files.exists(target.resolve("tools.tsv")));
+    }
+
+    @Test void separatesReleasedFigureCodeFromReportedPlotVersions() throws Exception {
+        run(0,"--id","locuscompare");
+        String records=read("observations.tsv");
+        assertEquals(8,records.lines().count());
+        assertTrue(records.contains("P073") && records.contains("P102"));
+        assertTrue(records.contains("0.2.1") && records.contains("Figure5F.R#L45-L66"));
+    }
+
+    @Test void indexesSetPlotObservationsAcrossAllFourPapers() throws Exception {
+        run(0,"--id","upsetr");
+        String records=read("observations.tsv");
+        assertEquals(7,records.lines().count());
+        for (String id:List.of("P013","P054","P085","R030")) assertTrue(records.contains(id));
     }
 
     @Test void indexesReleasedBootstrapVersionAndBothUses() throws Exception {

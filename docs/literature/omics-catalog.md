@@ -56,3 +56,7 @@ For the four Perseus uses, search with `--id perseus`. Add `--edition 1.6.15.0` 
 ## Model comparison searches
 
 Search with `--id proc`, `--id fmsb`, `--id cocor` or `--id boot`. P076 has separate method and software version observations. See the [model comparison guide](model-compare.md) for the inputs, validation data and limitations.
+
+## Study plot searches
+
+Search for `--id locuscompare`, `--id upsetr`, `--id complexupset` or `--id ggupset`. Compare R030 article credit with the linked code. For P073 distinguish the reported software version from the released figure script. See the [study plot guide](study-plot.md) for input examples and verification.
