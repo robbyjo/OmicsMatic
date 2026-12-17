@@ -21,10 +21,10 @@ and gives no tidygraph version. The synthetic check used igraph 2.3.4 and tidygr
 1.3.1 on R 4.6.1. See [ggraph](ggraph/NATIVE.md) for separate layout operations.
 
 [P032](https://doi.org/10.1038/s41586-024-08314-y) reports influential 2.2.7.
-The [script evidence](igraph/STUDY-ROLES.md) records package loading without
-identifying an influential function or its inputs. This command provides no
-influential analysis. A function call and corresponding expected output would
-be needed for a paper-specific comparison.
+The [figure scripts](igraph/STUDY-ROLES.md) load influential and call the
+directed igraph constructor that the package re-exports. See
+[influential](influential.md) for the construction check. The additional
+centrality measures are package operations with no specific P032 attribution.
 
 ## Run
 

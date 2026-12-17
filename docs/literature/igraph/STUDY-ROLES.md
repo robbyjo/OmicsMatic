@@ -20,7 +20,7 @@ Three papers explicitly named R igraph in their article text. A fourth study ide
 | Package | Paper evidence | Remaining work |
 | --- | --- | --- |
 | ggraph | P032 and P100 used version 2.1.0 for network plots. P100 requests an igraph Fruchterman–Reingold layout and maps edge width to importance. | Qualify rendering with the study settings and establish the layout state needed to reproduce coordinates. |
-| influential | P032 reports version 2.2.7 alongside ggraph. Both deposited figure scripts load it. The study does not attribute a specific centrality calculation to this package. | Establish and qualify the requested package operation. |
+| [influential](../influential.md) | P032 reports version 2.2.7 and loads it in both directed figure scripts. The constructor is re-exported from igraph. | Graph construction was checked with and without supplied vertices. No specific centrality calculation is attributed to P032. |
 | RANN | P051 specifies version 2.6.2 for finding spatial nearest neighbors. | Qualify the original nearest-neighbor operation separately from construction of the resulting graph. |
 | tidygraph | In P100 the authors explicitly call `tidygraph::as_tbl_graph` on the attributed igraph before drawing it. The notebook gives no version. | Qualify the conversion and attribute preservation. |
 

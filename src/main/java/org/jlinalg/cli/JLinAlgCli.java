@@ -891,6 +891,14 @@ public final class JLinAlgCli {
             return TosicaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("scpoli"))
             return ScPoliCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("discodivas"))
+            return DiscoDivasCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("figr"))
+            return FigRCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("archmap"))
+            return ArchMapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("influential"))
+            return InfluentialCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1832,6 +1840,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar scimilarity --help
               java -jar omicsmatic-<version>.jar tosica --help
               java -jar omicsmatic-<version>.jar scpoli --help
+              java -jar omicsmatic-<version>.jar discodivas --help
+              java -jar omicsmatic-<version>.jar figr --help
+              java -jar omicsmatic-<version>.jar archmap --help
+              java -jar omicsmatic-<version>.jar influential --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
