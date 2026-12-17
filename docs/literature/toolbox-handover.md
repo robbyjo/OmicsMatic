@@ -16,6 +16,10 @@ For each command, run `java -jar omicsmatic.jar COMMAND --help` with your JAR pa
 
 ## Implementation and publication
 
+[Protein inference](protein-inference.md) groups identified evidence and sums corrected areas with P044 volume factors. The 343 graph controls are synthetic. The 550 published ratios check only log conversion. [Tumor origin](tumor-origin.md) checks supplied numeric estimates and applies the R012 exclusions. Eleven of 62 rounded public examples are ambiguous. Research use only.
+
+[Splice evidence](splice-evidence.md) checks supplied R042 and R044 scores. The R042 label comparison precedes SNP eligibility checks. One extra region hit needs separate review. R044 rescue checks use simulated controls. [Heritability partition](heritability-partition.md) uses supplied Nirvana annotations for R038. The whole-genome denominator from Supplementary Table 2 reproduces all 34 published enrichments within rounding. Neither workflow generates predictions.
+
 [Imputed panel QC](imputed-panel.md) filters existing R040 summaries or dosages and R038 TOPMed and HRC + UK10K panels. Keep the MAF denominator, sample selection and hard-call rule explicit. [Metabolite burden masks](metabolite-masks.md) produces R010 inputs for REGENIE. Choose the pLOF and fifth-mask rules explicitly. These local operations do not perform IMPUTE4 imputation or access DNAnexus. The synthetic burden comparison used REGENIE 4.1.3. The study reports 3.1.1.
 
 [LaDDR](laddr.md) calculates and projects per-gene principal components on quantified coverage tables for P181. Review the released code's coverage rule before reproducing an analysis. [MutPred2 score interpretation](mutpred2-scores.md) uses precomputed human scores. The different P174 supplement column labels agree at 11 tested positions only.
@@ -132,9 +136,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 764 labels, including 413 native Java and 351 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 60 missing labels and 36 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 769 labels, including 418 native Java and 351 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 59 missing labels and 32 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 758 of the 764 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 763 of the 769 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -162,7 +166,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 60 missing and 36 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 59 missing and 32 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |
