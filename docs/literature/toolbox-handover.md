@@ -16,6 +16,10 @@ For each command, run `java -jar omicsmatic.jar COMMAND --help` with your JAR pa
 
 ## Implementation and publication
 
+[RePlow](replow.md) reviews paired P165 evidence. The individual score definition affects retention. Prefer the strict sign check on original reported scores if available. The 844 pairs in Table 5 are a separate comparison of fraction columns. [Pisces](pisces.md) implements the numerical quality calculations on supplied counts and compares P056 group means.
+
+[VarScan](varscan.md) reviews human leukemia panel statistics and R006 exclusions. The published FLT3 percentage in one cohort is incompatible with the stated denominator at its reported precision. [LoFreq](lofreq.md) checks the R019 probability calculation and ArCH control comparisons on supplied summaries. These commands do not process raw assays or reproduce original individual calls.
+
 [Public file lookup](srapath.md) reads supplied R046 human study metadata. Nine listed locations agreed with the anonymous alternatives. The 16 FASTQ-only runs yielded SKIP3. Neither availability nor historical run selection can be inferred from metadata.
 
 [SafFire](saffire.md) draws existing human summaries for P235 visual review. Its validation compares the public example with historical drawing code. [PretextView](pretext-view.md) renders prepared numerical levels with P164 palette and contrast behavior. A flat control can still show faint contrast from binary32 rounding. Both displays are static.
@@ -150,9 +154,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 780 labels, including 427 native Java and 353 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 51 missing labels and 29 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 784 labels, including 431 native Java and 353 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 49 missing labels and 27 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 774 of the 780 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 778 of the 784 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -180,7 +184,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 51 missing and 29 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 49 missing and 27 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |

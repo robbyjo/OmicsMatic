@@ -1031,6 +1031,14 @@ public final class JLinAlgCli {
             return SafFireCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pretext-view"))
             return PretextViewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("replow"))
+            return RePlowCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("varscan"))
+            return VarScanCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("lofreq"))
+            return LoFreqCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pisces"))
+            return PiscesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -2042,6 +2050,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar srapath --help
               java -jar omicsmatic-<version>.jar saffire --help
               java -jar omicsmatic-<version>.jar pretext-view --help
+              java -jar omicsmatic-<version>.jar replow --help
+              java -jar omicsmatic-<version>.jar varscan --help
+              java -jar omicsmatic-<version>.jar lofreq --help
+              java -jar omicsmatic-<version>.jar pisces --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
