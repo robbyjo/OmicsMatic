@@ -39,6 +39,23 @@ class OmicsCatalogCliTest {
         return m;
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"review-cicero-fusion","review-fusionmap","review-fusioncatcher","review-jaffa","review-mapsplice"})
+    void existingFusionReports(String id) throws IOException {
+        run(0,"--id",id,"--paper","R006");
+        assertEquals(1,totals().get("skip_labels"));
+        assertTrue(read("WARNINGS.md").contains("Skip original caller execution"));
+        assertTrue(read("tools.tsv").contains("fusion-reports combine"));
+    }
+
+    @Test void distinctEnFusionUses() throws IOException {
+        run(0,"--id","review-enfusion","--paper","R006");
+        assertEquals(0,totals().get("skip_labels"));
+        for (String s : List.of("fusion-reports combine","fusion-reports published","study-stats enfusion")) {
+            assertTrue(read("tools.tsv").contains(s));
+        }
+    }
+
     @Test void complete() throws IOException {
         run(0);
         int skipped = 0;

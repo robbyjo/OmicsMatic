@@ -47,7 +47,7 @@ final class StudyStatsEnFusion {
         BigDecimal frequency;
         long rows;
         void add(CSVRecord r) throws IOException {
-            String raw=word(r,"caller"), caller=CALLERS.get(raw);
+            String raw=word(r,"caller"), caller=canonicalCaller(raw);
             if (caller==null) throw new IOException("Unrecognized R006 caller '"+raw+"'. Supply one documented name per row.");
             rows++;callers.add(caller);spellings.add(raw);
             String support=r.get("supporting_reads").trim();
@@ -71,6 +71,8 @@ final class StudyStatsEnFusion {
         }
     }
     private StudyStatsEnFusion() {}
+
+    static String canonicalCaller(String raw) { return CALLERS.get(raw); }
 
     static int run(String[] args,PrintStream out,PrintStream err) {
         if (args.length<1 || Arrays.asList(args).contains("--help") || Arrays.asList(args).contains("-h")) {out.print(HELP);return 0;}

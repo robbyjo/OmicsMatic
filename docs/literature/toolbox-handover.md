@@ -18,6 +18,8 @@ For each command, run `java -jar omicsmatic.jar COMMAND --help` with your JAR pa
 
 ## Implementation and publication
 
+[Fusion reports](fusion-reports.md) reads existing outputs from seven R006 callers. Java matched the EnFusion reference on five public reports and synthetic controls for all seven layouts. The workbook has 49 displayed groups across 80 physical caller lists. Grouping follows the five merged columns. All 49 groups reach three callers. These data do not establish participant counts or final retention. Original CICERO, FusionMap, FusionCatcher, JAFFA and MapSplice execution remains unverified.
+
 [LS-GKM](ls-gkm.md) evaluates supplied scores and fits small precomputed numerical matrices. All four P046 ROC areas match Extended Data Fig. 7d. [kipoi-veff2](kipoi-veff2.md) transforms supplied pairs and projects 919 channels onto six fixed axes in the P154 format. [Enformer](enformer.md) computes four-bin effects and checks thresholds. R040's workbook contains 19 absolute effects above 0.10 and two ties. The note reports 21. Keep the distinction at the reported precision. None of these operations runs a sequence model.
 
 [wg-blimp](wg-blimp.md) computes sample means and combines numerical region reports from human studies. R031 Tables S4 and S9 have 16,403 rows. The browser selection, the paper's Methods criteria and the evidence still missing for each report are recorded separately. Do not infer minimum site coverage from mean coverage.
