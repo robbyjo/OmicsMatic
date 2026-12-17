@@ -981,6 +981,14 @@ public final class JLinAlgCli {
             return MesmerMasksCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("omero-review"))
             return OmeroReviewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gencall"))
+            return GencallCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("population-diversity"))
+            return PopulationDiversityCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("atlas-diagram"))
+            return AtlasDiagramCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("spin-tracks"))
+            return SpinTracksCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1967,6 +1975,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar imc-prepare --help
               java -jar omicsmatic-<version>.jar mesmer-masks --help
               java -jar omicsmatic-<version>.jar omero-review --help
+              java -jar omicsmatic-<version>.jar gencall --help
+              java -jar omicsmatic-<version>.jar population-diversity --help
+              java -jar omicsmatic-<version>.jar atlas-diagram --help
+              java -jar omicsmatic-<version>.jar spin-tracks --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help

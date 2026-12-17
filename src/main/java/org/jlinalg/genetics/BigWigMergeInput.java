@@ -12,9 +12,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /** Windowed full-resolution BBI input. Only index entries and one data block stay in memory. */
-final class BigWigMergeInput implements AutoCloseable {
+public final class BigWigMergeInput implements AutoCloseable {
     @FunctionalInterface
-    interface Visitor {
+    public interface Visitor {
         void interval(int startInWindow, int endInWindow, float value);
     }
 
@@ -27,7 +27,7 @@ final class BigWigMergeInput implements AutoCloseable {
     private BigWigIndex.Block cached;
     private ByteBuffer buffer;
 
-    BigWigMergeInput(Path path) throws IOException {
+    public BigWigMergeInput(Path path) throws IOException {
         channel = FileChannel.open(path, StandardOpenOption.READ);
         try {
             reader = new BigWigSignal.Reader(channel, Long.MAX_VALUE, 10_000_000, 64 << 20);
@@ -41,7 +41,15 @@ final class BigWigMergeInput implements AutoCloseable {
         }
     }
 
-    void visit(String chromosome, long start, long end, Visitor consumer) throws IOException {
+    public Map<String, Long> chromosomes() { return java.util.Collections.unmodifiableMap(lengths); }
+
+    /** Visit full-resolution records clipped to [start, end), with offsets relative to start.
+     * Uncovered bases produce no calls. Values include explicit zeros and are not rounded.
+     * Use bounded, nonoverlapping windows and a separate reader for each concurrent query.
+     */
+    public void visit(String chromosome, long start, long end, Visitor consumer) throws IOException {
+        if (start < 0 || end < start || end - start > Integer.MAX_VALUE || end > 0xffffffffL)
+            throw new IllegalArgumentException("Invalid BigWig query window");
         Integer id = ids.get(chromosome);
         if (id == null || index == null) return;
         long lower = BigWigIndex.key(id, start);
