@@ -74,11 +74,11 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",970,"paper_tool_pairs",3760,"observations",4087,
+        assertEquals(Map.of("papers",250,"labels",977,"paper_tool_pairs",3782,"observations",4109,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4088,read("observations.tsv").lines().count());
-        assertEquals(971,read("tools.tsv").lines().count());
+        assertEquals(4110,read("observations.tsv").lines().count());
+        assertEquals(978,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
         assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));
@@ -246,6 +246,22 @@ class OmicsCatalogCliTest {
         String records=read("observations.tsv");
         assertEquals(3,records.lines().count());
         assertTrue(records.contains("P086") && records.contains("P165") && records.contains("0.12.5"));
+    }
+
+    @Test void identifiesPublishedDplyrJoinsAndReportedVersions() throws Exception {
+        run(0,"--id","dplyr");
+        String records=read("observations.tsv");
+        assertEquals(9,records.lines().count());
+        assertTrue(records.contains("P094") && records.contains("1.1.4"));
+        assertTrue(records.contains("R019") && records.contains("plot_stats_across_cell_types.R#L102-L106"));
+    }
+
+    @Test void preservesReadrSourceAttribution() throws Exception {
+        run(0,"--id","readr");
+        String records=read("observations.tsv");
+        assertEquals(2,records.lines().count());
+        assertTrue(records.contains("R043") && records.contains("helper_functions.R#L56-L58"));
+        assertTrue(records.contains("upstream-adapter-validated"));
     }
 
     @Test void indexesReleasedBootstrapVersionAndBothUses() throws Exception {

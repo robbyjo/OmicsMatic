@@ -64,3 +64,7 @@ Search for `--id locuscompare`, `--id upsetr`, `--id complexupset` or `--id ggup
 ## Flow plot searches
 
 Search for `--id ggalluvial`, `--id circlize` or `--id circos`. P073 has a versioned article mention and an independent source excerpt. P155 retains the printed version as reported. Read the [flow plot guide](flow-plots.md) for tested operations and limits.
+
+## Table tools
+
+Search for `--id dplyr`, `--id tidyr`, `--id data-table`, `--id readxl`, `--id readr`, `--id reshape2` or `--id matrixstats`. P153, R019 and R043 include links to specific lines of released code. Other studies report package names or versions with varying detail. The [table guide](table-tools.md) separates these attributions from the operations tested against R.

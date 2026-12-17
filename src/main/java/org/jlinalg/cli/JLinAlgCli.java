@@ -1069,6 +1069,8 @@ public final class JLinAlgCli {
             return StudyPlotCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("flow-plots"))
             return FlowPlotsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("table-tools"))
+            return TableToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -2099,6 +2101,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar model-compare --help
               java -jar omicsmatic-<version>.jar study-plot --help
               java -jar omicsmatic-<version>.jar flow-plots --help
+              java -jar omicsmatic-<version>.jar table-tools --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
