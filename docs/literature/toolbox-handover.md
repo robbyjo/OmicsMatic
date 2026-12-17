@@ -1,6 +1,6 @@
 # Omics toolbox handover, 17 December 2026
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,153 uses across 3,805 paper–tool pairs and 988 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,154 uses across 3,805 paper–tool pairs and 988 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
 
 [Offline catalog search](omics-catalog.md) is included in the current JAR. Run `java -jar omicsmatic.jar omics-catalog search --tool PLINK --out plink` with your actual JAR name. Read `tools.tsv` for prerequisites and `observations.tsv` for the reported uses and version citations. The search does not run the analyses.
 
@@ -11,6 +11,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 | **SKIP3 · analysis skipped** | Restore the named file or install the required program in a permitted environment. If installation or licensing is unavailable, leave this analysis skipped and continue with independent work. |
 | **FAIL2 · analysis failed** | Read the diagnostic and run log. Correct the input, configuration or runtime error, then rerun in a fresh output directory. Discard incomplete results. |
 | **Exit 0 · completed** | Review the warnings and the command guide. Check which data, settings and outputs the comparison covers before interpreting the result. |
+
+**[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
 **[SAMBLASTER](samblaster.md) removes duplicates from grouped SAM files in Java.** R006 names version 0.1.25. P180 reports the operation without a version and describes a separate Picard step. Check the reference dictionary warning and existing 0x400 bits before interpreting removal counts.
 

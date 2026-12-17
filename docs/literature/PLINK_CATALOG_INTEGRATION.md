@@ -1,5 +1,7 @@
 # PLINK, PLINK 2 and KING: source roles and qualified scopes
 
+**Later native support.** [Runs of homozygosity](plink-roh.md) covers the autosomal, unextended PLINK 1.9 scan for complete diploid genotypes. See the guide for P045 and P180 settings, limits and original-executable comparisons. The historical adapter counts and unqualified roles below describe the original review.
+
 The cumulative admission records **96 reviewed roles: 53 PLINK, 26 PLINK 2 and
 17 KING**. The [individual 96-role crosswalk](plink-source-review/CROSSWALK.md)
 and [primary bindings](plink-source-review/CENSUS.json) preserve how each tool

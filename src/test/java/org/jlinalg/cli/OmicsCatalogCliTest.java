@@ -65,6 +65,18 @@ class OmicsCatalogCliTest {
         assertTrue(row.contains("1.16.0\tjats-reference\thttps://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/#CR92"));
     }
 
+    @Test void plinkDistinguishesNativeRunsFromTwoDifferentTelomereUses() throws IOException {
+        run(0,"--id","plink","--paper","R003");
+        assertEquals(2,totals().get("observations"));
+        assertEquals(1,totals().get("paper_tool_pairs"));
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("plink-tools --task roh"));
+        assertTrue(tools.contains("without installing PLINK"));
+        String details = read("observations.tsv");
+        assertTrue(details.contains("fine-mapping telomere loci"));
+        assertTrue(details.contains("Mendelian randomization of protein abundance"));
+    }
+
     @Test void duplicateRemovalHasBothDirectCitations() throws IOException {
         run(0,"--id","review-samblaster");
         assertEquals(0,totals().get("skip_labels"));
@@ -91,10 +103,10 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",988,"paper_tool_pairs",3805,"observations",4153,
+        assertEquals(Map.of("papers",250,"labels",988,"paper_tool_pairs",3805,"observations",4154,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4154,read("observations.tsv").lines().count());
+        assertEquals(4155,read("observations.tsv").lines().count());
         assertEquals(989,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
@@ -102,7 +114,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"--id,plink,60,61","--tool,PLINK 2,33,34","--id,REGENIE,31,33",
+    @CsvSource({"--id,plink,60,62","--tool,PLINK 2,33,34","--id,REGENIE,31,33",
             "--status,excluded-by-user,42,45","--paper,R010,1,27","--paper,r038,1,39",
             "--paper,PMC11549044,1,-1","--paper,https://doi.org/10.1038/s41588-024-01949-7,1,-1"})
     void exact(String option,String value,int papers,int uses) throws IOException {
@@ -216,7 +228,12 @@ class OmicsCatalogCliTest {
         Path paper = catalog.resolve("papers.tsv"), tool = catalog.resolve("implementation-status.tsv");
         Path versions = catalog.resolve("version-evidence.tsv");
         switch (mode) {
-            case "count" -> Files.writeString(tool,Files.readString(tool).replace("\t60\t61\t","\t60\t62\t"));
+            case "count" -> {
+                String before = Files.readString(tool);
+                String corrupt = before.replace("\t60\t62\t","\t60\t63\t");
+                assertTrue(!before.equals(corrupt), "The corrupt-count case must change the catalog");
+                Files.writeString(tool, corrupt);
+            }
             case "duplicate" -> Files.writeString(paper,Files.readAllLines(paper).get(1)+"\n",StandardOpenOption.APPEND);
             case "badHeader" -> Files.writeString(paper,"wrong\n");
             case "wrongKey" -> Files.writeString(versions,Files.readString(versions).replaceFirst("R038","R010"));
@@ -226,7 +243,7 @@ class OmicsCatalogCliTest {
             case "badUtf8" -> Files.write(paper,new byte[]{(byte)0xff},StandardOpenOption.APPEND);
             default -> {
                 run(0,"--catalog",catalog.toString(),"--id","plink");
-                assertEquals(61,totals().get("observations"));
+                assertEquals(62,totals().get("observations"));
                 return;
             }
         }

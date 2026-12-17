@@ -144,6 +144,9 @@ final class OmicsCatalogCli {
                     + "Confirm the report layout and version in docs/literature/fusion-reports.md.";
             case "review-enfusion" -> "Use fusion-reports published for grouped lists, fusion-reports combine for "
                     + "single-sample caller reports, or study-stats enfusion for exact ordered breakpoint review.";
+            case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
+                    + "See docs/literature/plink-roh.md for P045 and P180. For tasks requiring original PLINK, "
+                    + "install only where permitted and skip those tasks when the runtime is unavailable.";
             case "review-samblaster" -> "Use samblaster remove on query-grouped SAM. Check WARNINGS.md for 0.1.25 signature limits. "
                     + "R006 names 0.1.25. P180 does not give a version. See docs/literature/samblaster.md.";
             case "review-modkit" -> "Use modcalls run with a private research installation of Modkit 0.4.2. "

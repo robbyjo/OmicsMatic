@@ -2,7 +2,7 @@
 
 The December 15, 2026 edition contains 66 papers from *Nature*, 104 from *Nature Genetics* and 80 from the *American Journal of Human Genetics*. First publication had to fall between December 15, 2023 and December 15, 2026, inclusive. The selected articles span December 18, 2023 through October 2, 2026. [Bibliography](papers.tsv)
 
-The methods table describes 4,153 observations across 988 software, method and resource labels and 3,805 distinct paper–label pairs. Join the files by paper_id or tool_id. A paper can contribute several observations for a tool when the source documents different uses or editions. Each observation links to its article, supplementary document or released analysis code. [Paper methods](tool-uses.tsv)
+The methods table describes 4,154 observations across 988 software, method and resource labels and 3,805 distinct paper–label pairs. Join the files by paper_id or tool_id. A paper can contribute several observations for a tool when the source documents different uses or editions. Each observation links to its article, supplementary document or released analysis code. [Paper methods](tool-uses.tsv)
 
 A blank version field means the primary observation does not establish a release. The edition table supplies 121 separate citations. P013 reference 92 cites seqPattern 1.16.0. The Methods paragraph leaves the version unspecified, so the citation is stored separately from the primary observation. Its observation_row counts methods-table data rows from one, excluding the header. The source type pdf-visual identifies text read directly from a PDF page whose letters are rendered as outlines. [Additional version evidence](version-evidence.tsv)
 
