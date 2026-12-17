@@ -829,6 +829,16 @@ public final class JLinAlgCli {
             return StrtreeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ditto-seq"))
             return DittoSeqCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("saintq"))
+            return SaintqCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("protein-groups"))
+            return ProteinGroupsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("variant-maps"))
+            return VariantMapsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mastr"))
+            return MastrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("snptracker"))
+            return SnpTrackerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1739,6 +1749,11 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar forceatlas2 --help
               java -jar omicsmatic-<version>.jar strtree --help
               java -jar omicsmatic-<version>.jar ditto-seq --help
+              java -jar omicsmatic-<version>.jar saintq --help
+              java -jar omicsmatic-<version>.jar protein-groups --help
+              java -jar omicsmatic-<version>.jar variant-maps --help
+              java -jar omicsmatic-<version>.jar mastr --help
+              java -jar omicsmatic-<version>.jar snptracker --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
