@@ -847,6 +847,14 @@ public final class JLinAlgCli {
             return MutationCutoffCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("graph-tables"))
             return GraphTablesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("telseq"))
+            return TelSeqCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("cellsnp"))
+            return CellSnpCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("svrare"))
+            return SvRareCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("sigprofiler"))
+            return SigProfilerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1766,6 +1774,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar poibm --help
               java -jar omicsmatic-<version>.jar mutation-cutoff --help
               java -jar omicsmatic-<version>.jar graph-tables --help
+              java -jar omicsmatic-<version>.jar telseq --help
+              java -jar omicsmatic-<version>.jar cellsnp --help
+              java -jar omicsmatic-<version>.jar svrare --help
+              java -jar omicsmatic-<version>.jar sigprofiler --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
