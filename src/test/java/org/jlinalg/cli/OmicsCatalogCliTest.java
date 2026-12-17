@@ -56,6 +56,15 @@ class OmicsCatalogCliTest {
         }
     }
 
+    @Test void separateBibliographicVersion() throws IOException {
+        run(0,"--paper","P013","--id","seqpattern","--edition","1.16.0");
+        assertEquals(1,totals().get("supplementary_citations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String row = read("observations.tsv").lines().skip(1).findFirst().orElseThrow();
+        assertTrue(row.contains("seqPattern\t\t"));
+        assertTrue(row.contains("1.16.0\tjats-reference\thttps://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/#CR92"));
+    }
+
     @Test void complete() throws IOException {
         run(0);
         int skipped = 0;
@@ -66,7 +75,7 @@ class OmicsCatalogCliTest {
         }
         assertTrue(skipped > 0);
         assertEquals(Map.of("papers",250,"labels",958,"paper_tool_pairs",3731,"observations",4051,
-                "supplementary_citations",120,"different_versions",5,"skip_labels",skipped),totals());
+                "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
         assertEquals(4052,read("observations.tsv").lines().count());
         assertEquals(959,read("tools.tsv").lines().count());

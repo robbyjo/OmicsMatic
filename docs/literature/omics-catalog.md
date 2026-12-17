@@ -37,7 +37,7 @@ Filters ignore case. A result must satisfy all supplied filters. The search keep
 - `tools.tsv` counts papers and observations within the selection. Use `tool_id` to join it to observations.
 - `observations.tsv` gives the reported use, primary evidence and link, source row, supplementary version, evidence type and link, comparison and project status. A matching supplementary citation does not add a second observation.
 
-The version comparison uses literal text. A blank primary field stays blank. The literal word `unreported` stays visible. Of 120 supplementary citations, 57 supply a version where the primary field was blank, 58 agree exactly and five have different strings. A difference may reflect distinct procedures or reports. Check both sources before selecting a release. A free-text version field can contain several releases.
+The version comparison uses literal text. A blank primary field stays blank. The literal word `unreported` stays visible. Of 121 supplementary citations, 58 supply a version where the primary field was blank, 58 agree exactly and five have different strings. A difference may reflect distinct procedures or reports. Check both sources before selecting a release. A free-text version field can contain several releases. To find [P013 reference 92](https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/#CR92), use `--paper P013 --id seqpattern --edition 1.16.0`. The supplementary type `jats-reference` records a bibliographic citation. It does not establish which version ran.
 
 ## Check a package
 

@@ -1059,6 +1059,8 @@ public final class JLinAlgCli {
             return EnformerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("fusion-reports"))
             return FusionReportsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("seqpattern"))
+            return SeqPatternCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -2084,6 +2086,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar kipoi-veff2 --help
               java -jar omicsmatic-<version>.jar enformer --help
               java -jar omicsmatic-<version>.jar fusion-reports --help
+              java -jar omicsmatic-<version>.jar seqpattern --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
