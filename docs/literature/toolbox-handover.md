@@ -12,6 +12,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 | **FAIL2 · analysis failed** | Read the diagnostic and run log. Correct the input, configuration or runtime error, then rerun in a fresh output directory. Discard incomplete results. |
 | **Exit 0 · completed** | Review the warnings and the command guide. Check which data, settings and outputs the comparison covers before interpreting the result. |
 
+**For [coloc-signals](coloc-signals.md), check each row of `comparisons.tsv`.** The original coloc and SuSiE models require R with coloc 5.2.3 or 6.0.3 and susieR 0.14.2. Skip the affected work if installation is unavailable. In a partial run only `OK` comparisons have reportable signal rows. An incomplete group has no maximum. A maximum can fall below the evidence threshold. Inspect its decision before reporting it.
+
 **For `ldsc-tools rg-batch`, exit 2 or 3 can mean partial success.** Check `pairs.tsv` for each failure or skip. Use only the `OK` pairs in `correlations.tsv`. A diagnostic estimate alone does not qualify.
 
 **An output folder alone does not indicate success.** Check `analysis-status.json` and read `WARNINGS.md`. In missing-file and invalid-input checks for Sitka, Adiposoft, FISH-quant and VasoMetrics, those files and `manifest.yaml` were the only outputs. The status file gives the exit code for automated runs.

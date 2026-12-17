@@ -1,0 +1,119 @@
+# Compare GWAS and QTL signals with coloc and SuSiE
+
+Use `coloc-signals` to ask whether the same variant could explain two regional association signals. Supply a list of comparison regions and identify which ones belong to the same gene, protein or other reporting group. Java runs the original R models, checks posterior distributions, ranks variants and reports the highest H4 in each complete group. Each distinct trait entry is fitted once in SuSiE mode.
+
+**Read `analysis-status.json`, `WARNINGS.md` and `comparisons.tsv` first.** Only comparisons marked `OK` yield reportable signal rows. A group can have a maximum even if no comparison passes the evidence threshold. Neither a maximum nor a threshold provides control of the false discovery rate.
+
+## Install and check the runtime
+
+Use Java 17 or later and R with **coloc 5.2.3 or 6.0.3 and susieR 0.14.2**. Both dependencies are required. The command uses the R library visible to `Rscript --vanilla`. Set `R_LIBS_USER` before starting Java if it is outside the usual library paths. In an environment where installation is permitted, use a dedicated library. For example, with [remotes](https://cran.r-project.org/package=remotes) installed, run in R:
+
+```r
+remotes::install_version("susieR", version="0.14.2", upgrade="never")
+remotes::install_version("coloc", version="5.2.3", upgrade="never")
+sapply(c("coloc","susieR"), function(p) as.character(packageVersion(p)))
+```
+
+Source packages can require a compiler. Use a matching binary where available. The other validated coloc version is [6.0.3 at this source revision](https://github.com/chr1swallace/coloc/tree/27776b1bb14e19d1542798ac7477fa378fc2fc0d). If the runtime is unavailable, **skip the affected comparisons**. The command reports `SKIP3` with restoration instructions. The separate [native ABF workflow](../vignettes/coloc-abf-workflow.md) can run a single comparison in Java.
+
+## Prepare regional input
+
+Supply two plain UTF-8 tab-separated manifests with the exact headers below. Replace the example data with your own. A trait ID identifies a particular trait **and region**. Reuse that ID when comparing the same regional data. Use different IDs for different windows. Paths are relative to the trait manifest. Statistics and LD files can be gzip compressed with the suffix `.gz`.
+
+`traits.tsv`
+
+```text
+trait	type	n	sdY	s	stats	ld
+rna1	quant	8000	1	NA	rna.tsv	rna.ld.tsv
+protein1	quant	6400	1	NA	protein.tsv	protein.ld.tsv
+disease1	cc	50000	NA	0.24	disease.tsv	disease.ld.tsv
+```
+
+`pairs.tsv`
+
+```text
+comparison	group	trait1	trait2
+rna-protein	gene1	rna1	protein1
+rna-disease	trait-gene1	rna1	disease1
+protein-disease	trait-gene1	protein1	disease1
+```
+
+* Set `n` to the integer sample size (at least 3). For a quantitative phenotype supply its positive standard deviation `sdY`, using 1 only for a standardized phenotype. For a case-control phenotype supply `s`, the fraction of cases, strictly between zero and one. Write `NA` in unused fields.
+* Use distinct trait and comparison IDs. Trait, comparison and group names start with an ASCII letter or digit and can include dots, underscores, colons and hyphens up to 128 characters total. A comparison requires two different traits and statistics paths. Within a group, duplicate and reversed pairs are rejected. Both manifests allow up to 100,000 records.
+* Keep the ancestry, genome build, variant identifiers, strand and effect alleles consistent. Use **signed** LD correlations for the same effect coding as the regression coefficients. The files carry no allele columns. Java and R cannot infer mismatched effect coding from an ID. Resolve these issues before fitting. No variant selection, harmonization, clumping or regional window definition is performed here.
+
+Each summary file needs the following columns in order. Use regression coefficient variances, meaning squared standard errors.
+
+```text
+SNP	beta	varbeta
+rs1	0.10	0.0004
+rs2	-0.02	0.0009
+```
+
+For SuSiE, give a square LD matrix per trait with the same ordered SNP IDs on both axes as in its own statistics. The two traits need at least two shared variants. The matrix must have a unit diagonal, entries in [−1,1] and symmetry within numerical tolerance. A Cholesky check uses a diagonal tolerance of 10⁻⁸. The model receives the supplied matrix unchanged. Memory grows quadratically with the number of SNPs in the region.
+
+```text
+SNP	rs1	rs2
+rs1	1	-0.25
+rs2	-0.25	1
+```
+
+For single-causal ABF comparisons, set every `ld` field to `NA`. Instead of beta and variance, either trait may supply `SNP`, `pvalues` and `MAF` in that order, with P in (0,1] and minor allele frequency in (0,0.5]. Use unique variant IDs containing ASCII letters, digits, dots, underscores, colons, plus signs or hyphens, starting with a letter or digit. The names `null` and `NA` are reserved.
+
+## Run the models
+
+```sh
+java -jar omicsmatic.jar coloc-signals --method susie \
+  --traits traits.tsv --pairs pairs.tsv --out results \
+  --effects 5 --purity 0.5 --overlap 0.5 --coverage 0.95 --iterations 100
+```
+
+The [SuSiE model](https://chr1swallace.github.io/coloc/reference/coloc.susie.html) uses `runsusie` and `coloc.susie`. The command supplies signed Z from beta and variance, sample size and LD to the upstream model. The example shows the defaults. Choose the effect limit, credible-set coverage and minimum absolute within-set correlation before looking at the results. The adapter checks the complete set against the requested purity after fitting. Failure to converge by the iteration limit is an error. The [posterior overlap filter](https://chr1swallace.github.io/coloc/reference/coloc.bf_bf.html) can remove pairs before ranking. Only retained pairs compete for the maximum.
+
+```sh
+java -jar omicsmatic.jar coloc-signals --method abf \
+  --traits abf-traits.tsv --pairs pairs.tsv --out abf-results \
+  --p1 1e-4 --p2 1e-4 --p12 1e-6 --h4 0.8 --odds 5
+```
+
+The [single-causal model](https://chr1swallace.github.io/coloc/reference/coloc.abf.html) uses `coloc.abf`. The example sets the shared prior explicitly. In both models the two marginal priors default to 10⁻⁴. The shared prior defaults to 10⁻⁵ for ABF and 5 × 10⁻⁶ for SuSiE. Use defensible variant-level priors for the region. For each trait the marginal prior times the number of variants must be below one. The same restriction applies to the shared prior and number of shared variants. Use `--rscript` for a specific executable and `--timeout` to change the 3,600-second limit for the entire R run.
+
+## Study-specific decisions
+
+| Study | Operation and settings |
+| --- | --- |
+| [P157, blood eQTLs and pQTLs](https://pmc.ncbi.nlm.nih.gov/articles/PMC11525184/) | The benchmark compared single-causal statistics from P values with SuSiE comparisons across pure mRNA and protein credible sets. Group the latter by gene and use maximum H4. Specify the purity appropriate to your analysis. This does not implement the separate main CLPP analysis. |
+| [P189, protein QTLs and PCOS](https://pmc.ncbi.nlm.nih.gov/articles/PMC11639085/) | Prepare each pQTL window of ±500 kb, group the separate comparisons by protein and use ABF with `--p12 1e-5 --h4 0.8`. Inspect the strongest H4 per protein. |
+| [P201, splicing and blood traits](https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/) | The paper specified coloc 5.2.3. Use `--p12 1e-6 --h4 0.8 --odds 5` for its posterior criteria. Both inequalities are strict. |
+| [P170, regulatory QTLs](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597823/) | Use ABF with `--h4 0.5 --coverage 0.95`. Read the conditional SNP sets for comparisons passing the regional threshold. |
+
+These mappings cover selected statistical steps. Prepare study-specific regions and filters separately. The paper comparisons do not establish a universal threshold.
+
+## Interpret and troubleshoot
+
+* **Exit 3, SKIP3.** Restore the named files or install the required runtime where permitted. If installation is unavailable, leave the affected work skipped. R and package errors can affect every comparison.
+* **Exit 2, FAIL2.** Check the named inputs, LD ordering, signed allele coding, sample sizes, model convergence and probability diagnostics. Correct the cause and choose a fresh output directory. A failure takes precedence over a skip.
+* **Exit 0.** Inspect each comparison. `NO_RESULT` means no credible set was available in at least one trait or the posterior overlap rule left no eligible pairs. Do not replace absent H4 values with zero.
+* For any global failure, discard incomplete output. For a partial batch, use only `OK` comparisons. Check `R.log` and `WARNINGS.md` even on success. Preserve these files privately if the paths or identifiers are sensitive.
+
+| File | Contents |
+| --- | --- |
+| `comparisons.tsv` | Status and explanation for every planned comparison, when the plan and runtime were available. |
+| `signals.tsv` | One row per eligible pair of signals, with SuSiE component numbers or 0,0 for the single-causal model. H0 means neither trait, H1 first only, H2 second only, H3 two distinct signals and H4 a shared signal. |
+| `maxima.tsv` | Highest H4 for every group with all comparisons successful, preserving exact ties. Includes the decision. A maximum below the cutoff is still shown. |
+| `snps.tsv` | Decreasing probability conditional on H4, ordinal rank, cumulative mass and `in_set`. Membership requires a passing regional decision. The set includes the first SNP reaching coverage and all exact ties at that boundary. This tie rule is an implementation choice. |
+| `susie-sets.tsv` | Membership, achieved coverage and minimum absolute within-set correlation for each fitted SuSiE trait signal. These per-trait diagnostics can include traits without an eligible comparison. |
+| `options.tsv`, `runtime.tsv`, `inputs.tsv`, `traits.tsv` | Settings, runtime versions and the mapping from trait IDs to input snapshots and SHA-256 checksums. Snapshot names identify the inputs and are temporary. Retain the original data and manifests to repeat the analysis. |
+
+H4 must exceed `--h4` (default 0.8). A positive `--odds` also requires H4/H3 to exceed the chosen value. At zero H3 the ratio is undefined and may reflect numerical underflow. Requiring the ratio yields `UNRESOLVED` if H4 passed. H4/(H3+H4) is reported separately and is also undefined when both are zero. A regional or conditional probability outside [0,1], a nonfinite number or a sum differing from one by more than 10⁻⁸ prevents admission. The workflow does not renormalize invalid results.
+
+## Reproduce the software checks
+
+With Python 3, R and Java on the test machine, run from the repository root with the executable and JAR paths for your installation:
+
+```sh
+python docs/literature/coloc-signals/verify.py --java /path/to/java \
+  --jar /path/to/omicsmatic.jar --rscript /path/to/Rscript --out check.json
+```
+
+[The independent R script](coloc-signals/reference.R) generates three traits with 120 SNPs each and fits the original models directly. [The verifier](coloc-signals/verify.py) compares the JAR against these results by comparison, component IDs and SNP, including maxima, thresholds and credible-set membership. With susieR 0.14.2 we tested both [coloc 5.2.3](https://github.com/cran/coloc/tree/5.2.3) and [6.0.3](https://github.com/chr1swallace/coloc/tree/27776b1bb14e19d1542798ac7477fa378fc2fc0d). Each version provided 12 SuSiE signal pairs, three coefficient-based ABF comparisons and three P-value comparisons. In each run 90 regional probabilities and 2,160 conditional SNP probabilities agreed at the precision written. Cumulative sums agreed within 10⁻¹⁰. All validation inputs were synthetic.
