@@ -931,6 +931,14 @@ public final class JLinAlgCli {
             return FishQuantCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("vasometrics"))
             return VasometricsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("thorin"))
+            return ThorinCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("camel"))
+            return CamelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("spot-tracker"))
+            return SpotTrackerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("corneto"))
+            return CornetoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1892,6 +1900,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar adiposoft --help
               java -jar omicsmatic-<version>.jar fish-quant --help
               java -jar omicsmatic-<version>.jar vasometrics --help
+              java -jar omicsmatic-<version>.jar thorin --help
+              java -jar omicsmatic-<version>.jar camel --help
+              java -jar omicsmatic-<version>.jar spot-tracker --help
+              java -jar omicsmatic-<version>.jar corneto --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
