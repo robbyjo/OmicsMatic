@@ -1,6 +1,6 @@
 # Omics toolbox handover, 17 December 2026
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,133 uses across 3,799 paper–tool pairs and 985 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,144 uses across 3,802 paper–tool pairs and 986 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
 
 [Offline catalog search](omics-catalog.md) is included in the current JAR. Run `java -jar omicsmatic.jar omics-catalog search --tool PLINK --out plink` with your actual JAR name. Read `tools.tsv` for prerequisites and `observations.tsv` for the reported uses and version citations. The search does not run the analyses.
 
@@ -17,6 +17,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 For each command, run `java -jar omicsmatic.jar COMMAND --help` with your JAR path and the command name. Sitka inference needs the original library and Java 8. Adiposoft automatic segmentation needs the verified ImageJ and plugin files and a working display. You can process archived Sitka trees, measure reviewed Adiposoft labels, fit prepared FISH-quant candidates and measure VasoMetrics widths with Java alone.
 
 ## Implementation and publication
+
+The [boost-model guide](boost-model.md) covers XGBoost holdout classification, repeated balanced evaluation and Java consistency checks for classification reports. Use separate rows for tree-count tuning. Read the limitations on class counts and model versions before comparing papers.
 
 The [forest-model guide](forest-model.md) covers randomForest and caret fits, held-out predictions, comparison metrics and adjusted match probabilities. The P086 table differs from the one-sided binomial calculation in 13 rows. Check the analysis definition and the stated version before interpreting these results.
 
@@ -186,9 +188,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 820 labels, including 461 native Java and 359 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 45 missing labels and 22 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 821 labels, including 461 native Java and 360 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 45 missing labels and 22 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 814 of the 820 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 815 of the 821 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 

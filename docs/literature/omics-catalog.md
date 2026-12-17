@@ -84,3 +84,7 @@ Search for `--id glmmtmb`, `--id dharma` or `--id emmeans`. The [mixed-model gui
 ## Random forest models
 
 Search for `--id caret` or `--id randomforest`. P168 has two separate code citations that specify inner tuning for classification and regression. See the [forest-model guide](forest-model.md) for the validation design, numeric scope and P086 discrepancies.
+
+## XGBoost classification
+
+Search with `--id xgboost` for the P023 regression use, P083 classifier and P250 repeated ensemble. The [boost-model guide](boost-model.md) explains the two classifier versions, the separate training grid and the checks possible on published reports.
