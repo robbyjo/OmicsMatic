@@ -805,6 +805,16 @@ public final class JLinAlgCli {
             return SeriationCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("coco-conditional"))
             return CocoConditionalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("muon"))
+            return MuonCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("snp2cell"))
+            return Snp2cellCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pumice"))
+            return PumiceCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("incommon"))
+            return IncommonCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pyclone-vi"))
+            return PycloneViCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1703,6 +1713,11 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar mofa --help
               java -jar omicsmatic-<version>.jar seriation --help
               java -jar omicsmatic-<version>.jar coco-conditional --help
+              java -jar omicsmatic-<version>.jar muon --help
+              java -jar omicsmatic-<version>.jar snp2cell --help
+              java -jar omicsmatic-<version>.jar pumice --help
+              java -jar omicsmatic-<version>.jar incommon --help
+              java -jar omicsmatic-<version>.jar pyclone-vi --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
