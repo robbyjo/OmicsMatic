@@ -40,7 +40,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"review-cicero-fusion","review-fusionmap","review-fusioncatcher","review-jaffa","review-mapsplice"})
+    @ValueSource(strings={"review-cicero-fusion","review-fusionmap","review-fusioncatcher","review-mapsplice"})
     void existingFusionReports(String id) throws IOException {
         run(0,"--id",id,"--paper","R006");
         assertEquals(1,totals().get("skip_labels"));
@@ -85,6 +85,13 @@ class OmicsCatalogCliTest {
         String observations=read("observations.tsv");
         assertTrue(observations.lines().anyMatch(s->s.contains("R006\t") && s.contains("samblaster\t0.1.25\t")));
         assertTrue(observations.lines().anyMatch(s->s.contains("P180\t") && s.contains("samblaster\t\t")));
+    }
+
+    @Test void findJaffaReporting() throws IOException {
+        run(0,"--id","review-jaffa");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("jaffa report"));
+        assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains("R006\t") && s.contains("JAFFA\t1.09\t")));
     }
 
     @Test void findStainedGlassVisualization() throws IOException {

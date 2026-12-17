@@ -81,4 +81,4 @@ python -I -B docs/literature/fusion-reports/verify.py --source DIRECTORY --java 
 
 The [upstream examples](https://github.com/nch-igm/EnFusion/tree/82aeb7e95cbde33d0b60f525ed8a9287e492cc91/test_data/test) cover five report layouts. Arriba and CICERO have synthetic controls only. The [R comparison](fusion-reports/reference.R) uses anonymous projections and synthetic reports with pinned import, label, count, ranking and overlap calculations. The Java reader also consumes the five original files directly. Both paths yield 941 rows, 711 retained votes and 650 pairs. Of these, 23 have at least two callers and 14 have at least three. Synthetic controls across all seven layouts yield 44 rows, 23 retained votes and 10 pairs.
 
-The five open original callers remain pending. No runtime, patient-level prediction or study retraining is implied by report compatibility.
+[JAFFA report processing](jaffa.md) checks an existing final CSV or rebuilds it from prepared fields. The five open original callers remain pending. No runtime, patient-level prediction or study retraining is implied by report compatibility.

@@ -139,7 +139,9 @@ final class OmicsCatalogCli {
         String special = switch (t.get("tool_id")) {
             case "cibersort" -> "For original CIBERSORTx supply your own licensed local image and private "
                     + "CIBERSORTX_EMAIL and CIBERSORTX_TOKEN. Skip original execution if unavailable.";
-            case "review-cicero-fusion","review-fusionmap","review-fusioncatcher","review-jaffa","review-mapsplice" ->
+            case "review-jaffa" -> "Use jaffa report for JAFFA 1.09 final tables or jaffa audit for existing CSV files. "
+                    + "Skip original caller execution. See docs/literature/jaffa.md.";
+            case "review-cicero-fusion","review-fusionmap","review-fusioncatcher","review-mapsplice" ->
                     "Skip original caller execution. For existing reports use fusion-reports combine. "
                     + "Confirm the report layout and version in docs/literature/fusion-reports.md.";
             case "review-enfusion" -> "Use fusion-reports published for grouped lists, fusion-reports combine for "
