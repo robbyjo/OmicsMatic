@@ -60,3 +60,7 @@ Search with `--id proc`, `--id fmsb`, `--id cocor` or `--id boot`. P076 has sepa
 ## Study plot searches
 
 Search for `--id locuscompare`, `--id upsetr`, `--id complexupset` or `--id ggupset`. Compare R030 article credit with the linked code. For P073 distinguish the reported software version from the released figure script. See the [study plot guide](study-plot.md) for input examples and verification.
+
+## Flow plot searches
+
+Search for `--id ggalluvial`, `--id circlize` or `--id circos`. P073 has a versioned article mention and an independent source excerpt. P155 retains the printed version as reported. Read the [flow plot guide](flow-plots.md) for tested operations and limits.

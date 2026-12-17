@@ -74,11 +74,11 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",967,"paper_tool_pairs",3754,"observations",4080,
+        assertEquals(Map.of("papers",250,"labels",970,"paper_tool_pairs",3760,"observations",4087,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4081,read("observations.tsv").lines().count());
-        assertEquals(968,read("tools.tsv").lines().count());
+        assertEquals(4088,read("observations.tsv").lines().count());
+        assertEquals(971,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
         assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));
@@ -231,6 +231,21 @@ class OmicsCatalogCliTest {
         String records=read("observations.tsv");
         assertEquals(7,records.lines().count());
         for (String id:List.of("P013","P054","P085","R030")) assertTrue(records.contains(id));
+    }
+
+    @Test void separatesCircularPlotVersionAndCode() throws Exception {
+        run(0,"--id","circlize");
+        String records=read("observations.tsv");
+        assertEquals(5,records.lines().count());
+        assertTrue(records.contains("P155") && records.contains("4.4.36"));
+        assertTrue(records.contains("0.4.15") && records.contains("Figure5D.R#L89-L95"));
+    }
+
+    @Test void indexesAlluvialPlotStudies() throws Exception {
+        run(0,"--id","ggalluvial");
+        String records=read("observations.tsv");
+        assertEquals(3,records.lines().count());
+        assertTrue(records.contains("P086") && records.contains("P165") && records.contains("0.12.5"));
     }
 
     @Test void indexesReleasedBootstrapVersionAndBothUses() throws Exception {
