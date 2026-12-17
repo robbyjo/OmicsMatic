@@ -74,11 +74,11 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",986,"paper_tool_pairs",3802,"observations",4144,
+        assertEquals(Map.of("papers",250,"labels",988,"paper_tool_pairs",3804,"observations",4152,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4145,read("observations.tsv").lines().count());
-        assertEquals(987,read("tools.tsv").lines().count());
+        assertEquals(4153,read("observations.tsv").lines().count());
+        assertEquals(989,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
         assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));
@@ -292,6 +292,22 @@ class OmicsCatalogCliTest {
         String records=read("observations.tsv");
         assertEquals(2,records.lines().count());
         assertTrue(records.contains("0.1-10") && records.contains("multcompLetters"));
+    }
+
+    @Test void separatesBorutaImplementationsAndStudySettings() throws Exception {
+        run(0,"--id","boruta");
+        String first=read("observations.tsv");
+        assertEquals(6,first.lines().count());
+        assertTrue(first.contains("P168") && first.contains("9.0"));
+        assertTrue(first.contains("boruta_feature_selection.R#L11-L43"));
+    }
+
+    @Test void indexesPythonSelectionAndReleaseConfiguration() throws Exception {
+        run(0,"--id","borutapy");
+        String second=read("observations.tsv");
+        assertEquals(4,second.lines().count());
+        assertTrue(second.contains("P250") && second.contains("analysis.py#L205-L245"));
+        assertTrue(second.contains("publication_config.py#L34-L44"));
     }
 
     @Test void separatesClassifierEvidenceFromBoostRfe() throws Exception {

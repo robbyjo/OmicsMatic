@@ -88,3 +88,7 @@ Search for `--id caret` or `--id randomforest`. P168 has two separate code citat
 ## XGBoost classification
 
 Search with `--id xgboost` for the P023 regression use, P083 classifier and P250 repeated ensemble. The [boost-model guide](boost-model.md) explains the two classifier versions, the separate training grid and the checks possible on published reports.
+
+## Boruta feature selection
+
+Search with `--id boruta` for the P168 R wrapper and `--id borutapy` for the P250 repeated selection. See the [Boruta guide](boruta.md) for the different decision rules and setup.

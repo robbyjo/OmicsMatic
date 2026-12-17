@@ -1081,6 +1081,8 @@ public final class JLinAlgCli {
             return ForestModelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("boost-model"))
             return BoostModelCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("boruta"))
+            return BorutaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -2117,6 +2119,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar mixed-counts --help
               java -jar omicsmatic-<version>.jar forest-model --help
               java -jar omicsmatic-<version>.jar boost-model --help
+              java -jar omicsmatic-<version>.jar boruta --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
