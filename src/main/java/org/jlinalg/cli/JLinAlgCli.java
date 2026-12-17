@@ -947,6 +947,14 @@ public final class JLinAlgCli {
             return SignalsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("postcode"))
             return PostcodeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("snvstory"))
+            return SnvstoryCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("snp-polisher"))
+            return SnpPolisherCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("mucor"))
+            return MucorCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gland-roi"))
+            return GlandRoiCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1916,6 +1924,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar causal-fit --help
               java -jar omicsmatic-<version>.jar signals --help
               java -jar omicsmatic-<version>.jar postcode --help
+              java -jar omicsmatic-<version>.jar snvstory --help
+              java -jar omicsmatic-<version>.jar snp-polisher --help
+              java -jar omicsmatic-<version>.jar mucor --help
+              java -jar omicsmatic-<version>.jar gland-roi --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
