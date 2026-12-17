@@ -1,0 +1,50 @@
+# Search the 250-paper catalog offline
+
+Use `omics-catalog search` with the current JAR. The search has no external runtime, network, sign-in or license requirement beyond Java. It reports published uses and implementation status. It does not install tools, check the local environment or execute any study analyses.
+
+```sh
+java -jar omicsmatic.jar omics-catalog search --tool PLINK --out plink
+java -jar omicsmatic.jar omics-catalog search --paper R038 --id plink2 --edition 2.00a6LM --out editions
+java -jar omicsmatic.jar omics-catalog search --search "cross-population" --out matches
+java -jar omicsmatic.jar omics-catalog search --status missing --out missing
+```
+
+Substitute your JAR name and a fresh output directory. Omit filters to export the complete [December 15 edition](catalog-20261215/README.md). Use `--catalog DIRECTORY` to read a compatible local copy of all four [published tables](catalog-20261215) together. Each table's SHA-256 is recorded in the manifest. Use a trusted copy. Structural checks cannot establish authenticity.
+
+## Read warnings first
+
+**SKIP3** means the search lacks a required table. Restore the complete matching edition or use a current JAR. **FAIL2** means the options, destination, catalog format or relationships failed a check. Review the reported cause and retry with a new destination. A missing match produces empty result tables and a warning with exit 0. These statuses refer to the search.
+
+**Before running any analysis**, check `tools.tsv` for the source publication status, public source link and next step. A native or adapter entry applies to a specific documented operation. Other operations, releases or full pipelines may be unavailable. Install a required runtime only where permitted. Otherwise skip that analysis and continue independent work. Keep private runtime files, licenses and credentials outside public inputs and reports. Users supply their own CIBERSORTx and Gurobi licenses. The catalog does not request credentials.
+
+The `skip_labels` count includes missing, unreviewed, user-excluded and pending-publication labels in the current results. A label outside this group can still need a license, reference, software installation or further review. One label can describe several operations. Several labels can refer to one method. Inspect `WARNINGS.md` when present even after a successful search.
+
+## Find and interpret a record
+
+| Filter | Matching rule |
+| --- | --- |
+| `--paper` | Exact paper ID, DOI, DOI URL, PMID or PMCID |
+| `--tool` | Exact display name. A search for CICERO returns two IDs |
+| `--id` | Exact tool ID. Use `cicero` or `review-cicero-fusion` to select one |
+| `--search` | Phrase in a title, author list, paper ID, tool name, tool ID or use description |
+| `--status` | Project status such as `native-subset-validated`, `upstream-adapter-validated`, `missing` or `needs-project-review` |
+| `--edition` | Whole version field from either source, including punctuation and any extra text |
+
+Filters ignore case. A result must satisfy all supplied filters. The search keeps every matching observation in the original order. It checks paper and tool references, tool names, per-tool counts and supplementary observation keys before filtering. The original one-based data row excludes the header.
+
+- `summary.tsv` distinguishes papers, labels, unique paper–tool pairs and observations. For PLINK there are 61 observations in 60 papers.
+- `papers.tsv` gives bibliographic data for matching papers. Use `paper_id` to join it to observations.
+- `tools.tsv` counts papers and observations within the selection. Use `tool_id` to join it to observations.
+- `observations.tsv` gives the reported use, primary evidence and link, source row, supplementary version, evidence type and link, comparison and project status. A matching supplementary citation does not add a second observation.
+
+The version comparison uses literal text. A blank primary field stays blank. The literal word `unreported` stays visible. Of 120 supplementary citations, 57 supply a version where the primary field was blank, 58 agree exactly and five have different strings. A difference may reflect distinct procedures or reports. Check both sources before selecting a release. A free-text version field can contain several releases.
+
+## Check a package
+
+Run the [independent comparison](omics-catalog/verify.py) from the repository using Python 3.11 or newer with the standard library.
+
+```sh
+python docs/literature/omics-catalog/verify.py --jar omicsmatic.jar --out new-comparison.json
+```
+
+It checks every packaged TSV byte against the local edition, verifies the complete export including each citation and repeats targeted queries outside the source tree. The Java search itself does not require Python.

@@ -244,6 +244,13 @@ tasks.named('sourcesJar') {
     from(ibdseqDir) { into 'third-party/ibdseq' }
 }
 tasks.named('processResources') {
+    from('docs/literature/catalog-20261215') {
+        include 'papers.tsv', 'tool-uses.tsv', 'implementation-status.tsv', 'version-evidence.tsv'
+        into 'org/jlinalg/catalog-20261215'
+    }
+}
+
+tasks.named('processResources') {
     from(bundledIbdseq.flatMap { it.archiveFile }) { into 'org/jlinalg/omics/ibdseq' }
     from(ibdseqDir.file('NOTICE.txt')) { into 'META-INF/licenses/ibdseq-r1206' }
     from(ibdseqArchive) {

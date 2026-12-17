@@ -1,0 +1,187 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class OmicsCatalogCliTest {
+    @TempDir Path tmp;
+    private Path target;
+    private String run(int code, String... filters) throws IOException {
+        target = tmp.resolve("result");
+        var args = new ArrayList<>(List.of("search","--out",target.toString()));
+        args.addAll(List.of(filters));
+        var buf = new ByteArrayOutputStream();
+        try (var out = new PrintStream(buf,true,StandardCharsets.UTF_8)) {
+            assertEquals(code,OmicsCatalogCli.run(args.toArray(String[]::new),out,out),buf.toString());
+        }
+        return buf.toString(StandardCharsets.UTF_8);
+    }
+
+    private String read(String file) throws IOException {
+        return Files.readString(target.resolve(file));
+    }
+
+    private Map<String,Integer> totals() throws IOException {
+        var m = new HashMap<String,Integer>();
+        for (String line : read("summary.tsv").lines().skip(1).toList()) {
+            var fields = line.split("\t");
+            assertNull(m.put(fields[0],Integer.parseInt(fields[1])));
+        }
+        return m;
+    }
+
+    @Test void complete() throws IOException {
+        run(0);
+        assertEquals(Map.of("papers",250,"labels",958,"paper_tool_pairs",3731,"observations",4051,
+                "supplementary_citations",120,"different_versions",5,"skip_labels",81),totals());
+        assertEquals(251,read("papers.tsv").lines().count());
+        assertEquals(4052,read("observations.tsv").lines().count());
+        assertEquals(959,read("tools.tsv").lines().count());
+        assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
+        assertTrue(read("WARNINGS.md").contains("5 observations"));
+        assertTrue(read("WARNINGS.md").contains("81 unavailable"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"--id,plink,60,61","--tool,PLINK 2,33,34","--id,REGENIE,31,33",
+            "--status,excluded-by-user,42,45","--paper,R010,1,27","--paper,r038,1,39",
+            "--paper,PMC11549044,1,-1","--paper,https://doi.org/10.1038/s41588-024-01949-7,1,-1"})
+    void exact(String option,String value,int papers,int uses) throws IOException {
+        run(0,option,value);
+        assertEquals(papers,totals().get("papers"));
+        if (uses >= 0) assertEquals(uses,totals().get("observations"));
+        if (option.equals("--paper") && uses < 0) assertTrue(read("papers.tsv").contains("R005\t"));
+    }
+
+    @Test void bothEditionsStaySeparate() throws IOException {
+        run(0,"--paper","R010","--id","regenie");
+        assertEquals(1,totals().get("paper_tool_pairs"));
+        assertEquals(2,totals().get("observations"));
+        assertTrue(read("observations.tsv").contains("2823\tR010\tregenie\tREGENIE\t3.2.5"));
+        assertTrue(read("observations.tsv").contains("2838\tR010\tregenie\tREGENIE\t3.1.1"));
+        assertFalse(Files.exists(target.resolve("WARNINGS.md")));
+    }
+
+    @Test void evidenceBeforeFiltering() throws IOException {
+        run(0,"--paper","R038","--tool","PLINK 2","--edition","2.00a6LM");
+        assertEquals(2,totals().get("observations"));
+        assertEquals(1,totals().get("supplementary_citations"));
+        String t = read("observations.tsv");
+        assertTrue(t.contains("3313\tR038\tplink2\tPLINK 2\t\t"));
+        assertTrue(t.contains("\tsupplement-only\t"));
+        assertTrue(t.contains("3430\tR038\tplink2\tPLINK 2\t2.00a6LM\t"));
+    }
+
+    @Test void twoSourcesOneObservation() throws IOException {
+        run(0,"--paper","R046","--id","deseq2","--edition","1.38.0");
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("observations.tsv").contains("\tpdf-visual\t"));
+        assertTrue(read("observations.tsv").contains("\tsame\t"));
+    }
+
+    @Test void differentEditions() throws IOException {
+        String msg = run(0,"--paper","P040","--id","steinbock","--edition","0.16.4");
+        assertTrue(msg.contains("1 paper, 1 label, 1 paper-tool pair, 1 observation."));
+        assertTrue(msg.contains("1 observation has different version strings"));
+        assertEquals(1,totals().get("different_versions"));
+        assertTrue(read("observations.tsv").contains("\t0.16.3\t"));
+        assertTrue(read("observations.tsv").contains("\t0.16.4\t"));
+        assertTrue(read("WARNINGS.md").contains("both sources"));
+    }
+
+    @Test void sameName() throws IOException {
+        run(0,"--tool","CICERO");
+        assertEquals(2,totals().get("labels"));
+        assertTrue(read("WARNINGS.md").contains("cicero, review-cicero-fusion"));
+    }
+
+    @Test void disambiguate() throws IOException {
+        run(0,"--tool","CICERO","--id","review-cicero-fusion");
+        assertEquals(1,totals().get("labels"));
+        assertTrue(read("observations.tsv").contains("\tR006\t"));
+        assertFalse(read("WARNINGS.md").contains("Multiple IDs"));
+        assertTrue(read("WARNINGS.md").contains("unverified label in the public build"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"maxquant,MaxQuant integration","cibersort,CIBERSORTX_TOKEN","review-gurobi,GRB_LICENSE_FILE",
+            "cellranger,excluded","msfragger,Skip licensed","majiq,MAJIQ_LICENSE_FILE","bclconvert,institutional"})
+    void action(String id,String expected) throws IOException {
+        String console = run(0,"--id",id);
+        assertTrue(console.contains(expected));
+        assertTrue(read("tools.tsv").contains(expected));
+        assertTrue(console.contains("No study analyses ran"));
+    }
+
+    @Test void searchByTitle() throws IOException {
+        run(0,"--search","a cross-population compendium");
+        assertEquals(1,totals().get("papers"));
+        assertTrue(read("papers.tsv").contains("R040\t"));
+    }
+
+    @Test void noResult() throws IOException {
+        run(0,"--id","nonexistent-identifier");
+        assertEquals(0,totals().get("observations"));
+        assertTrue(read("WARNINGS.md").contains("No matches"));
+    }
+
+    @Test void missing() throws IOException {
+        assertTrue(run(3,"--catalog",tmp.toString()).contains("SKIP3"));
+        assertTrue(read("WARNINGS.md").contains("papers.tsv"));
+        assertFalse(Files.exists(target.resolve("observations.tsv")));
+    }
+
+    @Test void invalidOption() throws IOException {
+        assertTrue(run(2,"--paper"," ").contains("FAIL2"));
+        assertFalse(Files.exists(target));
+    }
+
+    @Test void noOverwrite() throws IOException {
+        Files.createDirectory(tmp.resolve("result"));
+        Files.writeString(tmp.resolve("result/keep"),"protected");
+        assertTrue(run(2).contains("FAIL2"));
+        assertEquals("protected",read("keep"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"count","duplicate","badHeader","wrongKey","badRow","duplicateVersion","badUtf8","valid"})
+    void local(String mode) throws IOException {
+        Path catalog = Files.createDirectory(tmp.resolve("tables"));
+        for (String name : List.of("papers","tool-uses","implementation-status","version-evidence")) {
+            String file = name + ".tsv";
+            try (var in = getClass().getResourceAsStream("/org/jlinalg/catalog-20261215/" + file)) {
+                assertNotNull(in);
+                Files.copy(in,catalog.resolve(file));
+            }
+        }
+        Path paper = catalog.resolve("papers.tsv"), tool = catalog.resolve("implementation-status.tsv");
+        Path versions = catalog.resolve("version-evidence.tsv");
+        switch (mode) {
+            case "count" -> Files.writeString(tool,Files.readString(tool).replace("\t60\t61\t","\t60\t62\t"));
+            case "duplicate" -> Files.writeString(paper,Files.readAllLines(paper).get(1)+"\n",StandardOpenOption.APPEND);
+            case "badHeader" -> Files.writeString(paper,"wrong\n");
+            case "wrongKey" -> Files.writeString(versions,Files.readString(versions).replaceFirst("R038","R010"));
+            case "badRow" -> Files.writeString(versions,Files.readString(versions).replaceFirst("3315","0"));
+            case "duplicateVersion" -> Files.writeString(versions,Files.readAllLines(versions).get(1)+"\n",
+                    StandardOpenOption.APPEND);
+            case "badUtf8" -> Files.write(paper,new byte[]{(byte)0xff},StandardOpenOption.APPEND);
+            default -> {
+                run(0,"--catalog",catalog.toString(),"--id","plink");
+                assertEquals(61,totals().get("observations"));
+                return;
+            }
+        }
+        assertTrue(run(2,"--catalog",catalog.toString()).contains("FAIL2"));
+        assertTrue(read("WARNINGS.md").contains("FAIL2"));
+        assertFalse(Files.exists(target.resolve("tools.tsv")));
+    }
+}

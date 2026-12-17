@@ -1,0 +1,302 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.stream.Stream;
+import org.apache.commons.csv.*;
+import static org.jlinalg.cli.VariantScoreAnalysis.output;
+
+/** Offline search of the paper, observation, implementation and supplementary version indexes. */
+final class OmicsCatalogCli {
+    private OmicsCatalogCli() {}
+    private static final String HELP = """
+            omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
+                [--search TEXT] [--status STATUS] [--edition VERSION] [--catalog DIRECTORY]
+              With no filters, export the whole bundled index. Combine filters to narrow results.
+              --paper accepts a paper ID, DOI, PMID or PMCID. --tool matches a display name.
+              --id selects an exact tool ID, including when display names are ambiguous.
+              --search finds a phrase in a title, author, tool name, ID or use description.
+              --status matches a project status such as missing or native-subset-validated.
+              --edition matches the whole primary or supplementary version field.
+              --catalog reads the four published TSV files from a local directory instead.
+              See tools.tsv for next steps and observations.tsv for separate version evidence.
+              No software installation, runtime detection or study analysis is performed.
+              SKIP3 missing catalog file. FAIL2 invalid catalog or option. See WARNINGS.md.
+            """;
+    private static final String BASE = "/org/jlinalg/catalog-20261215/";
+    private static final String PAPER = "paper_id first_publication_date journal title authors doi pmid pmcid article_url";
+    private static final String TOOL = "tool_id tool project_status papers observations source_publication public_source_url";
+    private static final String USE = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url";
+    private static final String VERSION = "paper_id tool_id tool observation_row version evidence_type source_url";
+    private static final Set<String> OPTIONS = Set.of("paper","tool","id","search","status","edition","catalog","out");
+
+    static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length == 0 || args[0].equals("help") || Arrays.asList(args).contains("--help")) {
+            out.print(HELP);
+            return 0;
+        }
+        try {
+            require(args[0].equals("search"),"Choose search");
+            var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),OPTIONS);
+            opts.keySet().forEach(k -> FollowupSupport.required(opts,k));
+            return VariantScoreAnalysis.execute("omics-catalog","search",opts,out,err,
+                    (dir,m,w) -> search(opts,dir,m,w,out));
+        } catch (IllegalArgumentException e) {
+            err.println("FAIL2. " + e.getMessage() + ". See omics-catalog --help.");
+            return 2;
+        }
+    }
+
+    private static void require(boolean ok, String message) {
+        if (!ok) throw new IllegalArgumentException(message);
+    }
+
+    private static List<CSVRecord> read(Path source, String file, String fields, Map<String,Object> m)
+            throws Exception {
+        byte[] bytes;
+        if (source == null) {
+            try (var in = OmicsCatalogCli.class.getResourceAsStream(BASE + file)) {
+                if (in == null) throw new VariantScoreAnalysis.Unavailable(
+                        "Missing packaged " + file + ". Use --catalog with the complete public index");
+                bytes = in.readAllBytes();
+            }
+        } else bytes = Files.readAllBytes(source.resolve(file));
+        m.put(file.replace('.','_') + "_sha256",HexFormat.of().formatHex(
+                MessageDigest.getInstance("SHA-256").digest(bytes)));
+        var format = CSVFormat.TDF.builder().setIgnoreSurroundingSpaces(false).setIgnoreEmptyLines(false)
+                .setHeader().setSkipHeaderRecord(true).get();
+        var decoder = StandardCharsets.UTF_8.newDecoder();
+        try (var csv = format.parse(new InputStreamReader(new ByteArrayInputStream(bytes),decoder))) {
+            require(csv.getHeaderNames().equals(List.of(fields.split(" "))),"Unexpected header in " + file);
+            var rows = csv.getRecords();
+            require(!rows.isEmpty(),"Empty table in " + file);
+            for (var r : rows) {
+                require(r.isConsistent(),"Wrong field count in " + file + " row " + r.getRecordNumber());
+                for (String k : List.of("paper_id","tool_id","tool"))
+                    if (r.isMapped(k)) require(!r.get(k).isBlank(),"Blank " + k + " in " + file);
+            }
+            return rows;
+        }
+    }
+
+    private static Map<String,CSVRecord> index(List<CSVRecord> rows, String key) {
+        var map = new LinkedHashMap<String,CSVRecord>();
+        var seen = new HashSet<String>();
+        for (var r : rows) {
+            String id = r.get(key);
+            require(seen.add(id.toLowerCase(Locale.ROOT)),"Duplicate " + key + " in catalog");
+            map.put(id,r);
+        }
+        return map;
+    }
+
+    private static final class Counts {
+        final Set<String> papers = new HashSet<>();
+        int uses;
+        void add(CSVRecord r) {
+            papers.add(r.get("paper_id"));
+            uses++;
+        }
+    }
+
+    private static Map<Integer,CSVRecord> validate(Map<String,CSVRecord> papers, Map<String,CSVRecord> tools,
+                                                   List<CSVRecord> uses, List<CSVRecord> versions) {
+        var counts = new HashMap<String,Counts>();
+        for (var u : uses) {
+            String id = u.get("tool_id");
+            require(papers.containsKey(u.get("paper_id")) && tools.containsKey(id)
+                    && tools.get(id).get("tool").equals(u.get("tool")),
+                    "Mismatched paper or tool in tool-uses.tsv row " + u.getRecordNumber());
+            counts.computeIfAbsent(id,k -> new Counts()).add(u);
+        }
+        for (var t : tools.values()) {
+            var count = counts.get(t.get("tool_id"));
+            require(count != null && count.uses == Integer.parseInt(t.get("observations"))
+                    && count.papers.size() == Integer.parseInt(t.get("papers")),
+                    "Check implementation counts for " + t.get("tool_id"));
+        }
+        var extra = new HashMap<Integer,CSVRecord>();
+        for (var v : versions) {
+            int i = Integer.parseInt(v.get("observation_row"));
+            require(i > 0 && i <= uses.size() && extra.put(i,v) == null,
+                    "Invalid or repeated observation_row in version-evidence.tsv");
+            for (String key : List.of("paper_id","tool_id","tool"))
+                require(v.get(key).equals(uses.get(i-1).get(key)),
+                        "Mismatched version evidence at observation_row " + i);
+            require(!v.get("version").isBlank() && !v.get("source_url").isBlank(),
+                    "Incomplete version evidence at observation_row " + i);
+        }
+        return extra;
+    }
+
+    private static String action(CSVRecord t) {
+        if ("pending publication".equals(t.get("source_publication")))
+            return "Skip in the public build. The implementation is pending publication.";
+        String special = switch (t.get("tool_id")) {
+            case "cibersort" -> "For original CIBERSORTx supply your own licensed local image and private "
+                    + "CIBERSORTX_EMAIL and CIBERSORTX_TOKEN. Skip original execution if unavailable.";
+            case "review-gurobi" -> "Skip Gurobi without your own licensed installation and private GRB_LICENSE_FILE. "
+                    + "Licensed execution remains unverified. Choose --solver scipy explicitly for the separate solver.";
+            case "review-liana-plus" -> "Choose the solver explicitly. LIANA+ validation does not verify Gurobi.";
+            case "maxquant","andromeda","maxdia" ->
+                    "Skip the licensed search. MaxQuant integration is pending. Use prepared measurements where supported.";
+            case "msfragger","fragpipe" ->
+                    "Skip licensed MSFragger execution. Use prepared protein measurements where supported.";
+            case "majiq" -> "Use a licensed installation and supply MAJIQ_LICENSE_FILE privately. Skip if unavailable.";
+            case "bclconvert" -> "Skip original execution without an eligible licensed runtime and institutional run data.";
+            case "louper" -> "Skip export until an eligible private installation and export check are available.";
+            case "scenicplus","gatk","fimo","finemap","impute","chimerax","aracne" ->
+                    "Check the exact release, license and eligibility. Use an authorized private runtime where required. "
+                    + "Skip that operation if unavailable.";
+            case "cytof_software","review-nis-elements-basic-research" ->
+                    "Skip acquisition without the required instrument and software. Offline analysis cannot verify acquisition.";
+            default -> "";
+        };
+        if (!special.isEmpty()) return special;
+        return switch (t.get("project_status")) {
+            case "missing" -> "Skip this analysis. No validated implementation is recorded.";
+            case "needs-project-review" -> "Skip until the reported operation and release have been checked.";
+            case "excluded-by-user" -> "Skip this excluded software.";
+            case "native-subset-validated" -> "Check the documented Java operation and its supported inputs.";
+            case "upstream-adapter-validated" -> "Check the adapter and required runtime. Install only where permitted. "
+                    + "Skip this analysis if the runtime is unavailable.";
+            case "validated-family-alias" -> "Check the shared implementation and its scope before use.";
+            case "external-annotation" -> "Check access and the reference edition before interpreting an annotation.";
+            case "general-runtime" -> "Check the environment required by the analysis.";
+            case "study-specific-workflow" -> "Review the study workflow and its prerequisites.";
+            case "existing-lookup","existing-export","existing-adapter" ->
+                    "Check the existing operation and confirm it covers this use.";
+            default -> throw new IllegalArgumentException("Unknown project status for " + t.get("tool_id"));
+        };
+    }
+
+    private static boolean select(Map<String,String> opts, CSVRecord p, CSVRecord u, CSVRecord t, CSVRecord v) {
+        String paper = opts.get("paper");
+        if (paper != null && Stream.of("paper_id","doi","pmid","pmcid").map(p::get)
+                .noneMatch(paper::equalsIgnoreCase)) return false;
+        if (!opts.getOrDefault("id",t.get("tool_id")).equalsIgnoreCase(t.get("tool_id"))
+                || !opts.getOrDefault("tool",t.get("tool")).equalsIgnoreCase(t.get("tool"))
+                || !opts.getOrDefault("status",t.get("project_status")).equalsIgnoreCase(t.get("project_status")))
+            return false;
+        String edition = opts.get("edition");
+        if (edition != null && !edition.equalsIgnoreCase(u.get("version"))
+                && (v == null || !edition.equalsIgnoreCase(v.get("version")))) return false;
+        String text = opts.get("search");
+        return text == null || Stream.of(p.get("title"),p.get("authors"),p.get("paper_id"),u.get("tool"),
+                u.get("tool_id"),u.get("use_summary")).anyMatch(s -> s.toLowerCase(Locale.ROOT).contains(text));
+    }
+
+    private static String count(int n, String noun) {
+        return n + " " + noun + (n == 1 ? "" : "s");
+    }
+
+    private static String evidence(CSVRecord v, String field) {
+        return v == null ? "" : v.get(field);
+    }
+
+    private static void search(Map<String,String> options, Path dir, Map<String,Object> m, List<String> warnings,
+                               PrintStream out) throws Exception {
+        Path source = options.containsKey("catalog") ? Path.of(options.get("catalog")) : null;
+        m.put("catalog",source == null ? "bundled-20261215" : "local");
+        var opts = new TreeMap<String,String>();
+        for (var e : options.entrySet()) {
+            if (e.getKey().equals("catalog") || e.getKey().equals("out")) continue;
+            String s = e.getValue().strip();
+            if (e.getKey().equals("paper")) {
+                s = s.replaceFirst("(?i)^(?:https?://(?:dx\\.)?doi\\.org/|doi:\\s*|pmid:\\s*)","");
+                require(!s.isBlank(),"Supply a paper identifier");
+            }
+            if (e.getKey().equals("search")) s = s.toLowerCase(Locale.ROOT);
+            opts.put(e.getKey(),s);
+        }
+        m.put("filters",opts);
+        var papers = index(read(source,"papers.tsv",PAPER,m),"paper_id");
+        var tools = index(read(source,"implementation-status.tsv",TOOL,m),"tool_id");
+        var uses = read(source,"tool-uses.tsv",USE,m);
+        var versions = validate(papers,tools,uses,read(source,"version-evidence.tsv",VERSION,m));
+        var counts = new HashMap<String,Counts>();
+        var found = new HashSet<String>();
+        int selected = 0, cited = 0, differences = 0;
+        String columns = "observation_row " + USE + " supplementary_version supplementary_type supplementary_url"
+                + " version_evidence project_status source_publication";
+        try (var f = output(dir,"observations.tsv",columns.split(" "))) {
+            for (int i = 1; i <= uses.size(); i++) {
+                var u = uses.get(i-1);
+                String tool = u.get("tool_id"), paper = u.get("paper_id");
+                var t = tools.get(tool);
+                var v = versions.get(i);
+                if (!select(opts,papers.get(paper),u,t,v)) continue;
+                found.add(paper);
+                counts.computeIfAbsent(tool,k -> new Counts()).add(u);
+                selected++;
+                String comparison = "no-supplement";
+                if (v != null) {
+                    cited++;
+                    if (u.get("version").isBlank()) comparison = "supplement-only";
+                    else if (u.get("version").equals(v.get("version"))) comparison = "same";
+                    else {
+                        comparison = "different";
+                        differences++;
+                    }
+                }
+                f.printRecord(i,paper,tool,u.get("tool"),u.get("version"),u.get("use_summary"),
+                        u.get("evidence_kind"),u.get("evidence_section"),u.get("source_url"),
+                        evidence(v,"version"),evidence(v,"evidence_type"),evidence(v,"source_url"),
+                        comparison,t.get("project_status"),t.get("source_publication"));
+            }
+        }
+        try (var f = output(dir,"papers.tsv",PAPER.split(" "))) {
+            for (String id : papers.keySet()) if (found.contains(id))
+                f.printRecord((Object[])papers.get(id).values());
+        }
+        int hold = 0, pairs = 0;
+        var identifiers = new TreeSet<String>();
+        try (var f = output(dir,"tools.tsv","tool_id","tool","project_status","matching_papers","matching_uses",
+                "source_publication","public_source_url","next_step")) {
+            for (var t : tools.values()) {
+                String id = t.get("tool_id");
+                var n = counts.get(id);
+                if (n == null) continue;
+                String state = t.get("project_status"), publication = t.get("source_publication");
+                String advice = action(t);
+                if (Set.of("missing","needs-project-review","excluded-by-user").contains(state)
+                        || publication.equals("pending publication")) hold++;
+                pairs += n.papers.size();
+                identifiers.add(id);
+                f.printRecord(id,t.get("tool"),state,n.papers.size(),n.uses,publication,
+                        t.get("public_source_url"),advice);
+                if (counts.size() <= 10)
+                    out.println(t.get("tool") + " [" + id + "]  " + state + "  " + advice);
+            }
+        }
+        if (selected == 0) warnings.add("No matches. Remove a filter or use --search for a partial name.");
+        if (opts.containsKey("tool") && identifiers.size() > 1)
+            warnings.add("Multiple IDs share this name. Narrow the search with --id. Matches include "
+                    + String.join(", ",identifiers) + ".");
+        if (differences > 0) warnings.add(differences + (differences == 1 ? " observation has" : " observations have")
+                + " different version strings. "
+                + "Check both sources in observations.tsv before choosing a version.");
+        if (hold > 0) warnings.add("Skip analyses for " + hold + " unavailable, excluded or unverified "
+                + (hold == 1 ? "label" : "labels") + " in the public build. See next_step in tools.tsv.");
+        if (counts.size() == 1 && hold > 0) warnings.add(action(tools.get(identifiers.first())));
+        var totals = new LinkedHashMap<String,Integer>();
+        totals.put("papers",found.size());
+        totals.put("labels",counts.size());
+        totals.put("paper_tool_pairs",pairs);
+        totals.put("observations",selected);
+        totals.put("supplementary_citations",cited);
+        totals.put("different_versions",differences);
+        totals.put("skip_labels",hold);
+        m.put("matched",totals);
+        try (var f = output(dir,"summary.tsv","metric","value")) {
+            for (var e : totals.entrySet()) f.printRecord(e.getKey(),e.getValue());
+        }
+        out.println(String.join(", ",count(found.size(),"paper"),count(counts.size(),"label"),
+                count(pairs,"paper-tool pair"),count(selected,"observation")) + ".");
+        out.println("Catalog search only. Check prerequisites in tools.tsv. No study analyses ran.");
+    }
+}

@@ -2,6 +2,8 @@
 
 The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,051 uses across 3,731 paper–tool pairs and 958 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
 
+[Offline catalog search](omics-catalog.md) is included in the current JAR. Run `java -jar omicsmatic.jar omics-catalog search --tool PLINK --out plink` with your actual JAR name. Read `tools.tsv` for prerequisites and `observations.tsv` for the reported uses and version citations. The search does not run the analyses.
+
 ## Check the exit status before using results
 
 | Terminal status | What to do |
