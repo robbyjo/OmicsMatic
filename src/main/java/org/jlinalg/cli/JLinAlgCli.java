@@ -1017,6 +1017,14 @@ public final class JLinAlgCli {
             return BloodEnsembleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("array-genotyping"))
             return ArrayGenotypingCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("direct-net"))
+            return DirectNetCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("stare"))
+            return StareCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("good-peaks"))
+            return GoodPeaksCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("nrsa"))
+            return NrsaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -2021,6 +2029,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar clone-tracking --help
               java -jar omicsmatic-<version>.jar blood-ensemble --help
               java -jar omicsmatic-<version>.jar array-genotyping --help
+              java -jar omicsmatic-<version>.jar direct-net --help
+              java -jar omicsmatic-<version>.jar stare --help
+              java -jar omicsmatic-<version>.jar good-peaks --help
+              java -jar omicsmatic-<version>.jar nrsa --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
