@@ -65,6 +65,23 @@ class OmicsCatalogCliTest {
         assertTrue(row.contains("1.16.0\tjats-reference\thttps://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/#CR92"));
     }
 
+    @Test void duplicateRemovalHasBothDirectCitations() throws IOException {
+        run(0,"--id","review-samblaster");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(2,totals().get("observations"));
+        assertTrue(read("tools.tsv").contains("samblaster remove"));
+        String observations=read("observations.tsv");
+        assertTrue(observations.lines().anyMatch(s->s.contains("R006\t") && s.contains("samblaster\t0.1.25\t")));
+        assertTrue(observations.lines().anyMatch(s->s.contains("P180\t") && s.contains("samblaster\t\t")));
+    }
+
+    @Test void filterByReportedSamblasterVersion() throws IOException {
+        run(0,"--id","review-samblaster","--edition","0.1.25");
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("observations.tsv").contains("R006\t"));
+        assertFalse(read("observations.tsv").contains("P180\t"));
+    }
+
     @Test void complete() throws IOException {
         run(0);
         int skipped = 0;
@@ -74,10 +91,10 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",988,"paper_tool_pairs",3804,"observations",4152,
+        assertEquals(Map.of("papers",250,"labels",988,"paper_tool_pairs",3805,"observations",4153,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4153,read("observations.tsv").lines().count());
+        assertEquals(4154,read("observations.tsv").lines().count());
         assertEquals(989,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
