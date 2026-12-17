@@ -1051,6 +1051,12 @@ public final class JLinAlgCli {
             return OmicsCatalogCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("wg-blimp"))
             return WgBlimpCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ls-gkm"))
+            return LsGkmCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("kipoi-veff2"))
+            return KipoiVeffCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("enformer"))
+            return EnformerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -2072,6 +2078,9 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar mitohpc --help
               java -jar omicsmatic-<version>.jar omics-catalog --help
               java -jar omicsmatic-<version>.jar wg-blimp --help
+              java -jar omicsmatic-<version>.jar ls-gkm --help
+              java -jar omicsmatic-<version>.jar kipoi-veff2 --help
+              java -jar omicsmatic-<version>.jar enformer --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help

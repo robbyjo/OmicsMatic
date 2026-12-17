@@ -18,6 +18,8 @@ For each command, run `java -jar omicsmatic.jar COMMAND --help` with your JAR pa
 
 ## Implementation and publication
 
+[LS-GKM](ls-gkm.md) evaluates supplied scores and fits small precomputed numerical matrices. All four P046 ROC areas match Extended Data Fig. 7d. [kipoi-veff2](kipoi-veff2.md) transforms supplied pairs and projects 919 channels onto six fixed axes in the P154 format. [Enformer](enformer.md) computes four-bin effects and checks thresholds. R040's workbook contains 19 absolute effects above 0.10 and two ties. The note reports 21. Keep the distinction at the reported precision. None of these operations runs a sequence model.
+
 [wg-blimp](wg-blimp.md) computes sample means and combines numerical region reports from human studies. R031 Tables S4 and S9 have 16,403 rows. The browser selection, the paper's Methods criteria and the evidence still missing for each report are recorded separately. Do not infer minimum site coverage from mean coverage.
 
 [AmpliconSuite](ampliconsuite.md) checks published R005 classes and supplied numerical profiles. Its 4,509 table rows cover a subset of the study. [MuTect](mutect.md) compares two interpretations of the legacy sensitivity calculation. Retain the observed difference between the published method and its spreadsheet.
@@ -162,9 +164,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 789 labels, including 436 native Java and 353 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 48 missing labels and 23 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 792 labels, including 439 native Java and 353 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 46 missing labels and 22 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 783 of the 789 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 786 of the 792 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -192,7 +194,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 48 missing and 23 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 46 missing and 22 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |
