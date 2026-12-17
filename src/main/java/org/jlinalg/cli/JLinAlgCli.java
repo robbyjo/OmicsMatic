@@ -915,6 +915,14 @@ public final class JLinAlgCli {
             return OpenCometCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("diana"))
             return DianaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("sfaira"))
+            return SfairaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("tissuetag"))
+            return TissueTagCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("duonovo"))
+            return DuoNovoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ngchm"))
+            return NgchmCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("study-stats"))
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
@@ -1868,6 +1876,10 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar microaligner --help
               java -jar omicsmatic-<version>.jar opencomet --help
               java -jar omicsmatic-<version>.jar diana --help
+              java -jar omicsmatic-<version>.jar sfaira --help
+              java -jar omicsmatic-<version>.jar tissuetag --help
+              java -jar omicsmatic-<version>.jar duonovo --help
+              java -jar omicsmatic-<version>.jar ngchm --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar qvalue --help
