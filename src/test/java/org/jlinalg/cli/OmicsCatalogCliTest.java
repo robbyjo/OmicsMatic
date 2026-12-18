@@ -87,6 +87,17 @@ class OmicsCatalogCliTest {
         assertTrue(observations.lines().anyMatch(s->s.contains("P180\t") && s.contains("samblaster\t\t")));
     }
 
+    @Test void findMummer() throws IOException {
+        run(0,"--id","review-mummer");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("mummer align"));
+        assertEquals(3,totals().get("observations"));
+        for (var item : Map.of("P102","4.0.0beta2","P248","4.0").entrySet()) {
+            assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains(item.getKey()+"\t")
+                    && s.contains("\t"+item.getValue()+"\t")));
+        }
+    }
+
     @Test void findSurvivor() throws IOException {
         run(0,"--id","review-survivor");
         assertEquals(0,totals().get("skip_labels"));

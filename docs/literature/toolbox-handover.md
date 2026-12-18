@@ -14,6 +14,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
+**[Plant assembly alignments](mummer.md)** compares P102 or P248 FASTA pairs using NUCmer. Report the release, profile and filter choice, and check orientation columns before using the coordinate tables.
+
 **[Structural variant merges](survivor.md)** compares ordered VCFs using SURVIVOR 1.0.3 or 1.0.6. Choose between the P102 article and script settings explicitly. P248 requires five prefiltered caller files.
 
 **[PacBio structural variants](pbsv.md)** runs the original pbsv discovery and calling steps on one indexed BAM. Choose the paper release and read type. Inspect the VCF filters, sample and warnings before interpretation.
