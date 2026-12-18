@@ -1600,6 +1600,8 @@ public final class JLinAlgCli {
             return DuplexPipeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("celloracle"))
             return CellOracleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("seqinr"))
+            return SeqinrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("svim-asm"))
             return SvimAsmCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("flexidot"))
@@ -2530,6 +2532,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar mouse-mapping --help
               java -jar omicsmatic-<version>.jar duplexpipe --help
               java -jar omicsmatic-<version>.jar celloracle --help
+              java -jar omicsmatic-<version>.jar seqinr --help
               java -jar omicsmatic-<version>.jar svim-asm --help
               java -jar omicsmatic-<version>.jar flexidot --help
               java -jar omicsmatic-<version>.jar crop-sv --help

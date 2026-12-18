@@ -182,6 +182,14 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("Upstream network inference is separate"));
     }
 
+    @Test void seqinrTranscriptSupport() throws IOException {
+        run(0,"--id","seqinr");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("seqinr analyze"));
+        assertTrue(read("observations.tsv").contains("P223"));
+        assertTrue(read("tools.tsv").contains("Historical versions unspecified"));
+    }
+
     @Test void pangenieReleases() throws IOException {
         run(0,"--id","review-pangenie");
         assertEquals(0,totals().get("skip_labels"));
