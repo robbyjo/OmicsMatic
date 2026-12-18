@@ -182,6 +182,14 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("Upstream network inference is separate"));
     }
 
+    @Test void wheatCalling() throws IOException {
+        run(0,"--id","lush-dnaseq");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("lush-dnaseq call"));
+        assertTrue(read("observations.tsv").contains("P171"));
+        assertTrue(read("tools.tsv").contains("Skip GTX joint genotyping"));
+    }
+
     @Test void shimaoTreeReview() throws IOException {
         run(0,"--id","mtphyl");
         assertEquals(0,totals().get("skip_labels"));

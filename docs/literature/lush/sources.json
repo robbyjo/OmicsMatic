@@ -1,0 +1,181 @@
+{
+  "paper": "P171",
+  "doi": "10.1038/s41588-026-02678-9",
+  "region": "1A:1-10000000",
+  "sources": [
+    {
+      "file": "authors.md",
+      "bytes": 7343,
+      "sha256": "27c384e2207b23911003eb9418532c6f5c497c2fb1986a5c86ccf4eade2316c5",
+      "url": "https://raw.githubusercontent.com/Lucio-Yang/Pan-genome/18a837162977d7a331a702c5990df1bd8f29edee/07.Population_quantative_genetic_analysis/01.SNP&InDel_genotyping/Readme.md"
+    },
+    {
+      "file": "article.xml",
+      "bytes": 292520,
+      "sha256": "ad6d94f456d0a4b229520ed979aaa529e76282e6f40d28d74fd3fc96be3c186f",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447107.1/PMC13447107.1.xml"
+    },
+    {
+      "file": "license",
+      "bytes": 1821,
+      "sha256": "0a9f3184bb566bc3998167fece4e06d501c582743c9ec0cd78603306d7d52bda",
+      "url": "https://raw.githubusercontent.com/Bgi-LUSH/LUSH-DNASeq-pipeline/d282df8b0d6207a1e268cf115216520fe9ab0c87/license"
+    },
+    {
+      "file": "version",
+      "bytes": 129,
+      "sha256": "32f81e1c80ff40bf80dc874acc9a173e6caa2658b82a3c381b87bdb46628787a",
+      "url": "https://raw.githubusercontent.com/Bgi-LUSH/LUSH-DNASeq-pipeline/d282df8b0d6207a1e268cf115216520fe9ab0c87/bin/version"
+    },
+    {
+      "file": "test_LUSH-HC.sh",
+      "bytes": 305,
+      "sha256": "37e6fa8bd9445ce67d515f37c802f3dfdadb8b7b2e040fdec1c2fd598027e184",
+      "url": "https://raw.githubusercontent.com/Bgi-LUSH/LUSH-DNASeq-pipeline/d282df8b0d6207a1e268cf115216520fe9ab0c87/test/test_LUSH-HC.sh"
+    },
+    {
+      "file": "test_LUSH-GenotypeGVCFs.sh",
+      "bytes": 222,
+      "sha256": "298b975d15ee689f89656ae514574d05ad80fb45f91a41277091c1cf7e8eb451",
+      "url": "https://raw.githubusercontent.com/Bgi-LUSH/LUSH-DNASeq-pipeline/d282df8b0d6207a1e268cf115216520fe9ab0c87/test/test_LUSH-GenotypeGVCFs.sh"
+    },
+    {
+      "file": "LUSH_pipeline.sh",
+      "bytes": 4851,
+      "sha256": "0ccd5c6e50faffe52e79d1096428f63dd11df4951ee4e9ec5087c6270c0ab570",
+      "url": "https://raw.githubusercontent.com/Bgi-LUSH/LUSH-DNASeq-pipeline/d282df8b0d6207a1e268cf115216520fe9ab0c87/LUSH_pipeline.sh"
+    },
+    {
+      "file": "README.md",
+      "bytes": 11786,
+      "sha256": "b850f3b55eb4329121bb15c500634fe9c8a3039ce52bff3b42d2e6c37a200a6e",
+      "url": "https://raw.githubusercontent.com/Bgi-LUSH/LUSH-DNASeq-pipeline/d282df8b0d6207a1e268cf115216520fe9ab0c87/README.md"
+    }
+  ],
+  "intervals": [
+    {
+      "url": "http://omicsplant.cn/TetraploidWheatPangenomeDBs/downloads/Genetic_Variant/Tetraploid_wheat.sample736.v1.1.SNP.vcf.gz",
+      "filename": "P171-1A.vcf.gz",
+      "range_bytes": 4505461,
+      "prefix_sha256": "2071aaf611360a5a3829861348b205624d8843eef991f17a5a898257afd46f3b",
+      "first_excluded": 10005974,
+      "records": 30564,
+      "uncompressed_sha256": "988c2a0b986466ea0f25870773ffaaac27ebcd0e27babdaebd83766fd55d0602"
+    },
+    {
+      "url": "http://omicsplant.cn/TetraploidWheatPangenomeDBs/downloads/Genetic_Variant/Tetraploid_wheat.sample736.v1.1.InDel.vcf.gz",
+      "range_bytes": 4194304,
+      "prefix_sha256": "2e6353b17f9e5e3eaddf0ccbc9245fcecd67907185fd20b58c6c60c4e62ff488",
+      "first_excluded": 10006258,
+      "records": 2985,
+      "uncompressed_sha256": "4e04e0159c823eec2d31dbdd66d7c024b15838b54bae3bd39044af0974ca6f2b",
+      "filename": "P171-indel-1A.vcf.gz"
+    }
+  ],
+  "upstream": {
+    "commit": "d282df8b0d6207a1e268cf115216520fe9ab0c87",
+    "base": "https://raw.githubusercontent.com/Bgi-LUSH/LUSH-DNASeq-pipeline/d282df8b0d6207a1e268cf115216520fe9ab0c87/",
+    "files": {
+      "bin/LUSH_toolkit-GenotypeGVCFs/libread_bam.so": {
+        "sha256": "7d20b33bd4a2d4f9a6f489ff8bccc72dc25a977cb57881dc3f26a87d9074ca73",
+        "bytes": 3764000
+      },
+      "bin/LUSH_toolkit-GenotypeGVCFs/lush_genotypegvcfs": {
+        "sha256": "6b2c8e813404f7c4bf9d0ccef1b8f1eced07b59f190b41609025a8964d51bac7",
+        "bytes": 3746104
+      },
+      "bin/LUSH_toolkit-HC/libIOStream.so": {
+        "sha256": "99bff47e2cc8bb4c81821db89028752c3482dc90134dba6ad8dde4c6cac17bb0",
+        "bytes": 372656
+      },
+      "bin/LUSH_toolkit-HC/libassemble.so": {
+        "sha256": "70740dd2561e1b499080eb8c2536cdb9f8248f8084823b18526c2a24931e154f",
+        "bytes": 463808
+      },
+      "bin/LUSH_toolkit-HC/libbase.so": {
+        "sha256": "5edc6433d596720719226ea64d317b575386763595716949990ccfa16893b5de",
+        "bytes": 26600
+      },
+      "bin/LUSH_toolkit-HC/libboost_program_options.so.1.69.0": {
+        "sha256": "cb7743a99324cb1b85cad7d4ccae96cc063089eae27720d37d778bf2942f1b70",
+        "bytes": 489072
+      },
+      "bin/LUSH_toolkit-HC/libdeflate.so.0": {
+        "sha256": "cffed009df46392f2ef4fe8c19ec3c3c1c3f28b60f249b0147543bd95abba693",
+        "bytes": 447336
+      },
+      "bin/LUSH_toolkit-HC/libgenotype.so": {
+        "sha256": "dd788e1528b82551e0536290d4852a1d521c336941456fd0f6388b6f387f9741",
+        "bytes": 1455912
+      },
+      "bin/LUSH_toolkit-HC/libhaplotypecaller.so": {
+        "sha256": "dd27848fa23f318125641a9a9f1ef9f7e7b6a7595dc813ed074037f979983af8",
+        "bytes": 784920
+      },
+      "bin/LUSH_toolkit-HC/libhts.so.3": {
+        "sha256": "29521232e1b8da87ef2f3ddbd5340731477706ae532162f5fa57867d2b8ccb86",
+        "bytes": 6511952
+      },
+      "bin/LUSH_toolkit-HC/liblogger.so": {
+        "sha256": "d204b756b6a9e4a6d318caf6ca4455089d72f7507cc48926e76cd9010c424944",
+        "bytes": 405352
+      },
+      "bin/LUSH_toolkit-HC/libpairhmm.so": {
+        "sha256": "a2e279cf771724d2629e2bdb4ffc0dda2f90cba1b16771a0d272d886cf8beaf3",
+        "bytes": 438520
+      },
+      "bin/LUSH_toolkit-HC/libregion.so": {
+        "sha256": "a006064856c97e1ffe5d5c2f5738483369a82ae2b5f6ed2da0aa7a029f40ff0a",
+        "bytes": 541528
+      },
+      "bin/LUSH_toolkit-HC/libutils.so": {
+        "sha256": "2e814e5046ab5ce1258ac138656812456f67a83e7b11e2381c6c0e9c069f14a6",
+        "bytes": 500248
+      },
+      "bin/LUSH_toolkit-HC/libwriter.so": {
+        "sha256": "a5596b56d0e0e3c93327e4d13b4353ba2a6ec56e70007176108d27add86a761f",
+        "bytes": 389000
+      },
+      "bin/LUSH_toolkit-HC/lush_hc": {
+        "sha256": "f7813d9c59396d774062a8f58030290cccce4a2a05203f80add19d52592ef012",
+        "bytes": 527848
+      },
+      "bin/version": {
+        "sha256": "32f81e1c80ff40bf80dc874acc9a173e6caa2658b82a3c381b87bdb46628787a",
+        "bytes": 129
+      },
+      "example_data/NA12878.g.vcf.gz": {
+        "sha256": "e0734519d2b6dcca6da07143e143c759392119e174c7e16a69e32fd3200b1792",
+        "bytes": 5040
+      },
+      "example_data/NA12878.g.vcf.gz.tbi": {
+        "sha256": "a820ba7870d2815c46fcdbdbde6ff1578c8135fd751ec5328825f264ce32d67d",
+        "bytes": 129
+      },
+      "example_data/NA12878.sort.dup.bam": {
+        "sha256": "9903025ece1e3244a6203d17ff17687f85fe246ee4d931ec692d11ff76f34fd5",
+        "bytes": 20753906
+      },
+      "example_data/NA12878.sort.dup.bam.bai": {
+        "sha256": "9638e5fa32e7dfa6560c0a6d313661d43404ca3483ab442d912dd7d54bc1ab51",
+        "bytes": 184
+      },
+      "example_data/ref/chrM.dict": {
+        "sha256": "a7ddf5c189c0bcb5bdd5ca5ebc0b81162861876b6f73a78763f5b5d5e1f5b667",
+        "bytes": 167
+      },
+      "example_data/ref/chrM.fa": {
+        "sha256": "3dad7de5894800cfbc8b9b2ffe2c7db3d1aadcf88b7734f8d9fe0823e8189e2e",
+        "bytes": 16852
+      },
+      "example_data/ref/chrM.fa.fai": {
+        "sha256": "419e5e20a85fe2d67c8eadf4f230b40cf7f9fe12b91b50a6fcf8b3a35d303a9f",
+        "bytes": 19
+      },
+      "license": {
+        "sha256": "0a9f3184bb566bc3998167fece4e06d501c582743c9ec0cd78603306d7d52bda",
+        "bytes": 1821
+      }
+    }
+  }
+}
