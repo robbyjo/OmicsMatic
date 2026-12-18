@@ -188,6 +188,9 @@ final class OmicsCatalogCli {
             case "review-mapsplice" -> "Use mapsplice annotate for existing human junctions and mapsplice audit "
                     +"for annotated reports. Compare with fusion-reports combine. "
                     +"Skip original mapping and discovery. See mapsplice.md.";
+            case "chip-zwart" -> "Use chip-zwart run for paired hg38 FASTQs with matched input. "
+                    +"Use chip-zwart qc for raw-call FRiP and chip-zwart peaks for released narrowPeak files. "
+                    +"Check versions, UMI names and P020 q-value differences. See chip-zwart.md.";
             case "hyphy" -> "Use hyphy busted for one P017 all-branch codon fit or hyphy summarize for saved JSON. "
                     +"Use hyphy screen on the family table. Compare both dN/dS criteria at full precision. "
                     +"Check protein versus nucleotide tree provenance. See hyphy.md.";

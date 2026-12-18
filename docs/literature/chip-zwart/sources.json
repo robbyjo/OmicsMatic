@@ -1,0 +1,119 @@
+{
+  "paper_id": "P020",
+  "doi": "10.1038/s41586-025-09869-0",
+  "methods": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/",
+  "study": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE260484",
+  "workflow": {
+    "version": "0.1.2",
+    "commit": "381b294ae510425e4b540062f10d84c3f80a28e7",
+    "archive": "https://codeload.github.com/sebastian-gregoricchio/ChIP_Zwart/tar.gz/381b294ae510425e4b540062f10d84c3f80a28e7",
+    "sha256": "42b542b9ea607d88b8be66a66c5057655abb75940736de5d96f708ce73ea2276",
+    "files": {
+      "workflow/DNAmapping.snakefile": "d4e1a05b50e3213ca2b75b4f069451a0f3b6091fe295fb68384f37547e10642f",
+      "workflow/peakcalling.snakefile": "77baa4b804ccd30ec30916feac3e77511e5163bf6af0b349afcf36d47c62a72f",
+      "config/configfile_DNAmapping.yaml": "cb7de9a1354d968c7b05b6ce3c0e76360e2fddbe993bef5eaa245445d2772b7e",
+      "config/configfile_peakCalling.yaml": "8a24e12335d41f31ceb69616041b19aaa8fbf39aa0000d8c6398a6c8b95ecc66",
+      "workflow/envs/chip_zwart_condaEnv_stable.yaml": "9f922e6959a4e5366da81df72a047062353c49982ed7a04b6cf27b70b7c9c6a0",
+      "linux-64.lock": "dc4ad00550ed822a0feb60c3dbbbb63d924e3d8256b038658643e7ca5e490448"
+    }
+  },
+  "references": [
+    {
+      "name": "GSE260484_RAW.tar",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE260nnn/GSE260484/suppl/GSE260484_RAW.tar",
+      "version": "GSE260484",
+      "sha256": "a13378db59f07124f527e55adbfca5b2a4dcef155c0623d6184c91946f959d8d",
+      "bytes": 57344000
+    },
+    {
+      "name": "GSE260484_family.soft.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE260nnn/GSE260484/soft/GSE260484_family.soft.gz",
+      "version": "GSE260484",
+      "sha256": "653340cf60f3d2d64c8e49e29d210d10f73f152795e0e6aea854ec87d8ac7688",
+      "bytes": 7676
+    },
+    {
+      "name": "filelist.txt",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE260nnn/GSE260484/suppl/filelist.txt",
+      "version": "GSE260484",
+      "sha256": "ad48398c78e85ff7c43f4c2bbde7548a60483544f1fc31cf73949c581c767235",
+      "bytes": 6911
+    },
+    {
+      "name": "ena.tsv",
+      "source": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1081870&result=read_run&fields=run_accession,experiment_accession,sample_accession,sample_title,experiment_title,library_layout,read_count,base_count,fastq_ftp,fastq_bytes,fastq_md5&format=tsv&limit=0",
+      "version": "PRJNA1081870",
+      "sha256": "38965f35de683b2476339f89b6e36a7a1e28101d2b8da83b5cebbc896617520a",
+      "bytes": 29283,
+      "md5": "3c5d388b9e74c65da046f6c0cc86baec",
+      "different_row_order_sha256": "1278e51378e1c83e066bbd1f4acd86cc9bb790781fde4c89b56876d97fe21f2e",
+      "same_rows_verified": true
+    },
+    {
+      "name": "hg38-blacklist.v2.bed.gz",
+      "source": "https://raw.githubusercontent.com/Boyle-Lab/Blacklist/d0527cdea356bf57d30535b48783804ca8d21031/lists/hg38-blacklist.v2.bed.gz",
+      "version": "d0527cdea356bf57d30535b48783804ca8d21031",
+      "sha256": "c92e763af17271446194991e71917ac220593a5a3d40a06667be24178ef08cf2",
+      "bytes": 5867
+    },
+    {
+      "name": "Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz",
+      "source": "https://ftp.ensembl.org/pub/release-112/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz",
+      "version": "Ensembl-112",
+      "bytes": 881964081,
+      "bsd_sum": 22450,
+      "sha256": "d8c3af0094a7bba6125763bad779ec18a81483c739c6ed122094bdf86c187b92",
+      "md5": "1c8c1d3ebfa7e615cd9ac2cf00853423"
+    },
+    {
+      "name": "SRR28152542_1.fastq.gz",
+      "source": "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR281/042/SRR28152542/SRR28152542_1.fastq.gz",
+      "version": "SRR28152542",
+      "md5": "8bfcda0be21293761392bf3378806221",
+      "bytes": 819758080,
+      "read_pairs": 23253292,
+      "https": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR281/042/SRR28152542/SRR28152542_1.fastq.gz"
+    },
+    {
+      "name": "SRR28152542_2.fastq.gz",
+      "source": "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR281/042/SRR28152542/SRR28152542_2.fastq.gz",
+      "version": "SRR28152542",
+      "md5": "493127f15c5ae20561c57efddcdf28a7",
+      "bytes": 834698063,
+      "read_pairs": 23253292,
+      "https": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR281/042/SRR28152542/SRR28152542_2.fastq.gz"
+    },
+    {
+      "name": "SRR28152562_1.fastq.gz",
+      "source": "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR281/062/SRR28152562/SRR28152562_1.fastq.gz",
+      "version": "SRR28152562",
+      "md5": "10eb89b66ec2afc4bf917e2c73b33494",
+      "bytes": 445798728,
+      "read_pairs": 15435299,
+      "https": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR281/062/SRR28152562/SRR28152562_1.fastq.gz"
+    },
+    {
+      "name": "SRR28152562_2.fastq.gz",
+      "source": "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR281/062/SRR28152562/SRR28152562_2.fastq.gz",
+      "version": "SRR28152562",
+      "md5": "025754b2a4ee102310ee3bd437bc0068",
+      "bytes": 523422303,
+      "read_pairs": 15435299,
+      "https": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR281/062/SRR28152562/SRR28152562_2.fastq.gz"
+    }
+  ],
+  "prefix_test": {
+    "target": [
+      "GSM8118205",
+      "SRR28152562",
+      "TMX c-JUN Rep3"
+    ],
+    "matched_input": [
+      "GSM8118225",
+      "SRR28152542",
+      "TMX_INPUT"
+    ],
+    "read_pairs_per_run": 1000000,
+    "umi": "Assume terminal nine bases after last colon in ENA second token are the UMI."
+  }
+}

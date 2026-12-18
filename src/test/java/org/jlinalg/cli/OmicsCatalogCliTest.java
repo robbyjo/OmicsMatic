@@ -39,6 +39,14 @@ class OmicsCatalogCliTest {
         return m;
     }
 
+    @Test void chipZwartScope() throws IOException {
+        run(0,"--id","chip-zwart","--paper","P020","--edition","0.1.2");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        for (String s:List.of("chip-zwart run","chip-zwart qc","chip-zwart peaks","UMI"))
+            assertTrue(read("tools.tsv").contains(s));
+    }
+
     @Test void hyPhyScope() throws IOException {
         run(0,"--id","hyphy","--paper","P017","--edition","2.5.14");
         assertEquals(0,totals().get("skip_labels"));
