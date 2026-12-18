@@ -166,6 +166,14 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains("\t"+version+"\t"));
     }
 
+    @Test void duplexPipeWorkflow() throws IOException {
+        run(0,"--id","duplexpipe");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("duplexpipe run"));
+        assertTrue(read("observations.tsv").contains("P036"));
+        assertTrue(read("tools.tsv").contains("VEP annotation is separate"));
+    }
+
     @Test void pangenieReleases() throws IOException {
         run(0,"--id","review-pangenie");
         assertEquals(0,totals().get("skip_labels"));
