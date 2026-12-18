@@ -188,6 +188,9 @@ final class OmicsCatalogCli {
             case "review-mapsplice" -> "Use mapsplice annotate for existing human junctions and mapsplice audit "
                     +"for annotated reports. Compare with fusion-reports combine. "
                     +"Skip original mapping and discovery. See mapsplice.md.";
+            case "hyphy" -> "Use hyphy busted for one P017 all-branch codon fit or hyphy summarize for saved JSON. "
+                    +"Use hyphy screen on the family table. Compare both dN/dS criteria at full precision. "
+                    +"Check protein versus nucleotide tree provenance. See hyphy.md.";
             case "ete3" -> "Use ete3 build for P017 Clustal Omega alignment and optional paired coding DNA. "
                     +"ETE writes a placeholder. Choose separate FastTree protein (README) or codon (Methods) inference. "
                     +"Use ete3 project for Java codon projection. See ete3.md.";
