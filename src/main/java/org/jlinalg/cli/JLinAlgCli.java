@@ -1600,6 +1600,8 @@ public final class JLinAlgCli {
             return DuplexPipeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("celloracle"))
             return CellOracleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("archaeal-rna"))
+            return ArchaealRnaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("chip-zwart"))
             return ChipZwartCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("hyphy"))
@@ -2562,6 +2564,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar mouse-mapping --help
               java -jar omicsmatic-<version>.jar duplexpipe --help
               java -jar omicsmatic-<version>.jar celloracle --help
+              java -jar omicsmatic-<version>.jar archaeal-rna --help
               java -jar omicsmatic-<version>.jar chip-zwart --help
               java -jar omicsmatic-<version>.jar hyphy --help
               java -jar omicsmatic-<version>.jar ete3 --help

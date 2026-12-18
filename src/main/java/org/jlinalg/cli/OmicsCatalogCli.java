@@ -188,6 +188,9 @@ final class OmicsCatalogCli {
             case "review-mapsplice" -> "Use mapsplice annotate for existing human junctions and mapsplice audit "
                     +"for annotated reports. Compare with fusion-reports combine. "
                     +"Skip original mapping and discovery. See mapsplice.md.";
+            case "barrnap", "trnascan-se" -> "Use archaeal-rna run for a single archaeal assembly or "
+                    +"archaeal-rna count with caller tables. Verify archaeal models, partial hits and pseudo calls. "
+                    +"RNA counts alone do not establish MAG quality. See archaeal-rna.md.";
             case "chip-zwart" -> "Use chip-zwart run for paired hg38 FASTQs with matched input. "
                     +"Use chip-zwart qc for raw-call FRiP and chip-zwart peaks for released narrowPeak files. "
                     +"Check versions, UMI names and P020 q-value differences. See chip-zwart.md.";

@@ -102,6 +102,8 @@ The [mixed-model guide](mixed-counts.md) covers count and proportion responses w
 
 [Fusion reports](fusion-reports.md) reads existing outputs from seven R006 callers. Java matched the EnFusion reference on five public reports and synthetic controls for all seven layouts. The workbook has 49 displayed groups across 80 physical caller lists. Grouping follows the five merged columns. All 49 groups reach three callers. These data do not establish participant counts or final retention. Raw execution of CICERO, FusionMap, FusionCatcher, JAFFA and MapSplice remains unverified.
 
+**[Archaeal RNA counts](archaeal-rna.md) use barrnap 0.9 and tRNAscan-SE 2.0.9.** For P054 compare distinct type labels, undetermined calls and amino-acid coverage separately. Check the published genome status independently.
+
 **[ChIP_Zwart](chip-zwart.md) processes paired hg38 reads and checks peak calls in Java.** P020 reports different tool versions from the released environment. Inspect the UMI convention, matched input and both q-value thresholds before interpreting results.
 
 **[HyPhy](hyphy.md) fits one all-branch BUSTED model and checks P017 family dN/dS values.** Use full precision. The article and released workflow differ on tree construction and how to handle equality at 0.5. See both indicators before interpreting any results.
@@ -276,9 +278,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 866 labels, including 479 native Java and 387 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 23 missing labels and 10 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 868 labels, including 479 native Java and 389 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 21 missing labels and 10 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 860 of the 866 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 862 of the 868 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -306,11 +308,13 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 45 missing and 19 awaiting review. Methods review identified the operations below. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 21 missing labels and 10 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The first two entries below would extend coverage of P054. The other two have narrower Java implementations. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |
+| CheckM2 | 1 | Compare reported completeness and contamination against independently scored P054 assemblies. Keep assembly differences visible. |
+| Bakta | 1 | Compare bacterial annotation counts for P054 using database 5.0. Keep these separate from the [archaeal RNA callers](archaeal-rna.md). |
 | RAPIDS and cuML | 1 each | [OpenCL searches](gpu-atlas.md) matched the mapping and cosine graph checks. UMAP and Leiden used CPU. Testing original RAPIDS requires a separate compatible runtime. [R020](https://pmc.ncbi.nlm.nih.gov/articles/PMC11578878/) |
-| Flagger | 1 | Qualify coverage-based assembly classification on P235 human assembly inputs. [P235](https://pubmed.ncbi.nlm.nih.gov/38991590/) |
+| Flagger | 1 | Extend [histogram fitting](flagger.md) to coverage-based assembly classification on P235 human assembly inputs. [P235](https://pubmed.ncbi.nlm.nih.gov/38991590/) |
 
 **Licensed analyses skipped.** The pending labels reported by multiple papers are MaxQuant (4), MSFragger (3) and Andromeda (2). The two Andromeda papers also used MaxQuant. Protein-table analysis does not establish search-engine execution. Keep these searches and BCL Convert skipped without a permitted runtime and eligible inputs. Cell Ranger was excluded by request. CIBERSORTx users supply their own license and private runtime configuration. Preserve the original tool and edition in the catalog when a run is skipped. Inspect the command’s warning file for the required installation, input or reference.

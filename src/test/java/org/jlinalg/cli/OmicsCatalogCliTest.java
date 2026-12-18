@@ -39,6 +39,18 @@ class OmicsCatalogCliTest {
         return m;
     }
 
+    @Test void barrnapCounts() throws IOException { archaealCounts("barrnap","0.9"); }
+
+    @Test void trnaCounts() throws IOException { archaealCounts("trnascan-se","2.0.9"); }
+
+    private void archaealCounts(String id,String version) throws IOException {
+        run(0,"--id",id,"--paper","P054","--edition",version);
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        for (String s:List.of("archaeal-rna run","archaeal-rna count","MAG quality"))
+            assertTrue(read("tools.tsv").contains(s));
+    }
+
     @Test void chipZwartScope() throws IOException {
         run(0,"--id","chip-zwart","--paper","P020","--edition","0.1.2");
         assertEquals(0,totals().get("skip_labels"));
