@@ -188,9 +188,9 @@ final class OmicsCatalogCli {
             case "review-mapsplice" -> "Use mapsplice annotate for existing human junctions and mapsplice audit "
                     +"for annotated reports. Compare with fusion-reports combine. "
                     +"Skip original mapping and discovery. See mapsplice.md.";
-            case "review-fusionmap" ->
-                    "Skip original caller execution. For existing reports use fusion-reports combine. "
-                    + "Confirm the report layout and version in docs/literature/fusion-reports.md.";
+            case "review-fusionmap" -> "Use fusionmap filter for existing human reports and fusionmap aggregate "
+                    +"for verified fuzzy groups. Compare compatible reports with fusion-reports combine. "
+                    +"Skip original caller execution. Mono identifies the runtime only. See fusionmap.md.";
             case "review-enfusion" -> "Use fusion-reports published for grouped lists, fusion-reports combine for "
                     + "single-sample caller reports, or study-stats enfusion for exact ordered breakpoint review.";
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "

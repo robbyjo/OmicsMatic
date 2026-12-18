@@ -39,12 +39,13 @@ class OmicsCatalogCliTest {
         return m;
     }
 
-    @ParameterizedTest
-    @ValueSource(strings={"review-fusionmap"})
-    void existingFusionReports(String id) throws IOException {
-        run(0,"--id",id,"--paper","R006");
-        assertEquals(1,totals().get("skip_labels"));
-        assertTrue(read("WARNINGS.md").contains("Skip original caller execution"));
+    @Test void fusionMapVersionUnspecified() throws IOException {
+        run(0,"--id","review-fusionmap","--paper","R006");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("tools.tsv").contains("fusionmap filter"));
+        assertTrue(read("tools.tsv").contains("Skip original caller execution"));
+        assertTrue(read("tools.tsv").contains("Mono identifies the runtime only"));
         assertTrue(read("tools.tsv").contains("fusion-reports combine"));
     }
 
