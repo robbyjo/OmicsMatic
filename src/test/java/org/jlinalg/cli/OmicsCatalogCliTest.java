@@ -40,7 +40,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"review-fusionmap","review-mapsplice"})
+    @ValueSource(strings={"review-fusionmap"})
     void existingFusionReports(String id) throws IOException {
         run(0,"--id",id,"--paper","R006");
         assertEquals(1,totals().get("skip_labels"));
@@ -54,6 +54,15 @@ class OmicsCatalogCliTest {
         assertEquals(1,totals().get("observations"));
         assertTrue(read("tools.tsv").contains("fusioncatcher merge"));
         assertTrue(read("tools.tsv").contains("Skip raw discovery"));
+        assertTrue(read("tools.tsv").contains("fusion-reports combine"));
+    }
+
+    @Test void mapSpliceRelease() throws IOException {
+        run(0,"--id","review-mapsplice","--paper","R006","--edition","2.2.1");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("tools.tsv").contains("mapsplice annotate"));
+        assertTrue(read("tools.tsv").contains("Skip original mapping"));
         assertTrue(read("tools.tsv").contains("fusion-reports combine"));
     }
 

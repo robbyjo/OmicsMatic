@@ -185,7 +185,10 @@ final class OmicsCatalogCli {
             case "review-fusioncatcher" -> "Use fusioncatcher merge or squish for 0.99.7c report evidence, filter "
                     +"for annotated rows and summarize for final tables. Compare callers with fusion-reports combine. "
                     +"Skip raw discovery and effect prediction. See fusioncatcher.md.";
-            case "review-fusionmap","review-mapsplice" ->
+            case "review-mapsplice" -> "Use mapsplice annotate for existing human junctions and mapsplice audit "
+                    +"for annotated reports. Compare with fusion-reports combine. "
+                    +"Skip original mapping and discovery. See mapsplice.md.";
+            case "review-fusionmap" ->
                     "Skip original caller execution. For existing reports use fusion-reports combine. "
                     + "Confirm the report layout and version in docs/literature/fusion-reports.md.";
             case "review-enfusion" -> "Use fusion-reports published for grouped lists, fusion-reports combine for "
