@@ -39,6 +39,15 @@ class OmicsCatalogCliTest {
         return m;
     }
 
+    @Test void splitPipeScope() throws IOException {
+        run(0,"--id","splitpipe","--paper","P085");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("tools.tsv").contains("splitpipe dge"));
+        assertTrue(read("tools.tsv").contains("Skip raw processing"));
+        assertTrue(read("tools.tsv").contains("version is unspecified"));
+    }
+
     @Test void bdRhapsodyScope() throws IOException {
         run(0,"--id","bd-rhapsody","--paper","P051","--edition","1.9.1");
         assertEquals(0,totals().get("skip_labels"));
