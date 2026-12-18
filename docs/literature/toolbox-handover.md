@@ -1,6 +1,6 @@
 # Omics toolbox handover, 17 December 2026
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,170 uses across 3,819 paper–tool pairs and 994 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,174 uses across 3,823 paper–tool pairs and 997 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
 
 [Offline catalog search](omics-catalog.md) is included in the current JAR. Run `java -jar omicsmatic.jar omics-catalog search --tool PLINK --out plink` with your actual JAR name. Read `tools.tsv` for prerequisites and `observations.tsv` for the reported uses and version citations. The search does not run the analyses.
 
@@ -13,6 +13,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 | **Exit 0 · completed** | Review the warnings and the command guide. Check which data, settings and outputs the comparison covers before interpreting the result. |
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
+
+**[Grapevine structural variants](svim-asm.md)** covers both reported SVIM-asm releases, the two native vcfbub graph filters, per-individual Truvari comparisons and Java metric verification. Review version and option discrepancies before interpretation. PanGenie remains separate.
 
 **[FlexiDot plots](flexidot.md)** compares each selected read to one reference locus or plots pairs from multi-FASTA in Java. R029 used 50-base words and pairwise mode. Check local coordinates, strand and the selected axis direction.
 

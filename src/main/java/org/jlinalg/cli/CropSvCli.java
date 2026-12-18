@@ -260,7 +260,7 @@ public final class CropSvCli {
         return r.retained();
     }
 
-    private static void execute(List<String> cmd, Path dir, Path log,
+    static void execute(List<String> cmd, Path dir, Path log,
                                 int seconds, boolean prerequisite) throws IOException, InterruptedException {
         var builder = new ProcessBuilder(cmd).directory(dir.toFile()).redirectErrorStream(true).redirectOutput(log.toFile());
         builder.environment().put("LC_ALL","C");

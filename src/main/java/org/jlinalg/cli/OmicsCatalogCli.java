@@ -141,6 +141,13 @@ final class OmicsCatalogCli {
                     + "CIBERSORTX_EMAIL and CIBERSORTX_TOKEN. Skip original execution if unavailable.";
             case "review-deepvariant" -> "Use deepvariant call-original with supported 1.4.0 or 1.5.0 runtimes. "
                     + "Skip original P214 execution. Its 1.8.0 release is unsupported. P152 has no stated release.";
+            case "review-svim-asm" -> "Use svim-asm call on assembly BAMs. Article 1.0.3, supplement 1.0.2. "
+                    + "Specify --release explicitly. See docs/literature/svim-asm.md.";
+            case "review-truvari" -> "Use svim-asm bench on matched single-sample VCFs and confident regions. "
+                    + "Truvari 4.1.0 uses --pick multi. See docs/literature/svim-asm.md.";
+            case "review-vcfbub" -> "Use svim-asm filter on graph calls with LV and PS for the two P109 filters. "
+                    + "See docs/literature/svim-asm.md.";
+            case "review-pangenie" -> "Skip PanGenie index and genotyping until the separate program is validated.";
             case "review-flexidot" -> "Use flexidot pair --reference LOCUS.fa --reads SELECTED.fa for "
                     + "R029 pairwise DNA plots with word size 50. See docs/literature/flexidot.md.";
             case "review-cutesv" -> "Use crop-sv call --caller cutesv for 2.1.1 on a minimap2 BAM or "
