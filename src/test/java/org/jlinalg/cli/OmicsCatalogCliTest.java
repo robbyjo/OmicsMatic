@@ -182,6 +182,14 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("Upstream network inference is separate"));
     }
 
+    @Test void precursorSearchKeepsLicensedEnginePending() throws IOException {
+        run(0,"--id","msfragger");
+        assertEquals(1,totals().get("skip_labels"));
+        assertEquals(3,totals().get("papers"));
+        assertTrue(read("tools.tsv").contains("human-precursors"));
+        assertTrue(read("tools.tsv").contains("Skip licensed MSFragger"));
+    }
+
     @Test void maxQuantTmtDoesNotEnableTheLicensedSearch() throws IOException {
         run(0,"--id","maxquant");
         assertEquals(1,totals().get("skip_labels"));

@@ -30,6 +30,10 @@ The official release and registration form listed MSFragger 4.4.1 on 5 December 
 
 The project's `prophet` command runs PeptideProphet and ProteinProphet on existing search outputs. Its independent human control PXD083610 starts with the deposited MSFragger 4.1 pepXML. The project's `metaboanalyst` command covers downstream proteomics operations including P133 comparisons. Neither qualification executed an MSFragger search. [Prophet qualification](../prophet-studies/QUALIFICATION.json) · [MetaboAnalyst qualification](../metaboanalyst-proteomics/QUALIFICATION.json)
 
+## Native precursor search
+
+Use [human-precursors](../human-precursors.md) for a Java search over tryptic peptide masses in a supplied human FASTA. It supports neutral-mass queries and checks an independent MSFragger 4.1 control against four combinations of database and mass rules. The controls recover all primary IDs under the documented alternative. They retain 659 alternate assignments that only agree after I/L equivalence. **Original spectrum search remains pending.** Keep this control distinct from P027, P038 and P133.
+
 ## Reproduction and storage
 
 Run the following commands from the repository root with Python 3 and openpyxl. Supply the catalog's three original gzipped PMC XML files as `PMC12779559.xml.gz`, `PMC13581589.xml.gz` and `PMC12695660.xml.gz`. The study audit fetches the original public supplements, P133 report, submitted database and RAW headers. The runtime audit checks live upstream releases and reads public license documents.

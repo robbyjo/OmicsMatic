@@ -212,7 +212,9 @@ final class OmicsCatalogCli {
             case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. Use maxquant-tmt aggregate for exported P144 reporters and spectra for the P144 MS2 profile. See maxquant-tmt.md.";
             case "andromeda","maxdia" ->
                     "Skip the licensed search. MaxQuant integration is pending. Use prepared measurements where supported.";
-            case "msfragger","fragpipe" ->
+            case "msfragger" ->
+                    "Skip licensed MSFragger execution. Use human-precursors with measured neutral masses and a human FASTA to enumerate precursor candidates. Spectral scoring remains pending. See human-precursors.md.";
+            case "fragpipe" ->
                     "Skip licensed MSFragger execution. Use prepared protein measurements where supported.";
             case "majiq" -> "Use a licensed installation and supply MAJIQ_LICENSE_FILE privately. Skip if unavailable.";
             case "bclconvert" -> "Skip original execution without an eligible licensed runtime and institutional run data.";

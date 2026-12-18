@@ -16,6 +16,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 **[DuplexPipe](duplexpipe.md)** processes paired P036 FASTQs through stringent VarDict calls. The native pair filter and literal pileup counts can also run separately. Verify the layout, bed and reference. VEP annotation is separate.
 
+**[Human precursor search](human-precursors.md)** enumerates human peptide candidates for neutral precursor masses and checks original MSFragger 4.1 assignments against an independent public control. Review the exact and I/L-equivalent assignments separately. Licensed MSFragger execution remains skipped for P027, P038 and P133.
+
 **[P144 MaxQuant TMT10](maxquant-tmt.md)** reconstructs reporter impurity correction and PIF filtering from MS2 measurements. Aggregate exported evidence or peptides into protein groups using the recorded assignments. The licensed search stays skipped.
 
 **[LUSH and wheat variant filtering](lush-dnaseq.md)** runs a pinned single-sample caller or genotyper and filters cohort VCFs in Java. Review sample.tsv and unresolved measurements. GTX joint execution remains skipped.
