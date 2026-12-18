@@ -182,6 +182,14 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("Upstream network inference is separate"));
     }
 
+    @Test void shimaoTreeReview() throws IOException {
+        run(0,"--id","mtphyl");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("shimao tree"));
+        assertTrue(read("observations.tsv").contains("P071"));
+        assertTrue(read("tools.tsv").contains("Original mtPhyl 5.003"));
+    }
+
     @Test void seqinrTranscriptSupport() throws IOException {
         run(0,"--id","seqinr");
         assertEquals(0,totals().get("skip_labels"));

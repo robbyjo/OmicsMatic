@@ -1,4 +1,4 @@
-# Omics toolbox handover, 17 December 2026
+# Omics toolbox handover, 18 December 2026
 
 The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,174 uses across 3,823 paper–tool pairs and 997 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
 
@@ -15,6 +15,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
 **[DuplexPipe](duplexpipe.md)** processes paired P036 FASTQs through stringent VarDict calls. The native pair filter and literal pileup counts can also run separately. Verify the layout, bed and reference. VEP annotation is separate.
+
+**[Shimao human lineage review](shimao.md)** fits an unrooted parsimony tree and checks supplied labels separately. Original mtPhyl 5.003 execution and deletion-based refinements remain unverified.
 
 **[seqinr and transcript support](seqinr.md)** retrieves exact transcript records for numerical summaries. The two P223 junction commands map existing featureCounts tables or summarize previously measured counts. Never replace a versioned transcript automatically.
 
@@ -246,9 +248,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 854 labels, including 472 native Java and 382 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 31 missing labels and 14 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 855 labels, including 473 native Java and 382 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 30 missing labels and 14 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
-Public main contains 848 of the 854 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 849 of the 855 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
