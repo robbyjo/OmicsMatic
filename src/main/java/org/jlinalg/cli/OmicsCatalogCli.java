@@ -188,6 +188,8 @@ final class OmicsCatalogCli {
             case "review-mapsplice" -> "Use mapsplice annotate for existing human junctions and mapsplice audit "
                     +"for annotated reports. Compare with fusion-reports combine. "
                     +"Skip original mapping and discovery. See mapsplice.md.";
+            case "checkm2" -> "Use checkm2 run with the original 1.0.2 models and database v2, or checkm2 report "
+                    +"with a completed quality_report.tsv. Keep the two score cutoffs separate from MIMAG class. See checkm2.md.";
             case "barrnap", "trnascan-se" -> "Use archaeal-rna run for a single archaeal assembly or "
                     +"archaeal-rna count with caller tables. Verify archaeal models, partial hits and pseudo calls. "
                     +"RNA counts alone do not establish MAG quality. See archaeal-rna.md.";
@@ -249,7 +251,7 @@ final class OmicsCatalogCli {
                     "Skip licensed MSFragger execution. Use prepared protein measurements where supported.";
             case "majiq" -> "Use a licensed installation and supply MAJIQ_LICENSE_FILE privately. Skip if unavailable.";
             case "bclconvert" -> "Skip original execution without an eligible licensed runtime and institutional run data.";
-            case "louper" -> "Skip export until an eligible private installation and export check are available.";
+            case "louper" -> "Skip LoupeR export. Users must supply their own licensed LoupeR 1.1.4 runtime with eligible 10x data. Export validation is pending.";
             case "scenicplus","gatk","fimo","finemap","impute","chimerax","aracne" ->
                     "Check the exact release, license and eligibility. Use an authorized private runtime where required. "
                     + "Skip that operation if unavailable.";

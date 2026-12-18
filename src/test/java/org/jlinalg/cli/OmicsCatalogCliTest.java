@@ -39,6 +39,20 @@ class OmicsCatalogCliTest {
         return m;
     }
 
+    @Test void loupeRLicense() throws IOException {
+        run(0,"--id","louper","--paper","P087");
+        assertEquals(1,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("own licensed LoupeR 1.1.4 runtime"));
+    }
+
+    @Test void checkm2Quality() throws IOException {
+        run(0,"--id","checkm2","--paper","P054","--edition","1.0.2");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        for (String s:List.of("checkm2 run","checkm2 report","MIMAG"))
+            assertTrue(read("tools.tsv").contains(s));
+    }
+
     @Test void barrnapCounts() throws IOException { archaealCounts("barrnap","0.9"); }
 
     @Test void trnaCounts() throws IOException { archaealCounts("trnascan-se","2.0.9"); }
