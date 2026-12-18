@@ -50,6 +50,21 @@ class FusionReportInputsTest {
         assertThrows(IOException.class,()->read("CICERO",header.replace("readsB","other")+line));
     }
 
+    @Test void ciceroFinalKeepsUnresolvedSupportOnlyForExactLayout() throws Exception {
+        String header = String.join("\t",CiceroTables.FINAL)+"\n";
+        assertEquals(55,CiceroTables.FINAL.size());
+        String first = row(55,Map.of(2,"NA,X",7,"B",13,"2",14,"5",25,"123",26,"321",55,""));
+        String second = row(55,Map.of(2,"A",7,"NA",13,"0",14,"4",29,"72.50"));
+        assertEquals(List.of(new Entry(1,"NA","B",7),new Entry(2,"A","NA",4)),
+                read("CICERO",header+first+second));
+        assertThrows(IOException.class,()->read("CICERO",header.replace("sv_frame_index","other")+first));
+        assertThrows(IOException.class,()->read("CICERO",header.replace("score\trating","rating\tscore")+first));
+        assertThrows(IOException.class,()->read("CICERO",header+first.replace("NA,X","N/A")));
+        assertThrows(IOException.class,()->read("CICERO",header+first.replace("\tB\t","\t.\t")));
+        String legacy = String.join("\t",CiceroTables.FINAL.subList(0,28))+"\n";
+        assertThrows(IOException.class,()->read("CICERO",legacy+row(28,Map.of(2,"NA",7,"B",13,"2",14,"5"))));
+    }
+
     @Test void fusionMapUsesThirdColumnEvenWithOtherNumericCounts() throws Exception {
         String s = "ID\tRescuedCount\tReported\tKnownGene2\tKnownGene1\n"
                 + "r1\t120\t0\tb\ta\nr1\t120\t0\tb\ta\nr2\t3\t91\tB\tA\n";

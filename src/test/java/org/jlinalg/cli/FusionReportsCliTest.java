@@ -99,6 +99,42 @@ class FusionReportsCliTest {
         assertTrue(Files.readString(result.resolve("manifest.yaml")).contains("report_sha256"));
     }
 
+    private static String ciceroRow(String a,String b,int readsA,int readsB) {
+        String[] row = new String[55];
+        Arrays.fill(row,"");
+        row[0] = "sample1";
+        row[1] = a;
+        row[6] = b;
+        row[12] = Integer.toString(readsA);
+        row[13] = Integer.toString(readsB);
+        return String.join("\t",row)+"\n";
+    }
+
+    @Test void unresolvedCiceroRowsKeepSupportRanksButCannotVoteThroughAliases() throws Exception {
+        Files.writeString(dir.resolve("final_fusions.txt"),String.join("\t",CiceroTables.FINAL)+"\n"
+                +ciceroRow("Old","B",3,2)+ciceroRow("NA","B",4,6)+ciceroRow("B","NA",2,5));
+        Files.writeString(dir.resolve("map.tsv"),FM+"B\tA\t7\n");
+        var map = Files.writeString(dir.resolve("aliases.tsv"),"alias\tsymbol\nNA\tA\nOld\tA\n");
+        Path p = call("combine",FILES+"CICERO\tfinal_fusions.txt\nFusionMap\tmap.tsv\n",0,"--aliases",map.toString());
+        assertEquals(List.of("caller\trow\tfirst\tsecond\tsupport\trank\ttotal\tretained",
+                "CICERO\t2\tNA\tB\t10\t1\t3\tfalse","CICERO\t3\tB\tNA\t7\t2\t3\tfalse",
+                "CICERO\t1\tOld\tB\t5\t3\t3\ttrue","FusionMap\t1\tB\tA\t7\t1\t1\ttrue"),
+                Files.readAllLines(p.resolve("ranks.tsv")));
+        assertEquals(List.of("first\tsecond\tcaller\trow\trank\ttotal\tsupport",
+                "A\tB\tFusionMap\t1\t1\t1\t7","A\tB\tCICERO\t1\t3\t3\t5"),
+                Files.readAllLines(p.resolve("evidence.tsv")));
+        assertEquals(List.of("first\tsecond\tcallers\tmean_rank\toverlap\tat_least_three",
+                "A\tB\t2\t2.0\ttrue\tfalse"),Files.readAllLines(p.resolve("consensus.tsv")));
+        assertTrue(Files.readString(p.resolve("WARNINGS.md")).contains("2 CICERO rows with unresolved partners"));
+    }
+
+    @Test void ciceroFinalMalformedHeaderFailsWithoutPartialVotes() throws Exception {
+        Files.writeString(dir.resolve("map.tsv"),FM+"B\tA\t7\n");
+        Files.writeString(dir.resolve("bad.tsv"),String.join("\t",CiceroTables.FINAL)
+                .replace("sv_frame_index","unexpected")+"\n"+ciceroRow("A","B",3,2));
+        call("combine",FILES+"FusionMap\tmap.tsv\nCICERO\tbad.tsv\n",2);
+    }
+
     @Test void explicitAliasesPreserveRawEvidence() throws Exception {
         Files.writeString(dir.resolve("a.tsv"),FM+"B\tOld\t4\nA\tB\t2\nb\tA\t0\n");
         var map = Files.writeString(dir.resolve("aliases.tsv"),"alias\tsymbol\nOld\tA\n");
@@ -121,7 +157,8 @@ class FusionReportsCliTest {
         call("combine",FILES+"FusionMap\ta.tsv\nJAFFA\tmissing.csv",3);
     }
 
-    @ParameterizedTest @ValueSource(strings={"","Y\tZ\nZ\tY","Y\tZ\nZ\tA","Y\tZ\nY\tZ","Y\t","Y\tZ\tA"})
+    @ParameterizedTest @ValueSource(strings={"","Y\tZ\nZ\tY","Y\tZ\nZ\tA","Y\tZ\nY\tZ","Y\t","Y\tZ\tA",
+            "Y\tNA","Y\tN/A","Y\t.","Y\t-"})
     void invalidAliases(String s) throws Exception {
         Files.writeString(dir.resolve("j.csv"),JAFFA+"X:Y,1,2\n");
         var map = Files.writeString(dir.resolve("aliases.tsv"),"alias\tsymbol\n"+s);

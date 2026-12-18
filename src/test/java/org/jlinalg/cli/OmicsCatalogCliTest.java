@@ -40,7 +40,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"review-cicero-fusion","review-fusionmap","review-fusioncatcher","review-mapsplice"})
+    @ValueSource(strings={"review-fusionmap","review-fusioncatcher","review-mapsplice"})
     void existingFusionReports(String id) throws IOException {
         run(0,"--id",id,"--paper","R006");
         assertEquals(1,totals().get("skip_labels"));
@@ -385,8 +385,11 @@ class OmicsCatalogCliTest {
         run(0,"--tool","CICERO","--id","review-cicero-fusion");
         assertEquals(1,totals().get("labels"));
         assertTrue(read("observations.tsv").contains("\tR006\t"));
-        assertFalse(read("WARNINGS.md").contains("Multiple IDs"));
-        assertTrue(read("WARNINGS.md").contains("unverified label in the public build"));
+        assertFalse(Files.exists(target.resolve("WARNINGS.md")));
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("cicero-fusion rank"));
+        assertTrue(read("tools.tsv").contains("fusion-reports combine"));
+        assertTrue(read("tools.tsv").contains("Skip original discovery"));
     }
 
     @ParameterizedTest

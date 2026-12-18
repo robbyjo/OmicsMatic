@@ -180,7 +180,9 @@ final class OmicsCatalogCli {
                     + "barcode read. See docs/literature/atlas-fastq.md.";
             case "review-jaffa" -> "Use jaffa report for JAFFA 1.09 final tables or jaffa audit for existing CSV files. "
                     + "Skip original caller execution. See docs/literature/jaffa.md.";
-            case "review-cicero-fusion","review-fusionmap","review-fusioncatcher","review-mapsplice" ->
+            case "review-cicero-fusion" -> "Use cicero-fusion rank for CICERO 0.3.0 annotated human reports "
+                    + "and fusion-reports combine for caller comparisons. Skip original discovery and annotation. See cicero-fusion.md.";
+            case "review-fusionmap","review-fusioncatcher","review-mapsplice" ->
                     "Skip original caller execution. For existing reports use fusion-reports combine. "
                     + "Confirm the report layout and version in docs/literature/fusion-reports.md.";
             case "review-enfusion" -> "Use fusion-reports published for grouped lists, fusion-reports combine for "

@@ -52,7 +52,7 @@ The reader selects only labels and numerical evidence. Match each input to the [
 | Caller | Study version | Columns used for concordance | Displayed groups |
 | --- | --- | --- | ---: |
 | Arriba | 1.2.0 | 24 columns. First two labels and the sum of columns 12–14. | 37 |
-| CICERO | 0.3.0 | 28 columns. First symbol in each of geneA and geneB. Sum readsA and readsB. | 38 |
+| CICERO | 0.3.0 | 28 columns or the exact 55-column [0.3.0 final report](cicero-fusion.md). Sum readsA and readsB. Use the first symbol of geneA and geneB. In final reports, NA retains its support rank without voting, even with an alias. | 38 |
 | FusionCatcher | 0.99.7c | Partner symbol columns and Spanning_pairs. | 47 |
 | FusionMap | Unknown | KnownGene1, KnownGene2 and column 3. Mono identifies the runtime. | 34 |
 | JAFFA | 1.09 direct | CSV. Split fusion genes on a colon. Sum spanning pairs and spanning reads. | 44 |
@@ -79,6 +79,6 @@ The verifiers use Python 3.11+, openpyxl, Java 17+ and R with dplyr, tibble and 
 python -I -B docs/literature/fusion-reports/verify.py --source DIRECTORY --java JAVA --jar JAR --rscript RSCRIPT --out NEW.json
 ```
 
-The [upstream examples](https://github.com/nch-igm/EnFusion/tree/82aeb7e95cbde33d0b60f525ed8a9287e492cc91/test_data/test) cover five report layouts. Arriba and CICERO have synthetic controls only. The [R comparison](fusion-reports/reference.R) uses anonymous projections and synthetic reports with pinned import, label, count, ranking and overlap calculations. The Java reader also consumes the five original files directly. Both paths yield 941 rows, 711 retained votes and 650 pairs. Of these, 23 have at least two callers and 14 have at least three. Synthetic controls across all seven layouts yield 44 rows, 23 retained votes and 10 pairs.
+The [upstream examples](https://github.com/nch-igm/EnFusion/tree/82aeb7e95cbde33d0b60f525ed8a9287e492cc91/test_data/test) cover five report layouts. Arriba has synthetic controls only. The additional [CICERO release comparison](cicero-fusion.md) covers the full final table separately. Alias destinations must be resolved symbols. The [R comparison](fusion-reports/reference.R) uses anonymous projections and synthetic reports with pinned import, label, count, ranking and overlap calculations. The Java reader also consumes the five original files directly. Both paths yield 941 rows, 711 retained votes and 650 pairs. Of these, 23 have at least two callers and 14 have at least three. Synthetic controls across all seven layouts yield 44 rows, 23 retained votes and 10 pairs.
 
-[JAFFA report processing](jaffa.md) checks an existing final CSV or rebuilds it from prepared fields. The five open original callers remain pending. No runtime, patient-level prediction or study retraining is implied by report compatibility.
+[JAFFA report processing](jaffa.md) checks an existing final CSV or rebuilds it from prepared fields. [CICERO ranking](cicero-fusion.md) produces a final report from an annotated table. Original read processing for both remains unverified. FusionMap, FusionCatcher and MapSplice still need caller-specific validation. Report compatibility does not establish patient-level predictions or study retraining.

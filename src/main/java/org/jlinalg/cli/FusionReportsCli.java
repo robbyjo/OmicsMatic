@@ -164,7 +164,7 @@ final class FusionReportsCli {
         try (var t = open(pin.path(),"alias","symbol")) {
             for (var row : t) {
                 String a = text(field(row,"alias"),"alias",row);
-                String b = text(field(row,"symbol"),"symbol",row);
+                String b = FusionReportInputs.symbol(text(field(row,"symbol"),"symbol",row));
                 if (names.putIfAbsent(a,b) != null) throw new IOException("Supply one mapping per alias");
             }
         }
@@ -223,14 +223,18 @@ final class FusionReportsCli {
                     rows.sort(Comparator.comparingLong(Entry::support).reversed());
                 }
                 Set<Pair> seen = new HashSet<>();
-                int rank = 0;
+                int rank = 0, unresolved = 0;
                 for (Entry e : rows) {
                     rank++;
-                    Pair pair = Pair.of(e,names);
-                    boolean keep = seen.add(pair);
+                    boolean missing = name.equals("CICERO") && (e.first().equals("NA") || e.second().equals("NA"));
+                    if (missing) unresolved++;
+                    Pair pair = missing ? null : Pair.of(e,names);
+                    boolean keep = !missing && seen.add(pair);
                     ranks.printRecord(name,e.row(),e.first(),e.second(),e.support(),rank,rows.size(),keep);
                     if (keep) all.computeIfAbsent(pair,k -> new ArrayList<>()).add(new Vote(name,e,rank,rows.size()));
                 }
+                if (unresolved>0) warnings.add("WARNING. "+unresolved+" CICERO rows with unresolved partners "
+                        +"retain their ranks but do not vote. Supply curated symbols before comparing these pairs.");
             }
         }
         for (var pin : inputs.values()) pin.check();

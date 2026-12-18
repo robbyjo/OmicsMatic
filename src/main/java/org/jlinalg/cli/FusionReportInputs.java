@@ -72,9 +72,9 @@ final class FusionReportInputs {
                 yield new Columns(0,1,11,12,13);
             }
             case "CICERO" -> {
-                require(names.size()==28 && names.get(1).equals("geneA") && names.get(6).equals("geneB")
+                require((names.size()==28 || names.equals(CiceroTables.FINAL)) && names.get(1).equals("geneA") && names.get(6).equals("geneB")
                         && names.get(12).equals("readsA") && names.get(13).equals("readsB"),
-                        "Expected CICERO with 28 columns and counts at 13 and 14");
+                        "Expected a 28-column CICERO report or the 55-column CICERO 0.3.0 final report");
                 yield new Columns(1,6,12,13);
             }
             case "FusionMap" -> {
@@ -99,7 +99,7 @@ final class FusionReportInputs {
         };
     }
 
-    private static String symbol(String label) throws IOException {
+    static String symbol(String label) throws IOException {
         require(!label.isBlank() && !Set.of("NA","N/A",".","-").contains(label)
                         && label.chars().noneMatch(Character::isISOControl) && label.indexOf('\ufffd')<0,
                 "Supply both partner labels before alias lookup");
@@ -138,6 +138,13 @@ final class FusionReportInputs {
             }
         }
         require(support<=Integer.MAX_VALUE,"Support exceeds the R integer range");
+        // Native final reports can include unresolved symbols. Keep the support and rank,
+        // but never merge two such rows by a placeholder or accept an alias for NA.
+        if (caller.equals("CICERO") && row.size()==55) {
+            if (!first.equals("NA")) symbol(first);
+            if (!second.equals("NA")) symbol(second);
+            return new Entry(number,first,second,support);
+        }
         return new Entry(number,symbol(first),symbol(second),support);
     }
 }
