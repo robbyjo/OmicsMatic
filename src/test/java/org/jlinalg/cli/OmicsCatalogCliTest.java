@@ -45,6 +45,14 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("own licensed LoupeR 1.1.4 runtime"));
     }
 
+    @Test void covermMean() throws IOException {
+        run(0,"--id","coverm","--paper","P054","--edition","0.6.1");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        for (String s:List.of("coverm genome -m mean","coordinate-sorted BAM","covered fraction"))
+            assertTrue(read("tools.tsv").contains(s));
+    }
+
     @Test void checkm2Quality() throws IOException {
         run(0,"--id","checkm2","--paper","P054","--edition","1.0.2");
         assertEquals(0,totals().get("skip_labels"));

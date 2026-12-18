@@ -188,6 +188,8 @@ final class OmicsCatalogCli {
             case "review-mapsplice" -> "Use mapsplice annotate for existing human junctions and mapsplice audit "
                     +"for annotated reports. Compare with fusion-reports combine. "
                     +"Skip original mapping and discovery. See mapsplice.md.";
+            case "coverm" -> "Use coverm genome -m mean with coordinate-sorted BAM and explicit grouping. "
+                    +"Check the covered fraction and end exclusion. Mapping is separate. See coverm.md.";
             case "checkm2" -> "Use checkm2 run with the original 1.0.2 models and database v2, or checkm2 report "
                     +"with a completed quality_report.tsv. Keep the two score cutoffs separate from MIMAG class. See checkm2.md.";
             case "barrnap", "trnascan-se" -> "Use archaeal-rna run for a single archaeal assembly or "
