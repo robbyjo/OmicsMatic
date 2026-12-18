@@ -39,6 +39,15 @@ class OmicsCatalogCliTest {
         return m;
     }
 
+    @Test void clapAnalysisScope() throws IOException {
+        run(0,"--id","clapanalysis","--paper","P027");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("tools.tsv").contains("clapanalysis align"));
+        assertTrue(read("tools.tsv").contains("Skip unsupported significance tests"));
+        assertTrue(read("tools.tsv").contains("gene filter"));
+    }
+
     @Test void splitPipeScope() throws IOException {
         run(0,"--id","splitpipe","--paper","P085");
         assertEquals(0,totals().get("skip_labels"));

@@ -188,6 +188,9 @@ final class OmicsCatalogCli {
             case "review-mapsplice" -> "Use mapsplice annotate for existing human junctions and mapsplice audit "
                     +"for annotated reports. Compare with fusion-reports combine. "
                     +"Skip original mapping and discovery. See mapsplice.md.";
+            case "clapanalysis" -> "Use clapanalysis align for the P027 paired RIP-seq reconstruction. "
+                    +"Use windows and enrich for supplied data. Check reference choices, the gene filter and "
+                    +"normalization. Skip unsupported significance tests. See clapanalysis.md.";
             case "splitpipe" -> "Use splitpipe dge for Parse expression matrices and splitpipe qc for the P085 "
                     +"post-CellBender filters. Skip raw processing. The study pipeline version is unspecified. "
                     +"Check repeated barcodes. See splitpipe.md.";
