@@ -1,0 +1,73 @@
+{
+  "version": "FusionCatcher 0.99.7c beta",
+  "release_commit": "fb29aba0439a60691483ba1991f270373a99f2c4",
+  "earlier_commit": "fa492e7ac41bccbed6f5ce98046535d5f05328d5",
+  "driver": {
+    "url": "https://raw.githubusercontent.com/ndaniel/fusioncatcher/fb29aba0439a60691483ba1991f270373a99f2c4/bin/fusioncatcher.py",
+    "bytes": 697637,
+    "sha256": "d2d077f23df1efa8bcd60a332f45304960d1de0631baab8512033e9d387a3747"
+  },
+  "files": {
+    "early.tsv": {
+      "url": "https://raw.githubusercontent.com/ndaniel/fusioncatcher/fa492e7ac41bccbed6f5ce98046535d5f05328d5/test/final-list_candidate-fusion-genes.txt",
+      "bytes": 8302,
+      "sha256": "1330c36131dba0c4413066b63615625f4c2e9ed153cd339996c39f51ab5e7cc2"
+    },
+    "release.tsv": {
+      "url": "https://raw.githubusercontent.com/ndaniel/fusioncatcher/fb29aba0439a60691483ba1991f270373a99f2c4/test/final-list_candidate-fusion-genes.txt",
+      "bytes": 6865,
+      "sha256": "cf85084059c31cf1312ccf3dcdb8e6308ca425c3eb23213af66150a73b1961c7"
+    },
+    "original-summary.txt": {
+      "url": "https://raw.githubusercontent.com/ndaniel/fusioncatcher/fb29aba0439a60691483ba1991f270373a99f2c4/test/summary_candidate_fusions.txt",
+      "bytes": 979,
+      "sha256": "19daee6a5045c9f2bfbaae1d0eedb356e4d3b10d825e60bc027d4bd492497507"
+    },
+    "ensemble.tsv": {
+      "url": "https://raw.githubusercontent.com/nch-igm/EnFusion/82aeb7e95cbde33d0b60f525ed8a9287e492cc91/test_data/test/fusioncatcher/final-list_candidate-fusion-genes.txt",
+      "bytes": 93410,
+      "sha256": "a53826ce5ad55148ea5569d05c6df6cc49a4ddc47f784463ce329c9661f7f763"
+    }
+  },
+  "scripts": {
+    "merge_reports.py": {
+      "url": "https://raw.githubusercontent.com/ndaniel/fusioncatcher/fb29aba0439a60691483ba1991f270373a99f2c4/bin/merge_reports.py",
+      "bytes": 19594,
+      "sha256": "c73bd02c269fb3f3be6c0552ca43b7c09ca4e9ca09e1b4afc3d3fd2bf4fc0718"
+    },
+    "build_summary.py": {
+      "url": "https://raw.githubusercontent.com/ndaniel/fusioncatcher/fb29aba0439a60691483ba1991f270373a99f2c4/bin/build_summary.py",
+      "bytes": 8589,
+      "sha256": "fa39f4e20852ada124c73f9a19201f53a18b339fa8422e84a632a39bf60b3c97"
+    },
+    "filter-wiggle.py": {
+      "url": "https://raw.githubusercontent.com/ndaniel/fusioncatcher/fb29aba0439a60691483ba1991f270373a99f2c4/bin/filter-wiggle.py",
+      "bytes": 5753,
+      "sha256": "9b0928b94ed0b6bbdcbc9167d7315374b779ebef1c4def6f0d0852a7f2a69fe1"
+    }
+  },
+  "earlier_summary": "https://raw.githubusercontent.com/ndaniel/fusioncatcher/fa492e7ac41bccbed6f5ce98046535d5f05328d5/test/summary_candidate_fusions.txt",
+  "outputs": {
+    "early.filtered": "cf85084059c31cf1312ccf3dcdb8e6308ca425c3eb23213af66150a73b1961c7",
+    "early.summary": "19daee6a5045c9f2bfbaae1d0eedb356e4d3b10d825e60bc027d4bd492497507",
+    "early.after": "a4d8169e4d6900be283c29dd7132a4d3a59901619ddd983d30504e67c225d1cd",
+    "release.filtered": "cf85084059c31cf1312ccf3dcdb8e6308ca425c3eb23213af66150a73b1961c7",
+    "release.summary": "a4d8169e4d6900be283c29dd7132a4d3a59901619ddd983d30504e67c225d1cd",
+    "release.after": "a4d8169e4d6900be283c29dd7132a4d3a59901619ddd983d30504e67c225d1cd",
+    "ensemble.filtered": "a53826ce5ad55148ea5569d05c6df6cc49a4ddc47f784463ce329c9661f7f763",
+    "ensemble.summary": "b459236b4cb24791adec71af39c518d15a45271d9720b4bc690f957f49662192",
+    "ensemble.after": "b459236b4cb24791adec71af39c518d15a45271d9720b4bc690f957f49662192",
+    "base.merged": "48d79fe6112b79ca4c7cb5210b6c52d3fa3994959bc2569746d38ac3849c8e3f",
+    "long.merged": "5d357129247822cdbe8f99a63f155175fab61f78e5021e5f6f129871ef9400ae",
+    "squish.merged": "b072981d9e783e5be7e293bdfcb730d471f18b512e70a158fc8efd694549d222",
+    "tuned.merged": "4581979f7914977b8ad14b6bab1160fce1a185694b79338068282e4578ac3db5"
+  },
+  "synthetic_inputs": {
+    "bowtie.tsv": "ea73965c95d4c8dc4a16bc03517a9d121c4b60d7f7c3e6c97d3de1354a8b59ef",
+    "candidates.tsv": "e2dfa400f8b806ca3f8420bf4c790cc6e3a53749987c61958de50bd7d9bc679a",
+    "ambiguous.tsv": "2e9e307f66369aac7e0838946ba6e87e5a9d5d24393f18910406d472293d2ea2",
+    "support.tsv": "33052f99013fc7258cb635cd9a0000cdb384e3d73c4154987f5c56d064fa949f"
+  },
+  "comparison_runtime": "CPython 2.7.18 on Linux",
+  "upstream_license": "https://raw.githubusercontent.com/ndaniel/fusioncatcher/fb29aba0439a60691483ba1991f270373a99f2c4/LICENSE"
+}

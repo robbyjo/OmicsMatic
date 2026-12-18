@@ -182,7 +182,10 @@ final class OmicsCatalogCli {
                     + "Skip original caller execution. See docs/literature/jaffa.md.";
             case "review-cicero-fusion" -> "Use cicero-fusion rank for CICERO 0.3.0 annotated human reports "
                     + "and fusion-reports combine for caller comparisons. Skip original discovery and annotation. See cicero-fusion.md.";
-            case "review-fusionmap","review-fusioncatcher","review-mapsplice" ->
+            case "review-fusioncatcher" -> "Use fusioncatcher merge or squish for 0.99.7c report evidence, filter "
+                    +"for annotated rows and summarize for final tables. Compare callers with fusion-reports combine. "
+                    +"Skip raw discovery and effect prediction. See fusioncatcher.md.";
+            case "review-fusionmap","review-mapsplice" ->
                     "Skip original caller execution. For existing reports use fusion-reports combine. "
                     + "Confirm the report layout and version in docs/literature/fusion-reports.md.";
             case "review-enfusion" -> "Use fusion-reports published for grouped lists, fusion-reports combine for "
