@@ -147,9 +147,11 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains("\t"+version+"\t"));
     }
 
-    @Test void pangenieRemainsSeparate() throws IOException {
+    @Test void pangenieReleases() throws IOException {
         run(0,"--id","review-pangenie");
-        assertEquals(1,totals().get("skip_labels"));
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("pangenie genotype"));
+        assertTrue(read("observations.tsv").contains("\t3.02\t"));
         assertEquals(2,totals().get("papers"));
         assertTrue(read("observations.tsv").contains("\t2.1.0\t"));
         assertTrue(read("observations.tsv").contains("P247\t"));
@@ -242,7 +244,7 @@ class OmicsCatalogCliTest {
         }
         assertTrue(skipped > 0);
         assertEquals(Map.of("papers",250,"labels",997,"paper_tool_pairs",3823,"observations",4174,
-                "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
+                "supplementary_citations",122,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
         assertEquals(4175,read("observations.tsv").lines().count());
         assertEquals(998,read("tools.tsv").lines().count());

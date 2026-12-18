@@ -18,8 +18,8 @@ public final class SvimAsmCli {
               to change the per-step timeout. Supply existing assembly alignments to call.
               Supplementary Method 5 reports 1.0.2. The article reports 1.0.3.
               Truvari 4.1.0 rejects --multimatch. Bench uses --pick multi.
-            svim-asm filter --vcf GRAPH.vcf.gz --stage reference|alleles|both --out NEW
-              Native P109 vcfbub 0.1.0 graph filters. Use LV/PS graph VCFs only.
+            svim-asm filter --vcf GRAPH.vcf.gz --stage reference|alleles|both|population --out NEW
+              Native P109 vcfbub 0.1.0 filters. Use LV/PS graph VCFs only. Population applies the 100 kb REF limit.
             svim-asm metrics --summary summary.json --out NEW
               Verify unweighted metrics from a Truvari 4.1.0 summary in Java.
             For SKIP3 restore prerequisites or skip analysis. For FAIL2 inspect input layout,

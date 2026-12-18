@@ -145,9 +145,9 @@ final class OmicsCatalogCli {
                     + "Specify --release explicitly. See docs/literature/svim-asm.md.";
             case "review-truvari" -> "Use svim-asm bench on matched single-sample VCFs and confident regions. "
                     + "Truvari 4.1.0 uses --pick multi. See docs/literature/svim-asm.md.";
-            case "review-vcfbub" -> "Use svim-asm filter on graph calls with LV and PS for the two P109 filters. "
+            case "review-vcfbub" -> "Use svim-asm filter on graph calls with LV and PS for P109 benchmark and population filters. "
                     + "See docs/literature/svim-asm.md.";
-            case "review-pangenie" -> "Skip PanGenie index and genotyping until the separate program is validated.";
+            case "review-pangenie" -> "Use pangenie genotype with 2.1.0 or pangenie index and genotype with 3.0.2. P247 v3.02 is interpreted. See docs/literature/pangenie.md.";
             case "review-flexidot" -> "Use flexidot pair --reference LOCUS.fa --reads SELECTED.fa for "
                     + "R029 pairwise DNA plots with word size 50. See docs/literature/flexidot.md.";
             case "review-cutesv" -> "Use crop-sv call --caller cutesv for 2.1.1 on a minimap2 BAM or "

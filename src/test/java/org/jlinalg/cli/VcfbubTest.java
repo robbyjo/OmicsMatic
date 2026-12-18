@@ -107,6 +107,38 @@ class VcfbubTest {
         assertEquals(HEADER+at,Files.readString(out));
     }
 
+    @Test void populationUsesTheExactReferenceBoundary() throws IOException {
+        String at = site("a","A".repeat(100_000),"C","LV=0");
+        String above = site("b","G".repeat(100_001),"T","LV=0");
+        Path in = Files.writeString(tmp.resolve("in.vcf"),HEADER+at+above);
+        Path out = tmp.resolve("population.vcf");
+        assertEquals(1,Vcfbub.filter(in,out,"population"));
+        assertEquals(HEADER+at,Files.readString(out));
+        assertEquals(2,Vcfbub.filter(in,tmp.resolve("benchmark.vcf"),"reference"));
+    }
+
+    @Test void populationRescuesChildrenOnlyForOversizedParents() throws IOException {
+        String hidden = site("h","C","G","LV=1;PS=a");
+        String rescued = site("r","T","G","LV=1;PS=b");
+        String at = site("a","A".repeat(100_000),"C","LV=0");
+        String above = site("b","G".repeat(100_001),"T","LV=0");
+        Path in = Files.writeString(tmp.resolve("in.vcf"),HEADER+hidden+rescued+at+above);
+        Path out = tmp.resolve("population.vcf");
+        assertEquals(2,Vcfbub.filter(in,out,"population"));
+        assertEquals(HEADER+rescued+at,Files.readString(out));
+    }
+
+    @Test void populationIgnoresLongAlternateAlleles() throws IOException {
+        String parent = site("p","C","T,"+"A".repeat(100_001),"LV=0");
+        String child = site("c","A","G","LV=1;PS=p");
+        Path in = Files.writeString(tmp.resolve("in.vcf"),HEADER+parent+child);
+        Path pop = tmp.resolve("population.vcf"), alleles = tmp.resolve("alleles.vcf");
+        assertEquals(1,Vcfbub.filter(in,pop,"population"));
+        assertEquals(HEADER+parent,Files.readString(pop));
+        assertEquals(1,Vcfbub.filter(in,alleles,"alleles"));
+        assertEquals(HEADER+child,Files.readString(alleles));
+    }
+
     @Test void emptyAndAllDroppedStillHaveHeaders() throws IOException {
         assertEquals(HEADER,run("reference","",0));
         assertEquals(HEADER,run("both",site("s","T","G","LV=3"),0));

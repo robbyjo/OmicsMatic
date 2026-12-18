@@ -21,18 +21,21 @@ final class Vcfbub {
     private static final Pattern QUALITY = Pattern.compile("[0-9]+(?:\\.[0-9]*)?(?:[Ee][+-]?[0-9]+)?");
 
     static long filter(Path input, Path output, String stage) throws IOException {
-        return filter(input, output, stage, 10_000_000, 100_000);
+        // P109 Supplementary Method 6 uses -r 100000 alone for population genotyping.
+        int maxRef = "population".equals(stage) ? 100_000 : 10_000_000;
+        return filter(input, output, stage, maxRef, 100_000);
     }
 
     // Package-local overload for exercising boundary cases without multi-megabyte fixtures.
     static long filter(Path input, Path output, String stage, int maxRef, int maxAllele) throws IOException {
-        if (stage == null || !Set.of("reference","alleles","both").contains(stage))
-            throw new IOException("Choose reference, alleles or both");
+        if (stage == null || !Set.of("reference","alleles","both","population").contains(stage))
+            throw new IOException("Choose reference, alleles, both or population");
         if (maxRef < 0 || maxAllele < 0) throw new IOException("Invalid maximum allele length");
         if (!Files.isRegularFile(input)) throw new IOException("Expected an existing graph VCF");
         if (Files.exists(output,LinkOption.NOFOLLOW_LINKS)) throw new FileAlreadyExistsException(output.toString());
 
-        var selection = new Selection(!stage.equals("alleles"), !stage.equals("reference"), maxRef, maxAllele);
+        boolean checkAlleles = stage.equals("alleles") || stage.equals("both");
+        var selection = new Selection(!stage.equals("alleles"), checkAlleles, maxRef, maxAllele);
         Scan first = scan(input,selection,null);
         selection.finish();
         boolean created = false, complete = false;

@@ -14,7 +14,9 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
-**[Grapevine structural variants](svim-asm.md)** covers both reported SVIM-asm releases, the two native vcfbub graph filters, per-individual Truvari comparisons and Java metric verification. Review version and option discrepancies before interpretation. PanGenie remains separate.
+**[PanGenie](pangenie.md)** supports P109 population filtering, single-pass or indexed genotyping, cohort merge and bubble classification. P247 comparison uses the released counts across 256 loci. Check the two studies’ version discrepancies before choosing a runtime.
+
+**[Grapevine structural variants](svim-asm.md)** covers both reported SVIM-asm releases, the two native vcfbub graph filters, per-individual Truvari comparisons and Java metric verification. Review version and option discrepancies before interpretation. Use the separate population stage for Method 6.
 
 **[FlexiDot plots](flexidot.md)** compares each selected read to one reference locus or plots pairs from multi-FASTA in Java. R029 used 50-base words and pairwise mode. Check local coordinates, strand and the selected axis direction.
 
