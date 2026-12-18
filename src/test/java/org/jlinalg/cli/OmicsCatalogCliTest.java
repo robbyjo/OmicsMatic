@@ -87,6 +87,16 @@ class OmicsCatalogCliTest {
         assertTrue(observations.lines().anyMatch(s->s.contains("P180\t") && s.contains("samblaster\t\t")));
     }
 
+    @ParameterizedTest
+    @CsvSource({"cutesv,2.1.1","svim,2.0.0"})
+    void findCropSvCallers(String name,String version) throws IOException {
+        run(0,"--id","review-"+name,"--paper","P248");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("tools.tsv").contains("crop-sv call --caller "+name));
+        assertTrue(read("observations.tsv").contains("\t"+version+"\t"));
+    }
+
     @Test void findMummer() throws IOException {
         run(0,"--id","review-mummer");
         assertEquals(0,totals().get("skip_labels"));
@@ -120,10 +130,10 @@ class OmicsCatalogCliTest {
         }
     }
 
-    @Test void distinguishNewlyIdentifiedPendingCallers() throws IOException {
-        run(0,"--id","review-cutesv","--paper","P248");
+    @Test void distinguishPendingAssemblyCaller() throws IOException {
+        run(0,"--id","review-svim-asm","--paper","P109");
         assertEquals(1,totals().get("skip_labels"));
-        assertTrue(read("observations.tsv").contains("\t2.1.1\t"));
+        assertTrue(read("observations.tsv").contains("\t1.0.3\t"));
     }
 
     @Test void findPorechop() throws IOException {

@@ -141,6 +141,10 @@ final class OmicsCatalogCli {
                     + "CIBERSORTX_EMAIL and CIBERSORTX_TOKEN. Skip original execution if unavailable.";
             case "review-deepvariant" -> "Use deepvariant call-original with supported 1.4.0 or 1.5.0 runtimes. "
                     + "Skip original P214 execution. Its 1.8.0 release is unsupported. P152 has no stated release.";
+            case "review-cutesv" -> "Use crop-sv call --caller cutesv for 2.1.1 on a minimap2 BAM or "
+                    + "crop-sv filter on a raw VCF. Check INFO/RE. See docs/literature/crop-sv.md.";
+            case "review-svim" -> "Use crop-sv call --caller svim for 2.0.0 on a minimap2 BAM or "
+                    + "crop-sv filter on a raw VCF. Check QUAL and FORMAT/DP. See docs/literature/crop-sv.md.";
             case "review-mummer" -> "Use mummer align for pairwise plant assemblies. "
                     + "Distinguish p102-paper from p102-script. See docs/literature/mummer.md.";
             case "review-survivor" -> "Use survivor merge with prefiltered call sets and the matching release. "

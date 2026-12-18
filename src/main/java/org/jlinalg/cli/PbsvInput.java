@@ -17,6 +17,11 @@ final class PbsvInput {
     private PbsvInput() {}
 
     static String validate(Path bam, Path index, Path fasta, Path fai, Path bed) throws IOException {
+        return validateSingleSample(bam, index, fasta, fai, bed, true);
+    }
+
+    static String validateSingleSample(Path bam, Path index, Path fasta, Path fai, Path bed,
+                                       boolean requireReadGroups) throws IOException {
         Map<String, Integer> reference = reference(fasta, fai);
         if (bed != null) intervals(bed, reference);
         try {
@@ -24,15 +29,29 @@ final class PbsvInput {
                     != BlockCompressedInputStream.FileTermination.HAS_TERMINATOR_BLOCK)
                 throw new IOException("Incomplete BAM. Restore the complete file including its BGZF terminator");
             checkIndex(index);
-            var factory = SamReaderFactory.makeDefault().validationStringency(ValidationStringency.STRICT)
+            // HTSJDK requires SM even when a caller gets its sample name separately. In that
+            // case inspect accumulated header errors and explicitly validate every record below.
+            var mode = requireReadGroups ? ValidationStringency.STRICT : ValidationStringency.SILENT;
+            var factory = SamReaderFactory.makeDefault().validationStringency(mode)
                     .setUseAsyncIo(false).enable(SamReaderFactory.Option.VALIDATE_CRC_CHECKSUMS,
                             SamReaderFactory.Option.INCLUDE_SOURCE_IN_RECORDS,
                             SamReaderFactory.Option.DONT_MEMORY_MAP_INDEX);
-            try (var reader = factory.open(SamInputResource.of(bam).index(index))) {
+            // The strict header parser can throw before returning a reader. Own the streams
+            // separately so a rejected header cannot leave either input locked on Windows.
+            try (var data = new htsjdk.samtools.seekablestream.SeekableFileStream(bam.toFile());
+                 var offsets = new htsjdk.samtools.seekablestream.SeekableFileStream(index.toFile());
+                 var reader = factory.open(SamInputResource.of(data).index(offsets))) {
                 if ((reader.type() != SamReader.Type.BAM_TYPE && reader.type() != SamReader.Type.BAM_CSI_TYPE)
                         || !reader.hasIndex())
                     throw new IOException("Supply a BAM and the matching .bai or .csi index");
                 SAMFileHeader header = reader.getFileHeader();
+                if (!requireReadGroups) {
+                    for (var error : header.getValidationErrors()) {
+                        if (error.getType() != SAMValidationError.Type.HEADER_RECORD_MISSING_REQUIRED_TAG
+                                || !error.getMessage().startsWith("Error parsing SAM header. @RG line missing SM tag."))
+                            throw new IOException("Invalid BAM header. Check " + error.getType());
+                    }
+                }
                 if (header.getSortOrder() != SAMFileHeader.SortOrder.coordinate)
                     throw new IOException("Coordinate-sort the BAM and rebuild its index");
                 var sequences = header.getSequenceDictionary();
@@ -49,13 +68,15 @@ final class PbsvInput {
                     String id = group.getId(), sm = group.getSample();
                     if (id == null || id.isBlank() || !ids.add(id))
                         throw new IOException("BAM @RG IDs must be nonempty and unique");
+                    if (!requireReadGroups && sm == null) continue;
                     if (sm == null || sm.isBlank() || !sm.equals(sm.strip()) || sm.chars().anyMatch(Character::isISOControl)
                             || (sample != null && !sample.equals(sm)))
-                        throw new IOException("All BAM @RG lines must name the same nonempty SM sample");
+                        throw new IOException(requireReadGroups ? "All BAM @RG lines must name the same nonempty SM sample"
+                                : "All supplied BAM SM fields must name the same nonempty sample");
                     sample = sm;
                 }
-                if (sample == null) throw new IOException("Supply BAM @RG lines with ID and SM fields");
-                checkRecords(reader, ids, sequences);
+                if (requireReadGroups && sample == null) throw new IOException("Supply BAM @RG lines with ID and SM fields");
+                checkRecords(reader, ids, sequences, requireReadGroups);
                 return sample;
             }
         } catch (RuntimeException ex) {
@@ -135,20 +156,27 @@ final class PbsvInput {
         }
     }
 
-    private static void checkRecords(SamReader reader, Set<String> ids, SAMSequenceDictionary dictionary) throws IOException {
+    private static void checkRecords(SamReader reader, Set<String> ids, SAMSequenceDictionary dictionary,
+                                     boolean requireReadGroups) throws IOException {
         var order = new SAMRecordCoordinateComparator();
         SAMRecord prev = null;
         var byContig = new HashMap<Integer, Offsets>();
         try (var it = reader.iterator()) {
             while (it.hasNext()) {
                 SAMRecord record = it.next();
+                if (!requireReadGroups) {
+                    record.setValidationStringency(ValidationStringency.STRICT);
+                    var errors = record.isValid(true);
+                    if (errors != null && !errors.isEmpty())
+                        throw new IOException("Invalid BAM record. Check " + errors.get(0).getType());
+                }
                 if (prev != null && order.fileOrderCompare(prev, record) > 0)
                     throw new IOException("Actual BAM coordinates decrease. Coordinate-sort the records and rebuild the index");
                 prev = record;
                 String group = record.getStringAttribute("RG");
                 if (group != null && !ids.contains(group)) throw new IOException("Unknown BAM read group");
                 if (record.getReadUnmappedFlag()) continue;
-                if (group == null) throw new IOException("Mapped BAM record lacks an RG tag");
+                if (requireReadGroups && group == null) throw new IOException("Mapped BAM record lacks an RG tag");
                 int ref = record.getReferenceIndex(), start = record.getAlignmentStart(), end = record.getAlignmentEnd();
                 if (ref < 0 || ref >= dictionary.size() || start < 1 || end < start
                         || end > dictionary.getSequence(ref).getSequenceLength())
