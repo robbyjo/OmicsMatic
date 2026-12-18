@@ -156,6 +156,16 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains(paper));
     }
 
+    @org.junit.jupiter.params.ParameterizedTest
+    @CsvSource({"bwa-meme,P113,1.0.4","mashmap,P164,3.1.1"})
+    void mouseMapping(String id,String paper,String version) throws IOException {
+        run(0,"--id",id);
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("mouse-mapping "));
+        assertTrue(read("observations.tsv").contains(paper));
+        assertTrue(read("observations.tsv").contains("\t"+version+"\t"));
+    }
+
     @Test void pangenieReleases() throws IOException {
         run(0,"--id","review-pangenie");
         assertEquals(0,totals().get("skip_labels"));

@@ -147,6 +147,8 @@ final class OmicsCatalogCli {
                     + "Truvari 4.1.0 uses --pick multi. See docs/literature/svim-asm.md.";
             case "review-vcfbub" -> "Use svim-asm filter on graph calls with LV and PS for P109 benchmark and population filters. "
                     + "See docs/literature/svim-asm.md.";
+            case "bwa-meme" -> "Run mouse-mapping index then align with private BWA-MEME 1.0.4 and pretrimmed reads. Supply the correct P113 rRNA/tRNA exclusion BED.";
+            case "mashmap" -> "Run mouse-mapping mashmap with private MashMap 3.1.1 for P164. Review alternative length scores, ties and independent Hi-C evidence.";
             case "dreme" -> "Run chip-motifs dreme with the P013 thresholds and private MEME 4.12.0. The original release is unknown.";
             case "meme-chip" -> "Run chip-motifs peaks then chip-motifs chip with paired FASTAs, a background and a motif database. Check docs/literature/chip-motifs.md.";
             case "streme" -> "Use chip-motifs streme with private STREME 5.5.4 and explicit widths. Use chip-motifs vntr for the separate P235 printed-word audit.";
