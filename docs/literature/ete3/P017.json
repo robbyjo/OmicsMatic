@@ -1,0 +1,80 @@
+{
+  "tool_id": "ete3",
+  "public_and_private_wording": [
+    {
+      "observation_row": 230,
+      "locator": {
+        "paper_id": "P017",
+        "tool_id": "ete3",
+        "evidence_kind": "primary-jats",
+        "evidence_section": "Methods / Calculation of dN/dS",
+        "paragraph": "47",
+        "paragraph_sha256": "075349fe4e1970baebb9c15fa1a106fc34640c776d700b0c03e36f56d9544b76",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849945/"
+      },
+      "previous_summary": "The authors used ETE3 to run their workflow for gene-family phylogenies. This produced trees used with codon alignments for downstream selection analyses.",
+      "use_summary": "The Methods describe ETE3 in the gene-family phylogeny workflow for dN/dS analysis. The released ETE command aligns proteins with Clustal Omega and requests back-translation to codons. It selects no tree builder. The authors describe a separate FastTree step on proteins."
+    }
+  ],
+  "reason": "The paper describes a phylogenetic workflow. The published ETE command omits a tree builder. The report gives FastTree 2.1 without a patch release and a separate version for each of the other programs. No historical codon-tree command is established.",
+  "source": "https://github.com/AlvaroRodriguezDelRio/nov-fams-pipeline/blob/60cb02006eeb67998ff37bed911ce6a0c80a3d39/README.md#L75-L77",
+  "sha256": "af33dc5c910c235e3fc517ea6aebc5c6c518821d6fa2c91e9fad6fcd3ea24a9b",
+  "source_bytes": 12703,
+  "workflow": "clustalo_default-none-none-none",
+  "article_sha256": "30ec0e5d53a74c8542bbad741265fdc9b5cce616a96020c80a8c67d81b29bf1c",
+  "reporting_summary_page_sha256": "76e628db7a13adc36a1b7ab3af5e92882ad7f5c406019a988ed06fda8a37c83d",
+  "dependency_anchor": "clustalO, version 1.2.4",
+  "version_evidence": [
+    {
+      "paper_id": "P017",
+      "tool_id": "hyphy",
+      "evidence_kind": "frozen article review",
+      "primary_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849945/",
+      "paragraph": "47",
+      "anchor": "HyPhy",
+      "primary_version": "",
+      "version": "2.5.14",
+      "version_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10849945.1/41586_2023_6955_MOESM1_ESM.pdf#page=1",
+      "source_section": "Reporting Summary / Software and code",
+      "position": "1",
+      "source_kind": "pdf",
+      "source_sha256": "f9a9da46ba3edc516f501f29195f99e2ec005e68430cc16d663e0485246fc7b9",
+      "source_bytes": "73250",
+      "version_anchor": "HyPhy, version 2.5.14"
+    },
+    {
+      "paper_id": "P017",
+      "tool_id": "fasttree",
+      "evidence_kind": "primary-jats",
+      "primary_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849945/",
+      "paragraph": "43",
+      "anchor": "FastTree2",
+      "primary_version": "FastTree2 (patch unreported)",
+      "version": "2.1",
+      "version_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10849945.1/41586_2023_6955_MOESM1_ESM.pdf#page=1",
+      "source_section": "Reporting Summary / Software and code",
+      "position": "1",
+      "source_kind": "pdf",
+      "source_sha256": "f9a9da46ba3edc516f501f29195f99e2ec005e68430cc16d663e0485246fc7b9",
+      "source_bytes": "73250",
+      "version_anchor": "FastTree, version 2.1"
+    },
+    {
+      "paper_id": "P017",
+      "tool_id": "ete3",
+      "evidence_kind": "primary-jats",
+      "primary_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849945/",
+      "paragraph": "47",
+      "anchor": "ETE3",
+      "primary_version": "",
+      "version": "3.1.2",
+      "version_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10849945.1/41586_2023_6955_MOESM1_ESM.pdf#page=1",
+      "source_section": "Reporting Summary / Software and code",
+      "position": "1",
+      "source_kind": "pdf",
+      "source_sha256": "f9a9da46ba3edc516f501f29195f99e2ec005e68430cc16d663e0485246fc7b9",
+      "source_bytes": "73250",
+      "version_anchor": "ETE3, version 3.1.2"
+    }
+  ]
+}

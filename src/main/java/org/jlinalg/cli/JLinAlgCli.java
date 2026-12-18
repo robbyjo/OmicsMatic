@@ -1600,6 +1600,8 @@ public final class JLinAlgCli {
             return DuplexPipeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("celloracle"))
             return CellOracleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ete3"))
+            return Ete3Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("clapanalysis"))
             return ClapAnalysisCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("splitpipe"))
@@ -2556,6 +2558,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar mouse-mapping --help
               java -jar omicsmatic-<version>.jar duplexpipe --help
               java -jar omicsmatic-<version>.jar celloracle --help
+              java -jar omicsmatic-<version>.jar ete3 --help
               java -jar omicsmatic-<version>.jar clapanalysis --help
               java -jar omicsmatic-<version>.jar splitpipe --help
               java -jar omicsmatic-<version>.jar bd-rhapsody --help

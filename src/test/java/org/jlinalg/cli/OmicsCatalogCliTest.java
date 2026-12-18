@@ -367,12 +367,12 @@ class OmicsCatalogCliTest {
         }
         assertTrue(skipped > 0);
         assertEquals(Map.of("papers",250,"labels",997,"paper_tool_pairs",3823,"observations",4174,
-                "supplementary_citations",122,"different_versions",5,"skip_labels",skipped),totals());
+                "supplementary_citations",125,"different_versions",6,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
         assertEquals(4175,read("observations.tsv").lines().count());
         assertEquals(998,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
-        assertTrue(read("WARNINGS.md").contains("5 observations"));
+        assertTrue(read("WARNINGS.md").contains("6 observations"));
         assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));
     }
 

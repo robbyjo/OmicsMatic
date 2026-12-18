@@ -50,6 +50,11 @@ def main():
                             supplementary_type=v["evidence_type"] if v else "",
                             supplementary_url=v["source_url"] if v else "", version_evidence=state,
                             project_status=t["project_status"], source_publication=t["source_publication"]))
+    p017 = [r for r in records if r["paper_id"] == "P017" and r["tool_id"] in {"hyphy", "fasttree", "ete3"}]
+    assert [(r["tool_id"], r["supplementary_version"], r["version_evidence"]) for r in p017] == [
+        ("hyphy", "2.5.14", "supplement-only"), ("fasttree", "2.1", "different"), ("ete3", "3.1.2", "supplement-only")]
+    assert all(r["supplementary_type"] == "pdf" and r["supplementary_url"].endswith(
+        "/PMC10849945.1/41586_2023_6955_MOESM1_ESM.pdf#page=1") for r in p017)
     results = {}
     doi = next(p["doi"] for p in papers if p["paper_id"] == "R038")
     queries = [

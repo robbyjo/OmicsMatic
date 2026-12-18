@@ -188,6 +188,9 @@ final class OmicsCatalogCli {
             case "review-mapsplice" -> "Use mapsplice annotate for existing human junctions and mapsplice audit "
                     +"for annotated reports. Compare with fusion-reports combine. "
                     +"Skip original mapping and discovery. See mapsplice.md.";
+            case "ete3" -> "Use ete3 build for P017 Clustal Omega alignment and optional paired coding DNA. "
+                    +"ETE writes a placeholder. Choose separate FastTree protein (README) or codon (Methods) inference. "
+                    +"Use ete3 project for Java codon projection. See ete3.md.";
             case "clapanalysis" -> "Use clapanalysis align for the P027 paired RIP-seq reconstruction. "
                     +"Use windows and enrich for supplied data. Check reference choices, the gene filter and "
                     +"normalization. Skip unsupported significance tests. See clapanalysis.md.";
