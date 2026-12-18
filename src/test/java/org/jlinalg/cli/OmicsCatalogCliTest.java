@@ -97,6 +97,14 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains("\t"+version+"\t"));
     }
 
+    @Test void findFlexiDot() throws IOException {
+        run(0,"--id","review-flexidot","--paper","R029");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("tools.tsv").contains("flexidot pair --reference"));
+        assertTrue(read("observations.tsv").contains("word size 50"));
+    }
+
     @Test void findMummer() throws IOException {
         run(0,"--id","review-mummer");
         assertEquals(0,totals().get("skip_labels"));
