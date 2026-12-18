@@ -148,6 +148,7 @@ final class OmicsCatalogCli {
             case "review-vcfbub" -> "Use svim-asm filter on graph calls with LV and PS for P109 benchmark and population filters. "
                     + "See docs/literature/svim-asm.md.";
             case "duplexpipe" -> "Run duplexpipe run for P036 human somatic analysis from matched FASTQs through VarDict, or resume from clipped BAM. See duplexpipe.md for pinned tools and the pileup caveat. VEP annotation is separate.";
+            case "review-celloracle" -> "Run celloracle score on supplied R021 shifts and pseudotime or celloracle summarize on cluster scores. See celloracle.md. Upstream network inference is separate.";
             case "bwa-meme" -> "Run mouse-mapping index then align with private BWA-MEME 1.0.4 and pretrimmed reads. Supply the correct P113 rRNA/tRNA exclusion BED.";
             case "mashmap" -> "Run mouse-mapping mashmap with private MashMap 3.1.1 for P164. Review alternative length scores, ties and independent Hi-C evidence.";
             case "dreme" -> "Run chip-motifs dreme with the P013 thresholds and private MEME 4.12.0. The original release is unknown.";

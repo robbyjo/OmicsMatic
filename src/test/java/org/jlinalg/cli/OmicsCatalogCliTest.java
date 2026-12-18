@@ -174,6 +174,14 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("VEP annotation is separate"));
     }
 
+    @Test void cellOracleWorkflow() throws IOException {
+        run(0,"--id","review-celloracle");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("celloracle score"));
+        assertTrue(read("observations.tsv").contains("R021"));
+        assertTrue(read("tools.tsv").contains("Upstream network inference is separate"));
+    }
+
     @Test void pangenieReleases() throws IOException {
         run(0,"--id","review-pangenie");
         assertEquals(0,totals().get("skip_labels"));
