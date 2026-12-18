@@ -147,6 +147,9 @@ final class OmicsCatalogCli {
                     + "Truvari 4.1.0 uses --pick multi. See docs/literature/svim-asm.md.";
             case "review-vcfbub" -> "Use svim-asm filter on graph calls with LV and PS for P109 benchmark and population filters. "
                     + "See docs/literature/svim-asm.md.";
+            case "dreme" -> "Run chip-motifs dreme with the P013 thresholds and private MEME 4.12.0. The original release is unknown.";
+            case "meme-chip" -> "Run chip-motifs peaks then chip-motifs chip with paired FASTAs, a background and a motif database. Check docs/literature/chip-motifs.md.";
+            case "streme" -> "Use chip-motifs streme with private STREME 5.5.4 and explicit widths. Use chip-motifs vntr for the separate P235 printed-word audit.";
             case "review-pangenie" -> "Use pangenie genotype with 2.1.0 or pangenie index and genotype with 3.0.2. P247 v3.02 is interpreted. See docs/literature/pangenie.md.";
             case "review-flexidot" -> "Use flexidot pair --reference LOCUS.fa --reads SELECTED.fa for "
                     + "R029 pairwise DNA plots with word size 50. See docs/literature/flexidot.md.";

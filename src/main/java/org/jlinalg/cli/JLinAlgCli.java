@@ -1592,6 +1592,8 @@ public final class JLinAlgCli {
                 arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pangenie"))
             return PanGenieCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("chip-motifs"))
+            return ChipMotifsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("svim-asm"))
             return SvimAsmCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("flexidot"))
@@ -2518,6 +2520,7 @@ public final class JLinAlgCli {
                 --outcome-correlation MATRIX [--method ivw-fixed|ivw-random|presso]
               java -jar omicsmatic-<version>.jar coloc-clpp --xqtl FILE --finngen FILE
               java -jar omicsmatic-<version>.jar pangenie --help
+              java -jar omicsmatic-<version>.jar chip-motifs --help
               java -jar omicsmatic-<version>.jar svim-asm --help
               java -jar omicsmatic-<version>.jar flexidot --help
               java -jar omicsmatic-<version>.jar crop-sv --help

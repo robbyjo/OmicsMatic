@@ -14,6 +14,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
+**[ChIP and VNTR motifs](chip-motifs.md)** pairs P013 summit and upstream intervals and runs historical MEME-ChIP or DREME on supplied sequences. P235 has a separate STREME 5.5.4 adapter and a Java check of the five words printed in Note S1. The original study inputs and settings are incomplete.
+
 **[PanGenie](pangenie.md)** supports P109 population filtering, single-pass or indexed genotyping, cohort merge and bubble classification. P247 comparison uses the released counts across 256 loci. Check the two studies’ version discrepancies before choosing a runtime.
 
 **[Grapevine structural variants](svim-asm.md)** covers both reported SVIM-asm releases, the two native vcfbub graph filters, per-individual Truvari comparisons and Java metric verification. Review version and option discrepancies before interpretation. Use the separate population stage for Method 6.
@@ -236,7 +238,7 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 826 labels, including 462 native Java and 364 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 45 missing labels and 19 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+The integrated toolbox has qualified operations for 849 labels, including 470 native Java and 379 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 35 missing labels and 15 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
 
 Public main contains 820 of the 826 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 

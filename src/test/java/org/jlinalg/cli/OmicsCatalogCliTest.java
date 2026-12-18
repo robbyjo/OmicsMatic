@@ -147,6 +147,15 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains("\t"+version+"\t"));
     }
 
+    @org.junit.jupiter.params.ParameterizedTest
+    @CsvSource({"meme-chip,P013","dreme,P013","streme,P235"})
+    void chipMotifs(String id,String paper) throws IOException {
+        run(0,"--id",id);
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("chip-motifs "));
+        assertTrue(read("observations.tsv").contains(paper));
+    }
+
     @Test void pangenieReleases() throws IOException {
         run(0,"--id","review-pangenie");
         assertEquals(0,totals().get("skip_labels"));
