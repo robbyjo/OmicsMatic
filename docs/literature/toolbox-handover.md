@@ -102,6 +102,8 @@ The [mixed-model guide](mixed-counts.md) covers count and proportion responses w
 
 [Fusion reports](fusion-reports.md) reads existing outputs from seven R006 callers. Java matched the EnFusion reference on five public reports and synthetic controls for all seven layouts. The workbook has 49 displayed groups across 80 physical caller lists. Grouping follows the five merged columns. All 49 groups reach three callers. These data do not establish participant counts or final retention. Raw execution of CICERO, FusionMap, FusionCatcher, JAFFA and MapSplice remains unverified.
 
+**[P032 spectral counts](human-psm.md) compare 12 deposited human interact reports against the two published count tables.** MaxQuant and MSFragger searches remain skipped. Protein assignments and published counts differ. Review the sensitivity table before interpreting apparent agreement.
+
 **[FusionMap human reports](fusionmap.md) support filtering, seed normalization, aggregation of verified fuzzy groups and comparison with paired gene intervals.** Check historical settings before applying them to a newer report. The caller version used in R006 remains unknown.
 
 **[MapSplice partner annotation](mapsplice.md) assigns genes to existing human junctions and audits supplied symbols.** Check the GTF release and review ambiguous overlaps before combining reports. Original alignment and discovery remain unverified.

@@ -206,6 +206,7 @@ class OmicsCatalogCliTest {
         assertEquals(1,totals().get("skip_labels"));
         assertEquals(3,totals().get("papers"));
         assertTrue(read("tools.tsv").contains("human-precursors"));
+        assertTrue(read("tools.tsv").contains("human-psm count"));
         assertTrue(read("tools.tsv").contains("Skip licensed MSFragger"));
     }
 
@@ -214,6 +215,7 @@ class OmicsCatalogCliTest {
         assertEquals(1,totals().get("skip_labels"));
         assertEquals(4,totals().get("papers"));
         assertTrue(read("tools.tsv").contains("maxquant-tmt aggregate"));
+        assertTrue(read("tools.tsv").contains("human-psm count"));
         assertTrue(read("tools.tsv").contains("Skip the licensed search"));
     }
 

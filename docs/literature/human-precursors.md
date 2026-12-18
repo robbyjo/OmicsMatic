@@ -1,5 +1,7 @@
 # Human precursor candidates and MSFragger 4.1 results
 
+[Compare deposited P032 peptide assignments with published spectral counts](human-psm.md). This comparison uses existing reports. The licensed searches remain pending and spectral counts cannot recover label-free intensities.
+
 **Licensed MSFragger searches were skipped.** This native Java command enumerates tryptic peptide candidates from a human protein database using precursor mass. It also checks the original top hits in a specific pepXML profile. It does not calibrate instrument data, score fragment peaks, rank candidates or estimate a false discovery rate. A mass match alone cannot identify a peptide.
 
 The [three catalog studies](msfragger/README.md) searched human databases using MSFragger. P027 reported a 10 ppm precursor window. Its protein counts cannot reconstruct individual matches. P038 has no confirmed gel-search hit table in the reviewed release. P133 deposited six RAW files but the purported FASTA contains no protein records. The comparison below uses **independent** human data from [PRIDE PXD083610](https://www.ebi.ac.uk/pride/archive/projects/PXD083610). None of the three catalog searches is credited as reproduced.
