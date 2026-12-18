@@ -39,6 +39,15 @@ class OmicsCatalogCliTest {
         return m;
     }
 
+    @Test void bdRhapsodyScope() throws IOException {
+        run(0,"--id","bd-rhapsody","--paper","P051","--edition","1.9.1");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("tools.tsv").contains("bd-rhapsody summarize"));
+        assertTrue(read("tools.tsv").contains("Skip raw alignment"));
+        assertTrue(read("tools.tsv").contains("diagnostic only"));
+    }
+
     @Test void fusionMapVersionUnspecified() throws IOException {
         run(0,"--id","review-fusionmap","--paper","R006");
         assertEquals(0,totals().get("skip_labels"));

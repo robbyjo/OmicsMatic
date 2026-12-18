@@ -188,6 +188,9 @@ final class OmicsCatalogCli {
             case "review-mapsplice" -> "Use mapsplice annotate for existing human junctions and mapsplice audit "
                     +"for annotated reports. Compare with fusion-reports combine. "
                     +"Skip original mapping and discovery. See mapsplice.md.";
+            case "bd-rhapsody" -> "Use bd-rhapsody summarize for corrected count metrics and supplied label splits. "
+                    +"Treat experimental tag estimates as diagnostic only. "
+                    +"Skip raw alignment, molecule correction and doublet detection. See bd-rhapsody.md.";
             case "review-fusionmap" -> "Use fusionmap filter for existing human reports and fusionmap aggregate "
                     +"for verified fuzzy groups. Compare compatible reports with fusion-reports combine. "
                     +"Skip original caller execution. Mono identifies the runtime only. See fusionmap.md.";
