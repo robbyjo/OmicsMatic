@@ -87,6 +87,23 @@ class OmicsCatalogCliTest {
         assertTrue(observations.lines().anyMatch(s->s.contains("P180\t") && s.contains("samblaster\t\t")));
     }
 
+    @Test void pbsvSelectsTheReportedReleaseForEachPaper() throws IOException {
+        run(0,"--id","review-pbsv");
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("pbsv call"));
+        assertEquals(3,totals().get("observations"));
+        for (var item : Map.of("R029","2.8.0","P248","2.9.0","P214","2.11.0").entrySet()) {
+            assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains(item.getKey()+"\t")
+                    && s.contains("\t"+item.getValue()+"\t")));
+        }
+    }
+
+    @Test void distinguishNewlyIdentifiedPendingCallers() throws IOException {
+        run(0,"--id","review-cutesv","--paper","P248");
+        assertEquals(1,totals().get("skip_labels"));
+        assertTrue(read("observations.tsv").contains("\t2.1.1\t"));
+    }
+
     @Test void findPorechop() throws IOException {
         run(0,"--id","review-porechop");
         assertEquals(0,totals().get("skip_labels"));
@@ -173,11 +190,11 @@ class OmicsCatalogCliTest {
                     || x[5].equals("pending publication")) skipped++;
         }
         assertTrue(skipped > 0);
-        assertEquals(Map.of("papers",250,"labels",988,"paper_tool_pairs",3805,"observations",4154,
+        assertEquals(Map.of("papers",250,"labels",994,"paper_tool_pairs",3819,"observations",4170,
                 "supplementary_citations",121,"different_versions",5,"skip_labels",skipped),totals());
         assertEquals(251,read("papers.tsv").lines().count());
-        assertEquals(4155,read("observations.tsv").lines().count());
-        assertEquals(989,read("tools.tsv").lines().count());
+        assertEquals(4171,read("observations.tsv").lines().count());
+        assertEquals(995,read("tools.tsv").lines().count());
         assertTrue(read("manifest.yaml").contains("papers_tsv_sha256"));
         assertTrue(read("WARNINGS.md").contains("5 observations"));
         assertTrue(read("WARNINGS.md").contains(skipped+" unavailable"));

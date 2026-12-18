@@ -1,6 +1,6 @@
 # Omics toolbox handover, 17 December 2026
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,154 uses across 3,805 paper–tool pairs and 988 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,170 uses across 3,819 paper–tool pairs and 994 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
 
 [Offline catalog search](omics-catalog.md) is included in the current JAR. Run `java -jar omicsmatic.jar omics-catalog search --tool PLINK --out plink` with your actual JAR name. Read `tools.tsv` for prerequisites and `observations.tsv` for the reported uses and version citations. The search does not run the analyses.
 
@@ -13,6 +13,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 | **Exit 0 · completed** | Review the warnings and the command guide. Check which data, settings and outputs the comparison covers before interpreting the result. |
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
+
+**[PacBio structural variants](pbsv.md)** runs the original pbsv discovery and calling steps on one indexed BAM. Choose the paper release and read type. Inspect the VCF filters, sample and warnings before interpretation.
 
 **[Long-read quality control](longread-qc.md)** runs Porechop 0.2.4 for trimming or HiFiAdapterFilt for whole-read exclusion. The latter checks for unintended losses from partial identifier matches. Review decisions.tsv before downstream use.
 
