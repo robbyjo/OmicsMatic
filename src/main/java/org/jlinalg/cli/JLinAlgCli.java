@@ -1590,6 +1590,8 @@ public final class JLinAlgCli {
         if (arguments.length > 0 && arguments[0].equals("coloc-clpp"))
             return CredibleSetClppCli.run(Arrays.copyOfRange(
                 arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("survivor"))
+            return SurvivorCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pbsv"))
             return PbsvCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("longread-qc"))
@@ -2505,6 +2507,7 @@ public final class JLinAlgCli {
                 --exposures NAME[,NAME...] --outcomes NAME1,NAME2
                 --outcome-correlation MATRIX [--method ivw-fixed|ivw-random|presso]
               java -jar omicsmatic-<version>.jar coloc-clpp --xqtl FILE --finngen FILE
+              java -jar omicsmatic-<version>.jar survivor --help
               java -jar omicsmatic-<version>.jar pbsv --help
               java -jar omicsmatic-<version>.jar longread-qc --help
               java -jar omicsmatic-<version>.jar atlas-fastq --help
