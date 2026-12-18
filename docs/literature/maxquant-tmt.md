@@ -85,3 +85,7 @@ Of the 335,307 matches, 264,608 passed the precursor ion fraction (PIF) filter, 
 All 3,353,070 corrected spectrum intensities agreed within the propagated rounding bounds, with no changes between zero and positive signal. The largest absolute difference was 96.257 intensity units. The end-to-end comparison rebuilt 200,610 directly linked evidence rows, retained the unlinked measurements, and found no count discrepancies or intensities outside those bounds at the evidence, peptide or protein-group level. Agreement at exported precision cannot establish the original unrounded intensities or the internal algorithm used by MaxQuant.
 
 For the separate 2025 correction, all 1,024 channel patterns agreed with the independent calculation to within 2 × 10⁻¹². That check included 458 negative estimates clipped to zero.
+
+## Compare downstream selections
+
+Use [maxquant-tmt effects](tmt-effects.md) to compare the exported protein groups with one or more reconstructed profiles. The P144 check traces the effects of peptide assignment and export precision through eligibility, normalization, permutation tests and Figure 3r. The licensed search remains pending.

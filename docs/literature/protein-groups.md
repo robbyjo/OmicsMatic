@@ -97,8 +97,9 @@ retained groups, 304 excluded groups and 95 imputed cells. The comparison
 checks all 2,520 retained measurements, all quantiles, replacement locations
 and values, and ordered group IDs. Numeric absolute tolerance is 1e-11.
 
-The P144 check uses seven synthetic rows to exercise exclusion flags, peptide
-counts and group completeness. The available P144 summary does not expose
-the underlying corrected reporter table. This fixture cannot establish
-cohort-level agreement. The verifier also checks missing-design and
-duplicate-sample handling.
+The P144 fixture uses seven synthetic rows for exclusion flags, peptide
+counts and group completeness. It also checks missing designs and duplicate
+samples. For the full public corrected reporter table from PRIDE, see
+[the P144 study comparison](tmt-effects.md). That independent check uses
+all 9,280 groups and separates completeness in one condition from
+completeness across the entire ten-channel panel.

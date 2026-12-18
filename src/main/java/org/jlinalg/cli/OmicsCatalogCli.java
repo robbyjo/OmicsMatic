@@ -244,7 +244,7 @@ final class OmicsCatalogCli {
             case "review-gurobi" -> "Skip Gurobi without your own licensed installation and private GRB_LICENSE_FILE. "
                     + "Licensed execution remains unverified. Choose --solver scipy explicitly for the separate solver.";
             case "review-liana-plus" -> "Choose the solver explicitly. LIANA+ validation does not verify Gurobi.";
-            case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. Use maxquant-tmt aggregate for exported P144 reporters and spectra for the P144 MS2 profile. See maxquant-tmt.md. "
+            case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. Use maxquant-tmt aggregate for exported P144 reporters and spectra for the P144 MS2 profile. Compare peptide policies with maxquant-tmt effects. See maxquant-tmt.md and tmt-effects.md. "
                     +"Use human-psm count to compare separate P032 interact reports to published counts. See human-psm.md.";
             case "andromeda","maxdia" ->
                     "Skip the licensed search. MaxQuant integration is pending. Use prepared measurements where supported.";

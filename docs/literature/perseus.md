@@ -64,6 +64,8 @@ The [PRIDE table](https://ftp.ebi.ac.uk/pride/data/archive/2025/10/PXD049477/540
 
 ### P144 · Permutation t tests and one-way ANOVA
 
+The [P144 profile comparison](tmt-effects.md) repeats these tests on four reconstructed exports, measures changes on a fixed set of protein groups and investigates the BCAT2 discrepancy in Figure 3r.
+
 [The Nature Genetics study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597822/#Sec30) reports Perseus 1.6.15.0 and a 5% FDR. [protein-groups tmt](protein-groups.md) implements its flag, peptide-count and within-group completeness rules. The figure check additionally requires complete data across ten channels before centering. This stricter check and the centering convention are reconstruction choices.
 
 The [published archive](https://ftp.ebi.ac.uk/pride/data/archive/2025/09/PXD057390/MQ_txt.zip) contains 9,280 groups. Flag and unique-peptide filters leave 8,815. A complete ten-channel panel leaves 8,558. The [TMT key](https://ftp.ebi.ac.uk/pride/data/archive/2025/09/PXD057390/TMT-composition.rtf) identifies the pool as channel 1. The analysis design uses channels 3/5/7, 2/4/6 and 8/9/10 in that order. Use those nine column names with groups `group33`, `control` and `group10`.

@@ -12,13 +12,17 @@ public final class MaxQuantTmtCli {
             maxquant-tmt aggregate --peptides peptides.txt --groups proteinGroups.txt --peptides-used unique|razor
               [--evidence evidence.txt [--msms msms.txt --mqpar mqpar.xml]] --out NEW
               With all three files, recompute directly linked features and retain unlinked measurements.
+            maxquant-tmt effects --groups proteinGroups.txt --profiles profiles.tsv --design design.tsv --out NEW
+              Compare profiles with published corrected intensities on their own and common complete panels.
+              Three groups of three channels. The t test compares the first two groups. ANOVA uses all three.
+              Optional --permutations 250 --t-seed 7 --anova-seed 0. See docs/literature/tmt-effects.md.
             maxquant-tmt spectra --msms msms.txt --mqpar mqpar.xml --out NEW
             maxquant-tmt correct --input observations.tsv --matrix response.tsv --out NEW
               aggregate sums TMT10 measurements for channels 1..10. Supply complete reciprocal IDs.
               The P144 study used unique peptides. With --evidence, recompute peptide signals first.
               spectra reconstructs linked evidence from P144 MS2 reporter intensities and PIF.
               correct applies the separate 2025 row-normalized procedure to a labeled square matrix.
-              No licensed MaxQuant search, assignment, protein inference or normalization is performed.
+              No licensed MaxQuant search, assignment or protein inference is performed.
               SKIP3. Restore missing files or skip. FAIL2. Check format, profile, IDs and values.
               NO_RESULT. No positive result. Inspect summary.tsv and WARNINGS.md before using the data.
               See docs/literature/maxquant-tmt.md. Always choose a new directory.
@@ -36,13 +40,15 @@ public final class MaxQuantTmtCli {
         int[] code = {0};
         try {
             var inputs = new ArrayList<>(switch (action) {
+                case "effects" -> List.of("groups","profiles","design");
                 case "aggregate" -> List.of("peptides","groups");
                 case "spectra" -> List.of("msms","mqpar");
                 case "correct" -> List.of("input","matrix");
-                default -> throw new IllegalArgumentException("Choose aggregate, spectra or correct");
+                default -> throw new IllegalArgumentException("Choose aggregate, effects, spectra or correct");
             });
             var allowed = new HashSet<>(inputs);
             allowed.add("out");
+            if (action.equals("effects")) allowed.addAll(List.of("permutations","t-seed","anova-seed"));
             if (action.equals("aggregate")) allowed.addAll(List.of("peptides-used","evidence","msms","mqpar"));
             var options = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),allowed);
             if (action.equals("aggregate") && (options.containsKey("msms") || options.containsKey("mqpar")))
@@ -68,6 +74,7 @@ public final class MaxQuantTmtCli {
                     manifest.put("input_sha256",hashes);
                     var totals = new TreeMap<String,Long>();
                     switch (action) {
+                        case "effects" -> MaxQuantEffects.analyze(options,files,hashes,output,totals,warnings,manifest);
                         case "aggregate" -> {
                             String method = FollowupSupport.required(options,"peptides-used");
                             manifest.put("peptides_used",method);
@@ -91,7 +98,11 @@ public final class MaxQuantTmtCli {
                         summary.write("metric\tvalue\n");
                         for (var e : totals.entrySet()) summary.write(e.getKey()+"\t"+e.getValue()+"\n");
                     }
-                    long positives=totals.get(action.equals("aggregate")?"groups_with_signal":"with_signal");
+                    long positives=totals.get(switch (action) {
+                        case "aggregate" -> "groups_with_signal";
+                        case "effects" -> "tested_profile_rows";
+                        default -> "with_signal";
+                    });
                     for (String name:inputs) if (!hashes.get(name).equals(FollowupSupport.hash(files.get(name))))
                         throw new IOException("Input changed while reading --"+name);
                     status=positives>0?"completed":"NO_RESULT";
