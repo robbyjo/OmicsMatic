@@ -209,7 +209,8 @@ final class OmicsCatalogCli {
             case "review-gurobi" -> "Skip Gurobi without your own licensed installation and private GRB_LICENSE_FILE. "
                     + "Licensed execution remains unverified. Choose --solver scipy explicitly for the separate solver.";
             case "review-liana-plus" -> "Choose the solver explicitly. LIANA+ validation does not verify Gurobi.";
-            case "maxquant","andromeda","maxdia" ->
+            case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. Use maxquant-tmt aggregate for exported P144 reporters and spectra for the P144 MS2 profile. See maxquant-tmt.md.";
+            case "andromeda","maxdia" ->
                     "Skip the licensed search. MaxQuant integration is pending. Use prepared measurements where supported.";
             case "msfragger","fragpipe" ->
                     "Skip licensed MSFragger execution. Use prepared protein measurements where supported.";

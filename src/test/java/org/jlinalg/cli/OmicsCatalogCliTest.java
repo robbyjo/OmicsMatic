@@ -182,6 +182,14 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("Upstream network inference is separate"));
     }
 
+    @Test void maxQuantTmtDoesNotEnableTheLicensedSearch() throws IOException {
+        run(0,"--id","maxquant");
+        assertEquals(1,totals().get("skip_labels"));
+        assertEquals(4,totals().get("papers"));
+        assertTrue(read("tools.tsv").contains("maxquant-tmt aggregate"));
+        assertTrue(read("tools.tsv").contains("Skip the licensed search"));
+    }
+
     @Test void wheatCalling() throws IOException {
         run(0,"--id","lush-dnaseq");
         assertEquals(0,totals().get("skip_labels"));

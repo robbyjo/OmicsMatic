@@ -6,7 +6,7 @@
 
 ## P144 · TMT10plex MS2
 
-[Boscenco et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597822/) used MaxQuant 1.6.14.0 with an MS2 reporter tolerance of 0.003 Da, manufacturer correction factors and precursor ion fraction (PIF) filtering. Their methods do not give a numerical PIF cutoff or lot-specific factor table. **Supply the cutoff and actual lot certificate for your experiment.** The example cutoff of 0.75 is illustrative.
+[Boscenco et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597822/) used MaxQuant 1.6.14.0 with an MS2 reporter tolerance of 0.003 Da, manufacturer correction factors and precursor ion fraction (PIF) filtering. Their methods do not give a numerical PIF cutoff or lot-specific factor table. **Supply the cutoff and actual lot certificate for your experiment.** The [P144 archive](maxquant-tmt.md) confirms 0.75 for that study and includes its lot factors. Use maxquant-tmt for the historical correction and group assignments. The generic NNLS calculation below is separate.
 
 ```text
 java -jar omicsmatic.jar reporter-quant tmt --input peaks.tsv --assignments spectra.tsv --proteins groups.tsv --correction lot.tsv --basis total --min-pif 0.75 --out measured --no-config --no-log

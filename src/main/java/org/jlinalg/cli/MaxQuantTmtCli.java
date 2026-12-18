@@ -1,0 +1,131 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+
+/** Native calculations on measured P144 reporter tables and a distinct later impurity model. */
+public final class MaxQuantTmtCli {
+    private MaxQuantTmtCli() {}
+    private static final String HELP = """
+            maxquant-tmt aggregate --peptides peptides.txt --groups proteinGroups.txt --peptides-used unique|razor
+              [--evidence evidence.txt [--msms msms.txt --mqpar mqpar.xml]] --out NEW
+              With all three files, recompute directly linked features and retain unlinked measurements.
+            maxquant-tmt spectra --msms msms.txt --mqpar mqpar.xml --out NEW
+            maxquant-tmt correct --input observations.tsv --matrix response.tsv --out NEW
+              aggregate sums TMT10 measurements for channels 1..10. Supply complete reciprocal IDs.
+              The P144 study used unique peptides. With --evidence, recompute peptide signals first.
+              spectra reconstructs linked evidence from P144 MS2 reporter intensities and PIF.
+              correct applies the separate 2025 row-normalized procedure to a labeled square matrix.
+              No licensed MaxQuant search, assignment, protein inference or normalization is performed.
+              SKIP3. Restore missing files or skip. FAIL2. Check format, profile, IDs and values.
+              NO_RESULT. No positive result. Inspect summary.tsv and WARNINGS.md before using the data.
+              See docs/literature/maxquant-tmt.md. Always choose a new directory.
+            """;
+
+    public static void main(String[] args) { System.exit(run(args,System.out,System.err)); }
+
+    public static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length == 0 || args.length <= 2 && Set.of("-h","--help").contains(args[args.length-1])) {
+            out.print(HELP);
+            return 0;
+        }
+        String action = args[0];
+        var warnings = new ArrayList<String>();
+        int[] code = {0};
+        try {
+            var inputs = new ArrayList<>(switch (action) {
+                case "aggregate" -> List.of("peptides","groups");
+                case "spectra" -> List.of("msms","mqpar");
+                case "correct" -> List.of("input","matrix");
+                default -> throw new IllegalArgumentException("Choose aggregate, spectra or correct");
+            });
+            var allowed = new HashSet<>(inputs);
+            allowed.add("out");
+            if (action.equals("aggregate")) allowed.addAll(List.of("peptides-used","evidence","msms","mqpar"));
+            var options = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),allowed);
+            if (action.equals("aggregate") && (options.containsKey("msms") || options.containsKey("mqpar")))
+                inputs.addAll(List.of("evidence","msms","mqpar"));
+            else if (options.containsKey("evidence")) inputs.add("evidence");
+            FollowupSupport.Job job=(root,manifest)->{
+                manifest.put("reference",action.equals("correct")?"doi:10.1021/acs.jproteome.4c00869":
+                        "P144, doi:10.1038/s41588-025-02374-0, PXD057390");
+                warnings.add("Licensed search skipped. This command processes exported reporter data only.");
+                Path work=Files.createDirectory(root.resolve("run"));
+                Path output=Files.createDirectory(work.resolve("out"));
+                String status;
+                try {
+                    var files=new TreeMap<String,Path>();
+                    var hashes=new TreeMap<String,String>();
+                    for (String name:inputs) {
+                        Path file=Path.of(FollowupSupport.required(options,name));
+                        if (!Files.isRegularFile(file) || !Files.isReadable(file))
+                            throw new NoSuchFileException("Supply a readable --"+name+" file");
+                        files.put(name,file);
+                        hashes.put(name,FollowupSupport.hash(file));
+                    }
+                    manifest.put("input_sha256",hashes);
+                    var totals = new TreeMap<String,Long>();
+                    switch (action) {
+                        case "aggregate" -> {
+                            String method = FollowupSupport.required(options,"peptides-used");
+                            manifest.put("peptides_used",method);
+                            Map<Integer,MaxQuantSpectra.Linked> links = null;
+                            if (files.containsKey("msms")) {
+                                links = new LinkedHashMap<>();
+                                totals.putAll(MaxQuantSpectra.calculate(files,output,warnings,manifest,links));
+                                manifest.put("measurements","MS2 reporters plus unlinked evidence");
+                            } else manifest.put("measurements",files.containsKey("evidence")?"evidence":"peptides");
+                            totals.putAll(MaxQuantRollup.aggregate(files,method,output,warnings,links));
+                            warnings.add("No normalization or identification filters applied. Review flags before downstream analysis.");
+                        }
+                        case "spectra" -> totals.putAll(MaxQuantSpectra.calculate(files,output,warnings,manifest,new LinkedHashMap<>()));
+                        case "correct" -> {
+                            totals.putAll(MaxQuantRollup.correct(files,output));
+                            warnings.add("The 2025 row-normalized procedure differs from P144. Use spectra for the study profile.");
+                        }
+                    }
+                    manifest.put("totals",totals);
+                    try (var summary = Files.newBufferedWriter(output.resolve("summary.tsv"))) {
+                        summary.write("metric\tvalue\n");
+                        for (var e : totals.entrySet()) summary.write(e.getKey()+"\t"+e.getValue()+"\n");
+                    }
+                    long positives=totals.get(action.equals("aggregate")?"groups_with_signal":"with_signal");
+                    for (String name:inputs) if (!hashes.get(name).equals(FollowupSupport.hash(files.get(name))))
+                        throw new IOException("Input changed while reading --"+name);
+                    status=positives>0?"completed":"NO_RESULT";
+                    if (positives==0) warnings.add(0,"NO_RESULT. No positive result. Check the measured channels, profile and inclusion rules.");
+                } catch (IOException | IllegalArgumentException | UncheckedIOException ex) {
+                    boolean skip=ex instanceof NoSuchFileException || ex instanceof AccessDeniedException;
+                    code[0]=skip?3:2;
+                    status=skip?"skipped":"failed";
+                    warnings.add(0,(skip?"SKIP3. Restore the required inputs or skip. ":"FAIL2. Check input settings, values and links. ")+message(ex)+". See maxquant-tmt --help and retry in a new directory.");
+                }
+                if (code[0] == 0) {
+                    try (var files = Files.list(output)) {
+                        for (Path p : files.toList()) Files.move(p,root.resolve(p.getFileName()));
+                    }
+                }
+                FollowupSupport.removeTree(work);
+                manifest.put("analysis_status",status);
+                Files.writeString(root.resolve("analysis-status.json"),
+                        "{\"status\":\""+status+"\",\"exit_code\":"+code[0]+"}\n");
+                Files.writeString(root.resolve("WARNINGS.md"),"# maxquant-tmt "+action+" — "+status+"\n\n"+
+                        (warnings.isEmpty() ? "No warnings." : String.join("\n\n",warnings))+"\n");
+            };
+            FollowupSupport.transaction(options,"maxquant-tmt "+action,job);
+            warnings.forEach(err::println);
+            out.println("Review WARNINGS.md and analysis-status.json in "+options.get("out"));
+            return code[0];
+        } catch (Exception ex) {
+            if (ex instanceof InterruptedException) Thread.currentThread().interrupt();
+            err.println("FAIL2. "+message(ex)+". See maxquant-tmt --help and choose a new output directory.");
+            return 2;
+        }
+    }
+
+    private static String message(Exception e) {
+        return Objects.toString(e.getMessage(),e.getClass().getSimpleName()).replaceAll("[\\r\\n\\t]"," ");
+    }
+}

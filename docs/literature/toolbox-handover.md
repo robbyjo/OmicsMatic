@@ -16,6 +16,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 
 **[DuplexPipe](duplexpipe.md)** processes paired P036 FASTQs through stringent VarDict calls. The native pair filter and literal pileup counts can also run separately. Verify the layout, bed and reference. VEP annotation is separate.
 
+**[P144 MaxQuant TMT10](maxquant-tmt.md)** reconstructs reporter impurity correction and PIF filtering from MS2 measurements. Aggregate exported evidence or peptides into protein groups using the recorded assignments. The licensed search stays skipped.
+
 **[LUSH and wheat variant filtering](lush-dnaseq.md)** runs a pinned single-sample caller or genotyper and filters cohort VCFs in Java. Review sample.tsv and unresolved measurements. GTX joint execution remains skipped.
 
 **[Shimao human lineage review](shimao.md)** fits an unrooted parsimony tree and checks supplied labels separately. Original mtPhyl 5.003 execution and deletion-based refinements remain unverified.
