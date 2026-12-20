@@ -298,7 +298,7 @@ The [statistical commands](../statistical-workflows.md) cover 17 labels in [43 p
 
 [Trait evidence and clustering](../trait-evidence.md) covers PHM, PEACOK, OncoKB, linear mediation, nested model tests, polygenic score permutations, marker mixtures and variant clustering. The guide distinguishes the public study summaries from the original sample-level analyses. Check the PHM convergence diagnostics and the SelectSim scope before using results.
 
-The [source backlog](public-source-backlog-20261220.tsv) includes one three-paper label and four one-paper labels. Prioritize workflows with accessible study data. Check the original software version, permissions, controls and dependencies before moving a label to public main.
+The [current source backlog](public-source-backlog-20261220.tsv) is empty. Prioritize remaining tools with documented roles and accessible study data. Check software versions, permissions, controls and dependencies.
 
 The [imaging commands](../imaging-workflows.md) cover calibrated image export and measurement, longitudinal registration, contour and landmark operations, nonnegative fitting and multiplex background correction. Imaris and MATLAB each appear in nine papers. Six newly qualified labels support these workflows. Review the [20-study crosswalk](imaging-workflows/PUBLIC-STUDY-USES.md) for the operations that still need external measurements or manual decisions.
 
@@ -306,7 +306,7 @@ The [imputation commands](../imputation-workflows.md) cover returned results, do
 
 Within the December 20 selection, the integrated toolbox has qualified operations for 876 labels, including 486 native Java and 390 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 16 missing labels and 15 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
 
-Public main contains 871 of the 876 recorded implementation paths in this snapshot. The remaining 5 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261220.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+All 876 recorded implementation paths in the current snapshot are on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 

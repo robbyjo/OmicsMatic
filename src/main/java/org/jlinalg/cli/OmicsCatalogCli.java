@@ -153,6 +153,16 @@ final class OmicsCatalogCli {
             case "read-haps" -> "Use read-haps --input sample.bam --markers sites.txt --vcf sample.vcf.gz --out NEW "
                     + "for paired-read contamination QC (763b74e). Supply a matching BAI and high-confidence SNP panel. "
                     + "Inspect excluded tail pairs and undefined results. See docs/literature/catalog-20261220/README.md.";
+            case "flye" -> "Use flye inspect --info assembly_info.txt --out NEW for existing assembly reports. "
+                    + "For long reads see flye assemble-original and docs/literature/flye/ORIGINAL.md.";
+            case "pilon" -> "Use pilon changes --changes pilon.changes --out NEW to review edits. "
+                    + "For a new polishing round see pilon polish-original and docs/literature/pilon/ORIGINAL.md.";
+            case "centrimo" -> "Use centrimo enrich-sites with fixed-score sites or counts. "
+                    + "For FASTA and MEME motifs see centrimo analyze-original and docs/literature/centrimo/ORIGINAL.md.";
+            case "gtdb-tk" -> "Use gtdbtk summarize --summary FILE --out NEW to review classifications. "
+                    + "For classification or tree construction see docs/literature/gtdbtk/ORIGINAL.md.";
+            case "winnowmap" -> "Use winnowmap support with a PAF manifest and boundary table. "
+                    + "For mapping see winnowmap align-original and docs/literature/winnowmap/ORIGINAL.md.";
             case "gvcf-sexcheck" -> "Use gvcf-sexcheck --input calls.vcf.gz --panel chrX.tsv --out NEW "
                     + "after GenotypeGVCFs. Supply build-matched chrX SNPs and AF_NFE. Independent R047 rule. "
                     + "Review exclusions and NO_RESULT before interpreting the ratio. See docs/literature/catalog-20261220/README.md.";

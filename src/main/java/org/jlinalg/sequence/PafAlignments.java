@@ -17,12 +17,19 @@ public final class PafAlignments {
                             String target,long targetLength,long targetStart,long targetEnd,
                             long matches,long blockLength,int mapq,String type,String cigar) { }
     public static Alignment parse(String line,Map<String,Long> queries,Map<String,Long> targets,boolean requireCigar) throws IOException {
+        return parse(line,queries,targets,requireCigar,false);
+    }
+    /** Winnowmap 2.03 excludes ambiguous columns from PAF block length and records them in nn:i. */
+    public static Alignment parseWinnowmap(String line,Map<String,Long> queries,Map<String,Long> targets,boolean requireCigar) throws IOException {
+        return parse(line,queries,targets,requireCigar,true);
+    }
+    private static Alignment parse(String line,Map<String,Long> queries,Map<String,Long> targets,boolean requireCigar,boolean winnowmap) throws IOException {
         String[] f=line.split("\t",-1);
         if (f.length<12) throw new IOException("PAF requires at least twelve tab-delimited fields");
         try {
             long ql=Long.parseLong(f[1]),qs=Long.parseLong(f[2]),qe=Long.parseLong(f[3]),tl=Long.parseLong(f[6]),ts=Long.parseLong(f[7]),te=Long.parseLong(f[8]),m=Long.parseLong(f[9]),b=Long.parseLong(f[10]);
             int mapq=Integer.parseInt(f[11]);
-            if (!Long.valueOf(ql).equals(queries.get(f[0]))||!Long.valueOf(tl).equals(targets.get(f[5]))||qs<0||qe<=qs||qe>ql||ts<0||te<=ts||te>tl||!Set.of("+","-").contains(f[4])||m<0||b<=0||m>b||mapq<0||mapq>255) throw new IOException("PAF names, lengths, coordinates, strand or mapping fields differ from the input contract");
+            if (!Long.valueOf(ql).equals(queries.get(f[0]))||!Long.valueOf(tl).equals(targets.get(f[5]))||qs<0||qe<=qs||qe>ql||ts<0||te<=ts||te>tl||!Set.of("+","-").contains(f[4])||m<0||b<0||(!winnowmap&&b==0)||m>b||mapq<0||mapq>255) throw new IOException("PAF names, lengths, coordinates, strand or mapping fields differ from the input contract");
             var tags=new HashMap<String,String>();
             for (int i=12;i<f.length;i++) {
                 String[] tag=f[i].split(":",3);
@@ -44,7 +51,13 @@ public final class PafAlignments {
                     if (op.consumesReferenceBases()) tc=Math.addExact(tc,e.getLength());
                     if (op!=CigarOperator.N) block=Math.addExact(block,e.getLength());
                 }
-                if (qc!=qe-qs||tc!=te-ts||block!=b) throw new IOException("PAF CIGAR spans/block length disagree with mandatory fields");
+                long expectedBlock=b;
+                if (winnowmap && tags.containsKey("nn")) {
+                    String nn=tags.get("nn");
+                    if (!nn.matches("i:[0-9]+")) throw new IOException("Invalid Winnowmap ambiguous-base count nn:i");
+                    expectedBlock=Math.addExact(b,Long.parseLong(nn.substring(2)));
+                }
+                if (qc!=qe-qs||tc!=te-ts||block!=expectedBlock) throw new IOException("PAF CIGAR spans/block length disagree with mandatory fields");
             }
             return new Alignment(f[0],ql,qs,qe,f[4],f[5],tl,ts,te,m,b,mapq,type.substring(2),cigar);
         } catch (IllegalArgumentException|ArithmeticException failure) { throw new IOException("Malformed numeric/CIGAR PAF record",failure); }

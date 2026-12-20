@@ -60,6 +60,15 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @ParameterizedTest
+    @CsvSource({"flye,3", "pilon,1", "gtdb-tk,1", "centrimo,1", "winnowmap,1"})
+    void publishedResultTools(String label, int count) throws IOException {
+        run(0,"--snapshot","20261220","--id",label);
+        assertTrue(read("tools.tsv").contains("native-subset-validated"));
+        assertEquals(count,Files.readAllLines(target.resolve("observations.tsv")).size()-1);
+        assertEquals(0,totals().get("skip_labels"));
+    }
+
     @Test void chromosomeXCommandScope() throws IOException {
         run(0,"--paper","R047","--id","gvcf-sexcheck");
         assertTrue(read("tools.tsv").contains("gvcf-sexcheck --input calls.vcf.gz"));

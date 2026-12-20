@@ -1602,6 +1602,16 @@ public final class JLinAlgCli {
             return CellOracleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sylph"))
             return SylphCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("flye"))
+            return FlyeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pilon"))
+            return PilonCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("centrimo"))
+            return CentrimoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gtdbtk"))
+            return GtdbTkCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("winnowmap"))
+            return WinnowmapOriginal.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("gvcf-sexcheck"))
             return GvcfSexCheckCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bambi"))
@@ -2589,6 +2599,11 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar duplexpipe --help
               java -jar omicsmatic-<version>.jar celloracle --help
               java -jar omicsmatic-<version>.jar sylph --help
+              java -jar omicsmatic-<version>.jar flye --help
+              java -jar omicsmatic-<version>.jar pilon --help
+              java -jar omicsmatic-<version>.jar centrimo --help
+              java -jar omicsmatic-<version>.jar gtdbtk --help
+              java -jar omicsmatic-<version>.jar winnowmap --help
               java -jar omicsmatic-<version>.jar gvcf-sexcheck --help
               java -jar omicsmatic-<version>.jar bambi --help
               java -jar omicsmatic-<version>.jar read-haps --help

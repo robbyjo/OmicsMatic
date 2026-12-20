@@ -9,7 +9,7 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 390 with tested upstream adapters. Of these 876 paths, 871 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 15 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 390 with tested upstream adapters. All 876 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 15 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
@@ -313,6 +313,29 @@ Run the [independent rational arithmetic checks](verify_gvcf_sexcheck.py) with P
 python -I -B docs/literature/catalog-20261220/verify_gvcf_sexcheck.py \
     --jar omicsmatic.jar --java /path/to/java --out comparison.json
 ```
+
+## Inspect five existing analysis outputs
+
+These five Java operations cover seven paper–tool pairs. They accept completed reports or inputs derived from existing analyses. Each family also has a separate command for an original executable. Review the matching runtime guide if you need that step. No external program, reference database or license is bundled with these commands.
+
+| Paper | Java command | Input and scope | Separate runtime |
+| --- | --- | --- | --- |
+| P054, P102, P110 | [flye inspect](../flye/NATIVE.md) | Check an assembly report and optionally compare sequence lengths with FASTA | [Flye](../flye/ORIGINAL.md) |
+| P102 | [pilon changes](../pilon/NATIVE.md) | Summarize a change file and optionally verify one round against the two FASTA files | [Pilon](../pilon/ORIGINAL.md) |
+| P054 | [gtdbtk summarize](../gtdbtk/NATIVE.md) | Summarize classifications or taxonomy from existing reports | [GTDB-Tk](../gtdbtk/ORIGINAL.md) |
+| P013 | [centrimo enrich-sites](../centrimo/NATIVE.md) | Test positional enrichment for supplied sites or counts at a fixed score | [CentriMo](../centrimo/ORIGINAL.md) |
+| P164 | [winnowmap support](../winnowmap/NATIVE.md) | Count reads spanning specified boundaries from supplied PAF alignments | [Winnowmap](../winnowmap/ORIGINAL.md) |
+
+Use a fresh output directory. **Check the exit code and analysis-status.json before reading tables.** Read WARNINGS.md when present. For **SKIP3** restore missing inputs or supply the required installation where permitted. Otherwise skip that analysis. For **FAIL2** correct the indicated input, options or runtime and retry. A header-only table or zero support can reflect absent observations. See each guide for interpretation.
+
+Run the [packaged checks](verify_public_tools.py) with Python 3.11 or newer and Java 21. The checks compare small synthetic results and confirm that missing inputs skip cleanly. They do not run the separate original software or recreate a study cohort.
+
+```sh
+python -I -B docs/literature/catalog-20261220/verify_public_tools.py \
+    --jar omicsmatic.jar --java /path/to/java --out tools.json
+```
+
+For the December 20 edition, the [backlog](../public-source-backlog-20261220.tsv) now contains only its header. The [publication list](review.json) identifies which entries from the prior edition were published. Earlier editions retain the status at the time of that snapshot. Check an earlier backlog against the corresponding historical Git commit.
 
 ## Reproduce the audit
 

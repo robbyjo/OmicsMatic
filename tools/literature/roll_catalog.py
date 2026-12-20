@@ -78,6 +78,31 @@ def verify_sources(record, directory):
         require(text and digest(text.encode()) == anchor["sha256"], "Changed paragraph " + str(p))
 
 
+def publish_sources(previous, manifest, tools):
+    """Apply reviewed publications without changing the preceding edition."""
+    path = previous.parent / ("public-source-backlog-" + manifest["previous"] + ".tsv")
+    with path.open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        fields = reader.fieldnames
+        require(fields and "implementation_source" in fields and "tool_id" in fields, "Missing backlog header")
+        backlog = {}
+        for row in reader:
+            key = row["tool_id"]
+            require(key in tools and key not in backlog, "Unrecognized or duplicate backlog entry " + key)
+            require(tools[key]["source_publication"] == "pending publication", "Unexpected backlog state " + key)
+            backlog[key] = row
+    pending = {k for k, t in tools.items() if t["source_publication"] == "pending publication"}
+    require(set(backlog) == pending, "Backlog and pending implementations differ")
+    for key in manifest.get("publish_sources", []):
+        require(key in backlog, "Unknown or repeated publication " + key)
+        source = backlog.pop(key)["implementation_source"]
+        require(source.startswith("src/main/java/") and source.endswith(".java")
+                and all(part.isidentifier() for part in source[:-5].split("/")), "Invalid Java source path")
+        tools[key] = dict(tools[key], source_publication="published",
+                          public_source_url="https://github.com/robbyjo/OmicsMatic/blob/main/" + source)
+    return fields, list(backlog.values())
+
+
 def build(previous, manifest):
     papers, uses, evidence, status = [read(previous / name) for name in TABLES]
     tools = {t["tool_id"]: t for t in status}
@@ -102,6 +127,7 @@ def build(previous, manifest):
         if line in index:
             citations.append(dict(v, observation_row=str(index[line])))
 
+    backlog_fields, old = publish_sources(previous, manifest, tools)
     for tool in manifest["new_tools"]:
         key = tool["tool_id"]
         require(key not in tools, "Reused label " + key)
@@ -146,10 +172,9 @@ def build(previous, manifest):
     output = {}
     for name, original, updated in zip(TABLES, (papers, uses, evidence, status), (result, kept, citations, current)):
         output[name] = table(original[0].keys(), updated)
-    old = read(previous.parent / ("public-source-backlog-" + manifest["previous"] + ".tsv"))
     backlog = [dict(t, papers=by_id[t["tool_id"]]["papers"], observations=by_id[t["tool_id"]]["observations"])
                for t in old if t["tool_id"] in by_id]
-    output["../public-source-backlog-" + last.strftime("%Y%m%d") + ".tsv"] = table(old[0].keys(), backlog)
+    output["../public-source-backlog-" + last.strftime("%Y%m%d") + ".tsv"] = table(backlog_fields, backlog)
     return output
 
 
