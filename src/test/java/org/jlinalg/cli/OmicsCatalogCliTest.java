@@ -45,6 +45,14 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("own licensed LoupeR 1.1.4 runtime"));
     }
 
+    @Test void sylphStudy() throws IOException {
+        run(0,"--id","sylph","--paper","P054","--edition","0.6.1");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        for (String term : List.of("sylph profile","sylph clusters","0.6.1","WARNINGS.md"))
+            assertTrue(read("tools.tsv").contains(term));
+    }
+
     @Test void binchickenProfile() throws IOException {
         run(0,"--id","bin-chicken","--paper","P054","--edition","0.9.6");
         assertEquals(0,totals().get("skip_labels"));

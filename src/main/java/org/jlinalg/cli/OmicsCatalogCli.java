@@ -188,6 +188,8 @@ final class OmicsCatalogCli {
             case "review-mapsplice" -> "Use mapsplice annotate for existing human junctions and mapsplice audit "
                     +"for annotated reports. Compare with fusion-reports combine. "
                     +"Skip original mapping and discovery. See mapsplice.md.";
+            case "sylph" -> "Use sylph profile with prepared sketches and the original sylph 0.6.1 executable. "
+                    +"Use sylph clusters for the published relative abundance table. Check samples.tsv and WARNINGS.md. See sylph.md.";
             case "bin-chicken" -> "Use binchicken neighbors with the prepared unbinned table and sample sizes. "
                     +"The ten-sample cap includes the focal sample. Review ties.tsv. See binchicken.md.";
             case "coverm" -> "Use coverm genome -m mean with coordinate-sorted BAM and explicit grouping. "
