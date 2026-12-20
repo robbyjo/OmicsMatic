@@ -60,6 +60,14 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @Test void bambiCommandScope() throws IOException {
+        run(0,"--paper","R047","--id","bambi");
+        assertTrue(read("tools.tsv").contains("bambi decode --input"));
+        assertTrue(read("tools.tsv").contains("upstream-adapter-validated"));
+        assertTrue(read("observations.tsv").contains("Demultiplexed the Sanger main phase"));
+        assertEquals(0,totals().get("skip_labels"));
+    }
+
     // Aggregate counts and observation row numbers refer to this specific publication.
     private void december15(String... filters) throws IOException {
         var args = new ArrayList<>(List.of("--snapshot","20261215"));

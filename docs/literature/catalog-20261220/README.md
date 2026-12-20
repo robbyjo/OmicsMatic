@@ -9,13 +9,13 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 485 labels with tested native Java operations and 389 with tested upstream adapters. Of these 874 paths, 869 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 17 lack implementations and 16 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 485 labels with tested native Java operations and 390 with tested upstream adapters. Of these 875 paths, 870 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 16 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
-P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds top-hit selection, array VCF compression and indexing, structural variant site merging, pre-merge lane QC and paired-read contamination assessment.
+P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds top-hit selection, array VCF compression and indexing, structural variant site merging, pre-merge lane QC, paired-read contamination assessment and Sanger demultiplexing.
 
 ```sh
 java -jar omicsmatic.jar omics-catalog search --paper R047 --out ukb-methods
@@ -218,6 +218,62 @@ make -C original -j1 LDLIBS="-lhts -lboost_iostreams -lz"
 python3.12 -I -B docs/literature/catalog-20261220/verify_read_haps.py \
     --jar omicsmatic.jar --java /path/to/java --upstream original --out comparison.json
 ```
+
+## Demultiplex Sanger reads with bambi
+
+The [R047 supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx), Supplementary Note 3, reports demultiplexing and CRAM conversion at Sanger. The Vanguard phase lists 0.11.1, 0.11.2, 0.12.0 and 0.12.1. The main phase lists 0.12.2, 0.13.1 and 0.14.0. Use the edition for your run. The paper does not give every lane’s flags. The catalog counts bambi once under tested adapters, including its Java decoder.
+
+### Decode an existing file in Java
+
+```sh
+java -jar omicsmatic.jar bambi decode --input reads.bam --barcodes tags.tsv \
+    --edition 0.14.0 --out decoded
+```
+
+Use unplaced, unmapped SAM or BAM. Put each template’s records together, one single read or an R1/R2 pair. Verify read names before running. The streaming check cannot detect the same name repeated in a later group. Each record needs an RG tag with a matching read group. Put ID first and include SM in the header group. Include the BC index on at least one record per template. Repeated values must agree. Supply QT for low-quality masking.
+
+Save the following example as tab-separated text with LF line endings, including the final newline.
+
+```tsv
+barcode_sequence	barcode_name	library_name	sample_name	description
+ACGT	B1	lib1	sample1	batch1
+TGCA	B2	lib2	sample2	batch2
+```
+
+Use unique names without spaces or # and reserve 0 for unassigned templates. Supply uppercase A/C/G/T indexes of equal length across samples. For dual indexes, use a hyphen between the two parts and keep each part’s length consistent down the column. Check barcode orientation against BC. Short indexes are rejected. Extra cycles in longer observations can be trimmed. Verify index lengths independently.
+
+The decoder defaults to edition 0.14.0, `--max-no-calls 2 --max-mismatches 1 --min-mismatch-delta 1`. Uppercase N is a no-call and a wildcard. Lowercase n and dot count as no-calls and mismatches. To mask bases at or below Phred 15 add `--convert-low-quality true --max-low-quality-to-convert 15`. An explicit threshold of zero also selects 15.
+
+### Convert an instrument lane with the original software
+
+Install a trusted [Sanger bambi](https://github.com/wtsi-npg/bambi) executable privately where permitted. Check that `bambi --version-only` reports the requested release with its HTSlib version. For the original decoder on an existing BAM add `--engine upstream --executable /path/to/bambi` to the decode example with an explicit `--edition`. For an instrument run use one of the following commands.
+
+```sh
+java -jar omicsmatic.jar bambi i2b --intensities RUN/Data/Intensities --lane 1 \
+    --edition 0.14.0 --executable /path/to/bambi --out lane-bam
+java -jar omicsmatic.jar bambi run --intensities RUN/Data/Intensities --lane 1 \
+    --edition 0.14.0 --executable /path/to/bambi --barcodes tags.tsv --out lane-cram
+```
+
+Supply a completed run folder with BaseCalls under Intensities, RunInfo.xml and the applicable parameters and configuration files. Use regular files and a fresh output directory outside the run folder. Keep the input unchanged. The run inventory checks file metadata and XML digests. Retain your own checksums of the instrument data. Both commands exclude failed clusters by default. Add `--no-filter true` to retain them. Allow room for the intermediate BAM and final CRAM. The default `--timeout-seconds 86400` applies to each external process.
+
+### Check the results before using them
+
+* `i2b` produces `reads.bam`. Both `run` and `decode` produce unmapped `reads.cram` and `assignments.tsv`. Counts are per template. Read group IDs use the original ID plus # and the barcode name. **Group #0 is unassigned.** Inspect its size, sheet orientation and index quality before accepting a batch.
+* **Read WARNINGS.md and analysis-status.json first.** For **SKIP3**, restore missing inputs or install the requested runtime where permitted. Otherwise skip that analysis. For **FAIL2**, check the indicated input, executable version, permissions and private logs, then retry in a new directory. **NO_RESULT** means zero records. Check the lane, filters and input. Keep logs and sample metadata private.
+
+### Reproduce the bambi comparisons
+
+Use a private Linux directory, Java 21, Python 3.12, SAMtools 1.19.2 on PATH and a matching original executable. The first four releases were checked with shared HTSlib 1.9 and the last three with HTSlib 1.19. Substitute the local JAR and executable paths. Repeat for each release with distinct output files.
+
+```sh
+python3.12 -I -B docs/literature/catalog-20261220/verify_bambi_i2b.py \
+    --java /path/to/java --jar omicsmatic.jar --version 0.14.0 --upstream /path/to/bambi --out i2b.json
+python3.12 -I -B docs/literature/catalog-20261220/verify_bambi.py \
+    --java /path/to/java --jar omicsmatic.jar --version 0.14.0 --upstream /path/to/bambi --out decode.json
+```
+
+The [lane checks](verify_bambi_i2b.py) use synthetic plain and compressed BCL, with and without failed clusters. They compare BAM records and headers excluding invocation paths. The [demultiplexing checks](verify_bambi.py) compare decoded records, read groups and template counts against the original software, including mismatches, ties, dual indexes, masking and error handling. These tests cover the illustrated operations on synthetic inputs. Instrument-specific layouts, restricted participant data and population results remain outside these checks.
 
 ## Reproduce the audit
 

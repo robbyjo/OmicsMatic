@@ -153,6 +153,9 @@ final class OmicsCatalogCli {
             case "read-haps" -> "Use read-haps --input sample.bam --markers sites.txt --vcf sample.vcf.gz --out NEW "
                     + "for paired-read contamination QC (763b74e). Supply a matching BAI and high-confidence SNP panel. "
                     + "Inspect excluded tail pairs and undefined results. See docs/literature/catalog-20261220/README.md.";
+            case "bambi" -> "Use bambi run with original Sanger bambi for run folder demultiplexing and CRAM output. "
+                    + "Use bambi decode --input reads.bam --barcodes tags.tsv --out NEW for native assignment. "
+                    + "Check unassigned templates. See docs/literature/catalog-20261220/README.md.";
             case "bgzip", "tabix" -> "Run ukb-array-index --input sorted.vcf --out NEW for BGZF and TBI. "
                     + "Supply a plain sorted VCF of literal alleles. Keep the output pair together. "
                     + "This covers the R047 array step only. Skip CRAM and the separate 0.2.6 role. "
