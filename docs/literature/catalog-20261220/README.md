@@ -5,17 +5,19 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | File | Contents | How to join |
 | --- | --- | --- |
 | [Papers](papers.tsv) | 250 distinct DOIs, with first publication, authors, journal, PMID and PMC links | `paper_id` |
-| [Reported uses](tool-uses.tsv) | 4,277 uses across 3,883 distinct paper and tool pairs | `paper_id` and `tool_id` |
+| [Reported uses](tool-uses.tsv) | 4,283 uses across 3,888 distinct paper and tool pairs | `paper_id` and `tool_id` |
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
-| [Implementation status](implementation-status.tsv) | 1,019 labels including methods, runtime environments and reference resources | `tool_id` |
+| [Implementation status](implementation-status.tsv) | 1,022 labels including methods, runtime environments and reference resources | `tool_id` |
 
 [R006 human panel alignment](../isis.md) uses FASTQ and an Illumina manifest. Read the comparison limits for the archived Isis controls before choosing a profile.
 
 [R006 Tapestri DNA quality checks](../tapestri.md) use an existing single-run v2 export. Original FASTQ processing and patient replication remain pending.
 
-The index counts a label once even when multiple releases or operations were reported. It lists 494 labels with tested native Java operations and 399 with tested upstream adapters. All 893 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 495 labels with tested native Java operations and 399 with tested upstream adapters. All 894 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
+
+[Sequenza](../sequenza.md) was used for P042 tumour purity, ploidy and segmented copy number (3.0.0) and P137 allele-specific copy number (2.1.2). The P137 Methods also identify Polysolver typing and mutation analysis, MuTect and LOHHLA. These six observations have separate article citations. Polysolver and LOHHLA still need validation.
 
 The [P158 workflow](https://github.com/allie-burns/2025_Coda_NatureGenetics/blob/3b37a39fe3568878302a5a6efc89c4cff9ac8173/code/2_singleNuclear-RNAseq/1_runAlignments.sh) adds one observation for the SPLiT-Pipe merge of eight sublibraries. The article's Trailmaker record remains separate. See the [Java commands and full comparison](../trailmaker.md) for the scope of the processed expression checks.
 

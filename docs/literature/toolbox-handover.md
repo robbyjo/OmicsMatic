@@ -1,6 +1,6 @@
 # Omics toolbox handover, 20 December 2026
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,277 uses across 3,883 paper–tool pairs and 1,019 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261220/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,283 uses across 3,888 paper–tool pairs and 1,022 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261220/README.md)
 
 The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohort-top-hits) implements single-cohort peak selection and records every variant decision. The [December 15 snapshot](catalog-20261215/README.md) retains P017 and the five labels unique to it. Use `omics-catalog search --snapshot 20261215 --paper P017 --out NEW`.
 
@@ -23,6 +23,8 @@ The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohor
 **Seven Bridges hosted execution remains pending.** The [local R047 decision table](catalog-20261220/README.md#apply-the-r047-main-phase-sequencing-checks) uses existing sample measurements. Use fractions, verify the 1% FREEMIX interpretation and review missing results before proceeding. It does not submit jobs, run RHEO, access participant reads or require a cloud account.
 
 **Dorado and Rerio have separate prerequisites.** For P110 R10.4.1 reads, [run Dorado 0.7.2](catalog-20261220/README.md#basecall-and-align-r1041-reads-with-dorado) with a permitted installation and the two specified models. Skip the older R9.4.1 workflow without an authorized Guppy 6.5.7 installation and the original Rerio all-context model. The Dorado comparison uses selected study signals only.
+
+**[Sequenza](sequenza.md) fits tumour purity, ploidy and allele-specific copy number.** Supply matching segments, use the study version and inspect all grid peaks. The optional R extraction is validated for the hg19 example only. P042 used GRCh38. Its separate ERBB2 comparison starts with supplied measurements. For P137, skip Polysolver and LOHHLA until matched inputs and runtimes have been checked. A zero minor copy number is a candidate loss only.
 
 **CancerVision remains skipped.** The [P042 Java audit](catalog-20261220/README.md#review-p042-somatic-evidence-per-caller) checks supplied measurements for each caller separately. Verify the reported tumour VAF upper limit of 0.05 and supply missing evidence before interpreting the decisions.
 

@@ -79,6 +79,27 @@
   ],
   "new_tools": [
     {
+      "tool_id": "sequenza",
+      "tool": "Sequenza",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/SequenzaModel.java"
+    },
+    {
+      "tool_id": "lohhla",
+      "tool": "LOHHLA",
+      "project_status": "needs-project-review",
+      "source_publication": "",
+      "public_source_url": "-"
+    },
+    {
+      "tool_id": "polysolver",
+      "tool": "Polysolver",
+      "project_status": "needs-project-review",
+      "source_publication": "",
+      "public_source_url": "-"
+    },
+    {
       "tool_id": "ccds",
       "tool": "Consensus Coding Sequence (CCDS)",
       "project_status": "external-annotation",
@@ -1694,6 +1715,72 @@
       "source_url": "https://raw.githubusercontent.com/allie-burns/2025_Coda_NatureGenetics/3b37a39fe3568878302a5a6efc89c4cff9ac8173/code/2_singleNuclear-RNAseq/1_runAlignments.sh",
       "source_sha256": "088d87b7f3583e3043e34f4ba45f5b5e58585e491ac80f626d4ea2084f664539",
       "source_file": "P158-runAlignments.sh"
+    },
+    {
+      "paper_id": "P042",
+      "tool_id": "sequenza",
+      "version": "3.0.0",
+      "use": "Estimated tumour purity, ploidy and segmented copy-number profiles in the breast cancer cohort.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml",
+      "source_sha256": "f0afc65188e9145ff67bf07b2368a662d51fa8661da21a7cad0ea07e94230c9d",
+      "source_file": "P042.xml"
+    },
+    {
+      "paper_id": "P137",
+      "tool_id": "sequenza",
+      "version": "2.1.2",
+      "use": "Used allele-specific copy numbers at HLA-A, HLA-B and HLA-C to identify candidate loss of heterozygosity from zero minor copy number. Compared with LOHHLA.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Immune escape prediction / LOH in HLA",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695633.1/PMC12695633.1.xml",
+      "source_sha256": "7624e120d8d8c4dedd44a2c9747667ca0122063cd2a0795b72c14cb845420ddc",
+      "source_file": "P137.xml"
+    },
+    {
+      "paper_id": "P137",
+      "tool_id": "polysolver",
+      "version": "1.0",
+      "use": "Typed class I HLA haplotypes from pooled sequencing files per cancer and compared with typing from matched normal material.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Immune escape prediction / HLA haplotyping",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695633.1/PMC12695633.1.xml",
+      "source_sha256": "7624e120d8d8c4dedd44a2c9747667ca0122063cd2a0795b72c14cb845420ddc",
+      "source_file": "P137.xml"
+    },
+    {
+      "paper_id": "P137",
+      "tool_id": "polysolver",
+      "version": "1.0",
+      "use": "Assessed somatic changes in HLA-aligned tumour and normal reads using the mutation workflow.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Immune escape prediction / Mutations in HLA",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695633.1/PMC12695633.1.xml",
+      "source_sha256": "7624e120d8d8c4dedd44a2c9747667ca0122063cd2a0795b72c14cb845420ddc",
+      "source_file": "P137.xml"
+    },
+    {
+      "paper_id": "P137",
+      "tool_id": "review-mutect",
+      "version": "1.16",
+      "use": "Called somatic substitutions from HLA-aligned tumour and matched normal data within the Polysolver workflow.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Immune escape prediction / Mutations in HLA",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695633.1/PMC12695633.1.xml",
+      "source_sha256": "7624e120d8d8c4dedd44a2c9747667ca0122063cd2a0795b72c14cb845420ddc",
+      "source_file": "P137.xml"
+    },
+    {
+      "paper_id": "P137",
+      "tool_id": "lohhla",
+      "version": "",
+      "use": "Estimated allele imbalance and loss at class I HLA loci from typed haplotypes and paired samples. Compared with Sequenza and manually reviewed discordant calls.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Immune escape prediction / LOH in HLA",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695633.1/PMC12695633.1.xml",
+      "source_sha256": "7624e120d8d8c4dedd44a2c9747667ca0122063cd2a0795b72c14cb845420ddc",
+      "source_file": "P137.xml"
     }
   ]
 }

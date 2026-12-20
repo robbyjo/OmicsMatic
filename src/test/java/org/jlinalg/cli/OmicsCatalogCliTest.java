@@ -52,6 +52,25 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @ParameterizedTest
+    @CsvSource({"P042,3.0.0", "P137,2.1.2"})
+    void sequenzaEditions(String study,String version) throws IOException {
+        run(0,"--id","sequenza","--paper",study,"--edition",version);
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("sequenza fit"));
+        assertTrue(read("observations.tsv").contains(version));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"lohhla,1", "polysolver,2"})
+    void separateHlaOperationsPending(String label,int n) throws IOException {
+        run(0,"--id",label,"--paper","P137");
+        assertEquals(n,totals().get("observations"));
+        assertEquals(1,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("Skip "));
+    }
+
     @Test void readHapsCommandScope() throws IOException {
         run(0,"--paper","R047","--id","read-haps","--edition","g763b74e");
         assertTrue(read("tools.tsv").contains("read-haps --input"));

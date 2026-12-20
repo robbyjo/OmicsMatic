@@ -163,6 +163,13 @@ final class OmicsCatalogCli {
                     + "For classification or tree construction see docs/literature/gtdbtk/ORIGINAL.md.";
             case "winnowmap" -> "Use winnowmap support with a PAF manifest and boundary table. "
                     + "For mapping see winnowmap align-original and docs/literature/winnowmap/ORIGINAL.md.";
+            case "sequenza" -> "Run sequenza fit with matching 3.0.0 or 2.1.2 segment data. Extract requires "
+                    + "indexed hg19 seqz and R Sequenza 3.0.0. Check WARNINGS.md and posterior.tsv. "
+                    + "No independent LOHHLA or CancerVision execution. See sequenza.md.";
+            case "lohhla" -> "Skip LOHHLA. Matched inputs and the original workflow remain unverified. "
+                    + "Do not treat Sequenza minor copy number alone as a final loss call.";
+            case "polysolver" -> "Skip Polysolver 1.0 typing and mutation analysis pending validation with "
+                    + "the original runtime and matching tumour and normal data. See sequenza.md.";
             case "cancervision" -> "Skip CancerVision execution. For local P042 threshold review only, "
                     + "use p042-somatic-qc --input evidence.tsv --out NEW. Check the reported tumor VAF <= 0.05. "
                     + "Supply the mapping quality and panel frequency. Keep caller evidence separate.";
