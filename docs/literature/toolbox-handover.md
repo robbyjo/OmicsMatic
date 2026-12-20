@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+**Check the neutral baseline before interpreting zero calls.** The [GATK copy-ratio guide](gatk-copy-number.md) covers segmentation, native Java calling and the separate R006 workbook check. All 37 detailed totals agree. Churchill and study LOH calling remain open.
+
 **Review prior sensitivity before interpreting H4.** [Java coloc analysis](coloc-prior-diagnostics.md) matched all 4,506 P212 calls and sensitivity fractions. Inspect the 152 comparisons with invalid probabilities and the separate Table S9 discrepancies.
 
 **Check signed LD before fine-mapping.** [SuSiE RSS diagnostics](susie-rss-diagnostics.md) run in Java. Review allele-switch flags separately from residual outliers. The optional one-pass LD update follows the R045 script.

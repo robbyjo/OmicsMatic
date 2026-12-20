@@ -32,11 +32,15 @@ final class GatkToolsCli {
     private static final Set<String> RUNTIME=Set.of("gatk","gatk-version","java","memory-mb","timeout");
     private static final Set<String> FILTER=Set.of("missing-policy","snp-qd-min","snp-fs-max","snp-mq-min","snp-mq-rank-min","snp-read-pos-min","indel-qd-min","indel-fs-max","indel-read-pos-min");
     static int run(String[] arguments,PrintStream output,PrintStream error) {
+        arguments=Arrays.stream(arguments).filter(a->!a.equals("--no-config") && !a.equals("--no-log")).toArray(String[]::new);
         if(Arrays.asList(arguments).contains("--help")){output.println(help());return 0;}
         try {
             var all=new HashSet<>(COMMON);all.addAll(RUNTIME);all.addAll(FILTER);all.addAll(Set.of("reference","input","inputs-list","ploidy","emit","region","min-baseq","call-confidence"));
             GatkCohortOperations.OPTIONS.values().forEach(all::addAll);
+            GatkCopyNumber.OPTIONS.values().forEach(all::addAll);
+            all.addAll(GatkCopyNumber.BOTH);
             Map<String,String> o=options(arguments,all);String method=required(o,"method");var applicable=new HashSet<>(COMMON);
+            if (GatkCopyNumber.OPTIONS.containsKey(method)) return GatkCopyNumber.run(method,o,output,error);
             if(!method.equals("reference"))applicable.addAll(RUNTIME);
             switch(method){
                 case"reference"->applicable.add("reference");
@@ -215,10 +219,10 @@ final class GatkToolsCli {
     }
     static int execute(List<String> command,Path dir,String name,int timeout,Map<String,Object> session)throws Exception{
         session.put(name+"_command",List.copyOf(command));var builder=new ProcessBuilder(command).directory(dir.toFile()).redirectErrorStream(true).redirectOutput(dir.resolve(name+".log").toFile());builder.environment().put("LC_ALL","C");Process process=builder.start();
-        try{if(!process.waitFor(timeout,TimeUnit.SECONDS)){OwnedProcesses.descendants(process).forEach(ProcessHandle::destroyForcibly);process.destroyForcibly();throw new IOException("GATK timed out; inspect "+name+".log");}session.put(name+"_exit_code",process.exitValue());return process.exitValue();}catch(InterruptedException failure){OwnedProcesses.descendants(process).forEach(ProcessHandle::destroyForcibly);process.destroyForcibly();Thread.currentThread().interrupt();throw failure;}
+        try{if(!process.waitFor(timeout,TimeUnit.SECONDS)){OwnedProcesses.descendants(process).forEach(ProcessHandle::destroyForcibly);process.destroyForcibly();throw new IOException("GATK "+name+" timed out after "+timeout+" seconds. Check Java and available memory, then retry with a fresh output directory."+(name.equals("version")?"":" Increase --timeout if needed."));}session.put(name+"_exit_code",process.exitValue());return process.exitValue();}catch(InterruptedException failure){OwnedProcesses.descendants(process).forEach(ProcessHandle::destroyForcibly);process.destroyForcibly();Thread.currentThread().interrupt();throw failure;}
     }
     static final class DependencyUnavailable extends IOException{private static final long serialVersionUID=1L;DependencyUnavailable(String message){super(message);}}
-    static String help(){return"""
+    static String help(){return GatkCopyNumber.HELP+"""
         gatk-tools --method reference|haplotype-call|combine-gvcfs|genotype-gvcfs|hard-filter --out NEW_DIR
         reference --reference LOCAL.fa: native Java .fai/.dict generation inside the output bundle;
           place those verified files beside the exact source to use upstream callers. Sources/old indexes preserved.

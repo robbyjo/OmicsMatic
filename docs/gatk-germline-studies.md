@@ -1,6 +1,8 @@
 # GATK germline workflows in 30 papers
 
-The catalog identifies 40 GATK passages in 30 papers. The source review distinguishes newly called variants, inherited callsets, germline and somatic pipelines, copy-number workflows and cases where another engine implemented a GATK protocol. Each entry links its DOI and identifies the methods paragraphs and the reported version. [Study roles](literature/gatk-germline-studies/SOURCE-ROLES.json)
+**Check the neutral baseline before interpreting zero calls.** The [GATK copy-ratio guide](literature/gatk-copy-number.md) covers segmentation, native Java calling and the separate R006 workbook check. All 37 detailed totals agree. Churchill and study LOH calling remain open.
+
+The original review below covers 40 GATK passages in 30 papers. The [20 December 2026 catalog mapping](literature/gatk-copy-number-papers.tsv) covers 31 GATK entries across 27 papers plus one related Churchill entry from the same selection. Use that mapping for current counts. The source review distinguishes newly called variants, inherited callsets, germline and somatic pipelines, copy-number workflows and cases where another engine implemented a GATK protocol. Each entry links its DOI and identifies the methods paragraphs and the reported version. [Study roles](literature/gatk-germline-studies/SOURCE-ROLES.json)
 
 ## Warnings and required actions
 
