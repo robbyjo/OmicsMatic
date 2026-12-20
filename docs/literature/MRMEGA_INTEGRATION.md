@@ -1,5 +1,7 @@
 # MR-MEGA integration
 
+For the separate P072 fixed and random effects analysis use [plink-meta](plink-meta/README.md). The earlier MR-MEGA checkpoint below retains its historical scope and counts.
+
 **MR-MEGA is available through the project's `mrmega-tools` command.** This
 checkpoint brings the catalog to 92 new scoped integrations: 18 native Java
 methods and 74 upstream adapters, or 95 including three existing adapters.

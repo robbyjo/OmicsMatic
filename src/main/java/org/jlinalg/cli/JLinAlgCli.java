@@ -1674,6 +1674,8 @@ public final class JLinAlgCli {
             return PgeDlpfcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("heca-fgwas"))
             return HecaFgwasCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("plink-meta"))
+            return PlinkMetaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ukb-collapse-meta"))
             return UkbCollapseMetaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("singlem"))
@@ -2686,6 +2688,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar pandas-tables --help
               java -jar omicsmatic-<version>.jar pge-dlpfc --help
               java -jar omicsmatic-<version>.jar heca-fgwas --help
+              java -jar omicsmatic-<version>.jar plink-meta --help
               java -jar omicsmatic-<version>.jar ukb-collapse-meta --help
               java -jar omicsmatic-<version>.jar singlem --help
               java -jar omicsmatic-<version>.jar binchicken --help

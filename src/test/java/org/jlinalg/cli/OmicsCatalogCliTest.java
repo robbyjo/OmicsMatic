@@ -620,6 +620,13 @@ class OmicsCatalogCliTest {
         assertTrue(row.contains("1.16.0\tjats-reference\thttps://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/#CR92"));
     }
 
+    @Test void plinkMetaAnalysisIsDiscoverableForP072() throws IOException {
+        run(0,"--id","plink","--paper","P072");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("plink-meta --manifest STUDIES.tsv --profile 1.90b6.21"));
+        assertTrue(tools.contains("issues.tsv"));
+    }
+
     @Test void plinkDistinguishesNativeRunsFromTwoDifferentTelomereUses() throws IOException {
         run(0,"--id","plink","--paper","R003");
         assertEquals(2,totals().get("observations"));

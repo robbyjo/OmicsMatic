@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+**P072 standard errors need review.** [Native PLINK 1.9 meta-analysis](plink-meta/README.md) matched three executables on 22,945 shared markers from independent public cohorts. The two-sided inverse-normal reconstruction differed from all 152 reported random-effects standard errors beyond rounding. Preserve the workbook values. Seek the intermediate tables and original cohort inputs before attempting a study refit. The existing PLINK label retains its primary adapter status.
+
 [MAGMA comparison for P035](magma-celltyping/ASSOCIATIONS.md) checks 180 existing tests. For the 30 focal comparisons the two correction families gave identical decisions at 0.05. Changing the model changed several decisions. Keep negative coefficients and the published averages visible. The original cell-type datasets and exact adjustment scope remain unavailable.
 
 [Java Seurat marker check](seurat-wilcoxon.md) covers 840 raw rows from eight saved synthetic examples. Run `signac-tools --workflow markers --request analysis/verify-request.json` outside the capture directory. Inspect `native_wilcoxon_rows` and failed comparisons separately. Only unsampled Wilcoxon groups qualify. The archived altered probability now fails verification.

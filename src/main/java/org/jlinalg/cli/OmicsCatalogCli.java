@@ -350,7 +350,9 @@ final class OmicsCatalogCli {
             case "review-enfusion" -> "Use fusion-reports published for grouped lists, fusion-reports combine for "
                     + "single-sample caller reports, or study-stats enfusion for exact ordered breakpoint review.";
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
-                    + "See docs/literature/plink-roh.md for P045 and P180. For tasks requiring original PLINK, "
+                    + "See docs/literature/plink-roh.md for P045 and P180. "
+                    + "For P072 use plink-meta --manifest STUDIES.tsv --profile 1.90b6.21 --out NEW "
+                    + "for fixed and random effects. Check ID-only matches in issues.tsv. See docs/literature/plink-meta/README.md. For tasks requiring original PLINK, "
                     + "install only where permitted and skip those tasks when the runtime is unavailable.";
             case "stainedglass" -> "Use stainedglass plot on prepared self-comparisons or stainedglass original with "
                     + "the v0.6 R plotter. P171 used 10,000-base windows. See docs/literature/stainedglass.md.";

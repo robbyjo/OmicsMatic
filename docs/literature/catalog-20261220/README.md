@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[PLINK meta-analysis for P072](../plink-meta/README.md) pools fixed and random effects in Java. The three release profiles matched their respective executables on 22,945 markers from two public comparison cohorts. The published standard error calculation remains unresolved.
+
 [MAGMA cell-type comparisons](../magma-celltyping/ASSOCIATIONS.md) recalculate adjustment separately by model across all factors and a focal subset. The P035 example uses 180 existing raw results and compares 30 published associations per model.
 
 [Seurat marker verification](../seurat-wilcoxon.md) recalculates raw and adjusted Wilcoxon probabilities in Java for groups that used all cells. Eight Seurat use summaries mention Wilcoxon tests. The numerical controls use synthetic data and the Seurat 5.6.0 base R 4.6.1 profile. Sampled groups and logistic regression receive structural checks only.
