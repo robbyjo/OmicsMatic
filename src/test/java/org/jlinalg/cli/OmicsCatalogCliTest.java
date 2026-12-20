@@ -192,6 +192,13 @@ class OmicsCatalogCliTest {
         assertTrue(tools.contains("native-subset-validated"));
     }
 
+    @Test void noLicensedMaxQuantEvenWithInference() throws IOException {
+        run(0,"--paper","P144","--id","maxquant");
+        assertEquals(1,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("maxquant-tmt infer"));
+        assertTrue(read("tools.tsv").contains("MaxQuant integration remains pending"));
+    }
+
     @Test void andromedaScoreDoesNotEnableLicensedMaxQuant() throws IOException {
         run(0,"--id","andromeda");
         assertEquals(2,totals().get("observations"));

@@ -1,6 +1,6 @@
 # MaxQuant TMT reporter calculations for P144
 
-**The licensed MaxQuant integration is pending.** This Java workflow uses measured signals and assignments already exported by the study. Spectral search with Andromeda, peak assignment from instrument files, FDR estimation, protein inference and identification by matching between runs were skipped. The commands do not require a MaxQuant installation.
+**The licensed MaxQuant integration is pending.** This Java workflow uses measured signals and assignments already exported by the study. Spectral search with Andromeda, peak assignment from instrument files, FDR estimation and identification by matching between runs were skipped. The separate [native protein inference](maxquant-inference.md) uses observed mappings and changes 212 matched group totals. Use the original assignments here for study reproduction. The commands do not require a MaxQuant installation.
 
 | Terminal result | Next action |
 | --- | --- |

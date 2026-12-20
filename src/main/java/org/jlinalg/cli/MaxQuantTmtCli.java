@@ -9,6 +9,10 @@ import java.util.*;
 public final class MaxQuantTmtCli {
     private MaxQuantTmtCli() {}
     private static final String HELP = """
+            maxquant-tmt infer --peptides peptides.txt [--reporters tmt10|none] --out NEW
+              Infer observed protein groups from Sequence, Proteins, id and Score alone.
+              Default tmt10 also sums unique and razor reporter signals. Use none for membership only.
+              Check possible memberships, unresolved ties and WARNINGS.md. See maxquant-inference.md.
             maxquant-tmt aggregate --peptides peptides.txt --groups proteinGroups.txt --peptides-used unique|razor
               [--evidence evidence.txt [--msms msms.txt --mqpar mqpar.xml]] --out NEW
               With all three files, recompute directly linked features and retain unlinked measurements.
@@ -28,7 +32,7 @@ public final class MaxQuantTmtCli {
               The P144 study used unique peptides. With --evidence, recompute peptide signals first.
               spectra reconstructs linked evidence from P144 MS2 reporter intensities and PIF.
               correct applies the separate 2025 row-normalized procedure to a labeled square matrix.
-              No licensed MaxQuant search, assignment or protein inference is performed.
+              Licensed MaxQuant execution, database searches and FDR estimation are skipped.
               SKIP3. Restore missing files or skip. FAIL2. Check format, profile, IDs and values.
               NO_RESULT. No positive result. Inspect summary.tsv and WARNINGS.md before using the data.
               See docs/literature/maxquant-tmt.md. Always choose a new directory.
@@ -48,15 +52,17 @@ public final class MaxQuantTmtCli {
         int[] code = {0};
         try {
             var inputs = new ArrayList<>(switch (action) {
+                case "infer" -> List.of("peptides");
                 case "effects" -> List.of("groups","profiles","design");
                 case "aggregate" -> List.of("peptides","groups");
                 case "score" -> List.of("ranks");
                 case "spectra","fragments" -> List.of("msms","mqpar");
                 case "correct" -> List.of("input","matrix");
-                default -> throw new IllegalArgumentException("Choose aggregate, effects, spectra, fragments, score or correct");
+                default -> throw new IllegalArgumentException("Choose infer, aggregate, effects, spectra, fragments, score or correct");
             });
             var allowed = new HashSet<>(inputs);
             allowed.add("out");
+            if (action.equals("infer")) allowed.add("reporters");
             if (action.equals("effects")) allowed.addAll(List.of("permutations","t-seed","anova-seed"));
             if (action.equals("aggregate")) allowed.addAll(List.of("peptides-used","evidence","msms","mqpar"));
             if (action.equals("fragments")) allowed.add("all-ions");
@@ -68,7 +74,10 @@ public final class MaxQuantTmtCli {
                 manifest.put("reference",action.equals("score")?"doi:10.1021/pr101065j.s002":
                         action.equals("correct")?"doi:10.1021/acs.jproteome.4c00869":
                         "P144, doi:10.1038/s41588-025-02374-0, PXD057390");
-                warnings.add(action.equals("score")
+                warnings.add(action.equals("infer")
+                        ? "Licensed MaxQuant search skipped. Observed mapping only. Missing or filtered proteins can change "
+                            + "uniqueness, group boundaries and reporter sums. No protein FDR or site-only filtering."
+                        : action.equals("score")
                         ? "Licensed search skipped. These scores use supplied counts and the published 2011 calibration. "
                             + "Do not infer q ranks from the matches column or interpret these scores as FDR."
                         : action.equals("fragments")
@@ -90,6 +99,8 @@ public final class MaxQuantTmtCli {
                     manifest.put("input_sha256",hashes);
                     var totals = new TreeMap<String,Long>();
                     switch (action) {
+                        case "infer" -> MaxQuantInference.run(files.get("peptides"),
+                                options.getOrDefault("reporters","tmt10"),output,totals,warnings,manifest);
                         case "effects" -> MaxQuantEffects.analyze(options,files,hashes,output,totals,warnings,manifest);
                         case "aggregate" -> {
                             String method = FollowupSupport.required(options,"peptides-used");
@@ -118,6 +129,7 @@ public final class MaxQuantTmtCli {
                         for (var e : totals.entrySet()) summary.write(e.getKey()+"\t"+e.getValue()+"\n");
                     }
                     long positives=totals.get(switch (action) {
+                        case "infer" -> "groups";
                         case "aggregate" -> "groups_with_signal";
                         case "effects" -> "tested_profile_rows";
                         case "score" -> "candidates";
@@ -127,7 +139,9 @@ public final class MaxQuantTmtCli {
                     for (String name:inputs) if (!hashes.get(name).equals(FollowupSupport.hash(files.get(name))))
                         throw new IOException("Input changed while reading --"+name);
                     status=positives>0?"completed":"NO_RESULT";
-                    if (positives==0 && action.equals("score"))
+                    if (positives==0 && action.equals("infer"))
+                        warnings.add(0,"NO_RESULT. No mapped peptides. Check the Proteins column and input selection.");
+                    else if (positives==0 && action.equals("score"))
                         warnings.add(0,"NO_RESULT. No input candidates. Supply per-rank counts.");
                     else if (positives==0 && action.equals("fragments"))
                         warnings.add(0,"NO_RESULT. No supported ions or distinct competing candidates. Check the export.");
