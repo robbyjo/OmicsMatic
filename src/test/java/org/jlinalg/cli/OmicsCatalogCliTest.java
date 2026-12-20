@@ -131,6 +131,16 @@ class OmicsCatalogCliTest {
         assertTrue(table.contains("Skip if"));
     }
 
+    @Test void andromedaScoreDoesNotEnableLicensedMaxQuant() throws IOException {
+        run(0,"--id","andromeda");
+        assertEquals(2,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String tools=read("tools.tsv");
+        assertTrue(tools.contains("maxquant-tmt score"));
+        assertTrue(tools.contains("Skip the licensed search"));
+        assertTrue(tools.contains("native-subset-validated"));
+    }
+
     @Test void isablDistinguishesLocalOrchestrationFromHostedExecution() throws IOException {
         run(0,"--paper","P011","--id","isabl");
         assertEquals(1,totals().get("observations"));

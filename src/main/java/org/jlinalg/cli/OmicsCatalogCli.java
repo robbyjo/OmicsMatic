@@ -341,9 +341,12 @@ final class OmicsCatalogCli {
             case "review-gurobi" -> "Skip Gurobi without your own licensed installation and private GRB_LICENSE_FILE. "
                     + "Licensed execution remains unverified. Choose --solver scipy explicitly for the separate solver.";
             case "review-liana-plus" -> "Choose the solver explicitly. LIANA+ validation does not verify Gurobi.";
-            case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. Use maxquant-tmt aggregate for exported P144 reporters and spectra for the P144 MS2 profile. Compare peptide policies with maxquant-tmt effects. See maxquant-tmt.md and tmt-effects.md. "
+            case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. Use maxquant-tmt aggregate for exported P144 reporters and spectra for the P144 MS2 profile. Compare peptide policies with maxquant-tmt effects. Check assigned P144 ions with maxquant-tmt fragments. See maxquant-tmt.md and tmt-effects.md. "
                     +"Use human-psm count to compare separate P032 interact reports to published counts. See human-psm.md.";
-            case "andromeda","maxdia" ->
+            case "andromeda" -> "Use maxquant-tmt score for the published 2011 score from supplied rank counts. "
+                    + "Use maxquant-tmt fragments on P144 assignments. Skip the licensed search. "
+                    + "Original peak assignment, P014/P144 search and integrated MaxQuant execution remain pending.";
+            case "maxdia" ->
                     "Skip the licensed search. MaxQuant integration is pending. Use prepared measurements where supported.";
             case "msfragger" ->
                     "Skip licensed MSFragger execution. Use human-precursors with measured neutral masses and a human FASTA to enumerate precursor candidates. Spectral scoring remains pending. See human-precursors.md. "

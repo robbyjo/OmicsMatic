@@ -11,6 +11,10 @@
 
 A malformed command or an existing output directory can issue a diagnostic only on standard error. The manifest records settings, input checksums and output hashes. Inputs are tab-separated UTF-8, optionally gzipped with a .gz suffix. Supply an uncompressed XML profile. Use Java 17+ and a fresh destination for each command.
 
+## Review candidate scores and fragment masses
+
+Use [maxquant-tmt fragments](andromeda.md#check-the-p144-export) with the original P144 settings and matching MS/MS rows. Check both candidate-order columns and retain ambiguous assignments. For supplied trial and hit counts, [maxquant-tmt score](andromeda.md#calculate-a-score-from-rank-counts) computes the calibrated 2011 probability score. The reported matches alone cannot supply the per-rank trials.
+
 ## Reconstruct protein quantities
 
 The [Nature Genetics study](https://doi.org/10.1038/s41588-025-02374-0) used MaxQuant 1.6.14.0 with TMT10plex on MS2. Its [public PRIDE deposit](https://www.ebi.ac.uk/pride/archive/projects/PXD057390) includes the quantitative tables, software settings and lot information. The deposit specifies **unique peptides only**. Reporter normalization is disabled. This is one plex spanning the input fractions. There is no log transformation, additional scaling or imputation.

@@ -16,6 +16,12 @@ public final class MaxQuantTmtCli {
               Compare profiles with published corrected intensities on their own and common complete panels.
               Three groups of three channels. The t test compares the first two groups. ANOVA uses all three.
               Optional --permutations 250 --t-seed 7 --anova-seed 0. See docs/literature/tmt-effects.md.
+            maxquant-tmt score --ranks candidates.tsv --out NEW
+              Evaluate 2011 Andromeda probabilities for supplied per-rank trial and match counts.
+              See docs/literature/andromeda.md. Original search and FDR estimation remain unavailable.
+            maxquant-tmt fragments --msms msms.txt --mqpar mqpar.xml [--all-ions true] --out NEW
+              Recalculate annotated P144 HCD fragment masses and compare exported candidate scores.
+              Preserve original input order and check exceptions.tsv. Optional ions.tsv may be large.
             maxquant-tmt spectra --msms msms.txt --mqpar mqpar.xml --out NEW
             maxquant-tmt correct --input observations.tsv --matrix response.tsv --out NEW
               aggregate sums TMT10 measurements for channels 1..10. Supply complete reciprocal IDs.
@@ -30,7 +36,9 @@ public final class MaxQuantTmtCli {
 
     public static void main(String[] args) { System.exit(run(args,System.out,System.err)); }
 
-    public static int run(String[] args, PrintStream out, PrintStream err) {
+    public static int run(String[] raw, PrintStream out, PrintStream err) {
+        String[] args = Arrays.stream(raw).filter(s -> !s.equals("--no-log") && !s.equals("--no-config"))
+                .toArray(String[]::new);
         if (args.length == 0 || args.length <= 2 && Set.of("-h","--help").contains(args[args.length-1])) {
             out.print(HELP);
             return 0;
@@ -42,22 +50,30 @@ public final class MaxQuantTmtCli {
             var inputs = new ArrayList<>(switch (action) {
                 case "effects" -> List.of("groups","profiles","design");
                 case "aggregate" -> List.of("peptides","groups");
-                case "spectra" -> List.of("msms","mqpar");
+                case "score" -> List.of("ranks");
+                case "spectra","fragments" -> List.of("msms","mqpar");
                 case "correct" -> List.of("input","matrix");
-                default -> throw new IllegalArgumentException("Choose aggregate, effects, spectra or correct");
+                default -> throw new IllegalArgumentException("Choose aggregate, effects, spectra, fragments, score or correct");
             });
             var allowed = new HashSet<>(inputs);
             allowed.add("out");
             if (action.equals("effects")) allowed.addAll(List.of("permutations","t-seed","anova-seed"));
             if (action.equals("aggregate")) allowed.addAll(List.of("peptides-used","evidence","msms","mqpar"));
+            if (action.equals("fragments")) allowed.add("all-ions");
             var options = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),allowed);
             if (action.equals("aggregate") && (options.containsKey("msms") || options.containsKey("mqpar")))
                 inputs.addAll(List.of("evidence","msms","mqpar"));
             else if (options.containsKey("evidence")) inputs.add("evidence");
             FollowupSupport.Job job=(root,manifest)->{
-                manifest.put("reference",action.equals("correct")?"doi:10.1021/acs.jproteome.4c00869":
+                manifest.put("reference",action.equals("score")?"doi:10.1021/pr101065j.s002":
+                        action.equals("correct")?"doi:10.1021/acs.jproteome.4c00869":
                         "P144, doi:10.1038/s41588-025-02374-0, PXD057390");
-                warnings.add("Licensed search skipped. This command processes exported reporter data only.");
+                warnings.add(action.equals("score")
+                        ? "Licensed search skipped. These scores use supplied counts and the published 2011 calibration. "
+                            + "Do not infer q ranks from the matches column or interpret these scores as FDR."
+                        : action.equals("fragments")
+                        ? "Licensed search skipped. This check uses only the reported candidates and assigned ions."
+                        : "Licensed search skipped. This command processes exported reporter data only.");
                 Path work=Files.createDirectory(root.resolve("run"));
                 Path output=Files.createDirectory(work.resolve("out"));
                 String status;
@@ -87,6 +103,9 @@ public final class MaxQuantTmtCli {
                             totals.putAll(MaxQuantRollup.aggregate(files,method,output,warnings,links));
                             warnings.add("No normalization or identification filters applied. Review flags before downstream analysis.");
                         }
+                        case "score" -> AndromedaScores.score(files.get("ranks"),output,totals,warnings);
+                        case "fragments" -> MaxQuantPsm.analyze(files.get("msms"), hashes.get("mqpar"),
+                                FollowupSupport.bool(options,"all-ions",false),output,totals,warnings,manifest);
                         case "spectra" -> totals.putAll(MaxQuantSpectra.calculate(files,output,warnings,manifest,new LinkedHashMap<>()));
                         case "correct" -> {
                             totals.putAll(MaxQuantRollup.correct(files,output));
@@ -101,12 +120,18 @@ public final class MaxQuantTmtCli {
                     long positives=totals.get(switch (action) {
                         case "aggregate" -> "groups_with_signal";
                         case "effects" -> "tested_profile_rows";
+                        case "score" -> "candidates";
+                        case "fragments" -> "comparisons";
                         default -> "with_signal";
                     });
                     for (String name:inputs) if (!hashes.get(name).equals(FollowupSupport.hash(files.get(name))))
                         throw new IOException("Input changed while reading --"+name);
                     status=positives>0?"completed":"NO_RESULT";
-                    if (positives==0) warnings.add(0,"NO_RESULT. No positive result. Check the measured channels, profile and inclusion rules.");
+                    if (positives==0 && action.equals("score"))
+                        warnings.add(0,"NO_RESULT. No input candidates. Supply per-rank counts.");
+                    else if (positives==0 && action.equals("fragments"))
+                        warnings.add(0,"NO_RESULT. No supported ions or distinct competing candidates. Check the export.");
+                    else if (positives==0) warnings.add(0,"NO_RESULT. No positive result. Check the measured channels, profile and inclusion rules.");
                 } catch (IOException | IllegalArgumentException | UncheckedIOException ex) {
                     boolean skip=ex instanceof NoSuchFileException || ex instanceof AccessDeniedException;
                     code[0]=skip?3:2;

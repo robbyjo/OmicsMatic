@@ -9,7 +9,7 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,019 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 489 labels with tested native Java operations and 399 with tested upstream adapters. All 888 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 14 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 490 labels with tested native Java operations and 399 with tested upstream adapters. All 889 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 13 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
@@ -682,6 +682,10 @@ python3 verify_dipcall.py --java java --jar "$JAR" --kit dipcall.kit --out new-c
 ```
 
 The default control is synthetic. To repeat the public reference check, add `--reference chr22-control.fa` with one FASTA record named `chr22` for GRCh38 chr22 positions 30,000,001 through 30,200,000 inclusive. Control variants are synthetic. Their positions are relative to that slice.
+
+## Score supplied candidates and check P144 spectra
+
+[Andromeda calculations](../andromeda.md) cover the 2011 probability score for supplied rank counts. The P144 export check recalculates annotated fragment masses and compares two interpretations of the candidate order. Preserve unresolved ions and score discrepancies. Licensed MaxQuant and MSFragger searches remain skipped.
 
 ## Find Isabl analyses and schedule local Mondrian jobs
 

@@ -56,7 +56,7 @@ The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohor
 | **FAIL2 · analysis failed** | Read the diagnostic and run log. Correct the input, configuration or runtime error, then rerun in a fresh output directory. Discard incomplete results. |
 | **Exit 0 · completed** | Review the warnings and the command guide. Check which data, settings and outputs the comparison covers before interpreting the result. |
 
-**Licensed analyses skipped.** The pending labels reported by multiple papers are MaxQuant (4), MSFragger (3) and Andromeda (2). The two Andromeda papers also used MaxQuant. Protein-table analysis does not establish search-engine execution. Keep these searches and BCL Convert skipped without a permitted runtime and eligible inputs. Cell Ranger was excluded by request. Keep LoupeR 1.1.4 export pending. Users must provide their own [licensed 10x runtime](https://www.10xgenomics.com/products/loupe-browser/downloads/eula) and eligible data. CIBERSORTx and Gurobi require your own licenses and private runtime configuration. Preserve the original tool and edition in the catalog when a run is skipped. Inspect the command’s warning file for the required installation, input or reference.
+**Licensed analyses skipped.** The pending labels reported by multiple papers are MaxQuant (4) and MSFragger (3). Both Andromeda papers also used MaxQuant. The [native 2011 Andromeda score](andromeda.md) requires per-rank counts. The P144 export check retains different candidate orders and ambiguous mass assignments. Original search and FDR estimation remain unverified. Keep these searches and BCL Convert skipped without a permitted runtime and eligible inputs. Cell Ranger was excluded by request. Keep LoupeR 1.1.4 export pending. Users must provide their own [licensed 10x runtime](https://www.10xgenomics.com/products/loupe-browser/downloads/eula) and eligible data. CIBERSORTx and Gurobi require your own licenses and private runtime configuration. Preserve the original tool and edition in the catalog when a run is skipped. Inspect the command’s warning file for the required installation, input or reference.
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
@@ -334,9 +334,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-Within the December 20 selection, the integrated toolbox has qualified operations for 888 labels, including 489 native Java and 399 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 14 missing labels and 10 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
+Within the December 20 selection, the integrated toolbox has qualified operations for 889 labels, including 490 native Java and 399 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 13 missing labels and 10 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
 
-All 888 recorded implementation paths in the current snapshot are on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+All 889 recorded implementation paths in the current snapshot are on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -364,7 +364,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 14 missing labels and 10 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 13 missing labels and 10 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |
