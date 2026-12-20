@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+**Check the shared prior in P201.** [GWAS decision intervals](../coloc-intervals.md) reproduced all 68 passing comparisons and 565 published ranges. Reweighting the released evidence to the prior stated in the paper left two passes. Read the warnings about unavailable and invalid grids.
+
 **Check the neutral baseline before interpreting zero calls.** The [GATK copy-ratio guide](../gatk-copy-number.md) covers segmentation, native Java calling and the separate R006 workbook check. All 37 detailed totals agree. Churchill and study LOH calling remain open.
 
 **Review prior sensitivity before interpreting H4.** [Java coloc analysis](../coloc-prior-diagnostics.md) matched all 4,506 P212 calls and sensitivity fractions. Inspect the 152 comparisons with invalid probabilities and the separate Table S9 discrepancies.

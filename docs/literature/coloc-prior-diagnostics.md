@@ -1,6 +1,6 @@
 # How sensitive is a colocalization result to its priors?
 
-Use `coloc-signals sensitivity` to check the support for a shared causal variant across a range of prior probabilities. This Java command starts from a **complete** five-hypothesis summary. For association testing and signal selection see [coloc-signals](coloc-signals.md). See also the [33 paper uses](coloc-prior-papers.tsv). Only P212 and P219 are attributed a prior analysis in this review.
+Use `coloc-signals sensitivity` to check the support for a shared causal variant across a range of prior probabilities. This Java command starts from a **complete** five-hypothesis summary. For association testing and signal selection see [coloc-signals](coloc-signals.md). See also the [33 paper uses](coloc-prior-papers.tsv). For the P201 splicing study, see [decision intervals](coloc-intervals.md) and its script versus paper prior comparison. P212 and P219 are covered below.
 
 **Read `WARNINGS.md` before interpreting any pass fraction.** A pass fraction describes the chosen grid. It is not a posterior probability. The rows labeled `SOURCE_ONLY` reproduce arithmetic that involved an invalid probability. Keep those rows for checking the source and withhold them from inference. Review the region size, effective priors, allele alignment and signal overlap.
 

@@ -1,5 +1,7 @@
 # Compare GWAS and QTL signals with coloc and SuSiE
 
+**Check the shared prior in P201.** [GWAS decision intervals](coloc-intervals.md) reproduced all 68 passing comparisons and 565 published ranges. Reweighting the released evidence to the prior stated in the paper left two passes. Read the warnings about unavailable and invalid grids.
+
 **Review prior sensitivity before interpreting H4.** [Java coloc analysis](coloc-prior-diagnostics.md) matched all 4,506 P212 calls and sensitivity fractions. Inspect the 152 comparisons with invalid probabilities and the separate Table S9 discrepancies.
 
 For P234 study summaries, [group credible sets in Java](colocgroups/README.md). The groups command takes deposited pairwise results, computes connected components and reports direct GWAS links separately. Check the Figure 2D discrepancy before interpreting single-type QTL groups.
