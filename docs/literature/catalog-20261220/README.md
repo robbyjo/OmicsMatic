@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+**Check the iBAQ charge setting and zero counts.** The [Java measurement workflow](../ibaq/evidence.md) reads paired settings, checks raw-file assignments and preserves undefined values. Five human exports supplied 51,635 numeric comparisons. P230 still lacks original linked features.
+
 **Check MaxQuant settings and sample assignments before combining intensities.** [Native design and export checks](../maxquant-workflows.md) cover the P144 deposit and independent DDA and MaxDIA controls. Licensed search validation is pending.
 
 **Check the shared prior in P201.** [GWAS decision intervals](../coloc-intervals.md) reproduced all 68 passing comparisons and 565 published ranges. Reweighting the released evidence to the prior stated in the paper left two passes. Read the warnings about unavailable and invalid grids.

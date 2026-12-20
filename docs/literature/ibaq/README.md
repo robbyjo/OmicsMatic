@@ -1,5 +1,7 @@
 # Calculate observable peptide counts for iBAQ
 
+**Check the iBAQ charge setting and zero counts.** The [Java measurement workflow](evidence.md) reads paired settings, checks raw-file assignments and preserves undefined values. Five human exports supplied 51,635 numeric comparisons. P230 still lacks original linked features.
+
 **Keep the original iBAQ values when reanalyzing a published table.** Dividing reported total intensity by a correct theoretical count can give a different result. The [PXD047765 comparison](#human-export-checks) below found 5,950 differences across 11,893 values. Check how the study selected and summed measurements before interpreting a reconstructed abundance.
 
 The [P230 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/) used MaxQuant 2.2.0.0 and released processed iBAQ intensities. The exact denominator settings and contributing signals were unavailable for a direct check. Keep the licensed search skipped. This Java calculation starts with supplied human protein groups and uses no MaxQuant software, bundled database or automatic downloads.

@@ -1,5 +1,7 @@
 # Reporter quantification from prepared measurements
 
+**Check the iBAQ charge setting and zero counts.** The [Java measurement workflow](ibaq/evidence.md) reads paired settings, checks raw-file assignments and preserves undefined values. Five human exports supplied 51,635 numeric comparisons. P230 still lacks original linked features.
+
 **Check MaxQuant settings and sample assignments before combining intensities.** [Native design and export checks](maxquant-workflows.md) cover the P144 deposit and independent DDA and MaxDIA controls. Licensed search validation is pending.
 
 `reporter-quant` produces a `protein-groups.tsv` accepted by the existing [protein-groups command](protein-groups.md). Both stages run in Java. All tables are tab-separated UTF-8 with headers. Gzip inputs use the `.gz` suffix. Use a new output directory for each command.

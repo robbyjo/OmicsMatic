@@ -31,7 +31,7 @@ final class IbaqEvidence {
             key = row.token("Protein IDs");
             count = row.id("iBAQ peptides");
             eligible = !(flag(row,"Reverse") | flag(row,"Potential contaminant") | flag(row,"Only identified by site"));
-            row.require(!eligible || count>0, "Eligible groups need positive iBAQ peptides");
+            // Zero peptide counts on unflagged groups require an explicit missing-value policy.
         }
 
         private static boolean flag(MaxQuantTable row,String key) throws IOException {
@@ -76,13 +76,15 @@ final class IbaqEvidence {
         int eligible;
         long rows;
 
-        void groups(Path file) throws IOException {
+        void groups(Path file,boolean allowMissing) throws IOException {
             var names = new HashSet<String>();
             try (var t = new MaxQuantTable(file)) {
                 t.need("id","Protein IDs","iBAQ peptides","Peptide IDs","Peptide is razor","Evidence IDs",
                         "Reverse","Potential contaminant","Only identified by site");
                 while (t.next()) {
                     var group = new Group(t);
+                    t.require(!group.eligible || group.count>0 || allowMissing,
+                            "Zero iBAQ peptides. Check the reference or use --zero-count missing to retain undefined values");
                     t.require(groups.put(group.id, group)==null && names.add(group.key), "Repeated group id or Protein IDs");
                     if (group.eligible) ++eligible;
                     int[] ids = t.ids("Peptide IDs");
@@ -132,7 +134,7 @@ final class IbaqEvidence {
         }
 
         // Establish counterpart exclusions across the entire run, including unquantified features.
-        void index(Path file,boolean unique) throws IOException {
+        void index(Path file,boolean validatePeptides,IbaqSettings settings) throws IOException {
             try (var t = new MaxQuantTable(file)) {
                 t.need("id","Peptide ID","Protein group IDs","Charge","Intensity","Modifications","Experiment");
                 while (t.next()) {
@@ -141,11 +143,12 @@ final class IbaqEvidence {
                     int[] groupsForRow = t.ids("Protein group IDs");
                     t.require(same(pending.remove(id),groupsForRow),"Duplicate, unknown or inconsistent evidence id "+id);
                     t.require(p!=null && same(p.groups,groupsForRow),"Inconsistent peptide assignment for evidence "+id);
-                    if (unique) t.require(Objects.equals(peptideByEvidence.remove(id),peptide),
+                    if (validatePeptides) t.require(Objects.equals(peptideByEvidence.remove(id),peptide),
                             "Peptide evidence links disagree for evidence "+id);
                     String sample = t.token("Experiment");
                     t.require(!sample.equals(TOTAL) && !sample.equals("Protein IDs") && !sample.equals("protein_id"),
                             "Reserved experiment name "+sample);
+                    if (settings!=null) settings.checkRun(t.token("Raw file"),sample);
                     experiments.add(sample);
                     String mods = t.token("Modifications");
                     if (!mods.equals("Unmodified")) {
@@ -204,27 +207,35 @@ final class IbaqEvidence {
 
     static void calculate(Map<String,String> options,Path dir,Map<String,Object> manifest,List<String> warnings)
             throws IOException {
-        String assignment = FollowupSupport.required(options,"assignment");
-        String charge = FollowupSupport.required(options,"charge");
+        var settings = options.containsKey("mqpar") || options.containsKey("parameters")
+                ? IbaqSettings.read(options,manifest,warnings) : null;
+        String assignment = settings==null ? FollowupSupport.required(options,"assignment") : settings.assignment();
+        String charge = settings==null ? FollowupSupport.required(options,"charge") : settings.charge();
+        String zero = options.getOrDefault("zero-count","fail");
+        if (!Set.of("fail","missing").contains(zero)) throw new IOException("Choose --zero-count fail or missing");
+        manifest.put("zero_count_policy",zero);
+        manifest.put("settings_source",settings==null ? "explicit" : "mqpar and parameters");
         boolean unique = assignment.equals("unique");
         boolean all = charge.equals("all");
         boolean compare = options.containsKey("compare");
         if (!unique && !assignment.equals("razor")) throw new IOException("Choose --assignment unique or razor");
-        if (unique!=options.containsKey("peptides")) throw new IOException(
-                "Use --peptides peptides.txt for unique assignment only. Group counts cannot establish uniqueness");
-        if (!all && !charge.equals("lowest-ge2")) throw new IOException("Choose --charge all or lowest-ge2");
+        boolean validatePeptides = options.containsKey("peptides");
+        if (unique && !validatePeptides) throw new IOException(
+                "Use --peptides peptides.txt for unique assignment. Group counts cannot establish uniqueness");
+        if (!all && !charge.equals("lowest-ge2") && !charge.equals("ge2-or-one"))
+            throw new IOException("Choose --charge all, lowest-ge2 or ge2-or-one");
         if (compare && !"reported".equals(options.get("compare"))) throw new IOException("Use --compare reported");
         var groups = input(options,"proteins");
         var evidence = input(options,"input");
         var data = new Links();
-        data.groups(groups.path());
-        if (unique) {
+        data.groups(groups.path(),zero.equals("missing"));
+        if (validatePeptides) {
             var peptides = input(options,"peptides");
             data.unique(peptides.path());
             manifest.put("peptides_sha256",peptides.sha256());
             peptides.check();
         }
-        data.index(evidence.path(),unique);
+        data.index(evidence.path(),validatePeptides,settings);
         evidence.check();
         data.aggregate(evidence.path(),unique,dir);
         manifest.put("input_sha256",evidence.sha256());
@@ -243,7 +254,7 @@ final class IbaqEvidence {
                 "a modification outside the permitted set. Check the study settings and measurements.tsv.");
         if (data.eligible<data.groups.size()) warnings.add((data.groups.size()-data.eligible)+
                 " flagged groups omitted. Review groups.tsv. Their razor signals were not reassigned.");
-        summarize(data,dir,all,manifest,warnings);
+        summarize(data,dir,all,charge.equals("ge2-or-one"),manifest,warnings);
         if (compare) compare(groups.path(),dir,manifest,warnings);
         if (!all) warnings.add("Charge selection is an empirical reconstruction. Verify the original study settings. "+
                 "The TOTAL charge is chosen separately, so summing sample values may give a different result.");
@@ -251,13 +262,14 @@ final class IbaqEvidence {
                 "group assignments and measurement decisions. No licensed search was run.");
         evidence.check();
         groups.check();
+        if (settings!=null) settings.check();
     }
 
-    private static void summarize(Links data,Path dir,boolean all,Map<String,Object> m,List<String> warnings)
+    private static void summarize(Links data,Path dir,boolean all,boolean fallback,Map<String,Object> m,List<String> warnings)
             throws IOException {
         var names = new ArrayList<>(data.experiments);
         names.add(TOTAL);
-        long absent = 0, single = 0;
+        long absent = 0, single = 0, zeroCount = 0, chargeOne = 0;
         try (var groups = report(dir,"groups","group_id","Protein IDs","status");
              var detail = report(dir,"ibaq","group_id","sample","selected_charge","sum_intensity","numerator",
                      "observable_peptides","ibaq","status");
@@ -266,12 +278,16 @@ final class IbaqEvidence {
             matrix.print("Protein IDs");
             matrix.printRecord(data.experiments);
             for (var g : data.groups.values()) {
-                groups.printRecord(g.id,g.key,g.eligible ? "INCLUDED" : "FLAGGED");
+                groups.printRecord(g.id,g.key,!g.eligible ? "FLAGGED" : g.count==0 ? "ZERO_COUNT" : "INCLUDED");
                 if (!g.eligible) continue;
                 matrix.print(g.key);
                 for (String sample : names) {
                     var byCharge = g.charges(sample);
                     Integer lowest = byCharge.ceilingKey(2);
+                    if (fallback && lowest==null && byCharge.containsKey(1)) {
+                        lowest = 1;
+                        ++chargeOne;
+                    }
                     var sum = new Sum();
                     var selected = new Sum();
                     for (var e : byCharge.entrySet()) {
@@ -281,10 +297,16 @@ final class IbaqEvidence {
                         if (include) selected.add(bin.value);
                         charges.printRecord(g.id,sample,e.getKey(),bin.n,bin.value,include);
                     }
+                    String label = selected.n==0 ? "NA" : all ? "ALL" : String.valueOf(lowest);
+                    if (g.count==0) {
+                        ++zeroCount;
+                        detail.printRecord(g.id,sample,label,sum.value,selected.value,0,"NA","ZERO_COUNT");
+                        if (!sample.equals(TOTAL)) matrix.print("NA");
+                        continue;
+                    }
                     String status = "OK";
                     if (byCharge.isEmpty()) { ++absent; status = "NO_SIGNAL"; }
                     else if (selected.n==0) { ++single; status = "NO_ELIGIBLE_CHARGE"; }
-                    String label = selected.n==0 ? "NA" : all ? "ALL" : String.valueOf(lowest);
                     double value = selected.value / g.count;
                     if (value==0 && selected.n>0) throw new IOException("Abundance underflow for group "+g.id);
                     detail.printRecord(g.id,sample,label,sum.value,selected.value,g.count,value,status);
@@ -293,6 +315,12 @@ final class IbaqEvidence {
                 matrix.println();
             }
         }
+        m.put("charge_one_fallback_cells",chargeOne);
+        m.put("zero_count_cells",zeroCount);
+        if (zeroCount>0) warnings.add("ZERO_COUNT in "+zeroCount+" cells including totals. The theoretical peptide "+
+                "count is zero. Abundance is undefined (NA). Check the reference and keep reported values separate.");
+        if (chargeOne>0) warnings.add("Used charge 1 alone in "+chargeOne+" cells including totals. "+
+                "Review charges.tsv and compare the selected rule with the exported settings.");
         m.put("no_signal_cells",absent);
         m.put("no_eligible_charge_cells",single);
         if (absent+single>0) warnings.add("NO_SIGNAL in "+absent+" cells and NO_ELIGIBLE_CHARGE in "+single+
@@ -302,7 +330,7 @@ final class IbaqEvidence {
 
     // Only this optional step reads the study estimates. They cannot affect assignment or reconstruction.
     private static void compare(Path file,Path dir,Map<String,Object> m,List<String> warnings) throws IOException {
-        long compared = 0, different = 0, original = 0;
+        long compared = 0, different = 0, original = 0, undefined = 0;
         try (var groups = new MaxQuantTable(file);
              var computed = new MaxQuantTable(dir.resolve("ibaq.tsv"));
              var report = report(dir,"comparison","group_id","sample","reported_intensity","sum_intensity",
@@ -315,9 +343,20 @@ final class IbaqEvidence {
                     if (!computed.next() || computed.id("group_id")!=g.id) throw new IOException("Group order changed");
                     sample = computed.token("sample");
                     String suffix = sample.equals(TOTAL) ? "" : " "+sample;
-                    double x = groups.number("Intensity"+suffix), y = groups.number("iBAQ"+suffix);
-                    double intensity = computed.number("sum_intensity"), value = computed.number("ibaq");
-                    boolean matchI = near(x,intensity), matchB = near(y,value), naive = near(x/g.count,y);
+                    double x = groups.number("Intensity"+suffix), intensity = computed.number("sum_intensity");
+                    boolean matchI = near(x,intensity);
+                    if (g.count==0) {
+                        String raw = groups.get("iBAQ"+suffix);
+                        boolean missing = raw.equals("NaN");
+                        if (!missing) groups.number("iBAQ"+suffix); // Only a literal NaN or a finite measurement.
+                        if (!matchI || !missing) ++different;
+                        ++compared;
+                        ++undefined;
+                        report.printRecord(g.id,sample,x,intensity,raw,"NA",matchI,missing ? "NA" : "false","NA");
+                        continue;
+                    }
+                    double y = groups.number("iBAQ"+suffix), value = computed.number("ibaq");
+                    boolean matchB = near(y,value), naive = near(x/g.count,y);
                     if (!matchI || !matchB) ++different;
                     if (!naive) ++original;
                     ++compared;
@@ -327,6 +366,8 @@ final class IbaqEvidence {
             if (computed.next()) throw new IOException("Incomplete comparison");
         }
         m.put("compared",compared);
+        m.put("numeric_ibaq_comparisons",compared-undefined);
+        m.put("undefined_ibaq_cells",undefined);
         m.put("discrepant_cells",different);
         m.put("reported_intensity_over_count_disagreements",original);
         if (different>0) warnings.add("DISCREPANCY in "+different+" of "+compared+

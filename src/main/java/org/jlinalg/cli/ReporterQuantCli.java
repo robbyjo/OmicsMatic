@@ -17,8 +17,12 @@ final class ReporterQuantCli {
               --correction lot.tsv --basis total|relative --min-pif FRACTION --out NEW
             reporter-quant ibaq --input measurements.tsv --proteins groups.tsv --out NEW
             reporter-quant ibaq-evidence --input evidence.txt --proteins proteinGroups.txt --out NEW
-              --assignment unique|razor --charge all|lowest-ge2 [--peptides peptides.txt] [--compare reported]
+              --mqpar mqpar.xml --parameters parameters.txt
+              or --assignment unique|razor --charge all|lowest-ge2|ge2-or-one
+              [--peptides peptides.txt] [--compare reported] [--zero-count fail|missing]
             Unique requires --peptides. Uses explicit iBAQ peptides and global counterpart exclusions.
+            ge2-or-one selects the lowest positive signal charge >=2, falling back to 1 if necessary.
+            Zero counts fail by default. Use missing to preserve their signals and mark iBAQ as NA.
             See docs/literature/ibaq/evidence.md. Keep original study values.
             reporter-quant ibaq-counts --proteins groups.tsv --fasta reference.fasta[.gz] --out NEW
             With --fasta in ibaq or ibaq-counts, supply --enzyme trypsin|trypsin-p --min-length 6|7.
@@ -51,7 +55,8 @@ final class ReporterQuantCli {
                 case "tmt" -> Set.of("input","assignments","proteins","correction","basis","min-pif","out");
                 case "ibaq" -> Set.of("input","proteins","fasta","enzyme","min-length","group-policy","out");
                 case "ibaq-counts" -> Set.of("proteins","fasta","enzyme","min-length","group-policy","out");
-                case "ibaq-evidence" -> Set.of("input","proteins","peptides","assignment","charge","compare","out");
+                case "ibaq-evidence" -> Set.of("input","proteins","peptides","assignment","charge","compare","out",
+                        "mqpar","parameters","zero-count");
                 default -> throw new IOException("Choose tmt, ibaq, ibaq-counts or ibaq-evidence");
             };
             var opts=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),keys);
