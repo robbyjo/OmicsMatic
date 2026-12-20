@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+**Protein groups with zero intensity.** [Read P014 or a proteinGroups.txt export](../protein-groups-audit.md) to compare peptide support, coverage and intensity by sample. Keep the seven P014 zeros with peptide support and review the 14 total differences. Licensed searches remain skipped.
+
 **More than two categories?** [Run an exact Fisher test](../fisher-tables.md) with every observed cell, including zeros. R006 Table 8 uses different observed group sizes for the two tests.
 
 **Only PP3 and PP4 available?** [Review reported colocalization probabilities](../coloc-reported.md) without filling in missing hypotheses. R035 uses separate decisions for plasma proteins and primary tissues. Check allele order before interpreting effect directions.

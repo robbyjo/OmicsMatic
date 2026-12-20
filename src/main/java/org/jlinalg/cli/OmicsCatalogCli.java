@@ -418,6 +418,7 @@ final class OmicsCatalogCli {
             case "saintq" -> "See saintq.md. P029 uses the spelling maxLGQ for the separate intensity comparison. "
                     + "Do not infer MaxQuant or a specific LFQ algorithm from that wording.";
             case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. "
+                    + "Use protein-groups audit --format p014 for published Table 15 measurements or --format tsv for matching exports. Preserve zero intensities and check reported totals. "
                     + "For P230 use reporter-quant ibaq-counts with the matching FASTA or supply observable_peptides to reporter-quant ibaq. Check the enzyme and length settings. "
                     + "For independent label-free measurements use maxlfq evidence with existing unique-group "
                     + "exports or maxlfq quantify with a linear intensity table. See maxlfq.md. "
@@ -428,7 +429,7 @@ final class OmicsCatalogCli {
                     + "Use maxquant-tmt fragments on P144 assignments. Skip the licensed search. "
                     + "Original peak assignment, P014/P144 search and integrated MaxQuant execution remain pending.";
             case "maxdia" ->
-                    "Skip the licensed search. MaxQuant integration is pending. Use prepared measurements where supported.";
+                    "Skip the licensed search. MaxQuant integration is pending. Use protein-groups audit --format p014 for published Table 15. The table does not specify DDA or DIA.";
             case "review-tapestri" -> "Use clone-tracking tapestri-cells and tapestri-variants on original single-run v2 DNA H5 files. "
                     + "Check stored differences and reviewed markers before clone analysis. Skip the original Tapestri FASTQ workflow. See tapestri.md.";
             case "review-isis" -> "Use clone-tracking isis with original human panel FASTQ and a matching manifest. "

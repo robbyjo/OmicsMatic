@@ -1,5 +1,7 @@
 # MaxQuant experiment design and export checks
 
+**Already have proteinGroups.txt?** [Extract peptide, coverage and intensity matrices](protein-groups-audit.md) with `protein-groups audit --format tsv`. Use `--format p014` for the published fossil workbook. Its acquisition mode remains unspecified.
+
 **Licensed execution remains pending.** Use the native Java `inspect` and `prepare` actions to review existing files. Both run offline. The optional MaxQuantCmd bridge has process tests with a stand-in. It has not been validated with a licensed search. Supply your own licensed installation and eligible data. Never upload your installation, license, private paths or unredacted vendor logs.
 
 ## Check settings before combining measurements

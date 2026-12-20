@@ -8,11 +8,18 @@ import org.apache.commons.csv.CSVRecord;
 import static org.jlinalg.cli.AnalysisFileSupport.*;
 import static org.jlinalg.cli.VariantScoreAnalysis.output;
 
-/** Measurement-table processing for P230 iBAQ and P144 corrected TMT reporter intensities. */
+/** Protein group audits, P230 iBAQ and P144 corrected TMT reporter intensities. */
 final class ProteinGroupsCli {
     private ProteinGroupsCli() {}
 
     private static final String HELP = """
+            protein-groups audit --format tsv|p014 --input FILE --out NEW
+              Audit a proteinGroups.txt export (also .gz) or P014 Supplementary Table 15 (p014).
+              Match Peptides, Sequence coverage and Intensity by sample. Keep all groups and zeros.
+              Review groups.tsv, samples.tsv and WARNINGS.md. Licensed searches remain skipped.
+              SKIP3. Restore missing input. FAIL2. Check headers, values or workbook version.
+              See docs/literature/protein-groups-audit.md.
+
             protein-groups ibaq|tmt --input TABLE.tsv --design DESIGN.tsv [--id-column "Protein IDs"] --out NEW
               Design columns sample and group. Each sample names an exact input intensity column.
               ibaq   log2 positive values, >=2/3 observed in each group, per-sample MinDet q=0.01.
@@ -30,7 +37,13 @@ final class ProteinGroupsCli {
         if (args.length==0 || List.of(args).contains("--help")) { out.print(HELP); return 0; }
         try {
             String mode = args[0];
-            if (!Set.of("ibaq","tmt").contains(mode)) throw new IllegalArgumentException("Choose ibaq or tmt");
+            if (mode.equals("audit")) {
+                var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),
+                        Set.of("input","out","format"));
+                return VariantScoreAnalysis.execute("protein-groups",mode,opts,out,err,
+                        (dir,m,w) -> ProteinGroupsAudit.run(input(opts,"input"),dir,opts,m,w));
+            }
+            if (!Set.of("ibaq","tmt").contains(mode)) throw new IllegalArgumentException("Choose audit, ibaq or tmt");
             var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),
                     Set.of("input","design","id-column","out"));
             return VariantScoreAnalysis.execute("protein-groups",mode,opts,out,err,(dest,m,w) -> {

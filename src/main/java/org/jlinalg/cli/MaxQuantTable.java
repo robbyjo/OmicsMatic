@@ -49,6 +49,10 @@ final class MaxQuantTable implements AutoCloseable {
         for (String key : names) require(columns.containsKey(key),"Missing column "+key);
     }
 
+    List<String> header() { return List.of(header); }
+
+    List<String> row() { return List.of(fields); }
+
     String[] channels(String first) throws IOException {
         require(header.length >= 2 && header[0].equals(first),"Expected "+first+" followed by channel names");
         return Arrays.copyOfRange(header,1,header.length);
