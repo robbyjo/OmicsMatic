@@ -1,5 +1,7 @@
 # Native diploid LD and reference-window API
 
+**Check allele order before using an LD matrix.** The [Java PLINK LD command](plink-ld.md) exports signed or squared correlations, paired counts and marker order. See the [13 study uses](plink-ld-papers.tsv) for panel requirements and differences between strict and inclusive cutoffs.
+
 `HardcallLd` implements unphased diploid allele-count frequencies and
 pairwise-complete Pearson LD from packed BED calls. The FUMA reference API now
 also records inclusive base-pair and variant-rank eligibility windows. This is
