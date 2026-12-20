@@ -2,7 +2,7 @@
 
 `reporter-quant` produces a `protein-groups.tsv` accepted by the existing [protein-groups command](protein-groups.md). Both stages run in Java. All tables are tab-separated UTF-8 with headers. Gzip inputs use the `.gz` suffix. Use a new output directory for each command.
 
-**Scope and limitations.** The input already identifies the spectra, measurements and protein groups to include. The command performs no raw-file conversion, spectral search, peptide assignment, protein inference or identification error control. It runs neither MaxQuant nor Andromeda. MaxQuant remains pending. The numerical checks below use synthetic measurements. Original study results and vendor software equivalence are unverified.
+**Scope and limitations.** The input already identifies the spectra, measurements and protein groups to include. The command performs no raw-file conversion, spectral search, peptide assignment, protein inference or identification error control. It runs neither MaxQuant nor Andromeda. MaxQuant remains pending. The checks below use synthetic measurements. The separate [human export comparison](ibaq/README.md#human-export-checks) documents abundance discrepancies despite agreement on theoretical counts. Original study results and vendor software equivalence are unverified.
 
 ## P144 · TMT10plex MS2
 
@@ -41,7 +41,7 @@ Measured losses outside the ten reporters still reduce the main fraction. An `NA
 
 ## P230 · iBAQ
 
-[Yoon et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/) used MaxQuant 2.2.0.0 for label-free iBAQ quantification. The native calculation divides the sum of supplied linear intensities by the [number of theoretically observable peptides](https://pmc.ncbi.nlm.nih.gov/articles/PMC4510071/) for the group. Supply those counts externally. Do not substitute observed row counts or the TMT unique-peptide field.
+[Yoon et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/) used MaxQuant 2.2.0.0 for label-free iBAQ quantification. The native calculation divides the sum of supplied linear intensities by the [number of theoretically observable peptides](https://pmc.ncbi.nlm.nih.gov/articles/PMC4510071/) for the group. Supply positive counts or [calculate and audit them from the matching FASTA](ibaq/README.md). Check the study’s measurement assignments before reconstructing published iBAQ values. Do not substitute observed row counts or the TMT unique-peptide field.
 
 ```text
 java -jar omicsmatic.jar reporter-quant ibaq --input intensities.tsv --proteins counts.tsv --out abundance --no-config --no-log

@@ -16,8 +16,11 @@ final class ReporterQuantCli {
             reporter-quant tmt --input peaks.tsv --assignments spectra.tsv --proteins groups.tsv
               --correction lot.tsv --basis total|relative --min-pif FRACTION --out NEW
             reporter-quant ibaq --input measurements.tsv --proteins groups.tsv --out NEW
+            reporter-quant ibaq-counts --proteins groups.tsv --fasta reference.fasta[.gz] --out NEW
+            With --fasta in either iBAQ mode, supply --enzyme trypsin|trypsin-p --min-length 6|7.
+            Count occurrences through 30 residues. Use --group-policy leading for multi-ID groups.
             TMT10 single plex, prepared MS2 centroids, nearest positive peak within 0.003 Da.
-            Supply the actual lot factors and PIF cutoff. iBAQ requires observable_peptides counts.
+            Supply the actual lot factors and PIF cutoff. For iBAQ supply observable_peptides or --fasta.
             Feed protein-groups.tsv into protein-groups with a separate design table.
             SKIP3 restore missing files. FAIL2 check units, IDs and table schemas.
             See docs/literature/reporter-quant.md. No MaxQuant, search or protein inference.""";
@@ -40,17 +43,27 @@ final class ReporterQuantCli {
         try {
             var keys=switch (args[0]) {
                 case "tmt" -> Set.of("input","assignments","proteins","correction","basis","min-pif","out");
-                case "ibaq" -> Set.of("input","proteins","out");
-                default -> throw new IOException("Choose tmt or ibaq");
+                case "ibaq" -> Set.of("input","proteins","fasta","enzyme","min-length","group-policy","out");
+                case "ibaq-counts" -> Set.of("proteins","fasta","enzyme","min-length","group-policy","out");
+                default -> throw new IOException("Choose tmt, ibaq or ibaq-counts");
             };
             var opts=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),keys);
             return VariantScoreAnalysis.execute("reporter-quant",args[0],opts,out,err,(dir,m,w)->{
-                Pin values=input(opts,"input"), proteins=input(opts,"proteins");
-                m.put("input_sha256",values.sha256());
+                Pin proteins=input(opts,"proteins");
                 m.put("proteins_sha256",proteins.sha256());
-                if (args[0].equals("tmt")) tmt(opts,values.path(),proteins.path(),dir,m,w);
-                else ibaq(values.path(),proteins.path(),dir,m,w);
-                values.check();
+                boolean countsOnly=args[0].equals("ibaq-counts");
+                Path counts=proteins.path();
+                if (countsOnly || opts.containsKey("fasta"))
+                    counts=IbaqCounts.calculate(opts,proteins.path(),dir,m,w);
+                else if (opts.containsKey("min-length") || opts.containsKey("enzyme") || opts.containsKey("group-policy"))
+                    throw new IOException("Counting options require --fasta");
+                if (!countsOnly) {
+                    Pin values=input(opts,"input");
+                    m.put("input_sha256",values.sha256());
+                    if (args[0].equals("tmt")) tmt(opts,values.path(),proteins.path(),dir,m,w);
+                    else ibaq(values.path(),counts,dir,m,w);
+                    values.check();
+                }
                 proteins.check();
             });
         } catch (Exception ex) {
@@ -137,7 +150,7 @@ final class ReporterQuantCli {
         }
         if (missing>0 || absent>0) warnings.add(missing+" missing measurement rows and "+absent+
                 " protein/sample pairs without values. Review ibaq.tsv.");
-        warnings.add("Check the supplied observable counts and assignments. Downstream protein-groups treats zero as missing.");
+        warnings.add("Check the observable counts and assignments. Downstream protein-groups treats zero as missing.");
         m.put("measurements",seen.size());
         m.put("samples",samples.size());
         m.put("protein_groups",denominators.size());

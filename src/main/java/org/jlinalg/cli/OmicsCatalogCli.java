@@ -406,6 +406,7 @@ final class OmicsCatalogCli {
             case "saintq" -> "See saintq.md. P029 uses the spelling maxLGQ for the separate intensity comparison. "
                     + "Do not infer MaxQuant or a specific LFQ algorithm from that wording.";
             case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. "
+                    + "For P230 use reporter-quant ibaq-counts with the matching FASTA or supply observable_peptides to reporter-quant ibaq. Check the enzyme and length settings. "
                     + "For independent label-free measurements use maxlfq evidence with existing unique-group "
                     + "exports or maxlfq quantify with a linear intensity table. See maxlfq.md. "
                     + "Use maxquant-tmt infer for observed peptide mappings. Inspect unresolved ties and possible memberships. "

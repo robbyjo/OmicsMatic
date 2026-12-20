@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Calculate iBAQ denominators](../ibaq/README.md) from the matching human FASTA. Check the enzyme and minimum length. See the reported abundance discrepancies before reusing reconstructed values. P230’s original search remains pending.
+
 [Search individual software releases](release-review.md) with `--release`. This review adds evidence for 149 uses in 88 papers. A release in a study software list can apply to only one analysis. Read the full version field and the [source anchors](release-review.tsv).
 
 [Native LDSC preprocessing](../ldsc-munge/README.md) prepares signed Z scores and optionally checks allele compatibility. P200 names the upstream operation. R036 supplies an independent chromosome 1 comparison.

@@ -265,6 +265,7 @@ class OmicsCatalogCliTest {
         assertEquals(1,totals().get("skip_labels"));
         String tools=read("tools.tsv");
         assertTrue(tools.contains("maxlfq evidence"));
+        assertTrue(tools.contains("reporter-quant ibaq-counts"));
         assertTrue(tools.contains("Skip the licensed search"));
     }
 
