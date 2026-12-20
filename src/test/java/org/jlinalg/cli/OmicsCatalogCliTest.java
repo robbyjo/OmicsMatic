@@ -26,6 +26,13 @@ class OmicsCatalogCliTest {
         return buf.toString(StandardCharsets.UTF_8);
     }
 
+    // Aggregate counts and observation row numbers refer to this specific publication.
+    private void december15(String... filters) throws IOException {
+        var args = new ArrayList<>(List.of("--snapshot","20261215"));
+        args.addAll(List.of(filters));
+        run(0,args.toArray(String[]::new));
+    }
+
     private String read(String file) throws IOException {
         return Files.readString(target.resolve(file));
     }
@@ -106,7 +113,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void hyPhyScope() throws IOException {
-        run(0,"--id","hyphy","--paper","P017","--edition","2.5.14");
+        december15("--id","hyphy","--paper","P017","--edition","2.5.14");
         assertEquals(0,totals().get("skip_labels"));
         assertEquals(1,totals().get("observations"));
         for (String s:List.of("hyphy busted","hyphy summarize","hyphy screen","full precision"))
@@ -198,7 +205,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void duplicateRemovalHasBothDirectCitations() throws IOException {
-        run(0,"--id","review-samblaster");
+        december15("--id","review-samblaster");
         assertEquals(0,totals().get("skip_labels"));
         assertEquals(2,totals().get("observations"));
         assertTrue(read("tools.tsv").contains("samblaster remove"));
@@ -226,7 +233,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void findMummer() throws IOException {
-        run(0,"--id","review-mummer");
+        december15("--id","review-mummer");
         assertEquals(0,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("mummer align"));
         assertEquals(3,totals().get("observations"));
@@ -237,7 +244,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void findSurvivor() throws IOException {
-        run(0,"--id","review-survivor");
+        december15("--id","review-survivor");
         assertEquals(0,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("survivor merge"));
         assertEquals(2,totals().get("observations"));
@@ -248,7 +255,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void pbsvSelectsTheReportedReleaseForEachPaper() throws IOException {
-        run(0,"--id","review-pbsv");
+        december15("--id","review-pbsv");
         assertEquals(0,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("pbsv call"));
         assertEquals(3,totals().get("observations"));
@@ -303,7 +310,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void precursorSearchKeepsLicensedEnginePending() throws IOException {
-        run(0,"--id","msfragger");
+        december15("--id","msfragger");
         assertEquals(1,totals().get("skip_labels"));
         assertEquals(3,totals().get("papers"));
         assertTrue(read("tools.tsv").contains("human-precursors"));
@@ -312,7 +319,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void maxQuantTmtDoesNotEnableTheLicensedSearch() throws IOException {
-        run(0,"--id","maxquant");
+        december15("--id","maxquant");
         assertEquals(1,totals().get("skip_labels"));
         assertEquals(4,totals().get("papers"));
         assertTrue(read("tools.tsv").contains("maxquant-tmt aggregate"));
@@ -346,7 +353,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void pangenieReleases() throws IOException {
-        run(0,"--id","review-pangenie");
+        december15("--id","review-pangenie");
         assertEquals(0,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("pangenie genotype"));
         assertTrue(read("observations.tsv").contains("\t3.02\t"));
@@ -405,7 +412,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void findAlistatWithoutAscribingAnUpstreamVersion() throws IOException {
-        run(0,"--id","alistat");
+        december15("--id","alistat");
         assertEquals(0,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("alistat summarize"));
         assertTrue(read("observations.tsv").lines().anyMatch(s -> s.contains("P017\t") && s.contains("Alistat\t\t")));
@@ -432,8 +439,53 @@ class OmicsCatalogCliTest {
         assertFalse(read("observations.tsv").contains("P180\t"));
     }
 
-    @Test void complete() throws IOException {
-        run(0);
+    @ParameterizedTest
+    @ValueSource(booleans={false,true})
+    void currentSnapshot(boolean explicit) throws IOException {
+        if (explicit) run(0,"--snapshot","20261220");
+        else run(0);
+        assertTrue(read("manifest.yaml").contains("bundled-20261220"));
+        var papers = read("papers.tsv").lines().skip(1).toList();
+        assertEquals(250,papers.size());
+        assertEquals(250,totals().get("papers"));
+        assertTrue(papers.stream().anyMatch(line -> line.startsWith("R047\t")));
+        assertFalse(papers.stream().anyMatch(line -> line.startsWith("P017\t")));
+        for (String row : papers) {
+            var date = java.time.LocalDate.parse(row.split("\t",3)[1]);
+            assertFalse(date.isBefore(java.time.LocalDate.of(2023,12,20)),row);
+            assertFalse(date.isAfter(java.time.LocalDate.of(2026,12,20)),row);
+        }
+        assertTrue(read("observations.tsv").contains("\tR047\t"));
+        assertFalse(read("observations.tsv").contains("\tP017\t"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"20261215","20261220"})
+    void snapshotAndSoftwareVersion(String snapshot) throws IOException {
+        run(0,"--snapshot",snapshot,"--paper","R038","--id","plink2","--edition","2.00a6LM");
+        assertTrue(read("manifest.yaml").contains("bundled-" + snapshot));
+        assertEquals(2,totals().get("observations"));
+        assertEquals(1,totals().get("supplementary_citations"));
+        assertTrue(read("observations.tsv").contains("\tsupplement-only\t"));
+    }
+
+    @Test void rejectUnknownSnapshot() throws IOException {
+        String message = run(2,"--snapshot","20261219");
+        assertTrue(message.contains("FAIL2") && message.contains("20261220") && message.contains("20261215"));
+        assertFalse(Files.exists(target));
+    }
+
+    @Test void rejectMultipleCatalogSources() throws IOException {
+        String message = run(2,"--snapshot","20261215","--catalog",tmp.toString());
+        assertTrue(message.contains("FAIL2") && message.contains("--snapshot") && message.contains("--catalog"));
+        assertFalse(Files.exists(target));
+    }
+
+    @Test void completeDecember15() throws IOException {
+        december15();
+        assertTrue(read("manifest.yaml").contains("bundled-20261215"));
+        assertTrue(read("papers.tsv").contains("P017\t"));
+        assertFalse(read("papers.tsv").contains("R047\t"));
         int skipped = 0;
         for (String row : read("tools.tsv").lines().skip(1).toList()) {
             String[] x = row.split("\t",-1);
@@ -456,14 +508,14 @@ class OmicsCatalogCliTest {
             "--status,excluded-by-user,42,45","--paper,R010,1,27","--paper,r038,1,39",
             "--paper,PMC11549044,1,-1","--paper,https://doi.org/10.1038/s41588-024-01949-7,1,-1"})
     void exact(String option,String value,int papers,int uses) throws IOException {
-        run(0,option,value);
+        december15(option,value);
         assertEquals(papers,totals().get("papers"));
         if (uses >= 0) assertEquals(uses,totals().get("observations"));
         if (option.equals("--paper") && uses < 0) assertTrue(read("papers.tsv").contains("R005\t"));
     }
 
     @Test void bothEditionsStaySeparate() throws IOException {
-        run(0,"--paper","R010","--id","regenie");
+        december15("--paper","R010","--id","regenie");
         assertEquals(1,totals().get("paper_tool_pairs"));
         assertEquals(2,totals().get("observations"));
         assertTrue(read("observations.tsv").contains("2823\tR010\tregenie\tREGENIE\t3.2.5"));
@@ -472,7 +524,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void evidenceBeforeFiltering() throws IOException {
-        run(0,"--paper","R038","--tool","PLINK 2","--edition","2.00a6LM");
+        december15("--paper","R038","--tool","PLINK 2","--edition","2.00a6LM");
         assertEquals(2,totals().get("observations"));
         assertEquals(1,totals().get("supplementary_citations"));
         String t = read("observations.tsv");
@@ -584,6 +636,7 @@ class OmicsCatalogCliTest {
             case "badUtf8" -> Files.write(paper,new byte[]{(byte)0xff},StandardOpenOption.APPEND);
             default -> {
                 run(0,"--catalog",catalog.toString(),"--id","plink");
+                assertTrue(read("manifest.yaml").contains("catalog: local"));
                 assertEquals(62,totals().get("observations"));
                 return;
             }
@@ -594,7 +647,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void separatesReleasedFigureCodeFromReportedPlotVersions() throws Exception {
-        run(0,"--id","locuscompare");
+        december15("--id","locuscompare");
         String records=read("observations.tsv");
         assertEquals(8,records.lines().count());
         assertTrue(records.contains("P073") && records.contains("P102"));
@@ -602,14 +655,14 @@ class OmicsCatalogCliTest {
     }
 
     @Test void indexesSetPlotObservationsAcrossAllFourPapers() throws Exception {
-        run(0,"--id","upsetr");
+        december15("--id","upsetr");
         String records=read("observations.tsv");
         assertEquals(7,records.lines().count());
         for (String id:List.of("P013","P054","P085","R030")) assertTrue(records.contains(id));
     }
 
     @Test void separatesCircularPlotVersionAndCode() throws Exception {
-        run(0,"--id","circlize");
+        december15("--id","circlize");
         String records=read("observations.tsv");
         assertEquals(5,records.lines().count());
         assertTrue(records.contains("P155") && records.contains("4.4.36"));
@@ -617,14 +670,14 @@ class OmicsCatalogCliTest {
     }
 
     @Test void indexesAlluvialPlotStudies() throws Exception {
-        run(0,"--id","ggalluvial");
+        december15("--id","ggalluvial");
         String records=read("observations.tsv");
         assertEquals(3,records.lines().count());
         assertTrue(records.contains("P086") && records.contains("P165") && records.contains("0.12.5"));
     }
 
     @Test void identifiesPublishedDplyrJoinsAndReportedVersions() throws Exception {
-        run(0,"--id","dplyr");
+        december15("--id","dplyr");
         String records=read("observations.tsv");
         assertEquals(9,records.lines().count());
         assertTrue(records.contains("P094") && records.contains("1.1.4"));
@@ -632,7 +685,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void preservesReadrSourceAttribution() throws Exception {
-        run(0,"--id","readr");
+        december15("--id","readr");
         String records=read("observations.tsv");
         assertEquals(2,records.lines().count());
         assertTrue(records.contains("R043") && records.contains("helper_functions.R#L56-L58"));
@@ -640,7 +693,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void distinguishesReferenceProjectionFromScoreModels() throws Exception {
-        run(0,"--id","bigsnpr");
+        december15("--id","bigsnpr");
         String records=read("observations.tsv");
         assertEquals(5,records.lines().count());
         assertTrue(records.contains("P116") && records.contains("OADP"));
@@ -648,14 +701,14 @@ class OmicsCatalogCliTest {
     }
 
     @Test void countsRepeatedSoftwareListOnce() throws Exception {
-        run(0,"--id","bigstatsr");
+        december15("--id","bigstatsr");
         String records=read("observations.tsv");
         assertEquals(2,records.lines().count());
         assertTrue(records.contains("P074") && records.contains("1.6.1"));
     }
 
     @Test void distinguishesMarginalMeansFromModelFitting() throws Exception {
-        run(0,"--id","emmeans");
+        december15("--id","emmeans");
         String records=read("observations.tsv");
         assertEquals(4,records.lines().count());
         assertTrue(records.contains("P005") && records.contains("Tukey"));
@@ -663,14 +716,14 @@ class OmicsCatalogCliTest {
     }
 
     @Test void preservesCompactLetterVersion() throws Exception {
-        run(0,"--id","multcompview");
+        december15("--id","multcompview");
         String records=read("observations.tsv");
         assertEquals(2,records.lines().count());
         assertTrue(records.contains("0.1-10") && records.contains("multcompLetters"));
     }
 
     @Test void separatesBorutaImplementationsAndStudySettings() throws Exception {
-        run(0,"--id","boruta");
+        december15("--id","boruta");
         String first=read("observations.tsv");
         assertEquals(6,first.lines().count());
         assertTrue(first.contains("P168") && first.contains("9.0"));
@@ -678,7 +731,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void indexesPythonSelectionAndReleaseConfiguration() throws Exception {
-        run(0,"--id","borutapy");
+        december15("--id","borutapy");
         String second=read("observations.tsv");
         assertEquals(4,second.lines().count());
         assertTrue(second.contains("P250") && second.contains("analysis.py#L205-L245"));
@@ -686,7 +739,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void separatesClassifierEvidenceFromBoostRfe() throws Exception {
-        run(0,"--id","xgboost");
+        december15("--id","xgboost");
         String records=read("observations.tsv");
         assertEquals(12,records.lines().count());
         assertTrue(records.contains("P023") && records.contains("P083") && records.contains("P250"));
@@ -696,7 +749,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void indexesBothReleasedCaretTuningFunctions() throws Exception {
-        run(0,"--id","caret");
+        december15("--id","caret");
         String records=read("observations.tsv");
         assertEquals(5,records.lines().count());
         assertTrue(records.contains("tree_model_binary.R#L37-L64"));
@@ -705,14 +758,14 @@ class OmicsCatalogCliTest {
     }
 
     @Test void preservesSeparateForestVersions() throws Exception {
-        run(0,"--id","randomforest");
+        december15("--id","randomforest");
         String records=read("observations.tsv");
         assertEquals(4,records.lines().count());
         assertTrue(records.contains("4.7-1.2") && records.contains("4.6") && records.contains("P220"));
     }
 
     @Test void indexesThreeMixedModelFamilies() throws Exception {
-        run(0,"--id","glmmtmb");
+        december15("--id","glmmtmb");
         String records=read("observations.tsv");
         assertEquals(6,records.lines().count());
         assertTrue(records.contains("P005") && records.contains("P018") && records.contains("P170"));
@@ -720,7 +773,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void retainsBothResidualSimulationCalls() throws Exception {
-        run(0,"--id","dharma");
+        december15("--id","dharma");
         String records=read("observations.tsv");
         assertEquals(4,records.lines().count());
         assertTrue(records.contains("MicrogliaMorphologyAnalysis-main/Code_Juvenile.Rmd#L446-L450"));
@@ -729,7 +782,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void indexesReleasedBootstrapVersionAndBothUses() throws Exception {
-        run(0,"--id","boot");
+        december15("--id","boot");
         String records=read("observations.tsv");
         assertEquals(4,records.lines().count());
         assertTrue(records.contains("P076") && records.contains("P117"));
@@ -737,7 +790,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void indexesAllFourExplicitPerseusUses() throws Exception {
-        run(0,"--id","perseus");
+        december15("--id","perseus");
         String records=read("observations.tsv");
         assertEquals(5,records.lines().count());
         for (var id : List.of("P020","P144","P155","P230")) assertTrue(records.contains(id));

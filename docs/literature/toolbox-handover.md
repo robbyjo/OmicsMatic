@@ -1,6 +1,8 @@
-# Omics toolbox handover, 18 December 2026
+# Omics toolbox handover, 20 December 2026
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,174 uses across 3,823 paper–tool pairs and 997 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261215/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,261 uses across 3,874 paper–tool pairs and 1,014 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261220/README.md)
+
+The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohort-top-hits) implements single-cohort peak selection and records every variant decision. The [December 15 snapshot](catalog-20261215/README.md) retains P017 and the five labels unique to it. Use `omics-catalog search --snapshot 20261215 --paper P017 --out NEW`.
 
 [Offline catalog search](omics-catalog.md) is included in the current JAR. Run `java -jar omicsmatic.jar omics-catalog search --tool PLINK --out plink` with your actual JAR name. Read `tools.tsv` for prerequisites and `observations.tsv` for the reported uses and version citations. The search does not run the analyses.
 
@@ -11,6 +13,8 @@ The three-year catalog includes 250 papers from Nature (66), Nature Genetics (10
 | **SKIP3 · analysis skipped** | Restore the named file or install the required program in a permitted environment. If installation or licensing is unavailable, leave this analysis skipped and continue with independent work. |
 | **FAIL2 · analysis failed** | Read the diagnostic and run log. Correct the input, configuration or runtime error, then rerun in a fresh output directory. Discard incomplete results. |
 | **Exit 0 · completed** | Review the warnings and the command guide. Check which data, settings and outputs the comparison covers before interpreting the result. |
+
+**Licensed analyses skipped.** The pending labels reported by multiple papers are MaxQuant (4), MSFragger (3) and Andromeda (2). The two Andromeda papers also used MaxQuant. Protein-table analysis does not establish search-engine execution. Keep these searches and BCL Convert skipped without a permitted runtime and eligible inputs. Cell Ranger was excluded by request. Keep LoupeR 1.1.4 export pending. Users must provide their own [licensed 10x runtime](https://www.10xgenomics.com/products/loupe-browser/downloads/eula) and eligible data. CIBERSORTx and Gurobi require your own licenses and private runtime configuration. Preserve the original tool and edition in the catalog when a run is skipped. Inspect the command’s warning file for the required installation, input or reference.
 
 **[PLINK runs of homozygosity](plink-roh.md)** adds a native Java scan of autosomal BED sets with per-sample totals, segments and marker coverage. P045 gives no exact settings. P180 leaves the marker cutoff ambiguous. The guide gives both sensitivity checks and explains why a frequency filter can retain markers with no called founders.
 
@@ -282,15 +286,15 @@ The [statistical commands](../statistical-workflows.md) cover 17 labels in [43 p
 
 [Trait evidence and clustering](../trait-evidence.md) covers PHM, PEACOK, OncoKB, linear mediation, nested model tests, polygenic score permutations, marker mixtures and variant clustering. The guide distinguishes the public study summaries from the original sample-level analyses. Check the PHM convergence diagnostics and the SelectSim scope before using results.
 
-The [source backlog](public-source-backlog-20261215.tsv) includes one three-paper label and several two-paper human analysis tools. Prioritize workflows with accessible study data. Check the original software version, permissions, controls and dependencies before moving a label to public main.
+The [source backlog](public-source-backlog-20261220.tsv) includes one three-paper label and four one-paper labels. Prioritize workflows with accessible study data. Check the original software version, permissions, controls and dependencies before moving a label to public main.
 
 The [imaging commands](../imaging-workflows.md) cover calibrated image export and measurement, longitudinal registration, contour and landmark operations, nonnegative fitting and multiplex background correction. Imaris and MATLAB each appear in nine papers. Six newly qualified labels support these workflows. Review the [20-study crosswalk](imaging-workflows/PUBLIC-STUDY-USES.md) for the operations that still need external measurements or manual decisions.
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-The integrated toolbox has qualified operations for 873 labels, including 482 native Java and 391 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 16 missing labels and 10 awaiting project review. [Catalog status](catalog-20261215/implementation-status.tsv)
+Within the December 20 selection, the integrated toolbox has qualified operations for 869 labels, including 481 native Java and 388 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 19 missing labels and 19 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
 
-Public main contains 867 of the 873 recorded implementation paths in this snapshot. The remaining 6 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261215.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 864 of the 869 recorded implementation paths in this snapshot. The remaining 5 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261220.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -318,12 +322,10 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 16 missing labels and 10 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The first entry below would extend coverage of P054. The other two have narrower Java implementations. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 19 missing labels and 19 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. For R047, start with bgzip and tabix. They cover compression and indexing across three recorded uses. Compare the compressed files after decompression and check indexed queries against a sequential scan before counting either implementation. Other opportunities include the following. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |
 | Bakta | 1 | Compare bacterial annotation counts for P054 using database 5.0. Keep these separate from the [archaeal RNA callers](archaeal-rna.md). |
 | RAPIDS and cuML | 1 each | [OpenCL searches](gpu-atlas.md) matched the mapping and cosine graph checks. UMAP and Leiden used CPU. Testing original RAPIDS requires a separate compatible runtime. [R020](https://pmc.ncbi.nlm.nih.gov/articles/PMC11578878/) |
 | Flagger | 1 | Extend [histogram fitting](flagger.md) to coverage-based assembly classification on P235 human assembly inputs. [P235](https://pubmed.ncbi.nlm.nih.gov/38991590/) |
-
-**Licensed analyses skipped.** The pending labels reported by multiple papers are MaxQuant (4), MSFragger (3) and Andromeda (2). The two Andromeda papers also used MaxQuant. Protein-table analysis does not establish search-engine execution. Keep these searches and BCL Convert skipped without a permitted runtime and eligible inputs. Cell Ranger was excluded by request. Keep LoupeR 1.1.4 export pending. Users must provide their own [licensed 10x runtime](https://www.10xgenomics.com/products/loupe-browser/downloads/eula) and eligible data. CIBERSORTx users supply their own license and private runtime configuration. Preserve the original tool and edition in the catalog when a run is skipped. Inspect the command’s warning file for the required installation, input or reference.

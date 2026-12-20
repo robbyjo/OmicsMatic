@@ -15,24 +15,26 @@ final class OmicsCatalogCli {
     private OmicsCatalogCli() {}
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
-                [--search TEXT] [--status STATUS] [--edition VERSION] [--catalog DIRECTORY]
+                [--search TEXT] [--status STATUS] [--edition VERSION]
+                [--snapshot DATE | --catalog DIRECTORY]
               With no filters, export the whole bundled index. Combine filters to narrow results.
               --paper accepts a paper ID, DOI, PMID or PMCID. --tool matches a display name.
               --id selects an exact tool ID, including when display names are ambiguous.
               --search finds a phrase in a title, author, tool name, ID or use description.
               --status matches a project status such as missing or native-subset-validated.
-              --edition matches the whole primary or supplementary version field.
+              --edition matches the whole primary or supplementary software version field.
+              --snapshot selects a bundled catalog by date. Use 20261220 (default) or 20261215.
               --catalog reads the four published TSV files from a local directory instead.
               See tools.tsv for next steps and observations.tsv for separate version evidence.
               No software installation, runtime detection or study analysis is performed.
               SKIP3 missing catalog file. FAIL2 invalid catalog or option. See WARNINGS.md.
             """;
-    private static final String BASE = "/org/jlinalg/catalog-20261215/";
+    private static final String DEFAULT_SNAPSHOT = "20261220";
     private static final String PAPER = "paper_id first_publication_date journal title authors doi pmid pmcid article_url";
     private static final String TOOL = "tool_id tool project_status papers observations source_publication public_source_url";
     private static final String USE = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url";
     private static final String VERSION = "paper_id tool_id tool observation_row version evidence_type source_url";
-    private static final Set<String> OPTIONS = Set.of("paper","tool","id","search","status","edition","catalog","out");
+    private static final Set<String> OPTIONS = Set.of("paper","tool","id","search","status","edition","snapshot","catalog","out");
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || args[0].equals("help") || Arrays.asList(args).contains("--help")) {
@@ -43,6 +45,11 @@ final class OmicsCatalogCli {
             require(args[0].equals("search"),"Choose search");
             var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),OPTIONS);
             opts.keySet().forEach(k -> FollowupSupport.required(opts,k));
+            if (opts.containsKey("snapshot")) {
+                require(!opts.containsKey("catalog"),"Choose either --snapshot or --catalog");
+                require(Set.of("20261215",DEFAULT_SNAPSHOT).contains(opts.get("snapshot")),
+                        "Use --snapshot 20261220 or 20261215");
+            }
             return VariantScoreAnalysis.execute("omics-catalog","search",opts,out,err,
                     (dir,m,w) -> search(opts,dir,m,w,out));
         } catch (IllegalArgumentException e) {
@@ -55,13 +62,13 @@ final class OmicsCatalogCli {
         if (!ok) throw new IllegalArgumentException(message);
     }
 
-    private static List<CSVRecord> read(Path source, String file, String fields, Map<String,Object> m)
+    private static List<CSVRecord> read(Path source, String snapshot, String file, String fields, Map<String,Object> m)
             throws Exception {
         byte[] bytes;
         if (source == null) {
-            try (var in = OmicsCatalogCli.class.getResourceAsStream(BASE + file)) {
+            try (var in = OmicsCatalogCli.class.getResourceAsStream("/org/jlinalg/catalog-" + snapshot + "/" + file)) {
                 if (in == null) throw new VariantScoreAnalysis.Unavailable(
-                        "Missing packaged " + file + ". Use --catalog with the complete public index");
+                        "Missing packaged " + file + " for snapshot " + snapshot + ". Use --catalog with the complete public index");
                 bytes = in.readAllBytes();
             }
         } else bytes = Files.readAllBytes(source.resolve(file));
@@ -137,6 +144,8 @@ final class OmicsCatalogCli {
         if ("pending publication".equals(t.get("source_publication")))
             return "Skip in the public build. The implementation is pending publication.";
         String special = switch (t.get("tool_id")) {
+            case "ukb-loci" -> "Run ukb-loci --input FILE --out NEW on one cohort at a time. "
+                    + "Use raw P values and check ties in decisions.tsv. R047 meta-analysis uses a separate rule.";
             case "cibersort" -> "For original CIBERSORTx supply your own licensed local image and private "
                     + "CIBERSORTX_EMAIL and CIBERSORTX_TOKEN. Skip original execution if unavailable.";
             case "review-deepvariant" -> "Use deepvariant call-original with supported 1.4.0 or 1.5.0 runtimes. "
@@ -312,10 +321,11 @@ final class OmicsCatalogCli {
     private static void search(Map<String,String> options, Path dir, Map<String,Object> m, List<String> warnings,
                                PrintStream out) throws Exception {
         Path source = options.containsKey("catalog") ? Path.of(options.get("catalog")) : null;
-        m.put("catalog",source == null ? "bundled-20261215" : "local");
+        String snapshot = options.getOrDefault("snapshot",DEFAULT_SNAPSHOT);
+        m.put("catalog",source == null ? "bundled-" + snapshot : "local");
         var opts = new TreeMap<String,String>();
         for (var e : options.entrySet()) {
-            if (e.getKey().equals("catalog") || e.getKey().equals("out")) continue;
+            if (Set.of("snapshot","catalog","out").contains(e.getKey())) continue;
             String s = e.getValue().strip();
             if (e.getKey().equals("paper")) {
                 s = s.replaceFirst("(?i)^(?:https?://(?:dx\\.)?doi\\.org/|doi:\\s*|pmid:\\s*)","");
@@ -325,10 +335,10 @@ final class OmicsCatalogCli {
             opts.put(e.getKey(),s);
         }
         m.put("filters",opts);
-        var papers = index(read(source,"papers.tsv",PAPER,m),"paper_id");
-        var tools = index(read(source,"implementation-status.tsv",TOOL,m),"tool_id");
-        var uses = read(source,"tool-uses.tsv",USE,m);
-        var versions = validate(papers,tools,uses,read(source,"version-evidence.tsv",VERSION,m));
+        var papers = index(read(source,snapshot,"papers.tsv",PAPER,m),"paper_id");
+        var tools = index(read(source,snapshot,"implementation-status.tsv",TOOL,m),"tool_id");
+        var uses = read(source,snapshot,"tool-uses.tsv",USE,m);
+        var versions = validate(papers,tools,uses,read(source,snapshot,"version-evidence.tsv",VERSION,m));
         var counts = new HashMap<String,Counts>();
         var found = new HashSet<String>();
         int selected = 0, cited = 0, differences = 0;
