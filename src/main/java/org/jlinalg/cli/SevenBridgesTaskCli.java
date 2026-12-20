@@ -8,7 +8,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import static org.jlinalg.cli.FollowupSupport.*;
 
-/** One task at a time through a separately installed Seven Bridges Python client. */
+/** One task or RHEO operation at a time through a separately installed Seven Bridges Python client. */
 public final class SevenBridgesTaskCli {
     private SevenBridgesTaskCli() {}
     private static final String DRIVER = "/org/jlinalg/sevenbridges/task.py";
@@ -17,6 +17,13 @@ public final class SevenBridgesTaskCli {
               draft also requires --allow create-draft. Creates one remote DRAFT without execution.
               start also requires --allow start-task. Starts one DRAFT and can incur charges.
               status reads one task. No automatic retries or polling.
+            sb-task rheo-check|rheo-run|rheo-status|rheo-state --input request.json --python EXE --out NEW --live eu
+              Require automation and package UUIDs and exact version in every RHEO request.
+              rheo-check reads package metadata. Optional inputs check names and required values.
+              Verify permissions, settings and full types with your own deployment.
+              rheo-run needs --allow start-automation plus name and inputs. This can incur charges.
+              rheo-status and rheo-state need a run UUID. Only a digest of the state is written.
+              See docs/literature/sevenbridges-rheo.md. Live workflows require your own RHEO access.
             Supply sevenbridges-python 2.11.2 and a private SB_AUTH_TOKEN environment variable.
             Do not put credentials in the command or input. Use --no-log --no-config.
             draft JSON fields are project, app, name, inputs. Use deployed CWL port names.
@@ -24,7 +31,7 @@ public final class SevenBridgesTaskCli {
             Use owner/project and owner/project/app/revision. Verify data permissions before use.
             For synthetic tests only replace --live eu with --test-port PORT --test-ca CERT.
             Local HTTPS tests never use the platform credential.
-            Review WARNINGS.md, analysis-status.json and task.tsv. Completed means the API call
+            Review WARNINGS.md, analysis-status.json and task.tsv or automation.tsv. Completed means the API call
             succeeded. Inspect the actual task status separately. SKIP3 means missing prerequisites.
             FAIL2. Check the platform before repeating an uncertain submission.
             """;
@@ -36,8 +43,8 @@ public final class SevenBridgesTaskCli {
         }
         try {
             String action = args[0];
-            if (!Set.of("draft","start","status").contains(action))
-                throw new IllegalArgumentException("Choose draft, start or status");
+            if (!Set.of("draft","start","status","rheo-check","rheo-run","rheo-status","rheo-state").contains(action))
+                throw new IllegalArgumentException("Choose draft, start, status or a RHEO operation");
             var opts = options(Arrays.copyOfRange(args,1,args.length), Set.of("python","input","out",
                     "allow","live","test-port","test-ca"));
             int[] exit = {0};
@@ -57,8 +64,11 @@ public final class SevenBridgesTaskCli {
                     exit[0] = 2;
                     warnings.add("FAIL2. ANALYSIS FAILED. Check the Python installation, connection and output permissions.");
                 }
-                if (exit[0] != 0) Files.deleteIfExists(dir.resolve("task.tsv"));
-                if (exit[0] == 2 && !action.equals("status"))
+                if (exit[0] != 0) {
+                    Files.deleteIfExists(dir.resolve("task.tsv"));
+                    Files.deleteIfExists(dir.resolve("automation.tsv"));
+                }
+                if (exit[0] == 2 && Set.of("draft","start","rheo-run").contains(action))
                     warnings.add("Check the platform before any retry. A request may have reached the server.");
                 String status = switch (exit[0]) { case 0 -> "completed"; case 3 -> "skipped"; default -> "failed"; };
                 manifest.put("analysis_status",status);
@@ -89,11 +99,17 @@ public final class SevenBridgesTaskCli {
         String permission = switch (action) {
             case "draft" -> "create-draft";
             case "start" -> "start-task";
+            case "rheo-run" -> "start-automation";
             default -> null;
         };
         if (!Objects.equals(permission, opts.get("allow")))
-            throw new IllegalArgumentException(permission == null ? "Omit --allow for status."
+            throw new IllegalArgumentException(permission == null ? "Omit --allow for read-only operations."
                     : "Use --allow " + permission + " only for an authorized operation.");
+        if (action.startsWith("rheo-")) {
+            warnings.add("RHEO requires an activated account and authorized code package. Keep requests private.");
+            if (action.equals("rheo-run"))
+                warnings.add("A live run may incur charges. Check the platform before any retry.");
+        }
         boolean test = opts.containsKey("test-port") || opts.containsKey("test-ca");
         String port = "", ca = "";
         if (test) {
@@ -138,11 +154,19 @@ public final class SevenBridgesTaskCli {
                 if (child.isAlive()) child.destroyForcibly().waitFor();
             }
             if (Files.size(response) > 16384) throw new IOException("Unexpected response");
-            String reply = Files.readString(response,StandardCharsets.UTF_8).strip();
+            String reply = Files.readString(response,StandardCharsets.UTF_8);
+            if (reply.endsWith("\r\n")) reply = reply.substring(0,reply.length()-2);
+            else if (reply.endsWith("\n")) reply = reply.substring(0,reply.length()-1);
             if (child.exitValue() == 3)
                 throw new NoSuchFileException("Use a permitted Python environment with sevenbridges-python==2.11.2"
                         + " and private credentials for live use. Skip execution if installation is prohibited.");
             if (child.exitValue() != 0) throw new IllegalArgumentException(switch (reply) {
+                case "PACKAGE" -> "Check the RHEO automation ID, package ID, exact version and archive flag.";
+                case "RUN" -> "Check the run identity and associations in RHEO before continuing.";
+                case "ARCHIVED" -> "Choose an active package and verify its version.";
+                case "SCHEMA" -> "Check package input names, required values and types against its deployed schema.";
+                case "MEMORY" -> "Use an integer memory_limit of 1 to 4000 MB or omit it.";
+                case "STATE" -> "Check the returned status or state on the platform.";
                 case "APP" -> "Supply an app with its numerical revision.";
                 case "FILE" -> "Use authorized platform file IDs in CWL path fields.";
                 case "MISMATCH" -> "Verify task ID, project and exact app revision.";
@@ -151,6 +175,10 @@ public final class SevenBridgesTaskCli {
                 case "SERVICE" -> "Check access, account, HTTPS connection and platform availability.";
                 default -> "Check JSON, task state, deployment and sb-task --help.";
             });
+            if (action.startsWith("rheo-")) {
+                SevenBridgesRheo.write(action,reply,dir,warnings);
+                return;
+            }
             String[] v = reply.split("\t",-1);
             if (v.length != 6 || !v[0].equals(action) || reply.contains("\n") || reply.contains("\r")
                     || !UUID.fromString(v[3]).toString().equals(v[3])

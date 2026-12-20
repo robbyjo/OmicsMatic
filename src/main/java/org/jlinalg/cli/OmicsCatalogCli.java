@@ -179,7 +179,11 @@ final class OmicsCatalogCli {
                     + "Use exome-tmb for the separate R006 burden calculation and clone-tracking screen for supplied SNV evidence.";
             case "mutect2" -> "Use mutect2-tools for original calling and filtering with an eligible GATK installation. "
                     + "For R006 use exome-tmb --input filtered.vcf with --unit record or allele and measured exome size.";
-            case "seven-bridges", "seven-bridges-rheo" ->
+            case "seven-bridges-rheo" -> "Skip hosted execution without an activated account and an authorized "
+                    + "automation. Use sb-task rheo-check for package review, rheo-status and rheo-state to inspect "
+                    + "one run. The client was tested over local HTTPS only. See sevenbridges-rheo.md. "
+                    + "For separate study QC use seven-bridges-qc --input metrics.tsv --out NEW.";
+            case "seven-bridges" ->
                     "Skip hosted execution. Platform and RHEO deployments remain unverified. "
                     + "Use seven-bridges-qc --input metrics.tsv --out NEW for the local R047 main-phase QC rules only. "
                     + "Supply fractions. See docs/literature/catalog-20261220/README.md.";

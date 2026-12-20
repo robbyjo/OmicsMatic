@@ -306,6 +306,8 @@ class OmicsCatalogCliTest {
         run(0,"--paper","R047","--id","seven-bridges-rheo");
         String s=read("tools.tsv");
         assertTrue(s.contains("seven-bridges-qc --input"));
+        assertTrue(s.contains("sb-task rheo-check"));
+        assertTrue(s.contains("local HTTPS only"));
         assertTrue(s.contains("Skip hosted execution"));
         assertTrue(s.contains("needs-project-review"));
         assertEquals(1,totals().get("skip_labels"));

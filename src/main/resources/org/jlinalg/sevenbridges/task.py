@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""One Seven Bridges task operation. No config lookup, automatic retries or file transfer."""
+"""One Seven Bridges task or RHEO API operation. No config lookup, automatic retries or file transfer."""
 import hashlib
 from importlib.metadata import PackageNotFoundError, version
 import json
@@ -36,7 +36,9 @@ def check_inputs(obj):
         if obj.get("class") in ("File", "Folder"):
             require(isinstance(obj.get("path"), str) and re.fullmatch(ID, obj["path"]), "FILE")
         for key, value in obj.items():
-            require(key.lower() not in {"sb_auth_token", "auth_token", "x-sbg-auth-token", "authorization"}, "INPUT")
+            key_id = re.sub(r"[^a-z0-9]", "", key.lower())
+            require(key_id not in {"sbauthtoken", "authtoken", "xsbgauthtoken", "authorization",
+                                   "token", "secretsettings", "password", "accesstoken", "apikey"}, "INPUT")
             check_inputs(value)
     elif isinstance(obj, list):
         for value in obj:
@@ -49,8 +51,101 @@ def task_id(value):
     return isinstance(value, str) and str(uuid.UUID(value)) == value
 
 
+RHEO = {"rheo-check", "rheo-run", "rheo-status", "rheo-state"}
+RUN_STATES = {"CREATED", "RUNNING", "ABORTED", "FINISHED", "FAILED", "QUEUED_FOR_EXECUTION",
+              "SENT_TO_EXECUTION", "QUEUED_FOR_TERMINATION"}
+
+
+def validate_automation(doc, action):
+    required = {"automation", "package", "version"}
+    if action == "rheo-run":
+        required.update(("name", "inputs"))
+        if "memory_limit" in doc:
+            required.add("memory_limit")
+            require(type(doc["memory_limit"]) is int and 1 <= doc["memory_limit"] <= 4000, "MEMORY")
+        require(isinstance(doc.get("name"), str) and doc["name"].strip() and doc["name"].isprintable()
+                and isinstance(doc.get("inputs"), dict), "INPUT")
+        check_inputs(doc["inputs"])
+    elif action == "rheo-check":
+        if "inputs" in doc:
+            required.add("inputs")
+            require(isinstance(doc["inputs"], dict), "INPUT")
+            check_inputs(doc["inputs"])
+    else:
+        required.add("run")
+        require(task_id(doc.get("run")), "INPUT")
+    require(doc.keys() == required and task_id(doc["automation"]) and task_id(doc["package"]), "INPUT")
+    require(isinstance(doc["version"], str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,127}",
+                                                          doc["version"]), "INPUT")
+
+
+def check_schema(package, inputs):
+    """Check names and required inputs when a deployed package declares them."""
+    schema = package.get("schema")
+    require(isinstance(schema, dict), "SCHEMA")
+    fields = schema.get("inputs")
+    require(isinstance(fields, dict) and inputs.keys() <= fields.keys(), "SCHEMA")
+    for key, field in fields.items():
+        require(isinstance(field, dict), "SCHEMA")
+        if field.get("required"):
+            require(inputs.get(key, field.get("default")) is not None, "SCHEMA")
+        if field.get("type") == "String" and inputs.get(key) is not None:
+            require(isinstance(inputs[key], str), "SCHEMA")
+
+
+def state_digest(value):
+    # The client may return an object or a JSON-encoded state string. Never save step data or logs.
+    if isinstance(value, str):
+        try:
+            value = json.loads(value, object_pairs_hook=unique)
+        except ValueError:
+            raise Stop("STATE") from None
+    require(isinstance(value, dict), "STATE")
+    canonical = json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(canonical.encode("ascii")).hexdigest()
+
+
+def automation(api, action, doc):
+    # Binding to a package UUID alone is insufficient. Check the parent and the version as well.
+    package = api.automations.get_package(package=doc["package"])._data.data
+    require(package.get("id") == doc["package"] and package.get("automation") == doc["automation"]
+            and package.get("version") == doc["version"], "PACKAGE")
+    require(type(package.get("archived")) is bool, "PACKAGE")
+    if action in ("rheo-check", "rheo-run"):
+        require(not package["archived"], "ARCHIVED")
+    if "inputs" in doc:
+        check_schema(package, doc["inputs"])
+    identifier, status, digest = "-", "READY", "-"
+    if action != "rheo-check":
+        if action == "rheo-run":
+            run = api.automation_runs.create(package=doc["package"], inputs=doc["inputs"],
+                                             name=doc["name"], memory_limit=doc.get("memory_limit"))
+        else:
+            run = api.automation_runs.get(id=doc["run"])
+        data = run._data.data
+        # Use only the returned fields. Never follow an ID or URL supplied by an unverified response.
+        parent, code = data.get("automation"), data.get("package")
+        if isinstance(parent, str):
+            parent = {"id": parent}
+        if isinstance(code, str):
+            code = {"id": code}
+        require(isinstance(parent, dict) and parent.get("id") == doc["automation"]
+                and isinstance(code, dict) and code.get("id") == doc["package"]
+                and code.get("version", doc["version"]) == doc["version"]
+                and code.get("automation", doc["automation"]) == doc["automation"], "RUN")
+        identifier = data.get("id")
+        require(task_id(identifier) and identifier == doc.get("run", identifier), "RUN")
+        status = data.get("status")
+        require(status in RUN_STATES, "STATE")
+        if action == "rheo-state":
+            digest = state_digest(run.get_state())
+    print("\t".join((action, doc["automation"], doc["package"], doc["version"], identifier, status, digest)))
+
+
 def validate(doc, action):
     require(isinstance(doc, dict), "INPUT")
+    if action in RHEO:
+        return validate_automation(doc, action)
     required = {"project", "app", "name", "inputs"} if action == "draft" else {"project", "app", "task"}
     require(doc.keys() == required, "INPUT")
     require(re.fullmatch(f"{ID}/{ID}", doc["project"]), "PROJECT")
@@ -76,7 +171,7 @@ def snapshot(task, doc):
 
 def main(args):
     action, source, expected, port, ca = args
-    require(action in ("draft", "start", "status"), "INPUT")
+    require(action in ("draft", "start", "status") or action in RHEO, "INPUT")
     try:
         content = Path(source).read_bytes()
         require(hashlib.sha256(content).hexdigest() == expected, "CHANGED")
@@ -113,6 +208,8 @@ def main(args):
         session.mount("https://", HTTPAdapter(max_retries=0))
         if port:
             session.verify = ca
+        if action in RHEO:
+            return automation(api, action, doc)
         if action == "draft":
             task = api.tasks.create(project=doc["project"], app=doc["app"], name=doc["name"],
                                     inputs=doc["inputs"], run=False)
