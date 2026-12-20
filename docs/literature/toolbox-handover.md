@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+**Check signed LD before fine-mapping.** [SuSiE RSS diagnostics](susie-rss-diagnostics.md) run in Java. Review allele-switch flags separately from residual outliers. The optional one-pass LD update follows the R045 script.
+
 **Check dosage retention and fit status.** The [PLINK 2 workflow](plink-dosage.md) runs dosage regression, clumping and LD, with separate Java cohort screening. Review [16 study records](plink-dosage-papers.tsv) before choosing a model or reference panel.
 
 **Check allele order before using an LD matrix.** The [Java PLINK LD command](plink-ld.md) exports signed or squared correlations, paired counts and marker order. See the [13 study uses](plink-ld-papers.tsv) for panel requirements and differences between strict and inclusive cutoffs.

@@ -1,5 +1,7 @@
 # Run original SuSiE through the main command
 
+**Check signed LD before fine-mapping.** [SuSiE RSS diagnostics](../literature/susie-rss-diagnostics.md) run in Java. Review allele-switch flags separately from residual outliers. The optional one-pass LD update follows the R045 script.
+
 Use **`susie-tools`** to call the qualified original susieR workflows from a
 current source-built JAR. The native **`susie`** command is a separate method.
 Choose the engine explicitly; the program does not fall back between them.

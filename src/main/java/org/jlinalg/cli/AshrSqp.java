@@ -13,6 +13,16 @@ final class AshrSqp {
     private AshrSqp() { }
 
     static Fit fit(double[][] likelihood, int nullIndex, double prior, int maxIterations) {
+        return fit(likelihood,nullIndex,prior,maxIterations,20,1e-6);
+    }
+
+    /** Default mixsqp 0.3-54 settings used by susieR without an ashr prior. */
+    static Fit unpenalized(double[][] likelihood, int maxIterations) {
+        return fit(likelihood,0,1,maxIterations,10,1e-8);
+    }
+
+    private static Fit fit(double[][] likelihood, int nullIndex, double prior, int maxIterations,
+                           int warmup, double epsilon) {
         int n = likelihood.length, k = likelihood[0].length;
         if (k == 1) return new Fit(new double[]{1},0,1,0);
         double extra = prior-1;
@@ -27,11 +37,11 @@ final class AshrSqp {
             rows[pos] = row; sampleWeights[pos++] = 1 / (extra+n);
         }
         int rank = truncate(rows);
-        double eps = 1e-6;
+        double eps = epsilon;
         for (double[] row : rows)
-            for (double v : row) eps = Math.max(eps,1e-6-v);
+            for (double v : row) eps = Math.max(eps,epsilon-v);
         double[] x = new double[k]; Arrays.fill(x,1.0/k);
-        for (int iter=0; iter<20; iter++) x = em(rows,sampleWeights,x);
+        for (int iter=0; iter<warmup; iter++) x = em(rows,sampleWeights,x);
         double residual = Double.POSITIVE_INFINITY;
         for (int iter=1; iter<=maxIterations; iter++) {
             x = em(rows,sampleWeights,x);
