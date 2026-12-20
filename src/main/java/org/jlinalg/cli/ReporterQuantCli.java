@@ -16,8 +16,12 @@ final class ReporterQuantCli {
             reporter-quant tmt --input peaks.tsv --assignments spectra.tsv --proteins groups.tsv
               --correction lot.tsv --basis total|relative --min-pif FRACTION --out NEW
             reporter-quant ibaq --input measurements.tsv --proteins groups.tsv --out NEW
+            reporter-quant ibaq-evidence --input evidence.txt --proteins proteinGroups.txt --out NEW
+              --assignment unique|razor --charge all|lowest-ge2 [--peptides peptides.txt] [--compare reported]
+            Unique requires --peptides. Uses explicit iBAQ peptides and global counterpart exclusions.
+            See docs/literature/ibaq/evidence.md. Keep original study values.
             reporter-quant ibaq-counts --proteins groups.tsv --fasta reference.fasta[.gz] --out NEW
-            With --fasta in either iBAQ mode, supply --enzyme trypsin|trypsin-p --min-length 6|7.
+            With --fasta in ibaq or ibaq-counts, supply --enzyme trypsin|trypsin-p --min-length 6|7.
             Count occurrences through 30 residues. Use --group-policy leading for multi-ID groups.
             TMT10 single plex, prepared MS2 centroids, nearest positive peak within 0.003 Da.
             Supply the actual lot factors and PIF cutoff. For iBAQ supply observable_peptides or --fasta.
@@ -45,10 +49,15 @@ final class ReporterQuantCli {
                 case "tmt" -> Set.of("input","assignments","proteins","correction","basis","min-pif","out");
                 case "ibaq" -> Set.of("input","proteins","fasta","enzyme","min-length","group-policy","out");
                 case "ibaq-counts" -> Set.of("proteins","fasta","enzyme","min-length","group-policy","out");
-                default -> throw new IOException("Choose tmt, ibaq or ibaq-counts");
+                case "ibaq-evidence" -> Set.of("input","proteins","peptides","assignment","charge","compare","out");
+                default -> throw new IOException("Choose tmt, ibaq, ibaq-counts or ibaq-evidence");
             };
             var opts=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),keys);
             return VariantScoreAnalysis.execute("reporter-quant",args[0],opts,out,err,(dir,m,w)->{
+                if (args[0].equals("ibaq-evidence")) {
+                    IbaqEvidence.calculate(opts,dir,m,w);
+                    return;
+                }
                 Pin proteins=input(opts,"proteins");
                 m.put("proteins_sha256",proteins.sha256());
                 boolean countsOnly=args[0].equals("ibaq-counts");

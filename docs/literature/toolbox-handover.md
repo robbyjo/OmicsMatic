@@ -12,7 +12,7 @@
 
 **Check the heatmap inputs and labels.** [Grouped heatmaps](seurat-groups/heatmap.md) reproduce the P160 panel scores from the original object. P094 uses the authors’ visible marker previews and independent synthetic plotting controls. Obtain the processed matrix, marker tables and positional scaling before claiming a study reproduction. Check the positional annotation mismatch.
 
-**For P230, preserve the released iBAQ values.** [Native denominator checks](ibaq/README.md) matched all 2,253 eligible group counts in two independent human studies. The second study had 5,950 abundance discrepancies. Check signal selection before using reconstructed values. Keep licensed MaxQuant execution pending.
+**For P230, preserve the released iBAQ values.** [Native denominator checks](ibaq/README.md) matched all 2,253 eligible group counts in two independent human studies. Dividing published intensity by count missed 5,950 values in PXD047765. [Using the original feature assignments](ibaq/evidence.md) with study-specific charge selection reproduced all 13,555 values in the two public exports within tolerance. Neither study establishes P230 settings. Keep licensed MaxQuant execution pending.
 
 **Check software scope and licensing before execution.** [Release search](catalog-20261220/release-review.md) now distinguishes versions attached to different analyses. The P014 and P144 MaxQuant releases are searchable. Keep licensed searches skipped and leave the Andromeda and MaxDIA editions unresolved. Use `--snapshot 20261215` for the earlier edition.
 

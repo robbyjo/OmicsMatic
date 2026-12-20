@@ -41,6 +41,8 @@ Measured losses outside the ten reporters still reduce the main fraction. An `NA
 
 ## P230 · iBAQ
 
+For complete label-free exports, [reconstruct measured contributions](ibaq/evidence.md) before dividing by the observable count. Charge selection can materially change the result. Preserve P230's published values.
+
 [Yoon et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/) used MaxQuant 2.2.0.0 for label-free iBAQ quantification. The native calculation divides the sum of supplied linear intensities by the [number of theoretically observable peptides](https://pmc.ncbi.nlm.nih.gov/articles/PMC4510071/) for the group. Supply positive counts or [calculate and audit them from the matching FASTA](ibaq/README.md). Check the study’s measurement assignments before reconstructing published iBAQ values. Do not substitute observed row counts or the TMT unique-peptide field.
 
 ```text

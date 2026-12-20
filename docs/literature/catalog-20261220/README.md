@@ -10,7 +10,7 @@
 
 **Check the six P127 differences.** [REMETA and SuSiE conditioning](../remeta/README.md) covers two-stage ACAT and selection of conditioning variants from fitted credible sets. Java matched REMETA 0.9.0 on all 294 combinations of printed study components. Six recomputed totals differ from the published table by more than 0.0001 on the −log₁₀(P) scale. No significance call changed at P < 2.5 × 10⁻⁶.
 
-[Calculate iBAQ denominators](../ibaq/README.md) from the matching human FASTA. Check the enzyme and minimum length. See the reported abundance discrepancies before reusing reconstructed values. P230’s original search remains pending.
+[Calculate iBAQ denominators](../ibaq/README.md) from the matching human FASTA. Check the enzyme and minimum length. [Reconstruct iBAQ from evidence](../ibaq/evidence.md) using the matching assignment and charge rules. The prepared-intensity shortcut disagreed on 5,950 cells. P230’s original search remains pending.
 
 [Search individual software releases](release-review.md) with `--release`. This review adds evidence for 149 uses in 88 papers. A release in a study software list can apply to only one analysis. Read the full version field and the [source anchors](release-review.tsv).
 
