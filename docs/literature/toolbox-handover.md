@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+**Check the six P127 differences.** [REMETA and SuSiE conditioning](remeta/README.md) covers two-stage ACAT and selection of conditioning variants from fitted credible sets. Java matched REMETA 0.9.0 on all 294 combinations of printed study components. Six recomputed totals differ from the published table by more than 0.0001 on the −log₁₀(P) scale. No significance call changed at P < 2.5 × 10⁻⁶.
+
 **Check the heatmap inputs and labels.** [Grouped heatmaps](seurat-groups/heatmap.md) reproduce the P160 panel scores from the original object. P094 uses the authors’ visible marker previews and independent synthetic plotting controls. Obtain the processed matrix, marker tables and positional scaling before claiming a study reproduction. Check the positional annotation mismatch.
 
 **For P230, preserve the released iBAQ values.** [Native denominator checks](ibaq/README.md) matched all 2,253 eligible group counts in two independent human studies. The second study had 5,950 abundance discrepancies. Check signal selection before using reconstructed values. Keep licensed MaxQuant execution pending.
@@ -26,7 +28,7 @@
 
 [Java Seurat marker check](seurat-wilcoxon.md) covers 840 raw rows from eight saved synthetic examples. Run `signac-tools --workflow markers --request analysis/verify-request.json` outside the capture directory. Inspect `native_wilcoxon_rows` and failed comparisons separately. Only unsampled Wilcoxon groups qualify. The archived altered probability now fails verification.
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,283 uses across 3,888 paper–tool pairs and 1,022 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261220/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,284 uses across 3,889 paper–tool pairs and 1,023 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261220/README.md)
 
 The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohort-top-hits) implements single-cohort peak selection and records every variant decision. The [December 15 snapshot](catalog-20261215/README.md) retains P017 and the five labels unique to it. Use `omics-catalog search --snapshot 20261215 --paper P017 --out NEW`.
 
@@ -378,9 +380,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-Within the December 20 selection, the integrated toolbox has qualified operations for 900 labels, including 501 native Java and 399 upstream-adapter labels. Those labels account for 3,924 recorded uses and 3,550 paper–tool pairs. Another 23 entries are aliases of qualified families. The [status table](catalog-20261220/implementation-status.tsv) lists 11 missing labels and 8 awaiting project review.
+Within the December 20 selection, the integrated toolbox has qualified operations for 901 labels, including 502 native Java and 399 upstream-adapter labels. Those labels account for 3,925 recorded uses and 3,551 paper–tool pairs. Another 23 entries are aliases of qualified families. The [status table](catalog-20261220/implementation-status.tsv) lists 11 missing labels and 8 awaiting project review.
 
-All 900 qualified labels in the current snapshot link to implementation source on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+All 901 qualified labels in the current snapshot link to implementation source on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 

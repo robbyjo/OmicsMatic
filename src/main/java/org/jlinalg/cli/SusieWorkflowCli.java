@@ -16,6 +16,9 @@ public final class SusieWorkflowCli {
     public static void main(String[] args){int code=run(args,System.out,System.err);if(code!=0)System.exit(code);}
     static int run(String[] args,PrintStream out,PrintStream err) {
         try {
+            if(args.length>0&&args[0].equals("condition-list"))
+                return SusieConditionList.run(Arrays.copyOfRange(args,1,args.length),out,err);
+            if(args.length==1&&args[0].equals("--help"))out.print(SusieConditionList.HELP);
             if(args.length==1&&args[0].equals("--help")){emit(out,"SusieWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: explicit original individual/RSS/sufficient-statistic models. VERIFY: R-free capture/intake/structure checks. REPLAY: original model into NEW output.\n"+ACTION);return 0;}
             if(args.length==2&&args[0].equals("--verify")){verify(Path.of(args[1]));emit(out,"Verified saved SuSiE capture offline. "+SCOPE);return 0;}
             if(args.length!=2||!args[0].equals("--request"))throw new IOException("Require --request JSON, --verify BUNDLE or --help");

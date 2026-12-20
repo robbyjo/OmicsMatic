@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+**Check the six P127 differences.** [REMETA and SuSiE conditioning](../remeta/README.md) covers two-stage ACAT and selection of conditioning variants from fitted credible sets. Java matched REMETA 0.9.0 on all 294 combinations of printed study components. Six recomputed totals differ from the published table by more than 0.0001 on the −log₁₀(P) scale. No significance call changed at P < 2.5 × 10⁻⁶.
+
 [Calculate iBAQ denominators](../ibaq/README.md) from the matching human FASTA. Check the enzyme and minimum length. See the reported abundance discrepancies before reusing reconstructed values. P230’s original search remains pending.
 
 [Search individual software releases](release-review.md) with `--release`. This review adds evidence for 149 uses in 88 papers. A release in a study software list can apply to only one analysis. Read the full version field and the [source anchors](release-review.tsv).
@@ -29,9 +31,9 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | File | Contents | How to join |
 | --- | --- | --- |
 | [Papers](papers.tsv) | 250 distinct DOIs, with first publication, authors, journal, PMID and PMC links | `paper_id` |
-| [Reported uses](tool-uses.tsv) | 4,283 uses across 3,888 distinct paper and tool pairs | `paper_id` and `tool_id` |
+| [Reported uses](tool-uses.tsv) | 4,284 uses across 3,889 distinct paper and tool pairs | `paper_id` and `tool_id` |
 | [Additional release evidence](version-evidence.tsv) | 157 citations, including 69 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
-| [Implementation status](implementation-status.tsv) | 1,022 labels including methods, runtime environments and reference resources | `tool_id` |
+| [Implementation status](implementation-status.tsv) | 1,023 labels including methods, runtime environments and reference resources | `tool_id` |
 
 [R006 human panel alignment](../isis.md) uses FASTQ and an Illumina manifest. Read the comparison limits for the archived Isis controls before choosing a profile.
 
@@ -45,7 +47,7 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 
 [Native pandas operations](../pandas-tables/README.md) cover P011 breakpoint support and shared condition labels, P209 map interpolation and counts, and R046 sample participation. Check the optional annotation and missing-age warnings.
 
-The index counts a label once even when multiple releases or operations were reported. It lists 501 labels with tested native Java operations and 399 with tested upstream adapters. All 900 labels link to their implementation source. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 502 labels with tested native Java operations and 399 with tested upstream adapters. All 901 labels link to their implementation source. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 

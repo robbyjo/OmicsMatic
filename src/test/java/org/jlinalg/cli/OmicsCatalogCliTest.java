@@ -733,6 +733,13 @@ class OmicsCatalogCliTest {
         assertTrue(tools.contains("AddModuleScore"));
     }
 
+    @Test void p127RemetaHasAnIndependentCurrentEntry() throws IOException {
+        run(0,"--paper","P127");
+        assertTrue(read("tools.tsv").contains("remeta merge --htp HTP"));
+        assertTrue(read("tools.tsv").contains("susie-tools condition-list"));
+        assertTrue(read("observations.tsv").contains("REMETA\t0.9.0"));
+    }
+
     @Test void p234GroupingAndPrincipalComponentsAreDiscoverable() throws IOException {
         run(0,"--id","coloc","--paper","P234");
         assertTrue(read("tools.tsv").contains("coloc-signals groups --gwas GWAS"));
