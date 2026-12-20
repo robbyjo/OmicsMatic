@@ -6,6 +6,15 @@ import static org.jlinalg.sequence.SomaticPaperCriteria.*;
 import org.junit.jupiter.api.Test;
 
 class SomaticPaperCriteriaTest {
+    @Test void exactP042DoesNotRoundAcrossUpperBounds() {
+        var slightlyHigh = new java.math.BigDecimal("0.05000000000000000000001");
+        assertEquals(.05, slightlyHigh.doubleValue());
+        var result = p042ExactMetrics(2L, 1L, java.math.BigDecimal.valueOf(15), slightlyHigh, null);
+        assertEquals(Decision.FAIL, result.decision());
+        assertEquals(Decision.UNASSESSABLE, result.criteria().get("panel_population_allele_frequency_at_most_0.01"));
+        assertThrows(IllegalArgumentException.class, () -> p042ExactMetrics(2L, 1L, null, null,
+                new java.math.BigDecimal("1.00000000000000000000001")));
+    }
     @Test void p042KeepsAllReportedInclusiveBoundaries() {
         var a=p042Metrics(2L,1L,15.0,0.05,0.01);
         assertEquals(Decision.PASS,a.decision());assertEquals(5,a.criteria().size());

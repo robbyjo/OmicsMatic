@@ -481,6 +481,50 @@ python3 "$SCRIPTS/verify_dorado.py" --java java --jar "$JAR" --input "$SIGNAL" -
 
 The [verifier](verify_dorado.py) compares the study selector to the adapter's pinned model paths. An [independent BAM reader](dorado_oracle.py) compares reference dictionaries, read groups and every alignment including sequence, qualities and all tags. It ignores worker-dependent record order, compression and command-line headers. Repeated records retain their multiplicity. The checks also exercise missing inputs, incorrect versions, damaged data and model failures. They cover a small signal subset and exclude whole-sample pileup and biological replication.
 
+## Review P042 somatic evidence per caller
+
+[Kim and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/) used CancerVision for whole-genome analysis of breast cancers. In *Genomic analysis and interpretation*, they list five cutoffs for somatic SNVs and short indels after calling with Mutect2 (GATK 4.0) and Strelka2 (2.9.10).
+
+**Check the direction of the tumour VAF filter before use.** P042 reports an upper limit of 5%. The local Java audit applies all five limits inclusively, using exact decimal values. A PASS means the supplied row satisfies these reported tests. It does not establish clinical significance or validate a somatic call.
+
+**CancerVision execution remains skipped.** This operation starts from supplied measurements. It leaves alignment, caller execution, cross-caller reconciliation and interpretation to a separate workflow. The paper does not define the mapping quality statistic or the panel frequency estimator. Supply the documented measurement or enter a dash. Avoid substituting a VCF quality field, an allele depth fraction, panel membership or a transformed population frequency without evidence of equivalence.
+
+| Input | Required meaning | PASS |
+| --- | --- | --- |
+| `tumor_alt` | Tumour reads supporting the allele | ≥ 2 |
+| `normal_alt` | Matched-normal reads supporting it | ≤ 1 |
+| `mq` | Reported mapping quality, 0 through 255 | ≥ 15 |
+| `tumor_vaf` | Tumour variant allele fraction | ≤ 0.05 |
+| `panel_af` | Population allele frequency in the panel of normals | ≤ 0.01 |
+
+Create a UTF-8 tab-separated file with the exact header below. Use de-identified pair and allele IDs without whitespace. Identify the same allele consistently across callers. Rows must be unique by pair, allele and caller. Use `Mutect2` or `Strelka2` exactly. Give read counts as nonnegative integers, fractions from 0 to 1 and a single `-` for any missing measurement. Keep participant data and outputs private.
+
+```tsv
+pair	allele	caller	tumor_alt	normal_alt	mq	tumor_vaf	panel_af
+A01	v1	Mutect2	2	1	15	0.05	0.01
+A01	v1	Strelka2	3	0	30	0.050000000000000001	0.001
+A02	v2	Mutect2	4	1	25	0.01	-
+A03	v3	Strelka2	1	0	-	0.04	0.003
+```
+
+```sh
+java -jar omicsmatic.jar p042-somatic-qc --input evidence.tsv --out new-audit --no-log --no-config
+```
+
+Check `WARNINGS.md` and `analysis-status.json` before using the output. Read the five checks and overall decision in `decisions.tsv`. `summary.tsv` counts rows, so two callers reporting an allele contribute twice. All input rows and their original values are retained on success.
+
+- A01 passes for Mutect2 at every cutoff. The Strelka2 value just above 0.05 fails.
+- A02 is **UNASSESSABLE**. Supply the missing panel measurement to resolve it.
+- A03 fails on the tumour count. Its missing mapping quality remains visible in the individual check. A known failure takes precedence over unresolved checks. This is a local rule for incomplete input.
+
+**SKIP3** requires a readable input. **FAIL2** indicates an invalid field, duplicate key or processing error. Fix the cause and retry with a fresh output directory. **NO_RESULT** means the table has a header and no rows. A completed process can include failed or incomplete evidence.
+
+The [independent verifier](verify_p042_somatic_qc.py) uses synthetic evidence and Python decimal comparisons. Run from this directory using Python 3.11 or newer. No patient records are required.
+
+```sh
+python3 verify_p042_somatic_qc.py --java java --jar /path/to/omicsmatic.jar --out p042-check.json
+```
+
 ## Reproduce the audit
 
 [review.json](review.json) pins the four PMC files for R047, section and paragraph locators, hashes, paper metadata and extra version citations. Article paragraph numbers refer to one-based paragraph order within the JATS body or back matter. Word ordinals include all paragraphs in document order, including table cells and empty paragraphs. Reporting summary pages were checked visually. The script confirms the PDF hashes and the selected XML and Word paragraph hashes. Review interpretation and visual transcriptions against the cited pages.

@@ -163,6 +163,9 @@ final class OmicsCatalogCli {
                     + "For classification or tree construction see docs/literature/gtdbtk/ORIGINAL.md.";
             case "winnowmap" -> "Use winnowmap support with a PAF manifest and boundary table. "
                     + "For mapping see winnowmap align-original and docs/literature/winnowmap/ORIGINAL.md.";
+            case "cancervision" -> "Skip CancerVision execution. For local P042 threshold review only, "
+                    + "use p042-somatic-qc --input evidence.tsv --out NEW. Check the reported tumor VAF <= 0.05. "
+                    + "Supply the mapping quality and panel frequency. Keep caller evidence separate.";
             case "seven-bridges", "seven-bridges-rheo", "sevenbridges-python" ->
                     "Skip hosted execution. No validated platform, RHEO or Python automation is available here. "
                     + "Use seven-bridges-qc --input metrics.tsv --out NEW for the local R047 main-phase QC rules only. "

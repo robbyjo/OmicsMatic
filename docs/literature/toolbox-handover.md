@@ -24,6 +24,8 @@ The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohor
 
 **Dorado and Rerio have separate prerequisites.** For P110 R10.4.1 reads, [run Dorado 0.7.2](catalog-20261220/README.md#basecall-and-align-r1041-reads-with-dorado) with a permitted installation and the two specified models. Skip the older R9.4.1 workflow without an authorized Guppy 6.5.7 installation and the original Rerio all-context model. The Dorado comparison uses selected study signals only.
 
+**CancerVision remains skipped.** The [P042 Java audit](catalog-20261220/README.md#review-p042-somatic-evidence-per-caller) checks supplied measurements for each caller separately. Verify the reported tumour VAF upper limit of 0.05 and supply missing evidence before interpreting the decisions.
+
 ## Check the exit status before using results
 
 | Terminal status | What to do |

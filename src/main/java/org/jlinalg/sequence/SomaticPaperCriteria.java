@@ -1,6 +1,7 @@
 /* Copyright (C) 2026 JLinAlg contributors; SPDX-License-Identifier: GPL-3.0-or-later */
 package org.jlinalg.sequence;
 
+import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.OptionalDouble;
@@ -34,17 +35,39 @@ public final class SomaticPaperCriteria {
      */
     public static Assessment p042Metrics(Long tumorAlternateReads,Long normalAlternateReads,
             Double reportedMappingQuality,Double tumorAlleleFraction,Double panelPopulationAlleleFrequency) {
-        if(tumorAlternateReads!=null)count(tumorAlternateReads);
-        if(normalAlternateReads!=null)count(normalAlternateReads);
-        bounded(reportedMappingQuality,255,"reported mapping quality");
-        bounded(tumorAlleleFraction,1,"tumor allele fraction");
-        bounded(panelPopulationAlleleFrequency,1,"panel population allele frequency");
+        return p042ExactMetrics(tumorAlternateReads, normalAlternateReads,
+                decimal(reportedMappingQuality, 255, "reported mapping quality"),
+                decimal(tumorAlleleFraction, 1, "tumor allele fraction"),
+                decimal(panelPopulationAlleleFrequency, 1, "panel population allele frequency"));
+    }
+
+    private static BigDecimal decimal(Double value, double max, String name) {
+        bounded(value, max, name);
+        return value == null ? null : BigDecimal.valueOf(value);
+    }
+
+    private static void validate(BigDecimal value, int max, String field) {
+        if (value != null && (value.signum() < 0 || value.compareTo(BigDecimal.valueOf(max)) > 0))
+            throw new IllegalArgumentException(field + " must be between 0 and " + max);
+    }
+
+    /** P042 using the full decimal precision of supplied TSV evidence.
+     * Criteria retain input metric order. Missing values are represented by null.
+     */
+    public static Assessment p042ExactMetrics(Long tumorAlternateReads, Long normalAlternateReads,
+            BigDecimal reportedMappingQuality, BigDecimal tumorAlleleFraction,
+            BigDecimal panelPopulationAlleleFrequency) {
+        if (tumorAlternateReads != null) count(tumorAlternateReads);
+        if (normalAlternateReads != null) count(normalAlternateReads);
+        validate(reportedMappingQuality, 255, "mq");
+        validate(tumorAlleleFraction, 1, "tumor_vaf");
+        validate(panelPopulationAlleleFrequency, 1, "panel_af");
         var criteria=new LinkedHashMap<String,Decision>();
         criteria.put("tumor_alternate_reads_at_least_2",check(tumorAlternateReads,()->tumorAlternateReads>=2));
         criteria.put("normal_alternate_reads_at_most_1",check(normalAlternateReads,()->normalAlternateReads<=1));
-        criteria.put("reported_mapping_quality_at_least_15",check(reportedMappingQuality,()->reportedMappingQuality>=15));
-        criteria.put("tumor_allele_fraction_at_most_0.05",check(tumorAlleleFraction,()->tumorAlleleFraction<=0.05));
-        criteria.put("panel_population_allele_frequency_at_most_0.01",check(panelPopulationAlleleFrequency,()->panelPopulationAlleleFrequency<=0.01));
+        criteria.put("reported_mapping_quality_at_least_15",check(reportedMappingQuality,()->reportedMappingQuality.compareTo(BigDecimal.valueOf(15)) >= 0));
+        criteria.put("tumor_allele_fraction_at_most_0.05",check(tumorAlleleFraction,()->tumorAlleleFraction.compareTo(BigDecimal.valueOf(5, 2)) <= 0));
+        criteria.put("panel_population_allele_frequency_at_most_0.01",check(panelPopulationAlleleFrequency,()->panelPopulationAlleleFrequency.compareTo(BigDecimal.valueOf(1, 2)) <= 0));
         return assessment(criteria);
     }
 

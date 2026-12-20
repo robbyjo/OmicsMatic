@@ -69,6 +69,15 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @Test void cancerVisionSkipLinksToLocalAudit() throws IOException {
+        run(0,"--paper","P042","--id","cancervision");
+        String s=read("tools.tsv");
+        assertTrue(s.contains("Skip CancerVision execution"));
+        assertTrue(s.contains("p042-somatic-qc --input"));
+        assertTrue(s.contains("missing"));
+        assertEquals(1,totals().get("skip_labels"));
+    }
+
     @Test void sevenBridgesHostedSkip() throws IOException {
         run(0,"--paper","R047","--id","seven-bridges-rheo");
         String s=read("tools.tsv");

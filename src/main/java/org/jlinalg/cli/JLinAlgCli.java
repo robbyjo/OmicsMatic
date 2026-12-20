@@ -1612,6 +1612,8 @@ public final class JLinAlgCli {
             return GtdbTkCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("winnowmap"))
             return WinnowmapOriginal.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("p042-somatic-qc"))
+            return P042SomaticQcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("seven-bridges-qc"))
             return SevenBridgesQcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("dorado"))
@@ -2610,6 +2612,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar centrimo --help
               java -jar omicsmatic-<version>.jar gtdbtk --help
               java -jar omicsmatic-<version>.jar winnowmap --help
+              java -jar omicsmatic-<version>.jar p042-somatic-qc --help
               java -jar omicsmatic-<version>.jar seven-bridges-qc --help
               java -jar omicsmatic-<version>.jar dorado --help
               java -jar omicsmatic-<version>.jar ccs --help
