@@ -240,6 +240,10 @@ final class OmicsCatalogCli {
                     + "Supply a plain sorted VCF of literal alleles. Keep the output pair together. "
                     + "This covers the R047 array step only. Skip CRAM and the separate 0.2.6 role. P247 used tabix on prepared VCFs. "
                     + "See docs/literature/catalog-20261220/README.md.";
+            case "ukb-collapse-meta" -> "Use aggregate strata only. Run ukb-collapse-meta binary --input TSV --out NEW "
+                    + "for carrier tables or ukb-collapse-meta quantitative --input TSV --out NEW for coefficients and standard errors. "
+                    + "Check the number of eligible strata. Binary tests use Fisher's exact test for one stratum and CMH with and without "
+                    + "continuity correction for several. Quantitative tests use Wald for one stratum and inverse-variance weighting for several.";
             case "ukb-loci" -> "Run ukb-loci --input FILE --out NEW on one cohort at a time. "
                     + "Use raw P values and check ties in decisions.tsv. R047 meta-analysis uses a separate rule.";
             case "cibersort" -> "For original CIBERSORTx supply your own licensed local image and private "

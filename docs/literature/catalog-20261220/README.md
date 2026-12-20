@@ -19,7 +19,9 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 
 [R006 Tapestri DNA quality checks](../tapestri.md) use an existing single-run v2 export. Original FASTQ processing and patient replication remain pending.
 
-The index counts a label once even when multiple releases or operations were reported. It lists 497 labels with tested native Java operations and 399 with tested upstream adapters. All 896 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+[R047 cross-ancestry collapsing tests](../ukb-collapse-meta/README.md) combine aggregate carrier tables or regression effects. Check single-stratum and precision warnings before interpreting results.
+
+The index counts a label once even when multiple releases or operations were reported. It lists 498 labels with tested native Java operations and 399 with tested upstream adapters. All 897 labels link to their implementation source. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 

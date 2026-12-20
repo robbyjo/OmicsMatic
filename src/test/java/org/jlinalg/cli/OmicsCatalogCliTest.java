@@ -36,6 +36,26 @@ class OmicsCatalogCliTest {
         assertTrue(tools.contains("native-subset-validated"));
     }
 
+    @ParameterizedTest
+    @CsvSource({"20261215,0", "20261220,1"})
+    void ukbCollapsingUsesAggregateStrataInCurrentSnapshotOnly(String snapshot, int expected) throws IOException {
+        run(0,"--snapshot",snapshot,"--id","ukb-collapse-meta");
+        assertEquals(expected,totals().get("observations"));
+        assertEquals(expected,totals().get("papers"));
+        assertEquals(0,totals().get("skip_labels"));
+        String tools = read("tools.tsv");
+        if (expected == 0) {
+            assertFalse(tools.contains("ukb-collapse-meta"));
+            return;
+        }
+        assertTrue(tools.contains("native-subset-validated"));
+        assertTrue(tools.contains("/org/jlinalg/cli/UkbCollapseMetaCli.java"));
+        assertTrue(tools.contains("aggregate strata only"));
+        assertTrue(tools.contains("ukb-collapse-meta binary --input TSV --out NEW"));
+        assertTrue(tools.contains("ukb-collapse-meta quantitative --input TSV --out NEW"));
+        assertTrue(read("observations.tsv").contains("R047\tukb-collapse-meta\t"));
+    }
+
     @Test void svimmerCommandScope() throws IOException {
         run(0,"--paper","R047","--id","svimmer","--edition","0.1");
         assertTrue(read("tools.tsv").contains("svimmer --input files.txt --chromosomes chr20"));
