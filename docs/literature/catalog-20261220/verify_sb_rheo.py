@@ -93,7 +93,7 @@ def observe(root, tls, java, jar, python, label, action, request, replies, *, ex
         require(authenticated, label + " unexpected authentication")
         if key == POST:
             want = {k: request[k] for k in ("package", "inputs", "name", "memory_limit") if k in request}
-            require(data == want, label + " request body")
+            require(fingerprint(data) == fingerprint(want), label + " request body")
         else:
             require(data is None, label + " unexpected body")
     require(process.returncode == expected, f"{label} exit {process.returncode}, expected {expected}")
@@ -172,6 +172,46 @@ def verify(paths, root):
     for key, values in [("missing_required", {}), ("unrecognized_port", {"unknown": "test-private-project"}),
                         ("wrong_type", {"project_name": 42})]:
         check(key, "run", dict(SUBMIT, inputs=values), get, expected=2)
+    # The same supplied input must pass or fail before either action can proceed.
+    # A successful run submits only the caller's inputs, including an explicit {}.
+    def schema_case(label, fields, inputs, valid=False):
+        deployed = dict(package, schema={"inputs": fields})
+        only_package = {GET_PACKAGE: (200, deployed)}
+        response = dict(submitted, package=deployed, inputs=inputs)
+        check(label + "_check", "check", dict(IDENTITY, inputs=inputs), only_package,
+              expected=0 if valid else 2, status="READY")
+        check(label + "_run", "run", dict(SUBMIT, inputs=inputs),
+              {**only_package, POST: (201, response)} if valid else only_package,
+              expected=0 if valid else 2, status=submitted["status"])
+
+    def string_field(value, required=True):
+        return {"project_name": {"type": "String", "required": required, "default": value}}
+
+    fallback = string_field("test-private-default")
+    null_input = {"project_name": None}
+    schema_case("string_default", fallback, {}, valid=True)
+    schema_case("explicit_null_required", fallback, null_input)
+    for kind, value in [("number", 42), ("boolean", False), ("object", {}), ("null", None)]:
+        schema_case("bad_string_default_" + kind, string_field(value), {})
+    schema_case("override_bad_default", string_field(42), SUBMIT["inputs"], valid=True)
+    optional = string_field(42, required=False)
+    schema_case("optional_bad_default", optional, {})
+    schema_case("explicit_null_optional", optional, null_input, valid=True)
+    schema_case("invalid_required_flag", string_field("test-private-default", required=1), {})
+    # Metadata-only checks do not resolve inputs, even if a default would fail.
+    check("metadata_only_bad_default", "check", IDENTITY,
+          {GET_PACKAGE: (200, dict(package, schema={"inputs": string_field(False)}))}, status="READY")
+
+    scalars = {
+        "count": {"type": "Int", "required": True, "default": 0},
+        "enabled": {"type": "Boolean", "required": True, "default": False},
+        "fraction": {"type": "Float", "required": True, "default": 0.5},
+    }
+    schema_case("scalar_defaults", scalars, {}, valid=True)
+    schema_case("boolean_for_int", scalars, {"count": True})
+    schema_case("text_for_float", scalars, {"fraction": "0.5"})
+    schema_case("number_for_boolean", scalars, {"enabled": 1})
+
     for key, changes in [
             ("run_parent", {"automation": PACKAGE}), ("run_package", {"package": {"id": AUTOMATION}}),
             ("run_id", {"id": AUTOMATION}), ("run_version", {"package": dict(package, version="2")}),

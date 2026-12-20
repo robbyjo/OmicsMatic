@@ -1,4 +1,4 @@
-# Seven Bridges RHEO automation through the original Python client
+# Seven Bridges RHEO local validation and automation
 
 **Skip live use without a RHEO-enabled EU account, an approved deployment and permission to use the data and billing group.** A run can start work immediately and incur charges. There is no draft step for automation runs. Check the platform before retrying any uncertain submission.
 
@@ -6,7 +6,59 @@ The [UK Biobank study](https://doi.org/10.1038/s41586-025-09272-9) describes Sev
 
 This integration uses the [automation API](https://docs.sevenbridges.com/docs/automation-glossary) for an existing deployment. The [original Python client](https://github.com/sbg/sevenbridges-python/blob/ed3de94bab744a33f614111c1845af68b5433c54/sevenbridges/models/automation.py) handles the requests. The [private development kit](https://docs.sevenbridges.com/docs/automation-installation-and-configuration) is required for developing RHEO workflows and has separate access terms. No development kit is installed or bundled here. The tests use an isolated HTTPS endpoint. Hosted execution, analysis results and billing remain unverified.
 
-## Read the outcome first
+## Validate a local export with Java
+
+**Use this check before any API call.** You need the executable JAR, a private request and one saved export. No platform account, Python installation, network or billing group is used for this operation. If the hosted client cannot be installed, keep live processing skipped. This local result only checks the files you supplied.
+
+```sh
+java -jar "$JAR" sb-task rheo-validate --input check.json --package package.json --out local-check --no-log --no-config
+java -jar "$JAR" sb-task rheo-validate --input check.json --schema schema.json --out schema-check --no-log --no-config
+```
+
+Use the `check.json` example below, or a complete `rheo-run` request. Include an `inputs` object, even if empty. Both the offline and API commands accept at most 2 MiB of request JSON. Keep the export, request, console output and reports private. Use UTF-8, unique JSON keys, finite values, integer literals within the signed 64-bit range and nesting up to 80 levels.
+
+* With `--package`, supply the saved [code package](https://docs.sevenbridges.com/reference/add-a-code-package-to-an-automation-template) object. The command matches its `id`, parent `automation` and exact `version` against the request. It requires `archived: false` and reads `schema.inputs`.
+* With `--schema`, supply the [exported input and output schema](https://docs.sevenbridges.com/docs/manage-automations-via-cli) directly. This checks the `inputs` definitions only. It cannot verify that the schema belongs to a particular deployment. Use a fresh full package export to check identity.
+
+For example, save the following synthetic file as `package.json` to test the first command with the example request below. The object under `schema` alone also works as `schema.json` for the second command.
+
+```json
+{
+  "id": "00000011-0012-4013-8014-000000000015",
+  "automation": "00000001-0002-4003-8004-000000000005",
+  "version": "0.0.1",
+  "archived": false,
+  "schema": {
+    "inputs": {
+      "project_name": {"type": "String", "required": true, "default": null}
+    }
+  }
+}
+```
+
+### Effective values
+
+The [vendor's input documentation](https://docs.sevenbridges.com/docs/automation-inputs) describes typed defaults for omitted inputs. Both Java and the API adapter apply these checks locally.
+
+1. Reject undeclared input names and non-Boolean `required` flags. An omitted flag is treated as false.
+2. Use a supplied value when its key is present. Otherwise check the declared default, including zero, false and the empty string. A valid explicit override can replace an invalid default. No defaults are inserted into the request.
+3. A required field needs a non-null effective value. Explicit null suppresses the fallback in this local check and is accepted only for optional fields. Verify how your deployed code treats nulls.
+4. Check non-null `String`, `Boolean` or `Bool`, `Int` and `Float` fields using JSON string, Boolean, integer literal or finite number respectively. A Boolean is distinct from a number. These are adapter checks. The server may impose additional rules. Manually verify settings, permissions, file IDs, lists, enumerations and any other custom input types.
+
+### Interpret the local result
+
+`validation.tsv` contains one row. The `fields` total is the sum of `supplied` (explicit non-null), `defaulted` (non-null fallback), `absent` (omitted without a non-null fallback) and `nulls` (explicit null). The separate `unchecked` count overlaps supplied or defaulted values whose type is missing or unsupported. The manifest records both file hashes. The offline report omits identifiers, input names and values.
+
+| Signal | Next action |
+| --- | --- |
+| **LOCAL_CHECKED** | Confirm that the export is current and that the workflow, data and costs are authorized. The command never starts a run. |
+| **LOCAL_PARTIAL** | Review every unsupported non-null input against the deployment. Resolve these checks before submission. |
+| **SKIP3** | Restore the missing or unreadable local file and retry in a fresh directory. |
+| **FAIL2** | Correct the request, identity, flags or field values. Field positions count from one in the order printed in the schema. A type mismatch in a default requires a valid override or a corrected package. |
+
+Read `WARNINGS.md` and `analysis-status.json`. A failed or skipped check writes no validation table. A successful local check does not establish hosted readiness or validate any UK Biobank analysis.
+
+## Read the API outcome first
 
 | Signal | What to do |
 | --- | --- |
@@ -19,9 +71,9 @@ This integration uses the [automation API](https://docs.sevenbridges.com/docs/au
 
 Read `WARNINGS.md`, `analysis-status.json` and the successful command's `automation.tsv`. The first two describe the local operation. The TSV gives the action, automation and package IDs, version, run ID, remote status and optional state fingerprint. Keep identifiers, requests and reports private. No logs or step data are copied to the report.
 
-## Prepare a private request
+## Prepare a private request for the API
 
-Install [sevenbridges-python 2.11.2](https://pypi.org/project/sevenbridges-python/2.11.2/) in an isolated Python environment if allowed. This version was chosen for reproducibility. Set `PYTHON` to the absolute interpreter path and `JAR` to the executable JAR. Set `SB_AUTH_TOKEN` privately for the approved EU account. Keep secrets out of commands and files. The adapter uses the [EU API](https://docs.sevenbridges.com/reference/create-a-new-automation-run), disables redirects and retries, and does not upload code or local files.
+For API commands only, install [sevenbridges-python 2.11.2](https://pypi.org/project/sevenbridges-python/2.11.2/) in an isolated Python environment if allowed. This version was chosen for reproducibility. Set `PYTHON` to the absolute interpreter path and `JAR` to the executable JAR. Set `SB_AUTH_TOKEN` privately for the approved EU account. Keep secrets out of commands and files. The adapter uses the [EU API](https://docs.sevenbridges.com/reference/create-a-new-automation-run), disables redirects and retries, and does not upload code or local files.
 
 The following `check.json` uses synthetic IDs and a placeholder port. Replace all values with the correct ones for your deployment. Use UTF-8 JSON up to 2 MiB. UUIDs must be lowercase and hyphenated. Version strings allow letters, digits, dot, underscore, plus and hyphen, start with a letter or digit and are limited to 128 characters.
 
@@ -34,7 +86,7 @@ The following `check.json` uses synthetic IDs and a placeholder port. Replace al
 }
 ```
 
-Run a read-only check first. Omitting `inputs` limits the check to package identity, version and archive status. With `inputs`, the command checks the deployed input names, required entries, default availability and declared String values. Check other types and permissions manually. File and Folder objects require platform IDs in their path fields.
+Run a read-only check first. Omitting `inputs` limits the check to package identity, version and archive status. With `inputs`, the command checks declared names, required entries and effective scalar values as described above. Both `rheo-check` and `rheo-run` reject an invalid effective default after the package lookup and before submission. Check other types and permissions manually. File and Folder objects require platform IDs in their path fields.
 
 ```sh
 java -jar "$JAR" sb-task rheo-check --input check.json --python "$PYTHON" --live eu --out package-review --no-log --no-config
@@ -65,9 +117,10 @@ State is retrieved once after identity checks. Only its SHA-256 digest is record
 
 Save the [vendor deployment tutorial](https://docs.sevenbridges.com/docs/deploy-and-run-automations-on-the-seven-bridges-platform) HTML as `deployment.html`. The [RHEO verifier](catalog-20261220/verify_sb_rheo.py) checks the embedded example by digest, replaces masked identifiers and the run ID, and replays the nested response through the original client. Separate synthetic cases check the scalar identifiers in [upstream test fixtures](https://github.com/sbg/sevenbridges-python/blob/ed3de94bab744a33f614111c1845af68b5433c54/tests/providers.py), request contents, all eight statuses, state encodings, per-action approval, incorrect identities, archive flags, invalid inputs, redirects, service errors and data redaction.
 
-Use Python 3.11 or later, an isolated SDK interpreter with the official wheel, Java 17 or later and OpenSSL with a working configuration. If OpenSSL cannot find its configuration, set `OPENSSL_CONF` to the installation's `openssl.cnf` in the test process. The tests create short-lived certificates for the loopback address only. They do not use a platform account.
+Use Python 3.11 or later, an isolated SDK interpreter with the official wheel, Java 17 or later and OpenSSL with a working configuration. If OpenSSL cannot find its configuration, set `OPENSSL_CONF` to the installation's `openssl.cnf` in the test process. The [offline verifier](../../tools/literature/sevenbridges/verify_offline.py) compares the packaged Java command with the original client checks for 14 supplied and default cases. It also checks the vendor example, a schema export, an archived package and an unsupported type. The tests create short-lived certificates for the loopback address only. They do not use a platform account.
 
 ```sh
 python -B docs/literature/catalog-20261220/verify_sb_rheo.py --jar "$JAR" --python "$PYTHON" --tutorial deployment.html --out rheo-checks.json
+python -I -B tools/literature/sevenbridges/verify_offline.py --java /path/to/java --jar "$JAR" --tutorial deployment.html --loopback rheo-checks.json --out local-checks.json
 python -B docs/literature/catalog-20261220/verify_sb_task.py --jar "$JAR" --python "$PYTHON" --out task-checks.json
 ```

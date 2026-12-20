@@ -80,17 +80,28 @@ def validate_automation(doc, action):
 
 
 def check_schema(package, inputs):
-    """Check names and required inputs when a deployed package declares them."""
+    """Check effective inputs without changing the request sent to the client."""
     schema = package.get("schema")
     require(isinstance(schema, dict), "SCHEMA")
     fields = schema.get("inputs")
     require(isinstance(fields, dict) and inputs.keys() <= fields.keys(), "SCHEMA")
     for key, field in fields.items():
         require(isinstance(field, dict), "SCHEMA")
-        if field.get("required"):
-            require(inputs.get(key, field.get("default")) is not None, "SCHEMA")
-        if field.get("type") == "String" and inputs.get(key) is not None:
-            require(isinstance(inputs[key], str), "SCHEMA")
+        required = field.get("required", False)
+        require(type(required) is bool, "SCHEMA")
+        value = inputs.get(key, field.get("default"))
+        if value is None:
+            require(not required, "SCHEMA")
+            continue
+        kind = field.get("type")
+        if kind == "String":
+            require(isinstance(value, str), "SCHEMA")
+        elif kind in ("Bool", "Boolean"):
+            require(type(value) is bool, "SCHEMA")
+        elif kind == "Int":
+            require(type(value) is int, "SCHEMA")
+        elif kind == "Float":
+            require(type(value) in (float, int) and math.isfinite(value), "SCHEMA")
 
 
 def state_digest(value):

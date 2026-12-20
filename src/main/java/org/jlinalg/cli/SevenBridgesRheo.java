@@ -13,8 +13,8 @@ import java.util.regex.Pattern;
 final class SevenBridgesRheo {
     private SevenBridgesRheo() {}
 
-    private static final Pattern ID = Pattern.compile("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}");
-    private static final Pattern VERSION = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._+-]{0,127}");
+    static final Pattern ID = Pattern.compile("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}");
+    static final Pattern VERSION = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._+-]{0,127}");
     private static final Pattern SHA256 = Pattern.compile("[0-9a-f]{64}");
     private static final Set<String> ACTIONS = Set.of("rheo-check","rheo-run","rheo-status","rheo-state");
     private static final Set<String> STATES = Set.of("CREATED","RUNNING","ABORTED","FINISHED","FAILED",
@@ -39,7 +39,7 @@ final class SevenBridgesRheo {
         switch (status) {
             case "FAILED", "ABORTED" -> warnings.add("RHEO RUN " + status
                     + ". Review platform logs and charges before retrying. Do not use incomplete outputs.");
-            case "READY" -> warnings.add("Package check only. No automation run was requested.");
+            case "READY" -> warnings.add("Package check only. No automation run was requested. Check complex types and permissions separately.");
             case "FINISHED" -> warnings.add("RHEO RUN FINISHED. Check the workflow outputs before using them.");
             default -> warnings.add("RHEO RUN " + status + ". TRANSITION IN PROGRESS. "
                     + "Use rheo-status to check this run later. Do not repeat the run request.");

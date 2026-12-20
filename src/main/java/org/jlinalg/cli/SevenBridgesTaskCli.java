@@ -11,20 +11,25 @@ import static org.jlinalg.cli.FollowupSupport.*;
 /** One task or RHEO operation at a time through a separately installed Seven Bridges Python client. */
 public final class SevenBridgesTaskCli {
     private SevenBridgesTaskCli() {}
+    static final int MAX_REQUEST_BYTES = 2 * 1024 * 1024;
     private static final String DRIVER = "/org/jlinalg/sevenbridges/task.py";
     private static final String HELP = """
             sb-task draft|start|status --input request.json --python EXE --out NEW --live eu
               draft also requires --allow create-draft. Creates one remote DRAFT without execution.
               start also requires --allow start-task. Starts one DRAFT and can incur charges.
               status reads one task. No automatic retries or polling.
+            sb-task rheo-validate --input request.json (--package exported.json | --schema schema.json) --out NEW
+              Java only. Include inputs, even if empty. No account, network, Python or --allow.
+              Check validation.tsv and WARNINGS.md. LOCAL_PARTIAL requires a manual type check.
+              Neither result confirms a hosted deployment, permissions or cost.
             sb-task rheo-check|rheo-run|rheo-status|rheo-state --input request.json --python EXE --out NEW --live eu
               Require automation and package UUIDs and exact version in every RHEO request.
-              rheo-check reads package metadata. Optional inputs check names and required values.
+              rheo-check reads package metadata. Include inputs to check names, defaults and scalar types.
               Verify permissions, settings and full types with your own deployment.
               rheo-run needs --allow start-automation plus name and inputs. This can incur charges.
               rheo-status and rheo-state need a run UUID. Only a digest of the state is written.
               See docs/literature/sevenbridges-rheo.md. Live workflows require your own RHEO access.
-            Supply sevenbridges-python 2.11.2 and a private SB_AUTH_TOKEN environment variable.
+            For API calls supply sevenbridges-python 2.11.2 and a private SB_AUTH_TOKEN environment variable.
             Do not put credentials in the command or input. Use --no-log --no-config.
             draft JSON fields are project, app, name, inputs. Use deployed CWL port names.
             start and status JSON fields are project, app, task (canonical UUID).
@@ -43,17 +48,23 @@ public final class SevenBridgesTaskCli {
         }
         try {
             String action = args[0];
-            if (!Set.of("draft","start","status","rheo-check","rheo-run","rheo-status","rheo-state").contains(action))
+            boolean offline = action.equals("rheo-validate");
+            if (!offline && !Set.of("draft","start","status","rheo-check","rheo-run","rheo-status","rheo-state").contains(action))
                 throw new IllegalArgumentException("Choose draft, start, status or a RHEO operation");
-            var opts = options(Arrays.copyOfRange(args,1,args.length), Set.of("python","input","out",
+            var opts = options(Arrays.copyOfRange(args,1,args.length), offline
+                    ? Set.of("input","out","package","schema","python","allow","live","test-port","test-ca")
+                    : Set.of("python","input","out",
                     "allow","live","test-port","test-ca"));
             int[] exit = {0};
             var warnings = new ArrayList<String>();
-            transaction(opts,"sb-task",(dir,manifest) -> {
+            var job = offline ? Map.of("out", required(opts, "out")) : opts;
+            transaction(job,"sb-task",(dir,manifest) -> {
                 manifest.put("action",action);
-                manifest.put("client","sevenbridges-python 2.11.2");
+                manifest.put("client", offline ? "local Java" : "sevenbridges-python 2.11.2");
+                if (offline) manifest.put("options", Map.of());
                 try {
-                    execute(opts,action,dir,manifest,warnings);
+                    if (offline) SevenBridgesValidation.validate(opts,dir,manifest,warnings);
+                    else execute(opts,action,dir,manifest,warnings);
                 } catch (NoSuchFileException missing) {
                     exit[0] = 3;
                     warnings.add("SKIP3. ANALYSIS SKIPPED. " + missing.getFile());
@@ -62,9 +73,11 @@ public final class SevenBridgesTaskCli {
                     warnings.add("FAIL2. ANALYSIS FAILED. " + error.getMessage());
                 } catch (Exception error) {
                     exit[0] = 2;
-                    warnings.add("FAIL2. ANALYSIS FAILED. Check the Python installation, connection and output permissions.");
+                    warnings.add(offline ? "FAIL2. Local validation failed. Check file permissions and the JSON exports."
+                            : "FAIL2. ANALYSIS FAILED. Check the Python installation, connection and output permissions.");
                 }
                 if (exit[0] != 0) {
+                    Files.deleteIfExists(dir.resolve("validation.tsv"));
                     Files.deleteIfExists(dir.resolve("task.tsv"));
                     Files.deleteIfExists(dir.resolve("automation.tsv"));
                 }
@@ -81,13 +94,17 @@ public final class SevenBridgesTaskCli {
             out.println("Review WARNINGS.md and analysis-status.json. Keep reports private.");
             return exit[0];
         } catch (Exception error) {
+            if (args[0].equals("rheo-validate")) {
+                err.println("FAIL2. Use --input with --package or --schema and a new writable --out. No remote call was made.");
+                return 2;
+            }
             err.println("FAIL2. Check sb-task --help and select a new writable output directory."
                     + " Check remote state before repeating a submission.");
             return 2;
         }
     }
 
-    private static Path readable(Map<String,String> opts, String field) throws IOException {
+    static Path readable(Map<String,String> opts, String field) throws IOException {
         String raw = opts.get(field);
         if (raw == null || raw.isBlank() || !Files.isRegularFile(Path.of(raw)) || !Files.isReadable(Path.of(raw)))
             throw new NoSuchFileException("Supply a readable file for --" + field + ".");
@@ -129,7 +146,7 @@ public final class SevenBridgesTaskCli {
         var python = readable(opts,"python");
         if (!Files.isExecutable(python))
             throw new NoSuchFileException("Supply the Python executable with sevenbridges-python 2.11.2.");
-        if (Files.size(file) > 2_097_152)
+        if (Files.size(file) > MAX_REQUEST_BYTES)
             throw new IllegalArgumentException("Use a JSON request of at most 2 MiB containing platform IDs.");
         if (!(manifest.get("input_sha256") instanceof Map<?,?> hashes) || !(hashes.get("input") instanceof String expected))
             throw new IllegalArgumentException("Could not fingerprint the input.");
@@ -164,7 +181,7 @@ public final class SevenBridgesTaskCli {
                 case "PACKAGE" -> "Check the RHEO automation ID, package ID, exact version and archive flag.";
                 case "RUN" -> "Check the run identity and associations in RHEO before continuing.";
                 case "ARCHIVED" -> "Choose an active package and verify its version.";
-                case "SCHEMA" -> "Check package input names, required values and types against its deployed schema.";
+                case "SCHEMA" -> "Check deployed names, required flags, scalar types and defaults. Override an invalid default or fix the package. Use rheo-validate locally.";
                 case "MEMORY" -> "Use an integer memory_limit of 1 to 4000 MB or omit it.";
                 case "STATE" -> "Check the returned status or state on the platform.";
                 case "APP" -> "Supply an app with its numerical revision.";

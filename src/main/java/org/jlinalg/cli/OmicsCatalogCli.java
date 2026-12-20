@@ -194,7 +194,7 @@ final class OmicsCatalogCli {
             case "mutect2" -> "Use mutect2-tools for original calling and filtering with an eligible GATK installation. "
                     + "For R006 use exome-tmb --input filtered.vcf with --unit record or allele and measured exome size.";
             case "seven-bridges-rheo" -> "Skip hosted execution without an activated account and an authorized "
-                    + "automation. Use sb-task rheo-check for package review, rheo-status and rheo-state to inspect "
+                    + "automation. Use sb-task rheo-validate with local exports, sb-task rheo-check for package review, rheo-status and rheo-state to inspect "
                     + "one run. The client was tested over local HTTPS only. See sevenbridges-rheo.md. "
                     + "For separate study QC use seven-bridges-qc --input metrics.tsv --out NEW.";
             case "seven-bridges" ->
