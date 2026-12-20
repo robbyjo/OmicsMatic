@@ -169,8 +169,9 @@ final class OmicsCatalogCli {
             case "lohhla" -> "Run hla-copy estimate with prepared depths and mismatch counts or hla-copy review "
                     + "with an existing prediction table. Inspect discordances manually. Read hla-copy.md. "
                     + "Typing, alignment and final calls remain unverified.";
-            case "polysolver" -> "Skip Polysolver 1.0 typing and mutation analysis pending validation with "
-                    + "the original runtime and matching tumour and normal data. See sequenza.md.";
+            case "polysolver" -> "Run polysolver type on prepared allele alignments, select for paired profile "
+                    + "review, benchmark for genotype comparisons or filter for exported MuTect counts. "
+                    + "Read polysolver.md. Skip raw reads, mutation calling and clinical interpretation.";
             case "cancervision" -> "Skip CancerVision execution. For local P042 threshold review only, "
                     + "use p042-somatic-qc --input evidence.tsv --out NEW. Check the reported tumor VAF <= 0.05. "
                     + "Supply the mapping quality and panel frequency. Keep caller evidence separate.";

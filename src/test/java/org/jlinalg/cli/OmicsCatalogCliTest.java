@@ -62,13 +62,12 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains(version));
     }
 
-    @ParameterizedTest
-    @CsvSource({"polysolver,2"})
-    void separateHlaOperationsPending(String label,int n) throws IOException {
-        run(0,"--id",label,"--paper","P137");
-        assertEquals(n,totals().get("observations"));
-        assertEquals(1,totals().get("skip_labels"));
-        assertTrue(read("tools.tsv").contains("Skip "));
+    @Test void polysolverSupportsPreparedEvidence() throws IOException {
+        run(0,"--id","polysolver","--paper","P137","--edition","1.0");
+        assertEquals(2,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("polysolver type"));
+        assertTrue(read("tools.tsv").contains("Skip raw reads"));
     }
 
     @Test void lohhlaSupportsQuantitativeReview() throws IOException {

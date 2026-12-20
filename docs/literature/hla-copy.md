@@ -1,6 +1,6 @@
 # HLA allele copy number from paired tumour and normal measurements
 
-**Research use only. Keep individual data private.** The Java command estimates allele-specific copy numbers and evidence of imbalance from depth tables. It can also review an existing LOHHLA result. Typing, alignment, read assignment, generation of unique-read counts and clinical interpretation are outside this command. It makes no final patient classification.
+**Research use only. Keep individual data private.** The Java command estimates allele-specific copy numbers and evidence of imbalance from depth tables. It can also review an existing LOHHLA result. Typing, alignment, read assignment, generation of unique-read counts and clinical interpretation are outside this command. It makes no final patient classification. For separate typing statistics and profile review on prepared inputs see [POLYSOLVER](polysolver.md).
 
 | Message | What to do |
 | --- | --- |
