@@ -348,6 +348,8 @@ final class OmicsCatalogCli {
                     + "Original peak assignment, P014/P144 search and integrated MaxQuant execution remain pending.";
             case "maxdia" ->
                     "Skip the licensed search. MaxQuant integration is pending. Use prepared measurements where supported.";
+            case "review-tapestri" -> "Use clone-tracking tapestri-cells and tapestri-variants on original single-run v2 DNA H5 files. "
+                    + "Check stored differences and reviewed markers before clone analysis. Skip the original Tapestri FASTQ workflow. See tapestri.md.";
             case "msfragger" ->
                     "Skip licensed MSFragger execution. Use human-precursors with measured neutral masses and a human FASTA to enumerate precursor candidates. Use human-fragments match for centroid spectra or human-fragments export for annotated ion lists. See human-fragments.md. Original paper searches and FDR estimation remain pending. "
                     +"Use human-psm count to compare separate P032 interact reports to published counts. See human-psm.md.";

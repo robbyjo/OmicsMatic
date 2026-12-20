@@ -18,6 +18,11 @@ final class CloneTrackingCli {
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || args[0].equals("--help")) {
             out.println("""
+                clone-tracking tapestri-cells --input single-run.h5 --out NEW
+                  Recalculate DNA cell calls from all barcodes in a v2 human Tapestri H5.
+                clone-tracking tapestri-variants --input single-run.h5 --out NEW
+                  Calculate genotype masks, cell and variant QC and export retained 0/1/2/NA matrices.
+                  See docs/literature/tapestri.md for assumptions and disagreements. Original processing skipped.
                 clone-tracking track --input estimates.tsv [--cutoff 2.3263478740408408] --out NEW
                   One subject per table. Header event then sample.fraction, sample.se pairs in time order.
                 clone-tracking cells --input cells.tsv --markers metadata.tsv --filter both|either --out NEW
@@ -30,12 +35,14 @@ final class CloneTrackingCli {
         }
         try {
             Set<String> keys = switch (args[0]) {
+                case "tapestri-cells","tapestri-variants" -> Set.of("input","out");
                 case "track" -> Set.of("input","out","cutoff");
                 case "cells" -> Set.of("input","out","markers","filter");
                 case "screen" -> Set.of("input","out");
-                default -> throw new IOException("Choose track, cells or screen");
+                default -> throw new IOException("Choose track, cells, screen, tapestri-cells or tapestri-variants");
             };
             var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),keys);
+            if (args[0].startsWith("tapestri-")) return TapestriH5.run(args[0],opts,out,err);
             return execute("clone-tracking",args[0],opts,out,err,(dir,m,w)->{
                 var file = input(opts,"input");
                 switch (args[0]) {

@@ -26,6 +26,8 @@ The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohor
 
 **CancerVision remains skipped.** The [P042 Java audit](catalog-20261220/README.md#review-p042-somatic-evidence-per-caller) checks supplied measurements for each caller separately. Verify the reported tumour VAF upper limit of 0.05 and supply missing evidence before interpreting the decisions.
 
+**Original Tapestri processing remains skipped.** [Check single-run human v2 DNA exports](tapestri.md) before R006 clone tracking. Review stored disagreements, then supply independent marker annotations.
+
 **Churchill execution remains pending.** [R006 exome burden](catalog-20261220/README.md#calculate-r006-exome-mutation-burden) uses the filtered MuTect2 VCF and measured exome size. Confirm the unit and check outside-BED warnings. The tumour mutation burden calculation is separate from subsequent somatic SNV review.
 
 **RTG comparisons require matched samples and reference coordinates.** [rtg-eval](catalog-20261220/README.md#compare-single-sample-vcfs-with-rtg-tools) uses the original vcfeval and retains separate true-positive counts. For P247 the [separate vcfmerge command](catalog-20261220/README.md#merge-human-vcfs-with-rtg-tools) requires RTG 3.12.1. **Review input order and collisions.tsv.** Default merging can keep only the first genotype, even when missing. Use separate mode to retain both records. Skip when the matching runtime is unavailable or installation is disallowed. R047 lists 3.8.4 with no identified subcommand. Supply prepared VCFs.

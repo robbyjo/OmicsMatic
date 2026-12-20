@@ -131,6 +131,22 @@ class OmicsCatalogCliTest {
         assertTrue(table.contains("Skip if"));
     }
 
+    @Test void tapestriPartialProcessingPreservesOriginalWorkflowWarning() throws IOException {
+        run(0,"--id","review-tapestri");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String tools=read("tools.tsv");
+        assertTrue(tools.contains("native-subset-validated"));
+        assertTrue(tools.contains("tapestri-variants"));
+        assertTrue(tools.contains("Skip the original Tapestri FASTQ workflow"));
+    }
+
+    @Test void originalTapestriReviewRemainsInOlderEdition() throws IOException {
+        december15("--id","review-tapestri");
+        assertEquals(1,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("needs-project-review"));
+    }
+
     @Test void humanFragmentScoringKeepsOriginalSearchPending() throws IOException {
         run(0,"--id","msfragger");
         assertEquals(3,totals().get("observations"));
