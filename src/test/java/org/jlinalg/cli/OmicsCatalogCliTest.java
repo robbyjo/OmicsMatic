@@ -91,6 +91,15 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @Test void r047DipcallScope() throws IOException {
+        run(0,"--paper","R047","--id","dipcall");
+        String result=read("tools.tsv");
+        assertTrue(result.contains("upstream-adapter-validated"));
+        assertTrue(result.contains("dipcall --kit"));
+        assertTrue(result.contains("exact command remains unknown"));
+        assertEquals(0,totals().get("skip_labels"));
+    }
+
     @Test void r047ClientIsSeparateFromHosting() throws IOException {
         run(0,"--paper","R047","--id","sevenbridges-python");
         String result=read("tools.tsv");

@@ -174,6 +174,9 @@ final class OmicsCatalogCli {
                     "Skip hosted execution. Platform and RHEO deployments remain unverified. "
                     + "Use seven-bridges-qc --input metrics.tsv --out NEW for the local R047 main-phase QC rules only. "
                     + "Supply fractions. See docs/literature/catalog-20261220/README.md.";
+            case "dipcall" -> "Use dipcall --kit DIR --reference ref.fa --paternal pat.fa --maternal mat.fa --out NEW "
+                    + "for autosomal variant calls with the original 0.1 Linux kit. Check diploid intervals. "
+                    + "R047 lists the version only. Its exact command remains unknown.";
             case "sevenbridges-python" -> "Use sb-task draft, start or status with sevenbridges-python 2.11.2. "
                     + "Verified on local HTTPS only. Hosted use needs an authorized EU project, exact app revision "
                     + "and private SB_AUTH_TOKEN. Skip if unavailable. Starting tasks can incur charges.";

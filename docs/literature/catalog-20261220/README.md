@@ -9,7 +9,7 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 393 with tested upstream adapters. All 879 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 12 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 394 with tested upstream adapters. All 880 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 11 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
@@ -641,6 +641,45 @@ Run the [local verifier](verify_sb_task.py) from this directory using Python 3.1
 ```sh
 python3 verify_sb_task.py --java java --jar "$JAR" --python "$PYTHON" --out new-client-check.json
 ```
+
+## Call variants from two human haplotype assemblies
+
+**The R047 command remains unknown.** The [UK Biobank study](https://doi.org/10.1038/s41586-025-09272-9) lists Dipcall 0.1 in the [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx). Its code availability statement does not specify a command or a pair of assemblies. The [earlier cohort study](https://www.nature.com/articles/s41586-022-04965-x) describes assembly-based structural variant inference. The test below qualifies the original software on human autosomal controls. It does not reproduce either cohort’s analysis.
+
+### Install only in a permitted environment
+
+Use a trusted x86-64 Linux machine with Java 17 or later, GNU make, Perl, Bash, gzip and standard utilities in `/usr/bin`. Supply the unmodified [Dipcall 0.1 kit](https://github.com/lh3/dipcall/releases/tag/v0.1). The adapter hashes all eight required runtime files and rejects other versions. See the [authors’ instructions](https://github.com/lh3/dipcall/tree/v0.1) and [method](https://pubmed.ncbi.nlm.nih.gov/30013044/). When downloads are allowed, use an empty private directory.
+
+```sh
+curl -fL -o dipcall-0.1_x64-linux.tar.bz2 https://github.com/lh3/dipcall/releases/download/v0.1/dipcall-0.1_x64-linux.tar.bz2
+echo 'be054fccc2d0764d8cfcdf7143ee608937aafe92692f8ea91f98d9f784852503  dipcall-0.1_x64-linux.tar.bz2' | sha256sum -c - &&
+  tar -xjf dipcall-0.1_x64-linux.tar.bz2
+```
+
+### Run and interpret
+
+Supply three distinct, uncompressed FASTA files with A, C, G, T or N bases. Use autosomal reference IDs 1 through 22 or chr1 through chr22. Supply phased assembly contigs in paternal then maternal order. Reversing the inputs reverses phase. Omit sex chromosomes. This operation does not implement PAR handling. Provide sufficient space for intermediate alignments. The adapter runs the kit’s samtools indexer, generates a workflow with `run-dipcall -t 1` and runs one make job at a time. The original sorting steps have their own thread settings.
+
+```sh
+java -jar "$JAR" dipcall --kit dipcall.kit --reference autosomes.fa \
+  --paternal paternal.fa --maternal maternal.fa --out new-calls --no-log --no-config
+```
+
+**Check WARNINGS.md and analysis-status.json first.** Keep the inputs, manifest, logs and results private. Read `calls.dip.bed` as zero-based, half-open intervals. Inspect these intervals and variant filters before interpreting `calls.dip.vcf.gz`. The adapter preserves the original VCF records, including the kit’s sample label. **Dipcall 0.1 assigns QUAL 30 to every call.** This constant does not estimate confidence. Check GAP and HET filters alongside missing alleles. See the [original VCF conversion](https://github.com/lh3/dipcall/blob/v0.1/dipcall-aux.js).
+
+- **SKIP3** indicates a missing prerequisite. Supply the original kit and readable inputs on an authorized Linux host. If installation is prohibited, skip the analysis.
+- **FAIL2** indicates an invalid request, incompatible kit, failed workflow or unusable output. Check `dipcall.log` when present, verify assembly lengths and reference names, and retry in a fresh directory. No diploid coverage fails validation.
+- **NO_RESULT** means the kit reported diploid intervals and no VCF records. Verify the assemblies and covered bases before interpreting this result.
+
+### Compare with a direct run
+
+Use Python 3.11 or newer on Linux. The [verifier](verify_dipcall.py) compares BED and decompressed VCF bytes with the original workflow. It checks phased substitutions, an 83-base deletion, a no-change pair, missing and invalid kits, repeated inputs and output protection.
+
+```sh
+python3 verify_dipcall.py --java java --jar "$JAR" --kit dipcall.kit --out new-comparison.json
+```
+
+The default control is synthetic. To repeat the public reference check, add `--reference chr22-control.fa` with one FASTA record named `chr22` for GRCh38 chr22 positions 30,000,001 through 30,200,000 inclusive. Control variants are synthetic. Their positions are relative to that slice.
 
 ## Reproduce the audit
 

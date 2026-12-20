@@ -1616,6 +1616,8 @@ public final class JLinAlgCli {
             return P042SomaticQcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("exome-tmb"))
             return ExomeTmbCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("dipcall"))
+            return DipcallCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sb-task"))
             return SevenBridgesTaskCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("seven-bridges-qc"))
@@ -2618,6 +2620,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar winnowmap --help
               java -jar omicsmatic-<version>.jar p042-somatic-qc --help
               java -jar omicsmatic-<version>.jar exome-tmb --help
+              java -jar omicsmatic-<version>.jar dipcall --help
               java -jar omicsmatic-<version>.jar sb-task --help
               java -jar omicsmatic-<version>.jar seven-bridges-qc --help
               java -jar omicsmatic-<version>.jar dorado --help
