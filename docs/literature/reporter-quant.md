@@ -1,5 +1,7 @@
 # Reporter quantification from prepared measurements
 
+**Check MaxQuant settings and sample assignments before combining intensities.** [Native design and export checks](maxquant-workflows.md) cover the P144 deposit and independent DDA and MaxDIA controls. Licensed search validation is pending.
+
 `reporter-quant` produces a `protein-groups.tsv` accepted by the existing [protein-groups command](protein-groups.md). Both stages run in Java. All tables are tab-separated UTF-8 with headers. Gzip inputs use the `.gz` suffix. Use a new output directory for each command.
 
 **Scope and limitations.** The input already identifies the spectra, measurements and protein groups to include. The command performs no raw-file conversion, spectral search, peptide assignment, protein inference or identification error control. It runs neither MaxQuant nor Andromeda. MaxQuant remains pending. The checks below use synthetic measurements. The separate [human export comparison](ibaq/README.md#human-export-checks) documents abundance discrepancies despite agreement on theoretical counts. Original study results and vendor software equivalence are unverified.

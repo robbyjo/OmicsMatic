@@ -43,7 +43,9 @@ final class ReporterQuantCli {
     private static final BigDecimal TOL=new BigDecimal("0.003");
 
     static int run(String[] args,PrintStream out,PrintStream err) {
-        if (args.length==0 || args[0].equals("--help")) { out.println(HELP); return 0; }
+        if (args.length==0 || args[0].equals("--help")) { out.println(HELP); out.print(MaxQuantWorkflow.HELP); return 0; }
+        if (args[0].equals("mqpar")) return MaxQuantWorkflow.run(Arrays.stream(args).skip(1)
+                .filter(s->!s.equals("--no-config") && !s.equals("--no-log")).toArray(String[]::new),out,err);
         try {
             var keys=switch (args[0]) {
                 case "tmt" -> Set.of("input","assignments","proteins","correction","basis","min-pif","out");

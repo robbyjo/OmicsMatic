@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+**Check MaxQuant settings and sample assignments before combining intensities.** [Native design and export checks](../maxquant-workflows.md) cover the P144 deposit and independent DDA and MaxDIA controls. Licensed search validation is pending.
+
 **Check the shared prior in P201.** [GWAS decision intervals](../coloc-intervals.md) reproduced all 68 passing comparisons and 565 published ranges. Reweighting the released evidence to the prior stated in the paper left two passes. Read the warnings about unavailable and invalid grids.
 
 **Check the neutral baseline before interpreting zero calls.** The [GATK copy-ratio guide](../gatk-copy-number.md) covers segmentation, native Java calling and the separate R006 workbook check. All 37 detailed totals agree. Churchill and study LOH calling remain open.
