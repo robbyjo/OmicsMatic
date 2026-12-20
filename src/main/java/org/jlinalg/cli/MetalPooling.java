@@ -84,6 +84,7 @@ final class MetalPooling {
         final char[] direction;
         private double total, mean, q, n, frequency, variance;
         private double min = 1, max = 0;
+        private double overlapWeight, effectiveN;
         private int count;
 
         Marker(Row row, int studies) {
@@ -115,7 +116,21 @@ final class MetalPooling {
             n = positive(n+row.n,"DeclaredN sum");
             count++;
         }
-        private double z() throws IOException { return finite(mean*Math.sqrt(total),"pooled Z"); }
+        double adjustedN() { return overlapWeight==0 ? n : effectiveN; }
+        double adjustedWeight() { return overlapWeight==0 ? total : overlapWeight; }
+        boolean onlyIn(int study) { return count==1 && direction[study]!='?'; }
+
+        void addOverlap(int study, Row row, double rho) throws IOException {
+            double before = adjustedWeight();
+            double shared = rho * Math.sqrt(before*row.weight);
+            effectiveN = positive(row.n + (adjustedN()-shared),"overlap-adjusted N");
+            overlapWeight = positive(row.weight + (before+2*shared),"overlap weight");
+            add(study,row);
+        }
+
+        double pooledZ() throws IOException {
+            return finite(overlapWeight==0 ? mean*Math.sqrt(total) : mean*total/Math.sqrt(overlapWeight),"pooled Z");
+        }
         private double se() throws IOException { return positive(1/Math.sqrt(total),"pooled standard error"); }
         private static double rounded(double x,int places) {
             return new BigDecimal(x).setScale(places,RoundingMode.HALF_EVEN).doubleValue();
@@ -127,14 +142,14 @@ final class MetalPooling {
         /** Re-ingest printed values for the one-study second pass. Keep all primary statistics intact. */
         Row printed(boolean stderr) throws IOException {
             double pN = positive(significant(n,6),"printed DeclaredN");
-            double f = min > max ? Double.NaN : rounded(frequency,4);
+            double f = min > max ? Double.NaN : rounded(frequency*(total/adjustedWeight()),4);
             if (stderr) {
                 double b = rounded(mean,12);
                 double s = positive(rounded(se(),12),"printed StdErr for " + id);
                 return new Row(id,alleles,complement,b,positive(1/(s*s),"printed precision"),finite(b/s,"printed Z"),f,pN);
             }
-            double w = positive(rounded(total,2),"printed Weight for " + id);
-            double z = z();
+            double w = positive(rounded(adjustedN(),2),"printed Weight for " + id);
+            double z = pooledZ();
             double lp = log10P(z);
             // The source switches to a scientific mantissa with two decimals at |Z| >= 20.
             double logP;
@@ -150,7 +165,10 @@ final class MetalPooling {
             return new Row(id,alleles,complement,score/Math.sqrt(w),w,score,f,pN);
         }
 
-        boolean write(TableWriter out, boolean stderr, boolean primary) throws IOException {
+        double reportedFrequency() { return frequency*(total/adjustedWeight()); }
+        boolean outsideRange() { return min<=max && reportedFrequency()<min-1e-14; }
+
+        boolean write(TableWriter out, boolean stderr, boolean primary, boolean overlap) throws IOException {
             String a1 = NA, a2 = NA;
             if (!alleles.isEmpty()) {
                 char first = alleles.charAt(0), second = alleles.charAt(1);
@@ -158,15 +176,26 @@ final class MetalPooling {
                 a2 = String.valueOf(complement ? other(second) : second);
             }
             int df = count-1;
+            // Center independent weighted residuals at the adjusted mean without losing
+            // the unadjusted moments used when the next study arrives.
+            double factor = total/adjustedWeight();
+            double displacement = mean*(1-factor);
+            double q = finite(this.q + total*displacement*displacement,"corrected Q");
             double i2 = df > 0 && q > df ? 100*((q-df)/q) : 0;
             double hetP = df == 0 || q < 1e-7 ? 0 : finite(ChiSquare.cumulative(q,df,false,true)/LN10,"heterogeneity log10 P");
             boolean freq = min <= max;
             double original = comparisonLogP(q,df);
-            double score = z();
-            out.printRecord(id,a1,a2,freq ? frequency : NA,freq ? Math.sqrt(variance/total) : NA,
+            double score = pooledZ();
+            double spread = Math.sqrt(variance/adjustedWeight()+factor*(1-factor)*frequency*frequency);
+            Object[] fields = {id,a1,a2,freq ? reportedFrequency() : NA,freq ? finite(spread,"frequency spread") : NA,
                     freq ? min : NA,freq ? max : NA,stderr ? mean : NA,stderr ? se() : NA,
-                    stderr ? NA : total,score,log10P(score),new String(direction),
-                    primary ? i2 : NA,primary ? q : NA,primary ? df : NA,primary ? hetP : NA,primary && Double.isFinite(original) ? original : NA,n);
+                    stderr ? NA : adjustedWeight(),score,log10P(score),new String(direction),
+                    primary ? i2 : NA,primary ? q : NA,primary ? df : NA,primary ? hetP : NA,primary && Double.isFinite(original) ? original : NA,n};
+            if (overlap) {
+                fields = Arrays.copyOf(fields,fields.length+1);
+                fields[fields.length-1] = adjustedN();
+            }
+            out.printRecord(fields);
             return Double.isFinite(original);
         }
     }
