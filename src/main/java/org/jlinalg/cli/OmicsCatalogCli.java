@@ -166,8 +166,9 @@ final class OmicsCatalogCli {
             case "sequenza" -> "Run sequenza fit with matching 3.0.0 or 2.1.2 segment data. Extract requires "
                     + "indexed hg19 seqz and R Sequenza 3.0.0. Check WARNINGS.md and posterior.tsv. "
                     + "No independent LOHHLA or CancerVision execution. See sequenza.md.";
-            case "lohhla" -> "Skip LOHHLA. Matched inputs and the original workflow remain unverified. "
-                    + "Do not treat Sequenza minor copy number alone as a final loss call.";
+            case "lohhla" -> "Run hla-copy estimate with prepared depths and mismatch counts or hla-copy review "
+                    + "with an existing prediction table. Inspect discordances manually. Read hla-copy.md. "
+                    + "Typing, alignment and final calls remain unverified.";
             case "polysolver" -> "Skip Polysolver 1.0 typing and mutation analysis pending validation with "
                     + "the original runtime and matching tumour and normal data. See sequenza.md.";
             case "cancervision" -> "Skip CancerVision execution. For local P042 threshold review only, "

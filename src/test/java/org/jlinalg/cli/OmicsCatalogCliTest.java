@@ -63,12 +63,20 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"lohhla,1", "polysolver,2"})
+    @CsvSource({"polysolver,2"})
     void separateHlaOperationsPending(String label,int n) throws IOException {
         run(0,"--id",label,"--paper","P137");
         assertEquals(n,totals().get("observations"));
         assertEquals(1,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("Skip "));
+    }
+
+    @Test void lohhlaSupportsQuantitativeReview() throws IOException {
+        run(0,"--paper","P137","--id","lohhla");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("hla-copy estimate"));
+        assertTrue(read("tools.tsv").contains("Inspect discordances manually"));
     }
 
     @Test void readHapsCommandScope() throws IOException {

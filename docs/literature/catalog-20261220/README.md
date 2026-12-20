@@ -13,11 +13,11 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 
 [R006 Tapestri DNA quality checks](../tapestri.md) use an existing single-run v2 export. Original FASTQ processing and patient replication remain pending.
 
-The index counts a label once even when multiple releases or operations were reported. It lists 495 labels with tested native Java operations and 399 with tested upstream adapters. All 894 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 496 labels with tested native Java operations and 399 with tested upstream adapters. All 895 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 9 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
-[Sequenza](../sequenza.md) was used for P042 tumour purity, ploidy and segmented copy number (3.0.0) and P137 allele-specific copy number (2.1.2). The P137 Methods also identify Polysolver typing and mutation analysis, MuTect and LOHHLA. These six observations have separate article citations. Polysolver and LOHHLA still need validation.
+[Sequenza](../sequenza.md) was used for P042 tumour purity, ploidy and segmented copy number (3.0.0) and P137 allele-specific copy number (2.1.2). The P137 Methods also identify Polysolver typing and mutation analysis, MuTect and LOHHLA. These six observations have separate article citations. [LOHHLA numerical estimation and review](../hla-copy.md) starts with depth and mismatch count tables. Check the historical ploidy and keep the discordant calls for manual review. Polysolver and the original matched-pair run remain pending.
 
 The [P158 workflow](https://github.com/allie-burns/2025_Coda_NatureGenetics/blob/3b37a39fe3568878302a5a6efc89c4cff9ac8173/code/2_singleNuclear-RNAseq/1_runAlignments.sh) adds one observation for the SPLiT-Pipe merge of eight sublibraries. The article's Trailmaker record remains separate. See the [Java commands and full comparison](../trailmaker.md) for the scope of the processed expression checks.
 
