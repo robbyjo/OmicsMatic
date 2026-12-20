@@ -637,6 +637,14 @@ class OmicsCatalogCliTest {
         assertTrue(tools.contains("AddModuleScore"));
     }
 
+    @Test void ldscPreparationIsDiscoverableForP200() throws IOException {
+        run(0,"--id","ldsc","--paper","P200");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("ldsc-tools munge --sumstats GWAS --out NEW"));
+        assertTrue(tools.contains("--merge-alleles PANEL"));
+        assertTrue(tools.contains("complete.sumstats.gz"));
+    }
+
     @Test void plinkClumpReportsAreDiscoverableForP076() throws IOException {
         run(0,"--id","plink","--paper","P076");
         String tools = read("tools.tsv");

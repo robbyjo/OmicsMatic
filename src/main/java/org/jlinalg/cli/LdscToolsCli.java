@@ -21,6 +21,8 @@ public final class LdscToolsCli {
         try {
             if (args.length > 0) {
                 String operation = args[0];
+                if (operation.equals("munge"))
+                    return LdscMunge.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 if (operation.equals("rg-expression"))
                     return LdscExpression.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 if (operation.equals("rg-batch"))
@@ -61,6 +63,7 @@ public final class LdscToolsCli {
                 output.print(LdscEffectiveTraits.HELP);
                 output.print(LdscWgsScores.HELP);
                 output.print(LdscOriginal.HELP);
+                output.print(LdscMunge.HELP);
                 output.print(LdscBatch.HELP);
                 output.print(LdscExpression.HELP);
                 output.println("ldsc-tools rg --request UTF8_JSON\n  Native prepared two-trait Hsq/Gencov/RG with explicit allele alignment, three intercept choices and correlation-reportability policy. Use rg --help.\n");

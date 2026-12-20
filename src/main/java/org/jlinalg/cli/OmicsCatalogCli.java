@@ -356,6 +356,10 @@ final class OmicsCatalogCli {
                     + "expression (P094, P160) or dotplot for a detection and expression panel (P200). "
                     + "See docs/literature/seurat-groups/README.md. Other Seurat operations still require "
                     + "their own prerequisites. Skip unavailable runtime analyses.";
+            case "ldsc" -> "Use ldsc-tools munge --sumstats GWAS --out NEW for signed P-to-Z conversion in Java. "
+                    + "Supply --merge-alleles PANEL for reference order and allele checks. Keep the study effect allele. "
+                    + "Use complete.sumstats.gz for rg-batch. Check qc.tsv and WARNINGS.md before interpreting results. "
+                    + "See docs/literature/ldsc-munge/README.md and ldsc-tools --help for regression options.";
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. "
                     + "Use plink-clump --bfile PANEL --input GWAS --out NEW for PLINK 1.9 autosomal clump reports. "
