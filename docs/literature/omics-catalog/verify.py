@@ -63,20 +63,31 @@ def snapshot(archive, source, stamp):
     return dict(tables_sha256=hashes, papers=papers, records=records, metadata=metadata)
 
 
-def check_retained(previous, current, common, releases=()):
-    """Compare all retained fields after explicit, fingerprinted release corrections."""
+def check_retained(previous, current, common, releases=(), correction=None):
+    """Compare all retained fields after fingerprinted summary and release corrections."""
     by_row = collections.defaultdict(list)
     for item in releases:
         by_row[int(item["observation_row"])].append(item)
     preserved = [r for r in previous if r["paper_id"] in common]
     assert len(current) >= len(preserved)
+    fields = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url"
+    if correction is not None:
+        # Check the entire provenance record independently of the catalog generator.
+        proof = json.dumps(correction, sort_keys=True, separators=(",", ":")).encode()
+        assert hashlib.sha256(proof).hexdigest() == "e41acdb3aa83acece4d9ea16564779bb8a8870641b7a8f923408ee5dc66b2604"
+        index = correction["observation_row"] - 1
+        assert index < len(preserved)
+        original = preserved[index]
+        assert all(original[k] == correction[k] for k in ("paper_id", "tool_id", "source_url"))
+        fingerprint = hashlib.sha256("\t".join(original[k] for k in fields.split()).encode()).hexdigest()
+        assert fingerprint == correction["original_use_sha256"]
+        preserved[index] = dict(original, use_summary=correction["use_summary"])
     for i, (old_row, new_row) in enumerate(zip(preserved, current), 1):
         expected = dict(old_row, observation_row=str(i), project_status=new_row["project_status"],
                         source_publication=new_row["source_publication"])
         changes = by_row.pop(i, [])
         if changes:
             assert not old_row["version"] and old_row["version_evidence"] == "no-supplement"
-            fields = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url"
             original = "\t".join(old_row[k] for k in fields.split()).encode()
             for item in changes:
                 assert (item["paper_id"], item["tool_id"]) == (old_row["paper_id"], old_row["tool_id"])
@@ -155,7 +166,9 @@ def transition(old, new, review, releases=()):
         ("hyphy", "2.5.14", "supplement-only"), ("fasttree", "2.1", "different"), ("ete3", "3.1.2", "supplement-only")]
     assert all(r["supplementary_type"] == "pdf" and r["supplementary_url"].endswith(
         "/PMC10849945.1/41586_2023_6955_MOESM1_ESM.pdf#page=1") for r in p017)
-    preserved = check_retained(old["records"], new["records"], common, releases)
+    correction = review.get("summary_correction")
+    assert isinstance(correction, dict) and before["P234"]["article_url"] == correction["source_url"]
+    preserved = check_retained(old["records"], new["records"], common, releases, correction)
     additions = check_appended(new["records"][len(preserved):], review, preserved, new["metadata"])
     citations = sum(bool(r["supplementary_url"]) for r in preserved)
     removed = sorted(old["metadata"].keys() - new["metadata"].keys())

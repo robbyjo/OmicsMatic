@@ -4,6 +4,8 @@
 
 [Search individual software releases](release-review.md) with `--release`. This review adds evidence for 149 uses in 88 papers. A release in a study software list can apply to only one analysis. Read the full version field and the [source anchors](release-review.tsv).
 
+[Group colocalized signals for P234](../colocgroups/README.md) using the deposited tissue tables. The current edition corrects observation 2559. Here pcQTL refers to a principal component of expression. The original wording is preserved in the December 15 edition. See the guide for the Figure 2D discrepancy and the two ways to count GWAS hits across tissues.
+
 [LDSC liability conversion](../ldscliability/README.md) rescales observed heritability, genetic covariance and their standard errors in Java. P035, P074, P088 and R022 report liability-scale estimates. Check both prevalence assumptions.
 
 [Native LDSC preprocessing](../ldsc-munge/README.md) prepares signed Z scores and optionally checks allele compatibility. P200 names the upstream operation. R036 supplies an independent chromosome 1 comparison.

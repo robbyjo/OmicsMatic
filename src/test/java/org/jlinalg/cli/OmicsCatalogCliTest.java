@@ -733,6 +733,13 @@ class OmicsCatalogCliTest {
         assertTrue(tools.contains("AddModuleScore"));
     }
 
+    @Test void p234GroupingAndPrincipalComponentsAreDiscoverable() throws IOException {
+        run(0,"--id","coloc","--paper","P234");
+        assertTrue(read("tools.tsv").contains("coloc-signals groups --gwas GWAS"));
+        assertTrue(read("tools.tsv").contains("docs/literature/colocgroups/README.md"));
+        assertTrue(read("observations.tsv").contains("Compared principal-component QTL"));
+    }
+
     @Test void ldscLiabilityIsDiscoverableForR022() throws IOException {
         run(0,"--id","ldsc","--paper","R022");
         String tools = read("tools.tsv");

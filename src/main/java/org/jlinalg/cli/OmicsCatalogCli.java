@@ -371,6 +371,10 @@ final class OmicsCatalogCli {
                     + "Use seurat-groups heatmap on supplied P160 or P094 panels. Verify labels and scaling. "
                     + "See docs/literature/seurat-groups/README.md. Other Seurat operations still require "
                     + "their own prerequisites. Skip unavailable runtime analyses.";
+            case "coloc" -> "For P234 use coloc-signals groups --gwas GWAS --pairs PAIRS --susie SUSIE --out NEW "
+                    + "with the deposited archives. Read direct.tsv separately from connected groups. "
+                    + "See docs/literature/colocgroups/README.md for the H4 cutoff and cross-tissue keys. "
+                    + "Use coloc-signals --help for pairwise inference.";
             case "ldsc" -> "Use ldsc-tools munge --sumstats GWAS --out NEW for signed P-to-Z conversion in Java. "
                     + "Supply --merge-alleles PANEL for reference order and allele checks. Keep the study effect allele. "
                     + "Use complete.sumstats.gz for rg-batch. Check qc.tsv and WARNINGS.md before interpreting results. "

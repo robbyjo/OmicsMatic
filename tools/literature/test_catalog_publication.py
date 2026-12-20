@@ -94,6 +94,46 @@ class PublicationTest(unittest.TestCase):
             self.publish("flye")
 
 
+class SummaryCorrectionTest(unittest.TestCase):
+    def test_p234_corrects_only_the_reviewed_observation(self):
+        from roll_catalog import apply_summary_correction, read
+        check = runpy.run_path(str(ROOT / "omics-catalog/verify.py"))["check_retained"]
+        review = json.loads((ROOT / "catalog-20261220/review.json").read_bytes())
+        correction = review["summary_correction"]
+        roles = json.loads((ROOT / "coloc-abf-handover/source-roles.json").read_bytes())["roles"]
+        article, = [r for r in roles if r["paper_id"] == "P234"]
+        self.assertEqual(correction["source_xml_sha256"], article["source_xml_sha256"])
+        self.assertEqual(correction["anchors"], article["anchors"])
+        previous = ROOT / "catalog-20261215"
+        papers = {r["paper_id"]: r for r in read(previous / "papers.tsv") if r["paper_id"] != "P017"}
+        prior = [r for r in read(previous / "tool-uses.tsv") if r["paper_id"] in papers]
+        i = correction["observation_row"] - 1
+        current = prior.copy()
+        apply_summary_correction(review, papers, current)
+        self.assertEqual([i], [j for j, (a, b) in enumerate(zip(prior, current)) if a != b])
+        self.assertIn("Compared protein,", prior[i]["use_summary"])
+        self.assertIn("principal-component QTL", current[i]["use_summary"])
+        self.assertEqual(current[i], read(ROOT / "catalog-20261220/tool-uses.tsv")[i])
+        annotated = [dict(r, observation_row=str(j), project_status="", source_publication="")
+                     for j, r in enumerate(current, 1)]
+        check(prior, annotated, papers, correction=correction)
+        for delta in (dict(source_url="https://example.org/"), dict(use_summary="Other"), dict(anchors=[])):
+            bad = dict(correction, **delta)
+            with self.assertRaises(ValueError):
+                apply_summary_correction(dict(review, summary_correction=bad), papers, prior.copy())
+            with self.assertRaises(AssertionError):
+                check(prior, annotated, papers, correction=bad)
+        tampered = prior.copy()
+        tampered[i] = dict(prior[i], use_summary="Changed original")
+        with self.assertRaises(ValueError):
+            apply_summary_correction(review, papers, tampered)
+        with self.assertRaises(AssertionError):
+            check(tampered, annotated, papers, correction=correction)
+        annotated[i]["version"] = "5.9"
+        with self.assertRaises(AssertionError):
+            check(prior, annotated, papers, correction=correction)
+
+
 class AdditionalUsesTest(unittest.TestCase):
     def setUp(self):
         self.papers = {"P247": {"pmcid": "PMC12597825"}}

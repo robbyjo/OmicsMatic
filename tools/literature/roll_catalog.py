@@ -291,6 +291,26 @@ def release_review(previous, manifest, retained, uses, citations, sources):
     apply_release_review(entries, retained, uses, citations, sources)
 
 
+def apply_summary_correction(manifest, retained, uses):
+    """Bind the December 20 pcQTL correction to one retained row and its article review."""
+    correction = manifest.get("summary_correction")
+    if manifest["window"][1] != "2026-12-20":
+        require("summary_correction" not in manifest, "Unexpected summary correction for this edition")
+        return
+    # Pin the reviewed replacement, original row hash, XML digest and three Methods anchors.
+    require(digest(json.dumps(correction, sort_keys=True, separators=(",", ":")).encode()) ==
+            "e41acdb3aa83acece4d9ea16564779bb8a8870641b7a8f923408ee5dc66b2604",
+            "Missing or changed P234 coloc correction")
+    i = correction["observation_row"] - 1
+    require(i < len(uses) and digest("\t".join(uses[i].values()).encode()) == correction["original_use_sha256"],
+            "Changed original P234 coloc observation")
+    paper = retained[correction["paper_id"]]
+    require(paper["article_url"] == correction["source_url"] == uses[i]["source_url"]
+            and all(uses[i][key] == correction[key] for key in ("paper_id", "tool_id")),
+            "P234 correction does not match the article")
+    uses[i] = dict(uses[i], use_summary=correction["use_summary"])
+
+
 def build(previous, manifest, sources=None, release_sources=None):
     papers, uses, evidence, status = [read(previous / name) for name in TABLES]
     tools = {t["tool_id"]: t for t in status}
@@ -308,6 +328,7 @@ def build(previous, manifest, sources=None, release_sources=None):
             kept.append(item)
             index[row] = len(kept)
 
+    apply_summary_correction(manifest, retained, kept)
     citations = []
     for v in evidence:
         line = int(v["observation_row"])

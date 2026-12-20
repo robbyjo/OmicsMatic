@@ -6,6 +6,8 @@
 
 **Check software scope and licensing before execution.** [Release search](catalog-20261220/release-review.md) now distinguishes versions attached to different analyses. The P014 and P144 MaxQuant releases are searchable. Keep licensed searches skipped and leave the Andromeda and MaxDIA editions unresolved. Use `--snapshot 20261215` for the earlier edition.
 
+**For P234, verify the cross-tissue key and keep the Figure 2D difference visible.** [Java grouping](colocgroups/README.md) matches all 11,301 deposited joint groups. The QTL-only graph yields 96 fewer e-only and 77 fewer pc-only groups than plotted. Seek the exact intermediate files. Check WARNINGS.md for posterior totals before reusing the data.
+
 **Use observed estimates only for [LDSC liability conversion](ldscliability/README.md).** Verify the sample case fraction, target population prevalence and admission of all source fits. The converter keeps negative h² estimates. Check WARNINGS.md for zero standard errors and out-of-range values.
 
 **For LDSC, check A1 and N before fitting a model.** [Java summary preparation](ldsc-munge/README.md) preserves study allele orientation when it checks a panel. Choose complete.sumstats.gz for rg-batch and review qc.tsv. The R036 comparison uses a fixed sample size and a chromosome 1 excerpt. The original per-variant sizes remain unknown. If a file is unavailable, SKIP3 names the input to restore. On FAIL2, correct the reported issue and retry in a new directory.

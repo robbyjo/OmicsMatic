@@ -1,5 +1,7 @@
 # Compare GWAS and QTL signals with coloc and SuSiE
 
+For P234 study summaries, [group credible sets in Java](colocgroups/README.md). The groups command takes deposited pairwise results, computes connected components and reports direct GWAS links separately. Check the Figure 2D discrepancy before interpreting single-type QTL groups.
+
 Use `coloc-signals` to ask whether the same variant could explain two regional association signals. Supply a list of comparison regions and identify which ones belong to the same gene, protein or other reporting group. Java runs the original R models, checks posterior distributions, ranks variants and reports the highest H4 in each complete group. Each distinct trait entry is fitted once in SuSiE mode.
 
 **Read `analysis-status.json`, `WARNINGS.md` and `comparisons.tsv` first.** Only comparisons marked `OK` yield reportable signal rows. A group can have a maximum even if no comparison passes the evidence threshold. Neither a maximum nor a threshold provides control of the false discovery rate.
