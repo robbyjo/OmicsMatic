@@ -1,6 +1,8 @@
 # MSFragger in three human proteomics studies
 
-**Search status — skipped.** A licensed MSFragger installation was unavailable on the reviewed Windows workstation and authorized Linux host. The three papers used the search engine. Their released files support the comparisons below. The project's MSFragger family remains pending.
+**Search status — skipped.** A licensed MSFragger installation was unavailable on the reviewed Windows workstation and authorized Linux host. The three papers used the search engine. Their released files support the comparisons below. The [Java fragment calculations](../human-fragments.md) now cover the published hyperscore, a TSV export audit and scoring supplied human candidates against one centroided mzML run. The original searches remain pending.
+
+**Deposit check, 20 December 2026.** [P027 in PRIDE](https://www.ebi.ac.uk/pride/archive/projects/PXD068578) and [Supplementary Table 4](https://pmc-oa-opendata.s3.amazonaws.com/PMC12779559.1/41586_2025_9853_MOESM6_ESM.xlsx) agree on all 20,410 cells across 2,041 proteins when joined by accession. No accession occupies the same row in both files. Control and CAAP1 totals are 2,778 and 5,884. These protein results cannot identify the individual peptide-spectrum matches. [P133 in PRIDE](https://www.ebi.ac.uk/pride/archive/projects/PXD066297) now lists nine files including a community SDRF annotation. Its purported FASTA still lacks protein sequences. RAW checks cover file size and the first 128 bytes. The [live verifier](verify_p027_deposit.py) checks the deposits separately from the earlier inventory below.
 
 | Paper | Reported search | Recovered evidence and replay requirements |
 | --- | --- | --- |

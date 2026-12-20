@@ -131,6 +131,16 @@ class OmicsCatalogCliTest {
         assertTrue(table.contains("Skip if"));
     }
 
+    @Test void humanFragmentScoringKeepsOriginalSearchPending() throws IOException {
+        run(0,"--id","msfragger");
+        assertEquals(3,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String tools=read("tools.tsv");
+        assertTrue(tools.contains("human-fragments match"));
+        assertTrue(tools.contains("Skip licensed MSFragger"));
+        assertTrue(tools.contains("native-subset-validated"));
+    }
+
     @Test void andromedaScoreDoesNotEnableLicensedMaxQuant() throws IOException {
         run(0,"--id","andromeda");
         assertEquals(2,totals().get("observations"));

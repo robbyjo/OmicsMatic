@@ -1690,6 +1690,8 @@ public final class JLinAlgCli {
             return FusionCatcherCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("cicero-fusion"))
             return CiceroFusionCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("human-fragments"))
+            return HumanFragmentsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("human-precursors"))
             return HumanPrecursorsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("maxquant-tmt"))
@@ -2675,6 +2677,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar mapsplice --help
               java -jar omicsmatic-<version>.jar fusioncatcher --help
               java -jar omicsmatic-<version>.jar cicero-fusion --help
+              java -jar omicsmatic-<version>.jar human-fragments --help
               java -jar omicsmatic-<version>.jar human-precursors --help
               java -jar omicsmatic-<version>.jar maxquant-tmt --help
               java -jar omicsmatic-<version>.jar lush-dnaseq --help

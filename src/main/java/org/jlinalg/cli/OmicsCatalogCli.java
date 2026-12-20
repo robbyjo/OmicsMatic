@@ -349,7 +349,7 @@ final class OmicsCatalogCli {
             case "maxdia" ->
                     "Skip the licensed search. MaxQuant integration is pending. Use prepared measurements where supported.";
             case "msfragger" ->
-                    "Skip licensed MSFragger execution. Use human-precursors with measured neutral masses and a human FASTA to enumerate precursor candidates. Spectral scoring remains pending. See human-precursors.md. "
+                    "Skip licensed MSFragger execution. Use human-precursors with measured neutral masses and a human FASTA to enumerate precursor candidates. Use human-fragments match for centroid spectra or human-fragments export for annotated ion lists. See human-fragments.md. Original paper searches and FDR estimation remain pending. "
                     +"Use human-psm count to compare separate P032 interact reports to published counts. See human-psm.md.";
             case "fragpipe" ->
                     "Skip licensed MSFragger execution. Use prepared protein measurements where supported.";

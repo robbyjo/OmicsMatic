@@ -1,5 +1,7 @@
 # Human precursor candidates and MSFragger 4.1 results
 
+**[Score the candidates against human MS2 spectra](human-fragments.md).** Use `--emit-candidates`, keep a single run per directory and pass that directory to `human-fragments match --precursors`. Review the unranked candidates and ties before using a result. The calculation does not estimate FDR.
+
 [Compare deposited P032 peptide assignments with published spectral counts](human-psm.md). This comparison uses existing reports. The licensed searches remain pending and spectral counts cannot recover label-free intensities.
 
 **Licensed MSFragger searches were skipped.** This native Java command enumerates tryptic peptide candidates from a human protein database using precursor mass. It also checks the original top hits in a specific pepXML profile. It does not calibrate instrument data, score fragment peaks, rank candidates or estimate a false discovery rate. A mass match alone cannot identify a peptide.
