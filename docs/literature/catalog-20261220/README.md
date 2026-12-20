@@ -697,6 +697,8 @@ The default control is synthetic. To repeat the public reference check, add `--r
 
 [Human MS2 fragments](../human-fragments.md) checks MSFragger TSVs and scores supplied human candidates against centroided spectra in Java. Inspect the withheld candidates and score differences. The three original licensed searches remain pending.
 
+[MaxLFQ profiles](../maxlfq.md) quantify linear peptide signals. Check disconnected samples and the reported differences from released intensities. The P029 SAINTq entry preserves the historical spelling “maxLFQ”. The article says “maxLGQ”, leaving the actual algorithm uncertain. The separate P168 iq workflow and all MaxQuant statuses remain unchanged.
+
 [Andromeda calculations](../andromeda.md) cover the 2011 probability score for supplied rank counts. The P144 export check recalculates annotated fragment masses and compares two interpretations of the candidate order. Preserve unresolved ions and score discrepancies. Licensed MaxQuant and MSFragger searches remain skipped.
 
 ## Find Isabl analyses and schedule local Mondrian jobs

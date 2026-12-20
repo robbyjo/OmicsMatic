@@ -1,5 +1,7 @@
 # Native iq MaxLFQ protein aggregation
 
+For linear peptide intensities, fraction normalization and matched exports, use [MaxLFQ from peptide measurements](maxlfq.md). Keep the normalized log₂ input here for iq.
+
 The source-built `iq-tools` command implements the `iq` 2.3.0 `fast_MaxLFQ`
 aggregation role in P168. It combines prepared ion/precursor measurements into
 relative protein quantities using sample-pair median ratios and connected

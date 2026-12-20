@@ -1612,6 +1612,8 @@ public final class JLinAlgCli {
             return GtdbTkCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("winnowmap"))
             return WinnowmapOriginal.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("maxlfq"))
+            return MaxLfqCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("polysolver"))
             return PolysolverCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("hla-copy"))
@@ -2644,6 +2646,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar centrimo --help
               java -jar omicsmatic-<version>.jar gtdbtk --help
               java -jar omicsmatic-<version>.jar winnowmap --help
+              java -jar omicsmatic-<version>.jar maxlfq --help
               java -jar omicsmatic-<version>.jar polysolver --help
               java -jar omicsmatic-<version>.jar hla-copy --help
               java -jar omicsmatic-<version>.jar sequenza --help

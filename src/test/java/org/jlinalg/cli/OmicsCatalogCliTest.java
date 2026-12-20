@@ -199,6 +199,20 @@ class OmicsCatalogCliTest {
         assertTrue(tools.contains("native-subset-validated"));
     }
 
+    @Test void independentLfqLeavesSearchPending() throws IOException {
+        run(0,"--id","maxquant");
+        assertEquals(4,totals().get("observations"));
+        assertEquals(1,totals().get("skip_labels"));
+        String tools=read("tools.tsv");
+        assertTrue(tools.contains("maxlfq evidence"));
+        assertTrue(tools.contains("Skip the licensed search"));
+    }
+
+    @Test void saintqSeparateComparisonUsesSourceSpelling() throws IOException {
+        run(0,"--id","saintq","--paper","P029");
+        assertTrue(read("tools.tsv").contains("maxLGQ"));
+    }
+
     @Test void noLicensedMaxQuantEvenWithInference() throws IOException {
         run(0,"--paper","P144","--id","maxquant");
         assertEquals(1,totals().get("skip_labels"));
