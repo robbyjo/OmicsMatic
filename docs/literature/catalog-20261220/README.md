@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+**Review prior sensitivity before interpreting H4.** [Java coloc analysis](../coloc-prior-diagnostics.md) matched all 4,506 P212 calls and sensitivity fractions. Inspect the 152 comparisons with invalid probabilities and the separate Table S9 discrepancies.
+
 **Check signed LD before fine-mapping.** [SuSiE RSS diagnostics](../susie-rss-diagnostics.md) run in Java. Review allele-switch flags separately from residual outliers. The optional one-pass LD update follows the R045 script.
 
 **Check dosage retention and fit status.** The [PLINK 2 workflow](../plink-dosage.md) runs dosage regression, clumping and LD, with separate Java cohort screening. Review [16 study records](../plink-dosage-papers.tsv) before choosing a model or reference panel.

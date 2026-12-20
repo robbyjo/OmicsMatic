@@ -1,5 +1,7 @@
 # Compare GWAS and QTL signals with coloc and SuSiE
 
+**Review prior sensitivity before interpreting H4.** [Java coloc analysis](coloc-prior-diagnostics.md) matched all 4,506 P212 calls and sensitivity fractions. Inspect the 152 comparisons with invalid probabilities and the separate Table S9 discrepancies.
+
 For P234 study summaries, [group credible sets in Java](colocgroups/README.md). The groups command takes deposited pairwise results, computes connected components and reports direct GWAS links separately. Check the Figure 2D discrepancy before interpreting single-type QTL groups.
 
 Use `coloc-signals` to ask whether the same variant could explain two regional association signals. Supply a list of comparison regions and identify which ones belong to the same gene, protein or other reporting group. Java runs the original R models, checks posterior distributions, ranks variants and reports the highest H4 in each complete group. Each distinct trait entry is fitted once in SuSiE mode.

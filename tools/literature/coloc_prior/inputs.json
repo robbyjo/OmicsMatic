@@ -1,0 +1,81 @@
+{
+  "sensitivity-5.1.0.1.R": {
+    "url": "https://raw.githubusercontent.com/cran/coloc/e6734e0af003b43f371bbe8b728d89b93b3ed1da/R/sensitivity.R",
+    "sha256": "4586bcb753c63c863f50fa5f6e49dd7d462c4613e079628fe13099cfb05d1b95",
+    "bytes": 9536
+  },
+  "sensitivity-5.2.3.R": {
+    "url": "https://raw.githubusercontent.com/cran/coloc/6c9b0cb4d525be87796d3d4dd7185f9bdc190a3a/R/sensitivity.R",
+    "sha256": "4b9f09d32556ccdd0b755f08a6a5a9c5b1cb4cb2ffed919d731585bb7938ec21",
+    "bytes": 9553
+  },
+  "sensitivity-6.0.3.R": {
+    "url": "https://raw.githubusercontent.com/chr1swallace/coloc/27776b1bb14e19d1542798ac7477fa378fc2fc0d/R/sensitivity.R",
+    "sha256": "4b9f09d32556ccdd0b755f08a6a5a9c5b1cb4cb2ffed919d731585bb7938ec21",
+    "bytes": 9553
+  },
+  "P212.xlsx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12614742.2/mmc2.xlsx",
+    "sha256": "1659ceb004cd920a6e610846414fbdaf4b11ff736d23c90921f2df9d1569c914",
+    "bytes": 6743391
+  },
+  "FinnGen-R12-GRCh38-LDLR-60kb.zip": {
+    "sha256": "32d2d3c03ce10ee2a506684e72f1cee0043a8d3cdc7c2d6059af08a5b324684a",
+    "slices": {
+      "E4_HYPERCHOL": "513614e666c93496d232b6ed9db80e87dbb496e96c13b1310257946b72c377f3",
+      "E4_LIPOPROT": "59addf85687356a4ace9630cd551abbb123ece3f44148d1cb37f6c75ea511189",
+      "I9_CHD": "cb7622f79b5028b53a16724d241db1910df80cd764a595e3a1b303fa082addde",
+      "K11_CHOLELITH": "23420f1ac948df9ae0476e58de8d3f95dea745b9a2ade742ca10746c3a2bb8da"
+    },
+    "restore": "Run tabix -h ORIGINAL_URL 19:11080000-11140000 for each FinnGen R12 source below and save each slice including the header as ENDPOINT.tsv with LF line endings. Verify the original generation and slice digest.",
+    "source_urls": {
+      "E4_HYPERCHOL": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_E4_HYPERCHOL.gz",
+      "E4_LIPOPROT": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_E4_LIPOPROT.gz",
+      "I9_CHD": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_I9_CHD.gz",
+      "K11_CHOLELITH": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_K11_CHOLELITH.gz"
+    },
+    "bytes": 86167,
+    "original_slices": {
+      "E4_HYPERCHOL": {
+        "url": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_E4_HYPERCHOL.gz",
+        "upstream_generation": "1729594518051746",
+        "upstream_bytes": 818244079,
+        "index_generation": "1729594881527326",
+        "index_sha256": "6cf591ecd19246f669bdc48411741953ff6a17e6314b3ad5176c3641ac59cd93",
+        "rows": 535,
+        "slice_bytes": 55341,
+        "slice_sha256": "513614e666c93496d232b6ed9db80e87dbb496e96c13b1310257946b72c377f3"
+      },
+      "E4_LIPOPROT": {
+        "url": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_E4_LIPOPROT.gz",
+        "upstream_generation": "1729594872516731",
+        "upstream_bytes": 819070119,
+        "index_generation": "1729594476752722",
+        "index_sha256": "241b381d729a8d7e637fe0ace0d49fa9c09db139e1c0b01b058cb0d00bcdf58a",
+        "rows": 535,
+        "slice_bytes": 55347,
+        "slice_sha256": "59addf85687356a4ace9630cd551abbb123ece3f44148d1cb37f6c75ea511189"
+      },
+      "I9_CHD": {
+        "url": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_I9_CHD.gz",
+        "upstream_generation": "1729594682748347",
+        "upstream_bytes": 819094853,
+        "index_generation": "1729594424509679",
+        "index_sha256": "d4e9086b5d558c89a4e1728b3d80b585e87f1bbc732df2fbd8a925daff5ae478",
+        "rows": 535,
+        "slice_bytes": 55364,
+        "slice_sha256": "cb7622f79b5028b53a16724d241db1910df80cd764a595e3a1b303fa082addde"
+      },
+      "K11_CHOLELITH": {
+        "url": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_K11_CHOLELITH.gz",
+        "upstream_generation": "1729593865238611",
+        "upstream_bytes": 819393304,
+        "index_generation": "1729594252501077",
+        "index_sha256": "66f6d3523561d6e6f615c0bc1e30ccdf8a71e552770c9a0061747510df2dbd02",
+        "rows": 535,
+        "slice_bytes": 55252,
+        "slice_sha256": "23420f1ac948df9ae0476e58de8d3f95dea745b9a2ade742ca10746c3a2bb8da"
+      }
+    }
+  }
+}
