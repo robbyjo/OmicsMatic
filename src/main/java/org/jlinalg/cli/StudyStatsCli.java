@@ -88,6 +88,10 @@ final class StudyStatsCli {
               compare --outcome COL --add COL[,COL...] [--adjust COL[,COL...]] [--family gaussian|binomial]
                 Fit nested models on the same observations. Gaussian partial R-squared and likelihood ratio,
                 or logistic likelihood ratio with AUC and standard errors. Enter numeric predictors, no intercept.
+              fisher-table [--max-work 10000000]
+                Exact two-sided test for a rectangular table. TSV with TABLE ROW COLUMN COUNT.
+                Include every cell, even zeros. Read fisher.tsv, work.tsv and WARNINGS.md.
+                See docs/literature/fisher-tables.md. Restore missing input on exit 3.
               fisher --counts A,B,C,D
                 Two-sided Fisher exact test on 2 x 2 counts in row order. One comparison per input row.
               Use one observation per row and finite numeric fields. Supply a new output directory.
@@ -138,6 +142,7 @@ final class StudyStatsCli {
                 case "ptdt-summary" -> "mean se n";
                 case "auc-se" -> "auc positive negative";
                 case "compare" -> "outcome add adjust family";
+                case "fisher-table" -> "max-work";
                 case "fisher" -> "counts";
                 default -> throw new IllegalArgumentException("Unknown statistical operation " + op);
             };
@@ -146,7 +151,8 @@ final class StudyStatsCli {
             return VariantScoreAnalysis.execute("study-stats",op,opts,out,err,(dir,manifest,warnings) -> {
                 var pin = input(opts,"input");
                 manifest.put("input_sha256",pin.sha256());
-                if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
+                if (op.equals("fisher-table")) StudyFisherTables.run(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
                 else if (op.equals("eigenmt")) StudyEigenMt.run(pin.path(),dir,opts,manifest);
                 else if (op.equals("unrelated")) StudyUnrelated.run(pin.path(),dir,opts,manifest,warnings);
                 else if (Set.of("he","greml-ldms","mph-original").contains(op))
