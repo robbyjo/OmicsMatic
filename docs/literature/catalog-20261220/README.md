@@ -493,6 +493,8 @@ The [verifier](verify_dorado.py) compares the study selector to the adapter's pi
 
 ## Review P042 somatic evidence per caller
 
+For completed tumour/normal VCFs, use the [paired Mutect2 and Strelka2 comparison](../caller-comparison.md). It preserves original filters, separates shared and single-caller alleles and identifies missing evidence. The independent SEQC2 check covered 2,869,818 rows. CancerVision remains pending.
+
 [Kim and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/) used CancerVision for whole-genome analysis of breast cancers. In *Genomic analysis and interpretation*, they list five cutoffs for somatic SNVs and short indels after calling with Mutect2 (GATK 4.0) and Strelka2 (2.9.10).
 
 **Check the direction of the tumour VAF filter before use.** P042 reports an upper limit of 5%. The local Java audit applies all five limits inclusively, using exact decimal values. A PASS means the supplied row satisfies these reported tests. It does not establish clinical significance or validate a somatic call.

@@ -39,10 +39,12 @@ public final class P042SomaticQcCli {
 
     public static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || Arrays.asList(args).contains("--help")) {
-            out.print(HELP);
+            out.print(HELP + "\n" + P042CallerComparison.HELP);
             return 0;
         }
         try {
+            if ("compare".equals(args[0]))
+                return P042CallerComparison.run(Arrays.copyOfRange(args,1,args.length),out,err);
             var opts = options(args, Set.of("input", "out"));
             int[] exit = {0};
             var warnings = new ArrayList<String>();
@@ -90,7 +92,7 @@ public final class P042SomaticQcCli {
         }
     }
 
-    private static boolean identifier(String value) {
+    static boolean identifier(String value) {
         return !value.isEmpty() && !value.equals("-") && value.codePoints().noneMatch(
                 c -> Character.isWhitespace(c) || Character.isSpaceChar(c) || Character.isISOControl(c));
     }
@@ -104,7 +106,7 @@ public final class P042SomaticQcCli {
         throw new IllegalArgumentException("Expected a nonnegative 64-bit integer or - for " + field);
     }
 
-    private static BigDecimal decimal(String value, String field) {
+    static BigDecimal decimal(String value, String field) {
         if ("-".equals(value)) return null;
         if (NUMBER.matcher(value).matches()) {
             try { return new BigDecimal(value); }
