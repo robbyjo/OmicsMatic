@@ -9,13 +9,13 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 484 labels with tested native Java operations and 388 with tested upstream adapters. Of these 872 paths, 867 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 18 lack implementations and 17 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 484 labels with tested native Java operations and 389 with tested upstream adapters. Of these 873 paths, 868 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 17 lack implementations and 17 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
-P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds top-hit selection, array VCF compression and indexing, and structural variant site merging.
+P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds top-hit selection, array VCF compression and indexing, structural variant site merging and pre-merge lane QC.
 
 ```sh
 java -jar omicsmatic.jar omics-catalog search --paper R047 --out ukb-methods
@@ -122,6 +122,60 @@ check-env/bin/python -I -B docs/literature/catalog-20261220/verify_svimmer.py --
 ```
 
 The 58 calls on chr20 in the public trio yielded 39 sites with the default settings. Additional controls cover type aliases, ties, sample standard deviations, thresholds, joins and seeded variants. These comparisons test the site merger. They do not reproduce the restricted UK Biobank discovery calls, genotype results or the original population run.
+
+## Assess sequencing lanes with BamQC
+
+The [R047 supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies deCODE BamQC 1.0.0 and describes removing flagged lanes before merging. Table S24 gives the cutoffs. Use these rules when reproducing this study’s lane decision. Other projects may have different limits.
+
+### Choose a command
+
+```sh
+java -jar omicsmatic.jar bamqc counts --input sample.bam --out counters
+java -jar omicsmatic.jar bamqc assess --input summary.tsv --out decisions
+java -jar omicsmatic.jar bamqc run --input sample.bam --reference genome.fa \
+    --bamqualcheck /path/to/BamQC/bamqualcheck --summary-script /path/to/BamQC/bamqc_summary.py \
+    --python /path/to/env/bin/python --out full
+```
+
+* **counts** computes the first 13 per-lane counters in Java. See [the counter definitions](../../../src/main/java/org/jlinalg/cli/BamQcCounts.java) and `counts.tsv`. The upstream pair count divides the number of primary records by two, rounding down. Lane totals do not establish one-to-one mate identity. Resolve warnings about empty or unbalanced read groups. Counts alone cannot qualify a lane.
+* **assess** uses Java to read an existing dense, tab-separated `bamqc_summary.py -t` report with all 57 named columns. Use the original precision. Each sample and lane combination must occur once. Header order can vary. Padded fields and the upstream variable read length marker are supported.
+* **run** executes a trusted, user-installed [v1.0.0](https://github.com/DecodeGenetics/BamQC/tree/99e7fee4f9325f960c5df7d980d40149301f4ca3) build and its original summary script. The program reports `dev` even at that tag. Build from the pinned sources below and verify the binary locally. The CLI checks the script digest, records binary, reference and input hashes, and compares all 13 Java counters per lane before accepting the upstream output. Keep `report.bamqc`, `counts.tsv` and `summary.tsv` private. The seed is 1 and the insert histogram limit is 1,000, as in the release defaults. Allow enough memory for the reference and per-lane histograms. Set `--timeout-seconds` for each process if the default hour is insufficient.
+
+For either BAM command supply a complete BGZF BAM with an EOF block, paired reads, a single sample and matching RG tags on every record. Use simple sample and lane identifiers without whitespace. The selected main contigs default to chr1 through chr22. Pass `--chromosomes 1,2,3` or the appropriate comma-separated list for other naming conventions. The selection affects only the counters and histograms which the original restricts to these contigs.
+
+For **run**, provide coordinate-ordered reads and a plain FASTA with the same contig names, order and lengths as the BAM. Use A/C/G/T/N sequences, 8–1,000 base primary reads with complete qualities, balanced nonempty lanes, M alignments with optional internal I/D and terminal S/H, and * for unmapped reads. The [preflight checks](../../../src/main/java/org/jlinalg/cli/BamQcPreflight.java) reject unsupported spans and coverage window boundaries. Supply the integer AS tag for high-quality proper alignments (MAPQ ≥60, both mapped, passing QC, nonduplicate). Retain valid NM tags for mismatch histograms. The tool does not infer missing tags. Preflight checks cannot verify the actual assembly sequence from contig names and lengths. Confirm provenance before interpreting scores.
+
+### Read the decision before merging
+
+Inspect `WARNINGS.md`, `analysis-status.json`, `lanes.tsv` and the 42 checks per lane in `metrics.tsv`. **EXCLUDE** means at least one reported value lies outside an inclusive S24 range. **REVIEW** means a required value is missing and no available value failed. Resolve these missing measurements before merging. **PASS** requires every bounded value to be present and in range. Unbounded columns have no effect on the decision. The command never merges, edits or deletes reads.
+
+The three [upstream flag sets](https://github.com/DecodeGenetics/BamQC/blob/99e7fee4f9325f960c5df7d980d40149301f4ca3/bamqc_summary.py) appear separately. They can disagree with Table S24. For example, the program checks `adapter_8mers` while its cutoff is keyed by `adapter_8_mers`. It uses lowercase `i` for nonzero insertions. The paper assigns uppercase `I` to both this field and mean insert size. Read the metric rows for the cause of a flag. The Java decision applies the published table directly and preserves the upstream flags as supplied.
+
+* **NO_RESULT** indicates a header without lanes. Check the report selection.
+* **SKIP3** indicates a missing input, unavailable executable or unavailable SciPy. Restore the indicated files, install privately where allowed, or run either Java command with its own inputs. If the environment prohibits installation, skip the external analysis.
+* **FAIL2** indicates invalid input, an incompatible script, a process failure or conflicting output. Check the indicated condition and the original installation in private. Upstream stderr can include read identifiers and is discarded. Retry in a new directory. An existing destination is never overwritten.
+
+### Reproduce the BamQC checks
+
+On Linux with a C++ compiler, make, zlib development files, Git, Python 3.12 and SAMtools, use a private directory. Review the [upstream instructions](https://github.com/DecodeGenetics/BamQC/tree/v1.0.0) before installation. The repository supplies neither these runtimes nor study reads.
+
+```sh
+git clone https://github.com/DecodeGenetics/BamQC.git BamQC
+git -C BamQC checkout --detach 99e7fee4f9325f960c5df7d980d40149301f4ca3
+git clone https://github.com/seqan/seqan.git seqan
+git -C seqan checkout --detach af3f84e20f489c7caf89ffc729bf40e6e5dad9e0
+mkdir -p libraries/seqan-1.4.2
+ln -s ../../seqan/core/include libraries/seqan-1.4.2/include
+make -C BamQC -j1
+python3.12 -m venv env
+env/bin/python -m pip install numpy==1.26.4 scipy==1.13.1
+env/bin/python -I -B docs/literature/catalog-20261220/verify_bamqc.py \
+    --jar omicsmatic.jar --java /path/to/java --supplement 41586_2025_9272_MOESM1_ESM.docx --out table-check.json
+env/bin/python -I -B docs/literature/catalog-20261220/verify_bamqc_run.py \
+    --jar omicsmatic.jar --java /path/to/java --upstream BamQC --out run-check.json
+```
+
+The [table verifier](verify_bamqc.py) extracts thresholds directly from the linked supplement. The [runtime verifier](verify_bamqc_run.py) checks pinned files and compares the raw report, counters, summary fields and decisions on 5,000 synthetic pairs. Flag order within each upstream set can vary. These tests cover lane QC. The restricted UK Biobank files and population-scale merge remain outside this comparison.
 
 ## Reproduce the audit
 

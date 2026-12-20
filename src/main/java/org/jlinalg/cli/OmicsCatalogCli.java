@@ -147,6 +147,9 @@ final class OmicsCatalogCli {
             case "svimmer" -> "Use svimmer --input files.txt --chromosomes chr20 --out NEW for v0.1 site merging. "
                     + "Supply one VCF per line from the same assembly. Check type aliases and tied coordinates. "
                     + "Joint genotyping is separate. See docs/literature/catalog-20261220/README.md.";
+            case "bamqc" -> "Use bamqc counts for 13 lane counters or bamqc assess for the paper's Table S24 rules. "
+                    + "For full metrics use bamqc run with private BamQC v1.0.0, reference FASTA and Python with SciPy. "
+                    + "Review flagged or incomplete lanes before merging. See docs/literature/catalog-20261220/README.md.";
             case "bgzip", "tabix" -> "Run ukb-array-index --input sorted.vcf --out NEW for BGZF and TBI. "
                     + "Supply a plain sorted VCF of literal alleles. Keep the output pair together. "
                     + "This covers the R047 array step only. Skip CRAM and the separate 0.2.6 role. "

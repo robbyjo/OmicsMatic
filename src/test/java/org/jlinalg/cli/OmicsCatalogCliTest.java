@@ -44,6 +44,14 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @Test void bamqcCommandScope() throws IOException {
+        run(0,"--paper","R047","--id","bamqc","--edition","1.0.0");
+        assertTrue(read("tools.tsv").contains("bamqc assess"));
+        assertTrue(read("tools.tsv").contains("upstream-adapter-validated"));
+        assertTrue(read("observations.tsv").contains("Assessed each sequencing lane"));
+        assertEquals(0,totals().get("skip_labels"));
+    }
+
     // Aggregate counts and observation row numbers refer to this specific publication.
     private void december15(String... filters) throws IOException {
         var args = new ArrayList<>(List.of("--snapshot","20261215"));
