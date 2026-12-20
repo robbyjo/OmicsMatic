@@ -4,6 +4,14 @@
 
 **Original R046 fits remain skipped.** The [released analysis](https://github.com/Teichlab/PanGIAtlas/tree/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B) supplies the prior and printed scores. We could not locate the exact sampled expression matrix, full weights or 100 fitted tables. Check `WARNINGS.md` and `measurements.tsv` even when preparation succeeds.
 
+## Before using a solver result
+
+**FAIL2 means the run produced no usable tables.** Resolve contradictory signs for a directed pair in your source, keeping an audit of the decision. The direct run rejects self-links, repeated directed pairs and competing signs before it starts a solver. The reverse direction is a separate pair. Never choose a sign just because it occurs first.
+
+The Python helper checks CVXPY's reported solver and optimal status during each fit. Before releasing any tables, Java also checks the runtime package versions, the selected solver and all 100 ordered objective rows. For each seed the reported total must match `loss + 0.2 × edge + node + noise` within `1e-10 + 1e-12 × max(abs(total), abs(recomputed))`. The noise term can be negative. All 100 seeds must have fitted rows. A mismatch means you should check the pinned versions, solver selection and objective weights, then retry in a new directory. A successful run records `solver_and_objectives_verified` in the analysis metadata.
+
+These checks establish consistency of the returned data. The open-source comparison uses synthetic inputs and SciPy. License eligibility and the original study's Gurobi fits remain unverified.
+
 ## Prepare the R046 monocyte graph in Java
 
 Download the pinned [ppis.csv](https://raw.githubusercontent.com/Teichlab/PanGIAtlas/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B/data/ppis.csv). Verify SHA-256 `73e89d024034d8bab3ec7a6f58f6bc290c11f63d5b50d9122dcbe41e20abe16c`. The [study helper](https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B/scripts/utils.py) reads the CSV when present. A fresh OmniPath query can return different interactions.

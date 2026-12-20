@@ -62,7 +62,7 @@ final class CausalFitCli {
         Path scratch = Files.createDirectory(dir.resolve("private"));
         var pins = new ArrayList<Pin>();
         var measured = new HashSet<String>();
-        var edges = new HashSet<List<String>>();
+        var edges = new HashMap<List<String>,Integer>();
         var nodes = new HashSet<String>();
         for (String name : List.of("network","inputs","outputs","weights")) {
             Pin file = input(opts, name);
@@ -78,8 +78,14 @@ final class CausalFitCli {
                     if (graph) {
                         String a = node(field(row,"source")), b = node(field(row,"target"));
                         double mor = number(field(row,"mor"),"mor");
-                        if (Math.abs(mor) != 1 || a.equals(b) || !edges.add(List.of(a,b,Integer.toString((int)mor))))
+                        if (Math.abs(mor) != 1 || a.equals(b))
                             throw new IOException("Require unique non-self edges with mor +1 or -1");
+                        Integer previous = edges.putIfAbsent(List.of(a,b),(int)mor);
+                        if (previous != null) {
+                            if (previous != (int)mor)
+                                throw new IOException("Resolve conflicting signs for the same directed pair before fitting");
+                            throw new IOException("Require unique non-self edges with mor +1 or -1");
+                        }
                         nodes.add(a);
                         nodes.add(b);
                         out.write(a + "\t" + (int)mor + "\t" + b + "\n");
@@ -141,11 +147,12 @@ final class CausalFitCli {
             default -> throw new IOException("Fit failed. Check network, runtime, memory and selected solver");
         }
         for (Pin pin : pins) pin.check();
-        verify(scratch);
+        verify(scratch, solver);
         for (String f : List.of("fits.tsv","objectives.tsv","runtime.tsv"))
             Files.move(scratch.resolve(f), dir.resolve(f));
         FollowupSupport.removeTree(scratch);
         manifest.put("seeds",100);
+        manifest.put("solver_and_objectives_verified",true);
         if (!gurobi) warnings.add("SciPy HiGHS run. The R046 notebook used Gurobi with IntegralityFocus=1. "
                 + "Keep these results separate from licensed runs.");
     }
@@ -162,16 +169,48 @@ final class CausalFitCli {
         }
     }
 
-    static void verify(Path path) throws IOException {
-        int count = 0;
-        try (var in = open(path.resolve("objectives.tsv"),"seed","status","total","loss","edge","node","noise")) {
+    private static final Map<String,String> CORE_VERSIONS = Map.of(
+            "liana","1.0.4", "corneto","0.9.1a5", "cvxpy","1.3.1",
+            "numpy","1.24.4", "scipy","1.10.1", "pandas","2.0.3");
+    private static final String GUROBI_VERSION = "11.0.3";
+
+    private static void verifyRuntime(Path path, String solver) throws IOException {
+        var versions = new HashMap<String,String>();
+        try (var in = open(path.resolve("runtime.tsv"),"package","version")) {
             for (var row : in) {
-                if (!field(row,"seed").equals(Integer.toString(count++)) || !field(row,"status").equals("optimal"))
-                    throw new IOException("Incomplete optimal fits");
-                for (String key : List.of("total","loss","edge","node","noise")) number(field(row,key),key);
+                if (versions.putIfAbsent(field(row,"package"),field(row,"version")) != null)
+                    throw new IOException("Duplicate runtime package. Check runtime.tsv and the pinned environment");
+            }
+        }
+        String python = versions.remove("python");
+        var expected = new HashMap<>(CORE_VERSIONS);
+        if (solver.equals("gurobi")) expected.put("gurobipy",GUROBI_VERSION);
+        if (python == null || !python.matches("3\\.11\\.[0-9]+") || !expected.equals(versions))
+            throw new IOException("Runtime versions differ from the requested solver profile. Restore the pinned environment");
+    }
+
+    static void verify(Path path, String solver) throws IOException {
+        if (!Set.of("scipy","gurobi").contains(solver)) throw new IOException("Specify scipy or gurobi");
+        String requested = solver.toUpperCase(Locale.ROOT);
+        int count = 0;
+        try (var in = open(path.resolve("objectives.tsv"),"seed","status","solver","total","loss","edge","node","noise")) {
+            for (var row : in) {
+                if (!field(row,"seed").equals(Integer.toString(count)) || !field(row,"status").equals("optimal"))
+                    throw new IOException("Incomplete optimal fits. Check seed order and solver status");
+                if (!requested.equals(field(row,"solver")))
+                    throw new IOException("Unexpected solver at seed " + count + ". Check the selected solver");
+                double total = number(field(row,"total"),"total");
+                double calculated = number(field(row,"loss"),"loss") + 0.2 * number(field(row,"edge"),"edge")
+                        + number(field(row,"node"),"node") + number(field(row,"noise"),"noise");
+                double tolerance = 1e-10 + 1e-12 * Math.max(Math.abs(total),Math.abs(calculated));
+                if (!Double.isFinite(calculated) || Math.abs(total - calculated) > tolerance)
+                    throw new IOException("Inconsistent objective total at seed " + count
+                            + ". Check the pinned solver and edge penalty");
+                count++;
             }
         }
         if (count != 100) throw new IOException("Expected 100 objectives");
+        verifyRuntime(path, solver);
         var seen = new BitSet(100);
         try (var in = open(path.resolve("fits.tsv"),"source","target","source_type","target_type","seed",
                 "edge_type","edge_pred_val","source_pred_val","target_pred_val")) {
