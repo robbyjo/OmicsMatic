@@ -144,7 +144,9 @@ Hash checks establish recorded integrity, not authentic execution or biological
 validity. The prepared design does not establish ancestry/reference matching,
 adequate genomic blocks or a reproduced paper. Genetic correlation, liability
 conversion, stratified/overlap enrichment, LD-score generation and munging remain
-outside this Hsq command. Genetic correlation has a separate
+outside this Hsq command. Use [ldsc-tools liability](../literature/ldscliability/README.md)
+with --format estimates to convert the observed h2 and SE in estimates.tsv after
+checking the sample case fraction and population prevalence. Genetic correlation has a separate
 [native RG command](ldsc-genetic-correlation.md) with an explicit common-allele
 contract and correlation reportability. Unsupported `partitioned` and
 `ld-score` requests produce an explicit skip.

@@ -733,6 +733,13 @@ class OmicsCatalogCliTest {
         assertTrue(tools.contains("AddModuleScore"));
     }
 
+    @Test void ldscLiabilityIsDiscoverableForR022() throws IOException {
+        run(0,"--id","ldsc","--paper","R022");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("ldsc-tools liability --input TABLE --prevalence TRAITS"));
+        assertTrue(tools.contains("docs/literature/ldscliability/README.md"));
+    }
+
     @Test void ldscPreparationIsDiscoverableForP200() throws IOException {
         run(0,"--id","ldsc","--paper","P200");
         String tools = read("tools.tsv");

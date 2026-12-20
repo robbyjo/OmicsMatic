@@ -4,6 +4,8 @@
 
 [Search individual software releases](release-review.md) with `--release`. This review adds evidence for 149 uses in 88 papers. A release in a study software list can apply to only one analysis. Read the full version field and the [source anchors](release-review.tsv).
 
+[LDSC liability conversion](../ldscliability/README.md) rescales observed heritability, genetic covariance and their standard errors in Java. P035, P074, P088 and R022 report liability-scale estimates. Check both prevalence assumptions.
+
 [Native LDSC preprocessing](../ldsc-munge/README.md) prepares signed Z scores and optionally checks allele compatibility. P200 names the upstream operation. R036 supplies an independent chromosome 1 comparison.
 
 [Java PLINK clump reports](../plink-clump/README.md) cover index selection and secondary associations. The P076 paper uses p1 and p2 of 0.01 for the European comparison. Inspect the historical Windows differences before reusing tied leads.

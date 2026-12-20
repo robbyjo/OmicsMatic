@@ -31,12 +31,14 @@ public final class LdscToolsCli {
                     case "h2-original", "rg-original" -> LdscOriginal.OPTIONS;
                     case "effective-traits" -> LdscEffectiveTraits.OPTIONS;
                     case "wgs-ld-scores" -> LdscWgsScores.OPTIONS;
+                    case "liability" -> LdscLiabilityTables.OPTIONS;
                     case "h2-contrast" -> LdscStudyStatistics.CONTRAST;
                     case "intercept-adjust" -> LdscStudyStatistics.INTERCEPT;
                     default -> null;
                 };
                 if (options != null) {
                     if (Arrays.asList(args).contains("--help") || Arrays.asList(args).contains("-h")) {
+                        output.print(LdscLiabilityTables.HELP);
                         output.print(LdscStudyStatistics.HELP);
                         output.print(LdscEffectiveTraits.HELP);
                         output.print(LdscWgsScores.HELP);
@@ -50,6 +52,7 @@ public final class LdscToolsCli {
                             case "h2-original", "rg-original" -> LdscOriginal.run(operation, values, dir, manifest, warnings);
                             case "wgs-ld-scores" -> LdscWgsScores.run(values, dir, manifest, warnings);
                             case "effective-traits" -> LdscEffectiveTraits.run(values, dir, manifest, warnings);
+                            case "liability" -> LdscLiabilityTables.run(values, dir, manifest, warnings);
                             case "h2-contrast" -> LdscStudyStatistics.contrast(values, dir, manifest, warnings);
                             case "intercept-adjust" -> LdscStudyStatistics.intercept(values, dir, manifest, warnings);
                             default -> throw new IllegalStateException(operation);
@@ -59,6 +62,7 @@ public final class LdscToolsCli {
             }
             if(args.length>0&&args[0].equals("rg"))return LdscRgCli.run(Arrays.copyOfRange(args,1,args.length),output,error);
             if(args.length==0||args.length==1&&args[0].equals("--help")||args.length==2&&args[0].equals("h2")&&args[1].equals("--help")) {
+                output.print(LdscLiabilityTables.HELP);
                 output.print(LdscStudyStatistics.HELP);
                 output.print(LdscEffectiveTraits.HELP);
                 output.print(LdscWgsScores.HELP);
