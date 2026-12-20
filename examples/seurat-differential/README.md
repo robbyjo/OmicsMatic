@@ -1,5 +1,7 @@
 # Original Seurat marker analyses from typed requests
 
+**Current packaged command.** From the repository root run `java -jar build/cli/omicsmatic-0.4.1.jar signac-tools --workflow markers --request examples/seurat-differential/paired.json` after configuring the required R profile. Use `verify-paired.json` in place of `paired.json` to check the saved result with Java alone. [Wilcoxon verification](../../docs/literature/seurat-wilcoxon.md) recalculates raw and adjusted probabilities for groups that used all cells. Other comparisons receive structural checks only. Check `native_wilcoxon_rows` and all warnings. The development instructions below describe the original validation build.
+
 These four examples use **synthetic counts: 120 features and 36 cells**, with no biological interpretation. Java prepares sparse layers; the original guarded Seurat runtime performs Wilcoxon or logistic-regression tests. Native Java audits summaries, filtering, correction, ordering and transport.
 
 **Before running:** provide R 4.6.1 and the exact private packages listed in the [development guide](../../docs/literature/SEURAT_DIFFERENTIAL_DEVELOPMENT.md). Edit `rscript` and `r_libraries` in each analysis JSON to your permitted local paths. The supplied paths describe this validation workspace; they are not included with a fresh clone. Presto and limma must be absent from those libraries. Missing requirements produce **SKIP3: skip the dependent analysis**. No example installs software.
@@ -14,7 +16,7 @@ $seuratJar = 'build/literature-review/signac-runtime/differential-tools-developm
 & "$env:JAVA_HOME/bin/java.exe" -Xmx768m -cp $seuratJar org.jlinalg.cli.SeuratDifferentialCli --request examples/seurat-differential/verify-paired.json
 ```
 
-Remove `--offline` only when cached Java dependencies are missing and downloads are permitted. The separate development JAR leaves the canonical executable unchanged. This milestone has no main-command route; invoke the class shown above.
+Remove `--offline` only when cached Java dependencies are missing and downloads are permitted. The separate development JAR leaves the canonical executable unchanged. The original development build uses the class shown above. The current packaged command is listed at the top of this guide.
 
 | Request | Behavior |
 | --- | --- |
@@ -29,4 +31,4 @@ After every request, read `WARNINGS.md`, `analysis-status.json`, `diagnostics.js
 
 `markers.tsv` contains exact restored identities and source values. The `fold_change` column follows the selected source slot: a log fold change for counts/data, or an arithmetic mean difference for scale data. Source warnings and distinct NA/NaN/Inf kinds remain visible. Cell-level p values do not establish donor-level replication or biological validity.
 
-**VERIFY is a consistency audit.** It does not rerun statistical tests, independently replay seeded sampling, authenticate installed DLLs or detect every coordinated fabrication. Read the guide's demonstrated forgery limitation before interpreting it as evidence.
+**Verification limits.** The current Java command recalculates unsampled Wilcoxon probabilities. The development build recorded only structural checks. Neither version independently fits logistic regression, replays sampling, authenticates DLLs or establishes biological validity. Preserve the original warnings.

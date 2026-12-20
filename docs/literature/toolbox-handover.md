@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+[Java Seurat marker check](seurat-wilcoxon.md) covers 840 raw rows from eight saved synthetic examples. Run `signac-tools --workflow markers --request analysis/verify-request.json` outside the capture directory. Inspect `native_wilcoxon_rows` and failed comparisons separately. Only unsampled Wilcoxon groups qualify. The archived altered probability now fails verification.
+
 The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,283 uses across 3,888 paper–tool pairs and 1,022 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261220/README.md)
 
 The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohort-top-hits) implements single-cohort peak selection and records every variant decision. The [December 15 snapshot](catalog-20261215/README.md) retains P017 and the five labels unique to it. Use `omics-catalog search --snapshot 20261215 --paper P017 --out NEW`.

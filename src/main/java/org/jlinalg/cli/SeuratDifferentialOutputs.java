@@ -9,12 +9,13 @@ import org.jlinalg.sequence.SeuratMarkerSummary;
 import static org.jlinalg.cli.SeuratDifferentialContracts.*;
 import static org.jlinalg.cli.SeuratDifferentialInputs.*;
 
-/** Native preparation/summary/correction audit; source p values are not independently refitted. */
+/** Native preparation, selection, correction and unsampled Wilcoxon audit. */
 final class SeuratDifferentialOutputs {
     private SeuratDifferentialOutputs() { }
     static final String HEADER="contrast\tfeature\tp_value\tfold_change\tpct_1\tpct_2\tp_adj";
     record Row(String group,int feature,String p,String fc,String a,String b,String adjusted) { }
-    static List<String> publish(Path root,Map<String,Object> r,Prepared prepared,boolean compare)throws IOException {
+    record Audit(List<String> warnings, int checked) {}
+    static Audit publish(Path root,Map<String,Object> r,Prepared prepared,boolean compare,boolean legacy)throws IOException {
         Path worker=root.resolve("worker");var report=read(worker.resolve("worker-report.json"),64_000_000);
         if(!"completed-with-warnings".equals(report.get("status"))||!PROFILE.equals(report.get("profile"))||!r.get("test").equals(report.get("test"))||!r.get("mode").equals(report.get("mode"))||!"data".equals(report.get("matrix_filter_slot"))||!Boolean.FALSE.equals(report.get("installed_DLL_source_authentication"))||!Boolean.FALSE.equals(report.get("independent_native_statistical_replay")))throw new IOException("Incomplete/mismatched original marker worker report");
         var sourceProfile=read(root.resolve("source/reference/SOURCE-PROFILE.json"));var versions=object(report.get("versions"),"versions");if(!same(versions,object(sourceProfile.get("required_packages"),"required packages")))throw new IOException("Recorded runtime versions differ from the admitted profile");
@@ -45,7 +46,7 @@ final class SeuratDifferentialOutputs {
         if(((Number)report.get("source_returned_rows")).intValue()!=result.size())throw new IOException("Source result count differs");
         var layer=prepared.foldLayer(text(r,"fc_slot"));var matrix=layer.summaryMatrix();var options=new SeuratMarkerSummary.Options(SeuratMarkerSummary.Profile.V5_6_0,slot(text(r,"fc_slot")),normalization(text(r,"fc_normalization")),((Number)r.get("pseudocount")).doubleValue(),((Number)r.get("log_base")).doubleValue());
         var filters=new SeuratMarkerSummary.Filters(((Number)r.get("min_pct")).doubleValue(),r.get("min_diff_pct").equals("-Inf")?Double.NEGATIVE_INFINITY:((Number)r.get("min_diff_pct")).doubleValue(),((Number)r.get("logfc_threshold")).doubleValue(),Boolean.TRUE.equals(r.get("only_positive")));
-        List<String> warnings=new ArrayList<>();List<Row> reconstructed=new ArrayList<>();int summaryRows=0;
+        List<String> warnings=new ArrayList<>();List<Row> reconstructed=new ArrayList<>();int summaryRows=0, checked=0;
         try(var summaries=reader(worker.resolve("summaries.tsv"))) {
             if(!"contrast\tfeature\tfold_change\tpct_1\tpct_2".equals(line(summaries)))throw new IOException("Invalid source summary header");
             for(var g:prepared.groups()) {
@@ -58,7 +59,16 @@ final class SeuratDifferentialOutputs {
                 if(failures.containsKey(g.code())){if(!groupRaw.isEmpty()||result.stream().anyMatch(x->x.group.equals(g.code())))throw new IOException("Failed comparison has admitted marker rows");continue;}
                 var eligible=new HashSet<Integer>();for(var f:SeuratMarkerSummary.prefilter(nativeSummary,filters,SeuratMarkerSummary.Slot.DATA))if(!filters.onlyPositive()||f.foldChange()>0)eligible.add(f.originalIndex());
                 var expected=prepared.selected().stream().filter(eligible::contains).toList();var by=new HashMap<Integer,Row>();for(var row:groupRaw)if(by.put(row.feature,row)!=null)throw new IOException("Repeated marker feature within comparison");if(!by.keySet().equals(new HashSet<>(expected)))throw new IOException("Source marker population differs from native full-group filters/selection");
-                var tested=expected.stream().map(i->nativeSummary.features().get(i)).toList();double[] probabilities=new double[tested.size()];for(int i=0;i<tested.size();i++)probabilities[i]=probability(by.get(tested.get(i).originalIndex()).p);
+                var tested=expected.stream().map(i->nativeSummary.features().get(i)).toList();double[] probabilities=new double[tested.size()];
+                var replay = SeuratRankReplay.forGroup(r, prepared, g);
+                for (int i=0; i<tested.size(); i++) {
+                    var row = by.get(tested.get(i).originalIndex());
+                    probabilities[i] = probability(row.p);
+                    if (replay != null) {
+                        replay.verify(row.feature, probabilities[i], row.p, row.adjusted, prepared.counts().features().size());
+                        checked++;
+                    }
+                }
                 var finished=SeuratMarkerSummary.finish(nativeSummary,tested,probabilities,filters.onlyPositive());if(finished.size()!=groupRaw.size())throw new IOException("Post-test source population differs");
                 for(int i=0;i<finished.size();i++) {
                     var f=finished.get(i);var row=groupRaw.get(i);if(row.feature!=f.feature().originalIndex())throw new IOException("Source marker order differs from native p/detection ordering");
@@ -72,11 +82,19 @@ final class SeuratDifferentialOutputs {
         if(!reconstructed.equals(result))throw new IOException("Final original marker result differs from native per-group processing/raw-p return rule");
         for(Object warning:list(report.get("warnings"),"source warnings")){if(!(warning instanceof String s))throw new IOException("Malformed source warning");warnings.add("ORIGINAL_SEURAT_WARNING: "+s);}
         for(var e:failures.entrySet())warnings.add("SOURCE_COMPARISON_NOT_TESTED: "+groupsBy.get(e.getKey()).label()+": "+e.getValue()+". The source returned a partial comparison set; absence is not a negative result. Correct the named design/group cause and rerun into NEW paths.");
-        warnings.add("VERIFY_SCOPE: native preparation, fold summaries, selection, full-assay correction and ordering are audited. Source statistical p values and seeded sampling are not independently refitted/replayed in Java. Coordinated fabricated worker/published values with recomputed hashes can pass structural checks; hashes do not authenticate execution or biology.");
+        if (legacy) warnings.add("VERIFY_SCOPE: native preparation, fold summaries, selection, full-assay correction and ordering are audited. Source statistical p values and seeded sampling are not independently refitted/replayed in Java. Coordinated fabricated worker/published values with recomputed hashes can pass structural checks; hashes do not authenticate execution or biology.");
+        else {
+            warnings.add("NATIVE_WILCOXON_CHECK. Java recalculated " + checked + " of " + raw.size()
+                    + " raw marker rows. Only unsampled Wilcoxon groups qualify. LR and sampled groups receive structural checks only."
+                    + " Inspect diagnostics.json before interpreting results. Very small upper tails may lose precision or round to zero."
+                    + " A match does not authenticate the original execution or establish biological replication.");
+        }
         try(var out=new Lines(root.resolve("markers.tsv"),compare)){out.line(HEADER);for(var row:result)out.line(groupsBy.get(row.group).label()+"\t"+prepared.counts().features().get(row.feature)+"\t"+String.join("\t",row.p,row.fc,row.a,row.b,row.adjusted));}
-        var diagnostics=new LinkedHashMap<String,Object>();diagnostics.put("native_summary_rows_checked",summaryRows);diagnostics.put("raw_group_rows_checked",raw.size());diagnostics.put("published_rows",result.size());diagnostics.put("original_failed_comparisons",failures);diagnostics.put("complete_comparison_set",failures.isEmpty());diagnostics.put("native_statistical_p_value_replay",false);diagnostics.put("native_sampling_replay",false);diagnostics.put("source_guard_count",guards.size());diagnostics.put("warnings",warnings);
+        var diagnostics=new LinkedHashMap<String,Object>();diagnostics.put("native_summary_rows_checked",summaryRows);diagnostics.put("raw_group_rows_checked",raw.size());diagnostics.put("published_rows",result.size());diagnostics.put("original_failed_comparisons",failures);diagnostics.put("complete_comparison_set",failures.isEmpty());diagnostics.put("native_statistical_p_value_replay",!legacy && checked>0 && checked==raw.size());
+        if (!legacy) diagnostics.put("native_wilcoxon_rows",checked);
+        diagnostics.put("native_sampling_replay",false);diagnostics.put("source_guard_count",guards.size());diagnostics.put("warnings",warnings);
         if(compare){if(!same(diagnostics,read(root.resolve("diagnostics.json"),64_000_000)))throw new IOException("Native diagnostics differ");}else json(root.resolve("diagnostics.json"),diagnostics);
-        return List.copyOf(warnings);
+        return new Audit(List.copyOf(warnings),checked);
     }
     private static List<Row> rows(Path path,Prepared p,int limit)throws IOException {
         List<Row> result=new ArrayList<>();Set<String> groups=new HashSet<>();for(var g:p.groups())groups.add(g.code());
