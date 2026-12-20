@@ -279,6 +279,35 @@ public final class PlinkBedLdClumper {
             counts[a][b]++;
             observations++;
         }
+        return phaseRSquared(counts, observations, false);
+    }
+
+    /**
+     * Unphased haplotype LD for a pair of packed diploid BED rows.
+     * Supply strictly increasing, zero-based founder ordinals from the same FAM.
+     * Missing genotypes are excluded pairwise. Undefined LD returns NaN.
+     */
+    public static double packedFounderRSquared(byte[] first, byte[] second, int[] founders) {
+        if (first.length != second.length) throw new IllegalArgumentException("BED row lengths differ");
+        int prior = -1;
+        long observations = 0;
+        long[][] counts = new long[3][3];
+        for (int i : founders) {
+            if (i <= prior || (i >>> 2) >= first.length)
+                throw new IllegalArgumentException("Invalid founder ordinal or order");
+            prior = i;
+            int shift = 2 * (i & 3);
+            int a = (first[i >>> 2] >>> shift) & 3;
+            int b = (second[i >>> 2] >>> shift) & 3;
+            if (a == 1 || b == 1) continue;
+            // BED codes 00, 10, 11 encode 2, 1, 0 copies of allele one.
+            counts[a == 0 ? 2 : 3 - a][b == 0 ? 2 : 3 - b]++;
+            observations++;
+        }
+        return phaseRSquared(counts, observations, true);
+    }
+
+    private static double phaseRSquared(long[][] counts, long observations, boolean plinkReport) {
         if (observations == 0) return Double.NaN;
 
         double alleleA = 0.0;
@@ -314,6 +343,8 @@ public final class PlinkBedLdClumper {
         double denominator = pA * (1.0 - pA) * pB * (1.0 - pB);
         if (!(denominator > 0.0)) return Double.NaN;
         double disequilibrium = frequency[3] - pA * pB;
+        // PLINK 1.9 treats extremely small unscaled D as zero before testing r².
+        if (plinkReport && Math.abs(disequilibrium) < 0x1.0p-44) return 0.0;
         return Math.min(1.0, disequilibrium * disequilibrium / denominator);
     }
 

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+**PLINK 1.90b6.21 on Windows can disagree on tied leads and fail on multiple reports.** [Java PLINK clumping](plink-clump/README.md) matches the two 2026 releases on the tested cases and all three builds on the BridgePRS example panels. Check missing-index.tsv and the panel ancestry. To assess the actual study version, supply --compare-plink with the genetics executable and check differences.tsv. If an original comparison fails, resolve the error before claiming version agreement.
+
 [Native Seurat sums, averages and dot plots](seurat-groups/README.md) accept one supplied matrix. **Verify the count layer for P187.** The dXbg comparison preserves fractional values for all observed donor groups. P200 still needs the original cell annotations and display settings to reproduce Figure 4. Read WARNINGS.md and check cell labels and group order before interpretation.
 
 **Skipped analyses.** MaxDIA in P014 depends on the unavailable licensed MaxQuant installation. P040 CyTOF 7.1 and R046 NIS-Elements describe instrument acquisition, which requires the relevant hardware and software. A downstream image analysis cannot verify acquisition. Keep LoupeR pending until the user supplies a licensed installation and eligible 10x inputs.

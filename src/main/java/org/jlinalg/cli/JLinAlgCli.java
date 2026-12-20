@@ -1674,6 +1674,8 @@ public final class JLinAlgCli {
             return PgeDlpfcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("heca-fgwas"))
             return HecaFgwasCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("plink-clump"))
+            return PlinkClumpCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("plink-meta"))
             return PlinkMetaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("seurat-module"))
@@ -2692,6 +2694,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar pandas-tables --help
               java -jar omicsmatic-<version>.jar pge-dlpfc --help
               java -jar omicsmatic-<version>.jar heca-fgwas --help
+              java -jar omicsmatic-<version>.jar plink-clump --help
               java -jar omicsmatic-<version>.jar plink-meta --help
               java -jar omicsmatic-<version>.jar seurat-module --help
               java -jar omicsmatic-<version>.jar seurat-groups --help

@@ -358,6 +358,9 @@ final class OmicsCatalogCli {
                     + "their own prerequisites. Skip unavailable runtime analyses.";
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. "
+                    + "Use plink-clump --bfile PANEL --input GWAS --out NEW for PLINK 1.9 autosomal clump reports. "
+                    + "For P076 add --p1 0.01 --p2 0.01 --kb 1000 --r2 0.01 with matched European LD. "
+                    + "Check missing-index.tsv and the panel ancestry. See docs/literature/plink-clump/README.md. "
                     + "For P072 use plink-meta --manifest STUDIES.tsv --profile 1.90b6.21 --out NEW "
                     + "for fixed and random effects. Check ID-only matches in issues.tsv. See docs/literature/plink-meta/README.md. For tasks requiring original PLINK, "
                     + "install only where permitted and skip those tasks when the runtime is unavailable.";

@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Java PLINK clump reports](../plink-clump/README.md) cover index selection and secondary associations. The P076 paper uses p1 and p2 of 0.01 for the European comparison. Inspect the historical Windows differences before reusing tied leads.
+
 [Seurat group summaries](../seurat-groups/README.md) add native Java counts, averages and dot plots. P187 uses the available dXbg layer. The P200 check groups by stage only. The Seurat label retains its primary adapter status.
 
 [Seurat module scoring](../seurat-module/README.md) now computes AddModuleScore in Java for a normalized layer. Inspect feature coverage before comparing signatures, especially the P167 gene lists in supplementary sheets 8 and 11.

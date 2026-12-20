@@ -637,6 +637,14 @@ class OmicsCatalogCliTest {
         assertTrue(tools.contains("AddModuleScore"));
     }
 
+    @Test void plinkClumpReportsAreDiscoverableForP076() throws IOException {
+        run(0,"--id","plink","--paper","P076");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("plink-clump --bfile PANEL --input GWAS --out NEW"));
+        assertTrue(tools.contains("--p1 0.01 --p2 0.01 --kb 1000 --r2 0.01"));
+        assertTrue(tools.contains("missing-index.tsv"));
+    }
+
     @Test void plinkMetaAnalysisIsDiscoverableForP072() throws IOException {
         run(0,"--id","plink","--paper","P072");
         String tools = read("tools.tsv");
