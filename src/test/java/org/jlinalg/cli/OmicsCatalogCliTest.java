@@ -53,6 +53,14 @@ class OmicsCatalogCliTest {
             assertTrue(read("tools.tsv").contains(term));
     }
 
+    @Test void singlemStudy() throws IOException {
+        run(0,"--id","singlem","--paper","P054");
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,totals().get("observations"));
+        for (String term : List.of("singlem appraise","singlem recovery","singlem known","0.18.0","WARNINGS.md"))
+            assertTrue(read("tools.tsv").contains(term));
+    }
+
     @Test void binchickenProfile() throws IOException {
         run(0,"--id","bin-chicken","--paper","P054","--edition","0.9.6");
         assertEquals(0,totals().get("skip_labels"));

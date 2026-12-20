@@ -1602,6 +1602,8 @@ public final class JLinAlgCli {
             return CellOracleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sylph"))
             return SylphCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("singlem"))
+            return SinglemCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("binchicken"))
             return BinchickenCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("coverm"))
@@ -2573,6 +2575,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar duplexpipe --help
               java -jar omicsmatic-<version>.jar celloracle --help
               java -jar omicsmatic-<version>.jar sylph --help
+              java -jar omicsmatic-<version>.jar singlem --help
               java -jar omicsmatic-<version>.jar binchicken --help
               java -jar omicsmatic-<version>.jar coverm --help
               java -jar omicsmatic-<version>.jar checkm2 --help
