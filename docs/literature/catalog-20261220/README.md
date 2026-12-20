@@ -9,11 +9,11 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,019 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 396 with tested upstream adapters. All 882 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 20 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 487 labels with tested native Java operations and 396 with tested upstream adapters. All 883 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 19 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
-A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. Keep ART Illumina, Jellyfish, T1K and Immuannot execution pending. See [vt preparation](#prepare-human-vcfs-with-vt) for the new operation. The additional records follow R047 in the table so earlier row numbers are stable.
+A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. Keep ART Illumina, T1K and Immuannot execution pending. See [native reference counting](#count-human-reference-k-mers-with-jellyfish) for the Jellyfish and Locityper comparison. See [vt preparation](#prepare-human-vcfs-with-vt) for the new operation. The additional records follow R047 in the table so earlier row numbers are stable.
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
@@ -682,6 +682,37 @@ python3 verify_dipcall.py --java java --jar "$JAR" --kit dipcall.kit --out new-c
 ```
 
 The default control is synthetic. To repeat the public reference check, add `--reference chr22-control.fa` with one FASTA record named `chr22` for GRCh38 chr22 positions 30,000,001 through 30,200,000 inclusive. Control variants are synthetic. Their positions are relative to that slice.
+
+## Count human reference k-mers with Jellyfish
+
+**Match the assembly and check the filter before interpreting zeros.** The [P247 Methods](https://www.nature.com/articles/s41588-025-02362-4) describe comparing canonical 25-mer counts across the genome and the locus. They identify Jellyfish 2.2.10 and Locityper 0.18.0. The paper leaves some counting options unspecified. The example follows the [Locityper reference guide](https://locityper.vercel.app/target), which drops singletons and uses two-byte counters. These operations run in Java without installing either upstream program.
+
+```sh
+java -jar "$JAR" jellyfish count --reference genome.fa --k 25 --lower-count 2 --out-counter-len 2 --memory-mib 128 --out counts --no-log --no-config
+java -jar "$JAR" jellyfish verify --database counts/counts.jf --out checked --no-log --no-config
+java -jar "$JAR" jellyfish query --database counts/counts.jf --input alleles.fa --out queried --no-log --no-config
+java -jar "$JAR" jellyfish locus --database counts/counts.jf --locus target.fa --haplotypes alleles.fa --out projected --no-log --no-config
+```
+
+Use a new output folder for each run. Supply plain or gzip FASTA, ASCII bases, unique first-token identifiers and LF line endings. Counting combines reverse complements, breaks at ambiguous bases and never crosses sequence records. A carriage return in a sequence line interrupts count and query windows as in the tested Linux executable. Normalize wrapped CRLF input to LF on a separate copy if continuity is intended. Use one assembly as the reference. Keep private inputs and results off public repositories.
+
+* **Count** accepts k from 1 through 31, a positive lower threshold and one to four counter bytes. Defaults are 25, 1 and 4. The sort buffer accepts 1 to 1,024 MiB. Allow extra heap and disk for sorted temporary runs and merging. Inspect `stats.tsv` for total occurrences, distinct words, singletons, peak count, stored words and clipping. Increase counter width to preserve large counts. Use a threshold of 1 if singletons matter.
+* **Verify and query** accept canonical [Jellyfish binary/sorted databases](https://github.com/gmarcais/Jellyfish/blob/v2.2.10/include/jellyfish/binary_dumper.hpp) in the supported size range. Verify scans records and checks ordering. Also compare the file SHA-256 with the original producer manifest. A file shortened by a whole record can still pass structural checks. In `query.tsv`, `start0` is zero-based and `raw_count` is the stored count. Zero includes both absent and filtered words. Keep the filter metadata with the database.
+* **Locus** requires odd k and one matching reference interval in `target.fa`. Omit `--haplotypes` for a reference-only table. Give unambiguous haplotypes in the original panel order to produce `kmers.bin.lz4` alongside `locus.tsv`. Add `--compare original/kmers.bin.lz4` to require equality after decompression. This panel component alone cannot genotype a sample.
+* **Interpretation** follows the [0.18.0 count code](https://github.com/tprodanov/locityper/blob/a052a50c63d504f8e92dfc0cc5214b51d71a4b87/src/seq/counts.rs#L169-L224) and [reference masking](https://github.com/tprodanov/locityper/blob/a052a50c63d504f8e92dfc0cc5214b51d71a4b87/src/command/add.rs#L603-L628). Unmasked counts have a floor of one. The cap is 255 for one-byte databases and 65,535 otherwise. The cap is preserved as a sentinel. Off-target counts subtract local occurrences with a floor of zero. Affected reference windows are masked after ambiguity substitution. Check reference mismatch warnings before using the result.
+
+**Read `WARNINGS.md`, `analysis-status.json` and `manifest.yaml` before using outputs.** SKIP3 indicates a missing or unreadable input. Supply the indicated file. If preflight cannot read a query file or create the destination, check the console for FAIL2 and correct permissions. In this case there may be no report folder. FAIL2 requires correcting the data, options, storage or destination and retrying in a fresh directory. NO_RESULT means no qualifying words or windows. Check masking, length and thresholds before proceeding. An empty count produces no database.
+
+### Reproduce the comparison
+
+The [independent verifier](verify_jellyfish.py) requires Linux with Python 3.11+, Java, GNU sort, samtools and the original [Jellyfish 2.2.10](https://github.com/gmarcais/Jellyfish/releases/tag/v2.2.10) and [Locityper 0.18.0](https://github.com/tprodanov/locityper/tree/a052a50c63d504f8e92dfc0cc5214b51d71a4b87) executables on PATH. Skip this comparison if installation is unavailable. Set a private writable TMPDIR and run from this directory without Python optimization.
+
+```sh
+python3 -I -B verify_jellyfish.py --jar "$JAR" --out synthetic.json
+python3 -I -B verify_jellyfish.py --jar "$JAR" --reference hg38.chr21.fa --out chr21.json
+```
+
+The first run exercises filtered, unfiltered and saturated counts and failure handling. The second requires the pinned [Illumina hap.py chromosome 21 FASTA](https://github.com/Illumina/hap.py/tree/84011695b2ff2406c16a335106db6831fb67fdfe/example/happy). The verifier checks the input digest, every stored key and count, raw queries and both decoded Locityper panel comparisons. The public control uses chromosome 21 alone and two constructed haplotypes. Genome-wide counts and the authors’ cohort remain untested.
 
 ## Prepare human VCFs with vt
 

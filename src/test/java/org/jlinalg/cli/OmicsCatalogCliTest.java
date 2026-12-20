@@ -114,8 +114,19 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains("vt uniq"));
         assertEquals(23,totals().get("observations"));
         assertEquals(16,totals().get("labels"));
-        assertEquals(4,totals().get("skip_labels"));
+        assertEquals(3,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("vt-prepare --vt PATH"));
+    }
+
+    @Test void jellyfishReferenceCountsHaveTheirOwnNativeOperation() throws IOException {
+        run(0,"--paper","P247","--id","jellyfish","--edition","2.2.10");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String table=read("tools.tsv");
+        assertTrue(table.contains("native-subset-validated"));
+        assertTrue(table.contains("jellyfish count --reference"));
+        assertTrue(table.contains("jellyfish locus"));
+        assertTrue(table.contains("off-target"));
     }
 
     @Test void vtPreparationHasTwoDocumentedUses() throws IOException {

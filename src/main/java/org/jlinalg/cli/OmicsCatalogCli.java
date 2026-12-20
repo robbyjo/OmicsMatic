@@ -183,7 +183,10 @@ final class OmicsCatalogCli {
                     + "P247 names vt 0.57721 for decomposition and normalization. The workflow also runs vt uniq. "
                     + "Leave 1KGP undecomposed. Inspect duplicate losses and warnings before rtg-eval.";
             case "t1k" -> "Skip T1K HLA and KIR genotyping pending a validated 1.0.5 runtime and matching allele references.";
-            case "jellyfish" -> "Skip the P247 genome count step pending validation of Jellyfish 2.2.10 canonical 25-mer counting.";
+            case "jellyfish" -> "Native Jellyfish 2.2.10 reference operations. Use jellyfish count --reference genome.fa "
+                    + "--k 25 --lower-count 2 --out-counter-len 2 --out NEW for the Locityper guide settings. "
+                    + "Use jellyfish query for raw stored counts or jellyfish locus for Locityper 0.18.0 off-target counts. "
+                    + "The paper does not specify all counter settings. Verify the reference and panel order.";
             case "immuannot" -> "Skip Immuannot ground-truth annotation until revision e8da19c and matching HLA and KIR databases are verified.";
             case "art-illumina" -> "Skip ART Illumina read simulation until version 2.5.8 has been validated.";
             case "dipcall" -> "Use dipcall --kit DIR --reference ref.fa --paternal pat.fa --maternal mat.fa --out NEW "
