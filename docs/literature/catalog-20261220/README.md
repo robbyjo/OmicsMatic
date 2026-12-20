@@ -525,6 +525,56 @@ The [independent verifier](verify_p042_somatic_qc.py) uses synthetic evidence an
 python3 verify_p042_somatic_qc.py --java java --jar /path/to/omicsmatic.jar --out p042-check.json
 ```
 
+## Calculate R006 exome mutation burden
+
+The [AML study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11549055/) divides the number of somatic variants passing MuTect2 filters by the captured and sequenced exome size in megabases. See [supplementary methods, PDF page 11](https://pmc-oa-opendata.s3.amazonaws.com/PMC11549055.1/41588_2024_1929_MOESM1_ESM.pdf#page=11). This Java calculation starts with the filtered VCF. It does not run Churchill or apply additional curation. The separate [SNV screen](../clone-tracking.md) applies other criteria and would change the numerator.
+
+**Supply one tumour or matched pair per VCF.** Use the full filtered small-variant VCF for that analysis and its measured captured and sequenced size. A pooled call set can mix different tumours. The command counts sites or alleles at file level without inspecting genotypes. It cannot separate samples. Keep source files, manifests and outputs private.
+
+```sh
+java -jar omicsmatic.jar exome-tmb --input filtered.vcf.gz --targets measured.bed --unit record --out by-record --no-log --no-config
+java -jar omicsmatic.jar exome-tmb --input filtered.vcf.gz --targets measured.bed --unit allele --out by-allele --no-log --no-config
+```
+
+Replace `--targets measured.bed` with `--bases N` if the measured size in bases is known. Give exactly one denominator. Confirm the assembly, sample and sequenced footprint before use. A nominal kit size can give a different result. BED input uses zero-based, half-open coordinates with at least three tab-separated fields. Overlapping, duplicate and adjacent intervals count only once. Chromosome names must match literally. VCF and BED inputs accept plain UTF-8 or gzip.
+
+**Choose the counting unit explicitly.** R006 does not specify how multiallelic records were counted.
+
+- `record` counts each record marked PASS once. This matches the project’s MuTect2 record summary.
+- `allele` counts each passing alternate allele on a PASS record. For multiallelic sites it needs the pipe-separated `AS_FilterStatus` entries in ALT order. [GATK 4.7 uses SITE](https://github.com/broadinstitute/gatk/blob/4.7.0.0/src/main/java/org/broadinstitute/hellbender/tools/walkers/mutect/filtering/Mutect2FilteringEngine.java#L211-L226) for an allele that survived allele-level filtering. The reader also accepts an explicit PASS. A failing site contributes zero even when an allele says SITE. For a biallelic PASS without an allele-specific field the single ALT counts once.
+
+Use VCF 4.x, one block per contig in coordinate order, with literal DNA alleles. A dot in FILTER means unassessed. Finish filtering upstream. Duplicate alleles at a position, symbolic alleles and inconsistent filter arrays require review. The command does not normalize variants. Review equivalent representations in advance.
+
+**Read WARNINGS.md and analysis-status.json before using results.** The summary reports both counts when available. It divides the selected count by the measured size in Mb, rounding to 12 decimal places with half ties up. For example, four passing records containing six passing alleles over two million measured bases give 2 or 3 variants per Mb. Use `records.tsv` to check each contribution.
+
+- **CHECK TARGETS** means a PASS position is outside the BED. The BED determines the denominator only. Check coordinates and scope before comparing results. Off-target counts use the one-based POS anchor, including for indels. They are NA with `--bases`.
+- **UNRESOLVED** means a multiallelic PASS lacks allele-level evidence. Record counting still works with an NA allele total. Restore per-allele evidence before requesting allele counting.
+- **SKIP3** requires readable inputs. **FAIL2** requires correcting data or options and using a fresh result directory. Failed analyses retain no partial tables.
+- **NO_RESULT** indicates a header without records and gives no rate. When all supplied records failed the filters, the rate is zero. Verify the upstream run in either case.
+
+### Reproduce the control comparisons
+
+Run [the offline verifier](verify_exome_tmb.py) in this directory from a complete checkout, using Python 3.11 or newer. It checks the project’s original GATK mitochondrial VCF as a parsing control, a synthetic 4,096-record VCF, overlapping intervals, simultaneous filters, missing evidence and invalid inputs.
+
+```sh
+python3 verify_exome_tmb.py --java java --jar /path/to/omicsmatic.jar --out new-check.json
+```
+
+For a second check, download [NA12878.vcf and its .stats file](https://github.com/broadinstitute/gatk/tree/0cde69eed30339f5978cbb1ac6e5cf3662f9e1f8/src/test/resources/org/broadinstitute/hellbender/tools/mutect/filtering) and use the GRCh37 assembly for this fixture. The study used GRCh38. Set `GATK_JAR` to the unmodified local JAR from [GATK 4.7.0.0](https://github.com/broadinstitute/gatk/releases/tag/4.7.0.0). If it is unavailable or installation is prohibited, skip this upstream comparison. The measurement command itself only needs Java and supplied data.
+
+```sh
+set -eu
+umask 077
+ref=gs://gcp-public-data--broad-references/hg19/v0/Homo_sapiens_assembly19
+gcloud storage cp "$ref.fasta#1575676516091053" ./Homo_sapiens_assembly19.fasta
+gcloud storage cp "$ref.fasta.fai#1575676515993281" ./Homo_sapiens_assembly19.fasta.fai
+gcloud storage cp "$ref.dict#1575676515936444" ./Homo_sapiens_assembly19.dict
+java -Xmx2g -jar "$GATK_JAR" FilterMutectCalls -R Homo_sapiens_assembly19.fasta -V NA12878.vcf --stats NA12878.vcf.stats -O filtered.vcf
+python3 verify_exome_tmb_paired.py --java java --jar /path/to/omicsmatic.jar --unfiltered NA12878.vcf --filtered filtered.vcf --out paired-check.json
+```
+
+The [paired verifier](verify_exome_tmb_paired.py) compares every site against the original input and every decision against the filtered output. The paired control retained 29 of 2,337 records in this GATK run. All 29 were biallelic. A synthetic one-megabase denominator isolates count arithmetic. No participant-level burden or original cohort result was validated.
+
 ## Reproduce the audit
 
 [review.json](review.json) pins the four PMC files for R047, section and paragraph locators, hashes, paper metadata and extra version citations. Article paragraph numbers refer to one-based paragraph order within the JATS body or back matter. Word ordinals include all paragraphs in document order, including table cells and empty paragraphs. Reporting summary pages were checked visually. The script confirms the PDF hashes and the selected XML and Word paragraph hashes. Review interpretation and visual transcriptions against the cited pages.

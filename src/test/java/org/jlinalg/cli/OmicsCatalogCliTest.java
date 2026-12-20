@@ -78,6 +78,19 @@ class OmicsCatalogCliTest {
         assertEquals(1,totals().get("skip_labels"));
     }
 
+    @Test void r006BurdenIsSeparateFromChurchill() throws IOException {
+        run(0,"--paper","R006","--id","review-churchill");
+        assertTrue(read("tools.tsv").contains("Skip Churchill execution"));
+        assertTrue(read("tools.tsv").contains("exome-tmb"));
+        assertEquals(1,totals().get("skip_labels"));
+    }
+
+    @Test void mutect2PointsToBurden() throws IOException {
+        run(0,"--paper","R006","--id","mutect2");
+        assertTrue(read("tools.tsv").contains("exome-tmb --input"));
+        assertEquals(0,totals().get("skip_labels"));
+    }
+
     @Test void sevenBridgesHostedSkip() throws IOException {
         run(0,"--paper","R047","--id","seven-bridges-rheo");
         String s=read("tools.tsv");

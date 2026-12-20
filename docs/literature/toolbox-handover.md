@@ -26,6 +26,8 @@ The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohor
 
 **CancerVision remains skipped.** The [P042 Java audit](catalog-20261220/README.md#review-p042-somatic-evidence-per-caller) checks supplied measurements for each caller separately. Verify the reported tumour VAF upper limit of 0.05 and supply missing evidence before interpreting the decisions.
 
+**Churchill execution remains pending.** [R006 exome burden](catalog-20261220/README.md#calculate-r006-exome-mutation-burden) uses the filtered MuTect2 VCF and measured exome size. Confirm the unit and check outside-BED warnings. The tumour mutation burden calculation is separate from subsequent somatic SNV review.
+
 ## Check the exit status before using results
 
 | Terminal status | What to do |

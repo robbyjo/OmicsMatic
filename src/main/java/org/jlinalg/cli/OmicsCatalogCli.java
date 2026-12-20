@@ -166,6 +166,10 @@ final class OmicsCatalogCli {
             case "cancervision" -> "Skip CancerVision execution. For local P042 threshold review only, "
                     + "use p042-somatic-qc --input evidence.tsv --out NEW. Check the reported tumor VAF <= 0.05. "
                     + "Supply the mapping quality and panel frequency. Keep caller evidence separate.";
+            case "review-churchill" -> "Skip Churchill execution. Its original study configuration is unavailable. "
+                    + "Use exome-tmb for the separate R006 burden calculation and clone-tracking screen for supplied SNV evidence.";
+            case "mutect2" -> "Use mutect2-tools for original calling and filtering with an eligible GATK installation. "
+                    + "For R006 use exome-tmb --input filtered.vcf with --unit record or allele and measured exome size.";
             case "seven-bridges", "seven-bridges-rheo", "sevenbridges-python" ->
                     "Skip hosted execution. No validated platform, RHEO or Python automation is available here. "
                     + "Use seven-bridges-qc --input metrics.tsv --out NEW for the local R047 main-phase QC rules only. "
