@@ -16,7 +16,12 @@ public final class HumanPsmCli {
               Supply both original P032 designs and their 12 interact-lu*.pep.xml reports (plain or gzipped).
               P is an inclusive threshold from 0 through 1. Default 0.
               Compare primary, unique and inclusive assignments with optional published triplets.
-            WARNING. Search skipped. No MaxQuant or MSFragger execution, FDR estimates or LFQ.
+            human-psm qvalue --reports DIR --design SDRF --check-design SDRF --out NEW
+              --score probability|hyperscore|expect --scope pooled|run
+              --correction none|plus-one --max-q Q [--published COUNTS.tsv]
+              Estimate PSM q-values within observed reports. Q is inclusive from 0 through 1.
+              Review curve.tsv and pools.tsv. One-sided populations have no q-values.
+            WARNING. Search skipped. No MaxQuant, MSFragger, protein FDR, interaction scoring or LFQ.
             SKIP3. Restore missing inputs or skip. FAIL2. Check data, options and destination.
             NO_RESULT. No retained spectra. See WARNINGS.md and docs/literature/human-psm.md.
             """;
@@ -32,24 +37,35 @@ public final class HumanPsmCli {
         int[] exit={0};
         try {
             String mode=args[0];
-            if (!mode.equals("count")) throw new IllegalArgumentException("Choose count");
+            boolean estimate=mode.equals("qvalue");
+            if (!estimate && !mode.equals("count")) throw new IllegalArgumentException("Choose count or qvalue");
             var options=options(Arrays.copyOfRange(args,1,args.length),
-                    Set.of("reports","design","check-design","published","min-probability","out"));
+                    estimate ? Set.of("reports","design","check-design","published","score","scope","correction","max-q","out")
+                             : Set.of("reports","design","check-design","published","min-probability","out"));
             var inputs=List.of("design","check-design","published");
             for (String key:List.of("reports","design","check-design","out")) required(options,key);
-            String threshold=options.getOrDefault("min-probability","0");
+            String threshold=estimate ? required(options,"max-q") : options.getOrDefault("min-probability","0");
+            String invalid=estimate ? "Supply --max-q from 0 through 1" : "Supply a probability from 0 through 1";
             if (!threshold.matches("(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][+-]?[0-9]+)?"))
-                throw new IllegalArgumentException("Supply a probability from 0 through 1");
+                throw new IllegalArgumentException(invalid);
             double cutoff=Double.parseDouble(threshold);
-            if (!Double.isFinite(cutoff) || cutoff>1)
-                throw new IllegalArgumentException("Supply a probability from 0 through 1");
+            if (!Double.isFinite(cutoff) || cutoff>1 || new java.math.BigDecimal(threshold).compareTo(java.math.BigDecimal.ONE)>0
+                    || (cutoff==0 && new java.math.BigDecimal(threshold).signum()!=0))
+                throw new IllegalArgumentException(invalid);
+            var profile=estimate ? new HumanPsmQvalue(options,cutoff) : null;
             transaction(options,"human-psm "+mode,(root,manifest)->{
                 manifest.put("options",options);
-                manifest.put("min_probability",cutoff);
+                manifest.put(estimate?"max_q":"min_probability",cutoff);
                 warnings.add("WARNING. Search skipped. No MaxQuant or MSFragger execution. "
                         +"P032 reports MaxQuant, while the deposited interact files carry MSFragger metadata. "
                         +"Check provenance.tsv before interpreting the counts.");
-                warnings.add("WARNING. The peptideprophet_result cutoff is a sensitivity check only. "
+                if (estimate) {
+                    warnings.add("WARNING. Conditional PSM estimates for observed reports only. Check the complete "+
+                            "competition, score calibration, prefiltering and equal target/decoy search space before use. "+
+                            "No peptide, protein or interaction FDR is inferred. Do not substitute these values for SAINTexpress BFDR.");
+                    warnings.add("Both score directions include exact ties. Inspect curve.tsv and pools.tsv. "+
+                            "Uncapped ratios above one are possible. See docs/literature/human-psm-qvalue.md.");
+                } else warnings.add("WARNING. The peptideprophet_result cutoff is a sensitivity check only. "
                         +"Check analysis summaries for Percolator. No FDR, interaction scores or LFQ estimated.");
                 var stage=Files.createDirectory(root.resolve("run"));
                 String status;
@@ -74,7 +90,7 @@ public final class HumanPsmCli {
                         files.put(run,path);
                         hashes.put(run,FollowupSupport.hash(path));
                     }
-                    var metrics=HumanPsmCounts.run(files,layout,stage,cutoff,warnings);
+                    var metrics=HumanPsmCounts.run(files,layout,stage,cutoff,profile,warnings);
                     manifest.put("totals",metrics);
                     try (var writer=Files.newBufferedWriter(stage.resolve("summary.tsv"))) {
                         writer.write("metric\tvalue\n");
@@ -84,7 +100,9 @@ public final class HumanPsmCli {
                         if (!hashes.get(name).equals(FollowupSupport.hash(files.get(name))))
                             throw new IOException("Input changed while reading --"+name);
                     status=metrics.get("output_rows")==0?"NO_RESULT":"completed";
-                    if (metrics.get("output_rows")==0) warnings.add(0,"NO_RESULT. No retained spectra. Check the reports and probability threshold.");
+                    if (metrics.get("output_rows")==0) warnings.add(0,estimate ?
+                            "NO_RESULT. No accepted targets. Inspect the score, decoy counts, pools and q-value threshold." :
+                            "NO_RESULT. No retained spectra. Check the reports and probability threshold.");
                 } catch (IOException | IllegalArgumentException | ArithmeticException ex) {
                     boolean skip=ex instanceof NoSuchFileException || ex instanceof AccessDeniedException;
                     exit[0]=skip?3:2;

@@ -1,5 +1,7 @@
 # Human spectral counts for P032
 
+**Check which error rate you need.** [P032 spectrum-level q-values](human-psm-qvalue.md) concern existing interact reports only. Keep them separate from the SAINTexpress interaction BFDR and the paper’s original MaxQuant search.
+
 **Licensed searches were skipped.** This Java command counts existing peptide-spectrum matches in 12 human immunoprecipitation reports and compares them with published MED12 and IgG spectral counts. It does not read raw spectra, identify peptides, estimate false discovery rates or infer label-free intensities. No licensed executable is needed for the count comparison.
 
 **Check provenance before using the results.** The [Nature paper](https://doi.org/10.1038/s41586-024-08314-y) describes MaxQuant 2.4.7 and SAINTexpress 3.6.1 with IgG controls. The [PRIDE PXD056255](https://www.ebi.ac.uk/pride/archive/projects/PXD056255) interact reports identify the search engine as `X! Tandem` and the version as `MSFragger-3.8`. They list Percolator in the analysis summaries and store a probability under `peptideprophet_result`. The field name alone cannot establish which algorithm calculated or calibrated that value. Use the thresholds below only to assess sensitivity. Reproducing the original searches requires an eligible installation, raw files, database and study settings. See the [P032 analysis limits](msstats/P032.md).

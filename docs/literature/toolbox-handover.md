@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+**Check which error rate you need.** [P032 spectrum-level q-values](human-psm-qvalue.md) concern existing interact reports only. Keep them separate from the SAINTexpress interaction BFDR and the paper’s original MaxQuant search.
+
 **Check the iBAQ charge setting and zero counts.** The [Java measurement workflow](ibaq/evidence.md) reads paired settings, checks raw-file assignments and preserves undefined values. Five human exports supplied 51,635 numeric comparisons. P230 still lacks original linked features.
 
 **Check MaxQuant settings and sample assignments before combining intensities.** [Native design and export checks](maxquant-workflows.md) cover the P144 deposit and independent DDA and MaxDIA controls. Licensed search validation is pending.

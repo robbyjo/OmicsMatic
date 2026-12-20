@@ -116,7 +116,11 @@ final class HumanPsmXml {
         String text=attr(field);
         if (NUMBER.matcher(text).matches()) {
             double value=Double.parseDouble(text);
-            if (Double.isFinite(value)) return value;
+            if (Double.isFinite(value)) {
+                if (value==0 && new java.math.BigDecimal(text).signum()!=0)
+                    throw invalid("Numeric underflow in "+field);
+                return value;
+            }
         }
         throw invalid("Expected a finite decimal for "+field);
     }
