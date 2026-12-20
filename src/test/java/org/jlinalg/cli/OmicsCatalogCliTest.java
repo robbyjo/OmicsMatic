@@ -60,6 +60,14 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @Test void chromosomeXCommandScope() throws IOException {
+        run(0,"--paper","R047","--id","gvcf-sexcheck");
+        assertTrue(read("tools.tsv").contains("gvcf-sexcheck --input calls.vcf.gz"));
+        assertTrue(read("tools.tsv").contains("native-subset-validated"));
+        assertTrue(read("observations.tsv").contains("observed and expected chromosome X heterozygosity"));
+        assertEquals(0,totals().get("skip_labels"));
+    }
+
     @Test void bambiCommandScope() throws IOException {
         run(0,"--paper","R047","--id","bambi");
         assertTrue(read("tools.tsv").contains("bambi decode --input"));

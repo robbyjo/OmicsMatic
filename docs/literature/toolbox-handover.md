@@ -16,6 +16,8 @@ The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohor
 
 [Sanger demultiplexing](catalog-20261220/README.md#demultiplex-sanger-reads-with-bambi) uses `bambi decode --input reads.bam --barcodes tags.tsv --out NEW` for Java decoding. To convert a lane with `bambi i2b` or `bambi run`, supply the matching original executable and edition. Check unassigned templates in group #0. If the runtime is unavailable, skip lane conversion.
 
+[Chromosome X sample QC](catalog-20261220/README.md#check-chromosome-x-heterozygosity) uses `gvcf-sexcheck --input sample.vcf.gz --panel chrX.tsv --out NEW`. Supply called genotypes including reference calls and a build-matched panel. The Java command implements the published ratio rule independently. **NO_RESULT** means the sample did not meet the site or coverage requirements. Review exclusions and panel selection before using a classification.
+
 ## Check the exit status before using results
 
 | Terminal status | What to do |
@@ -302,9 +304,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-Within the December 20 selection, the integrated toolbox has qualified operations for 875 labels, including 485 native Java and 390 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 16 missing labels and 16 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
+Within the December 20 selection, the integrated toolbox has qualified operations for 876 labels, including 486 native Java and 390 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 16 missing labels and 15 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
 
-Public main contains 870 of the 875 recorded implementation paths in this snapshot. The remaining 5 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261220.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+Public main contains 871 of the 876 recorded implementation paths in this snapshot. The remaining 5 labels have an implementation in the integrated project. The linked queue lists their source paths and paper counts. Publish their code, dependencies and regression tests together and verify the normal command from a clean public checkout. Path availability here measures source publication. Each operation’s guide specifies its validated scope. [Public-source backlog](public-source-backlog-20261220.tsv) · [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -332,7 +334,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 16 missing labels and 16 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 16 missing labels and 15 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |

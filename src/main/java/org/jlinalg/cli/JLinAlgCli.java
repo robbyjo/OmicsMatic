@@ -1602,6 +1602,8 @@ public final class JLinAlgCli {
             return CellOracleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sylph"))
             return SylphCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gvcf-sexcheck"))
+            return GvcfSexCheckCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bambi"))
             return BambiCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("read-haps"))
@@ -2587,6 +2589,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar duplexpipe --help
               java -jar omicsmatic-<version>.jar celloracle --help
               java -jar omicsmatic-<version>.jar sylph --help
+              java -jar omicsmatic-<version>.jar gvcf-sexcheck --help
               java -jar omicsmatic-<version>.jar bambi --help
               java -jar omicsmatic-<version>.jar read-haps --help
               java -jar omicsmatic-<version>.jar bamqc --help

@@ -153,6 +153,9 @@ final class OmicsCatalogCli {
             case "read-haps" -> "Use read-haps --input sample.bam --markers sites.txt --vcf sample.vcf.gz --out NEW "
                     + "for paired-read contamination QC (763b74e). Supply a matching BAI and high-confidence SNP panel. "
                     + "Inspect excluded tail pairs and undefined results. See docs/literature/catalog-20261220/README.md.";
+            case "gvcf-sexcheck" -> "Use gvcf-sexcheck --input calls.vcf.gz --panel chrX.tsv --out NEW "
+                    + "after GenotypeGVCFs. Supply build-matched chrX SNPs and AF_NFE. Independent R047 rule. "
+                    + "Review exclusions and NO_RESULT before interpreting the ratio. See docs/literature/catalog-20261220/README.md.";
             case "bambi" -> "Use bambi run with original Sanger bambi for run folder demultiplexing and CRAM output. "
                     + "Use bambi decode --input reads.bam --barcodes tags.tsv --out NEW for native assignment. "
                     + "Check unassigned templates. See docs/literature/catalog-20261220/README.md.";

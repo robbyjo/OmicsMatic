@@ -9,13 +9,13 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 485 labels with tested native Java operations and 390 with tested upstream adapters. Of these 875 paths, 870 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 16 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 390 with tested upstream adapters. Of these 876 paths, 871 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 15 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
-P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds top-hit selection, array VCF compression and indexing, structural variant site merging, pre-merge lane QC, paired-read contamination assessment and Sanger demultiplexing.
+P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds top-hit selection, array VCF compression and indexing, structural variant site merging, pre-merge lane QC, paired-read contamination assessment, Sanger demultiplexing and chromosome X heterozygosity QC.
 
 ```sh
 java -jar omicsmatic.jar omics-catalog search --paper R047 --out ukb-methods
@@ -274,6 +274,45 @@ python3.12 -I -B docs/literature/catalog-20261220/verify_bambi.py \
 ```
 
 The [lane checks](verify_bambi_i2b.py) use synthetic plain and compressed BCL, with and without failed clusters. They compare BAM records and headers excluding invocation paths. The [demultiplexing checks](verify_bambi.py) compare decoded records, read groups and template counts against the original software, including mismatches, ties, dual indexes, masking and error handling. These tests cover the illustrated operations on synthetic inputs. Instrument-specific layouts, restricted participant data and population results remain outside these checks.
+
+## Check chromosome X heterozygosity
+
+Use `gvcf-sexcheck` to apply the diploid ratio rule in [R047 Supplementary Note 3](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) to one sample. The deCODE analysis used about 100,000 chromosome X SNPs from gnomAD with non-Finnish European minor allele frequency above 0.2. The authors describe an in-house script. We did not locate its source or marker list. This independent Java calculation starts with called genotypes. The study does not specify a gnomAD release, exact region mask, handling of missing calls or all details of the denominator. Record those choices for your analysis.
+
+```sh
+java -jar omicsmatic.jar gvcf-sexcheck --input sample.vcf.gz --panel chrX.tsv --out sample-x
+```
+
+### Prepare the two files
+
+1. Supply a single-sample VCF 4.x with GT first in FORMAT, **including diploid homozygous reference calls**. Check how your [GenotypeGVCFs version](https://gatk.broadinstitute.org/hc/en-us/articles/35967678260379-GenotypeGVCFs) emits nonvariant sites. A variants-only file can inflate the ratio. Raw gVCF reference blocks with `<NON_REF>` or `<*>` on X are rejected. The command does not run GATK.
+2. Supply an independent tab-separated panel of biallelic chromosome X SNPs with unique 1-based positions, matching assembly, alleles and strand. Use X or chrX, uppercase bases and the gnomAD NFE **alternate** allele frequency in AF_NFE. Apply your chosen mask, including any pseudoautosomal exclusions, before analysis. The program applies no automatic region mask. Both files accept plain, gzip or BGZF text.
+
+Example panel format, with illustrative coordinates and frequencies only
+
+```tsv
+CHROM	POS	REF	ALT	AF_NFE
+chrX	3000100	A	G	0.5
+chrX	3000200	C	T	0.4
+```
+
+### Interpret the result
+
+**Check WARNINGS.md and analysis-status.json first.** Use the reported category only for sample QC. This check cannot establish gender identity or diagnose a chromosome condition. Keep sample outputs private.
+
+* `summary.tsv` counts all panel sites and those with 0.2 < AF_NFE < 0.8. Each eligible site is absent, allele mismatched, filtered, missing, haploid or usable. No absent site becomes a reference call. A matching REF with ALT `.` and diploid reference genotype is usable. FILTER and sample FT accept PASS or `.`. Missing FT is permitted. Partially missing genotypes do not contribute. Duplicate eligible positions in the VCF fail validation.
+* For usable diploid calls, divide the heterozygote count by the sum of [expected diploid heterozygosities](https://www.jmp.com/content/dam/jmp/documents/en/support/jmp171/genetics.pdf#page=31), 2p(1−p) per site with p from AF_NFE. A ratio strictly below 0.3 yields MALE and one strictly above 0.7 yields FEMALE. **UNDETERMINED** includes both endpoints. Decisions use exact comparisons before rounding for display. For example, with 20 usable sites at p = 0.5 the expected count is 10. Both 3 and 7 heterozygotes give UNDETERMINED.
+* By default `--min-call-rate 1` requires usable calls at every eligible site. The rate is called divided by eligible. The computational floor `--min-sites 1` allows small test cases. **Set a suitable minimum count for your validated panel.** A tiny panel can produce unstable categories. Change the minimum call rate only with a justified missingness policy. These controls are implementation choices.
+* **NO_RESULT** suppresses the category if there are no eligible or usable sites or a minimum is missed. Treat any displayed ratio as diagnostic only. Inspect the exclusion counts, assembly, alleles, ploidy and nonvariant site output. **SKIP3** means restore the missing input or panel. **FAIL2** means fix the indicated options or data. Retry in a new directory. Neither error publishes a summary.
+
+### Verify the calculation
+
+Run the [independent rational arithmetic checks](verify_gvcf_sexcheck.py) with Python 3 and Java 21. The synthetic controls include 100,000 sites, both threshold equalities, partial calls, frequency filtering and failure handling. These verify the stated calculation. The original in-house executable, actual marker set and study cohort have not been compared.
+
+```sh
+python -I -B docs/literature/catalog-20261220/verify_gvcf_sexcheck.py \
+    --jar omicsmatic.jar --java /path/to/java --out comparison.json
+```
 
 ## Reproduce the audit
 
