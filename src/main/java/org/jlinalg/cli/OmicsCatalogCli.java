@@ -192,7 +192,9 @@ final class OmicsCatalogCli {
             case "immuannot" -> "Use immuannot run --runtime DIR with Immuannot e8da19c and HLA 3.55.0 / KIR 2.13.0. "
                     + "Run install_immuannot.py only if permitted. If unavailable, skip assembly annotation. "
                     + "Use immuannot convert for existing GTFs or immuannot compare with T1K predictions. Check haplotype order and database versions.";
-            case "art-illumina" -> "Skip ART Illumina read simulation until version 2.5.8 has been validated.";
+            case "art-illumina" -> "Use art-illumina run --runtime DIR with ART 2.5.8, two phased HPRC FASTAs "
+                    + "and sim_seeds.txt.gz (Zenodo 15879519). Use install_art_illumina.py only if permitted. "
+                    + "If unavailable, skip simulation. Native art-illumina plan, check and qv support offline review.";
             case "dipcall" -> "Use dipcall --kit DIR --reference ref.fa --paternal pat.fa --maternal mat.fa --out NEW "
                     + "for autosomal variant calls with the original 0.1 Linux kit. Check diploid intervals. "
                     + "R047 lists the version only. Its exact command remains unknown.";

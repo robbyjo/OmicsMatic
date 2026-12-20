@@ -9,11 +9,11 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,019 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 487 labels with tested native Java operations and 398 with tested upstream adapters. All 885 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 17 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 487 labels with tested native Java operations and 399 with tested upstream adapters. All 886 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
-A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. Keep ART Illumina execution pending. See [Immuannot](#annotate-human-hla-and-kir-assemblies-with-immuannot) for assembly annotation, conversion and score replay. See [T1K](#call-and-review-human-hla-and-kir-with-t1k) for WGS calling and the archived evaluation. See [native reference counting](#count-human-reference-k-mers-with-jellyfish) for the Jellyfish and Locityper comparison. See [vt preparation](#prepare-human-vcfs-with-vt) for the new operation. The additional records follow R047 in the table so earlier row numbers are stable.
+A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. See [ART Illumina](#reproduce-the-art-illumina-human-benchmark) for paired short-read simulation, seed handling and the archived quality comparison. See [Immuannot](#annotate-human-hla-and-kir-assemblies-with-immuannot) for assembly annotation, conversion and score replay. See [T1K](#call-and-review-human-hla-and-kir-with-t1k) for WGS calling and the archived evaluation. See [native reference counting](#count-human-reference-k-mers-with-jellyfish) for the Jellyfish and Locityper comparison. See [vt preparation](#prepare-human-vcfs-with-vt) for the new operation. The additional records follow R047 in the table so earlier row numbers are stable.
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
@@ -682,6 +682,63 @@ python3 verify_dipcall.py --java java --jar "$JAR" --kit dipcall.kit --out new-c
 ```
 
 The default control is synthetic. To repeat the public reference check, add `--reference chr22-control.fa` with one FASTA record named `chr22` for GRCh38 chr22 positions 30,000,001 through 30,200,000 inclusive. Control variants are synthetic. Their positions are relative to that slice.
+
+## Reproduce the ART Illumina human benchmark
+
+**Use the same operating system and ART binary for exact FASTQ comparisons.** Even with identical human assembly excerpts, settings and seeds, the official Windows and Linux builds produced different quality scores. Within each platform the adapter matched all 60 directly generated FASTQs byte for byte. Keep the platform, executable digest, input digests, seed table and logs with the results.
+
+The [P247 Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/) report 15× per phased HPRC assembly. The [authors' instructions](https://zenodo.org/records/15879519/files/README.md?download=1) specify fifteen separate command invocations at nominal 1× on each haplotype. The adapter follows those instructions. Each invocation uses the HS25 profile, paired 150-base reads, a mean fragment length of 500 bases and a standard deviation of 20. The release automatically pairs reads when mean and standard deviation are supplied. No alignment files are requested.
+
+### Review the seeds or run the original release
+
+Download the authors' [sim_seeds.txt.gz](https://zenodo.org/records/15879519/files/sim_seeds.txt.gz?download=1). The Java planner checks the complete decompressed table by digest. Plain and gzip files are accepted. It retains all 1,320 entries in order, converts hexadecimal seeds to decimal integers for ART and reports a repeated value on HG02109. The two draws sharing that seed may be correlated. Omit `--sample` from `plan` to inspect all 44 samples.
+
+```sh
+java -jar "$JAR" art-illumina plan --seeds sim_seeds.txt.gz --sample HG00438 --out plan --no-log --no-config
+```
+
+**If installation is unavailable or prohibited, skip simulation.** The other three commands run in Java alone. For simulation, use Python 3.11 or later on Windows or Linux x86-64. Run [install_art_illumina.py](install_art_illumina.py) from this directory in a private working area. It downloads the [NIEHS MountRainier release](https://www.niehs.nih.gov/research/resources/software/biostatistics/art) or accepts the official archive with `--archive FILE`. The installer checks the archive, executable and GPLv3 text. ART Illumina 2.5.8 reports June 7, 2016 in these binaries. Keep the private runtime intact. See [Huang et al.](https://pubmed.ncbi.nlm.nih.gov/22199392/).
+
+**Check disk space first.** A diploid run writes 60 uncompressed FASTQs and temporarily stages both assemblies. Whole human assemblies can require hundreds of gigabytes of free space. Keep all data private and use new output directories. For a small check, [art_illumina_examples.py](art_illumina_examples.py) verifies the [HPRC Year 1 assembly index](https://github.com/human-pangenomics/HPP_Year1_Assemblies/blob/12656b82a42cd4ec6d421abe7fd4ebdeca74b41c/assembly_index/Year1_assemblies_v2_genbank.index) and reads two short byte ranges. It writes the first 12,000 bases of the first contig of each HG00438 assembly. These excerpts are separate controls and may cover different loci.
+
+```sh
+python3 -I -B install_art_illumina.py --out art-runtime
+python3 -I -B art_illumina_examples.py --out examples
+java -jar "$JAR" art-illumina run --runtime art-runtime --seeds sim_seeds.txt.gz --sample HG00438 --hap1 examples/HG00438.1.fa --hap2 examples/HG00438.2.fa --out simulation --no-log --no-config
+java -jar "$JAR" art-illumina check --first simulation/reads/h1_r01_1.fq --second simulation/reads/h1_r01_2.fq --out qc --no-log --no-config
+```
+
+For the original study design supply the matching phased human FASTAs for one published sample at a time. The paper points to the [HPRC assembly archive](https://zenodo.org/records/5826274). Check the sample and haplotype orientation. Plain or gzip FASTA is accepted. Each invocation runs serially with a `--timeout` default of 21,600 seconds. The nominal depth can differ from the realized depth due to masking and rounding.
+
+**Keep mates and replicates together.** Read identifiers can recur across separate ART runs. The adapter preserves them without merging or deduplicating. `plan.tsv` records haplotype, replicate and both seed formats. `runs.tsv` adds the relative mate paths and the plain FASTQ checks. `check.tsv` gives paired records, bases, bases at Phred 30 or higher, and ambiguous bases. Counts include both mates. The checker validates lengths, synchronized IDs and mate order.
+
+### Compare the published haplotype quality scores
+
+The separate Java `qv` command reads an original Locityper evaluation table. It does not call a genotyper. Extract `locityper-benchmarking.tar.gz` from the [study archive](https://zenodo.org/records/15879519) and retain the original tab-separated contents. Use one file per run from the QV directory, choosing `loo_sim`, `loo_illumina`, `full_sim` or `full_illumina` with the `.csv.gz` suffix. Plain tables work too.
+
+```sh
+java -jar "$JAR" art-illumina qv --table locityper-benchmarking/QV/loo_sim.csv.gz --out quality --no-log --no-config
+```
+
+`summary.tsv` reports the [256 CMRG target loci and study statistics](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM4_ESM.xlsx). The [plotting code](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/plots/barplots-rev.r#L107-L125) selects scored haplotypes at these targets. The [quality rules](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/plots/common.r#L29-L46) group raw values before replacing infinite QV with a size-dependent bound for the mean and median. The output counts unavailable haplotypes and excludes them from the denominator. Fractions range from 0 to 1.
+
+| Panel | Input | Samples | Scored haplotypes | Median QV | QV ≥ 33 |
+|---|---|---:|---:|---:|---:|
+| Leave-one-out | Observed | 40 | 20,350 | 35.27 | 58.81% |
+| Leave-one-out | Simulated | 44 | 22,383 | 35.65 | 60.69% |
+| Full | Observed | 40 | 20,350 | 47.11 | 93.96% |
+| Full | Simulated | 44 | 22,383 | 47.62 | 98.03% |
+
+These four summaries reproduce Supplementary Table 2 from archived scores. The small ART check produced 1,200 read pairs per platform. The original 44 whole-genome simulations and downstream genotyping were not rerun.
+
+**Read WARNINGS.md, analysis-status.json, manifest.yaml and logs before using outputs.** SKIP3 means an input or runtime is unavailable. Supply the indicated prerequisite only when permitted. For FAIL2 inspect release integrity, the seed file, phase tags, available disk and logs before retrying in a new directory. For NO_RESULT check empty replicates, covered regions and missing scores. A partial evaluation table cannot establish the published cohort results.
+
+The [ART verifier](verify_art_illumina.py) runs the example through the CLI and directly through ART. The [score verifier](verify_art_qv.py) independently checks the original four evaluation tables against the workbook. Supply `--supplement FILE` to use the original workbook offline. Set `JAVA` and `JAR` to the Java executable and toolbox paths.
+
+```sh
+python3 -I -B verify_art_illumina.py --java "$JAVA" --jar "$JAR" --runtime art-runtime --seeds sim_seeds.txt.gz --hap1 examples/HG00438.1.fa --hap2 examples/HG00438.2.fa --out art-check.json
+python3 -I -B verify_art_qv.py --java "$JAVA" --jar "$JAR" --benchmark locityper-benchmarking.tar.gz --out qv-check.json
+```
 
 ## Annotate human HLA and KIR assemblies with Immuannot
 

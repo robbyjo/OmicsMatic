@@ -114,8 +114,20 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains("vt uniq"));
         assertEquals(23,totals().get("observations"));
         assertEquals(16,totals().get("labels"));
-        assertEquals(1,totals().get("skip_labels"));
+        assertEquals(0,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("vt-prepare --vt PATH"));
+    }
+
+    @Test void artIlluminaUsesThePublishedHaplotypeSchedule() throws IOException {
+        run(0,"--paper","P247","--id","art-illumina","--edition","2.5.8");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String table=read("tools.tsv");
+        assertTrue(table.contains("upstream-adapter-validated"));
+        assertTrue(table.contains("art-illumina run --runtime"));
+        assertTrue(table.contains("sim_seeds.txt.gz"));
+        assertTrue(table.contains("skip simulation"));
+        assertTrue(table.contains("art-illumina plan, check and qv"));
     }
 
     @Test void immuannotHasPinnedReferencesAndNativeOptions() throws IOException {
