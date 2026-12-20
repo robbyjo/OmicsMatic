@@ -349,6 +349,10 @@ final class OmicsCatalogCli {
                     +"Skip original caller execution. Mono identifies the runtime only. See fusionmap.md.";
             case "review-enfusion" -> "Use fusion-reports published for grouped lists, fusion-reports combine for "
                     + "single-sample caller reports, or study-stats enfusion for exact ordered breakpoint review.";
+            case "seurat" -> "Use seurat-module --expression DATA.tsv --modules MODULES.tsv --out NEW "
+                    + "for native AddModuleScore on one normalized layer. Check gene names and control sizes. "
+                    + "See docs/literature/seurat-module/README.md. Other Seurat operations still require "
+                    + "their own prerequisites. Skip unavailable runtime analyses.";
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. "
                     + "For P072 use plink-meta --manifest STUDIES.tsv --profile 1.90b6.21 --out NEW "

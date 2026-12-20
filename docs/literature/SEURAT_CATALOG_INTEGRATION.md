@@ -1,5 +1,7 @@
 # Seurat: scoped workflows and 50 source-specific roles
 
+**Later native operation.** [AddModuleScore in Java](seurat-module/README.md) now supports complete signatures and a single normalized layer, checked against Seurat 5.6.0. The historical checkpoint below preserves the initial scope.
+
 This admission connects the qualified original Seurat 5.6.0 RNA workflow and
 retained components to 50 individually reviewed paper roles. It adds one
 upstream scoped family integration and one PDF-backed observation; it does not

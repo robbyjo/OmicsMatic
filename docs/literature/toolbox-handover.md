@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+[Native Seurat module scoring](seurat-module/README.md) supports a single normalized layer and explicit feature lists. For P167 use the four labeled state signatures in workbook sheets 8 and 11. The in-house lineage lists remain unresolved. The comparison uses public PBMC data with Seurat 5.6.0. Validation against the original CosMx analysis and Seurat 5.0.1 remains open.
+
 **P072 standard errors need review.** [Native PLINK 1.9 meta-analysis](plink-meta/README.md) matched three executables on 22,945 shared markers from independent public cohorts. The two-sided inverse-normal reconstruction differed from all 152 reported random-effects standard errors beyond rounding. Preserve the workbook values. Seek the intermediate tables and original cohort inputs before attempting a study refit. The existing PLINK label retains its primary adapter status.
 
 [MAGMA comparison for P035](magma-celltyping/ASSOCIATIONS.md) checks 180 existing tests. For the 30 focal comparisons the two correction families gave identical decisions at 0.05. Changing the model changed several decisions. Keep negative coefficients and the published averages visible. The original cell-type datasets and exact adjustment scope remain unavailable.

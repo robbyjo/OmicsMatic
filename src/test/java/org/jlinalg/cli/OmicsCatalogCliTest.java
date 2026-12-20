@@ -620,6 +620,13 @@ class OmicsCatalogCliTest {
         assertTrue(row.contains("1.16.0\tjats-reference\thttps://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/#CR92"));
     }
 
+    @Test void seuratScoringIsDiscoverableForP167() throws IOException {
+        run(0,"--id","seurat","--paper","P167");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("seurat-module --expression DATA.tsv --modules MODULES.tsv"));
+        assertTrue(tools.contains("AddModuleScore"));
+    }
+
     @Test void plinkMetaAnalysisIsDiscoverableForP072() throws IOException {
         run(0,"--id","plink","--paper","P072");
         String tools = read("tools.tsv");

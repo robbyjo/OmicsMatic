@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Seurat module scoring](../seurat-module/README.md) now computes AddModuleScore in Java for a normalized layer. Inspect feature coverage before comparing signatures, especially the P167 gene lists in supplementary sheets 8 and 11.
+
 [PLINK meta-analysis for P072](../plink-meta/README.md) pools fixed and random effects in Java. The three release profiles matched their respective executables on 22,945 markers from two public comparison cohorts. The published standard error calculation remains unresolved.
 
 [MAGMA cell-type comparisons](../magma-celltyping/ASSOCIATIONS.md) recalculate adjustment separately by model across all factors and a focal subset. The P035 example uses 180 existing raw results and compares 30 published associations per model.
