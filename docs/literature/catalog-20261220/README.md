@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+**P235 block lengths.** [Call or review PLINK 1.9 blocks](../plink-blocks.md) and compare regional maxima. All 15 regional runs matched direct PLINK. The paper’s autosome-wide percentiles remain unresolved.
+
 **Combine scores by participant.** The [PLINK 2 and Java score workflow](../plink-score.md) applies PRS-CS weights, checks the scored alleles and sums the chromosome reports. Require all 22 autosomes for genome-wide scores. For P088, remove the effects of ten ancestry PCs before standardization.
 
 **Check which error rate you need.** [P032 spectrum-level q-values](../human-psm-qvalue.md) concern existing interact reports only. Keep them separate from the SAINTexpress interaction BFDR and the paper’s original MaxQuant search.

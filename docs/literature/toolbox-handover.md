@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+**P235 block lengths.** [Call or review PLINK 1.9 blocks](plink-blocks.md) and compare regional maxima. All 15 regional runs matched direct PLINK. The paper’s autosome-wide percentiles remain unresolved.
+
 **Check which error rate you need.** [P032 spectrum-level q-values](human-psm-qvalue.md) concern existing interact reports only. Keep them separate from the SAINTexpress interaction BFDR and the paper’s original MaxQuant search.
 
 **Check the iBAQ charge setting and zero counts.** The [Java measurement workflow](ibaq/evidence.md) reads paired settings, checks raw-file assignments and preserves undefined values. Five human exports supplied 51,635 numeric comparisons. P230 still lacks original linked features.
