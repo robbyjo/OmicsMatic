@@ -378,6 +378,54 @@ python3 "$SCRIPTS/verify_ccs.py" --java java --jar "$JAR" --ccs "$CCS" --subread
 
 [Prepare the Revio sample](prepare_ccs.py) checks the prefix and uncompressed subset hashes. The [comparison](verify_ccs.py) independently reads BAM tags and samtools output. It checks the Java summaries, compares generated reads in order including bases, qualities, required SAM fields, read groups and auxiliary tags, and exercises three skips and three failures. Program command lines, compressed bytes and sidecar files are outside the comparison. The Revio control contains 128 HiFi reads spanning 1,895,228 bases. The Sequel II control produced 327 HiFi reads spanning 7,890,823 bases. The standalone report attributed 612 of the 673 filtered molecules to a lack of full passes. Expect yields to vary across movies. To inspect the original filter breakdown or per-well metrics, keep the direct run’s report and metrics files. The adapter retains the consensus BAM, its index when supplied, and the Java summaries.
 
+## Apply the R047 main-phase sequencing checks
+
+Use `seven-bridges-qc` for local sample decisions from measured metrics. The [Nature supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx), Supplementary Note 3, describes the Sanger main-phase workflow. This independent Java implementation starts after CRAM checking, alignment and metric collection. It neither computes the underlying measurements nor runs the cloud workflow.
+
+**Hosted execution stays pending.** The authors used the Seven Bridges platform, [Python API client](https://github.com/sbg/sevenbridges-python) and [RHEO automation](https://docs.sevenbridges.com/docs/automation-glossary). Skip hosted processing without an authorized deployment, project inputs and independently validated workflow. This command uses no API, credentials or cloud compute. It does not establish which service evaluated each criterion.
+
+```sh
+java -jar omicsmatic.jar seven-bridges-qc --input metrics.tsv --out new-qc --no-log --no-config
+```
+
+Use a UTF-8 TSV with this exact header, one row per sample and **fractions from 0 to 1**. The example uses synthetic identifiers.
+
+```tsv
+sample	freemix	double_error_fraction	coverage_15x	proper_pairs	min_length	nrd
+A01	0.01	1/501	0.95	0.96	101	0.019
+A02	0.007	-	0.94	0.99	151	-
+A03	0.025	-	0.99	0.97	151	-
+A04	0.049	1/500	0.99	0.97	151	-
+```
+
+Identifiers must start with an ASCII letter, digit or underscore. Later characters can also include dots, colons and hyphens. The limit is 256 characters. Supply the full precision of each measured value. Use `-` for an unavailable double-error fraction or NRD only. Keep input, output and manifests private.
+
+| Field | Rule applied |
+| --- | --- |
+| `freemix` | Below 0.01 passes contamination QC. At or above 0.05 fails. Values in between, including 0.01, require the double-error fraction. Convert percent to a fraction first. |
+| `double_error_fraction` | When required, pass only below 0.002. Prefer the exact `DOUBLE_ERROR_PAIR_COUNT/SNP_PAIRS` from [read_haps](#check-human-sample-contamination-with-read_haps) using a positive denominator. Supply `-` if no usable pairs exist. |
+| `coverage_15x` | At least 0.95 of autosomal bases must have depth of at least 15. Upstream coverage excludes duplicates, adapter and soft-clipped bases and overlapping mate bases. |
+| `proper_pairs` | More than 0.95 of mapped read pairs must have the expected orientation and separation. |
+| `min_length` | The shortest read must exceed 100 bases. Enter an integer. |
+| `nrd` | The phase 3 identity check requires non-reference discordance below 0.02 against the corresponding array genotypes. Supply `-` until available. |
+
+**Check the 1% boundary.** The main-phase overview in paragraph 2278 explicitly includes 1% in the interval requiring a double-error check before advancement. The later phase 3 description in paragraph 2292 says above 1%. This command follows paragraph 2278 and warns about the difference. Confirm that choice for your protocol. The separate `read_haps` command uses `--freemix-percent` and flags that boundary for review.
+
+Read `decisions.tsv` for per-sample results and `summary.tsv` for totals. A successful process can include failed sample checks.
+
+- A01 receives **PROCEED** and passes identity. A missing NRD after PROCEED yields **MISSING**. Supply the array comparison before treating identity as verified.
+- A02 receives **TOP_UP** because only coverage fails. Recalculate all metrics on the merged alignments after additional sequencing.
+- A03 receives **HOLD** because a required double-error measurement is missing. Supply that measurement before deciding whether the sample needs more coverage.
+- A04 receives **FAIL** because 1/500 equals the cutoff. A definite contamination, pairing or length failure overrides low coverage and missing measurements. Identity stays **NOT_REACHED** unless phase 2 passes.
+
+**Check WARNINGS.md and analysis-status.json.** SKIP3 requires a readable input. FAIL2 requires fixing the reported field, header, duplicate ID or premature NRD and retrying with a fresh output path. A header without data returns NO_RESULT. The handling of missing values, inconsistent rows and duplicate IDs is a local safeguard.
+
+Run the [independent rational checks](verify_seven_bridges_qc.py) with Python 3.11 or newer. The test uses synthetic combinations, including unreduced counts and values just either side of the cutoffs. It requires no participant records.
+
+```sh
+python3 verify_seven_bridges_qc.py --java java --jar /path/to/omicsmatic.jar --out new-check.json
+```
+
 ## Reproduce the audit
 
 [review.json](review.json) pins the four PMC files for R047, section and paragraph locators, hashes, paper metadata and extra version citations. Article paragraph numbers refer to one-based paragraph order within the JATS body or back matter. Word ordinals include all paragraphs in document order, including table cells and empty paragraphs. Reporting summary pages were checked visually. The script confirms the PDF hashes and the selected XML and Word paragraph hashes. Review interpretation and visual transcriptions against the cited pages.

@@ -163,6 +163,10 @@ final class OmicsCatalogCli {
                     + "For classification or tree construction see docs/literature/gtdbtk/ORIGINAL.md.";
             case "winnowmap" -> "Use winnowmap support with a PAF manifest and boundary table. "
                     + "For mapping see winnowmap align-original and docs/literature/winnowmap/ORIGINAL.md.";
+            case "seven-bridges", "seven-bridges-rheo", "sevenbridges-python" ->
+                    "Skip hosted execution. No validated platform, RHEO or Python automation is available here. "
+                    + "Use seven-bridges-qc --input metrics.tsv --out NEW for the local R047 main-phase QC rules only. "
+                    + "Supply fractions. See docs/literature/catalog-20261220/README.md.";
             case "review-ccs" -> "Use ccs audit --input movie.hifi_reads.bam --edition 7.0.0 --out NEW for R032 "
                     + "Revio output. Generation requires the instrument. Standalone ccs generate uses 6.4.0 for Sequel II only. "
                     + "See docs/literature/catalog-20261220/README.md.";

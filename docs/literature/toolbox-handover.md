@@ -20,6 +20,8 @@ The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohor
 
 **CCS edition warning.** R032 used Revio CCS 7.0.0 on the instrument. [Audit the unaligned output](catalog-20261220/README.md#check-pacbio-ccs-reads-and-generate-sequel-ii-consensus) with Java. The generation adapter requires compatible Sequel II subreads and standalone CCS 6.4.0. Requests to generate Revio reads return SKIP3.
 
+**Seven Bridges hosted execution remains pending.** The [local R047 decision table](catalog-20261220/README.md#apply-the-r047-main-phase-sequencing-checks) uses existing sample measurements. Use fractions, verify the 1% FREEMIX interpretation and review missing results before proceeding. It does not submit jobs, run RHEO, access participant reads or require a cloud account.
+
 ## Check the exit status before using results
 
 | Terminal status | What to do |

@@ -69,6 +69,15 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @Test void sevenBridgesHostedSkip() throws IOException {
+        run(0,"--paper","R047","--id","seven-bridges-rheo");
+        String s=read("tools.tsv");
+        assertTrue(s.contains("seven-bridges-qc --input"));
+        assertTrue(s.contains("Skip hosted execution"));
+        assertTrue(s.contains("needs-project-review"));
+        assertEquals(1,totals().get("skip_labels"));
+    }
+
     @Test void ccsScope() throws IOException {
         run(0,"--paper","R032","--id","review-ccs","--edition","7.0.0");
         String s=read("tools.tsv");
