@@ -163,6 +163,9 @@ final class OmicsCatalogCli {
                     + "For classification or tree construction see docs/literature/gtdbtk/ORIGINAL.md.";
             case "winnowmap" -> "Use winnowmap support with a PAF manifest and boundary table. "
                     + "For mapping see winnowmap align-original and docs/literature/winnowmap/ORIGINAL.md.";
+            case "review-ccs" -> "Use ccs audit --input movie.hifi_reads.bam --edition 7.0.0 --out NEW for R032 "
+                    + "Revio output. Generation requires the instrument. Standalone ccs generate uses 6.4.0 for Sequel II only. "
+                    + "See docs/literature/catalog-20261220/README.md.";
             case "gvcf-sexcheck" -> "Use gvcf-sexcheck --input calls.vcf.gz --panel chrX.tsv --out NEW "
                     + "after GenotypeGVCFs. Supply build-matched chrX SNPs and AF_NFE. Independent R047 rule. "
                     + "Review exclusions and NO_RESULT before interpreting the ratio. See docs/literature/catalog-20261220/README.md.";

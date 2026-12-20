@@ -103,6 +103,24 @@ def publish_sources(previous, manifest, tools):
     return fields, list(backlog.values())
 
 
+def qualify_existing(manifest, tools):
+    """Record a newly tested operation without changing the prior edition."""
+    for item in manifest.get("qualified_tools", []):
+        key = item["tool_id"]
+        require(key in tools, "Unrecognized previous tool " + key)
+        original = tools[key]
+        require(original["project_status"] in {"missing", "needs-project-review"}
+                and not original["source_publication"], "Invalid or repeated qualification " + key)
+        status = item["project_status"]
+        require(status in {"native-subset-validated", "upstream-adapter-validated"},
+                "Expected a qualified implementation for " + key)
+        source = item["implementation_source"]
+        require(source.startswith("src/main/java/") and source.endswith(".java")
+                and all(part.isidentifier() for part in source[:-5].split("/")), "Invalid Java source path")
+        tools[key] = dict(original, project_status=status, source_publication="published",
+                          public_source_url="https://github.com/robbyjo/OmicsMatic/blob/main/" + source)
+
+
 def build(previous, manifest):
     papers, uses, evidence, status = [read(previous / name) for name in TABLES]
     tools = {t["tool_id"]: t for t in status}
@@ -128,6 +146,7 @@ def build(previous, manifest):
             citations.append(dict(v, observation_row=str(index[line])))
 
     backlog_fields, old = publish_sources(previous, manifest, tools)
+    qualify_existing(manifest, tools)
     for tool in manifest["new_tools"]:
         key = tool["tool_id"]
         require(key not in tools, "Reused label " + key)

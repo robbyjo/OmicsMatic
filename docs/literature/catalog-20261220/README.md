@@ -9,7 +9,7 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 390 with tested upstream adapters. All 876 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 15 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 391 with tested upstream adapters. All 877 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 14 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
@@ -336,6 +336,47 @@ python -I -B docs/literature/catalog-20261220/verify_public_tools.py \
 ```
 
 For the December 20 edition, the [backlog](../public-source-backlog-20261220.tsv) now contains only its header. The [publication list](review.json) identifies which entries from the prior edition were published. Earlier editions retain the status at the time of that snapshot. Check an earlier backlog against the corresponding historical Git commit.
+
+## Check PacBio CCS reads and generate Sequel II consensus
+
+[Study R032](https://doi.org/10.1016/j.ajhg.2026.02.006) used CCS 7.0.0 with default parameters for Revio long reads from families. [PacBio describes on-instrument generation](https://ccs.how/faq/bioconda-binary.html) and [the version change](https://ccs.how/changelog). Revio processes the raw reads on the instrument. Use the unaligned CCS BAM it produced. The Java audit requires no installed CCS executable.
+
+```sh
+java -jar omicsmatic.jar ccs audit --input movie.hifi_reads.bam --edition 7.0.0 --out revio-audit --no-log --no-config
+```
+
+Supply one movie per file with unsplit, unmapped CCS reads. The audit checks the file through its BGZF end marker, the program version, read groups, instrument, movie, unique well identifiers (ZMWs), lengths, accuracy and pass counts. It accepts the supported 7.0.0 and 6.4.0 editions. It reports the number and bases of reads with `rq >= 0.99` at BAM float precision in `summary.tsv`. The other columns include totals over *all* records. This checks the recorded yield and metadata. It cannot establish instrument settings, successful demultiplexing or the identity of a study participant.
+
+For compatible **Sequel II subreads only**, install [PacBio CCS 6.4.0](https://ccs.how/faq/licenses.html) where permitted and pass its executable path. The adapter runs the original software with its defaults and the requested thread count. It checks that each output molecule occurs in the input movie. Successful generation produces `reads.ccs.bam`, `subreads.tsv` and `summary.tsv`. Keep the directory private because reads, file paths and movie names can identify samples.
+
+```sh
+java -jar omicsmatic.jar ccs generate --input movie.subreads.bam --edition 6.4.0 --executable /path/to/ccs --threads 1 --out sequel-ccs --no-log --no-config
+```
+
+**Read WARNINGS.md and analysis-status.json first.** Use a new directory on every attempt.
+
+- **SKIP3** means the analysis was skipped. Supply a readable BAM and a permitted runtime for generation. A request to generate 7.0.0 reads always skips. Use the instrument output with `ccs audit`.
+- **FAIL2** means the analysis failed. Check file integrity, chemistry, supported version, available space and timeout. Restore complete inputs and correct the error before retrying.
+- **NO_RESULT** is a completed check with zero HiFi reads. Review yield and accuracy before continuing.
+
+### Reproduce the CCS comparison
+
+Use a new private directory with Java 17 or newer, Python 3.11 or newer, samtools, bgzip and the [standalone Linux binary](https://conda.anaconda.org/bioconda/linux-64/pbccs-6.4.0-h9ee0642_0.tar.bz2) installed. The tested executable SHA-256 was `242bd8b27185ffb6d6528556197d7c4bc04bf9dc3d04149a025f587fd138b9d8`. Set `CCS`, `JAR` and `SCRIPTS` to absolute paths to the executable, OmicsMatic JAR and this directory respectively.
+
+The [Google DeepConsensus v1.2 example](https://github.com/google/deepconsensus/blob/r1.2/docs/quick_start.md) supplies a 1,000-molecule Sequel II input. The [NIST Genome in a Bottle HG002 Revio release](https://ftp.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/PacBio_HiFi-Revio_20231031/README_HG002-PacBio-Revio.md) supplies independent CCS 7.0.0 output. OmicsMatic modified the National Institute of Standards and Technology data on 2026-12-20 by retaining the original header and first 128 complete records and recompressing with bgzip. No NIST endorsement is implied. Neither control comes from the R032 families.
+
+```sh
+set -eu
+umask 077
+curl -fL 'https://storage.googleapis.com/brain-genomics-public/research/deepconsensus/quickstart/v1.2/n1000.subreads.bam?generation=1676417262178828' -o n1000.subreads.bam
+echo '2e6fa5cf6713398837a7db40dd357dc46a84e3a739368893c6203c81af9ba4b8  n1000.subreads.bam' | sha256sum -c -
+curl -fL -r 0-8388607 --max-filesize 8388608 'https://ftp.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/PacBio_HiFi-Revio_20231031/HG002_PacBio-Revio_m84039_230928_213653_s3.hifi_reads.bam' -o revio.prefix
+python3 "$SCRIPTS/prepare_ccs.py" revio.prefix revio.bam
+"$CCS" --num-threads 1 "$PWD/n1000.subreads.bam" original.ccs.bam
+python3 "$SCRIPTS/verify_ccs.py" --java java --jar "$JAR" --ccs "$CCS" --subreads n1000.subreads.bam --original original.ccs.bam --revio revio.bam --out verification.json
+```
+
+[Prepare the Revio sample](prepare_ccs.py) checks the prefix and uncompressed subset hashes. The [comparison](verify_ccs.py) independently reads BAM tags and samtools output. It checks the Java summaries, compares generated reads in order including bases, qualities, required SAM fields, read groups and auxiliary tags, and exercises three skips and three failures. Program command lines, compressed bytes and sidecar files are outside the comparison. The Revio control contains 128 HiFi reads spanning 1,895,228 bases. The Sequel II control produced 327 HiFi reads spanning 7,890,823 bases. The standalone report attributed 612 of the 673 filtered molecules to a lack of full passes. Expect yields to vary across movies. To inspect the original filter breakdown or per-well metrics, keep the direct run’s report and metrics files. The adapter retains the consensus BAM, its index when supplied, and the Java summaries.
 
 ## Reproduce the audit
 

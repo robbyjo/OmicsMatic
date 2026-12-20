@@ -18,6 +18,8 @@ The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohor
 
 [Chromosome X sample QC](catalog-20261220/README.md#check-chromosome-x-heterozygosity) uses `gvcf-sexcheck --input sample.vcf.gz --panel chrX.tsv --out NEW`. Supply called genotypes including reference calls and a build-matched panel. The Java command implements the published ratio rule independently. **NO_RESULT** means the sample did not meet the site or coverage requirements. Review exclusions and panel selection before using a classification.
 
+**CCS edition warning.** R032 used Revio CCS 7.0.0 on the instrument. [Audit the unaligned output](catalog-20261220/README.md#check-pacbio-ccs-reads-and-generate-sequel-ii-consensus) with Java. The generation adapter requires compatible Sequel II subreads and standalone CCS 6.4.0. Requests to generate Revio reads return SKIP3.
+
 ## Check the exit status before using results
 
 | Terminal status | What to do |
@@ -304,9 +306,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-Within the December 20 selection, the integrated toolbox has qualified operations for 876 labels, including 486 native Java and 390 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 16 missing labels and 15 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
+Within the December 20 selection, the integrated toolbox has qualified operations for 877 labels, including 486 native Java and 391 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 16 missing labels and 14 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
 
-All 876 recorded implementation paths in the current snapshot are on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+All 877 recorded implementation paths in the current snapshot are on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -334,7 +336,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 16 missing labels and 15 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 16 missing labels and 14 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |

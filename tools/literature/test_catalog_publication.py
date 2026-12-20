@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from roll_catalog import publish_sources
+from roll_catalog import publish_sources, qualify_existing
 
 
 class PublicationTest(unittest.TestCase):
@@ -21,6 +21,31 @@ class PublicationTest(unittest.TestCase):
 
     def publish(self, *keys):
         return publish_sources(self.previous, dict(previous="20261215", publish_sources=keys), self.tools)
+
+    def qualify(self, **overrides):
+        item = dict(tool_id="ccs", project_status="upstream-adapter-validated",
+                    implementation_source="src/main/java/org/jlinalg/cli/PacBioCcsCli.java")
+        item.update(overrides)
+        qualify_existing({"qualified_tools": [item]}, self.tools)
+
+    def test_qualify_existing(self):
+        original = dict(project_status="needs-project-review", source_publication="", tool="CCS")
+        self.tools["ccs"] = original
+        self.qualify()
+        self.assertEqual(self.tools["ccs"]["source_publication"], "published")
+        self.assertEqual(self.tools["ccs"]["tool"], original["tool"])
+        self.assertEqual(original["project_status"], "needs-project-review")
+        with self.assertRaises(ValueError):
+            self.qualify()
+
+    def test_bad_qualification(self):
+        with self.assertRaises(ValueError):
+            self.qualify()
+        self.tools["ccs"] = dict(project_status="missing", source_publication="")
+        with self.assertRaises(ValueError):
+            self.qualify(implementation_source="src/main/java/../B.java")
+        with self.assertRaises(ValueError):
+            self.qualify(project_status="general-runtime")
 
     def test_carry_and_close(self):
         self.assertEqual(self.publish()[1][0]["tool_id"], "flye")

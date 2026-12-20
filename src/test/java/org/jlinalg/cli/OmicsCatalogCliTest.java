@@ -69,6 +69,16 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @Test void ccsScope() throws IOException {
+        run(0,"--paper","R032","--id","review-ccs","--edition","7.0.0");
+        String s=read("tools.tsv");
+        assertTrue(s.contains("ccs audit --input"));
+        assertTrue(s.contains("instrument"));
+        assertTrue(s.contains("6.4.0 for Sequel II only"));
+        assertTrue(s.contains("upstream-adapter-validated"));
+        assertEquals(0,totals().get("skip_labels"));
+    }
+
     @Test void chromosomeXCommandScope() throws IOException {
         run(0,"--paper","R047","--id","gvcf-sexcheck");
         assertTrue(read("tools.tsv").contains("gvcf-sexcheck --input calls.vcf.gz"));
