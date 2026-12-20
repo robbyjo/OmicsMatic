@@ -380,7 +380,7 @@ final class OmicsCatalogCli {
                     "Skip licensed MSFragger execution. Use prepared protein measurements where supported.";
             case "majiq" -> "Use a licensed installation and supply MAJIQ_LICENSE_FILE privately. Skip if unavailable.";
             case "bclconvert" -> "Skip original execution without an eligible licensed runtime and institutional run data.";
-            case "louper" -> "Skip LoupeR export. Users must supply their own licensed LoupeR 1.1.4 runtime with eligible 10x data. Export validation is pending.";
+            case "louper" -> "Use loupe-tools prepare for RNA counts, cell labels and projections. Skip loupe-tools export unless users supply their own licensed LoupeR 1.1.4 runtime with eligible 10x data. Export validation is pending.";
             case "scenicplus","gatk","fimo","finemap","impute","chimerax","aracne" ->
                     "Check the exact release, license and eligibility. Use an authorized private runtime where required. "
                     + "Skip that operation if unavailable.";

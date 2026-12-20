@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[LoupeR 1.1.4 for P087](../louper-export.md) includes tested Java and R Matrix input preparation. Licensed export remains pending. Users provide their own converter and eligible data.
+
 The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 from *Nature Genetics* and 80 from the *American Journal of Human Genetics*. Eligibility uses the first publication date, December 20, 2023 through December 20, 2026 inclusive. The selected papers span December 20, 2023 through October 2, 2026. This is a dated selection of primary studies. It will need another update as the cutoff moves.
 
 | File | Contents | How to join |

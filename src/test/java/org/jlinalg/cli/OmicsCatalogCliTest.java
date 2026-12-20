@@ -393,6 +393,8 @@ class OmicsCatalogCliTest {
         run(0,"--id","louper","--paper","P087");
         assertEquals(1,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("own licensed LoupeR 1.1.4 runtime"));
+        assertTrue(read("tools.tsv").contains("loupe-tools prepare"));
+        assertTrue(read("tools.tsv").contains("Export validation is pending"));
     }
 
     @Test void sylphStudy() throws IOException {

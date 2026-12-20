@@ -1,5 +1,7 @@
 # Edit tissue and biopsy regions on classic Visium slides
 
+For P087 RNA matrices and the user-supplied LoupeR 1.1.4 runtime, see [single-cell preparation and export](literature/louper-export.md). The commands below concern Visium images.
+
 `loupe-tools` opens an offline image editor for a registered classic Visium capture area. Supply its Space Ranger positions, scale factors and corresponding PNG or JPEG preview. Add the original Loupe alignment JSON to edit its tissue mask or refit its fiducials. The original files stay available for comparison. [10x manual alignment workflow](https://www.10xgenomics.com/support/software/space-ranger/2.1/analysis/inputs/image-fiducial-alignment)
 
 ```sh

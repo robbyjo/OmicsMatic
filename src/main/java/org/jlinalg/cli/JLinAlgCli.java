@@ -423,7 +423,9 @@ public final class JLinAlgCli {
     private static int runConfigured(String[] arguments, PrintStream output, PrintStream errorOutput) {
         boolean archrConsensus = arguments.length > 1 && arguments[0].equals("archr")
                 && arguments[1].equals("reproducible-peaks");
-        if (arguments.length > 0 && (CliRunLogging.accepts(arguments[0]) || archrConsensus))
+        boolean loupeExport = arguments.length > 1 && arguments[0].equals("loupe-tools")
+                && (arguments[1].equals("prepare") || arguments[1].equals("export"));
+        if (arguments.length > 0 && (CliRunLogging.accepts(arguments[0]) || archrConsensus || loupeExport))
             return CliRunLogging.run(arguments, errorOutput,
                 forwarded -> dispatch(forwarded, output, errorOutput));
         return dispatch(arguments, output, errorOutput);

@@ -18,9 +18,11 @@ final class LoupeToolsCli {
                     loupe-tools --method apply --positions tissue_positions.csv [--edits selection.json] --out NEW_DIR
                     Both methods accept --alignment ORIGINAL.json and --landmarks MATCHES.tsv.
                     Open results/editor.html locally to select tissue and biopsies. See docs/loupe-tools.md.
-                    """); return 0;
+                    """ + LoupeExport.HELP); return 0;
         }
         try {
+            if (args[0].equals("prepare") || args[0].equals("export"))
+                return LoupeExport.run(args,out,err);
             var opt=options(args,Set.of("method","positions","alignment","edits","landmarks","image","scalefactors","resolution","out"));
             String method=required(opt,"method");
             boolean editing=method.equals("edit");
