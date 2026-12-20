@@ -170,10 +170,13 @@ final class OmicsCatalogCli {
                     + "Use exome-tmb for the separate R006 burden calculation and clone-tracking screen for supplied SNV evidence.";
             case "mutect2" -> "Use mutect2-tools for original calling and filtering with an eligible GATK installation. "
                     + "For R006 use exome-tmb --input filtered.vcf with --unit record or allele and measured exome size.";
-            case "seven-bridges", "seven-bridges-rheo", "sevenbridges-python" ->
-                    "Skip hosted execution. No validated platform, RHEO or Python automation is available here. "
+            case "seven-bridges", "seven-bridges-rheo" ->
+                    "Skip hosted execution. Platform and RHEO deployments remain unverified. "
                     + "Use seven-bridges-qc --input metrics.tsv --out NEW for the local R047 main-phase QC rules only. "
                     + "Supply fractions. See docs/literature/catalog-20261220/README.md.";
+            case "sevenbridges-python" -> "Use sb-task draft, start or status with sevenbridges-python 2.11.2. "
+                    + "Verified on local HTTPS only. Hosted use needs an authorized EU project, exact app revision "
+                    + "and private SB_AUTH_TOKEN. Skip if unavailable. Starting tasks can incur charges.";
             case "review-dorado" -> "Use dorado 6ma --input reads.pod5 --fasta genome.fa --models DIR --executable PATH --out NEW. "
                     + "Supply Dorado 0.7.2, SUP v5.0.0 and 6mA v1 for the R10.4.1 batch. "
                     + "Check the model choice in docs/literature/catalog-20261220/README.md. Sort and index before Modkit.";

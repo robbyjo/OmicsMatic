@@ -1,0 +1,170 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+import static org.jlinalg.cli.FollowupSupport.*;
+
+/** One task at a time through a separately installed Seven Bridges Python client. */
+public final class SevenBridgesTaskCli {
+    private SevenBridgesTaskCli() {}
+    private static final String DRIVER = "/org/jlinalg/sevenbridges/task.py";
+    private static final String HELP = """
+            sb-task draft|start|status --input request.json --python EXE --out NEW --live eu
+              draft also requires --allow create-draft. Creates one remote DRAFT without execution.
+              start also requires --allow start-task. Starts one DRAFT and can incur charges.
+              status reads one task. No automatic retries or polling.
+            Supply sevenbridges-python 2.11.2 and a private SB_AUTH_TOKEN environment variable.
+            Do not put credentials in the command or input. Use --no-log --no-config.
+            draft JSON fields are project, app, name, inputs. Use deployed CWL port names.
+            start and status JSON fields are project, app, task (canonical UUID).
+            Use owner/project and owner/project/app/revision. Verify data permissions before use.
+            For synthetic tests only replace --live eu with --test-port PORT --test-ca CERT.
+            Local HTTPS tests never use the platform credential.
+            Review WARNINGS.md, analysis-status.json and task.tsv. Completed means the API call
+            succeeded. Inspect the actual task status separately. SKIP3 means missing prerequisites.
+            FAIL2. Check the platform before repeating an uncertain submission.
+            """;
+
+    public static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length == 0 || Arrays.asList(args).contains("--help")) {
+            out.print(HELP);
+            return 0;
+        }
+        try {
+            String action = args[0];
+            if (!Set.of("draft","start","status").contains(action))
+                throw new IllegalArgumentException("Choose draft, start or status");
+            var opts = options(Arrays.copyOfRange(args,1,args.length), Set.of("python","input","out",
+                    "allow","live","test-port","test-ca"));
+            int[] exit = {0};
+            var warnings = new ArrayList<String>();
+            transaction(opts,"sb-task",(dir,manifest) -> {
+                manifest.put("action",action);
+                manifest.put("client","sevenbridges-python 2.11.2");
+                try {
+                    execute(opts,action,dir,manifest,warnings);
+                } catch (NoSuchFileException missing) {
+                    exit[0] = 3;
+                    warnings.add("SKIP3. ANALYSIS SKIPPED. " + missing.getFile());
+                } catch (IllegalArgumentException error) {
+                    exit[0] = 2;
+                    warnings.add("FAIL2. ANALYSIS FAILED. " + error.getMessage());
+                } catch (Exception error) {
+                    exit[0] = 2;
+                    warnings.add("FAIL2. ANALYSIS FAILED. Check the Python installation, connection and output permissions.");
+                }
+                if (exit[0] != 0) Files.deleteIfExists(dir.resolve("task.tsv"));
+                if (exit[0] == 2 && !action.equals("status"))
+                    warnings.add("Check the platform before any retry. A request may have reached the server.");
+                String status = switch (exit[0]) { case 0 -> "completed"; case 3 -> "skipped"; default -> "failed"; };
+                manifest.put("analysis_status",status);
+                Files.writeString(dir.resolve("analysis-status.json"),
+                        "{\"status\":\"" + status + "\",\"exit_code\":" + exit[0] + "}\n");
+                Files.writeString(dir.resolve("WARNINGS.md"),"# Seven Bridges task — " + status + "\n\n"
+                        + String.join("\n\n", warnings) + "\n");
+            });
+            warnings.forEach(err::println);
+            out.println("Review WARNINGS.md and analysis-status.json. Keep reports private.");
+            return exit[0];
+        } catch (Exception error) {
+            err.println("FAIL2. Check sb-task --help and select a new writable output directory."
+                    + " Check remote state before repeating a submission.");
+            return 2;
+        }
+    }
+
+    private static Path readable(Map<String,String> opts, String field) throws IOException {
+        String raw = opts.get(field);
+        if (raw == null || raw.isBlank() || !Files.isRegularFile(Path.of(raw)) || !Files.isReadable(Path.of(raw)))
+            throw new NoSuchFileException("Supply a readable file for --" + field + ".");
+        return Path.of(raw).toAbsolutePath().normalize();
+    }
+
+    private static void execute(Map<String,String> opts, String action, Path dir, Map<String,Object> manifest,
+                                List<String> warnings) throws Exception {
+        String permission = switch (action) {
+            case "draft" -> "create-draft";
+            case "start" -> "start-task";
+            default -> null;
+        };
+        if (!Objects.equals(permission, opts.get("allow")))
+            throw new IllegalArgumentException(permission == null ? "Omit --allow for status."
+                    : "Use --allow " + permission + " only for an authorized operation.");
+        boolean test = opts.containsKey("test-port") || opts.containsKey("test-ca");
+        String port = "", ca = "";
+        if (test) {
+            port = opts.getOrDefault("test-port","");
+            if (opts.containsKey("live") || !port.matches("[1-9][0-9]{3,4}")
+                    || Integer.parseInt(port) < 1024 || Integer.parseInt(port) > 65535)
+                throw new IllegalArgumentException("Use an isolated loopback test port with --test-ca and no --live.");
+            ca = readable(opts,"test-ca").toString();
+            warnings.add("LOCAL HTTPS TEST. No hosted platform task was requested.");
+        } else {
+            if (!"eu".equals(opts.get("live")))
+                throw new IllegalArgumentException("Select --live eu only for an authorized EU deployment.");
+            if (Objects.toString(System.getenv("SB_AUTH_TOKEN"),"").isBlank())
+                throw new NoSuchFileException("Set SB_AUTH_TOKEN privately for your authorized EU project.");
+        }
+        var file = readable(opts,"input");
+        var python = readable(opts,"python");
+        if (!Files.isExecutable(python))
+            throw new NoSuchFileException("Supply the Python executable with sevenbridges-python 2.11.2.");
+        if (Files.size(file) > 2_097_152)
+            throw new IllegalArgumentException("Use a JSON request of at most 2 MiB containing platform IDs.");
+        if (!(manifest.get("input_sha256") instanceof Map<?,?> hashes) || !(hashes.get("input") instanceof String expected))
+            throw new IllegalArgumentException("Could not fingerprint the input.");
+        Path driver = dir.resolve("task.py");
+        Path response = dir.resolve("reply.tmp");
+        try {
+            try (InputStream in = SevenBridgesTaskCli.class.getResourceAsStream(DRIVER)) {
+                if (in == null) throw new IOException("Missing Python bridge");
+                Files.copy(in,driver);
+            }
+            manifest.put("driver_sha256",hash(driver));
+            manifest.put("python_sha256",hash(python));
+            manifest.put("endpoint", test ? "loopback" : "eu");
+            ProcessBuilder builder = new ProcessBuilder(python.toString(),"-I","-B","-X","utf8",
+                    driver.toAbsolutePath().toString(),action,file.toString(),expected,port,ca);
+            builder.directory(dir.toFile()).redirectOutput(response.toFile()).redirectError(ProcessBuilder.Redirect.DISCARD);
+            if (test) builder.environment().remove("SB_AUTH_TOKEN");
+            Process child = builder.start();
+            try {
+                if (!child.waitFor(100, TimeUnit.SECONDS)) throw new IOException("Timeout");
+            } finally {
+                if (child.isAlive()) child.destroyForcibly().waitFor();
+            }
+            if (Files.size(response) > 16384) throw new IOException("Unexpected response");
+            String reply = Files.readString(response,StandardCharsets.UTF_8).strip();
+            if (child.exitValue() == 3)
+                throw new NoSuchFileException("Use a permitted Python environment with sevenbridges-python==2.11.2"
+                        + " and private credentials for live use. Skip execution if installation is prohibited.");
+            if (child.exitValue() != 0) throw new IllegalArgumentException(switch (reply) {
+                case "APP" -> "Supply an app with its numerical revision.";
+                case "FILE" -> "Use authorized platform file IDs in CWL path fields.";
+                case "MISMATCH" -> "Verify task ID, project and exact app revision.";
+                case "DRAFT" -> "Only a DRAFT without validation errors can be started.";
+                case "CHANGED" -> "Request changed. Supply a stable file.";
+                case "SERVICE" -> "Check access, account, HTTPS connection and platform availability.";
+                default -> "Check JSON, task state, deployment and sb-task --help.";
+            });
+            String[] v = reply.split("\t",-1);
+            if (v.length != 6 || !v[0].equals(action) || reply.contains("\n") || reply.contains("\r")
+                    || !UUID.fromString(v[3]).toString().equals(v[3])
+                    || !Set.of("DRAFT","QUEUED","RUNNING","COMPLETED","FAILED","ABORTED").contains(v[4]))
+                throw new IOException("Unexpected task response");
+            Files.writeString(dir.resolve("task.tsv"),"action\tproject\tapp\ttask\tstatus\n"
+                    + String.join("\t", Arrays.copyOf(v,5)) + "\n");
+            if ("errors".equals(v[5])) warnings.add("TASK ERRORS. Review validation details on the platform.");
+            if (Set.of("FAILED","ABORTED").contains(v[4])) warnings.add("REMOTE TASK " + v[4] + ". Review platform logs before reuse.");
+            warnings.add("Task state " + v[4] + ". Command completion confirms the API response only."
+                    + " Verify the exact workflow revision, inputs and results separately.");
+        } finally {
+            Files.deleteIfExists(driver);
+            Files.deleteIfExists(response);
+        }
+    }
+}

@@ -9,7 +9,7 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 392 with tested upstream adapters. All 878 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 13 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 393 with tested upstream adapters. All 879 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 12 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
@@ -574,6 +574,71 @@ python3 verify_exome_tmb_paired.py --java java --jar /path/to/omicsmatic.jar --u
 ```
 
 The [paired verifier](verify_exome_tmb_paired.py) compares every site against the original input and every decision against the filtered output. The paired control retained 29 of 2,337 records in this GATK run. All 29 were biallelic. A synthetic one-megabase denominator isolates count arithmetic. No participant-level burden or original cohort result was validated.
+
+## Manage a Seven Bridges task with the Python client
+
+The [UK Biobank study](https://doi.org/10.1038/s41586-025-09272-9) used the Python client to orchestrate data processing. Supplementary Note 3 describes the European deployment in Vanguard and adds RHEO automation in the main phase. The [authors’ workflow tables](https://github.com/UKBseq500k-methods/sb-ukb-tables/tree/f1a94561243e550e862b991a7500335074245679) list tool settings. The [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) points to functionally equivalent [WGS](https://igor.sbgenomics.com/public/apps/admin/sbg-public-data/functional-equivalence-wgs-cwl1-0), [preprocessing](https://igor.sbgenomics.com/public/apps/admin/sbg-public-data/gatk-pre-processing-for-variant-discovery-4-2-0-0) and [germline calling](https://igor.sbgenomics.com/public/apps/admin/sbg-public-data/gatk-generic-germline-short-variant-per-sample-calling-4-2-0-0) apps. These links do not establish the exact historical deployments, revisions or input ports.
+
+**Hosted execution and RHEO validation remain pending.** The new `sb-task` command uses the original [sevenbridges-python](https://docs.sevenbridges.com/docs/api-python-library) client. Version 2.11.2 was selected for testing because the paper omits the client release. The checks used an isolated HTTPS server, synthetic identifiers and a dummy token. They cover the client’s requests and response handling. They do not establish access to any deployment, sequencing results, workflow equivalence or billing.
+
+### Prepare a permitted environment
+
+Use a separate Python environment with [sevenbridges-python 2.11.2](https://pypi.org/project/sevenbridges-python/2.11.2/). If installation is allowed, run the command below using that environment’s Python executable. If installation is prohibited or credentials are unavailable, skip the analysis.
+
+```sh
+"$PYTHON" -m pip install sevenbridges-python==2.11.2
+```
+
+Set `PYTHON` and `JAR` to absolute paths. For hosted tasks, supply your own EU project authorization via the private `SB_AUTH_TOKEN` environment variable. Keep credentials out of command arguments, input JSON, logs and version control. The driver uses the [EU API](https://docs.sevenbridges.com/docs/the-api) only. It makes no file uploads. Keep private identifiers, data and reports in an approved location.
+
+### Create and review a draft
+
+Prepare a UTF-8 JSON object of at most 2 MiB. Replace all example values with your deployed project's exact IDs, app revision, port names and platform file IDs. The following example uses synthetic names. Do not assume these ports exist in any public workflow.
+
+```json
+{
+  "project": "test/study",
+  "app": "test/study/alignment/17",
+  "name": "alignment-check",
+  "inputs": {"cram": {"class": "File", "path": "5f12345678000000abcd0123"}}
+}
+```
+
+**This command creates a remote draft.** Run it only when authorized to modify the project. It does not start the analysis.
+
+```sh
+java -jar "$JAR" sb-task draft --input draft.json --python "$PYTHON" --live eu --allow create-draft --out draft-result --no-log --no-config
+```
+
+Verify the draft on the platform, including inputs, permissions, resource limits, cost and destination. Use the identifier in `task.tsv` for a second file, `task.json`. Keep project and app revision identical. Replace this synthetic task UUID.
+
+```json
+{"project":"test/study","app":"test/study/alignment/17","task":"12cbe17b-0efe-44ef-a130-9ff3fa72643a"}
+```
+
+Check status with a single read. Use a fresh output folder for each check.
+
+```sh
+java -jar "$JAR" sb-task status --input task.json --python "$PYTHON" --live eu --out status-result --no-log --no-config
+```
+
+**Starting a task may incur compute and storage charges.** Only an authorized operator should run this command. It checks the task identity and revision and requires a DRAFT without reported validation errors before requesting a single run with batching disabled.
+
+```sh
+java -jar "$JAR" sb-task start --input task.json --python "$PYTHON" --live eu --allow start-task --out start-result --no-log --no-config
+```
+
+### Check results before proceeding
+
+- Read `WARNINGS.md` and `analysis-status.json`. Command completion describes the API operation. The separate `status` column of `task.tsv` gives the remote task state. Inspect any errors and verify platform results before use. A queued or running job still needs a later status check.
+- **SKIP3** means a prerequisite is missing or the installed client version is unsupported. Supply the indicated input, environment or credential where permitted.
+- **FAIL2** indicates a bad request, task identity or state mismatch, HTTP issue or other failure. Check access, the deployed workflow and the platform task list before any retry. A remote change can succeed even if its response is lost. The bridge disables redirects and automatic retries.
+
+Run the [local verifier](verify_sb_task.py) from this directory using Python 3.11 or newer with OpenSSL on PATH, or supply `--openssl PATH`. It creates an ephemeral certificate and a loopback-only HTTPS server. The verification command never needs a platform token. Reserve `--test-port` and `--test-ca` for synthetic requests.
+
+```sh
+python3 verify_sb_task.py --java java --jar "$JAR" --python "$PYTHON" --out new-client-check.json
+```
 
 ## Reproduce the audit
 

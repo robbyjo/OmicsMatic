@@ -91,6 +91,15 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @Test void r047ClientIsSeparateFromHosting() throws IOException {
+        run(0,"--paper","R047","--id","sevenbridges-python");
+        String result=read("tools.tsv");
+        assertTrue(result.contains("sb-task draft"));
+        assertTrue(result.contains("local HTTPS"));
+        assertTrue(result.contains("upstream-adapter-validated"));
+        assertEquals(0,totals().get("skip_labels"));
+    }
+
     @Test void sevenBridgesHostedSkip() throws IOException {
         run(0,"--paper","R047","--id","seven-bridges-rheo");
         String s=read("tools.tsv");
