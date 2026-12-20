@@ -13,7 +13,7 @@ import uuid
 
 CLIENT = "2.11.2"
 ID = r"[A-Za-z0-9_][A-Za-z0-9._-]*"
-STATES = {"DRAFT", "QUEUED", "RUNNING", "COMPLETED", "ABORTED", "FAILED"}
+STATES = {"DRAFT", "CREATING", "QUEUED", "RUNNING", "COMPLETED", "ABORTING", "ABORTED", "FAILED"}
 
 
 class Stop(Exception):
@@ -125,7 +125,7 @@ def main(args):
                 require(state == "DRAFT" and not errors, "DRAFT")
                 started = task.run(batch=False)
                 identifier, state, errors = snapshot(started, doc)
-                require(state in {"QUEUED", "RUNNING", "COMPLETED"}, "STATE")
+                require(state in {"CREATING", "QUEUED", "RUNNING", "COMPLETED"}, "STATE")
         print("\t".join((action, doc["project"], doc["app"], identifier, state,
                          "errors" if errors else "ok")))
 

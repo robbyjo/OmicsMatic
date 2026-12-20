@@ -145,6 +145,8 @@ def verify(root, tls, command, python, name, action, replies, *, code=2, state=N
         assert table.read_text(encoding="utf8").splitlines() == [
             "action\tproject\tapp\ttask\tstatus", "\t".join([action, PROJECT, APP, TASK, state])
         ], (name, "task details")
+        if state in ("CREATING", "ABORTING"):
+            assert b"Do not repeat the start request" in note, (name, "missing transition warning")
         result.update(task_status=state, task_sha256=sha(table))
     return result
 
@@ -182,6 +184,12 @@ def main():
         check("draft", "draft", {CREATE: task("DRAFT")}, code=0, state="DRAFT")
         check("start", "start", {READ: task("DRAFT"), START: task("QUEUED")}, code=0, state="QUEUED")
         check("status", "status", {READ: task("COMPLETED")}, code=0, state="COMPLETED")
+        check("start_creating", "start", {READ: task("DRAFT"), START: task("CREATING")},
+              code=0, state="CREATING")
+        for state in ("CREATING", "ABORTING"):
+            check("status_" + state.lower(), "status", {READ: task(state)}, code=0, state=state)
+            check("already_" + state.lower(), "start", {READ: task(state)})
+        check("unknown_state", "status", {READ: task("UNKNOWN")})
         check("missing_python", "status", {}, code=3, python=root / "absent")
         check("no_create_approval", "draft", {}, approved=False)
         check("no_start_approval", "start", {}, approved=False)

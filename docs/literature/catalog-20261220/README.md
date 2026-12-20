@@ -634,6 +634,8 @@ java -jar "$JAR" sb-task start --input task.json --python "$PYTHON" --live eu --
 - **SKIP3** means a prerequisite is missing or the installed client version is unsupported. Supply the indicated input, environment or credential where permitted.
 - **FAIL2** indicates a bad request, task identity or state mismatch, HTTP issue or other failure. Check access, the deployed workflow and the platform task list before any retry. A remote change can succeed even if its response is lost. The bridge disables redirects and automatic retries.
 
+**Do not retry a start during a transition.** A start can return `CREATING` before the task enters the queue. If status shows `CREATING` or `ABORTING`, check again later. Only a validated `DRAFT` can be started.
+
 Run the [local verifier](verify_sb_task.py) from this directory using Python 3.11 or newer with OpenSSL on PATH, or supply `--openssl PATH`. It creates an ephemeral certificate and a loopback-only HTTPS server. The verification command never needs a platform token. Reserve `--test-port` and `--test-ca` for synthetic requests.
 
 ```sh

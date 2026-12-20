@@ -154,12 +154,15 @@ public final class SevenBridgesTaskCli {
             String[] v = reply.split("\t",-1);
             if (v.length != 6 || !v[0].equals(action) || reply.contains("\n") || reply.contains("\r")
                     || !UUID.fromString(v[3]).toString().equals(v[3])
-                    || !Set.of("DRAFT","QUEUED","RUNNING","COMPLETED","FAILED","ABORTED").contains(v[4]))
+                    || !Set.of("DRAFT","CREATING","QUEUED","RUNNING","COMPLETED","FAILED","ABORTING","ABORTED").contains(v[4]))
                 throw new IOException("Unexpected task response");
             Files.writeString(dir.resolve("task.tsv"),"action\tproject\tapp\ttask\tstatus\n"
                     + String.join("\t", Arrays.copyOf(v,5)) + "\n");
             if ("errors".equals(v[5])) warnings.add("TASK ERRORS. Review validation details on the platform.");
             if (Set.of("FAILED","ABORTED").contains(v[4])) warnings.add("REMOTE TASK " + v[4] + ". Review platform logs before reuse.");
+            if (Set.of("CREATING","ABORTING").contains(v[4])) {
+                warnings.add("TRANSITION IN PROGRESS. Check status again later. Do not repeat the start request.");
+            }
             warnings.add("Task state " + v[4] + ". Command completion confirms the API response only."
                     + " Verify the exact workflow revision, inputs and results separately.");
         } finally {
