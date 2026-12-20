@@ -21,11 +21,13 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 
 [R047 cross-ancestry collapsing tests](../ukb-collapse-meta/README.md) combine aggregate carrier tables or regression effects. Check single-stratum and precision warnings before interpreting results.
 
+[R004 endometriosis GWAS](../heca-fgwas/README.md) prepares the GRCh38 summary table, computes regional evidence with explicit priors and plots supplied estimates. Check the assembly, prior settings and partial-panel warning. The original cell-type fit remains unverified.
+
 [P021 cortical gene selection](../pge-dlpfc-h5ad/README.md) filters aligned X and raw genes with AnnData, then ranks variable genes by Source in Java. Supply log expression and check the raw feature order. The public comparison uses two independent cortical sections. The original cohort requires separate access.
 
 [Native pandas operations](../pandas-tables/README.md) cover P011 breakpoint support and shared condition labels, P209 map interpolation and counts, and R046 sample participation. Check the optional annotation and missing-age warnings.
 
-The index counts a label once even when multiple releases or operations were reported. It lists 500 labels with tested native Java operations and 399 with tested upstream adapters. All 899 labels link to their implementation source. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 501 labels with tested native Java operations and 399 with tested upstream adapters. All 900 labels link to their implementation source. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 

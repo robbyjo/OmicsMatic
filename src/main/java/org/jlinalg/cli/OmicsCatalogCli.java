@@ -244,6 +244,10 @@ final class OmicsCatalogCli {
                     ? "Run pge-dlpfc with --python for AnnData and log-expression X grouped by Source. "
                     + "Check raw gene alignment and the Scanpy 1.9.3 profile. See docs/literature/pge-dlpfc-h5ad/README.md."
                     : "Review the study workflow and its prerequisites.";
+            case "review-fgwas-endo-workflow" -> "native-subset-validated".equals(t.get("project_status"))
+                    ? "Run heca-fgwas prepare-gwas, cis-evidence or forest for R004. Confirm GRCh38 and prior settings. "
+                    + "The original fit remains unverified. See docs/literature/heca-fgwas/README.md."
+                    : "Review the study workflow and its prerequisites.";
             case "review-pandas" -> "native-subset-validated".equals(t.get("project_status"))
                     ? "Run pandas-tables breakpoints for P011, pandas-tables interpolate then tskibd count-grid "
                     + "for P209 or pandas-tables atlas for R046. Inspect support, map and age-filter warnings. "

@@ -51,6 +51,19 @@ class OmicsCatalogCliTest {
 
     @ParameterizedTest
     @CsvSource({"20261215,false", "20261220,true"})
+    void hecaWorkflowRespectsSnapshot(String snapshot, boolean available) throws IOException {
+        run(0,"--snapshot",snapshot,"--id","review-fgwas-endo-workflow");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(1,totals().get("papers"));
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains(available ? "native-subset-validated" : "study-specific-workflow"));
+        for (String term : List.of("Run heca-fgwas", "HecaFgwasCli.java", "cis-evidence"))
+            assertEquals(available,tools.contains(term));
+        assertTrue(read("observations.tsv").contains("R004\treview-fgwas-endo-workflow\t"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"20261215,false", "20261220,true"})
     void pandasProfilesAreLimitedToTheQualifiedSnapshot(String snapshot, boolean available) throws IOException {
         run(0,"--snapshot",snapshot,"--id","review-pandas");
         assertEquals(3,totals().get("observations"));
