@@ -4,6 +4,9 @@
  * accompany the reference controls; no upstream runtime is invoked here. */
 package org.jlinalg.singlecell;
 
+import java.nio.ByteBuffer;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import java.util.concurrent.CancellationException;
 import java.util.function.BooleanSupplier;
@@ -66,10 +69,10 @@ public final class ScanpyHighlyVariableGenes {
         private final List<BatchResult> batches;
         private final List<Warning> warnings;
         private final boolean usable;
-        private Result(Matrix matrix,Profile profile,Options options,double[] means,double[] dispersions,double[] normalized,
+        private Result(List<String> features,Profile profile,Options options,double[] means,double[] dispersions,double[] normalized,
                        boolean[] selected,int[] batchCounts,boolean[] intersection,List<BatchResult> batches,
                        List<Warning> warnings,boolean usable) {
-            features=matrix.features();this.profile=profile;this.options=options;this.means=means;this.dispersions=dispersions;
+            this.features=features;this.profile=profile;this.options=options;this.means=means;this.dispersions=dispersions;
             this.normalized=normalized;this.selected=selected;this.batchCounts=batchCounts;this.intersection=intersection;
             this.batches=List.copyOf(batches);this.warnings=List.copyOf(warnings);this.usable=usable;
         }
@@ -120,6 +123,212 @@ public final class ScanpyHighlyVariableGenes {
         public boolean usable(){return usable;}
     }
 
+    /**
+     * Streaming, batch-aware Cell Ranger dispersion flavor for canonical cells-by-genes CSR.
+     * Entries are supplied in row order, including any explicit zeros. Start each row with
+     * {@link #addCell(int)}, including empty rows. Feature indices within a row increase
+     * strictly. Values are the supplied logarithmized expression, never transformed here.
+     * The caller checks the row identifiers and CSR structure in the original file.
+     *
+     * <p>For Scanpy 1.13.0 call {@link #select} after one pass (single-thread accumulation).
+     * For 1.9.3 call {@link #beginSecondPass()} and replay the identical stream to compute
+     * squared deviations in source order. Selection consumes the instance. Instances are
+     * single-threaded and keep only batch-by-feature statistics, even for more than
+     * Integer.MAX_VALUE stored entries. The matrix API's cell, feature and batch limits
+     * still apply. Up to 4 million feature-by-batch positions are admitted.
+     */
+    public static final class BatchMoments {
+        private static final int MAX_POSITIONS = 4_000_000;
+        private static final Limits LIMITS = Limits.defaults();
+        private final List<String> features;
+        private final List<String> categories;
+        private final boolean float32Storage;
+        private final int[] cells;
+        private final int[][] stored;
+        private final boolean[][] expressed;
+        private final double[][] sums;
+        private final double[][] squares;
+        private final long[] lost;
+        private final MessageDigest digest;
+        private final ByteBuffer buffer = ByteBuffer.allocate(16 * 1024);
+        private byte[] firstPass;
+        private int totalCells;
+        private int currentBatch = -1;
+        private int lastFeature = -1;
+        private boolean closed;
+
+        public BatchMoments(List<String> features, List<String> categories) {
+            this(features, categories, false);
+        }
+
+        /**
+         * Set float32Storage for binary32 CSR values. Scanpy 1.13.0 squares the
+         * stored value in its original precision before accumulating in float64.
+         * In 1.9.3 subtracting the float64 mean promotes the value first.
+         */
+        public BatchMoments(List<String> features, List<String> categories, boolean float32Storage) {
+            this.float32Storage = float32Storage;
+            int nf = features.size(), nb = categories.size();
+            if (nf < 1 || nb < 1 || nf > LIMITS.features || nb > LIMITS.batches
+                    || (long) nf * nb > MAX_POSITIONS)
+                throw new IllegalArgumentException("Require 1 to 1000000 features, 1 to 10000 batches and at most 4000000 feature-by-batch positions");
+            this.features = List.copyOf(features);
+            this.categories = new Batches(List.of(), categories).categories();
+            if (new HashSet<>(features).size() != nf || features.stream().anyMatch(String::isBlank))
+                throw new IllegalArgumentException("Require unique, nonblank feature identifiers");
+            cells = new int[nb];
+            stored = new int[nb][nf];
+            expressed = new boolean[nb][nf];
+            sums = new double[nb][nf];
+            squares = new double[nb][nf];
+            lost = new long[nb];
+            try {
+                digest = MessageDigest.getInstance("SHA-256");
+            } catch (NoSuchAlgorithmException ex) {
+                throw new IllegalStateException("Cannot verify sparse pass identity", ex);
+            }
+        }
+
+        /** Start a new cell, counted even if no stored values follow. */
+        public void addCell(int batch) {
+            checkOpen();
+            if (batch < 0 || batch >= cells.length) throw invalid("Unknown batch index");
+            if (totalCells >= LIMITS.cells) throw invalid("Cell count exceeds the complete streaming HVG limit");
+            if (firstPass == null) cells[batch]++;
+            totalCells++;
+            currentBatch = batch;
+            lastFeature = -1;
+            recordSpace();
+            // Negative markers distinguish rows from nonnegative feature indices.
+            buffer.putInt(~batch);
+        }
+
+        /** Add the next explicitly stored feature of the current cell. */
+        public void add(int batch, int feature, double value) {
+            checkOpen();
+            if (currentBatch < 0 || currentBatch != batch) throw invalid("Call addCell with the matching batch before add");
+            if (feature <= lastFeature || feature >= features.size())
+                throw invalid("Require in-range strictly increasing CSR feature indices in each cell");
+            if (!Double.isFinite(value) || value < 0)
+                throw invalid("Require nonnegative finite logarithmized expression");
+            if (float32Storage && (float) value != value)
+                throw invalid("Declared float32 storage requires exactly represented float32 input");
+            lastFeature = feature;
+            recordSpace();
+            buffer.putInt(feature).putDouble(value);
+            double term;
+            if (firstPass == null) {
+                sums[batch][feature] += value;
+                stored[batch][feature]++;
+                if (value > 0) expressed[batch][feature] = true;
+                term = value;
+            } else {
+                term = value - sums[batch][feature];
+            }
+            double square = float32Storage && firstPass == null
+                    ? (float) term * (float) term : term * term;
+            if (term != 0 && square == 0) lost[batch]++;
+            squares[batch][feature] += square;
+        }
+
+        /** Finish 1.9.3 means, then expect the same CSR stream for centered variances. */
+        public void beginSecondPass() {
+            checkOpen();
+            if (firstPass != null) throw invalid("A second pass was already started");
+            closed = true;
+            firstPass = finishDigest();
+            for (int b = 0; b < cells.length; b++) {
+                checkBatch(b, Profile.SCANPY_1_9_3);
+                for (int g = 0; g < features.size(); g++) sums[b][g] /= cells[b];
+                Arrays.fill(squares[b], 0);
+            }
+            Arrays.fill(lost, 0);
+            totalCells = 0;
+            currentBatch = -1;
+            closed = false;
+        }
+
+        /** Consume a complete stream. A failed selection cannot be retried on this object. */
+        public Result select(Profile profile, Options options) {
+            checkOpen();
+            closed = true;
+            Objects.requireNonNull(profile);
+            if (options.flavor != Flavor.CELL_RANGER)
+                throw new IllegalArgumentException("BatchMoments supports only the Cell Ranger dispersion flavor");
+            boolean legacy = profile == Profile.SCANPY_1_9_3;
+            if (legacy && options.filterUnexpressed != null)
+                throw new IllegalArgumentException("filter_unexpressed_genes is not an original Scanpy 1.9.3 parameter");
+            if (legacy != (firstPass != null))
+                throw new IllegalArgumentException("Require two identical CSR passes for 1.9.3 and exactly one pass for 1.13.0");
+            if (legacy && !MessageDigest.isEqual(firstPass, finishDigest()))
+                throw new IllegalArgumentException("CSR replay differs from the first pass. Supply the same cell order, batches, feature indices and values");
+
+            Poll poll = new Poll(LIMITS.maximumWork, () -> false);
+            poll.check();
+            List<Warning> warnings = initialWarnings(profile, options, true, cells.length);
+            List<BatchResult> batches = new ArrayList<>();
+            for (int b = 0; b < cells.length; b++) {
+                checkBatch(b, profile);
+                int n = cells[b], active = 0;
+                double[] means = sums[b], var = squares[b];
+                boolean[] filtered = new boolean[features.size()];
+                for (int g = 0; g < features.size(); g++) {
+                    poll.step();
+                    if (!expressed[b][g]) {
+                        filtered[g] = true;
+                        continue;
+                    }
+                    active++;
+                    if (legacy) {
+                        double meanSquare = means[g] * means[g];
+                        var[g] = (var[g] + (n - stored[b][g]) * meanSquare) / n;
+                    } else {
+                        means[g] /= n;
+                        var[g] = var[g] / n - means[g] * means[g];
+                    }
+                }
+                if (active == 0) throw new ArithmeticException("Original HVG cannot cut an empty expressed-gene population");
+                batches.add(score(categories.get(b), n, means, var, filtered, active, true,
+                        lost[b], profile, options, poll, warnings));
+            }
+            return combine(features, profile, options, true, batches, warnings, poll);
+        }
+
+        private void checkBatch(int batch, Profile profile) {
+            if (cells[batch] == 0)
+                throw new ArithmeticException("Original HVG cannot cut/estimate an empty batch; retain explicit unused categories");
+            if (cells[batch] == 1 && profile == Profile.SCANPY_1_9_3)
+                throw new ArithmeticException("Original Scanpy 1.9.3 mean/variance raises for one cell");
+        }
+
+        private void checkOpen() {
+            if (closed) throw new IllegalStateException("HVG stream already consumed or invalid");
+        }
+
+        private IllegalArgumentException invalid(String message) {
+            closed = true;
+            return new IllegalArgumentException(message);
+        }
+
+        private void recordSpace() {
+            if (buffer.remaining() < 12) flush();
+        }
+
+        private void flush() {
+            if (Thread.currentThread().isInterrupted()) {
+                closed = true;
+                throw new CancellationException("HVG analysis cancelled; no complete selection");
+            }
+            digest.update(buffer.array(), 0, buffer.position());
+            buffer.clear();
+        }
+
+        private byte[] finishDigest() {
+            flush();
+            return digest.digest();
+        }
+    }
+
     public static Result select(Matrix matrix,Storage storage,Profile profile,Options options,Batches grouping,
                                 Limits limits,BooleanSupplier cancelled) {
         Objects.requireNonNull(matrix);Objects.requireNonNull(storage);Objects.requireNonNull(profile);
@@ -149,21 +358,32 @@ public final class ScanpyHighlyVariableGenes {
             poll.step();if(pointers[c]!=(long)c*nf)throw new IllegalArgumentException("Dense pointer declaration differs");
             for(int k=pointers[c];k<pointers[c+1];k++){poll.step();if(rows[k]!=k-pointers[c])throw new IllegalArgumentException("Dense feature order differs");}
         }
-        List<Warning> warnings=new ArrayList<>();List<BatchResult> batches=new ArrayList<>();
+        List<Warning> warnings=initialWarnings(profile,options,grouping!=null,nb);
+        List<BatchResult> batches=new ArrayList<>();
+        for(int b=0;b<nb;b++){
+            batches.add(single(matrix,storage,profile,options,pointers,rows,values,cellBatch,b,
+                grouping==null?null:grouping.categories.get(b),grouping!=null,poll,warnings));
+        }
+        return combine(matrix.features(),profile,options,grouping!=null,batches,warnings,poll);
+    }
+
+    private static List<Warning> initialWarnings(Profile profile,Options options,boolean grouped,int nb) {
+        List<Warning> warnings=new ArrayList<>();
         if(options.topGenes!=null&&(options.minMean!=.0125||options.maxMean!=3||options.minDispersion!=.5||options.maxDispersion!=Double.POSITIVE_INFINITY))
             warnings.add(warning("SOURCE_CUTOFFS_IGNORED",1,"n_top_genes takes precedence over all four expression/dispersion cutoffs."));
         if(profile==Profile.SCANPY_1_9_3&&options.flavor==Flavor.SEURAT&&options.logBase!=null)
             warnings.add(warning("SOURCE_LEGACY_LOG_BASE_SIDE_EFFECT",1,"Original unbatched 1.9.3 can multiply its supplied array by log(base) in place. This Java API keeps its explicitly immutable input; its statistics retain the original multiplication/inversion order."));
-        if(grouping!=null&&Boolean.FALSE.equals(options.filterUnexpressed))
+        if(grouped&&Boolean.FALSE.equals(options.filterUnexpressed))
             warnings.add(warning("SOURCE_BATCH_FILTER_FORCED",nb,"Original current batch-aware HVGs filter unexpressed genes even when filter_unexpressed_genes=False."));
-        boolean usable=true;
-        for(int b=0;b<nb;b++){
-            BatchResult result=single(matrix,storage,profile,options,pointers,rows,values,cellBatch,b,
-                grouping==null?null:grouping.categories.get(b),grouping!=null,poll,warnings);
-            batches.add(result);usable&=result.usable;
-        }
+        return warnings;
+    }
+
+    private static Result combine(List<String> features,Profile profile,Options options,boolean grouped,
+                                  List<BatchResult> batches,List<Warning> warnings,Poll poll) {
+        int nf=features.size(),nb=batches.size();
+        boolean usable=batches.stream().allMatch(BatchResult::usable);
         double[] means,disp,norm;boolean[] selected,intersection;int[] counts;
-        if(grouping==null){BatchResult r=batches.get(0);means=r.means.clone();disp=r.dispersions.clone();norm=r.normalized.clone();selected=r.selected.clone();counts=new int[0];intersection=new boolean[0];}
+        if(!grouped){BatchResult r=batches.get(0);means=r.means.clone();disp=r.dispersions.clone();norm=r.normalized.clone();selected=r.selected.clone();counts=new int[0];intersection=new boolean[0];}
         else {
             means=new double[nf];disp=new double[nf];norm=new double[nf];selected=new boolean[nf];counts=new int[nf];intersection=new boolean[nf];
             for(int g=0;g<nf;g++){
@@ -176,7 +396,7 @@ public final class ScanpyHighlyVariableGenes {
                 Arrays.sort(order,(a,b)->{
                     poll.step();int result=Integer.compare(counts[b],counts[a]);
                     if(result==0)result=descendingMissingLast(norm[a],norm[b]);
-                    if(result==0)result=profile==Profile.SCANPY_1_9_3?codePointCompare(matrix.features().get(a),matrix.features().get(b)):Integer.compare(a,b);
+                    if(result==0)result=profile==Profile.SCANPY_1_9_3?codePointCompare(features.get(a),features.get(b)):Integer.compare(a,b);
                     return result;
                 });
                 for(int i=0;i<Math.min(nf,options.topGenes);i++)selected[order[i]]=true;
@@ -187,7 +407,7 @@ public final class ScanpyHighlyVariableGenes {
             if(Double.isFinite(old)&&!Double.isFinite(norm[g]))usable=false;
         }
         if(!usable)warnings.add(warning("UNDEFINED_HVG_ARITHMETIC",1,"Source diagnostics contain invalid model arithmetic, lost positive terms or float32 range failure; no complete selection is admitted even if aggregation/selection looks finite."));
-        poll.check();return new Result(matrix,profile,options,means,disp,norm,selected,counts,intersection,batches,warnings,usable);
+        poll.check();return new Result(features,profile,options,means,disp,norm,selected,counts,intersection,batches,warnings,usable);
     }
 
     private static BatchResult single(Matrix matrix,Storage storage,Profile profile,Options options,int[] pointers,int[] rows,
@@ -202,8 +422,8 @@ public final class ScanpyHighlyVariableGenes {
         if(n==1&&profile==Profile.SCANPY_1_9_3)throw new ArithmeticException("Original Scanpy 1.9.3 mean/variance raises for one cell");
         int active=0;for(int g=0;g<nf;g++){filtered[g]=filter&&expressed[g]==0;if(!filtered[g])active++;}
         if(active==0)throw new ArithmeticException("Original HVG cannot cut an empty expressed-gene population");
-        double[] means=new double[nf],var=new double[nf],dispersions=new double[nf],normalized=new double[nf];
-        boolean[] sourceMissing=new boolean[nf];int[] stored=new int[nf];boolean usable=true;long lost=0,missing=0;
+        double[] means=new double[nf],var=new double[nf];
+        int[] stored=new int[nf];boolean usable=true;long lost=0;
         double logBase=options.logBase==null?1:Math.log(options.logBase);
         for(int c=0;c<nc;c++){
             poll.step();if(cellBatch[c]!=batch)continue;
@@ -225,6 +445,17 @@ public final class ScanpyHighlyVariableGenes {
             }
             for(int g=0;g<nf;g++){poll.step();if(!filtered[g])var[g]=(var[g]+(n-stored[g])*(means[g]*means[g]))/n;}
         }else for(int g=0;g<nf;g++){poll.step();if(!filtered[g])var[g]=var[g]/n-means[g]*means[g];}
+        return score(category,n,means,var,filtered,active,usable,lost,profile,options,poll,warnings);
+    }
+
+    /** The input variance still has divisor n. Apply the source correction exactly once. */
+    private static BatchResult score(String category,int n,double[] means,double[] var,boolean[] filtered,
+                                     int active,boolean usable,long lost,Profile profile,Options options,
+                                     Poll poll,List<Warning> warnings) {
+        int nf=means.length;
+        double[] dispersions=new double[nf],normalized=new double[nf];
+        boolean[] sourceMissing=new boolean[nf];
+        long missing=0;
         double correction=n==1?1:(double)n/(n-1);
         for(int g=0;g<nf;g++)if(!filtered[g]){
             poll.step();var[g]*=correction;

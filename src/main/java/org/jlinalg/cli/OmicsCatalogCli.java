@@ -240,6 +240,10 @@ final class OmicsCatalogCli {
                     + "Supply a plain sorted VCF of literal alleles. Keep the output pair together. "
                     + "This covers the R047 array step only. Skip CRAM and the separate 0.2.6 role. P247 used tabix on prepared VCFs. "
                     + "See docs/literature/catalog-20261220/README.md.";
+            case "pge-dlpfc-h5ad" -> "native-subset-validated".equals(t.get("project_status"))
+                    ? "Run pge-dlpfc with --python for AnnData and log-expression X grouped by Source. "
+                    + "Check raw gene alignment and the Scanpy 1.9.3 profile. See docs/literature/pge-dlpfc-h5ad/README.md."
+                    : "Review the study workflow and its prerequisites.";
             case "review-pandas" -> "native-subset-validated".equals(t.get("project_status"))
                     ? "Run pandas-tables breakpoints for P011, pandas-tables interpolate then tskibd count-grid "
                     + "for P209 or pandas-tables atlas for R046. Inspect support, map and age-filter warnings. "

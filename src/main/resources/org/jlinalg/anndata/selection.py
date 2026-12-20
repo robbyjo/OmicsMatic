@@ -90,7 +90,7 @@ def consecutive_blocks(indices, limit):
         offset = end
 
 
-def stream_matrix(source, dest, key, rows, cols, size, transpose, output_dtype):
+def stream_matrix(source, dest, key, rows, cols, size, transpose, output_dtype, sort=False):
     if key in dest:
         del dest[key]
     parent, _, name = key.rpartition("/")
@@ -128,6 +128,8 @@ def stream_matrix(source, dest, key, rows, cols, size, transpose, output_dtype):
             block = sp.csr_matrix(triple, shape=(stop-start, src_shape[1]))[:, minor]
         else:
             block = sp.csc_matrix(triple, shape=(src_shape[0], stop-start))[minor, :]
+        if sort:
+            block.sort_indices()
         end = count + block.nnz
         data.resize((end,))
         indices.resize((end,))
@@ -188,7 +190,7 @@ def reorient_sparse(source, dest, key, block_size, directory):
             del ix, values
 
 
-def write_selected(source, dest, key, rows, cols, step, transpose, dtype, directory):
+def write_selected(source, dest, key, rows, cols, step, transpose, dtype, directory, sort=False):
     axis = compressed_axis(source)
     # Older AnnData releases can select CSR again when transposing a CSR matrix.
     # The installed release has already serialized its empty annotated selection at key.
@@ -198,7 +200,7 @@ def write_selected(source, dest, key, rows, cols, step, transpose, dtype, direct
                 stream_matrix(source, tmp, "X", rows, cols, step, transpose, dtype)
                 reorient_sparse(tmp["X"], dest, key, step, td)
     else:
-        stream_matrix(source, dest, key, rows, cols, step, transpose, dtype)
+        stream_matrix(source, dest, key, rows, cols, step, transpose, dtype, sort)
 
 
 def names_hash(index):
@@ -229,7 +231,30 @@ def subset(cfg, outdir, output):
     if cfg["p021-autosomal"]:
         var = source.var
         cols = np.flatnonzero(var["gene_type"].eq("protein_coding") & ~var["gene_chrom"].isin(["MT", "X", "Y"]))
+    paired = cfg["operation"] == "pge-dlpfc"
+    if paired:
+        with h5py.File(path, "r") as src:
+            if "X" not in src or compressed_axis(src["X"]) != 0:
+                raise ValueError("Supply a CSR X matrix with the original log-expression values")
+            if "raw/X" in src and compressed_axis(src["raw/X"]) != 0:
+                raise ValueError("Supply CSR raw.X or an input without raw")
+        if not source.var_names.is_unique or not source.obs_names.is_unique:
+            raise ValueError("Supply unique observation and feature labels")
+        if not len(cols) or not len(rows):
+            raise ValueError("Check the P021 annotations and original dimensions. No observations or genes remain")
+        if "Source" not in source.obs or source.obs["Source"].isna().any():
+            raise ValueError("Supply a nonmissing Source batch label for every observation")
+        if "protein_coding" in var and not var["protein_coding"].iloc[cols].astype(bool).all():
+            raise ValueError("Resolve conflicting protein_coding and gene_type annotations first")
+        if source.raw is not None and not source.raw.var_names.equals(source.var_names):
+            raise ValueError("Align raw and X feature names in identical order before applying the shared mask")
     selected = source[rows, cols].copy()
+    if paired and source.raw is not None:
+        # Ordinary variable slicing preserves the raw axis. This profile applies the same positional mask twice.
+        selected.raw = ad.AnnData(X=source.raw.X[:, cols], obs=selected.obs.copy(),
+                                  var=source.raw.var.iloc[cols].copy(),
+                                  varm={key: value.iloc[cols].copy() if isinstance(value, pd.DataFrame)
+                                        else value[cols].copy() for key, value in source.raw.varm.items()})
     if cfg["transpose"]:
         selected = selected.T
     selected.write_h5ad(output)
@@ -237,15 +262,15 @@ def subset(cfg, outdir, output):
         with h5py.File(path, "r") as src, h5py.File(output, "r+") as dst:
             main = "raw/X" if cfg["use-raw"] else "X"
             if main in src:
-                write_selected(src[main], dst, "X", rows, cols, step, cfg["transpose"], selected.X.dtype, outdir)
+                write_selected(src[main], dst, "X", rows, cols, step, cfg["transpose"], selected.X.dtype, outdir, sort=paired)
             for name in selected.layers:
                 member = "layers/" + name
                 write_selected(src[member], dst, member, rows, cols, step, cfg["transpose"], selected.layers[name].dtype, outdir)
             if selected.raw is not None:
                 if cfg["transpose"] or cfg["use-raw"]:
                     raise ValueError("Installed AnnData retained raw after changing axes; check this release")
-                all_raw = np.arange(original.raw.n_vars, dtype=np.int64)
-                write_selected(src["raw/X"], dst, "raw/X", rows, all_raw, step, False, selected.raw.X.dtype, outdir)
+                all_raw = cols if paired else np.arange(original.raw.n_vars, dtype=np.int64)
+                write_selected(src["raw/X"], dst, "raw/X", rows, all_raw, step, False, selected.raw.X.dtype, outdir, sort=paired)
     return selected, {"source_dimensions": list(original.shape), "chunk_size": step,
                       "transposed": cfg["transpose"], "selected_from_raw": cfg["use-raw"],
                       "p021_autosomal": cfg["p021-autosomal"]}
@@ -292,10 +317,16 @@ def run(cfg, outdir):
     output = outdir / "data.h5ad"
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("default")
+        if cfg["operation"] == "pge-dlpfc":
+            with h5py.File(cfg["input"], "r") as src:
+                if "raw/X" not in src:
+                    warnings.warn("Raw counts are absent. Only X will be filtered. Supply aligned raw.X to retain counts.")
         command = align if cfg["operation"] == "align-reference-original" else subset
         result, details = command(cfg, outdir, output)
         expected = describe(result)
         loaded = metadata(output, outdir) if cfg.get("chunk-size") else ad.read_h5ad(output)
+        if cfg["operation"] == "pge-dlpfc" and loaded.raw is not None and not loaded.raw.var_names.equals(loaded.var_names):
+            raise ValueError("Raw and X axes differ after writing")
         if describe(loaded) != expected:
             raise ValueError("Output readback differs in axes or annotations")
         with h5py.File(output, "r") as f:

@@ -38,6 +38,19 @@ class OmicsCatalogCliTest {
 
     @ParameterizedTest
     @CsvSource({"20261215,false", "20261220,true"})
+    void pgeWorkflowRespectsSnapshot(String snapshot, boolean available) throws IOException {
+        run(0,"--snapshot",snapshot,"--id","pge-dlpfc-h5ad");
+        assertEquals(2,totals().get("observations"));
+        assertEquals(1,totals().get("papers"));
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains(available ? "native-subset-validated" : "study-specific-workflow"));
+        for (String term : List.of("Run pge-dlpfc", "PgeDlpfcCli.java", "raw gene alignment"))
+            assertEquals(available,tools.contains(term));
+        assertTrue(read("observations.tsv").contains("P021\tpge-dlpfc-h5ad\t"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"20261215,false", "20261220,true"})
     void pandasProfilesAreLimitedToTheQualifiedSnapshot(String snapshot, boolean available) throws IOException {
         run(0,"--snapshot",snapshot,"--id","review-pandas");
         assertEquals(3,totals().get("observations"));
