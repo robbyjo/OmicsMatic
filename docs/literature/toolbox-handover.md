@@ -244,7 +244,7 @@ The [mixed-model guide](mixed-counts.md) covers count and proportion responses w
 
 [SIGNALS](signals.md) estimates allele-specific copy numbers from prepared bins. [PoSTcode](postcode.md) decodes measured spot intensities. [Imaris conversion](imaris-convert.md) writes calibrated IMS stacks using the vendor’s open writer. [Xenium transcript maps](xenium-view.md) show spatial positions with quality filters.
 
-[LIANA+ causal fitting](causal-fit.md) accepts a signed prior graph and prepared scores. **Gurobi users must supply their own licensed installation** and set `GRB_LICENSE_FILE` privately. If it is missing, the analysis skips. To run the separately tested SciPy solver, choose `--solver scipy` explicitly. The licensed solver remains unverified.
+[LIANA+ causal fitting](causal-fit.md) can now prepare the R046 graph in Java. Use the full `network.tsv` with the eight retained output scores. The public files establish 746 retained nodes and 3,103 links. Restore the exact Monocyte weights before an original fit. **Gurobi users must supply their own licensed installation** and set `GRB_LICENSE_FILE` privately. If it is missing, the analysis skips. To run the separately tested SciPy solver, choose `--solver scipy` explicitly. The licensed solver remains unverified.
 
 [Genetic and transcriptomic concordance](ldsc-expression.md) compares signed LDSC estimates and raw expression similarities across the same trait pairs. For P024, the mean across available subclasses matches the published aggregate ranks. Read the Figure 5 caveats before interpreting medians or subclass estimates.
 

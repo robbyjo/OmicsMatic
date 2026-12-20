@@ -63,9 +63,24 @@ def run(a, root):
                                 'A\t1\tF\nF\t1\tE\nA\t-1\tH\nH\t1\tE\n')
     (root/'inputs').write_text('node\tscore\nA\t1\n')
     (root/'outputs').write_text('node\tscore\nD\t-1\nE\t1\n')
-    (root/'weights').write_text('node\tweight\nB\t.8\nC\t.9\nF\t.1\nH\t.01\n')
-    cmd = ['causal-fit','run','--network','network','--inputs','inputs','--outputs','outputs',
-           '--weights','weights','--python',a.python,'--solver']
+
+    # Prepare the same weights from sparse entries with 100 target cells and one excluded cell.
+    (root/'genes').write_text('node\nB\nC\nF\nH\n')
+    (root/'cells').write_text('cell\tcell_type\n' + ''.join(f'c{i}\tTest\n' for i in range(100))
+                              + 'excluded\tOther\n')
+    entries = [(g, i + 1) for g, count in enumerate([80, 90, 10, 1], 1) for i in range(count)]
+    entries.append((4, 101))
+    (root/'x.mtx').write_text('%%MatrixMarket matrix coordinate real general\n4 101 182\n'
+                              + ''.join(f'{g} {i} {int(i != 1)}\n' for g,i in entries))
+    jar(['causal-fit','prepare','--profile','network','--network','network','--inputs','inputs',
+         '--outputs','outputs','--expression','x.mtx','--cells','cells','--genes','genes',
+         '--target','Test'], 'prior')
+    check({r['node']:float(r['weight']) for r in read(root/'prior/weights.tsv')} ==
+          {'B':.8,'C':.9,'F':.1,'H':.01}, 'wrong stored entry counts')
+    check({r['metric']:r['value'] for r in read(root/'prior/summary.tsv')}['selected_explicit_zeros']=='4',
+          'expected four explicit zeros among selected cells')
+    cmd = ['causal-fit','run','--network','prior/network.tsv','--inputs','prior/inputs.tsv',
+           '--outputs','prior/outputs.tsv','--weights','prior/weights.tsv','--python',a.python,'--solver']
     skip = jar(cmd + ['gurobi'], 'skip', 3)
     check('GRB_LICENSE_FILE' in skip and 'SKIP3' in skip, skip)
     check('HiGHS' in jar(cmd + ['scipy'], 'fit'), 'missing solver warning')
@@ -92,6 +107,9 @@ def run(a, root):
         count = sum(t['source']==r['source'] and t['target']==r['target'] for t in direct)
         check(r['drawn']=='true' and count>0 and float(r['occurrence'])==count/100, 'occurrence differs')
     result = dict(jar_sha256=hashlib.sha256(a.jar.read_bytes()).hexdigest(),
+                  verifier_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  prepared_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+                                   for p in (root/'prior').glob('*.tsv')},
                   direct_rows=len(direct), matched_objective_components=400, optimal=len(sums), solver_confirmed='SCIPY',
                   runtime=read(root/'fit/runtime.tsv'), branches=counts, displayed=len(shown),
                   missing_license_exit=3, gurobi_executed=False, study_data=False)

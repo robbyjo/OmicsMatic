@@ -1,10 +1,49 @@
 # Fit LIANA+ causal networks
 
-[R046, Oliver et al.](https://doi.org/10.1038/s41586-024-07571-1) used repeated mixed-integer fits to select signed paths. The [released notebook](https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B/3.CausalPaths.ipynb#L446-L461) used Gurobi. This command starts with a prepared signed graph, signed input and output scores, and node weights. It covers model fitting. Defining the graph, selecting factors, preparing cell-type scores and interpreting the results remain separate study steps.
+[R046, Oliver et al.](https://doi.org/10.1038/s41586-024-07571-1) used repeated mixed-integer fits to select signed paths. The [released notebook](https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B/3.CausalPaths.ipynb#L446-L461) used Gurobi. Start with the full signed interaction network. Java can select the reported factors, check which measured nodes survive directed pruning and calculate cell-type weights. Fitting is a separate command with an explicit solver choice.
+
+**Original R046 fits remain skipped.** The [released analysis](https://github.com/Teichlab/PanGIAtlas/tree/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B) supplies the prior and printed scores. We could not locate the exact sampled expression matrix, full weights or 100 fitted tables. Check `WARNINGS.md` and `measurements.tsv` even when preparation succeeds.
+
+## Prepare the R046 monocyte graph in Java
+
+Download the pinned [ppis.csv](https://raw.githubusercontent.com/Teichlab/PanGIAtlas/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B/data/ppis.csv). Verify SHA-256 `73e89d024034d8bab3ec7a6f58f6bc290c11f63d5b50d9122dcbe41e20abe16c`. The [study helper](https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B/scripts/utils.py) reads the CSV when present. A fresh OmniPath query can return different interactions.
+
+```sh
+java -jar omicsmatic.jar causal-fit prepare --profile r046 --network ppis.csv --out prior
+```
+
+The profile sorts the prior by source, target and sign. It appends positive TFF2 and TFF3 links to CXCR4, in that order, then removes duplicates. Only TFF3 is measured as an input, with score +1. The default 11 output scores come from notebook cell 20 at the printed precision.
+
+To repeat factor selection, add `--activities acts_df.csv` with columns `cell_type,tf,activity,fdr`. Keep Monocyte rows with FDR ≤ 0.05 and a case-sensitive match for STAT, NFKB or REL anywhere in the factor name. If multiple selected rows share a name, the last score wins, with a warning. The separate [sampling notebook](https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B/2.CCC.ipynb) describes the sampled cells. Verify the exact subset before using files from the [atlas collection](https://www.gutcellatlas.org/pangi.html).
+
+| Published step | Java check |
+|---|---|
+| Sorted protein links and added ligand links | 8,931 rows + 2 additions − 54 repeats = 8,879 signed links among 4,026 nodes |
+| Reachability | 2,082 nodes forward from TFF3 and 1,572 in reverse from the ten present outputs |
+| Intersection | 746 nodes and 3,103 directed links. NFKB is absent. NFKB2 and REL are unreachable. Eight outputs survive. |
+| Saved plot | All 39 original displayed links occur in the retained graph. The notebook appends the TFF2 copy after fitting. |
+
+Use `network.tsv` for fitting. It preserves the full ordered prior because the upstream graph builder uses the original vertex order for seeded perturbations. Rebuilding it from `retained.tsv` can change that order. The retained table is for inspection. The command follows directed paths through measured outputs and retains cycles. It records input and output omissions in `measurements.tsv`. See `nodes.tsv` for both reachability flags, membership and base penalties before random noise.
+
+## Prepare other networks and weights
+
+```sh
+java -jar omicsmatic.jar causal-fit prepare --profile network --network links.tsv --inputs in.tsv --outputs out.tsv --weights weights.tsv --out prior-custom
+```
+
+This profile preserves supplied link order and uses the score tables below. Neither study ligands nor printed factors are inserted. Both profiles accept TSV or CSV with headers, including a leading unnamed pandas index and optional gzip compression. Self-links and duplicate signed rows are reported and removed. Resolve conflicting signs for one directed pair before fitting. CORNETO can collapse the pair to one edge. A graph without a directed input-to-output path fails.
+
+Choose one weight source during preparation.
+
+* Pass `--weights weights.tsv` for existing fractions.
+* Pass `--expression expression.mtx --genes genes.tsv --cells cells.tsv` for a sparse **genes by cells** Matrix Market file. Use general coordinate format with real or integer entries, one-based indices and annotations in matching order. Give genes a `node` column and cells unique `cell` IDs and a `cell_type` column. For the network profile specify `--target`. R046 requires Monocyte. Like the notebook’s sparse `getnnz`, Java counts stored entries per gene in selected cells, including explicit zeros, and divides by the number of selected cells. Ensure one stored entry per coordinate unless repeats are intentional. Counts above the selected cell count fail.
+* Omit both for graph inspection only. **No weights are fabricated.** Recover matched inputs before fitting. In a supplied weight table, unlisted intermediate nodes receive the upstream missing penalty of 10. This differs from an observed fraction of zero.
+
+With weights present, supply the resulting `network.tsv`, `inputs.tsv`, `outputs.tsv` and `weights.tsv` to `causal-fit run`. A missing file returns 3. Restore it and retry. Invalid scores, headers or matrix dimensions return 2. Correct the data and use a fresh output directory. Neither failure publishes partial analysis tables.
 
 ## Solver choice and licensing
 
-**Supply your own licensed Gurobi installation.** For `--solver gurobi`, install the study's gurobipy 11.0.3 in your private environment under your own agreement. Set `GRB_LICENSE_FILE` to an absolute path to your readable, valid license. Keep that file out of repositories, scripts and result folders. The project provides no license, tokens or Gurobi software. The Gurobi branch requests MIPGap 0 and IntegralityFocus 1. It remains **unverified**. We checked the missing-license path without installing or invoking Gurobi.
+**Supply your own licensed Gurobi installation.** For `--solver gurobi`, install the adapter's pinned gurobipy 11.0.3 in your private environment under your own agreement. Set `GRB_LICENSE_FILE` to an absolute path to your readable, valid license. Keep that file out of repositories, scripts and result folders. The project provides no license, tokens or Gurobi software. The Gurobi branch requests MIPGap 0 and IntegralityFocus 1. It remains **unverified**. We checked the missing-license path without installing or invoking Gurobi.
 
 **SKIP3** means a prerequisite is absent. Check the input paths, Python packages and selected solver. If a license is needed, confirm eligibility, license validity and model size with your administrator. Leave that run skipped if you cannot meet the requirements. There is no automatic fallback.
 
@@ -12,7 +51,7 @@ For an independent **SciPy HiGHS** analysis select `--solver scipy`. This uses a
 
 ## Run
 
-Create an isolated CPython 3.11 environment and install the [pinned open-source dependencies](causal-fit/requirements.txt) with that interpreter. The tested environment uses Python 3.11.8 on Windows. The notebook environment listed Python 3.8.18. The command checks LIANA+ 1.0.4, CORNETO 0.9.1a5, CVXPY 1.3.1, NumPy 1.24.4, pandas 2.0.3 and SciPy 1.10.1.
+Create an isolated CPython 3.11 environment and install the [pinned open-source dependencies](causal-fit/requirements.txt) with that interpreter. The tested environment uses Python 3.11.8 on Windows. The environment file lists Python 3.8.18. The notebook output shows CVXPY 1.4.1, whereas the environment files specify 1.3.1. The Gurobi release used in the original run remains unconfirmed. The command checks LIANA+ 1.0.4, CORNETO 0.9.1a5, CVXPY 1.3.1, NumPy 1.24.4, pandas 2.0.3 and SciPy 1.10.1.
 
 Use tab-separated files with a header. Node identifiers must be plain text. Leading underscores and missing-value codes are reserved. The downstream study display excludes any edge whose endpoint contains an underscore.
 
@@ -42,4 +81,12 @@ LIANA+ builds the prior graph and fits seeds 0 through 99. The node cutoff is 0.
 python docs/literature/causal-fit/verify.py --python /path/to/python --java /path/to/java --jar omicsmatic.jar --out check.json
 ```
 
-The verifier compares 100 fits on an eight-link synthetic graph against direct LIANA+ calls. It checks the recorded solver, every row, all four objective components per seed, weighted totals, branch frequencies and the missing-license exit. The study inputs were unavailable. This comparison establishes no agreement with Gurobi or biological result.
+The verifier compares 100 fits on an eight-link synthetic graph against direct LIANA+ calls. It checks the recorded solver, every row, all four objective components per seed, weighted totals, branch frequencies and the missing-license exit. The synthetic input includes a sparse matrix with four stored zeros in the selected cells. The solver comparison establishes no agreement with Gurobi or the original study fits.
+
+Use the pinned Python interpreter with public network access for the independent R046 check.
+
+```sh
+/path/to/python -B docs/literature/causal-fit/verify_atlas.py --java /path/to/java --jar omicsmatic.jar --out atlas-check.json
+```
+
+The verifier checks three pinned file hashes and parses the saved notebook without executing its cells. It compares every signed link and node, checks order against [LIANA+](https://pypi.org/project/liana/1.0.4/) and [CORNETO](https://pypi.org/project/corneto/0.9.1a5/) with Python hash seed zero, tests the penalties with synthetic weights and compares all five printed rows through the CORNETO study display. It cannot recover unprinted frequencies. Original hash seed, solver choices and ordering across environments remain potential sources of differences.

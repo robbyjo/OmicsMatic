@@ -12,6 +12,12 @@ final class CausalFitCli {
     private CausalFitCli() {}
 
     private static final String HELP = """
+            causal-fit prepare --profile r046 --network ppis.csv [--activities acts_df.csv] --out NEW
+            causal-fit prepare --profile network --network PKN.tsv --inputs IN.tsv --outputs OUT.tsv --out NEW
+              Optionally supply --weights W.tsv or --expression genes-by-cells.mtx --genes genes.tsv
+              --cells cells.tsv [--target Monocyte]. No solver runs during preparation.
+              Use network.tsv (full ordered prior) with the surviving inputs.tsv and outputs.tsv for fitting.
+              See measurements.tsv, retained.tsv and WARNINGS.md for omitted nodes and paths.
             causal-fit run --network PKN.tsv --inputs IN.tsv --outputs OUT.tsv --weights W.tsv
               --solver scipy|gurobi --python PYTHON_EXE --out NEW [--timeout 3600]
               PKN: source, mor (+1/-1), target. Inputs and outputs: node, score.
@@ -28,7 +34,8 @@ final class CausalFitCli {
             return 0;
         }
         try {
-            if (!args[0].equals("run")) throw new IOException("Choose run");
+            if (args[0].equals("prepare")) return CausalPrior.run(args, out, err);
+            if (!args[0].equals("run")) throw new IOException("Choose prepare or run");
             var opts = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length),
                     Set.of("network","inputs","outputs","weights","solver","python","timeout","out"));
             return VariantScoreAnalysis.execute("causal-fit", "run", opts, out, err,
@@ -39,7 +46,7 @@ final class CausalFitCli {
         }
     }
 
-    private static String node(String s) throws IOException {
+    static String node(String s) throws IOException {
         if (!s.matches("[A-Za-z0-9.+()/-][A-Za-z0-9_.+() /-]*") || !s.equals(s.strip())
                 || Set.of("NA","N/A","NaN","None","NULL","n/a","nan","null","-NaN","-nan").contains(s))
             throw new IOException("Use plain node names without missing markers or reserved prefixes");

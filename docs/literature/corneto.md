@@ -2,6 +2,8 @@
 
 [R046, Oliver and colleagues](https://doi.org/10.1038/s41586-024-07571-1) studied inflammatory gut disease. Their [released LIANA+ notebook](https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B/3.CausalPaths.ipynb#L679) plots signed causal network results with CORNETO 0.9.1a5. These commands start with **already fitted edges**. The native Java command aggregates repeated fits, exports the tables and writes Graphviz DOT. Install [Graphviz](https://graphviz.org/download/) where permitted for SVG and PDF. The graph and plot commands run independently of Python and the solver.
 
+For the preceding stage, [prepare the signed prior and inspect omitted measurements](causal-fit.md). In R046 the authors' plot contains 39 original directed links and one post-fit TFF2 copy. Five printed rows include occurrence fractions. Never infer frequencies from the plot alone.
+
 ## Choose the input profile
 
 ```sh
