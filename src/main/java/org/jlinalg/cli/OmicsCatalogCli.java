@@ -144,6 +144,10 @@ final class OmicsCatalogCli {
         if ("pending publication".equals(t.get("source_publication")))
             return "Skip in the public build. The implementation is pending publication.";
         String special = switch (t.get("tool_id")) {
+            case "bgzip", "tabix" -> "Run ukb-array-index --input sorted.vcf --out NEW for BGZF and TBI. "
+                    + "Supply a plain sorted VCF of literal alleles. Keep the output pair together. "
+                    + "This covers the R047 array step only. Skip CRAM and the separate 0.2.6 role. "
+                    + "See docs/literature/catalog-20261220/README.md.";
             case "ukb-loci" -> "Run ukb-loci --input FILE --out NEW on one cohort at a time. "
                     + "Use raw P values and check ties in decisions.tsv. R047 meta-analysis uses a separate rule.";
             case "cibersort" -> "For original CIBERSORTx supply your own licensed local image and private "

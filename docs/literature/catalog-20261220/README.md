@@ -9,13 +9,13 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 481 labels with tested native Java operations and 388 with tested upstream adapters. Of these 869 paths, 864 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 19 lack implementations and 19 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 483 labels with tested native Java operations and 388 with tested upstream adapters. Of these 871 paths, 866 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 19 lack implementations and 17 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
-P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds one native operation.
+P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds top-hit selection and array VCF compression and indexing.
 
 ```sh
 java -jar omicsmatic.jar omics-catalog search --paper R047 --out ukb-methods
@@ -48,6 +48,36 @@ Use positive, one-based coordinates and decimal P values, including scientific n
 - `summary.tsv` counts groups, candidates and decisions. `manifest.yaml` records the source hash and parameters.
 
 **Warnings and recovery.** Always inspect `analysis-status.json` and `WARNINGS.md`. Missing input skips the analysis with **SKIP3**. Restore a readable table. Invalid fields or duplicate variant keys give **FAIL2**. Correct the indicated input and retry in a fresh directory. **NO_RESULT** means no qualifying variant. Confirm phenotype selection and scale. The paper gives no tie convention. Equal P values are resolved by position and then ordinal variant ID. Zero can reflect rounding or underflow, so review the original association output before using tied leads. Grouping records by trait and chromosome and sorting by position reduces memory use. Keep space for the decision table.
+
+## Compress and index sorted array VCFs
+
+The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx), paragraph 2269, reports bgzip compression and tabix indexing after array variants were converted, lifted to GRCh38 and sorted. The array paragraph gives no tool versions. Version 0.2.6 appears in the separate Vanguard CRAM passage in paragraph 2256. Its indexing role is outside this check.
+
+```sh
+java -jar omicsmatic.jar ukb-array-index --input sorted.vcf --out indexed
+tabix indexed/array.vcf.gz 10:10000-11000
+```
+
+The first command uses the Java HTSJDK library included in the JAR. It creates `array.vcf.gz` and `array.vcf.gz.tbi` together. Keep them together and rebuild the index after changing the file. The second command illustrates a one-based inclusive query with [tabix](https://www.htslib.org/doc/tabix.html). It requires an installed copy. Skip that query if installation is unavailable.
+
+* Use a plain UTF-8 VCF 4.1, 4.2 or 4.3. Supply eight fixed columns or FORMAT and sample columns. Include one contiguous block per chromosome, in nondecreasing position order. Equal positions retain their input order. Use printable ASCII chromosome names without a colon. The command preserves input bytes, including line endings.
+* Use literal A, C, G, T or N alleles. Multiple distinct ALT alleles are supported. Symbolic alleles and breakends are outside this command. Coordinates start at one. The endpoint includes the REF span and any valid longer INFO/END. All endpoints must fit the TBI limit of 536,870,912. Use a CSI-capable workflow for larger coordinates.
+* Input conversion, sorting, allele harmonization, genome build conversion, reference checks and concordance analysis remain separate. A readable index establishes access to rows. It cannot confirm that the assembly or alleles are correct.
+
+**Check warnings before use.** Read `WARNINGS.md` and `analysis-status.json`. **SKIP3** means the input was unavailable. Restore the readable plain file. **FAIL2** means a format, ordering, option or I/O check failed. Resolve the reported issue and retry in a new directory. A header-only file reports **NO_RESULT**. Confirm the input selection. The command checks the decompressed data against the input hash and checks index access at the first and farthest positions of each chromosome. `manifest.yaml` records file hashes and counts.
+
+### Reproduce the format checks
+
+Use Python 3.11 or later and the [bgzip](https://www.htslib.org/doc/bgzip.html) and tabix utilities from HTSlib. The upstream comparison below used HTSlib 1.19. If these tools are unavailable, skip the comparison. The Java command itself needs no external executables.
+
+```sh
+python -I -B docs/literature/catalog-20261220/array_sites.py --source GCST90474458.tsv.gz --out control.vcf
+python -I -B docs/literature/catalog-20261220/verify_array_index.py --java /path/to/java --jar omicsmatic.jar --bgzip /path/to/bgzip --tabix /path/to/tabix --vcf control.vcf --out array-check.json
+```
+
+[The projection](array_sites.py) verifies the first 8 MiB of the original compressed summary statistics linked above. It uses the first 50,000 records on chromosome 10 and checks their ordered allele strings against the site IDs. These are public whole-genome association sites used to exercise file handling. No participant genotypes or original study array files are included. Omit `--vcf` to run only the two synthetic controls.
+
+[The independent check](verify_array_index.py) decompresses every BGZF block and compares each stream with the original bytes. It queries both the Java and upstream TBI indexes with tabix and compares each ordered result with a sequential scan. The fixtures cover duplicate positions, multiallelic sites, deletions crossing bin boundaries, multiple compressed blocks and empty regions. The external chromosome-wide query checks all 50,000 public records. Only the file contents and query behavior must agree. Different compression settings may produce different bytes and virtual offsets.
 
 ## Reproduce the audit
 

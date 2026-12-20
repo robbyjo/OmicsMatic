@@ -26,6 +26,16 @@ class OmicsCatalogCliTest {
         return buf.toString(StandardCharsets.UTF_8);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"bgzip", "tabix"})
+    void arrayCommandScope(String id) throws IOException {
+        run(0,"--paper","R047","--id",id);
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("ukb-array-index --input sorted.vcf --out NEW"));
+        assertTrue(tools.contains("Skip CRAM"));
+        assertTrue(tools.contains("native-subset-validated"));
+    }
+
     // Aggregate counts and observation row numbers refer to this specific publication.
     private void december15(String... filters) throws IOException {
         var args = new ArrayList<>(List.of("--snapshot","20261215"));

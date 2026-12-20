@@ -1602,6 +1602,8 @@ public final class JLinAlgCli {
             return CellOracleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sylph"))
             return SylphCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ukb-array-index"))
+            return UkbArrayIndexCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ukb-loci"))
             return UkbLociCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("singlem"))
@@ -2577,6 +2579,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar duplexpipe --help
               java -jar omicsmatic-<version>.jar celloracle --help
               java -jar omicsmatic-<version>.jar sylph --help
+              java -jar omicsmatic-<version>.jar ukb-array-index --help
               java -jar omicsmatic-<version>.jar ukb-loci --help
               java -jar omicsmatic-<version>.jar singlem --help
               java -jar omicsmatic-<version>.jar binchicken --help
