@@ -1678,6 +1678,8 @@ public final class JLinAlgCli {
             return PlinkMetaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("seurat-module"))
             return SeuratModuleCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("seurat-groups"))
+            return SeuratGroupsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ukb-collapse-meta"))
             return UkbCollapseMetaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("singlem"))
@@ -2692,6 +2694,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar heca-fgwas --help
               java -jar omicsmatic-<version>.jar plink-meta --help
               java -jar omicsmatic-<version>.jar seurat-module --help
+              java -jar omicsmatic-<version>.jar seurat-groups --help
               java -jar omicsmatic-<version>.jar ukb-collapse-meta --help
               java -jar omicsmatic-<version>.jar singlem --help
               java -jar omicsmatic-<version>.jar binchicken --help

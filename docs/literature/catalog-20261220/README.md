@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Seurat group summaries](../seurat-groups/README.md) add native Java counts, averages and dot plots. P187 uses the available dXbg layer. The P200 check groups by stage only. The Seurat label retains its primary adapter status.
+
 [Seurat module scoring](../seurat-module/README.md) now computes AddModuleScore in Java for a normalized layer. Inspect feature coverage before comparing signatures, especially the P167 gene lists in supplementary sheets 8 and 11.
 
 [PLINK meta-analysis for P072](../plink-meta/README.md) pools fixed and random effects in Java. The three release profiles matched their respective executables on 22,945 markers from two public comparison cohorts. The published standard error calculation remains unresolved.

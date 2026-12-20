@@ -620,6 +620,16 @@ class OmicsCatalogCliTest {
         assertTrue(row.contains("1.16.0\tjats-reference\thttps://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/#CR92"));
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"P094", "P160", "P187", "P200"})
+    void groupedSeuratRoles(String paper) throws IOException {
+        run(0,"--id","seurat","--paper",paper);
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("seurat-groups aggregate"));
+        assertTrue(tools.contains("average for group expression"));
+        assertTrue(tools.contains("dotplot"));
+    }
+
     @Test void seuratScoringIsDiscoverableForP167() throws IOException {
         run(0,"--id","seurat","--paper","P167");
         String tools = read("tools.tsv");

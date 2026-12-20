@@ -1,0 +1,170 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+
+import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.file.Path;
+import java.util.*;
+import org.jlinalg.cli.AnalysisFileSupport.Pin;
+
+/** Native grouped RNA summaries on an explicit matrix and supplied cell annotations. */
+final class SeuratGroupsCli {
+    private SeuratGroupsCli() {}
+
+    private static final String HELP = """
+            seurat-groups aggregate|average|dotplot --matrix FILE --cells META.tsv
+              --group-by FIELD[,FIELD...] --out NEW [--genes GENES.tsv]
+              [--features SUBSET.tsv] [--levels ORDER.tsv]
+            Matrix TSV has gene followed by unique cell names. For Matrix Market supply
+            --genes with a gene column in row order and --cells in matrix column order.
+            Use column-sorted general coordinate entries, one per gene-cell pair.
+            Metadata needs cell and the grouping fields. Use .gz for compressed files.
+            SUBSET lists gene in output order. ORDER lists field and level in factor order.
+            Default levels use UTF-8 byte order. Preserve the source levels for numeric IDs.
+            aggregate   Sum raw counts within observed groups. No minimum cell count.
+              [--liver-filter true] with --group-by cell_type,donor also applies the P187
+              rule (10 counts in at least 10 donors per cell type, excluding B cells).
+            average     [--layer data|counts|scale.data] data (default) is log-normalized.
+              Undo log1p before averaging. Other layers are averaged as supplied.
+            dotplot     Supply log-normalized data and one grouping field.
+              [--scale true] [--col-min -2.5] [--col-max 2.5] [--dot-min 0]
+              [--dot-scale 6] [--scale-by radius|size] [--scale-min PCT] [--scale-max PCT]
+              dot-min is a fraction. Size limits are percentages. See dots.tsv and dotplot.svg.
+            Check groups.tsv, manifest.yaml and WARNINGS.md before interpretation.
+            SKIP3. Restore the missing file. FAIL2. Correct input or options and retry with a new output.
+            """;
+
+    static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length == 0 || Arrays.asList(args).contains("--help") || args[0].equals("-h")
+                || args[0].equals("help")) {
+            out.print(HELP);
+            return 0;
+        }
+        try {
+            String op = args[0];
+            var allowed = new HashSet<>(List.of("matrix", "genes", "cells", "features", "group-by", "levels", "out"));
+            switch (op) {
+                case "aggregate" -> allowed.add("liver-filter");
+                case "average" -> allowed.add("layer");
+                case "dotplot" -> allowed.addAll(List.of("scale", "col-min", "col-max",
+                        "dot-min", "dot-scale", "scale-by", "scale-min", "scale-max"));
+                default -> throw new IllegalArgumentException("Choose aggregate, average or dotplot");
+            }
+            var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), allowed);
+            return VariantScoreAnalysis.execute("seurat-groups", op, options, out, err, (dir, manifest, warnings) -> {
+                String by = FollowupSupport.required(options, "group-by");
+                boolean liver = FollowupSupport.bool(options, "liver-filter", false);
+                if (liver && !by.equals("cell_type,donor"))
+                    throw new IOException("Use --group-by cell_type,donor for the P187 liver filter");
+                String layer = options.getOrDefault("layer", op.equals("aggregate") ? "counts" : "data");
+                if (!Set.of("counts", "data", "scale.data").contains(layer))
+                    throw new IOException("Choose --layer counts, data or scale.data");
+                boolean dots = op.equals("dotplot");
+                var plot = dots ? plotOptions(options) : null;
+                if (dots) SeuratDotPlot.checkOptions(plot);
+                var pins = new LinkedHashMap<String,Pin>();
+                var hashes = new LinkedHashMap<String,String>();
+                for (String key : List.of("matrix", "cells", "genes", "features", "levels")) {
+                    if (key.equals("matrix") || key.equals("cells") || options.containsKey(key)) {
+                        Pin pin = AnalysisFileSupport.input(options, key);
+                        hashes.put(key, pin.sha256());
+                        pins.put(key, pin);
+                    }
+                }
+                manifest.put("input_sha256", hashes);
+                manifest.put("layer", layer);
+                manifest.put("matrix_format", pins.containsKey("genes") ? "Matrix Market" : "TSV");
+                var groups = SeuratGrouping.read(pins.get("cells"), by, pins.get("levels"), dots, warnings);
+                manifest.put("grouping_fields", groups.fields());
+                manifest.put("group_count", groups.names().size());
+                manifest.put("input_cells", groups.cells().size());
+                manifest.put("included_cells", Arrays.stream(groups.sizes()).sum());
+                var result = new SeuratGroupMatrix(groups, op, layer);
+                result.read(pins.get("matrix"), pins.get("genes"), pins.get("features"), manifest, warnings);
+                for (var pin : pins.values()) pin.check();
+                groups.write(dir);
+                if (dots) {
+                    SeuratDotPlot.write(dir, result.genes, groups.names(), result.values.toArray(double[][]::new),
+                            result.detected.toArray(double[][]::new), plot, warnings);
+                } else {
+                    writeMatrix(dir, groups, result, op.equals("aggregate") ? "counts.tsv" : "averages.tsv");
+                    if (liver) filter(dir, groups, result, manifest, warnings);
+                }
+            });
+        } catch (IllegalArgumentException ex) {
+            err.println("FAIL2. " + ex.getMessage() + ". See seurat-groups --help.");
+            return 2;
+        }
+    }
+
+    private static SeuratDotPlot.Options plotOptions(Map<String,String> options) {
+        String scaleBy = options.getOrDefault("scale-by", "radius");
+        if (!Set.of("radius", "size").contains(scaleBy))
+            throw new IllegalArgumentException("Choose --scale-by radius or size");
+        return new SeuratDotPlot.Options(FollowupSupport.bool(options, "scale", true),
+                FollowupSupport.number(options, "dot-min", 0), FollowupSupport.number(options, "col-min", -2.5),
+                FollowupSupport.number(options, "col-max", 2.5), FollowupSupport.number(options, "dot-scale", 6),
+                scaleBy.equals("radius"), options.containsKey("scale-min") ? FollowupSupport.number(options, "scale-min", 0) : Double.NaN,
+                options.containsKey("scale-max") ? FollowupSupport.number(options, "scale-max", 0) : Double.NaN);
+    }
+
+    private static void writeMatrix(Path dir, SeuratGrouping groups, SeuratGroupMatrix matrix, String file)
+            throws IOException {
+        var header = new ArrayList<>(List.of("gene"));
+        header.addAll(groups.names());
+        try (var table = VariantScoreAnalysis.output(dir, file, header.toArray(String[]::new))) {
+            var row = new Object[header.size()];
+            for (int i = 0; i < matrix.genes.size(); i++) {
+                row[0] = matrix.genes.get(i);
+                double[] x = matrix.values.get(i);
+                for (int g = 0; g < x.length; g++) row[g + 1] = x[g];
+                table.printRecord(row);
+            }
+        }
+    }
+
+    /** P187 filters each cell type independently. Small observed donor groups still contribute. */
+    private static void filter(Path dir, SeuratGrouping groups, SeuratGroupMatrix matrix,
+                               Map<String,Object> manifest, List<String> warnings) throws IOException {
+        var retained = Set.of("Hepatocytes", "LSEC", "Mesenchymal", "Kupffer", "NK-T", "Cholangiocytes");
+        var types = new LinkedHashMap<String,List<Integer>>();
+        int excluded = 0;
+        for (int g = 0; g < groups.keys().size(); g++) {
+            String type = groups.keys().get(g).get(0);
+            if (type.equals("B cells")) {
+                excluded += groups.sizes()[g];
+                continue;
+            }
+            if (!retained.contains(type))
+                throw new IOException("Unrecognized P187 liver annotation " + type + ". Check the published labels or omit --liver-filter");
+            types.computeIfAbsent(type, unused -> new ArrayList<>()).add(g);
+        }
+        if (types.isEmpty()) throw new IOException("Supply at least one retained P187 liver cell type");
+        if (types.size() < retained.size())
+            warnings.add("WARNING. Partial P187 panel. Check cell_type in groups.tsv before interpreting the subset.");
+        manifest.put("excluded_b_cells", excluded);
+        var totals = new LinkedHashMap<String,Integer>();
+        try (var audit = VariantScoreAnalysis.output(dir, "eligibility.tsv", "cell_type", "gene", "donors_ge10", "keep");
+             var output = VariantScoreAnalysis.output(dir, "filtered.tsv", "cell_type", "gene", "donor", "count")) {
+            for (var entry : types.entrySet()) {
+                String type = entry.getKey();
+                int kept = 0;
+                for (int i = 0; i < matrix.genes.size(); i++) {
+                    double[] counts = matrix.values.get(i);
+                    String gene = matrix.genes.get(i);
+                    int adequate = 0;
+                    for (int g : entry.getValue()) if (counts[g] >= 10) adequate++;
+                    audit.printRecord(type, gene, adequate, adequate >= 10);
+                    if (adequate < 10) continue;
+                    kept++;
+                    for (int g : entry.getValue())
+                        output.printRecord(type, gene, groups.keys().get(g).get(1), counts[g]);
+                }
+                totals.put(type, kept);
+                if (kept == 0) warnings.add("WARNING. No eligible genes in " + type
+                        + ". Check donor coverage and the count layer before downstream analysis.");
+            }
+        }
+        manifest.put("retained_genes_by_cell_type", totals);
+    }
+}

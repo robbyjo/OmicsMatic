@@ -1,5 +1,9 @@
 # Omics toolbox handover, 20 December 2026
 
+[Native Seurat sums, averages and dot plots](seurat-groups/README.md) accept one supplied matrix. **Verify the count layer for P187.** The dXbg comparison preserves fractional values for all observed donor groups. P200 still needs the original cell annotations and display settings to reproduce Figure 4. Read WARNINGS.md and check cell labels and group order before interpretation.
+
+**Skipped analyses.** MaxDIA in P014 depends on the unavailable licensed MaxQuant installation. P040 CyTOF 7.1 and R046 NIS-Elements describe instrument acquisition, which requires the relevant hardware and software. A downstream image analysis cannot verify acquisition. Keep LoupeR pending until the user supplies a licensed installation and eligible 10x inputs.
+
 [Native Seurat module scoring](seurat-module/README.md) supports a single normalized layer and explicit feature lists. For P167 use the four labeled state signatures in workbook sheets 8 and 11. The in-house lineage lists remain unresolved. The comparison uses public PBMC data with Seurat 5.6.0. Validation against the original CosMx analysis and Seurat 5.0.1 remains open.
 
 **P072 standard errors need review.** [Native PLINK 1.9 meta-analysis](plink-meta/README.md) matched three executables on 22,945 shared markers from independent public cohorts. The two-sided inverse-normal reconstruction differed from all 152 reported random-effects standard errors beyond rounding. Preserve the workbook values. Seek the intermediate tables and original cohort inputs before attempting a study refit. The existing PLINK label retains its primary adapter status.

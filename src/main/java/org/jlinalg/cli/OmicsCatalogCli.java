@@ -351,7 +351,10 @@ final class OmicsCatalogCli {
                     + "single-sample caller reports, or study-stats enfusion for exact ordered breakpoint review.";
             case "seurat" -> "Use seurat-module --expression DATA.tsv --modules MODULES.tsv --out NEW "
                     + "for native AddModuleScore on one normalized layer. Check gene names and control sizes. "
-                    + "See docs/literature/seurat-module/README.md. Other Seurat operations still require "
+                    + "See docs/literature/seurat-module/README.md. "
+                    + "Use seurat-groups aggregate for cell-type and donor counts (P187), average for group "
+                    + "expression (P094, P160) or dotplot for a detection and expression panel (P200). "
+                    + "See docs/literature/seurat-groups/README.md. Other Seurat operations still require "
                     + "their own prerequisites. Skip unavailable runtime analyses.";
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. "
