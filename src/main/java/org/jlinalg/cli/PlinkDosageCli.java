@@ -1,0 +1,291 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+
+import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import static org.jlinalg.cli.FollowupSupport.*;
+
+/** Audited PLINK 2 operations on imputed panels, plus the independent P107 cohort screen. */
+final class PlinkDosageCli {
+    static final String HELP = """
+        plink-tools --task dosage --operation glm|clump|ld|cohort-qc --out NEW
+        Java cohort-qc: --summary TSV --cases N --controls N
+          Require ID BETA SE P MAF INFO. See qualified.tsv and cohort-qc.tsv.
+        Original PLINK 2 operations require --home SEALED_HOME or JLINALG_PLINK_HOME
+        and one panel: --pfile PREFIX | --vcf VCF --dosage DS|GP |
+                       --bgen BGEN --ref-mode ref-first|ref-last [--sample SAMPLE]
+          glm: --cohort TSV --model linear|logistic|firth|firth-fallback
+               --binary-coding none|0/1|1/2 --covariates none|NAME,... [--profile p107]
+               Cohort columns FID IID TRAIT plus requested numeric covariates.
+          clump: --association TSV --ld-mode unphased|haplotype
+               [--profile p107 | --clump-p1 0.0001 --clump-p2 0.01 --clump-r2 0.5 --clump-kb 250]
+               ID A1 P plus INFO for P107. Use separate stratum and locus inputs.
+          ld: [--stat r|r2 --allele-order ref|major] square unphased float64 LD and .vars order
+          All original runs: [--threads 1 --memory-mib 768 --timeout-seconds 3600]
+        See docs/literature/plink-dosage.md. Missing prerequisites skip with exit 3.
+        Failures return 2. Inspect WARNINGS.md and rerun in a new directory.
+        """;
+    private static final Set<String> BASE = Set.of("task","operation","options-file","out");
+    private static final Set<String> PANEL = Set.of("pfile","vcf","dosage","bgen","ref-mode","sample",
+            "home","timeout-seconds","threads","memory-mib");
+    private static final Map<String,Set<String>> EXTRA = Map.of(
+            "glm",Set.of("cohort","model","binary-coding","covariates","profile"),
+            "ld",Set.of("stat","allele-order"),
+            "clump",Set.of("profile","association","ld-mode","clump-p1","clump-p2","clump-r2","clump-kb"),
+            "cohort-qc",Set.of("summary","cases","controls"));
+    static final Set<String> ALLOWED;
+    static {
+        var all = new HashSet<>(BASE);
+        all.addAll(PANEL);
+        EXTRA.values().forEach(all::addAll);
+        ALLOWED = Set.copyOf(all);
+    }
+
+    private final Map<String,String> o;
+    private final Path dir;
+    private final Map<String,Object> manifest;
+    private final List<String> warnings;
+    private final Map<String,AnalysisFileSupport.Pin> pins = new LinkedHashMap<>();
+    private PlinkRuntime runtime;
+    private String prefix;
+    private boolean p107;
+
+    private PlinkDosageCli(Map<String,String> options, Path directory, Map<String,Object> manifest,
+                           List<String> warnings) {
+        this.o = options;
+        this.dir = directory;
+        this.manifest = manifest;
+        this.warnings = warnings;
+    }
+
+    static int run(PlinkToolsCli.Parsed parsed, PrintStream out, PrintStream err) {
+        var options = parsed.options();
+        int[] code = {0};
+        var warnings = new ArrayList<String>();
+        try {
+            externalTransaction(options,"plink-tools dosage",(root,metadata) -> {
+                Path work = Files.createDirectory(root.resolve("work"));
+                if (parsed.recipeSha256() != null) metadata.put("options_file_sha256",parsed.recipeSha256());
+                try {
+                    new PlinkDosageCli(options,work,metadata,warnings).execute();
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    throw ex;
+                } catch (PlinkRuntime.Unavailable ex) {
+                    code[0] = 3;
+                    warnings.add("SKIP3. " + ex.getMessage() + ". " + PlinkRuntime.setup());
+                } catch (VariantScoreAnalysis.Unavailable ex) {
+                    code[0] = 3;
+                    warnings.add("SKIP3. " + ex.getMessage() + ". Restore the required input and choose a new directory.");
+                } catch (Exception ex) {
+                    code[0] = 2;
+                    warnings.add("FAIL2. " + ex.getMessage() + ". Review inputs, options and any retained PLINK logs. Retry in a new directory.");
+                }
+                try (var files = Files.list(work)) {
+                    for (var f : files.toList()) {
+                        String name = f.getFileName().toString();
+                        if (code[0] == 0 || name.endsWith(".log") || name.endsWith(".stderr") || name.endsWith(".stdout"))
+                            Files.move(f,root.resolve(name));
+                    }
+                }
+                removeTree(work);
+                String state = code[0] == 3 ? "skipped" : code[0] == 2 ? "failed" :
+                        warnings.isEmpty() ? "completed" : "completed-with-warnings";
+                metadata.put("analysis_status",state);
+                metadata.put("warnings",warnings);
+                Files.writeString(root.resolve("analysis-status.json"),
+                        "{\"status\":\""+state+"\",\"exit_code\":"+code[0]+"}\n");
+                if (!warnings.isEmpty()) Files.writeString(root.resolve("WARNINGS.md"),
+                        "# PLINK dosage " + state + "\n\n" + String.join("\n\n",warnings) + "\n");
+            });
+            warnings.forEach(err::println);
+            if (code[0] == 0) out.println("Wrote dosage " + options.get("operation") + " to " + options.get("out"));
+            return code[0];
+        } catch (Exception ex) {
+            err.println("FAIL2. " + ex.getMessage() + ". Check plink-tools --task dosage --help.");
+            return 2;
+        }
+    }
+
+    private Path pin(String name,Path path) throws IOException {
+        var input = AnalysisFileSupport.Pin.read(path.toAbsolutePath().normalize());
+        manifest.put(name+"_sha256",input.sha256());
+        pins.put(name,input);
+        return input.path();
+    }
+
+    private Path file(String name) throws IOException { return pin(name,Path.of(required(o,name))); }
+
+    private void execute() throws Exception {
+        String op = required(o,"operation");
+        if (!EXTRA.containsKey(op)) throw new IOException("Select glm, ld, clump or cohort-qc");
+        var allowed = new HashSet<>(BASE);
+        allowed.addAll(EXTRA.get(op));
+        if (!op.equals("cohort-qc")) allowed.addAll(PANEL);
+        PlinkToolsCli.validateOptions(o,allowed);
+        manifest.put("dosage_operation",op);
+        if (op.equals("cohort-qc")) {
+            manifest.put("engine","java");
+            PlinkDosageQc.run(file("summary"),dir,integer(o,"cases",0,1,Integer.MAX_VALUE),
+                    integer(o,"controls",0,1,Integer.MAX_VALUE),manifest,warnings);
+        } else {
+            p107 = o.getOrDefault("profile","standard").equals("p107");
+            if (!p107 && !"standard".equals(o.getOrDefault("profile","standard")))
+                throw new IOException("Select --profile standard or p107");
+            if (Set.of("vcf","bgen","pfile").stream().filter(o::containsKey).count() != 1 ||
+                    o.containsKey("vcf") != o.containsKey("dosage") || o.containsKey("bgen") != o.containsKey("ref-mode")
+                    || o.containsKey("sample") && !o.containsKey("bgen"))
+                throw new IOException("Choose --pfile, --vcf with --dosage, or --bgen with --ref-mode and optional --sample");
+            String home = o.getOrDefault("home",System.getenv("JLINALG_PLINK_HOME"));
+            if (home == null || home.isBlank()) throw new PlinkRuntime.Unavailable("No PLINK runtime home supplied",null);
+            runtime = new PlinkRuntime(Path.of(home),"plink2",dir,manifest);
+            prepare();
+            Path base = Path.of(prefix);
+            if (!base.isAbsolute()) base = dir.resolve(base);
+            var markers = PlinkDosageReports.markers(Path.of(base+".pvar"),op.equals("glm") && p107);
+            manifest.put("autosomal_markers",markers.size());
+            switch (op) {
+                case "glm" -> glm(Path.of(base+".psam"),markers);
+                case "ld" -> ld(markers);
+                case "clump" -> clump(markers);
+                default -> throw new AssertionError();
+            }
+            runtime.verify();
+            if (!o.containsKey("pfile")) {
+                // Retain reports and logs. The imported copy is reproducible from its pinned source.
+                for (String ext : List.of(".pgen",".pgen.pgi",".pvar",".psam"))
+                    Files.deleteIfExists(dir.resolve("imported"+ext));
+            }
+        }
+        for (var input : pins.values()) {
+            input.check();
+            if (!hash(input.path()).equals(input.sha256())) throw new IOException("Input changed during analysis " + input.path());
+        }
+    }
+
+    private void original(List<String> args, String output, String stage) throws Exception {
+        args.addAll(List.of("--threads",Integer.toString(integer(o,"threads",1,1,1024)),
+                "--memory",Integer.toString(integer(o,"memory-mib",768,640,Integer.MAX_VALUE)),"--out",output));
+        runtime.execute(args,dir,stage,integer(o,"timeout-seconds",3600,1,86400));
+        Path stderr = dir.resolve(stage+".stderr");
+        if (Files.size(stderr) != 0) {
+            try (var reader = Files.newBufferedReader(stderr)) {
+                String first = reader.readLine();
+                warnings.add("WARNING. PLINK " + stage + " wrote diagnostics. Review " + stage+".stderr and "
+                        +output+".log before using results. "+first);
+            }
+        }
+    }
+
+    private void prepare() throws Exception {
+        if (o.containsKey("pfile")) {
+            prefix = Path.of(required(o,"pfile")).toAbsolutePath().normalize().toString();
+            for (String ext : List.of("pgen","pvar","psam")) pin(ext,Path.of(prefix+"."+ext));
+            Path index = Path.of(prefix+".pgen.pgi");
+            if (Files.exists(index)) pin("pgi",index);
+            warnings.add("WARNING. A PGEN fileset can contain only hard calls. Verify that the supplied panel retains the intended dosages.");
+            return;
+        }
+        var args = new ArrayList<String>();
+        if (o.containsKey("vcf")) {
+            Path vcf = file("vcf");
+            String field = required(o,"dosage");
+            if (!Set.of("DS","GP").contains(field)) throw new IOException("Choose --dosage DS or GP");
+            PlinkDosageReports.checkVcf(vcf,field,manifest,warnings);
+            args.addAll(List.of("--vcf",vcf.toString(),"dosage="+(field.equals("GP") ? "GP-force" : "DS")));
+        } else {
+            String ref = required(o,"ref-mode");
+            if (!Set.of("ref-first","ref-last").contains(ref)) throw new IOException("Declare --ref-mode ref-first or ref-last");
+            args.addAll(List.of("--bgen",file("bgen").toString(),ref));
+            if (o.containsKey("sample")) args.addAll(List.of("--sample",file("sample").toString()));
+        }
+        args.addAll(List.of("--make-pgen","--autosome"));
+        prefix = "imported";
+        original(args,prefix,"import");
+    }
+
+    private ArrayList<String> panel() {
+        return new ArrayList<>(List.of("--pfile",prefix,"--autosome"));
+    }
+
+    private void glm(Path psam, Map<String,PlinkDosageReports.Marker> markers) throws Exception {
+        String model = required(o,"model");
+        if (!Set.of("linear","logistic","firth","firth-fallback").contains(model))
+            throw new IOException("Choose linear, logistic, firth or firth-fallback");
+        var info = PlinkDosageCohort.prepare(psam,file("cohort"),dir,model,required(o,"binary-coding"),
+                required(o,"covariates"),warnings);
+        if (p107 && (!model.equals("firth-fallback") || info.covariates().isEmpty()))
+            throw new IOException("P107 requires --model firth-fallback and declared cohort covariates");
+        manifest.put("samples",info.total());
+        manifest.put("included",info.used());
+        manifest.put("covariate_aliases",info.covariates());
+        if (!model.equals("linear")) manifest.put("cases",info.cases());
+        var args = panel();
+        args.addAll(List.of("--keep","keep.tsv","--pheno","phenotype.tsv","--pheno-name","TRAIT",
+                "--no-psam-pheno","--no-categorical","--no-input-missing-phenotype"));
+        if (!info.covariates().isEmpty())
+            args.addAll(List.of("--covar","covariates.tsv","--covar-name",String.join(",",info.covariates())));
+        if (p107) args.addAll(List.of("--exclude-if-info","R2 < 0.3","--mac","1"));
+        args.addAll(List.of("--glm","hide-covar","pheno-ids"));
+        if (info.covariates().isEmpty()) args.add("allow-no-covars");
+        if (!model.equals("linear")) args.add(model.equals("logistic") ? "no-firth" : model);
+        args.add(p107 ? "cols=+a1freq,+a1freqcc,+a1count,+totallele,+a1countcc,+totallelecc"
+                : "cols=chrom,pos,ref,alt,a1freq,"+(model.equals("firth-fallback") ? "firth," : "")+"test,nobs,orbeta,se,tz,p,err");
+        original(args,"result","glm");
+        PlinkDosageReports.glm(dir,model,info,markers,manifest,warnings,p107);
+    }
+
+    private void ld(Map<String,PlinkDosageReports.Marker> markers) throws Exception {
+        String stat = o.getOrDefault("stat","r"), order = o.getOrDefault("allele-order","ref");
+        if (!Set.of("r","r2").contains(stat) || !Set.of("ref","major").contains(order))
+            throw new IOException("Choose --stat r|r2 and --allele-order ref|major");
+        long n = markers.size();
+        if (n > 400_000 || 8*n*n > Files.getFileStore(dir).getUsableSpace())
+            throw new IOException("Select a smaller locus for square LD. At least 8 bytes per matrix cell are required");
+        var args = panel();
+        args.addAll(List.of("--"+stat+"-unphased","square","bin"));
+        if (order.equals("ref")) args.add("ref-based");
+        args.addAll(List.of("--freq","counts","--missing","variant-only","vcols=chrom,pos,nmissdosage,nmiss,nobs"));
+        original(args,"panel","ld");
+        PlinkDosageReports.matrix(dir,stat,order,markers,manifest,warnings);
+    }
+
+    private void clump(Map<String,PlinkDosageReports.Marker> markers) throws Exception {
+        String mode = required(o,"ld-mode");
+        if (!Set.of("unphased","haplotype").contains(mode)) throw new IOException("Choose --ld-mode unphased or haplotype");
+        if (p107 && o.keySet().stream().anyMatch(k -> k.startsWith("clump-")))
+            throw new IOException("Use standard profile to change clumping settings");
+        for (String option : List.of("clump-p1","clump-p2","clump-r2","clump-kb")) {
+            if (!o.containsKey(option)) continue;
+            double x = number(o,option,0);
+            if (x < 0 || (!option.equals("clump-kb") && x > 1) ||
+                    (option.equals("clump-kb") && x == 0))
+                throw new IOException("Require positive window and probabilities in [0,1]. Check --"+option);
+        }
+        var args = panel();
+        args.addAll(List.of("--clump","candidates.tsv","--clump-p1",o.getOrDefault("clump-p1",p107 ? "2.5e-8" : "0.0001"),
+                "--clump-p2",o.getOrDefault("clump-p2",p107 ? "1" : "0.01"),
+                "--clump-r2",o.getOrDefault("clump-r2",p107 ? "0.01" : "0.5"),
+                "--clump-kb",o.getOrDefault("clump-kb",p107 ? "500" : "250")));
+        if (mode.equals("unphased")) args.add("--clump-unphased");
+        int submitted = PlinkDosageReports.candidates(file("association"),dir,markers,p107,manifest);
+        if (p107 && submitted < (int)manifest.get("association_rows"))
+            warnings.add("WARNING. P107 candidate exclusions are recorded in candidate-audit.tsv. Check INFO and significance before interpreting clumps.");
+        if (submitted == 0) {
+            warnings.add("WARNING. No candidates passed the P107 thresholds. Inspect candidate-audit.tsv. Clumping was skipped.");
+            manifest.put("index_count",0);
+            return;
+        }
+        original(args,"result","clump");
+        PlinkDosageReports.clumps(dir,markers,manifest,warnings);
+    }
+}

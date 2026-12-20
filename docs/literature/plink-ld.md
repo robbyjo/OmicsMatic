@@ -1,5 +1,7 @@
 # PLINK LD for hard calls in Java
 
+**Check dosage retention and fit status.** The [PLINK 2 workflow](plink-dosage.md) runs dosage regression, clumping and LD, with separate Java cohort screening. Review [16 study records](plink-dosage-papers.tsv) before choosing a model or reference panel.
+
 Use `plink-tools --task ld` for unphased, pairwise-complete allele-count correlations in a human autosomal PLINK 1 BED fileset. This command runs in Java. It uses the existing [hard-call kernel](FUMA_LD_CORE.md). It supports [PLINK 1.9](https://www.cog-genomics.org/plink/1.9/ld) square matrices and window reports, and adds explicit variant-pair requests with a decision table.
 
 **Before using a signed matrix, match every row in `markers.tsv` to your effect allele and variant order.** The default counts BIM A1, as with PLINK's `--keep-allele-order`. Changing the counted allele at just one marker reverses the sign of its correlations. The r² values stay the same.

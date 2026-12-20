@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+**Check dosage retention and fit status.** The [PLINK 2 workflow](plink-dosage.md) runs dosage regression, clumping and LD, with separate Java cohort screening. Review [16 study records](plink-dosage-papers.tsv) before choosing a model or reference panel.
+
 **Check allele order before using an LD matrix.** The [Java PLINK LD command](plink-ld.md) exports signed or squared correlations, paired counts and marker order. See the [13 study uses](plink-ld-papers.tsv) for panel requirements and differences between strict and inclusive cutoffs.
 
 **UMAP in Java.** Use [the native engine](umap-native.md) for numeric matrices and weighted graphs, including BBKNN output. Check the [47 uses in 46 current papers](umap-native-papers.tsv) before fitting a new layout. The Python adapter remains the default. The catalog counts UMAP once.
