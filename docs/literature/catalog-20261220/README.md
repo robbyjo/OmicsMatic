@@ -9,11 +9,11 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,019 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 487 labels with tested native Java operations and 397 with tested upstream adapters. All 884 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 18 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 487 labels with tested native Java operations and 398 with tested upstream adapters. All 885 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 17 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
-A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. Keep ART Illumina and Immuannot execution pending. See [T1K](#call-and-review-human-hla-and-kir-with-t1k) for WGS calling and the archived evaluation. See [native reference counting](#count-human-reference-k-mers-with-jellyfish) for the Jellyfish and Locityper comparison. See [vt preparation](#prepare-human-vcfs-with-vt) for the new operation. The additional records follow R047 in the table so earlier row numbers are stable.
+A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. Keep ART Illumina execution pending. See [Immuannot](#annotate-human-hla-and-kir-assemblies-with-immuannot) for assembly annotation, conversion and score replay. See [T1K](#call-and-review-human-hla-and-kir-with-t1k) for WGS calling and the archived evaluation. See [native reference counting](#count-human-reference-k-mers-with-jellyfish) for the Jellyfish and Locityper comparison. See [vt preparation](#prepare-human-vcfs-with-vt) for the new operation. The additional records follow R047 in the table so earlier row numbers are stable.
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
@@ -682,6 +682,61 @@ python3 verify_dipcall.py --java java --jar "$JAR" --kit dipcall.kit --out new-c
 ```
 
 The default control is synthetic. To repeat the public reference check, add `--reference chr22-control.fa` with one FASTA record named `chr22` for GRCh38 chr22 positions 30,000,001 through 30,200,000 inclusive. Control variants are synthetic. Their positions are relative to that slice.
+
+## Annotate human HLA and KIR assemblies with Immuannot
+
+**Check the release before using a baseline.** The [P247 Methods](https://www.nature.com/articles/s41588-025-02362-4) describe assembly-based HLA and KIR ground truth using IPD-IMGT/HLA 3.55 and IPD-KIR 2.13. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) specifies [Immuannot e8da19c](https://github.com/YingZhou001/Immuannot/tree/e8da19c10e3563bf5d7ffd35fd85fd01dbebd6d4). Earlier HPRC calls differ. Use the [published baseline](https://zenodo.org/records/15879519) for a score replay.
+
+### Install a private runtime and annotate an assembly
+
+Use Linux x86-64, Python 3.11 or later, Bash, GNU command-line utilities including getopt, gzip and Java 21. Run the [installer](install_immuannot.py) from this directory. Use a new private runtime directory and leave its contents unchanged. The installer checks the source archive, [minimap2 2.17-r941](https://github.com/lh3/minimap2/releases/tag/v2.17) and [Data-2024Feb02](https://zenodo.org/records/10948964). This minimap2 version is for the upstream example. Its use in the paper's Immuannot step is unconfirmed. For offline installation provide all three archive paths with `--source`, `--minimap2` and `--reference`. **If installation is prohibited or fails, skip annotation.** You can still convert existing GTFs in Java.
+
+```sh
+BIN="$HOME/immuannot-e8da19c"
+python3 -I -B install_immuannot.py --out "$BIN"
+java -jar "$JAR" immuannot run --runtime "$BIN" --assembly "$BIN/example/test.fa.gz" --sample CONTROL --out example-out --no-log --no-config
+```
+
+**Reference adjustment required.** The original example failed with the unaltered reference table. On line 41,128, the supplemental HLA-DRB3 record HLA00895x is labeled 3.52.0 and contains spaces at two field boundaries. Both the direct control and the Java adapter change only those separators to tabs in a temporary copy. They verify the original and adjusted table digests. The adapter reports the adjustment in `WARNINGS.md` and records both digests in `manifest.yaml`. The downloaded archive, installed reference and upstream code stay unchanged.
+
+For a diploid sample supply separate haplotype sequences with `--assembly H1.fa.gz --assembly2 H2.fa.gz`. Plain FASTA also works. Each run uses one CPU and processes haplotypes in order. The default `--timeout` is 21,600 seconds per haplotype. Keep identifiers, GTFs, logs and tables private. Use a new output directory each time.
+
+### Convert existing annotations and compare calls in Java
+
+Make a tab-separated manifest with header `sample`, `hap1`, `hap2` in that order. Give one row per sample and absolute GTF paths or paths relative to the manifest. Use a dot for an absent second GTF. The example below uses the previous single-assembly output. Supply the study-format predictions from [T1K conversion](#call-and-review-human-hla-and-kir-with-t1k) with matching sample and gene names.
+
+```sh
+printf 'sample\thap1\thap2\nCONTROL\texample-out/hap1.gtf.gz\t.\n' > cohort.tsv
+java -jar "$JAR" immuannot convert --samples cohort.tsv --out converted-baseline --no-log --no-config
+java -jar "$JAR" immuannot compare --baseline converted-baseline/baseline.tsv --predictions predictions.tsv --out per-copy --no-log --no-config
+```
+
+The [conversion](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/hla/convert_annot.py) keeps alternatives separated by a vertical bar and preserves copy order. The [scoring rules](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/hla/accuracy.py) assign copies by the best allele agreement, retaining the first tied assignment. The Java implementation supports up to 16 copies per gene. Inspect `scores.tsv` before using the pooled counts in `summary.tsv`.
+
+**Interpret missing values carefully.** An unavailable input (`<INPUT_MISSING>`) is excluded from the pooled comparison. Zero copies (`<MISSING>`), an unassigned consensus (`<UNKNOWN>`) and an absent or empty second haplotype (`<HAPLOID>`) have different meanings. The authors' scoring can count two placeholders as a full match. A missing prediction opposite an unknown allele can therefore count as agreement. A partial assembly alone cannot establish a deletion.
+
+**Read WARNINGS.md, analysis-status.json, manifest.yaml and any haplotype logs.** SKIP3 means a prerequisite is unavailable. Supply the indicated file or runtime before retrying. For FAIL2 check input format, runtime integrity and timeout, then retry in a new directory. For NO_RESULT check consensus transcripts, sample overlap and identifiers before interpreting any output.
+
+### Reproduce the two checks
+
+Keep [direct_immuannot.py](direct_immuannot.py) beside [verify_immuannot_run.py](verify_immuannot_run.py). Put the authors' [convert_annot.py](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/hla/convert_annot.py), [accuracy.py](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/hla/accuracy.py) and [common.py](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/common.py) together. Use a trusted private working directory. Set `JAR` and `JAVA` to absolute paths to the toolbox and Java executable.
+
+```sh
+python3 -I -B direct_immuannot.py --runtime "$BIN" --out direct
+python3 -B verify_immuannot_run.py --runtime "$BIN" --jar "$JAR" --java "$JAVA" --converter convert_annot.py --control direct --out linux.json
+```
+
+The direct example has 21 gene and 21 transcript records. The comparison checks the decompressed GTF except its date line, the converted table, runtime inventory integrity, missing software, malformed input and timeout handling.
+
+For the separate [native comparison](verify_immuannot.py), install NumPy in the test environment. Supply the older [HPRC archive](https://zenodo.org/records/8372992) and two unchanged compressed files from the [study benchmark](https://zenodo.org/records/15879519).
+
+```sh
+python3 -B verify_immuannot.py --java "$JAVA" --jar "$JAR" --converter convert_annot.py --accuracy accuracy.py --hprc hprc.tar --truth locityper-benchmarking/HLA/immuannot.csv.gz --evaluations locityper-benchmarking/HLA/t1k.csv.gz --out replay.json
+```
+
+Java and Python agreed on 3,072 rows from 95 primary GTFs across 48 samples. One backup was excluded. The older HLA 3.52 and KIR 2.12 release differs from the P247 baseline on 499 of 2,976 shared sample–gene pairs. The original P247 GTFs were unavailable. The separate round trip reconstructs fields from 3,038 published rows across 49 samples. Replaying predictions recovered from the archived scores reproduces all 14,177 per-copy rows. This tests the formats and scoring. Independent cohort annotation and genotyping remain unverified.
+
+Credit [IPD-IMGT/HLA](https://www.ebi.ac.uk/ipd/imgt/hla/licence/) to Barker DJ, Natarajan RHL, Cooper MA, Hopper SJF, Yates AD, Marsh SGE and Robinson J, Nucleic Acids Research 54, D1152–D1158. Credit [IPD-KIR](https://www.ebi.ac.uk/ipd/kir/licence/) to Robinson J, Halliwell JA, McWilliam H, Lopez R and Marsh SGE, Nucleic Acids Research 41, D1234–D1240. Consult the database terms before redistribution.
 
 ## Call and review human HLA and KIR with T1K
 

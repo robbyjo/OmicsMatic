@@ -20,14 +20,16 @@ import java.util.regex.Pattern;
  * rows count, even for identical copies. No allele pairing is re-estimated.
  */
 final class T1kEvaluation {
-    private static final String HEADER = "gene\tsample\tbase\tpred\tqual\taccuracy\tbase_length\tavail";
+    static final String HEADER = "gene\tsample\tbase\tpred\tqual\taccuracy\tbase_length\tavail";
     private static final String OUTPUT = "region\trows\tfull_match\tcorrect_protein\tdeletion_found"
             + "\textra_copy\tmissing_copy\tincorrect_protein\tunavailable_protein"
             + "\tprotein_or_deletion\tadjusted_denominator\n";
     private static final String ABSENT = "<INPUT_MISSING>";
     private static final Pattern GENE = Pattern.compile("HLA-[A-Z0-9]+|MIC[AB]|TAP[12]|KIR[A-Z0-9]+");
     private static final Pattern SAMPLE = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]*");
-    private static final Pattern ALLELE = Pattern.compile("[0-9]+(?::[0-9]+){0,3}[NLQ]?(?::new)?");
+    private static final Pattern ALLELE = Pattern.compile("[0-9]+(?::[0-9]+){0,3}[NLQ]?(?::new)?\\*?");
+    private static final Pattern SLASH = Pattern.compile("(?:[0-9]+:){1,3}[0-9]+[NLQ]?\\*?(?:/[0-9]+[NLQ]?\\*?)+");
+    private static final Set<String> C4 = Set.of("C4A", "C4B", "C4X");
     private static final Pattern QUALITY = Pattern.compile("-1|[0-9]|[1-5][0-9]|60");
     private static final Set<String> AVAILABILITY = Set.of("T", "F", "NA");
 
@@ -80,9 +82,22 @@ final class T1kEvaluation {
                 mhc.full, kir.full, complete);
     }
 
-    private static boolean allele(String values, boolean baseline) {
-        if (values.equals(ABSENT) || values.equals("<MISSING>") || baseline && values.equals("<HAPLOID>"))
+    // Unscored C4 entries can occur in an assembly annotation. Keep these only
+    // when no prediction exists, so they cannot enter either pooled denominator.
+    static boolean identifiers(String gene, String sample, boolean allowUnpairedC4) {
+        return (GENE.matcher(gene).matches() || allowUnpairedC4 && C4.contains(gene))
+                && SAMPLE.matcher(sample).matches();
+    }
+
+    static boolean quality(String value) {
+        return QUALITY.matcher(value).matches();
+    }
+
+    static boolean allele(String values, boolean baseline) {
+        if (values.equals(ABSENT) || values.equals("<MISSING>")
+                || baseline && (values.equals("<HAPLOID>") || values.equals("<UNKNOWN>")))
             return true;
+        if (values.contains("/")) return SLASH.matcher(values).matches();
         for (String allele : values.split("\\|", -1))
             if (!ALLELE.matcher(allele).matches()) return false;
         return true;
@@ -95,8 +110,8 @@ final class T1kEvaluation {
     }
 
     private static int validate(String[] f, long line) throws IOException {
-        if (f.length != 8 || !GENE.matcher(f[0]).matches() || !SAMPLE.matcher(f[1]).matches()
-                || !allele(f[2], true) || !allele(f[3], false) || !QUALITY.matcher(f[4]).matches()
+        if (f.length != 8 || !identifiers(f[0], f[1], ABSENT.equals(f[3]))
+                || !allele(f[2], true) || !allele(f[3], false) || !quality(f[4])
                 || !AVAILABILITY.contains(f[7]))
             throw new IOException("Invalid T1K evaluation fields at line " + line
                     + ". Check the unmodified tab-delimited evaluation table.");

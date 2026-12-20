@@ -189,7 +189,9 @@ final class OmicsCatalogCli {
                     + "--k 25 --lower-count 2 --out-counter-len 2 --out NEW for the Locityper guide settings. "
                     + "Use jellyfish query for raw stored counts or jellyfish locus for Locityper 0.18.0 off-target counts. "
                     + "The paper does not specify all counter settings. Verify the reference and panel order.";
-            case "immuannot" -> "Skip Immuannot ground-truth annotation until revision e8da19c and matching HLA and KIR databases are verified.";
+            case "immuannot" -> "Use immuannot run --runtime DIR with Immuannot e8da19c and HLA 3.55.0 / KIR 2.13.0. "
+                    + "Run install_immuannot.py only if permitted. If unavailable, skip assembly annotation. "
+                    + "Use immuannot convert for existing GTFs or immuannot compare with T1K predictions. Check haplotype order and database versions.";
             case "art-illumina" -> "Skip ART Illumina read simulation until version 2.5.8 has been validated.";
             case "dipcall" -> "Use dipcall --kit DIR --reference ref.fa --paternal pat.fa --maternal mat.fa --out NEW "
                     + "for autosomal variant calls with the original 0.1 Linux kit. Check diploid intervals. "

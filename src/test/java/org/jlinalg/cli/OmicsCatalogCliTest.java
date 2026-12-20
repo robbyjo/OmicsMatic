@@ -114,8 +114,20 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains("vt uniq"));
         assertEquals(23,totals().get("observations"));
         assertEquals(16,totals().get("labels"));
-        assertEquals(2,totals().get("skip_labels"));
+        assertEquals(1,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("vt-prepare --vt PATH"));
+    }
+
+    @Test void immuannotHasPinnedReferencesAndNativeOptions() throws IOException {
+        run(0,"--paper","P247","--id","immuannot","--edition","e8da19c");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String table=read("tools.tsv");
+        assertTrue(table.contains("upstream-adapter-validated"));
+        assertTrue(table.contains("immuannot run --runtime"));
+        assertTrue(table.contains("HLA 3.55.0 / KIR 2.13.0"));
+        assertTrue(table.contains("immuannot convert"));
+        assertTrue(table.contains("immuannot compare"));
     }
 
     @Test void t1kHasAnAdapterAndNativeAnalysisOptions() throws IOException {

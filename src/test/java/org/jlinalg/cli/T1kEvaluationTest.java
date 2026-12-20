@@ -132,4 +132,29 @@ class T1kEvaluationTest {
         assertThrows(FileAlreadyExistsException.class, () -> summarize(HLA));
         assertEquals("preserve", Files.readString(output()));
     }
+
+    @Test void sourceOptionSpellingsAndUnresolvedCopiesRemainInTheDenominator() throws IOException {
+        String rows = "HLA-A\tS\t01:01/02\t01:02*\t3\t2\t2\tNA\n"
+                + "HLA-A\tS\t<UNKNOWN>\t<MISSING>\t-1\t4\t4\tNA\n"
+                + "HLA-B\tS\t01:01*|02:01\t01:01/03\t10\t2\t2\tNA\n";
+        assertEquals(new T1kEvaluation.Stats(3,3,1,2,3,0,3,0,true), summarize(rows));
+    }
+
+    @Test void baselineOnlyC4CopiesAreExcludedFromReportedRegions() throws IOException {
+        var stats = summarize("C4A\tS\t<UNKNOWN>\t<INPUT_MISSING>\t0\t0\tnan\tNA\n"
+                + "C4B\tS\t<MISSING>\t<INPUT_MISSING>\t0\t0\tnan\tNA\n" + HLA);
+        assertEquals(new T1kEvaluation.Stats(3,1,1,1,1,0,1,0,true), stats);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"C4A\tS\t01:01\t01:01\t3\t2\t2\tNA",
+            "HLA-A\tS\t01:02\t<UNKNOWN>\t-1\t0\t2\tNA",
+            "HLA-A\tS\t01:02**\t01:02\t1\t2\t2\tNA",
+            "HLA-A\tS\t01/02:03\t01:03\t1\t2\t2\tNA",
+            "HLA-A\tS\t01:01/02|01:03\t01:03\t1\t2\t2\tNA",
+            "HLA-A\tS\t01:02/\t01:03\t1\t2\t2\tNA"})
+    void restrictExtraSyntaxToUnambiguousConvertedForms(String invalid) {
+        assertThrows(IOException.class, () -> summarize(invalid+"\n"));
+        assertFalse(Files.exists(output()));
+    }
 }

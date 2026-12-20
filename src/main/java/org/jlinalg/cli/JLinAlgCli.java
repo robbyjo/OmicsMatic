@@ -1616,6 +1616,8 @@ public final class JLinAlgCli {
             return P042SomaticQcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("exome-tmb"))
             return ExomeTmbCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("immuannot"))
+            return ImmuannotCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("t1k"))
             return T1kCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("jellyfish"))
@@ -2628,6 +2630,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar winnowmap --help
               java -jar omicsmatic-<version>.jar p042-somatic-qc --help
               java -jar omicsmatic-<version>.jar exome-tmb --help
+              java -jar omicsmatic-<version>.jar immuannot --help
               java -jar omicsmatic-<version>.jar t1k --help
               java -jar omicsmatic-<version>.jar jellyfish --help
               java -jar omicsmatic-<version>.jar vt-prepare --help
