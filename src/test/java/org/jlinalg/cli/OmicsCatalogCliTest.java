@@ -114,8 +114,19 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains("vt uniq"));
         assertEquals(23,totals().get("observations"));
         assertEquals(16,totals().get("labels"));
-        assertEquals(5,totals().get("skip_labels"));
-        assertTrue(read("tools.tsv").contains("Skip vt processing"));
+        assertEquals(4,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("vt-prepare --vt PATH"));
+    }
+
+    @Test void vtPreparationHasTwoDocumentedUses() throws IOException {
+        run(0,"--paper","P247","--id","vt");
+        assertEquals(2,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String output=read("tools.tsv");
+        assertTrue(output.contains("upstream-adapter-validated"));
+        assertTrue(output.contains("Leave 1KGP undecomposed"));
+        assertTrue(output.contains("0.57721"));
+        assertTrue(read("observations.tsv").contains("vt uniq"));
     }
 
     @Test void r047DipcallScope() throws IOException {

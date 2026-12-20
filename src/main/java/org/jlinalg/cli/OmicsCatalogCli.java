@@ -178,8 +178,10 @@ final class OmicsCatalogCli {
                     + "--calls query.vcf.gz --regions confidence.bed --out NEW. P247 used vcfeval 3.12.1. "
                     + "Skip the separate vcfmerge step. Supply prepared inputs for comparison. "
                     + "R047 lists 3.8.4 without identifying the subcommand. Review both TP columns and sample identity.";
-            case "vt" -> "Skip vt processing until the 0.57721 decomposition and normalization are validated. "
-                    + "For rtg-eval use prepared VCFs. The authors kept 1KGP undecomposed in the released workflow.";
+            case "vt" -> "Use vt-prepare --vt PATH --bcftools PATH --tabix PATH --input calls.vcf.gz "
+                    + "--reference genome.fa --call-set hprc --out NEW. Set the call set to hprc, pangenie or locityper. "
+                    + "P247 names vt 0.57721 for decomposition and normalization. The workflow also runs vt uniq. "
+                    + "Leave 1KGP undecomposed. Inspect duplicate losses and warnings before rtg-eval.";
             case "t1k" -> "Skip T1K HLA and KIR genotyping pending a validated 1.0.5 runtime and matching allele references.";
             case "jellyfish" -> "Skip the P247 genome count step pending validation of Jellyfish 2.2.10 canonical 25-mer counting.";
             case "immuannot" -> "Skip Immuannot ground-truth annotation until revision e8da19c and matching HLA and KIR databases are verified.";

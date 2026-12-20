@@ -9,11 +9,11 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,019 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 395 with tested upstream adapters. All 881 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 21 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 396 with tested upstream adapters. All 882 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 20 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
-A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. Keep ART Illumina, Jellyfish, T1K, Immuannot and vt execution pending. The additional records follow R047 in the table so earlier row numbers are stable.
+A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. Keep ART Illumina, Jellyfish, T1K and Immuannot execution pending. See [vt preparation](#prepare-human-vcfs-with-vt) for the new operation. The additional records follow R047 in the table so earlier row numbers are stable.
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
@@ -683,13 +683,56 @@ python3 verify_dipcall.py --java java --jar "$JAR" --kit dipcall.kit --out new-c
 
 The default control is synthetic. To repeat the public reference check, add `--reference chr22-control.fa` with one FASTA record named `chr22` for GRCh38 chr22 positions 30,000,001 through 30,200,000 inclusive. Control variants are synthetic. Their positions are relative to that slice.
 
+## Prepare human VCFs with vt
+
+The [P247 supplement, section 2.1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6) names vt 0.57721 for variant preparation. The [authors’ commands](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2#comparing-vcf-files) specify duplicate removal separately. The same release was tested here for all three vt operations.
+
+**Keep 1KGP undecomposed.** The released workflow explicitly exempts those calls, despite broader wording in the supplement. The command returns SKIP3 for `--call-set 1kgp`. Use the original 1KGP calls for that branch. For HPRC, PanGenie and Locityper, select `hprc`, `pangenie` or `locityper`. Use `other` for a separate control. These names select the preparation policy. They do not select a sample or infer the origin of a file.
+
+### Runtime and example
+
+Where installation is permitted, use a private Linux environment with [vt 0.57721](https://github.com/atks/vt/releases/tag/0.57721), [BCFtools 1.21](https://github.com/samtools/bcftools/releases/tag/1.21) and tabix from [HTSlib 1.21](https://github.com/samtools/htslib/releases/tag/1.21). Set `JAR`, `VT`, `BCF` and `TABIX` to the toolbox and the three executable paths.
+
+The default SHA-256 identifies the executable in the [Ubuntu Noble amd64 package](https://archive.ubuntu.com/ubuntu/pool/universe/v/vt/vt_0.57721+ds-3build2_amd64.deb), version 0.57721+ds-3build2. The package has SHA-256 `b470dfbbd5b9b5bd0466138492bacc02978c4cbc0d9f1806ce0ad9c37b074dd0`. Its vt executable has SHA-256 `efa6e81ef96352a1bca1e491d98bbbd8ad02c3d35ca523fa5acdb8c6c92585a5`. The [tagged version header](https://github.com/atks/vt/blob/0.57721/version.h) explains the older runtime banner `0.5772-60f436c3`. For a different approved build of that release, pass `--vt-sha256 HEX` with a digest from an independently verified source or build record. Verify that build on the controls below.
+
+```sh
+java -jar "$JAR" vt-prepare --vt "$VT" --bcftools "$BCF" --tabix "$TABIX" \
+  --reference genome.fa --input calls.vcf.gz --call-set pangenie \
+  --out prepared --no-log --no-config
+```
+
+Use a plain reference FASTA and a plain or gzip-compressed VCF with matching assembly, contigs and reference alleles. Supply a new private output directory with enough space for a reference copy, the calls and uncompressed intermediates. The staged reference can acquire a new FASTA index without changing the original. The default timeout is 3,600 seconds per invocation. Set `--timeout` from 1 to 86,400 seconds if needed.
+
+The adapter runs `bcftools norm -m-any -f`, `vt decompose_blocksub -a`, `vt normalize -r`, `bcftools sort`, `vt uniq` and `tabix -p vcf`. It checks each exit code, validates record totals and checks the index against the prepared calls. Automatic mode retries the decomposition without `-a` when the aligned process exits unsuccessfully. A timeout, invalid counts or any other failed stage stops the run. Set `--mode aligned` or `--mode simple` to force one path.
+
+### Warnings and required actions
+
+**Read WARNINGS.md, analysis-status.json, vt.log and manifest.yaml before using the results.** Keep identifiers, calls and diagnostics private.
+
+- **DUPLICATES REMOVED** reports how many records were dropped. The [original uniq implementation](https://github.com/atks/vt/blob/0.57721/uniq.cpp) can discard different genotypes, IDs, quality, filters and annotations for the same allele. Inspect the original records. Do not assume a consensus genotype.
+- **ALIGNED DECOMPOSITION FAILED** means simple mode was attempted. Check the recorded mode and review complex alleles before comparison.
+- **SKIP3** means that an input or executable is unavailable or the 1KGP exception applies. If installation is prohibited, leave the analysis skipped. **FAIL2** requires correction of the reported option, release, input or runtime failure. Retry in a new directory. Neither outcome provides a prepared VCF.
+- **NO_RESULT** means an indexed VCF with zero records. Check the input selection. An empty result establishes no concordance.
+- For valid completed outputs, retain `prepared.vcf.gz` and `prepared.vcf.gz.tbi` together. Supply the single-sample files to [rtg-eval](#compare-single-sample-vcfs-with-rtg-tools) when appropriate. P247's separate `vcfmerge` operation remains pending.
+
+### Check the installation
+
+With Python 3.11 or later and Java 17 or later, use the [independent verifier](verify_vt_prepare.py) in a private temporary directory where test programs can execute. Supply the same independently verified digest if using an alternative build.
+
+```sh
+python3 -I -B verify_vt_prepare.py --java "$(command -v java)" --jar "$JAR" \
+  --vt "$VT" --bcftools "$BCF" --tabix "$TABIX" --out synthetic.json
+```
+
+The synthetic comparison includes split alleles, shifted deletions, exact duplicates, block substitutions, empty input and error handling. Two small test programs simulate a failed alignment and incomplete normalization without modifying the upstream tools. To repeat the public control, use a new report name and add `--reference hg38.chr21.fa --input NA12878-GATK3-chr21.vcf.gz` from the [pinned Illumina hap.py example](https://github.com/Illumina/hap.py/tree/84011695b2ff2406c16a335106db6831fb67fdfe/example/happy). Of 144,646 input records, BCFtools split 4,904 multiallelic sites and realigned 3,689 records. All 151,457 final records and the chromosome-wide tabix query matched the direct workflow. This public control exercises the HPRC preparation branch. It does not reproduce the study cohort.
+
 ## Compare single-sample VCFs with RTG Tools
 
 [Locityper supplementary section 2.1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6) identifies **RTG Tools 3.12.1 vcfeval** and the HPRC Minigraph-Cactus baseline. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) confirms the release. The [authors’ workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2#comparing-vcf-files) compares each locus with an evaluation BED. The [R047 UK Biobank supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) lists RTG Tools 3.8.4 without naming its subcommand. The two releases are tested separately. The R047 command remains unknown.
 
 **Skip the separate vcfmerge operation.** The paper’s HiFi comparison merged two call sets. This adapter implements vcfeval. It requires prepared inputs.
 
-**Prepare a matched pair.** Use the same individual, assembly, contig names and appropriate confident regions. The P247 workflow splits multiallelic sites and uses vt to decompose and normalize variants. Its code leaves 1KGP calls undecomposed despite broader wording in the supplement. Supply the prepared VCFs and document that choice. This command does not perform those upstream steps.
+**Prepare a matched pair.** Use the same individual, assembly, contig names and appropriate confident regions. Use [vt-prepare](#prepare-human-vcfs-with-vt) to split multiallelic sites, decompose and normalize variants, remove duplicates and index the result. Its code leaves 1KGP calls undecomposed despite broader wording in the supplement. Supply the prepared VCFs and document that choice. This command does not perform those upstream steps.
 
 ### Installation and inputs
 
