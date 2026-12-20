@@ -78,6 +78,22 @@ class OmicsCatalogCliTest {
         assertEquals(1,totals().get("skip_labels"));
     }
 
+    @Test void doradoScope() throws IOException {
+        run(0,"--paper","P110","--id","review-dorado","--edition","0.7.2");
+        String t=read("tools.tsv");
+        for (String s:java.util.List.of("dorado 6ma","R10.4.1","--models","--fasta","upstream-adapter-validated"))
+            assertTrue(t.contains(s));
+        assertEquals(0,totals().get("skip_labels"));
+    }
+
+    @Test void rerioSeparate() throws IOException {
+        run(0,"--paper","P110","--id","review-rerio");
+        String t=read("tools.tsv");
+        assertTrue(t.contains("different R10.4.1 batch"));
+        assertTrue(t.contains("res_dna_r941_min_modbases-all-context_v001"));
+        assertEquals(1,totals().get("skip_labels"));
+    }
+
     @Test void ccsScope() throws IOException {
         run(0,"--paper","R032","--id","review-ccs","--edition","7.0.0");
         String s=read("tools.tsv");

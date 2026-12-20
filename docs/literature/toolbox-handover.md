@@ -22,6 +22,8 @@ The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohor
 
 **Seven Bridges hosted execution remains pending.** The [local R047 decision table](catalog-20261220/README.md#apply-the-r047-main-phase-sequencing-checks) uses existing sample measurements. Use fractions, verify the 1% FREEMIX interpretation and review missing results before proceeding. It does not submit jobs, run RHEO, access participant reads or require a cloud account.
 
+**Dorado and Rerio have separate prerequisites.** For P110 R10.4.1 reads, [run Dorado 0.7.2](catalog-20261220/README.md#basecall-and-align-r1041-reads-with-dorado) with a permitted installation and the two specified models. Skip the older R9.4.1 workflow without an authorized Guppy 6.5.7 installation and the original Rerio all-context model. The Dorado comparison uses selected study signals only.
+
 ## Check the exit status before using results
 
 | Terminal status | What to do |
@@ -308,9 +310,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-Within the December 20 selection, the integrated toolbox has qualified operations for 877 labels, including 486 native Java and 391 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 16 missing labels and 14 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
+Within the December 20 selection, the integrated toolbox has qualified operations for 878 labels, including 486 native Java and 392 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 16 missing labels and 13 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
 
-All 877 recorded implementation paths in the current snapshot are on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+All 878 recorded implementation paths in the current snapshot are on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -338,7 +340,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 16 missing labels and 14 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 16 missing labels and 13 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |

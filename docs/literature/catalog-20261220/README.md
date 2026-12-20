@@ -9,7 +9,7 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 391 with tested upstream adapters. All 877 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 14 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 392 with tested upstream adapters. All 878 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 13 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
@@ -425,6 +425,61 @@ Run the [independent rational checks](verify_seven_bridges_qc.py) with Python 3.
 ```sh
 python3 verify_seven_bridges_qc.py --java java --jar /path/to/omicsmatic.jar --out new-check.json
 ```
+
+## Basecall and align R10.4.1 reads with Dorado
+
+In [P110](https://pmc.ncbi.nlm.nih.gov/articles/PMC12695648/), Romero Charria and colleagues measured adenine methylation using Dorado 0.7.2 for the two *Naegleria gruberi* R10.4.1 samples. Their [analysis script](https://github.com/AlexdeMendoza/6mA_evolution/blob/ad590e30901542609b2385eede10c1da505a85a3/Scripts/6mA_evolution_script.R) selects SUP and 6mA and supplies a reference for alignment. Their older R9.4.1 analysis uses Guppy with a Rerio model. Those inputs require a different workflow.
+
+### Supply a permitted installation
+
+Use a separate [Dorado 0.7.2 installation](https://github.com/nanoporetech/dorado/tree/v0.7.2) under the [applicable ONT terms](https://github.com/nanoporetech/dorado/blob/v0.7.2/LICENCE.txt). OmicsMatic does not distribute or install it. If installation is unavailable or prohibited, skip basecalling. The installed models are read locally and their contents are checked before and after use.
+
+The study did not specify model revisions. The adapter pins the following pair from the [0.7.2 model list](https://github.com/nanoporetech/dorado/blob/v0.7.2/dorado/models/models.cpp). Place the unpacked directories with these exact names under a common directory. Do not edit the tensors or configuration. Keep the directory path free of commas.
+
+| Model directory | Official archive SHA-256 |
+| --- | --- |
+| [dna_r10.4.1_e8.2_400bps_sup@v5.0.0](https://cdn.oxfordnanoportal.com/software/analysis/dorado/dna_r10.4.1_e8.2_400bps_sup@v5.0.0.zip) | `cbc7fa906cdfbbcaf5bf6d5dc0a20a63fa83e6ebefdd3aeda70724c47ca9f966` |
+| [dna_r10.4.1_e8.2_400bps_sup@v5.0.0_6mA@v1](https://cdn.oxfordnanoportal.com/software/analysis/dorado/dna_r10.4.1_e8.2_400bps_sup@v5.0.0_6mA@v1.zip) | `01755ea73e722f6f7fe4e0bee1060c9cc1c62f0f9e8a5ebd762385691d1564cf` |
+
+### Run the command
+
+Check that the signal was acquired using compatible R10.4.1 E8.2 400 bps DNA chemistry at 5 kHz. Use a single `.pod5` or a flat directory containing only the POD5 files for that sample. Use an uncompressed DNA FASTA with unique contig names. Keep the output outside the input directory. The commands below assume that `DORADO`, `MODELS`, `FASTA`, `JAR` and `SCRIPTS` are absolute paths to the executable, model root, reference, OmicsMatic JAR and this catalog directory.
+
+```sh
+java -jar "$JAR" dorado 6ma --input sample.pod5 --fasta "$FASTA" --executable "$DORADO" --models "$MODELS" --out dorado-result --no-config --no-log
+```
+
+The CPU default uses batch size 1. Larger inputs can take substantial time and memory. Adjust `--timeout-seconds` from its default of 86400 when appropriate. A compatible GPU can be selected with `--device cuda:0`. The published checks exercise the CPU path. Protect input and output files, which may contain sample identifiers, reads and paths.
+
+**Review WARNINGS.md and analysis-status.json before using calls.bam.**
+
+- **SKIP3** means an input, runtime or model installation is missing or inaccessible. Restore the missing prerequisite where permitted.
+- **FAIL2** means validation or execution failed. Verify the version, model files, POD5 integrity, reference, device, permissions and available space. Retry with a new output directory. Failed runs leave no result BAM.
+- **NO_RESULT** means no primary record mapped, or no primary modification entry was emitted. Check the reference, signal and chemistry. This outcome cannot establish absence of methylation.
+
+`summary.tsv` counts all alignment records. The remaining columns count primary records only, including unmapped reads. `mapped_primary` gives the number mapped. `primary_bases` and `adenines` refer to the original strand. `calls` counts the positions emitted in the A+a modification group. `ml_sum` sums their unsigned ML byte values for checking reproducibility. These totals do not measure the fraction of methylated sites. The adapter checks the original program and model metadata, read groups, alignment dictionary, sequence lengths, MM offsets, ML probabilities and BAM integrity. Sort and index the output before using Modkit. P110 applied its 0.995 threshold during downstream pileup.
+
+### Reproduce the comparison on study data
+
+The [study archive](https://www.ebi.ac.uk/biostudies/studies/S-BSST1363) supplies two large POD5 archives. Use Python 3.11 or newer with `pod5==0.3.49` for [subsetting](prepare_dorado.py). The public reference comes from the [tagged genome directory](https://github.com/AlexdeMendoza/6mA_evolution/tree/ad590e30901542609b2385eede10c1da505a85a3/Genomes). Decompress `Naegleria_gruberi.medakaRagTag.genome.fasta.gz` to FASTA. Its uncompressed SHA-256 is `2de997d844eadc0ffc99cc14598bdcfbff6ec929ba1d02da36a1244d545f4695`.
+
+| Archive | First POD5 member used |
+| --- | --- |
+| Ngru_23.pod5.tar.gz | `pod5/PAU40729_904a17bf_5e70a39f_3.pod5` |
+| Ngru_30.pod5.tar.gz | `pod5/PAU40729_6cc159c0_ddca6c05_1.pod5` |
+
+Repeat in a fresh directory for each extracted member, setting `MEMBER` to its path. Use the first 12 reads in file order with no filtering. The writer verifies the selected signals and metadata after reading them back. A rewritten POD5 may have a different file UUID. Compare `signal_sha256` across extractions.
+
+```sh
+set -eu
+umask 077
+python3 "$SCRIPTS/prepare_dorado.py" --input "$MEMBER" --out sample.pod5 --count 12
+SIGNAL="$PWD/sample.pod5"
+( cd "$MODELS" && "$DORADO" basecaller sup,6mA "$SIGNAL" --reference "$FASTA" --device cpu --batchsize 1 ) > original.bam
+python3 "$SCRIPTS/verify_dorado.py" --java java --jar "$JAR" --input "$SIGNAL" --fasta "$FASTA" --models "$MODELS" --executable "$DORADO" --original original.bam --out comparison.json
+```
+
+The [verifier](verify_dorado.py) compares the study selector to the adapter's pinned model paths. An [independent BAM reader](dorado_oracle.py) compares reference dictionaries, read groups and every alignment including sequence, qualities and all tags. It ignores worker-dependent record order, compression and command-line headers. Repeated records retain their multiplicity. The checks also exercise missing inputs, incorrect versions, damaged data and model failures. They cover a small signal subset and exclude whole-sample pileup and biological replication.
 
 ## Reproduce the audit
 

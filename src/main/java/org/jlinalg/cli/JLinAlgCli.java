@@ -1614,6 +1614,8 @@ public final class JLinAlgCli {
             return WinnowmapOriginal.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("seven-bridges-qc"))
             return SevenBridgesQcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("dorado"))
+            return DoradoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ccs"))
             return PacBioCcsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("gvcf-sexcheck"))
@@ -2609,6 +2611,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar gtdbtk --help
               java -jar omicsmatic-<version>.jar winnowmap --help
               java -jar omicsmatic-<version>.jar seven-bridges-qc --help
+              java -jar omicsmatic-<version>.jar dorado --help
               java -jar omicsmatic-<version>.jar ccs --help
               java -jar omicsmatic-<version>.jar gvcf-sexcheck --help
               java -jar omicsmatic-<version>.jar bambi --help

@@ -167,6 +167,11 @@ final class OmicsCatalogCli {
                     "Skip hosted execution. No validated platform, RHEO or Python automation is available here. "
                     + "Use seven-bridges-qc --input metrics.tsv --out NEW for the local R047 main-phase QC rules only. "
                     + "Supply fractions. See docs/literature/catalog-20261220/README.md.";
+            case "review-dorado" -> "Use dorado 6ma --input reads.pod5 --fasta genome.fa --models DIR --executable PATH --out NEW. "
+                    + "Supply Dorado 0.7.2, SUP v5.0.0 and 6mA v1 for the R10.4.1 batch. "
+                    + "Check the model choice in docs/literature/catalog-20261220/README.md. Sort and index before Modkit.";
+            case "review-rerio" -> "Skip Guppy modified-base calling without a licensed Guppy 6.5.7 runtime and Rerio "
+                    + "res_dna_r941_min_modbases-all-context_v001. Dorado covers a different R10.4.1 batch.";
             case "review-ccs" -> "Use ccs audit --input movie.hifi_reads.bam --edition 7.0.0 --out NEW for R032 "
                     + "Revio output. Generation requires the instrument. Standalone ccs generate uses 6.4.0 for Sequel II only. "
                     + "See docs/literature/catalog-20261220/README.md.";
