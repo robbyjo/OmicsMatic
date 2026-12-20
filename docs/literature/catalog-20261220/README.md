@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+**Only PP3 and PP4 available?** [Review reported colocalization probabilities](../coloc-reported.md) without filling in missing hypotheses. R035 uses separate decisions for plasma proteins and primary tissues. Check allele order before interpreting effect directions.
+
 **P235 block lengths.** [Call or review PLINK 1.9 blocks](../plink-blocks.md) and compare regional maxima. All 15 regional runs matched direct PLINK. The paper’s autosome-wide percentiles remain unresolved.
 
 **Combine scores by participant.** The [PLINK 2 and Java score workflow](../plink-score.md) applies PRS-CS weights, checks the scored alleles and sums the chromosome reports. Require all 22 autosomes for genome-wide scores. For P088, remove the effects of ten ancestry PCs before standardization.

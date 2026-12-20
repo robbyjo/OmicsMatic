@@ -1,5 +1,7 @@
 # Which shared priors support a GWAS colocalization call?
 
+**Only PP3 and PP4 available?** [Review reported colocalization probabilities](coloc-reported.md) without filling in missing hypotheses. R035 uses separate decisions for plasma proteins and primary tissues. Check allele order before interpreting effect directions.
+
 **Check the prior before interpreting a call.** In [P201, Ibeh et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/), the methods give a shared-variant prior of 10⁻⁶. The [analysis code](https://gitlab.svi.edu.au/igr-lab/indo_splicing/-/blob/035c9cf8c55bca4aa09152ff713eb2a54125b7df/scripts/analysis_code/GWAS_coloc/GWAS_coloc.R#L207-219) calls `coloc.abf` without a prior override. The [coloc 5.2.3 default](https://github.com/cran/coloc/blob/5.2.3/R/claudia.R#L303-L335) is 10⁻⁵. The sensitivity helper uses the fitted object's priors. All 565 published ranges with endpoints matched the script-based calculation.
 
 ## Check your own comparisons
