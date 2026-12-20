@@ -1668,6 +1668,8 @@ public final class JLinAlgCli {
             return UkbArrayIndexCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ukb-loci"))
             return UkbLociCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pandas-tables"))
+            return PandasTablesCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ukb-collapse-meta"))
             return UkbCollapseMetaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("singlem"))
@@ -2677,6 +2679,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar svimmer --help
               java -jar omicsmatic-<version>.jar ukb-array-index --help
               java -jar omicsmatic-<version>.jar ukb-loci --help
+              java -jar omicsmatic-<version>.jar pandas-tables --help
               java -jar omicsmatic-<version>.jar ukb-collapse-meta --help
               java -jar omicsmatic-<version>.jar singlem --help
               java -jar omicsmatic-<version>.jar binchicken --help

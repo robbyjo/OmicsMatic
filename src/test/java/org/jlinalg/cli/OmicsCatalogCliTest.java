@@ -37,6 +37,20 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
+    @CsvSource({"20261215,false", "20261220,true"})
+    void pandasProfilesAreLimitedToTheQualifiedSnapshot(String snapshot, boolean available) throws IOException {
+        run(0,"--snapshot",snapshot,"--id","review-pandas");
+        assertEquals(3,totals().get("observations"));
+        assertEquals(3,totals().get("papers"));
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains(available ? "native-subset-validated" : "study-specific-workflow"));
+        for (String term : List.of("pandas-tables breakpoints", "pandas-tables atlas", "pandas-tables interpolate",
+                "tskibd count-grid", "PandasTablesCli.java")) assertEquals(available,tools.contains(term));
+        for (String id : List.of("R046","P011","P209"))
+            assertTrue(read("observations.tsv").contains(id + "\treview-pandas\t"));
+    }
+
+    @ParameterizedTest
     @CsvSource({"20261215,0", "20261220,1"})
     void ukbCollapsingUsesAggregateStrataInCurrentSnapshotOnly(String snapshot, int expected) throws IOException {
         run(0,"--snapshot",snapshot,"--id","ukb-collapse-meta");

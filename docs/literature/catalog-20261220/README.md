@@ -21,7 +21,9 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 
 [R047 cross-ancestry collapsing tests](../ukb-collapse-meta/README.md) combine aggregate carrier tables or regression effects. Check single-stratum and precision warnings before interpreting results.
 
-The index counts a label once even when multiple releases or operations were reported. It lists 498 labels with tested native Java operations and 399 with tested upstream adapters. All 897 labels link to their implementation source. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+[Native pandas operations](../pandas-tables/README.md) cover P011 breakpoint support and shared condition labels, P209 map interpolation and counts, and R046 sample participation. Check the optional annotation and missing-age warnings.
+
+The index counts a label once even when multiple releases or operations were reported. It lists 499 labels with tested native Java operations and 399 with tested upstream adapters. All 898 labels link to their implementation source. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
