@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+**Check cohort overlap before pooling.** The [Java METAL command](../metal-native.md) supports fixed-effect and sample-size analyses, genomic control before and after pooling, frequency summaries and heterogeneity. Use the original workflow for overlap correction. See the [30-paper cross-reference](../metal-native-papers.tsv) for the scope of each reported use and the guide for the G845 rounding difference.
+
 **Check the six P127 differences.** [REMETA and SuSiE conditioning](../remeta/README.md) covers two-stage ACAT and selection of conditioning variants from fitted credible sets. Java matched REMETA 0.9.0 on all 294 combinations of printed study components. Six recomputed totals differ from the published table by more than 0.0001 on the −log₁₀(P) scale. No significance call changed at P < 2.5 × 10⁻⁶.
 
 [Calculate iBAQ denominators](../ibaq/README.md) from the matching human FASTA. Check the enzyme and minimum length. See the reported abundance discrepancies before reusing reconstructed values. P230’s original search remains pending.

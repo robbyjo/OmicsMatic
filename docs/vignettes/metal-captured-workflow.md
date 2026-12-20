@@ -1,5 +1,7 @@
 # Captured original METAL workflows
 
+**Check cohort overlap before pooling.** The [Java METAL command](../literature/metal-native.md) supports fixed-effect and sample-size analyses, genomic control before and after pooling, frequency summaries and heterogeneity. Use the original workflow for overlap correction. See the [30-paper cross-reference](../literature/metal-native-papers.tsv) for the scope of each reported use and the guide for the G845 rounding difference.
+
 Use this workflow to run original METAL **2020-05-05** with explicit inputs,
 settings and result admission. It supports inverse-variance and sample-size
 schemes, optional original genomic control, sample-overlap correction, pooled

@@ -34,6 +34,8 @@ public final class JLinAlgCli {
             if (arguments.length > 0 && arguments[0].equals("study"))
                 return StudyCli.run(Arrays.copyOfRange(
                     arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("metal-native"))
+                return MetalNative.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("remeta"))
                 return RemetaMerge.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("susie-tools"))
@@ -2380,6 +2382,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar trimmomatic-tools --help
               java -jar omicsmatic-<version>.jar deep-tools --help
               java -jar omicsmatic-<version>.jar remeta merge --help
+              java -jar omicsmatic-<version>.jar metal-native --help
               java -jar omicsmatic-<version>.jar susie-tools --help
               java -jar omicsmatic-<version>.jar scanpy-tools --help
               java -jar omicsmatic-<version>.jar enrichr-tools --help
