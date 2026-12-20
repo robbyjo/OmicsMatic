@@ -7,6 +7,7 @@ Use MAGMA.Celltyping to ask whether genes associated with a trait tend to be mor
 | Prepare linear covariates and top-decile marker sets in Java | `magma-celltyping prepare-covariates` | Human specificity or binned matrices and the ordered HGNC–Entrez map. [Native guide](NATIVE.md) |
 | Fit the original gene-property or competitive set model | `magma-celltyping run` | Original MAGMA gene statistics and LD-containing `.genes.raw`, plus an EWCE CellTypeDataset. [Adapter guide](ADAPTER.md) |
 | Reproduce the reported MAGMA/EWCE average | `magma-celltyping combine-results` | Matched, separately adjusted probabilities from each method. [Combination guide](NATIVE.md#combine-adjusted-results-from-the-two-p035-methods) |
+| Compare adjusted associations across models and test families | `magma-celltyping compare-associations` | Existing raw tests or adapter exports, a factor mapping and matched adjusted values. [Comparison guide](ASSOCIATIONS.md) |
 
 ## What was verified
 

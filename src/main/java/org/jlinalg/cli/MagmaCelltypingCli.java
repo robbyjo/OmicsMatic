@@ -27,7 +27,7 @@ final class MagmaCelltypingCli {
             """ + MagmaCelltypingNative.HELP;
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length==0 || Set.of("help","--help","-h").contains(args[0])) {out.print(HELP);return 0;}
-        if (Set.of("prepare-covariates","combine-results").contains(args[0])) return MagmaCelltypingNative.run(args,out,err);
+        if (Set.of("prepare-covariates","combine-results","compare-associations").contains(args[0])) return MagmaCelltypingNative.run(args,out,err);
         try {
             if (!args[0].equals("run")) throw new IOException("Unknown magma-celltyping operation " + args[0]);
             var opts=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),OPTIONS);

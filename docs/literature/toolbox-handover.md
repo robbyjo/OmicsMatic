@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+[MAGMA comparison for P035](magma-celltyping/ASSOCIATIONS.md) checks 180 existing tests. For the 30 focal comparisons the two correction families gave identical decisions at 0.05. Changing the model changed several decisions. Keep negative coefficients and the published averages visible. The original cell-type datasets and exact adjustment scope remain unavailable.
+
 [Java Seurat marker check](seurat-wilcoxon.md) covers 840 raw rows from eight saved synthetic examples. Run `signac-tools --workflow markers --request analysis/verify-request.json` outside the capture directory. Inspect `native_wilcoxon_rows` and failed comparisons separately. Only unsampled Wilcoxon groups qualify. The archived altered probability now fails verification.
 
 The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,283 uses across 3,888 paper–tool pairs and 1,022 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261220/README.md)

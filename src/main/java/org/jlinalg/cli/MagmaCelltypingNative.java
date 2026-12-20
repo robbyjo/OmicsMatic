@@ -23,7 +23,7 @@ final class MagmaCelltypingNative {
           Supply a human gene-by-cell-type matrix with first column hgnc_symbol. The mapping columns are hgnc_symbol and entrez.
         magma-celltyping combine-results --magma TSV --ewce TSV --out NEW
           Both inputs contain stage, dataset, region, cell_class, cell_type, factor and fdr (tab-separated).
-        """;
+        """ + MagmaAssociationComparison.HELP;
 
     static Path input(Map<String,String> options, String name, Map<String,String> hashes) throws IOException {
         Path path = Path.of(FollowupSupport.required(options, name));
@@ -35,7 +35,9 @@ final class MagmaCelltypingNative {
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         boolean prepare = args[0].equals("prepare-covariates");
-        var allowed = prepare ? Set.of("out", "gene-map", "specificity", "quantiles", "deciles", "bins")
+        boolean compare = args[0].equals("compare-associations");
+        var allowed = compare ? MagmaAssociationComparison.OPTIONS
+                              : prepare ? Set.of("out", "gene-map", "specificity", "quantiles", "deciles", "bins")
                               : Set.of("out", "magma", "ewce");
         int[] code = {0};
         try {
@@ -44,7 +46,8 @@ final class MagmaCelltypingNative {
                 var warnings = new ArrayList<String>();
                 var hashes = new LinkedHashMap<String,String>();
                 try {
-                    var audit = prepare ? MagmaCelltypingCovariates.run(opts,stage,hashes,warnings)
+                    var audit = compare ? MagmaAssociationComparison.run(opts,stage,hashes,warnings)
+                                        : prepare ? MagmaCelltypingCovariates.run(opts,stage,hashes,warnings)
                                         : MagmaCelltypingCombined.run(opts,stage,hashes,warnings);
                     manifest.put("analysis", audit);
                 } catch (NoSuchFileException missing) {
@@ -55,7 +58,7 @@ final class MagmaCelltypingNative {
                     warnings.add("FAIL2. " + invalid.getMessage() + ". Check input identifiers, headers and values and rerun with a fresh --out.");
                 }
                 if (code[0] != 0) {
-                    for (String product : List.of("gene-covariates.tsv","top-decile.sets","combined.tsv"))
+                    for (String product : List.of("gene-covariates.tsv","top-decile.sets","combined.tsv","associations.tsv","summary.tsv"))
                         Files.deleteIfExists(stage.resolve(product));
                 }
                 String status = code[0] == 3 ? "skipped" : code[0] == 2 ? "failed"
