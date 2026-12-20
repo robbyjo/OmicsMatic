@@ -9,13 +9,13 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 483 labels with tested native Java operations and 388 with tested upstream adapters. Of these 871 paths, 866 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 19 lack implementations and 17 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 484 labels with tested native Java operations and 388 with tested upstream adapters. Of these 872 paths, 867 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 18 lack implementations and 17 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
-P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds top-hit selection and array VCF compression and indexing.
+P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds top-hit selection, array VCF compression and indexing, and structural variant site merging.
 
 ```sh
 java -jar omicsmatic.jar omics-catalog search --paper R047 --out ukb-methods
@@ -78,6 +78,50 @@ python -I -B docs/literature/catalog-20261220/verify_array_index.py --java /path
 [The projection](array_sites.py) verifies the first 8 MiB of the original compressed summary statistics linked above. It uses the first 50,000 records on chromosome 10 and checks their ordered allele strings against the site IDs. These are public whole-genome association sites used to exercise file handling. No participant genotypes or original study array files are included. Omit `--vcf` to run only the two synthetic controls.
 
 [The independent check](verify_array_index.py) decompresses every BGZF block and compares each stream with the original bytes. It queries both the Java and upstream TBI indexes with tabix and compares each ordered result with a sequential scan. The fixtures cover duplicate positions, multiallelic sites, deletions crossing bin boundaries, multiple compressed blocks and empty regions. The external chromosome-wide query checks all 50,000 public records. Only the file contents and query behavior must agree. Different compression settings may produce different bytes and virtual offsets.
+
+## Merge structural variant sites with svimmer 0.1
+
+In the [R047 methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx), paragraph 130 describes merging calls across individuals after DRAGEN discovery and before GraphTyper joint genotyping. Paragraph 255 identifies [svimmer 0.1](https://github.com/DecodeGenetics/svimmer/tree/69b6d1078be2acd4eee76c5a032f44a6085bf2c6). The study does not specify merge parameters. This Java command uses that release’s defaults. No Python installation is required for merging.
+
+```sh
+printf '%s\n' first.vcf.gz second.vcf.gz > files.txt
+java -jar omicsmatic.jar svimmer --input files.txt --chromosomes chr20,chr21 --out merged
+```
+
+List one plain, gzip or BGZF VCF 4.x per line. Use absolute paths or paths relative to the list. Include each file once. Supply a common assembly and literal chromosome names. The Java reader scans the files sequentially and stores selected calls in memory. For large collections, process one chromosome at a time. Keep input order fixed. In join mode the first file supplies the anchors.
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `--max-distance` | 200 | Maximum difference in bases at each modeled endpoint, inclusive |
+| `--max-size-difference` | 100 | Maximum difference in modeled lengths, inclusive. The upstream sentinel −1 means 400,000,000 |
+| `--ids` | false | Include contributing variant IDs in INFO |
+| `--ignore-types` | false | Permit cross-type matches, including unrecognized or missing SVTYPE |
+| `--join-mode` | false | When true, preserve each first-file anchor and join every matching later record. A record can contribute to multiple anchors |
+
+**Interpret the release’s grouping rules carefully.** Calls sort stably by start and modeled end in merge mode. The most recently created matching group wins. A candidate can match any existing member, subject to the release’s reverse search cutoff and the 10,000-base guard against chains that spread too far. The most frequent coordinate pair supplies the representative. Ties follow the order of a set of integer pairs in 64-bit CPython 3.12.3. The paper gives no Python build for that step. Other Python releases can choose a different representative. See [the upstream selection rule](https://github.com/DecodeGenetics/svimmer/blob/69b6d1078be2acd4eee76c5a032f44a6085bf2c6/utilities.py) and [Java tie handling](../../../src/main/java/org/jlinalg/cli/SvimmerTie.java).
+
+Only deletions use the second breakpoint. For DEL, DEL_ALU and DEL_LINE1 the endpoint comes from END, then POS plus the absolute value of SVSIZE or SVLEN in that order. Without these fields the endpoint is POS. Other types are modeled as points. ALU, LINE1, SVA, DUP, CNV, INVDUP and INV group with INS. TRA groups with BND. This can group calls with different mate coordinates, orientations or reported lengths. The representative retains its original INFO type. The Java port applies the 0.1 rules without a 50-base minimum.
+
+**Warnings and recovery**
+
+* `merged.vcf` contains sites. Genotype and FORMAT columns are omitted. The first input supplies header metadata. ID and FILTER become dots and QUAL is zero. In join mode the count includes the anchor. Review `summary.tsv` for selected rows, sites and ties. `manifest.yaml` records input digests in list order.
+* **Check downstream parsers.** The original STDDEV_POS header declares Integer although the values are decimal sample standard deviations. Repeated annotations can survive the original INFO cleanup. The command preserves the source output. Review existing annotations before processing a previously merged file. Keep original VCFs for genotype analysis.
+* Read `WARNINGS.md` and `analysis-status.json`. Missing chromosomes in individual inputs generate warnings. **NO_RESULT** indicates zero sites. Check names and first-file anchors. **SKIP3** means required input was unavailable. Restore the list and readable VCFs. **FAIL2** requires checking the reported file number, line or option. The Java reader rejects malformed records and unsupported types by default. Correct the input and retry in a fresh directory.
+
+### Reproduce the svimmer comparison
+
+The [comparison script](verify_svimmer.py) checks the exact upstream files and seven [fixture files](https://github.com/DecodeGenetics/svimmer/tree/2af9ccf1ac056b9516c25ec4a0121657a9f9ab8e/test). The 0.1 tag predates these public Manta trio fixtures. Only the test inputs come from the later revision. The comparator runs the original 0.1 Python code, then compares complete output bytes, counts, warnings and input integrity. The independent runtime requires 64-bit CPython 3.12 on Linux and pysam. If installation is unavailable, skip the comparison.
+
+```sh
+git clone https://github.com/DecodeGenetics/svimmer.git sv-src
+git -C sv-src checkout --detach 69b6d1078be2acd4eee76c5a032f44a6085bf2c6
+git -C sv-src worktree add --detach ../sv-fixtures 2af9ccf1ac056b9516c25ec4a0121657a9f9ab8e
+python3.12 -m venv check-env
+check-env/bin/python -m pip install pysam==0.23.3
+check-env/bin/python -I -B docs/literature/catalog-20261220/verify_svimmer.py --jar omicsmatic.jar --java /path/to/java --upstream sv-src --fixtures sv-fixtures --out sv-check.json
+```
+
+The 58 calls on chr20 in the public trio yielded 39 sites with the default settings. Additional controls cover type aliases, ties, sample standard deviations, thresholds, joins and seeded variants. These comparisons test the site merger. They do not reproduce the restricted UK Biobank discovery calls, genotype results or the original population run.
 
 ## Reproduce the audit
 

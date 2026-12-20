@@ -144,6 +144,9 @@ final class OmicsCatalogCli {
         if ("pending publication".equals(t.get("source_publication")))
             return "Skip in the public build. The implementation is pending publication.";
         String special = switch (t.get("tool_id")) {
+            case "svimmer" -> "Use svimmer --input files.txt --chromosomes chr20 --out NEW for v0.1 site merging. "
+                    + "Supply one VCF per line from the same assembly. Check type aliases and tied coordinates. "
+                    + "Joint genotyping is separate. See docs/literature/catalog-20261220/README.md.";
             case "bgzip", "tabix" -> "Run ukb-array-index --input sorted.vcf --out NEW for BGZF and TBI. "
                     + "Supply a plain sorted VCF of literal alleles. Keep the output pair together. "
                     + "This covers the R047 array step only. Skip CRAM and the separate 0.2.6 role. "

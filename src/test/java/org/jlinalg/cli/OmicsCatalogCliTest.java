@@ -36,6 +36,14 @@ class OmicsCatalogCliTest {
         assertTrue(tools.contains("native-subset-validated"));
     }
 
+    @Test void svimmerCommandScope() throws IOException {
+        run(0,"--paper","R047","--id","svimmer","--edition","0.1");
+        assertTrue(read("tools.tsv").contains("svimmer --input files.txt --chromosomes chr20"));
+        assertTrue(read("tools.tsv").contains("native-subset-validated"));
+        assertTrue(read("observations.tsv").contains("Merged structural variant calls"));
+        assertEquals(0,totals().get("skip_labels"));
+    }
+
     // Aggregate counts and observation row numbers refer to this specific publication.
     private void december15(String... filters) throws IOException {
         var args = new ArrayList<>(List.of("--snapshot","20261215"));
