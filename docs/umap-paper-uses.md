@@ -1,5 +1,7 @@
 # UMAP paper-use audit
 
+**UMAP in Java.** Use [the native engine](literature/umap-native.md) for numeric matrices and weighted graphs, including BBKNN output. Check the [47 uses in 46 current papers](literature/umap-native-papers.tsv) before fitting a new layout. The Python adapter remains the default. The catalog counts UMAP once.
+
 The 250-paper cohort contains 47 observed UMAP paper uses. This audit adds individual source reviews for the remaining 46, checking their complete frozen article XML, primary Methods anchors and 64 supporting pointers. Five newly reviewed uses explicitly report a UMAP release. Host versions are kept separate from embedding-engine versions.
 
 The existing project implementation remains the scoped `umap-learn==0.5.12` adapter in `CellEmbeddingCli` for supplied PCA coordinates. This audit adds no implementation family, runtime qualification or paper-tool observation. It does not establish reproduction of author-specific coordinates or whole papers.

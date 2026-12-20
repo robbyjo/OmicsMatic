@@ -1,0 +1,144 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+
+import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.file.Path;
+import java.util.*;
+import org.jlinalg.embedding.UmapFuzzy;
+import org.jlinalg.embedding.UmapLayout;
+import static org.jlinalg.cli.FollowupSupport.*;
+import static org.jlinalg.cli.VariantScoreAnalysis.output;
+
+final class UmapNative {
+    private UmapNative() {}
+
+    static boolean requested(String[] args) {
+        var list = Arrays.asList(args);
+        return Collections.indexOfSubList(list, List.of("--method","umap")) >= 0
+                && Collections.indexOfSubList(list, List.of("--engine","java")) >= 0;
+    }
+
+    static int run(String[] args, PrintStream out, PrintStream err) {
+        try {
+            String[] local = Arrays.stream(args).filter(s -> !s.equals("--no-log") && !s.equals("--no-config"))
+                    .toArray(String[]::new);
+            var o = options(local, Set.of("method","engine","matrix","nodes","graph","components",
+                    "neighbors","metric","init","initial","epochs","seed","out","min-dist","spread",
+                    "negative-sample-rate","repulsion-strength","learning-rate","local-connectivity",
+                    "set-op-mix-ratio"));
+            return VariantScoreAnalysis.execute("cell-embed","umap",o,out,err,(dir,manifest,warnings) -> {
+                try {
+                    embed(o,dir,manifest,warnings);
+                } catch (VariantScoreAnalysis.Unavailable | java.nio.file.NoSuchFileException ex) {
+                    warnings.add("SKIPPED. Required action is to restore the missing local UMAP input and retry.");
+                    throw ex;
+                }
+            });
+        } catch (IllegalArgumentException ex) {
+            err.println("FAIL2. " + ex.getMessage() + ". Check cell-embed --help.");
+            return 2;
+        }
+    }
+
+    private static void embed(Map<String,String> o, Path dir, Map<String,Object> manifest,
+                              List<String> warnings) throws IOException {
+        boolean matrix = o.containsKey("matrix");
+        if (matrix && (o.containsKey("nodes") || o.containsKey("graph")) ||
+                !matrix && (!o.containsKey("nodes") || !o.containsKey("graph")))
+            throw new IllegalArgumentException("Supply --matrix or both --nodes and --graph");
+        if (!matrix && !Collections.disjoint(o.keySet(),Set.of("neighbors","metric","local-connectivity","set-op-mix-ratio")))
+            throw new IllegalArgumentException("Neighbor search parameters apply only to --matrix");
+        String init = o.getOrDefault("init","spectral");
+        if (init.equals("supplied") != o.containsKey("initial"))
+            throw new IllegalArgumentException("Use --init supplied and --initial together");
+        int d = integer(o,"components",2,2,3);
+        long seed = Long.parseLong(o.getOrDefault("seed","1"));
+        var curve = UmapLayout.curve(number(o,"min-dist",0.1),number(o,"spread",1));
+        var pins = new TreeMap<String,Impute5Original.Pin>();
+        for (String key : List.of("matrix","nodes","graph","initial")) if (o.containsKey(key)) {
+            var input = PhmTables.input(o,key);
+            pins.put(key,input);
+            manifest.put(key + "_sha256",input.sha256());
+        }
+        List<String> ids;
+        UmapTables.Edges graph;
+        if (matrix) {
+            var x = UmapTables.matrix(pins.get("matrix").path());
+            ids = x.ids();
+            int n = ids.size();
+            if (n < 3) throw new IllegalArgumentException("Supply at least three observations");
+            if ((long)n*(n-1)/2 > 200_000_000L/x.data()[0].length)
+                throw new IllegalArgumentException("Exact distance search exceeds 200 million feature comparisons. Supply --nodes and --graph");
+            int k = integer(o,"neighbors",15,2,Integer.MAX_VALUE);
+            if (k >= n) {
+                k = n-1;
+                warnings.add("WARNING. Reduced --neighbors to " + k + " for " + n + " observations.");
+            }
+            if ((long)n*k > 10_000_000L)
+                throw new IllegalArgumentException("Reduce --neighbors to fit 10 million neighbor slots or supply a graph");
+            String metric = o.getOrDefault("metric","euclidean");
+            var g = UmapFuzzy.build(x.data(), k, metric, number(o,"local-connectivity",1), number(o,"set-op-mix-ratio",1));
+            graph = new UmapTables.Edges(g.offsets(),g.columns(),g.weights());
+            manifest.put("effective_neighbors",k);
+            manifest.put("metric",metric);
+            try (var t = output(dir,"bandwidths.tsv","obs_id","sigma","rho")) {
+                for (int i = 0; i < n; i++) t.printRecord(ids.get(i),g.sigmas()[i],g.rhos()[i]);
+            }
+        } else {
+            ids = UmapTables.nodes(pins.get("nodes").path());
+            if (ids.size() > 100_000) throw new IllegalArgumentException("Graph mode accepts at most 100000 nodes");
+            graph = UmapTables.graph(pins.get("graph").path(),ids);
+        }
+        int epochs = integer(o,"epochs",UmapLayout.defaultEpochs(ids.size()),2,1_000_000);
+        var opts = new UmapLayout.Options(d,epochs,seed,init,curve,number(o,"learning-rate",1),
+                integer(o,"negative-sample-rate",5,1,10000),number(o,"repulsion-strength",1));
+        double[][] supplied = pins.containsKey("initial") ? UmapTables.initial(pins.get("initial").path(),ids,d) : null;
+        var result = UmapLayout.fit(graph.offsets(),graph.columns(),graph.weights(),opts,supplied);
+        try (var t = output(dir,"graph.tsv","source","target","weight")) {
+            for (int i = 0; i < ids.size(); i++) {
+                for (int p = graph.offsets()[i]; p < graph.offsets()[i+1]; p++) {
+                    int j = graph.columns()[p];
+                    if (j > i) t.printRecord(ids.get(i),ids.get(j),graph.weights()[p]);
+                }
+            }
+        }
+        try (var t = output(dir,"nodes.tsv","obs_id")) {
+            for (String id : ids) t.printRecord(id);
+        }
+        positions(dir,"initial.tsv",ids,result.initial(),d);
+        int isolates = positions(dir,"results.tsv",ids,result.coordinates(),d);
+        if (isolates != 0) warnings.add("WARNING. " + isolates + " isolated observations have NA coordinates. "
+                + "Check graph connectivity and weights, or increase --epochs to retain weak edges.");
+        manifest.put("engine","java");
+        manifest.put("dimensions",d);
+        manifest.put("observations",ids.size());
+        manifest.put("isolates",isolates);
+        manifest.put("edges",graph.weights().length/2);
+        manifest.put("retained_edges",result.retainedEdges());
+        manifest.put("epochs",epochs);
+        manifest.put("init",init);
+        manifest.put("seed",seed);
+        manifest.put("curve_a",curve.a());
+        manifest.put("curve_b",curve.b());
+        manifest.put("learning_rate",opts.learningRate());
+        manifest.put("negative_sample_rate",opts.negativeSampleRate());
+        manifest.put("repulsion_strength",opts.repulsion());
+        for (var pin : pins.values()) pin.check();
+    }
+
+    private static int positions(Path dir, String file, List<String> ids, double[][] x, int d) throws IOException {
+        String[] header = d == 2 ? new String[]{"obs_id","UMAP1","UMAP2"} : new String[]{"obs_id","UMAP1","UMAP2","UMAP3"};
+        int missing = 0;
+        try (var t = output(dir,file,header)) {
+            Object[] row = new Object[d+1];
+            for (int i = 0; i < ids.size(); i++) {
+                row[0] = ids.get(i);
+                if (Double.isNaN(x[i][0])) missing++;
+                for (int j = 0; j < d; j++) row[j+1] = Double.isNaN(x[i][j]) ? "NA" : x[i][j];
+                t.printRecord(row);
+            }
+        }
+        return missing;
+    }
+}

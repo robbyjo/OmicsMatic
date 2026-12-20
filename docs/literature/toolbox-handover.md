@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+**UMAP in Java.** Use [the native engine](umap-native.md) for numeric matrices and weighted graphs, including BBKNN output. Check the [47 uses in 46 current papers](umap-native-papers.tsv) before fitting a new layout. The Python adapter remains the default. The catalog counts UMAP once.
+
 **Check cohort overlap before pooling.** The [Java METAL command](metal-native.md) supports fixed-effect and sample-size analyses, genomic control before and after pooling, frequency summaries and heterogeneity. For shared participants, review [sequential correction](metal-native.md#account-for-shared-participants) and check the frequency denominator before interpretation. See the [30-paper cross-reference](metal-native-papers.tsv) for the scope of each reported use and the guide for the G845 rounding difference.
 
 **Check the six P127 differences.** [REMETA and SuSiE conditioning](remeta/README.md) covers two-stage ACAT and selection of conditioning variants from fitted credible sets. Java matched REMETA 0.9.0 on all 294 combinations of printed study components. Six recomputed totals differ from the published table by more than 0.0001 on the −log₁₀(P) scale. No significance call changed at P < 2.5 × 10⁻⁶.

@@ -19,6 +19,7 @@ final class CellEmbeddingCli {
     private CellEmbeddingCli() { }
     static int run(String[] arguments, PrintStream output, PrintStream error) {
         if (Arrays.asList(arguments).contains("--help")) { output.println(help()); return 0; }
+        if (UmapNative.requested(arguments)) return UmapNative.run(arguments, output, error);
         try {
             Map<String, String> o = options(arguments, Set.of("method", "matrix", "nodes", "graph", "python", "out", "metadata", "batch", "batch-columns", "neighbors", "components", "resolution", "min-dist", "seed", "timeout", "perplexity", "iterations", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm", "engine", "rscript", "r-library", "theta", "lambda", "sigma", "clusters", "early-stop", "objective", "resolution-sweep", "split-ratio"));
             String method = required(o, "method");
@@ -32,7 +33,7 @@ final class CellEmbeddingCli {
                         || !o.containsKey("resolution-sweep") || !o.containsKey("split-ratio"))
                     throw new IllegalArgumentException("Use --objective cpm, --nodes, --graph, --resolution-sweep and --split-ratio together, without --resolution");
             }
-            if (o.containsKey("engine") && !method.equals("harmony")) throw new IllegalArgumentException("--engine applies only to Harmony");
+            if (o.containsKey("engine") && !method.equals("harmony")) throw new IllegalArgumentException("Use --engine java for UMAP or --engine python|r for Harmony");
             if (method.equals("harmony") && o.getOrDefault("engine", "python").equals("r")) return HarmonyRCli.run(o, output, error);
             if (o.containsKey("engine") && !o.get("engine").equals("python")) throw new IllegalArgumentException("Harmony engine must be python or r");
             if (!method.equals("harmony") && o.keySet().stream().anyMatch(Set.of("theta", "clusters", "batch-columns")::contains)) throw new IllegalArgumentException("Batch correction options require Harmony");
@@ -141,7 +142,16 @@ final class CellEmbeddingCli {
           Perplexity must be >1 and <=N-1, and attainable given tied nearest distances.
           Default early updates: min(250, iterations/4). diagnostics.tsv and session.yaml record KL and stopping.
         Upstream methods below require --python PYTHON:
-        UMAP: [--neighbors 15 --components 2 --min-dist 0.1 --seed 1]
+        UMAP (default Python adapter): [--neighbors 15 --components 2 --min-dist 0.1 --seed 1]
+        Native UMAP requires no Python. Use cell-embed --method umap --engine java --out NEW
+          --matrix TSV (obs_id and finite feature columns) [--metric euclidean|cosine --neighbors 15
+          --local-connectivity 1 --set-op-mix-ratio 1] or --nodes TSV --graph TSV_OR_MTX.
+          Nodes use obs_id or BBKNN cell,batch. Supply unique undirected source,target,weight edges
+          or symmetric Matrix Market data. Results retain node order, with NA for isolates.
+          [--components 2|3 --min-dist 0.1 --spread 1 --seed 1 --init spectral|random|supplied
+           --initial TSV (obs_id,UMAP1,UMAP2[,UMAP3] for supplied) --epochs 500 (200 above 10000)
+           --learning-rate 1 --negative-sample-rate 5 --repulsion-strength 1].
+          See docs/literature/umap-native.md for bounds, replay and validation.
         Leiden/Louvain: [--neighbors 15 --resolution 1 --seed 1]; weighted undirected union kNN graph.
           Or replace --matrix with --nodes nodes.tsv --graph edges.tsv (no --neighbors).
           Nodes: one obs_id column, all nodes including isolates. Edges: source,target,weight TSV;
