@@ -118,6 +118,17 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("vt-prepare --vt PATH"));
     }
 
+    @Test void abiSdsKeepsInstrumentAndExportVersionsDistinct() throws IOException {
+        run(0,"--paper","P040","--id","abi_sds","--edition","1.5.1");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String table=read("tools.tsv");
+        assertTrue(table.contains("native-subset-validated"));
+        assertTrue(table.contains("abi-sds results"));
+        assertTrue(table.contains("SDS 1.5.1 execution unavailable"));
+        assertTrue(table.contains("Skip if"));
+    }
+
     @Test void artIlluminaUsesThePublishedHaplotypeSchedule() throws IOException {
         run(0,"--paper","P247","--id","art-illumina","--edition","2.5.8");
         assertEquals(1,totals().get("observations"));

@@ -9,7 +9,7 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,019 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 487 labels with tested native Java operations and 399 with tested upstream adapters. All 886 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 488 labels with tested native Java operations and 399 with tested upstream adapters. All 887 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 15 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
@@ -682,6 +682,65 @@ python3 verify_dipcall.py --java java --jar "$JAR" --kit dipcall.kit --out new-c
 ```
 
 The default control is synthetic. To repeat the public reference check, add `--reference chr22-control.fa` with one FASTA record named `chr22` for GRCh38 chr22 positions 30,000,001 through 30,200,000 inclusive. Control variants are synthetic. Their positions are relative to that slice.
+
+## Analyze archived ABI expression exports
+
+**P040 used ABI SDS 1.5.1. Its original Cq calls remain unverified.** The [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/) names ACTB and HPRT1 in Methods, Quantitative PCR. The [authors’ response on page 14](https://pmc-oa-opendata.s3.amazonaws.com/PMC13645638.1/41586_2026_10954_MOESM5_ESM.pdf#page=14) describes a geometric mean of the two Ct values. We found no per-sample Cq table in the [source data and supplementary workbooks](https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/) we examined. The Java commands below address three separate data types. Choose the one matching your data. No vendor installation is required.
+
+### Compare detectors in a completed SDS 2.3 RQ study
+
+```sh
+java -jar "$JAR" abi-sds results --input SDS_sample.txt --out rq --no-config --no-log
+```
+
+Use a plain or gzip SDS 2.3 RQ Results 1.2 text export with its original metadata, 30-column header and plate QC footer. Inspect `wells.tsv` and `summary.tsv` first. **Review flagged wells before using the means.** Within each plate, sample, detector and task, `delta-ct.tsv` uses every non-omitted numeric Ct, including flagged calls. Omitted wells are counted separately, then undetermined calls among the remaining wells. No missing Ct is imputed.
+
+For each target the calculation subtracts the mean of the single measured endogenous control detector from the target mean. If either mean is missing or multiple measured controls exist, the comparison is unavailable. With at least two measurements per group the reported standard error is the square root of the sum of each group's sample variance divided by its count. This describes the independent well measurements in the export. Biological replication and between-sample inference require separate information.
+
+The [HTqPCR example from Dvinge and Bertone](https://github.com/bioc/HTqPCR/blob/67758db5ea7667c219f61355a6d93e4a0f935a2a/inst/exData/SDS_sample.txt) has 384 wells, including 353 numeric calls, 31 undetermined calls and 65 flags. The 180 comparable target means after control subtraction agreed with the saved ΔCt within 0.0000033 cycles. All 169 standard errors with complete replicates agreed within 0.000001 cycles. Eleven single-call targets have no estimated standard error. For ten targets with no measured Ct, the saved ΔCt is consistent with substitution of cycle 40. Java reports `NO_CT` and `NA` for those comparisons.
+
+### Estimate crossings from a 7500 Software v2.3 RQ export
+
+Supply the original EDS and a matching UTF-8 TSV with the exact header `sample_id`, `well`, `detector`, `threshold` in tab-separated order. Use the positive threshold recorded independently for each trace. Match sample and detector names exactly, including case. Plate coordinates range from A1 to H12. The optional [XLS helper](export_abi_thresholds.py) reads the matching Results sheet using Python 3 and xlrd 2.0.2. It reads no reported Ct cells.
+
+```sh
+python3 -B export_abi_thresholds.py --xls wang1.xls --out thresholds.tsv
+java -jar "$JAR" abi-sds curves --eds wang1.eds --thresholds thresholds.tsv --out curves --no-config --no-log
+```
+
+**If installation is prohibited, skip the XLS helper.** Use an independently supplied threshold table or skip the curve comparison. In a permitted Python environment run `python3 -m pip install xlrd==2.0.2` if needed. For a unique sustained crossing between positive Delta Rn values a and b at cycles i and i+1, the estimate is `i + log(threshold/a)/log(b/a)`. Check the status of every trace in `curves.tsv`. Ambiguous or missing crossings have no estimate. The calculation starts with exported baseline-corrected measurements. It neither estimates the baseline nor selects a threshold. Reported Ct is retained separately.
+
+[Wang’s dataset](https://doi.org/10.6084/m9.figshare.32706510.v1) includes three EDS/XLS pairs. Each trace matched one threshold and one recorded Ct. The differences below quantify the independent calculation on these files only. Use the original reported calls for instrument-specific results.
+
+| Saved pair | Wells | Median absolute difference in cycles | Maximum |
+| --- | ---: | ---: | ---: |
+| [wang1.eds](https://ndownloader.figshare.com/files/65629542) · [wang1.xls](https://ndownloader.figshare.com/files/65629548) | 21 | 0.04290 | 0.10923 |
+| [wang2.eds](https://ndownloader.figshare.com/files/65629566) · [wang2.xls](https://ndownloader.figshare.com/files/65629569) | 34 | 0.03412 | 0.08878 |
+| [wang3.eds](https://ndownloader.figshare.com/files/65629578) · [wang3.xls](https://ndownloader.figshare.com/files/65629587) | 36 | 0.02984 | 0.08719 |
+
+### Summarize supplied reference Cq values
+
+Use plain or gzip UTF-8 tab-separated data with the exact columns `sample_id`, `ACTB`, `HPRT1` and optionally `PLA2G2D`. Supply one positive, measured Cq per assay per sample after QC. Resolve replicates before creating this table. Keep individual measurements private.
+
+```sh
+java -jar "$JAR" abi-sds references --input measured.tsv --out ref --no-log --no-config
+```
+
+`references.tsv` contains the geometric mean of the two reference Cq values for each sample. `cycles.tsv` preserves the individual measurements. For [geNorm](../../../src/main/java/org/jlinalg/cli/GeNormFamily.java), use **cycles.tsv** and supply independent amplification factors, the list of reference IDs and calibrator IDs. The raw geometric mean alone cannot establish expression fold change.
+
+```sh
+java -jar "$JAR" genorm normalize --input ref/cycles.tsv --scale cq --references fixed-ids.txt --efficiencies amplification.tsv --calibrators controls.txt --control-mean geometric --out normalized --no-log --no-config
+```
+
+The reference summary matched a direct calculation for six biopsies in [De Spiegelaere et al. S1](https://doi.org/10.1371/journal.pone.0122515.s003). The geNorm example in the verifier uses a separate synthetic two-sample comparison with explicit efficiencies and a known target fold change of 4.225. Neither comparison supplies the missing P040 sample measurements.
+
+**Check stderr, WARNINGS.md and analysis-status.json.** On SKIP3 supply the named file or leave the analysis skipped. On FAIL2 verify export version, file integrity, labels and plate identity before retrying with a new output directory. NO_RESULT means no usable measurements were available for that mode. A completed import can still have individual targets with no valid comparison.
+
+To replay the [offline verifier](verify_abi_sds.py), place the seven files linked above under their displayed names in a private directory with the [S1 workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC4380439.1/pone.0122515.s003.xlsx) saved as `s003.xlsx`. Use Python 3.11 or later with xlrd 2.0.2. The verifier requires exact SHA-256 matches for all eight files.
+
+```sh
+python3 -B verify_abi_sds.py --java "$JAVA" --jar "$JAR" --reference "$FILES" --out comparison.json
+```
 
 ## Reproduce the ART Illumina human benchmark
 

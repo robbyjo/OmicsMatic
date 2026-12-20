@@ -192,6 +192,9 @@ final class OmicsCatalogCli {
             case "immuannot" -> "Use immuannot run --runtime DIR with Immuannot e8da19c and HLA 3.55.0 / KIR 2.13.0. "
                     + "Run install_immuannot.py only if permitted. If unavailable, skip assembly annotation. "
                     + "Use immuannot convert for existing GTFs or immuannot compare with T1K predictions. Check haplotype order and database versions.";
+            case "abi_sds" -> "Use abi-sds results for SDS 2.3 RQ detector means and delta Ct, or abi-sds curves "
+                    + "with 7500 v2.3 EDS and independent thresholds. SDS 1.5.1 execution unavailable. "
+                    + "Use abi-sds references for measured P040 Cq. Skip if the required data are unavailable.";
             case "art-illumina" -> "Use art-illumina run --runtime DIR with ART 2.5.8, two phased HPRC FASTAs "
                     + "and sim_seeds.txt.gz (Zenodo 15879519). Use install_art_illumina.py only if permitted. "
                     + "If unavailable, skip simulation. Native art-illumina plan, check and qv support offline review.";
