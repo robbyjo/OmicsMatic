@@ -1,6 +1,6 @@
 # Omics toolbox handover, 20 December 2026
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,276 uses across 3,882 paper–tool pairs and 1,019 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261220/README.md)
+The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,277 uses across 3,883 paper–tool pairs and 1,019 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261220/README.md)
 
 The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohort-top-hits) implements single-cohort peak selection and records every variant decision. The [December 15 snapshot](catalog-20261215/README.md) retains P017 and the five labels unique to it. Use `omics-catalog search --snapshot 20261215 --paper P017 --out NEW`.
 
@@ -171,6 +171,8 @@ The [mixed-model guide](mixed-counts.md) covers count and proportion responses w
 **[ETE3](ete3.md) aligns protein families with Clustal Omega and checks paired codons in Java.** The P017 ETE workflow emits a placeholder. Choose a separate protein or nucleotide FastTree run explicitly. The public family archives lack the paired coding DNA.
 
 **[CLAPAnalysis](clapanalysis.md) reconstructs P027 paired read processing and computes 100-base windows and gene scores.** The original gene filter is unspecified. With all supplied genes, only 54 of 86 matched supplementary rows agreed on whether both thresholds passed. Review the comparisons before interpreting a pass.
+
+**[Trailmaker](trailmaker.md) combines Parse expression exports and reports barcode ranks by sample and counts by well.** Keep sublibrary suffixes. The P158 replay checks a partition of deposited counts and the published initial QC rules. Supply processed files and review sample-specific cutoffs. Alignment, automatic calling and original hosted execution are skipped.
 
 **[SPLiT-Pipe](splitpipe.md) converts supplied Parse count matrices and applies P085 filters to supplied corrected metrics.** Raw processing is skipped. Check repeated barcodes across batches before accepting the source-selected cells. The released integrated object cannot reproduce the original pre-filter population.
 

@@ -18,7 +18,7 @@ final class SplitPipeMatrix {
     record Metrics(long[] molecules,int[] detected,long[] geneTotals,int[] cellsPerGene,
                    long entries,long retainedEntries) {}
 
-    private record Shape(int cells,int genes,long entries,boolean real) {}
+    record Shape(int cells,int genes,long entries,boolean real) {}
 
     private SplitPipeMatrix() {}
 
@@ -52,7 +52,7 @@ final class SplitPipeMatrix {
     }
 
     /** A reused triple avoids field arrays and substring allocation on the integer path. */
-    private static final class Source implements Closeable {
+    static final class Source implements Closeable {
         private final MessageDigest digest;
         private final BufferedReader reader;
         private final long[] fields=new long[3];

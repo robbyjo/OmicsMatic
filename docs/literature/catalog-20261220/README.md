@@ -5,7 +5,7 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | File | Contents | How to join |
 | --- | --- | --- |
 | [Papers](papers.tsv) | 250 distinct DOIs, with first publication, authors, journal, PMID and PMC links | `paper_id` |
-| [Reported uses](tool-uses.tsv) | 4,276 uses across 3,882 distinct paper and tool pairs | `paper_id` and `tool_id` |
+| [Reported uses](tool-uses.tsv) | 4,277 uses across 3,883 distinct paper and tool pairs | `paper_id` and `tool_id` |
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,019 labels including methods, runtime environments and reference resources | `tool_id` |
 
@@ -13,9 +13,11 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 
 [R006 Tapestri DNA quality checks](../tapestri.md) use an existing single-run v2 export. Original FASTQ processing and patient replication remain pending.
 
-The index counts a label once even when multiple releases or operations were reported. It lists 493 labels with tested native Java operations and 399 with tested upstream adapters. All 892 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 12 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 494 labels with tested native Java operations and 399 with tested upstream adapters. All 893 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 11 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
+
+The [P158 workflow](https://github.com/allie-burns/2025_Coda_NatureGenetics/blob/3b37a39fe3568878302a5a6efc89c4cff9ac8173/code/2_singleNuclear-RNAseq/1_runAlignments.sh) adds one observation for the SPLiT-Pipe merge of eight sublibraries. The article's Trailmaker record remains separate. See the [Java commands and full comparison](../trailmaker.md) for the scope of the processed expression checks.
 
 A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. See [ART Illumina](#reproduce-the-art-illumina-human-benchmark) for paired short-read simulation, seed handling and the archived quality comparison. See [Immuannot](#annotate-human-hla-and-kir-assemblies-with-immuannot) for assembly annotation, conversion and score replay. See [T1K](#call-and-review-human-hla-and-kir-with-t1k) for WGS calling and the archived evaluation. See [native reference counting](#count-human-reference-k-mers-with-jellyfish) for the Jellyfish and Locityper comparison. See [vt preparation](#prepare-human-vcfs-with-vt) for the new operation. The additional records follow R047 in the table so earlier row numbers are stable.
 

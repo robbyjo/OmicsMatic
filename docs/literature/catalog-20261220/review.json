@@ -23,6 +23,12 @@
   ],
   "qualified_tools": [
     {
+      "tool_id": "trailmaker",
+      "project_status": "native-subset-validated",
+      "implementation_source": "src/main/java/org/jlinalg/cli/TrailmakerRanks.java",
+      "scope": "Native per-sample barcode ranks, per-well transcript and cell summaries, medians and explicit cutoffs for Parse expression exports. Includes P158 matrix reassembly. No raw alignment, proprietary knee or hosted execution."
+    },
+    {
       "tool_id": "review-isis",
       "project_status": "native-subset-validated",
       "implementation_source": "src/main/java/org/jlinalg/cli/IsisPanel.java",
@@ -1677,6 +1683,17 @@
       "source_url": "https://raw.githubusercontent.com/tprodanov/locityper-bench/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/README.md",
       "source_sha256": "363f616250840f94fe062c7f01b57763c3d20be7869b536616aea540992b1f02",
       "source_file": "P247-README.md"
+    },
+    {
+      "paper_id": "P158",
+      "tool_id": "splitpipe",
+      "version": "",
+      "use": "Combined eight sublibraries with split-pipe --mode comb before reading the filtered cell-by-gene export into Seurat.",
+      "evidence_kind": "authors workflow",
+      "evidence_section": "Merge sublibraries in 1_runAlignments.sh, release v1.1.1",
+      "source_url": "https://raw.githubusercontent.com/allie-burns/2025_Coda_NatureGenetics/3b37a39fe3568878302a5a6efc89c4cff9ac8173/code/2_singleNuclear-RNAseq/1_runAlignments.sh",
+      "source_sha256": "088d87b7f3583e3043e34f4ba45f5b5e58585e491ac80f626d4ea2084f664539",
+      "source_file": "P158-runAlignments.sh"
     }
   ]
 }

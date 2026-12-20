@@ -1,5 +1,7 @@
 # SPLiT-Pipe count matrices and P085 filtering
 
+For P158, merging sublibraries, ranking candidate barcodes and summarizing wells, use [the Trailmaker commands](trailmaker.md). The following commands cover individual matrices and P085.
+
 **Start after primary processing.** Supply a Parse transcript matrix and both matching CSV files, or supply corrected per-cell measurements for QC. This Java subset does not run the vendor pipeline, align reads, correct barcodes or UMIs, call cells, remove ambient RNA or estimate doublets. Obtain the matching upstream outputs before using these commands. The study does not specify a split-pipe version.
 
 **Check repeated barcodes before accepting a selection.** The source notebook tests membership by barcode across all batches. A barcode that passes in one batch can admit a failed observation in another. Review `qc-differences.tsv` and retain the batch and sublibrary with original observation IDs.

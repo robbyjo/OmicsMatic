@@ -11,6 +11,11 @@ import static org.jlinalg.cli.FollowupSupport.*;
 public final class SplitPipeCli {
     private SplitPipeCli() {}
     private static final String HELP="""
+            splitpipe trailmaker --libraries libraries.tsv --stage filtered|unfiltered [--cutoffs thresholds.tsv]
+              [--p158 true] --out NEW
+            splitpipe ranks --cells cell_metadata.csv --stage filtered|unfiltered [--cutoffs thresholds.tsv] --out NEW
+              Combine Parse expression exports or report barcode ranks, sample medians and well totals.
+              Original Trailmaker and automatic cell calling skipped. See docs/literature/trailmaker.md.
             splitpipe dge --matrix COUNTS.mtx --genes GENES.csv --cells CELL_METADATA.csv [--sample NAME] --out NEW
             splitpipe qc --input POST_CORRECTION.tsv --out NEW
               Plain or gzip inputs. DGE requires cells by genes. Sample limits matrix and barcodes only.
@@ -31,8 +36,14 @@ public final class SplitPipeCli {
         int[] exit={0};
         try {
             String mode=args[0];
+            if (mode.equals("trailmaker") || mode.equals("ranks")) {
+                var opts=options(Arrays.copyOfRange(args,1,args.length),mode.equals("ranks")
+                        ? Set.of("cells","stage","cutoffs","out")
+                        : Set.of("libraries","stage","cutoffs","p158","out"));
+                return TrailmakerRanks.run(mode,opts,out,err);
+            }
             boolean dge=mode.equals("dge");
-            if (!dge && !mode.equals("qc")) throw new IllegalArgumentException("Choose dge or qc");
+            if (!dge && !mode.equals("qc")) throw new IllegalArgumentException("Choose dge, qc, trailmaker or ranks");
             var options=options(Arrays.copyOfRange(args,1,args.length),
                     dge?Set.of("matrix","genes","cells","sample","out"):Set.of("input","out"));
             var inputs=dge?List.of("matrix","genes","cells"):List.of("input");

@@ -306,9 +306,11 @@ final class OmicsCatalogCli {
             case "clapanalysis" -> "Use clapanalysis align for the P027 paired RIP-seq reconstruction. "
                     +"Use windows and enrich for supplied data. Check reference choices, the gene filter and "
                     +"normalization. Skip unsupported significance tests. See clapanalysis.md.";
+            case "trailmaker" -> "Use splitpipe trailmaker for supplied Parse DGE and splitpipe ranks for plate and "
+                    + "sample summaries. Skip original Trailmaker execution, alignment and automatic cell calling. See trailmaker.md.";
             case "splitpipe" -> "Use splitpipe dge for Parse expression matrices and splitpipe qc for the P085 "
                     +"post-CellBender filters. Skip raw processing. The study pipeline version is unspecified. "
-                    +"Check repeated barcodes. See splitpipe.md.";
+                    +"Check repeated barcodes. Use splitpipe trailmaker to combine P158 count exports. See splitpipe.md.";
             case "bd-rhapsody" -> "Use bd-rhapsody summarize for corrected count metrics and supplied label splits. "
                     +"Treat experimental tag estimates as diagnostic only. "
                     +"Skip raw alignment, molecule correction and doublet detection. See bd-rhapsody.md.";

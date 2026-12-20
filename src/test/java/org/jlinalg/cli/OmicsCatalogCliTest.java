@@ -423,6 +423,29 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("gene filter"));
     }
 
+    @Test void trailmakerHasPartialCoverageAndSeparateMergeEvidence() throws IOException {
+        run(0,"--id","trailmaker");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String tools=read("tools.tsv");
+        assertTrue(tools.contains("native-subset-validated"));
+        assertTrue(tools.contains("splitpipe ranks"));
+        assertTrue(tools.contains("Skip original Trailmaker execution"));
+    }
+
+    @Test void previousTrailmakerSnapshotStaysPending() throws IOException {
+        december15("--id","trailmaker");
+        assertEquals(1,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("missing"));
+    }
+
+    @Test void p158MergeUsesEightLibraries() throws IOException {
+        run(0,"--id","splitpipe","--paper","P158");
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("observations.tsv").contains("eight sublibraries"));
+        assertTrue(read("observations.tsv").contains("1_runAlignments.sh"));
+    }
+
     @Test void splitPipeScope() throws IOException {
         run(0,"--id","splitpipe","--paper","P085");
         assertEquals(0,totals().get("skip_labels"));
