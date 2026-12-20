@@ -18,6 +18,10 @@ final class CloneTrackingCli {
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || args[0].equals("--help")) {
             out.println("""
+                clone-tracking isis --input reads.fq[.gz] (--mates R2.fq[.gz] | --read 1|2)
+                  --manifest panel.txt --build hg38|hg19 --layout read1|read2 --profile truseq|msr22 --out NEW
+                  Align human cancer panel reads to supplied targets. Check docs/literature/isis.md for
+                  assumptions and differences. Original Isis and the R006 study run remain skipped.
                 clone-tracking tapestri-cells --input single-run.h5 --out NEW
                   Recalculate DNA cell calls from all barcodes in a v2 human Tapestri H5.
                 clone-tracking tapestri-variants --input single-run.h5 --out NEW
@@ -35,13 +39,15 @@ final class CloneTrackingCli {
         }
         try {
             Set<String> keys = switch (args[0]) {
+                case "isis" -> Set.of("input","mates","read","manifest","build","layout","profile","out");
                 case "tapestri-cells","tapestri-variants" -> Set.of("input","out");
                 case "track" -> Set.of("input","out","cutoff");
                 case "cells" -> Set.of("input","out","markers","filter");
                 case "screen" -> Set.of("input","out");
-                default -> throw new IOException("Choose track, cells, screen, tapestri-cells or tapestri-variants");
+                default -> throw new IOException("Choose isis, track, cells, screen, tapestri-cells or tapestri-variants");
             };
             var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),keys);
+            if (args[0].equals("isis")) return IsisPanel.run(opts,out,err);
             if (args[0].startsWith("tapestri-")) return TapestriH5.run(args[0],opts,out,err);
             return execute("clone-tracking",args[0],opts,out,err,(dir,m,w)->{
                 var file = input(opts,"input");

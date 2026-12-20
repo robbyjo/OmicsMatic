@@ -9,9 +9,11 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,019 labels including methods, runtime environments and reference resources | `tool_id` |
 
+[R006 human panel alignment](../isis.md) uses FASTQ and an Illumina manifest. Read the comparison limits for the archived Isis controls before choosing a profile.
+
 [R006 Tapestri DNA quality checks](../tapestri.md) use an existing single-run v2 export. Original FASTQ processing and patient replication remain pending.
 
-The index counts a label once even when multiple releases or operations were reported. It lists 492 labels with tested native Java operations and 399 with tested upstream adapters. All 891 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 12 lack implementations and 9 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 493 labels with tested native Java operations and 399 with tested upstream adapters. All 892 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 12 lack implementations and 8 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 

@@ -147,6 +147,22 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("needs-project-review"));
     }
 
+    @Test void isisAlignmentDocumentsScopeAndRequiredInputs() throws IOException {
+        run(0,"--id","review-isis");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String tools=read("tools.tsv");
+        assertTrue(tools.contains("native-subset-validated"));
+        assertTrue(tools.contains("clone-tracking isis"));
+        assertTrue(tools.contains("Skip original Isis execution"));
+    }
+
+    @Test void originalIsisReviewRemainsInOlderEdition() throws IOException {
+        december15("--id","review-isis");
+        assertEquals(1,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("needs-project-review"));
+    }
+
     @Test void humanFragmentScoringKeepsOriginalSearchPending() throws IOException {
         run(0,"--id","msfragger");
         assertEquals(3,totals().get("observations"));
