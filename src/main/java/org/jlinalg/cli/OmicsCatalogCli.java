@@ -182,7 +182,9 @@ final class OmicsCatalogCli {
                     + "--reference genome.fa --call-set hprc --out NEW. Set the call set to hprc, pangenie or locityper. "
                     + "P247 names vt 0.57721 for decomposition and normalization. The workflow also runs vt uniq. "
                     + "Leave 1KGP undecomposed. Inspect duplicate losses and warnings before rtg-eval.";
-            case "t1k" -> "Skip T1K HLA and KIR genotyping pending a validated 1.0.5 runtime and matching allele references.";
+            case "t1k" -> "Use t1k run --runtime DIR --panel hla or kir for paired WGS with T1K 1.0.5-r199 and a matching DNA index. "
+                    + "Run install_t1k.py only if permitted. If unavailable, skip genotyping. Use t1k convert for existing calls "
+                    + "or t1k evaluate for archived P247 per-copy scores. Confirm the reference and sample selection.";
             case "jellyfish" -> "Native Jellyfish 2.2.10 reference operations. Use jellyfish count --reference genome.fa "
                     + "--k 25 --lower-count 2 --out-counter-len 2 --out NEW for the Locityper guide settings. "
                     + "Use jellyfish query for raw stored counts or jellyfish locus for Locityper 0.18.0 off-target counts. "

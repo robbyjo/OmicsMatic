@@ -9,11 +9,11 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,019 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 487 labels with tested native Java operations and 396 with tested upstream adapters. All 883 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 19 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 487 labels with tested native Java operations and 397 with tested upstream adapters. All 884 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 18 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
-A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. Keep ART Illumina, T1K and Immuannot execution pending. See [native reference counting](#count-human-reference-k-mers-with-jellyfish) for the Jellyfish and Locityper comparison. See [vt preparation](#prepare-human-vcfs-with-vt) for the new operation. The additional records follow R047 in the table so earlier row numbers are stable.
+A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. Keep ART Illumina and Immuannot execution pending. See [T1K](#call-and-review-human-hla-and-kir-with-t1k) for WGS calling and the archived evaluation. See [native reference counting](#count-human-reference-k-mers-with-jellyfish) for the Jellyfish and Locityper comparison. See [vt preparation](#prepare-human-vcfs-with-vt) for the new operation. The additional records follow R047 in the table so earlier row numbers are stable.
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
@@ -682,6 +682,47 @@ python3 verify_dipcall.py --java java --jar "$JAR" --kit dipcall.kit --out new-c
 ```
 
 The default control is synthetic. To repeat the public reference check, add `--reference chr22-control.fa` with one FASTA record named `chr22` for GRCh38 chr22 positions 30,000,001 through 30,200,000 inclusive. Control variants are synthetic. Their positions are relative to that slice.
+
+## Call and review human HLA and KIR with T1K
+
+**Check the DNA index before starting.** The [P247 Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/) identify T1K 1.0.5, the HLA WGS preset with 15 allele units and a colon delimiter, and the KIR WGS preset. The allele releases reported for the Immuannot truth set do not establish which indexes T1K used. Record your own reference release, digest and panel. Never infer a diploid genotype by duplicating a single reported slot.
+
+### Install and run the paired FASTQ adapter
+
+Use Linux x86-64, /usr/bin/perl, libgcc, libstdc++ and zlib. The [installer](install_t1k.py) verifies the [Bioconda 1.0.5 build](https://anaconda.org/bioconda/t1k/files) and four executable digests. It writes a new private directory. The original code is [MIT licensed](https://github.com/mourisl/T1K/blob/c02398b17aba11fee9b1bc76fce8237907c167c7/LICENSE). Use a simple runtime path without spaces. Add `--archive t1k-1.0.5-h43eeafb_0.tar.bz2` to install from a local copy. If installation is prohibited or unavailable, **skip genotyping**. The two Java operations below work with existing data.
+
+```sh
+python3 -I -B install_t1k.py --out "$HOME/t1k-1.0.5"
+java -jar "$JAR" t1k run --runtime "$HOME/t1k-1.0.5" --panel hla --reference hla_dna_seq.fa --read1 R1.fq.gz --read2 R2.fq.gz --sample TEST --out hla-out --no-log --no-config
+java -jar "$JAR" t1k run --runtime "$HOME/t1k-1.0.5" --panel kir --reference kir_dna_seq.fa --read1 R1.fq.gz --read2 R2.fq.gz --sample TEST --out kir-out --no-log --no-config
+```
+
+Supply a trusted [T1K DNA index](https://github.com/mourisl/T1K/tree/c02398b17aba11fee9b1bc76fce8237907c167c7) with one uppercase ACGTN line per allele and ordered zero-based inclusive exon intervals. Check coordinates and identifiers. An invalid exon stops the run. For example, the HLA-C*04:09N entry in the older 3.44.0 control archive ends at coordinate 2816 on a 2770-base sequence. Use a verified compatible index. Do not silently edit or drop the allele.
+
+Provide two synchronized four-line FASTQ files, plain or gzip, with matching read names, uppercase ACGTN, 1–1,024 bases and printable Phred+33 qualities. The adapter checks mate markers when present, limits lines to 16,384 bytes, and checks gzip integrity. Allow disk space for extraction and alignment. The wrapper uses one thread and a six-hour runtime timeout. Set `--timeout` in seconds from 1 to 604800 for other limits. Installations and runs use separate directories. The results keep the original genotype and representative allele tables, a log, converted tables, warnings and checksums. Generated read copies and the post-analysis VCF are temporary. Keep inputs, sample identifiers and result directories private.
+
+### Convert an existing call or summarize published comparisons in Java
+
+```sh
+java -jar "$JAR" t1k convert --genotype t1k_genotype.tsv --allele t1k_allele.tsv --sample TEST --out converted --no-log --no-config
+java -jar "$JAR" t1k evaluate --table t1k.csv.gz --out benchmark --no-log --no-config
+```
+
+* **Convert** takes plain tables from one sample and run. The genotype table is headerless with nine fields including a possibly empty final field. Existing eight-field files are accepted by convert. The rectangular `calls.tsv` retains the raw candidates, quality and secondary data. The [study converter](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/hla/convert_t1k.py) uses a three-field header and two separate scored allele columns in each data row. `predictions.tsv` follows this convention and omits the command comment. It uses the first secondary group, attaches candidates by common prefix with ties going to the first slot, then refines the first matching prefix in representative-file order. A zero-quality candidate remains visible as low confidence.
+* **Evaluate** reads the tab-delimited `locityper-benchmarking/HLA/t1k.csv.gz` in [Prodanov’s Zenodo v4 benchmark](https://zenodo.org/records/15879519), or the same format as plain text without a gzip suffix. Use this with existing per-copy comparisons. It cannot derive accuracy directly from predictions alone. Inspect pooled counts in `summary.tsv`. The [plotting logic](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/plots/hla.r) counts full matches for two absent copies, four matched fields or all available positive baseline fields matched.
+* **Study check** excludes rows with `<INPUT_MISSING>` on either side and retains `<MISSING>` copies. This reconstructs a 40-sample, 57-gene intersection. The sample identifiers match the separate Illumina QV table. The original sample and gene selection files were unavailable. Of 14,177 rows, 4,573 entered the comparison. Full matches total 2,053 of 3,204 MHC copies (64.1%) and 792 of 1,369 KIR copies (57.9%). These are reaggregated scores from the archive. The original cohort reads have not been recalled.
+
+**Review `WARNINGS.md`, `analysis-status.json`, `manifest.yaml` and, after execution, `t1k.log`.** For SKIP3 supply the missing prerequisite or leave the run skipped. For FAIL2 check the tool version, permissions, reference coordinates, mates and output path. Retry in a new directory. Check the console if preflight failed. NO_RESULT means no usable calls or comparisons. Review coverage, missing slots and quality before interpreting any retained rows.
+
+### Reproduce T1K checks
+
+Use Python 3.11+, a private TMPDIR, the installed runtime and the [independent verifier](verify_t1k.py). Supply the [T1K authors’ archives](https://github.com/mourisl/T1K_manuscript_evaluation/tree/8a57d90a948aa9a4c80919153e3710cd37df334f) extracted in a private workspace. Use `hlaidx_3_44_0.tar.gz` and `kiridx_2_10_0.tar.gz`. Keep [convert_t1k.py](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/hla/convert_t1k.py) and [common.py](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/common.py) together in a trusted directory. The verifier checks file digests, constructs two-gene controls with 12 alleles per panel, compares both original output tables and checks the Java conversion and archived summary. The HLA control uses only HLA-A and HLA-B.
+
+```sh
+python3 -I -B verify_t1k.py --runtime "$HOME/t1k-1.0.5" --jar "$JAR" --converter convert_t1k.py --hla hlaidx/hla_dna_seq.fa --kir kiridx/kir_dna_seq.fa --evaluations locityper-benchmarking/HLA/t1k.csv.gz --out comparison.json
+```
+
+Credit [IPD-IMGT/HLA](https://www.ebi.ac.uk/ipd/imgt/hla/licence/) to Barker DJ, Natarajan RHL, Cooper MA, Hopper SJF, Yates AD, Marsh SGE and Robinson J, Nucleic Acids Research 54, D1152–D1158. Credit [IPD-KIR](https://www.ebi.ac.uk/ipd/kir/licence/) to Robinson J, Halliwell JA, McWilliam H, Lopez R and Marsh SGE, Nucleic Acids Research 41, D1234–D1240. Consult the database terms before redistribution.
 
 ## Count human reference k-mers with Jellyfish
 

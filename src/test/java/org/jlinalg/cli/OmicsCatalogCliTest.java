@@ -114,8 +114,19 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains("vt uniq"));
         assertEquals(23,totals().get("observations"));
         assertEquals(16,totals().get("labels"));
-        assertEquals(3,totals().get("skip_labels"));
+        assertEquals(2,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("vt-prepare --vt PATH"));
+    }
+
+    @Test void t1kHasAnAdapterAndNativeAnalysisOptions() throws IOException {
+        run(0,"--paper","P247","--id","t1k","--edition","1.0.5");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String table=read("tools.tsv");
+        assertTrue(table.contains("upstream-adapter-validated"));
+        assertTrue(table.contains("t1k run --runtime"));
+        assertTrue(table.contains("t1k convert"));
+        assertTrue(table.contains("t1k evaluate"));
     }
 
     @Test void jellyfishReferenceCountsHaveTheirOwnNativeOperation() throws IOException {
