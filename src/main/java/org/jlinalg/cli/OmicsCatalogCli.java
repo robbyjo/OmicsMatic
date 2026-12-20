@@ -197,6 +197,9 @@ final class OmicsCatalogCli {
             case "abi_sds" -> "Use abi-sds results for SDS 2.3 RQ detector means and delta Ct, or abi-sds curves "
                     + "with 7500 v2.3 EDS and independent thresholds. SDS 1.5.1 execution unavailable. "
                     + "Use abi-sds references for measured P040 Cq. Skip if the required data are unavailable.";
+            case "isabl" -> "Use isabl inventory on exported analyses, or isabl fetch with your authorized Isabl API. "
+                    + "Use isabl run for local dependency scheduling of explicitly bound Mondrian jobs. "
+                    + "Hosted execution and the P011 deployment are unverified. Skip if access or inputs are unavailable.";
             case "art-illumina" -> "Use art-illumina run --runtime DIR with ART 2.5.8, two phased HPRC FASTAs "
                     + "and sim_seeds.txt.gz (Zenodo 15879519). Use install_art_illumina.py only if permitted. "
                     + "If unavailable, skip simulation. Native art-illumina plan, check and qv support offline review.";

@@ -30,6 +30,8 @@ The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohor
 
 **RTG comparisons require matched samples and reference coordinates.** [rtg-eval](catalog-20261220/README.md#compare-single-sample-vcfs-with-rtg-tools) uses the original vcfeval and retains separate true-positive counts. For P247 the [separate vcfmerge command](catalog-20261220/README.md#merge-human-vcfs-with-rtg-tools) requires RTG 3.12.1. **Review input order and collisions.tsv.** Default merging can keep only the first genotype, even when missing. Use separate mode to retain both records. Skip when the matching runtime is unavailable or installation is disallowed. R047 lists 3.8.4 with no identified subcommand. Supply prepared VCFs.
 
+**Keep Isabl exports and credentials private.** [P011 and local Mondrian jobs](catalog-20261220/ISABL.md) describe read-only result lookup and local execution with pinned inputs. Only CREATED or STAGED jobs may start. Check jobs.tsv and WARNINGS.md before using partial results. The validation uses public measurements and synthetic analysis records. The hosted deployment remains unverified.
+
 **P040 requires the original measurements for study replication.** [ABI export analysis](catalog-20261220/README.md#analyze-archived-abi-expression-exports) calculates SDS 2.3 RQ detector statistics and estimates crossings on separate 7500 v2.3 Delta Rn traces. ABI SDS 1.5.1 execution remains unavailable. Review flagged wells and missing calls. With individual ACTB and HPRT1 Cq values, use `abi-sds references` and pass `cycles.tsv` to geNorm. If thresholds or measurements are missing, skip the affected comparison.
 
 **Keep the operating system and binary fixed for exact ART comparisons.** [ART Illumina 2.5.8](catalog-20261220/README.md#reproduce-the-art-illumina-human-benchmark) reproduces the original per-haplotype schedule on public human excerpts. The Windows and Linux releases differ even with identical seeds. If installation is unavailable or disallowed, skip simulation. The native plan, paired-read checks and four published quality summaries run independently. The original 44 whole-genome simulations remain unverified.
@@ -332,9 +334,9 @@ The [imaging commands](../imaging-workflows.md) cover calibrated image export an
 
 The [imputation commands](../imputation-workflows.md) cover returned results, dosage calls, X-chromosome partitions, and selected phasing and haplotype operations. [BGENIX](../bgenix.md) indexes and extracts reference variants. The [study guide](imputation-workflows/PUBLIC-STUDY-USES.md) distinguishes use of a reference panel from submission to a named service. Live imputation and access to restricted study cohorts remain separate.
 
-Within the December 20 selection, the integrated toolbox has qualified operations for 887 labels, including 488 native Java and 399 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 15 missing labels and 10 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
+Within the December 20 selection, the integrated toolbox has qualified operations for 888 labels, including 489 native Java and 399 upstream-adapter labels. Another 23 entries are aliases of qualified families. The status table lists 14 missing labels and 10 awaiting project review. [Catalog status](catalog-20261220/implementation-status.tsv)
 
-All 887 recorded implementation paths in the current snapshot are on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+All 888 recorded implementation paths in the current snapshot are on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
@@ -362,7 +364,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 15 missing labels and 10 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 14 missing labels and 10 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |

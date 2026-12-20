@@ -131,6 +131,17 @@ class OmicsCatalogCliTest {
         assertTrue(table.contains("Skip if"));
     }
 
+    @Test void isablDistinguishesLocalOrchestrationFromHostedExecution() throws IOException {
+        run(0,"--paper","P011","--id","isabl");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        String table=read("tools.tsv");
+        assertTrue(table.contains("native-subset-validated"));
+        assertTrue(table.contains("isabl run"));
+        assertTrue(table.contains("Hosted execution"));
+        assertTrue(table.contains("Skip if"));
+    }
+
     @Test void artIlluminaUsesThePublishedHaplotypeSchedule() throws IOException {
         run(0,"--paper","P247","--id","art-illumina","--edition","2.5.8");
         assertEquals(1,totals().get("observations"));

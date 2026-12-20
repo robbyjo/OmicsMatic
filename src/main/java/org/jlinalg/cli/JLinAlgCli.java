@@ -1618,6 +1618,8 @@ public final class JLinAlgCli {
             return ExomeTmbCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("abi-sds"))
             return AbiSdsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("isabl"))
+            return IsablCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("art-illumina"))
             return ArtIlluminaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("immuannot"))
@@ -2637,6 +2639,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar p042-somatic-qc --help
               java -jar omicsmatic-<version>.jar exome-tmb --help
               java -jar omicsmatic-<version>.jar abi-sds --help
+              java -jar omicsmatic-<version>.jar isabl --help
               java -jar omicsmatic-<version>.jar art-illumina --help
               java -jar omicsmatic-<version>.jar immuannot --help
               java -jar omicsmatic-<version>.jar t1k --help
