@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Search individual software releases](release-review.md) with `--release`. This review adds evidence for 149 uses in 88 papers. A release in a study software list can apply to only one analysis. Read the full version field and the [source anchors](release-review.tsv).
+
 [Native LDSC preprocessing](../ldsc-munge/README.md) prepares signed Z scores and optionally checks allele compatibility. P200 names the upstream operation. R036 supplies an independent chromosome 1 comparison.
 
 [Java PLINK clump reports](../plink-clump/README.md) cover index selection and secondary associations. The P076 paper uses p1 and p2 of 0.01 for the European comparison. Inspect the historical Windows differences before reusing tied leads.
@@ -22,7 +24,7 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | --- | --- | --- |
 | [Papers](papers.tsv) | 250 distinct DOIs, with first publication, authors, journal, PMID and PMC links | `paper_id` |
 | [Reported uses](tool-uses.tsv) | 4,283 uses across 3,888 distinct paper and tool pairs | `paper_id` and `tool_id` |
-| [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
+| [Additional release evidence](version-evidence.tsv) | 157 citations, including 69 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,022 labels including methods, runtime environments and reference resources | `tool_id` |
 
 [R006 human panel alignment](../isis.md) uses FASTQ and an Illumina manifest. Read the comparison limits for the archived Isis controls before choosing a profile.

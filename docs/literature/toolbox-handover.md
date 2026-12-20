@@ -1,5 +1,7 @@
 # Omics toolbox handover, 20 December 2026
 
+**Check software scope and licensing before execution.** [Release search](catalog-20261220/release-review.md) now distinguishes versions attached to different analyses. The P014 and P144 MaxQuant releases are searchable. Keep licensed searches skipped and leave the Andromeda and MaxDIA editions unresolved. Use `--snapshot 20261215` for the earlier edition.
+
 **For LDSC, check A1 and N before fitting a model.** [Java summary preparation](ldsc-munge/README.md) preserves study allele orientation when it checks a panel. Choose complete.sumstats.gz for rg-batch and review qc.tsv. The R036 comparison uses a fixed sample size and a chromosome 1 excerpt. The original per-variant sizes remain unknown. If a file is unavailable, SKIP3 names the input to restore. On FAIL2, correct the reported issue and retry in a new directory.
 
 **PLINK 1.90b6.21 on Windows can disagree on tied leads and fail on multiple reports.** [Java PLINK clumping](plink-clump/README.md) matches the two 2026 releases on the tested cases and all three builds on the BridgePRS example panels. Check missing-index.tsv and the panel ancestry. To assess the actual study version, supply --compare-plink with the genetics executable and check differences.tsv. If an original comparison fails, resolve the error before claiming version agreement.

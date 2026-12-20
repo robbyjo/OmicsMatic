@@ -207,5 +207,87 @@ class AdditionalUsesTest(unittest.TestCase):
                 check(rows, review, retained, self.tools)
 
 
+class ReleaseReviewTest(unittest.TestCase):
+    def setUp(self):
+        self.obs = dict(paper_id="P014", tool_id="maxquant", tool="MaxQuant", version="",
+                        use_summary="A study search.", evidence_kind="article", evidence_section="MS",
+                        source_url="https://pmc.ncbi.nlm.nih.gov/articles/PMC123/")
+        self.article = b"<article><p>MaxQuant<xref ref-type='bibr'>12</xref> (v.2.5.1.0)</p></article>"
+        self.entry = dict(observation_row="1", paper_id="P014", tool_id="maxquant",
+                          original_use_sha256=digest("\t".join(self.obs.values()).encode()),
+                          release="2.5.1.0", scope="", source_kind="article",
+                          source_url="https://pmc-oa-opendata.s3.amazonaws.com/PMC123.1/PMC123.1.xml",
+                          source_file="PMC123.xml", sha256=digest(self.article), location="1",
+                          anchor="MaxQuant (v.2.5.1.0")
+
+    def amend(self, *entries, directory=None, existing=False, observation=None):
+        from roll_catalog import apply_release_review
+        uses = [observation or self.obs.copy()]
+        citations = [dict(observation_row="1")] if existing else []
+        apply_release_review(entries, {"P014": dict(pmcid="PMC123")}, uses, citations, directory)
+        return uses[0]["version"], citations
+
+    def test_checks_raw_article_and_bibliography_marker(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            xml = folder / "PMC123.xml"
+            xml.write_bytes(self.article)
+            self.assertEqual(self.amend(self.entry, directory=folder), ("2.5.1.0", []))
+            for delta in [dict(location="2"), dict(anchor="Other (v.2.5.1.0"), dict(sha256="0" * 64)]:
+                with self.assertRaises(ValueError):
+                    self.amend(dict(self.entry, **delta), directory=folder)
+            xml.write_bytes(self.article + b"\n")
+            with self.assertRaises(ValueError):
+                self.amend(self.entry, directory=folder)
+
+    def test_release_cannot_move_to_other_paper_tool_or_row(self):
+        for delta in (dict(observation_row="0"), dict(observation_row="2"), dict(tool_id="andromeda"),
+                      dict(paper_id="P144"), dict(original_use_sha256="f" * 64), dict(source_kind="unknown"),
+                      dict(source_file="../PMC123.xml"), dict(release="2.5.2.0"),
+                      dict(source_url=self.entry["source_url"].replace("123", "456"))):
+            with self.subTest(delta=delta), self.assertRaises(ValueError):
+                self.amend(dict(self.entry, **delta))
+        with self.assertRaises(ValueError):
+            self.amend(self.entry, observation=dict(self.obs, use_summary="A different analysis."))
+
+    def test_release_cannot_overwrite_evidence(self):
+        with self.assertRaises(ValueError):
+            self.amend(self.entry, existing=True)
+        with self.assertRaises(ValueError):
+            self.amend(self.entry, observation=dict(self.obs, version="1.6"))
+
+    def test_distinct_releases_require_scope(self):
+        one = dict(self.entry, scope="analysis A")
+        two = dict(self.entry, scope="analysis B", release="1.0", anchor="MaxQuant v1.0")
+        self.assertEqual(self.amend(one, two), ("2.5.1.0 (analysis A), 1.0 (analysis B)", []))
+        for pair in ((one, one), (self.entry, two), (one, dict(two, scope=""))):
+            with self.assertRaises(ValueError):
+                self.amend(*pair)
+
+    def test_secondary_source_preserves_primary_blank(self):
+        code = dict(self.entry, source_kind="author-code", source_file="code-1.txt",
+                    source_url="https://raw.githubusercontent.com/name/project/" + "a" * 40 + "/run#L1")
+        version, evidence = self.amend(code)
+        self.assertEqual(version, "")
+        self.assertEqual(evidence[0]["version"], "2.5.1.0")
+        self.assertEqual(evidence[0]["evidence_type"], "author-code")
+        for delta in [dict(source_kind="workflow"), dict(scope="uncertain"),
+                      dict(source_url=code["source_url"].replace("a" * 40, "main"))]:
+            with self.assertRaises(ValueError):
+                self.amend(dict(code, **delta))
+
+    def test_reviewed_transition_rejects_other_changes(self):
+        check = runpy.run_path(str(ROOT / "omics-catalog/verify.py"))["check_retained"]
+        old = dict(self.obs, observation_row="3", version_evidence="no-supplement",
+                   project_status="missing", source_publication="", supplementary_url="")
+        current = dict(old, observation_row="1", version="2.5.1.0")
+        self.assertEqual(check([old], [current], {"P014"}, [self.entry]), [old])
+        for delta in [dict(version="2.5"), dict(use_summary="Replaced"), dict(supplementary_url="unexpected")]:
+            with self.assertRaises(AssertionError):
+                check([old], [dict(current, **delta)], {"P014"}, [self.entry])
+        with self.assertRaises(AssertionError):
+            check([old], [current], {"P014"})
+
+
 if __name__ == "__main__":
     unittest.main()

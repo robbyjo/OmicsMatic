@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.apache.commons.csv.*;
 import static org.jlinalg.cli.VariantScoreAnalysis.output;
@@ -15,7 +16,7 @@ final class OmicsCatalogCli {
     private OmicsCatalogCli() {}
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
-                [--search TEXT] [--status STATUS] [--edition VERSION]
+                [--search TEXT] [--status STATUS] [--edition VERSION | --release VERSION]
                 [--snapshot DATE | --catalog DIRECTORY]
               With no filters, export the whole bundled index. Combine filters to narrow results.
               --paper accepts a paper ID, DOI, PMID or PMCID. --tool matches a display name.
@@ -23,6 +24,11 @@ final class OmicsCatalogCli {
               --search finds a phrase in a title, author, tool name, ID or use description.
               --status matches a project status such as missing or native-subset-validated.
               --edition matches the whole primary or supplementary software version field.
+              --release matches one complete release in either field, ignoring case.
+                Supply a digit-led token with optional literal v or v. prefix. Use ASCII
+                letters and digits, with . _ + or - between parts. Keep the prefix if present.
+                Items may be separated by commas, semicolons or the word and. Notes in
+                parentheses are ignored. For other wording use --edition with the full field.
               --snapshot selects a bundled catalog by date. Use 20261220 (default) or 20261215.
               --catalog reads the four published TSV files from a local directory instead.
               See tools.tsv for next steps and observations.tsv for separate version evidence.
@@ -34,7 +40,10 @@ final class OmicsCatalogCli {
     private static final String TOOL = "tool_id tool project_status papers observations source_publication public_source_url";
     private static final String USE = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url";
     private static final String VERSION = "paper_id tool_id tool observation_row version evidence_type source_url";
-    private static final Set<String> OPTIONS = Set.of("paper","tool","id","search","status","edition","snapshot","catalog","out");
+    private static final Set<String> OPTIONS = Set.of("paper","tool","id","search","status","edition","release",
+            "snapshot","catalog","out");
+    private static final Pattern RELEASE = Pattern.compile("(?:[vV]\\.?)?[0-9][A-Za-z0-9]*+(?:[._+-][A-Za-z0-9]++)*+");
+    private static final Pattern SEPARATOR = Pattern.compile("[,;]|(?<=\\s)and(?=\\s)", Pattern.CASE_INSENSITIVE);
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || args[0].equals("help") || Arrays.asList(args).contains("--help")) {
@@ -45,6 +54,11 @@ final class OmicsCatalogCli {
             require(args[0].equals("search"),"Choose search");
             var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),OPTIONS);
             opts.keySet().forEach(k -> FollowupSupport.required(opts,k));
+            if (opts.containsKey("release")) {
+                require(!opts.containsKey("edition"),"Choose either --release or --edition");
+                require(RELEASE.matcher(opts.get("release")).matches(),
+                        "Use --release with one digit-led release such as 3.58.1, or --edition for the whole field");
+            }
             if (opts.containsKey("snapshot")) {
                 require(!opts.containsKey("catalog"),"Choose either --snapshot or --catalog");
                 require(Set.of("20261215",DEFAULT_SNAPSHOT).contains(opts.get("snapshot")),
@@ -439,6 +453,25 @@ final class OmicsCatalogCli {
         };
     }
 
+    /** Match a validated release against whole list items. Scope notes can contain their own lists. */
+    static boolean hasRelease(String field, String release) {
+        if (field.isBlank()) return false;
+        var visible = new StringBuilder();
+        int depth = 0;
+        for (int i = 0; i < field.length(); i++) {
+            char c = field.charAt(i);
+            if (c == '(') {
+                if (depth++ == 0) visible.append(' '); // Never join tokens across a note.
+            } else if (c == ')') {
+                if (--depth < 0) return false;
+            } else if (depth == 0) visible.append(c);
+        }
+        if (depth != 0) return false;
+        for (String item : SEPARATOR.split(visible))
+            if (release.equalsIgnoreCase(item.strip())) return true;
+        return false;
+    }
+
     private static boolean select(Map<String,String> opts, CSVRecord p, CSVRecord u, CSVRecord t, CSVRecord v) {
         String paper = opts.get("paper");
         if (paper != null && Stream.of("paper_id","doi","pmid","pmcid").map(p::get)
@@ -450,6 +483,9 @@ final class OmicsCatalogCli {
         String edition = opts.get("edition");
         if (edition != null && !edition.equalsIgnoreCase(u.get("version"))
                 && (v == null || !edition.equalsIgnoreCase(v.get("version")))) return false;
+        String release = opts.get("release");
+        if (release != null && !hasRelease(u.get("version"),release)
+                && (v == null || !hasRelease(v.get("version"),release))) return false;
         String text = opts.get("search");
         return text == null || Stream.of(p.get("title"),p.get("authors"),p.get("paper_id"),u.get("tool"),
                 u.get("tool_id"),u.get("use_summary")).anyMatch(s -> s.toLowerCase(Locale.ROOT).contains(text));

@@ -63,14 +63,37 @@ def snapshot(archive, source, stamp):
     return dict(tables_sha256=hashes, papers=papers, records=records, metadata=metadata)
 
 
-def check_retained(previous, current, common):
-    """Only implementation state and retirement-induced numbering may change."""
+def check_retained(previous, current, common, releases=()):
+    """Compare all retained fields after explicit, fingerprinted release corrections."""
+    by_row = collections.defaultdict(list)
+    for item in releases:
+        by_row[int(item["observation_row"])].append(item)
     preserved = [r for r in previous if r["paper_id"] in common]
     assert len(current) >= len(preserved)
     for i, (old_row, new_row) in enumerate(zip(preserved, current), 1):
         expected = dict(old_row, observation_row=str(i), project_status=new_row["project_status"],
                         source_publication=new_row["source_publication"])
+        changes = by_row.pop(i, [])
+        if changes:
+            assert not old_row["version"] and old_row["version_evidence"] == "no-supplement"
+            fields = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url"
+            original = "\t".join(old_row[k] for k in fields.split()).encode()
+            for item in changes:
+                assert (item["paper_id"], item["tool_id"]) == (old_row["paper_id"], old_row["tool_id"])
+                assert item["original_use_sha256"] == hashlib.sha256(original).hexdigest()
+                assert item["source_kind"] == changes[0]["source_kind"]
+                assert item["release"] and item["release"] in item["anchor"]
+            assert len({r["release"] for r in changes}) == len(changes)
+            if changes[0]["source_kind"] in ("workflow", "article"):
+                expected["version"] = ", ".join(
+                    r["release"] if not r["scope"] else f"{r['release']} ({r['scope']})" for r in changes)
+            else:
+                evidence, = changes
+                assert evidence["source_kind"] in ("author-code", "pdf-visual", "article-methods")
+                expected.update(supplementary_version=evidence["release"], supplementary_url=evidence["source_url"],
+                                supplementary_type=evidence["source_kind"], version_evidence="supplement-only")
         assert expected == new_row, ("A retained use or its supplementary citation changed", i)
+    assert not by_row, "Unlinked release correction"
     return preserved
 
 
@@ -115,7 +138,7 @@ def check_appended(records, review, retained, metadata):
     return len(additions)
 
 
-def transition(old, new, review):
+def transition(old, new, review, releases=()):
     assert review["previous"] == PREVIOUS and review["window"][1].replace("-", "") == CURRENT
     assert all(old["tables_sha256"][name] == review["baseline"][name] for name in FILES)
     before, after = [{p["paper_id"]: p for p in s["papers"]} for s in (old, new)]
@@ -132,7 +155,7 @@ def transition(old, new, review):
         ("hyphy", "2.5.14", "supplement-only"), ("fasttree", "2.1", "different"), ("ete3", "3.1.2", "supplement-only")]
     assert all(r["supplementary_type"] == "pdf" and r["supplementary_url"].endswith(
         "/PMC10849945.1/41586_2023_6955_MOESM1_ESM.pdf#page=1") for r in p017)
-    preserved = check_retained(old["records"], new["records"], common)
+    preserved = check_retained(old["records"], new["records"], common, releases)
     additions = check_appended(new["records"][len(preserved):], review, preserved, new["metadata"])
     citations = sum(bool(r["supplementary_url"]) for r in preserved)
     removed = sorted(old["metadata"].keys() - new["metadata"].keys())
@@ -200,6 +223,26 @@ def check_searches(command, source, stamp, data, root):
     ]
     if stamp == CURRENT:
         queries.append(("explicit", ["--snapshot", stamp], lambda r: True))
+    for key, paper, tool, token in (
+        ("maxquant_dda", "P014", "maxquant", "2.5.1.0"),
+        ("maxquant_tmt", "P144", "maxquant", "1.6.14.0"),
+        ("module", "P014", "maxdia", "2.5.1.0"),
+        ("limma_first", "P086", "limma", "3.58.1"),
+        ("limma_second", "P086", "limma", "3.50.3"),
+        ("workflow_pin", "P036", "sambamba", "1.0"),
+        ("code_release", "P216", "mosdepth", "0.3.3"),
+        ("binary_path", "R037", "review-impute5", "1.1.5"),
+        ("form", "R041", "review-peacok", "1.0.7"),
+        ("published_model", "P107", "review-metafor", "4.6.0"),
+        ("runtime_spelling", "P107", "review-metafor", "4.6-0"),
+        ("partial", "P144", "maxquant", "1.6.14"),
+    ):
+        flags = ["--id", tool, "--paper", paper, "--release", token]
+        select = lambda r, p=paper, t=tool, v=token: (
+            r["paper_id"] == p and r["tool_id"] == t and
+            any(entry.split(" (")[0] == v for field in ("version", "supplementary_version")
+                for entry in r[field].split(", ")))
+        queries.append((key, flags, select))
     warnings = {"licensed": "GRB_LICENSE_FILE", "ambiguous": "Multiple IDs", "all": "different version strings"}
     for name, flags, select in queries:
         dest = root / f"{stamp}-{name}"
@@ -214,6 +257,14 @@ def check_searches(command, source, stamp, data, root):
         origin = "local" if external else "bundled-" + stamp
         warning = warnings.get(name) if expected else "No matches"
         results[name] = check_results(dest, expected, data, p.stderr, origin, warning)
+    for name in ("maxquant_dda", "maxquant_tmt", "limma_first", "limma_second", "workflow_pin",
+                 "code_release", "binary_path", "form"):
+        assert results[name]["observations"] == int(stamp == CURRENT), (stamp, name)
+    # P107 has a separate, already cited article observation in both editions.
+    assert results["published_model"]["observations"] == 1 + int(stamp == CURRENT)
+    assert results["published_model"]["paper_tool_pairs"] == 1
+    for name in ("module", "runtime_spelling", "partial"):
+        assert results[name]["observations"] == 0, (stamp, name)
     assert results["all"] == results["external"]
     assert results["p247"] == results["p247_external"]
     assert results["retired_tool"]["observations"] == (1 if stamp == PREVIOUS else 0)
@@ -236,7 +287,13 @@ def main():
     with zipfile.ZipFile(jar) as archive:
         old = snapshot(archive, previous_source, PREVIOUS)
         new = snapshot(archive, opts.source, CURRENT)
-    change = transition(old, new, json.loads((opts.source / "review.json").read_bytes()))
+    review = json.loads((opts.source / "review.json").read_bytes())
+    version_file = opts.source / "release-review.tsv"
+    assert hashlib.sha256(version_file.read_bytes()).hexdigest() == review["release_review"]["sha256"]
+    releases = read(version_file)
+    assert len(releases) == review["release_review"]["anchors"] == 157
+    assert len({r["observation_row"] for r in releases}) == review["release_review"]["observations"] == 149
+    change = transition(old, new, review, releases)
     command = [opts.java, "-jar", jar, "omics-catalog", "search"]
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)

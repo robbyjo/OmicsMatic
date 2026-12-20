@@ -268,6 +268,99 @@ class OmicsCatalogCliTest {
         assertTrue(tools.contains("Skip the licensed search"));
     }
 
+    @ParameterizedTest
+    @CsvSource({"P014,2.5.1.0,--release", "P144,1.6.14.0,--release",
+            "P014,2.5.1.0,--edition", "P144,1.6.14.0,--edition",
+            "P032,2.4.7,--release", "P230,2.2.0.0,--release"})
+    void reportedMaxQuantReleasesKeepTheLicensedSearchPending(String paper, String version, String option)
+            throws IOException {
+        run(0,"--paper",paper,"--id","maxquant",option,version);
+        assertEquals(1,totals().get("observations"));
+        assertEquals(1,totals().get("skip_labels"));
+        assertEquals(0,totals().get("supplementary_citations"));
+        String row = read("observations.tsv");
+        assertTrue(row.contains("\t" + paper + "\tmaxquant\tMaxQuant\t" + version + "\t"));
+        assertTrue(row.contains("\tno-supplement\tmissing\t"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"P014,2.5.1.0", "P144,1.6.14.0"})
+    void previousMaxQuantDescriptionsDoNotSupplyReleaseEvidence(String paper, String version) throws IOException {
+        december15("--paper",paper,"--id","maxquant","--release",version);
+        assertEquals(0,totals().get("observations"));
+        assertTrue(read("WARNINGS.md").contains("No matches"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"P014,andromeda,2.5.1.0", "P014,maxdia,2.5.1.0", "P144,andromeda,1.6.14.0"})
+    void embeddedModulesDoNotInheritMaxQuantRelease(String paper, String tool, String version) throws IOException {
+        run(0,"--paper",paper,"--id",tool,"--release",version);
+        assertEquals(0,totals().get("observations"));
+        assertEquals(0,totals().get("labels"));
+    }
+
+    private static final String LIMMA_RELEASES = "3.58.1 (differential CpGs), 3.50.3 (deconvolution)";
+
+    @ParameterizedTest
+    @ValueSource(strings={"3.58.1","3.50.3"})
+    void limmaReleasePreservesBothReportedScopes(String release) throws IOException {
+        run(0,"--paper","P086","--id","limma","--release",release);
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("observations.tsv").contains("\t" + LIMMA_RELEASES + "\t"));
+        assertTrue(read("manifest.yaml").contains("release"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"3.58.1","3.50.3",LIMMA_RELEASES})
+    void limmaEditionStillRequiresTheWholeField(String edition) throws IOException {
+        run(0,"--paper","P086","--id","limma","--edition",edition);
+        assertEquals(edition.equals(LIMMA_RELEASES) ? 1 : 0,totals().get("observations"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"R038,plink2,2.00a6lm,2,1", "R038,plink2,2.00,0,0",
+            "R012,review-metafor,4.6-0,1,1", "R012,review-metafor,4.6,0,0",
+            "P186,beagle,4.1,1,0", "P186,beagle,08Jun17.d8b,0,0"})
+    void releaseMatchesEitherVersionOnceAndExcludesBuildNotes(String paper, String id, String version,
+                                                               int observations, int citations) throws IOException {
+        run(0,"--paper",paper,"--id",id,"--release",version);
+        assertEquals(observations,totals().get("observations"));
+        assertEquals(citations,totals().get("supplementary_citations"));
+    }
+
+    @Test void releaseTokensKeepPunctuationAndDoNotSearchInsideDescriptions() {
+        String field = "5.59_91.0 (bulk, 1.2; 3 and 4 (nested));v.2.3-beta and 2.00a6LM, 4.6-0; 4.1+7";
+        for (String release : List.of("5.59_91.0", "v.2.3-beta", "2.00a6LM", "4.6-0", "4.1+7"))
+            assertTrue(OmicsCatalogCli.hasRelease(field,release),release);
+        for (String part : List.of("5.59","91.0","2.3-beta","2.00","4.6","4.1","7","1.2","3","4"))
+            assertFalse(OmicsCatalogCli.hasRelease(field,part),part);
+        for (String fieldWithNotes : List.of("SAIGE 1.2 (implementation)", "1.2 or higher",
+                "1(note).2", "1.2 (open", "1.2, 3.4)", "1.2/2.0", ""))
+            assertFalse(OmicsCatalogCli.hasRelease(fieldWithNotes,"1.2"),fieldWithNotes);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"", "unreported", "*", "1.2*", "1..2", ".2", "1.2-", "3.4,3.5",
+            "v.", "5 (build 7)", "1/2", "2 and 3", "3.4\n"})
+    void rejectInvalidReleaseWithoutCreatingOutput(String invalid) throws IOException {
+        String message = run(2,"--release",invalid);
+        assertTrue(message.contains("FAIL2") && message.contains("--release"),message);
+        assertFalse(Files.exists(target));
+    }
+
+    @Test void rejectSimultaneousVersionFilters() throws IOException {
+        String message = run(2,"--edition","3.58.1","--release","3.58.1");
+        assertTrue(message.contains("FAIL2") && message.contains("--edition") && message.contains("--release"));
+        assertFalse(Files.exists(target));
+    }
+
+    @Test void explainReleaseAndEditionInHelp() throws IOException {
+        String help = run(0,"--help");
+        for (String text : List.of("--edition", "--release", "parentheses", "whole primary"))
+            assertTrue(help.contains(text),help);
+        assertFalse(Files.exists(target));
+    }
+
     @Test void saintqSeparateComparisonUsesSourceSpelling() throws IOException {
         run(0,"--id","saintq","--paper","P029");
         assertTrue(read("tools.tsv").contains("maxLGQ"));

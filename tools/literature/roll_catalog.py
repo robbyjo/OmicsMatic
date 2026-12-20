@@ -185,7 +185,113 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
     return rows
 
 
-def build(previous, manifest, sources=None):
+RELEASE_FIELDS = ("observation_row paper_id tool_id original_use_sha256 release scope source_kind "
+                  "source_url source_file sha256 location anchor").split()
+
+
+def release_units(file, kind):
+    if kind in ("workflow", "author-code"):
+        return file.read_text(encoding="utf8").splitlines()
+    doc = ET.parse(file)
+    # Bibliography markers may be adjacent to a dotted version. Preserve the following text.
+    for ref in doc.iter("xref"):
+        if ref.get("ref-type") == "bibr":
+            tail = ref.tail
+            ref.clear()
+            ref.tail = tail
+    return [" ".join("".join(p.itertext()).split()) for p in doc.findall(".//p")]
+
+
+def apply_release_review(entries, retained, uses, citations, sources=None):
+    """Only amend explicitly reviewed blanks. Retain both primary and secondary roles."""
+    existing = {int(c["observation_row"]) for c in citations}
+    by_row = collections.defaultdict(list)
+    files = {}
+    for item in entries:
+        require(set(item) == set(RELEASE_FIELDS), "Unexpected release review fields")
+        require(all(isinstance(v, str) and v == v.strip() and v.isprintable() and (v or k == "scope")
+                    for k, v in item.items()), "Invalid release review value")
+        row = int(item["observation_row"])
+        require(0 < row <= len(uses), "Out-of-range release observation")
+        obs = uses[row - 1]
+        require(not obs["version"] and row not in existing and
+                all(item[k] == obs[k] for k in ("paper_id", "tool_id")) and
+                digest("\t".join(obs.values()).encode()) == item["original_use_sha256"],
+                f"Changed, previously versioned or mislinked observation {row}")
+        version, anchor = item["release"], item["anchor"]
+        require(re.fullmatch(r"\d[A-Za-z0-9]*(?:[._+-][A-Za-z0-9]+)*", version)
+                and version in anchor and not re.search(r"[()\t]", item["scope"]),
+                f"Invalid literal release at {row}")
+        paper = retained[item["paper_id"]]
+        kind, filename = item["source_kind"], item["source_file"]
+        loc = int(item["location"])
+        url = urlsplit(item["source_url"])
+        require(url.scheme == "https" and not url.query and loc > 0 and re.fullmatch(r"[a-f0-9]{64}", item["sha256"])
+                and re.fullmatch(r"[\w.-]+\.(?:xml|txt|pdf)", filename), f"Invalid source at {row}")
+        if kind in ("article", "article-methods", "pdf-visual"):
+            pmc = paper["pmcid"]
+            require(url.netloc == "pmc-oa-opendata.s3.amazonaws.com"
+                    and re.fullmatch(r"/" + re.escape(pmc) + r"\.\d+/[^/]+", url.path), f"Wrong PMC record at {row}")
+            if kind == "pdf-visual":
+                require(filename.endswith(".pdf") and url.path.endswith("/" + filename)
+                        and url.fragment == f"page={loc}", "Mismatched reporting form")
+            else:
+                require(filename == pmc + ".xml" and url.path.endswith("/" + url.path.split("/")[1] + ".xml")
+                        and not url.fragment, "Mismatched article")
+                if kind == "article":
+                    require(pmc in obs["source_url"], "Article is not the observation's primary source")
+        else:
+            require(kind in ("workflow", "author-code") and url.netloc == "raw.githubusercontent.com"
+                    and re.fullmatch(r"/[^/]+/[^/]+/[a-f0-9]{40}/.+", url.path)
+                    and url.fragment == f"L{loc}" and filename == f"code-{row}.txt", "Unpinned code location")
+            if kind == "workflow":
+                require(item["source_url"] == obs["source_url"], "Changed primary workflow")
+        fingerprint = item["sha256"]
+        if filename not in files:
+            units = None
+            if sources is not None:
+                file = sources / filename
+                require(digest(file.read_bytes()) == fingerprint, "Changed release source " + filename)
+                # PDF anchors are reviewed visually. Only the original file identity is checked here.
+                if kind != "pdf-visual":
+                    units = release_units(file, kind)
+            files[filename] = (fingerprint, units)
+        expected, units = files[filename]
+        require(expected == fingerprint, "Conflicting source checksums")
+        if units is not None:
+            require(loc <= len(units) and anchor in units[loc - 1], f"Missing release anchor at {row}")
+        by_row[row].append(item)
+
+    for row, group in by_row.items():
+        item = group[0]
+        obs = uses[row - 1]
+        if item["source_kind"] in ("author-code", "pdf-visual", "article-methods"):
+            require(len(group) == 1 and not item["scope"], "Repeated or qualified secondary evidence")
+            citations.append(dict(paper_id=obs["paper_id"], tool_id=obs["tool_id"], tool=obs["tool"],
+                                  observation_row=str(row), version=item["release"],
+                                  evidence_type=item["source_kind"], source_url=item["source_url"]))
+        else:
+            require(len({r["release"] for r in group}) == len(group) and
+                    all(r["source_kind"] == item["source_kind"] and (len(group) == 1 or r["scope"])
+                        for r in group), "Duplicate, mixed or unscoped releases")
+            labels = [r["release"] + (" (" + r["scope"] + ")" if r["scope"] else "") for r in group]
+            uses[row - 1] = dict(obs, version=", ".join(labels))
+
+
+def release_review(previous, manifest, retained, uses, citations, sources):
+    spec = manifest.get("release_review")
+    if spec is None:
+        return
+    edition = date.fromisoformat(manifest["window"][1]).strftime("%Y%m%d")
+    path = previous.parent / f"catalog-{edition}/release-review.tsv"
+    require(digest(path.read_bytes()) == spec["sha256"], "Changed release review")
+    entries = read(path)
+    require(len(entries) == spec["anchors"] and len({e["observation_row"] for e in entries}) == spec["observations"],
+            "Incorrect release review totals")
+    apply_release_review(entries, retained, uses, citations, sources)
+
+
+def build(previous, manifest, sources=None, release_sources=None):
     papers, uses, evidence, status = [read(previous / name) for name in TABLES]
     tools = {t["tool_id"]: t for t in status}
     require(len(tools) == len(status), "Repeated tool")
@@ -236,6 +342,7 @@ def build(previous, manifest, sources=None):
                                       observation_row=str(len(kept)), version=report["version"],
                                       evidence_type="pdf-visual", source_url=url + "#page=" + str(report["page"])))
 
+    release_review(previous, manifest, retained, kept, citations, release_sources)
     kept.extend(additional_uses(manifest, retained, tools, kept, sources))
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
@@ -267,6 +374,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--edition", default="20261220")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
+    parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
     args = parser.parse_args()
     date.fromisoformat(args.edition)
@@ -280,7 +388,11 @@ def main():
         if args.sources:
             verify_sources(record, args.sources)
             print(record["paper"]["paper_id"], "verified original files and", len(record["observations"]), "anchors")
-    outputs = build(previous, manifest, args.sources)
+    if args.release_sources:
+        require("release_review" in manifest, "No release review for this edition")
+    outputs = build(previous, manifest, args.sources, args.release_sources)
+    if args.release_sources:
+        print("Verified release sources and text anchors. PDF pages require visual review.")
     if args.sources and manifest.get("additional_uses"):
         print("Verified primary files for", len(manifest["additional_uses"]), "additional observations")
     for name, data in outputs.items():
@@ -291,7 +403,7 @@ def main():
         require(path.read_bytes() == data, "Unexpected contents in " + name)
         print(name, len(data.splitlines()) - 1, digest(data))
     if not args.sources:
-        print("Original files were not checked. Use --sources to verify their hashes and paragraph anchors.")
+        print("New study and additional-use files were not checked. Use --sources for their hashes and paragraph anchors.")
 
 
 if __name__ == "__main__":
