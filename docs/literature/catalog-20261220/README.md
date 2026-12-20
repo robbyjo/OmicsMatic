@@ -956,7 +956,7 @@ The adapter runs `bcftools norm -m-any -f`, `vt decompose_blocksub -a`, `vt norm
 - **ALIGNED DECOMPOSITION FAILED** means simple mode was attempted. Check the recorded mode and review complex alleles before comparison.
 - **SKIP3** means that an input or executable is unavailable or the 1KGP exception applies. If installation is prohibited, leave the analysis skipped. **FAIL2** requires correction of the reported option, release, input or runtime failure. Retry in a new directory. Neither outcome provides a prepared VCF.
 - **NO_RESULT** means an indexed VCF with zero records. Check the input selection. An empty result establishes no concordance.
-- For valid completed outputs, retain `prepared.vcf.gz` and `prepared.vcf.gz.tbi` together. Supply the single-sample files to [rtg-eval](#compare-single-sample-vcfs-with-rtg-tools) when appropriate. P247's separate `vcfmerge` operation remains pending.
+- For valid completed outputs, retain `prepared.vcf.gz` and `prepared.vcf.gz.tbi` together. Supply the single-sample files to [rtg-eval](#compare-single-sample-vcfs-with-rtg-tools) when appropriate. For phased small and structural calls see [RTG merging](#merge-human-vcfs-with-rtg-tools).
 
 ### Check the installation
 
@@ -969,17 +969,71 @@ python3 -I -B verify_vt_prepare.py --java "$(command -v java)" --jar "$JAR" \
 
 The synthetic comparison includes split alleles, shifted deletions, exact duplicates, block substitutions, empty input and error handling. Two small test programs simulate a failed alignment and incomplete normalization without modifying the upstream tools. To repeat the public control, use a new report name and add `--reference hg38.chr21.fa --input NA12878-GATK3-chr21.vcf.gz` from the [pinned Illumina hap.py example](https://github.com/Illumina/hap.py/tree/84011695b2ff2406c16a335106db6831fb67fdfe/example/happy). Of 144,646 input records, BCFtools split 4,904 multiallelic sites and realigned 3,689 records. All 151,457 final records and the chromosome-wide tabix query matched the direct workflow. This public control exercises the HPRC preparation branch. It does not reproduce the study cohort.
 
+## Merge human VCFs with RTG Tools
+
+**Check the input order before using any merged genotype.** RTG Tools 3.12.1 can retain only the first sample call at a conflicting position, even if it is missing. Its [merge implementation](https://github.com/RealTimeGenomics/rtg-tools/blob/32d4c2d2d340cb0288f68ddd008d29564bcfef13/src/com/rtg/vcf/VcfRecordMerger.java#L225-L394) can also discard allele-dependent fields. For separate records use `--mode separate`. Review `collisions.tsv`, `summary.tsv`, `rtg.log` and `WARNINGS.md` before interpreting the output.
+
+[P247 Methods, page 12](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/PMC12597825.1.pdf#page=12) reports merging Sniffles 2.4 structural variants and existing DeepVariant 1.1.0 small variants with RTG Tools 3.12.1. The comparison used WhatsHap 2.3 for phasing. The paper and the [released analysis scripts](https://zenodo.org/records/14861388) do not specify the file order or merge switches. The example below puts structural calls first. Change that choice only after checking the provenance of your two files. This step does not phase genotypes, discard symbolic alleles, resolve contradictory spans or construct a consensus. The study describes those later consensus decisions separately.
+
+### Run the original merger
+
+Supply two sorted single-sample VCFs, plain, gzip or BGZF, on the same reference assembly. For P247 both must name the same person. Confirm the contig conventions, alleles, phase orientation and phase sets outside the program. The adapter checks sample names and conflicting declared contig lengths. Matching names and lengths alone cannot establish sample or build identity.
+
+**If installation is prohibited and you lack a verified RTG.jar, skip this analysis.** When allowed, use Python 3.11 or later and [install_rtg.py](install_rtg.py) with a new private directory. The installer downloads the [official no-JRE ZIP](https://github.com/RealTimeGenomics/rtg-tools/releases/tag/3.12.1) or accepts it via `--archive FILE`. It verifies the archive, JAR and license hashes. Keep LICENSE.txt with RTG.jar. Set `JAR` to your OmicsMatic package and use fresh output paths.
+
+```sh
+python3 -I -B install_rtg.py --version 3.12.1 --out rtg3121
+java -jar "$JAR" rtg-merge --rtg-jar rtg3121/RTG.jar --first phased-sv.vcf.gz --second phased-small.vcf.gz --out combined --no-config --no-log
+```
+
+The adapter verifies the 3.12.1 JAR and uses RTG bgzip and index on temporary copies. It runs vcfmerge in the supplied order. Keep `merged.vcf.gz` with `merged.vcf.gz.tbi`. The manifest records the input hashes, exact RTG arguments, mode and counts. RTG usage reporting and talkback are off. Allow local disk space for staging, indexes and output. Use private directories for genotypes and logs.
+
+| Mode | Upstream option | Behavior |
+| --- | --- | --- |
+| `default` | None | Combine eligible records at the same start, taking the first sample call when they compete. |
+| `preserve` | `--preserve-formats` | Keep conflicting records separate when FORMAT fields cannot be merged or the sample occurs twice. |
+| `same-alt` | `--no-merge-alts` | Prevent combination of differing ALTs. Identical ALTs can still collide. |
+| `separate` | `--no-merge-records` | Interleave both files without collapsing records. |
+
+Use `--samples distinct` only for an intentional two-person merge. The output then has two sample columns. For any mode a header conflict fails by default. Review field type, number, meaning and units before specifying a comma-separated list of compatible IDs with `--force-merge`. RTG takes the first declaration for a forced conflict. Do not automatically force unknown fields.
+
+The native audit compares sequential counts to tabix queries on both inputs and the result. It checks that every start survives and that no new start appears. The TBI format bounds the supported coordinates. In `collisions.tsv`, each row is one repeated chromosome and one-based POS, including repeats within a file. Variants with overlapping spans can have different starts. The counts describe records, not the number of biological events. In `summary.tsv`, GT columns count sample slots, with partially missing calls included under missing. Symbolic and multiallelic columns count records. Repeated positions count extra records beyond the first at each start.
+
+### Replay the public controls
+
+[rtg_merge_examples.py](rtg_merge_examples.py) downloads only the first 524,288 compressed bytes of each [public HG002 GRCh38 HiFi call set](https://ftp.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/analysis/PacBio_HiFi-Revio_20231031/pacbio-wgs-wdl_germline_20231031/). For offline extraction pass `--source DIR` with these exact prefixes saved as `sv.bgzf.part` and `small.bgzf.part`. It verifies their SHA-256 hashes, reads complete BGZF blocks and keeps the original headers and all records with chr1 POS 1–1,000,000, including non-PASS and missing genotypes. These are DeepVariant 1.5.0 and pbsv 2.9.0 calls phased with HiPhase 0.10.2. The [P247 data release](https://zenodo.org/records/15879519) did not supply the matched phased comparator VCFs in the benchmark archive. This is an independent software comparison.
+
+```sh
+python3 -I -B rtg_merge_examples.py --out hg002
+java -jar "$JAR" rtg-merge --rtg-jar rtg3121/RTG.jar --first hg002/sv.vcf --second hg002/small.vcf --force-merge DP,AD,END --out hg002-merged --no-config --no-log
+python3 -I -B verify_rtg_merge.py --java "$JAVA" --jar "$JAR" --rtg-jar rtg3121/RTG.jar --examples hg002 --out merge-check.json
+```
+
+**The override above applies to these two control headers.** Their DP, AD and END descriptions differ. The [verifier](verify_rtg_merge.py) checks the default rejection before accepting the comparison as verified. It compares the merged header definitions and every data row to direct RTG calls. Set `JAVA` to the Java executable. Supply `--fixtures DIR` with the six [pinned RTG VCF fixtures](https://github.com/RealTimeGenomics/rtg-tools/tree/32d4c2d2d340cb0288f68ddd008d29564bcfef13/test/com/rtg/vcf/resources) listed in the script for offline use. Otherwise it fetches those VCFs and verifies their hashes. The distinct-sample fixture checks gave 20, 23, 23 and 36 records in the four modes listed above.
+
+The 44 structural and 5,912 small-variant records shared 30 starts. Default merging collapsed 21 records. At each of those positions the merged genotype retained the allele call of the first file. Reversing the order changed 14 resolved genotypes, including three that became missing. These results concern this interval and these caller outputs only.
+
+| HG002 input order | Mode | Records | Phased GTs | Collapsed records |
+| --- | --- | ---: | ---: | ---: |
+| Structural first | default | 5,935 | 995 | 21 |
+| Small first | default | 5,935 | 993 | 21 |
+| Structural first | preserve | 5,956 | 998 | 0 |
+| Structural first | same-alt | 5,938 | 995 | 18 |
+| Structural first | separate | 5,956 | 998 | 0 |
+
+**On SKIP3** supply the indicated input or permitted runtime, otherwise skip the comparison. **On FAIL2** check both headers, sample and contig identities, sorting, allele indexes, disk space and the RTG log before retrying in a new directory. Failed merges publish no variant results. **NO_RESULT** means the merged VCF contains only a header. A completed merge does not establish phasing quality or the paper’s reported accuracy.
+
 ## Compare single-sample VCFs with RTG Tools
 
 [Locityper supplementary section 2.1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6) identifies **RTG Tools 3.12.1 vcfeval** and the HPRC Minigraph-Cactus baseline. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) confirms the release. The [authors’ workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2#comparing-vcf-files) compares each locus with an evaluation BED. The [R047 UK Biobank supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) lists RTG Tools 3.8.4 without naming its subcommand. The two releases are tested separately. The R047 command remains unknown.
 
-**Skip the separate vcfmerge operation.** The paper’s HiFi comparison merged two call sets. This adapter implements vcfeval. It requires prepared inputs.
+For the separate P247 HiFi comparator use [rtg-merge](#merge-human-vcfs-with-rtg-tools). Supply prepared calls and a baseline to rtg-eval for comparison.
 
 **Prepare a matched pair.** Use the same individual, assembly, contig names and appropriate confident regions. Use [vt-prepare](#prepare-human-vcfs-with-vt) to split multiallelic sites, decompose and normalize variants, remove duplicates and index the result. Its code leaves 1KGP calls undecomposed despite broader wording in the supplement. Supply the prepared VCFs and document that choice. This command does not perform those upstream steps.
 
 ### Installation and inputs
 
-When permitted, download the no-JRE ZIP from [RTG Tools 3.12.1](https://github.com/RealTimeGenomics/rtg-tools/releases/tag/3.12.1) or [3.8.4](https://github.com/RealTimeGenomics/rtg-tools/releases/tag/3.8.4). Extract the release in a private directory. Set `RTG` to its `RTG.jar` and `JAR` to the toolbox JAR. The command checks the upstream JAR against the selected release hashes. Diagnostic talkback and usage reporting are disabled. If installation is prohibited, skip the analysis.
+The [private installer](install_rtg.py) also supports `--version 3.8.4` for evaluation. For manual installation, when permitted, download the no-JRE ZIP from [RTG Tools 3.12.1](https://github.com/RealTimeGenomics/rtg-tools/releases/tag/3.12.1) or [3.8.4](https://github.com/RealTimeGenomics/rtg-tools/releases/tag/3.8.4). Extract the release in a private directory. Set `RTG` to its `RTG.jar` and `JAR` to the toolbox JAR. The command checks the upstream JAR against the selected release hashes. Diagnostic talkback and usage reporting are disabled. If installation is prohibited, skip the analysis.
 
 ```sh
 java -jar "$JAR" rtg-eval --rtg-jar "$RTG" --reference genome.fa \

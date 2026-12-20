@@ -25,7 +25,7 @@ public final class RtgEvalCli {
             Check WARNINGS.md and analysis-status.json. Compare baseline and call TP separately.
             SKIP3 means missing prerequisites. FAIL2 means invalid input or a failed comparison.
             """;
-    private static final Map<String,String> RELEASES = Map.of(
+    static final Map<String,String> RELEASES = Map.of(
             "fe560a3f2c939f2011e2b10d9dbece657aa45974cc78d3dcc25fd37233aa37b4","3.12.1",
             "d65156aa7958f167f22a0f67f5a01cba869943f31fb0f2118b101b05c984be73","3.8.4");
     private static final List<String> TAGS = List.of("locus","tool","sample");
@@ -113,7 +113,7 @@ public final class RtgEvalCli {
         return Path.of(value).toRealPath();
     }
 
-    private static void execute(Path tmp, Path jar, String... args) throws Exception {
+    static void execute(Path tmp, Path jar, String... args) throws Exception {
         String binary = File.separatorChar == '\\' ? "java.exe" : "java";
         var cmd = new ArrayList<>(List.of(Path.of(System.getProperty("java.home"),"bin",binary).toString(),
                 "-Xmx2g","-Dusage=false","-Dtalkback=false","-Djava.io.tmpdir="+tmp,
@@ -149,7 +149,7 @@ public final class RtgEvalCli {
         try (var in = decompressed(input)) { Files.copy(in,dest); }
     }
 
-    private static String prepareVcf(Path tmp, Path jar, Path input, String name) throws Exception {
+    static String prepareVcf(Path tmp, Path jar, Path input, String name) throws Exception {
         Path staged = tmp.resolve(name);
         unpack(input,staged);
         String sample;

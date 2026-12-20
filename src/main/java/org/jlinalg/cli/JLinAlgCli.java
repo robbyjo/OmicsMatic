@@ -1628,6 +1628,8 @@ public final class JLinAlgCli {
             return JellyfishCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("vt-prepare"))
             return VtPrepareCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("rtg-merge"))
+            return RtgMergeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("rtg-eval"))
             return RtgEvalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("dipcall"))
@@ -2640,6 +2642,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar t1k --help
               java -jar omicsmatic-<version>.jar jellyfish --help
               java -jar omicsmatic-<version>.jar vt-prepare --help
+              java -jar omicsmatic-<version>.jar rtg-merge --help
               java -jar omicsmatic-<version>.jar rtg-eval --help
               java -jar omicsmatic-<version>.jar dipcall --help
               java -jar omicsmatic-<version>.jar sb-task --help

@@ -176,7 +176,9 @@ final class OmicsCatalogCli {
                     + "Supply fractions. See docs/literature/catalog-20261220/README.md.";
             case "rtg-tools" -> "Use rtg-eval --rtg-jar RTG.jar --reference ref.fa --baseline truth.vcf.gz "
                     + "--calls query.vcf.gz --regions confidence.bed --out NEW. P247 used vcfeval 3.12.1. "
-                    + "Skip the separate vcfmerge step. Supply prepared inputs for comparison. "
+                    + "For vcfmerge use rtg-merge --rtg-jar RTG.jar --first A.vcf.gz --second B.vcf.gz --out NEW. "
+                    + "Order matters. Review collisions.tsv. Install with install_rtg.py only if permitted. "
+                    + "Skip if the matching release is unavailable. "
                     + "R047 lists 3.8.4 without identifying the subcommand. Review both TP columns and sample identity.";
             case "vt" -> "Use vt-prepare --vt PATH --bcftools PATH --tabix PATH --input calls.vcf.gz "
                     + "--reference genome.fa --call-set hprc --out NEW. Set the call set to hprc, pangenie or locityper. "

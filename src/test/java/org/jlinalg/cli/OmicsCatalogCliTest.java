@@ -94,7 +94,9 @@ class OmicsCatalogCliTest {
     @Test void p247RtgComparisonUsesItsOwnRelease() throws IOException {
         run(0,"--paper","P247","--id","rtg-tools","--edition","3.12.1");
         assertTrue(read("observations.tsv").contains("vcfmerge"));
-        assertTrue(read("tools.tsv").contains("Skip the separate vcfmerge"));
+        assertTrue(read("tools.tsv").contains("rtg-merge --rtg-jar"));
+        assertTrue(read("tools.tsv").contains("collisions.tsv"));
+        assertTrue(read("tools.tsv").contains("Skip if"));
         assertEquals(2,totals().get("observations"));
         assertEquals(0,totals().get("skip_labels"));
         assertTrue(read("tools.tsv").contains("rtg-eval --rtg-jar"));
