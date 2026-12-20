@@ -9,13 +9,13 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
 | [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 484 labels with tested native Java operations and 389 with tested upstream adapters. Of these 873 paths, 868 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 17 lack implementations and 17 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 485 labels with tested native Java operations and 389 with tested upstream adapters. Of these 874 paths, 869 are published and [five await publication](../public-source-backlog-20261220.tsv). Another 23 labels refer to validated families. Of the current labels, 17 lack implementations and 16 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
-P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds top-hit selection, array VCF compression and indexing, structural variant site merging and pre-merge lane QC.
+P017 first appeared on December 18, 2023. Its 11 observations and three supplementary citations remain in the [December 15 edition](../catalog-20261215/README.md). The other 249 papers retain their identifiers, 4,163 observations and 122 citation links. Removing P017 from the current selection moves Alistat, ETE3, FastTree, HyPhy and Prokka out of this index. Their code and previous records remain available subject to the earlier publication status. This edition adds top-hit selection, array VCF compression and indexing, structural variant site merging, pre-merge lane QC and paired-read contamination assessment.
 
 ```sh
 java -jar omicsmatic.jar omics-catalog search --paper R047 --out ukb-methods
@@ -176,6 +176,48 @@ env/bin/python -I -B docs/literature/catalog-20261220/verify_bamqc_run.py \
 ```
 
 The [table verifier](verify_bamqc.py) extracts thresholds directly from the linked supplement. The [runtime verifier](verify_bamqc_run.py) checks pinned files and compares the raw report, counters, summary fields and decisions on 5,000 synthetic pairs. Flag order within each upstream set can vary. These tests cover lane QC. The restricted UK Biobank files and population-scale merge remain outside this comparison.
+
+## Check human sample contamination with read_haps
+
+The [R047 methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) describes an independent paired-read check at deCODE and a second check for samples with intermediate FREEMIX in the main phase. The latter names [revision 763b74e](https://github.com/DecodeGenetics/read_haps/tree/763b74eb5b6feabe60819a03841565b473f49a4d). This Java implementation covers that revision’s default single-CIGAR-operation mode. It requires no external program, FASTA or automatic downloads. The marker panel must be appropriate to your cohort and genome build.
+
+```sh
+java -Xmx8g -jar omicsmatic.jar read-haps --input sample.bam --markers reliable.txt \
+    --vcf sample.vcf.gz --freemix-percent 1.3 --out sample-check
+```
+
+### Prepare one sample
+
+1. Use a coordinate-sorted, indexed paired-end BAM. The default index name is `sample.bam.bai`, then `sample.bai`. Override with `--index`. Verify the BAI belongs to this exact BAM. The tool checks declared sample IDs against the VCF. If the BAM lacks sample metadata, check identity independently.
+2. Give one chromosome name and one 1-based position per line in a headerless list. Supply reliable SNPs. Provide a single-sample VCF with matching contigs and coordinates. The Java loader accepts plain and gzip/BGZF text and scans sequentially. Keep positions unique and increasing in each contiguous chromosome block. Allow heap space for the reliable positions and selected markers.
+3. At requested SNPs use FORMAT with GT first and integer PL values. For biallelic A/C/G/T SNPs the revision accepts only `0/1` and `0|1`. Reversed calls are omitted. Both homozygote PLs must reach `--phred` (40). Review counts of missing, unsupported and reversed calls. The command preserves the original orientation rule.
+
+### Read the outputs
+
+* `pairs.tsv` shows the marker IDs, counts and whether the pair entered the summary. Parity means both observations support REF or both support ALT. Nonparity means one of each. Error counts observations inconsistent with either arrangement. The default `--qual 30` and `--mapq 30` are inclusive. The original matches opposite-strand proper pairs by read name within `--window 1000` bases. It checks up to 10,000 pending names and collects up to 500 calls per pair. It consults the starting 100-base bin and the next two bins. Use short reads. Overlapping mates can contribute repeated evidence for increasing marker indices. Equal and descending index pairs are skipped.
+* **TAIL** means the program printed a pair that had not expired when the chromosome ended. [The source](https://github.com/DecodeGenetics/read_haps/blob/763b74eb5b6feabe60819a03841565b473f49a4d/read_haps.cc) omits those rows from its aggregate. Java marks them `included=false`. Small regions may have no usable denominator.
+* `summary.tsv` preserves the eight original fields. ERROR_PAIRS counts pairs supporting both arrangements. DOUBLE_ERROR_PAIR_COUNT requires at least two observations of each arrangement. REL_ERROR_FRACTION averages the per-pair fraction in the error column. NONSENSE_FRACTION counts the proportion of pairs with at least one such error. These two calculations follow the source file. The original uses single-precision accumulation and reports six significant digits. PASS requires DOUBLE_ERROR_FRACTION strictly below `--error 0.002` and strictly more than `--npairs 10000` included pairs. A measured **QC FAIL** can result from the fraction or insufficient pairs. Inspect REASON.
+* Optional `--freemix-percent` supplies the other method’s estimate in percent. Give 1.3 for 1.3%. `study.tsv` separates the R047 contamination check from the configurable program verdict. Below 1% the study used the low FREEMIX branch. At exactly 1% the overview includes the boundary and the detailed paragraph excludes it. Resolve **REVIEW_BOUNDARY** against the intended protocol. Above 1% and below 5%, the study required a double-error fraction under 0.2%. Java compares integer counts at that cutoff. Values at or above 5% are marked HIGH_FREEMIX. This optional field does not compute FREEMIX or determine overall study eligibility.
+
+**Read WARNINGS.md and analysis-status.json first.** If no pairs contributed, **NO_RESULT** takes precedence over the original FAIL CONTAMINATION text. The fractions are undefined. Check marker overlap, filtering, depth, panel choice and the tail rows. Do not infer contamination from that row. **SKIP3** requires restoring readable inputs. **FAIL2** requires correcting malformed inputs, sample mismatches or options. Retry with a new directory. Keep sample-level results private.
+
+### Reproduce the read_haps checks
+
+The [comparison script](verify_read_haps.py) builds small synthetic paired-read controls and checks the original report and individual pairs against Java. Tests include read overlap, orientation, quality, window boundaries, strict comparisons, uncounted tail rows, no results and invalid inputs. The paper’s deCODE window text is garbled. The 1,000-base default comes from the named main-phase revision. The comparisons do not reconstruct the study’s restricted samples or validate its population estimates.
+
+For comparison only, use a private Linux directory with Java 21, Python 3.12, SAMtools, bgzip, tabix, a C++ compiler, make and zlib. Review [the original licenses](https://github.com/DecodeGenetics/read_haps/blob/763b74eb5b6feabe60819a03841565b473f49a4d/LICENSE.txt) before using the bundled libraries. Skip this comparison if installation is unavailable. Keep the source scripts and replace the JAR name with your tested build.
+
+```sh
+git clone https://github.com/DecodeGenetics/read_haps.git original
+git -C original checkout --detach 763b74eb5b6feabe60819a03841565b473f49a4d
+for lib in boost htslib seqan
+do
+  tar -xzf "original/$lib.tgz" -C original
+done
+make -C original -j1 LDLIBS="-lhts -lboost_iostreams -lz"
+python3.12 -I -B docs/literature/catalog-20261220/verify_read_haps.py \
+    --jar omicsmatic.jar --java /path/to/java --upstream original --out comparison.json
+```
 
 ## Reproduce the audit
 

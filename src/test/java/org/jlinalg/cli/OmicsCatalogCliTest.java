@@ -52,6 +52,14 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @Test void readHapsCommandScope() throws IOException {
+        run(0,"--paper","R047","--id","read-haps","--edition","g763b74e");
+        assertTrue(read("tools.tsv").contains("read-haps --input"));
+        assertTrue(read("tools.tsv").contains("native-subset-validated"));
+        assertTrue(read("observations.tsv").contains("Reassessed contamination"));
+        assertEquals(0,totals().get("skip_labels"));
+    }
+
     // Aggregate counts and observation row numbers refer to this specific publication.
     private void december15(String... filters) throws IOException {
         var args = new ArrayList<>(List.of("--snapshot","20261215"));

@@ -150,6 +150,9 @@ final class OmicsCatalogCli {
             case "bamqc" -> "Use bamqc counts for 13 lane counters or bamqc assess for the paper's Table S24 rules. "
                     + "For full metrics use bamqc run with private BamQC v1.0.0, reference FASTA and Python with SciPy. "
                     + "Review flagged or incomplete lanes before merging. See docs/literature/catalog-20261220/README.md.";
+            case "read-haps" -> "Use read-haps --input sample.bam --markers sites.txt --vcf sample.vcf.gz --out NEW "
+                    + "for paired-read contamination QC (763b74e). Supply a matching BAI and high-confidence SNP panel. "
+                    + "Inspect excluded tail pairs and undefined results. See docs/literature/catalog-20261220/README.md.";
             case "bgzip", "tabix" -> "Run ukb-array-index --input sorted.vcf --out NEW for BGZF and TBI. "
                     + "Supply a plain sorted VCF of literal alleles. Keep the output pair together. "
                     + "This covers the R047 array step only. Skip CRAM and the separate 0.2.6 role. "
