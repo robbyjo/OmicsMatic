@@ -9,11 +9,15 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
+from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2] / "docs/literature"
 TABLES = ("papers.tsv", "tool-uses.tsv", "version-evidence.tsv", "implementation-status.tsv")
+ADDITIONAL_FIELDS = {"paper_id", "tool_id", "version", "use", "evidence_kind", "evidence_section",
+                     "source_url", "source_sha256", "source_file"}
 
 
 def require(condition, error):
@@ -121,7 +125,64 @@ def qualify_existing(manifest, tools):
                           public_source_url="https://github.com/robbyjo/OmicsMatic/blob/main/" + source)
 
 
-def build(previous, manifest):
+def additional_uses(manifest, retained, tools, uses, sources=None):
+    """Append primary observations only. Shared files may cite different pages."""
+    items = manifest.get("additional_uses", [])
+    require(isinstance(items, list), "additional_uses must be an array")
+    if not items:
+        return []
+
+    def identity(paper, tool, summary):
+        return paper, tool, " ".join(summary.casefold().split())
+
+    seen = {identity(r["paper_id"], r["tool_id"], r["use_summary"]) for r in uses}
+    files, urls, rows = {}, {}, []
+    for item in items:
+        require(isinstance(item, dict) and item.keys() == ADDITIONAL_FIELDS, "Invalid additional use fields")
+        require(all(isinstance(v, str) and v.isprintable() and v == v.strip() and (v or k == "version")
+                    for k, v in item.items()), "Invalid additional use text")
+        paper, tool, summary = item["paper_id"], item["tool_id"], item["use"]
+        require(paper in retained, "Additional use requires a retained paper " + paper)
+        require(tool in tools, "Unknown additional tool " + tool)
+        key = identity(paper, tool, summary)
+        require(key not in seen, "Duplicate additional use " + paper + "/" + tool)
+        seen.add(key)
+
+        name, checksum, url = item["source_file"], item["source_sha256"], item["source_url"]
+        require(re.fullmatch(re.escape(paper) + r"(?:-[A-Za-z0-9_-]+)?\.[A-Za-z0-9]+", name),
+                "Invalid or unlinked source file " + name)
+        require(re.fullmatch(r"[0-9a-f]{64}", checksum), "Invalid SHA-256 for " + name)
+        base, marker, fragment = url.partition("#")
+        parsed = urlsplit(base)
+        require(parsed.scheme == "https" and re.fullmatch(r"[a-zA-Z0-9.-]+", parsed.netloc)
+                and re.fullmatch(r"/[A-Za-z0-9_./-]+", parsed.path) and "?" not in base
+                and all(p not in ("", ".", "..") for p in parsed.path.split("/")[1:])
+                and parsed.path.endswith(Path(name).suffix), "Invalid primary source URL " + url)
+        require(not marker or (name.endswith(".pdf") and re.fullmatch(r"page=[1-9][0-9]*", fragment)),
+                "Invalid source page " + url)
+        if parsed.hostname == "pmc-oa-opendata.s3.amazonaws.com":
+            pmcid = retained[paper]["pmcid"]
+            require(re.fullmatch(r"/" + re.escape(pmcid) + r"\.[1-9][0-9]*/[^/]+", parsed.path),
+                    "Source does not match " + paper)
+        if parsed.hostname == "raw.githubusercontent.com":
+            require(re.fullmatch(r"/[^/]+/[^/]+/[0-9a-f]{40}/.+", parsed.path),
+                    "Use an immutable revision for " + url)
+        require(files.setdefault(name.casefold(), (name, base, checksum)) == (name, base, checksum)
+                and urls.setdefault(base, name) == name, "Conflicting primary source " + name)
+        rows.append(dict(paper_id=paper, tool_id=tool, tool=tools[tool]["tool"], version=item["version"],
+                         use_summary=summary, evidence_kind=item["evidence_kind"],
+                         evidence_section=item["evidence_section"], source_url=url))
+
+    if sources is not None:
+        for name, _, checksum in files.values():
+            source = sources / name
+            require(source.is_file() and source.resolve().parent == sources.resolve(),
+                    "Missing or misplaced primary source " + name)
+            require(digest(source.read_bytes()) == checksum, "Changed primary source " + name)
+    return rows
+
+
+def build(previous, manifest, sources=None):
     papers, uses, evidence, status = [read(previous / name) for name in TABLES]
     tools = {t["tool_id"]: t for t in status}
     require(len(tools) == len(status), "Repeated tool")
@@ -130,6 +191,7 @@ def build(previous, manifest):
     expired = {p["paper_id"] for p in papers if date.fromisoformat(p["first_publication_date"]) < first}
     require(expired == set(manifest["retired"]), "Retirement list differs from expired publications")
     result = [p for p in papers if p["paper_id"] not in expired]
+    retained = {p["paper_id"]: p for p in result}
     kept = []
     index = {}
     for row, item in enumerate(uses, 1):
@@ -171,6 +233,7 @@ def build(previous, manifest):
                                       observation_row=str(len(kept)), version=report["version"],
                                       evidence_type="pdf-visual", source_url=url + "#page=" + str(report["page"])))
 
+    kept.extend(additional_uses(manifest, retained, tools, kept, sources))
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
         ids = [p[name].strip().casefold() for p in result]
@@ -214,7 +277,9 @@ def main():
         if args.sources:
             verify_sources(record, args.sources)
             print(record["paper"]["paper_id"], "verified original files and", len(record["observations"]), "anchors")
-    outputs = build(previous, manifest)
+    outputs = build(previous, manifest, args.sources)
+    if args.sources and manifest.get("additional_uses"):
+        print("Verified primary files for", len(manifest["additional_uses"]), "additional observations")
     for name, data in outputs.items():
         path = dest / name
         if args.write and not path.exists():

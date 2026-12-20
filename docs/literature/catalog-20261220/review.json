@@ -14,9 +14,27 @@
   "retired": [
     "P017"
   ],
-  "publish_sources": ["flye", "gtdb-tk", "centrimo", "pilon", "winnowmap"],
-  "qualified_tools": [{"tool_id": "review-dorado", "project_status": "upstream-adapter-validated", "implementation_source": "src/main/java/org/jlinalg/cli/DoradoCli.java", "scope": "P110 R10.4.1 aligned SUP 6mA basecalling with Dorado 0.7.2 and pinned models. Independent of R9.4.1 Guppy and Rerio."},
-                      {"tool_id": "review-ccs", "project_status": "upstream-adapter-validated", "implementation_source": "src/main/java/org/jlinalg/cli/PacBioCcsCli.java", "scope": "Revio 7.0.0 output audit and standalone Sequel II generation with 6.4.0"}],
+  "publish_sources": [
+    "flye",
+    "gtdb-tk",
+    "centrimo",
+    "pilon",
+    "winnowmap"
+  ],
+  "qualified_tools": [
+    {
+      "tool_id": "review-dorado",
+      "project_status": "upstream-adapter-validated",
+      "implementation_source": "src/main/java/org/jlinalg/cli/DoradoCli.java",
+      "scope": "P110 R10.4.1 aligned SUP 6mA basecalling with Dorado 0.7.2 and pinned models. Independent of R9.4.1 Guppy and Rerio."
+    },
+    {
+      "tool_id": "review-ccs",
+      "project_status": "upstream-adapter-validated",
+      "implementation_source": "src/main/java/org/jlinalg/cli/PacBioCcsCli.java",
+      "scope": "Revio 7.0.0 output audit and standalone Sequel II generation with 6.4.0"
+    }
+  ],
   "new_tools": [
     {
       "tool_id": "ccds",
@@ -105,9 +123,9 @@
     {
       "tool_id": "rtg-tools",
       "tool": "RTG Tools",
-      "project_status": "needs-project-review",
-      "source_publication": "",
-      "public_source_url": "-"
+      "project_status": "upstream-adapter-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/RtgEvalCli.java"
     },
     {
       "tool_id": "dipcall",
@@ -171,6 +189,41 @@
       "project_status": "native-subset-validated",
       "source_publication": "published",
       "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/UkbLociCli.java"
+    },
+    {
+      "tool_id": "art-illumina",
+      "tool": "ART Illumina",
+      "project_status": "missing",
+      "source_publication": "",
+      "public_source_url": "-"
+    },
+    {
+      "tool_id": "jellyfish",
+      "tool": "Jellyfish",
+      "project_status": "missing",
+      "source_publication": "",
+      "public_source_url": "-"
+    },
+    {
+      "tool_id": "t1k",
+      "tool": "T1K",
+      "project_status": "missing",
+      "source_publication": "",
+      "public_source_url": "-"
+    },
+    {
+      "tool_id": "immuannot",
+      "tool": "Immuannot",
+      "project_status": "missing",
+      "source_publication": "",
+      "public_source_url": "-"
+    },
+    {
+      "tool_id": "vt",
+      "tool": "vt",
+      "project_status": "missing",
+      "source_publication": "",
+      "public_source_url": "-"
     }
   ],
   "added": [
@@ -1421,6 +1474,173 @@
           }
         }
       ]
+    }
+  ],
+  "additional_uses": [
+    {
+      "paper_id": "P247",
+      "tool_id": "rtg-tools",
+      "version": "3.12.1",
+      "use": "Compared variant calls per locus with the HPRC Minigraph-Cactus baseline using vcfeval. Reported precision and recall for Locityper, PanGenie and 1KGP.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Information 2.1, variant call set comparison",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6",
+      "source_sha256": "7f9b1761fc329661462945bb707e63fc35b82b92ca79f0f2441540902a4b8e57",
+      "source_file": "P247-1.pdf"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "locityper",
+      "version": "0.15.1",
+      "use": "Converted predicted diploid locus haplotypes to phased VCF records for the supplementary call-set comparison. The main paper reports 0.18.0 for its general evaluation.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Information 2.1, variant call set comparison",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6",
+      "source_sha256": "7f9b1761fc329661462945bb707e63fc35b82b92ca79f0f2441540902a4b8e57",
+      "source_file": "P247-1.pdf"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "vt",
+      "version": "0.57721",
+      "use": "Decomposed block substitutions and normalized alleles for comparison. The released workflow leaves 1KGP calls undecomposed despite the broader wording in the supplement.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Information 2.1, variant call set comparison",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6",
+      "source_sha256": "7f9b1761fc329661462945bb707e63fc35b82b92ca79f0f2441540902a4b8e57",
+      "source_file": "P247-1.pdf"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "bcftools",
+      "version": "",
+      "use": "Split multiallelic records against the reference before vt processing and sorted the results before deduplication and indexing.",
+      "evidence_kind": "authors workflow",
+      "evidence_section": "Comparing VCF files, decompose function",
+      "source_url": "https://raw.githubusercontent.com/tprodanov/locityper-bench/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/README.md",
+      "source_sha256": "363f616250840f94fe062c7f01b57763c3d20be7869b536616aea540992b1f02",
+      "source_file": "P247-README.md"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "tabix",
+      "version": "1.21",
+      "use": "Indexed the prepared VCFs for locus-based comparisons. The authors’ workflow specifies the VCF preset.",
+      "evidence_kind": "reporting summary",
+      "evidence_section": "Software and code, data analysis. See the released comparison workflow for the operation.",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1",
+      "source_sha256": "f9be368cc903a3942d0a9df74354e3ce98e2888c32d1d92c49973f29b0fa5ef8",
+      "source_file": "P247-2.pdf"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "art-illumina",
+      "version": "2.5.8",
+      "use": "Simulated paired short-read datasets from phased human assemblies for comparison with the observed sequencing data.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods, simulated Illumina datasets",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/PMC12597825.1.xml",
+      "source_sha256": "68d1e6b8f26ae3fb9f656e980774f00eebd3146bb94d45a846346935609f5690",
+      "source_file": "P247.xml"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "jellyfish",
+      "version": "2.2.10",
+      "use": "Counted canonical 25-mers in the human reference genome for comparison with locus-specific counts during genotyping.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods, locus weights and software versions",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/PMC12597825.1.xml",
+      "source_sha256": "68d1e6b8f26ae3fb9f656e980774f00eebd3146bb94d45a846346935609f5690",
+      "source_file": "P247.xml"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "t1k",
+      "version": "1.0.5",
+      "use": "Genotyped HLA and KIR loci on human whole-genome reads to benchmark Locityper against a specialized caller.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods, comparison of HLA and KIR genotyping",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/PMC12597825.1.xml",
+      "source_sha256": "68d1e6b8f26ae3fb9f656e980774f00eebd3146bb94d45a846346935609f5690",
+      "source_file": "P247.xml"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "immuannot",
+      "version": "e8da19c",
+      "use": "Provided the HPRC assembly annotations used as HLA and KIR ground truth. The Methods identify the allele databases.",
+      "evidence_kind": "reporting summary",
+      "evidence_section": "Software and code, data analysis. See Methods for the operation.",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1",
+      "source_sha256": "f9be368cc903a3942d0a9df74354e3ce98e2888c32d1d92c49973f29b0fa5ef8",
+      "source_file": "P247-2.pdf"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "review-deepvariant",
+      "version": "1.1.0",
+      "use": "Reused existing PacBio HiFi small-variant calls for phasing and comparison with Sniffles structural variants. No new DeepVariant run is reported for this step.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods, PacBio HiFi comparator",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/PMC12597825.1.xml",
+      "source_sha256": "68d1e6b8f26ae3fb9f656e980774f00eebd3146bb94d45a846346935609f5690",
+      "source_file": "P247.xml"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "rtg-tools",
+      "version": "3.12.1",
+      "use": "Combined phased Sniffles structural variants and DeepVariant small variants with vcfmerge for the PacBio HiFi comparator.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods, Benchmarking Locityper, body paragraph 81",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/PMC12597825.1.xml",
+      "source_sha256": "68d1e6b8f26ae3fb9f656e980774f00eebd3146bb94d45a846346935609f5690",
+      "source_file": "P247.xml"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "whatshap",
+      "version": "2.3",
+      "use": "Applied WhatsHap phase to the previously called DeepVariant variants before assigning HiFi reads to haplotypes with haplotag.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods, Benchmarking Locityper, body paragraph 81",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/PMC12597825.1.xml",
+      "source_sha256": "68d1e6b8f26ae3fb9f656e980774f00eebd3146bb94d45a846346935609f5690",
+      "source_file": "P247.xml"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "locityper",
+      "version": "0.18.0",
+      "use": "Evaluated diploid genotyping with the release specified in the main Methods. The supplementary VCF comparison specifies 0.15.1 separately.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods, Benchmarking Locityper, body paragraph 84",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/PMC12597825.1.xml",
+      "source_sha256": "68d1e6b8f26ae3fb9f656e980774f00eebd3146bb94d45a846346935609f5690",
+      "source_file": "P247.xml"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "minimap2",
+      "version": "2.26-r1175",
+      "use": "Used the long-read mapper as a Locityper dependency. The Methods specify the release and revision used for evaluation.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods, Benchmarking Locityper, body paragraph 84",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/PMC12597825.1.xml",
+      "source_sha256": "68d1e6b8f26ae3fb9f656e980774f00eebd3146bb94d45a846346935609f5690",
+      "source_file": "P247.xml"
+    },
+    {
+      "paper_id": "P247",
+      "tool_id": "vt",
+      "version": "",
+      "use": "Removed duplicate records with vt uniq after sorting the prepared VCFs for the comparison.",
+      "evidence_kind": "authors workflow",
+      "evidence_section": "Comparing VCF files, final duplicate removal",
+      "source_url": "https://raw.githubusercontent.com/tprodanov/locityper-bench/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/README.md",
+      "source_sha256": "363f616250840f94fe062c7f01b57763c3d20be7869b536616aea540992b1f02",
+      "source_file": "P247-README.md"
     }
   ]
 }

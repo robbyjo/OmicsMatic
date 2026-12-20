@@ -47,6 +47,8 @@ Supply at least two genotype output directories in samples.txt, one per line, re
 
 ## Reproduce the P247 published comparison in Java
 
+For prepared single-sample VCFs use [rtg-eval](catalog-20261220/README.md#compare-single-sample-vcfs-with-rtg-tools) with 3.12.1, a locus BED and GQ scoring. Supply the locus, tool and sample labels. Combine the resulting varcall.tsv files with exactly one header. Use the original tool names pangenie, locityper and nygc for their respective call sets. Keep all required loci and thresholds together. For the published aggregate results, start from the authors’ released comparison counts as described below.
+
 Use the [published benchmark data](https://zenodo.org/records/14861498), the full panel and a list of 256 CMR genes from [Supplementary Table 1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM4_ESM.xlsx), one locus name per line without a header. The source table is tab-delimited despite its filename. Apply the [authors’ grouping rules](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/plots/varcall.r#L5-L42) to the existing counts.
 
 ```sh

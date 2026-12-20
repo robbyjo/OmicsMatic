@@ -174,6 +174,16 @@ final class OmicsCatalogCli {
                     "Skip hosted execution. Platform and RHEO deployments remain unverified. "
                     + "Use seven-bridges-qc --input metrics.tsv --out NEW for the local R047 main-phase QC rules only. "
                     + "Supply fractions. See docs/literature/catalog-20261220/README.md.";
+            case "rtg-tools" -> "Use rtg-eval --rtg-jar RTG.jar --reference ref.fa --baseline truth.vcf.gz "
+                    + "--calls query.vcf.gz --regions confidence.bed --out NEW. P247 used vcfeval 3.12.1. "
+                    + "Skip the separate vcfmerge step. Supply prepared inputs for comparison. "
+                    + "R047 lists 3.8.4 without identifying the subcommand. Review both TP columns and sample identity.";
+            case "vt" -> "Skip vt processing until the 0.57721 decomposition and normalization are validated. "
+                    + "For rtg-eval use prepared VCFs. The authors kept 1KGP undecomposed in the released workflow.";
+            case "t1k" -> "Skip T1K HLA and KIR genotyping pending a validated 1.0.5 runtime and matching allele references.";
+            case "jellyfish" -> "Skip the P247 genome count step pending validation of Jellyfish 2.2.10 canonical 25-mer counting.";
+            case "immuannot" -> "Skip Immuannot ground-truth annotation until revision e8da19c and matching HLA and KIR databases are verified.";
+            case "art-illumina" -> "Skip ART Illumina read simulation until version 2.5.8 has been validated.";
             case "dipcall" -> "Use dipcall --kit DIR --reference ref.fa --paternal pat.fa --maternal mat.fa --out NEW "
                     + "for autosomal variant calls with the original 0.1 Linux kit. Check diploid intervals. "
                     + "R047 lists the version only. Its exact command remains unknown.";
@@ -196,14 +206,15 @@ final class OmicsCatalogCli {
                     + "Check unassigned templates. See docs/literature/catalog-20261220/README.md.";
             case "bgzip", "tabix" -> "Run ukb-array-index --input sorted.vcf --out NEW for BGZF and TBI. "
                     + "Supply a plain sorted VCF of literal alleles. Keep the output pair together. "
-                    + "This covers the R047 array step only. Skip CRAM and the separate 0.2.6 role. "
+                    + "This covers the R047 array step only. Skip CRAM and the separate 0.2.6 role. P247 used tabix on prepared VCFs. "
                     + "See docs/literature/catalog-20261220/README.md.";
             case "ukb-loci" -> "Run ukb-loci --input FILE --out NEW on one cohort at a time. "
                     + "Use raw P values and check ties in decisions.tsv. R047 meta-analysis uses a separate rule.";
             case "cibersort" -> "For original CIBERSORTx supply your own licensed local image and private "
                     + "CIBERSORTX_EMAIL and CIBERSORTX_TOKEN. Skip original execution if unavailable.";
             case "review-deepvariant" -> "Use deepvariant call-original with supported 1.4.0 or 1.5.0 runtimes. "
-                    + "Skip original P214 execution. Its 1.8.0 release is unsupported. P152 has no stated release.";
+                    + "Skip original P214 execution. Its 1.8.0 release is unsupported. P152 has no stated release. "
+                    + "P247 reused 1.1.0 calls. Supply the published calls for that step.";
             case "review-svim-asm" -> "Use svim-asm call on assembly BAMs. Article 1.0.3, supplement 1.0.2. "
                     + "Specify --release explicitly. See docs/literature/svim-asm.md.";
             case "review-truvari" -> "Use svim-asm bench on matched single-sample VCFs and confident regions. "

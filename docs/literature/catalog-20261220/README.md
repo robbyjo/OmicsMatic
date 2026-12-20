@@ -5,13 +5,15 @@ The December 20, 2026 UTC edition covers 66 primary articles from *Nature*, 104 
 | File | Contents | How to join |
 | --- | --- | --- |
 | [Papers](papers.tsv) | 250 distinct DOIs, with first publication, authors, journal, PMID and PMC links | `paper_id` |
-| [Reported uses](tool-uses.tsv) | 4,261 uses across 3,874 distinct paper and tool pairs | `paper_id` and `tool_id` |
+| [Reported uses](tool-uses.tsv) | 4,276 uses across 3,882 distinct paper and tool pairs | `paper_id` and `tool_id` |
 | [Additional release evidence](version-evidence.tsv) | 153 citations, including 65 that supplement blank primary versions | `observation_row` counts data rows in this edition from one |
-| [Implementation status](implementation-status.tsv) | 1,014 labels including methods, runtime environments and reference resources | `tool_id` |
+| [Implementation status](implementation-status.tsv) | 1,019 labels including methods, runtime environments and reference resources | `tool_id` |
 
-The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 394 with tested upstream adapters. All 880 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 16 lack implementations and 11 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
+The index counts a label once even when multiple releases or operations were reported. It lists 486 labels with tested native Java operations and 395 with tested upstream adapters. All 881 implementation paths are published. Another 23 labels refer to validated families. Of the current labels, 21 lack implementations and 10 require review. A tested operation does not establish equivalent support for every application of a tool. Inspect [command prerequisites](../omics-catalog.md) before running a study analysis.
 
 ## What changed
+
+A follow-up review adds fifteen observations to [P247, Locityper](https://www.nature.com/articles/s41588-025-02362-4). Its [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/), [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6), [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) and [workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2) distinguish software releases and operations. The supplementary comparison used Locityper 0.15.1. The main Methods report 0.18.0 and Minimap2 2.26-r1175. The comparison reused existing DeepVariant 1.1.0 calls. WhatsHap phase 2.3 preceded read tagging. RTG vcfmerge 3.12.1 combined the Sniffles and DeepVariant calls. Keep ART Illumina, Jellyfish, T1K, Immuannot and vt execution pending. The additional records follow R047 in the table so earlier row numbers are stable.
 
 [Whole-genome sequencing of 490,640 UK Biobank participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/) is R047. It contributed 98 observations for 62 distinct labels and 31 additional version citations. The [methods supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) identifies operations and stage-specific versions. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf) supplies a second source for releases. The version list alone cannot establish a specific operation. For example, the exome and genome analyses used different DRAGEN versions. The array conversion used PLINK 1.9, separate from LD pruning and PLINK 2 file concatenation. Where the reporting summary lists only a general version, check the specific stage first.
 
@@ -681,9 +683,63 @@ python3 verify_dipcall.py --java java --jar "$JAR" --kit dipcall.kit --out new-c
 
 The default control is synthetic. To repeat the public reference check, add `--reference chr22-control.fa` with one FASTA record named `chr22` for GRCh38 chr22 positions 30,000,001 through 30,200,000 inclusive. Control variants are synthetic. Their positions are relative to that slice.
 
+## Compare single-sample VCFs with RTG Tools
+
+[Locityper supplementary section 2.1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM1_ESM.pdf#page=6) identifies **RTG Tools 3.12.1 vcfeval** and the HPRC Minigraph-Cactus baseline. The [reporting summary](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597825.1/41588_2025_2362_MOESM2_ESM.pdf#page=1) confirms the release. The [authors’ workflow](https://github.com/tprodanov/locityper-bench/tree/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2#comparing-vcf-files) compares each locus with an evaluation BED. The [R047 UK Biobank supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) lists RTG Tools 3.8.4 without naming its subcommand. The two releases are tested separately. The R047 command remains unknown.
+
+**Skip the separate vcfmerge operation.** The paper’s HiFi comparison merged two call sets. This adapter implements vcfeval. It requires prepared inputs.
+
+**Prepare a matched pair.** Use the same individual, assembly, contig names and appropriate confident regions. The P247 workflow splits multiallelic sites and uses vt to decompose and normalize variants. Its code leaves 1KGP calls undecomposed despite broader wording in the supplement. Supply the prepared VCFs and document that choice. This command does not perform those upstream steps.
+
+### Installation and inputs
+
+When permitted, download the no-JRE ZIP from [RTG Tools 3.12.1](https://github.com/RealTimeGenomics/rtg-tools/releases/tag/3.12.1) or [3.8.4](https://github.com/RealTimeGenomics/rtg-tools/releases/tag/3.8.4). Extract the release in a private directory. Set `RTG` to its `RTG.jar` and `JAR` to the toolbox JAR. The command checks the upstream JAR against the selected release hashes. Diagnostic talkback and usage reporting are disabled. If installation is prohibited, skip the analysis.
+
+```sh
+java -jar "$JAR" rtg-eval --rtg-jar "$RTG" --reference genome.fa \
+  --baseline base.vcf.gz --calls calls.vcf.gz --regions locus.bed \
+  --locus REGION1 --tool pangenie --sample SAMPLE1 --out comparison \
+  --no-log --no-config
+```
+
+Replace the example labels with the actual identifiers. The labels annotate output only. They do not select a VCF sample or change the evaluated intervals. Use sorted single-sample VCF files. The adapter stages, block-compresses and indexes both VCFs. Supply a reference FASTA, or use `--template genome.fa.sdf` for an existing RTG SDF. Provide enough temporary space for expanded inputs and the reference. Choose a new output directory outside the template.
+
+RTG uses its default filter behavior and genotype-aware matching. The optional `--regions` uses evaluation regions (`-e`), allowing equivalent representations across a boundary. It does not prefilter both VCFs to the BED. Without it, check that both files cover the same regions. The default is one thread. Use `--threads` to set 1–64. For a separate QUAL-scored comparison omit the three labels and set `--score QUAL`.
+
+### Interpret results and warnings
+
+**Read WARNINGS.md, analysis-status.json and rtg.log before using the results.** Keep logs, source identifiers and the original split VCFs in an approved location.
+
+- In `summary.tsv`, `None` denotes the unthresholded row. A second row can report an optimized threshold. Precision uses matched call records. Sensitivity uses matched baseline records. A single baseline variant can match two calls. Do not substitute one count for the other.
+- `eval/` preserves RTG's outputs including `summary.txt`, the score curves and the true-positive, false-positive and false-negative VCFs. The adapter preserves undefined metrics as `NaN`. Review zero denominators and missing scores.
+- For GQ scoring the three labels together request `varcall.tsv`. The native Java step follows the [authors’ completed-curve calculation](https://github.com/tprodanov/locityper-bench/blob/ed5c5b4c6f7495287a9fff6b62eb7666409ef2e2/combine_vcfevals.py). For each threshold 0, 1 and 10 it takes the last qualifying row in each SNP, non-SNP and weighted curve. The script treats a score of `None` as infinity and pads unavailable fields with `NA`. Inspect missing scores and retain fractional counts. See [P247 aggregation](../pangenie.md#reproduce-the-p247-published-comparison-in-java) for combining prepared counts over loci. The fallback for absent RTG directories is outside this command.
+- **SKIP3** means a missing prerequisite. Supply the approved runtime and readable inputs. **FAIL2** means invalid options, an unsupported release or a failed comparison. Correct the issue and retry in a fresh output directory. **NO_RESULT** means no baseline variants were available for comparison. Check contig names, overlap and filters. Do not interpret it as perfect concordance.
+
+### Validate against the release
+
+Use Python 3.11 or later and Java 17 or later. Repeat with each upstream JAR. The [verifier](verify_rtg_eval.py) compares count tables, split VCFs and ROC data with a direct invocation. It checks representation changes, missing scores, self-comparison, interval boundaries, output protection and unavailable or invalid runtimes.
+
+```sh
+python3 verify_rtg_eval.py --jar "$JAR" --rtg-jar "$RTG" --out rtg-check.json \
+  --locus chr22 --tool synthetic --sample CONTROL
+```
+
+For a separate public control use the [pinned Illumina hap.py example](https://github.com/Illumina/hap.py/tree/84011695b2ff2406c16a335106db6831fb67fdfe/example/happy). Run from a private directory containing these four files and set `VERIFIER` to the verifier path.
+
+```sh
+python3 "$VERIFIER" --jar "$JAR" --rtg-jar "$RTG" --out chr21-check.json \
+  --reference hg38.chr21.fa --baseline PG_NA12878_hg38-chr21.vcf.gz \
+  --calls NA12878-GATK3-chr21.vcf.gz --regions PG_Conf_hg38-chr21.bed.gz \
+  --locus chr21 --tool gatk3 --sample NA12878
+```
+
+For the public control, both GQ and QUAL scoring yielded 58,176 matched baseline records, 494 false positives and 1,260 false negatives. Matched query records depended on the release. RTG 3.12.1 returned 58,198 and RTG 3.8.4 returned 58,199. Record the release with the results.
+
+These controls test software behavior. They do not recreate the HPRC or UK Biobank study comparisons.
+
 ## Reproduce the audit
 
-[review.json](review.json) pins the four PMC files for R047, section and paragraph locators, hashes, paper metadata and extra version citations. Article paragraph numbers refer to one-based paragraph order within the JATS body or back matter. Word ordinals include all paragraphs in document order, including table cells and empty paragraphs. Reporting summary pages were checked visually. The script confirms the PDF hashes and the selected XML and Word paragraph hashes. Review interpretation and visual transcriptions against the cited pages.
+[review.json](review.json) pins the four PMC files for R047, section and paragraph locators, hashes, paper metadata and extra version citations. Article paragraph numbers refer to one-based paragraph order within the JATS body or back matter. Word ordinals include all paragraphs in document order, including table cells and empty paragraphs. Reporting summary pages were checked visually. For the P247 additions, the same source folder must contain the files named by `additional_uses` at their pinned SHA-256 values. Existing observations and citation links remain in order. The script confirms the PDF hashes and the selected XML and Word paragraph hashes. Review interpretation and visual transcriptions against the cited pages.
 
 ```sh
 python -B tools/literature/roll_catalog.py --edition 20261220 --sources /path/to/pinned-files

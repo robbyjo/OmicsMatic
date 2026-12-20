@@ -91,6 +91,33 @@ class OmicsCatalogCliTest {
         assertEquals(0,totals().get("skip_labels"));
     }
 
+    @Test void p247RtgComparisonUsesItsOwnRelease() throws IOException {
+        run(0,"--paper","P247","--id","rtg-tools","--edition","3.12.1");
+        assertTrue(read("observations.tsv").contains("vcfmerge"));
+        assertTrue(read("tools.tsv").contains("Skip the separate vcfmerge"));
+        assertEquals(2,totals().get("observations"));
+        assertEquals(0,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("rtg-eval --rtg-jar"));
+        assertTrue(read("observations.tsv").contains("vcfeval"));
+    }
+
+    @Test void r047RtgRoleRemainsUnspecified() throws IOException {
+        run(0,"--paper","R047","--id","rtg-tools");
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("observations.tsv").contains("3.8.4"));
+        assertTrue(read("tools.tsv").contains("without identifying the subcommand"));
+    }
+
+    @Test void p247ReportingSummaryGapsAreVisible() throws IOException {
+        run(0,"--paper","P247");
+        assertTrue(read("observations.tsv").contains("2.26-r1175"));
+        assertTrue(read("observations.tsv").contains("vt uniq"));
+        assertEquals(23,totals().get("observations"));
+        assertEquals(16,totals().get("labels"));
+        assertEquals(5,totals().get("skip_labels"));
+        assertTrue(read("tools.tsv").contains("Skip vt processing"));
+    }
+
     @Test void r047DipcallScope() throws IOException {
         run(0,"--paper","R047","--id","dipcall");
         String result=read("tools.tsv");
