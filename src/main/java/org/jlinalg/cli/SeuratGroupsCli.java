@@ -12,7 +12,7 @@ final class SeuratGroupsCli {
     private SeuratGroupsCli() {}
 
     private static final String HELP = """
-            seurat-groups aggregate|average|dotplot --matrix FILE --cells META.tsv
+            seurat-groups aggregate|average|dotplot|heatmap --matrix FILE --cells META.tsv
               --group-by FIELD[,FIELD...] --out NEW [--genes GENES.tsv]
               [--features SUBSET.tsv] [--levels ORDER.tsv]
             Matrix TSV has gene followed by unique cell names. For Matrix Market supply
@@ -30,6 +30,11 @@ final class SeuratGroupsCli {
               [--scale true] [--col-min -2.5] [--col-max 2.5] [--dot-min 0]
               [--dot-scale 6] [--scale-by radius|size] [--scale-min PCT] [--scale-max PCT]
               dot-min is a fraction. Size limits are percentages. See dots.tsv and dotplot.svg.
+            heatmap     --profile heart|positional|granular --markers FILE
+              Supply one grouping field and the log-normalized data layer. Select cells first.
+              For heart supply gene in display order. Set --levels to the panel column order.
+              For accessibility use gene, cluster, p_val_adj, avg_log2FC in source row order.
+              Check memberships.tsv before using atlas plots. See docs/literature/seurat-groups/heatmap.md.
             Check groups.tsv, manifest.yaml and WARNINGS.md before interpretation.
             SKIP3. Restore the missing file. FAIL2. Correct input or options and retry with a new output.
             """;
@@ -46,9 +51,13 @@ final class SeuratGroupsCli {
             switch (op) {
                 case "aggregate" -> allowed.add("liver-filter");
                 case "average" -> allowed.add("layer");
+                case "heatmap" -> {
+                    allowed.remove("features");
+                    allowed.addAll(List.of("profile", "markers"));
+                }
                 case "dotplot" -> allowed.addAll(List.of("scale", "col-min", "col-max",
                         "dot-min", "dot-scale", "scale-by", "scale-min", "scale-max"));
-                default -> throw new IllegalArgumentException("Choose aggregate, average or dotplot");
+                default -> throw new IllegalArgumentException("Choose aggregate, average, dotplot or heatmap");
             }
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), allowed);
             return VariantScoreAnalysis.execute("seurat-groups", op, options, out, err, (dir, manifest, warnings) -> {
@@ -59,13 +68,14 @@ final class SeuratGroupsCli {
                 String layer = options.getOrDefault("layer", op.equals("aggregate") ? "counts" : "data");
                 if (!Set.of("counts", "data", "scale.data").contains(layer))
                     throw new IOException("Choose --layer counts, data or scale.data");
-                boolean dots = op.equals("dotplot");
+                boolean dots = op.equals("dotplot"), heatmap = op.equals("heatmap");
+                if (heatmap && by.contains(",")) throw new IOException("Supply one grouping field for a heatmap");
                 var plot = dots ? plotOptions(options) : null;
                 if (dots) SeuratDotPlot.checkOptions(plot);
                 var pins = new LinkedHashMap<String,Pin>();
                 var hashes = new LinkedHashMap<String,String>();
-                for (String key : List.of("matrix", "cells", "genes", "features", "levels")) {
-                    if (key.equals("matrix") || key.equals("cells") || options.containsKey(key)) {
+                for (String key : List.of("matrix", "cells", "genes", "features", "levels", "markers")) {
+                    if (key.equals("matrix") || key.equals("cells") || (heatmap && key.equals("markers")) || options.containsKey(key)) {
                         Pin pin = AnalysisFileSupport.input(options, key);
                         hashes.put(key, pin.sha256());
                         pins.put(key, pin);
@@ -74,13 +84,16 @@ final class SeuratGroupsCli {
                 manifest.put("input_sha256", hashes);
                 manifest.put("layer", layer);
                 manifest.put("matrix_format", pins.containsKey("genes") ? "Matrix Market" : "TSV");
-                var groups = SeuratGrouping.read(pins.get("cells"), by, pins.get("levels"), dots, warnings);
+                var groups = SeuratGrouping.read(pins.get("cells"), by, pins.get("levels"), dots || heatmap, warnings);
                 manifest.put("grouping_fields", groups.fields());
                 manifest.put("group_count", groups.names().size());
                 manifest.put("input_cells", groups.cells().size());
                 manifest.put("included_cells", Arrays.stream(groups.sizes()).sum());
                 var result = new SeuratGroupMatrix(groups, op, layer);
-                result.read(pins.get("matrix"), pins.get("genes"), pins.get("features"), manifest, warnings);
+                SeuratHeatmap panel = heatmap ? SeuratHeatmap.select(dir, groups, pins.get("markers"),
+                        FollowupSupport.required(options, "profile"), manifest, warnings) : null;
+                result.read(pins.get("matrix"), pins.get("genes"),
+                        heatmap ? panel.features() : pins.get("features"), manifest, warnings);
                 for (var pin : pins.values()) pin.check();
                 groups.write(dir);
                 if (dots) {
@@ -88,6 +101,7 @@ final class SeuratGroupsCli {
                             result.detected.toArray(double[][]::new), plot, warnings);
                 } else {
                     writeMatrix(dir, groups, result, op.equals("aggregate") ? "counts.tsv" : "averages.tsv");
+                    if (heatmap) panel.write(dir, groups.names(), result, manifest, warnings);
                     if (liver) filter(dir, groups, result, manifest, warnings);
                 }
             });

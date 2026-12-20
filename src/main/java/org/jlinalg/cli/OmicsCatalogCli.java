@@ -368,6 +368,7 @@ final class OmicsCatalogCli {
                     + "See docs/literature/seurat-module/README.md. "
                     + "Use seurat-groups aggregate for cell-type and donor counts (P187), average for group "
                     + "expression (P094, P160) or dotplot for a detection and expression panel (P200). "
+                    + "Use seurat-groups heatmap on supplied P160 or P094 panels. Verify labels and scaling. "
                     + "See docs/literature/seurat-groups/README.md. Other Seurat operations still require "
                     + "their own prerequisites. Skip unavailable runtime analyses.";
             case "ldsc" -> "Use ldsc-tools munge --sumstats GWAS --out NEW for signed P-to-Z conversion in Java. "

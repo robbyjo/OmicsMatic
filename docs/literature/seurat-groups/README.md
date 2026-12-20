@@ -1,6 +1,6 @@
 # Seurat group summaries in Java
 
-Use `seurat-groups` to sum counts, calculate group means or plot detection and expression. It accepts one supplied assay layer. It does not infer cell types, merge objects or normalize counts. The commands need no R installation.
+Use `seurat-groups` to sum counts, calculate group means or plot detection and expression. It also [renders grouped heatmaps](heatmap.md) for expression or accessibility. It accepts one supplied assay layer. It does not infer cell types, merge objects or normalize counts. The commands need no R installation.
 
 [AggregateExpression](https://satijalab.org/seurat/reference/aggregateexpression) supplies the donor profiles for P187. [AverageExpression](https://satijalab.org/seurat/reference/averageexpression) supports expression summaries such as those used in [P094](https://doi.org/10.1038/s41588-026-02748-y) and [P160](https://doi.org/10.1038/s41588-025-02352-6). [DotPlot](https://satijalab.org/seurat/reference/dotplot) is the basis of the P200 inner-ear panel. The [Seurat 5.6.0 grouping](https://github.com/satijalab/seurat/blob/75dfa8603befe31505e6287d32dc86c607732bd6/R/utilities.R) and [5.3.1 plot](https://github.com/satijalab/seurat/blob/ca0ab0f9dd6863fac4a6af87280d48c8f9cc9b95/R/visualization.R#L4450-L4663) sources define the calculations. See [module scoring](../seurat-module/README.md) for a different operation.
 
@@ -65,7 +65,7 @@ In the [facial atlas](https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/), the a
 - For the granular analysis, set `--group-by specific` and take the first thirty qualifying rows per cluster from the granular marker table.
 - Both selections require adjusted P below 0.05 and average log2 fold change above 1. When a peak appears in several clusters, request it once and retain a separate table of cluster memberships.
 
-The command stops at group means. Z-scores, clustering and display order are separate steps. The authors' code archive does not include the processed object. The [Dryad deposit](https://doi.org/10.5061/dryad.7m0cfxq8t) describes count matrices. Validation against the original processed accessibility data and marker tables remains open.
+The average command stops at group means. The [heatmap profiles](heatmap.md) select markers, calculate scores and apply the display order. The positional scaling is inferred. Check the annotation warning. The authors' code archive does not include the processed object. The [Dryad deposit](https://doi.org/10.5061/dryad.7m0cfxq8t) describes count matrices. Validation against the original processed accessibility data and marker tables remains open.
 
 ### P160 developing heart comparison
 
@@ -76,7 +76,7 @@ The [heart atlas](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597827/) and the [c
 | 3d | 19-2, 19-1, 12, 9, 14 | 4,223 | 5 | 9 | 45 |
 | 3e | 18, 4-2, 4-1, 6 | 2,449 | 4 | 9 | 36 |
 
-Both Java packages agreed on all 81 means with Seurat 5.6.0 and a replay of the [study versions](https://github.com/rmauron/HDCA_heart_dev/blob/3f5eef2ddd2d590542529b40775e6b86d3979951/environments/renv.lock) to within 7.2e-15 absolute error. The same means agreed with a separate direct calculation within 1.5e-14. The older averaging routines preserve underscores in these labels. For example, join the historical `AVB-BB_CM` to the modern `AVB-BB-CM` through the original `cell.types` field in `groups.tsv`. The comparison verifies the panel means only. Other parts of the historical environment, clustering and figure rendering remain unverified.
+Both Java packages agreed on all 81 means with Seurat 5.6.0 and a replay of the [study versions](https://github.com/rmauron/HDCA_heart_dev/blob/3f5eef2ddd2d590542529b40775e6b86d3979951/environments/renv.lock) to within 7.2e-15 absolute error. The same means agreed with a separate direct calculation within 1.5e-14. The older averaging routines preserve underscores in these labels. For example, join the historical `AVB-BB_CM` to the modern `AVB-BB-CM` through the original `cell.types` field in `groups.tsv`. That comparison covers panel means. The [heart profile](heatmap.md) separately checks all 81 uncentered scores against R. Other parts of the historical environment, clustering and figure rendering remain unverified.
 
 ### P187 liver donor profiles
 

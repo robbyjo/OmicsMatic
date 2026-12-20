@@ -720,6 +720,7 @@ class OmicsCatalogCliTest {
         run(0,"--id","seurat","--paper",paper);
         String tools = read("tools.tsv");
         assertTrue(tools.contains("seurat-groups aggregate"));
+        assertTrue(tools.contains("seurat-groups heatmap"));
         assertTrue(tools.contains("average for group expression"));
         assertTrue(tools.contains("dotplot"));
     }

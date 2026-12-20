@@ -62,7 +62,7 @@ record SeuratGrouping(List<String> fields, List<String> cells, List<List<String>
                     key.add(v);
                 }
                 if (key.contains("NA")) {
-                    if (dots) throw new IOException("Supply complete DotPlot group annotations. Check row " + row.getRecordNumber());
+                    if (dots) throw new IOException("Supply complete group annotations for plots. Check row " + row.getRecordNumber());
                     skipped++;
                     perCell.add(null);
                 } else {
