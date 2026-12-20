@@ -1,5 +1,7 @@
 # PLINK 2 association, clumping and LD with imputed genotypes
 
+**Combine scores by participant.** The [PLINK 2 and Java score workflow](plink-score.md) applies PRS-CS weights, checks the scored alleles and sums the chromosome reports. Require all 22 autosomes for genome-wide scores. For P088, remove the effects of ten ancestry PCs before standardization.
+
 Use `plink-tools --task dosage` to run the [PLINK 2 regression](https://www.cog-genomics.org/plink/2.0/assoc), [clumping](https://www.cog-genomics.org/plink/2.0/postproc#clump) or [unphased LD](https://www.cog-genomics.org/plink/2.0/ld) operation. An independent Java operation screens submitted summary statistics. The [16 catalog records from 15 papers](plink-dosage-papers.tsv) identify which input and model choices still need checking.
 
 **Do not interpret an unfinished fit as an association.** Inspect `STATUS`, `WARNINGS.md`, the raw PLINK report and the sample ledger before using estimates. Keep only successful, harmonized rows for the intended cohort and stratum. Protect the output directory as study data. It can contain participant identifiers, coded phenotypes, covariates and local paths.

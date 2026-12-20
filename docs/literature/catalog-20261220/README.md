@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+**Combine scores by participant.** The [PLINK 2 and Java score workflow](../plink-score.md) applies PRS-CS weights, checks the scored alleles and sums the chromosome reports. Require all 22 autosomes for genome-wide scores. For P088, remove the effects of ten ancestry PCs before standardization.
+
 **Check which error rate you need.** [P032 spectrum-level q-values](../human-psm-qvalue.md) concern existing interact reports only. Keep them separate from the SAINTexpress interaction BFDR and the paper’s original MaxQuant search.
 
 **Check the iBAQ charge setting and zero counts.** The [Java measurement workflow](../ibaq/evidence.md) reads paired settings, checks raw-file assignments and preserves undefined values. Five human exports supplied 51,635 numeric comparisons. P230 still lacks original linked features.

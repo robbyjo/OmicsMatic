@@ -17,9 +17,12 @@ import static org.jlinalg.cli.FollowupSupport.*;
 /** Audited PLINK 2 operations on imputed panels, plus the independent P107 cohort screen. */
 final class PlinkDosageCli {
     static final String HELP = """
-        plink-tools --task dosage --operation glm|clump|ld|cohort-qc --out NEW
+        plink-tools --task dosage --operation glm|clump|ld|cohort-qc|score|score-combine --out NEW
         Java cohort-qc: --summary TSV --cases N --controls N
           Require ID BETA SE P MAF INFO. See qualified.tsv and cohort-qc.tsv.
+        Java score-combine: --parts TSV --scope autosomes|subset --standardize sample|population|none
+          [--pcs TSV] Adjust summed scores for supplied PCs before standardization.
+          Supply CHR DIRECTORY for completed score operations. See docs/literature/plink-score.md.
         Original PLINK 2 operations require --home SEALED_HOME or JLINALG_PLINK_HOME
         and one panel: --pfile PREFIX | --vcf VCF --dosage DS|GP |
                        --bgen BGEN --ref-mode ref-first|ref-last [--sample SAMPLE]
@@ -30,6 +33,9 @@ final class PlinkDosageCli {
                [--profile p107 | --clump-p1 0.0001 --clump-p2 0.01 --clump-r2 0.5 --clump-kb 250]
                ID A1 P plus INFO for P107. Use separate stratum and locus inputs.
           ld: [--stat r|r2 --allele-order ref|major] square unphased float64 LD and .vars order
+          score: --weights PRS_CS_FILE --chromosome 1..22 --model-id NAME
+               --missing mean|omit --absent fail|skip --ambiguous keep|drop --mhc none|START-END
+               Use per-allele PRS-CS effects on one autosome. Mean requires an adequate reference cohort.
           All original runs: [--threads 1 --memory-mib 768 --timeout-seconds 3600]
         See docs/literature/plink-dosage.md. Missing prerequisites skip with exit 3.
         Failures return 2. Inspect WARNINGS.md and rerun in a new directory.
@@ -38,6 +44,8 @@ final class PlinkDosageCli {
     private static final Set<String> PANEL = Set.of("pfile","vcf","dosage","bgen","ref-mode","sample",
             "home","timeout-seconds","threads","memory-mib");
     private static final Map<String,Set<String>> EXTRA = Map.of(
+            "score",Set.of("weights","chromosome","model-id","missing","absent","ambiguous","mhc"),
+            "score-combine",Set.of("parts","scope","standardize","pcs"),
             "glm",Set.of("cohort","model","binary-coding","covariates","profile"),
             "ld",Set.of("stat","allele-order"),
             "clump",Set.of("profile","association","ld-mode","clump-p1","clump-p2","clump-r2","clump-kb"),
@@ -127,13 +135,17 @@ final class PlinkDosageCli {
 
     private void execute() throws Exception {
         String op = required(o,"operation");
-        if (!EXTRA.containsKey(op)) throw new IOException("Select glm, ld, clump or cohort-qc");
+        if (!EXTRA.containsKey(op)) throw new IOException("Select glm, ld, clump, cohort-qc, score or score-combine");
         var allowed = new HashSet<>(BASE);
         allowed.addAll(EXTRA.get(op));
-        if (!op.equals("cohort-qc")) allowed.addAll(PANEL);
+        if (!op.equals("cohort-qc") && !op.equals("score-combine")) allowed.addAll(PANEL);
         PlinkToolsCli.validateOptions(o,allowed);
         manifest.put("dosage_operation",op);
-        if (op.equals("cohort-qc")) {
+        if (op.equals("score-combine")) {
+            manifest.put("engine","java");
+            PlinkScoreParts.combine(file("parts"),o.containsKey("pcs") ? file("pcs") : null,
+                    required(o,"scope"),required(o,"standardize"),dir,manifest,warnings,this::pin);
+        } else if (op.equals("cohort-qc")) {
             manifest.put("engine","java");
             PlinkDosageQc.run(file("summary"),dir,integer(o,"cases",0,1,Integer.MAX_VALUE),
                     integer(o,"controls",0,1,Integer.MAX_VALUE),manifest,warnings);
@@ -154,6 +166,7 @@ final class PlinkDosageCli {
             var markers = PlinkDosageReports.markers(Path.of(base+".pvar"),op.equals("glm") && p107);
             manifest.put("autosomal_markers",markers.size());
             switch (op) {
+                case "score" -> score(Path.of(base+".psam"),markers);
                 case "glm" -> glm(Path.of(base+".psam"),markers);
                 case "ld" -> ld(markers);
                 case "clump" -> clump(markers);
@@ -215,6 +228,20 @@ final class PlinkDosageCli {
 
     private ArrayList<String> panel() {
         return new ArrayList<>(List.of("--pfile",prefix,"--autosome"));
+    }
+
+    private void score(Path psam, Map<String,PlinkDosageReports.Marker> markers) throws Exception {
+        var spec = PlinkScoreParts.Spec.parse(o);
+        int count = PlinkScoreWeights.prepare(file("weights"),spec.chr(),markers,spec.absent().equals("skip"),
+                dir,warnings,spec);
+        var args = panel();
+        args.addAll(List.of("--score","weights.tsv","1","2","3","header-read","list-variants",
+                "cols=fid,nallele,denom,dosagesum,scoreavgs,scoresums"));
+        if (spec.missing().equals("omit")) args.add("no-mean-imputation");
+        else warnings.add("WARNING. PLINK estimates allele frequencies from the panel for mean imputation. "
+                + "Check ancestry and founder counts. Supply an adequate cohort or explicitly choose --missing omit.");
+        original(args,"result","score");
+        PlinkScoreParts.finish(spec,count,psam,dir,manifest,warnings);
     }
 
     private void glm(Path psam, Map<String,PlinkDosageReports.Marker> markers) throws Exception {
