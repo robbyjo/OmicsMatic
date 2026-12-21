@@ -1,5 +1,7 @@
 # Original dense PEER workflows
 
+[Select PEER factors by eQTL discovery](peer-selection.md). Compare study-specific rules, test complete association families or run a native linear scan. Check ties and unresolved choices before reuse.
+
 The source-built JAR exposes original-runtime PEER RUN, offline VERIFY and
 REPLAY through `peer-tools` and standalone `org.jlinalg.cli.PeerWorkflowCli`.
 Catalog admission is a separate guarded step. The released 0.4.0 predates

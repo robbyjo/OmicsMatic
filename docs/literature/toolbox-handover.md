@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Select PEER factors by eQTL discovery](peer-selection.md). Compare study-specific rules, test complete association families or run a native linear scan. Check ties and unresolved choices before reuse.
+
 [Estimate mitochondrial heteroplasmy and test expression associations](mgatk.md) for P144. Select the article Methods or a script profile before comparing gene ranks.
 
 [Count copy-number events and affected patients](cna-burden.md) from R006, event ledgers or GATK segments. Resolve the conflicting R006 group totals before interpreting comparisons.

@@ -16,11 +16,26 @@ import static org.junit.jupiter.api.Assertions.*;
 class PeerGlobalCliTest {
     private record Result(int code,String out,String err) { }
     @Test void globalHelpMatchesStandalone() {assertEquals(invoke(false,"--help"),invoke(true,"--help"));}
-    @Test void rootHelpAddsExactlyOneCommand()throws IOException {
-        var out=new ByteArrayOutputStream();var err=new ByteArrayOutputStream();assertEquals(0,JLinAlgCli.run(new String[]{"--help"},new PrintStream(out,true,StandardCharsets.UTF_8),new PrintStream(err,true,StandardCharsets.UTF_8)));
-        String help=normalize(out.toString(StandardCharsets.UTF_8));String line=Arrays.stream(help.split("\n",-1)).filter(s->s.contains("java -jar omicsmatic-<version>.jar peer-tools --help")).findFirst().orElseThrow();assertEquals(1,Arrays.stream(help.split("\n",-1)).filter(line::equals).count());
-        String projection=String.join("\n",Arrays.stream(help.split("\n",-1)).filter(s->!line.equals(s)).toList());
-        try(var input=PeerGlobalCliTest.class.getResourceAsStream("peer-global-preceding-root-help.txt")){assertNotNull(input);assertEquals(normalize(new String(input.readAllBytes(),StandardCharsets.UTF_8)),projection);}assertEquals("",err.toString(StandardCharsets.UTF_8));
+    @Test void rootHelpAddsPeerOnceAndRetainsEveryPrecedingCommand() throws IOException {
+        var out = new ByteArrayOutputStream();
+        var err = new ByteArrayOutputStream();
+        assertEquals(0,JLinAlgCli.run(new String[]{"--help"},new PrintStream(out,true,StandardCharsets.UTF_8),
+                new PrintStream(err,true,StandardCharsets.UTF_8)));
+        var lines = normalize(out.toString(StandardCharsets.UTF_8)).lines().map(String::stripLeading).toList();
+        String peer = "java -jar omicsmatic-<version>.jar peer-tools --help";
+        assertEquals(1,lines.stream().filter(peer::equals).count());
+        // The fixture predates later commands. Project onto its original ordered vocabulary,
+        // allowing only newly registered command lines and indentation changes.
+        try (var input = PeerGlobalCliTest.class.getResourceAsStream("peer-global-preceding-root-help.txt")) {
+            assertNotNull(input);
+            var before = normalize(new String(input.readAllBytes(),StandardCharsets.UTF_8))
+                    .lines().map(String::stripLeading).toList();
+            var prior = new java.util.HashSet<>(before);
+            assertFalse(prior.contains(peer));
+            assertEquals(before,lines.stream().filter(line -> prior.contains(line) ||
+                    !line.startsWith("java -jar omicsmatic-<version>.jar ")).toList());
+        }
+        assertEquals("",err.toString(StandardCharsets.UTF_8));
     }
     @Test void malformedArgumentsMatchStandaloneFailure() {var result=invoke(true,"--not-a-mode");assertEquals(2,result.code);assertEquals(invoke(false,"--not-a-mode"),result);}
     @Test void unknownModeMatchesStandaloneFailure()throws IOException {Path path=home().resolve("request.json");Files.writeString(path,"{\"schema_version\":1,\"mode\":\"UNKNOWN\"}");var result=invoke(true,"--request",path.toString());assertEquals(2,result.code);assertEquals(invoke(false,"--request",path.toString()),result);}
