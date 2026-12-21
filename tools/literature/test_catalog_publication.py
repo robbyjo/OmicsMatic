@@ -42,8 +42,8 @@ class PublicationTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.qualify()
 
-    def test_workflows_and_existing_adapters_require_explicit_scope(self):
-        for prior in ("study-specific-workflow", "existing-adapter"):
+    def test_workflows_adapters_and_lookups_require_explicit_scope(self):
+        for prior in ("study-specific-workflow", "existing-adapter", "existing-lookup"):
             with self.subTest(prior=prior):
                 self.tools["ccs"] = dict(project_status=prior, source_publication="")
                 for invalid in (None, "", "  "):

@@ -298,7 +298,12 @@ final class OmicsCatalogCli {
             case "ukb-loci" -> "Run ukb-loci --input FILE --out NEW on one cohort at a time. "
                     + "Use raw P values and check ties in decisions.tsv. R047 meta-analysis uses a separate rule. "
                     + "Use ukb-loci meta and ukb-loci novelty for multi-ancestry signals. See ukb-novelty.md.";
-            case "review-gwas-catalog","review-open-targets-platform","efo" ->
+            case "review-gwas-catalog" -> "native-subset-validated".equals(t.get("project_status"))
+                    ? "Use catalog-match tpmi for R037, cnv for R041, and gxe with curated interactions for R040. "
+                    + "Use gwasrapidd lookup for R034 and ukb-loci novelty for R047. "
+                    + "R048 requires cohort review and R052 describes deposition. See catalog-match.md."
+                    : "For R047 use ukb-loci novelty. Verify ancestry, reference coverage and mapped terms.";
+            case "review-open-targets-platform","efo" ->
                     "For R047 use ukb-loci novelty with GRCh38 GWAS Catalog associations, Open Targets lead hits and EFO. "
                     + "Check source coverage and mapped terms before interpreting no matches. See ukb-novelty.md.";
             case "cibersort" -> "For original CIBERSORTx supply your own licensed local image and private "

@@ -75,6 +75,22 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
+    @CsvSource({"20261215,4,false", "20261220,5,false", "20261221,7,true"})
+    void gwasCatalogQualificationRespectsSnapshot(String snapshot, int papers, boolean qualified) throws IOException {
+        run(0,"--snapshot",snapshot,"--id","review-gwas-catalog");
+        assertEquals(papers,totals().get("observations"));
+        assertEquals(papers,totals().get("papers"));
+        assertEquals(0,totals().get("skip_labels"));
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains(qualified ? "\tnative-subset-validated\t" : "\texisting-lookup\t"));
+        for (String term : List.of("GwasCatalogMatch.java", "catalog-match", "\tpublished\t"))
+            assertEquals(qualified,tools.contains(term));
+        String observations = read("observations.tsv");
+        for (String study : List.of("R037", "R041"))
+            assertTrue(observations.contains(study + "\treview-gwas-catalog\t"));
+    }
+
+    @ParameterizedTest
     @CsvSource({"20261215,false", "20261220,false", "20261221,true"})
     void emptyDropsQualificationRespectsSnapshot(String snapshot, boolean qualified) throws IOException {
         run(0,"--snapshot",snapshot,"--id","review-emptydrops");
