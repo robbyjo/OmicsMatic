@@ -125,6 +125,21 @@ final class PlinkScoreAdjustment {
         throw new IOException("Require a finite decimal in " + name + " at line " + line);
     }
 
+    /** Apply the same adjustment after an in-memory FID/IID join. */
+    static double[] pooled(double[][] pcs, double[] scores, boolean sample) throws IOException {
+        if (pcs.length != scores.length || pcs.length == 0 || pcs.length <= pcs[0].length + 1)
+            throw new IOException("Need matched scores and residual degrees of freedom");
+        var rows = new ArrayList<Row>(pcs.length);
+        for (int i = 0; i < pcs.length; i++) {
+            if (pcs[i].length != pcs[0].length) throw new IOException("Inconsistent PC count");
+            double[] design = new double[pcs[i].length + 1];
+            design[0] = 1;
+            System.arraycopy(pcs[i], 0, design, 1, pcs[i].length);
+            rows.add(new Row(null, null, scores[i], design));
+        }
+        return fit(rows, pcs[0].length + 1, sample).z();
+    }
+
     private static Fit fit(List<Row> rows, int p, boolean sample) throws IOException {
         int n = rows.size();
         double[] y = new double[n];

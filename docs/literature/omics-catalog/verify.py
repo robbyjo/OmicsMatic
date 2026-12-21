@@ -197,7 +197,13 @@ def latest_transition(old, new, review):
     """Verify the dated removals separately from the scope decision and incoming papers."""
     assert review["previous"] == PREVIOUS and review["window"] == ["2023-12-21", "2026-12-21"]
     assert all(old["tables_sha256"][name] == review["baseline"][name] for name in FILES)
-    assert not any(review.get(k) for k in ("summary_correction", "release_review", "additional_uses"))
+    assert not any(review.get(k) for k in ("summary_correction", "release_review"))
+    assert len(review["additional_uses"]) == 1
+    inference = review["additional_uses"][0]
+    assert (inference["paper_id"], inference["tool_id"], inference["version"]) == ("P088", "prscs", "2022-11")
+    assert inference["source_file"] == "P088.xml" and inference["evidence_kind"] == "article"
+    assert inference["source_url"] == "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631763.1/PMC11631763.1.xml"
+    assert inference["source_sha256"] == "eca555c862aaec7bb1047da71824b51aa744f6bebf8361a3f1f598c6c8db5827"
     retired = [p["paper_id"] for p in old["papers"] if p["first_publication_date"] < review["window"][0]]
     excluded = [item["paper_id"] for item in review["scope_exclusions"]]
     assert sorted(retired) == review["retired"] == list(RETIRED)
@@ -217,7 +223,10 @@ def latest_transition(old, new, review):
     assert len(common) == 245 and len(preserved) == 4236 and citations == 157
     tail = new["records"][len(preserved):]
     additional = check_appended(tail, review, preserved, new["metadata"])
-    assert additional == 0 and {r["paper_id"] for r in tail} == set(ADDED)
+    incoming = len(tail) - additional
+    assert additional == 1 and incoming == 101
+    assert {r["paper_id"] for r in tail[:incoming]} == set(ADDED)
+    assert not any(r["paper_id"] == "P088" and r["tool_id"] == "prscs" for r in preserved)
     removed = sorted(old["metadata"].keys() - new["metadata"].keys())
     introduced = sorted(new["metadata"].keys() - old["metadata"].keys())
     assert introduced == sorted(t["tool_id"] for t in review["new_tools"])
@@ -226,7 +235,7 @@ def latest_transition(old, new, review):
         assert all(item[k] == tool[k] for k in ("tool", "project_status", "source_publication", "public_source_url"))
     return dict(retired=list(RETIRED), scope_exclusions=excluded, added=list(ADDED), retained_papers=len(common),
                 retained_observations=len(preserved), retained_citations=citations, retired_labels=removed,
-                added_labels=introduced, added_observations=len(tail), additional_observations=additional)
+                added_labels=introduced, added_observations=incoming, additional_observations=additional)
 
 
 def same_export(root, stamp, left, right):
@@ -316,6 +325,7 @@ def check_searches(command, source, stamp, data, root):
             queries.append((paper, flags, pick))
             queries.append((paper + "_external", ["--catalog", str(source.resolve()), *flags], pick))
     for key, paper, tool, token in (
+        ("dcm_prscs", "P088", "prscs", "2022-11"),
         ("maxquant_dda", "P014", "maxquant", "2.5.1.0"),
         ("maxquant_tmt", "P144", "maxquant", "1.6.14.0"),
         ("module", "P014", "maxdia", "2.5.1.0"),
@@ -352,6 +362,8 @@ def check_searches(command, source, stamp, data, root):
     for name in ("maxquant_dda", "maxquant_tmt", "limma_first", "limma_second", "workflow_pin",
                  "code_release", "binary_path", "form"):
         assert results[name]["observations"] == int(stamp != FIRST), (stamp, name)
+    assert results["dcm_prscs"]["observations"] == int(stamp == CURRENT)
+    assert results["dcm_prscs"]["paper_tool_pairs"] == int(stamp == CURRENT)
     # P107 has a separate, already cited article observation in all three editions.
     assert results["published_model"]["observations"] == 1 + int(stamp != FIRST)
     assert results["published_model"]["paper_tool_pairs"] == 1

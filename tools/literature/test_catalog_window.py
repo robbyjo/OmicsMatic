@@ -27,6 +27,27 @@ class WindowTest(unittest.TestCase):
                        r.endswith(f"mmc1.pdf#page={page}") and f"supplement page {page}\t" in r]
             self.assertEqual(len(matches), 1)
 
+    def test_p088_weight_inference_is_distinct_from_scoring(self):
+        item, = self.review["additional_uses"]
+        self.assertEqual((item["paper_id"], item["tool_id"], item["version"]), ("P088", "prscs", "2022-11"))
+        self.assertEqual(item["evidence_section"], "Methods / PRS analyses / body paragraphs 58 and 61")
+        self.assertIn("auto shrinkage", item["use"])
+        self.assertIn("ldblk_ukbb_eur", item["use"])
+        current = self.rebuild()
+        self.review["additional_uses"] = []
+        prior = self.rebuild()
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual(current[name], prior[name], name)
+        existing = prior["tool-uses.tsv"]
+        self.assertIn(b"P088\tplink2\t", existing)
+        self.assertNotIn(b"P088\tprscs\t", existing)
+        self.assertTrue(current["tool-uses.tsv"].startswith(existing))
+        extra, = current["tool-uses.tsv"][len(existing):].splitlines()
+        self.assertTrue(extra.startswith(b"P088\tprscs\tPRS-CS\t2022-11\t"))
+        self.review["additional_uses"] = [dict(item, source_url=item["source_url"].replace(
+            "PMC11631763", self.first["pmcid"]))]
+        self.assertRaisesRegex(ValueError, "Source does not match P088", self.rebuild)
+
     def test_retirement_is_date_bound(self):
         self.review["retired"].append("P022")
         self.assertRaisesRegex(ValueError, "Retirement list", self.rebuild)

@@ -28,12 +28,13 @@ final class PrsValidationCli {
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || args[0].equals("help") || Arrays.asList(args).contains("--help")) {
-            out.print(HELP);
+            out.print(HELP + PrsDcm.HELP);
             return 0;
         }
         try {
+            if (args[0].equals("dcm")) return PrsDcm.run(args,out,err);
             boolean reported = args[0].equals("reported");
-            if (!reported && !args[0].equals("evaluate")) throw new IllegalArgumentException("Use evaluate or reported");
+            if (!reported && !args[0].equals("evaluate")) throw new IllegalArgumentException("Use evaluate, reported or dcm");
             var opts = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), reported
                     ? Set.of("input","out","case-rule") : Set.of("input","out","case-rule","scores"));
             return VariantScoreAnalysis.execute("prs-validation",args[0],opts,out,err,

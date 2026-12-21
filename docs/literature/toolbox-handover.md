@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Evaluate dilated cardiomyopathy polygenic scores](prs-dcm.md) with the native Java workflow for P088. Check the conflicting Amsterdam score labels before interpreting the published estimates.
+
 [Compute PLINK 2 score sums and evaluate binary outcomes](plink-score2.md) using native Java. The R048 workflow checks phenotype alignment and distinguishes repeated weights from duplicated genotype IDs.
 
 [Compute polygenic scores with PLINK 1.9 conventions](plink-profile.md) from BED hard calls in Java. Check sample coverage and excluded weights for each model. The R048 and R049 comparisons use synthetic genotypes.
@@ -38,7 +40,7 @@
 
 [Analyze copy-number timing and focal amplification](cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
 
-[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 921 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
+[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,338 uses and 1,036 labels. Of these, 921 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
 
 [Check protein-group FDR](protein-group-fdr.md) on existing score tables. Compare reported ratios within ties and send the selected rows to TMT quantification. Licensed MaxQuant execution remains pending.
 

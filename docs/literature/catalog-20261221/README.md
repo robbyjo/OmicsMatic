@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Evaluate dilated cardiomyopathy polygenic scores](../prs-dcm.md) with the native Java workflow for P088. Check the conflicting Amsterdam score labels before interpreting the published estimates.
+
 [Compute PLINK 2 score sums and evaluate binary outcomes](../plink-score2.md) using native Java. The R048 workflow checks phenotype alignment and distinguishes repeated weights from duplicated genotype IDs.
 
 [Compute polygenic scores with PLINK 1.9 conventions](../plink-profile.md) from BED hard calls in Java. Check sample coverage and excluded weights for each model. The R048 and R049 comparisons use synthetic genotypes.
@@ -38,13 +40,13 @@
 
 [Analyze copy-number timing and focal amplification](../cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
 
-The default window spans 21 December 2023 through 21 December 2026. This sample includes 63 Nature, 102 Nature Genetics and 85 AJHG papers. The [paper list](papers.tsv) links every study to its source. The [use table](tool-uses.tsv) records 4,337 operations, 3,929 distinct paper–tool pairs and 1,036 tool labels. One label can cover several operations.
+The default window spans 21 December 2023 through 21 December 2026. This sample includes 63 Nature, 102 Nature Genetics and 85 AJHG papers. The [paper list](papers.tsv) links every study to its source. The [use table](tool-uses.tsv) records 4,338 operations, 3,930 distinct paper–tool pairs and 1,036 tool labels. One label can cover several operations.
 
 [Check protein-group FDR](../protein-group-fdr.md) on existing score tables. Compare reported ratios within ties and send the selected rows to TMT quantification. Licensed MaxQuant execution remains pending.
 
 [Open an existing MCD v2 file](../mcd.md) to list regions, export a float32 OME-TIFF or prepare the training crop in Java. P040 CyTOF 7.1 instrument acquisition remains unverified.
 
-**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 921 labels, including 519 native Java subsets and 402 adapters. They occur in 4,025 records. Check the operation and version for your study before using a result. The other labels include 11 missing implementations, 8 requiring review, three user exclusions, 63 external annotations, 23 aliases, two lookups, four runtimes and one existing adapter.
+**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 921 labels, including 519 native Java subsets and 402 adapters. They occur in 4,026 records. Check the operation and version for your study before using a result. The other labels include 11 missing implementations, 8 requiring review, three user exclusions, 63 external annotations, 23 aliases, two lookups, four runtimes and one existing adapter.
 
 **Read `skipped.tsv` first.** For the complete list, run the search without filters. The current catalog lists 11 missing tools, eight awaiting review and three excluded by the user. The report lists one row per affected label, ordered by number of matching papers and then by tool ID. Use `paper_ids` to find the relevant rows in `observations.tsv`. `skip_reason` also flags unpublished implementations in older snapshots. Follow `next_step` only within your permissions. If you cannot install a required runtime, skip that analysis. A header alone means no matching labels were flagged. The search does not check local installations.
 
@@ -57,6 +59,7 @@ Use a new output directory for each command. Replace `omicsmatic.jar` with the p
 ```sh
 java -jar omicsmatic.jar omics-catalog search --out catalog --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper R050 --id quantreg --release 5.95 --out qr --no-config --no-log
+java -jar omicsmatic.jar omics-catalog search --paper P088 --id prscs --release 2022-11 --out dcm-weights --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper P087 --id louper --out louper --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --status missing --out missing --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --status needs-project-review --out review --no-config --no-log
@@ -87,6 +90,6 @@ Read `observations.tsv` for how each tool was used and where to find the evidenc
 
 ## How this edition was made
 
-[Review decisions and source hashes](review.json) link 99 records to article paragraphs and two to supplement pages. P004, P016, P076 and P078 preceded the new window. [P022](https://www.nature.com/articles/s41586-024-07559-x) studied individual RNA structures and fell outside the omics and GWAS scope. The 245 retained papers keep all 4,236 of their prior observations. Seven tested labels no longer occur in this sample. Their implementations remain available. Select `--snapshot 20261220` or `--snapshot 20261215` to search the earlier editions.
+[Review decisions and source hashes](review.json) link 99 records from the five new papers to article paragraphs and two to supplement pages. P004, P016, P076 and P078 preceded the new window. [P022](https://www.nature.com/articles/s41586-024-07559-x) studied individual RNA structures and fell outside the omics and GWAS scope. The 245 retained papers keep all 4,236 of their prior observations. One new record covers [P088](https://pmc.ncbi.nlm.nih.gov/articles/PMC11631763/). In the PRS analyses section, the authors describe using PRS-CS 2022-11 to infer weights with automatic shrinkage. The existing PLINK 2 record covers applying the weights to All of Us genotypes. Seven tested labels no longer occur in this sample. Their implementations remain available. Select `--snapshot 20261220` or `--snapshot 20261215` to search the earlier editions.
 
-Run `python tools/literature/roll_catalog.py --edition 20261221` from the repository root to compare the checked-in tables with a fresh reconstruction. For verification against the original articles, supply `--sources DIRECTORY` and the source files under the exact local names in the review, including the P022 XML. Only this step requires `pypdf==6.12.0` to check normalized PDF text. The source checks use one-based paragraphs and PDF file pages. Run `python docs/literature/omics-catalog/verify.py --jar PATH --out check.json` with a new destination to compare searches in all three editions.
+Run `python tools/literature/roll_catalog.py --edition 20261221` from the repository root to compare the checked-in tables with a fresh reconstruction. For verification against the original articles, supply `--sources DIRECTORY` and the source files under the exact local names in the review, including the P022 XML and `P088.xml`. Only this step requires `pypdf==6.12.0` to check normalized PDF text. The source checks use one-based paragraphs and PDF file pages. Run `python docs/literature/omics-catalog/verify.py --jar PATH --out check.json` with a new destination to compare searches in all three editions.
