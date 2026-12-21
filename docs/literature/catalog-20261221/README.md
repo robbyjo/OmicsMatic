@@ -2,7 +2,7 @@
 
 The default window spans 21 December 2023 through 21 December 2026. This sample includes 63 Nature, 102 Nature Genetics and 85 AJHG papers. The [paper list](papers.tsv) links every study to its source. The [use table](tool-uses.tsv) records 4,337 operations, 3,929 distinct paper–tool pairs and 1,036 tool labels. One label can cover several operations.
 
-**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 901 labels, including 502 native Java subsets and 399 adapters. They occur in 3,942 records. Check the operation and version for your study before using a result. The other labels include 15 missing implementations, 15 requiring review, three user exclusions, 63 external annotations, 23 aliases, eight lookups, four runtimes, three existing adapters and one export.
+**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 903 labels, including 503 native Java subsets and 400 adapters. They occur in 3,944 records. Check the operation and version for your study before using a result. The other labels include 14 missing implementations, 14 requiring review, three user exclusions, 63 external annotations, 23 aliases, eight lookups, four runtimes, three existing adapters and one export.
 
 **Skipped analyses.** Read `WARNINGS.md` and the `next_step` column in `tools.tsv`. A successful catalog search only finds records. It does not execute the selected tools. Skip missing, excluded and unreviewed operations. For P087, use `loupe-tools prepare` to prepare the inputs. Supply your own licensed LoupeR 1.1.4 runtime and eligible 10x data for conversion. Validation of that export is pending. Cell Ranger remains excluded. MaxQuant searches remain pending. CIBERSORTx and Gurobi require user-supplied licenses.
 
@@ -33,6 +33,8 @@ Read `observations.tsv` for how each tool was used and where to find the evidenc
 ### R050 quantile estimates
 
 [Run score-trend](../scoretrend.md) to adjust quantitative traits and polygenic scores, fit 19 conditional quantiles and compare linear and quadratic trends using their joint bootstrap covariance. Use `--scaling paper` for the reported covariance rule and `--scaling zenodo` for the archived code. They can give different ratio intervals. The software comparison uses identical synthetic resamples in Java and R. The original UK Biobank records and study covariance matrices remain unavailable.
+
+[Compare R051 variance priors](../loo.md) using Stan and the Java leave-one-out scorer. Inspect the convergence and Pareto diagnostics before interpreting the ranking. The public chromosome X height files yield 4,380 variants after filtering. The archived supplement contains rounded estimates, so the rerun uses fresh draws.
 
 ## How this edition was made
 

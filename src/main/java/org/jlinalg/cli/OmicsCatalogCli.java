@@ -419,6 +419,10 @@ final class OmicsCatalogCli {
             case "review-liana-plus" -> "Choose the solver explicitly. LIANA+ validation does not verify Gurobi.";
             case "saintq" -> "See saintq.md. P029 uses the spelling maxLGQ for the separate intensity comparison. "
                     + "Do not infer MaxQuant or a specific LFQ algorithm from that wording.";
+            case "loo" -> "Run loo compare on paired log likelihoods or loo r051 on saved mixture draws. "
+                    + "Review Pareto diagnostics in pointwise.tsv and WARNINGS.md. See docs/literature/loo.md.";
+            case "stan" -> "Run loo model and compile r051.stan with CmdStan where permitted. "
+                    + "Provide the program to loo r051 --executable or replay --draws. Check R-hat and sampler warnings.";
             case "quantreg" -> "Use score-trend r050 for paired resampling and score-trend gls for full covariance trends. "
                     + "Compare --scaling paper and zenodo before interpreting ratios. Individual R050 estimates remain unverified. "
                     + "See docs/literature/scoretrend.md.";
