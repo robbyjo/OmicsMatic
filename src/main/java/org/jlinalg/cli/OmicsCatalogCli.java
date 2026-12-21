@@ -412,6 +412,9 @@ final class OmicsCatalogCli {
                     + "For P244 use ldsc-tools gleanr-covariance with fitted diagnostics, screen and sample SDs. "
                     + "Check trait order and docs/literature/ldsc-gleanr.md before interpreting overlap. "
                     + "See docs/literature/ldsc-munge/README.md and ldsc-tools --help for regression options.";
+            case "plink2" -> "Use plink-tools --task prune --engine native for autosomal founder hard calls. "
+                    + "Check the pruning window and order in docs/literature/plink-native-pruning.md. "
+                    + "For the original runtime, " + PlinkRuntime.setup();
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. "
                     + "Use plink-clump --bfile PANEL --input GWAS --out NEW for PLINK 1.9 autosomal clump reports. "

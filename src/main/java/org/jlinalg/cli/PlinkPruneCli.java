@@ -24,6 +24,8 @@ final class PlinkPruneCli {
     private static final String RECOVERY="Required action: read WARNINGS.md, session.yaml, variant-reference.tsv and original upstream logs. Correct the named input, reference population, window units/order, minimum call count or resource bound, then rerun to a new output directory. Resolve nonvariable/unobserved markers with a reviewed QC workflow. No filter, threshold or --bad-ld override is inferred. "+PlinkRuntime.setup();
 
     static int run(PlinkToolsCli.Parsed parsed,PrintStream output,PrintStream error) {
+        if ("native".equals(parsed.options().get("engine")))
+            return NativePruneCli.run(parsed,output,error);
         var options=parsed.options();try {
             PlinkToolsCli.validateOptions(options,ALLOWED);if(!required(options,"task").equals("prune"))throw new IllegalArgumentException("Require --task prune");required(options,"out");required(options,"bfile");required(options,"samples");
             String engine=choice(options,"engine",Set.of("plink1","plink2")),unresolved=choice(options,"unresolved-alleles",Set.of("error","exclude"));
@@ -80,7 +82,7 @@ final class PlinkPruneCli {
     private static long positive(Map<String,String> options,String key,Long fallback){long value=Long.parseLong(options.containsKey(key)?options.get(key):fallback==null?required(options,key):fallback.toString());if(value<1)throw new IllegalArgumentException("--"+key+" must be positive");return value;}
     private static int integer(Map<String,String> options,String key,Integer fallback){return Math.toIntExact(positive(options,key,fallback==null?null:fallback.longValue()));}
     private static long mib(Map<String,String> options,String key,long fallback){return Math.multiplyExact(positive(options,key,fallback),1048576);}
-    static String help(){return """
+    static String help(){return NativePruneCli.HELP + """
         plink-tools --task prune --engine plink1|plink2 --home SEALED_PRIVATE_HOME
           --bfile BED_PREFIX --samples QC_SAMPLES.tsv --out NEW_DIRECTORY
           --genome-build GRCh37|GRCh38|unspecified --chromosome-scope autosomes

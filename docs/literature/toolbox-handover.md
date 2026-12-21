@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Prune correlated variants in Java](plink-native-pruning.md) with PLINK 2 hard-call rules, founder and marker masks, and both scan orders. Check the reported window and step before applying P244, R009 or R044 settings.
+
 [Prioritize GWAS signals across traits for PLINK clumping](plink-gleanr.md) with the P244 GLEANR filters, study counts and GRCh37 panel. Review tied leads and ambiguous rsID mappings. Exact study reconstruction requires the original inputs.
 
 [Adjust GWAS sample overlap for GLEANR](ldsc-gleanr.md) using fitted LDSC intercepts, their uncertainties and sample SDs. Check the full screening family before selecting traits. The original 137-trait inputs remain unavailable.
