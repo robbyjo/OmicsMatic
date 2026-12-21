@@ -19,6 +19,13 @@ public final class MetalNative {
               --overlap on --z-cutoff 1           Sequential sample-size correction (default off)
               --frequency-map FILE --frequency-study INDEX    Fill missing FREQ for one study
               --exclude-singletons-from INDEX     Additional downstream.tsv after primary pooling
+              --qc-profile p130-methods|p130-results|p088|p107|p136|p162|r034
+              --qc-table FILE    Supplied MARKER MAC (P130), MARKER MAF (P088/P136) or MARKER MAF N (P162)
+              --total-n NUMBER   P162 stratum size. For P107 supply --major-studies EADB,FinnGen,UKB as indices
+            metal-native --qc-profile PROFILE --qc-summary TSV [--total-n NUMBER] --out NEW
+              Audit existing summaries. Header MARKER COHORTS MAJOR MAX_MAF MAF MAC N LOG10_HET_P
+              Use - for unavailable fields. An audit never re-estimates the meta-analysis.
+            Check eligibility.tsv and downstream.tsv. See docs/literature/metal-eligibility.md.
             Both controls default to off. Use a common hypothesis, aligned IDs and one-based
             study indices. For overlap, verify study order and inspect the fitted bins in overlap.tsv.
             Input TSV or TSV.gz header (tab-separated)
@@ -33,7 +40,8 @@ public final class MetalNative {
     private static final String INPUT = "MARKER\tALLELE1\tALLELE2\tEFFECT\tPVALUE\tN\tSTDERR\tFREQ\tSTRAND";
     private static final Pattern NUMBER = Pattern.compile("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[Ee][+-]?[0-9]+)?");
     private static final Set<String> FLAGS = Set.of("scheme","gc","post-gc","out",
-            "overlap","z-cutoff","frequency-map","frequency-study","exclude-singletons-from");
+            "overlap","z-cutoff","frequency-map","frequency-study","exclude-singletons-from",
+            "qc-profile","qc-table","total-n","major-studies","qc-summary");
 
     public static int run(String[] args, PrintStream out, PrintStream err) {
         try {
@@ -53,8 +61,13 @@ public final class MetalNative {
                 while (i+1 < flags.size() && !flags.get(i+1).startsWith("--")) inputs.add(flags.get(++i));
                 if (inputs.isEmpty()) throw new IllegalArgumentException("--inputs needs study files");
             }
-            if (inputs.isEmpty()) throw new IllegalArgumentException("Missing --inputs");
             var opts = FollowupSupport.options(options.toArray(String[]::new),FLAGS);
+            if (opts.containsKey("qc-summary")) {
+                if (!inputs.isEmpty()) throw new IllegalArgumentException("Choose --inputs or --qc-summary");
+                return VariantScoreAnalysis.execute("metal-native","qc-summary",opts,out,err,
+                        (dir,manifest,warnings) -> MetalQcTable.audit(opts,dir,manifest,warnings));
+            }
+            if (inputs.isEmpty()) throw new IllegalArgumentException("Missing --inputs");
             for (int i=0; i<inputs.size(); i++) opts.put("study"+(i+1),inputs.get(i));
             return VariantScoreAnalysis.execute("metal-native","pool",opts,out,err,
                     (dir,manifest,warnings) -> new Job(opts,inputs.size()).run(dir,manifest,warnings));
@@ -108,6 +121,7 @@ public final class MetalNative {
         final boolean overlap;
         final double cutoff;
         final int exclude;
+        final MetalEligibility qc;
         final MetalFrequencyMap reference;
         final Set<Integer> countStudies = new LinkedHashSet<>();
 
@@ -140,6 +154,7 @@ public final class MetalNative {
                     throw new IOException("Repeated study file " + pin.path());
                 studies.add(pin);
             }
+            qc = MetalEligibility.create(opts,studies,stderr,overlap);
         }
 
         Row parse(String line, int index, boolean counts, boolean submitting) throws IOException {
@@ -203,8 +218,12 @@ public final class MetalNative {
         }
 
         int read(int index, Control estimate, double lambda, MetalOverlap fit) throws IOException {
+            return read(index,estimate,lambda,fit,false);
+        }
+
+        int read(int index, Control estimate, double lambda, MetalOverlap fit, boolean screen) throws IOException {
             var pin = studies.get(index);
-            int count = 0;
+            int count = 0, used = 0;
             try (var reader = FollowupSupport.textReader(pin.path())) {
                 String header = reader.readLine();
                 boolean counts = INPUT.replace("\tN\t","\tCASES\tCONTROLS\t").equals(header);
@@ -216,6 +235,12 @@ public final class MetalNative {
                     count = Math.incrementExact(count);
                     try {
                         var row = parse(line,index,counts,estimate==null && (fit==null || fit.estimated()));
+                        if (qc != null) {
+                            if (row.alleles().isEmpty()) throw new IOException("Study QC profiles require SNP alleles");
+                            if (screen) { qc.observe(row,index,line); continue; }
+                            if (qc.early() && !qc.admitted(row)) continue;
+                        }
+                        used++;
                         if (estimate!=null) { estimate.add(row.z()); continue; }
                         Row adjusted = row.correct(stderr,lambda);
                         String key = row.id().toUpperCase(Locale.ROOT);
@@ -231,7 +256,7 @@ public final class MetalNative {
             }
             if (count==0) throw new IOException("No markers in " + pin.path());
             pin.check();
-            return count;
+            return screen ? count : used;
         }
 
         void run(Path dir, Map<String,Object> manifest, List<String> warnings) throws IOException {
@@ -239,6 +264,11 @@ public final class MetalNative {
             manifest.put("scheme",stderr ? "STDERR" : "SAMPLESIZE");
             long rows = 0, unavailable = 0, outside = 0, excluded = 0;
             int bins = 0;
+            boolean early = qc != null && qc.early();
+            long submitted = 0;
+            if (early) {
+                for (int i=0; i<studies.size(); i++) submitted += read(i,null,1,null,true);
+            }
             try (var controls = VariantScoreAnalysis.output(dir,"control.tsv","stage","study","rows","requested","raw_lambda","applied_lambda");
                  var fits = overlap ? VariantScoreAnalysis.output(dir,"overlap.tsv","study","lower_weight","upper_weight","markers","fitted","rho") : null) {
                 boolean automatic = post.equals("auto");
@@ -249,6 +279,11 @@ public final class MetalNative {
                     if (control.auto()) {
                         automatic = true;
                         counted = read(i,control,1,null);
+                        if (counted == 0) {
+                            controls.printRecord("primary",i+1,0,"auto",NA,NA);
+                            warnings.add("Study " + (i+1) + " has no markers after screening. Its automatic GC was skipped.");
+                            continue;
+                        }
                         lambda = control.finish(controls,"primary",i+1,counted);
                     } else lambda = control.fixed();
                     MetalOverlap fit = null;
@@ -273,11 +308,15 @@ public final class MetalNative {
                     header[HEADER.length] = "N";
                 }
                 try (var primary = VariantScoreAnalysis.output(dir,"primary.tsv",header);
-                     var subset = exclude==0 ? null : VariantScoreAnalysis.output(dir,"downstream.tsv",header)) {
+                     var subset = exclude==0 && qc==null ? null : VariantScoreAnalysis.output(dir,"downstream.tsv",header);
+                     var ledger = qc==null ? null : VariantScoreAnalysis.output(dir,"eligibility.tsv",MetalEligibility.HEADER)) {
+                    if (qc!=null) qc.before(ledger);
                     for (var marker : markers.values()) {
                         if (!marker.write(primary,stderr,true,overlap)) unavailable++;
                         if (overlap && marker.outsideRange()) outside++;
-                        if (subset!=null) {
+                        if (qc!=null) {
+                            if (qc.retain(marker,ledger)) marker.write(subset,stderr,true,overlap);
+                        } else if (subset!=null) {
                             if (marker.onlyIn(exclude-1)) excluded++;
                             else marker.write(subset,stderr,true,overlap);
                         }
@@ -285,7 +324,12 @@ public final class MetalNative {
                     }
                 }
                 if (pooled!=null) {
-                    double lambda = pooled.finish(controls,"post-gc","pooled",markers.size());
+                    double lambda;
+                    if (markers.isEmpty() && pooled.auto()) {
+                        controls.printRecord("post-gc","pooled",0,"auto",NA,NA);
+                        warnings.add("Automatic post-GC skipped because no markers passed screening.");
+                        lambda = 1;
+                    } else lambda = pooled.finish(controls,"post-gc","pooled",markers.size());
                     try (var second = VariantScoreAnalysis.output(dir,"post-gc.tsv",HEADER)) {
                         for (var marker : markers.values()) {
                             Row row = marker.printed(stderr).correct(stderr,lambda);
@@ -296,7 +340,7 @@ public final class MetalNative {
                     }
                     warnings.add("Second pass uses METAL-rounded primary inputs. Use primary.tsv for Q, I-squared and original directions.");
                 }
-                if (automatic) warnings.add("Automatic genomic control uses all supplied markers. Check that this is a representative genome-wide set and review control.tsv before interpretation.");
+                if (automatic) warnings.add("Automatic genomic control uses " + (early ? "eligible markers after screening." : "all supplied markers.") + " Check that this is a representative genome-wide set and review control.tsv before interpretation.");
             }
             if (overlap) {
                 manifest.put("overlap_bins",bins);
@@ -317,7 +361,16 @@ public final class MetalNative {
             if (palindromes) warnings.add("Palindromic markers present. Verify effect alleles and strands in each cohort. Frequencies do not resolve orientation automatically.");
             for (var pin : studies) pin.check();
             manifest.put("historical_tails_unavailable",unavailable);
-            manifest.put("input_rows",rows);
+            if (qc!=null) {
+                qc.finish(manifest,warnings);
+                for (var study : studies) {
+                    if (!FollowupSupport.hash(study.path()).equals(study.sha256()))
+                        throw new IOException("Study changed during screening. Retry with stable inputs");
+                    study.check();
+                }
+                manifest.put("rows_pooled",rows);
+            }
+            manifest.put("input_rows",early ? submitted : rows);
             manifest.put("marker_count",markers.size());
             manifest.put("frequencies",frequencies);
             manifest.put("paired_alleles",paired);

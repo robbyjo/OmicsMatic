@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Select GWAS variants before and after METAL pooling](metal-eligibility.md) or audit published summaries. Check the study thresholds, skipped rows and sample denominators.
+
 [Count copy number events by gene](plink-cnv.md) with prepared human calls and a FAM file. Compare the P114 case and control event totals with distinct carriers before interpreting recurrence.
 
 [Run dominant and recessive Fisher tests](plink-fisher.md) on hard calls or check the selected P097 protein missingness tables. Review allele order and unadjusted minima before interpreting window leads.

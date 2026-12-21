@@ -118,6 +118,19 @@ final class MetalPooling {
         }
         double adjustedN() { return overlapWeight==0 ? n : effectiveN; }
         double adjustedWeight() { return overlapWeight==0 ? total : overlapWeight; }
+        int cohorts() { return count; }
+
+        private double correctedQ() throws IOException {
+            double displacement = mean * (1 - total / adjustedWeight());
+            return finite(q + total*displacement*displacement,"corrected Q");
+        }
+
+        private static double heterogeneityLogP(double q, int df) throws IOException {
+            return df == 0 || q < 1e-7 ? 0 : finite(ChiSquare.cumulative(q,df,false,true)/LN10,"heterogeneity log10 P");
+        }
+
+        double heterogeneityLogP() throws IOException { return heterogeneityLogP(correctedQ(),count-1); }
+
         boolean onlyIn(int study) { return count==1 && direction[study]!='?'; }
 
         void addOverlap(int study, Row row, double rho) throws IOException {
@@ -179,10 +192,9 @@ final class MetalPooling {
             // Center independent weighted residuals at the adjusted mean without losing
             // the unadjusted moments used when the next study arrives.
             double factor = total/adjustedWeight();
-            double displacement = mean*(1-factor);
-            double q = finite(this.q + total*displacement*displacement,"corrected Q");
+            double q = correctedQ();
             double i2 = df > 0 && q > df ? 100*((q-df)/q) : 0;
-            double hetP = df == 0 || q < 1e-7 ? 0 : finite(ChiSquare.cumulative(q,df,false,true)/LN10,"heterogeneity log10 P");
+            double hetP = heterogeneityLogP(q,df);
             boolean freq = min <= max;
             double original = comparisonLogP(q,df);
             double score = pooledZ();

@@ -2,6 +2,8 @@
 
 `metal-native` combines independent or overlapping cohort summaries for one trait and hypothesis at a time. It accepts the same nine-column study files used in the [original METAL workflow](../vignettes/metal-captured-workflow.md). It needs only the OmicsMatic JAR. No original executable, Linux host or installation is required.
 
+[Apply paper-specific selection rules](metal-eligibility.md) for six GWAS studies or audit published summary rows with `--qc-summary`. Read `eligibility.tsv` before using the selected results.
+
 **Check whether participants overlap.** Independent pooling is the default. For overlapping cohorts, use the [sample-size overlap options](#account-for-shared-participants) after checking study order, weights and marker coverage. Do not combine a study with a pooled table containing it as if they were independent. Repeated path checks cannot detect shared participants.
 
 **SKIP3** means the required file is missing. Restore the named file. **FAIL2** means validation or computation failed. Fix the reported issue. In either case retry with a new output path and read `WARNINGS.md` and `analysis-status.json` when available. No primary or post-control table is admitted on failure.
@@ -98,7 +100,7 @@ For STDERR, divide inverse-variance weights by the input inflation factors. For 
 
 ## Read the result
 
-- **primary.tsv** contains the union of markers and original study directions after alignment. A question mark denotes absence. Use this table for Cochran Q, degrees of freedom, I², heterogeneity P and frequency ranges. `FreqSE` is the weighted population standard deviation of the frequencies. `DeclaredN` sums the supplied N values.
+- **primary.tsv** contains the union of markers and original study directions after alignment. With a P130 profile, the union includes only markers that passed the cohort MAF screen. A question mark denotes absence. Use this table for Cochran Q, degrees of freedom, I², heterogeneity P and frequency ranges. `FreqSE` is the weighted population standard deviation of the frequencies. `DeclaredN` sums the supplied N values.
 - **post-gc.tsv** appears only when requested. Read the adjusted estimates here and retain the primary table for heterogeneity. Unavailable values are `NA`.
 - **log10P** and **log10HetP** are base-10 logs of probabilities, so they are zero or negative. METAL takes heterogeneity P as one for a singleton or Q below 10⁻⁷. For larger Q, `log10HetP` uses the library's log survival function. The extra `metalLog10HetP` uses the historical incomplete-gamma tolerance for comparison. If the historical computation underflows or fails to converge, the command writes `NA` there and warns you.
 
