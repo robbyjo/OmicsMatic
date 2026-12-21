@@ -118,6 +118,20 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
+    @ValueSource(strings={"20261215", "20261220", "20261221"})
+    void refGeneCommandDependsOnEdition(String snapshot) throws IOException {
+        run(0,"--snapshot",snapshot,"--id","annovar");
+        boolean current = snapshot.equals("20261221");
+        assertEquals(8, totals().get("papers"));
+        assertEquals(0, totals().get("skip_labels"));
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains(current ? "\tnative-subset-validated\t" : "\texisting-adapter\t"));
+        assertEquals(current, tools.contains("refgene annotate"));
+        assertEquals(current, tools.contains("RefGeneRegions.java"));
+        assertTrue(read("observations.tsv").contains("P208\tannovar\t"));
+    }
+
+    @ParameterizedTest
     @CsvSource({"20261215,4,false", "20261220,5,false", "20261221,7,true"})
     void gwasCatalogQualificationRespectsSnapshot(String snapshot, int papers, boolean qualified) throws IOException {
         run(0,"--snapshot",snapshot,"--id","review-gwas-catalog");

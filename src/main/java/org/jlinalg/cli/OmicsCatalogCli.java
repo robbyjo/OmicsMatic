@@ -311,6 +311,10 @@ final class OmicsCatalogCli {
                     ? "Use revel benchmark or severity-odds for P103, or revel route for supplied scores. "
                     + "Read revel.md for missing scores and study limits. No predictor execution."
                     : "Use supplied REVEL annotations. Check build and transcript.";
+            case "annovar" -> "native-subset-validated".equals(t.get("project_status"))
+                    ? "Use refgene annotate for human region calls, flank genes and P208 coding or splice selection. "
+                    + "See refgene.md for the reference builds and historical differences."
+                    : "Use variant-consequence for the managed ANNOVAR runtime or supplied VCF.";
             case "review-gwas-catalog" -> "native-subset-validated".equals(t.get("project_status"))
                     ? "Use catalog-match tpmi for R037, cnv for R041, and gxe with curated interactions for R040. "
                     + "Use gwasrapidd lookup for R034 and ukb-loci novelty for R047. "

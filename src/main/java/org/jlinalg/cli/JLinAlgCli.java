@@ -721,6 +721,8 @@ public final class JLinAlgCli {
             return MissenseVotes.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("revel"))
             return RevelAnalysis.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("refgene"))
+            return RefGeneRegions.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("catalog-match"))
             return GwasCatalogMatch.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("gwasrapidd"))
@@ -2146,6 +2148,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar term-network --help
               java -jar omicsmatic-<version>.jar missense-votes --help
               java -jar omicsmatic-<version>.jar revel --help
+              java -jar omicsmatic-<version>.jar refgene --help
               java -jar omicsmatic-<version>.jar catalog-match --help
               java -jar omicsmatic-<version>.jar gwasrapidd --help
               java -jar omicsmatic-<version>.jar pics --help

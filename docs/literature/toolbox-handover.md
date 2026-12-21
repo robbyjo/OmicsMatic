@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Classify human intervals with RefSeq](refgene.md) for region labels, flanking genes and the P208 coding or splice screen. Check the R037, P088 and P208 differences before comparing study results. An exonic label alone does not establish a protein change.
+
 [Analyze supplied REVEL scores](revel.md) for P103 severity and all-case ranking or test the protein-altering score rule in P194 and P220. Check unresolved scores before interpreting a result. The diagnosed-only benchmark and complete burden masks remain unverified.
 
 [Build an interactive Gene Ontology network](term-network.md) from ranked terms and shared genes with `term-network`. P098 yields 72 terms and 351 links. Read the figure discrepancy before using these counts.
@@ -28,7 +30,7 @@
 
 [Analyze copy-number timing and focal amplification](cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
 
-[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 919 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
+[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 920 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
 
 [Check protein-group FDR](protein-group-fdr.md) on existing score tables. Compare reported ratios within ties and send the selected rows to TMT quantification. Licensed MaxQuant execution remains pending.
 
