@@ -54,19 +54,25 @@ final class PlinkClumpCli {
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || Arrays.asList(args).contains("--help") || args[0].equals("-h") || args[0].equals("help")) {
             out.print(HELP);
+            out.print(GleanrPriority.HELP);
             return 0;
         }
         try {
             var opts = FollowupSupport.options(args, Set.of("bfile", "input", "out", "snp-field", "p-field",
-                    "p1", "p2", "r2", "kb", "allow-overlap", "index-first", "extract", "keep", "compare-plink", "timeout-seconds"));
+                    "p1", "p2", "r2", "kb", "allow-overlap", "index-first", "extract", "keep", "compare-plink", "timeout-seconds",
+                    "gleanr-studies", "variant-qc", "hapmap3", "reference-ids"));
+            boolean gleanr=opts.containsKey("gleanr-studies");
+            if (!gleanr && opts.keySet().stream().anyMatch(Set.of("variant-qc","hapmap3","reference-ids")::contains))
+                throw new IllegalArgumentException("Study reference options require --gleanr-studies");
             // A list may contain several Windows drive letters. Pin its files individually
             // instead of passing the list to the shared single-file input hasher.
             var transaction = new LinkedHashMap<>(opts);
             transaction.remove("input");
-            return VariantScoreAnalysis.execute("plink-clump", "report", transaction, out, err,
+            return VariantScoreAnalysis.execute("plink-clump", gleanr ? "gleanr" : "report", transaction, out, err,
                     (dir, manifest, warnings) -> {
                         manifest.put("options", opts);
-                        execute(opts, dir, manifest, warnings);
+                        if (gleanr) GleanrPriority.run(opts,dir,manifest,warnings);
+                        else execute(opts, dir, manifest, warnings, null);
                     });
         } catch (IllegalArgumentException ex) {
             err.println("FAIL2. " + ex.getMessage() + ". See plink-clump --help.");
@@ -74,8 +80,8 @@ final class PlinkClumpCli {
         }
     }
 
-    private static void execute(Map<String,String> opts, Path dir, Map<String,Object> manifest,
-                                List<String> warnings) throws Exception {
+    static void execute(Map<String,String> opts, Path dir, Map<String,Object> manifest,
+                                List<String> warnings, Path prepared) throws Exception {
         Options o = Options.parse(opts);
         if (opts.containsKey("timeout-seconds") && !opts.containsKey("compare-plink"))
             throw new IOException("--timeout-seconds requires --compare-plink");
@@ -83,7 +89,11 @@ final class PlinkClumpCli {
         var pins = new LinkedHashMap<String,Pin>();
         for (String ext : List.of("bed", "bim", "fam")) pins.put(ext, Pin.read(Path.of(base + "." + ext)));
         var files = new ArrayList<Path>();
-        for (String name : FollowupSupport.required(opts, "input").split(",", -1)) {
+        if (prepared!=null) {
+            Pin pin=Pin.read(prepared);
+            files.add(pin.path());
+            pins.put("report_1",pin);
+        } else for (String name : FollowupSupport.required(opts, "input").split(",", -1)) {
             if (name.isBlank()) throw new IOException("Empty report name in --input");
             Pin pin = Pin.read(Path.of(name));
             files.add(pin.path());

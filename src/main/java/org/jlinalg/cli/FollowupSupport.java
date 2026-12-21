@@ -44,7 +44,9 @@ final class FollowupSupport {
     static BufferedReader textReader(Path file) throws IOException {
         InputStream raw=Files.newInputStream(file);
         try {
-            InputStream stream=file.toString().endsWith(".gz") ? new java.util.zip.GZIPInputStream(raw) : raw;
+            String name=file.toString().toLowerCase(java.util.Locale.ROOT);
+            boolean compressed=name.endsWith(".gz") || name.endsWith(".bgz") || name.endsWith(".bgzf");
+            InputStream stream=compressed ? new java.util.zip.GZIPInputStream(raw) : raw;
             return new BufferedReader(new InputStreamReader(stream,StandardCharsets.UTF_8));
         } catch (IOException e) { raw.close(); throw e; }
     }

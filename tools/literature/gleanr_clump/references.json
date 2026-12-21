@@ -1,0 +1,111 @@
+{
+  "files": {
+    "qc.R": {
+      "url": "https://raw.githubusercontent.com/aomdahl/gleanr_workflow/bbda8297ed2e26d11cbdb71ade1641f3989cbf31/manuscript_analyses/PanUKBB_analysis/src/download_and_filter_scripts/quick_filter.R",
+      "bytes": 765,
+      "sha256": "773d8004f1ca14e09db25400db55de54a74173a12794dfd89bfc5438bfe03662"
+    },
+    "pre.R": {
+      "url": "https://raw.githubusercontent.com/aomdahl/gleanr_workflow/bbda8297ed2e26d11cbdb71ade1641f3989cbf31/manuscript_analyses/PanUKBB_analysis/src/snp_filtering_pre_pruning.R",
+      "bytes": 4963,
+      "sha256": "181cf6f959a54adb5404add8d5180319b7c4b4b958ca7f3f731cfaf8fbea777d"
+    },
+    "post.R": {
+      "url": "https://raw.githubusercontent.com/aomdahl/gleanr_workflow/bbda8297ed2e26d11cbdb71ade1641f3989cbf31/manuscript_analyses/PanUKBB_analysis/src/custom_rsid_map_post_clumpt.R",
+      "bytes": 1335,
+      "sha256": "656d84c48f76c749820873a660e6628bd93d2cc0f8ce3162ad606ef329583484"
+    },
+    "unionVariants.py": {
+      "url": "https://raw.githubusercontent.com/aomdahl/gleanr_workflow/bbda8297ed2e26d11cbdb71ade1641f3989cbf31/src/unionVariants.py",
+      "bytes": 6917,
+      "sha256": "de563a3e0daa3d24cc3f5bf5e77694b5fde148be8354375f84c4ec3b9ec990a7"
+    },
+    "workflow.md": {
+      "url": "https://raw.githubusercontent.com/aomdahl/gleanr_workflow/bbda8297ed2e26d11cbdb71ade1641f3989cbf31/manuscript_analyses/PanUKBB_analysis/README.md",
+      "bytes": 12761,
+      "sha256": "a36f05e9d1c20d4e21e9a14e5c8f97dc3f09d5293d5e37adbb24369cace2266c"
+    },
+    "traits.txt": {
+      "url": "https://raw.githubusercontent.com/aomdahl/gleanr_workflow/bbda8297ed2e26d11cbdb71ade1641f3989cbf31/trait_selections/panUKBB_complete_41K_final.studies.tsv",
+      "bytes": 23692,
+      "sha256": "87398c0e202ecde1e030135afdb9dcb23b46f7c0792c6625e1d0329030bcbcfe"
+    },
+    "NIHMS2111310-supplement-Data_tables.xlsx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12461026.2/NIHMS2111310-supplement-Data_tables.xlsx",
+      "bytes": 3899503,
+      "sha256": "a7d1b1f61656657d055d457e97088d2fa64c6e301f563726b6ebb94122ab830e"
+    },
+    "NIHMS2111310-supplement-Supplemental_material.pdf": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12461026.2/NIHMS2111310-supplement-Supplemental_material.pdf",
+      "bytes": 3936634,
+      "sha256": "0b2b7f6dc2d4d9084e1635246efc8e901bacc39d56ca686520fc339d3b7c0081"
+    },
+    "latent.loadings.txt": {
+      "url": "https://raw.githubusercontent.com/aomdahl/gleanr_workflow/bbda8297ed2e26d11cbdb71ade1641f3989cbf31/results/panUKBB_complete_41K_final/latent.loadings.txt",
+      "bytes": 45671617,
+      "sha256": "4c72d7178387dcc86de25c5f91036e9b211a721cd97ab8c80bb0dcde801783e3"
+    }
+  },
+  "builds": [
+    {
+      "url": "https://s3.amazonaws.com/plink1-assets/plink_win64_20181202.zip",
+      "archive_sha256": "b7cffa8d6c06c3bd7ce5601854297ecdddc3c9d1fb07307264f871f16f396a01",
+      "exe_sha256": "580adc059b315561b5d4c858ed46c9fdc68e3bbd3009c2dcc849f5c6d2803722",
+      "version": "PLINK v1.90b6.7 64-bit (2 Dec 2018)"
+    },
+    {
+      "url": "https://s3.amazonaws.com/plink1-assets/plink_win64_20201019.zip",
+      "exe_sha256": "cc18208102779ad856e430a9b48f18d04287dec871e2103ce584b7938952944e",
+      "version": "PLINK v1.90b6.21 64-bit (19 Oct 2020)",
+      "archive_sha256": "e8fde8ca8d01985376f8550304aec75c8b8636e77621e198efa11c65b4e1029b"
+    },
+    {
+      "url": "https://s3.amazonaws.com/plink1-assets/plink_win64_20260927.zip",
+      "exe_sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+      "version": "PLINK v1.9.0 64-bit (27 Sep 2026)",
+      "archive_sha256": "625538e0062eb9fad6c26a47c9f36b19d3ec0afe5053ec68ff5ff877a56676c6"
+    },
+    {
+      "url": "https://github.com/chrchang/plink-ng/releases/download/v1.9.2/plink_win64.zip",
+      "exe_sha256": "6e39ff6fd81b854e650958ba1622820647acc9ba6c9813bdd5c7b7cf661a5e3a",
+      "version": "PLINK v1.9.2 64-bit (8 Dec 2026)",
+      "archive_sha256": "67a6882a735d6a70eab84dfb162136030e9e103e605fcc53172335eef4381df0"
+    }
+  ],
+  "historical": {
+    "report": {
+      "version": "PLINK v1.90b6.4 64-bit (7 Aug 2018)",
+      "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "build": [
+        "make",
+        "-j1",
+        "plink64",
+        "CFLAGS=-O1 -std=gnu++11",
+        "ARCH64=",
+        "BLASFLAGS64=-llapack -lblas",
+        "ZLIB64=-lz"
+      ],
+      "commit": "4dd53255c4cf9037ea6394648c8c4ddc338f6405",
+      "sha256": "da869584ce2d123ebacd4bae236da28e13d5b957f5a488efc0a1dc8207c1514a",
+      "report": " CHR    F        SNP         BP        P    TOTAL   NSIG    S05    S01   S001  S0001    SP2\n   8    1      8:100        100    0.00725        1      1      0      0      0      0 8:101(1)\n   1    1      1:102        102      0.949        1      1      0      0      0      0 1:101(1)\n   2    1      2:101        101      0.978        1      1      0      0      0      0 2:102(1)\n   1    1   1:250102     250102      0.993        0      0      0      0      0      0 NONE\n   5    1      5:103        103      0.993        0      0      0      0      0      0 NONE\n   6    1 6:28477796   28477796      0.993        0      0      0      0      0      0 NONE\n   6    1 6:33448354   33448354      0.993        0      0      0      0      0      0 NONE\n\n\n",
+      "leads": [
+        "8:100",
+        "1:102",
+        "2:101",
+        "1:250102",
+        "5:103",
+        "6:28477796",
+        "6:33448354"
+      ]
+    },
+    "inputs": {
+      "panel.bed": "4b35262e8b88f5338a7f337b728c12b2c4cd465dcf406bfc546bf8e76ae8b443",
+      "panel.bim": "d782dac55a5ee3f3e472bcf115c61d13fa34c18796849ecdb4bbe7ed57f51bbc",
+      "panel.fam": "179295968023b739a236096d434de99fe9059f7f58e8e845d89871573fb73e37",
+      "scores.txt": "d72401b10db2b7067520ab2b484fe6222145eb99c3eacfce655679a6ac23f021",
+      "upstream.tar.gz": "da869584ce2d123ebacd4bae236da28e13d5b957f5a488efc0a1dc8207c1514a",
+      "historical.py": "71f51b6799b5166db5abca4a54632307dcf694429decd396f5da0d96b876ff38"
+    },
+    "script": "71f51b6799b5166db5abca4a54632307dcf694429decd396f5da0d96b876ff38"
+  }
+}

@@ -416,6 +416,8 @@ final class OmicsCatalogCli {
                     + "See docs/literature/plink-roh.md for P045 and P180. "
                     + "Use plink-clump --bfile PANEL --input GWAS --out NEW for PLINK 1.9 autosomal clump reports. "
                     + "For P076 add --p1 0.01 --p2 0.01 --kb 1000 --r2 0.01 with matched European LD. "
+                    + "For P244 use plink-clump --gleanr-studies with the full study roster and GRCh37 panel. "
+                    + "P is a ranking score in this mode. See docs/literature/plink-gleanr.md. "
                     + "Check missing-index.tsv and the panel ancestry. See docs/literature/plink-clump/README.md. "
                     + "For P072 use plink-meta --manifest STUDIES.tsv --profile 1.90b6.21 --out NEW "
                     + "for fixed and random effects. Check ID-only matches in issues.tsv. See docs/literature/plink-meta/README.md. For tasks requiring original PLINK, "

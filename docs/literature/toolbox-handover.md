@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Prioritize GWAS signals across traits for PLINK clumping](plink-gleanr.md) with the P244 GLEANR filters, study counts and GRCh37 panel. Review tied leads and ambiguous rsID mappings. Exact study reconstruction requires the original inputs.
+
 [Adjust GWAS sample overlap for GLEANR](ldsc-gleanr.md) using fitted LDSC intercepts, their uncertainties and sample SDs. Check the full screening family before selecting traits. The original 137-trait inputs remain unavailable.
 
 [Run native Spearman t-SNE](tsne-spearman.md) with a supplied panel or MAD selection. The R006 public control checks both distance formulas. Exact reproduction needs the corrected matrix and study panel.
