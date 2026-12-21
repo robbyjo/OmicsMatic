@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Compute PLINK 2 score sums and evaluate binary outcomes](plink-score2.md) using native Java. The R048 workflow checks phenotype alignment and distinguishes repeated weights from duplicated genotype IDs.
+
 [Compute polygenic scores with PLINK 1.9 conventions](plink-profile.md) from BED hard calls in Java. Check sample coverage and excluded weights for each model. The R048 and R049 comparisons use synthetic genotypes.
 
 [Compare LDSC heritability with independent lead counts](ldsc-leads.md) using native Java. The R042 figure and Table S3 differ for 199 of 249 traits. Choose the source and interval explicitly before comparing results.
