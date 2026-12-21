@@ -31,10 +31,11 @@ public final class MtagToolsCli {
     private static final Set<String> FINAL_FILES=Set.of("manifest.json","COMPLETED.json");
     public static void main(String[] args){System.exit(run(args,System.out,System.err));}
     public static int run(String[] args,PrintStream output,PrintStream error) {
+        if(args.length>0 && args[0].equals("maxfdr")) return MtagMaxFdrCli.run(args,output,error);
         Path out=null;MtagRequest.Request request=null;MtagRuntime.Runtime runtime=null;boolean ownedOutput=false;boolean[] originalStarted={false};
         Map<String,Object> state=map("status","FAIL2_NO_MTAG_RESULT_ADMITTED","result_admitted",false,"original_analysis_executed",false);
         try {
-            if(args.length==1&&args[0].equals("--help")){output.println("mtag-tools --request JSON | --verify BUNDLE | --export-runtime-helper NEW_DIRECTORY\n"+SCOPE+"\n"+ACTION);return 0;}
+            if(args.length==1&&args[0].equals("--help")){output.print(MtagMaxFdrCli.HELP);output.println("mtag-tools --request JSON | --verify BUNDLE | --export-runtime-helper NEW_DIRECTORY\n"+SCOPE+"\n"+ACTION);return 0;}
             if(args.length==2&&args[0].equals("--export-runtime-helper")){
                 Path target=Path.of(args[1]).toAbsolutePath().normalize();newDirectory(target);
                 for(String name:List.of("prepare_mtag_runtime.py","mtag-workflow-lock.json","scipy121-LICENSE.txt"))Files.write(target.resolve(name),MtagRuntime.resource(name),StandardOpenOption.CREATE_NEW);

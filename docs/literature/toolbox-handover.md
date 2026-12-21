@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Compute MTAG maximum FDR and equivalent sample size in Java](mtag-fdr.md) from aligned Z statistics, variant sample sizes and ordered covariances. Preserve the original per-variant N.
+
 [Evaluate dilated cardiomyopathy polygenic scores](prs-dcm.md) with the native Java workflow for P088. Check the conflicting Amsterdam score labels before interpreting the published estimates.
 
 [Compute PLINK 2 score sums and evaluate binary outcomes](plink-score2.md) using native Java. The R048 workflow checks phenotype alignment and distinguishes repeated weights from duplicated genotype IDs.

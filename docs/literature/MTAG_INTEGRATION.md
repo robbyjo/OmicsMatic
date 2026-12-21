@@ -1,5 +1,7 @@
 # MTAG: setup, analysis and required recovery
 
+[Compute MTAG maximum FDR and equivalent sample size in Java](mtag-fdr.md) from aligned Z statistics, variant sample sizes and ordered covariances. Preserve the original per-variant N.
+
 The scoped `mtag-tools` adapter runs unchanged **MTAG 1.0.8**, commit `9e17f3cf1fbcf57b6bc466daefdc51fd0de3c5dc`, with explicit scientific choices and native Java admission checks. Use the matching development root supplement plus the pinned canonical dependency. The released 0.3.7 JAR by itself does not contain this command.
 
 **SKIP3 means skip the dependent analysis.** Supply the exact permitted software or supported capability and retry into NEW paths. If installation is forbidden or cannot be completed, leave the analysis skipped. **FAIL2 means NO RESULT ADMITTED**, including partial original output. Preserve the complete attempt, resolve its named input, integrity, process, capacity or scientific cause, and retry into NEW paths.

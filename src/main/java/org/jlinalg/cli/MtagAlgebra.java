@@ -55,7 +55,7 @@ final class MtagAlgebra {
         }
     }
     static double p(double originalZ) {return MtagScipy121NormalTail.twoSidedP(originalZ);}
-    private static double[] solve(double[][] a,double[] rhs) {
+    static double[] solve(double[][] a,double[] rhs) {
         double[][] original=copy(a);double[] b=rhs.clone();int n=b.length;
         for(int k=0;k<n;k++) {
             int pivot=k;for(int i=k+1;i<n;i++)if(Math.abs(a[i][k])>Math.abs(a[pivot][k]))pivot=i;
