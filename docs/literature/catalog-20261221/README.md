@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Analyze supplied REVEL scores](../revel.md) for P103 severity and all-case ranking or test the protein-altering score rule in P194 and P220. Check unresolved scores before interpreting a result. The diagnosed-only benchmark and complete burden masks remain unverified.
+
 [Build an interactive Gene Ontology network](../term-network.md) from ranked terms and shared genes with `term-network`. P098 yields 72 terms and 351 links. Read the figure discrepancy before using these counts.
 
 [Compare supplied missense predictions in Java](../missense-votes.md) with `missense-votes coast` for P204 and `missense-votes tally` for P222. Check unclassified transcripts, missing votes and the chosen score cutoffs. The commands use precomputed calls only.
@@ -32,7 +34,7 @@ The default window spans 21 December 2023 through 21 December 2026. This sample 
 
 [Open an existing MCD v2 file](../mcd.md) to list regions, export a float32 OME-TIFF or prepare the training crop in Java. P040 CyTOF 7.1 instrument acquisition remains unverified.
 
-**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 918 labels, including 516 native Java subsets and 402 adapters. They occur in 4,000 records. Check the operation and version for your study before using a result. The other labels include 11 missing implementations, 8 requiring review, three user exclusions, 63 external annotations, 23 aliases, four lookups, four runtimes and two existing adapters.
+**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 919 labels, including 517 native Java subsets and 402 adapters. They occur in 4,016 records. Check the operation and version for your study before using a result. The other labels include 11 missing implementations, 8 requiring review, three user exclusions, 63 external annotations, 23 aliases, three lookups, four runtimes and two existing adapters.
 
 **Read `skipped.tsv` first.** For the complete list, run the search without filters. The current catalog lists 11 missing tools, eight awaiting review and three excluded by the user. The report lists one row per affected label, ordered by number of matching papers and then by tool ID. Use `paper_ids` to find the relevant rows in `observations.tsv`. `skip_reason` also flags unpublished implementations in older snapshots. Follow `next_step` only within your permissions. If you cannot install a required runtime, skip that analysis. A header alone means no matching labels were flagged. The search does not check local installations.
 

@@ -307,6 +307,10 @@ final class OmicsCatalogCli {
                     ? "Use term-network for P098 with supplied GO terms and a chosen adjustment. "
                     + "Read term-network.md for the figure discrepancy. Other uses require separate workflows."
                     : "Use the network GraphML export for inspection in Cytoscape.";
+            case "revel" -> "native-subset-validated".equals(t.get("project_status"))
+                    ? "Use revel benchmark or severity-odds for P103, or revel route for supplied scores. "
+                    + "Read revel.md for missing scores and study limits. No predictor execution."
+                    : "Use supplied REVEL annotations. Check build and transcript.";
             case "review-gwas-catalog" -> "native-subset-validated".equals(t.get("project_status"))
                     ? "Use catalog-match tpmi for R037, cnv for R041, and gxe with curated interactions for R040. "
                     + "Use gwasrapidd lookup for R034 and ukb-loci novelty for R047. "
