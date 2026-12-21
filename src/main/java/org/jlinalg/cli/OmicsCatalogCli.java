@@ -429,6 +429,8 @@ final class OmicsCatalogCli {
                     + "See docs/literature/shaprs.md. Individual scores require a downstream method.";
             case "r2redux" -> "Use r2redux var for accuracy intervals or diff for paired comparisons. "
                     + "See r2redux compare for the signed R048 script test and r2redux original for pinned R releases.";
+            case "poolr" -> "Use poolr meff with a prespecified method and trait correlations. "
+                    + "Use poolr r049 for the reported 18-test threshold. R049 omits the method and source matrix.";
             case "rapidopgs", "smtpred" -> "Skip the unvalidated R048 operation. "
                     + "Check the specific training, weighting or evaluation step in observations.tsv "
                     + "before choosing an upstream implementation.";

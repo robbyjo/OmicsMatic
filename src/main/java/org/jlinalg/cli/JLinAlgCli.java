@@ -1097,6 +1097,8 @@ public final class JLinAlgCli {
             return ShaPrsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("r2redux"))
             return ReduxCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("poolr"))
+            return PoolrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("qvalue"))
             return QvalueCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pheatmap"))
@@ -2304,6 +2306,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar metafor --help
               java -jar omicsmatic-<version>.jar shaprs --help
               java -jar omicsmatic-<version>.jar r2redux --help
+              java -jar omicsmatic-<version>.jar poolr --help
               java -jar omicsmatic-<version>.jar qvalue --help
               java -jar omicsmatic-<version>.jar pheatmap --help
               java -jar omicsmatic-<version>.jar complexheatmap --help
