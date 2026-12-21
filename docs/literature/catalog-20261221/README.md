@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Screen SMR and HEIDI results for eight studies](../smr-screen.md) using original tables or prepared summaries. Review missing evidence, correction families and the conflicting BMI threshold.
+
 [Select GWAS variants before and after METAL pooling](../metal-eligibility.md) or audit published summaries. Check the study thresholds, skipped rows and sample denominators.
 
 [Count copy number events by gene](../plink-cnv.md) with prepared human calls and a FAM file. Compare the P114 case and control event totals with distinct carriers before interpreting recurrence.
