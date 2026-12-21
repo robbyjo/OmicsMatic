@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Compare supplied missense predictions in Java](missense-votes.md) with `missense-votes coast` for P204 and `missense-votes tally` for P222. Check unclassified transcripts, missing votes and the chosen score cutoffs. The commands use precomputed calls only.
+
 [Compare signals with dated GWAS Catalog associations](catalog-match.md) using `catalog-match`. R037 uses mapped phenotypes, R041 screens CNV intervals with ancestry and LD evidence, and R040 uses curated interaction tests. Review incomplete LD, unmapped traits and exclusions before interpreting a negative search.
 
 [Call cells from a raw matrix with STARsolo EmptyDrops_CR](starsolo-emptydrops.md) in Java. Use full mode for all nonempty barcodes. Standalone compatibility omits the last nonempty column as the original loader does. Check WARNINGS.md for rank-only results.
@@ -22,7 +24,7 @@
 
 [Analyze copy-number timing and focal amplification](cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
 
-[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 914 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
+[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 917 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
 
 [Check protein-group FDR](protein-group-fdr.md) on existing score tables. Compare reported ratios within ties and send the selected rows to TMT quantification. Licensed MaxQuant execution remains pending.
 

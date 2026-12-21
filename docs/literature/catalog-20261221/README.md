@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Compare supplied missense predictions in Java](../missense-votes.md) with `missense-votes coast` for P204 and `missense-votes tally` for P222. Check unclassified transcripts, missing votes and the chosen score cutoffs. The commands use precomputed calls only.
+
 [Compare signals with dated GWAS Catalog associations](../catalog-match.md) using `catalog-match`. R037 uses mapped phenotypes, R041 screens CNV intervals with ancestry and LD evidence, and R040 uses curated interaction tests. Review incomplete LD, unmapped traits and exclusions before interpreting a negative search.
 
 [Call cells from a raw matrix with STARsolo EmptyDrops_CR](../starsolo-emptydrops.md) in Java. Use full mode for all nonempty barcodes. Standalone compatibility omits the last nonempty column as the original loader does. Check WARNINGS.md for rank-only results.
@@ -28,7 +30,7 @@ The default window spans 21 December 2023 through 21 December 2026. This sample 
 
 [Open an existing MCD v2 file](../mcd.md) to list regions, export a float32 OME-TIFF or prepare the training crop in Java. P040 CyTOF 7.1 instrument acquisition remains unverified.
 
-**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 914 labels, including 512 native Java subsets and 402 adapters. They occur in 3,961 records. Check the operation and version for your study before using a result. The other labels include 11 missing implementations, 8 requiring review, three user exclusions, 63 external annotations, 23 aliases, seven lookups, four runtimes, two existing adapters and one export.
+**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 917 labels, including 515 native Java subsets and 402 adapters. They occur in 3,994 records. Check the operation and version for your study before using a result. The other labels include 11 missing implementations, 8 requiring review, three user exclusions, 63 external annotations, 23 aliases, four lookups, four runtimes, two existing adapters and one export.
 
 **Read `skipped.tsv` first.** For the complete list, run the search without filters. The current catalog lists 11 missing tools, eight awaiting review and three excluded by the user. The report lists one row per affected label, ordered by number of matching papers and then by tool ID. Use `paper_ids` to find the relevant rows in `observations.tsv`. `skip_reason` also flags unpublished implementations in older snapshots. Follow `next_step` only within your permissions. If you cannot install a required runtime, skip that analysis. A header alone means no matching labels were flagged. The search does not check local installations.
 
