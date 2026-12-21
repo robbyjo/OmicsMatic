@@ -1107,6 +1107,8 @@ public final class JLinAlgCli {
             return TwinAceCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("score-trend"))
             return ScoreTrendCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("chemstation"))
+            return ChemStationCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("burden-table"))
             return BurdenTableCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("linemodels"))
@@ -2329,6 +2331,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar smtpred --help
               java -jar omicsmatic-<version>.jar openmx --help
               java -jar omicsmatic-<version>.jar score-trend --help
+              java -jar omicsmatic-<version>.jar chemstation --help
               java -jar omicsmatic-<version>.jar burden-table --help
               java -jar omicsmatic-<version>.jar linemodels --help
               java -jar omicsmatic-<version>.jar genesis-m2 --help

@@ -1,6 +1,6 @@
 # Omics toolbox handover, 21 December 2026
 
-[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 911 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
+[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 912 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
 
 [Run RapidoPGS-single for R048](rapidopgs.md) to fit quantitative and case-control weights. Check LD block coverage before scoring. Only 15 of 100,000 example variants matched the bundled hg38 map.
 
@@ -24,7 +24,9 @@
 
 [Compare the seven R052 cancer studies](wilcox.md). The Catalog matches all 21 Table 2 counts. Check eight selection differences in the supplement and review the melanoma DCX value before interpretation. The R comparison uses a compatible dplyr version.
 
-**Pending work.** Filter with `--status missing` for 11 labels or `--status needs-project-review` for 9 more. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. For R052, preserve the original keys when comparing the supplement and Catalog. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
+[Review GC-FID trace integration for R049](chemstation.md). Check reported denominators, overlapping peaks and class assignments before profiling. The paired instrument files are public validation examples. The original participant chromatograms are unavailable.
+
+**Pending work.** Filter with `--status missing` for 11 labels or `--status needs-project-review` for 8 more. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. For R052, preserve the original keys when comparing the supplement and Catalog. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
 
 ## Earlier work through 20 December
 

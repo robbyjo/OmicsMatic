@@ -432,6 +432,9 @@ final class OmicsCatalogCli {
                     + "See docs/literature/scoretrend.md.";
             case "review-metafor" -> "For R050 use score-trend gls with joint sampling covariance. "
                     + "Check the study design before using an independent-effect fit elsewhere.";
+            case "chemstation" -> "Use chemstation report for FID1 A exports or chemstation integrate with "
+                    + "reviewed peak windows. Confirm the denominator before profiling. R049 raw data and the "
+                    + "8.04 settings are unavailable. See docs/literature/chemstation.md.";
             case "dbplyr", "tibble", "gtools" -> "Use burden-table audit --rscript PATH to check study pairs via "
                     + "R and SQLite. See docs/literature/wilcox.md for versions and precautions.";
             case "hgnchelper" -> "Use burden-table audit --map FILE for human symbol checks. Keep original "
