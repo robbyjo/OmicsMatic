@@ -50,6 +50,13 @@ def paragraphs(xml, word):
     root = ET.parse(xml)
     result = {tag: [" ".join("".join(p.itertext()).split()) for p in root.findall("./" + part + "//p")]
               for tag, part in (("body", "body"), ("back", "back"))}
+    if word.suffix == ".pdf":
+        try:
+            from pypdf import PdfReader
+        except ImportError as exc:
+            raise ValueError("Install pypdf 6.12.0 to verify the PDF page text") from exc
+        result["supplement"] = [" ".join(p.extract_text().split()) for p in PdfReader(word).pages]
+        return result
     ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
     with zipfile.ZipFile(word) as z:
         document = ET.fromstring(z.read("word/document.xml"))
@@ -73,10 +80,21 @@ def verify_sources(record, directory):
     posted = pub.find("pub-date[@pub-type='epub']")
     d = date(*(int(posted.findtext(field)) for field in ("year", "month", "day")))
     require(d.isoformat() == article["first_publication_date"], "Date mismatch")
+    if record["supplement"].endswith(".pdf"):
+        require(article["journal"] == ET.parse(xml).findtext("./front/journal-meta/journal-title-group/journal-title"),
+                "Journal mismatch")
+        require(record["license"] == "CC BY" and record["is_retracted_at_review"] is False,
+                "Review the new article's reuse and retraction status")
+        require(record["xml"] == article["pmcid"] + ".1.xml" and record["xml"] in record["files"]
+                and record["supplement"] in record["files"], "Not a verified article and supplement pair")
+        for info in record["files"].values():
+            require(info["url"].startswith("https://pmc-oa-opendata.s3.amazonaws.com/" + article["pmcid"] + ".1/"),
+                    "Source belongs to another article")
     sources = paragraphs(xml, directory / record["supplement"])
     for item in record["observations"]:
         anchor = item["anchor"]
-        p = anchor["paragraph"]
+        pdf = anchor["section"] == "supplement" and record["supplement"].endswith(".pdf")
+        p = anchor["page" if pdf else "paragraph"]
         require(1 <= p <= len(sources[anchor["section"]]), "Bad paragraph index")
         text = sources[anchor["section"]][p - 1]
         require(text and digest(text.encode()) == anchor["sha256"], "Changed paragraph " + str(p))
@@ -319,6 +337,25 @@ def build(previous, manifest, sources=None, release_sources=None):
     require(last.replace(year=last.year - 3) == first, "Not a three-year window")
     expired = {p["paper_id"] for p in papers if date.fromisoformat(p["first_publication_date"]) < first}
     require(expired == set(manifest["retired"]), "Retirement list differs from expired publications")
+    excluded = manifest.get("scope_exclusions", [])
+    if manifest["window"][1] == "2026-12-21":
+        require([v["paper_id"] for v in excluded] == ["P022"], "Expected the reviewed structural RNA exclusion")
+    else:
+        require(not excluded, "Unreviewed scope exclusion")
+    for decision in excluded:
+        key = decision["paper_id"]
+        original = next((p for p in papers if p["paper_id"] == key), None)
+        require(original and key not in expired and original["pmcid"] == decision["pmcid"] == "PMC11779638"
+                and decision["reason"].strip(), "Unlinked scope exclusion")
+        if sources:
+            name = decision["xml"]
+            require(name == original["pmcid"] + ".1.xml", "Incorrect scope source")
+            data = (sources / name).read_bytes()
+            require(digest(data) == decision["source"]["sha256"] and len(data) == decision["source"]["bytes"],
+                    "Changed scope source")
+            require(ET.fromstring(data).findtext("./front/article-meta/article-id[@pub-id-type='doi']") ==
+                    original["doi"], "Unlinked scope article")
+        expired.add(key)
     result = [p for p in papers if p["paper_id"] not in expired]
     retained = {p["paper_id"]: p for p in result}
     kept = []
@@ -351,10 +388,17 @@ def build(previous, manifest, sources=None, release_sources=None):
             anchor = item["anchor"]
             source = record["supplement"] if anchor["section"] == "supplement" else record["xml"]
             kind = "supplementary methods" if source == record["supplement"] else "article"
+            pdf = anchor["section"] == "supplement" and source.endswith(".pdf")
+            field = "page" if pdf else "paragraph"
+            require(anchor["section"] in {"body", "back", "supplement"} and
+                    type(anchor.get(field)) is int and anchor[field] >= 1 and
+                    re.fullmatch(r"[a-f0-9]{64}", anchor["sha256"]), "Invalid evidence location")
+            location = f"{field} {anchor[field]}"
+            suffix = "#page=" + str(anchor["page"]) if pdf else ""
             row = dict(paper_id=paper["paper_id"], tool_id=item["tool_id"], tool=t["tool"],
                        version=item["version"], use_summary=item["use"], evidence_kind=kind,
-                       evidence_section=f"{item['section']} / {anchor['section']} paragraph {anchor['paragraph']}",
-                       source_url=record["files"][source]["url"])
+                       evidence_section=f"{item['section']} / {anchor['section']} {location}",
+                       source_url=record["files"][source]["url"] + suffix)
             kept.append(row)
             if "report" in item:
                 report = item["report"]
@@ -393,7 +437,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261220")
+    parser.add_argument("--edition", default="20261221")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")

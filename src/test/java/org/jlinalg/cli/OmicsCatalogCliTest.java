@@ -37,7 +37,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,false", "20261220,true"})
+    @CsvSource({"20261215,false", "20261220,true", "20261221,true"})
     void pgeWorkflowRespectsSnapshot(String snapshot, boolean available) throws IOException {
         run(0,"--snapshot",snapshot,"--id","pge-dlpfc-h5ad");
         assertEquals(2,totals().get("observations"));
@@ -50,7 +50,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,false", "20261220,true"})
+    @CsvSource({"20261215,false", "20261220,true", "20261221,true"})
     void hecaWorkflowRespectsSnapshot(String snapshot, boolean available) throws IOException {
         run(0,"--snapshot",snapshot,"--id","review-fgwas-endo-workflow");
         assertEquals(1,totals().get("observations"));
@@ -63,8 +63,8 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,false", "20261220,true"})
-    void pandasProfilesAreLimitedToTheQualifiedSnapshot(String snapshot, boolean available) throws IOException {
+    @CsvSource({"20261215,false", "20261220,true", "20261221,true"})
+    void pandasProfilesRespectSnapshot(String snapshot, boolean available) throws IOException {
         run(0,"--snapshot",snapshot,"--id","review-pandas");
         assertEquals(3,totals().get("observations"));
         assertEquals(3,totals().get("papers"));
@@ -77,8 +77,8 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,0", "20261220,1"})
-    void ukbCollapsingUsesAggregateStrataInCurrentSnapshotOnly(String snapshot, int expected) throws IOException {
+    @CsvSource({"20261215,0", "20261220,1", "20261221,1"})
+    void ukbCollapsingUsesAggregateStrataSinceDecember20(String snapshot, int expected) throws IOException {
         run(0,"--snapshot",snapshot,"--id","ukb-collapse-meta");
         assertEquals(expected,totals().get("observations"));
         assertEquals(expected,totals().get("papers"));
@@ -544,6 +544,15 @@ class OmicsCatalogCliTest {
         return m;
     }
 
+    @Test void quantilePointEstimatesOnly() throws IOException {
+        run(0,"--paper","R050","--id","quantreg","--release","5.95");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("QuantileRegression.fitExact"));
+        assertTrue(tools.contains("Require convergence"));
+        assertTrue(tools.contains("bootstrap, trend tests"));
+        assertTrue(tools.contains("remain unverified"));
+    }
+
     @Test void loupeRLicense() throws IOException {
         run(0,"--id","louper","--paper","P087");
         assertEquals(1,totals().get("skip_labels"));
@@ -763,7 +772,7 @@ class OmicsCatalogCliTest {
     }
 
     @Test void plinkClumpReportsAreDiscoverableForP076() throws IOException {
-        run(0,"--id","plink","--paper","P076");
+        run(0,"--snapshot","20261220","--id","plink","--paper","P076");
         String tools = read("tools.tsv");
         assertTrue(tools.contains("plink-clump --bfile PANEL --input GWAS --out NEW"));
         assertTrue(tools.contains("--p1 0.01 --p2 0.01 --kb 1000 --r2 0.01"));
@@ -1025,27 +1034,48 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(booleans={false,true})
-    void currentSnapshot(boolean explicit) throws IOException {
-        if (explicit) run(0,"--snapshot","20261220");
-        else run(0);
-        assertTrue(read("manifest.yaml").contains("bundled-20261220"));
-        var papers = read("papers.tsv").lines().skip(1).toList();
-        assertEquals(250,papers.size());
-        assertEquals(250,totals().get("papers"));
-        assertTrue(papers.stream().anyMatch(line -> line.startsWith("R047\t")));
-        assertFalse(papers.stream().anyMatch(line -> line.startsWith("P017\t")));
-        for (String row : papers) {
-            var date = java.time.LocalDate.parse(row.split("\t",3)[1]);
-            assertFalse(date.isBefore(java.time.LocalDate.of(2023,12,20)),row);
-            assertFalse(date.isAfter(java.time.LocalDate.of(2026,12,20)),row);
+    @ValueSource(strings={"default","20261221","20261220"})
+    void rollingSnapshot(String selection) throws Exception {
+        String stamp = selection.equals("default") ? "20261221" : selection;
+        if (selection.equals("default")) run(0);
+        else run(0,"--snapshot",stamp);
+        String manifest = read("manifest.yaml");
+        assertTrue(manifest.contains("bundled-" + stamp));
+        var source = Path.of("docs","literature","catalog-" + stamp);
+        for (var file : List.of("papers.tsv","tool-uses.tsv","version-evidence.tsv","implementation-status.tsv")) {
+            byte[] bytes = Files.readAllBytes(source.resolve(file));
+            var sha = java.security.MessageDigest.getInstance("SHA-256").digest(bytes);
+            assertTrue(manifest.contains(file.replace('.','_') + "_sha256: " + HexFormat.of().formatHex(sha)),file);
         }
-        assertTrue(read("observations.tsv").contains("\tR047\t"));
-        assertFalse(read("observations.tsv").contains("\tP017\t"));
+        var papers = read("papers.tsv").lines().skip(1).toList();
+        var totals = totals();
+        assertEquals(250,papers.size());
+        assertEquals(250,totals.get("papers"));
+        assertEquals(Files.readAllLines(source.resolve("tool-uses.tsv")).size()-1,totals.get("observations"));
+        assertEquals(Files.readAllLines(source.resolve("version-evidence.tsv")).size()-1,totals.get("supplementary_citations"));
+        assertEquals(Files.readAllLines(source.resolve("implementation-status.tsv")).size()-1,totals.get("labels"));
+        var last = java.time.LocalDate.parse(stamp,java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
+        var ids = new HashSet<String>();
+        for (String row : papers) {
+            var fields = row.split("\t",3);
+            assertTrue(ids.add(fields[0]),row);
+            var date = java.time.LocalDate.parse(fields[1]);
+            assertFalse(date.isBefore(last.minusYears(3)) || date.isAfter(last),row);
+        }
+        var cited = new HashSet<String>();
+        read("observations.tsv").lines().skip(1).forEach(line -> cited.add(line.split("\t",3)[1]));
+        assertEquals(ids,cited);
+        assertTrue(ids.contains("R047"));
+        assertFalse(ids.contains("P017"));
+        boolean december20 = stamp.equals("20261220");
+        for (String id : List.of("P004","P016","P022","P076","P078"))
+            assertEquals(december20,ids.contains(id),id);
+        for (String id : List.of("R048","R049","R050","R051","R052"))
+            assertEquals(!december20,ids.contains(id),id);
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"20261215","20261220"})
+    @ValueSource(strings={"20261215","20261220","20261221"})
     void snapshotAndSoftwareVersion(String snapshot) throws IOException {
         run(0,"--snapshot",snapshot,"--paper","R038","--id","plink2","--edition","2.00a6LM");
         assertTrue(read("manifest.yaml").contains("bundled-" + snapshot));
@@ -1056,7 +1086,8 @@ class OmicsCatalogCliTest {
 
     @Test void rejectUnknownSnapshot() throws IOException {
         String message = run(2,"--snapshot","20261219");
-        assertTrue(message.contains("FAIL2") && message.contains("20261220") && message.contains("20261215"));
+        assertTrue(message.contains("FAIL2") && message.contains("20261221")
+                && message.contains("20261220") && message.contains("20261215"));
         assertFalse(Files.exists(target));
     }
 

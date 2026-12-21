@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Check the December 21 edition without downloading any literature."""
+import json
+import unittest
+
+from roll_catalog import ROOT, build
+
+
+class WindowTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261221"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / ("catalog-" + self.review["previous"])
+        self.first = self.review["added"][0]["paper"]
+
+    def rebuild(self):
+        return build(self.previous, self.review)
+
+    def test_rebuild_all_tables_and_pdf_page_links(self):
+        outputs = self.rebuild()
+        for name, data in outputs.items():
+            self.assertEqual(data, (self.folder / name).read_bytes(), name)
+        observations = outputs["tool-uses.tsv"].decode().splitlines()
+        for key, tool, page in (("R051", "loo", 9), ("R052", "review-r", 10)):
+            matches = [r for r in observations if r.startswith(f"{key}\t{tool}\t") and
+                       r.endswith(f"mmc1.pdf#page={page}") and f"supplement page {page}\t" in r]
+            self.assertEqual(len(matches), 1)
+
+    def test_retirement_is_date_bound(self):
+        self.review["retired"].append("P022")
+        self.assertRaisesRegex(ValueError, "Retirement list", self.rebuild)
+
+    def test_scope_decision_required(self):
+        self.review.pop("scope_exclusions")
+        self.assertRaisesRegex(ValueError, "structural RNA", self.rebuild)
+
+    def test_scope_cannot_reference_another_study(self):
+        self.review["scope_exclusions"][0]["pmcid"] = self.first["pmcid"]
+        self.assertRaisesRegex(ValueError, "Unlinked scope", self.rebuild)
+
+    def test_duplicate_doi_is_case_insensitive(self):
+        self.first["doi"] = self.review["added"][1]["paper"]["doi"].upper()
+        self.assertRaisesRegex(ValueError, "Duplicate or missing doi", self.rebuild)
+
+    def test_future_paper(self):
+        self.first["first_publication_date"] = "2026-12-22"
+        self.assertRaisesRegex(ValueError, "Out of window", self.rebuild)
+
+    def test_empty_use(self):
+        self.review["added"][0]["observations"][0]["use"] = "   "
+        self.assertRaisesRegex(ValueError, "Incomplete or inconsistent use", self.rebuild)
+
+    def test_distinct_genesis_labels(self):
+        tool = next(x for x in self.review["new_tools"] if x["tool_id"] == "genesis-zhang")
+        tool["tool_id"] = "genesis"
+        self.assertRaisesRegex(ValueError, "Reused label", self.rebuild)
+
+    def test_positive_page_required(self):
+        self.review["added"][-1]["observations"][-1]["anchor"]["page"] = 0
+        self.assertRaisesRegex(ValueError, "Invalid evidence location", self.rebuild)
+
+
+if __name__ == "__main__":
+    unittest.main()

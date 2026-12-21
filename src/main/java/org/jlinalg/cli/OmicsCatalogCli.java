@@ -14,6 +14,8 @@ import static org.jlinalg.cli.VariantScoreAnalysis.output;
 /** Offline search of the paper, observation, implementation and supplementary version indexes. */
 final class OmicsCatalogCli {
     private OmicsCatalogCli() {}
+    private static final List<String> SNAPSHOTS = List.of("20261221","20261220","20261215");
+    private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
                 [--search TEXT] [--status STATUS] [--edition VERSION | --release VERSION]
@@ -29,13 +31,13 @@ final class OmicsCatalogCli {
                 letters and digits, with . _ + or - between parts. Keep the prefix if present.
                 Items may be separated by commas, semicolons or the word and. Notes in
                 parentheses are ignored. For other wording use --edition with the full field.
-              --snapshot selects a bundled catalog by date. Use 20261220 (default) or 20261215.
+              --snapshot selects a bundled catalog by date. Choose from %s.
+                The default is %s.
               --catalog reads the four published TSV files from a local directory instead.
               See tools.tsv for next steps and observations.tsv for separate version evidence.
               No software installation, runtime detection or study analysis is performed.
               SKIP3 missing catalog file. FAIL2 invalid catalog or option. See WARNINGS.md.
-            """;
-    private static final String DEFAULT_SNAPSHOT = "20261220";
+            """.formatted(String.join(", ",SNAPSHOTS),DEFAULT_SNAPSHOT);
     private static final String PAPER = "paper_id first_publication_date journal title authors doi pmid pmcid article_url";
     private static final String TOOL = "tool_id tool project_status papers observations source_publication public_source_url";
     private static final String USE = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url";
@@ -61,8 +63,8 @@ final class OmicsCatalogCli {
             }
             if (opts.containsKey("snapshot")) {
                 require(!opts.containsKey("catalog"),"Choose either --snapshot or --catalog");
-                require(Set.of("20261215",DEFAULT_SNAPSHOT).contains(opts.get("snapshot")),
-                        "Use --snapshot 20261220 or 20261215");
+                require(SNAPSHOTS.contains(opts.get("snapshot")),
+                        "Choose --snapshot from " + String.join(", ",SNAPSHOTS));
             }
             return VariantScoreAnalysis.execute("omics-catalog","search",opts,out,err,
                     (dir,m,w) -> search(opts,dir,m,w,out));
@@ -417,6 +419,14 @@ final class OmicsCatalogCli {
             case "review-liana-plus" -> "Choose the solver explicitly. LIANA+ validation does not verify Gurobi.";
             case "saintq" -> "See saintq.md. P029 uses the spelling maxLGQ for the separate intensity comparison. "
                     + "Do not infer MaxQuant or a specific LFQ algorithm from that wording.";
+            case "quantreg" -> "Use QuantileRegression.fitExact for quantile point estimates on a supplied design. Require convergence. "
+                    + "The R050 bootstrap, trend tests and full quantreg 5.95 workflow remain unverified. "
+                    + "See docs/literature/catalog-20261221/README.md.";
+            case "genesis-zhang" -> "Skip the Zhang effect-size mixture. The relatedness tools named GENESIS "
+                    + "implement a different analysis. Check R051 before choosing software.";
+            case "shaprs", "rapidopgs", "smtpred", "r2redux" -> "Skip the unvalidated R048 operation. "
+                    + "Check the specific training, weighting or evaluation step in observations.tsv "
+                    + "before choosing an upstream implementation.";
             case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. "
                     + "Use protein-groups audit --format p014 for published Table 15 measurements or --format tsv for matching exports. Preserve zero intensities and check reported totals. "
                     + "For P230 use reporter-quant ibaq-counts with the matching FASTA or supply observable_peptides to reporter-quant ibaq. Check the enzyme and length settings. "

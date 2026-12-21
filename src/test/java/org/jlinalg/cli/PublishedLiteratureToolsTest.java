@@ -37,7 +37,7 @@ class PublishedLiteratureToolsTest {
     @CsvSource({"flye,flye inspect", "pilon,pilon changes", "centrimo,centrimo enrich-sites",
             "gtdb-tk,gtdbtk summarize", "winnowmap,winnowmap support"})
     void datedPublication(String label,String operation) throws IOException {
-        for (String version : List.of("20261215","20261220")) {
+        for (String version : List.of("20261215","20261220","20261221")) {
             Path folder = tmp.resolve(version);
             invoke(0,"omics-catalog","search","--snapshot",version,"--id",label,"--out",folder.toString());
             String row = Files.readAllLines(folder.resolve("tools.tsv")).get(1);

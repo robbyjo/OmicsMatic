@@ -1,4 +1,12 @@
-# Omics toolbox handover, 20 December 2026
+# Omics toolbox handover, 21 December 2026
+
+[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 895 have a tested operation. Seven tested labels left the sample, and quantreg point estimates joined it.
+
+**Pending work.** Filter with `--status missing` for 21 labels or `--status needs-project-review` for 15 more. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. Prioritize the R048 score workflows, the R049 multiple-testing adjustment and the R050 covariance analysis. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
+
+## Earlier work through 20 December
+
+The remaining notes describe the previous catalog. Use `--snapshot 20261220` to reproduce its counts.
 
 **Protein groups with zero intensity.** [Read P014 or a proteinGroups.txt export](protein-groups-audit.md) to compare peptide support, coverage and intensity by sample. Keep the seven P014 zeros with peptide support and review the 14 total differences. Licensed searches remain skipped.
 
