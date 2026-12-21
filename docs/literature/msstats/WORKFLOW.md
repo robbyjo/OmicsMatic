@@ -1,5 +1,7 @@
 # MSstats protein abundance comparisons
 
+[Summarize peptide intensities in Java](native-summary.md) and pass the protein table directly to `msstats compare-native`. Confirm a single fraction and light label before running. Review imputation counts and missing runs. The MSstats spike-in check covers three normalization methods and 270 comparisons. The original P032 pulldown measurements remain unavailable.
+
 OmicsMatic runs the original MSstats 4.8.7 feature-processing and comparison functions through `msstats dda`. The Java `msstats compare-native` command fits fixed-effects contrasts from log₂ protein-run summaries. Both commands take a named contrast table and write `results/comparisons.tsv`. [Original MSstats package](https://bioconductor.org/packages/3.17/bioc/html/MSstats.html)
 
 ## From measured features

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Summarize peptide intensities in Java](msstats/native-summary.md) and pass the protein table directly to `msstats compare-native`. Confirm a single fraction and light label before running. Review imputation counts and missing runs. The MSstats spike-in check covers three normalization methods and 270 comparisons. The original P032 pulldown measurements remain unavailable.
+
 [Prune correlated variants in Java](plink-native-pruning.md) with PLINK 2 hard-call rules, founder and marker masks, and both scan orders. Check the reported window and step before applying P244, R009 or R044 settings.
 
 [Prioritize GWAS signals across traits for PLINK clumping](plink-gleanr.md) with the P244 GLEANR filters, study counts and GRCh37 panel. Review tied leads and ambiguous rsID mappings. Exact study reconstruction requires the original inputs.

@@ -13,6 +13,11 @@ import java.util.concurrent.TimeUnit;
 final class MsstatsCli {
     private MsstatsCli() {}
     private static final String HELP = """
+            msstats summarize-native --features features.tsv[.gz] --out NEW
+                        [--normalization equalizeMedians|none|quantile]
+            Java single-fraction light-label DDA with censoring, AFT and median polish.
+            Review results/summaries.tsv and WARNINGS.md before comparing protein runs.
+            See docs/literature/msstats/native-summary.md.
             msstats compare-native --runs protein-runs.tsv[.gz] --contrasts contrasts.tsv --out NEW
             msstats dda --features features.tsv[.gz] --contrasts contrasts.tsv --out NEW
                         [--normalization equalizeMedians|none|quantile] [--rscript EXE] [--r-library DIR]
@@ -42,8 +47,9 @@ final class MsstatsCli {
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || Arrays.asList(args).contains("--help")) { out.print(HELP); return 0; }
         String mode = args[0];
+        if (mode.equals("summarize-native")) return MsstatsSummary.run(args,out,err);
         if (!mode.equals("dda") && !mode.equals("compare-native")) {
-            err.println("FAIL2. Select msstats dda or msstats compare-native. See msstats --help."); return 2;
+            err.println("FAIL2. Select msstats dda, summarize-native or compare-native. See msstats --help."); return 2;
         }
         boolean nativeFit = mode.equals("compare-native");
         try {
