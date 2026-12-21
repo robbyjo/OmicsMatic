@@ -424,7 +424,10 @@ final class OmicsCatalogCli {
                     + "See docs/literature/catalog-20261221/README.md.";
             case "genesis-zhang" -> "Skip the Zhang effect-size mixture. The relatedness tools named GENESIS "
                     + "implement a different analysis. Check R051 before choosing software.";
-            case "shaprs", "rapidopgs", "smtpred", "r2redux" -> "Skip the unvalidated R048 operation. "
+            case "shaprs" -> "Use shaprs blend for two GWAS tables or shaprs ibd for R048 panel selection and refitting. "
+                    + "Review audit.tsv and supply the study overlap. Use shaprs ld only for independent studies. "
+                    + "See docs/literature/shaprs.md. Individual scores require a downstream method.";
+            case "rapidopgs", "smtpred", "r2redux" -> "Skip the unvalidated R048 operation. "
                     + "Check the specific training, weighting or evaluation step in observations.tsv "
                     + "before choosing an upstream implementation.";
             case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. "

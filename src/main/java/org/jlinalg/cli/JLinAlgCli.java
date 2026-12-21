@@ -1093,6 +1093,8 @@ public final class JLinAlgCli {
             return StudyStatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("metafor"))
             return MetaforCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("shaprs"))
+            return ShaPrsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("qvalue"))
             return QvalueCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pheatmap"))
@@ -2298,6 +2300,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar boruta --help
               java -jar omicsmatic-<version>.jar study-stats --help
               java -jar omicsmatic-<version>.jar metafor --help
+              java -jar omicsmatic-<version>.jar shaprs --help
               java -jar omicsmatic-<version>.jar qvalue --help
               java -jar omicsmatic-<version>.jar pheatmap --help
               java -jar omicsmatic-<version>.jar complexheatmap --help
