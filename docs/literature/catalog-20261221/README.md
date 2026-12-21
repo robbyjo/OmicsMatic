@@ -2,7 +2,7 @@
 
 The default window spans 21 December 2023 through 21 December 2026. This sample includes 63 Nature, 102 Nature Genetics and 85 AJHG papers. The [paper list](papers.tsv) links every study to its source. The [use table](tool-uses.tsv) records 4,337 operations, 3,929 distinct paper–tool pairs and 1,036 tool labels. One label can cover several operations.
 
-**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 904 labels, including 504 native Java subsets and 400 adapters. They occur in 3,945 records. Check the operation and version for your study before using a result. The other labels include 13 missing implementations, 14 requiring review, three user exclusions, 63 external annotations, 23 aliases, eight lookups, four runtimes, three existing adapters and one export.
+**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 905 labels, including 505 native Java subsets and 400 adapters. They occur in 3,946 records. Check the operation and version for your study before using a result. The other labels include 12 missing implementations, 14 requiring review, three user exclusions, 63 external annotations, 23 aliases, eight lookups, four runtimes, three existing adapters and one export.
 
 **Skipped analyses.** Read `WARNINGS.md` and the `next_step` column in `tools.tsv`. A successful catalog search only finds records. It does not execute the selected tools. Skip missing, excluded and unreviewed operations. For P087, use `loupe-tools prepare` to prepare the inputs. Supply your own licensed LoupeR 1.1.4 runtime and eligible 10x data for conversion. Validation of that export is pending. Cell Ranger remains excluded. MaxQuant searches remain pending. CIBERSORTx and Gurobi require user-supplied licenses.
 
@@ -37,6 +37,8 @@ Read `observations.tsv` for how each tool was used and where to find the evidenc
 [Compare R051 variance priors](../loo.md) using Stan and the Java leave-one-out scorer. Inspect the convergence and Pareto diagnostics before interpreting the ranking. The public chromosome X height files yield 4,380 variants after filtering. The archived supplement contains rounded estimates, so the rerun uses fresh draws.
 
 [Partition R051 chromosome X panels in Java](../lavapart.md). Compare the 75 generated intervals with the supplied PAR2 interval and check which autosomal denominator applies.
+
+[Plot a GWAS in Java](../qqman.md) with Manhattan and Q–Q plots. Use an unfiltered discovery scan and check the study-specific thresholds for R049.
 
 ## How this edition was made
 

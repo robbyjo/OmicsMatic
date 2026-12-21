@@ -419,6 +419,8 @@ final class OmicsCatalogCli {
             case "review-liana-plus" -> "Choose the solver explicitly. LIANA+ validation does not verify Gurobi.";
             case "saintq" -> "See saintq.md. P029 uses the spelling maxLGQ for the separate intensity comparison. "
                     + "Do not infer MaxQuant or a specific LFQ algorithm from that wording.";
+            case "qqman" -> "Run qqman plot for Manhattan and QQ plots. For R049 use --format r049 with a complete "
+                    + "age-adjusted GWAS. Check chromosome coding and both thresholds in docs/literature/qqman.md.";
             case "lava-partitioning" -> "Run lava partition for one PLINK region or lava r051 for the study X panels. "
                     + "PAR2 needs its published interval. Review the MHC denominators in docs/literature/lavapart.md.";
             case "loo" -> "Run loo compare on paired log likelihoods or loo r051 on saved mixture draws. "

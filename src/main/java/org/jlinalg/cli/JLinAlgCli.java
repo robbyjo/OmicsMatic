@@ -1107,6 +1107,8 @@ public final class JLinAlgCli {
             return TwinAceCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("score-trend"))
             return ScoreTrendCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("qqman"))
+            return QqmanCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("loo"))
             return LooCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("qvalue"))
@@ -2321,6 +2323,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar smtpred --help
               java -jar omicsmatic-<version>.jar openmx --help
               java -jar omicsmatic-<version>.jar score-trend --help
+              java -jar omicsmatic-<version>.jar qqman --help
               java -jar omicsmatic-<version>.jar loo --help
               java -jar omicsmatic-<version>.jar qvalue --help
               java -jar omicsmatic-<version>.jar pheatmap --help
