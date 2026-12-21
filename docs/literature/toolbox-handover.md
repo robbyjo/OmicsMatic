@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Run sex-stratified GWAMA tests in Java](gwama-sex.md). Pool independent estimates and check the R035 and P074 decision rules and limitations.
+
 [Fit exploratory factors in Java](factor-gwas.md). Check trait correlations, sampling adequacy, factor axes and the P150 and P035 input limitations.
 
 [Screen kinship and select samples in Java](plink-king.md). Use exact KING cutoffs, compare cohorts and review the selection steps for R048, P123, R022 and R051.
