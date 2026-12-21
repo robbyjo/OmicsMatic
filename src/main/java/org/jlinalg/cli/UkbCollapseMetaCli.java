@@ -16,6 +16,12 @@ public final class UkbCollapseMetaCli {
 
     private static final String HELP = """
             ukb-collapse-meta binary|quantitative --input strata.tsv[.gz] --out NEW
+            ukb-collapse-meta carriers --samples FILE --variants FILE --genotypes FILE --out NEW
+              --trait ID --type binary|quantitative --panel WES|WGS --ptv-revel require|exempt
+              --rec-single exclude|noncarrier --unlisted reference|missing|error [--cautions FILE]
+              [--individuals yes|no] [--transform within|supplied]
+            For individual inputs see docs/literature/ukb-carriers.md. Keep all sample data private.
+            For aggregate binary and quantitative modes follow these rules.
             Supply disjoint ancestry groups, up to five per trait, gene and mask.
             Use UTF-8 TSV sorted in ascending text order by trait, gene, mask.
             Begin with trait gene mask ancestry. Then use the fields for one mode.
@@ -44,6 +50,7 @@ public final class UkbCollapseMetaCli {
             return 0;
         }
         try {
+            if (args[0].equals("carriers")) return UkbCarriers.run(args,output,error);
             boolean binary = args[0].equals("binary");
             if (!binary && !args[0].equals("quantitative"))
                 throw new IllegalArgumentException("Select binary or quantitative");

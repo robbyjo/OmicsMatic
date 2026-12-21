@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Assign R047 rare-variant carriers](../ukb-carriers.md) for 31 coding and untranslated-region models. Generate ancestry-specific counts or adjusted effects for pooling. Verify the Table S22 caution list separately.
+
 [Analyze copy-number timing and focal amplification](../cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
 
 The default window spans 21 December 2023 through 21 December 2026. This sample includes 63 Nature, 102 Nature Genetics and 85 AJHG papers. The [paper list](papers.tsv) links every study to its source. The [use table](tool-uses.tsv) records 4,337 operations, 3,929 distinct paper–tool pairs and 1,036 tool labels. One label can cover several operations.

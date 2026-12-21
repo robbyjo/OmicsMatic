@@ -271,7 +271,8 @@ final class OmicsCatalogCli {
                     + "for P209 or pandas-tables atlas for R046. Inspect support, map and age-filter warnings. "
                     + "See docs/literature/pandas-tables/README.md."
                     : "Review the study workflow and its prerequisites.";
-            case "ukb-collapse-meta" -> "Use aggregate strata only. Run ukb-collapse-meta binary --input TSV --out NEW "
+            case "ukb-collapse-meta" -> "For R047 sample data use ukb-collapse-meta carriers. See ukb-carriers.md. "
+                    + "Use aggregate strata only. Run ukb-collapse-meta binary --input TSV --out NEW "
                     + "for carrier tables or ukb-collapse-meta quantitative --input TSV --out NEW for coefficients and standard errors. "
                     + "Check the number of eligible strata. Binary tests use Fisher's exact test for one stratum and CMH with and without "
                     + "continuity correction for several. Quantitative tests use Wald for one stratum and inverse-variance weighting for several.";
