@@ -29,6 +29,7 @@ public final class LdscToolsCli {
                     return LdscBatch.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 Set<String> options = switch (operation) {
                     case "h2-original", "rg-original" -> LdscOriginal.OPTIONS;
+                    case "gleanr-covariance" -> GleanrCovariance.OPTIONS;
                     case "effective-traits" -> LdscEffectiveTraits.OPTIONS;
                     case "wgs-ld-scores" -> LdscWgsScores.OPTIONS;
                     case "liability" -> LdscLiabilityTables.OPTIONS;
@@ -41,6 +42,7 @@ public final class LdscToolsCli {
                         output.print(LdscLiabilityTables.HELP);
                         output.print(LdscStudyStatistics.HELP);
                         output.print(LdscEffectiveTraits.HELP);
+                        output.print(GleanrCovariance.HELP);
                         output.print(LdscWgsScores.HELP);
                         output.print(LdscOriginal.HELP);
                         return 0;
@@ -51,6 +53,7 @@ public final class LdscToolsCli {
                         switch (operation) {
                             case "h2-original", "rg-original" -> LdscOriginal.run(operation, values, dir, manifest, warnings);
                             case "wgs-ld-scores" -> LdscWgsScores.run(values, dir, manifest, warnings);
+                            case "gleanr-covariance" -> GleanrCovariance.run(values, dir, manifest, warnings);
                             case "effective-traits" -> LdscEffectiveTraits.run(values, dir, manifest, warnings);
                             case "liability" -> LdscLiabilityTables.run(values, dir, manifest, warnings);
                             case "h2-contrast" -> LdscStudyStatistics.contrast(values, dir, manifest, warnings);
@@ -65,6 +68,7 @@ public final class LdscToolsCli {
                 output.print(LdscLiabilityTables.HELP);
                 output.print(LdscStudyStatistics.HELP);
                 output.print(LdscEffectiveTraits.HELP);
+                output.print(GleanrCovariance.HELP);
                 output.print(LdscWgsScores.HELP);
                 output.print(LdscOriginal.HELP);
                 output.print(LdscMunge.HELP);

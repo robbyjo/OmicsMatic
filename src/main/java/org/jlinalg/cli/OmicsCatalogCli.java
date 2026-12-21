@@ -409,6 +409,8 @@ final class OmicsCatalogCli {
                     + "Use complete.sumstats.gz for rg-batch. Check qc.tsv and WARNINGS.md before interpreting results. "
                     + "Use ldsc-tools liability --input TABLE --prevalence TRAITS --out NEW to rescale observed h2 and genetic covariance. "
                     + "Check the case fraction and population prevalence in docs/literature/ldscliability/README.md. "
+                    + "For P244 use ldsc-tools gleanr-covariance with fitted diagnostics, screen and sample SDs. "
+                    + "Check trait order and docs/literature/ldsc-gleanr.md before interpreting overlap. "
                     + "See docs/literature/ldsc-munge/README.md and ldsc-tools --help for regression options.";
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. "

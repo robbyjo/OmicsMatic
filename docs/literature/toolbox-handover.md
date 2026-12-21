@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Adjust GWAS sample overlap for GLEANR](ldsc-gleanr.md) using fitted LDSC intercepts, their uncertainties and sample SDs. Check the full screening family before selecting traits. The original 137-trait inputs remain unavailable.
+
 [Run native Spearman t-SNE](tsne-spearman.md) with a supplied panel or MAD selection. The R006 public control checks both distance formulas. Exact reproduction needs the corrected matrix and study panel.
 
 [Review tumor and normal allele counts](gatk-hets.md) with native GATK site selection. Fitted runs also check the original site exports. Review depth and sample pairing before interpreting allele balance.
