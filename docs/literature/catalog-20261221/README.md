@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Compare LDSC heritability with independent lead counts](../ldsc-leads.md) using native Java. The R042 figure and Table S3 differ for 199 of 249 traits. Choose the source and interval explicitly before comparing results.
+
 [Prepare an iTALK reference](../italk.md) and audit the 728 P167 interaction columns. The panel check adds RAMP2 to the symbol list only. Use the separate expression commands to rank genes and find matches by class.
 
 [Classify human intervals with RefSeq](../refgene.md) for region labels, flanking genes and the P208 coding or splice screen. Check the R037, P088 and P208 differences before comparing study results. An exonic label alone does not establish a protein change.
