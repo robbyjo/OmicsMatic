@@ -74,9 +74,15 @@ final class GctaWorkflowFiles {
                 width(f,3,"sparse GRM");int i=whole(f[0],0,ids.size()-1,"zero-based sparse row"),j=whole(f[1],0,ids.size()-1,"zero-based sparse column");
                 if(j>i)throw new IOException("Require source lower-triangular sparse GRM entries");
                 if(!seen.add((long)i*(i+1L)/2+j))throw new IOException("Duplicate sparse GRM pair");
-                finite(f[2],"sparse GRM value");if(i==j)diagonal.add(i);
+                double value=finite(f[2],"sparse GRM value");
+                if(i==j) {
+                    if(model.equals("FASTGWA_MLM")&&value<=0)throw new IOException("Require positive sparse GRM diagonal");
+                    diagonal.add(i);
+                }
                 retain(retained,48,r);
             });
+            if(model.equals("FASTGWA_MLM")&&diagonal.size()!=ids.size())
+                throw new IOException("Require a complete sparse GRM diagonal for fastGWA MLM");
         }
         var names=new HashSet<String>();for(var variant:variants)names.add(variant.id());
         Set<String> extract=r.containsKey("extract")?markers(root.resolve("inputs/extract"),r,names):Set.of();
@@ -86,6 +92,12 @@ final class GctaWorkflowFiles {
         int fixedColumns=model.equals("MTCOJO")?0:1;
         if(r.containsKey("phenotype")) {
             var values=aligned(root.resolve("inputs/phenotype"),r,samples,1,false,retained);
+            if(GctaQuantitative.supports(model)) {
+                double first=finite(values.values().iterator().next().get(0),"quantitative phenotype");
+                boolean varies=false;
+                for(var row:values.values())if(finite(row.get(0),"quantitative phenotype")!=first)varies=true;
+                if(!varies)throw new IOException("Quantitative fastGWA requires a nonconstant phenotype");
+            }
             if(model.equals("FASTGWA_BINARY")) {
                 int first=text(r,"binary_coding").equals("0/1")?0:1;int cases=0;
                 for(var row:values.values()) {

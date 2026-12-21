@@ -98,6 +98,12 @@ final class GctaWorkflowRuntime {
                     if(((Number)r.get("ld_fdr")).doubleValue()!=.05)Collections.addAll(args,"--gsmr-ld-fdr",((Number)r.get("ld_fdr")).intValue()==0?"0":"1");
                 }
             }
+            case "FASTGWA_MLM", "FASTGWA_LINEAR" -> {
+                if(model.equals("FASTGWA_MLM"))
+                    Collections.addAll(args,"--grm-sparse","../inputs/sparse","--fastGWA-mlm","--seed",Long.toString(number(r,"seed")));
+                else args.add("--fastGWA-lr");
+                Collections.addAll(args,"--maf",r.get("maf").toString());
+            }
             case "FASTGWA_BINARY" -> Collections.addAll(args,"--grm-sparse","../inputs/sparse","--fastGWA-mlm-binary","--model-only","--seed",Long.toString(number(r,"seed")),"--num-vec",Long.toString(number(r,"random_vectors")));
             default -> throw new IOException("Unsupported GCTA model");
         }

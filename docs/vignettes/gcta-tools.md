@@ -24,6 +24,8 @@ the workflow never switches engines automatically.
 | `COJO_SELECT`, `COJO_JOINT`, `COJO_CONDITION` | Exact original GCTA; prepared genotypes and complete literal summary statistics, plus declared extract/conditioning inputs |
 | `REML` | Exact original GCTA; one or multiple prepared GRMs, complete phenotype and optional explicit covariates |
 | `LD_SCORE`, `LD_SCORE_REGION` | Exact original GCTA; prepared genotypes and explicit LD options |
+| [`FASTGWA_MLM`](../literature/fastgwa-quantitative.md) | Original quantitative mixed model, prepared genotypes, phenotype, MAF threshold and sparse GRM |
+| [`FASTGWA_LINEAR`](../literature/fastgwa-quantitative.md) | Original quantitative linear regression, prepared genotypes, phenotype and MAF threshold |
 | `FASTGWA_BINARY` | Exact original GCTA; complete explicitly coded 0/1 phenotype, sparse GRM and prepared genotypes; original null model retained |
 | `MTCOJO` | Exact original GCTA; ordered traits, all 22 reference/weight LD shards, explicit GSMR or supplied causal effects and `effect_scale:"as_supplied"` |
 

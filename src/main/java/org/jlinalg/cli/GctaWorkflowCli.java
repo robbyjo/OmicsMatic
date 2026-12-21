@@ -21,7 +21,7 @@ public final class GctaWorkflowCli {
     static int run(String[] args,PrintStream out,PrintStream err) {
         try {
             if(args.length==1&&args[0].equals("--help")) {
-                out.println("GctaWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: explicit native GRM/sparse conversion or original GRM/PCA/COJO/REML/LD-score/sparse/binary-fastGWA/MTCOJO. MTCOJO requires declared traits, reference/weight LD shards and GSMR/supplied causal-effect mode; effects stay as supplied. VERIFY: offline captured-input/export checks. REPLAY: NEW output, preserving parent capture.\n"+ACTION);return 0;
+                out.println("GctaWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: explicit native GRM/sparse conversion or original GRM/PCA/COJO/REML/LD-score/sparse/binary-fastGWA/MTCOJO. FASTGWA_MLM and FASTGWA_LINEAR require an explicit maf and quantitative phenotype. See docs/literature/fastgwa-quantitative.md. MTCOJO requires declared traits, reference/weight LD shards and GSMR/supplied causal-effect mode; effects stay as supplied. VERIFY: offline captured-input/export checks. REPLAY: NEW output, preserving parent capture.\n"+ACTION);return 0;
             }
             if(args.length==2&&args[0].equals("--verify")){verify(Path.of(args[1]));out.println("Verified saved GCTA capture. "+SCOPE);return 0;}
             if(args.length!=2||!args[0].equals("--request"))throw new IOException("Require --request JSON, --verify BUNDLE or --help");
@@ -172,16 +172,23 @@ public final class GctaWorkflowCli {
         var state=new LinkedHashMap<String,Object>();state.put("schema_version",1);state.put("status",status);state.put("results_admitted",admitted);state.put("result_kind",kind);state.put("required_action",ACTION);if(error!=null)state.put("error",error);return state;
     }
     private static String warnings(Path root,String status,String error) {
-        String precision="",mtcojo="";
+        String precision="",mtcojo="",quantitative="";
         try {
             if(Files.isRegularFile(root.resolve("model-objects.json"),LinkOption.NOFOLLOW_LINKS)
                     &&Boolean.TRUE.equals(read(root.resolve("model-objects.json")).get("rounded_zero_variance_total")))
                 precision="**SOURCE PRECISION WARNING:** original REML variances/SE use six fixed decimals and can round nonzero internal estimates to zero. These printed values are preserved; do not reinterpret them as exact zeros or replace them. Read the original scientific-notation sampling covariance and source h2 exports. If internal parameter precision is required, retain this capture and obtain a separately qualified higher-precision export.\n\n";
             if(Files.isRegularFile(root.resolve("effective-request.json"),LinkOption.NOFOLLOW_LINKS)
                     &&"MTCOJO".equals(read(root.resolve("effective-request.json")).get("model")))mtcojo=GctaMtcojoAudit.WARNING;
+            if(Files.isRegularFile(root.resolve("effective-request.json"),LinkOption.NOFOLLOW_LINKS)
+                    &&GctaQuantitative.supports(read(root.resolve("effective-request.json")).get("model")))
+                quantitative=GctaQuantitative.WARNING;
+            if(!quantitative.isEmpty()&&Files.isRegularFile(root.resolve("model-objects.json"),LinkOption.NOFOLLOW_LINKS)
+                    &&read(root.resolve("model-objects.json")).get("quantitative_fit") instanceof Map<?,?> fit
+                    &&Boolean.TRUE.equals(fit.get("review_variance")))
+                quantitative="**WARNING. Variance or heritability outside the usual range. Review the fit and sparse GRM before interpretation.**\n\n"+quantitative;
         }catch(IOException unavailable){precision="The optional precision note could not be read; retain diagnostics and inspect model-objects.json directly.\n\n";}
         return "# GCTA warnings and required actions\n\nStatus: "+status+"\n\n"+(error==null?"":error+"\n\n")+ACTION+"\n\n"
-            +precision+mtcojo
+            +precision+mtcojo+quantitative
             +"Original Windows/Linux runtime flavors can yield different stochastic calibration at the same seed. Cross-flavor replay requires explicit approval in the request, and all differences remain retained.\n\n"
             +"Source and native GRM zero/N=0 placeholders are not complete estimates. Valid converged unconstrained variance/heritability estimates are not clamped to 0..1.\n\n"
             +"COJO effective n is an original positive real, not a bounded integer; adjusted LD scores may be negative. Model internal state that the original program does not export is not invented.\n\n"

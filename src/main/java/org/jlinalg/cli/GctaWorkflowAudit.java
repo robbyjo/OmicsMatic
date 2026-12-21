@@ -28,6 +28,7 @@ final class GctaWorkflowAudit {
             case "REML" -> reml(root,r,input,report);
             case "LD_SCORE","LD_SCORE_REGION" -> ld(root,r,input,report);
             case "SPARSE_GRM" -> sparse(root,r,input,report);
+            case "FASTGWA_MLM", "FASTGWA_LINEAR" -> GctaQuantitative.outputs(root,r,input,report);
             case "FASTGWA_BINARY" -> binary(root,r,input,report,verify);
             case "MTCOJO" -> GctaMtcojoAudit.outputs(root,r,input,report);
             default -> throw new IOException("Unsupported output model");
@@ -305,7 +306,7 @@ final class GctaWorkflowAudit {
         report.put("platform_calibration_scope","Original model calibration can differ by runtime flavor at the same seed. No forced cross-platform numeric equality or source p-value replacement.");
     }
     private static double readDouble(DataInputStream data) throws IOException {double x=Double.longBitsToDouble(Long.reverseBytes(data.readLong()));if(!Double.isFinite(x))throw new IOException("Nonfinite original model object");return x;}
-    private static String log(Path path,Map<String,Object> r) throws IOException {
+    static String log(Path path,Map<String,Object> r) throws IOException {
         if(!Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS)||Files.size(path)>number(r,"maximum_log_bytes"))throw new IOException("Require bounded original log/model text: "+path.getFileName());
         return StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(Files.readAllBytes(path))).toString();
     }

@@ -15,7 +15,7 @@ import static org.jlinalg.cli.SeuratDifferentialContracts.*;
 final class GctaWorkflowContracts {
     static final String PROFILE = "GCTA-1.94.1";
     static final Set<String> MODELS = Set.of("GRM", "PCA", "COJO_SELECT", "COJO_JOINT",
-        "COJO_CONDITION", "REML", "LD_SCORE", "LD_SCORE_REGION", "SPARSE_GRM", "FASTGWA_BINARY", "MTCOJO");
+        "COJO_CONDITION", "REML", "LD_SCORE", "LD_SCORE_REGION", "SPARSE_GRM", "FASTGWA_BINARY", "FASTGWA_MLM", "FASTGWA_LINEAR", "MTCOJO");
     private static final Set<String> COMMON = Set.of("schema_version", "mode", "profile", "engine",
         "model", "out", "runtime", "preparation_note", "timeout_seconds", "maximum_input_bytes",
         "maximum_output_bytes", "maximum_samples", "maximum_variants", "maximum_metadata_bytes",
@@ -37,7 +37,8 @@ final class GctaWorkflowContracts {
         else if(raw.containsKey("runtime"))throw new IOException("Native GRM has no runtime/fallback setting");
 
         var allowed=new LinkedHashSet<>(COMMON);
-        boolean bed=model.equals("GRM")||model.startsWith("COJO_")||model.startsWith("LD_SCORE")||model.equals("FASTGWA_BINARY")||model.equals("MTCOJO");
+        boolean quantitative=GctaQuantitative.supports(model);
+        boolean bed=quantitative||model.equals("GRM")||model.startsWith("COJO_")||model.startsWith("LD_SCORE")||model.equals("FASTGWA_BINARY")||model.equals("MTCOJO");
         if(bed){allowed.add("genotypes");allowed.add("autosome_number");}
         if(model.equals("GRM"))allowed.addAll(Set.of("grm_algorithm","extract"));
         if(Set.of("PCA","REML","SPARSE_GRM").contains(model))allowed.add("grms");
@@ -49,6 +50,8 @@ final class GctaWorkflowContracts {
         if(model.startsWith("LD_SCORE"))allowed.addAll(Set.of("extract","ld_window_kb","ld_rsq_cutoff","ld_adjusted"));
         if(model.equals("LD_SCORE_REGION"))allowed.add("ld_region_kb");
         if(model.equals("SPARSE_GRM"))allowed.add("sparse_cutoff");
+        if(quantitative)allowed.addAll(Set.of("phenotype","qcovar","covar","maf"));
+        if(model.equals("FASTGWA_MLM"))allowed.addAll(Set.of("sparse","seed"));
         if(model.equals("FASTGWA_BINARY"))allowed.addAll(Set.of("phenotype","qcovar","covar","sparse","seed","random_vectors","binary_coding"));
         if(model.equals("MTCOJO"))allowed.addAll(GctaMtcojoContracts.FIELDS);
         keys(raw,allowed);
@@ -68,10 +71,16 @@ final class GctaWorkflowContracts {
                 throw new IOException("Require one GRM, or 1..16 explicitly prepared components for REML");
             r.put("grms",grms);
         }
-        if(model.equals("FASTGWA_BINARY")) {
+        if(quantitative) {
+            if(!raw.containsKey("maf"))throw new IOException("Declare the fastGWA maf threshold explicitly");
+            r.put("maf",real(raw,"maf",0,.0001,.49,true));
+        }
+        if(allowed.contains("sparse")) {
             var sparse=object(raw.get("sparse"),"sparse GRM");keys(sparse,Set.of("values","ids"));
             text(sparse,"values");text(sparse,"ids");r.put("sparse",sparse);
-            r.put("seed",integer(raw,"seed",2026,0,Integer.MAX_VALUE));
+            r.put("seed",integer(raw,"seed",2026,quantitative?1:0,Integer.MAX_VALUE));
+        }
+        if(model.equals("FASTGWA_BINARY")) {
             r.put("random_vectors",integer(raw,"random_vectors",10,1,100000));
             if(!"0/1".equals(raw.get("binary_coding")))throw new IOException("The original GCTA1.94.1 binary profile requires explicit binary_coding 0/1. Preserve other encodings and prepare a documented 0/1 input before RUN; no automatic recoding");
             r.put("binary_coding","0/1");
