@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Check sample heterozygosity with native PLINK calculations](../plink-het.md). Compare observed rates and inbreeding coefficients, then review pooled or group-specific outliers for P175, P176 and P191.
+
 [Select PEER factors by eQTL discovery](../peer-selection.md). Compare study-specific rules, test complete association families or run a native linear scan. Check ties and unresolved choices before reuse.
 
 [Count copy-number events and affected patients](../cna-burden.md) from R006, event ledgers or GATK segments. Resolve the conflicting R006 group totals before interpreting comparisons.

@@ -30,7 +30,7 @@ final class PlinkToolsCli {
     static int run(String[] args,PrintStream output,PrintStream error) {
         // This dispatcher precedes the application's optional log writer.
         args = java.util.Arrays.stream(args).filter(a -> !a.equals("--no-log") && !a.equals("--no-config")).toArray(String[]::new);
-        if (args.length==1 && args[0].equals("--help")) { output.println(help()+"\n"+PlinkQcCli.help()+"\n"+PlinkPruneCli.help()+"\n"+PlinkPcaCli.help()+"\n"+PlinkRohCli.HELP+"\n"+PlinkLdCli.HELP+"\n"+PlinkDosageCli.HELP+"\n"+PlinkProfile.HELP+"\n"+PlinkScore2.HELP+"\n"+PlinkBlocksCli.HELP);return 0; }
+        if (args.length==1 && args[0].equals("--help")) { output.println(help()+"\n"+PlinkQcCli.help()+"\n"+PlinkPruneCli.help()+"\n"+PlinkPcaCli.help()+"\n"+PlinkRohCli.HELP+"\n"+PlinkLdCli.HELP+"\n"+PlinkDosageCli.HELP+"\n"+PlinkProfile.HELP+"\n"+PlinkScore2.HELP+"\n"+PlinkBlocksCli.HELP+"\n"+PlinkHet.HELP);return 0; }
         if (args.length == 3 && args[0].equals("--task") && args[1].equals("roh") && args[2].equals("--help")) {
             output.print(PlinkRohCli.HELP);
             return 0;
@@ -58,6 +58,11 @@ final class PlinkToolsCli {
             output.print(PlinkBlocksCli.HELP);
             return 0;
         }
+        if (args.length == 3 && args[0].equals("--task") && args[1].equals("het") && args[2].equals("--help")) {
+            output.print(PlinkHet.HELP);
+            return 0;
+        }
+        boolean het = false;
         boolean score = false;
         boolean score2 = false;
         boolean blocks = false;
@@ -66,6 +71,7 @@ final class PlinkToolsCli {
         boolean roh = false;
         try {
             for (int i = 0; i + 1 < args.length; i++) {
+                if (args[i].equals("--task") && args[i + 1].equals("het")) het = true;
                 if (args[i].equals("--task") && args[i + 1].equals("score")) score = true;
                 if (args[i].equals("--task") && args[i + 1].equals("score2")) score2 = true;
                 if (args[i].equals("--task") && args[i + 1].equals("blocks")) blocks = true;
@@ -74,6 +80,7 @@ final class PlinkToolsCli {
                 if (args[i].equals("--task") && args[i + 1].equals("roh")) roh = true;
             }
             var parsed=parse(args);var options=parsed.options();
+            if ("het".equals(options.get("task"))) return PlinkHet.run(parsed, output, error);
             if ("score".equals(options.get("task"))) return PlinkProfile.run(parsed, output, error);
             if ("score2".equals(options.get("task"))) return PlinkScore2.run(parsed, output, error);
             if ("blocks".equals(options.get("task"))) return PlinkBlocksCli.run(parsed, output, error);
@@ -186,6 +193,10 @@ final class PlinkToolsCli {
             if (code[0]!=0) error.println("ORIGINAL PLINK ASSOCIATION "+(code[0]==3?"SKIPPED":"FAILED")+": see "+Path.of(options.get("out")).resolve("WARNINGS.md")+" for cause and required action.");
             else { output.println("Original PLINK association completed: "+options.get("out"));if (warned[0]) error.println("ORIGINAL PLINK ASSOCIATION WARNINGS: review "+Path.of(options.get("out")).resolve("WARNINGS.md")+" before downstream use."); }return code[0];
         } catch (Exception failure) {
+            if (het) {
+                error.println("FAIL2. " + failure.getMessage() + ". Review plink-tools --task het --help.");
+                return 2;
+            }
             if (score) {
                 error.println("FAIL2. " + failure.getMessage() + ". Review plink-tools --task score --help.");
                 return 2;
@@ -226,6 +237,7 @@ final class PlinkToolsCli {
         var allowed=new java.util.HashSet<>(GLM_ALLOWED);allowed.addAll(PlinkQcCli.ALLOWED);allowed.addAll(PlinkPruneCli.ALLOWED);allowed.addAll(PlinkPcaCli.ALLOWED);
         allowed.addAll(PlinkRohCli.ALLOWED);
         allowed.addAll(PlinkLdCli.ALLOWED);
+        allowed.addAll(PlinkHet.ALLOWED);
         allowed.addAll(PlinkProfile.ALLOWED);
         allowed.addAll(PlinkScore2.ALLOWED);
         allowed.addAll(PlinkBlocksCli.ALLOWED);

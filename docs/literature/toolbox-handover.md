@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Check sample heterozygosity with native PLINK calculations](plink-het.md). Compare observed rates and inbreeding coefficients, then review pooled or group-specific outliers for P175, P176 and P191.
+
 [Select PEER factors by eQTL discovery](peer-selection.md). Compare study-specific rules, test complete association families or run a native linear scan. Check ties and unresolved choices before reuse.
 
 [Estimate mitochondrial heteroplasmy and test expression associations](mgatk.md) for P144. Select the article Methods or a script profile before comparing gene ranks.
