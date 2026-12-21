@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Run dominant and recessive Fisher tests](plink-fisher.md) on hard calls or check the selected P097 protein missingness tables. Review allele order and unadjusted minima before interpreting window leads.
+
 [Map paired structural variants in Java](delly/PAIRED-TILES.md). Check directional recurrence, distinct tumors and exclusions at exact region ends. Unreported cells remain unknown.
 
 [Transform RNA counts and adjust expression with native voom](voom-native.md). Export log CPM, precision weights and feature-specific weighted residuals. Review which covariates to keep.
