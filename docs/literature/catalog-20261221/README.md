@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Transform RNA counts and adjust expression with native voom](../voom-native.md). Export log CPM, precision weights and feature-specific weighted residuals. Review which covariates to keep.
+
 [Run quantitative fastGWA](../fastgwa-quantitative.md). Select mixed or linear regression and check the fitted model, allele frequencies and omitted variants. A mixed-model request fails if GCTA silently switches to linear regression.
 
 [Test LDSC annotations in Java](../ldsc-annotations.md). Choose the coefficient or enrichment test, define complete comparison groups and check adjusted probabilities. Includes a discrepancy in the published thyroid results.

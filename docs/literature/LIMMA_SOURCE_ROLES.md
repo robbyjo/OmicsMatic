@@ -27,6 +27,8 @@ The full operation-specific cautions, literal name/edition witnesses and paragra
 
 P059 describes replacement of historical stock limma by a scrattch summary-statistic reimplementation; only its unreviewed stock-limma observation is proposed for exclusion. P237 explicitly uses edgeR voomLmFit and gains no limma observation or extra family credit.
 
+[Native voom and weighted adjustment](voom-native.md) now covers the independent-sample count transformation and P183 weighted residuals. Use the full original workflow for correlation or moderated tests.
+
 P183 linked code loads limma and calls voom before a custom weighted residual step; it also contains alternative processing, explicit zero-depth replacement and sample-name rewriting. Those preparation choices are not silently adopted. [Pinned command log](https://github.com/LiChen1990/lncRNA_circRNA_eQTL/blob/532bb9334753e4c753ca92c5d8afb34ec6215a97/eQTL_mapping/HBCC.circRNA.eQTL.com.txt#L178).
 
 P203 linked code identifies limma for voom preprocessing and preprocessCore for subsequent quantile normalization. The latter is a separate provider requiring its own scoped audit. [Pinned RNA processing code](https://github.com/liusihan/population-compare-pipeline/blob/7df0eb9112af0860c2ecb3bf7a5c61aed07bc876/RNA-seq_processing.r#L77).
