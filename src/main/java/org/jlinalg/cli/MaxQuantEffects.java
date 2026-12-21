@@ -116,12 +116,10 @@ final class MaxQuantEffects {
     private record Result(double difference, double tp, double tq, boolean t, double ap, double aq, boolean a) {}
     private record Fit(double[] medians, Map<Integer,Result> results, int zeroT, int zeroA) {}
 
-    private static Fit fit(Profile profile, List<Integer> ids, Design design, Settings settings) {
+    private static double[] center(Profile profile, List<Integer> ids, Design design, double[][] data) {
         int n = ids.size();
-        if (n == 0) return new Fit(new double[0], Map.of(), 0, 0);
-        double[][] data = new double[n][9];
-        double[] column = new double[n], medians = new double[9];
-        for (int j = 0; j < 9; j++) {
+        double[] column = new double[n], medians = new double[design.channels.length];
+        for (int j = 0; j < medians.length; j++) {
             for (int i = 0; i < n; i++) {
                 double v = profile.groups.get(ids.get(i)).values[design.channels[j]];
                 column[i] = data[i][j] = Math.log(v) / Math.log(2);
@@ -130,6 +128,38 @@ final class MaxQuantEffects {
             medians[j] = 0.5 * (column[(n-1)/2] + column[n/2]);
             for (double[] row : data) row[j] -= medians[j];
         }
+        return medians;
+    }
+
+    /** P144 Figure 3r sensitivity panel. Keep eligibility independent of the six channels tested. */
+    static Map<Integer,PerseusStatistics.Test> figure(Path groups, Map<String,Object> manifest,
+                                                      Map<String,Long> totals) throws IOException {
+        var profile = Profile.read("published", "export", groups, null);
+        var ids = new ArrayList<Integer>();
+        long eligible = 0;
+        for (var entry : profile.groups.entrySet()) {
+            if (entry.getValue().identity.eligible()) eligible++;
+            if (entry.getValue().full()) ids.add(entry.getKey());
+        }
+        totals.put("export_rows", (long) profile.groups.size());
+        totals.put("eligible", eligible);
+        totals.put("complete", (long) ids.size());
+        var tests = new LinkedHashMap<Integer,PerseusStatistics.Test>();
+        if (ids.isEmpty()) return tests;
+        var design = new Design(new int[]{2,4,6,1,3,5}, new String[]{"group33","control"});
+        double[][] data = new double[ids.size()][6];
+        manifest.put("channels", Arrays.stream(design.channels).map(i -> i+1).boxed().toList());
+        manifest.put("log2_medians", Arrays.stream(center(profile, ids, design, data)).boxed().toList());
+        for (int i = 0; i < ids.size(); i++)
+            tests.put(ids.get(i), PerseusStatistics.two(data[i], TWO[0], TWO[1], false, 0));
+        return tests;
+    }
+
+    private static Fit fit(Profile profile, List<Integer> ids, Design design, Settings settings) {
+        int n = ids.size();
+        if (n == 0) return new Fit(new double[0], Map.of(), 0, 0);
+        double[][] data = new double[n][9];
+        double[] medians = center(profile, ids, design, data);
         var two = PerseusStatistics.permutation(data, TWO, false, 0, settings.permutations, settings.tSeed);
         var three = PerseusStatistics.permutation(data, THREE, true, 0, settings.permutations, settings.anovaSeed);
         var results = new LinkedHashMap<Integer,Result>();

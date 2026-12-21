@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Compare P144 Figure 3r with exported TMT measurements](tmt-figure.md). Review the BCAT2 discrepancy and the unnamed point. The MaxQuant search remains pending.
+
 [Recalculate Bakta RNA counts](bakta-counts.md) and compare P054 quality labels. The Java operation covers final report totals. Skip annotation.
 
 [Review dNdScv estimates in Java](intogen/ROLES.md). Check P042 driver roles and manual review, and compare the P111 group selection rules.

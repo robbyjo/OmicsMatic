@@ -16,6 +16,10 @@ public final class MaxQuantTmtCli {
             maxquant-tmt aggregate --peptides peptides.txt --groups proteinGroups.txt --peptides-used unique|razor
               [--evidence evidence.txt [--msms msms.txt --mqpar mqpar.xml]] --out NEW
               With all three files, recompute directly linked features and retain unlinked measurements.
+            maxquant-tmt figure --groups proteinGroups.txt --figure plot.xlsx|plot.tsv --out NEW
+              Compare the P144 Figure 3r worksheet or literal Name, logp1, logFC1 columns.
+              Optional --effect-tolerance 0.0000024 --logp-tolerance 0.005. Inspect figure.tsv and panel.tsv.
+              All ten channels must be positive. Ties remain unresolved. See docs/literature/tmt-figure.md.
             maxquant-tmt effects --groups proteinGroups.txt --profiles profiles.tsv --design design.tsv --out NEW
               Compare profiles with published corrected intensities on their own and common complete panels.
               Three groups of three channels. The t test compares the first two groups. ANOVA uses all three.
@@ -53,16 +57,18 @@ public final class MaxQuantTmtCli {
         try {
             var inputs = new ArrayList<>(switch (action) {
                 case "infer" -> List.of("peptides");
+                case "figure" -> List.of("groups","figure");
                 case "effects" -> List.of("groups","profiles","design");
                 case "aggregate" -> List.of("peptides","groups");
                 case "score" -> List.of("ranks");
                 case "spectra","fragments" -> List.of("msms","mqpar");
                 case "correct" -> List.of("input","matrix");
-                default -> throw new IllegalArgumentException("Choose infer, aggregate, effects, spectra, fragments, score or correct");
+                default -> throw new IllegalArgumentException("Choose infer, aggregate, figure, effects, spectra, fragments, score or correct");
             });
             var allowed = new HashSet<>(inputs);
             allowed.add("out");
             if (action.equals("infer")) allowed.add("reporters");
+            if (action.equals("figure")) allowed.addAll(List.of("effect-tolerance","logp-tolerance"));
             if (action.equals("effects")) allowed.addAll(List.of("permutations","t-seed","anova-seed"));
             if (action.equals("aggregate")) allowed.addAll(List.of("peptides-used","evidence","msms","mqpar"));
             if (action.equals("fragments")) allowed.add("all-ions");
@@ -101,6 +107,7 @@ public final class MaxQuantTmtCli {
                     switch (action) {
                         case "infer" -> MaxQuantInference.run(files.get("peptides"),
                                 options.getOrDefault("reporters","tmt10"),output,totals,warnings,manifest);
+                        case "figure" -> MaxQuantFigure.analyze(options,files,output,totals,warnings,manifest);
                         case "effects" -> MaxQuantEffects.analyze(options,files,hashes,output,totals,warnings,manifest);
                         case "aggregate" -> {
                             String method = FollowupSupport.required(options,"peptides-used");
@@ -131,6 +138,7 @@ public final class MaxQuantTmtCli {
                     long positives=totals.get(switch (action) {
                         case "infer" -> "groups";
                         case "aggregate" -> "groups_with_signal";
+                        case "figure" -> "comparisons";
                         case "effects" -> "tested_profile_rows";
                         case "score" -> "candidates";
                         case "fragments" -> "comparisons";
@@ -143,6 +151,8 @@ public final class MaxQuantTmtCli {
                         warnings.add(0,"NO_RESULT. No mapped peptides. Check the Proteins column and input selection.");
                     else if (positives==0 && action.equals("score"))
                         warnings.add(0,"NO_RESULT. No input candidates. Supply per-rank counts.");
+                    else if (positives==0 && action.equals("figure"))
+                        warnings.add(0,"NO_RESULT. No comparable points. Check complete measurements, labels and tolerances.");
                     else if (positives==0 && action.equals("fragments"))
                         warnings.add(0,"NO_RESULT. No supported ions or distinct competing candidates. Check the export.");
                     else if (positives==0) warnings.add(0,"NO_RESULT. No positive result. Check the measured channels, profile and inclusion rules.");

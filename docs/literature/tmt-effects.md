@@ -72,6 +72,8 @@ All three unique-peptide reconstructions preserved every test decision. Comparin
 
 ### One figure value lies just beyond rounding precision
 
+The [full figure comparison](tmt-figure.md) checks the additional 335 points separately. The original name-only comparison follows.
+
 In the [Figure 3r workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597822.1/41588_2025_2374_MOESM4_ESM.xlsx), 8,223 gene names matched uniquely on both sides. The comparison omits 335 ambiguous or unmatched rows. All matched effects differed by less than 0.0000024. BCAT2 (group 488) was the sole absolute difference in −log10(P) above 0.005. The deposited measurements give 0.82501742 and the figure lists 0.82.
 
 A sensitivity check on a copy changes the channel 5 value from 58,256 to 58,255.90693. The candidate is chosen to match the plotted effect of 0.077931086 and is within half a unit of the export. It leaves all medians unchanged and yields −log10(P) of 0.82499707, which rounds to 0.82. Hidden precision is one possible explanation. The original unrounded values remain unknown. All reported decisions use the unchanged inputs.
