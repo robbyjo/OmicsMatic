@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Test LDSC annotations in Java](ldsc-annotations.md). Choose the coefficient or enrichment test, define complete comparison groups and check adjusted probabilities. Includes a discrepancy in the published thyroid results.
+
 [Estimate matched SNP enrichment in Java](ldsc-matched.md). Compare annotation heritability with MAF- and TSS-matched controls. Inspect each fit, control selection and paired block deletion before reporting a fold.
 
 [Test quantitative traits with REGENIE predictions in Java](regenie-qt.md). Use matched step-1 predictions, verify the counted allele and check sample exclusions. The guide includes five upstream versions and four test cases per release.
