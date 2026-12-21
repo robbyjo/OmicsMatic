@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Screen kinship and select samples in Java](plink-king.md). Use exact KING cutoffs, compare cohorts and review the selection steps for R048, P123, R022 and R051.
+
 [Run native limma mean-rank gene-set tests](limma-gene-sets.md). Compare the R015 cell-type results and review the differences between Methods and Supplementary Figure 22.
 
 [Check sample heterozygosity with native PLINK calculations](plink-het.md). Compare observed rates and inbreeding coefficients, then review pooled or group-specific outliers for P175, P176 and P191.

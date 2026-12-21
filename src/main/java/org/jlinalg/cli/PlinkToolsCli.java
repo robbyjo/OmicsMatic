@@ -30,7 +30,7 @@ final class PlinkToolsCli {
     static int run(String[] args,PrintStream output,PrintStream error) {
         // This dispatcher precedes the application's optional log writer.
         args = java.util.Arrays.stream(args).filter(a -> !a.equals("--no-log") && !a.equals("--no-config")).toArray(String[]::new);
-        if (args.length==1 && args[0].equals("--help")) { output.println(help()+"\n"+PlinkQcCli.help()+"\n"+PlinkPruneCli.help()+"\n"+PlinkPcaCli.help()+"\n"+PlinkRohCli.HELP+"\n"+PlinkLdCli.HELP+"\n"+PlinkDosageCli.HELP+"\n"+PlinkProfile.HELP+"\n"+PlinkScore2.HELP+"\n"+PlinkBlocksCli.HELP+"\n"+PlinkHet.HELP);return 0; }
+        if (args.length==1 && args[0].equals("--help")) { output.println(help()+"\n"+PlinkQcCli.help()+"\n"+PlinkPruneCli.help()+"\n"+PlinkPcaCli.help()+"\n"+PlinkRohCli.HELP+"\n"+PlinkLdCli.HELP+"\n"+PlinkDosageCli.HELP+"\n"+PlinkProfile.HELP+"\n"+PlinkScore2.HELP+"\n"+PlinkBlocksCli.HELP+"\n"+PlinkHet.HELP+"\n"+PlinkKing.HELP);return 0; }
         if (args.length == 3 && args[0].equals("--task") && args[1].equals("roh") && args[2].equals("--help")) {
             output.print(PlinkRohCli.HELP);
             return 0;
@@ -62,6 +62,11 @@ final class PlinkToolsCli {
             output.print(PlinkHet.HELP);
             return 0;
         }
+        if (args.length == 3 && args[0].equals("--task") && args[1].equals("king") && args[2].equals("--help")) {
+            output.print(PlinkKing.HELP);
+            return 0;
+        }
+        boolean king = false;
         boolean het = false;
         boolean score = false;
         boolean score2 = false;
@@ -71,6 +76,7 @@ final class PlinkToolsCli {
         boolean roh = false;
         try {
             for (int i = 0; i + 1 < args.length; i++) {
+                if (args[i].equals("--task") && args[i + 1].equals("king")) king = true;
                 if (args[i].equals("--task") && args[i + 1].equals("het")) het = true;
                 if (args[i].equals("--task") && args[i + 1].equals("score")) score = true;
                 if (args[i].equals("--task") && args[i + 1].equals("score2")) score2 = true;
@@ -80,6 +86,7 @@ final class PlinkToolsCli {
                 if (args[i].equals("--task") && args[i + 1].equals("roh")) roh = true;
             }
             var parsed=parse(args);var options=parsed.options();
+            if ("king".equals(options.get("task"))) return PlinkKing.run(parsed, output, error);
             if ("het".equals(options.get("task"))) return PlinkHet.run(parsed, output, error);
             if ("score".equals(options.get("task"))) return PlinkProfile.run(parsed, output, error);
             if ("score2".equals(options.get("task"))) return PlinkScore2.run(parsed, output, error);
@@ -90,7 +97,7 @@ final class PlinkToolsCli {
             if (roh) return PlinkRohCli.run(parsed, output, error);
             if("qc".equals(options.get("task")))return PlinkQcCli.run(parsed,output,error);if("prune".equals(options.get("task")))return PlinkPruneCli.run(parsed,output,error);if("pca".equals(options.get("task")))return PlinkPcaCli.run(parsed,output,error);validateOptions(options,GLM_ALLOWED);required(options,"out");
             required(options,"bfile");required(options,"cohort");
-            if (!required(options,"task").equals("glm")) throw new IllegalArgumentException("--task must be glm, qc, prune, pca, roh, ld, score, score2, blocks or dosage");
+            if (!required(options,"task").equals("glm")) throw new IllegalArgumentException("--task must be glm, qc, prune, pca, roh, ld, score, score2, blocks, het, king or dosage");
             String engine=required(options,"engine"),model=required(options,"model"),missing=required(options,"missing"),build=required(options,"genome-build");
             if (!Set.of("plink1","plink2").contains(engine) || !Set.of("linear","logistic","firth","firth-fallback").contains(model)) throw new IllegalArgumentException("Declare plink1|plink2 and linear|logistic|firth|firth-fallback");
             if (engine.equals("plink1") && (model.equals("firth") || model.equals("firth-fallback"))) throw new IllegalArgumentException("Original PLINK1 does not support this Firth workflow; select plink2 explicitly");
@@ -193,6 +200,10 @@ final class PlinkToolsCli {
             if (code[0]!=0) error.println("ORIGINAL PLINK ASSOCIATION "+(code[0]==3?"SKIPPED":"FAILED")+": see "+Path.of(options.get("out")).resolve("WARNINGS.md")+" for cause and required action.");
             else { output.println("Original PLINK association completed: "+options.get("out"));if (warned[0]) error.println("ORIGINAL PLINK ASSOCIATION WARNINGS: review "+Path.of(options.get("out")).resolve("WARNINGS.md")+" before downstream use."); }return code[0];
         } catch (Exception failure) {
+            if (king) {
+                error.println("FAIL2. " + failure.getMessage() + ". Review plink-tools --task king --help.");
+                return 2;
+            }
             if (het) {
                 error.println("FAIL2. " + failure.getMessage() + ". Review plink-tools --task het --help.");
                 return 2;
@@ -238,6 +249,7 @@ final class PlinkToolsCli {
         allowed.addAll(PlinkRohCli.ALLOWED);
         allowed.addAll(PlinkLdCli.ALLOWED);
         allowed.addAll(PlinkHet.ALLOWED);
+        allowed.addAll(PlinkKing.ALLOWED);
         allowed.addAll(PlinkProfile.ALLOWED);
         allowed.addAll(PlinkScore2.ALLOWED);
         allowed.addAll(PlinkBlocksCli.ALLOWED);
