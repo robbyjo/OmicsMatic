@@ -432,6 +432,8 @@ final class OmicsCatalogCli {
                     + "See docs/literature/scoretrend.md.";
             case "review-metafor" -> "For R050 use score-trend gls with joint sampling covariance. "
                     + "Check the study design before using an independent-effect fit elsewhere.";
+            case "linemodels" -> "Use linemodels r051 for XCI scenario probabilities. Check trait membership and "
+                    + "the difference between fitted weights and reporting priors in docs/literature/linemodels.md.";
             case "genesis-zhang" -> "Run genesis-m2 fit for the two-component effect-size mixture. For R051 "
                     + "use genesis-m2 r051 with regional sample counts. See docs/literature/genesism2.md for sensitivity runs.";
             case "shaprs" -> "Use shaprs blend for two GWAS tables or shaprs ibd for R048 panel selection and refitting. "
