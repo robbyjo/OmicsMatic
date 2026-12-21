@@ -21,8 +21,11 @@ final class CellEmbeddingCli {
         if (Arrays.asList(arguments).contains("--help")) { output.println(help()); return 0; }
         if (UmapNative.requested(arguments)) return UmapNative.run(arguments, output, error);
         try {
-            Map<String, String> o = options(arguments, Set.of("method", "matrix", "nodes", "graph", "python", "out", "metadata", "batch", "batch-columns", "neighbors", "components", "resolution", "min-dist", "seed", "timeout", "perplexity", "iterations", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm", "engine", "rscript", "r-library", "theta", "lambda", "sigma", "clusters", "early-stop", "objective", "resolution-sweep", "split-ratio"));
+            Map<String, String> o = options(arguments, Set.of("method", "matrix", "nodes", "graph", "python", "out", "metadata", "batch", "batch-columns", "neighbors", "components", "resolution", "min-dist", "seed", "timeout", "perplexity", "iterations", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm", "engine", "rscript", "r-library", "theta", "lambda", "sigma", "clusters", "early-stop", "objective", "resolution-sweep", "split-ratio", "metric", "top-mad", "gene-list", "exclude-genes", "gene-annotations"));
             String method = required(o, "method");
+            if (!method.equals("tsne") && o.keySet().stream().anyMatch(
+                    Set.of("metric","top-mad","gene-list","exclude-genes","gene-annotations")::contains))
+                throw new IllegalArgumentException("Use gene selection and metric options with t-SNE, or --metric with native UMAP");
             boolean suppliedGraph = o.containsKey("nodes") || o.containsKey("graph");
             if (suppliedGraph && (!Set.of("leiden", "louvain").contains(method) || o.containsKey("matrix") || o.containsKey("neighbors")))
                 throw new IllegalArgumentException("--nodes and --graph require Leiden/Louvain and cannot be combined with --matrix or --neighbors");
@@ -138,7 +141,13 @@ final class CellEmbeddingCli {
         Matrix: obs_id, then supplied PCA component columns. Exact IDs and finite values required.
         t-SNE: native Java, no --python. [--perplexity 30 --iterations 1000 --seed 1
           --learning-rate 50 --early-exaggeration 12 --exaggeration-iterations 250 --min-gradient-norm 1e-7]
-          Exact 2D optimization: 3..2000 observations, N*N*features <=200 million.
+          --metric euclidean (default), spearman (1-rho) or spearman-chord (sqrt(2-2*rho)).
+          Spearman ranks within each observation. Input obs_id and feature columns by default.
+          For gene_id rows and sample columns use --top-mad N [--exclude-genes FILE] or --gene-list FILE.
+          Use --gene-annotations gene_name,gene_biotype to skip named fields just after gene_id.
+          Both lists use one gene_id column. See docs/literature/tsne-spearman.md.
+          Exact 2D optimization: 3..2000 observations, <=200 million feature comparisons
+          (N*N*features for Euclidean, distinct pairs times features for Spearman).
           Perplexity must be >1 and <=N-1, and attainable given tied nearest distances.
           Default early updates: min(250, iterations/4). diagnostics.tsv and session.yaml record KL and stopping.
         Upstream methods below require --python PYTHON:

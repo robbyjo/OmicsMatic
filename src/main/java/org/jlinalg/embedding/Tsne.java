@@ -26,6 +26,63 @@ public final class Tsne {
 
     private Tsne() { }
 
+    /**
+     * The Gaussian kernel uses squared distance. SPEARMAN uses 1 - rho,
+     * SPEARMAN_CHORD uses sqrt(2 - 2*rho). Rank across features, averaging ties.
+     */
+    public enum Metric { EUCLIDEAN, SPEARMAN, SPEARMAN_CHORD }
+
+    /** Check the feature-distance calculation before allocating the observation matrix. */
+    public static void checkSize(int n, int features, Metric metric) {
+        Objects.requireNonNull(metric, "metric");
+        if (n < 3 || n > MAX_OBSERVATIONS)
+            throw new IllegalArgumentException("Exact t-SNE requires 3.." + MAX_OBSERVATIONS + " observations");
+        long pairs = metric == Metric.EUCLIDEAN ? (long)n * n : (long)n * (n-1) / 2;
+        if (features < 1 || features > 10000 || pairs * features > MAX_DISTANCE_WORK)
+            throw new IllegalArgumentException("Exact t-SNE needs 1..10000 features and at most 200 million "
+                    + (metric == Metric.EUCLIDEAN ? "N*N*features" : "distinct pairs times features"));
+    }
+
+    // Twice the deviation from the mean rank is integral, even for tied groups.
+    private static double[] centeredRanks(double[] x, int row) {
+        Integer[] order = new Integer[x.length];
+        for (int i=0; i<x.length; i++) order[i] = i;
+        Arrays.sort(order, (a,b) -> Double.compare(x[a],x[b]));
+        double[] ranks = new double[x.length];
+        for (int i=0, end; i<x.length; i=end) {
+            end = i+1;
+            while (end<x.length && x[order[end]] == x[order[i]]) end++;
+            for (int j=i; j<end; j++) ranks[order[j]] = i+end-x.length;
+        }
+        if (x[order[0]] == x[order[x.length-1]])
+            throw new IllegalArgumentException("Spearman correlation undefined for constant observation " + (row+1));
+        return ranks;
+    }
+
+    private static double dot(double[] a, double[] b) {
+        double sum = 0;
+        for (int k=0; k<a.length; k++) sum += a[k]*b[k];
+        return sum;
+    }
+
+    private static double spearmanDistances(double[][] x, double[][] p, Metric metric) {
+        double[][] ranks = new double[x.length][];
+        double[] ss = new double[x.length];
+        for (int i=0; i<x.length; i++) {
+            ranks[i] = centeredRanks(x[i],i);
+            ss[i] = dot(ranks[i],ranks[i]);
+        }
+        double largest = 0;
+        for (int i=0; i<x.length; i++) for (int j=i+1; j<x.length; j++) {
+            double rho = dot(ranks[i],ranks[j]) / Math.sqrt(ss[i]*ss[j]);
+            double d = 1 - Math.min(1,Math.max(-1,rho));
+            double squared = metric == Metric.SPEARMAN ? d*d : 2*d;
+            p[i][j] = p[j][i] = squared;
+            largest = Math.max(largest,squared);
+        }
+        return largest;
+    }
+
     /** Learning rate uses the gradient with its conventional factor of four. */
     public record Options(double perplexity, int iterations, double learningRate,
             double earlyExaggeration, int exaggerationIterations, long seed,
@@ -66,13 +123,23 @@ public final class Tsne {
 
     /** Compute the symmetric, unit-sum joint probability matrix (diagonal zero). */
     public static double[][] jointProbabilities(double[][] observations, double perplexity) {
-        return affinities(observations, perplexity).probabilities();
+        return jointProbabilities(observations, perplexity, Metric.EUCLIDEAN);
+    }
+
+    /** Symmetric probabilities for the selected distance, with observations in rows. */
+    public static double[][] jointProbabilities(double[][] observations, double perplexity, Metric metric) {
+        return affinities(observations, perplexity, metric).probabilities();
     }
 
     /** Fit using exact forces, seeded random initialization, momentum and adaptive gains. */
     public static Result fit(double[][] observations, Options options) {
+        return fit(observations, options, Metric.EUCLIDEAN);
+    }
+
+    /** Fit the same exact optimizer with a specific high-dimensional distance. */
+    public static Result fit(double[][] observations, Options options, Metric metric) {
         Objects.requireNonNull(options, "options");
-        Affinities affinity = affinities(observations, options.perplexity());
+        Affinities affinity = affinities(observations, options.perplexity(), metric);
         double[][] p = affinity.probabilities();
         int n = p.length;
         double[][] y = new double[n][2], velocity = new double[n][2], gains = new double[n][2];
@@ -116,16 +183,14 @@ public final class Tsne {
 
     private record Affinities(double[][] probabilities, double maxEntropyError) { }
 
-    private static Affinities affinities(double[][] x, double perplexity) {
+    private static Affinities affinities(double[][] x, double perplexity, Metric metric) {
         Objects.requireNonNull(x, "observations");
         int n = x.length;
         if (n < 3 || n > MAX_OBSERVATIONS)
             throw new IllegalArgumentException("Exact t-SNE requires 3.." + MAX_OBSERVATIONS + " observations; use a scalable upstream implementation for larger data");
         if (!Double.isFinite(perplexity) || perplexity <= 1 || perplexity > n - 1)
             throw new IllegalArgumentException("Require 1 < perplexity <= observations - 1");
-        if (x[0] == null || x[0].length == 0 || x[0].length > 10000
-                || (long) n * n * x[0].length > MAX_DISTANCE_WORK)
-            throw new IllegalArgumentException("Exact t-SNE exceeds feature/distance work limit (N*N*features <= 200 million)");
+        checkSize(n, x[0] == null ? 0 : x[0].length, metric);
         int dimensions = x[0].length;
         double scale = 0;
         for (double[] row : x) {
@@ -138,14 +203,18 @@ public final class Tsne {
         if (scale == 0) throw new IllegalArgumentException("All observations coincide; t-SNE requires variation");
         double[][] p = new double[n][n];
         double maximum = 0;
-        for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) {
-            double distance = 0;
-            for (int d = 0; d < dimensions; d++) {
-                double delta = x[i][d] / scale - x[j][d] / scale;
-                distance += delta * delta;
+        if (metric != Metric.EUCLIDEAN) {
+            maximum = spearmanDistances(x,p,metric);
+        } else {
+            for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) {
+                double distance = 0;
+                for (int d = 0; d < dimensions; d++) {
+                    double delta = x[i][d] / scale - x[j][d] / scale;
+                    distance += delta * delta;
+                }
+                p[i][j] = distance; p[j][i] = distance;
+                maximum = Math.max(maximum, distance);
             }
-            p[i][j] = distance; p[j][i] = distance;
-            maximum = Math.max(maximum, distance);
         }
         if (maximum == 0) throw new IllegalArgumentException("All observations coincide numerically; t-SNE requires variation");
         double error = 0;

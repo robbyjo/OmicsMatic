@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Run native Spearman t-SNE](../tsne-spearman.md) with a supplied panel or MAD selection. The R006 public control checks both distance formulas. Exact reproduction needs the corrected matrix and study panel.
+
 [Review tumor and normal allele counts](../gatk-hets.md) with native GATK site selection. Fitted runs also check the original site exports. Review depth and sample pairing before interpreting allele balance.
 
 [Select multi-ancestry GWAS leads](../ukb-novelty.md) and search for prior associations by trait and descendant terms. Check reference coverage before interpreting unmatched leads.

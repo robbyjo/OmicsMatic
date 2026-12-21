@@ -171,6 +171,9 @@ final class OmicsCatalogCli {
         if ("pending publication".equals(t.get("source_publication")))
             return "Skip in the public build. The implementation is pending publication.";
         String special = switch (t.get("tool_id")) {
+            case "tsne" -> "For R006 use cell-embed --method tsne --metric spearman --perplexity 10 "
+                    + "--iterations 1000 with corrected expression. Confirm the 400-gene panel and distance convention. "
+                    + "See tsne-spearman.md. For P003 use sklearn tsne on the six supplied features.";
             case "svimmer" -> "Use svimmer --input files.txt --chromosomes chr20 --out NEW for v0.1 site merging. "
                     + "Supply one VCF per line from the same assembly. Check type aliases and tied coordinates. "
                     + "Joint genotyping is separate. See docs/literature/catalog-20261220/README.md.";
