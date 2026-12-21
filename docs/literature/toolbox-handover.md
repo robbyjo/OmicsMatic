@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Fit two-component marker mixtures in Java](marker-mixture.md). Compare the P040 assignments with mclust, review posterior probabilities and check noise means before interpreting ratios.
+
 [Compare P144 Figure 3r with exported TMT measurements](tmt-figure.md). Review the BCAT2 discrepancy and the unnamed point. The MaxQuant search remains pending.
 
 [Recalculate Bakta RNA counts](bakta-counts.md) and compare P054 quality labels. The Java operation covers final report totals. Skip annotation.

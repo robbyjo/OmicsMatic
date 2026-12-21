@@ -1,5 +1,7 @@
 # Marker expression summaries in the P040 source code
 
+For a cell-by-marker TSV use the [native Java implementation](../marker-mixture.md). It checks the same two-component case against mclust. The original R workflow is described below.
+
 The standalone R adapter runs two analyses from the authors’ human melanoma imaging scripts. Supply the original `spe_TDLN_Mela.rds` and use a fresh directory for each command. The data contain 870,277 cells and 40 markers. [Catalog and source spans](COMPANION-TOOLS.json) · [Original data and checksums](STUDY-REFERENCES.json)
 
 ```sh

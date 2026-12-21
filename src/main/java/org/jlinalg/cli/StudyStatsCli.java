@@ -47,6 +47,9 @@ final class StudyStatsCli {
                 Votes across k-means cluster counts for complete id and feature columns.
               factoextra --rscript FILE
                 Centered and scaled PCA of complete features after id. Writes scores, variables and variance.
+              mclust-java [--seed 220224] [--assignments true|false]
+                Native two-component E/V mixtures per marker with empirical signal-to-noise ratios.
+                Supply id and finite marker columns. Keep input order. See docs/literature/marker-mixture.md.
               mclust --rscript FILE [--seed 220224]
                 ID column id and marker intensities. Two-component mixture and signal-to-noise per marker.
               gxeprs --rscript FILE [--family quantitative|binary] [--iterations 1000] [--seed 150519]
@@ -120,6 +123,7 @@ final class StudyStatsCli {
                 case "clustimpute" -> "rscript seed clusters iterations timeout-seconds";
                 case "nbclust" -> "rscript seed max-clusters timeout-seconds";
                 case "factoextra" -> "rscript timeout-seconds";
+                case "mclust-java" -> "seed assignments";
                 case "mclust" -> "rscript seed timeout-seconds";
                 case "gxeprs" -> "rscript seed family iterations timeout-seconds";
                 case "genpwr" -> "";
@@ -171,6 +175,7 @@ final class StudyStatsCli {
                 }
                 else if (Set.of("clustimpute","nbclust","factoextra","mclust","gxeprs").contains(op))
                     StudyEvidenceR.run(op,pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("mclust-java")) StudyMclust.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("genpwr")) StudyGenpwr.run(pin.path(),dir,manifest,warnings);
                 else if (op.equals("winnerscurse")) StudyWinnersCurse.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("regions")) StudyRegions.run(pin.path(),dir,opts,manifest,warnings);

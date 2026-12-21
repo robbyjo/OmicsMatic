@@ -68,6 +68,8 @@ java -jar omicsmatic.jar study-stats factoextra --input cluster/imputed.tsv --rs
 java -jar omicsmatic.jar study-stats mclust --input cells.tsv --rscript /path/to/Rscript --seed 220224 --out markers
 ```
 
+The [Java alternative](literature/marker-mixture.md) accepts the same cell and marker columns and supports an optional summary-only run.
+
 Supply a row per cell and a column per marker from the expression assay. The [published figure code](https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS1.Rmd#L23-L33) sets this seed once. [mclust](https://cran.r-project.org/package=mclust) fits two components to each marker. The command assigns each cell, takes the larger empirical mean as signal and the smaller as noise, and reports the ratio and log2 ratio. Inspect `assignments.tsv` for posterior probabilities. Check warnings and raw means when a ratio or logarithm is undefined. No offset is added.
 
 ## Score permutations
