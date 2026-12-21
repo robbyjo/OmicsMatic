@@ -315,6 +315,10 @@ final class OmicsCatalogCli {
                     ? "Use refgene annotate for human region calls, flank genes and P208 coding or splice selection. "
                     + "See refgene.md for the reference builds and historical differences."
                     : "Use variant-consequence for the managed ANNOVAR runtime or supplied VCF.";
+            case "italk" -> "native-subset-validated".equals(t.get("project_status"))
+                    ? "Use italk reference for P167 with the ordered study pairs and measured genes. "
+                    + "See italk.md for top and find. Membership alone cannot establish source attribution."
+                    : "Use the published iTALK interaction table.";
             case "review-gwas-catalog" -> "native-subset-validated".equals(t.get("project_status"))
                     ? "Use catalog-match tpmi for R037, cnv for R041, and gxe with curated interactions for R040. "
                     + "Use gwasrapidd lookup for R034 and ukb-loci novelty for R047. "

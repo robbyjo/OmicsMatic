@@ -72,11 +72,21 @@ def italk_table(data, rscript, stage):
               "Receptor.ApprovedSymbol", "Receptor.Name", "Classification")
     stopifnot(identical(names(x$database), cols))
     stopifnot(!any(as.matrix(x$database) == "NA", na.rm=TRUE))
-    write.table(x$database, stdout(), sep="\\t", row.names=FALSE, quote=TRUE, qmethod="double", na="NA")
+    write.table(x$database, commandArgs(TRUE)[2], sep="\\t", row.names=FALSE,
+                quote=TRUE, qmethod="double", na="NA", fileEncoding="UTF-8")
     """
-    output = subprocess.run([rscript, "--vanilla", "-e", r, str(rda)],
-                            check=True, capture_output=True, text=True)
-    rows = list(csv.DictReader(io.StringIO(output.stdout), delimiter="\t"))
+    # On Windows, a multiline Rscript -e argument may stop after the first line
+    # and return success. Pass a script and a file path so every row is checked.
+    script, table = stage / "export.R", stage / "database.tsv"
+    script.write_text(r, encoding="utf-8")
+    subprocess.run([rscript, "--vanilla", str(script), str(rda), str(table)],
+                   check=True, capture_output=True)
+    if not table.is_file():
+        raise ValueError("R produced no iTALK table. Check Rscript and retry with the pinned database.")
+    with table.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    if len(rows) != 2649 or any(None in row or None in row.values() for row in rows):
+        raise ValueError("Incomplete iTALK export. Restore the pinned database and check Rscript.")
     return rows
 
 
