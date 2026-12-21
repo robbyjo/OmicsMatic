@@ -34,6 +34,7 @@ final class OmicsCatalogCli {
               --snapshot selects a bundled catalog by date. Choose from %s.
                 The default is %s.
               --catalog reads the four published TSV files from a local directory instead.
+              Check skipped.tsv first for affected papers, reasons and actions.
               See tools.tsv for next steps and observations.tsv for separate version evidence.
               No software installation, runtime detection or study analysis is performed.
               SKIP3 missing catalog file. FAIL2 invalid catalog or option. See WARNINGS.md.
@@ -154,6 +155,16 @@ final class OmicsCatalogCli {
                     "Incomplete version evidence at observation_row " + i);
         }
         return extra;
+    }
+
+    private static String skipReason(CSVRecord t) {
+        if ("pending publication".equals(t.get("source_publication"))) return "Pending publication";
+        return switch (t.get("project_status")) {
+            case "missing" -> "No validated implementation";
+            case "needs-project-review" -> "Reported use needs review";
+            case "excluded-by-user" -> "Excluded by user";
+            default -> "";
+        };
     }
 
     private static String action(CSVRecord t) {
@@ -619,7 +630,8 @@ final class OmicsCatalogCli {
             for (String id : papers.keySet()) if (found.contains(id))
                 f.printRecord((Object[])papers.get(id).values());
         }
-        int hold = 0, pairs = 0;
+        int pairs = 0;
+        var held = new ArrayList<String>();
         var identifiers = new TreeSet<String>();
         try (var f = output(dir,"tools.tsv","tool_id","tool","project_status","matching_papers","matching_uses",
                 "source_publication","public_source_url","next_step")) {
@@ -629,14 +641,25 @@ final class OmicsCatalogCli {
                 if (n == null) continue;
                 String state = t.get("project_status"), publication = t.get("source_publication");
                 String advice = action(t);
-                if (Set.of("missing","needs-project-review","excluded-by-user").contains(state)
-                        || publication.equals("pending publication")) hold++;
+                if (!skipReason(t).isEmpty()) held.add(id);
                 pairs += n.papers.size();
                 identifiers.add(id);
                 f.printRecord(id,t.get("tool"),state,n.papers.size(),n.uses,publication,
                         t.get("public_source_url"),advice);
                 if (counts.size() <= 10)
                     out.println(t.get("tool") + " [" + id + "]  " + state + "  " + advice);
+            }
+        }
+        int hold = held.size();
+        held.sort(Comparator.<String>comparingInt(id -> counts.get(id).papers.size())
+                .reversed().thenComparing(Comparator.naturalOrder()));
+        try (var f = output(dir,"skipped.tsv","tool_id","tool","project_status","skip_reason","matching_papers",
+                "matching_uses","paper_ids","next_step")) {
+            for (String id : held) {
+                var t = tools.get(id);
+                var n = counts.get(id);
+                f.printRecord(id,t.get("tool"),t.get("project_status"),skipReason(t),n.papers.size(),n.uses,
+                        String.join(",",new TreeSet<>(n.papers)),action(t));
             }
         }
         if (selected == 0) warnings.add("No matches. Remove a filter or use --search for a partial name.");
@@ -647,8 +670,12 @@ final class OmicsCatalogCli {
                 + " different version strings. "
                 + "Check both sources in observations.tsv before choosing a version.");
         if (hold > 0) warnings.add("Skip analyses for " + hold + " unavailable, excluded or unverified "
-                + (hold == 1 ? "label" : "labels") + " in the public build. See next_step in tools.tsv.");
-        if (counts.size() == 1 && hold > 0) warnings.add(action(tools.get(identifiers.first())));
+                + (hold == 1 ? "label" : "labels") + " in the public build. Read skipped.tsv for affected papers, "
+                + "reasons and next steps. If installation is unavailable or prohibited, skip that analysis.");
+        if (hold == 1) {
+            var t = tools.get(held.get(0));
+            warnings.add(t.get("tool") + " [" + held.get(0) + "] " + skipReason(t) + ". " + action(t));
+        }
         var totals = new LinkedHashMap<String,Integer>();
         totals.put("papers",found.size());
         totals.put("labels",counts.size());

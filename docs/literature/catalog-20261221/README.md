@@ -14,6 +14,8 @@ The default window spans 21 December 2023 through 21 December 2026. This sample 
 
 **Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 912 labels, including 510 native Java subsets and 402 adapters. They occur in 3,953 records. Check the operation and version for your study before using a result. The other labels include 11 missing implementations, 8 requiring review, three user exclusions, 63 external annotations, 23 aliases, eight lookups, four runtimes, three existing adapters and one export.
 
+**Read `skipped.tsv` first.** For the complete list, run the search without filters. The current catalog lists 11 missing tools, eight awaiting review and three excluded by the user. The report lists one row per affected label, ordered by number of matching papers and then by tool ID. Use `paper_ids` to find the relevant rows in `observations.tsv`. `skip_reason` also flags unpublished implementations in older snapshots. Follow `next_step` only within your permissions. If you cannot install a required runtime, skip that analysis. A header alone means no matching labels were flagged. The search does not check local installations.
+
 **Skipped analyses.** Read `WARNINGS.md` and the `next_step` column in `tools.tsv`. A successful catalog search only finds records. It does not execute the selected tools. Skip missing, excluded and unreviewed operations. For P087, use `loupe-tools prepare` to prepare the inputs. Supply your own licensed LoupeR 1.1.4 runtime and eligible 10x data for conversion. Validation of that export is pending. Cell Ranger remains excluded. MaxQuant searches remain pending. CIBERSORTx and Gurobi require user-supplied licenses.
 
 ## Find a study or operation
@@ -21,6 +23,7 @@ The default window spans 21 December 2023 through 21 December 2026. This sample 
 Use a new output directory for each command. Replace `omicsmatic.jar` with the path to the executable JAR.
 
 ```sh
+java -jar omicsmatic.jar omics-catalog search --out catalog --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper R050 --id quantreg --release 5.95 --out qr --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper P087 --id louper --out louper --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --status missing --out missing --no-config --no-log

@@ -26,6 +26,44 @@ class OmicsCatalogCliTest {
         return buf.toString(StandardCharsets.UTF_8);
     }
 
+    @Test void heldLabelsListOnlyMatchingPapers() throws IOException {
+        String console = run(0,"--paper","P144","--id","maxquant");
+        assertTrue(console.contains("skipped.tsv"));
+        String[] row = read("skipped.tsv").lines().skip(1).findFirst().orElseThrow().split("\t");
+        assertEquals("maxquant",row[0]);
+        assertEquals("No validated implementation",row[3]);
+        assertEquals("1",row[4]);
+        assertEquals("1",row[5]);
+        assertEquals("P144",row[6]);
+        assertTrue(row[7].contains("Skip the licensed search"));
+    }
+
+    @Test void fullSkipListRanksByPapersAndRetainsUserDecisions() throws IOException {
+        run(0);
+        var lines = read("skipped.tsv").lines().skip(1).toList();
+        assertEquals(totals().get("skip_labels"),lines.size());
+        assertTrue(lines.get(0).startsWith("cellranger\tCell Ranger\texcluded-by-user\tExcluded by user\t"));
+        assertTrue(lines.get(1).contains("P014,P032,P144,P230"));
+        assertTrue(lines.stream().anyMatch(s -> s.startsWith("louper\t") &&
+                s.contains("own licensed LoupeR 1.1.4 runtime")));
+        assertTrue(read("WARNINGS.md").contains("skipped.tsv"));
+    }
+
+    @Test void pendingPublicationIsAnIndependentHold() throws IOException {
+        run(0,"--snapshot","20261215","--id","flye");
+        assertTrue(read("skipped.tsv").contains("native-subset-validated\tPending publication\t"));
+        assertTrue(read("WARNINGS.md").contains("pending publication"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"ukb-loci","no-such-id"})
+    void noHoldsStillWriteHeader(String id) throws IOException {
+        run(0,"--id",id);
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(List.of("tool_id\ttool\tproject_status\tskip_reason\tmatching_papers\tmatching_uses\tpaper_ids\tnext_step"),
+                read("skipped.tsv").lines().toList());
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"bgzip", "tabix"})
     void arrayCommandScope(String id) throws IOException {

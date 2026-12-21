@@ -231,7 +231,7 @@ def latest_transition(old, new, review):
 
 def same_export(root, stamp, left, right):
     """Compare the CLI data outputs byte for byte across catalog selection modes."""
-    for name in ("papers.tsv", "observations.tsv", "tools.tsv", "summary.tsv"):
+    for name in ("papers.tsv", "observations.tsv", "tools.tsv", "skipped.tsv", "summary.tsv"):
         a = root / f"{stamp}-{left}" / name
         b = root / f"{stamp}-{right}" / name
         assert a.read_bytes() == b.read_bytes(), (stamp, left, right, name)
@@ -253,6 +253,21 @@ def check_results(dest, expected, data, stderr, origin, warning):
         assert int(t["matching_uses"]) == uses_per_tool[key]
         assert all(t[k] == data["metadata"][key][k] for k in ("tool", "project_status", "source_publication",
                                                               "public_source_url"))
+    reasons = {"missing": "No validated implementation",
+               "needs-project-review": "Reported use needs review", "excluded-by-user": "Excluded by user"}
+    skipped = []
+    for t in selected:
+        reason = ("Pending publication" if t["source_publication"] == "pending publication"
+                  else reasons.get(t["project_status"]))
+        if reason:
+            papers = sorted(p for p, tool in links if tool == t["tool_id"])
+            record = {k: t[k] for k in ("tool_id", "tool", "project_status", "matching_papers",
+                                        "matching_uses", "next_step")}
+            skipped.append(dict(record, skip_reason=reason, paper_ids=",".join(papers)))
+    skipped.sort(key=lambda r: (-int(r["matching_papers"]), r["tool_id"]))
+    assert read(dest / "skipped.tsv") == skipped, dest.name
+    if skipped:
+        assert b"skipped.tsv" in stderr and "skipped.tsv" in (dest / "WARNINGS.md").read_text(encoding="utf8")
     totals = dict(papers=len(paper_ids), labels=len(uses_per_tool), observations=len(expected),
                   paper_tool_pairs=len(links),
                   supplementary_citations=sum(bool(r["supplementary_url"]) for r in expected),
