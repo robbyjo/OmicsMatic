@@ -431,7 +431,9 @@ final class OmicsCatalogCli {
                     + "See r2redux compare for the signed R048 script test and r2redux original for pinned R releases.";
             case "poolr" -> "Use poolr meff with a prespecified method and trait correlations. "
                     + "Use poolr r049 for the reported 18-test threshold. R049 omits the method and source matrix.";
-            case "rapidopgs", "smtpred" -> "Skip the unvalidated R048 operation. "
+            case "rapidopgs" -> "Use rapidopgs plink for R048 quantitative score weights or rapidopgs single for aligned data. "
+                    + "Verify block coverage, counted alleles and N before scoring. See docs/literature/rapidopgs.md.";
+            case "smtpred" -> "Skip the unvalidated R048 operation. "
                     + "Check the specific training, weighting or evaluation step in observations.tsv "
                     + "before choosing an upstream implementation.";
             case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. "
