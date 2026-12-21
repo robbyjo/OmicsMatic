@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Calibrate GWAS by cohort with LDSC](../ldsc-calibration.md). Fit or supply each intercept, choose how to handle values below one and check the applied effect scale before pooling.
+
 [Screen SMR and HEIDI results for eight studies](../smr-screen.md) using original tables or prepared summaries. Review missing evidence, correction families and the conflicting BMI threshold.
 
 [Select GWAS variants before and after METAL pooling](../metal-eligibility.md) or audit published summaries. Check the study thresholds, skipped rows and sample denominators.

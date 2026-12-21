@@ -39,6 +39,7 @@ public final class LdscToolsCli {
                     case "liability" -> LdscLiabilityTables.OPTIONS;
                     case "h2-leads" -> LdscLeads.OPTIONS;
                     case "h2-contrast" -> LdscStudyStatistics.CONTRAST;
+                    case "calibrate" -> LdscCalibration.OPTIONS;
                     case "intercept-adjust" -> LdscStudyStatistics.INTERCEPT;
                     default -> null;
                 };
@@ -47,6 +48,7 @@ public final class LdscToolsCli {
                         output.print(LdscLiabilityTables.HELP);
                         output.print(LdscLeads.HELP);
                         output.print(LdscStudyStatistics.HELP);
+                        output.print(LdscCalibration.HELP);
                         output.print(LdscEffectiveTraits.HELP);
                         output.print(GleanrCovariance.HELP);
                         output.print(LdscWgsScores.HELP);
@@ -64,6 +66,7 @@ public final class LdscToolsCli {
                             case "liability" -> LdscLiabilityTables.run(values, dir, manifest, warnings);
                             case "h2-leads" -> LdscLeads.run(values, dir, manifest, warnings);
                             case "h2-contrast" -> LdscStudyStatistics.contrast(values, dir, manifest, warnings);
+                            case "calibrate" -> LdscCalibration.run(values, dir, manifest, warnings);
                             case "intercept-adjust" -> LdscStudyStatistics.intercept(values, dir, manifest, warnings);
                             default -> throw new IllegalStateException(operation);
                         }
@@ -75,6 +78,7 @@ public final class LdscToolsCli {
                 output.print(LdscLiabilityTables.HELP);
                 output.print(LdscLeads.HELP);
                 output.print(LdscStudyStatistics.HELP);
+                output.print(LdscCalibration.HELP);
                 output.print(LdscEffectiveTraits.HELP);
                 output.print(GleanrCovariance.HELP);
                 output.print(LdscWgsScores.HELP);
