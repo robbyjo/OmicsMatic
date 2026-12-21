@@ -66,3 +66,7 @@ python tools/literature/p040_catalog/verify.py --out build/literature-review/mon
 Add `--rescan-sources` to reread all 250 exact XML files. Missing/forbidden XML prerequisites skip that dependent rescan with SKIP3. The default verifies retained source evidence, live scientific code hashes, complete candidate model/archive integrity, the exact append-only catalog transition and historical metadata reconstruction. It performs no original analysis, software installation, R fitting or RDS loading and authenticates no producer.
 
 See [the catalog evidence](p040-software-catalog/README.md), [the current catalog](omics-2023-2026/README.md) and [warnings](omics-2023-2026/WARNINGS.md). Historical generators and qualification snapshots must not overwrite the cumulative current catalog. Missing implementations, unrecovered editions/settings and open source-semantic reviews remain work toward the full 250-paper goal.
+
+## Offline image preparation update, 21 December 2026
+
+[Open an existing MCD v2 file](mcd.md) to list regions, export a float32 OME-TIFF or prepare the training crop in Java. P040 CyTOF 7.1 instrument acquisition remains unverified.

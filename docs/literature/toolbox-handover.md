@@ -2,6 +2,8 @@
 
 [Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 912 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
 
+[Open an existing MCD v2 file](mcd.md) to list regions, export a float32 OME-TIFF or prepare the training crop in Java. P040 CyTOF 7.1 instrument acquisition remains unverified.
+
 [Run RapidoPGS-single for R048](rapidopgs.md) to fit quantitative and case-control weights. Check LD block coverage before scoring. Only 15 of 100,000 example variants matched the bundled hg38 map.
 
 [Combine individual scores with SMTpred](smtpred.md) for R048. Verify the paired log estimates and the target trait before scoring. Use the known-correlation fallback only for simulations.

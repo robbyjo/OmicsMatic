@@ -14,14 +14,19 @@ import org.jlinalg.stats.NumpyRandomState;
 import static org.jlinalg.cli.AnalysisFileSupport.*;
 import static org.jlinalg.cli.VariantScoreAnalysis.output;
 
-/** P040. Offline conversion of one rectangular IMC text export and preparation of a training crop. */
+/** P040. Offline conversion of one rectangular IMC acquisition and preparation of a training crop. */
 final class ImcPrepareCli {
     private ImcPrepareCli() {}
     private static final String HELP="""
+            imc-prepare list --input RUN.mcd --out NEW
+            imc-prepare export --input RUN.mcd --acquisition ID [--pixel-um N] --out NEW
+              List MCD v2 metadata or export one acquisition as raw float32 OME-TIFF and channel CSV.
+              Choose the acquisition_id from list. See docs/literature/mcd.md.
             imc-prepare convert --input ROI.txt --panel panel.csv --out NEW
               [--hpf 50|off] [--pixel-um N] [--crop-size 500 | --crop-um N]
               [--crop-at X,Y | --seed-name FILENAME]
-              Supply one tab-delimited export and CSV columns Metal Tag,full,ilastik.
+              For an MCD file replace --input ROI.txt with --input RUN.mcd --acquisition ID.
+              Supply panel CSV columns Metal Tag,full,ilastik for convert.
               Writes float32 raw OME-TIFF, two filtered uint16 stacks and a 2x training stack and crop.
               Crop sizes and X,Y use the upscaled grid. --crop-um requires --pixel-um.
               No classifier or mask generation. See docs/literature/imc-prepare.md.
@@ -37,10 +42,16 @@ final class ImcPrepareCli {
             return 0;
         }
         try {
-            if (!args[0].equals("convert")) throw new IllegalArgumentException("Choose convert");
-            var opt=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),Set.of(
-                    "input","panel","out","hpf","pixel-um","crop-size","crop-um","crop-at","seed-name"));
-            return VariantScoreAnalysis.execute("imc-prepare","convert",opt,out,err,(dir,m,w)->prepare(opt,dir,m,w));
+            String mode=args[0];
+            var allowed=switch (mode) {
+                case "list" -> Set.of("input","out");
+                case "export" -> Set.of("input","out","acquisition","pixel-um");
+                case "convert" -> Set.of("input","panel","out","hpf","pixel-um","crop-size","crop-um",
+                        "crop-at","seed-name","acquisition");
+                default -> throw new IllegalArgumentException("Choose list, export or convert");
+            };
+            var opt=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),allowed);
+            return VariantScoreAnalysis.execute("imc-prepare",mode,opt,out,err,(dir,m,w)->prepare(mode,opt,dir,m,w));
         } catch (IllegalArgumentException ex) {
             err.println("FAIL2. "+ex.getMessage()+". See imc-prepare --help.");
             return 2;
@@ -52,19 +63,31 @@ final class ImcPrepareCli {
     record Panel(List<Integer> full,List<Integer> ilastik) {}
     record Crop(int x,int y,int width,int height,long seed) {}
 
-    private static void prepare(Map<String,String> opt,Path dir,Map<String,Object> m,List<String> warnings)
+    private static void prepare(String mode,Map<String,String> opt,Path dir,Map<String,Object> m,List<String> warnings)
             throws Exception {
         Pin source=input(opt,"input");
-        Image image=read(source.path());
+        if (mode.equals("list")) {
+            McdPixels.inventory(source.path(),dir,m,warnings);
+            source.check();
+            return;
+        }
+        boolean mcd=mode.equals("export") || opt.containsKey("acquisition")
+                || source.path().getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".mcd");
+        double pixel=FollowupSupport.number(opt,"pixel-um",1);
+        if (pixel<=0 || pixel/2==0) throw new IOException("Supply a positive --pixel-um");
+        boolean calibrated=opt.containsKey("pixel-um");
+        Image image=mcd ? McdPixels.select(source.path(),opt,m,warnings) : read(source.path());
+        if (mode.equals("export")) {
+            raw(dir,image,calibrated?pixel:0);
+            source.check();
+            return;
+        }
         Pin panelFile=input(opt,"panel");
         Panel selection=panel(panelFile.path(),image.channels);
         String value=opt.getOrDefault("hpf","50");
         double threshold=value.equals("off") ? Double.POSITIVE_INFINITY : number(value,"hpf");
         if (threshold<0 || (!value.equals("off") && !Float.isFinite((float)threshold)))
             throw new IOException("Use a nonnegative float32 hot-pixel threshold or off");
-        double pixel=FollowupSupport.number(opt,"pixel-um",1);
-        if (pixel<=0 || pixel/2==0) throw new IOException("Supply a positive --pixel-um");
-        boolean calibrated=opt.containsKey("pixel-um");
         int size=FollowupSupport.integer(opt,"crop-size",500,1,Integer.MAX_VALUE);
         if (opt.containsKey("crop-um")) {
             if (!calibrated || opt.containsKey("crop-size")) throw new IOException("Use --crop-um with --pixel-um and omit --crop-size");
@@ -77,6 +100,7 @@ final class ImcPrepareCli {
         if ((long)width*height>Integer.MAX_VALUE-8) throw new IOException("Upscaled image is too large");
         if (opt.containsKey("crop-at") && opt.containsKey("seed-name")) throw new IOException("Choose explicit crop coordinates or a seed name");
         String stem=source.path().getFileName().toString().replaceFirst("(?i)\\.txt(?:\\.gz)?$","");
+        if (mcd) stem=stem.replaceFirst("(?i)[.]mcd$","")+"_s"+m.get("slide_id")+"_a"+m.get("acquisition_id");
         String seed=opt.getOrDefault("seed-name",stem+"_ilastik.tiff");
         Crop crop=crop(width,height,size,opt.get("crop-at"),seed);
         if (opt.containsKey("crop-at")) {

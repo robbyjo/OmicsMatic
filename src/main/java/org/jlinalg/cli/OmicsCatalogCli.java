@@ -484,7 +484,10 @@ final class OmicsCatalogCli {
             case "scenicplus","gatk","fimo","finemap","impute","chimerax","aracne" ->
                     "Check the exact release, license and eligibility. Use an authorized private runtime where required. "
                     + "Skip that operation if unavailable.";
-            case "cytof_software","review-nis-elements-basic-research" ->
+            case "cytof_software" ->
+                    "Skip CyTOF 7.1 acquisition without the instrument and software. For existing MCD v2 files, "
+                    +"use imc-prepare list, then export or convert with --acquisition ID. See docs/literature/mcd.md.";
+            case "review-nis-elements-basic-research" ->
                     "Skip acquisition without the required instrument and software. Offline analysis cannot verify acquisition.";
             default -> "";
         };
