@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Analyze copy-number timing and focal amplification](../cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
+
 The default window spans 21 December 2023 through 21 December 2026. This sample includes 63 Nature, 102 Nature Genetics and 85 AJHG papers. The [paper list](papers.tsv) links every study to its source. The [use table](tool-uses.tsv) records 4,337 operations, 3,929 distinct paper–tool pairs and 1,036 tool labels. One label can cover several operations.
 
 [Check protein-group FDR](../protein-group-fdr.md) on existing score tables. Compare reported ratios within ties and send the selected rows to TMT quantification. Licensed MaxQuant execution remains pending.

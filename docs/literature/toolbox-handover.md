@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Analyze copy-number timing and focal amplification](cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
+
 [Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 912 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
 
 [Check protein-group FDR](protein-group-fdr.md) on existing score tables. Compare reported ratios within ties and send the selected rows to TMT quantification. Licensed MaxQuant execution remains pending.

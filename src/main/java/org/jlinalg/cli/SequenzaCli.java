@@ -19,6 +19,14 @@ final class SequenzaCli {
             sequenza fit --segments input.tsv --version 2.1.2 --sex female|male --out NEW
             sequenza extract --seqz example.seqz.txt.gz --rscript PATH --assembly hg19 --sex female|male --out NEW
             sequenza her2 --input measurements.tsv --out NEW
+            sequenza timing (--segments segments.tsv | --calls calls.tsv) --mutations variants.tsv --signatures weights.tsv --out NEW
+              [--purity samples.tsv] [--centromeres bounds.tsv] [--hrd hrd.tsv]
+            sequenza trajectory --input df_trajectory.tsv [--hrd hrd.tsv] --out NEW
+            sequenza peaks --input df_amp.tsv [--signatures weights.tsv] [--descriptors peaks.tsv]
+              [--centromeres bounds.tsv] --out NEW
+            sequenza focal (--input df_focal.tsv | --segments calls.tsv --tiles tiles.tsv)
+              [--cohort samples.tsv] [--centromeres bounds.tsv] --out NEW
+            These P042 commands use existing research tables. See docs/literature/cna-timing.md.
             Java BAF grid, purity, ploidy and allele-specific calls from one specimen.
             extract requires bgzip plus .tbi and installed R Sequenza 3.0.0 with copynumber 1.38.0.
             Use the extracted average depth ratio for 3.0.0. Release 2.1.2 fixes the ratio at one.
@@ -37,12 +45,22 @@ final class SequenzaCli {
             var opts=options(Arrays.copyOfRange(args,1,args.length),switch (mode) {
                 case "fit" -> Set.of("out","version","average-depth-ratio","sex","segments");
                 case "extract" -> Set.of("out","assembly","sex","seqz","rscript");
+                case "timing" -> Set.of("out","segments","calls","mutations","purity","signatures","centromeres","hrd");
+                case "trajectory" -> Set.of("out","input","hrd");
+                case "peaks" -> Set.of("out","input","signatures","centromeres","descriptors");
+                case "focal" -> Set.of("out","input","segments","tiles","centromeres","cohort");
                 case "her2" -> Set.of("out","input");
                 default -> throw new IllegalArgumentException("Unknown sequenza command");
             });
             return VariantScoreAnalysis.execute("sequenza",mode,Map.of("out",required(opts,"out")),out,err,
                     (dir,meta,warnings)->{
                 meta.put("options",opts);
+                switch (mode) {
+                    case "timing" -> { SequenzaTiming.run(opts,dir,meta,warnings); return; }
+                    case "trajectory" -> { SequenzaTrajectory.run(opts,dir,meta,warnings); return; }
+                    case "peaks" -> { SequenzaPeaks.run(opts,dir,meta,warnings); return; }
+                    case "focal" -> { SequenzaFocal.run(opts,dir,meta,warnings); return; }
+                }
                 if (mode.equals("her2")) {
                     Pin input=input(opts,"input");
                     meta.put("input_sha256",input.sha256());

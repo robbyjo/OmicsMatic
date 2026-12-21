@@ -1,5 +1,7 @@
 # Sequenza copy-number analysis for paired tumour and normal specimens
 
+[Analyze copy-number timing and focal amplification](cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
+
 Use one specimen per analysis. Keep genomic measurements, logs and identifiers private. This is a research workflow. **CancerVision, Polysolver and LOHHLA execution and patient-level interpretation are skipped.** Read `WARNINGS.md` and `analysis-status.json` in each new output directory.
 
 ## Start with segments

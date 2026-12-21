@@ -1,5 +1,7 @@
 # Compare paired Mutect2 and Strelka2 calls
 
+[Analyze copy-number timing and focal amplification](cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
+
 Use this Java command to review two **completed** tumour/normal VCFs for the same pair on the same assembly. It compares alleles and applies the five [P042 study criteria](catalog-20261220/README.md#review-p042-somatic-evidence-per-caller) independently to each caller. For an existing table with your own measurements, continue using `p042-somatic-qc --input`.
 
 **CancerVision execution remains skipped.** [Kim and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/) report Mutect2 from GATK 4.0 and Strelka2 2.9.10. They do not specify a caller reconciliation rule, the mapping quality statistic or the panel frequency estimator. This audit preserves both calls and issues no consensus or clinical interpretation. Confirm the reported **tumour VAF ≤ 5%** upper bound before drawing conclusions.

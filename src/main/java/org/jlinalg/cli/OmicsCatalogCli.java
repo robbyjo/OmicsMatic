@@ -181,6 +181,7 @@ final class OmicsCatalogCli {
                     + "For mapping see winnowmap align-original and docs/literature/winnowmap/ORIGINAL.md.";
             case "sequenza" -> "Run sequenza fit with matching 3.0.0 or 2.1.2 segment data. Extract requires "
                     + "indexed hg19 seqz and R Sequenza 3.0.0. Check WARNINGS.md and posterior.tsv. "
+                    + "For P042 use sequenza timing, trajectory, peaks or focal on prepared research tables. See cna-timing.md. "
                     + "No independent LOHHLA or CancerVision execution. See sequenza.md.";
             case "lohhla" -> "Run hla-copy estimate with prepared depths and mismatch counts or hla-copy review "
                     + "with an existing prediction table. Inspect discordances manually. Read hla-copy.md. "
@@ -188,7 +189,8 @@ final class OmicsCatalogCli {
             case "polysolver" -> "Run polysolver type on prepared allele alignments, select for paired profile "
                     + "review, benchmark for genotype comparisons or filter for exported MuTect counts. "
                     + "Read polysolver.md. Skip raw reads, mutation calling and clinical interpretation.";
-            case "cancervision" -> "Skip CancerVision execution. For local P042 threshold review only, "
+            case "cancervision" -> "Skip CancerVision execution. For existing copy-number calls see cna-timing.md. "
+                    + "For local P042 threshold review only, "
                     + "use p042-somatic-qc --input evidence.tsv --out NEW. Check the reported tumor VAF <= 0.05. "
                     + "Supply the mapping quality and panel frequency. Keep caller evidence separate.";
             case "review-churchill" -> "Skip Churchill execution. Its original study configuration is unavailable. "
