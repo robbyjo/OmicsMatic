@@ -419,9 +419,11 @@ final class OmicsCatalogCli {
             case "review-liana-plus" -> "Choose the solver explicitly. LIANA+ validation does not verify Gurobi.";
             case "saintq" -> "See saintq.md. P029 uses the spelling maxLGQ for the separate intensity comparison. "
                     + "Do not infer MaxQuant or a specific LFQ algorithm from that wording.";
-            case "quantreg" -> "Use QuantileRegression.fitExact for quantile point estimates on a supplied design. Require convergence. "
-                    + "The R050 bootstrap, trend tests and full quantreg 5.95 workflow remain unverified. "
-                    + "See docs/literature/catalog-20261221/README.md.";
+            case "quantreg" -> "Use score-trend r050 for paired resampling and score-trend gls for full covariance trends. "
+                    + "Compare --scaling paper and zenodo before interpreting ratios. Individual R050 estimates remain unverified. "
+                    + "See docs/literature/scoretrend.md.";
+            case "review-metafor" -> "For R050 use score-trend gls with joint sampling covariance. "
+                    + "Check the study design before using an independent-effect fit elsewhere.";
             case "genesis-zhang" -> "Skip the Zhang effect-size mixture. The relatedness tools named GENESIS "
                     + "implement a different analysis. Check R051 before choosing software.";
             case "shaprs" -> "Use shaprs blend for two GWAS tables or shaprs ibd for R048 panel selection and refitting. "

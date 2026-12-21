@@ -10,7 +10,9 @@
 
 [Fit the R049 twin models](openmx.md) with Java or OpenMx. The audit covers 159 printed estimates. Check the rank convention and complete pairs before interpreting results. The original participant records require separate access.
 
-**Pending work.** Filter with `--status missing` for 15 labels or `--status needs-project-review` for 15 more. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. Prioritize the R050 covariance analysis and R051 model comparisons with loo. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
+[Check R050 quantile trends](scoretrend.md) with the full sampling covariance. Recheck the scaling choice before interpreting ratio intervals. Table 2 lists 18 traits with at least two flagged quantiles at λ = 1.2, compared with 15 in the text.
+
+**Pending work.** Filter with `--status missing` for 15 labels or `--status needs-project-review` for 15 more. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. Prioritize the R051 model comparisons with loo and Stan. Check the chromosome X LAVA partitioning parameters. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
 
 ## Earlier work through 20 December
 

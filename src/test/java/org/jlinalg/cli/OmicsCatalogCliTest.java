@@ -547,9 +547,9 @@ class OmicsCatalogCliTest {
     @Test void quantilePointEstimatesOnly() throws IOException {
         run(0,"--paper","R050","--id","quantreg","--release","5.95");
         String tools = read("tools.tsv");
-        assertTrue(tools.contains("QuantileRegression.fitExact"));
-        assertTrue(tools.contains("Require convergence"));
-        assertTrue(tools.contains("bootstrap, trend tests"));
+        assertTrue(tools.contains("score-trend r050"));
+        assertTrue(tools.contains("score-trend gls"));
+        assertTrue(tools.contains("--scaling paper and zenodo"));
         assertTrue(tools.contains("remain unverified"));
     }
 

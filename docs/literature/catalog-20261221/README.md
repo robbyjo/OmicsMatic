@@ -32,9 +32,7 @@ Read `observations.tsv` for how each tool was used and where to find the evidenc
 
 ### R050 quantile estimates
 
-Use the [Java solver](../../../src/main/java/org/jlinalg/regression/QuantileRegression.java) with finite standardized residual phenotypes, a design matrix with a leading column of ones and a second column of standardized residual scores. Prepare residuals separately with the intended covariates. For quantiles 0.05 through 0.95 in steps of 0.05, call `QuantileRegression.fitExact(phenotype, design, i / 20.0)` for integers 1 through 19. Require `fit.converged()` before reading `fit.beta()[1]`. Check that the ordinary least-squares slope is well separated from zero before dividing by it.
-
-The [grid test](../../../src/test/java/org/jlinalg/regression/QuantileScoreGridTest.java) compares slopes and ratios on synthetic data with exhaustive two-point fits. It also checks a tied optimum. This validates point estimates only. The study reports quantreg 5.95 without naming the solver. Its cohort estimates, bootstrap and trend tests remain unverified. **Do not use the independent-effect metafor fit for R050 trends.** These tests require the covariance between estimates at different quantiles.
+[Run score-trend](../scoretrend.md) to adjust quantitative traits and polygenic scores, fit 19 conditional quantiles and compare linear and quadratic trends using their joint bootstrap covariance. Use `--scaling paper` for the reported covariance rule and `--scaling zenodo` for the archived code. They can give different ratio intervals. The software comparison uses identical synthetic resamples in Java and R. The original UK Biobank records and study covariance matrices remain unavailable.
 
 ## How this edition was made
 
