@@ -1,5 +1,7 @@
 # R036 human mitochondrial summary checks
 
+For P144 single-cell data, see [mgatk counts, heteroplasmy and expression associations](mgatk.md).
+
 [Hofmeister et al.](https://doi.org/10.1038/s41586-025-09357-5) describe
 using MitoHPC defaults for mtDNA calls for 274,525 phased UK Biobank
 participants and their surrogate parents. The

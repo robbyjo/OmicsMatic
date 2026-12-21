@@ -26,6 +26,23 @@ class OmicsCatalogCliTest {
         return buf.toString(StandardCharsets.UTF_8);
     }
 
+    @ParameterizedTest
+    @CsvSource({"20261215,0", "20261220,0", "20261221,1"})
+    void p144MgatkIsADistinctPrimaryObservation(String snapshot, int expected) throws IOException {
+        run(0,"--snapshot",snapshot,"--paper","P144","--id","mgatk","--release","0.7.0");
+        assertEquals(expected,totals().get("observations"));
+        assertEquals(expected,totals().get("labels"));
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(0,totals().get("supplementary_citations"));
+        if (expected == 0) return;
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("mgatk\tmgatk\tnative-subset-validated\t"));
+        assertTrue(tools.contains("/org/jlinalg/cli/MgatkCli.java"));
+        String observations = read("observations.tsv");
+        for (String term : List.of("P144\tmgatk\t", "m.1227G>A", "body paragraph 51", "PMC12597822.1.xml"))
+            assertTrue(observations.contains(term),term);
+    }
+
     @Test void heldLabelsListOnlyMatchingPapers() throws IOException {
         String console = run(0,"--paper","P144","--id","maxquant");
         assertTrue(console.contains("skipped.tsv"));

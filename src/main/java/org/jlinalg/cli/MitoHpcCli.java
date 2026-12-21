@@ -14,6 +14,8 @@ final class MitoHpcCli {
     private MitoHpcCli() {}
 
     private static final String HELP = """
+            mitohpc mgatk --help
+              Count P144 mitochondrial alleles and test expression associations.
             mitohpc quality --input evidence.tsv[.gz] --out NEW
               Check existing human summary records across the three MitoHPC defaults.
               Supply id, depth, fraction, minimum, mean, copy_number, discordant_max,
@@ -28,6 +30,7 @@ final class MitoHpcCli {
             """;
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length > 0 && args[0].equals("mgatk")) return MgatkCli.run(args,out,err);
         if (args.length==0 || args[0].equals("help") || Arrays.asList(args).contains("--help")) {
             out.print(HELP);
             return 0;

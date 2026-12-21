@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Estimate mitochondrial heteroplasmy and test expression associations](mgatk.md) for P144. Select the article Methods or a script profile before comparing gene ranks.
+
 [Count copy-number events and affected patients](cna-burden.md) from R006, event ledgers or GATK segments. Resolve the conflicting R006 group totals before interpreting comparisons.
 
 [Compute MTAG maximum FDR and equivalent sample size in Java](mtag-fdr.md) from aligned Z statistics, variant sample sizes and ordered covariances. Preserve the original per-variant N.
@@ -44,7 +46,7 @@
 
 [Analyze copy-number timing and focal amplification](cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
 
-[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,338 uses and 1,036 labels. Of these, 921 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
+[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,339 uses and 1,037 labels. Of these, 922 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
 
 [Check protein-group FDR](protein-group-fdr.md) on existing score tables. Compare reported ratios within ties and send the selected rows to TMT quantification. Licensed MaxQuant execution remains pending.
 

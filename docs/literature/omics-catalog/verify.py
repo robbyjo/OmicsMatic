@@ -198,12 +198,17 @@ def latest_transition(old, new, review):
     assert review["previous"] == PREVIOUS and review["window"] == ["2023-12-21", "2026-12-21"]
     assert all(old["tables_sha256"][name] == review["baseline"][name] for name in FILES)
     assert not any(review.get(k) for k in ("summary_correction", "release_review"))
-    assert len(review["additional_uses"]) == 1
-    inference = review["additional_uses"][0]
+    inference, heteroplasmy = review["additional_uses"]
     assert (inference["paper_id"], inference["tool_id"], inference["version"]) == ("P088", "prscs", "2022-11")
     assert inference["source_file"] == "P088.xml" and inference["evidence_kind"] == "article"
     assert inference["source_url"] == "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631763.1/PMC11631763.1.xml"
     assert inference["source_sha256"] == "eca555c862aaec7bb1047da71824b51aa744f6bebf8361a3f1f598c6c8db5827"
+    assert (heteroplasmy["paper_id"], heteroplasmy["tool_id"], heteroplasmy["version"]) == ("P144", "mgatk", "0.7.0")
+    assert heteroplasmy["source_file"] == "P144.xml" and heteroplasmy["evidence_kind"] == "article"
+    assert heteroplasmy["evidence_section"].endswith(" / body paragraph 51")
+    assert heteroplasmy["source_url"] == "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597822.1/PMC12597822.1.xml"
+    assert heteroplasmy["source_sha256"] == "084f83cf713abecdee19731c157de0d166428cd5dd7cd00efc1a41c335288fc0"
+    assert "mgatk" not in old["metadata"] and new["metadata"]["mgatk"]["project_status"] == "native-subset-validated"
     retired = [p["paper_id"] for p in old["papers"] if p["first_publication_date"] < review["window"][0]]
     excluded = [item["paper_id"] for item in review["scope_exclusions"]]
     assert sorted(retired) == review["retired"] == list(RETIRED)
@@ -224,7 +229,7 @@ def latest_transition(old, new, review):
     tail = new["records"][len(preserved):]
     additional = check_appended(tail, review, preserved, new["metadata"])
     incoming = len(tail) - additional
-    assert additional == 1 and incoming == 101
+    assert additional == 2 and incoming == 101
     assert {r["paper_id"] for r in tail[:incoming]} == set(ADDED)
     assert not any(r["paper_id"] == "P088" and r["tool_id"] == "prscs" for r in preserved)
     removed = sorted(old["metadata"].keys() - new["metadata"].keys())
@@ -326,6 +331,7 @@ def check_searches(command, source, stamp, data, root):
             queries.append((paper + "_external", ["--catalog", str(source.resolve()), *flags], pick))
     for key, paper, tool, token in (
         ("dcm_prscs", "P088", "prscs", "2022-11"),
+        ("mito_mgatk", "P144", "mgatk", "0.7.0"),
         ("maxquant_dda", "P014", "maxquant", "2.5.1.0"),
         ("maxquant_tmt", "P144", "maxquant", "1.6.14.0"),
         ("module", "P014", "maxdia", "2.5.1.0"),
@@ -362,8 +368,9 @@ def check_searches(command, source, stamp, data, root):
     for name in ("maxquant_dda", "maxquant_tmt", "limma_first", "limma_second", "workflow_pin",
                  "code_release", "binary_path", "form"):
         assert results[name]["observations"] == int(stamp != FIRST), (stamp, name)
-    assert results["dcm_prscs"]["observations"] == int(stamp == CURRENT)
-    assert results["dcm_prscs"]["paper_tool_pairs"] == int(stamp == CURRENT)
+    for name in ("dcm_prscs", "mito_mgatk"):
+        assert results[name]["observations"] == int(stamp == CURRENT), (stamp, name)
+        assert results[name]["paper_tool_pairs"] == int(stamp == CURRENT), (stamp, name)
     # P107 has a separate, already cited article observation in all three editions.
     assert results["published_model"]["observations"] == 1 + int(stamp != FIRST)
     assert results["published_model"]["paper_tool_pairs"] == 1

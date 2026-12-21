@@ -28,7 +28,8 @@ class WindowTest(unittest.TestCase):
             self.assertEqual(len(matches), 1)
 
     def test_p088_weight_inference_is_distinct_from_scoring(self):
-        item, = self.review["additional_uses"]
+        item = self.review["additional_uses"][0]
+        self.review["additional_uses"] = [item]
         self.assertEqual((item["paper_id"], item["tool_id"], item["version"]), ("P088", "prscs", "2022-11"))
         self.assertEqual(item["evidence_section"], "Methods / PRS analyses / body paragraphs 58 and 61")
         self.assertIn("auto shrinkage", item["use"])
@@ -47,6 +48,31 @@ class WindowTest(unittest.TestCase):
         self.review["additional_uses"] = [dict(item, source_url=item["source_url"].replace(
             "PMC11631763", self.first["pmcid"]))]
         self.assertRaisesRegex(ValueError, "Source does not match P088", self.rebuild)
+
+    def test_p144_mgatk_adds_one_primary_use_and_one_native_label(self):
+        item = self.review["additional_uses"].pop()
+        self.assertEqual((item["paper_id"], item["tool_id"], item["version"]), ("P144", "mgatk", "0.7.0"))
+        self.assertTrue(item["evidence_section"].endswith(" / body paragraph 51"))
+        for term in ("m.1227G>A", "masked reference", "alternate and reference reads", "26 to 249"):
+            self.assertIn(term, item["use"])
+        prior = self.rebuild()
+        self.review["additional_uses"].append(item)
+        current = self.rebuild()
+        for name in ("papers.tsv", "version-evidence.tsv", "../public-source-backlog-20261221.tsv"):
+            self.assertEqual(current[name], prior[name], name)
+        existing = prior["tool-uses.tsv"]
+        self.assertIn(b"P144\tcellranger\t", existing)
+        self.assertNotIn(b"\tmgatk\t", existing)
+        self.assertTrue(current["tool-uses.tsv"].startswith(existing))
+        extra, = current["tool-uses.tsv"][len(existing):].splitlines()
+        self.assertTrue(extra.startswith(b"P144\tmgatk\tmgatk\t0.7.0\t"))
+        status = current["implementation-status.tsv"].splitlines()
+        added, = [row for row in status if row.startswith(b"mgatk\t")]
+        self.assertEqual(added, b"mgatk\tmgatk\tnative-subset-validated\t1\t1\tpublished\t"
+                         b"https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/MgatkCli.java")
+        self.assertEqual([row for row in status if row != added], prior["implementation-status.tsv"].splitlines())
+        item["source_url"] = self.review["additional_uses"][0]["source_url"]
+        self.assertRaisesRegex(ValueError, "Source does not match P144", self.rebuild)
 
     def test_retirement_is_date_bound(self):
         self.review["retired"].append("P022")
