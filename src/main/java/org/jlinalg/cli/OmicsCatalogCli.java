@@ -427,7 +427,9 @@ final class OmicsCatalogCli {
             case "shaprs" -> "Use shaprs blend for two GWAS tables or shaprs ibd for R048 panel selection and refitting. "
                     + "Review audit.tsv and supply the study overlap. Use shaprs ld only for independent studies. "
                     + "See docs/literature/shaprs.md. Individual scores require a downstream method.";
-            case "rapidopgs", "smtpred", "r2redux" -> "Skip the unvalidated R048 operation. "
+            case "r2redux" -> "Use r2redux var for accuracy intervals or diff for paired comparisons. "
+                    + "See r2redux compare for the signed R048 script test and r2redux original for pinned R releases.";
+            case "rapidopgs", "smtpred" -> "Skip the unvalidated R048 operation. "
                     + "Check the specific training, weighting or evaluation step in observations.tsv "
                     + "before choosing an upstream implementation.";
             case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. "
