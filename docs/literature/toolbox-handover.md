@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Run native limma mean-rank gene-set tests](limma-gene-sets.md). Compare the R015 cell-type results and review the differences between Methods and Supplementary Figure 22.
+
 [Check sample heterozygosity with native PLINK calculations](plink-het.md). Compare observed rates and inbreeding coefficients, then review pooled or group-specific outliers for P175, P176 and P191.
 
 [Select PEER factors by eQTL discovery](peer-selection.md). Compare study-specific rules, test complete association families or run a native linear scan. Check ties and unresolved choices before reuse.

@@ -21,10 +21,20 @@ final class LimmaGlobalCliTest {
     @Test void rootHelpAddsExactlyOneDiscoverableCommand()throws IOException {
         var output=new ByteArrayOutputStream();var error=new ByteArrayOutputStream();
         assertEquals(0,JLinAlgCli.run(new String[]{"--help"},new PrintStream(output,true,StandardCharsets.UTF_8),new PrintStream(error,true,StandardCharsets.UTF_8)));
-        String text=normalize(output.toString(StandardCharsets.UTF_8));String line=Arrays.stream(text.split("\n",-1)).filter(v->v.contains("java -jar omicsmatic-<version>.jar limma-tools --help")).findFirst().orElseThrow();
-        assertEquals(1,Arrays.stream(text.split("\n",-1)).filter(v->v.equals(line)).count());
-        String projected=String.join("\n",Arrays.stream(text.split("\n",-1)).filter(v->!v.equals(line)).toList());
-        try(var input=LimmaGlobalCliTest.class.getResourceAsStream("limma-global-preceding-root-help.txt")){assertNotNull(input);assertEquals(normalize(new String(input.readAllBytes(),StandardCharsets.UTF_8)),projected);}
+        var lines = normalize(output.toString(StandardCharsets.UTF_8)).lines().map(String::stripLeading).toList();
+        String limma = "java -jar omicsmatic-<version>.jar limma-tools --help";
+        assertEquals(1,lines.stream().filter(limma::equals).count());
+        // The fixture predates later commands. Project onto its original ordered vocabulary,
+        // allowing only newly registered command lines and indentation changes.
+        try (var input = LimmaGlobalCliTest.class.getResourceAsStream("limma-global-preceding-root-help.txt")) {
+            assertNotNull(input);
+            var before = normalize(new String(input.readAllBytes(),StandardCharsets.UTF_8))
+                    .lines().map(String::stripLeading).toList();
+            var prior = new java.util.HashSet<>(before);
+            assertFalse(prior.contains(limma));
+            assertEquals(before,lines.stream().filter(line -> prior.contains(line) ||
+                    !line.startsWith("java -jar omicsmatic-<version>.jar ")).toList());
+        }
         assertEquals("",error.toString(StandardCharsets.UTF_8));
     }
     @Test void malformedArgumentsPreserveStandaloneFailure() {

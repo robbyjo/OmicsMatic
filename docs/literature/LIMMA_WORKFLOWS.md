@@ -1,5 +1,7 @@
 # Prepared-data limma workflows
 
+[Run native limma mean-rank gene-set tests](limma-gene-sets.md). Compare the R015 cell-type results and review the differences between Methods and Supplementary Figure 22.
+
 The global `limma-tools` command and standalone `org.jlinalg.cli.LimmaWorkflowCli` run original limma/edgeR/statmod
 methods on prepared matrices. The current normal-JAR execution controls cover
 six operations, with original fitted objects retained. **The module still has

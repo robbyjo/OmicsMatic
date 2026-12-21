@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Run native limma mean-rank gene-set tests](../limma-gene-sets.md). Compare the R015 cell-type results and review the differences between Methods and Supplementary Figure 22.
+
 [Check sample heterozygosity with native PLINK calculations](../plink-het.md). Compare observed rates and inbreeding coefficients, then review pooled or group-specific outliers for P175, P176 and P191.
 
 [Select PEER factors by eQTL discovery](../peer-selection.md). Compare study-specific rules, test complete association families or run a native linear scan. Check ties and unresolved choices before reuse.
@@ -77,7 +79,7 @@ java -jar omicsmatic.jar omics-catalog search --status needs-project-review --ou
 java -jar omicsmatic.jar omics-catalog search --snapshot 20261220 --paper P022 --out previous --no-config --no-log
 ```
 
-Read `observations.tsv` for how each tool was used and where to find the evidence. A blank version means this entry lacks a reported version. The [secondary evidence](version-evidence.tsv) preserves 157 citations, including seven disagreements. Check both sources before choosing a release. An unavailable catalog yields `SKIP3`. A bad option or malformed catalog yields `FAIL2`. Check the path or correct the input and retry in a fresh directory.
+Read `observations.tsv` for how each tool was used and where to find the evidence. A blank version means this entry lacks a reported version. The [secondary evidence](version-evidence.tsv) preserves 158 citations, including eight disagreements. Check both sources before choosing a release. An unavailable catalog yields `SKIP3`. A bad option or malformed catalog yields `FAIL2`. Check the path or correct the input and retry in a fresh directory.
 
 ## Five new papers
 

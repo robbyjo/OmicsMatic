@@ -46,16 +46,20 @@ def table(columns, records):
     return buf.getvalue().encode("utf-8")
 
 
+def pdf_pages(source):
+    try:
+        from pypdf import PdfReader
+    except ImportError as exc:
+        raise ValueError("Install pypdf 6.12.0 to verify the PDF page text") from exc
+    return PdfReader(source).pages
+
+
 def paragraphs(xml, word):
     root = ET.parse(xml)
     result = {tag: [" ".join("".join(p.itertext()).split()) for p in root.findall("./" + part + "//p")]
               for tag, part in (("body", "body"), ("back", "back"))}
     if word.suffix == ".pdf":
-        try:
-            from pypdf import PdfReader
-        except ImportError as exc:
-            raise ValueError("Install pypdf 6.12.0 to verify the PDF page text") from exc
-        result["supplement"] = [" ".join(p.extract_text().split()) for p in PdfReader(word).pages]
+        result["supplement"] = [" ".join(p.extract_text().split()) for p in pdf_pages(word)]
         return result
     ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
     with zipfile.ZipFile(word) as z:
@@ -331,6 +335,35 @@ def apply_summary_correction(manifest, retained, uses):
     uses[i] = dict(uses[i], use_summary=correction["use_summary"])
 
 
+def cite_retained_use(manifest, retained, uses, citations, sources):
+    """Preserve the Methods release and attach the separately reported Figure 22 release."""
+    if manifest["window"][1] != "2026-12-21":
+        require("supplementary_review" not in manifest, "Unexpected supplementary review for this edition")
+        return
+    review = manifest.get("supplementary_review")
+    require(digest(json.dumps(review, sort_keys=True, separators=(",", ":")).encode()) ==
+            "d2ff91b1ea8b4324fef021be99d7e589c0a2b244a37e64353927175973b7859e",
+            "Missing or changed R015 limma supplementary review")
+    row = review["observation_row"]
+    require(row <= len(uses) and all(c["observation_row"] != str(row) for c in citations),
+            "Missing or already cited R015 observation")
+    obs = uses[row - 1]
+    paper = retained[review["paper_id"]]
+    require(digest("\t".join(obs.values()).encode()) == review["original_use_sha256"]
+            and obs["source_url"] == paper["article_url"] and paper["pmcid"] == "PMC13364706"
+            and obs["version"] == review["primary_version"]
+            and all(obs[k] == review[k] for k in ("paper_id", "tool_id")), "Changed R015 limma observation")
+    if sources is not None:
+        data = (sources / review["source_file"]).read_bytes()
+        require(len(data) == review["bytes"] and digest(data) == review["sha256"], "Changed R015 supplement")
+        page = pdf_pages(io.BytesIO(data))[review["page"] - 1]
+        text = " ".join(page.extract_text().split())
+        require(review["figure"] in text and review["anchor"] in text, "Missing R015 limma caption")
+    citations.append(dict(paper_id=obs["paper_id"], tool_id=obs["tool_id"], tool=obs["tool"],
+                          observation_row=str(row), version=review["version"],
+                          evidence_type=review["evidence_type"], source_url=review["source_url"]))
+
+
 def build(previous, manifest, sources=None, release_sources=None):
     papers, uses, evidence, status = [read(previous / name) for name in TABLES]
     tools = {t["tool_id"]: t for t in status}
@@ -376,6 +409,7 @@ def build(previous, manifest, sources=None, release_sources=None):
         if line in index:
             citations.append(dict(v, observation_row=str(index[line])))
 
+    cite_retained_use(manifest, retained, kept, citations, sources)
     backlog_fields, old = publish_sources(previous, manifest, tools)
     qualify_existing(manifest, tools)
     for tool in manifest["new_tools"]:
@@ -458,6 +492,9 @@ def main():
     if args.release_sources:
         require("release_review" in manifest, "No release review for this edition")
     outputs = build(previous, manifest, args.sources, args.release_sources)
+    if manifest.get("supplementary_review"):
+        print("R015 limma caption verified." if args.sources else
+              "R015 limma caption was not checked. Use --sources to verify the supplementary PDF.")
     if args.release_sources:
         print("Verified release sources and text anchors. PDF pages require visual review.")
     if args.sources and manifest.get("additional_uses"):

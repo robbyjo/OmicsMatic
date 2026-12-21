@@ -460,6 +460,32 @@ class OmicsCatalogCliTest {
     private static final String LIMMA_RELEASES = "3.58.1 (differential CpGs), 3.50.3 (deconvolution)";
 
     @ParameterizedTest
+    @CsvSource({"--release,3.46", "--release,3.63.13", "--edition,3.46", "--edition,3.63.13"})
+    void limmaMethodsAndFigureIdentifyOneUse(String option, String version) throws IOException {
+        String message = run(0,"--paper","R015","--id","limma",option,version);
+        assertEquals(1,totals().get("observations"));
+        assertEquals(1,totals().get("supplementary_citations"));
+        assertEquals(1,totals().get("different_versions"));
+        String row = read("observations.tsv").lines().skip(1).findFirst().orElseThrow();
+        assertTrue(row.startsWith("2837\tR015\tlimma\tlimma\t3.46\t"));
+        assertTrue(row.contains("https://pmc.ncbi.nlm.nih.gov/articles/PMC13364706/\t3.63.13\tpdf\t"
+                + "https://pmc-oa-opendata.s3.amazonaws.com/PMC13364706.1/41588_2026_2646_MOESM1_ESM.pdf#page=35"
+                + "\tdifferent\t"));
+        assertTrue(message.contains("1 observation has different version strings"));
+        assertTrue(read("WARNINGS.md").contains("both sources"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"20261215,2890", "20261220,2880"})
+    void earlierLimmaObservationsRetainMethodsOnly(String snapshot, int row) throws IOException {
+        run(0,"--snapshot",snapshot,"--paper","R015","--id","limma");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(0,totals().get("supplementary_citations"));
+        assertEquals(0,totals().get("different_versions"));
+        assertTrue(read("observations.tsv").contains(row + "\tR015\tlimma\tlimma\t3.46\t"));
+    }
+
+    @ParameterizedTest
     @ValueSource(strings={"3.58.1","3.50.3"})
     void limmaReleasePreservesBothReportedScopes(String release) throws IOException {
         run(0,"--paper","P086","--id","limma","--release",release);

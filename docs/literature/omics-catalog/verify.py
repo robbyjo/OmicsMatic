@@ -71,7 +71,7 @@ def snapshot(archive, source, stamp):
     return dict(tables_sha256=hashes, papers=papers, records=records, metadata=metadata)
 
 
-def check_retained(previous, current, common, releases=(), correction=None):
+def check_retained(previous, current, common, releases=(), correction=None, supplementary=None):
     """Compare all retained fields after fingerprinted summary and release corrections."""
     by_row = collections.defaultdict(list)
     for item in releases:
@@ -79,6 +79,8 @@ def check_retained(previous, current, common, releases=(), correction=None):
     preserved = [r for r in previous if r["paper_id"] in common]
     assert len(current) >= len(preserved)
     fields = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url"
+    if supplementary is not None:
+        assert 1 <= supplementary["observation_row"] <= len(preserved)
     if correction is not None:
         # Check the entire provenance record independently of the catalog generator.
         proof = json.dumps(correction, sort_keys=True, separators=(",", ":")).encode()
@@ -111,6 +113,14 @@ def check_retained(previous, current, common, releases=(), correction=None):
                 assert evidence["source_kind"] in ("author-code", "pdf-visual", "article-methods")
                 expected.update(supplementary_version=evidence["release"], supplementary_url=evidence["source_url"],
                                 supplementary_type=evidence["source_kind"], version_evidence="supplement-only")
+        if supplementary is not None and i == supplementary["observation_row"]:
+            assert not changes and old_row["version_evidence"] == "no-supplement"
+            assert all(old_row[k] == supplementary[k] for k in ("paper_id", "tool_id"))
+            original = "\t".join(old_row[k] for k in fields.split()).encode()
+            assert hashlib.sha256(original).hexdigest() == supplementary["original_use_sha256"]
+            assert old_row["version"] == supplementary["primary_version"] != supplementary["version"]
+            expected.update(supplementary_version=supplementary["version"], supplementary_type=supplementary["evidence_type"],
+                            supplementary_url=supplementary["source_url"], version_evidence="different")
         assert expected == new_row, ("A retained use or its supplementary citation changed", i)
     assert not by_row, "Unlinked release correction"
     return preserved
@@ -223,9 +233,21 @@ def latest_transition(old, new, review):
         identifiers = {p[key].casefold() for p in old["papers"]}
         assert not identifiers.intersection(p[key].casefold() for p in added)
     assert new["papers"] == [before[k] for k in before if k in common] + added
-    preserved = check_retained(old["records"], new["records"], common)
+    supplement = review["supplementary_review"]
+    assert (supplement["paper_id"], supplement["tool_id"], supplement["observation_row"]) == ("R015", "limma", 2837)
+    assert before["R015"]["pmcid"] == "PMC13364706"
+    assert (supplement["primary_version"], supplement["version"], supplement["evidence_type"]) == ("3.46", "3.63.13", "pdf")
+    assert (supplement["figure"], supplement["page"]) == ("Supplementary Figure 22", 35)
+    assert supplement["source_file"] == "41588_2026_2646_MOESM1_ESM.pdf"
+    assert supplement["source_url"] == "https://pmc-oa-opendata.s3.amazonaws.com/PMC13364706.1/" + supplement["source_file"] + "#page=35"
+    assert supplement["sha256"] == "85d5bb4f5eaff11b1c0687abcddf158af590dab1c90e56f154a2391ab8438f26"
+    assert supplement["bytes"] == 3927826
+    assert supplement["anchor"] == "mean-rank gene set test implemented in the limma R package (v3.63.13)"
+    preserved = check_retained(old["records"], new["records"], common, supplementary=supplement)
     citations = sum(bool(r["supplementary_url"]) for r in preserved)
     assert len(common) == 245 and len(preserved) == 4236 and citations == 157
+    additional_citations = sum(bool(r["supplementary_url"]) for r in new["records"]) - citations
+    assert additional_citations == 1
     tail = new["records"][len(preserved):]
     additional = check_appended(tail, review, preserved, new["metadata"])
     incoming = len(tail) - additional
@@ -240,7 +262,8 @@ def latest_transition(old, new, review):
         assert all(item[k] == tool[k] for k in ("tool", "project_status", "source_publication", "public_source_url"))
     return dict(retired=list(RETIRED), scope_exclusions=excluded, added=list(ADDED), retained_papers=len(common),
                 retained_observations=len(preserved), retained_citations=citations, retired_labels=removed,
-                added_labels=introduced, added_observations=incoming, additional_observations=additional)
+                added_labels=introduced, added_observations=incoming, additional_observations=additional,
+                additional_citations=additional_citations)
 
 
 def same_export(root, stamp, left, right):
@@ -337,6 +360,8 @@ def check_searches(command, source, stamp, data, root):
         ("module", "P014", "maxdia", "2.5.1.0"),
         ("limma_first", "P086", "limma", "3.58.1"),
         ("limma_second", "P086", "limma", "3.50.3"),
+        ("limma_methods", "R015", "limma", "3.46"),
+        ("limma_figure", "R015", "limma", "3.63.13"),
         ("workflow_pin", "P036", "sambamba", "1.0"),
         ("code_release", "P216", "mosdepth", "0.3.3"),
         ("binary_path", "R037", "review-impute5", "1.1.5"),
@@ -352,6 +377,8 @@ def check_searches(command, source, stamp, data, root):
                 for entry in r[field].split(", ")))
         queries.append((key, flags, select))
     warnings = {"licensed": "GRB_LICENSE_FILE", "ambiguous": "Multiple IDs", "all": "different version strings"}
+    if stamp == CURRENT:
+        warnings.update(limma_methods="different version strings", limma_figure="different version strings")
     for name, flags, select in queries:
         dest = root / f"{stamp}-{name}"
         external = "--catalog" in flags
@@ -371,6 +398,12 @@ def check_searches(command, source, stamp, data, root):
     for name in ("dcm_prscs", "mito_mgatk"):
         assert results[name]["observations"] == int(stamp == CURRENT), (stamp, name)
         assert results[name]["paper_tool_pairs"] == int(stamp == CURRENT), (stamp, name)
+    assert results["limma_methods"]["observations"] == 1
+    assert results["limma_figure"]["observations"] == int(stamp == CURRENT)
+    for name in ("limma_methods", "limma_figure"):
+        assert results[name]["different_versions"] == results[name]["supplementary_citations"] == int(stamp == CURRENT)
+    if stamp == CURRENT:
+        same_export(root, stamp, "limma_methods", "limma_figure")
     # P107 has a separate, already cited article observation in all three editions.
     assert results["published_model"]["observations"] == 1 + int(stamp != FIRST)
     assert results["published_model"]["paper_tool_pairs"] == 1
