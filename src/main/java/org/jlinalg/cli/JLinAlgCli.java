@@ -1103,6 +1103,8 @@ public final class JLinAlgCli {
             return RapidoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("smtpred"))
             return SmtCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("openmx"))
+            return TwinAceCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("qvalue"))
             return QvalueCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("pheatmap"))
@@ -2313,6 +2315,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar poolr --help
               java -jar omicsmatic-<version>.jar rapidopgs --help
               java -jar omicsmatic-<version>.jar smtpred --help
+              java -jar omicsmatic-<version>.jar openmx --help
               java -jar omicsmatic-<version>.jar qvalue --help
               java -jar omicsmatic-<version>.jar pheatmap --help
               java -jar omicsmatic-<version>.jar complexheatmap --help

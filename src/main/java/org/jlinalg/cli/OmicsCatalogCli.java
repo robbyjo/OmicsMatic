@@ -433,6 +433,8 @@ final class OmicsCatalogCli {
                     + "Use poolr r049 for the reported 18-test threshold. R049 omits the method and source matrix.";
             case "rapidopgs" -> "Use rapidopgs plink for R048 quantitative score weights or rapidopgs single for aligned data. "
                     + "Verify block coverage, counted alleles and N before scoring. See docs/literature/rapidopgs.md.";
+            case "openmx" -> "Use openmx r049 for the adipose and serum twin models or openmx ace for custom traits. "
+                    + "Check the adjustment sets, complete pairs and ranking choices in docs/literature/openmx.md.";
             case "smtpred" -> "Use smtpred ldsc or extract for R048 parameters, then smtpred scores for individual predictions. "
                     + "Confirm h2 grouping, pair estimates, target order and sample IDs in docs/literature/smtpred.md.";
             case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. "
