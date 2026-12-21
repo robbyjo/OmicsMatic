@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Recalculate Bakta RNA counts](../bakta-counts.md) and compare P054 quality labels. The Java operation covers final report totals. Skip annotation.
+
 [Review dNdScv estimates in Java](../intogen/ROLES.md). Check P042 driver roles and manual review, and compare the P111 group selection rules.
 
 [Run sex-stratified GWAMA tests in Java](../gwama-sex.md). Pool independent estimates and check the R035 and P074 decision rules and limitations.
@@ -66,9 +68,9 @@ The default window spans 21 December 2023 through 21 December 2026. This sample 
 
 [Open an existing MCD v2 file](../mcd.md) to list regions, export a float32 OME-TIFF or prepare the training crop in Java. P040 CyTOF 7.1 instrument acquisition remains unverified.
 
-**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 922 labels, including 520 native Java subsets and 402 adapters. They occur in 4,027 records. Check the operation and version for your study before using a result. The other labels include 11 missing implementations, 8 requiring review, three user exclusions, 63 external annotations, 23 aliases, two lookups, four runtimes and one existing adapter.
+**Coverage and limits.** The [status table](implementation-status.tsv) links to a tested operation for 923 labels, including 521 native Java subsets and 402 adapters. They occur in 4,028 records. Check the operation and version for your study before using a result. The other labels include 10 missing implementations, 8 requiring review, three user exclusions, 63 external annotations, 23 aliases, two lookups, four runtimes and one existing adapter.
 
-**Read `skipped.tsv` first.** For the complete list, run the search without filters. The current catalog lists 11 missing tools, eight awaiting review and three excluded by the user. The report lists one row per affected label, ordered by number of matching papers and then by tool ID. Use `paper_ids` to find the relevant rows in `observations.tsv`. `skip_reason` also flags unpublished implementations in older snapshots. Follow `next_step` only within your permissions. If you cannot install a required runtime, skip that analysis. A header alone means no matching labels were flagged. The search does not check local installations.
+**Read `skipped.tsv` first.** For the complete list, run the search without filters. The current catalog lists 10 missing tools, eight awaiting review and three excluded by the user. The report lists one row per affected label, ordered by number of matching papers and then by tool ID. Use `paper_ids` to find the relevant rows in `observations.tsv`. `skip_reason` also flags unpublished implementations in older snapshots. Follow `next_step` only within your permissions. If you cannot install a required runtime, skip that analysis. A header alone means no matching labels were flagged. The search does not check local installations.
 
 **Skipped analyses.** Read `WARNINGS.md` and the `next_step` column in `tools.tsv`. A successful catalog search only finds records. It does not execute the selected tools. Skip missing, excluded and unreviewed operations. For P087, use `loupe-tools prepare` to prepare the inputs. Supply your own licensed LoupeR 1.1.4 runtime and eligible 10x data for conversion. Validation of that export is pending. Cell Ranger remains excluded. MaxQuant searches remain pending. CIBERSORTx and Gurobi require user-supplied licenses.
 

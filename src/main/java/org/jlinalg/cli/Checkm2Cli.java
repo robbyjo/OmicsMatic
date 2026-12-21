@@ -27,27 +27,42 @@ public final class Checkm2Cli {
             SKIP3. Supply missing readable inputs or install the locked runtime if permitted.
             FAIL2. Check identifiers, model version, report format, logs and output directory.
             See docs/literature/checkm2.md for reference checks and examples.
+            checkm2 bakta-counts --input features.tsv [--summary report.txt] --out NEW
+            checkm2 p054-quality --input mags_shallow_all.tsv --out NEW
+            Recount final Bakta 1.8.1 RNA types (database 5.0 full) or screen published P054 counts.
+            No annotation or model fitting. Review WARNINGS.md and docs/literature/bakta-counts.md.
             """;
 
     private static final Set<String> RESULT = Set.of("quality_report.tsv", "quality.tsv", "summary.tsv",
-            "comparison.tsv", "reference-summary.tsv", "checkm2.log");
+            "comparison.tsv", "reference-summary.tsv", "checkm2.log", "counts.tsv", "screens.tsv");
 
     private static Path absolute(Map<String,String> opts, String key) {
         return Path.of(required(opts,key)).toAbsolutePath().normalize();
     }
 
-    private static void analyze(Map<String,String> opts, boolean run, Path stage,
+    private static void analyze(Map<String,String> opts, String operation, Path stage,
                                 Map<String,Object> meta, List<String> warnings) throws IOException, InterruptedException {
         var files = new TreeMap<String,Path>();
         var hashes = new TreeMap<String,String>();
         require(!opts.containsKey("mapping") || opts.containsKey("reference"), "Supply --reference with --mapping");
-        for (String key : List.of("input", "mapping", "reference")) {
+        for (String key : List.of("input", "mapping", "reference", "summary")) {
             if (!opts.containsKey(key)) continue;
             Path file = readable(absolute(opts,key));
             files.put(key,file);
             hashes.put(key,hash(file));
         }
         meta.put("input_sha256", hashes);
+        switch (operation) {
+            case "bakta-counts" -> BaktaCounts.run(files.get("input"), files.get("summary"), stage, warnings);
+            case "p054-quality" -> BaktaSurvey.run(files.get("input"), stage, warnings);
+            default -> scores(opts, operation.equals("run"), stage, meta, warnings, files);
+        }
+        for (var entry : files.entrySet())
+            require(hashes.get(entry.getKey()).equals(hash(entry.getValue())), "Input changed --" + entry.getKey());
+    }
+
+    private static void scores(Map<String,String> opts, boolean run, Path stage, Map<String,Object> meta,
+                               List<String> warnings, Map<String,Path> files) throws IOException, InterruptedException {
         List<Checkm2Reports.Row> rows;
         if (run) {
             int seconds = integer(opts,"timeout-seconds",43200,1,604800);
@@ -62,22 +77,25 @@ public final class Checkm2Cli {
         if (files.containsKey("reference"))
             Checkm2Comparison.write(stage, rows, files.get("reference"), files.get("mapping"), warnings);
         Checkm2Reports.write(stage, rows);
-        for (var entry : files.entrySet())
-            require(hashes.get(entry.getKey()).equals(hash(entry.getValue())), "Input changed --" + entry.getKey());
     }
 
     public static int run(String[] args) { return run(args, System.out, System.err); }
 
     public static int run(String[] args, PrintStream output, PrintStream error) {
         if (args.length == 0 || Set.of("--help","-h").contains(args[0])
-                || args.length > 1 && Set.of("run","report").contains(args[0]) && Set.of("--help","-h").contains(args[1])) {
+                || args.length > 1 && Set.of("run","report","bakta-counts","p054-quality").contains(args[0]) && Set.of("--help","-h").contains(args[1])) {
             output.print(HELP);
             return 0;
         }
         try {
             boolean run = args[0].equals("run");
-            require(run || args[0].equals("report"), "Choose checkm2 run or checkm2 report");
-            var keys = new HashSet<>(Set.of("reference","mapping","out"));
+            var keys = new HashSet<>(Set.of("out"));
+            switch (args[0]) {
+                case "run", "report" -> keys.addAll(Set.of("reference", "mapping"));
+                case "bakta-counts" -> keys.add("summary");
+                case "p054-quality" -> { }
+                default -> throw new IOException("Choose run, report, bakta-counts or p054-quality");
+            }
             var mandatory = run ? List.of("assemblies","runtime","database") : List.of("input");
             keys.addAll(mandatory);
             if (run) keys.add("timeout-seconds");
@@ -88,18 +106,18 @@ public final class Checkm2Cli {
             externalTransaction(Map.of("out",required(opts,"out")),"checkm2 " + args[0],(root,meta) -> {
                 Path stage = Files.createDirectory(root.resolve("staging")).toAbsolutePath();
                 meta.put("options", opts);
-                warnings.add("WARNING. The strict pair uses reported completeness >90% and contamination <5%. "
+                if (run || args[0].equals("report")) warnings.add("WARNING. The strict pair uses reported completeness >90% and contamination <5%. "
                         + "These scores alone cannot determine MIMAG class. Check RNA evidence and study criteria.");
                 String status;
                 try {
-                    analyze(opts,run,stage,meta,warnings);
+                    analyze(opts,args[0],stage,meta,warnings);
                     status = "completed";
                 } catch (IOException | IllegalArgumentException | ArithmeticException ex) {
                     boolean skip = ex instanceof NoSuchFileException || ex instanceof AccessDeniedException;
                     exit[0] = skip ? 3 : 2;
                     status = skip ? "skipped" : "failed";
                     warnings.add(0,(skip ? "SKIP3. Restore missing files or install the locked runtime if permitted. "
-                            : "FAIL2. Check the assembly, report format, identifiers, reference and runtime logs. ")
+                            : "FAIL2. Check the inputs, report format, identifiers, reference and any runtime logs. ")
                             + message(ex) + ". See checkm2 --help and use a new output directory.");
                 }
                 for (String name : RESULT) {

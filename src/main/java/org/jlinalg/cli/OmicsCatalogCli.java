@@ -388,6 +388,10 @@ final class OmicsCatalogCli {
                     +"The ten-sample cap includes the focal sample. Review ties.tsv. See binchicken.md.";
             case "coverm" -> "Use coverm genome -m mean with coordinate-sorted BAM and explicit grouping. "
                     +"Check the covered fraction and end exclusion. Mapping is separate. See coverm.md.";
+            case "bakta" -> t.get("project_status").equals("native-subset-validated")
+                    ? "Use checkm2 bakta-counts for final Bakta 1.8.1 RNA table totals and checkm2 p054-quality "
+                      + "for the separate P054 numerical comparison. Skip annotation. See bakta-counts.md."
+                    : "";
             case "checkm2" -> "Use checkm2 run with the original 1.0.2 models and database v2, or checkm2 report "
                     +"with a completed quality_report.tsv. Keep the two score cutoffs separate from MIMAG class. See checkm2.md.";
             case "barrnap", "trnascan-se" -> "Use archaeal-rna run for a single archaeal assembly or "

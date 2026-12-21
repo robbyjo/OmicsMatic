@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Recalculate Bakta RNA counts](bakta-counts.md) and compare P054 quality labels. The Java operation covers final report totals. Skip annotation.
+
 [Review dNdScv estimates in Java](intogen/ROLES.md). Check P042 driver roles and manual review, and compare the P111 group selection rules.
 
 [Run sex-stratified GWAMA tests in Java](gwama-sex.md). Pool independent estimates and check the R035 and P074 decision rules and limitations.
@@ -60,7 +62,7 @@
 
 [Analyze copy-number timing and focal amplification](cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
 
-[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,339 uses and 1,037 labels. Of these, 922 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
+[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,339 uses and 1,037 labels. Of these, 923 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
 
 [Check protein-group FDR](protein-group-fdr.md) on existing score tables. Compare reported ratios within ties and send the selected rows to TMT quantification. Licensed MaxQuant execution remains pending.
 
@@ -538,10 +540,10 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 13 missing labels and 10 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The current edition has 10 missing labels and 8 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |
-| Bakta | 1 | Compare bacterial annotation counts for P054 using database 5.0. Keep these separate from the [archaeal RNA callers](archaeal-rna.md). |
+| Bakta | 1 | [Five RNA report totals](bakta-counts.md) are checked. Original bacterial annotation with database 5.0 and the study definition of unique tRNA counts remain unverified. |
 | RAPIDS and cuML | 1 each | [OpenCL searches](gpu-atlas.md) matched the mapping and cosine graph checks. UMAP and Leiden used CPU. Testing original RAPIDS requires a separate compatible runtime. [R020](https://pmc.ncbi.nlm.nih.gov/articles/PMC11578878/) |
 | Flagger | 1 | Extend [histogram fitting](flagger.md) to coverage-based assembly classification on P235 human assembly inputs. [P235](https://pubmed.ncbi.nlm.nih.gov/38991590/) |
