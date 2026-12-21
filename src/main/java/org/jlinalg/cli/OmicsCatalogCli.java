@@ -432,6 +432,10 @@ final class OmicsCatalogCli {
                     + "See docs/literature/scoretrend.md.";
             case "review-metafor" -> "For R050 use score-trend gls with joint sampling covariance. "
                     + "Check the study design before using an independent-effect fit elsewhere.";
+            case "dbplyr", "tibble", "gtools" -> "Use burden-table audit --rscript PATH to check study pairs via "
+                    + "R and SQLite. See docs/literature/wilcox.md for versions and precautions.";
+            case "hgnchelper" -> "Use burden-table audit --map FILE for human symbol checks. Keep original "
+                    + "gene keys and inspect ambiguous suggestions. See docs/literature/wilcox.md.";
             case "linemodels" -> "Use linemodels r051 for XCI scenario probabilities. Check trait membership and "
                     + "the difference between fitted weights and reporting priors in docs/literature/linemodels.md.";
             case "genesis-zhang" -> "Run genesis-m2 fit for the two-component effect-size mixture. For R051 "
