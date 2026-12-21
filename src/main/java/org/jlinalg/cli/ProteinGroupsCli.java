@@ -13,6 +13,13 @@ final class ProteinGroupsCli {
     private ProteinGroupsCli() {}
 
     private static final String HELP = """
+            protein-groups fdr --input proteinGroups.txt --out NEW
+              [--fdr 0.01] [--plus-one no|yes] [--q-digits 5]
+              Compute decoy/target rates and monotone q-values over complete score ties.
+              Check reported Q-value ratios and keep passing forward, non-contaminant groups.
+              Supply both classes and equal search space sizes. See docs/literature/protein-group-fdr.md.
+              SKIP3 missing input. FAIL2 invalid flags, scores, headers or settings.
+
             protein-groups audit --format tsv|p014 --input FILE --out NEW
               Audit a proteinGroups.txt export (also .gz) or P014 Supplementary Table 15 (p014).
               Match Peptides, Sequence coverage and Intensity by sample. Keep all groups and zeros.
@@ -37,13 +44,19 @@ final class ProteinGroupsCli {
         if (args.length==0 || List.of(args).contains("--help")) { out.print(HELP); return 0; }
         try {
             String mode = args[0];
+            if (mode.equals("fdr")) {
+                var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),
+                        Set.of("input","out","fdr","plus-one","q-digits"));
+                return VariantScoreAnalysis.execute("protein-groups",mode,opts,out,err,
+                        (dir,m,w) -> ProteinGroupFdr.run(input(opts,"input"),dir,opts,m,w));
+            }
             if (mode.equals("audit")) {
                 var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),
                         Set.of("input","out","format"));
                 return VariantScoreAnalysis.execute("protein-groups",mode,opts,out,err,
                         (dir,m,w) -> ProteinGroupsAudit.run(input(opts,"input"),dir,opts,m,w));
             }
-            if (!Set.of("ibaq","tmt").contains(mode)) throw new IllegalArgumentException("Choose audit, ibaq or tmt");
+            if (!Set.of("ibaq","tmt").contains(mode)) throw new IllegalArgumentException("Choose audit, fdr, ibaq or tmt");
             var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),
                     Set.of("input","design","id-column","out"));
             return VariantScoreAnalysis.execute("protein-groups",mode,opts,out,err,(dest,m,w) -> {

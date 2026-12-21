@@ -4,6 +4,8 @@ Use `protein-groups audit` to turn a MaxQuant proteinGroups.txt export or the pu
 
 **Licensed searches remain skipped.** This Java command reads existing measurements. It cannot assign spectra, run MaxQuant or MaxDIA, identify the acquisition mode or recalculate the authors' false discovery rates. See [design and licensed runtime requirements](maxquant-workflows.md) for the separate search workflow.
 
+For scored exports with forward and reverse groups, [check the score thresholds and reported ratios](protein-group-fdr.md) before selecting measurements.
+
 ## Run the published example
 
 Download the original [Supplementary Table 15](https://pmc-oa-opendata.s3.amazonaws.com/PMC12851940.1/41586_2025_9843_MOESM17_ESM.xlsx). Save the file unchanged. Replace JAR with the path to the executable OmicsMatic JAR. Each command needs a fresh output directory.

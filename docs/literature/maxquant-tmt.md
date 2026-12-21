@@ -2,7 +2,7 @@
 
 **Check MaxQuant settings and sample assignments before combining intensities.** [Native design and export checks](maxquant-workflows.md) cover the P144 deposit and independent DDA and MaxDIA controls. Licensed search validation is pending.
 
-**The licensed MaxQuant integration is pending.** This Java workflow uses measured signals and assignments already exported by the study. Spectral search with Andromeda, peak assignment from instrument files, FDR estimation and identification by matching between runs were skipped. The separate [native protein inference](maxquant-inference.md) uses observed mappings and changes 212 matched group totals. Use the original assignments here for study reproduction. The commands do not require a MaxQuant installation.
+**The licensed MaxQuant integration is pending.** This Java workflow uses measured signals and assignments already exported by the study. Spectral search with Andromeda, peak assignment from instrument files, original search FDR estimation and identification by matching between runs were skipped. The separate [native protein inference](maxquant-inference.md) uses observed mappings and changes 212 matched group totals. Use the original assignments here for study reproduction. The commands do not require a MaxQuant installation. The separate [protein-group FDR workflow](protein-group-fdr.md) checks the running ratios and TMT results on retained P144 rows.
 
 | Terminal result | Next action |
 | --- | --- |
