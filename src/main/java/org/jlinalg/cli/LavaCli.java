@@ -33,11 +33,16 @@ final class LavaCli {
             Screened mode uses the original rounded univariate P < threshold gate for both traits.
             All mode requests every retained pair. Univariate mode requests local heritability only.
             Supply bivariate LDSC intercepts when the studies overlap. Use none for known independent samples.
+            lava partition --help and lava r051 --help describe native LD partitioning and chromosome X ratios.
             lava hotspots --help lists the downstream hotspot filter and ranking options.
             See docs/lava.md for input formats, locus status codes and historical study coverage.
             """;
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length > 0 && args[0].equals("partition"))
+            return LavaPartitionCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
+        if (args.length > 0 && args[0].equals("r051"))
+            return LavaPartitionCli.study(Arrays.copyOfRange(args, 1, args.length), out, err);
         if (args.length > 0 && args[0].equals("hotspots"))
             return LavaHotspotsCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
         if (args.length == 0 || Arrays.asList(args).contains("--help")) { out.print(HELP); return 0; }
