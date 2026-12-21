@@ -277,7 +277,11 @@ final class OmicsCatalogCli {
                     + "Check the number of eligible strata. Binary tests use Fisher's exact test for one stratum and CMH with and without "
                     + "continuity correction for several. Quantitative tests use Wald for one stratum and inverse-variance weighting for several.";
             case "ukb-loci" -> "Run ukb-loci --input FILE --out NEW on one cohort at a time. "
-                    + "Use raw P values and check ties in decisions.tsv. R047 meta-analysis uses a separate rule.";
+                    + "Use raw P values and check ties in decisions.tsv. R047 meta-analysis uses a separate rule. "
+                    + "Use ukb-loci meta and ukb-loci novelty for multi-ancestry signals. See ukb-novelty.md.";
+            case "review-gwas-catalog","review-open-targets-platform","efo" ->
+                    "For R047 use ukb-loci novelty with GRCh38 GWAS Catalog associations, Open Targets lead hits and EFO. "
+                    + "Check source coverage and mapped terms before interpreting no matches. See ukb-novelty.md.";
             case "cibersort" -> "For original CIBERSORTx supply your own licensed local image and private "
                     + "CIBERSORTX_EMAIL and CIBERSORTX_TOKEN. Skip original execution if unavailable.";
             case "review-deepvariant" -> "Use deepvariant call-original with supported 1.4.0 or 1.5.0 runtimes. "

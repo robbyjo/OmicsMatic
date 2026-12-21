@@ -13,6 +13,13 @@ public final class UkbLociCli {
 
     private static final String HELP = """
             ukb-loci --input association.tsv --out NEW
+            ukb-loci meta --input association.tsv --out NEW
+            ukb-loci reported --input flags.tsv --out NEW
+            ukb-loci novelty --input loci.tsv --mapping traits.tsv --efo efo.obo
+              --catalog gwas.tsv --catalog-release DATE --opentargets hits.tsv --ot-release VERSION
+              --build GRCh38 [--exclude-studies studies.tsv] --out NEW
+            See docs/literature/ukb-novelty.md for R047 meta-analysis, ontology matches and prior reports.
+            For the original command without a subcommand use these instructions.
             Select R047 single-cohort GWAS top hits per trait and chromosome.
             Tab-separated UTF-8 input (optionally gzip), header trait, chrom, pos, id, p.
             Use positive one-based coordinates and untransformed P values, one cohort per run.
@@ -31,6 +38,7 @@ public final class UkbLociCli {
             return 0;
         }
         try {
+            if (Set.of("meta","novelty","reported").contains(args[0])) return UkbNovelty.run(args,output,error);
             var opts = options(args, Set.of("input", "out"));
             var warnings = new ArrayList<String>();
             int[] code = {0};

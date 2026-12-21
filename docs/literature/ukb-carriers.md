@@ -1,5 +1,7 @@
 # UK Biobank carrier analysis for region-based PheWAS
 
+[Select multi-ancestry GWAS leads](ukb-novelty.md) and search for prior associations by trait and descendant terms. Check reference coverage before interpreting unmatched leads.
+
 `ukb-collapse-meta carriers` implements the coding and untranslated-region models from [Carss et al.](https://www.nature.com/articles/s41586-025-09272-9), [Supplementary Table S13 and region-based PheWAS methods](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx). It takes one phenotype and one sequencing panel per run. Its output feeds [binary or quantitative ancestry pooling](ukb-collapse-meta/README.md). Use Java 17 or later.
 
 **Read WARNINGS.md, analysis-status.json and counts.tsv first.** Exit 3 means a file was unavailable. Restore it and rerun. Exit 2 means an analysis failed. Correct the named option, row, identifier or sort order and choose a fresh destination. On success check for NO_RESULT and missing annotations before pooling. Keep individual inputs, small-cell counts, logs and outputs private. Request individual assignments only in an authorized directory. No UK Biobank participant data are supplied.

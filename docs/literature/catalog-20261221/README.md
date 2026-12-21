@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Select multi-ancestry GWAS leads](../ukb-novelty.md) and search for prior associations by trait and descendant terms. Check reference coverage before interpreting unmatched leads.
+
 [Assign R047 rare-variant carriers](../ukb-carriers.md) for 31 coding and untranslated-region models. Generate ancestry-specific counts or adjusted effects for pooling. Verify the Table S22 caution list separately.
 
 [Analyze copy-number timing and focal amplification](../cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
