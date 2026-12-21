@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Compute polygenic scores with PLINK 1.9 conventions](plink-profile.md) from BED hard calls in Java. Check sample coverage and excluded weights for each model. The R048 and R049 comparisons use synthetic genotypes.
+
 [Compare LDSC heritability with independent lead counts](ldsc-leads.md) using native Java. The R042 figure and Table S3 differ for 199 of 249 traits. Choose the source and interval explicitly before comparing results.
 
 [Prepare an iTALK reference](italk.md) and audit the 728 P167 interaction columns. The panel check adds RAMP2 to the symbol list only. Use the separate expression commands to rank genes and find matches by class.
