@@ -22,7 +22,7 @@ final class IntogenCli {
         Original commands use the pinned v2023 source. Both accept --timeout-seconds N.
         Ballot columns are METHOD, SYMBOL and RANK. Supply original ranks and weights.
         Exit 3 denotes an unavailable input or runtime; exit 2 denotes an invalid or failed analysis.
-        """ + IntogenNative.HELP;
+        """ + IntogenNative.HELP + IntogenRoles.HELP;
 
     static Path file(Map<String,String> opts,String key) throws IOException {
         Path path=Path.of(FollowupSupport.required(opts,key)).toAbsolutePath().normalize();
@@ -45,6 +45,8 @@ final class IntogenCli {
                 keys.addAll(IntogenTables.METHODS);
             }
             case "stouffer" -> keys.addAll(Set.of("pvalues","weights","fml","cgc"));
+            case "roles" -> keys.addAll(Set.of("dndscv","combined","review"));
+            case "p111-selection" -> keys.add("dndscv");
             case "schulze" -> keys.addAll(Set.of("ballots","weights","cgc"));
             default -> keys.addAll(IntogenNative.options(op));
         }
@@ -66,7 +68,7 @@ final class IntogenCli {
     private static Map<String,String> inputHashes(Map<String,String> opts) throws IOException {
         var hashes=new LinkedHashMap<String,String>();
         var names=new ArrayList<>(List.of("pvalues","weights","fml","cgc","ballots","drivers","cohorts","genes",
-                "combined","annotations","input","mutations"));
+                "combined","annotations","input","mutations","review"));
         names.addAll(IntogenTables.METHODS);
         for (String name:names) if (opts.containsKey(name)) {
             Path input=Path.of(opts.get(name)).toAbsolutePath().normalize();
@@ -99,6 +101,8 @@ final class IntogenCli {
                     Map<String,Object> result=switch(op) {
                         case "export-source","run-original","combine-original","ballots-original","dndscv-original" -> new IntogenOriginal(opts,manifest,stage,work,products).run(op);
                         case "stouffer" -> IntogenStouffer.run(opts,products);
+                        case "roles" -> IntogenRoles.run(opts,products);
+                        case "p111-selection" -> IntogenSelection.run(opts,products);
                         case "schulze" -> IntogenElection.run(opts,products);
                         default -> IntogenNative.run(op,opts,products);
                     };

@@ -108,7 +108,7 @@ final class IntogenNativeTiers {
         catch (NumberFormatException e) { throw new IOException("Invalid numeric value in IntOGen's combined table: "+field,e); }
     }
 
-    private static String role(double missense,double nonsense,double nMiss,double nNon) {
+    static String role(double missense,double nonsense,double nMiss,double nNon) {
         if (missense<1 && nonsense<1) return "ambiguous";
         if (missense>=1 && nMiss==0) missense=1;
         if (nonsense>=1 && nNon==0) nonsense=1;

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Review dNdScv estimates in Java](intogen/ROLES.md). Check P042 driver roles and manual review, and compare the P111 group selection rules.
+
 [Run sex-stratified GWAMA tests in Java](gwama-sex.md). Pool independent estimates and check the R035 and P074 decision rules and limitations.
 
 [Fit exploratory factors in Java](factor-gwas.md). Check trait correlations, sampling adequacy, factor axes and the P150 and P035 input limitations.
