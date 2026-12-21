@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Count copy number events by gene](../plink-cnv.md) with prepared human calls and a FAM file. Compare the P114 case and control event totals with distinct carriers before interpreting recurrence.
+
 [Run dominant and recessive Fisher tests](../plink-fisher.md) on hard calls or check the selected P097 protein missingness tables. Review allele order and unadjusted minima before interpreting window leads.
 
 [Map paired structural variants in Java](../delly/PAIRED-TILES.md). Check directional recurrence, distinct tumors and exclusions at exact region ends. Unreported cells remain unknown.
