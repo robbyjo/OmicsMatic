@@ -90,6 +90,20 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
+    @ValueSource(strings={"20261215", "20261220", "20261221"})
+    void cytoscapeTermsAreAnEditionSpecificOperation(String snapshot) throws IOException {
+        run(0,"--snapshot",snapshot,"--id","cytoscape");
+        boolean current = snapshot.equals("20261221");
+        assertEquals(6, totals().get("papers"));
+        assertEquals(0, totals().get("skip_labels"));
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains(current ? "\tnative-subset-validated\t" : "\texisting-export\t"));
+        assertEquals(current, tools.contains("term-network"));
+        assertEquals(current, tools.contains("TermNetwork.java"));
+        assertTrue(read("observations.tsv").contains("P098\tcytoscape\t"));
+    }
+
+    @ParameterizedTest
     @CsvSource({"20261215,4,false", "20261220,5,false", "20261221,7,true"})
     void gwasCatalogQualificationRespectsSnapshot(String snapshot, int papers, boolean qualified) throws IOException {
         run(0,"--snapshot",snapshot,"--id","review-gwas-catalog");

@@ -303,6 +303,10 @@ final class OmicsCatalogCli {
                     + "Use missense-votes tally for P222 with supplied calls and explicit score cutoffs. "
                     + "No predictor runs. Check unknown votes and assay scope in missense-votes.md."
                     : "Use existing precomputed annotation lookups. Check build and transcript.";
+            case "cytoscape" -> "native-subset-validated".equals(t.get("project_status"))
+                    ? "Use term-network for P098 with supplied GO terms and a chosen adjustment. "
+                    + "Read term-network.md for the figure discrepancy. Other uses require separate workflows."
+                    : "Use the network GraphML export for inspection in Cytoscape.";
             case "review-gwas-catalog" -> "native-subset-validated".equals(t.get("project_status"))
                     ? "Use catalog-match tpmi for R037, cnv for R041, and gxe with curated interactions for R040. "
                     + "Use gwasrapidd lookup for R034 and ukb-loci novelty for R047. "

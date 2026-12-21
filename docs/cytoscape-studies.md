@@ -1,6 +1,6 @@
-# Cytoscape in five human omics studies
+# Cytoscape in six omics studies
 
-OmicsMatic exports GraphML from its network analyses. The five papers used Cytoscape for specific visualization or app operations. Four report a Cytoscape version. [Network command](vignettes/network-followup.md) · [All named Methods and supplement paragraphs](literature/cytoscape/SOURCE-ROLES.json)
+Use [term-network](literature/term-network.md) for the P098 weighted GO graph. The [network command](vignettes/network-followup.md) also exports GraphML for inspection. The [original five studies](literature/cytoscape/SOURCE-ROLES.json) and [current catalog](literature/catalog-20261221/tool-uses.tsv) distinguish visualization, saved sessions and app-specific work. Five of the six papers report a version.
 
 | Paper | Cytoscape | Use in the paper |
 | --- | --- | --- |
@@ -9,5 +9,6 @@ OmicsMatic exports GraphML from its network analyses. The five papers used Cytos
 | P046 | Unreported | The authors used cell-type-specific footprint predictions and mapped target genes for each transcription factor. They displayed each factor's network in Cytoscape, restricting the display to differentially expressed genes. [Paper](https://doi.org/10.1038/s41586-026-10987-6) |
 | P098 | 3.9 | The authors imported node and edge tables into Cytoscape 3.9 for Gene Ontology biological processes from their ten highest-ranked clusters. Edges connected terms with Jaccard similarity greater than 0.5. Edge width encoded similarity, and larger nodes indicated stronger enrichment by adjusted P value. [Paper](https://doi.org/10.1038/s41588-026-02745-1) |
 | P155 | 3.10.3 | The authors used the STRING application within Cytoscape 3.10.3 for network analysis of predicted associations among genes in their ChIP-seq and regulated-gene analysis. They used the R package circlize for a separate circular display. [Paper](https://doi.org/10.1038/s41588-025-02389-7) |
+| R016 | 3.10.0 | The authors displayed cell–gene expression networks for skeletal dysplasia genes. This uses a separate network of cells and genes. [Paper](https://doi.org/10.1038/s41588-026-02640-9) |
 
 For a saved session, open the original session file in the matching Cytoscape release. The P038 supplementary archive provides three such sessions. For P155, use the STRING app with the relevant gene identifiers. The paper omits the app version and query settings. [P038 supplement](https://doi.org/10.1038/s41586-026-10993-8) · [P155 Methods](https://doi.org/10.1038/s41588-025-02389-7)
