@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Fit exploratory factors in Java](../factor-gwas.md). Check trait correlations, sampling adequacy, factor axes and the P150 and P035 input limitations.
+
 [Screen kinship and select samples in Java](../plink-king.md). Use exact KING cutoffs, compare cohorts and review the selection steps for R048, P123, R022 and R051.
 
 [Run native limma mean-rank gene-set tests](../limma-gene-sets.md). Compare the R015 cell-type results and review the differences between Methods and Supplementary Figure 22.
