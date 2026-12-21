@@ -1,5 +1,7 @@
 # GATK copy ratios in human exomes
 
+[Count copy-number events and affected patients](cna-burden.md) from R006, event ledgers or GATK segments. Resolve the conflicting R006 group totals before interpreting comparisons.
+
 [Review tumor and normal allele counts](gatk-hets.md) with native GATK site selection. Fitted runs also check the original site exports. Review depth and sample pairing before interpreting allele balance.
 
 **Start with `WARNINGS.md` and `statistics.tsv`.** A zero call can mean the caller had too little information to estimate its baseline. Check `call_status` before summarizing any gains, losses or neutral regions.

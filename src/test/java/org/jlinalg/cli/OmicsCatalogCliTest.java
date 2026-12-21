@@ -306,6 +306,7 @@ class OmicsCatalogCliTest {
     @Test void r006BurdenIsSeparateFromChurchill() throws IOException {
         run(0,"--paper","R006","--id","review-churchill");
         assertTrue(read("tools.tsv").contains("Skip Churchill execution"));
+        assertTrue(read("tools.tsv").contains("cna-burden"));
         assertTrue(read("tools.tsv").contains("exome-tmb"));
         assertEquals(1,totals().get("skip_labels"));
     }

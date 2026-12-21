@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Count copy-number events and affected patients](../cna-burden.md) from R006, event ledgers or GATK segments. Resolve the conflicting R006 group totals before interpreting comparisons.
+
 [Compute MTAG maximum FDR and equivalent sample size in Java](../mtag-fdr.md) from aligned Z statistics, variant sample sizes and ordered covariances. Preserve the original per-variant N.
 
 [Evaluate dilated cardiomyopathy polygenic scores](../prs-dcm.md) with the native Java workflow for P088. Check the conflicting Amsterdam score labels before interpreting the published estimates.

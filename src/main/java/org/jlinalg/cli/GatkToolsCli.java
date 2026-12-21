@@ -39,7 +39,9 @@ final class GatkToolsCli {
             GatkCohortOperations.OPTIONS.values().forEach(all::addAll);
             GatkCopyNumber.OPTIONS.values().forEach(all::addAll);
             all.addAll(GatkCopyNumber.BOTH);
+            all.addAll(CnaBurden.OPTIONS);
             Map<String,String> o=options(arguments,all);String method=required(o,"method");var applicable=new HashSet<>(COMMON);
+            if (method.equals("cna-burden")) return CnaBurden.run(o,output,error);
             if (GatkCopyNumber.OPTIONS.containsKey(method)) return GatkCopyNumber.run(method,o,output,error);
             if(!method.equals("reference"))applicable.addAll(RUNTIME);
             switch(method){
@@ -222,7 +224,7 @@ final class GatkToolsCli {
         try{if(!process.waitFor(timeout,TimeUnit.SECONDS)){OwnedProcesses.descendants(process).forEach(ProcessHandle::destroyForcibly);process.destroyForcibly();throw new IOException("GATK "+name+" timed out after "+timeout+" seconds. Check Java and available memory, then retry with a fresh output directory."+(name.equals("version")?"":" Increase --timeout if needed."));}session.put(name+"_exit_code",process.exitValue());return process.exitValue();}catch(InterruptedException failure){OwnedProcesses.descendants(process).forEach(ProcessHandle::destroyForcibly);process.destroyForcibly();Thread.currentThread().interrupt();throw failure;}
     }
     static final class DependencyUnavailable extends IOException{private static final long serialVersionUID=1L;DependencyUnavailable(String message){super(message);}}
-    static String help(){return GatkCopyNumber.HELP+"""
+    static String help(){return CnaBurden.HELP+GatkCopyNumber.HELP+"""
         gatk-tools --method reference|haplotype-call|combine-gvcfs|genotype-gvcfs|hard-filter --out NEW_DIR
         reference --reference LOCAL.fa: native Java .fai/.dict generation inside the output bundle;
           place those verified files beside the exact source to use upstream callers. Sources/old indexes preserved.

@@ -1,0 +1,174 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.zip.ZipFile;
+import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import org.w3c.dom.Element;
+import org.xml.sax.SAXException;
+import org.xml.sax.helpers.DefaultHandler;
+
+/** Strict, value-only import of the two CNA tables in the R006 supplement. */
+final class CnaBurdenWorkbook {
+    private CnaBurdenWorkbook() {}
+    private static final String REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    private static final int MAX_XML = 4 * 1024 * 1024;
+
+    static List<List<String>> read(Path path, int table) throws IOException {
+        if (table != 5 && table != 6) throw new IOException("Choose R006 supplementary table 5 or 6");
+        try (var zip = new ZipFile(path.toFile())) {
+            if (zip.stream().map(e -> e.getName()).distinct().count() != zip.size())
+                throw new IOException("Duplicate workbook parts");
+            var factory = DocumentBuilderFactory.newDefaultNSInstance();
+            factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+            var parser = factory.newDocumentBuilder();
+            parser.setErrorHandler(new DefaultHandler());
+            String name = "supp table " + table;
+            String id = null;
+            for (Element sheet : children(one(xml(zip, parser, "xl/workbook.xml"), "sheets"), "sheet")) {
+                if (!name.equals(sheet.getAttribute("name"))) continue;
+                if (id != null) throw new IOException("Duplicate worksheet " + name);
+                id = sheet.getAttributeNS(REL, "id");
+            }
+            if (id == null || id.isBlank()) throw new IOException("Missing worksheet " + name);
+            String part = null;
+            var strings = new ArrayList<String>();
+            var rels = xml(zip, parser, "xl/_rels/workbook.xml.rels");
+            var ids = new HashSet<String>();
+            boolean shared = false;
+            for (Element link : children(rels, "Relationship")) {
+                String key = link.getAttribute("Id");
+                if (key.isEmpty() || !ids.add(key)) throw new IOException("Invalid workbook relationship ID");
+                String type = link.getAttribute("Type");
+                if (key.equals(id)) {
+                    if (!type.equals(REL + "/worksheet")) throw new IOException("Expected a worksheet for " + name);
+                    part = internal(link);
+                } else if (type.equals(REL + "/sharedStrings")) {
+                    if (shared) throw new IOException("Duplicate shared string table");
+                    shared = true;
+                    for (var entry : children(xml(zip, parser, internal(link)), "si")) strings.add(text(entry));
+                }
+            }
+            if (part == null) throw new IOException("Missing worksheet relationship for " + name);
+            var sheet = xml(zip, parser, part);
+            if (sheet.getElementsByTagNameNS("*", "f").getLength() != 0)
+                throw new IOException("Remove formulas from " + name + " and use the original values");
+            return rows(one(sheet, "sheetData"), table, strings);
+        } catch (ParserConfigurationException | SAXException | IllegalArgumentException e) {
+            // Parser diagnostics can contain identifiers or other cell text.
+            throw new IOException("Invalid R006 workbook XML or cell encoding in table " + table);
+        }
+    }
+
+    private static String internal(Element link) throws IOException {
+        String target = link.getAttribute("Target");
+        if ("External".equals(link.getAttribute("TargetMode")) || target.isBlank() || target.contains(".."))
+            throw new IOException("Expected an internal workbook relationship");
+        return target.startsWith("/") ? target.substring(1) : "xl/" + target;
+    }
+
+    private static Element xml(ZipFile zip, DocumentBuilder parser, String name) throws IOException, SAXException {
+        var part = zip.getEntry(name);
+        if (part == null || part.getSize() < 1 || part.getSize() > MAX_XML)
+            throw new IOException("Missing or oversized R006 workbook part");
+        try (var in = zip.getInputStream(part)) {
+            byte[] data = in.readNBytes(MAX_XML + 1);
+            if (data.length != part.getSize()) throw new IOException("Inconsistent workbook part size");
+            return parser.parse(new ByteArrayInputStream(data)).getDocumentElement();
+        }
+    }
+
+    private static List<Element> children(Element parent, String tag) {
+        var result = new ArrayList<Element>();
+        for (var node = parent.getFirstChild(); node != null; node = node.getNextSibling())
+            if (node instanceof Element e && tag.equals(e.getLocalName())) result.add(e);
+        return result;
+    }
+
+    private static Element one(Element parent, String tag) throws IOException {
+        var list = children(parent, tag);
+        if (list.size() != 1) throw new IOException("Expected exactly one " + tag + " element in the workbook");
+        return list.get(0);
+    }
+
+    private static String text(Element container) throws IOException {
+        var runs = children(container, "r");
+        if (runs.isEmpty()) return one(container, "t").getTextContent();
+        if (!children(container, "t").isEmpty()) throw new IOException("Ambiguous rich text in workbook");
+        var value = new StringBuilder();
+        for (Element run : runs) value.append(one(run, "t").getTextContent());
+        return value.toString();
+    }
+
+    private static String value(Element cell, List<String> strings) throws IOException {
+        String type = cell.getAttribute("t");
+        if (type.equals("inlineStr")) {
+            if (!children(cell, "v").isEmpty()) throw new IOException("Ambiguous inline string");
+            return text(one(cell, "is"));
+        }
+        if (!children(cell, "is").isEmpty()) throw new IOException("Unexpected inline string");
+        String raw = one(cell, "v").getTextContent();
+        return switch (type) {
+            case "s" -> {
+                int index = Integer.parseInt(raw);
+                if (index < 0 || index >= strings.size()) throw new IOException("Invalid shared string reference");
+                yield strings.get(index);
+            }
+            case "", "n", "str" -> raw;
+            default -> throw new IOException("Unexpected cell type in R006 worksheet");
+        };
+    }
+
+    private static List<List<String>> rows(Element data, int table, List<String> strings) throws IOException {
+        List<String> header = table == 5
+                ? List.of("Sample ID", "2022 ELN genetic-risk group", "Number of CNAs")
+                : List.of("Sample ID", "NGS CNA", "CNA number by NGS");
+        String note = table == 5 ? "Abbreviation: CNA, copy number abnormality."
+                : "Abbreviations: chr, chromosome; CNA, copy number abnormality, CN-LOH, copy neutral loss of heterozygosity; NGS, next-generation sequencing.";
+        var samples = new HashSet<String>();
+        var result = new ArrayList<List<String>>();
+        var rows = children(data, "row");
+        int number = 0;
+        for (var row : rows) {
+            number++;
+            if (!row.getAttribute("r").equals(Integer.toString(number)))
+                throw new IOException("Missing, duplicate or out-of-order row in R006 table " + table);
+            var fields = new ArrayList<String>(3);
+            for (var cell : children(row, "c")) {
+                if (fields.size() == 3) throw new IOException("Extra cell in R006 table " + table + " row " + number);
+                String address = String.valueOf("ABC".charAt(fields.size())) + number;
+                if (!address.equals(cell.getAttribute("r")))
+                    throw new IOException("Missing or duplicate cell in R006 table " + table + " row " + number);
+                fields.add(value(cell, strings));
+            }
+            if (number == 1) {
+                if (fields.size() != 1 || !fields.get(0).startsWith("Supplementary Table " + table + "."))
+                    throw new IOException("Unexpected title in R006 table " + table);
+            } else if (number == 2) {
+                if (!fields.equals(header)) throw new IOException("Unexpected headers in R006 table " + table);
+            } else if (number == rows.size() && fields.equals(List.of(note))) {
+                // The original workbook ends each table with a single abbreviation cell.
+                break;
+            } else {
+                if (fields.size() != 3 || fields.stream().anyMatch(s -> s.isBlank() || !s.equals(s.strip())
+                        || s.chars().anyMatch(Character::isISOControl)) || !fields.get(2).matches("[0-9]+"))
+                    throw new IOException("Invalid or incomplete fields in R006 table " + table + " row " + number);
+                if (!samples.add(fields.get(0))) throw new IOException("Duplicate sample in R006 table " + table);
+                result.add(List.copyOf(fields));
+            }
+        }
+        if (result.isEmpty()) throw new IOException("No data rows in R006 table " + table);
+        return List.copyOf(result);
+    }
+}
