@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Test quantitative traits with REGENIE predictions in Java](../regenie-qt.md). Use matched step-1 predictions, verify the counted allele and check sample exclusions. The guide includes five upstream versions and four test cases per release.
+
 [Fit two-component marker mixtures in Java](../marker-mixture.md). Compare the P040 assignments with mclust, review posterior probabilities and check noise means before interpreting ratios.
 
 [Compare P144 Figure 3r with exported TMT measurements](../tmt-figure.md). Review the BCAT2 discrepancy and the unnamed point. The MaxQuant search remains pending.

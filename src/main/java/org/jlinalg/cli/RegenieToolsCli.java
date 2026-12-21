@@ -22,8 +22,10 @@ final class RegenieToolsCli {
     static int run(String[] args,PrintStream out,PrintStream err){
         if(Arrays.asList(args).contains("--help")){out.println(help());return 0;}
         try{
-            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);
-            Map<String,String> o=options(args,allowed);String method=required(o,"method");choice(o,"method",null,Set.of("fit","test","genes"));
+            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.add("loco");
+            Map<String,String> o=options(args,allowed);String method=required(o,"method");
+            if (method.equals("qt-java")) return RegenieQt.run(o, out, err);
+            choice(o,"method",null,Set.of("fit","test","genes"));
             var applicable=new HashSet<>(COMMON);applicable.addAll(method.equals("fit")?FIT:TEST);if(method.equals("genes"))applicable.addAll(GENES);
             for(String key:o.keySet())if(!applicable.contains(key))throw new IllegalArgumentException("--"+key+" does not apply to "+method);
             validate(o,method);int[] exit={0};externalTransaction(o,"regenie-"+method,(dir,manifest)->{
@@ -120,7 +122,7 @@ final class RegenieToolsCli {
         }
         var model=new LinkedHashMap<String,Object>();model.put("schema_version",1);model.put("engine","REGENIE");model.put("version",VERSION);model.put("trait",o.get("trait"));model.put("binary_coding",coding);model.put("rint",bool(o,"rint",false));model.put("missing",o.get("missing"));model.put("phenotype_columns",phenotypes.columns());model.put("covariate_columns",covariates);model.put("categorical",new ArrayList<>(categorical));model.put("genome_build",o.get("genome-build"));model.put("fit_allele_order",o.get("allele-order"));return model;
     }
-    private static Map<String,Object> loadModel(Map<String,String> o,Path dir,Map<Path,String> inputs)throws Exception {
+    static Map<String,Object> loadModel(Map<String,String> o,Path dir,Map<Path,String> inputs)throws Exception {
         Path root=Path.of(o.get("model")).toAbsolutePath().normalize(),metadata=file(root.resolve("regenie-model.json").toString());Map<?,?> raw=object(metadata);inputs.put(metadata,hash(metadata));
         if(!(raw.get("schema_version") instanceof Number schema)||schema.intValue()!=1||!Objects.equals(raw.get("engine"),"REGENIE")||!Objects.equals(raw.get("version"),VERSION)||!Objects.equals(raw.get("genome_build"),o.get("genome-build")))throw new IOException("Model schema/engine/version/declared genome build differs from this analysis");
         choiceValue(raw,"trait",Set.of("quantitative","binary"));choiceValue(raw,"missing",Set.of("complete","per-trait"));if(!(raw.get("rint") instanceof Boolean))throw new IOException("Model lacks a declared RINT choice");
@@ -204,14 +206,24 @@ final class RegenieToolsCli {
     private static void collectWarnings(Path work,Set<String> warnings)throws IOException {try(var paths=Files.list(work)){for(Path path:paths.filter(p->p.getFileName().toString().endsWith(".log")).toList())try(var lines=Files.lines(path)){lines.filter(s->s.matches("(?i).*\\b(warning|ignored|failed)\\b.*|(?i).*(not converg|did not converg|no variants|no phenotypes).*")).limit(100).forEach(s->warnings.add(path.getFileName()+": "+s));}}}
     private static void quarantine(Path dir)throws IOException {try(var paths=Files.list(dir)){for(Path p:paths.toList()){if(p.getFileName().toString().endsWith(".log")||p.getFileName().toString().equals("partial"))continue;Files.createDirectories(dir.resolve("partial"));Files.move(p,dir.resolve("partial").resolve(p.getFileName()));}}}
     private static RegenieTables.Kind kind(String trait,String coding){return trait.equals("quantitative")?RegenieTables.Kind.QUANTITATIVE:coding.equals("0/1")?RegenieTables.Kind.BINARY_ZERO_ONE:RegenieTables.Kind.BINARY_ONE_TWO;}
-    private static List<String> names(String text){var names=List.of(text.split(",",-1));if(new HashSet<>(names).size()!=names.size()||names.stream().anyMatch(n->!n.matches("[A-Za-z0-9_][A-Za-z0-9_.-]*")))throw new IllegalArgumentException("Column lists require unique nonempty safe names without expansion syntax");return names;}
-    private static List<String> strings(Object value)throws IOException {if(!(value instanceof List<?> list)||list.stream().anyMatch(v->!(v instanceof String)))throw new IOException("Model lacks an expected string list");return list.stream().map(String.class::cast).toList();}
+    static List<String> names(String text){var names=List.of(text.split(",",-1));if(new HashSet<>(names).size()!=names.size()||names.stream().anyMatch(n->!n.matches("[A-Za-z0-9_][A-Za-z0-9_.-]*")))throw new IllegalArgumentException("Column lists require unique nonempty safe names without expansion syntax");return names;}
+    static List<String> strings(Object value)throws IOException {if(!(value instanceof List<?> list)||list.stream().anyMatch(v->!(v instanceof String)))throw new IOException("Model lacks an expected string list");return list.stream().map(String.class::cast).toList();}
     private static void choiceValue(Map<?,?> model,String key,Set<String> choices)throws IOException {if(!choices.contains(String.valueOf(model.get(key))))throw new IOException("Invalid model field: "+key);}
     private static String choice(Map<String,String> o,String key,String fallback,Set<String> choices){String value=o.getOrDefault(key,fallback);if(value==null||!choices.contains(value))throw new IllegalArgumentException(key+" must be one of "+choices);return value;}
     private static Path file(String value)throws IOException {Path path=Path.of(value).toAbsolutePath().normalize();if(!Files.isRegularFile(path))throw new IOException("Missing local input/model/output file: "+path);return path;}
     private static Map<String,String> pathHashes(Map<Path,String> values){var result=new LinkedHashMap<String,String>();for(var e:values.entrySet())result.put(e.getKey().toString(),e.getValue());return result;}
     private static void validateIds(Path file)throws IOException {var seen=new HashSet<String>();try(var reader=Files.newBufferedReader(file)){String line;while((line=reader.readLine())!=null)if(line.isBlank()||!line.matches("\\S+")||!seen.add(line))throw new IOException("Extract list requires unique one-per-line variant IDs without a header");}if(seen.isEmpty())throw new IOException("Extract list is empty");}
     static String help(){return"""
+        regenie-tools --method qt-java --genotypes BED_PREFIX --phenotype-columns NAME
+          --allele-order first|last --min-mac COUNT --out NEW_DIR
+          --model SINGLE_QT_FIT --genome-build b37|b38
+          OR --loco FILE --phenotypes FILE [--rint true|false]
+             [--covariates FILE --covariate-columns LIST [--categorical LIST]]
+          Java step 2 only. Autosomes 1-22, observed quantitative phenotype, additive BED calls.
+          Supply matched step-1 predictions. No REGENIE runtime or download in this mode.
+          Read results.tsv for test statistics and excluded.tsv for untested variants.
+          Missing file skips (3), invalid analysis fails (2). Check WARNINGS.md before using results.
+
         regenie-tools --method fit|test|genes --runtime MANAGED_HOME --out NEW_DIR
           --format bed|bgen|pgen --genotypes PREFIX_OR_BGEN --genome-build b37|b38
           --allele-order first|last (BED/BGEN) or pvar (PGEN) --block-size INTEGER
@@ -239,10 +251,10 @@ final class RegenieToolsCli {
           variance-component omission is explicit in upstream logs. Comphet is not verified in-trans.
           Sum supports additive tests only; upstream cannot export sum-mask genotypes as BED.
           That export is omitted with a prominent warning; mask membership lists are retained.
-        All methods retain actual commands, exit codes, source/runtime hashes, raw upstream outputs
+        The three upstream methods retain actual commands, exit codes, source/runtime hashes, raw upstream outputs
           and tests/NA cells; results.tsv is a bundle summary, not transformed association statistics.
           No HTP/REMETA, conditional/interaction/multitrait, time-to-event, full-paper or old-version parity.
-          Original BED/BGEN/PGEN decoding is upstream; native Java checks headers/sample/column contracts.
+          For fit/test/genes, BED/BGEN/PGEN decoding is upstream; native Java checks headers/sample/column contracts.
           Uncompressed FID/IID tables and PVAR/PSAM required; PGEN biallelic PVAR subset only.
         Missing/corrupt/unloadable runtime: skip 3. Analysis/model/input failure: 2, retained partial/
           and prominent WARNINGS.md with required action. No automatic installation from analysis.

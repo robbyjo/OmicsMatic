@@ -1,0 +1,213 @@
+/* Copyright (C) 2026 JLinAlg contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+import jdistlib.Normal;
+import org.jlinalg.genetics.RegenieInputs;
+import static org.jlinalg.cli.FollowupSupport.*;
+
+/** Single-trait REGENIE step-2 score test for autosomal, diploid PLINK hard calls. */
+final class RegenieQt {
+    private RegenieQt() {}
+
+    static int run(Map<String,String> o, PrintStream out, PrintStream err) {
+        return VariantScoreAnalysis.execute("regenie-tools", "qt-java", o, out, err, (dir, manifest, warnings) -> {
+            String order = required(o, "allele-order");
+            if (!Set.of("first", "last").contains(order))
+                throw new IOException("--allele-order must specify the first or last BIM allele as reference");
+            double mac = number(o, "min-mac", -1);
+            if (!Double.isFinite(mac) || mac < 0) throw new IOException("Specify a nonnegative --min-mac");
+            Path prefix = Path.of(required(o, "genotypes")).toAbsolutePath().normalize();
+            var hashes = new LinkedHashMap<Path,String>();
+            for (String suffix : List.of(".bed", ".bim", ".fam")) {
+                var pin = AnalysisFileSupport.Pin.read(Path.of(prefix + suffix));
+                hashes.put(pin.path(), pin.sha256());
+            }
+            var bed = RegenieInputs.inspect("bed", prefix, null);
+            var data = RegenieQtData.read(o, bed, dir, hashes, warnings);
+            manifest.put("engine", "Java REGENIE quantitative additive single-variant step 2");
+            manifest.put("rint", data.rint());
+            manifest.put("genotype_samples", bed.sampleKeys().size());
+            manifest.put("complete_samples", data.indices().length);
+            manifest.put("variants", bed.variants());
+            test(bed, data, order.equals("first"), mac, dir, manifest, warnings);
+            var sources = new LinkedHashMap<String,String>();
+            for (var input : hashes.entrySet()) {
+                if (!hash(input.getKey()).equals(input.getValue()))
+                    throw new IOException("Input changed during analysis " + input.getKey());
+                sources.put(input.getKey().toString(), input.getValue());
+            }
+            manifest.put("qt_inputs_sha256", sources);
+        });
+    }
+
+    private static void test(RegenieInputs.Genotypes bed, RegenieQtData data, boolean first, double minMac,
+            Path dir, Map<String,Object> manifest, List<String> warnings) throws IOException {
+        int n = data.indices().length;
+        var basis = basis(data.covariates(), n);
+        int df = n - basis.size();
+        double[] y = data.y();
+        if (Arrays.stream(y).allMatch(value -> value == y[0]))
+            throw new IOException("Constant phenotype among complete samples");
+        if (Arrays.stream(y).distinct().limit(3).count() < 3)
+            warnings.add("FEW TRAIT VALUES. Verify quantitative testing is appropriate before interpreting estimates.");
+        if (data.rint()) rankNormal(y);
+        // An intercept makes a shift harmless. Remove a large common offset before
+        // forming inner products, then clear residual roundoff in the fitted space.
+        shift(y);
+        double original = norm(y);
+        project(y, basis);
+        project(y, basis);
+        double sy = norm(y) / Math.sqrt(df);
+        if (!(sy > 1e-12 * original / Math.sqrt(df)) || !Double.isFinite(sy))
+            throw new IOException("No stable residual phenotype variation after adjustment");
+        for (int i = 0; i < n; i++) y[i] /= sy;
+        manifest.put("residual_df", df);
+        manifest.put("phenotype_scale", sy);
+
+        // LOCO is on the scale of the standardized residual phenotype. Subtract once,
+        // without fitting a coefficient or projecting this residual on the design again.
+        var scales = new LinkedHashMap<String,Double>();
+        byte[] packed = new byte[(int)((bed.sampleKeys().size() + 3L) / 4)];
+        double[] g = new double[n];
+        long tested = 0, total = 0, imputed = 0;
+        try (var bytes = new BufferedInputStream(Files.newInputStream(bed.files().get(0)));
+             var variants = Files.newBufferedReader(bed.files().get(1));
+             var result = VariantScoreAnalysis.output(dir, "results.tsv", "CHROM", "GENPOS", "ID", "ALLELE0",
+                     "ALLELE1", "A1FREQ", "N", "TEST", "BETA", "SE", "CHISQ", "LOG10P");
+             var excluded = VariantScoreAnalysis.output(dir, "excluded.tsv", "CHROM", "GENPOS", "ID",
+                     "N_OBSERVED", "MAC", "REASON")) {
+            bytes.skipNBytes(3); // magic and length already checked by RegenieInputs
+            for (String row; (row = variants.readLine()) != null;) {
+                total++;
+                String[] v = row.strip().split("\\s+");
+                int chr = Integer.parseInt(v[0]);
+                if (chr < 1 || chr > 22 || !v[0].equals(Integer.toString(chr)) || Integer.parseInt(v[3]) < 1
+                        || v[4].equals(v[5]) || unknown(v[4]) || unknown(v[5]))
+                    throw new IOException("Require numeric autosome 1-22, positive position and distinct alleles at BIM row " + total);
+                double[] residual = data.predictions().get(chr);
+                if (residual == null) throw new IOException("Missing LOCO chromosome " + chr);
+                Double sr = scales.get(v[0]);
+                if (sr == null) {
+                    for (int i = 0; i < n; i++) residual[i] = y[i] - residual[i];
+                    sr = norm(residual) / Math.sqrt(df);
+                    if (!(sr > 0) || !Double.isFinite(sr)) throw new IOException("Invalid LOCO residual scale on " + chr);
+                    scales.put(v[0], sr);
+                }
+                if (bytes.readNBytes(packed, 0, packed.length) != packed.length)
+                    throw new IOException("Truncated BED at variant " + v[1]);
+                int observed = 0;
+                long ac = 0;
+                for (int i = 0; i < n; i++) {
+                    int j = data.indices()[i];
+                    int bits = (packed[j / 4] >>> (2 * (j % 4))) & 3;
+                    if (bits == 1) { g[i] = Double.NaN; continue; }
+                    int a1 = bits == 0 ? 2 : bits == 2 ? 1 : 0;
+                    int count = first ? 2 - a1 : a1;
+                    g[i] = count;
+                    ac += count;
+                    observed++;
+                }
+                long mac = Math.min(ac, 2L * observed - ac);
+                if (mac == 0 || mac < minMac) {
+                    excluded.printRecord(chr, v[3], v[1], observed, mac,
+                            observed == 0 ? "NO_CALLS" : mac == 0 ? "MONOMORPHIC" : "LOW_MAC");
+                    continue;
+                }
+                double mean = (double)ac / observed;
+                if (observed < n)
+                    for (int i = 0; i < n; i++) if (Double.isNaN(g[i])) g[i] = mean;
+                project(g, basis);
+                double length = norm(g);
+                if (length <= 1e-10 * Math.sqrt(n)) {
+                    excluded.printRecord(chr, v[3], v[1], observed, mac, "NO_RESIDUAL_VARIANCE");
+                    continue;
+                }
+                double z = dot(g, residual) / (length * sr);
+                double se = sy * sr / length;
+                double beta = z * se;
+                double logP = -(Math.log(2) + Normal.cumulative(-Math.abs(z), 0, 1, true, true)) / Math.log(10);
+                if (!Double.isFinite(z*z) || !Double.isFinite(beta) || !Double.isFinite(logP)
+                        || !Double.isFinite(se) || !(se > 0))
+                    throw new IOException("Invalid score for " + v[1]);
+                result.printRecord(chr, v[3], v[1], v[first ? 4 : 5], v[first ? 5 : 4], mean / 2,
+                        observed, "ADD", beta, se, z*z, Math.max(0, logP));
+                imputed += n - observed;
+                tested++;
+            }
+            if (bytes.read() != -1 || total != bed.variants()) throw new IOException("Inconsistent BED/BIM lengths");
+        }
+        if (tested == 0) throw new IOException("No testable variants. Check MAC, genotype calls and covariates");
+        if (total != tested) warnings.add("EXCLUDED " + (total - tested) + " VARIANTS. Review excluded.tsv and verify MAC and covariates.");
+        if (imputed > 0) warnings.add("MISSING GENOTYPES. Mean-imputed " + imputed
+                + " calls across tested variants. Verify call-rate QC before interpretation.");
+        manifest.put("loco_scales", scales);
+        manifest.put("tested", tested);
+        manifest.put("excluded", total - tested);
+        manifest.put("mean_imputed_calls", imputed);
+    }
+
+    private static boolean unknown(String allele) {
+        return allele.equals(".") || allele.equals("0") || allele.contains(",");
+    }
+
+    /** Modified Gram-Schmidt with a second pass. Never silently discard a fitted column. */
+    private static List<double[]> basis(List<double[]> columns, int n) throws IOException {
+        if (n <= columns.size() + 2) throw new IOException("Need at least two residual degrees of freedom");
+        var q = new ArrayList<double[]>();
+        double[] intercept = new double[n];
+        Arrays.fill(intercept, 1 / Math.sqrt(n));
+        q.add(intercept);
+        for (double[] c : columns) {
+            shift(c);
+            double before = norm(c);
+            project(c, q);
+            project(c, q);
+            double length = norm(c);
+            if (!(length > 1e-10 * before) || !Double.isFinite(length))
+                throw new IOException("Constant or dependent covariate. Supply a full-rank design matching step 1");
+            for (int i = 0; i < n; i++) c[i] /= length;
+            q.add(c);
+        }
+        return q;
+    }
+
+    private static void shift(double[] values) {
+        double origin = values[0];
+        for (int i = 0; i < values.length; i++) values[i] -= origin;
+    }
+
+    private static double dot(double[] a, double[] b) {
+        double sum = 0;
+        for (int i = 0; i < a.length; i++) sum += a[i] * b[i];
+        return sum;
+    }
+
+    private static double norm(double[] v) { return Math.sqrt(dot(v, v)); }
+
+    private static void project(double[] v, List<double[]> basis) {
+        for (double[] q : basis) {
+            double coeff = dot(q, v);
+            for (int i = 0; i < v.length; i++) v[i] -= coeff * q[i];
+        }
+    }
+
+    private static void rankNormal(double[] y) {
+        Integer[] order = new Integer[y.length];
+        for (int i = 0; i < y.length; i++) order[i] = i;
+        Arrays.sort(order, Comparator.comparingDouble(i -> y[i]));
+        for (int first = 0, end; first < y.length; first = end) {
+            end = first + 1;
+            while (end < y.length && y[order[first]] == y[order[end]]) end++;
+            double rank = first + (end - first + 1) / 2.0;
+            double score = Normal.quantile((rank - 0.375) / (y.length + 0.25), 0, 1, true, false);
+            for (int i = first; i < end; i++) y[order[i]] = score;
+        }
+    }
+}
