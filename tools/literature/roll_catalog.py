@@ -131,10 +131,12 @@ def qualify_existing(manifest, tools):
         key = item["tool_id"]
         require(key in tools, "Unrecognized previous tool " + key)
         original = tools[key]
-        if original["project_status"] == "study-specific-workflow":
+        prior = original["project_status"]
+        scoped = prior in {"study-specific-workflow", "existing-adapter"}
+        if scoped:
             require(isinstance(item.get("scope"), str) and item["scope"].strip(),
-                    "A study workflow qualification needs an explicit operation scope for " + key)
-        require(original["project_status"] in {"missing", "needs-project-review", "study-specific-workflow"}
+                    "Qualification needs an explicit operation scope for " + key)
+        require((scoped or prior in {"missing", "needs-project-review"})
                 and not original["source_publication"], "Invalid or repeated qualification " + key)
         status = item["project_status"]
         require(status in {"native-subset-validated", "upstream-adapter-validated"},

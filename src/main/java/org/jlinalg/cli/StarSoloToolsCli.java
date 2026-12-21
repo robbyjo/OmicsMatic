@@ -11,6 +11,12 @@ import static org.jlinalg.cli.NextflowFiles.*;
 public final class StarSoloToolsCli {
     private StarSoloToolsCli() { }
     static final String HELP="""
+        starsolo-tools emptydrops --raw RAW_DIRECTORY --out NEW_DIRECTORY [--parameters CSV] [--mode full|standalone]
+        Java STARsolo EmptyDrops_CR on unfiltered gene-by-barcode integer counts.
+        Default full includes every nonempty barcode. Standalone mimics the STAR loader omission.
+        Use the ten STAR parameters in order or omit for defaults. Check summary.tsv and WARNINGS.md.
+        See docs/literature/starsolo-emptydrops.md.
+
         starsolo-tools --request REQUEST.json --out NEW_DIRECTORY
         starsolo-tools --verify PRIVATE_BUNDLE --scratch NEW_DIRECTORY
         starsolo-tools --replay PRIVATE_BUNDLE --request REQUEST.json --out NEW_DIRECTORY --scratch NEW_DIRECTORY
@@ -25,6 +31,7 @@ public final class StarSoloToolsCli {
     static final String ACTION="Inspect WARNINGS.md, FAILURE.json, input-audit, native-audit and complete original source logs. Missing/forbidden exact prerequisites: SKIP3, dependent analysis skipped; supply the permitted exact prerequisite separately. Invalid input, source, integrity, numeric or capacity failure: FAIL2, no complete result admitted. Preserve original inputs, source outputs and failed evidence; resolve the named cause and use a NEW output. Never rename identifiers, drop reads, reduce the index, edit golden results or force cell cardinality to obtain a pass. Portable native verification requires the exact producing JAR. Fresh replay requires the complete original bytes and unchanged scientific settings.";
     public static void main(String[] args){int code=run(args,System.out,System.err);if(code!=0)System.exit(code);}
     public static int run(String[] args,PrintStream out,PrintStream err){
+        if(args.length>0 && args[0].equals("emptydrops")) return StarSoloEmptyDrops.run(args,out,err);
         Path root=null;boolean owned=false;Runnable cancellation=()->{if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("STARsolo interrupted; no incomplete result admitted");};
         try {
             if(args.length==1&&args[0].equals("--help")){out.print(HELP);return 0;}var options=options(args);String mode=args[0];

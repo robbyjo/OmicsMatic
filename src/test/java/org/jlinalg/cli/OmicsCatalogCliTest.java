@@ -75,6 +75,20 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
+    @CsvSource({"20261215,false", "20261220,false", "20261221,true"})
+    void emptyDropsQualificationRespectsSnapshot(String snapshot, boolean qualified) throws IOException {
+        run(0,"--snapshot",snapshot,"--id","review-emptydrops");
+        assertEquals(1,totals().get("observations"));
+        assertEquals(1,totals().get("papers"));
+        assertEquals(0,totals().get("skip_labels"));
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains(qualified ? "\tnative-subset-validated\t" : "\texisting-adapter\t"));
+        for (String term : List.of("StarSoloEmptyDrops.java", "EmptyDrops_CR", "\tpublished\t"))
+            assertEquals(qualified,tools.contains(term));
+        assertTrue(read("observations.tsv").contains("R046\treview-emptydrops\t"));
+    }
+
+    @ParameterizedTest
     @CsvSource({"20261215,false", "20261220,true", "20261221,true"})
     void pgeWorkflowRespectsSnapshot(String snapshot, boolean available) throws IOException {
         run(0,"--snapshot",snapshot,"--id","pge-dlpfc-h5ad");

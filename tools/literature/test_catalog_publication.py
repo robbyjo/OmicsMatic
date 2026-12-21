@@ -42,15 +42,17 @@ class PublicationTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.qualify()
 
-    def test_study_workflow_requires_explicit_scope(self):
-        self.tools["ccs"] = dict(project_status="study-specific-workflow", source_publication="")
-        for invalid in (None, "", "  "):
-            with self.assertRaises(ValueError):
-                self.qualify(scope=invalid)
-        self.qualify(scope="Only the named, independently tested table operation.")
-        self.assertEqual(self.tools["ccs"]["source_publication"], "published")
-        with self.assertRaises(ValueError):
-            self.qualify(scope="Already qualified")
+    def test_workflows_and_existing_adapters_require_explicit_scope(self):
+        for prior in ("study-specific-workflow", "existing-adapter"):
+            with self.subTest(prior=prior):
+                self.tools["ccs"] = dict(project_status=prior, source_publication="")
+                for invalid in (None, "", "  "):
+                    with self.assertRaisesRegex(ValueError, "explicit operation scope"):
+                        self.qualify(scope=invalid)
+                self.qualify(scope="Only the named, independently tested table operation.")
+                self.assertEqual(self.tools["ccs"]["source_publication"], "published")
+                with self.assertRaises(ValueError):
+                    self.qualify(scope="Already qualified")
 
     def test_external_annotations_stay_separate(self):
         self.tools["ccs"] = dict(project_status="external-annotation", source_publication="")

@@ -273,6 +273,10 @@ final class OmicsCatalogCli {
                     + "Supply a plain sorted VCF of literal alleles. Keep the output pair together. "
                     + "This covers the R047 array step only. Skip CRAM and the separate 0.2.6 role. P247 used tabix on prepared VCFs. "
                     + "See docs/literature/catalog-20261220/README.md.";
+            case "review-emptydrops" -> "native-subset-validated".equals(t.get("project_status"))
+                    ? "Run starsolo-tools emptydrops --raw RAW_DIRECTORY --out NEW for STARsolo EmptyDrops_CR. "
+                    + "Provide unfiltered count matrices. Check RANK_ONLY warnings and see docs/literature/starsolo-emptydrops.md."
+                    : "Review STARsolo settings and check the adapter for this edition.";
             case "pge-dlpfc-h5ad" -> "native-subset-validated".equals(t.get("project_status"))
                     ? "Run pge-dlpfc with --python for AnnData and log-expression X grouped by Source. "
                     + "Check raw gene alignment and the Scanpy 1.9.3 profile. See docs/literature/pge-dlpfc-h5ad/README.md."

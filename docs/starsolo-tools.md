@@ -1,5 +1,7 @@
 # STARsolo original source and native Java audits
 
+[Call cells from a raw matrix with STARsolo EmptyDrops_CR](literature/starsolo-emptydrops.md) in Java. Use full mode for all nonempty barcodes. Standalone compatibility omits the last nonempty column as the original loader does. Check WARNINGS.md for rank-only results.
+
 **Scoped integration with nine qualified source profiles.** This workflow uses the unmodified
 original STAR 2.7.11b Linux x86_64 static executable. It is distinct from the bulk
 `star-tools` command and from Cell Ranger. Historical paper releases and recipes
