@@ -205,6 +205,7 @@ final class OmicsCatalogCli {
                     + "use p042-somatic-qc --input evidence.tsv --out NEW. Check the reported tumor VAF <= 0.05. "
                     + "Supply the mapping quality and panel frequency. Keep caller evidence separate.";
             case "review-churchill" -> "Skip Churchill execution. Its original study configuration is unavailable. "
+                    + "Use gatk-tools --method genotype-hets to review R006 allele counts. No LOH call is made. "
                     + "Use exome-tmb for the separate R006 burden calculation and clone-tracking screen for supplied SNV evidence.";
             case "mutect2" -> "Use mutect2-tools for original calling and filtering with an eligible GATK installation. "
                     + "For R006 use exome-tmb --input filtered.vcf with --unit record or allele and measured exome size.";
@@ -500,7 +501,10 @@ final class OmicsCatalogCli {
             case "majiq" -> "Use a licensed installation and supply MAJIQ_LICENSE_FILE privately. Skip if unavailable.";
             case "bclconvert" -> "Skip original execution without an eligible licensed runtime and institutional run data.";
             case "louper" -> "Use loupe-tools prepare for RNA counts, cell labels and projections. Skip loupe-tools export unless users supply their own licensed LoupeR 1.1.4 runtime with eligible 10x data. Export validation is pending.";
-            case "scenicplus","gatk","fimo","finemap","impute","chimerax","aracne" ->
+            case "gatk" -> "For R006 use gatk-tools --method genotype-hets for native paired site selection. "
+                    + "Use model-segments for the original GATK fit. See gatk-hets.md. Check licensing and "
+                    + "eligibility for the exact release and skip unavailable runtimes.";
+            case "scenicplus","fimo","finemap","impute","chimerax","aracne" ->
                     "Check the exact release, license and eligibility. Use an authorized private runtime where required. "
                     + "Skip that operation if unavailable.";
             case "cytof_software" ->

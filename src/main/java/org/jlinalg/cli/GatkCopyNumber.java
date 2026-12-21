@@ -16,7 +16,12 @@ final class GatkCopyNumber {
         gatk-tools --method model-segments --ratios DENOISED.tsv [--tumor-counts T.tsv [--normal-counts N.tsv]]
           --gatk OFFICIAL_LOCAL.jar [--gatk-version 4.7.0.0|4.1.9.0 --java JAVA --memory-mb 2048 --timeout 3600] --out NEW
         gatk-tools --method call-copy-ratio-segments --input SAMPLE.cr.seg --out NEW   (native Java)
-          Both methods accept --lower 0.9 --upper 1.1 --outlier-z 2 --calling-z 2.
+          The two commands above accept --lower 0.9 --upper 1.1 --outlier-z 2 --calling-z 2.
+        gatk-tools --method genotype-hets --tumor-counts T.tsv [--normal-counts N.tsv] [--ratios DENOISED.tsv]
+          [--gatk-version 4.7.0.0|4.1.9.0] [--minimum-total-allele-count-case 0]
+          [--minimum-total-allele-count-normal 30] [--genotyping-base-error-rate 0.05]
+          [--genotyping-homozygous-log-ratio-threshold -10] --out NEW   (native Java)
+          Read site-review.tsv and site-summary.tsv. No LOH calls. See docs/literature/gatk-hets.md.
           Use original uncompressed GATK tables with SAM headers. Pair count sites by reference and position.
           Read WARNINGS.md and regions.tsv. A 0 from an undefined baseline is uninformative.
           Allelic imbalance alone does not establish LOH. See docs/literature/gatk-copy-number.md.
@@ -24,19 +29,30 @@ final class GatkCopyNumber {
 
         """;
     static final Map<String,Set<String>> OPTIONS=Map.of(
+            "genotype-hets",GatkHets.OPTIONS,
             "model-segments",Set.of("ratios","tumor-counts","normal-counts","gatk","gatk-version","java","memory-mb","timeout"),
             "call-copy-ratio-segments",Set.of("input"));
     static final Set<String> BOTH=Set.of("method","out","lower","upper","outlier-z","calling-z");
 
     static int run(String method,Map<String,String> o,PrintStream out,PrintStream err) {
         return VariantScoreAnalysis.execute("gatk-tools",method,o,out,err,(dir,m,w)->{
+            Map<String,Pin> files=new LinkedHashMap<>();
+            if (method.equals("genotype-hets")) {
+                for (String k:o.keySet()) if (!GatkHets.OPTIONS.contains(k))
+                    throw new IOException("--"+k+" does not apply to "+method);
+                Path tumor=pin(o,"tumor-counts",files);
+                Path normal=o.containsKey("normal-counts") ? pin(o,"normal-counts",files) : null;
+                Path ratios=o.containsKey("ratios") ? pin(o,"ratios",files) : null;
+                GatkHets.select(o,dir,tumor,normal,ratios,m,w,false);
+                checkInputs(files,m);
+                return;
+            }
             for (String k:o.keySet()) if (!BOTH.contains(k) && !OPTIONS.get(method).contains(k))
                 throw new IOException("--"+k+" does not apply to "+method);
             double lower=number(o,"lower",.9), upper=number(o,"upper",1.1);
             double outlier=number(o,"outlier-z",2), calling=number(o,"calling-z",2);
             if (!(0<=lower && lower<upper && outlier>0 && calling>0))
                 throw new IOException("Require 0 <= lower < upper and positive Z thresholds");
-            Map<String,Pin> files=new LinkedHashMap<>();
             Path segments, model=null;
             GatkCopyTable.Summary input=null;
             if (method.equals("model-segments")) {
@@ -49,6 +65,7 @@ final class GatkCopyNumber {
                 if (normal==null) w.add(tumor==null ? "Copy ratios only. No allele-fraction evidence was supplied."
                         : "No matched normal. Tumor-only genotyping can miss constitutional heterozygous sites.");
                 model(o,dir,files,m,ratios,tumor,normal);
+                if (tumor!=null) GatkHets.select(o,dir,tumor,normal,ratios,m,w,true);
                 segments=dir.resolve("sample.cr.seg");
                 model=dir.resolve("sample.modelFinal.seg");
                 if (!Files.isRegularFile(segments) || !Files.isRegularFile(model))
@@ -65,12 +82,16 @@ final class GatkCopyNumber {
             m.put("upper",upper);
             m.put("outlier_z",outlier);
             m.put("calling_z",calling);
-            for (var e:files.entrySet()) {
-                e.getValue().check();
-                m.put(e.getKey()+"_sha256",e.getValue().sha256());
-            }
+            checkInputs(files,m);
             write(dir,data,metadata,result,m,w);
         });
+    }
+
+    private static void checkInputs(Map<String,Pin> files,Map<String,Object> m) throws IOException {
+        for (var e:files.entrySet()) {
+            e.getValue().check();
+            m.put(e.getKey()+"_sha256",e.getValue().sha256());
+        }
     }
 
     private static Path pin(Map<String,String> o,String key,Map<String,Pin> files) throws IOException {

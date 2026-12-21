@@ -1,5 +1,7 @@
 # GATK copy ratios in human exomes
 
+[Review tumor and normal allele counts](gatk-hets.md) with native GATK site selection. Fitted runs also check the original site exports. Review depth and sample pairing before interpreting allele balance.
+
 **Start with `WARNINGS.md` and `statistics.tsv`.** A zero call can mean the caller had too little information to estimate its baseline. Check `call_status` before summarizing any gains, losses or neutral regions.
 
 | Status | What to do |

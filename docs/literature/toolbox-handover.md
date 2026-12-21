@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Review tumor and normal allele counts](gatk-hets.md) with native GATK site selection. Fitted runs also check the original site exports. Review depth and sample pairing before interpreting allele balance.
+
 [Select multi-ancestry GWAS leads](ukb-novelty.md) and search for prior associations by trait and descendant terms. Check reference coverage before interpreting unmatched leads.
 
 [Assign R047 rare-variant carriers](ukb-carriers.md) for 31 coding and untranslated-region models. Generate ancestry-specific counts or adjusted effects for pooling. Verify the Table S22 caution list separately.
