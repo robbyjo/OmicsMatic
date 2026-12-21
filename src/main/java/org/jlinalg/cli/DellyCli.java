@@ -17,8 +17,8 @@ final class DellyCli {
                 or --panel-samples FILE (one joint-genotyped normal sample per line).
                 Tests tumor reads >=2, matched normal reads <=1, INFO/MAPQ >=15, panel AF <=0.05.
                 The paper does not specify how split and paired read support were combined.
-            Native commands write calls.vcf, evidence.tsv and summary.tsv. Input accepts VCF, VCF.gz or BCF2.2.
-            """ + DellyOriginal.HELP;
+            The two native filters write calls.vcf, evidence.tsv and summary.tsv. Input accepts VCF, VCF.gz or BCF2.2.
+            """ + DellyTiles.HELP + DellyOriginal.HELP;
 
     private DellyCli() {}
 
@@ -29,6 +29,7 @@ final class DellyCli {
         }
         String op = args[0];
         String[] rest = Arrays.copyOfRange(args,1,args.length);
+        if (op.equals("p042-tiles")) return DellyTiles.run(rest,out,err);
         if (Set.of("original-call","original-genotype","original-filter","original-merge").contains(op))
             return DellyOriginal.run(op,rest,out,err);
         try {

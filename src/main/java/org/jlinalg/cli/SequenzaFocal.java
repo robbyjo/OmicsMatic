@@ -18,6 +18,8 @@ final class SequenzaFocal {
             248956422,242193529,198295559,190214555,181538259,170805979,159345973,145138636,
             138394717,133797422,135086622,133275309,114364328,107043718,101991189,90338345,
             83257441,80373285,58617616,64444167,46709983,50818468,156040895,57227415};
+    static int hg38Length(int chromosome) { return LENGTH[chromosome]; }
+
     private static final List<String> FIELDS=List.of("tumor_id","segment","narrowest_width",
             "narrowest_majCN","narrowest_minCN","highest_width","highest_majCN","highest_minCN","n_segments");
 

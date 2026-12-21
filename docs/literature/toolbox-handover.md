@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Map paired structural variants in Java](delly/PAIRED-TILES.md). Check directional recurrence, distinct tumors and exclusions at exact region ends. Unreported cells remain unknown.
+
 [Transform RNA counts and adjust expression with native voom](voom-native.md). Export log CPM, precision weights and feature-specific weighted residuals. Review which covariates to keep.
 
 [Run quantitative fastGWA](fastgwa-quantitative.md). Select mixed or linear regression and check the fitted model, allele frequencies and omitted variants. A mixed-model request fails if GCTA silently switches to linear regression.
