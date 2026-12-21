@@ -1,6 +1,6 @@
 # Omics toolbox handover, 21 December 2026
 
-[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 905 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
+[Search the current 250 papers](catalog-20261221/README.md) or open the [tool uses](catalog-20261221/tool-uses.tsv) and [implementation status](catalog-20261221/implementation-status.tsv). The current sample has 4,337 uses and 1,036 labels. Of these, 906 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
 
 [Run RapidoPGS-single for R048](rapidopgs.md) to fit quantitative and case-control weights. Check LD block coverage before scoring. Only 15 of 100,000 example variants matched the bundled hg38 map.
 
@@ -18,7 +18,9 @@
 
 [Use qqman](qqman.md) for GWAS Manhattan and Q–Q plots. Check the R049 example against the complete arachidonic acid scan, Table 3 and Table S5.
 
-**Pending work.** Filter with `--status missing` for 12 labels or `--status needs-project-review` for 14 more. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. Prioritize the R051 GENESIS effect-size model. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
+[Fit GENESIS M2](genesism2.md) for GWAS effect sizes, polygenicity and SNP heritability. For R051, replace the assumed height totals with the actual regional sample counts before claiming replication.
+
+**Pending work.** Filter with `--status missing` for 11 labels or `--status needs-project-review` for 14 more. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. Prioritize the R051 LineModels comparison across 34 traits. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
 
 ## Earlier work through 20 December
 

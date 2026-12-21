@@ -432,8 +432,8 @@ final class OmicsCatalogCli {
                     + "See docs/literature/scoretrend.md.";
             case "review-metafor" -> "For R050 use score-trend gls with joint sampling covariance. "
                     + "Check the study design before using an independent-effect fit elsewhere.";
-            case "genesis-zhang" -> "Skip the Zhang effect-size mixture. The relatedness tools named GENESIS "
-                    + "implement a different analysis. Check R051 before choosing software.";
+            case "genesis-zhang" -> "Run genesis-m2 fit for the two-component effect-size mixture. For R051 "
+                    + "use genesis-m2 r051 with regional sample counts. See docs/literature/genesism2.md for sensitivity runs.";
             case "shaprs" -> "Use shaprs blend for two GWAS tables or shaprs ibd for R048 panel selection and refitting. "
                     + "Review audit.tsv and supply the study overlap. Use shaprs ld only for independent studies. "
                     + "See docs/literature/shaprs.md. Individual scores require a downstream method.";
