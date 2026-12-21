@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Compare GWAS estimates and PRS performance](../ldsc-concordance.md) for R037, R038 and R051. Check the exact trait IDs, the measurement scales and the eight FinnGen ratio discrepancies.
+
 [Test and screen LDSC estimates](../ldsc-inference.md) for P131, P140, R040 and P203. Check family completeness, dependence, reported precision and the availability of independent replicates.
 
 [Calibrate GWAS by cohort with LDSC](../ldsc-calibration.md). Fit or supply each intercept, choose how to handle values below one and check the applied effect scale before pooling.
