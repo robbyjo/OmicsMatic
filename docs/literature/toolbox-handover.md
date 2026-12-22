@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Count recurrent genes by patient](aml-recurrence.md) and audit R006 Tables 1 and 3. Confirm the FLT3 denominator and the two frequency-only participants.
+
 [Calculate MATH scores](math-score.md) from selected human tumour allele fractions or group supplied scores. Check the conflicting P042 group sizes before interpretation.
 
 [Review Flagger reliability across human assembly intervals](flagger/REGIONS.md) and reconcile published row totals with unique physical coverage.

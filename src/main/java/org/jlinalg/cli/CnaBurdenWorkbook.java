@@ -16,14 +16,14 @@ import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
-/** Strict, value-only import of the two CNA tables in the R006 supplement. */
+/** Strict, value-only import of recurrence, panel and CNA tables in the R006 supplement. */
 final class CnaBurdenWorkbook {
     private CnaBurdenWorkbook() {}
     private static final String REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
     private static final int MAX_XML = 4 * 1024 * 1024;
 
     static List<List<String>> read(Path path, int table) throws IOException {
-        if (table != 5 && table != 6) throw new IOException("Choose R006 supplementary table 5 or 6");
+        if (table != 1 && table != 3 && table != 5 && table != 6) throw new IOException("Choose R006 supplementary table 1, 3, 5 or 6");
         try (var zip = new ZipFile(path.toFile())) {
             if (zip.stream().map(e -> e.getName()).distinct().count() != zip.size())
                 throw new IOException("Duplicate workbook parts");
@@ -34,7 +34,7 @@ final class CnaBurdenWorkbook {
             factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
             var parser = factory.newDocumentBuilder();
             parser.setErrorHandler(new DefaultHandler());
-            String name = "supp table " + table;
+            String name = table == 1 ? "Supp table 1" : "supp table " + table;
             String id = null;
             for (Element sheet : children(one(xml(zip, parser, "xl/workbook.xml"), "sheets"), "sheet")) {
                 if (!name.equals(sheet.getAttribute("name"))) continue;
@@ -131,9 +131,12 @@ final class CnaBurdenWorkbook {
     }
 
     private static List<List<String>> rows(Element data, int table, List<String> strings) throws IOException {
-        List<String> header = table == 5
-                ? List.of("Sample ID", "2022 ELN genetic-risk group", "Number of CNAs")
-                : List.of("Sample ID", "NGS CNA", "CNA number by NGS");
+        List<String> header = switch (table) {
+            case 1 -> List.of("Recurrently mutated genes", "Black patients (n=100)", "White patients (n=323)");
+            case 3 -> List.of("Gene");
+            case 5 -> List.of("Sample ID", "2022 ELN genetic-risk group", "Number of CNAs");
+            default -> List.of("Sample ID", "NGS CNA", "CNA number by NGS");
+        };
         String note = table == 5 ? "Abbreviation: CNA, copy number abnormality."
                 : "Abbreviations: chr, chromosome; CNA, copy number abnormality, CN-LOH, copy neutral loss of heterozygosity; NGS, next-generation sequencing.";
         var samples = new HashSet<String>();
@@ -157,14 +160,17 @@ final class CnaBurdenWorkbook {
                     throw new IOException("Unexpected title in R006 table " + table);
             } else if (number == 2) {
                 if (!fields.equals(header)) throw new IOException("Unexpected headers in R006 table " + table);
-            } else if (number == rows.size() && fields.equals(List.of(note))) {
+            } else if (table == 1 && number == rows.size() && fields.size() == 1
+                    && fields.get(0).startsWith("a Variant allele fraction cut-off")) {
+                break;
+            } else if (table >= 5 && number == rows.size() && fields.equals(List.of(note))) {
                 // The original workbook ends each table with a single abbreviation cell.
                 break;
             } else {
-                if (fields.size() != 3 || fields.stream().anyMatch(s -> s.isBlank() || !s.equals(s.strip())
-                        || s.chars().anyMatch(Character::isISOControl)) || !fields.get(2).matches("[0-9]+"))
+                if (fields.size() != header.size() || fields.stream().anyMatch(s -> s.isBlank() || !s.equals(s.strip())
+                        || s.chars().anyMatch(Character::isISOControl)) || (table >= 5 && !fields.get(2).matches("[0-9]+")))
                     throw new IOException("Invalid or incomplete fields in R006 table " + table + " row " + number);
-                if (!samples.add(fields.get(0))) throw new IOException("Duplicate sample in R006 table " + table);
+                if (!samples.add(fields.get(0))) throw new IOException("Duplicate identifier in R006 table " + table);
                 result.add(List.copyOf(fields));
             }
         }

@@ -1,5 +1,9 @@
 # Tracking supplied human clone estimates
 
+[Count recurrent genes by patient](aml-recurrence.md) and audit R006 Tables 1 and 3. Confirm the FLT3 denominator and the two frequency-only participants.
+
+In [R006](https://pmc.ncbi.nlm.nih.gov/articles/PMC11549055/), Churchill handled reference alignment, duplicate removal, germline and somatic small-variant calling, copy number, loss of heterozygosity and clonal predictions. The recurrence analysis uses separate post-call criteria. Its inputs require prior review. The original Churchill deployment and study-specific filters remain unverified.
+
 [R006](https://pmc.ncbi.nlm.nih.gov/articles/PMC11549055/) describes paired diagnosis and relapse observations for 18 people and single-cell profiles for three. Its [supplementary methods, PDF pages 9–12](https://pmc-oa-opendata.s3.amazonaws.com/PMC11549055.1/41588_2024_1929_MOESM1_ESM.pdf#page=9) describe custom SuperFreq processing and downstream review of Tapestri calls. The [linked scripts](https://www.synapse.org/Synapse:syn53222724) cover other analyses. The authors' exact SuperFreq adjustments and patient-level inputs were unavailable for this replay.
 
 For targeted MiSeq data use the [human cancer panel aligner](isis.md). Check the original manifest and inspect unresolved pairs before downstream analysis. Keep R006 hg38 targeted sequencing separate from the hg19 single-cell study.
