@@ -43,10 +43,14 @@ final class LogistfCli {
                 || Arrays.asList(args).contains("-h")) {
             out.print(HELP);
             out.print(LogistfSelection.HELP);
+            out.print(CopyNumberModels.HELP);
             out.print(LogistfOriginal.HELP);
             return 0;
         }
         try {
+            if (args[0].equals("cnv") || args[0].equals("cnv-summary")) {
+                return CopyNumberModels.run(args[0], Arrays.copyOfRange(args, 1, args.length), out, err);
+            }
             if (args[0].equals("select")) {
                 return LogistfSelection.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             }
@@ -195,7 +199,7 @@ final class LogistfCli {
         manifest.put("test_method", "Same-design penalized likelihood ratio, chi-square with one degree of freedom");
     }
 
-    private static FirthLogistic.Test test(Design data, double nullValue) {
+    static FirthLogistic.Test test(Design data, double nullValue) {
         var result = FirthLogistic.test(data.y(), data.x(), data.offset(), data.tested(), nullValue,
                 FirthLogistic.Options.defaults());
         if (!result.converged()) {
@@ -206,7 +210,7 @@ final class LogistfCli {
         return result;
     }
 
-    private static double endpoint(Design data, FirthLogistic.Test result, double cutoff, int direction) {
+    static double endpoint(Design data, FirthLogistic.Test result, double cutoff, int direction) {
         double estimate = result.beta();
         double step = direction * result.standardError();
         // Search in standard-error units so scaling a design column does not alter root precision.

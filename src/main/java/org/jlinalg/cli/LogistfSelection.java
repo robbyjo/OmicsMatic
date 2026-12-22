@@ -157,7 +157,7 @@ final class LogistfSelection {
         return p;
     }
 
-    private record Model(double[] beta, double[] se) {
+    record Model(double[] beta, double[] se) {
         double statistic(int j, boolean binary, int n) {
             double t = beta[j] / se[j];
             // Dropping one OLS column increases RSS by t^2 times the unrestricted residual variance.
@@ -187,7 +187,7 @@ final class LogistfSelection {
         return new Model(fit.coefficients(), se);
     }
 
-    private static Model linear(double[] y, double[][] x) {
+    static Model linear(double[] y, double[][] x) {
         int p = x[0].length;
         double[] scale = new double[p];
         for (double[] row : x) {
