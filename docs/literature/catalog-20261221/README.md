@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Compare polygenic score models](../prs-comparison.md) on matched traits. Reproduce the six-model Taiwan Precision Medicine Initiative comparison from Tables S9–S14.
+
 [Build a weighted nearest neighbor graph](../seurat-groups/wnn.md) from paired cell embeddings. Choose the components for P032, P082 or P187 and check which search produced the ranks.
 
 [Compare GWAS estimates and PRS performance](../ldsc-concordance.md) for R037, R038 and R051. Check the exact trait IDs, the measurement scales and the eight FinnGen ratio discrepancies.

@@ -1,5 +1,7 @@
 # Validate fixed polygenic scores in independent cohorts
 
+If you already have validation estimates for multiple traits, [compare models on matched traits](prs-comparison.md). The worked analysis uses Tables S9–S14 of R037.
+
 [The R037 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12675292/) assessed discrimination in external cohorts, including an All of Us analysis. This local Java command compares binary outcomes with fixed predictions on authorized data. It also checks published summary estimates. The command does not access the All of Us Researcher Workbench, retrieve records, assign ancestry, calculate scores from genotypes or fit a new model. The original controlled participant analysis remains unverified.
 
 **Choose the case threshold explicitly.** Extended Data Fig. 7 says more than 30 cases. The [authors' plotting script](https://github.com/TPMI-Taiwan/tpmi/blob/4095899922ba9a49e1bf6727b55b6558a6ebac51/figures/plot_fig7_figS3_prs_external_validation.R) uses more than 40. Select `--case-rule caption` for at least 31, `plot` for at least 41 or `all` for at least one. Each estimate also requires a control. These are analytical filters. Follow the applicable rules for access and disclosure before sharing any output, including small counts and exclusions.
