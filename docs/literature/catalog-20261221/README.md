@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Check LIANA+ signal noise](../causal-fit.md) in R046. Rerun older fits to verify every seed. Supply your own eligible Gurobi license or explicitly choose the independent SciPy analysis.
+
 [Compute sample NRD from bcftools reports](../sevenbridges-nrd.md) for R047. Review informative SNP counts before accepting identity. Hosted execution remains pending.
 
 [Count recurrent genes by patient](../aml-recurrence.md) and audit R006 Tables 1 and 3. Confirm the FLT3 denominator and the two frequency-only participants.

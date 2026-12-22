@@ -21,6 +21,7 @@ final class CausalFitCli {
             causal-fit run --network PKN.tsv --inputs IN.tsv --outputs OUT.tsv --weights W.tsv
               --solver scipy|gurobi --python PYTHON_EXE --out NEW [--timeout 3600]
               PKN: source, mor (+1/-1), target. Inputs and outputs: node, score.
+              Check signal-checks.tsv for the replayed edge perturbation and selected signal count.
               Weights: node, weight (0..1). Supply tab-separated files with headers.
               Fits all 100 seeds with LIANA+ and CORNETO. See docs/literature/causal-fit.md.
               scipy uses HiGHS. gurobi requires your own licensed installation and
@@ -147,12 +148,13 @@ final class CausalFitCli {
             default -> throw new IOException("Fit failed. Check network, runtime, memory and selected solver");
         }
         for (Pin pin : pins) pin.check();
-        verify(scratch, solver);
-        for (String f : List.of("fits.tsv","objectives.tsv","runtime.tsv"))
+        verify(scratch, solver, nodes.size(), (long)edges.size() + measured.size() + 4);
+        for (String f : List.of("fits.tsv","objectives.tsv","runtime.tsv","signal-checks.tsv"))
             Files.move(scratch.resolve(f), dir.resolve(f));
         FollowupSupport.removeTree(scratch);
         manifest.put("seeds",100);
         manifest.put("solver_and_objectives_verified",true);
+        manifest.put("signal_noise_replayed",true);
         if (!gurobi) warnings.add("SciPy HiGHS run. The R046 notebook used Gurobi with IntegralityFocus=1. "
                 + "Keep these results separate from licensed runs.");
     }
@@ -189,19 +191,22 @@ final class CausalFitCli {
             throw new IOException("Runtime versions differ from the requested solver profile. Restore the pinned environment");
     }
 
-    static void verify(Path path, String solver) throws IOException {
+    static void verify(Path path, String solver, int maxNodes, long maxEdges) throws IOException {
         if (!Set.of("scipy","gurobi").contains(solver)) throw new IOException("Specify scipy or gurobi");
         String requested = solver.toUpperCase(Locale.ROOT);
         int count = 0;
+        double[] noise = new double[100], flow = new double[100];
         try (var in = open(path.resolve("objectives.tsv"),"seed","status","solver","total","loss","edge","node","noise")) {
             for (var row : in) {
-                if (!field(row,"seed").equals(Integer.toString(count)) || !field(row,"status").equals("optimal"))
+                if (count >= noise.length || !field(row,"seed").equals(Integer.toString(count)) || !field(row,"status").equals("optimal"))
                     throw new IOException("Incomplete optimal fits. Check seed order and solver status");
                 if (!requested.equals(field(row,"solver")))
                     throw new IOException("Unexpected solver at seed " + count + ". Check the selected solver");
                 double total = number(field(row,"total"),"total");
-                double calculated = number(field(row,"loss"),"loss") + 0.2 * number(field(row,"edge"),"edge")
-                        + number(field(row,"node"),"node") + number(field(row,"noise"),"noise");
+                flow[count] = number(field(row,"edge"),"edge");
+                noise[count] = number(field(row,"noise"),"noise");
+                double calculated = number(field(row,"loss"),"loss") + 0.2 * flow[count]
+                        + number(field(row,"node"),"node") + noise[count];
                 double tolerance = 1e-10 + 1e-12 * Math.max(Math.abs(total),Math.abs(calculated));
                 if (!Double.isFinite(calculated) || Math.abs(total - calculated) > tolerance)
                     throw new IOException("Inconsistent objective total at seed " + count
@@ -211,25 +216,14 @@ final class CausalFitCli {
         }
         if (count != 100) throw new IOException("Expected 100 objectives");
         verifyRuntime(path, solver);
-        var seen = new BitSet(100);
-        try (var in = open(path.resolve("fits.tsv"),"source","target","source_type","target_type","seed",
-                "edge_type","edge_pred_val","source_pred_val","target_pred_val")) {
-            for (var row : in) {
-                int seed = Integer.parseInt(field(row,"seed"));
-                if (seed < 0 || seed >= 100) throw new IOException("Unexpected seed");
-                seen.set(seed);
-                for (String key : List.of("edge_type","edge_pred_val","source_pred_val","target_pred_val"))
-                    number(field(row,key),key);
-            }
-        }
-        if (seen.cardinality() != 100) throw new IOException("Incomplete fitted edges");
+        CausalSignals.verify(path, noise, flow, maxNodes, maxEdges);
     }
 
     private static final String PY = """
             import sys
             if sys.version_info[:2] != (3, 11):
                 sys.exit(3)
-            import csv, math, platform
+            import csv, gzip, math, platform, struct
             from importlib.metadata import version
             solver = sys.argv[1]
             gu = solver == 'gurobi'
@@ -287,7 +281,10 @@ final class CausalFitCli {
                 return value
             cp.Problem.solve = checked
             options = dict(MIPGap=0, IntegralityFocus=1) if gu else dict(scipy_options={'mip_rel_gap':0.0})
-            with open('objectives.tsv','w',newline='') as f, open('fits.tsv','w',newline='') as fits:
+            unmeasured = len(set(graph.vertices) - x.keys() - y.keys())
+            with (open('objectives.tsv','w',newline='') as f, open('fits.tsv','w',newline='') as fits,
+                  gzip.open('signals.bin.gz','wb',compresslevel=1) as signals):
+                signals.write(struct.pack('>i', unmeasured))
                 writer = csv.writer(f,delimiter='\\t')
                 writer.writerow(['seed','status','solver','total','loss','edge','node','noise'])
                 for seed in range(100):
@@ -302,6 +299,11 @@ final class CausalFitCli {
                     parts = [float(np.asarray(o.value).item()) for o in P.objectives]
                     if len(values) != 1 or len(parts) != 4 or df.empty or not all(map(math.isfinite, parts)):
                         sys.exit(6)
+                    # Retain original augmented order and small residuals only in private scratch.
+                    a = P.symbols['reaction_sends_activation_c0'].value
+                    b = P.symbols['reaction_sends_inhibition_c0'].value
+                    signals.write(struct.pack('>ii', seed, len(a)))
+                    signals.write(np.column_stack((a,b)).astype('>f8').tobytes())
                     writer.writerow([seed,'optimal',solver.upper(),values[0],*parts])
                     df['seed'] = seed
                     df.to_csv(fits, sep='\\t', index=False, header=seed==0)

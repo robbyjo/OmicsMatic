@@ -1,0 +1,47 @@
+{
+  "study": "R046",
+  "doi": "10.1038/s41586-024-07571-1",
+  "scope": "Synthetic eight-link graph only. Direct LIANA+ 1.0.4 with CORNETO 0.9.1a5, SciPy HiGHS, zero relative MIP gap. The private Gurobi analysis remains pending.",
+  "implementation": "causal-fit run",
+  "dependencies": "088f88509300164d2d14e2dd6e0034f5913a2dd582ba5a711ee92503b82e6d72",
+  "source_files": {
+    "liana/method/fun/_causalnet.py": {
+      "url": "https://raw.githubusercontent.com/scverse/liana/1543d165a7d6b682f8b2b2557216089a75450c98/liana/method/fun/_causalnet.py",
+      "sha256": "156ae8ba004087607ee58bb38ca2a45756e148a0ceb78317c9830709f15470bc",
+      "upstream_sha256": "156ae8ba004087607ee58bb38ca2a45756e148a0ceb78317c9830709f15470bc"
+    },
+    "corneto/methods/carnival.py": {
+      "url": "https://raw.githubusercontent.com/saezlab/corneto/816423f166089b8fe2931d15724301a06af4c945/corneto/methods/carnival.py",
+      "sha256": "edfe88e2aa6baf27ad8fadced2db33575838736b134e5047095a541d10bd5a7e",
+      "upstream_sha256": "20f0e3adf83ab4802731102851679ba298f88d624dc910195b05ca11a675fdad"
+    },
+    "corneto/methods/signflow.py": {
+      "url": "https://raw.githubusercontent.com/saezlab/corneto/816423f166089b8fe2931d15724301a06af4c945/corneto/methods/signflow.py",
+      "sha256": "36d661c9965fb4b8dd14158504405f0f621208f06664a804f0ca940d4b41228f",
+      "upstream_sha256": "69a0ed4e9bae33bf271a215b2d3be78a884d098e0d700b92452e39502f3652ec"
+    }
+  },
+  "checks": {
+    "replayed_perturbations": 100,
+    "model_edges": 15,
+    "unmeasured_nodes": 4,
+    "selected_per_seed": 9,
+    "flow_counts": [
+      11.0
+    ],
+    "max_signal_error": 2.7755575615628914e-17,
+    "direct_rows": 900,
+    "matched_objective_components": 400,
+    "optimal": 100,
+    "solver_confirmed": "SCIPY",
+    "branches": {
+      "B": 100,
+      "C": 47,
+      "F": 53
+    },
+    "displayed": 6,
+    "missing_license_exit": 3,
+    "gurobi_executed": false,
+    "study_data": false
+  }
+}

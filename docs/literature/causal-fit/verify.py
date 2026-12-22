@@ -92,11 +92,19 @@ def run(a, root):
     sums = read(root/'fit/objectives.tsv')
     reference = json.loads((root/'direct.json').read_text())
     check(len(sums) == len(reference) == 100, 'incomplete seed series')
+    signals = read(root/'fit/signal-checks.tsv')
+    check(len(signals) == 100, 'incomplete edge perturbation checks')
     for i,r in enumerate(sums):
         check(int(r['seed']) == i and r['status'] == 'optimal' and r['solver'] == 'SCIPY', 'nonoptimal fit')
         parts = [float(r[k]) for k in ('loss','edge','node','noise')]
         check(parts == reference[i], 'objective differs')
         loss, edge, node, noise = parts
+        signal = signals[i]
+        check([int(signal[k]) for k in ('seed','unmeasured_nodes','model_edges','exported_signals')]
+              == [i,4,15,9], 'unexpected augmented graph or export size')
+        check(float(signal['flow_indicators']) == edge, 'flow count differs')
+        check(abs(float(signal['replayed_noise']) - noise) < 1e-12 and noise > 0,
+              'Java replay differs from the fourth LIANA+ objective')
         check(abs(float(r['total']) - (loss + .2*edge + node + noise)) < 1e-10, 'weighted objective')
     jar(['corneto','graph','--input','fit/fits.tsv','--profile','seeds'], 'graph')
     shown = read(root/'graph/network.tsv')
@@ -110,6 +118,9 @@ def run(a, root):
                   verifier_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   prepared_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
                                    for p in (root/'prior').glob('*.tsv')},
+                  replayed_perturbations=len(signals), model_edges=15, unmeasured_nodes=4,
+                  selected_per_seed=9, flow_counts=sorted({float(r['edge']) for r in sums}),
+                  max_signal_error=max(abs(float(r['replayed_noise']) - ref[3]) for r,ref in zip(signals,reference)),
                   direct_rows=len(direct), matched_objective_components=400, optimal=len(sums), solver_confirmed='SCIPY',
                   runtime=read(root/'fit/runtime.tsv'), branches=counts, displayed=len(shown),
                   missing_license_exit=3, gurobi_executed=False, study_data=False)
