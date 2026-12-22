@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Compare metabolic and GWAS credible sets](metabolic-clpp.md) with Open Targets 25.09. Review the GP6 discrepancy before using the lactate results.
+
 [Compare SuSiE credible sets](susie-resolution.md) by lead frequency, member count, genomic span and PIP quantiles. Reproduce R038 Extended Data Figure 6 and check missing loci.
 
 [Compare polygenic score models](prs-comparison.md) on matched traits. Reproduce the six-model Taiwan Precision Medicine Initiative comparison from Tables S9–S14.

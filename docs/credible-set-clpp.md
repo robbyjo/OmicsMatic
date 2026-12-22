@@ -1,5 +1,7 @@
 # Credible-set colocalization using supplied posterior probabilities
 
+For the R042 lactate analysis use [coloc-clpp metabolic](literature/metabolic-clpp.md). It reads the original Parquet files and tests CLPP > 0.04. The FinnGen and xQTL operation below keeps its own cutoff.
+
 `coloc-clpp` implements the FinnGen/xQTL calculation in P181. For each credible-set pair, it matches GRCh38 chromosome, one-based position, reference allele and alternate allele. It multiplies the two posterior probabilities for each shared variant and adds those products. The paper calls pairs with **CLPP > 0.01** significant. The native command uses decimal arithmetic so a product such as 0.1 × 0.1 lands exactly on the boundary. [P181 methods](https://doi.org/10.1016/j.ajhg.2026.06.005) · [Authors’ scoring function](https://github.com/daniel-munro/laddr-cluster/blob/262444ecbeeddef1cf4a43ebbfe9727e720a9be9/finngen_coloc/scripts/compute_finngen_coloc.py)
 
 ```sh

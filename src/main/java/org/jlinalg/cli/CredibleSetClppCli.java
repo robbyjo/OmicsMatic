@@ -32,8 +32,11 @@ final class CredibleSetClppCli {
             """;
 
     static int run(String[] args, PrintStream output, PrintStream error) {
+        if (args.length>0 && args[0].equals("metabolic"))
+            return MetabolicClpp.run(java.util.Arrays.copyOfRange(args,1,args.length),output,error);
         if (args.length == 1 && args[0].equals("--help")) {
             output.print(HELP);
+            output.print(MetabolicClpp.HELP);
             return 0;
         }
         try {
