@@ -1,5 +1,7 @@
 # Compare paired Mutect2 and Strelka2 calls
 
+[Calculate MATH scores](math-score.md) from selected human tumour allele fractions or group supplied scores. Check the conflicting P042 group sizes before interpretation.
+
 [Analyze copy-number timing and focal amplification](cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
 
 Use this Java command to review two **completed** tumour/normal VCFs for the same pair on the same assembly. It compares alleles and applies the five [P042 study criteria](catalog-20261220/README.md#review-p042-somatic-evidence-per-caller) independently to each caller. For an existing table with your own measurements, continue using `p042-somatic-qc --input`.

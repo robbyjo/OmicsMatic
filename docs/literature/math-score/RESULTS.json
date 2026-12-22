@@ -1,0 +1,102 @@
+{
+  "study": "P042",
+  "doi": "10.1038/s41586-025-09812-3",
+  "scope": "MATH on existing human variant fractions. Separate aggregate audit of the study supplement. No original patient results or CancerVision execution.",
+  "references": {
+    "method": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3570658/",
+    "vignette": "https://bioc.r-universe.dev/MesKit/doc/MesKit.html",
+    "data": {
+      "P042.xlsx": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/41586_2025_9812_MOESM3_ESM.xlsx",
+        "ade8a1ca6d097a05da45531caec534620cbb61b0d26201dfb63337136b1d4888"
+      ],
+      "CRC_HZ.maf": [
+        "https://raw.githubusercontent.com/bioc/MesKit/508bb658848a0853e694e25ca20cdaca722b6d25/inst/extdata/CRC_HZ.maf",
+        "0edf2075b9415490e062ddfe10b371e52748e451bfc509faefb21e7ee4787f8f"
+      ]
+    }
+  },
+  "checks": {
+    "reference": {
+      "input_rows": 38337,
+      "selected_rows": 14279,
+      "sample_series": 114,
+      "scored": 70,
+      "zero_median": 44,
+      "vignette_matches": 8,
+      "numeric_checks": 412,
+      "max_absolute_error": 5e-13
+    },
+    "fisher": {
+      "ST1_stage": {
+        "high": 22,
+        "low": 23,
+        "published": 0.762,
+        "fisher_two_sided": 0.8428812155225256,
+        "matches_to_three_places": false,
+        "Pearson_sensitivity": 0.762328051193144,
+        "expected_below_five": 12,
+        "cells": 14
+      },
+      "ST7_stage": {
+        "high": 23,
+        "low": 22,
+        "published": 0.795,
+        "fisher_two_sided": 0.7953535438937067,
+        "matches_to_three_places": true
+      },
+      "surgery": {
+        "high": 22,
+        "low": 23,
+        "published": 1.0,
+        "fisher_two_sided": 1.0,
+        "matches_to_three_places": true
+      },
+      "recruitment": {
+        "high": 22,
+        "low": 23,
+        "published": 0.135,
+        "fisher_two_sided": 0.13455211832977007,
+        "matches_to_three_places": true
+      },
+      "biopsy": {
+        "high": 22,
+        "low": 23,
+        "published": 0.208,
+        "fisher_two_sided": 0.20781147000659195,
+        "matches_to_three_places": true
+      },
+      "TP53": {
+        "high": 22,
+        "low": 23,
+        "published": 0.749,
+        "fisher_two_sided": 0.7494473486532477,
+        "matches_to_three_places": true
+      },
+      "HRD": {
+        "high": 22,
+        "low": 23,
+        "published": 0.071,
+        "fisher_two_sided": 0.07064597648829073,
+        "matches_to_three_places": true
+      }
+    },
+    "ST12_eligible": 45,
+    "published_high_low": {
+      "Figure5a": [
+        18,
+        27
+      ],
+      "ST1_ST7_headers": [
+        22,
+        23
+      ],
+      "ST7_stage_counts": [
+        23,
+        22
+      ]
+    },
+    "original_cancervision_executed": false,
+    "original_scores_reconstructed": false
+  }
+}
