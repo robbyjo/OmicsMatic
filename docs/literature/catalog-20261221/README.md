@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Compare SuSiE credible sets](../susie-resolution.md) by lead frequency, member count, genomic span and PIP quantiles. Reproduce R038 Extended Data Figure 6 and check missing loci.
+
 [Compare polygenic score models](../prs-comparison.md) on matched traits. Reproduce the six-model Taiwan Precision Medicine Initiative comparison from Tables S9–S14.
 
 [Build a weighted nearest neighbor graph](../seurat-groups/wnn.md) from paired cell embeddings. Choose the components for P032, P082 or P187 and check which search produced the ranks.

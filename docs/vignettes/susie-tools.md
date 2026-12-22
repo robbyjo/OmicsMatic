@@ -1,5 +1,7 @@
 # Run original SuSiE through the main command
 
+For existing sets, [compare fine-mapping resolution across panels](../literature/susie-resolution.md). Keep loci with no returned sets separate from singletons.
+
 **Check signed LD before fine-mapping.** [SuSiE RSS diagnostics](../literature/susie-rss-diagnostics.md) run in Java. Review allele-switch flags separately from residual outliers. The optional one-pass LD update follows the R045 script.
 
 Use **`susie-tools`** to call the qualified original susieR workflows from a
