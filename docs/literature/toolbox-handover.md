@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Compute sample NRD from bcftools reports](sevenbridges-nrd.md) for R047. Review informative SNP counts before accepting identity. Hosted execution remains pending.
+
 [Count recurrent genes by patient](aml-recurrence.md) and audit R006 Tables 1 and 3. Confirm the FLT3 denominator and the two frequency-only participants.
 
 [Calculate MATH scores](math-score.md) from selected human tumour allele fractions or group supplied scores. Check the conflicting P042 group sizes before interpretation.

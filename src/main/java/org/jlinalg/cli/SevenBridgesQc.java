@@ -69,6 +69,12 @@ final class SevenBridgesQc {
         return verdict(fraction(text, "double error").compareTo(MAX_DOUBLE_ERROR) < 0);
     }
 
+    /** Compare the unrounded discordant and informative counts without overflowing a long. */
+    static String identity(long discordant, long informative) {
+        if (informative == 0) return "MISSING";
+        return verdict(BigDecimal.valueOf(discordant).compareTo(MAX_NRD.multiply(BigDecimal.valueOf(informative))) < 0);
+    }
+
     private static String verdict(boolean passed) {
         return passed ? "PASS" : "FAIL";
     }

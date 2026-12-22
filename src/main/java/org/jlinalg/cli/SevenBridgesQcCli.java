@@ -14,6 +14,13 @@ public final class SevenBridgesQcCli {
             "sample\tfreemix\tdouble_error_fraction\tcoverage_15x\tproper_pairs\tmin_length\tnrd";
     private static final String HELP = """
             seven-bridges-qc --input metrics.tsv --out NEW
+            seven-bridges-qc nrd --input reports.tsv --out NEW [--metrics metrics.tsv]
+            The nrd mode combines bcftools 1.9 stats reports for the R047 parse_bcftools_stats task.
+            Give a TSV with columns chromosome and report. Paths are relative to this TSV.
+            Use distinct, complete chromosomes for each sample, in a consistent file order.
+            Read samples.tsv, chromosomes.tsv and concordance.tsv. Zero informative calls yield
+            missing NRD. For main-phase array SNP comparisons only, add --metrics with nrd
+            set to a dash for everyone and supply reports for exactly the PROCEED samples.
             Local R047 Sanger main-phase decisions only. No network access or task submission.
             Supply a UTF-8 TSV with this header and one row per sample
             """ + INPUT + """
@@ -37,6 +44,8 @@ public final class SevenBridgesQcCli {
             return 0;
         }
         try {
+            if ("nrd".equals(args[0]))
+                return SevenBridgesNrd.run(Arrays.copyOfRange(args,1,args.length),out,err);
             var opts=options(args,Set.of("input","out"));
             int[] exit={0};
             var warnings=new ArrayList<String>();
@@ -49,7 +58,7 @@ public final class SevenBridgesQcCli {
                     if (path==null || path.isBlank() || !Files.isRegularFile(Path.of(path)) || !Files.isReadable(Path.of(path)))
                         throw new NoSuchFileException("Restore a readable metrics TSV and supply --input");
                     Path input=Path.of(path);
-                    long total=analyze(input,dir,warnings);
+                    long total=analyze(input,dir,warnings,null);
                     if (!(manifest.get("input_sha256") instanceof Map<?,?> inputs) || !hash(input).equals(inputs.get("input")))
                         throw new IOException("Input changed during analysis. Supply a stable TSV");
                     manifest.put("samples",total);
@@ -80,7 +89,9 @@ public final class SevenBridgesQcCli {
         }
     }
 
-    private static long analyze(Path input,Path dir,List<String> warnings) throws IOException {
+    static long analyze(Path input,Path dir,List<String> warnings,Map<String,String> snpCalls) throws IOException {
+        // When combining reports, consume exactly the samples eligible for phase 3.
+        var remaining=snpCalls==null?null:new HashMap<>(snpCalls);
         var seen=new HashSet<String>();
         var phase=new HashMap<String,Long>();
         var identity=new HashMap<String,Long>();
@@ -100,11 +111,21 @@ public final class SevenBridgesQcCli {
                 } catch (IOException bad) {
                     throw new IOException("Line "+line+". "+bad.getMessage());
                 }
+                String call=r.identity();
+                if (remaining!=null) {
+                    if (!"-".equals(v[6])) throw new IOException("Line "+line+" must leave nrd as a dash with --metrics");
+                    if ("PROCEED".equals(r.phase2())) {
+                        call=remaining.remove(v[0]);
+                        if (call==null) throw new IOException("Missing SNP report for eligible metrics row "+line);
+                    }
+                }
                 phase.merge(r.phase2(),1L,Long::sum);
-                identity.merge(r.identity(),1L,Long::sum);
-                row(w,new String[]{v[0],r.contamination(),r.coverage(),r.pairs(),r.length(),r.phase2(),r.identity()});
+                identity.merge(call,1L,Long::sum);
+                row(w,new String[]{v[0],r.contamination(),r.coverage(),r.pairs(),r.length(),r.phase2(),call});
             }
         }
+        if (remaining!=null && !remaining.isEmpty())
+            throw new IOException("Unexpected report samples. Supply only PROCEED samples from --metrics");
         long topup=phase.getOrDefault("TOP_UP",0L), hold=phase.getOrDefault("HOLD",0L);
         long fail=phase.getOrDefault("FAIL",0L), proceed=phase.getOrDefault("PROCEED",0L);
         long missing=identity.getOrDefault("MISSING",0L), mismatch=identity.getOrDefault("FAIL",0L);

@@ -1,5 +1,7 @@
 # Seven Bridges RHEO local validation and automation
 
+[Compute sample NRD from bcftools reports](sevenbridges-nrd.md) for R047. Review informative SNP counts before accepting identity. Hosted execution remains pending.
+
 **Skip live use without a RHEO-enabled EU account, an approved deployment and permission to use the data and billing group.** A run can start work immediately and incur charges. There is no draft step for automation runs. Check the platform before retrying any uncertain submission.
 
 The [UK Biobank study](https://doi.org/10.1038/s41586-025-09272-9) describes Seven Bridges and the Python client during Vanguard and adds RHEO automation in the main phase. [Supplementary Note 3](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) does not specify the installed client release, original automation code package, account settings or historical requests. The [local study QC](catalog-20261220/README.md#apply-the-r047-main-phase-sequencing-checks) uses existing measurements independently.

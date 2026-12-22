@@ -1,0 +1,78 @@
+{
+  "paper_id": "R047",
+  "doi": "10.1038/s41586-025-09272-9",
+  "tool": "parse_bcftools_stats",
+  "version": "v0",
+  "provider": "SBG Internal Tools",
+  "source_url": "https://raw.githubusercontent.com/UKBseq500k-methods/sb-ukb-tables/f1a94561243e550e862b991a7500335074245679/Seven_Bridges_UKB_data_processing_supplementary_tables.pdf",
+  "source_location": "Table S2, pages 6 and 7. Supplementary Note 3.",
+  "use_summary": "Summarize chromosome-level genotype concordance reports by sample and variant class. Compute non-reference discordance for sample identity checks.",
+  "command": "seven-bridges-qc nrd",
+  "implementation_path": "src/main/java/org/jlinalg/cli/SevenBridgesNrd.java",
+  "related_catalog_ids": [
+    "bcftools",
+    "seven-bridges",
+    "seven-bridges-rheo"
+  ],
+  "scope": "Independent Java implementation of the documented aggregation. No access to the internal parser, hosted workflow or private UK Biobank genotypes.",
+  "controls": "Public bcftools 1.9 regression fixtures and independent artificial chromosome reports only.",
+  "sources": {
+    "R047.docx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+      "sha256": "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13"
+    },
+    "SevenBridges.pdf": {
+      "url": "https://raw.githubusercontent.com/UKBseq500k-methods/sb-ukb-tables/f1a94561243e550e862b991a7500335074245679/Seven_Bridges_UKB_data_processing_supplementary_tables.pdf",
+      "sha256": "45c59404a9dfc8a020971d75b0e8596d5ecd7ef336741bdddfd7f273c763aa71"
+    },
+    "stats.a.vcf": {
+      "url": "https://raw.githubusercontent.com/samtools/bcftools/1.9/test/stats.a.vcf",
+      "sha256": "ddb75191e841f6c8f4a95be39b1ff229649771f51d6c62b1bfe580ac7b99c0a8"
+    },
+    "stats.b.vcf": {
+      "url": "https://raw.githubusercontent.com/samtools/bcftools/1.9/test/stats.b.vcf",
+      "sha256": "f865b9ccf08ed7e673afd4697df4b4ca4fabcda50053559b7e19ba3b127d8e5d"
+    },
+    "stats.chk": {
+      "url": "https://raw.githubusercontent.com/samtools/bcftools/1.9/test/stats.chk",
+      "sha256": "1937077eb92cc73415746724a8593efd6899e8418de3049da64fc59d6d95189d"
+    },
+    "stats.B.chk": {
+      "url": "https://raw.githubusercontent.com/samtools/bcftools/1.9/test/stats.B.chk",
+      "sha256": "655e3a3acb555efa1d1adda62d68d5242d17d59b2f85ea1b8eed5b2dce58df0b"
+    }
+  },
+  "checks": {
+    "bcftools": "1.9",
+    "htslib": "1.9",
+    "public": {
+      "stats.a.vcf": "ddb75191e841f6c8f4a95be39b1ff229649771f51d6c62b1bfe580ac7b99c0a8",
+      "stats.b.vcf": "f865b9ccf08ed7e673afd4697df4b4ca4fabcda50053559b7e19ba3b127d8e5d",
+      "stats.chk": "1937077eb92cc73415746724a8593efd6899e8418de3049da64fc59d6d95189d",
+      "stats.B.chk": "655e3a3acb555efa1d1adda62d68d5242d17d59b2f85ea1b8eed5b2dce58df0b"
+    },
+    "hosted_execution": false,
+    "all": {
+      "sample_classes": 6,
+      "chromosome_classes": 6,
+      "cells": 300
+    },
+    "B": {
+      "sample_classes": 2,
+      "chromosome_classes": 2,
+      "cells": 100
+    },
+    "split": {
+      "sample_classes": 8,
+      "chromosome_classes": 24,
+      "cells": 800
+    },
+    "decisions": {
+      "edge": "FAIL",
+      "below": "PASS",
+      "zero": "MISSING",
+      "grid": "FAIL",
+      "topup": "NOT_REACHED"
+    }
+  }
+}
