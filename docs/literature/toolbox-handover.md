@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Select gene–environment interactions](logistf/SELECTION.md) for binary or quantitative outcomes and inspect all 100 published R040 discovery sets.
+
 [Test case-control associations with REGENIE predictions](regenie-bt.md) in Java. Choose the score test or a Firth correction and verify the original cohort settings.
 
 [Compare metabolic and GWAS credible sets](metabolic-clpp.md) with Open Targets 25.09. Review the GP6 discrepancy before using the lactate results.

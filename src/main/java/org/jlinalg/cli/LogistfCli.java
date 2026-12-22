@@ -42,10 +42,14 @@ final class LogistfCli {
         if (args.length == 0 || args[0].equals("help") || Arrays.asList(args).contains("--help")
                 || Arrays.asList(args).contains("-h")) {
             out.print(HELP);
+            out.print(LogistfSelection.HELP);
             out.print(LogistfOriginal.HELP);
             return 0;
         }
         try {
+            if (args[0].equals("select")) {
+                return LogistfSelection.run(Arrays.copyOfRange(args, 1, args.length), out, err);
+            }
             if (!args[0].equals("fit")) throw new IllegalArgumentException("Unknown logistf operation " + args[0]);
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), OPTIONS);
             return VariantScoreAnalysis.execute("logistf", "fit", options, out, err,
@@ -59,6 +63,10 @@ final class LogistfCli {
     record Design(List<String> terms, double[][] x, double[] y, double[] offset, int tested, double nullValue) { }
 
     static Design read(Map<String, String> options) throws IOException {
+        return read(options, true);
+    }
+
+    static Design read(Map<String, String> options, boolean binary) throws IOException {
         Path input = Path.of(FollowupSupport.required(options, "input"));
         String response = options.getOrDefault("response", "outcome");
         String offset = options.get("offset");
@@ -69,7 +77,7 @@ final class LogistfCli {
         var offsets = new ArrayList<Double>();
         try (var reader = FollowupSupport.textReader(input)) {
             String line = reader.readLine();
-            if (line == null) throw new IOException("Supply a tab-separated header and binary observations");
+            if (line == null) throw new IOException("Supply a tab-separated header and observations");
             String[] header = line.split("\t", -1);
             var columns = new LinkedHashMap<String, Integer>();
             for (int i = 0; i < header.length; i++) {
@@ -100,7 +108,7 @@ final class LogistfCli {
                 String[] cells = line.split("\t", -1);
                 if (cells.length != header.length) throw new IOException("Wrong number of fields on line " + number);
                 double y = numeric(cells, header, responseIndex, number);
-                if (y != 0 && y != 1) throw new IOException("Expected a binary 0 or 1 in " + response + " on line " + number);
+                if (binary && y != 0 && y != 1) throw new IOException("Expected a binary 0 or 1 in " + response + " on line " + number);
                 double[] x = new double[indexes.length + 1];
                 x[0] = 1;
                 for (int i = 0; i < indexes.length; i++) x[i + 1] = numeric(cells, header, indexes[i], number);
@@ -109,7 +117,8 @@ final class LogistfCli {
                 offsets.add(offsetIndex < 0 ? 0 : numeric(cells, header, offsetIndex, number));
             }
         }
-        if (outcomes.isEmpty() || outcomes.stream().allMatch(v -> v == 0) || outcomes.stream().allMatch(v -> v == 1)) {
+        if (outcomes.isEmpty()) throw new IOException("Supply at least one observation");
+        if (binary && (outcomes.stream().allMatch(v -> v == 0) || outcomes.stream().allMatch(v -> v == 1))) {
             throw new IOException("Include observations of both outcome classes");
         }
         var terms = new ArrayList<String>();
