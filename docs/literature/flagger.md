@@ -4,7 +4,7 @@
 
 **Check status and warnings before interpreting results.** SKIP3 means a required input is unavailable. Restore the named file. FAIL2 means a record or fit failed validation. Check the histogram order, frequencies, start value and identifiers. Read `WARNINGS.md` and `analysis-status.json`, then retry in a fresh output folder. Even with exit 0, inspect convergence and any unmatched exclusions. Treat missing values as unresolved.
 
-This implementation evaluates prepared numeric human coverage histograms and audits separate cohort summaries. It does not process sequences, recover original observations, generate regional assignments or perform the other study QC procedures.
+[Review existing assembly-space calls with flagger regions](flagger/REGIONS.md). Measure coverage, flags and conflicts in named intervals or reproduce HPRC Supplementary Table 5. The histogram fit and cohort accounting below are independent checks. These commands require prepared numeric tables. They cannot recover original sequence observations or the full P235 visual review.
 
 ## Fit one prepared histogram
 

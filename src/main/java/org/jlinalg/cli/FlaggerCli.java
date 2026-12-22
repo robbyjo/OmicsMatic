@@ -18,6 +18,9 @@ final class FlaggerCli {
             flagger fit --input histogram.tsv[.gz] [--start NUMBER] --out NEW
               Supply ordered coverage and frequency counts from bin 0, including empty bins.
               Uses the v0.1 mixture and convergence rule. Inspect warnings before using the fit.
+            flagger regions --input tracks.tsv [--regions regions.tsv] --out NEW
+              Summarize existing April 2022 HPRC assembly calls, export flagged rows and audit regions.
+              Tracks require subject and bed. Regions require region, contig, start and end (half-open).
             flagger cohort --input people.tsv --excluded excluded.tsv --out NEW
               Check P235 human cohort totals and exact joins for recorded exclusions.
               A failed join leaves the verified remaining count unavailable.
@@ -34,8 +37,9 @@ final class FlaggerCli {
             String op = args[0];
             Set<String> allowed = switch (op) {
                 case "fit" -> Set.of("input","start","out");
+                case "regions" -> Set.of("input","regions","out");
                 case "cohort" -> Set.of("input","excluded","out");
-                default -> throw new IllegalArgumentException("Choose fit or cohort");
+                default -> throw new IllegalArgumentException("Choose fit, regions or cohort");
             };
             var opt = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),allowed);
             return VariantScoreAnalysis.execute("flagger",op,opt,out,err,(dir,m,warnings)->{
@@ -47,6 +51,8 @@ final class FlaggerCli {
                     m.put("comparison_version","Flagger v0.1 fit_gmm");
                     Double start = opt.containsKey("start") ? number(opt.get("start"),"start") : null;
                     fit(source.path(),dir,start,summary,warnings);
+                } else if (op.equals("regions")) {
+                    FlaggerRegions.run(source.path(),opt,dir,m,summary,warnings);
                 } else {
                     var excluded = input(opt,"excluded");
                     m.put("excluded_sha256",excluded.sha256());
