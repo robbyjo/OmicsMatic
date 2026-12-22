@@ -13,7 +13,7 @@ import static org.jlinalg.cli.FollowupSupport.*;
 import static org.jlinalg.cli.RegenieToolsCli.names;
 import static org.jlinalg.cli.RegenieToolsCli.strings;
 
-/** Bind a single quantitative trait and its predictions to exact PLINK sample pairs. */
+/** Bind a single quantitative or binary trait and its predictions to exact PLINK sample pairs. */
 record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                      Map<Integer, double[]> predictions, boolean rint) {
     private static final Set<String> BASE = Set.of("method", "phenotype-columns", "allele-order",
@@ -23,22 +23,27 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
 
     static RegenieQtData read(Map<String,String> o, RegenieInputs.Genotypes bed, Path dir,
                               Map<Path,String> hashes, List<String> warnings) throws Exception {
+        boolean binary = "bt-java".equals(o.get("method"));
+        String type = binary ? "binary" : "quantitative";
+        Set<String> correction = Set.of("correction", "p-threshold", "firth-se", "approx-carriers");
         boolean sealed = o.containsKey("model");
         var extra = sealed ? Set.of("model", "genome-build") : DIRECT;
-        for (String key : o.keySet())
-            if (!BASE.contains(key) && !extra.contains(key))
-                throw new IOException("--" + key + " does not apply to this qt-java input mode");
+        for (String key : o.keySet()) {
+            if (binary && (correction.contains(key) || !sealed && key.equals("binary-coding"))) continue;
+            if (binary && key.equals("rint") || !BASE.contains(key) && !extra.contains(key))
+                throw new IOException("--" + key + " does not apply to this " + o.get("method") + " input mode");
+        }
         String trait = required(o, "phenotype-columns");
-        if (names(trait).size() != 1) throw new IOException("Choose one quantitative phenotype");
+        if (names(trait).size() != 1) throw new IOException("Choose one " + type + " phenotype");
         if (sealed) {
             if (!Set.of("b37", "b38").contains(required(o, "genome-build")))
                 throw new IOException("Specify the fit's genome build b37 or b38");
             Path fit = Files.createDirectory(dir.resolve("fit"));
             try {
                 var model = RegenieToolsCli.loadModel(o, fit, hashes);
-                if (!"quantitative".equals(model.get("trait"))
+                if (!type.equals(model.get("trait"))
                         || !strings(model.get("phenotype_columns")).equals(List.of(trait)))
-                    throw new IOException("Require a single-trait quantitative model matching --phenotype-columns");
+                    throw new IOException("Require a single-trait " + type + " model matching --phenotype-columns");
                 var cov = strings(model.get("covariate_columns"));
                 var files = new HashSet<>(List.of("phenotypes.tsv", "predictions.list", "predictions/p0.loco"));
                 if (!cov.isEmpty()) files.add("covariates.tsv");
@@ -48,7 +53,7 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                     throw new IOException("Sealed file set or prediction list differs from the fitted phenotype");
                 return align(bed, trait, fit.resolve("phenotypes.tsv"), fit.resolve("covariates.tsv"),
                         cov, strings(model.get("categorical")), fit.resolve("predictions/p0.loco"),
-                        (boolean)model.get("rint"), warnings);
+                        (boolean)model.get("rint"), kind(binary, String.valueOf(model.get("binary_coding"))), warnings);
             } finally {
                 removeTree(fit);
             }
@@ -57,11 +62,21 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                 || o.containsKey("categorical") && !o.containsKey("covariates"))
             throw new IOException("Supply --covariates and --covariate-columns together before --categorical");
         var cov = o.containsKey("covariates") ? names(o.get("covariate-columns")) : List.<String>of();
-        warnings.add("EXTERNAL LOCO. Confirm the trait, assembly, covariates, sample pairs, RINT and "
+        warnings.add("EXTERNAL LOCO. Confirm the trait, assembly, covariates, sample pairs, preprocessing and "
                 + "step-1 prediction scale match this analysis. Use --model for a sealed fit.");
         return align(bed, trait, pin(o, "phenotypes", hashes), cov.isEmpty() ? null : pin(o, "covariates", hashes),
                 cov, o.containsKey("categorical") ? names(o.get("categorical")) : List.of(),
-                pin(o, "loco", hashes), bool(o, "rint", false), warnings);
+                pin(o, "loco", hashes), bool(o, "rint", false),
+                kind(binary, o.getOrDefault("binary-coding", "0/1")), warnings);
+    }
+
+    private static Kind kind(boolean binary, String coding) throws IOException {
+        if (!binary) return Kind.QUANTITATIVE;
+        return switch (coding) {
+            case "0/1" -> Kind.BINARY_ZERO_ONE;
+            case "1/2" -> Kind.BINARY_ONE_TWO;
+            default -> throw new IOException("Specify --binary-coding 0/1 or 1/2");
+        };
     }
 
     private static Path pin(Map<String,String> o, String name, Map<Path,String> hashes) throws IOException {
@@ -77,11 +92,11 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
     }
 
     private static RegenieQtData align(RegenieInputs.Genotypes bed, String trait, Path phenotype,
-            Path covariates, List<String> columns, List<String> categorical, Path loco, boolean rint,
+            Path covariates, List<String> columns, List<String> categorical, Path loco, boolean rint, Kind kind,
             List<String> warnings) throws IOException {
         if (!columns.containsAll(categorical) || new HashSet<>(categorical).size() != categorical.size())
             throw new IOException("Select unique categorical covariates from the fitted columns");
-        var y = index(RegenieTables.read(phenotype, List.of(trait), Set.of(), Kind.QUANTITATIVE));
+        var y = index(RegenieTables.read(phenotype, List.of(trait), Set.of(), kind));
         var x = columns.isEmpty() ? Map.<String,Row>of()
                 : index(RegenieTables.read(covariates, columns, Set.copyOf(categorical), Kind.COVARIATES));
         var keys = new ArrayList<String>();
@@ -104,7 +119,7 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                     if (cv == null || cv.cells().contains("NA")) { missingX++; continue; }
                     selected.add(cv);
                 }
-                values[keys.size()] = Double.parseDouble(ph.cells().get(0));
+                values[keys.size()] = Double.parseDouble(ph.cells().get(0)) - (kind == Kind.BINARY_ONE_TWO ? 1 : 0);
                 indices[keys.size()] = i;
                 keys.add(key);
             }

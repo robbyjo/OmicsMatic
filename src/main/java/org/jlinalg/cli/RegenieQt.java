@@ -17,7 +17,8 @@ final class RegenieQt {
     private RegenieQt() {}
 
     static int run(Map<String,String> o, PrintStream out, PrintStream err) {
-        return VariantScoreAnalysis.execute("regenie-tools", "qt-java", o, out, err, (dir, manifest, warnings) -> {
+        boolean binary = "bt-java".equals(o.get("method"));
+        return VariantScoreAnalysis.execute("regenie-tools", binary ? "bt-java" : "qt-java", o, out, err, (dir, manifest, warnings) -> {
             String order = required(o, "allele-order");
             if (!Set.of("first", "last").contains(order))
                 throw new IOException("--allele-order must specify the first or last BIM allele as reference");
@@ -31,26 +32,25 @@ final class RegenieQt {
             }
             var bed = RegenieInputs.inspect("bed", prefix, null);
             var data = RegenieQtData.read(o, bed, dir, hashes, warnings);
-            manifest.put("engine", "Java REGENIE quantitative additive single-variant step 2");
+            manifest.put("engine", "Java REGENIE " + (binary ? "binary" : "quantitative") + " additive single-variant step 2");
             manifest.put("rint", data.rint());
             manifest.put("genotype_samples", bed.sampleKeys().size());
             manifest.put("complete_samples", data.indices().length);
             manifest.put("variants", bed.variants());
-            test(bed, data, order.equals("first"), mac, dir, manifest, warnings);
+            test(bed, data, order.equals("first"), mac, dir, manifest, warnings, binary ? o : null);
             var sources = new LinkedHashMap<String,String>();
             for (var input : hashes.entrySet()) {
                 if (!hash(input.getKey()).equals(input.getValue()))
                     throw new IOException("Input changed during analysis " + input.getKey());
                 sources.put(input.getKey().toString(), input.getValue());
             }
-            manifest.put("qt_inputs_sha256", sources);
+            manifest.put(binary ? "bt_inputs_sha256" : "qt_inputs_sha256", sources);
         });
     }
 
-    private static void test(RegenieInputs.Genotypes bed, RegenieQtData data, boolean first, double minMac,
-            Path dir, Map<String,Object> manifest, List<String> warnings) throws IOException {
+    private static double quantitative(RegenieQtData data, List<double[]> basis,
+            Map<String,Object> manifest, List<String> warnings) throws IOException {
         int n = data.indices().length;
-        var basis = basis(data.covariates(), n);
         int df = n - basis.size();
         double[] y = data.y();
         if (Arrays.stream(y).allMatch(value -> value == y[0]))
@@ -71,16 +71,28 @@ final class RegenieQt {
         manifest.put("residual_df", df);
         manifest.put("phenotype_scale", sy);
 
-        // LOCO is on the scale of the standardized residual phenotype. Subtract once,
-        // without fitting a coefficient or projecting this residual on the design again.
+        return sy;
+    }
+
+    private static void test(RegenieInputs.Genotypes bed, RegenieQtData data, boolean first, double minMac,
+            Path dir, Map<String,Object> manifest, List<String> warnings,
+            Map<String,String> binary) throws IOException {
+        int n = data.indices().length;
+        var basis = basis(data.covariates(), n);
+        var bt = binary == null ? null : new RegenieBt(binary, data, basis, manifest, warnings);
+        double sy = bt == null ? quantitative(data, basis, manifest, warnings) : 1;
+        int df = n - basis.size();
+        double[] y = data.y();
         var scales = new LinkedHashMap<String,Double>();
         byte[] packed = new byte[(int)((bed.sampleKeys().size() + 3L) / 4)];
         double[] g = new double[n];
         long tested = 0, total = 0, imputed = 0;
+        var header = new ArrayList<>(List.of("CHROM", "GENPOS", "ID", "ALLELE0",
+                "ALLELE1", "A1FREQ", "N", "TEST", "BETA", "SE", "CHISQ", "LOG10P"));
+        if (bt != null) header.addAll(List.of("SCORE_LOG10P", "CORRECTION"));
         try (var bytes = new BufferedInputStream(Files.newInputStream(bed.files().get(0)));
              var variants = Files.newBufferedReader(bed.files().get(1));
-             var result = VariantScoreAnalysis.output(dir, "results.tsv", "CHROM", "GENPOS", "ID", "ALLELE0",
-                     "ALLELE1", "A1FREQ", "N", "TEST", "BETA", "SE", "CHISQ", "LOG10P");
+             var result = VariantScoreAnalysis.output(dir, "results.tsv", header.toArray(String[]::new));
              var excluded = VariantScoreAnalysis.output(dir, "excluded.tsv", "CHROM", "GENPOS", "ID",
                      "N_OBSERVED", "MAC", "REASON")) {
             bytes.skipNBytes(3); // magic and length already checked by RegenieInputs
@@ -93,8 +105,9 @@ final class RegenieQt {
                     throw new IOException("Require numeric autosome 1-22, positive position and distinct alleles at BIM row " + total);
                 double[] residual = data.predictions().get(chr);
                 if (residual == null) throw new IOException("Missing LOCO chromosome " + chr);
+                // For quantitative tests subtract the standardized LOCO prediction once.
                 Double sr = scales.get(v[0]);
-                if (sr == null) {
+                if (bt == null && sr == null) {
                     for (int i = 0; i < n; i++) residual[i] = y[i] - residual[i];
                     sr = norm(residual) / Math.sqrt(df);
                     if (!(sr > 0) || !Double.isFinite(sr)) throw new IOException("Invalid LOCO residual scale on " + chr);
@@ -123,6 +136,19 @@ final class RegenieQt {
                 double mean = (double)ac / observed;
                 if (observed < n)
                     for (int i = 0; i < n; i++) if (Double.isNaN(g[i])) g[i] = mean;
+                if (bt != null) {
+                    var value = bt.test(chr, residual, g, mac, mean > 1);
+                    if (value.reason() != null) {
+                        excluded.printRecord(chr, v[3], v[1], observed, mac, value.reason());
+                        continue;
+                    }
+                    result.printRecord(chr, v[3], v[1], v[first ? 4 : 5], v[first ? 5 : 4], mean / 2,
+                            observed, "ADD", value.beta(), value.se(), value.chisq(), value.logP(),
+                            value.scoreLogP(), value.method());
+                    imputed += n - observed;
+                    tested++;
+                    continue;
+                }
                 project(g, basis);
                 double length = norm(g);
                 if (length <= 1e-10 * Math.sqrt(n)) {
@@ -143,11 +169,12 @@ final class RegenieQt {
             }
             if (bytes.read() != -1 || total != bed.variants()) throw new IOException("Inconsistent BED/BIM lengths");
         }
-        if (tested == 0) throw new IOException("No testable variants. Check MAC, genotype calls and covariates");
+        if (tested == 0) throw new IOException(bt == null ? "No testable variants. Check MAC, genotype calls and covariates" : "No testable binary variants. Check MAC, calls, covariates and Firth convergence");
         if (total != tested) warnings.add("EXCLUDED " + (total - tested) + " VARIANTS. Review excluded.tsv and verify MAC and covariates.");
         if (imputed > 0) warnings.add("MISSING GENOTYPES. Mean-imputed " + imputed
                 + " calls across tested variants. Verify call-rate QC before interpretation.");
-        manifest.put("loco_scales", scales);
+        if (bt == null) manifest.put("loco_scales", scales);
+        else bt.finish(manifest, warnings);
         manifest.put("tested", tested);
         manifest.put("excluded", total - tested);
         manifest.put("mean_imputed_calls", imputed);

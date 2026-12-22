@@ -1,6 +1,6 @@
 # Test quantitative traits with REGENIE predictions in Java
 
-Use `regenie-tools --method qt-java` for an additive, single-variant test of one quantitative phenotype on autosomes 1–22. It reads a PLINK SNP-major BED/BIM/FAM trio and matched leave-one-chromosome-out (LOCO) predictions. Java runs step 2 locally without downloading or launching REGENIE. **You still need step-1 predictions.** Use the [existing fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) to produce them. The adapter also covers other data formats, binary tests and gene masks.
+Use `regenie-tools --method qt-java` for an additive, single-variant test of one quantitative phenotype on autosomes 1–22. It reads a PLINK SNP-major BED/BIM/FAM trio and matched leave-one-chromosome-out (LOCO) predictions. Java runs step 2 locally without downloading or launching REGENIE. **You still need step-1 predictions.** Use the [existing fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) to produce them. For a case-control trait use the [native binary test](regenie-bt.md). The original adapter also covers other data formats, binary tests and gene masks.
 
 ## Choose one input mode
 

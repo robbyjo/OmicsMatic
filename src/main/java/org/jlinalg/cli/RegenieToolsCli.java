@@ -22,9 +22,11 @@ final class RegenieToolsCli {
     static int run(String[] args,PrintStream out,PrintStream err){
         if(Arrays.asList(args).contains("--help")){out.println(help());return 0;}
         try{
-            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.add("loco");
-            Map<String,String> o=options(args,allowed);String method=required(o,"method");
-            if (method.equals("qt-java")) return RegenieQt.run(o, out, err);
+            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.add("loco");allowed.add("approx-carriers");
+            String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
+                    .toArray(String[]::new);
+            Map<String,String> o=options(flags,allowed);String method=required(o,"method");
+            if (method.equals("qt-java") || method.equals("bt-java")) return RegenieQt.run(o, out, err);
             choice(o,"method",null,Set.of("fit","test","genes"));
             var applicable=new HashSet<>(COMMON);applicable.addAll(method.equals("fit")?FIT:TEST);if(method.equals("genes"))applicable.addAll(GENES);
             for(String key:o.keySet())if(!applicable.contains(key))throw new IllegalArgumentException("--"+key+" does not apply to "+method);
@@ -214,6 +216,18 @@ final class RegenieToolsCli {
     private static Map<String,String> pathHashes(Map<Path,String> values){var result=new LinkedHashMap<String,String>();for(var e:values.entrySet())result.put(e.getKey().toString(),e.getValue());return result;}
     private static void validateIds(Path file)throws IOException {var seen=new HashSet<String>();try(var reader=Files.newBufferedReader(file)){String line;while((line=reader.readLine())!=null)if(line.isBlank()||!line.matches("\\S+")||!seen.add(line))throw new IOException("Extract list requires unique one-per-line variant IDs without a header");}if(seen.isEmpty())throw new IOException("Extract list is empty");}
     static String help(){return"""
+        regenie-tools --method bt-java --genotypes BED_PREFIX --phenotype-columns NAME
+          --allele-order first|last --min-mac COUNT --out NEW_DIR
+          --model SINGLE_BINARY_FIT --genome-build b37|b38
+          OR --loco FILE --phenotypes FILE [--binary-coding 0/1|1/2]
+             [--covariates FILE --covariate-columns LIST [--categorical LIST]]
+          [--correction none|firth|firth-approx --p-threshold P [--firth-se true|false]]
+          [--approx-carriers true|false] for the 4.1.3 sparse approximation (default false).
+          Additive autosomal binary score test with LOCO logit offsets. Default coding 0/1.
+          For either Firth mode supply a threshold. Review failed corrections in excluded.tsv.
+          SKIP3 restore missing files. FAIL2 correct inputs and use a fresh directory.
+          See docs/literature/regenie-bt.md for assumptions, version differences and replay.
+
         regenie-tools --method qt-java --genotypes BED_PREFIX --phenotype-columns NAME
           --allele-order first|last --min-mac COUNT --out NEW_DIR
           --model SINGLE_QT_FIT --genome-build b37|b38
