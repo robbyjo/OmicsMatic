@@ -91,6 +91,20 @@ final class ArtmsNative {
         return keys;
     }
 
+    static void validateDesign(Path path, Set<String> selected) throws IOException {
+        Keys keys = readKeys(path, new ArrayList<>());
+        Set<String> runs = new HashSet<>(), subjects = new HashSet<>();
+        for (var group : keys.byRaw.values()) {
+            for (var key : group) {
+                if (!selected.contains(key.condition())) continue;
+                if (!key.isotope().equals("L") || group.size() != 1 || !runs.add(key.run())
+                        || !subjects.add(key.replicate()))
+                    throw new IOException("Use one distinct light raw file and run per independent subject. "
+                            + "For repeated measurements use the original artms quantify workflow");
+            }
+        }
+    }
+
     private static boolean flag(Map<String,String> opts, String name) throws IOException {
         String value = opts.getOrDefault(name,"true");
         if (value.equalsIgnoreCase("true")) return true;

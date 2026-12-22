@@ -16,7 +16,8 @@ final class MsstatsAft {
     private final int nf, nr;
     private int iterations;
 
-    record Fit(double scale,int iterations) {}
+    record Fit(double scale,int iterations,boolean converged) {}
+    private boolean converged=true;
 
     private MsstatsAft(double[][] y,boolean[][] censored) {
         this.y=y;
@@ -26,10 +27,14 @@ final class MsstatsAft {
     }
 
     static Fit impute(double[][] values,boolean[][] censored) throws IOException {
-        return new MsstatsAft(values,censored).fit();
+        return impute(values,censored,false);
     }
 
-    private Fit fit() throws IOException {
+    static Fit impute(double[][] values,boolean[][] censored,boolean retainLast) throws IOException {
+        return new MsstatsAft(values,censored).fit(retainLast);
+    }
+
+    private Fit fit(boolean retainLast) throws IOException {
         int terms=nf+nr-1;
         if (terms>3000 || 24L*(terms+1)*(terms+1)>Runtime.getRuntime().maxMemory()/3)
             throw new IOException("AFT fit exceeds dense coefficient capacity. Use the original msstats dda command");
@@ -42,12 +47,12 @@ final class MsstatsAft {
         }
         if (!(ss>0)) throw new IOException("AFT has no measurable variance");
         double start=.5*Math.log(4*ss/n);
-        double[] intercept=optimize(initialize(1,start),20);
-        double[] beta=optimize(initialize(terms,intercept[1]),30);
+        double[] intercept=optimize(initialize(1,start),20,false);
+        double[] beta=optimize(initialize(terms,intercept[1]),30,retainLast);
         for (int r=0;r<nr;r++) for (int f=0;f<nf;f++) {
             if (censored[r][f]) y[r][f]=location(beta,r,f);
         }
-        return new Fit(Math.exp(beta[terms]),iterations);
+        return new Fit(Math.exp(beta[terms]),iterations,converged);
     }
 
     private double location(double[] beta,int run,int feature) {
@@ -126,12 +131,12 @@ final class MsstatsAft {
         return new Step(ll,gradient,h,outer);
     }
 
-    private double[] optimize(double[] current,int limit) throws IOException {
+    private double[] optimize(double[] current,int limit,boolean retainLast) throws IOException {
         int p=current.length-1;
         Step state=evaluate(current);
         double[] candidate=current.clone();
         boolean retry=false;
-        for (int i=1;i<=limit;i++) {
+        for (int i=1;i<=limit+(retainLast ? 1 : 0);i++) {
             if (!retry) {
                 double[] step=state.score;
                 if (!solve(state.information,step) && !solve(state.outer,step))
@@ -140,6 +145,15 @@ final class MsstatsAft {
             }
             Step next=evaluate(candidate);
             double old=state.likelihood, value=next.likelihood;
+            // survival::survreg6 evaluates the next proposed step before checking the
+            // iteration cap. Only retain a finite nondecreasing proposal for artMS
+            // reference output. Never reclassify an exhausted fit as converged.
+            if (i>limit) {
+                if (retry || !Double.isFinite(value) || value<old) break;
+                converged=false;
+                iterations=limit;
+                return candidate;
+            }
             if (Double.isFinite(value) && !retry &&
                     (Math.abs(value-old)<=1e-9 || Math.abs(1-old/value)<=1e-9)) {
                 iterations=i;

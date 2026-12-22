@@ -26,15 +26,8 @@ final class MsstatsSummary {
             return VariantScoreAnalysis.execute("msstats","summarize-native",opts,out,err,(dir,manifest,warnings)->{
                 var pin=AnalysisFileSupport.input(opts,"features");
                 String method=opts.getOrDefault("normalization","equalizeMedians");
-                var input=new MsstatsDdaData(pin.path(),warnings);
-                var summary=new MsstatsSummary(input,input.normalize(method));
                 manifest.put("features_sha256",pin.sha256());
-                manifest.put("normalization",method);
-                manifest.put("source_rows",input.sourceRows);
-                manifest.put("retained_features",input.features.size());
-                manifest.put("excluded_features",input.dropped);
-                manifest.put("censoring_cutoff",summary.cutoff);
-                summary.write(Files.createDirectory(dir.resolve("results")),manifest,warnings);
+                summarize(pin.path(),method,Files.createDirectory(dir.resolve("results")),manifest,warnings,false);
                 pin.check();
             });
         } catch (Exception e) {
@@ -43,16 +36,32 @@ final class MsstatsSummary {
         }
     }
 
+    static MsstatsDdaData summarize(Path file,String method,Path dir,Map<String,Object> manifest,
+                                    List<String> warnings,boolean expanded) throws IOException {
+        var input=new MsstatsDdaData(file,warnings);
+        var summary=new MsstatsSummary(input,input.normalize(method));
+        manifest.put("normalization",method);
+        manifest.put("source_rows",input.sourceRows);
+        manifest.put("retained_features",input.features.size());
+        manifest.put("excluded_features",input.dropped);
+        manifest.put("censoring_cutoff",summary.cutoff);
+        summary.write(dir,manifest,warnings,expanded);
+        return input;
+    }
+
     private static Object value(double x) {
         return Double.isNaN(x) ? "NA" : x;
     }
 
-    private void write(Path dir,Map<String,Object> manifest,List<String> warnings) throws IOException {
+    private void write(Path dir,Map<String,Object> manifest,List<String> warnings,boolean expanded) throws IOException {
         try (var runs=output(dir,"protein-runs.tsv","RUN","Protein","LogIntensities","originalRUN",
                     "GROUP","SUBJECT","TotalGroupMeasurements","NumMeasuredFeature","MissingPercentage",
                     "more50missing","NumImputedFeature");
-             var features=output(dir,"processed-features.tsv","PROTEIN","FEATURE","RUN","originalRUN",
-                    "censored","INTENSITY","ABUNDANCE","newABUNDANCE","predicted");
+             var features=output(dir,"processed-features.tsv",expanded
+                    ? new String[]{"PROTEIN","PEPTIDE","TRANSITION","FEATURE","LABEL","GROUP","RUN","SUBJECT",
+                            "FRACTION","originalRUN","censored","INTENSITY","ABUNDANCE","newABUNDANCE","predicted"}
+                    : new String[]{"PROTEIN","FEATURE","RUN","originalRUN","censored","INTENSITY",
+                            "ABUNDANCE","newABUNDANCE","predicted"});
              var fits=output(dir,"summaries.tsv","Protein","features","eligible","runs","imputed",
                     "aft_scale","aft_iterations","status")) {
             for (int first=0,last;first<data.features.size();first=last) {
@@ -60,7 +69,7 @@ final class MsstatsSummary {
                 last=first+1;
                 while (last<data.features.size() && data.features.get(last).protein().equals(protein)) last++;
                 try {
-                    protein(protein,first,last-first,runs,features,fits);
+                    protein(protein,first,last-first,runs,features,fits,expanded);
                 } catch (IOException e) {
                     throw new IOException("Protein "+protein+". "+e.getMessage(),e);
                 }
@@ -80,7 +89,7 @@ final class MsstatsSummary {
     }
 
     private void protein(String protein,int start,int nf,VariantScoreAnalysis.TableWriter runs,
-                         VariantScoreAnalysis.TableWriter features,VariantScoreAnalysis.TableWriter fits)
+                         VariantScoreAnalysis.TableWriter features,VariantScoreAnalysis.TableWriter fits,boolean expanded)
             throws IOException {
         int nr=data.runs.size();
         int[] fr=new int[nf], rr=new int[nr], measured=new int[nr];
@@ -114,19 +123,25 @@ final class MsstatsSummary {
             }
             matrix[rr[r]][fr[f]]=v;
         }
-        MsstatsAft.Fit fit=missing==0 ? null : MsstatsAft.impute(matrix,censored);
+        MsstatsAft.Fit fit=missing==0 ? null : MsstatsAft.impute(matrix,censored,expanded);
         boolean any=false;
         for (int r=0;r<nr;r++) for (int f=0;f<nf;f++) {
             double v=data.log[r][start+f];
             boolean low=!(v>=cutoff);
             double filled=fr[f]>=0 && rr[r]>=0 ? matrix[rr[r]][fr[f]] : Double.NaN;
             if (Double.isFinite(filled) && filled!=0) any=true;
-            features.printRecord(protein,data.features.get(start+f).id(),r+1,data.runs.get(r).id(),
+            var feature=data.features.get(start+f);
+            var run=data.runs.get(r);
+            if (expanded) features.printRecord(protein,feature.peptide(),feature.transition(),feature.id(),"L",
+                    run.group(),r+1,run.subject(),data.fraction,run.id(),low ? "TRUE" : "FALSE",
+                    value(data.intensity[r][start+f]),value(v),value(filled),low ? value(filled) : "NA");
+            else features.printRecord(protein,feature.id(),r+1,run.id(),
                     low ? "TRUE" : "FALSE",value(data.intensity[r][start+f]),value(v),value(filled),
                     low ? value(filled) : "NA");
         }
         fits.printRecord(protein,nf,cols,any ? rows : 0,missing,fit==null ? "NA" : fit.scale(),
-                fit==null ? 0 : fit.iterations(),any ? "OK" : "NO_USABLE_ABUNDANCE");
+                fit==null ? 0 : fit.iterations(),fit!=null && !fit.converged() ? "AFT_ITERATION_LIMIT"
+                        : any ? "OK" : "NO_USABLE_ABUNDANCE");
         imputed+=missing;
         excluded+=nr-(any ? rows : 0);
         if (!any) return;

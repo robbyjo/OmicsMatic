@@ -2,6 +2,10 @@
 
 Use MaxQuant evidence with artMS run keys to prepare feature intensities in Java or fit protein contrasts with the original artMS 1.18.0 and MSstats 4.8.7. The cited *Nature* study used this version pair. Its public PRIDE inventory contains search identifications, raw files and design annotations. Repeating its quantitative fit requires the original feature intensities, run keys, contrast definitions and analysis settings. [Study](https://doi.org/10.1038/s41586-024-08314-y) · [Public data](https://www.ebi.ac.uk/pride/archive/projects/PXD056255) · [Upstream artMS release](https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.17/bioc/src/contrib/artMS_1.18.0.tar.gz)
 
+## Compare protein abundance in Java
+
+[Run artms quantify-native](literature/msstats/artms-native.md) for one label-free contrast between independent groups. Supply evidence, run keys and a contrast. Check WARNINGS.md and results/finite-tests.tsv before interpreting any change. A missing condition can produce an infinite change with adjusted P equal to zero.
+
 ## Prepare feature intensities in Java
 
 ```sh

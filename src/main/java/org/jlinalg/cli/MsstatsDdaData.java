@@ -18,6 +18,7 @@ final class MsstatsDdaData {
     final double[][] intensity, log;
     final Map<String,Integer> groupSize=new HashMap<>();
     final int sourceRows, dropped;
+    final String fraction;
     private static final String[] COLUMNS={"ProteinName","PrecursorCharge","FragmentIon",
             "ProductCharge","IsotopeLabelType","Condition","BioReplicate","Run","Intensity"};
 
@@ -81,6 +82,7 @@ final class MsstatsDdaData {
             }
         }
         sourceRows=rows;
+        fraction=fractions.isEmpty() ? "1" : fractions.iterator().next();
         if (roster.size()<2) throw new IOException("Supply at least two distinct MS runs");
         runs=roster.values().stream().sorted(Comparator.comparing(Run::group,order(groups))
                 .thenComparing(Run::subject,order(subjects)).thenComparing(Run::id,order(roster.keySet()))).toList();

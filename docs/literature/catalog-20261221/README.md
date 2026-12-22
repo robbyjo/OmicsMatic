@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Compare protein abundance in Java](../msstats/artms-native.md) from MaxQuant evidence and review missing or unconverged fits before interpreting the results.
+
 [Compare four copy-number models](../panel-models/CNV.md) for binary and quantitative traits, or reproduce the 117 published trait selections from the AJHG workbook.
 
 [Select gene–environment interactions](../logistf/SELECTION.md) for binary or quantitative outcomes and inspect all 100 published R040 discovery sets.

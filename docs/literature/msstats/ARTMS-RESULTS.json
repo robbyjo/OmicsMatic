@@ -1,0 +1,324 @@
+{
+  "controls": "Original R control tables, independent of the unreleased P032 intensities",
+  "artMS": "1.18.0",
+  "MSstats": "4.8.7",
+  "MSstatsConvert": "1.10.5",
+  "reference_R": "4.6.2",
+  "verifier_sha256": "97b6758c0e576e4a9863752755f6ff4a5061886e6afcc80a0b29e5a0cc3b9110",
+  "generator_sha256": "b91604eed720ccda4dedaca467b86567ab0370627c0e957d216ad873007aa620",
+  "generator_test": "Parsed and checked SKIP3. Comparisons use verified original output archives.",
+  "checks": {
+    "PH": {
+      "tables": {
+        "msstats-input.tsv": {
+          "rows": 10508,
+          "fields": 11,
+          "max_abs": {
+            "Intensity": 0
+          },
+          "reference_sha256": "75e3dfcddfcca35c9bd726cd2bf8b8e24802c79e2ec41ad44c238983a1fd7c23"
+        },
+        "processed-features.tsv": {
+          "rows": 8,
+          "fields": 15,
+          "max_abs": {
+            "INTENSITY": 0,
+            "ABUNDANCE": 4.263256414560601e-14,
+            "newABUNDANCE": 4.263256414560601e-14
+          },
+          "reference_sha256": "f361709927d9a437dd4501db31b89af7b657e930104f7c02c125edf65b1a9c94"
+        },
+        "protein-runs.tsv": {
+          "rows": 5,
+          "fields": 11,
+          "max_abs": {
+            "LogIntensities": 4.263256414560601e-14,
+            "MissingPercentage": 0
+          },
+          "reference_sha256": "c4c6b3ffbe75041cf386b0af270a93204a30e2f8492dfb22ca84b086a5c0bfad"
+        },
+        "comparisons.tsv": {
+          "rows": 2,
+          "fields": 11,
+          "max_abs": {
+            "log2FC": 3.3861802251067274e-15,
+            "SE": 1.0658141036401503e-14,
+            "Tvalue": 1.5057399771478686e-15,
+            "DF": 0,
+            "pvalue": 1.4432899320127035e-15,
+            "adj.pvalue": 1.4432899320127035e-15,
+            "ImputationPercentage": 0
+          },
+          "reference_sha256": "3dde4b98c3c4ee9e4c3a7a664c5f507b3f2c24e42959e3ea810f37f4afed762b"
+        },
+        "model-qc.tsv": {
+          "rows": 5,
+          "fields": 13,
+          "max_abs": {
+            "ABUNDANCE": 4.263256414560601e-14,
+            "MissingPercentage": 0,
+            "residuals": 9.547918011776346e-15,
+            "fitted": 2.842170943040401e-14
+          },
+          "reference_sha256": "f51f8456115d7fcf07a802ca2b322ef0a9dcf1bdaee1630d8b3e4f6528c5bc12"
+        },
+        "group-quantification.tsv": {
+          "rows": 2,
+          "fields": 3,
+          "max_abs": {
+            "Cal33": 2.842170943040401e-14,
+            "HSC6": 1.0658141036401503e-14
+          },
+          "reference_sha256": "11e7a91e8baaf8ccff4b18b2a90781340c9946bc1e3a625eeca735474d8f433f"
+        },
+        "sample-quantification.tsv": {
+          "rows": 2,
+          "fields": 5,
+          "max_abs": {
+            "Cal33_Cal33-1": 4.263256414560601e-14,
+            "HSC6_HSC6-2": 2.842170943040401e-14,
+            "HSC6_HSC6-3": 4.263256414560601e-14
+          },
+          "reference_sha256": "4a21e0fa2a720a9ee21d4fafa53e2207d3f3c723b0eb93254d78ac898dc694af"
+        },
+        "experiment-power.tsv": {
+          "rows": 228,
+          "fields": 5,
+          "max_abs": {
+            "desiredFC": 2.220446049250313e-16
+          },
+          "reference_sha256": "92e54eef5de24b48f9b298de83f13632d79a42ad1e6cd7d1e19d8fbb00810a1e"
+        },
+        "sample-size.tsv": {
+          "rows": 171,
+          "fields": 5,
+          "max_abs": {
+            "numSample": 0,
+            "desiredFC": 2.220446049250313e-16,
+            "CV": 0
+          },
+          "reference_sha256": "fd2a55bb8fae142303cfc68c319f40ed2523ec8129074fb6f3e5bd55cbc88f05"
+        }
+      },
+      "missing_side": 1,
+      "aft_limit": 0,
+      "finite": 1,
+      "imputed_cells": 0,
+      "inputs": {
+        "keys.tsv": "e7856f7456cea535c8da4f991ba874dcc332d4f3991e31262b5262c2e730c2a1",
+        "evidence.tsv": "68111684ca783f46e8ddc82b465a95fa65aed90811f1fc76a96309b615c20bc5",
+        "contrast.tsv": "91ee82a5b56fde5185a2caacae4b8a97cea9cef6cbec670005c572a03b4352eb"
+      }
+    },
+    "AB": {
+      "tables": {
+        "msstats-input.tsv": {
+          "rows": 18700,
+          "fields": 11,
+          "max_abs": {
+            "Intensity": 0
+          },
+          "reference_sha256": "bededa8ccad57f9d1e020e8c3810523a4cd5dade17c51640b99ece3da71df470"
+        },
+        "processed-features.tsv": {
+          "rows": 12,
+          "fields": 15,
+          "max_abs": {
+            "INTENSITY": 0,
+            "ABUNDANCE": 4.618527782440651e-14,
+            "newABUNDANCE": 4.618527782440651e-14
+          },
+          "reference_sha256": "cfa0d3ed061bfd50fd3d14838e572cff706d88a06917082f8ff80a8b533c6807"
+        },
+        "protein-runs.tsv": {
+          "rows": 6,
+          "fields": 11,
+          "max_abs": {
+            "LogIntensities": 4.618527782440651e-14,
+            "MissingPercentage": 0
+          },
+          "reference_sha256": "03b45ccf07f249869c254e8ddaccb8b9d3ae9e5f1c75e660e99d75f5f68df4e2"
+        },
+        "comparisons.tsv": {
+          "rows": 2,
+          "fields": 11,
+          "max_abs": {
+            "log2FC": 6.8833827526759706e-15,
+            "SE": 9.908740494779522e-15,
+            "Tvalue": 3.348432642269472e-13,
+            "DF": 0,
+            "pvalue": 3.788636071533347e-15,
+            "adj.pvalue": 7.965850201685498e-15,
+            "ImputationPercentage": 0
+          },
+          "reference_sha256": "db1073893c42c583d7b1eeb4caf671d8ba652044658e36248ff872b2e4ba9d4e"
+        },
+        "model-qc.tsv": {
+          "rows": 6,
+          "fields": 13,
+          "max_abs": {
+            "ABUNDANCE": 4.618527782440651e-14,
+            "MissingPercentage": 0,
+            "residuals": 5.592748486549226e-15,
+            "fitted": 4.618527782440651e-14
+          },
+          "reference_sha256": "2331421c0552234f2dd4021d8bcd14fc1551c0bff54e55e47bae56aad2a81a06"
+        },
+        "group-quantification.tsv": {
+          "rows": 2,
+          "fields": 3,
+          "max_abs": {
+            "Cal33": 3.552713678800501e-14,
+            "HSC6": 4.618527782440651e-14
+          },
+          "reference_sha256": "ef925cae21744062fddbd93973f393bdd6979feccc41579b9a0a2f6f9de8ec90"
+        },
+        "sample-quantification.tsv": {
+          "rows": 2,
+          "fields": 5,
+          "max_abs": {
+            "Cal33_Cal33-1": 3.907985046680551e-14,
+            "Cal33_Cal33-4": 3.197442310920451e-14,
+            "HSC6_HSC6-2": 2.1316282072803006e-14,
+            "HSC6_HSC6-3": 4.618527782440651e-14
+          },
+          "reference_sha256": "35c8d139039d5bcdd887873120339705fdf733a1e73c3feee2158f90e7f87e1e"
+        },
+        "experiment-power.tsv": {
+          "rows": 228,
+          "fields": 5,
+          "max_abs": {
+            "desiredFC": 2.220446049250313e-16
+          },
+          "reference_sha256": "a8130bf5f9ce3882e5cd650173abd07726552013b8c6ddb084c6d12dcdfc50a3"
+        },
+        "sample-size.tsv": {
+          "rows": 171,
+          "fields": 5,
+          "max_abs": {
+            "numSample": 0,
+            "desiredFC": 2.220446049250313e-16,
+            "CV": 0
+          },
+          "reference_sha256": "3b4504087382a173065bb59569dbc759141ef5f6d7eb929b31b05d4c53f22aac"
+        }
+      },
+      "missing_side": 0,
+      "aft_limit": 0,
+      "finite": 2,
+      "imputed_cells": 0,
+      "inputs": {
+        "keys.tsv": "e7856f7456cea535c8da4f991ba874dcc332d4f3991e31262b5262c2e730c2a1",
+        "evidence.tsv": "68111684ca783f46e8ddc82b465a95fa65aed90811f1fc76a96309b615c20bc5",
+        "contrast.tsv": "91ee82a5b56fde5185a2caacae4b8a97cea9cef6cbec670005c572a03b4352eb"
+      }
+    },
+    "UPS": {
+      "tables": {
+        "msstats-input.tsv": {
+          "rows": 100386,
+          "fields": 11,
+          "max_abs": {
+            "Intensity": 0
+          },
+          "reference_sha256": "f052f0fb6b6f30be67410c788fd901e467a1859768d27cfd4540292db54ea915"
+        },
+        "processed-features.tsv": {
+          "rows": 84462,
+          "fields": 15,
+          "max_abs": {
+            "newABUNDANCE": 7.243983191074221e-12,
+            "predicted": 7.243983191074221e-12,
+            "INTENSITY": 0,
+            "ABUNDANCE": 5.684341886080802e-14
+          },
+          "reference_sha256": "3bbc81363c9539ce276e9b2e5b78b72ad2c6dbf012e336cdd7c69da246f6a0e6"
+        },
+        "protein-runs.tsv": {
+          "rows": 12764,
+          "fields": 11,
+          "max_abs": {
+            "LogIntensities": 3.19033688356285e-12,
+            "MissingPercentage": 4.996003610813204e-16
+          },
+          "reference_sha256": "9da5604a379b21141739b42202e14a3d1a3205fbd6ba500a3b7d44d315f6ee08"
+        },
+        "comparisons.tsv": {
+          "rows": 2212,
+          "fields": 11,
+          "max_abs": {
+            "log2FC": 2.362776641007258e-12,
+            "SE": 3.7739256164570634e-13,
+            "Tvalue": 1.114904080168344e-08,
+            "DF": 0,
+            "pvalue": 3.2307490016592055e-13,
+            "adj.pvalue": 4.517497487199762e-13,
+            "MissingPercentage": 4.996003610813204e-16,
+            "ImputationPercentage": 4.996003610813204e-16
+          },
+          "reference_sha256": "7acc9dc969edb74f24c89cb9a978739f40cf69f18ffa70cf6ad1abb5531d51d2"
+        },
+        "model-qc.tsv": {
+          "rows": 12764,
+          "fields": 13,
+          "max_abs": {
+            "ABUNDANCE": 3.19033688356285e-12,
+            "MissingPercentage": 4.996003610813204e-16,
+            "residuals": 2.0989529558868014e-12,
+            "fitted": 2.071232074740692e-12
+          },
+          "reference_sha256": "6f5592955fe062c569abd7a911841fefc9c9106fe51a13b29698c2b7beae8bbb"
+        },
+        "group-quantification.tsv": {
+          "rows": 2212,
+          "fields": 3,
+          "max_abs": {
+            "UPS10": 5.684341886080802e-14,
+            "UPS5": 1.2398970739013748e-12
+          },
+          "reference_sha256": "4077344d33c188b155896071da1b9bee7f5750502a10333abc9d788a77aa3602"
+        },
+        "sample-quantification.tsv": {
+          "rows": 2212,
+          "fields": 7,
+          "max_abs": {
+            "UPS10_UPS10-R1": 6.394884621840902e-14,
+            "UPS10_UPS10-R2": 3.126388037344441e-12,
+            "UPS5_UPS5-R1": 6.039613253960852e-14,
+            "UPS5_UPS5-R3": 1.2398970739013748e-12,
+            "UPS10_UPS10-R3": 3.19033688356285e-12,
+            "UPS5_UPS5-R2": 4.654054919228656e-13
+          },
+          "reference_sha256": "033bf481f961c353b66052c0be8a89573ca73c5b76f7a62f1dbd3ffa8dc4baf6"
+        },
+        "experiment-power.tsv": {
+          "rows": 228,
+          "fields": 5,
+          "max_abs": {
+            "desiredFC": 2.220446049250313e-16
+          },
+          "reference_sha256": "da141466125e2490623c1c9e2fa8d7c77401a9634dd82db1d4044017bfcaea68"
+        },
+        "sample-size.tsv": {
+          "rows": 171,
+          "fields": 5,
+          "max_abs": {
+            "numSample": 0,
+            "desiredFC": 2.220446049250313e-16,
+            "CV": 0
+          },
+          "reference_sha256": "149d9fdf3543c214cba416de66479f8014b5688fc7aaad50c5cd459856fc26d3"
+        }
+      },
+      "missing_side": 5,
+      "aft_limit": 1,
+      "finite": 2206,
+      "imputed_cells": 7996,
+      "inputs": {
+        "keys.tsv": "808272378b75c17d88eb3f5e61acb637809384fc3391417f5e4539e0697ecdfa",
+        "evidence.tsv": "96dc192f3da4be6ac4bc3edd505e8d00c3655294a78f643fdc660f826a25a56e",
+        "contrast.tsv": "9c6a21d2d41f8bcbbca9b3ac7fb910e105206cd2a2366d3fc04b72a48cdcfe8a"
+      }
+    }
+  }
+}

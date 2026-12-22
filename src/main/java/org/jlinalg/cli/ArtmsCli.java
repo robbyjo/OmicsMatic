@@ -15,6 +15,11 @@ final class ArtmsCli {
               Convert label-free MaxQuant evidence to MSstats feature intensities.
             artms spectral-counts --evidence evidence.txt --keys keys.txt --out NEW
               Summarize MS/MS counts by protein and experimental condition.
+            artms quantify-native --evidence evidence.txt --keys keys.txt --contrasts contrasts.txt --out NEW
+              [--modification AB|PH]  One A-B contrast, independent subjects, one light run per subject.
+              Java label-free preparation, equalized medians, TMP, fixed effects, QC and design tables.
+              Use results/finite-tests.tsv for review. Check WARNINGS.md for omitted or unconverged fits.
+              Exit 3 skips missing files. Exit 2 fails invalid or unreportable analyses.
             artms quantify --evidence evidence.txt --keys keys.txt --contrasts contrasts.txt --out NEW
               [--settings artms.yaml] [--rscript EXE] [--r-library DIR] [--timeout-seconds N]
               Fit the original artMS 1.18.0 label-free workflow with MSstats 4.8.7.
@@ -32,9 +37,11 @@ final class ArtmsCli {
         try {
             boolean original = operation.equals("quantify");
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length),
-                    original ? ArtmsOriginal.OPTIONS : ArtmsNative.options(operation));
+                    original ? ArtmsOriginal.OPTIONS : operation.equals("quantify-native")
+                            ? ArtmsQuantification.OPTIONS : ArtmsNative.options(operation));
             return VariantScoreAnalysis.execute("artms", operation, options, out, err, (dir, manifest, warnings) -> {
                 if (original) ArtmsOriginal.run(options, dir, manifest, warnings);
+                else if (operation.equals("quantify-native")) ArtmsQuantification.run(options, dir, manifest, warnings);
                 else ArtmsNative.run(operation, options, dir, manifest, warnings);
             });
         } catch (IllegalArgumentException ex) {
