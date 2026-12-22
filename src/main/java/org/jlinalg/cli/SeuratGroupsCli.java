@@ -35,6 +35,12 @@ final class SeuratGroupsCli {
               For heart supply gene in display order. Set --levels to the panel column order.
               For accessibility use gene, cluster, p_val_adj, avg_log2FC in source row order.
               Check memberships.tsv before using atlas plots. See docs/literature/seurat-groups/heatmap.md.
+            wnn         --first A.tsv --second B.tsv --out NEW
+              Paired embeddings with cell in column one. Each later column is one component.
+              [--first-dims 1:30] [--second-dims 1:18] [--k 20] [--range 200]
+              [--l2 true] [--smooth false] [--sd-scale 1] [--prune 0.06666666666666667]
+              [--first-knn A-knn.tsv --second-knn B-knn.tsv] for supplied search results.
+              Check weights.tsv, neighbors.tsv, wknn.tsv and wsnn.tsv. See docs/literature/seurat-groups/wnn.md.
             Check groups.tsv, manifest.yaml and WARNINGS.md before interpretation.
             SKIP3. Restore the missing file. FAIL2. Correct input or options and retry with a new output.
             """;
@@ -47,6 +53,7 @@ final class SeuratGroupsCli {
         }
         try {
             String op = args[0];
+            if (op.equals("wnn")) return SeuratWnn.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             var allowed = new HashSet<>(List.of("matrix", "genes", "cells", "features", "group-by", "levels", "out"));
             switch (op) {
                 case "aggregate" -> allowed.add("liver-filter");

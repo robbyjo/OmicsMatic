@@ -1,5 +1,7 @@
 # Seurat group summaries in Java
 
+For paired embeddings use [weighted nearest neighbors](wnn.md). The WNN command consumes two reductions and produces directed neighbors and two sparse graphs.
+
 Use `seurat-groups` to sum counts, calculate group means or plot detection and expression. It also [renders grouped heatmaps](heatmap.md) for expression or accessibility. It accepts one supplied assay layer. It does not infer cell types, merge objects or normalize counts. The commands need no R installation.
 
 [AggregateExpression](https://satijalab.org/seurat/reference/aggregateexpression) supplies the donor profiles for P187. [AverageExpression](https://satijalab.org/seurat/reference/averageexpression) supports expression summaries such as those used in [P094](https://doi.org/10.1038/s41588-026-02748-y) and [P160](https://doi.org/10.1038/s41588-025-02352-6). [DotPlot](https://satijalab.org/seurat/reference/dotplot) is the basis of the P200 inner-ear panel. The [Seurat 5.6.0 grouping](https://github.com/satijalab/seurat/blob/75dfa8603befe31505e6287d32dc86c607732bd6/R/utilities.R) and [5.3.1 plot](https://github.com/satijalab/seurat/blob/ca0ab0f9dd6863fac4a6af87280d48c8f9cc9b95/R/visualization.R#L4450-L4663) sources define the calculations. See [module scoring](../seurat-module/README.md) for a different operation.

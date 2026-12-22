@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Build a weighted nearest neighbor graph](seurat-groups/wnn.md) from paired cell embeddings. Choose the components for P032, P082 or P187 and check which search produced the ranks.
+
 [Compare GWAS estimates and PRS performance](ldsc-concordance.md) for R037, R038 and R051. Check the exact trait IDs, the measurement scales and the eight FinnGen ratio discrepancies.
 
 [Test and screen LDSC estimates](ldsc-inference.md) for P131, P140, R040 and P203. Check family completeness, dependence, reported precision and the availability of independent replicates.
