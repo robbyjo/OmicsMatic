@@ -58,4 +58,48 @@ class PlinkPruneCliTest {
         assertEquals(0,publicRun("plink-tools","--task","prune","--help").code());assertTrue(publicRun("plink-tools","--help").output().contains("--window-unit"));assertEquals(2,publicRun("plink-tools","--task","qc","--window-size","20").code());assertEquals(2,publicRun("plink-tools","--task","prune","--hwe-mode","off").code());
         requireHome();var input=fixture("public-input");Path out=root.resolve("public-prune");var args=new ArrayList<String>();args.add("plink-tools");for(var entry:options(input,"plink2",out).entrySet()){args.add("--"+entry.getKey());args.add(entry.getValue());}success(publicRun(args.toArray(String[]::new)),out);assertEquals(Set.copyOf(resource("plink2-count-legacy.in").lines().toList()),Set.copyOf(Files.readAllLines(out.resolve("prune.in"))));
     }
+
+    @Test void originalFrequencyFilterPartitionsOnlyAdmittedVariants() throws Exception {
+        requireHome();
+        var input = fixture("filtered");
+        for (String engine : List.of("plink1","plink2")) {
+            Path out = root.resolve(engine);
+            var values = options(input,engine,out);
+            values.put("maf",".25");
+            success(run(values),out);
+            var rows = table(out.resolve("maf.tsv"));
+            assertEquals(91,rows.size());
+            var pass = new java.util.HashSet<String>();
+            for (var r : rows) {
+                boolean included = 4*Integer.parseInt(r.get("minor_count")) >= 2*Integer.parseInt(r.get("called"));
+                assertEquals(included,r.get("decision").equals("PASS"));
+                if (included) pass.add(r.get("SNP"));
+            }
+            assertFalse(pass.isEmpty());
+            assertTrue(pass.size() < 91);
+            var actual = new java.util.HashSet<>(Files.readAllLines(out.resolve("prune.in")));
+            for (String s : Files.readAllLines(out.resolve("prune.out"))) assertTrue(actual.add(s));
+            assertEquals(pass,actual);
+            assertEquals(91-pass.size(),table(out.resolve("variant-decisions.tsv")).stream()
+                    .filter(r->r.get("decision").equals("PREEXCLUDED_MAF")).count());
+        }
+    }
+
+    @Test void filteringCannotBypassMinimumCallsOrMissingnessPolicy() throws Exception {
+        requireHome();
+        var input = fixture("policy");
+        var out = root.resolve("error");
+        var options = options(input,"plink2",out);
+        options.put("missing-genotypes","error");
+        options.put("maf",".4");
+        assertEquals(2,run(options).code());
+        assertFalse(Files.exists(out.resolve("prune.in")));
+        assertTrue(table(out.resolve("variant-reference.tsv")).stream()
+                .anyMatch(r->r.get("status").equals("MISSING_CALLS_PROHIBITED")));
+        options.remove("maf");
+        options.put("maf-gt",".01");
+        options.put("out",root.resolve("strict").toString());
+        assertEquals(2,run(options).code());
+        assertFalse(Files.exists(root.resolve("strict")));
+    }
 }

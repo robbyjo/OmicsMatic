@@ -154,4 +154,76 @@ class NativePruneTest {
         assertFalse(Files.exists(root.resolve("skip/prune.out")));
         assertTrue(Files.exists(root.resolve("skip/WARNINGS.md")));
     }
+
+    @Test void prefilterRemovesWindowSlotsBeforeLd() throws IOException {
+        panel(new int[]{1,2,3,4},30,1,30,12);
+        assertEquals(0,run("count","variants",2,"--maf",".05"),log);
+        assertEquals(List.of("V0","V3"),list("count/prune.in"));
+        assertEquals(List.of("V2"),list("count/prune.out"));
+        assertEquals(4,list("count/decisions.tsv").size());
+        var maf = list("count/maf.tsv");
+        assertEquals(5,maf.size());
+        assertTrue(maf.get(2).startsWith("V1\t60\t2\t"));
+        assertTrue(maf.get(2).endsWith("BELOW_MAF"));
+        assertTrue(log.contains("Filtered 1 of 4"));
+    }
+
+    @Test void filteringCanOpenAGapAndLeaveIsolatedMarkers() throws IOException {
+        panel(new int[]{1,1001,2001},-2,1,3);
+        assertEquals(0,run("gap","kb",1,"--maf","0.05"),log);
+        assertEquals(List.of("V0","V2"),list("gap/prune.in"));
+        assertTrue(list("gap/prune.out").isEmpty());
+        assertTrue(list("gap/decisions.tsv").get(1).contains("KEEP_ISOLATED"));
+    }
+
+    @Test void unobservedFrequencyAndStrictThresholdRemainDistinct() throws IOException {
+        panel(new int[]{1,2001,4001,6001},-1,3,57,15);
+        assertEquals(0,run("inclusive","kb",1,"--maf",".05"),log);
+        assertEquals(List.of("V0","V1","V2","V3"),list("inclusive/prune.in"));
+        assertEquals("V0\t0\tNA\tNA\t0.5\tPASS_UNOBSERVED",list("inclusive/maf.tsv").get(1));
+        assertTrue(log.contains("no observed founder calls"));
+        assertEquals(0,run("strict","kb",1,"--maf-gt","5e-2"),log);
+        assertEquals(List.of("V3"),list("strict/prune.in"));
+        assertTrue(list("strict/maf.tsv").get(2).endsWith("AT_OR_BELOW_MAF"));
+        assertTrue(list("strict/maf.tsv").get(3).endsWith("AT_OR_BELOW_MAF"));
+        assertEquals(0,run("smaller","kb",1,"--maf-gt",".0499999999999999999999999999"),log);
+        assertEquals(List.of("V1","V2","V3"),list("smaller/prune.in"));
+    }
+
+    @Test void selectedFoundersSetMafBeforeWindowing() throws IOException {
+        panel(new int[]{1,2,3},4,8,15);
+        Path keep = root.resolve("selection");
+        var rows = new ArrayList<String>();
+        for (int i=59;i>=10;i--) rows.add("F I"+i);
+        Files.write(keep,rows);
+        assertEquals(0,run("selected","kb",1,"--keep",keep.toString(),"--maf",".1"),log);
+        assertEquals(List.of("V2"),list("selected/prune.in"));
+        assertTrue(list("selected/maf.tsv").get(3).startsWith("V2\t50\t10\t0.1\t"));
+        assertTrue(list("selected/prune.out").isEmpty());
+    }
+
+    @Test void invalidCutoffsAndEmptySelectionCannotPublishLists() throws IOException {
+        panel(new int[]{1,2},1,2);
+        int index = 0;
+        for (String value : List.of("NaN","Infinity","-0.01","0.50000000000000001","1e-400",".5")) {
+            String run = "bad"+index++;
+            assertEquals(2,run(run,"kb",1,"--maf",value),log);
+            assertFalse(Files.exists(root.resolve(run+"/prune.in")));
+            assertFalse(Files.exists(root.resolve(run+"/maf.tsv")));
+        }
+        assertEquals(2,run("mixed","kb",1,"--maf",".01","--maf-gt",".005"),log);
+        assertEquals(2,run("half","kb",1,"--maf-gt",".5"),log);
+    }
+
+    @Test void refComplementAtVeryRareBoundary() {
+        // The same minor count can differ by a rounding unit under opposite BIM orientations.
+        var opts = java.util.Map.of("engine","native","maf",".0005");
+        var filter = PruneMaf.parse(opts);
+        try (var writer = Files.newBufferedWriter(root.resolve("test.tsv"))) {
+            assertFalse(filter.passes(writer,"rareA1",1000,1999));
+            assertTrue(filter.passes(writer,"rareA2",1000,1));
+        } catch (IOException e) {
+            fail(e);
+        }
+    }
 }

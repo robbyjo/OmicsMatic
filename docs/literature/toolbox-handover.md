@@ -6,6 +6,8 @@
 
 [Compute sample NRD from bcftools reports](sevenbridges-nrd.md) for R047. Review informative SNP counts before accepting identity. Hosted execution remains pending.
 
+[Filter by founder frequency before LD pruning](plink-maf-prune.md) for R047, R009 and P116. Separate strict cutoffs from PLINK’s inclusive filter.
+
 [Compare recurrent genes across cohorts](aml-comparison.md) with two-sided Fisher tests. R006 Table 1 uses 323 comparators and Figure 1c labels 762.
 
 [Count recurrent genes by patient](aml-recurrence.md) and audit R006 Tables 1 and 3. Confirm the FLT3 denominator and the two frequency-only participants.

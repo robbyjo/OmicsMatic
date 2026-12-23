@@ -16,6 +16,9 @@ final class NativePruneCli {
         plink-tools --task prune --engine native --bfile PREFIX --out NEW
           --window-unit kb|variants --window-size N --r2 FRACTION
           [--step-size 1] [--pair-order backward|legacy] [--keep FID_IID] [--extract IDS]
+          [--maf FRACTION | --maf-gt FRACTION]
+          Apply --maf (inclusive PLINK) or --maf-gt (strict decimal) before windowing.
+          Inspect maf.tsv for frequency exclusions. See docs/literature/plink-maf-prune.md.
           PLINK 2 autosomal biallelic hard calls in BIM order. Requires at least 50 founders.
           Use one FID IID pair or one variant ID per line without headers. A kb window
           requires step 1. A count window advances by the specified number of variants.
@@ -26,13 +29,14 @@ final class NativePruneCli {
         """;
 
     private static final Set<String> OPTIONS = Set.of("task","engine","bfile","out","options-file",
-            "keep","extract","window-unit","window-size","step-size","r2","pair-order");
+            "keep","extract","window-unit","window-size","step-size","r2","pair-order","maf","maf-gt");
 
     static int run(PlinkToolsCli.Parsed parsed, PrintStream out, PrintStream err) {
         var opts = parsed.options();
         return VariantScoreAnalysis.execute("plink-tools","prune",opts,out,err,(dir,manifest,warnings) -> {
             PlinkToolsCli.validateOptions(opts,OPTIONS);
             var config = settings(opts);
+            var filter = PruneMaf.parse(opts);
             manifest.put("engine","native-plink2-hardcall-pruning");
             if (parsed.recipeSha256()!=null) manifest.put("options_file_sha256",parsed.recipeSha256());
             manifest.put("window_unit",config.kb() ? "kb" : "variants");
@@ -48,7 +52,8 @@ final class NativePruneCli {
             try (var input = PlinkLdInputs.open(opts,manifest,warnings)) {
                 if (input.founders()<50)
                     throw new IOException("PLINK 2 pruning needs at least 50 selected founders. Check FAM and --keep");
-                new NativePruning(input,config).write(dir,manifest,warnings);
+                var selected = filter == null ? input.markers() : filter.select(input,dir,manifest,warnings);
+                new NativePruning(input,config,selected).write(dir,manifest,warnings);
                 input.check();
             }
         });

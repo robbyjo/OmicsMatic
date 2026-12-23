@@ -39,10 +39,10 @@ final class NativePruning {
         }
     }
 
-    NativePruning(PlinkLdInputs input, Config config) {
+    NativePruning(PlinkLdInputs input, Config config, List<PlinkLdInputs.Marker> selected) {
         this.input = input;
         this.config = config;
-        markers = input.markers();
+        markers = selected;
         int n = markers.size();
         reason = new int[n];
         called = new int[n];
@@ -62,7 +62,7 @@ final class NativePruning {
 
     private void load(int i, boolean isolated) throws IOException {
         interrupt();
-        var calls = input.encoded(i);
+        var calls = input.encoded(markers.get(i));
         var f = calls.frequencies();
         called[i] = f.called();
         maf[i] = f.minorAlleleFrequency();

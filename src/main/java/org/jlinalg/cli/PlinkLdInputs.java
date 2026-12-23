@@ -178,7 +178,11 @@ final class PlinkLdInputs implements AutoCloseable {
     int founders() { return frame.selectedSamples(); }
 
     HardcallLd.Calls encoded(int index) throws IOException {
-        return HardcallLd.encode(frame, bed.readPackedRow(markers.get(index).ordinal()), PlinkLdInputs::checkInterrupt);
+        return encoded(markers.get(index));
+    }
+
+    HardcallLd.Calls encoded(Marker marker) throws IOException {
+        return HardcallLd.encode(frame, bed.readPackedRow(marker.ordinal()), PlinkLdInputs::checkInterrupt);
     }
 
     void check() throws IOException {

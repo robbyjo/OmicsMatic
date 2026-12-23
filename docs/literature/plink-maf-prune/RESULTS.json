@@ -1,0 +1,412 @@
+{
+  "papers": {
+    "P116": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695626.1/PMC12695626.1.xml",
+      "sha256": "37e9b521bab31eb5679a23b0e5004652d8d6c3be018f3eed45f50aecc2b7af00"
+    },
+    "R009": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12513836.1/PMC12513836.1.xml",
+      "sha256": "a05c309f0c21aad9cf80031acef2e908243599f77f923df4da9a3b26e75c79e5"
+    },
+    "R047": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/PMC12443626.1.xml",
+      "sha256": "172605c82458a985adda4641543cef493468794378f9c8d41a395a856b1ab175"
+    },
+    "R047_supplement": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+      "sha256": "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13"
+    },
+    "R047_software_inventory": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM2_ESM.pdf",
+      "sha256": "77d7638b7b26b8f340c325adbf47bf42fed82867783564ec0958b7f3286def1e"
+    }
+  },
+  "method": "Founder hard calls, autosomes only. PLINK inclusive MAF for R047 and R009. Strict count filter for P116. Unphased pairwise pruning in two traversal orders.",
+  "source": "NYGC public test loci and simulated calls. No study cohort replication. The R009 control supplies a fixed sample list. Original pruning builds and selection cannot be inferred from these results.",
+  "runtime": "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)",
+  "executable_sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+  "plink1": "PLINK v1.9.0 64-bit (27 Sep 2026)",
+  "plink1_sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+  "verifier_sha256": "ecb0bc0254b15fe1e75c9ce776361ac979ed2227e39ee6352f315c0f062dd2dc",
+  "reference_sha256": "f44d109b28d4562f8e189288a4ead363b65b7c9da6628eaa4aefc5470d0f853f",
+  "helper_sha256": "6982adc2af9fe085457711b6e719d368f082425e582ed024d718d6bbb5a97798",
+  "prior_verifier_sha256": "769c5a1c667614e05c317f469aa50ac2bbb3110078138cb87deddc0e14eff0dd",
+  "reference_panel_sha256": "305d83c3ce6a792211e89a9b30eb80f4a74274621edd10b4c23ca75b0ab1fc60",
+  "order_digest": "SHA-256 of each ordered ID followed by LF, without a header.",
+  "historical": {
+    "version": "PLINK v2.00a6NL 64-bit (18 Mar 2024)",
+    "executable_sha256": "7fe0cd9d977bc842f50e3e5e8688a379ea43a585e7ab73795906fd70160ee31c",
+    "source": "https://codeload.github.com/chrchang/plink-ng/tar.gz/3848a39e09dea3fa408c43b1769e5b3bdc398324",
+    "source_sha256": "e86b829856f53f79c71aadf765c3dc182f6b2fe938061f3124f639ded163aff9",
+    "revision": "3848a39e09dea3fa408c43b1769e5b3bdc398324",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "make": [
+      "make",
+      "-j1",
+      "plink2",
+      "SFX=",
+      "NO_LAPACK=1",
+      "STATIC_ZSTD=",
+      "DEBUG=-O1"
+    ],
+    "partitions": {
+      "EUR-default": {
+        "in": {
+          "n": 99,
+          "sha256": "be0a4b8b4378ecc8a9c9f6bf8688010ad2c6cecfad0ec0a384a06831be12fbef"
+        },
+        "out": {
+          "n": 4559,
+          "sha256": "a2c99f4e11771f547cbb7135c969e967ce74e973cff7a91edd3999d61c524f27"
+        }
+      },
+      "EUR-legacy": {
+        "in": {
+          "n": 109,
+          "sha256": "b2a7810176bb81e509520d091381e94cb6354ea4155d93273386412781111a56"
+        },
+        "out": {
+          "n": 4549,
+          "sha256": "7819643c46810dbf4e0273c7ea8887a672171a411a1fed5dbfd67c237cd10ffd"
+        }
+      },
+      "EUR-backward": {
+        "in": {
+          "n": 99,
+          "sha256": "be0a4b8b4378ecc8a9c9f6bf8688010ad2c6cecfad0ec0a384a06831be12fbef"
+        },
+        "out": {
+          "n": 4559,
+          "sha256": "a2c99f4e11771f547cbb7135c969e967ce74e973cff7a91edd3999d61c524f27"
+        }
+      },
+      "EAS-default": {
+        "in": {
+          "n": 77,
+          "sha256": "ce4815c6477d30b9c66df5aac0d525e19e9254c5121108c39222452b8e412c0d"
+        },
+        "out": {
+          "n": 4542,
+          "sha256": "7c748eeb2688d39dd46d617847d174c6a288b12c05f475675486c1b5abdd072f"
+        }
+      },
+      "EAS-legacy": {
+        "in": {
+          "n": 96,
+          "sha256": "33b99a23f468d8dc476d9e2a5835e8b44ce107285641701f85d01edc624dc45e"
+        },
+        "out": {
+          "n": 4523,
+          "sha256": "be5a582608911592e7475d7469240cc18fed9804bd343bfb574af1b1df73c0ed"
+        }
+      },
+      "EAS-backward": {
+        "in": {
+          "n": 77,
+          "sha256": "ce4815c6477d30b9c66df5aac0d525e19e9254c5121108c39222452b8e412c0d"
+        },
+        "out": {
+          "n": 4542,
+          "sha256": "7c748eeb2688d39dd46d617847d174c6a288b12c05f475675486c1b5abdd072f"
+        }
+      },
+      "AMR-default": {
+        "in": {
+          "n": 80,
+          "sha256": "8e7f5b2352a6b41735739fb908af61841939158035f813757335287c6c6a6358"
+        },
+        "out": {
+          "n": 4568,
+          "sha256": "3f07943899c40eb5f3b80c453df7ca2ffda6f6da124746522487d3a68ba8baef"
+        }
+      },
+      "AMR-legacy": {
+        "in": {
+          "n": 89,
+          "sha256": "1490ea560708393acce2bdefcd173d514cfd7e780276a51b0e103535a5f6bdc4"
+        },
+        "out": {
+          "n": 4559,
+          "sha256": "0c3c42d42b7ef9e90cc39a5d3b877f0f7c4601c16588d2207c6a10c9831b3529"
+        }
+      },
+      "AMR-backward": {
+        "in": {
+          "n": 80,
+          "sha256": "8e7f5b2352a6b41735739fb908af61841939158035f813757335287c6c6a6358"
+        },
+        "out": {
+          "n": 4568,
+          "sha256": "3f07943899c40eb5f3b80c453df7ca2ffda6f6da124746522487d3a68ba8baef"
+        }
+      }
+    }
+  },
+  "results": {
+    "adapters": {
+      "plink1-legacy": {
+        "filtered": 34,
+        "founders": 123,
+        "partitions": {
+          "in": {
+            "n": 53,
+            "sha256": "d09b24f9e04009f8d72ff3d8e0ef54286258def7d2a35dd78fc3c7063f3357f3"
+          },
+          "out": {
+            "n": 4,
+            "sha256": "8de20f06bdde52032df18d707c80fa8255536f5dee806858d45574fb19a15aad"
+          }
+        },
+        "selected": 91
+      },
+      "plink2-backward": {
+        "filtered": 34,
+        "founders": 123,
+        "partitions": {
+          "in": {
+            "n": 53,
+            "sha256": "d09b24f9e04009f8d72ff3d8e0ef54286258def7d2a35dd78fc3c7063f3357f3"
+          },
+          "out": {
+            "n": 4,
+            "sha256": "8de20f06bdde52032df18d707c80fa8255536f5dee806858d45574fb19a15aad"
+          }
+        },
+        "selected": 91
+      },
+      "plink2-legacy": {
+        "filtered": 34,
+        "founders": 123,
+        "partitions": {
+          "in": {
+            "n": 53,
+            "sha256": "d09b24f9e04009f8d72ff3d8e0ef54286258def7d2a35dd78fc3c7063f3357f3"
+          },
+          "out": {
+            "n": 4,
+            "sha256": "8de20f06bdde52032df18d707c80fa8255536f5dee806858d45574fb19a15aad"
+          }
+        },
+        "selected": 91
+      }
+    },
+    "controls": {
+      "P116-backward": {
+        "filtered": 1800,
+        "founders": 100,
+        "partitions": {
+          "in": {
+            "n": 20,
+            "sha256": "aa502279aca9fbf4f2c3bbaae1e108dac8eb7a3d95bff303d5d054f5ccb52d07"
+          },
+          "out": {
+            "n": 60205,
+            "sha256": "b407729b8564c5acea9e1c9860b0ef9244ccf5c914727a0ccf5cf6ee503be565"
+          }
+        },
+        "selected": 62025
+      },
+      "P116-legacy": {
+        "filtered": 1800,
+        "founders": 100,
+        "partitions": {
+          "in": {
+            "n": 22,
+            "sha256": "e961f76edf5cc4eed213895564be39831517fafa28f71ef7a2f7d3350244ca42"
+          },
+          "out": {
+            "n": 60203,
+            "sha256": "2ba7a7d5a400f8b819bfaa153bc47d80d7f7361184cbc493c3fbf1129aadeee1"
+          }
+        },
+        "selected": 62025
+      },
+      "R009": {
+        "filtered": 2,
+        "founders": 50000,
+        "partitions": {
+          "in": {
+            "n": 2,
+            "sha256": "8ca9a1bf4363b88011437691d5b3ce30a79d17b7cdcf1d39367ead49305e42eb"
+          },
+          "out": {
+            "n": 5,
+            "sha256": "87c566625c949184dd2a640d4cbebd3a1c46bd9df168e083a0195da2c89182b9"
+          }
+        },
+        "selected": 9
+      },
+      "inclusive-backward": {
+        "filtered": 0,
+        "founders": 100,
+        "partitions": {
+          "in": {
+            "n": 7,
+            "sha256": "41e89a76b0e24c28940e59fede4e640847baa8f1a5735bd6551591aecaf52e82"
+          },
+          "out": {
+            "n": 6,
+            "sha256": "ccfdb8bdc929f2eb8acea937deb156daed51cf82cc25467dfe1f320bdaf03db6"
+          }
+        },
+        "selected": 13
+      },
+      "inclusive-legacy": {
+        "filtered": 0,
+        "founders": 100,
+        "partitions": {
+          "in": {
+            "n": 7,
+            "sha256": "41e89a76b0e24c28940e59fede4e640847baa8f1a5735bd6551591aecaf52e82"
+          },
+          "out": {
+            "n": 6,
+            "sha256": "ccfdb8bdc929f2eb8acea937deb156daed51cf82cc25467dfe1f320bdaf03db6"
+          }
+        },
+        "selected": 13
+      },
+      "rare": {
+        "filtered": 1,
+        "founders": 1000,
+        "partitions": {
+          "in": {
+            "n": 4,
+            "sha256": "035dc8ab8cd9618be67b2e1c8df7721cca7adb96c506f4e8bf217d73f0c171b3"
+          },
+          "out": {
+            "n": 2,
+            "sha256": "f72a6375670a7471a2ad583e90838179dc92bc3f5170824b27bab2148d81c759"
+          }
+        },
+        "selected": 7
+      },
+      "strict-backward": {
+        "filtered": 3,
+        "founders": 100,
+        "partitions": {
+          "in": {
+            "n": 6,
+            "sha256": "7f7d0676a9d814557ede12945d5753495fd578f64fb8a769ae588876ef04c275"
+          },
+          "out": {
+            "n": 4,
+            "sha256": "db804aa38a5a7d99512b283589e8b0140d33a9030d2023d27b523e03c03ff367"
+          }
+        },
+        "selected": 13
+      },
+      "strict-legacy": {
+        "filtered": 3,
+        "founders": 100,
+        "partitions": {
+          "in": {
+            "n": 6,
+            "sha256": "7f7d0676a9d814557ede12945d5753495fd578f64fb8a769ae588876ef04c275"
+          },
+          "out": {
+            "n": 4,
+            "sha256": "db804aa38a5a7d99512b283589e8b0140d33a9030d2023d27b523e03c03ff367"
+          }
+        },
+        "selected": 13
+      }
+    },
+    "exit_checks": [
+      3,
+      2
+    ],
+    "public_panel": {
+      "AMR-backward": {
+        "filtered": 20,
+        "founders": 490,
+        "partitions": {
+          "in": {
+            "n": 80,
+            "sha256": "8e7f5b2352a6b41735739fb908af61841939158035f813757335287c6c6a6358"
+          },
+          "out": {
+            "n": 4568,
+            "sha256": "3f07943899c40eb5f3b80c453df7ca2ffda6f6da124746522487d3a68ba8baef"
+          }
+        },
+        "selected": 4668
+      },
+      "AMR-legacy": {
+        "filtered": 20,
+        "founders": 490,
+        "partitions": {
+          "in": {
+            "n": 89,
+            "sha256": "1490ea560708393acce2bdefcd173d514cfd7e780276a51b0e103535a5f6bdc4"
+          },
+          "out": {
+            "n": 4559,
+            "sha256": "0c3c42d42b7ef9e90cc39a5d3b877f0f7c4601c16588d2207c6a10c9831b3529"
+          }
+        },
+        "selected": 4668
+      },
+      "EAS-backward": {
+        "filtered": 49,
+        "founders": 585,
+        "partitions": {
+          "in": {
+            "n": 77,
+            "sha256": "ce4815c6477d30b9c66df5aac0d525e19e9254c5121108c39222452b8e412c0d"
+          },
+          "out": {
+            "n": 4542,
+            "sha256": "7c748eeb2688d39dd46d617847d174c6a288b12c05f475675486c1b5abdd072f"
+          }
+        },
+        "selected": 4668
+      },
+      "EAS-legacy": {
+        "filtered": 49,
+        "founders": 585,
+        "partitions": {
+          "in": {
+            "n": 96,
+            "sha256": "33b99a23f468d8dc476d9e2a5835e8b44ce107285641701f85d01edc624dc45e"
+          },
+          "out": {
+            "n": 4523,
+            "sha256": "be5a582608911592e7475d7469240cc18fed9804bd343bfb574af1b1df73c0ed"
+          }
+        },
+        "selected": 4668
+      },
+      "EUR-backward": {
+        "filtered": 10,
+        "founders": 633,
+        "partitions": {
+          "in": {
+            "n": 99,
+            "sha256": "be0a4b8b4378ecc8a9c9f6bf8688010ad2c6cecfad0ec0a384a06831be12fbef"
+          },
+          "out": {
+            "n": 4559,
+            "sha256": "a2c99f4e11771f547cbb7135c969e967ce74e973cff7a91edd3999d61c524f27"
+          }
+        },
+        "selected": 4668
+      },
+      "EUR-legacy": {
+        "filtered": 10,
+        "founders": 633,
+        "partitions": {
+          "in": {
+            "n": 109,
+            "sha256": "b2a7810176bb81e509520d091381e94cb6354ea4155d93273386412781111a56"
+          },
+          "out": {
+            "n": 4549,
+            "sha256": "7819643c46810dbf4e0273c7ea8887a672171a411a1fed5dbfd67c237cd10ffd"
+          }
+        },
+        "selected": 4668
+      }
+    }
+  }
+}

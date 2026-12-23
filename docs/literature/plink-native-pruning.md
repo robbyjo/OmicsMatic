@@ -1,5 +1,7 @@
 # Native Java LD pruning for PLINK 2 hard calls
 
+[Filter by founder frequency before pruning](plink-maf-prune.md) for R047, R009 and P116.
+
 Use `plink-tools --task prune --engine native` to select markers from an autosomal BED/BIM/FAM panel. Java produces two ID lists and an audit of the first removal decision for each variant. It does not launch PLINK or change the genotype files. The existing `--engine plink1` and `--engine plink2` adapters have separate requirements. Use `plink-tools --task prune --help` to see both interfaces.
 
 ## Before running
@@ -37,7 +39,7 @@ Within each group, unobserved and invariant allele counts are removed, including
 | Catalog record | Reported pruning | What to verify separately |
 | --- | --- | --- |
 | [P244](https://pmc.ncbi.nlm.nih.gov/articles/PMC12461026/) | [250 kb, .2](https://github.com/aomdahl/gleanr_workflow/blob/bbda8297ed2e26d11cbdb71ade1641f3989cbf31/rules/extract_factorize.smk#L46-L57) | The 42-trait UKBB/FinnGen comparison used European 1000 Genomes LD and retained 1,663 of 14,750 candidates. Obtain the matching inputs and PLINK 2 build. The 137-trait analysis used [PLINK 1.9 clumping](plink-gleanr.md). |
-| [R009](https://pmc.ncbi.nlm.nih.gov/articles/PMC12513836/) | 1,000 kb, .1 | Reproduce the MAF filter and random 50,000-person WGS subset for the null model. The example supplies neither. |
+| [R009](https://pmc.ncbi.nlm.nih.gov/articles/PMC12513836/) | 1,000 kb, .1 | Use the [frequency filter](plink-maf-prune.md) with the actual 50,000-person WGS subset for the null model. |
 | [R044](https://pmc.ncbi.nlm.nih.gov/articles/PMC13489957/) | 200 kb, .5 | The paper names 2.00a3.7. Recover the original version, ancestry panels, per-population MAF filters and merges before claiming parity. |
 | [P024](https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/) and [P250](https://pmc.ncbi.nlm.nih.gov/articles/PMC11390475/) | Reported step 10 in a 1,000 kb window and a physical 100 kb step in a 1 Mb window, respectively | Neither step fits the current PLINK 2 kb interface. Request the exact commands and software versions. Do not convert these steps to one variant. |
 

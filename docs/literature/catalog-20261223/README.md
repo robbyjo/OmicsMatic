@@ -6,6 +6,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 **Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, eight needing review and three excluded by the user. These affect 66 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
 
+[Apply frequency filters before LD pruning](../plink-maf-prune.md) for R047, R009 and P116. Verify the reference cohort and pair order.
+
 [Compare recurrent gene frequencies](../aml-comparison.md) and review R006 Tables 1 and 7. Check the unresolved FLT3 count and Figure 1c denominator.
 
 [Convert PLINK arrays to VCF](../plink-vcf.md) for R036 and R047. Check the sample labels, allele source and sex chromosome warnings.
