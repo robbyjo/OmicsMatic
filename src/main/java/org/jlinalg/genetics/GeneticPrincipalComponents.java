@@ -248,7 +248,7 @@ public final class GeneticPrincipalComponents {
         private final double[][] fitted, weights;
         private final Options options;
         private final double residual, orthogonality;
-        private Model(List<Marker> markers, List<SampleId> basis, double[] frequencies, Options options,
+        Model(List<Marker> markers, List<SampleId> basis, double[] frequencies, Options options,
                 double[] spectrum, double[][] fitted, double[][] weights, double[] relationship,
                 double residual, double orthogonality) {
             this.markers = markers; this.basis = basis; this.frequencies = frequencies; this.options = options;
@@ -259,12 +259,16 @@ public final class GeneticPrincipalComponents {
         public List<SampleId> basisSamples() { return basis; }
         public Options options() { return options; }
         public double[] frequencies() { return frequencies.clone(); }
-        /** Full descending spectrum, including meaningful negative pairwise eigenvalues. */
+        /** Full descending spectrum for exact PCA, or the compressed spectrum for randomized PCA. */
         public double[] spectrum() { return spectrum.clone(); }
         /** Unit-norm fitted eigenvectors: basis samples by retained components. */
         public double[][] fittedCoordinates() { return copy(fitted); }
         /** Row-major symmetric GRM, in fitted-basis order. */
-        public double[] relationshipMatrix() { return relationship.clone(); }
+        public double[] relationshipMatrix() {
+            if (relationship == null)
+                throw new IllegalStateException("Randomized PCA does not construct the relationship matrix");
+            return relationship.clone();
+        }
         /** Native positive-orientation coefficients, Z*v/(M*lambda), by marker/component. */
         public double[][] projectionWeights() { return copy(weights); }
         public double maximumEigenResidual() { return residual; }

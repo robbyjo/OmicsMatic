@@ -548,7 +548,9 @@ final class OmicsCatalogCli {
                     + "Inspect the second-ID export separately. See docs/literature/king-cohorts.md. "
                     + "For a native kinship screen use plink-tools --task king --help.";
             case "plink2" -> ADC + "For exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink2. "
-                    + "For P249 review the chromosome 1 panel. Keep P191 on --engine plink2 --algorithm approx. "
+                    + "For P249 review the chromosome 1 panel. For P191 use --algorithm approx --components 20 "
+                    + "with --pca-missing mean, a declared seed and an explicit residual limit. Check panel size "
+                    + "and confirm the pruning window. See docs/literature/plink-approx-pca.md. "
                     + "See docs/literature/plink-genetic-pca.md. "
                     + "Use plink-tools --task prune --engine native for autosomal founder hard calls. "
                     + "Check the pruning window and order in docs/literature/plink-native-pruning.md. "

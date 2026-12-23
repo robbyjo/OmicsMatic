@@ -1828,14 +1828,18 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"P249,plink2,plink2","P073,plink,plink1"})
+    @CsvSource({"P249,plink2,plink2","P073,plink,plink1","P191,plink2,plink2"})
     void exactGeneticPcaKeepsTheStudyWeightConvention(String paper,String tool,String profile)throws IOException {
         run(0,"--paper",paper,"--id",tool);
         assertEquals(1,totals().get("observations"));
         var commands=read("tools.tsv");
         assertTrue(commands.contains("plink-tools --task pca --engine native --pca-weights "+profile));
         assertTrue(commands.contains("docs/literature/plink-genetic-pca.md"));
-        if(paper.equals("P249"))assertTrue(commands.contains("P191 on --engine plink2 --algorithm approx"));
+        if(paper.equals("P191")) {
+            assertTrue(commands.contains("P191 use --algorithm approx --components 20"));
+            assertTrue(commands.contains("docs/literature/plink-approx-pca.md"));
+            assertTrue(commands.contains("declared seed"));
+        }
     }
 
     @ParameterizedTest

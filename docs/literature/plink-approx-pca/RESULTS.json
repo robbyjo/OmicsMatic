@@ -1,0 +1,403 @@
+{
+  "validation": {
+    "paper": "P191",
+    "scope": "Independent controls for approximate PCA. The All of Us EUR roster, exact pruning and analysis seed are unavailable.",
+    "notebook_commit": "1067e192b0fb6182ec2f8f58bf1eb282e0090cfb",
+    "paper_notes": "a97a785bcf09998a77679b02a61df8071e44f6f328d5e5232c9c2b229a0da145",
+    "plink2": "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)",
+    "plink2_sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+    "historical_runtime": {
+      "repository": "biocontainer/plink2",
+      "tag": "alpha2.3_jan2020",
+      "manifest": "sha256:ce0ba44f7a08571b533cf78df6633e84100c94140133da998c55bb33d51ce6d8",
+      "layer": {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 54905458,
+        "digest": "sha256:0dc5d87089c01db6b16575d9e572078e7458eadd41475810afc4632179d8910f"
+      },
+      "member": "usr/local/bin/plink2",
+      "sha256": "05f247c4a6419b3db32631a331c0283dc7f01379b9a5cc7ad51363ba29b80a28"
+    },
+    "historical_command": [
+      "./plink2",
+      "--bfile",
+      "panel",
+      "--pca",
+      "20",
+      "approx",
+      "--seed",
+      "17",
+      "--threads",
+      "1",
+      "--memory",
+      "640",
+      "--out",
+      "historical"
+    ],
+    "historical_version": "PLINK v2.00a2.3LM 64-bit Intel (24 Jan 2020)   www.cog-genomics.org/plink/2.0/",
+    "historical_cohort_reproduced": false,
+    "verifier_sha256": "eb95e363cac330a4f8ae9f4514f7bd0d8bec38b9752962df0447be2738025cc5",
+    "reference_sha256": "e98b1b1e848202dc3c0b696b512e63c07dc6ad6e78374e35936f513ae51c0c7c",
+    "synthetic_generator": "fbcbc6c19636c75e78e6a8715fc059a8b7348044ef7c4be4b39c7845f10c7f2c",
+    "shared_scripts": {
+      "tools/literature/plink_genetic_pca/compare.py": "907415f21183e9bf29f14ba60352c463c7f3c5d0466e59f234a1999ded5df38f",
+      "tools/literature/plink_genetic_pca/verify.py": "404816eb2d8130733e9b05bc8c8122635b868a245307637a54a062f9f2ba01cd",
+      "tools/literature/plink_genetic_pca/panel.py": "71ee58dd599f511c06c3f5850a7e345e8ecf5f27099b92a21e519f77de0ac1f4"
+    },
+    "stress": {
+      "fitted": 5120,
+      "markers": 512,
+      "k": 5,
+      "seed": 17,
+      "max_eigenvalue_error": 4.437561602799178e-05,
+      "max_coordinate_error": 5.019527772598398e-08,
+      "coordinate_fields": 25600,
+      "weight_fields": 5120,
+      "max_weight_error": 4.973474543534806e-06,
+      "max_weight_excess_over_rounding": 3.7021774616300516e-09,
+      "outside_small_panel_check": 16,
+      "independent": {
+        "max_coefficient_error": 7.589415207398531e-18,
+        "max_residual_error": 9.367506770274758e-17,
+        "max_relative_residual": 0.03291314691641902,
+        "max_relative_eigenvalue_difference_from_exact": 0.01613267925124695,
+        "smallest_principal_cosine_to_exact": 0.704860548892109,
+        "projected": 0
+      },
+      "differences": [
+        {
+          "row": 201,
+          "marker": "V101",
+          "component": 4,
+          "aligned_java": 0.00036577679782253834,
+          "printed": 0.000365781
+        },
+        {
+          "row": 202,
+          "marker": "V101",
+          "component": 4,
+          "aligned_java": -0.00036577679782253834,
+          "printed": -0.000365781
+        },
+        {
+          "row": 229,
+          "marker": "V115",
+          "component": 1,
+          "aligned_java": 0.510878502039184,
+          "printed": 0.510878
+        },
+        {
+          "row": 230,
+          "marker": "V115",
+          "component": 1,
+          "aligned_java": -0.510878502039184,
+          "printed": -0.510878
+        },
+        {
+          "row": 279,
+          "marker": "V140",
+          "component": 5,
+          "aligned_java": -0.7802945023101004,
+          "printed": -0.780294
+        },
+        {
+          "row": 280,
+          "marker": "V140",
+          "component": 5,
+          "aligned_java": 0.7802945023101004,
+          "printed": 0.780294
+        },
+        {
+          "row": 367,
+          "marker": "V184",
+          "component": 1,
+          "aligned_java": -0.004715822169789852,
+          "printed": -0.00471583
+        },
+        {
+          "row": 368,
+          "marker": "V184",
+          "component": 1,
+          "aligned_java": 0.004715822169789852,
+          "printed": 0.00471583
+        },
+        {
+          "row": 495,
+          "marker": "V248",
+          "component": 4,
+          "aligned_java": -0.0029272270492549223,
+          "printed": -0.00292722
+        },
+        {
+          "row": 496,
+          "marker": "V248",
+          "component": 4,
+          "aligned_java": 0.0029272270492549223,
+          "printed": 0.00292722
+        },
+        {
+          "row": 593,
+          "marker": "V297",
+          "component": 5,
+          "aligned_java": -0.004952501895900548,
+          "printed": -0.00495251
+        },
+        {
+          "row": 594,
+          "marker": "V297",
+          "component": 5,
+          "aligned_java": 0.004952501895900548,
+          "printed": 0.00495251
+        },
+        {
+          "row": 913,
+          "marker": "V457",
+          "component": 4,
+          "aligned_java": -0.012918251609678204,
+          "printed": -0.0129182
+        },
+        {
+          "row": 914,
+          "marker": "V457",
+          "component": 4,
+          "aligned_java": 0.012918251609678204,
+          "printed": 0.0129182
+        },
+        {
+          "row": 959,
+          "marker": "V480",
+          "component": 5,
+          "aligned_java": -0.00029837414918225847,
+          "printed": -0.00029837
+        },
+        {
+          "row": 960,
+          "marker": "V480",
+          "component": 5,
+          "aligned_java": 0.00029837414918225847,
+          "printed": 0.00029837
+        }
+      ]
+    },
+    "panel": {
+      "sha256": {
+        "1000G.EUR.QC.1.bed": "13daae3e06a3e6fd77cc9f5792fc53c8f2ab9ba0c95fef818f78d4d2b7c94287",
+        "1000G.EUR.QC.1.bim": "871f2a9416994d1b4f630f7b6d2afd9b818762c16a3d854ac5cc1b4bb2c2c4a0",
+        "1000G.EUR.QC.1.fam": "a9d7b791e70aec4903a62d11c44d2a9c7fc9104351523c090c6c7f32dbd0c1ce",
+        "expression.gz": "6516de0924d2e2a13a46cbd0b35510acf6e90c3c7d53d22c4243730ede59353a"
+      },
+      "chromosome": 1,
+      "expression_columns": 462,
+      "source_variants": 779354,
+      "source_samples": 489,
+      "selected_variants": 2839,
+      "fitted": 344,
+      "targets": 145,
+      "interval_bp": 80000,
+      "missing_in_fit": 0,
+      "outputs": {
+        "panel.bed": "3498609c2bf57e1476426f38632df58cd00cfbdc93407484e45d09b1a0562eb3",
+        "panel.bim": "12e7464e1bc3566e574b8db3e4e267a564d8d4ef2acfab809f1a3948b06bcbb9",
+        "panel.fam": "a9d7b791e70aec4903a62d11c44d2a9c7fc9104351523c090c6c7f32dbd0c1ce",
+        "samples.tsv": "44c9d89ed6009a70664a18f59bed2d44ff4eea16bbad622b89099ff015b04910",
+        "targets.tsv": "05da2559597e08caea35f2f679221044099717b788a0a797817071642e9c6192",
+        "variants.txt": "6d8d15d223aba832e96427853c0174f2aba6b0585c46499914af701cba3fc14e"
+      }
+    },
+    "synthetic": {
+      "panel.bed": "a1fc2435486e04339b9ac09bebebf44c096abe09f7f5a5ebed592beeaf0575e7",
+      "panel.bim": "67c2ae625b18b1e35a9e91918382ff9d1c07baa442a975b6a8cc88dbd8878a18",
+      "panel.fam": "23c8a20b9d1553b0f4a3f0fc3a42621b02aa7df8802478a231da887f595d4fd3",
+      "samples.tsv": "86af0eaa6e1b1bafc0fee5673cb0a154c470e333d774a24b34b25f9d7b700465",
+      "variants.txt": "ecd9c491094e8abd580d93ac82c18551916d29351656697787d7fad38ad44814"
+    },
+    "validation": {
+      "all-seed17": {
+        "fitted": 125,
+        "reference": 125,
+        "markers": 87,
+        "k": 5,
+        "seed": 17,
+        "compressed": 60,
+        "sign_flips": 2,
+        "fields": 1500,
+        "max_eigenvalue_error": 4.8512188435267944e-06,
+        "max_coordinate_error": 4.976298667302981e-07,
+        "max_weight_error": 4.920444397260582e-06,
+        "native_orthogonality_error": 2.6645352591003757e-15,
+        "original_orthogonality_error": 1.0951076170329088e-06,
+        "independent": {
+          "max_coefficient_error": 3.469446951953614e-18,
+          "max_residual_error": 5.0523821237824507e-17,
+          "max_relative_residual": 0.003993206216163178,
+          "max_relative_eigenvalue_difference_from_exact": 9.185091231100895e-05,
+          "smallest_principal_cosine_to_exact": 0.9999609934224506,
+          "projected": 3,
+          "max_projection_error": 1.3877787807814457e-17
+        }
+      },
+      "all-seed29": {
+        "fitted": 125,
+        "reference": 125,
+        "markers": 87,
+        "k": 5,
+        "seed": 29,
+        "compressed": 60,
+        "sign_flips": 2,
+        "fields": 1500,
+        "max_eigenvalue_error": 4.877196539077033e-06,
+        "max_coordinate_error": 4.990579775820958e-07,
+        "max_weight_error": 4.701578736554524e-06,
+        "native_orthogonality_error": 1.1102230246251565e-15,
+        "original_orthogonality_error": 7.202530654115691e-07,
+        "independent": {
+          "max_coefficient_error": 3.469446951953614e-18,
+          "max_residual_error": 4.90059381963448e-17,
+          "max_relative_residual": 0.00246159915763769,
+          "max_relative_eigenvalue_difference_from_exact": 3.634522439832644e-05,
+          "smallest_principal_cosine_to_exact": 0.9999911523691126,
+          "projected": 3,
+          "max_projection_error": 2.7755575615628914e-17
+        }
+      },
+      "founders-seed17": {
+        "fitted": 125,
+        "reference": 123,
+        "markers": 87,
+        "k": 5,
+        "seed": 17,
+        "compressed": 60,
+        "sign_flips": 2,
+        "fields": 1500,
+        "max_eigenvalue_error": 2.405835361152242e-06,
+        "max_coordinate_error": 4.95268876271604e-07,
+        "max_weight_error": 4.692174945697403e-06,
+        "native_orthogonality_error": 1.9984014443252818e-15,
+        "original_orthogonality_error": 7.428710958601314e-07,
+        "independent": {
+          "max_coefficient_error": 5.204170427930421e-18,
+          "max_residual_error": 2.949029909160572e-17,
+          "max_relative_residual": 0.004215159603361862,
+          "max_relative_eigenvalue_difference_from_exact": 0.00010123830970953929,
+          "smallest_principal_cosine_to_exact": 0.9999571893255155,
+          "projected": 3,
+          "max_projection_error": 2.7755575615628914e-17
+        }
+      },
+      "founders-seed29": {
+        "fitted": 125,
+        "reference": 123,
+        "markers": 87,
+        "k": 5,
+        "seed": 29,
+        "compressed": 60,
+        "sign_flips": 2,
+        "fields": 1500,
+        "max_eigenvalue_error": 4.6008908123340575e-06,
+        "max_coordinate_error": 4.999962856522266e-07,
+        "max_weight_error": 4.792796371333452e-06,
+        "native_orthogonality_error": 1.1102230246251565e-15,
+        "original_orthogonality_error": 9.808371953523576e-07,
+        "independent": {
+          "max_coefficient_error": 5.204170427930421e-18,
+          "max_residual_error": 2.762682660764626e-17,
+          "max_relative_residual": 0.0023873990665241114,
+          "max_relative_eigenvalue_difference_from_exact": 3.470620386081258e-05,
+          "smallest_principal_cosine_to_exact": 0.9999918105621433,
+          "projected": 3,
+          "max_projection_error": 4.163336342344337e-17
+        }
+      },
+      "chr1-17": {
+        "fitted": 344,
+        "reference": 344,
+        "markers": 2839,
+        "k": 5,
+        "seed": 17,
+        "compressed": 60,
+        "sign_flips": 3,
+        "fields": 30115,
+        "max_eigenvalue_error": 4.53016527535155e-06,
+        "max_coordinate_error": 4.985411301422493e-07,
+        "max_weight_error": 4.991788447927803e-06,
+        "native_orthogonality_error": 1.5543122344752192e-15,
+        "original_orthogonality_error": 7.373027925972053e-07,
+        "independent": {
+          "max_coefficient_error": 1.951563910473908e-18,
+          "max_residual_error": 1.1394964832822652e-16,
+          "max_relative_residual": 0.020607010494324358,
+          "max_relative_eigenvalue_difference_from_exact": 0.0034152569301124647,
+          "smallest_principal_cosine_to_exact": 0.9533935446787423,
+          "projected": 145,
+          "max_projection_error": 2.5673907444456745e-16
+        }
+      },
+      "chr1-29": {
+        "fitted": 344,
+        "reference": 344,
+        "markers": 2839,
+        "k": 5,
+        "seed": 29,
+        "compressed": 60,
+        "sign_flips": 3,
+        "fields": 30115,
+        "max_eigenvalue_error": 4.2017433994345765e-06,
+        "max_coordinate_error": 4.959097768125753e-07,
+        "max_weight_error": 4.991898614692403e-06,
+        "native_orthogonality_error": 2.220446049250313e-15,
+        "original_orthogonality_error": 2.8268789886709556e-07,
+        "independent": {
+          "max_coefficient_error": 1.734723475976807e-18,
+          "max_residual_error": 7.632783294297951e-17,
+          "max_relative_residual": 0.023593571073014026,
+          "max_relative_eigenvalue_difference_from_exact": 0.004739748873438088,
+          "smallest_principal_cosine_to_exact": 0.8606270167884018,
+          "projected": 145,
+          "max_projection_error": 2.7755575615628914e-16
+        }
+      },
+      "synthetic20": {
+        "fitted": 1024,
+        "reference": 1024,
+        "markers": 1100,
+        "k": 20,
+        "seed": 17,
+        "compressed": 840,
+        "sign_flips": 10,
+        "fields": 64500,
+        "max_eigenvalue_error": 4.965187189842624e-06,
+        "max_coordinate_error": 4.4569576410080636e-07,
+        "max_weight_error": 4.997476627188746e-06,
+        "native_orthogonality_error": 9.103828801926284e-15,
+        "original_orthogonality_error": 2.2571765501133711e-07,
+        "independent": {
+          "max_coefficient_error": 4.553649124439119e-18,
+          "max_residual_error": 6.949160939140483e-17,
+          "max_relative_residual": 1.359058328404576e-10,
+          "max_relative_eigenvalue_difference_from_exact": 1.9095836023552692e-14,
+          "smallest_principal_cosine_to_exact": 0.9999999999999978,
+          "projected": 0
+        }
+      }
+    },
+    "historical": {
+      "fields": 20500,
+      "max_coordinate_error": 4.4569576410080636e-07,
+      "sha256": {
+        "historical.eigenvec": "7f6ac83101e6581d93c87a27795ef98b5050638af053a98b6f32296abccfb4d7",
+        "historical.eigenval": "6e3a2e41e52ddbdce65262a73ee70130c164037bb4b90e7557ba78143b3e56a6"
+      },
+      "max_eigenvalue_error": 4.965187189842624e-06
+    },
+    "numpy": "1.26.4",
+    "numeric_fields": 130730,
+    "projected_fields": 1510,
+    "recovery": {
+      "bad-seed": 2,
+      "small-panel": 2,
+      "strict": 2,
+      "missing-bed": 3
+    },
+    "repeat_tsv_equal": true
+  }
+}

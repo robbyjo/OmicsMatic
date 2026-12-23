@@ -2,7 +2,7 @@
 
 Use `plink-tools --task pca --engine native` for exact PCA of a human autosomal PLINK BED fileset. It fits the existing [Java genetic PCA model](../../src/main/java/org/jlinalg/genetics/GeneticPrincipalComponents.java) on a declared set of hard calls, then writes PLINK-format weights and an optional projection for other people in the fileset. No PLINK installation is needed for this command.
 
-**Before fitting**, select samples and perform appropriate genotype QC, relatedness review and LD pruning. The command uses the panel supplied. It cannot establish ancestry or independence of samples. The [paper-by-paper notes](plink-genetic-pca/PAPERS.md) explain which steps and assumptions apply. For P191 use the [original PLINK 2 approximate workflow](../../examples/plink-tools/PCA.md).
+**Before fitting**, select samples and perform appropriate genotype QC, relatedness review and LD pruning. The command uses the panel supplied. It cannot establish ancestry or independence of samples. The [paper-by-paper notes](plink-genetic-pca/PAPERS.md) explain which steps and assumptions apply. For P191 see [seeded approximate PCA in Java](plink-approx-pca.md) or the [original PLINK 2 approximate workflow](../../examples/plink-tools/PCA.md).
 
 ## Try a small example
 

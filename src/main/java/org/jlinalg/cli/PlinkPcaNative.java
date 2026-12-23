@@ -17,7 +17,7 @@ final class PlinkPcaNative {
     static final String HELP = """
         plink-tools --task pca --engine native --pca-weights plink1|plink2
           --bfile BED_PREFIX --samples PCA_SAMPLES.tsv --variants DECLARED_PANEL.txt
-          --algorithm exact --components K --pca-missing pairwise|mean
+          --algorithm exact|approx --components K --pca-missing pairwise|mean
           --missing-genotypes error|allow --minimum-reference-calls INTEGER_AT_LEAST_2
           --genome-build GRCh37|GRCh38|unspecified --chromosome-scope autosomes
           --unresolved-alleles error|exclude [--project-samples TARGETS.tsv] --out NEW
@@ -26,20 +26,28 @@ final class PlinkPcaNative {
         PLINK1 weights require pairwise. PLINK2 weights support either policy.
         Targets are non-fitted samples in the same fileset, header fid and iid separated by a tab.
         Missing centered target values contribute zero. Inspect projected.tsv and WARNINGS.md.
-        For randomized PCA use the original PLINK2 command. See docs/literature/plink-genetic-pca.md.
+        Randomized PCA requires plink2 weights, mean imputation, a positive --seed and an explicit
+        --maximum-relative-eigen-residual. Supply at least 2*K*(K+1) markers. The reported
+        spectrum is compressed. See docs/literature/plink-approx-pca.md and plink-genetic-pca.md.
         """;
 
     static int run(PlinkToolsCli.Parsed parsed, PrintStream output, PrintStream error) {
         var o = parsed.options();
         return VariantScoreAnalysis.execute("plink-tools", "pca", o, output, error, (out, manifest, warnings) -> {
             PlinkToolsCli.validateOptions(o, PlinkPcaCli.ALLOWED);
-            for (String key : List.of("seed","home","threads","timeout-seconds","memory-mib"))
-                if (o.containsKey(key)) throw new IOException("Omit --"+key+" for native exact PCA");
+            for (String key : List.of("home","threads","timeout-seconds","memory-mib"))
+                if (o.containsKey(key)) throw new IOException("Omit --"+key+" for native PCA");
             String profile = choice(o, "pca-weights", Set.of("plink1","plink2"));
-            choice(o, "algorithm", Set.of("exact"));
+            boolean approximate = choice(o, "algorithm", Set.of("exact","approx")).equals("approx");
+            if (!approximate && o.containsKey("seed")) throw new IOException("Omit --seed for native exact PCA");
+            int seed = approximate ? integer(o, "seed", null) : 0;
             choice(o, "genome-build", Set.of("GRCh37","GRCh38","unspecified"));
             choice(o, "chromosome-scope", Set.of("autosomes"));
             String missing = choice(o, "pca-missing", Set.of("mean","pairwise"));
+            if (approximate && (!profile.equals("plink2") || !missing.equals("mean")
+                    || !o.containsKey("maximum-relative-eigen-residual")))
+                throw new IOException("For randomized PCA set --pca-weights plink2, --pca-missing mean, "
+                        + "--seed and an explicit --maximum-relative-eigen-residual");
             if (profile.equals("plink1") && !missing.equals("pairwise"))
                 throw new IOException("Use --pca-missing pairwise with PLINK1 weights");
             String calls = choice(o, "missing-genotypes", Set.of("allow","error","upstream"));
@@ -75,8 +83,24 @@ final class PlinkPcaNative {
             manifest.put("fitted_samples",p.basis().size());
             manifest.put("frequency_reference_samples",p.reference().size());
             manifest.put("panel_markers",p.panel().size());
-            var model = PlinkPcaFit.fit(p,prefix,bounds,k,missing,products);
-            diagnostic(model,out,tolerance,manifest);
+            GeneticPrincipalComponents.Model model;
+            if (approximate) {
+                var fit = PlinkPcaFit.approximate(p,prefix,bounds,k,seed,products);
+                model = fit.model();
+                manifest.put("sketch_columns",fit.sketchColumns());
+                manifest.put("matrix_products",fit.work());
+                manifest.put("estimated_bytes",fit.bytes());
+                manifest.put("spectrum_scope","compressed");
+                warnings.add("WARNING. Randomized PCA reports a compressed spectrum. On success inspect eigen-quality.tsv. "
+                        + "Small residuals alone do not establish recovery of the leading subspace. "
+                        + "Check seed stability and LD pruning before interpreting ancestry coordinates.");
+                if (p.basis().size() <= 5000)
+                    warnings.add("For 5,000 or fewer samples PLINK recommends checking exact PCA when feasible.");
+                quality(fit.relativeResiduals(),model,out,tolerance,manifest);
+            } else {
+                model = PlinkPcaFit.fit(p,prefix,bounds,k,missing,products);
+                diagnostic(model,out,tolerance,manifest);
+            }
             if (calls.equals("upstream")) warnings.add("The legacy upstream missing-call setting means allow here. Java used the specified missingness policy without an external program.");
             if (p.calls().values().stream().anyMatch(c -> c.basisMissing() > 0 || c.referenceMissing() > 0))
                 warnings.add("Missing calls were present. Check variant-reference.tsv for fitted and frequency sample counts.");
@@ -96,6 +120,9 @@ final class PlinkPcaNative {
                     throw new IOException("Projection targets have missing genotypes. Review calls or explicitly allow missingness");
                 if (incomplete > 0) warnings.add(incomplete+" projection targets have missing calls. Centered missing values contribute zero. "
                         +empty+" have no observations and receive NA coordinates. Review projected.tsv.");
+                if (approximate)
+                    warnings.add("Randomized projections can differ from fitted coordinates even on training genotypes. "
+                            + "Check the relative residual for each component before combining these scores.");
                 if (missing.equals("pairwise"))
                     warnings.add("Projection always uses a fixed mean-imputed linear transform. It may differ from pairwise fitting even on training genotypes.");
                 if (targets.stream().anyMatch(p.reference()::contains))
@@ -143,18 +170,27 @@ final class PlinkPcaNative {
                                    Map<String,Object> manifest) throws IOException {
         double[] matrix = model.relationshipMatrix(), values = model.spectrum();
         double[][] vectors = model.fittedCoordinates();
+        double[] residuals = new double[model.options().components()];
+        for (int c = 0; c < residuals.length; c++) {
+            double norm = 0, error = 0;
+            for (int i=0; i<vectors.length; i++) {
+                double dot = 0;
+                for (int j=0; j<vectors.length; j++) dot += matrix[i*vectors.length+j]*vectors[j][c];
+                error = Math.hypot(error,dot-values[c]*vectors[i][c]);
+                norm = Math.hypot(norm,vectors[i][c]);
+            }
+            residuals[c] = error/(values[c]*norm);
+        }
+        quality(residuals,model,out,tolerance,manifest);
+    }
+
+    private static void quality(double[] residuals, GeneticPrincipalComponents.Model model, Path out,
+                                double tolerance, Map<String,Object> manifest) throws IOException {
         double maximum = 0;
         try (var audit = VariantScoreAnalysis.output(out,"eigen-quality.tsv","component","relative_residual","tolerance","accepted")) {
-            for (int c=0; c<model.options().components(); c++) {
-                double norm = 0, error = 0;
-                for (int i=0; i<vectors.length; i++) {
-                    double dot = 0;
-                    for (int j=0; j<vectors.length; j++) dot += matrix[i*vectors.length+j]*vectors[j][c];
-                    error = Math.hypot(error,dot-values[c]*vectors[i][c]);
-                    norm = Math.hypot(norm,vectors[i][c]);
-                }
-                double relative = error/(values[c]*norm);
-                if (!(relative<=tolerance)) throw new IOException("PC"+(c+1)+" relative eigen-residual "+relative+" exceeds "+tolerance+". Check rank and conditioning");
+            for (int c = 0; c < residuals.length; c++) {
+                double relative = residuals[c];
+                if (!(relative<=tolerance)) throw new IOException("PC"+(c+1)+" relative eigen-residual "+relative+" exceeds "+tolerance+". Check rank, conditioning and the chosen algorithm. No automatic retry");
                 maximum = Math.max(maximum,relative);
                 audit.printRecord(c+1,relative,tolerance,true);
             }

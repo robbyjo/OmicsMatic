@@ -19,7 +19,7 @@ Use the [PLINK genetic PCA guide](../plink-genetic-pca.md) to fit components on 
 
 [P045 · Pseudohaploidized data](https://pmc.ncbi.nlm.nih.gov/articles/PMC12872451/) reports PLINK 1.9 `--pca` after a 10% frequency filter and `--indep-pairwise 50 5 0.4`. The ancient calls came from single reads. Confirm their coding before interpreting a diploid hard-call fit. The projection and shrinkage settings belong to a separate smartpca analysis.
 
-[P191 · PCA and genetic relationship matrix generation](https://pmc.ncbi.nlm.nih.gov/articles/PMC13384252/) explicitly used array BED files and PLINK 1.9 QC, then PLINK 2 **approximate** PCA for the European group. Use the [original approximate workflow](../../../examples/plink-tools/PCA.md) for that algorithm. Other ancestry groups used PC-AiR with KING-robust kinship from SNPRelate.
+[P191 · PCA and genetic relationship matrix generation](https://pmc.ncbi.nlm.nih.gov/articles/PMC13384252/) explicitly used array BED files and PLINK 1.9 QC, then PLINK 2 **approximate** PCA for the European group. Use [seeded Java PCA](../plink-approx-pca.md) or the [original approximate workflow](../../../examples/plink-tools/PCA.md). Other ancestry groups used PC-AiR with KING-robust kinship from SNPRelate.
 
 ## Independent chromosome 1 comparison
 

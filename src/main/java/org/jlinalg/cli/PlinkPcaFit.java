@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 import org.jlinalg.cli.PlinkQcInputs.Id;
 import org.jlinalg.genetics.GeneticPrincipalComponents;
+import org.jlinalg.genetics.GeneticApproximatePca;
 import org.jlinalg.genetics.GeneticPrincipalComponents.Limits;
 import org.jlinalg.genetics.GeneticPrincipalComponents.Marker;
 import org.jlinalg.genetics.GeneticPrincipalComponents.Missingness;
@@ -81,10 +82,11 @@ final class PlinkPcaFit {
                 ? 8L * (input + 6L * square + 2L * m * k + 3L * n * k) + 128L * (m + n)
                 : 16L * n * k + 128L * n;
         long caller = 8L * input + 64L * (m + n) + (p.bed().samples().size() + 3L) / 4;
-        if (solver > cap.maximumEstimatedBytes() || solver + caller > bounds.retained())
-            throw new IOException("Native PCA storage limit exceeded. Reduce the panel, basis or projection batch");
+        long storage = Math.min(bounds.retained(), Runtime.getRuntime().maxMemory()/2);
+        if (solver > cap.maximumEstimatedBytes() || solver + caller > storage)
+            throw new IOException("Native PCA storage limit exceeded. Check JVM heap and --maximum-retained-mib or reduce the panel, basis or projection batch");
         return new Limits(variants, samples, cap.maximumBasisSamples(), cells, products,
-                cap.maximumEigenWork(), Math.min(cap.maximumEstimatedBytes(), bounds.retained() - caller));
+                cap.maximumEigenWork(), Math.min(cap.maximumEstimatedBytes(), storage - caller));
     }
 
     private record Data(List<Marker> markers, List<SampleId> samples, double[][] dosages,
@@ -103,6 +105,37 @@ final class PlinkPcaFit {
 
     private static Data load(PlinkPcaInputs.Prepared p, Path prefix, PlinkGlmInputs.Bounds bounds,
                              List<Id> ids, Model model) throws IOException {
+        return read(p,prefix,bounds,ids,model,(markers,samples,frequencies,reader) -> {
+            double[][] dosages = new double[markers.size()][samples.size()];
+            for (int i = 0; i < dosages.length; i++) reader.read(i,dosages[i]);
+            return new Data(markers,samples,dosages,frequencies);
+        });
+    }
+
+    static GeneticApproximatePca.Result approximate(PlinkPcaInputs.Prepared p, Path prefix,
+            PlinkGlmInputs.Bounds bounds, int components, int seed, long products) throws IOException {
+        List<Id> ordered = basis(p);
+        if (ordered.size() != p.basis().size()) throw new IOException("PCA basis contains unknown staged samples");
+        long bytes = Math.min(bounds.retained(), Runtime.getRuntime().maxMemory()/2);
+        Limits limits = new Limits(bounds.variants(), bounds.samples(), bounds.samples(),
+                bounds.cells(), products, products, bytes);
+        var mode = Missingness.MEAN_IMPUTE;
+        var defaults = Options.defaults(components, mode);
+        var options = new Options(components, mode, defaults.relativeRankTolerance(),
+                defaults.relativeBoundaryTolerance(), limits);
+        return read(p,prefix,bounds,ordered,null,(markers,samples,frequencies,reader) ->
+                GeneticApproximatePca.fit(markers,samples,frequencies,reader,seed,options));
+    }
+
+    @FunctionalInterface
+    private interface Consumer<T> {
+        T apply(List<Marker> markers, List<SampleId> samples, double[] frequencies,
+                GeneticApproximatePca.Dosages reader) throws IOException;
+    }
+
+    /** All fits and projections bind to the same checked BIM, FAM and frequency order. */
+    private static <T> T read(PlinkPcaInputs.Prepared p, Path prefix, PlinkGlmInputs.Bounds bounds,
+                              List<Id> ids, Model model, Consumer<T> consumer) throws IOException {
         var prepared = p.bed();
         if (!prepared.prefix().toAbsolutePath().normalize().equals(prefix.toAbsolutePath().normalize())
                 || Files.size(Path.of(prefix + ".bed")) > bounds.bed())
@@ -148,22 +181,20 @@ final class PlinkPcaFit {
                         || !actual.allele1().equals(v.a1()) || !actual.allele2().equals(v.a2()))
                     throw new IOException("BIM order, locus or alleles changed for PCA marker " + v.original());
             }
-            double[][] dosages = new double[panel.size()][columns.length];
-            for (int i = 0; i < selected.size(); i++) {
-                byte[] row = bed.readPackedRow(selected.get(i));
+            return consumer.apply(markers, sampleIds, frequencies, (marker, values) -> {
+                byte[] row = bed.readPackedRow(selected.get(marker));
                 for (int j = 0; j < columns.length; j++) {
                     int sample = columns[j];
                     int code = (row[sample / 4] >>> (2 * (sample % 4))) & 3;
                     // Original BIM A1 dosage. Never reorient to the minor allele.
-                    dosages[i][j] = switch (code) {
+                    values[j] = switch (code) {
                         case 0 -> 2;
                         case 2 -> 1;
                         case 3 -> 0;
                         default -> Double.NaN;
                     };
                 }
-            }
-            return new Data(markers, sampleIds, dosages, frequencies);
+            });
         }
     }
 }
