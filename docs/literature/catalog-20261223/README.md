@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Apply imputed-panel QC to REGENIE](../regenie-qc.md) for R038, R040 or P250. Check the sample roster, marker IDs and the source of each INFO score.
+
 [Test dominant and recessive inheritance](../regenie-nonadditive.md) with REGENIE step-2 predictions. Check ALLELE1, expected homozygote counts and sparse Firth diagnostics.
 
 [Test imputed BGEN probabilities](../regenie-bgen.md) with matched REGENIE predictions. Check allele order, Oxford sample IDs and INFO. Review the 2.2.4 sex assignment warning before comparing historical results.

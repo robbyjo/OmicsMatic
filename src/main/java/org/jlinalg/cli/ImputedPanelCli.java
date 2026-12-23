@@ -17,15 +17,18 @@ final class ImputedPanelCli {
             imputed-panel mfi --input UKB.mfi --chrom 1..22 --out NEW
               Screen a headerless eight-column UK Biobank release using reported MAF >0.01
               and INFO >0.7 (R040). Keep the SNP identifier distinct from the rsID.
-            imputed-panel qc --input panels.tsv --profile r040-ukb|r038-hrc|r038-topmed
-              --id-field snpid|rsid --maf-source panel|dosage [--sample Oxford.sample]
+            imputed-panel qc --input panels.tsv --profile r040-ukb|r038-hrc|r038-topmed|p250-ukb
+              --id-field snpid|rsid [--maf-source panel|dosage] [--sample Oxford.sample]
               [--omit IID_FILE] [--hard-gap 0.1] --out NEW
               Supply chrom, bgen, mfi columns in a TSV manifest. Use one row per shard.
               MFI order, selected ID, position and allele order must match the BGEN.
+              Supply --maf-source for R038 and R040. Omit it for P250, which uses external
+              INFO >0.7. Check P250 MAC and approximate Firth settings in bt-java.
               Provide all shards together for R038 sample missingness. --hard-gap is required
               for R038. It is the permitted absolute distance to the nearest integer dosage.
               Read samples.tsv, variants.tsv and any WARNINGS.md before using keep.tsv
-              and extract.txt. This command does not run imputation or submit cloud jobs.
+              and extract.txt. Use --panel-qc DIR with a matching BGEN shard in regenie-tools.
+              This command does not run imputation or submit cloud jobs.
             """;
 
     static int run(String[] args, PrintStream out, PrintStream err) {
@@ -128,6 +131,14 @@ final class ImputedPanelCli {
             file.check();
             set(names,fam);
         }
+        boolean matches(List<String> names, boolean oxford) {
+            if (ids.equals(names)) return true;
+            if (!oxford || ids.size()!=names.size()) return false;
+            for (int i=0; i<ids.size(); i++) {
+                if (!names.get(i).equals(families.get(i)+"_"+ids.get(i))) return false;
+            }
+            return new HashSet<>(names).size()==names.size();
+        }
         void omit(Pin file) throws IOException {
             var excluded=new HashSet<String>();
             try (var in=FollowupSupport.textReader(file.path())) {
@@ -176,7 +187,7 @@ final class ImputedPanelCli {
         panel.bgen.check();
     }
 
-    private record Rule(boolean uk, boolean rs, boolean fromDosage, double gap) {}
+    private record Rule(boolean uk, boolean rs, String mafSource, double gap) {}
     private static final class Results {
         final Set<String> identifiers=new HashSet<>();
         long tested,kept,unknown;
@@ -211,12 +222,17 @@ final class ImputedPanelCli {
                 if (observed==0) reasons.add("no_dosages");
             }
             double doseMaf=observed==0?Double.NaN:Math.min(sum,2.0*observed-sum)/(2.0*observed);
-            BigDecimal maf=rule.fromDosage ? (observed==0?null:BigDecimal.valueOf(doseMaf)) : m.maf;
             if (m.info==null) reasons.add("missing_info");
             else if (m.info.compareTo(rule.uk ? UK_INFO : OTHER_INFO)<=0) reasons.add("info");
-            if (maf==null) reasons.add("missing_maf");
-            else if (maf.compareTo(rule.uk ? UK_MAF : OTHER_MAF)<=0) reasons.add("maf");
-            if (maf==null || m.info==null) unknown++;
+            boolean missing=m.info==null;
+            if (!rule.mafSource.equals("none")) {
+                BigDecimal maf=rule.mafSource.equals("dosage") ? (observed==0?null:BigDecimal.valueOf(doseMaf)) : m.maf;
+                if (maf==null) {
+                    reasons.add("missing_maf");
+                    missing=true;
+                } else if (maf.compareTo(rule.uk ? UK_MAF : OTHER_MAF)<=0) reasons.add("maf");
+            }
+            if (missing) unknown++;
             String calls="NA\tNA\tNA\tNA\tNA";
             if (!rule.uk) {
                 int absent=c.kept-n0-n1-n2;
@@ -254,27 +270,47 @@ final class ImputedPanelCli {
         }
     }
 
+    private static void bridge(Path dir, List<Panel> panels, String profile, String idField,
+                               String mafSource, Pin sample) throws IOException {
+        // Hash each completed selection once. An empty extract is valid when every site failed QC.
+        String shared=String.join("\t",profile,idField,mafSource,sample==null?"NA":sample.sha256(),
+                FollowupSupport.hash(dir.resolve("samples.tsv")),FollowupSupport.hash(dir.resolve("variants.tsv")),
+                FollowupSupport.hash(dir.resolve("keep.tsv")),FollowupSupport.hash(dir.resolve("extract.txt")));
+        try (var out=Files.newBufferedWriter(dir.resolve("panel-bridge.tsv"))) {
+            out.write("chrom\tvariants\tbgen_sha256\tmfi_sha256\tprofile\tid_field\tmaf_source\tsample_sha256"
+                    +"\tsamples_sha256\tvariants_sha256\tkeep_sha256\textract_sha256\n");
+            for (Panel panel:panels) {
+                out.write(panel.chrom+"\t"+panel.source.metadata().variantCount()+"\t"+panel.bgen.sha256()
+                        +"\t"+panel.mfi.sha256()+"\t"+shared+"\n");
+            }
+        }
+    }
+
     private static void analyze(Map<String,String> opts, boolean mfi, Path dir,
                                 Map<String,Object> meta, List<String> warnings) throws IOException {
-        String profile=mfi?"r040-ukb":option(opts,"profile","r040-ukb","r038-topmed","r038-hrc");
-        boolean uk=profile.equals("r040-ukb");
-        boolean dosage=!mfi && option(opts,"maf-source","panel","dosage").equals("dosage");
-        boolean rs=!mfi && option(opts,"id-field","snpid","rsid").equals("rsid");
-        if (uk && opts.containsKey("hard-gap")) throw new IOException("R040 does not filter imputed hard calls. Remove --hard-gap");
+        String profile=mfi?"r040-ukb":option(opts,"profile","r040-ukb","r038-topmed","r038-hrc","p250-ukb");
+        boolean p250=profile.equals("p250-ukb");
+        boolean uk=p250 || profile.equals("r040-ukb");
+        if (p250 && opts.containsKey("maf-source")) throw new IOException("P250 has no MAF filter. Remove --maf-source");
+        String mafSource=mfi?"panel":p250?"none":option(opts,"maf-source","panel","dosage");
+        String idField=mfi?"snpid":option(opts,"id-field","snpid","rsid");
+        boolean rs=idField.equals("rsid");
+        if (uk && opts.containsKey("hard-gap")) throw new IOException(profile+" does not filter imputed hard calls. Remove --hard-gap");
         double gap=uk?0:number(FollowupSupport.required(opts,"hard-gap"),"hard-gap");
         if (gap<0 || gap>=0.5) throw new IOException("--hard-gap must be in [0,0.5)");
-        var rule=new Rule(uk,rs,dosage,gap);
+        var rule=new Rule(uk,rs,mafSource,gap);
         var file=input(opts,"input");
         meta.put("input_sha256",file.sha256());
         meta.put("profile",profile);
         var panels=new ArrayList<Panel>();
         var c=new Cohort();
+        Pin sample=null, omit=null;
         if (mfi) {
             panels.add(new Panel(chromosome(FollowupSupport.required(opts,"chrom")),file,null,null));
             warnings.add("MFI-only screen. Confirm chromosome, panel and target population before applying this selection. No participant exclusions were evaluated.");
         } else {
             if (opts.containsKey("sample")) {
-                var f=input(opts,"sample"); c.readSample(f); meta.put("sample_sha256",f.sha256());
+                sample=input(opts,"sample"); c.readSample(sample); meta.put("sample_sha256",sample.sha256());
             }
             List<String> external=c.ids;
             Path parent=file.path().getParent();
@@ -288,7 +324,7 @@ final class ImputedPanelCli {
                     var source=rs ? BgenVariantSource.byRsid(b.path(),external) : new BgenVariantSource(b.path(),external);
                     var names=source.metadata().sampleIds();
                     if (c.ids==null) c.set(names,names);
-                    if (!c.ids.equals(names)) throw new IOException("BGEN sample identities or order differ between inputs");
+                    if (!c.matches(names,sample!=null)) throw new IOException("BGEN sample identities or order differ between inputs");
                     if (source.metadata().variantCount()==0) throw new IOException("Empty BGEN shard");
                     c.variants=Math.addExact(c.variants,source.metadata().variantCount());
                     panels.add(new Panel(chromosome,q,b,source));
@@ -298,7 +334,7 @@ final class ImputedPanelCli {
             }
             if (panels.isEmpty()) throw new IOException("The panel manifest needs at least one data row");
             if (opts.containsKey("omit")) {
-                Pin f=input(opts,"omit"); c.omit(f); meta.put("omit_sha256",f.sha256());
+                omit=input(opts,"omit"); c.omit(omit); meta.put("omit_sha256",omit.sha256());
             }
             if (!uk) {
                 for (Panel panel:panels) countMissing(panel,c,gap);
@@ -308,16 +344,29 @@ final class ImputedPanelCli {
             c.finish(dir,uk);
             meta.put("samples_kept",c.kept);
             meta.put("samples_total",c.ids.size());
+            if (p250) warnings.add("P250. This screen uses external INFO >0.7. For association use bt-java "
+                    +"--min-mac 400 --correction firth-approx with your study-specific --p-threshold. "
+                    +"Verify the analysis population and distinguish panel INFO from association-sample INFO.");
             warnings.add("Apply both keep.tsv and extract.txt to the original panel. Check identifier field and family IDs before running association tests.");
         }
         var results=new Results();
         results.screen(panels,dir,c,rule);
-        file.check();
         if (results.tested==0) throw new IOException("No MFI rows");
-        if (results.unknown>0) warnings.add(results.unknown+" variants lacked INFO or the selected MAF. Inspect variants.tsv before interpreting exclusions.");
+        if (!mfi) {
+            bridge(dir,panels,profile,idField,mafSource,sample);
+            if (sample!=null) sample.check();
+            if (omit!=null) omit.check();
+            for (Panel panel:panels) {
+                panel.bgen.check();
+                panel.mfi.check();
+            }
+        }
+        file.check();
+        if (results.unknown>0) warnings.add(results.unknown+" variants lacked "+(p250?"INFO":"INFO or the selected MAF")
+                +". Inspect variants.tsv before interpreting exclusions.");
         if (results.kept==0) warnings.add("No variants passed. Check the supplied statistics and study profile. Do not run downstream analyses on the empty selection.");
-        meta.put("id_field",rs?"rsid":"snpid");
-        meta.put("maf_source",dosage?"dosage":"panel");
+        meta.put("id_field",idField);
+        meta.put("maf_source",mafSource);
         meta.put("variants_evaluated",results.tested);
         meta.put("variants_kept",results.kept);
     }

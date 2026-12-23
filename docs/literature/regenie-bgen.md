@@ -1,5 +1,7 @@
 # Test BGEN genotype probabilities with REGENIE predictions
 
+[Apply imputed-panel QC to REGENIE](regenie-qc.md) for R038, R040 or P250. Check the sample roster, marker IDs and the source of each INFO score.
+
 [Test dominant and recessive inheritance](regenie-nonadditive.md) with REGENIE step-2 predictions. Check ALLELE1, expected homozygote counts and sparse Firth diagnostics.
 
 Use `regenie-tools --method qt-java` for quantitative traits or `bt-java` for binary traits. These single-variant additive tests run in Java with either a sealed fitted model or phenotype-specific leave-one-chromosome-out (LOCO) predictions. The [original REGENIE adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) supports fitting the predictor. See the [quantitative](regenie-qt.md) and [binary](regenie-bt.md) guides for the two prediction scales and the original model settings.

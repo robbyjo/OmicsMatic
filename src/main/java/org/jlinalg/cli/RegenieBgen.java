@@ -21,7 +21,14 @@ import org.jlinalg.genetics.RegenieTables.Sample;
  */
 final class RegenieBgen implements Closeable {
     record Person(Sample id, byte sex, boolean hasSex) {}
-    record Marker(String chrom, int position, String id, String rsid, String first, String second, int bits) {}
+    record Marker(String chrom, int position, String id, String rsid, String first, String second, int bits) {
+        String selectedId(boolean bySnpId) {
+            if (!bySnpId) return rsid;
+            if (!id.isBlank()) return id;
+            if (!rsid.isBlank()) return rsid;
+            return chrom + ":" + position + ":" + first + ":" + second;
+        }
+    }
     private record Header(List<Person> people, int compression) {}
 
     private final DataInputStream in;
@@ -169,6 +176,11 @@ final class RegenieBgen implements Closeable {
 
     Marker next(int[] indices, boolean first, double[] g, double[] variance,
                 RegenieNonAdditive model) throws IOException {
+        return next(indices, first, g, variance, model, false);
+    }
+
+    Marker next(int[] indices, boolean first, double[] g, double[] variance,
+                RegenieNonAdditive model, boolean bySnpId) throws IOException {
         if (closed) throw new IOException("BGEN reader closed");
         if (count == variants) return null;
         if (indices.length != g.length || g.length != variance.length || variance == g)
@@ -181,7 +193,7 @@ final class RegenieBgen implements Closeable {
         }
         try {
             String id = string(in, u16(in)), rsid = string(in, u16(in)), chrom = string(in, u16(in));
-            if (rsid.isEmpty() || rsid.equals(".") || !seen.add(rsid))
+            if (!bySnpId && (rsid.isEmpty() || rsid.equals(".") || !seen.add(rsid)))
                 throw new IOException("Missing or duplicate BGEN rsID at variant " + (count + 1));
             long position = u32(in);
             if (chrom.isEmpty() || position <= 0 || position > Integer.MAX_VALUE)
@@ -194,7 +206,10 @@ final class RegenieBgen implements Closeable {
             int bits = decode(size, first, g, variance, model);
             if (++count == variants && in.read() != -1)
                 throw new IOException("Trailing bytes after declared BGEN variants");
-            return new Marker(chrom, (int) position, id, rsid, a, b, bits);
+            var marker = new Marker(chrom, (int) position, id, rsid, a, b, bits);
+            if (bySnpId && !seen.add(marker.selectedId(true)))
+                throw new IOException("Duplicate panel SNP identifier at variant " + count);
+            return marker;
         } catch (EOFException e) {
             throw new IOException("Truncated BGEN data at variant " + (count + 1), e);
         }

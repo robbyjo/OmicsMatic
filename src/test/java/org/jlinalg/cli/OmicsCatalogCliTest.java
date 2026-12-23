@@ -1084,6 +1084,7 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("docs/literature/regenie-x.md"));
         assertTrue(read("tools.tsv").contains("docs/literature/regenie-bgen.md"));
         assertTrue(read("tools.tsv").contains("docs/literature/regenie-nonadditive.md"));
+        assertTrue(read("tools.tsv").contains("docs/literature/regenie-qc.md"));
     }
 
     @Test void ldscSegIsDiscoverableForP162() throws IOException {

@@ -1,5 +1,7 @@
 # Test dominant and recessive inheritance with REGENIE predictions
 
+[Apply imputed-panel QC to REGENIE](regenie-qc.md) for R038, R040 or P250. Check the sample roster, marker IDs and the source of each INFO score.
+
 Use `regenie-tools --method qt-java` for a quantitative trait or `bt-java` for a binary trait. Both accept a fitted single-trait model or matched leave-one-chromosome-out predictions. See [quantitative inputs](regenie-qt.md), [binary inputs and Firth modes](regenie-bt.md) and [the original step-1 adapter](omics-2023-2026/REGENIE_WORKFLOWS.md).
 
 **Check which allele you are testing.** `--allele-order first` makes the first file allele the reference and tests the second. `last` makes the last allele the reference and tests the first. Java reports the tested allele as ALLELE1 and retains its orientation throughout the test. Switching alleles changes the hypothesis. A dominant effect for one allele is the complement of a recessive effect for the other.

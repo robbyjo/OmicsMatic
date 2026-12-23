@@ -39,7 +39,7 @@ final class RegenieDosage {
         return 1 - variance / (2.0 * n * frequency * (1 - frequency));
     }
 
-    static double audit(TableWriter output, int chr, RegenieBgen.Marker marker, int observed,
+    static double audit(TableWriter output, int chr, RegenieBgen.Marker marker, String id, int observed,
                         double ac, double mac, double frequency, double mean, RegenieX.Counts counts,
                         boolean skip, RegenieQtData data, double[] g, double[] variance,
                         boolean binary) throws IOException {
@@ -63,7 +63,7 @@ final class RegenieDosage {
             }
         }
         double info = info(observed, frequency, uncertainty);
-        var row = new ArrayList<>(List.<Object>of(chr, marker.position(), marker.rsid(), marker.bits(),
+        var row = new ArrayList<>(List.<Object>of(chr, marker.position(), id, marker.bits(),
                 observed, counts == null ? 2L * observed : counts.alleleNumber(),
                 counts == null ? ac : counts.alleleCount(), mac, field(frequency), field(mean), uncertainty, field(info)));
         if (binary) row.addAll(List.of(cases, observed - cases, field(caseSum / caseAN), field(controlSum / controlAN)));

@@ -1,0 +1,270 @@
+{
+  "scope": "Apply imputed-panel sample and marker decisions in Java REGENIE tests. Verify P250 and R038 methods and the P250 supplementary tables.",
+  "warnings": [
+    "Panel and trait INFO values have different populations. Check the retained participants, marker order and the desired inequality.",
+    "17 statistics in nine synthetic binary results differ from REGENIE 4.1.3 beyond the printing allowance. Check the intended software release for borderline results.",
+    "The 532 autosomal probes use invented genotypes and phenotypes. Exact participant-level fits, upstream filtering and X counts remain unverified."
+  ],
+  "validation": {
+    "reference_sha256": "87aed5f690fc76f58f102dc889a822e06e26f9370843bcba2029e1e5b7d40ce4",
+    "control_pins_sha256": "0d2abd59d61d6425796034972d7f0450863e9f6cca8c9e691799a92c1497ff6a",
+    "synthetic_inputs": {
+      "BT.list": "983e6f7541377a116e0d18a852a0a76a5fe7057eb6603932aec42b773baa0213",
+      "BT.loco": "41e803232f3882af28bea923160f5724d7100050e72492e41475f36ec6c7c283",
+      "chr1.bgen": "98b384db499080f869cf64e43ef35ef458bbedd9b2bf3e5f37b2ddd91edd5819",
+      "chr1.mfi": "2de6f8ee2bd07ba6463db13d89e6e733bedf4d0e10fa6beeb496f89ef2d8fcc1",
+      "chr2.bgen": "d36ef595bb4e13e05c9da75834898e23cfadb2edd1311cc834a3334af87aa125",
+      "chr2.mfi": "4c266dbe1f03321af5048bead12ba758e23c5b7f4d5fdd84df211c5434d790ee",
+      "covar.txt": "e6130a9d7ab55ad88f494273894c2de07856aaaf294f2f1a7b5195acbfcb54d5",
+      "example.sample": "c5732225ab41bdd58db53e76d55060d29eeab0d499d61d0f287f3e9d66f9374c",
+      "omit.txt": "68e0de6c3de2e55eda23721272a50ef8d333fd97bbb8de732957e2ffc4b14ee8",
+      "p250-ukb-1.extract": "d6a4cbd8d1c80589f8ae78ff8eeb5e7aea750fa32042c2a69b3a180191b93969",
+      "p250-ukb-2.extract": "81df897c7ef665b0f6486adf418d9790ce1db445a081a5e9a9a586e9574c8b8d",
+      "p250-ukb.keep": "c39784be74a2570fc25bd09d11ae4f8450f2e30c680bdd245c8eb0e97af500bf",
+      "panels.tsv": "f52443a3c7fa6a8d69987e53ea10a6be5e76fb006e96d4cf0d4d2cf885e2a65d",
+      "phenotypes.txt": "4c5e9e063f21613ca3de0a7fa2fd0b499320e8ce83be3f7e1831634a75b5fbc1",
+      "QT.list": "aa1e87fe9b6f2f97f862128edd2fcd28760dba28d03160483ccadf8980db18ea",
+      "QT.loco": "fc28936946f46cab17c8740a262dc7ccaf8d405c157d9f005e053dc87ed17f3b",
+      "r038-hrc-1.extract": "7f1588a0034a8f3e49422db5d0140c6bb4b22896e9b2678693c5e109dc82ed58",
+      "r038-hrc-2.extract": "8fb0cbf9aac0a4b257a4f833deeff65dbf995d00c7a8462372717e9499bd8bd6",
+      "r038-hrc.keep": "460be1771d9feaecf65d272f2c9ecd269521f02ff96b510168ddea2e38eb2496",
+      "r038-topmed-1.extract": "d0ce8cc8e60399c7335966bb6b173f014e30c435dfbc062b1d213ff9494eaffa",
+      "r038-topmed-2.extract": "68ce1d6489d5ece3e3c21e3d4e8869e4b7806d94de986334ae76cf51bc9c2bad",
+      "r038-topmed.keep": "460be1771d9feaecf65d272f2c9ecd269521f02ff96b510168ddea2e38eb2496",
+      "r040-ukb-1.extract": "7a3bc8f8f47e0241ba9a9c52e8014cc75b60911b954995c5f98dde6a81223fdb",
+      "r040-ukb-2.extract": "2549d5dd1ec414b7567e985236f8ec0f797364bdaa549051dec8cc88b712bd9f",
+      "r040-ukb.keep": "c39784be74a2570fc25bd09d11ae4f8450f2e30c680bdd245c8eb0e97af500bf"
+    },
+    "panels": {
+      "r038-hrc": {
+        "samples": 804,
+        "samples_kept": 800,
+        "variants": 40,
+        "variants_kept": 22,
+        "sample_decisions": {
+          "omitted": 2,
+          "missing_ge_0.05": 2,
+          "keep": 800
+        },
+        "variant_decisions": {
+          "info": 4,
+          "keep": 22,
+          "maf": 2,
+          "missing_info": 2,
+          "missing_maf": 2,
+          "hard_missing": 4,
+          "hwe": 2,
+          "info,missing_maf": 2
+        },
+        "hwe_tests": 40,
+        "max_abs_hwe": 8.881784197001252e-16,
+        "max_abs_maf": 5.551115123125783e-17
+      },
+      "r038-topmed": {
+        "samples": 804,
+        "samples_kept": 800,
+        "variants": 40,
+        "variants_kept": 26,
+        "sample_decisions": {
+          "omitted": 2,
+          "missing_ge_0.05": 2,
+          "keep": 800
+        },
+        "variant_decisions": {
+          "info": 6,
+          "keep": 26,
+          "missing_info": 2,
+          "hard_missing": 4,
+          "hwe": 2
+        },
+        "hwe_tests": 40,
+        "max_abs_hwe": 8.881784197001252e-16,
+        "max_abs_maf": 5.551115123125783e-17
+      },
+      "r040-ukb": {
+        "samples": 804,
+        "samples_kept": 802,
+        "variants": 40,
+        "variants_kept": 20,
+        "sample_decisions": {
+          "omitted": 2,
+          "keep": 802
+        },
+        "variant_decisions": {
+          "info": 8,
+          "keep": 20,
+          "maf": 6,
+          "missing_info": 2,
+          "missing_maf": 2,
+          "info,missing_maf": 2
+        },
+        "hwe_tests": 0,
+        "max_abs_hwe": 0.0,
+        "max_abs_maf": 5.551115123125783e-17
+      },
+      "p250-ukb": {
+        "samples": 804,
+        "samples_kept": 802,
+        "variants": 40,
+        "variants_kept": 28,
+        "sample_decisions": {
+          "omitted": 2,
+          "keep": 802
+        },
+        "variant_decisions": {
+          "info": 10,
+          "keep": 28,
+          "missing_info": 2
+        },
+        "hwe_tests": 0,
+        "max_abs_hwe": 0.0,
+        "max_abs_maf": 5.551115123125783e-17
+      }
+    },
+    "runtime_outputs": {
+      "4.1.3": {
+        "r038-hrc-1-QT": "687400c814eddedde2e7abe1c494205782a93320dcd9dfe72df2b22d57423088",
+        "r038-hrc-1-BT": "1f1324fc3ba8e3bb49410c385cd33bcacc3c14229dec266c826efbb03744b75c",
+        "r038-hrc-2-QT": "22a866cada044fc8db36b3119507a93736ded3869ef298caaa6acba23680f038",
+        "r038-hrc-2-BT": "16fca1e7f8c62cf3a95e67c5fa554416700dfa3a89237525215fb5a6f263b137",
+        "r038-topmed-1-QT": "a00de175b4febc2102631ba83d5665715022a66005dc78a1165f35ef71ed630f",
+        "r038-topmed-1-BT": "a493b62935e54daaea250977900c33ed13e881cefcc4d88a04528f62c987f1d0",
+        "r038-topmed-2-QT": "14473ab7435e15565ee1be6517555724b968211055d1f9fac051299ea5dadb61",
+        "r038-topmed-2-BT": "1c2822c1ccb80a66864eece41d4a1e84a2abef37091fd308f1d226a95765a3f2",
+        "r040-ukb-1-QT": "e69b9b22d5e7a360db665062d2c1dd358e6a1222d7c360c9b800a687e9c62234",
+        "r040-ukb-1-BT": "e45d8777add58d9ea762783a13b6a0f21830ffc4d986afdb0f37d4eee4dbcc02",
+        "r040-ukb-2-QT": "8f6d583ff82c1cd4c25dafdcb8ccb818f76bb7a4a003ad7aa6734e94a0dcfceb",
+        "r040-ukb-2-BT": "e88050601fcac575b96fe1e5ffce087d22a45dd0cf5a872d4a9265a1e1293420",
+        "p250-ukb-1-QT": "e3c0883069f4ce27d338e06f98a48043f9c52bee85de8b3ad84ee56a57670baa",
+        "p250-ukb-1-BT": "05477dd9a763f14ae3d3cf5087418538fb56e28df227ac455262ac8054c7a368",
+        "p250-ukb-1-BT-approx": "3982dbb167a3a8c2779ff3e8a7060f22a8a9282a6dc3b33d5040bd4519a29fde",
+        "p250-ukb-2-QT": "0b9a80506640e47ab3fc2f77d375ba16b0e12e192fe18a7cd2ca4398879d67de",
+        "p250-ukb-2-BT": "2653e6be18a44e0faf0b55d0dda300cdc83a842f17b5c474c491f9bd77d88a2a",
+        "p250-ukb-2-BT-approx": "c753d411f55b0b0ee508a6b39dbe69aa8bb5b8c62cba66e34a0c7685749ec732"
+      }
+    },
+    "runs": 18,
+    "totals": {
+      "rows": 214,
+      "excluded": 146,
+      "dosages": 360,
+      "corrected": 7,
+      "imputed": 1432
+    },
+    "beyond_print": {
+      "CHISQ": 4,
+      "BETA": 6,
+      "LOG10P": 7
+    },
+    "max_abs": {
+      "A1FREQ": 4.794875550495625e-07,
+      "INFO": 4.587252365739758e-07,
+      "BETA": 1.113835362803739e-06,
+      "SE": 5.154246454502909e-07,
+      "CHISQ": 2.3036261591613538e-05,
+      "LOG10P": 6.323979801159396e-06
+    },
+    "binary_rows": 120,
+    "independent_max_abs": 8.735879242216527e-10,
+    "differences_sha256": "59fa810def9bf1426f6a985b65a3673a26ece205531406405b53c280dcdb0312",
+    "studies": {
+      "paper_ids": [
+        "P250",
+        "R038"
+      ],
+      "rows": 20,
+      "study_regressions_reproduced": false,
+      "thresholds": {
+        "P250": {
+          "info_gt": 0.7,
+          "mac_ge": 400
+        },
+        "R038": {
+          "info_gt": 0.3,
+          "maf_gt": 0.0001,
+          "hardcall_missing_lt": 0.1,
+          "sample_missing_lt": 0.05,
+          "hwe_p_gt": 1e-08
+        }
+      },
+      "r038_post_qc": {
+        "HRC+UK10K": 35152666,
+        "TOPMed": 35657593
+      },
+      "source_rows": 3540,
+      "unique_tests": 3270,
+      "distinct_markers": 545,
+      "trait_marker_pairs": 654,
+      "minimum_info": 0.712658,
+      "x_tests": 65,
+      "minimum_autosomal_mac_approx": 415.6839660000227,
+      "non_single_base_markers": 100,
+      "finngen_mapped_traits": 14,
+      "finngen_validation": {
+        "baseline": {
+          "mapped": 87,
+          "supported": 81,
+          "percent": 93.1
+        },
+        "known binary": {
+          "mapped": 77,
+          "supported": 73,
+          "percent": 94.81
+        },
+        "putative novel": {
+          "mapped": 167,
+          "supported": 65,
+          "percent": 38.92
+        }
+      },
+      "caveats": [
+        "These are selected published results. The pre-QC variant universes and individual data are unavailable.",
+        "P250 Table 15 has 19 occupied cells. J841 and I61 share a cell. The (0.8, 0.9] AUC and (5000, 10000] training-case cell is empty. Training counts differ from GWAS counts.",
+        "P250 Table 9b includes multi-base alleles despite the SNP wording. Repeated UKB test rows retain their Excel row numbers. FinnGen support uses any mapping with P < 0.05 and same aligned direction per annotated code and marker among pairs with available FinnGen P.",
+        "Autosomal MAC estimates use rounded A1FREQ and test N. Exact MAC and X allele numbers are unknown.",
+        "Neither study identifies the exact INFO calculation sample set. R038 reports hard-call and sample missingness separately and reuses WGS step-1 predictions across imputation panels."
+      ],
+      "autosomal_probes": 532,
+      "omitted_x_markers": 13,
+      "artificial_cohort": true,
+      "observed_study_genotypes": false
+    },
+    "study_audit_sha256": "525ab5352acb0bfef6e455a63131b5f23e7612ecdcbb7e95862699782b5e707b",
+    "study_variants_sha256": "344cd4524bfea28f186ff4f3c11d21449a9493c182af848b00e1e13222f75016",
+    "verifier_sha256": "e8c62413e51c0426cd284366fd660f63b90c047536216a3cc9c675cbcb0817cd",
+    "sources": {
+      "P250.xml": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11390475.1/PMC11390475.1.xml",
+        "eb9935faa515e738af21fb78f2131f9be0ded5b408354b2cd9481a7d55e08a2a"
+      ],
+      "R038.xml": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851931.1/PMC12851931.1.xml",
+        "0dd1c7f36bf36c0050b32ae3ee93d2e370b65f7f577503ceca74f7c1360aa96a"
+      ],
+      "P250.xlsx": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11390475.1/41588_2024_1898_MOESM4_ESM.xlsx",
+        "bb33c6227e3a7766682496d0343ba324932db479b0a140ac844a02bb3d704b52"
+      ]
+    },
+    "source_files": {
+      "src/main/java/org/jlinalg/cli/RegenieImputation.java": "f09cbe0ef0a7c5537fe81f1a3fcac62d8506b2fd6b5b2477aa91a29daa7d7107",
+      "src/main/java/org/jlinalg/cli/RegenieQt.java": "60ceec2bab7272f3fdc32832eb41dc5ebce2110ddcc59a035400d7ea9ecaeabc",
+      "src/main/java/org/jlinalg/cli/RegenieQtData.java": "50a6184b53813a1401a6d23935e130e8dfb485304b5582a9f7c06eee8c190592",
+      "src/main/java/org/jlinalg/cli/RegenieToolsCli.java": "0d25e7255cd62d38941754601d788873abbb6f4a623ab6d3fa922d70e06edf44",
+      "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "81dd5176505072bdf770d1a5aa4be35b1ef6f0d4cab48e6252eb8f0b9a0b9452",
+      "src/main/java/org/jlinalg/cli/RegenieDosage.java": "384a4e24753098332bd022d517c9df376647a3c7370e59b3bbe391bc312c8f71",
+      "src/main/java/org/jlinalg/cli/RegenieBgen.java": "62f7d57729478ae7ca1d4b919c1c5ab6bd5aa3c17e8850a89afa54d7500ec273",
+      "src/main/java/org/jlinalg/cli/ImputedPanelCli.java": "9107792a647688d52aec08cdc934cd4b26d527f020546fff80688a7acdc846ed",
+      "src/test/java/org/jlinalg/cli/RegenieImputationTest.java": "92d94191ea50c9807d5a9bdc719f907bd09d48c0e5ab9abefd2824be19dff856",
+      "src/test/java/org/jlinalg/cli/ImputedPanelCliTest.java": "f70a08168dc64c5b7fd9c5678d7b55e3dc369fe20df4d146198f5f9e9ef09049",
+      "src/test/java/org/jlinalg/cli/RegenieDosageFixture.java": "01cfbde210798d42174a99eb70ef3121acaa702a73677f0745d01fb6f3960f9b",
+      "tools/literature/regenie_qc/verify.py": "e8c62413e51c0426cd284366fd660f63b90c047536216a3cc9c675cbcb0817cd",
+      "tools/literature/regenie_qc/reference.py": "87aed5f690fc76f58f102dc889a822e06e26f9370843bcba2029e1e5b7d40ce4",
+      "tools/literature/regenie_qc/studies.py": "3fd627efa0852ecce661d13ecb57e01d0eb213f816aaede12541840a06b5427a",
+      "tools/literature/regenie_qc/independent.py": "5537bd9e110426f16f4366b301cadb72b6e516d9a1615dbf7b2db704937805bd",
+      "tools/literature/regenie_bgen/independent.py": "38a1bdb6e6ec0c38975da594a5f14619419125289434f3a8b5c6daa97662c4d5",
+      "tools/literature/regenie_x/independent.py": "73243e0f5885a72f163a28970a0fee6bb5bab4b9961f40e0a777922e5ed7e073",
+      "tools/literature/regenie_qt/releases.json": "0d2abd59d61d6425796034972d7f0450863e9f6cca8c9e691799a92c1497ff6a"
+    }
+  }
+}

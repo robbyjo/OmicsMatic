@@ -32,6 +32,8 @@ final class RegenieQt {
             var hashes = new LinkedHashMap<Path,String>();
             String format = o.getOrDefault("format", "bed");
             boolean bgen = format.equals("bgen");
+            if (!bgen && (o.containsKey("panel-qc") || o.containsKey("info-gt")))
+                throw new IOException("--panel-qc and --info-gt require --format bgen");
             if (burden || joint || vc) {
                 if (o.containsKey("format") || o.containsKey("min-info") || o.containsKey("sample"))
                     throw new IOException("Native gene tests require BED. BGEN options apply to qt-java and bt-java only");
@@ -56,7 +58,8 @@ final class RegenieQt {
             var trait = joint ? RegenieGene.traitOptions(o) : vc ? RegenieVc.traitOptions(o)
                     : burden && binary ? RegenieBtBurden.traitOptions(o)
                     : burden ? RegenieMasks.traitOptions(o) : o;
-            var data = RegenieQtData.read(trait, bed, dir, hashes, warnings);
+            var panel = RegenieImputation.read(o, bed, hashes, manifest, warnings);
+            var data = RegenieQtData.read(trait, bed, dir, hashes, warnings, panel);
             manifest.put("engine", joint ? "Java REGENIE quantitative RGC gene tests"
                     : vc ? "Java REGENIE quantitative variance-component tests"
                     : binary && burden ? "Java REGENIE binary burden step 2"
@@ -74,7 +77,7 @@ final class RegenieQt {
             } else if (burden) {
                 var masks = RegenieMasks.read(o, bed, hashes, warnings);
                 RegenieBurden.run(masks, bed, data, order.equals("first"), mac, dir, manifest, warnings, null, binary ? o : null);
-            } else test(bed, data, order.equals("first"), mac, dir, manifest, warnings, o);
+            } else test(bed, data, order.equals("first"), mac, dir, manifest, warnings, o, panel);
             var sources = new LinkedHashMap<String,String>();
             for (var input : hashes.entrySet()) {
                 if (!hash(input.getKey()).equals(input.getValue()))
@@ -113,7 +116,7 @@ final class RegenieQt {
 
     private static void test(RegenieInputs.Genotypes bed, RegenieQtData data, boolean first, double minMac,
             Path dir, Map<String,Object> manifest, List<String> warnings,
-            Map<String,String> options) throws IOException {
+            Map<String,String> options, RegenieImputation panel) throws IOException {
         var binary = RegenieQtData.binary(options) ? options : null;
         String build = options.get("genome-build");
         String profile = options.getOrDefault("x-profile", "4.1.3");
@@ -121,7 +124,15 @@ final class RegenieQt {
         if (!RegenieX.PROFILES.contains(profile) || skip && !profile.equals("4.1.3"))
             throw new IOException("Check --x-profile. Only 4.1.3 supports --skip-dosage-comp true");
         boolean bgen = bed.format().equals("bgen");
-        double minInfo = options.containsKey("min-info") ? number(options, "min-info", 0) : Double.NEGATIVE_INFINITY;
+        boolean strict = options.containsKey("info-gt");
+        if (strict && options.containsKey("min-info"))
+            throw new IOException("Choose either --info-gt or --min-info for the trait-specific INFO filter");
+        double minInfo = strict ? number(options, "info-gt", 0)
+                : options.containsKey("min-info") ? number(options, "min-info", 0) : Double.NEGATIVE_INFINITY;
+        if (strict) {
+            if (!(minInfo >= 0 && minInfo <= 1)) throw new IOException("Specify --info-gt between 0 and 1");
+            manifest.put("info_gt", minInfo);
+        }
         if (options.containsKey("min-info")) {
             if (!(minInfo >= 0 && minInfo <= 1)) throw new IOException("Specify --min-info between 0 and 1");
             manifest.put("min_info", minInfo);
@@ -154,6 +165,8 @@ final class RegenieQt {
              var audit = build == null ? null : VariantScoreAnalysis.output(dir, "x-variants.tsv",
                      "CHROM", "GENPOS", "ID", "REGION", "N_OBSERVED", "N_MALE", "N_HET_MALE", "AN",
                      "AC", "MAC", "A1FREQ", "MEAN_DOSAGE");
+             var decisions = panel == null ? null : panel.open();
+             var selection = panel == null ? null : panel.audit(dir);
              var inheritance = model == null ? null : model.open(dir);
              var doses = bgen ? RegenieDosage.open(dir, bt != null) : null;
              var excluded = VariantScoreAnalysis.output(dir, "excluded.tsv", rejected.toArray(String[]::new))) {
@@ -163,11 +176,12 @@ final class RegenieQt {
                 int chr, pos;
                 String id, a, b;
                 if (bgen) {
-                    marker = probabilities.next(data.indices(), first, g, variance, model);
+                    marker = probabilities.next(data.indices(), first, g, variance, model,
+                            panel != null && panel.bySnpId());
                     if (marker == null) break;
                     chr = RegenieDosage.chromosome(marker.chrom());
                     pos = marker.position();
-                    id = marker.rsid();
+                    id = marker.selectedId(panel != null && panel.bySnpId());
                     a = marker.first();
                     b = marker.second();
                     if (chr == 23 && data.sex()[0] < 0)
@@ -229,12 +243,13 @@ final class RegenieQt {
                 }
                 double info = Double.NaN;
                 if (bgen) {
-                    info = RegenieDosage.audit(doses, chr, marker, observed, ac, mac, frequency, mean, counts,
+                    info = RegenieDosage.audit(doses, chr, marker, id, observed, ac, mac, frequency, mean, counts,
                             skip, data, g, variance, bt != null);
                     if (info < 0) negativeInfo++;
                 }
-                String reason = observed == 0 ? "NO_CALLS" : mac == 0 ? "MONOMORPHIC"
-                        : mac < minMac ? "LOW_MAC" : info < minInfo ? "LOW_INFO" : null;
+                boolean panelRejected = panel != null && !panel.accept(decisions, selection, marker, id, observed, mac, info);
+                String reason = panelRejected ? "PANEL_QC" : observed == 0 ? "NO_CALLS" : mac == 0 ? "MONOMORPHIC"
+                        : mac < minMac ? "LOW_MAC" : (strict ? info <= minInfo : info < minInfo) ? "LOW_INFO" : null;
                 if ("LOW_INFO".equals(reason)) belowInfo++;
                 if (model != null) {
                     String rejection = model.recode(inheritance, chr, pos, id, first ? b : a, g, observed,
@@ -279,6 +294,7 @@ final class RegenieQt {
                 warnings.add("REGENIE 2.2.4 BGEN. Its Oxford header handling shifts sex flags by two rows. "
                         + "Java uses each sample's actual sex. Check X allele counts and sex-stratified cohorts "
                         + "against the intended sample roster before comparing with legacy results.");
+            if (panel != null) panel.finish(manifest, warnings);
             manifest.put("negative_info", negativeInfo);
             manifest.put("excluded_low_info", belowInfo);
             warnings.add("BGEN DOSAGES. Check sample order, reference allele and INFO in dosages.tsv. "
@@ -321,7 +337,7 @@ final class RegenieQt {
                     + " variants. Check ALLELE1, --require-minor, homozygotes, MAC, INFO and residual variation");
         }
         if (tested == 0 && bgen)
-            throw new IOException("No testable BGEN variants. Check INFO, MAC, missingness, covariates and fit diagnostics");
+            throw new IOException("No testable BGEN variants. Check panel decisions, INFO, MAC, missingness, covariates and fit diagnostics");
         if (tested == 0) throw new IOException(bt == null ? "No testable variants. Check MAC, genotype calls and covariates" : "No testable binary variants. Check MAC, calls, covariates and Firth convergence");
         if (total != tested) warnings.add("EXCLUDED " + (total - tested) + " VARIANTS. Review excluded.tsv and verify filters and covariates.");
         if (imputed > 0) warnings.add("MISSING GENOTYPES. Mean-imputed " + imputed

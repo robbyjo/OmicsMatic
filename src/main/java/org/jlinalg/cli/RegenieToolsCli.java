@@ -23,7 +23,7 @@ final class RegenieToolsCli {
         if(Arrays.asList(args).contains("--help")){out.println(help());return 0;}
         try{
             var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.addAll(Set.of("loco","sex-specific","skip-dosage-comp","x-profile"));allowed.add("approx-carriers");allowed.addAll(Set.of("vc-tests","vc-mac-thr","combine-masks",
-                    "site-maf-lt","min-homs","require-minor","adjust","min-info"));
+                    "site-maf-lt","min-homs","require-minor","adjust","min-info","info-gt","panel-qc"));
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
             Map<String,String> o=options(flags,allowed);String method=required(o,"method");
@@ -271,6 +271,13 @@ final class RegenieToolsCli {
           [--min-homs NUMBER] for recessive only. Check inheritance.tsv for the tested ALLELE1.
           The cutoff uses observed homozygotes for BED and expected homozygotes for BGEN.
           See docs/literature/regenie-nonadditive.md for coding, exclusions and version differences.
+
+        Applying imputed-panel qc to bt-java and qt-java
+          --panel-qc DIR uses the complete selection on one original autosomal BGEN shard.
+          Supply the same --sample and --genotypes. Check panel-selection.tsv for external INFO,
+          sample and variant decisions in the panel directory, and dosages.tsv for trait INFO.
+          Use --info-gt NUMBER for a strict trait INFO cutoff or --min-info NUMBER for inclusive.
+          These optional filters apply in addition to panel QC. See docs/literature/regenie-qc.md.
 
         BGEN input for bt-java and qt-java single variants
           Replace the BED prefix with --format bgen --genotypes FILE.bgen [--sample FILE.sample]

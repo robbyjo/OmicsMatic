@@ -33,6 +33,11 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
 
     static RegenieQtData read(Map<String,String> o, RegenieInputs.Genotypes bed, Path dir,
                               Map<Path,String> hashes, List<String> warnings) throws Exception {
+        return read(o, bed, dir, hashes, warnings, null);
+    }
+
+    static RegenieQtData read(Map<String,String> o, RegenieInputs.Genotypes bed, Path dir,
+                              Map<Path,String> hashes, List<String> warnings, RegenieImputation panel) throws Exception {
         boolean binary = binary(o);
         String type = binary ? "binary" : "quantitative";
         Set<String> correction = Set.of("correction", "p-threshold", "firth-se", "approx-carriers");
@@ -43,7 +48,8 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
             if (single && (key.equals("genome-build") || key.equals("sex-specific")
                     || key.equals("skip-dosage-comp") || key.equals("x-profile") || key.equals("format")
                     || key.equals("sample") || key.equals("min-info") || key.equals("test")
-                    || key.equals("min-homs") || key.equals("require-minor")))
+                    || key.equals("min-homs") || key.equals("require-minor")
+                    || key.equals("panel-qc") || key.equals("info-gt")))
                 continue;
             if (binary && (correction.contains(key) || !sealed && key.equals("binary-coding"))) continue;
             if (binary && key.equals("rint") || !BASE.contains(key) && !extra.contains(key))
@@ -83,7 +89,7 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                 return align(bed, trait, fit.resolve("phenotypes.tsv"), fit.resolve("covariates.tsv"),
                         cov, strings(model.get("categorical")), fit.resolve("predictions/p0.loco"),
                         (boolean)model.get("rint"), kind(binary, String.valueOf(model.get("binary_coding"))),
-                        stratum, false, warnings);
+                        stratum, false, warnings, panel);
             } finally {
                 removeTree(fit);
             }
@@ -98,7 +104,7 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                 cov, o.containsKey("categorical") ? names(o.get("categorical")) : List.of(),
                 pin(o, "loco", hashes), bool(o, "rint", false),
                 kind(binary, o.getOrDefault("binary-coding", "0/1")), stratum,
-                stratum == 2 && profile.equals("2.2.4"), warnings);
+                stratum == 2 && profile.equals("2.2.4"), warnings, panel);
     }
 
     private static Kind kind(boolean binary, String coding) throws IOException {
@@ -124,7 +130,7 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
 
     private static RegenieQtData align(RegenieInputs.Genotypes bed, String trait, Path phenotype,
             Path covariates, List<String> columns, List<String> categorical, Path loco, boolean rint, Kind kind,
-            byte stratum, boolean legacyFemale, List<String> warnings) throws IOException {
+            byte stratum, boolean legacyFemale, List<String> warnings, RegenieImputation panel) throws IOException {
         if (!columns.containsAll(categorical) || new HashSet<>(categorical).size() != categorical.size())
             throw new IOException("Select unique categorical covariates from the fitted columns");
         var y = index(RegenieTables.read(phenotype, List.of(trait), Set.of(), kind));
@@ -165,6 +171,7 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                 if (!id.upstreamKey().equals(key) || ph != null && !id.equals(ph.sample())
                         || cv != null && !id.equals(cv.sample()))
                     throw new IOException("Ambiguous FID_IID across " + source + " and tables at row " + (i+1));
+                if (panel != null && !panel.keeps(i)) continue;
                 if (legacyFemale && code == 0) {
                     legacyUnknown++;
                 } else if (stratum != 0 && code != stratum) {

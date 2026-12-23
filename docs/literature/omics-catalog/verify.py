@@ -377,6 +377,7 @@ def check_results(dest, expected, data, stderr, origin, warning):
             assert "docs/literature/regenie-x.md" in t["next_step"]
             assert "docs/literature/regenie-bgen.md" in t["next_step"]
             assert "docs/literature/regenie-nonadditive.md" in t["next_step"]
+            assert "docs/literature/regenie-qc.md" in t["next_step"]
         if key == "ldsc":
             assert "ldsc-tools h2-cts --scores TSV --counts TSV --tests TSV" in t["next_step"]
             assert "docs/literature/ldsc-seg.md" in t["next_step"]
