@@ -1,0 +1,798 @@
+{
+  "scope": "P200 significant and suggestive LD clumps with explicit choices for prior regions. Original PLINK comparison on a reconstructed public panel. Cohort meta-analysis and author-specific panel membership remain unverified.",
+  "upstream": "https://www.cog-genomics.org/plink/1.9/postproc#clump",
+  "runtime": "PLINK v1.9.0 64-bit (27 Sep 2026)",
+  "executable_sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+  "verifier_sha256": "919cdc4f04d2dfca91780f5004abfd7210454fa9684403604bd56a097f0daade",
+  "helper_sha256": "ac17d925c432e1637fad265530745d7bd33598aa68a5a7d3c2593abae1d56331",
+  "reference_script_sha256": "85453de3761e9146ac6b971025c88aa2c460ee1ee72848b08e519f5159f43bf1",
+  "roster_check_sha256": "c9add0b599568dc4fd86c08ffac2247bdc680d95d1d022b7660a264fea9b3dff",
+  "tabix_helper_sha256": "994b6fbd2dea67095326d0424d16555c395c447f365b909b46dba2da74f72f21",
+  "public_inputs_sha256": "271d16ae8419436bad0b261eec53280c8afba029874956ffee87d3afff7b07e4",
+  "catalog_article": {
+    "paper_id": "P200",
+    "doi": "10.1016/j.ajhg.2026.05.011",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13393102.1/PMC13393102.1.xml",
+    "sha256": "40d98589f46ace1a254b3190e5fff5c333127e3d49d753289be0c5cbc1ca9299"
+  },
+  "notes": [
+    "The roster has 633 EUR-labelled samples. No particular omitted sample is inferred. The second roster uses two unknown parental IDs.",
+    "The study describes 1 million bp. The comparison uses --clump-kb 1000 and an inclusive 1000000 bp prior radius. The paper does not fully define prior regions.",
+    "Any difference from the reported index list is preserved. The chromosome 3 insertion has discordant P values in S2 and S22.",
+    "The verifier compares two independently selected original PLINK reports per case. Only the Java routine is used for the additional 633 roster sensitivity runs."
+  ],
+  "results": {
+    "examples": [
+      "java -jar omicsmatic.jar plink-clump leads --input hits.tsv --genome-build GRCh38 --scope trait --bfile panel --kb 1000 --r2-list 0.05 --primary-cutoff 5e-8 --cutoff 5e-7 --boundary strict --prior-bp 1000000 --prior-basis index --prior-include all --out all --no-log --no-config",
+      "java -jar omicsmatic.jar plink-clump leads --input hits.tsv --genome-build GRCh38 --scope trait --bfile panel --kb 1000 --r2-list 0.05 --primary-cutoff 5e-8 --cutoff 5e-7 --boundary strict --prior-bp 1000000 --prior-basis members --prior-include all --out members --no-log --no-config",
+      "java -jar omicsmatic.jar plink-clump leads --input hits.tsv --genome-build GRCh38 --scope trait --bfile panel --kb 1000 --r2-list 0.05 --primary-cutoff 5e-8 --cutoff 5e-7 --boundary strict --prior-bp 1000000 --prior-basis index --prior-include supported --out supported --no-log --no-config",
+      "java -jar omicsmatic.jar plink-clump leads --input hits.tsv --genome-build GRCh38 --scope trait --bfile panel --kb 1000 --r2-list 0.05 --primary-cutoff 5e-8 --cutoff 5e-7 --boundary strict --prior-bp 1000000 --prior-basis index --prior-include all --keep founders.keep --out parents --no-log --no-config"
+    ],
+    "exit_checks": [
+      3,
+      3,
+      2,
+      2
+    ],
+    "study": {
+      "paper": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13393102.2/PMC13393102.2.xml",
+      "paper_sha256": "a4302e5a85f213028cbe3cd664b4f97a3ceb06651c43def1e1815c4d3ea764d9",
+      "workbook": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13393102.2/mmc2.xlsx",
+      "workbook_sha256": "f2b5c2c595e0797a900c7d15a7b7f4b4f3206a3d74eff6437bde30db21225da1",
+      "supported_P_discrepancies": {
+        "3:89529342": {
+          "S2": 1.07e-07,
+          "S22": 2.713e-07
+        }
+      },
+      "reported": {
+        "6:133184618": {
+          "tier": "PRIMARY",
+          "support": "SUPPORTED",
+          "p": 2.712e-14,
+          "marker": "rs11752136",
+          "alleles": [
+            "G",
+            "A"
+          ],
+          "deposited_p": 2.712e-14
+        },
+        "6:133394072": {
+          "tier": "PRIMARY",
+          "support": "SUPPORTED",
+          "p": 1.341e-17,
+          "marker": "rs3777811",
+          "alleles": [
+            "A",
+            "G"
+          ],
+          "deposited_p": 1.341e-17
+        },
+        "8:71007227": {
+          "tier": "PRIMARY",
+          "support": "SUPPORTED",
+          "p": 7.247e-09,
+          "marker": "rs2639899",
+          "alleles": [
+            "T",
+            "C"
+          ],
+          "deposited_p": 7.247e-09
+        },
+        "8:71583477": {
+          "tier": "PRIMARY",
+          "support": "SUPPORTED",
+          "p": 1.081e-09,
+          "marker": "rs145240113",
+          "alleles": [
+            "A",
+            "G"
+          ],
+          "deposited_p": 1.081e-09
+        },
+        "10:93191324": {
+          "tier": "PRIMARY",
+          "support": "SUPPORTED",
+          "p": 9.508e-13,
+          "marker": "rs61861121",
+          "alleles": [
+            "G",
+            "A"
+          ],
+          "deposited_p": 9.508e-13
+        },
+        "1:87460047": {
+          "tier": "SECONDARY",
+          "support": "SUPPORTED",
+          "p": 1.459e-07,
+          "marker": "rs1199565",
+          "alleles": [
+            "T",
+            "A"
+          ],
+          "deposited_p": 1.459e-07
+        },
+        "3:89529342": {
+          "tier": "SECONDARY",
+          "support": "SUPPORTED",
+          "p": 2.713e-07,
+          "marker": "-",
+          "alleles": [
+            "T",
+            "TA"
+          ],
+          "deposited_p": 2.713e-07
+        },
+        "15:58045854": {
+          "tier": "SECONDARY",
+          "support": "SUPPORTED",
+          "p": 8.595e-08,
+          "marker": "rs6493979",
+          "alleles": [
+            "G",
+            "A"
+          ],
+          "deposited_p": 8.595e-08
+        },
+        "8:1496203": {
+          "tier": "PRIMARY",
+          "support": "UNSUPPORTED",
+          "p": 4.34e-08,
+          "marker": "rs61215935",
+          "alleles": [
+            "C"
+          ],
+          "deposited_p": 4.335e-08
+        },
+        "1:13792834": {
+          "tier": "SECONDARY",
+          "support": "UNSUPPORTED",
+          "p": 4.48e-07,
+          "marker": "rs139088007",
+          "alleles": [
+            "T"
+          ],
+          "deposited_p": 4.481e-07
+        },
+        "1:13798513": {
+          "tier": "SECONDARY",
+          "support": "UNSUPPORTED",
+          "p": 9.1e-08,
+          "marker": "rs141563690",
+          "alleles": [
+            "A"
+          ],
+          "deposited_p": 9.097e-08
+        },
+        "3:70938432": {
+          "tier": "SECONDARY",
+          "support": "UNSUPPORTED",
+          "p": 1.65e-07,
+          "marker": "rs77127550",
+          "alleles": [
+            "T"
+          ],
+          "deposited_p": 1.648e-07
+        },
+        "17:72741864": {
+          "tier": "SECONDARY",
+          "support": "UNSUPPORTED",
+          "p": 8.73e-08,
+          "marker": "rs16977364",
+          "alleles": [
+            "A"
+          ],
+          "deposited_p": 8.725e-08
+        },
+        "17:72740720": {
+          "tier": "SECONDARY",
+          "support": "UNSUPPORTED",
+          "p": 3.82e-07,
+          "marker": "rs79953914",
+          "alleles": [
+            "A"
+          ],
+          "deposited_p": 3.817e-07
+        },
+        "21:30868625": {
+          "tier": "SECONDARY",
+          "support": "UNSUPPORTED",
+          "p": 4.06e-07,
+          "marker": "rs75717299",
+          "alleles": [
+            "G"
+          ],
+          "deposited_p": 4.064e-07
+        }
+      }
+    },
+    "cases": {
+      "all": {
+        "assigned": 351,
+        "indices": 15,
+        "held": 175,
+        "panel_size": 633,
+        "owners_sha256": "a9fbecdb45bfb3a5a09a2e50a02b2fc9daca786050c5c1ec49bc14c9246118ae",
+        "matched": 15,
+        "missing_or_changed": {},
+        "additional": [],
+        "fixed": 7,
+        "calculated": [
+          {
+            "id": "6:133184618:G:A",
+            "p": "2.712e-14",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 53,
+            "mac": 296
+          },
+          {
+            "id": "6:133394072:A:G",
+            "p": "1.341e-17",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 15,
+            "mac": 114
+          },
+          {
+            "id": "10:93191324:G:A",
+            "p": "9.508e-13",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 15,
+            "mac": 118
+          },
+          {
+            "id": "8:1496203:T:C",
+            "p": "4.335e-08",
+            "tier": "PRIMARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "8:71007227:T:C",
+            "p": "7.247e-09",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 145,
+            "mac": 596
+          },
+          {
+            "id": "8:71583477:A:G",
+            "p": "1.081e-09",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 54,
+            "mac": 126
+          },
+          {
+            "id": "15:58045854:G:A",
+            "p": "8.595e-08",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 40,
+            "mac": 557
+          },
+          {
+            "id": "17:72740720:G:A",
+            "p": "3.817e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "17:72741864:G:A",
+            "p": "8.725e-08",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:13792834:C:T",
+            "p": "4.481e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:13798513:G:A",
+            "p": "9.097e-08",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:87460047:T:A",
+            "p": "1.459e-07",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 13,
+            "mac": 614
+          },
+          {
+            "id": "3:70938432:C:T",
+            "p": "1.648e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "3:89529342:T:TA",
+            "p": "2.713e-07",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 1,
+            "mac": 354
+          },
+          {
+            "id": "21:30868625:A:G",
+            "p": "4.064e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          }
+        ]
+      },
+      "members": {
+        "assigned": 351,
+        "indices": 15,
+        "held": 175,
+        "panel_size": 633,
+        "owners_sha256": "a9fbecdb45bfb3a5a09a2e50a02b2fc9daca786050c5c1ec49bc14c9246118ae",
+        "matched": 15,
+        "missing_or_changed": {},
+        "additional": [],
+        "fixed": 7,
+        "calculated": [
+          {
+            "id": "6:133184618:G:A",
+            "p": "2.712e-14",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 53,
+            "mac": 296
+          },
+          {
+            "id": "6:133394072:A:G",
+            "p": "1.341e-17",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 15,
+            "mac": 114
+          },
+          {
+            "id": "10:93191324:G:A",
+            "p": "9.508e-13",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 15,
+            "mac": 118
+          },
+          {
+            "id": "8:1496203:T:C",
+            "p": "4.335e-08",
+            "tier": "PRIMARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "8:71007227:T:C",
+            "p": "7.247e-09",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 145,
+            "mac": 596
+          },
+          {
+            "id": "8:71583477:A:G",
+            "p": "1.081e-09",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 54,
+            "mac": 126
+          },
+          {
+            "id": "15:58045854:G:A",
+            "p": "8.595e-08",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 40,
+            "mac": 557
+          },
+          {
+            "id": "17:72740720:G:A",
+            "p": "3.817e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "17:72741864:G:A",
+            "p": "8.725e-08",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:13792834:C:T",
+            "p": "4.481e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:13798513:G:A",
+            "p": "9.097e-08",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:87460047:T:A",
+            "p": "1.459e-07",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 13,
+            "mac": 614
+          },
+          {
+            "id": "3:70938432:C:T",
+            "p": "1.648e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "3:89529342:T:TA",
+            "p": "2.713e-07",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 1,
+            "mac": 354
+          },
+          {
+            "id": "21:30868625:A:G",
+            "p": "4.064e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          }
+        ]
+      },
+      "supported": {
+        "assigned": 352,
+        "indices": 16,
+        "held": 174,
+        "panel_size": 633,
+        "owners_sha256": "9d0c32702a3064953240db3557a63b81c933a221225e453813d36a9f85aca719",
+        "matched": 15,
+        "missing_or_changed": {},
+        "additional": [
+          "8:1496429"
+        ],
+        "fixed": 8,
+        "calculated": [
+          {
+            "id": "6:133184618:G:A",
+            "p": "2.712e-14",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 53,
+            "mac": 296
+          },
+          {
+            "id": "6:133394072:A:G",
+            "p": "1.341e-17",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 15,
+            "mac": 114
+          },
+          {
+            "id": "10:93191324:G:A",
+            "p": "9.508e-13",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 15,
+            "mac": 118
+          },
+          {
+            "id": "8:1496203:T:C",
+            "p": "4.335e-08",
+            "tier": "PRIMARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "8:1496429:C:G",
+            "p": "4.903e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "8:71007227:T:C",
+            "p": "7.247e-09",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 145,
+            "mac": 596
+          },
+          {
+            "id": "8:71583477:A:G",
+            "p": "1.081e-09",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 54,
+            "mac": 126
+          },
+          {
+            "id": "15:58045854:G:A",
+            "p": "8.595e-08",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 40,
+            "mac": 557
+          },
+          {
+            "id": "17:72740720:G:A",
+            "p": "3.817e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "17:72741864:G:A",
+            "p": "8.725e-08",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:13792834:C:T",
+            "p": "4.481e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:13798513:G:A",
+            "p": "9.097e-08",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:87460047:T:A",
+            "p": "1.459e-07",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 13,
+            "mac": 614
+          },
+          {
+            "id": "3:70938432:C:T",
+            "p": "1.648e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "3:89529342:T:TA",
+            "p": "2.713e-07",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 1,
+            "mac": 354
+          },
+          {
+            "id": "21:30868625:A:G",
+            "p": "4.064e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          }
+        ]
+      },
+      "parents": {
+        "assigned": 351,
+        "indices": 15,
+        "held": 175,
+        "panel_size": 525,
+        "owners_sha256": "a9fbecdb45bfb3a5a09a2e50a02b2fc9daca786050c5c1ec49bc14c9246118ae",
+        "matched": 15,
+        "missing_or_changed": {},
+        "additional": [],
+        "fixed": 7,
+        "calculated": [
+          {
+            "id": "6:133184618:G:A",
+            "p": "2.712e-14",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 53,
+            "mac": 255
+          },
+          {
+            "id": "6:133394072:A:G",
+            "p": "1.341e-17",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 15,
+            "mac": 92
+          },
+          {
+            "id": "10:93191324:G:A",
+            "p": "9.508e-13",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 15,
+            "mac": 98
+          },
+          {
+            "id": "8:1496203:T:C",
+            "p": "4.335e-08",
+            "tier": "PRIMARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "8:71007227:T:C",
+            "p": "7.247e-09",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 145,
+            "mac": 501
+          },
+          {
+            "id": "8:71583477:A:G",
+            "p": "1.081e-09",
+            "tier": "PRIMARY",
+            "support": "SUPPORTED",
+            "others": 54,
+            "mac": 111
+          },
+          {
+            "id": "15:58045854:G:A",
+            "p": "8.595e-08",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 40,
+            "mac": 464
+          },
+          {
+            "id": "17:72740720:G:A",
+            "p": "3.817e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "17:72741864:G:A",
+            "p": "8.725e-08",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:13792834:C:T",
+            "p": "4.481e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:13798513:G:A",
+            "p": "9.097e-08",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "1:87460047:T:A",
+            "p": "1.459e-07",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 13,
+            "mac": 499
+          },
+          {
+            "id": "3:70938432:C:T",
+            "p": "1.648e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          },
+          {
+            "id": "3:89529342:T:TA",
+            "p": "2.713e-07",
+            "tier": "SECONDARY",
+            "support": "SUPPORTED",
+            "others": 1,
+            "mac": 295
+          },
+          {
+            "id": "21:30868625:A:G",
+            "p": "4.064e-07",
+            "tier": "SECONDARY",
+            "support": "UNSUPPORTED",
+            "others": 0,
+            "mac": 0
+          }
+        ]
+      }
+    },
+    "scan": {
+      "bytes": 543999930,
+      "eligible": 529,
+      "rows": 13423260,
+      "sha256": "e8e9f71f4ef732b5047839782873b88c347703786747fcd99a8456e44adc5120",
+      "significant": 289,
+      "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90809001-GCST90810000/GCST90809428/GCST90809428.tsv.gz"
+    },
+    "unmatched": [
+      {
+        "chr": "6",
+        "pos": "133149079",
+        "other": "T",
+        "effect": "TA",
+        "p": "6.154e-08",
+        "reason": "AMBIGUOUS"
+      },
+      {
+        "chr": "8",
+        "pos": "70689443",
+        "other": "AAT",
+        "effect": "A",
+        "p": "3.502e-07",
+        "reason": "AMBIGUOUS"
+      },
+      {
+        "chr": "8",
+        "pos": "71012035",
+        "other": "G",
+        "effect": "GA",
+        "p": "2.288e-08",
+        "reason": "AMBIGUOUS"
+      }
+    ],
+    "roster": {
+      "selections": 633,
+      "samples": 632,
+      "compared_to_full": {
+        "same_assignments": 633,
+        "same_decisions": 633,
+        "same_holds": 633
+      },
+      "index_or_support_changes": {}
+    }
+  }
+}

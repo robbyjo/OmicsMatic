@@ -4,6 +4,8 @@ Use `plink-clump leads` for an association table with multiple phenotypes. The n
 
 **Before using a locus count, confirm the genome build, founder population, distance convention and thresholds.** Review `WARNINGS.md` and `suppressed.tsv`. A locus constructed from positions alone does not establish independence. The [published checks](plink-leads/RESULTS.json) document discrepancies in P035 and P097.
 
+For sequential significance thresholds with separate singleton decisions, see [two-stage LD clumping](gwas-groups.md). Each LD threshold has its own two stages. In this mode the membership and held tables together account for the eligible associations.
+
 ## Input and choices
 
 Use a tab-separated table with a header. For example, the following two rows refer to the same marker for different proteins.

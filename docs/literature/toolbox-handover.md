@@ -18,6 +18,8 @@
 
 [Select gene–environment interactions](logistf/SELECTION.md) for binary or quantitative outcomes and inspect all 100 published R040 discovery sets.
 
+[Run two-stage LD clumping](gwas-groups.md) for P200. Review the definition of previously occupied regions and the reference sample count.
+
 [Select and group lead associations](plink-leads.md) with explicit distance and LD thresholds. Check whether the study merges points or interval endpoints. Review reported differences in P035 and P097.
 
 [Fit quantitative protein or metabolite associations](plink-quantitative.md). For P097, check age and sex effects, prepare phenotypes before screening variants and inspect each conditioning round. Use explicit plotting positions for residual ranks.

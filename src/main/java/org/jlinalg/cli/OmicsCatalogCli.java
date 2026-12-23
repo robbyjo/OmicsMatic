@@ -464,6 +464,7 @@ final class OmicsCatalogCli {
                     + "For P076 add --p1 0.01 --p2 0.01 --kb 1000 --r2 0.01 with matched European LD. "
                     + "Use plink-clump leads for regional selection, independent LD cutoffs and physical locus merging. "
                     + "Check the distance convention in docs/literature/plink-leads.md for P023, P035, P097, P120 and P162. "
+                    + "For P200, see docs/literature/gwas-groups.md for two-stage clumping and singleton checks. "
                     + "For P244 use plink-clump --gleanr-studies with the full study roster and GRCh37 panel. "
                     + "P is a ranking score in this mode. See docs/literature/plink-gleanr.md. "
                     + "Check missing-index.tsv and the panel ancestry. See docs/literature/plink-clump/README.md. "

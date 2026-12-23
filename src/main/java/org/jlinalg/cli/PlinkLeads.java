@@ -25,6 +25,10 @@ final class PlinkLeads {
           [--cutoff VALUE --boundary strict|inclusive] [--lead-bp N]
           [--bfile BED_PREFIX --r2-list 0.9,0.6 --kb 250 [--keep FID_IID]]
           [--span point|members|input] [--flank-bp N] [--merge-bp N --gap lt|le]
+          [--primary-cutoff VALUE --prior-bp N --prior-basis index|members
+           --prior-include all|supported]
+        For two-stage LD clumping use --scope trait and --cutoff with --boundary strict.
+        Review signals.tsv and held.tsv. See docs/literature/gwas-groups.md.
         One row per trait and variant. Include trait, chr, pos, id and the chosen metric.
         Use --round with quantitative scans. --span input also requires start and end.
         Optional lead suppression is inclusive, within trait and chromosome, before LD.
@@ -34,16 +38,17 @@ final class PlinkLeads {
         """;
 
     private static final Set<String> ALLOWED = Set.of("input","genome-build","scope","out","metric","round",
-            "cutoff","boundary","lead-bp","bfile","r2-list","kb","keep","span","flank-bp","merge-bp","gap");
-    private record Hit(String trait, int chr, int pos, String id, String value, BigDecimal order,
+            "cutoff","boundary","lead-bp","bfile","r2-list","kb","keep","span","flank-bp","merge-bp","gap",
+            "primary-cutoff","prior-bp","prior-basis","prior-include");
+    record Hit(String trait, int chr, int pos, String id, String value, BigDecimal order,
                        int start, int end, long line) {}
     private record Key(String trait, String id) {}
     private record Place(int chr, int pos) {}
     private record Group(String name, int chr) {}
-    private record Plan(String metric, BigDecimal limit, boolean strict, boolean pooled, int round,
+    record Plan(String metric, BigDecimal limit, boolean strict, boolean pooled, int round,
                         int lead, String span, int flank, int merge, boolean less, List<Double> cutoffs, int radius) {}
-    private record Member(Hit hit, Hit index, double ld) {}
-    private record Block(long start, long end, Hit lead, List<Member> members) {}
+    record Member(Hit hit, Hit index, double ld) {}
+    record Block(long start, long end, Hit lead, List<Member> members) {}
     private static final Comparator<Hit> PRIORITY = Comparator.comparing(Hit::order).thenComparingLong(Hit::line);
 
     static int run(String[] args, PrintStream out, PrintStream err) {
@@ -61,14 +66,14 @@ final class PlinkLeads {
         }
     }
 
-    private static int distance(Map<String,String> opts, String key, int fallback) throws IOException {
+    static int distance(Map<String,String> opts, String key, int fallback) throws IOException {
         if (!opts.containsKey(key)) return fallback;
         int value = Integer.parseInt(required(opts, key));
         if (value < 0) throw new IOException("--" + key + " requires a nonnegative integer");
         return value;
     }
 
-    private static String choice(Map<String,String> o, String key, String fallback, String... allowed) throws IOException {
+    static String choice(Map<String,String> o, String key, String fallback, String... allowed) throws IOException {
         String value = fallback == null ? required(o, key) : o.getOrDefault(key, fallback);
         if (!List.of(allowed).contains(value)) throw new IOException("Check --" + key + ". Choose " + String.join(" or ", allowed));
         return value;
@@ -76,7 +81,7 @@ final class PlinkLeads {
 
     // Decimal ordering preserves P values below Double.MIN_VALUE. A printed zero
     // has lost the ordering information needed for selecting a sentinel.
-    private static BigDecimal order(String s, String metric) throws IOException {
+    static BigDecimal order(String s, String metric) throws IOException {
         if (s.length() > 128) throw new IOException("Excessive metric precision");
         BigDecimal value = new BigDecimal(s);
         if (Math.abs((long)value.scale()) > 100000 || value.signum() < 0) throw new IOException("Invalid " + metric);
@@ -190,6 +195,7 @@ final class PlinkLeads {
     private static void execute(Map<String,String> opts, Path dir, Map<String,Object> manifest,
                                 List<String> warnings) throws Exception {
         Plan p = plan(opts);
+        PlinkTiers.Policy policy = PlinkTiers.policy(opts,p);
         var files = new LinkedHashMap<String,Pin>();
         files.put("input", input(opts, "input"));
         Path prefix = null;
@@ -218,7 +224,11 @@ final class PlinkLeads {
              var loci = output(dir,"loci.tsv","r2_cutoff","scope","locus","chr","start","end","lead_trait",
                      "lead_id","lead_pos",p.metric,"blocks","variants","pairs");
              var members = output(dir,"membership.tsv","r2_cutoff","scope","locus","trait","chr","pos","id",
-                     p.metric,"row","index_trait","index_id","r2_to_index","sentinel")) {
+                     p.metric,"row","index_trait","index_id","r2_to_index","sentinel");
+             var signals = policy == null ? null : output(dir,"signals.tsv","r2_cutoff","locus","tier",
+                     "trait","chr","pos","id",p.metric,"other_markers","support","called","mac","panel");
+             var held = policy == null ? null : output(dir,"held.tsv","r2_cutoff","trait","chr","pos","id",
+                     p.metric,"row","reason","prior_index","prior_anchor","distance_bp")) {
             var variants = new HashMap<String,PlinkBedDataset.Variant>();
             int[] founders = null;
             if (bed != null) {
@@ -235,8 +245,10 @@ final class PlinkLeads {
             var runs = new ArrayList<Map<String,Object>>();
             for (double cutoff : p.cutoffs.isEmpty() ? List.of(-1.0) : p.cutoffs) {
                 var pass = new Pass(p, bed, variants, founders, cutoff, loci, members);
-                for (var group : groups.entrySet()) pass.group(group.getKey(), group.getValue());
-                if (pass.written != leads.size()) throw new IOException("Incomplete membership assignment");
+                var tiers = policy == null ? null : new PlinkTiers(policy,signals,held);
+                for (var group : groups.entrySet()) pass.group(group.getKey(), group.getValue(), tiers);
+                int heldCount = tiers == null ? 0 : tiers.finish(pass,manifest,warnings);
+                if (pass.written + heldCount != leads.size()) throw new IOException("Incomplete membership assignment");
                 if (pass.undefined > 0) warnings.add("WARNING. Undefined LD for " + pass.undefined
                         + " compared pairs at r2 " + cutoff + ". No assignment for those pairs. Check founder calls.");
                 if (pass.ties > 0) warnings.add("WARNING. Tied index scores at r2 " + cutoff
@@ -252,8 +264,8 @@ final class PlinkLeads {
         }
     }
 
-    /** Fresh assignments for each cutoff. Each regional association survives once per pass. */
-    private static final class Pass {
+    /** Fresh assignments for each cutoff. Each association is reported as a member or held once per pass. */
+    static final class Pass {
         final Plan plan;
         final PlinkBedDataset bed;
         final Map<String,PlinkBedDataset.Variant> variants;
@@ -276,12 +288,13 @@ final class PlinkLeads {
 
         String label() { return bed == null ? "none" : Double.toString(cutoff); }
 
-        void group(Group key, List<Hit> rows) throws IOException {
+        void group(Group key, List<Hit> rows, PlinkTiers tiers) throws IOException {
             List<Block> blocks = new ArrayList<>();
             if (bed == null) {
                 for (Hit h : rows) blocks.add(block(h,List.of(new Member(h,h,Double.NaN))));
             } else {
-                clump(rows, blocks);
+                if (tiers == null) clump(rows, blocks);
+                else tiers.clump(this, rows, blocks);
             }
             blocks.sort(Comparator.comparingLong(Block::start).thenComparingLong(Block::end)
                     .thenComparing(Block::lead, PRIORITY));
@@ -299,6 +312,7 @@ final class PlinkLeads {
                     stop++;
                 }
                 number++;
+                if (tiers != null) tiers.signal(this,first);
                 int count = 0;
                 var distinct = new HashSet<String>();
                 for (int j = i; j < stop; j++) {
@@ -328,7 +342,7 @@ final class PlinkLeads {
             return new Block(Math.max(1L,start-plan.flank),end+plan.flank,index,assigned);
         }
 
-        private void clump(List<Hit> rows, List<Block> blocks) throws IOException {
+        void clump(List<Hit> rows, List<Block> blocks) throws IOException {
             var associations = new LinkedHashMap<String,List<Hit>>();
             for (Hit h : rows) associations.computeIfAbsent(h.id, k -> new ArrayList<>()).add(h);
             var candidates = new ArrayList<Hit>();
