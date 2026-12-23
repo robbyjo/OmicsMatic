@@ -6,6 +6,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 **Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, eight needing review and three excluded by the user. These affect 66 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
 
+[Trace two-stage MR and colocalization](../mr-replication.md) for R053. Check how broad replication groups map to fine cell types and review the published count discrepancy.
+
 [Compare germline genotype counts and ranked signature groups](../genotype-comparison.md) for P042. Report carrier and allele frequencies separately.
 
 [Review deCODE and Sanger QC](../cohort-qc.md) for R047. Check the center before applying the 95% proper pairing threshold.

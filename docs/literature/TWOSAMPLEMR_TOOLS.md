@@ -1,5 +1,7 @@
 # TwoSampleMR command
 
+[Trace two-stage MR and colocalization](mr-replication.md) for R053. Check how broad replication groups map to fine cell types and review the published count discrepancy.
+
 Use the source-built JAR's `twosamplemr-tools` command for the qualified original
 prepared-data and local-clumping workflows. Start with the
 [examples](../../examples/twosamplemr-global/README.md). Read the

@@ -1,8 +1,14 @@
-# Omics toolbox handover, 21 December 2026
+# Omics toolbox handover, 23 December 2026
+
+[Search the current 250 papers](catalog-20261223/README.md) or open the [tool uses](catalog-20261223/tool-uses.tsv) and [implementation status](catalog-20261223/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,338 uses across 3,928 paper–tool pairs and 1,039 labels. Of those labels, 924 have tested operations, including 522 native Java subsets and 402 upstream adapters.
+
+**Review skipped analyses.** The 22 skipped labels affect 66 uses across 53 papers. Eleven tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
 
 [Check LIANA+ signal noise](causal-fit.md) in R046. Rerun older fits to verify every seed. Supply your own eligible Gurobi license or explicitly choose the independent SciPy analysis.
+
+[Trace two-stage MR and colocalization](mr-replication.md) for R053. Check how broad replication groups map to fine cell types and review the published count discrepancy.
 
 [Compare germline genotype counts and ranked signature groups](genotype-comparison.md) for P042. Report carrier and allele frequencies separately.
 
@@ -148,7 +154,7 @@
 
 [Analyze copy-number timing and focal amplification](cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
 
-[Search the current 250 papers](catalog-20261223/README.md) or open the [tool uses](catalog-20261223/tool-uses.tsv) and [implementation status](catalog-20261223/implementation-status.tsv). The current sample has 4,338 uses and 1,039 labels. Of these, 924 have a tested operation. [Run PheWAS models](phewas-association.md) with scores, genotypes and explicitly coded outcomes. Check the published P235 precision limits before comparing results. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
+[Run PheWAS models](phewas-association.md) with scores, genotypes and explicitly coded outcomes. Check the published P235 precision limits before comparing results. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
 
 [Check protein-group FDR](protein-group-fdr.md) on existing score tables. Compare reported ratios within ties and send the selected rows to TMT quantification. Licensed MaxQuant execution remains pending.
 
@@ -244,7 +250,7 @@ The remaining notes describe the previous catalog. Use `--snapshot 20261220` to 
 
 [Java Seurat marker check](seurat-wilcoxon.md) covers 840 raw rows from eight saved synthetic examples. Run `signac-tools --workflow markers --request analysis/verify-request.json` outside the capture directory. Inspect `native_wilcoxon_rows` and failed comparisons separately. Only unsampled Wilcoxon groups qualify. The archived altered probability now fails verification.
 
-The three-year catalog includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,284 uses across 3,889 paper–tool pairs and 1,023 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261220/README.md)
+The 20 December edition includes 250 papers from Nature (66), Nature Genetics (104) and AJHG (80). It records 4,284 uses across 3,889 paper–tool pairs and 1,023 labels. Observation rows link the described operation to an article, supplement or released analysis code. [Papers and tool use](catalog-20261220/README.md)
 
 The [R047 Java locus command](catalog-20261220/README.md#uk-biobank-single-cohort-top-hits) implements single-cohort peak selection and records every variant decision. The [December 15 snapshot](catalog-20261215/README.md) retains P017 and the five labels unique to it. Use `omics-catalog search --snapshot 20261215 --paper P017 --out NEW`.
 
@@ -598,7 +604,7 @@ The [imputation commands](../imputation-workflows.md) cover returned results, do
 
 Within the December 20 selection, the integrated toolbox has qualified operations for 901 labels, including 502 native Java and 399 upstream-adapter labels. Those labels account for 3,925 recorded uses and 3,551 paper–tool pairs. Another 23 entries are aliases of qualified families. The [status table](catalog-20261220/implementation-status.tsv) lists 11 missing labels and 8 awaiting project review.
 
-All 901 qualified labels in the current snapshot link to implementation source on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
+All 901 qualified labels in the 20 December snapshot link to implementation source on public main. The [five newly published commands](catalog-20261220/README.md#inspect-five-existing-analysis-outputs) include Flye, Pilon, GTDB-Tk, CentriMo and Winnowmap. Their Java operations handle existing outputs. Read the linked guides before invoking original software. [Check a catalog against a Git tree](../../tools/literature/verify_public_implementation_paths.py)
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 

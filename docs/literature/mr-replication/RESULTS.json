@@ -1,0 +1,260 @@
+{
+  "study": "R053",
+  "article": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml",
+  "article_sha256": "bb8e92c8f105e151fcfd89b13ade7fc5a6184439d75a17a10fd8803874ccf9d3",
+  "doi": "10.1016/j.ajhg.2025.06.001",
+  "source": "AJHG Tables S1-S9, author analysis script 1d9694953d43eb94dc6efd2dc945851b3937ef15",
+  "catalog_sha256": "589783918de44b6de086ca094be14779c17cd10fd71652bcbc34b56905712a74",
+  "catalog_context": [
+    {
+      "table_line": 4330,
+      "paper_id": "R053",
+      "tool_id": "twosamplemr",
+      "tool": "TwoSampleMR",
+      "version": "",
+      "use_summary": "Selected cis-eQTLs at P < 1e-5 and used clump_data to retain instruments with pairwise LD below r² 0.1 in replication analyses.",
+      "evidence_kind": "article",
+      "evidence_section": "Replication instruments / body paragraph 12",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+    },
+    {
+      "table_line": 4331,
+      "paper_id": "R053",
+      "tool_id": "twosamplemr",
+      "tool": "TwoSampleMR",
+      "version": "0.6.8",
+      "use_summary": "Aligned exposure and outcome alleles with harmonise_data. Used a Wald ratio for one instrument or inverse-variance weighting for several instruments, then controlled the false discovery rate.",
+      "evidence_kind": "article",
+      "evidence_section": "Mendelian randomization / body paragraph 15",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+    },
+    {
+      "table_line": 4332,
+      "paper_id": "R053",
+      "tool_id": "review-r",
+      "tool": "R",
+      "version": "",
+      "use_summary": "Ran the TwoSampleMR package in R for the discovery analysis across 14 immune cell types. The R version was unspecified.",
+      "evidence_kind": "article",
+      "evidence_section": "Statistical environment / body paragraph 15",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+    },
+    {
+      "table_line": 4333,
+      "paper_id": "R053",
+      "tool_id": "coloc",
+      "tool": "coloc",
+      "version": "5.2.3",
+      "use_summary": "Applied coloc.abf to replicated associations with one instrument. Used marginal priors of 1e-4 and a shared prior of 1e-5. The threshold for a shared signal was a posterior probability of at least 0.8.",
+      "evidence_kind": "article",
+      "evidence_section": "Single-instrument colocalization / body paragraph 17",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+    },
+    {
+      "table_line": 4334,
+      "paper_id": "R053",
+      "tool_id": "coloc",
+      "tool": "coloc",
+      "version": "5.2.3",
+      "use_summary": "Used coloc.susie for associations with multiple instruments and retained the largest posterior probability for a shared signal across credible sets.",
+      "evidence_kind": "article",
+      "evidence_section": "Multiple-instrument colocalization / body paragraph 17",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+    },
+    {
+      "table_line": 4335,
+      "paper_id": "R053",
+      "tool_id": "deepphewas",
+      "tool": "DeepPheWAS",
+      "version": "",
+      "use_summary": "Assigned UK Biobank phenotypes from hospital and death records. The study required more than one matching ICD-10 code per case, excluded sex-specific phenotypes and retained 1,312 phenotypes with at least 100 cases each.",
+      "evidence_kind": "article",
+      "evidence_section": "Phenome-wide analysis / body paragraph 18",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+    },
+    {
+      "table_line": 4336,
+      "paper_id": "R053",
+      "tool_id": "seurat",
+      "tool": "Seurat",
+      "version": "5.1.0",
+      "use_summary": "Filtered cells from 15 carotid plaques, normalized and scaled expression, selected features and integrated samples with anchors. Used principal components for clustering and markers for annotation.",
+      "evidence_kind": "article",
+      "evidence_section": "Single-cell expression / body paragraph 19",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+    },
+    {
+      "table_line": 4337,
+      "paper_id": "R053",
+      "tool_id": "umap",
+      "tool": "UMAP",
+      "version": "",
+      "use_summary": "Visualized integrated single-cell expression profiles from the 15 carotid plaque samples in two dimensions. The authors did not identify a separate UMAP release.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Figure S3 / supplement page 4",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/mmc1.pdf#page=4"
+    },
+    {
+      "table_line": 4338,
+      "paper_id": "R053",
+      "tool_id": "zen",
+      "tool": "ZEN",
+      "version": "3.3",
+      "use_summary": "Recorded and processed carotid plaque images acquired with a ZEISS LSM 980 confocal microscope.",
+      "evidence_kind": "article",
+      "evidence_section": "Confocal imaging / body paragraph 20",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+    },
+    {
+      "table_line": 4339,
+      "paper_id": "R053",
+      "tool_id": "review-locuszoom",
+      "tool": "LocusZoom",
+      "version": "",
+      "use_summary": "Displayed regional associations around LIPA for monocyte expression, coronary artery disease and large artery stroke to illustrate colocalization.",
+      "evidence_kind": "article",
+      "evidence_section": "Figure 4A / body paragraph 34",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+    }
+  ],
+  "scope": "TwoSampleMR Wald and multiplicative IVW estimates for pre-aligned independent instruments, R BH adjustment, two-stage selection and summary of supplied coloc posteriors.",
+  "validation": "Workbook and plain-table replay compared with the supplement, TwoSampleMR 0.6.8 functions and R p.adjust. Reported count discrepancies are retained.",
+  "limitations": [
+    "Discovery orientation and aligned replication are inferred from published data. The precise original runtime and harmonization settings remain unverified.",
+    "Ten replicated fine-cell entries have opposite signs. Review orientation and direction before interpreting signals.",
+    "S9 gives 23 fine-cell rows, 21 broad keys and 17 genes at PPH4 >= 0.8. The article reports 21 combinations and 16 genes. The LAS LIPA row uses Mono instead of the only eligible child MonoC.",
+    "No raw-data harmonization, LD clumping, new posterior fitting, image acquisition or clinical inference."
+  ],
+  "runtime": "R version 4.6.1 (2026-06-24 ucrt)",
+  "executable_sha256": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+  "helper_sha256": "bc3672c74aef105b988f5cdfa6d07611ff59a27318e32a99abee121c8b9dae5f",
+  "verifier_sha256": "f60387f8da63cec0caa50d87a9592943af246792174ddd54b12460233cc8308f",
+  "reference_sha256": "7eecc382d18032026fc39f021774c1e233fb37e77065734b01b2796b01e03129",
+  "r_reference_sha256": "0eb099e9333eceffbbce3fba0af11eaa2ea35b078a494e86cc7b3e3e94dff405",
+  "sources_sha256": {
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "1d6e411ecee19e42392e3d7c10ed7da3e6039120597690f1dbc1da24b39fe63f",
+    "src/main/java/org/jlinalg/cli/StudyStatsCli.java": "d55b828b708a03b194e0f9387f4cdc980fbf52c20a9d1c9e6c918d5031c14890",
+    "src/main/java/org/jlinalg/cli/StudyMrReplication.java": "40bc14c3fb8fe3ca794f5310f091877f6d82e827b224aea863188b3d1a5f217a",
+    "src/main/java/org/jlinalg/cli/StudyMrLinks.java": "c0a6277c319da855db7a3672f919d414f264521498a49cf42290acf5b3f493f3",
+    "src/main/java/org/jlinalg/cli/StudyMrWorkbook.java": "bc3672c74aef105b988f5cdfa6d07611ff59a27318e32a99abee121c8b9dae5f",
+    "src/test/java/org/jlinalg/cli/StudyMrReplicationTest.java": "62ccbe0335afe4e2c9dcde0ad4df6f63e789addd7ee2d117f97db88b60805d90"
+  },
+  "results": {
+    "inputs": {
+      "workbook": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/mmc2.xlsx",
+        "0660d0d26ff2803b9795c9956c006da81c99f506b3d1adc429d4a9349d83beb7"
+      ],
+      "article": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml",
+        "bb8e92c8f105e151fcfd89b13ade7fc5a6184439d75a17a10fd8803874ccf9d3"
+      ],
+      "pipeline": [
+        "https://raw.githubusercontent.com/DeepVasc-Lab/3-step_sceQTLMR/1d9694953d43eb94dc6efd2dc945851b3937ef15/analysispipeline_main.R",
+        "205eb8681ac99154dea8f15de39aba990bbc6e8e3bcfa46e8bf7cecb469f43e9"
+      ],
+      "TwoSampleMR": [
+        "https://raw.githubusercontent.com/MRCIEU/TwoSampleMR/v0.6.8/R/mr.R",
+        "a3b4f51bab18ee0ce055b791b13ea430220e7f0854057d258e2fdce8a49979d4"
+      ]
+    },
+    "r": "R version 4.6.1 (2026-06-24 ucrt)",
+    "instruments": 56420,
+    "dispositions": {
+      "USED": 47775,
+      "PALINDROME": 8600,
+      "MISSING_SX": 36,
+      "PALINDROME,MISSING_SX": 9
+    },
+    "unestimated": 5057,
+    "matched": 34388,
+    "methods": {
+      "Wald ratio": 28078,
+      "Inverse variance weighted": 6310
+    },
+    "families": 57,
+    "max_abs_error": {
+      "paper": {
+        "beta": 4.440892098500626e-16,
+        "se": 2.220446049250313e-16,
+        "p": 6.661338147750939e-16,
+        "q": 1.942890293094024e-15
+      },
+      "R": {
+        "beta": 3.1086244689504383e-15,
+        "se": 5.273559366969494e-16,
+        "p": 8.881784197001252e-16,
+        "q": 2.0539125955565396e-15
+      }
+    },
+    "links": {
+      "eligible_broad": 414,
+      "fine_status": {
+        "UNAVAILABLE": 395,
+        "REPLICATED": 38,
+        "FDR_FAIL": 7
+      },
+      "supplied": 38
+    },
+    "counts": {
+      "CAD": {
+        "discovery_tests": 11671,
+        "discovery_hits": 134,
+        "discovery_gene_outcomes": 97,
+        "replication_tests": 15,
+        "replication_hits": 14,
+        "replicated_fine": 17,
+        "opposite_direction": 3,
+        "with_pph4": 17,
+        "passing_fine": 12,
+        "passing_broad": 10,
+        "passing_genes": 9
+      },
+      "LAS": {
+        "discovery_tests": 11400,
+        "discovery_hits": 59,
+        "discovery_gene_outcomes": 51,
+        "replication_tests": 7,
+        "replication_hits": 3,
+        "replicated_fine": 3,
+        "opposite_direction": 1,
+        "with_pph4": 3,
+        "passing_fine": 3,
+        "passing_broad": 3,
+        "passing_genes": 3
+      },
+      "PAD": {
+        "discovery_tests": 11276,
+        "discovery_hits": 247,
+        "discovery_gene_outcomes": 170,
+        "replication_tests": 19,
+        "replication_hits": 17,
+        "replicated_fine": 18,
+        "opposite_direction": 6,
+        "with_pph4": 18,
+        "passing_fine": 8,
+        "passing_broad": 8,
+        "passing_genes": 7
+      },
+      "ALL": {
+        "discovery_tests": 34347,
+        "discovery_hits": 440,
+        "discovery_gene_outcomes": 318,
+        "replication_tests": 41,
+        "replication_hits": 34,
+        "replicated_fine": 38,
+        "opposite_direction": 10,
+        "with_pph4": 38,
+        "passing_fine": 23,
+        "passing_broad": 21,
+        "passing_genes": 17
+      }
+    },
+    "exact_table_replay": true,
+    "exit_checks": [
+      2,
+      3,
+      2
+    ]
+  }
+}

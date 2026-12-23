@@ -91,6 +91,12 @@ final class StudyStatsCli {
               compare --outcome COL --add COL[,COL...] [--adjust COL[,COL...]] [--family gaussian|binomial]
                 Fit nested models on the same observations. Gaussian partial R-squared and likelihood ratio,
                 or logistic likelihood ratio with AUC and standard errors. Enter numeric predictors, no intercept.
+              mr-replication --source r053|tables
+                R053 reads the original AJHG workbook, Tables S1 to S9. For prepared data use
+                --source tables --input instruments.tsv --map cells.tsv [--signals signals.tsv].
+                Fit Wald or IVW estimates, adjust by stage, outcome and cell, and trace replication
+                to the maximum supplied PPH4. Review exclusions and WARNINGS.md before interpreting
+                results. See docs/literature/mr-replication.md for the required alignment and units.
               genotype-compare --source counts|p042|signatures
                 Compare diploid genotype counts with a two-by-three Pearson test.
                 counts uses cohort,wt,hetero,homo and --index COHORT. Optional --top-wt N --top-carriers N.
@@ -153,6 +159,7 @@ final class StudyStatsCli {
                 case "ptdt-summary" -> "mean se n";
                 case "auc-se" -> "auc positive negative";
                 case "compare" -> "outcome add adjust family";
+                case "mr-replication" -> "source map signals";
                 case "genotype-compare" -> "source index scores bin-size top-wt top-carriers";
                 case "fisher-table" -> "max-work";
                 case "fisher" -> "counts";
@@ -163,7 +170,8 @@ final class StudyStatsCli {
             return VariantScoreAnalysis.execute("study-stats",op,opts,out,err,(dir,manifest,warnings) -> {
                 var pin = input(opts,"input");
                 manifest.put("input_sha256",pin.sha256());
-                if (op.equals("genotype-compare")) GenotypeComparison.run(pin,dir,opts,manifest,warnings);
+                if (op.equals("mr-replication")) StudyMrReplication.run(pin,dir,opts,manifest,warnings);
+                else if (op.equals("genotype-compare")) GenotypeComparison.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("fisher-table")) StudyFisherTables.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
                 else if (op.equals("eigenmt")) StudyEigenMt.run(pin.path(),dir,opts,manifest);
