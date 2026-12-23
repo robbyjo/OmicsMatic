@@ -91,6 +91,11 @@ final class StudyStatsCli {
               compare --outcome COL --add COL[,COL...] [--adjust COL[,COL...]] [--family gaussian|binomial]
                 Fit nested models on the same observations. Gaussian partial R-squared and likelihood ratio,
                 or logistic likelihood ratio with AUC and standard errors. Enter numeric predictors, no intercept.
+              brain-coloc --source quantitative|case-control|p183
+                P183 aligned 20-column QTL and GWAS table, one trait. Default --qtl-n 2865.
+                Quantitative requires --gwas-n N (0 replays the original first-probe N2 rule).
+                Case-control requires --cases N --controls N. See brain-coloc.md.
+                Use --source p183 with the original mmc2.xlsx for the published tables only.
               joint-leads --source scan|models|filter|r010
                 Scan L=2..10 with --ld LD.tsv and either --rscript FILE [--library DIR] [--timeout 3600]
                 for susieR 0.12.35 or --fits fits.tsv for saved summaries. For models also supply
@@ -174,6 +179,7 @@ final class StudyStatsCli {
                 case "ptdt-summary" -> "mean se n";
                 case "auc-se" -> "auc positive negative";
                 case "compare" -> "outcome add adjust family";
+                case "brain-coloc" -> "source qtl-n gwas-n cases controls";
                 case "joint-leads" -> "source ld samples fits rscript library timeout";
                 case "genetic-parallel" -> "method sampling covariance replicates percentile seed audit rscript timeout";
                 case "binomial" -> "source";
@@ -188,7 +194,8 @@ final class StudyStatsCli {
             return VariantScoreAnalysis.execute("study-stats",op,opts,out,err,(dir,manifest,warnings) -> {
                 var pin = input(opts,"input");
                 manifest.put("input_sha256",pin.sha256());
-                if (op.equals("joint-leads")) StudyJointLeads.run(pin,dir,opts,manifest,warnings);
+                if (op.equals("brain-coloc")) StudyBrainColoc.run(pin,dir,opts,manifest,warnings);
+                else if (op.equals("joint-leads")) StudyJointLeads.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("genetic-parallel")) StudyGeneticParallel.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("binomial")) StudyBinomial.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("mr-replication")) StudyMrReplication.run(pin,dir,opts,manifest,warnings);

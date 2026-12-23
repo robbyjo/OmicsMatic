@@ -8,6 +8,8 @@
 
 [Check LIANA+ signal noise](causal-fit.md) in R046. Rerun older fits to verify every seed. Supply your own eligible Gurobi license or explicitly choose the independent SciPy analysis.
 
+[Compare brain QTLs with GWAS signals](brain-coloc.md) per probe. For P183, review the quantitative sample-size rule and distinguish gene counts from trait-specific loci.
+
 [Select and refit regional GWAS leads](joint-leads.md) with SuSiE and joint regression. R010 publishes refitted coefficients. Keep the initial decisions separate.
 
 Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic parallel analysis](genetic-parallel.md) before choosing a model. P150 used factor eigenvalues. Supply both standardized LDSC matrices and review the crossing rules.

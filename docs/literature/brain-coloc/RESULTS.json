@@ -1,0 +1,270 @@
+{
+  "studies": [
+    {
+      "paper_id": "P183",
+      "pmcid": "PMC12824624",
+      "doi": "10.1016/j.ajhg.2025.11.012",
+      "pmid": "41406972",
+      "retracted": false,
+      "license": "CC BY-NC-ND",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12824624.1/PMC12824624.1.xml",
+      "bytes": 190302,
+      "md5": "218f26050544c83658b26c87209d6aec",
+      "sha256": "034abc1017e16e690c326f296d26127bd0c8b1e233de50581545960895ec5c90",
+      "paragraphs": 81,
+      "verified": true
+    }
+  ],
+  "catalog_sha256": "589783918de44b6de086ca094be14779c17cd10fd71652bcbc34b56905712a74",
+  "catalog_context": [
+    {
+      "table_line": 1949,
+      "paper_id": "P183",
+      "tool_id": "coloc",
+      "tool": "coloc",
+      "version": "",
+      "use_summary": "The authors used coloc.abf to compare GWAS and eQTL signals and assess whether noncoding RNA QTLs shared signals with expression or splicing QTLs for neighboring protein-coding genes.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Material and methods / Integrative analysis of GWAS and eQTL data",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/"
+    },
+    {
+      "table_line": 1954,
+      "paper_id": "P183",
+      "tool_id": "fusion",
+      "tool": "FUSION",
+      "version": "",
+      "use_summary": "Trained expression-prediction models for long noncoding and protein-coding genes and used the weights for transcriptome-wide association testing.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Material and methods / Integrative analysis of GWAS and eQTL data",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/"
+    },
+    {
+      "table_line": 1955,
+      "paper_id": "P183",
+      "tool_id": "heidi",
+      "tool": "HEIDI",
+      "version": "",
+      "use_summary": "Used the HEIDI heterogeneity test alongside summary-data Mendelian randomization to evaluate expression–trait associations.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Material and methods / Integrative analysis of GWAS and eQTL data",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/"
+    },
+    {
+      "table_line": 1959,
+      "paper_id": "P183",
+      "tool_id": "plink",
+      "tool": "PLINK",
+      "version": "",
+      "use_summary": "Defines GWAS loci and quasi-independent signals by PLINK clumping for comparisons of protein-coding and noncoding RNA QTL signals across brain-related traits.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Results / Functional and heritability enrichment of lncRNA and circRNA-eQTLs",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/"
+    },
+    {
+      "table_line": 1960,
+      "paper_id": "P183",
+      "tool_id": "smr",
+      "tool": "SMR",
+      "version": "",
+      "use_summary": "Tested associations between gene expression and GWAS traits using single-variant and multi-variant SMR with heterogeneity testing.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Material and methods / Integrative analysis of GWAS and eQTL data",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/"
+    }
+  ],
+  "sources": {
+    "analysis": "https://raw.githubusercontent.com/LiChen1990/lncRNA_circRNA_eQTL/532bb9334753e4c753ca92c5d8afb34ec6215a97/COLOC_SMR/",
+    "scripts_sha256": {
+      "ColocAnalysisCC.R": "39e91ea069fcce51212277b900e8541e0138bae6f942215861674d9480bff97e",
+      "ColocAnalysisQ.R": "412889d3c6270a357bebf34c86d4e86671fc88f1e543b36f7d9ce23eef66a01b",
+      "com.txt": "3288583c7c924530b5a7f432aebe6a49e92bc8bacd3b7c992baf09c1fc0598bc"
+    },
+    "workbook": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12824624.1/mmc2.xlsx",
+    "workbook_bytes": 952108,
+    "workbook_sha256": "eaf581e1bedb4e451610a9d96a235564b80e2b92d73e47f98589b06a9d033e70",
+    "sheets": [
+      "Table S4",
+      "Table S5",
+      "Table S6"
+    ],
+    "first_data_row": 3,
+    "reference_sha256": "cffdf7f283ea6a0123779442a880b082c404356485441fee7766320c44490a1e",
+    "release_specified_by_paper": false
+  },
+  "scope": "Java per-probe colocalization with three sample-size modes, and a separate published workbook audit. The study per-SNP input, exact PLINK clumps, full PCG splicing and circular RNA results are unavailable.",
+  "validation": "Compare the 13 fields per probe against unmodified author scripts using synthetic statistics. Check source and derived fields in all seven workbook outputs using Python. The first column of the R result is named Probe but contains Gene.",
+  "warnings": [
+    "coloc 5.2.3 requires SNP names absent from both R calls.",
+    "Both original scripts fail to label a single-probe result. Single-probe Java outputs match the first row from multiple probes.",
+    "The two SCZ discrepancies depend on MHC selection. No single choice recovers all counts."
+  ],
+  "results": {
+    "cases": {
+      "binary": {
+        "fields": 78,
+        "max_abs_pp_error": 5.551115123125783e-16,
+        "paired_rows": 288,
+        "probes": 6
+      },
+      "carry": {
+        "fields": 78,
+        "max_abs_pp_error": 5.551115123125783e-16,
+        "paired_rows": 288,
+        "probes": 6
+      },
+      "fixed": {
+        "fields": 78,
+        "max_abs_pp_error": 5.551115123125783e-16,
+        "paired_rows": 288,
+        "probes": 6
+      },
+      "large": {
+        "fields": 26,
+        "max_abs_pp_error": 1.0436096431476471e-14,
+        "paired_rows": 100004,
+        "probes": 2
+      }
+    },
+    "exit_checks": [
+      3,
+      2,
+      2
+    ],
+    "single_probe_source_failures_checked": 2,
+    "unmodified_523_missing_snp": [
+      "Q",
+      "CC"
+    ],
+    "workbook": {
+      "cells": 118870,
+      "changed_fields": {
+        "NONE": 10,
+        "SMR": 9,
+        "SMR,TWAS": 26,
+        "TWAS": 96
+      },
+      "extra_s5_lncrna_signals": 111,
+      "reported_differences": {
+        "scz_loci": {
+          "observed": 100,
+          "reported": 104
+        },
+        "scz_novel": {
+          "observed": 80,
+          "reported": 81
+        }
+      },
+      "summary": {
+        "lncrna": 795,
+        "lncrna_with_mhc": 799,
+        "novel": 402,
+        "novel_with_mhc": 403,
+        "pcg": 678,
+        "pcg_with_mhc": 701,
+        "s4_changed_rows": 131,
+        "s4_loci": 69,
+        "s4_rows": 141,
+        "s4_trait_loci": 72,
+        "s4_twas_only": 53,
+        "s5_evidence_union": 724,
+        "s5_lncrna_evidence": 523,
+        "s5_lncrna_without_pcg": 183,
+        "s5_loci": 983,
+        "s5_loci_with_mhc": 998,
+        "s5_mhc_discordance": 63,
+        "s5_mhc_rows": 300,
+        "s5_missing_locus": 2182,
+        "s5_other_rows": 403,
+        "s5_pcg_evidence": 541,
+        "s5_rows": 7767,
+        "s5_score_mismatches": 0,
+        "s5_trait_labels": 16,
+        "s5_trait_loci": 1038,
+        "s5_trait_loci_with_mhc": 1054,
+        "s6_probes": 8,
+        "s6_rows": 10,
+        "scz_lncrna": 176,
+        "scz_lncrna_with_mhc": 177,
+        "scz_loci": 100,
+        "scz_loci_with_mhc": 104,
+        "scz_novel": 80,
+        "scz_novel_with_mhc": 81,
+        "scz_pcg": 173,
+        "scz_pcg_with_mhc": 183
+      },
+      "table_cells": {
+        "priorities": 108738,
+        "s4": 2115,
+        "s4_links": 423,
+        "s5": 116505,
+        "s6": 250,
+        "signals": 12648,
+        "summary": 144
+      },
+      "table_rows": {
+        "priorities": 7767,
+        "s4": 141,
+        "s4_links": 141,
+        "s5": 7767,
+        "s6": 10,
+        "signals": 1054,
+        "summary": 36
+      }
+    },
+    "workbook_sha256": "eaf581e1bedb4e451610a9d96a235564b80e2b92d73e47f98589b06a9d033e70"
+  },
+  "executable_sha256": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+  "runtime": {
+    "R": "4.6.1",
+    "comparator": {
+      "version": "5.1.0",
+      "sha256": "9a2f65cef45d0626513e7b9b4e10b499a7f737f55ee18110201da1f4d156aceb",
+      "url": "https://cran.r-project.org/src/contrib/Archive/coloc/coloc_5.1.0.tar.gz"
+    },
+    "negative_control": {
+      "version": "5.2.3",
+      "license": "GPL",
+      "url": "https://packagemanager.posit.co/cran/2026-11-15/bin/windows/contrib/4.6/coloc_5.2.3.zip",
+      "sha256": "87e4e0d8cca9cc15d964647042bb077aecb612850a249d1313843c61f155a1a8"
+    },
+    "dependencies": {
+      "data.table": "1.18.6.1",
+      "ggplot2": "4.0.4",
+      "cli": "3.6.6",
+      "gtable": "0.3.6",
+      "glue": "1.8.1",
+      "lifecycle": "1.0.5",
+      "rlang": "1.3.0",
+      "isoband": "0.3.0",
+      "cpp11": "0.5.5",
+      "S7": "0.2.2",
+      "scales": "1.4.0",
+      "farver": "2.1.2",
+      "labeling": "0.4.3",
+      "R6": "2.6.1",
+      "RColorBrewer": "1.1-3",
+      "viridisLite": "0.4.3",
+      "vctrs": "0.7.3",
+      "withr": "3.0.3",
+      "viridis": "0.6.5",
+      "gridExtra": "2.3.1",
+      "susieR": "0.14.2",
+      "matrixStats": "1.5.0",
+      "mixsqp": "0.3-54",
+      "irlba": "2.4.1",
+      "Rcpp": "1.1.2",
+      "RcppArmadillo": "15.6.2-1",
+      "reshape": "0.8.10",
+      "plyr": "1.8.9",
+      "crayon": "1.5.3"
+    },
+    "snapshot": "https://packagemanager.posit.co/cran/2026-11-15"
+  },
+  "helper_sha256": "0f103cc6d85798287dcf0b63e67ad1d19ba58aecadfa81eb74a0fdb6130c2b09",
+  "verifier_sha256": "603c0aaddbd5942f5cbc670a14ff1a2412a5e57280634e584db338f3cc421a05",
+  "reference_sha256": "9db647d30e50dc073282d7f2e1a2532b37d2c57b4ede78b4823dda2909bc1e6f",
+  "example_sha256": "b0d741a1edb3924b2e1b4998663012b47ffff169dcf67ed76c4f4994b255c96d",
+  "abf_sha256": "d47b0f6e71b52d96f3a63ac4ae86df3a6b4013601329b354e3f16204af2c9c96"
+}
