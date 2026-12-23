@@ -1,0 +1,181 @@
+{
+  "scope": "Single quantitative trait with matched step-1 predictions. Anonymous simulations only. R010 mask preparation and synonymous controls included. No study cohort replication.",
+  "upstream": "https://github.com/rgcgithub/regenie/tree/v4.1.3",
+  "runtime": "REGENIE 4.1.3 Windows Cygwin",
+  "executable_sha256": "f5436f32547184fbfbd80e1b2bb484003ab37208442e6a0c9c8ddc848cd92b76",
+  "verifier_sha256": "0c6a0b7793244a834964d75bbb45bb22ea3ce59ed172bdc249e8976663bf05d1",
+  "tolerance": {
+    "relative": 5.1e-06,
+    "absolute": 1e-12
+  },
+  "notes": [
+    "Tested score IDs and fields independently of literal upstream SNP lists. Carried singleton contributions are labeled separately.",
+    "In the Windows comparison CRLF set lists lost the last ID of each set upstream. LF regenerated all memberships.",
+    "Exit checks cover a modified sealed prediction, missing mask file, nonnested singleton sum and duplicate bin."
+  ],
+  "results": {
+    "regenie": "4.1.3",
+    "fixtures": {
+      "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+      "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+      "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+      "phenotype.txt": "11cefda9d6dcaf5e4501a484e9943666b06f8d659853537ba1b55a6bc5e28028",
+      "covariates.txt": "0d588a0cb4e335f50ace51734128232d5c24e49416182dee446bfaceea2d9749"
+    },
+    "cases": {
+      "r010": {
+        "scores": 12,
+        "literal_snp_lists": 12,
+        "carried_memberships": 0,
+        "max_absolute_error": {
+          "A1FREQ": 0.0,
+          "BETA": 4.016239e-08,
+          "SE": 4.767003e-08,
+          "CHISQ": 3.349867e-06,
+          "LOG10P": 4.921794e-07
+        }
+      },
+      "syn": {
+        "scores": 2,
+        "literal_snp_lists": 2,
+        "carried_memberships": 0,
+        "max_absolute_error": {
+          "A1FREQ": 0.0,
+          "BETA": 5.306825e-10,
+          "SE": 4.972146e-08,
+          "CHISQ": 3.082602e-07,
+          "LOG10P": 1.711872e-07
+        }
+      },
+      "rare-max": {
+        "scores": 57,
+        "literal_snp_lists": 50,
+        "carried_memberships": 8,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "BETA": 4.006655e-07,
+          "SE": 4.945177e-07,
+          "CHISQ": 4.57513e-06,
+          "LOG10P": 4.857484e-06
+        }
+      },
+      "mac": {
+        "scores": 12,
+        "literal_snp_lists": 12,
+        "carried_memberships": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "BETA": 4.006655e-07,
+          "SE": 3.180931e-07,
+          "CHISQ": 2.692366e-06,
+          "LOG10P": 3.565298e-07
+        }
+      },
+      "sum-mac": {
+        "scores": 13,
+        "literal_snp_lists": 50,
+        "carried_memberships": 0,
+        "max_absolute_error": {
+          "A1FREQ": 3.333333e-09,
+          "BETA": 3.6728e-07,
+          "SE": 4.281074e-07,
+          "CHISQ": 3.342514e-06,
+          "LOG10P": 4.405372e-07
+        }
+      },
+      "reverse": {
+        "scores": 17,
+        "literal_snp_lists": 17,
+        "carried_memberships": 0,
+        "max_absolute_error": {
+          "A1FREQ": 3.62173e-08,
+          "BETA": 3.872394e-07,
+          "SE": 4.945177e-07,
+          "CHISQ": 1.369009e-06,
+          "LOG10P": 4.857484e-06
+        }
+      },
+      "sum": {
+        "scores": 50,
+        "literal_snp_lists": 50,
+        "carried_memberships": 0,
+        "max_absolute_error": {
+          "A1FREQ": 3.782696e-09,
+          "BETA": 3.872394e-07,
+          "SE": 4.945177e-07,
+          "CHISQ": 4.57513e-06,
+          "LOG10P": 4.857484e-06
+        }
+      },
+      "comphet": {
+        "scores": 50,
+        "literal_snp_lists": 50,
+        "carried_memberships": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "BETA": 3.872394e-07,
+          "SE": 4.945177e-07,
+          "CHISQ": 4.57513e-06,
+          "LOG10P": 4.857484e-06
+        }
+      },
+      "dominant": {
+        "scores": 49,
+        "literal_snp_lists": 50,
+        "carried_memberships": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "BETA": 2.774479e-06,
+          "SE": 4.408652e-07,
+          "CHISQ": 1.369009e-06,
+          "LOG10P": 4.857484e-06
+        }
+      },
+      "recessive": {
+        "scores": 26,
+        "literal_snp_lists": 26,
+        "carried_memberships": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "BETA": 2.774479e-06,
+          "SE": 3.630605e-07,
+          "CHISQ": 1.369009e-06,
+          "LOG10P": 4.857484e-06
+        }
+      },
+      "compound-dominant": {
+        "scores": 49,
+        "literal_snp_lists": 50,
+        "carried_memberships": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "BETA": 2.774479e-06,
+          "SE": 4.408652e-07,
+          "CHISQ": 1.369009e-06,
+          "LOG10P": 4.857484e-06
+        }
+      },
+      "compound-recessive": {
+        "scores": 28,
+        "literal_snp_lists": 28,
+        "carried_memberships": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "BETA": 2.774479e-06,
+          "SE": 3.574295e-07,
+          "CHISQ": 1.369009e-06,
+          "LOG10P": 4.857484e-06
+        }
+      }
+    },
+    "sealed_tables_matched": 4,
+    "exit_checks": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "scores": 365,
+    "literal_snp_lists": 397
+  }
+}

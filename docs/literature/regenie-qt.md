@@ -2,6 +2,8 @@
 
 Use `regenie-tools --method qt-java` for an additive, single-variant test of one quantitative phenotype on autosomes 1–22. It reads a PLINK SNP-major BED/BIM/FAM trio and matched leave-one-chromosome-out (LOCO) predictions. Java runs step 2 locally without downloading or launching REGENIE. **You still need step-1 predictions.** Use the [existing fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) to produce them. For a case-control trait use the [native binary test](regenie-bt.md). The original adapter also covers other data formats, binary tests and gene masks.
 
+For multiple variants grouped by gene, [test quantitative burden masks](regenie-burden.md) with the same predictions and trait inputs.
+
 ## Choose one input mode
 
 For an existing single-trait quantitative fit, pass `--model FIT_DIR --genome-build b37` or `b38` in place of the phenotype, covariate, RINT and LOCO options below. Keep `--phenotype-columns Y1` and set it to the fitted trait. The model reader checks the declared build, version, prediction list and sealed file hashes. Use the same assembly in both steps. A build declaration cannot establish the coordinates in a BIM file.

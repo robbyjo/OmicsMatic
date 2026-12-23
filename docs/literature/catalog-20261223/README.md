@@ -6,6 +6,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 **Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, eight needing review and three excluded by the user. These affect 66 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
 
+For quantitative gene tests, [use REGENIE predictions in Java](../regenie-burden.md). The controlled comparisons include burden masks and synonymous controls prepared with the [R010 workflow](../metabolite-masks.md).
+
 ## Find an analysis
 
 Use a fresh output directory for each search. Replace `omicsmatic.jar` with the executable JAR path. Searches run offline and do not start the listed software.

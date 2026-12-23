@@ -2,6 +2,8 @@
 
 [The Nature Genetics article](https://pmc.ncbi.nlm.nih.gov/articles/PMC12513840/) describes two-step rare variant association testing with REGENIE 3.1.1 through DNAnexus Swiss Army Knife 4.9.1. This command prepares local REGENIE input files from previously called and annotated human variants. It separates synonymous controls and makes overlaps between masks inspectable. **No DNAnexus job, association test or gene P value is produced by this command.**
 
+After preparation, [test quantitative burdens in Java](regenie-burden.md) with the same callable variants and matched LOCO predictions. Run the synonymous controls separately.
+
 ## Input and choices
 
 Use a UTF-8 tab-separated file with exact IDs matching your genotype data. Supply one resolved annotation per variant and gene in a single genome assembly. For the study, the authors selected the most severe VEP 106.1 consequence across protein-coding transcripts and used LOFTEE, REVEL and CADD v1.6. Resolve transcript ties upstream. These synthetic rows illustrate the file format.

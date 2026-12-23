@@ -26,7 +26,7 @@ final class RegenieToolsCli {
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
             Map<String,String> o=options(flags,allowed);String method=required(o,"method");
-            if (method.equals("qt-java") || method.equals("bt-java")) return RegenieQt.run(o, out, err);
+            if (method.equals("qt-java") || method.equals("bt-java") || method.equals("burden-java")) return RegenieQt.run(o, out, err);
             choice(o,"method",null,Set.of("fit","test","genes"));
             var applicable=new HashSet<>(COMMON);applicable.addAll(method.equals("fit")?FIT:TEST);if(method.equals("genes"))applicable.addAll(GENES);
             for(String key:o.keySet())if(!applicable.contains(key))throw new IllegalArgumentException("--"+key+" does not apply to "+method);
@@ -227,6 +227,12 @@ final class RegenieToolsCli {
           For either Firth mode supply a threshold. Review failed corrections in excluded.tsv.
           SKIP3 restore missing files. FAIL2 correct inputs and use a fresh directory.
           See docs/literature/regenie-bt.md for assumptions, version differences and replay.
+
+        regenie-tools --method burden-java --genotypes BED_PREFIX --phenotype-columns NAME
+          Use the qt-java inputs below and --annotations FILE --set-list FILE --masks FILE
+          --mask-rule max|sum|comphet --aaf-bins CSV [--test additive|dominant|recessive]
+          Native quantitative gene masks, including singletons. Sum requires additive coding.
+          Read membership.tsv and excluded.tsv alongside results.tsv. See docs/literature/regenie-burden.md.
 
         regenie-tools --method qt-java --genotypes BED_PREFIX --phenotype-columns NAME
           --allele-order first|last --min-mac COUNT --out NEW_DIR

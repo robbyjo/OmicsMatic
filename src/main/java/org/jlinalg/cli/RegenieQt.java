@@ -18,7 +18,8 @@ final class RegenieQt {
 
     static int run(Map<String,String> o, PrintStream out, PrintStream err) {
         boolean binary = "bt-java".equals(o.get("method"));
-        return VariantScoreAnalysis.execute("regenie-tools", binary ? "bt-java" : "qt-java", o, out, err, (dir, manifest, warnings) -> {
+        boolean burden = "burden-java".equals(o.get("method"));
+        return VariantScoreAnalysis.execute("regenie-tools", o.get("method"), o, out, err, (dir, manifest, warnings) -> {
             String order = required(o, "allele-order");
             if (!Set.of("first", "last").contains(order))
                 throw new IOException("--allele-order must specify the first or last BIM allele as reference");
@@ -31,13 +32,17 @@ final class RegenieQt {
                 hashes.put(pin.path(), pin.sha256());
             }
             var bed = RegenieInputs.inspect("bed", prefix, null);
-            var data = RegenieQtData.read(o, bed, dir, hashes, warnings);
-            manifest.put("engine", "Java REGENIE " + (binary ? "binary" : "quantitative") + " additive single-variant step 2");
+            var data = RegenieQtData.read(burden ? RegenieMasks.traitOptions(o) : o, bed, dir, hashes, warnings);
+            manifest.put("engine", burden ? "Java REGENIE quantitative burden step 2"
+                    : "Java REGENIE " + (binary ? "binary" : "quantitative") + " additive single-variant step 2");
             manifest.put("rint", data.rint());
             manifest.put("genotype_samples", bed.sampleKeys().size());
             manifest.put("complete_samples", data.indices().length);
             manifest.put("variants", bed.variants());
-            test(bed, data, order.equals("first"), mac, dir, manifest, warnings, binary ? o : null);
+            if (burden) {
+                var masks = RegenieMasks.read(o, bed, hashes, warnings);
+                RegenieBurden.run(masks, bed, data, order.equals("first"), mac, dir, manifest, warnings);
+            } else test(bed, data, order.equals("first"), mac, dir, manifest, warnings, binary ? o : null);
             var sources = new LinkedHashMap<String,String>();
             for (var input : hashes.entrySet()) {
                 if (!hash(input.getKey()).equals(input.getValue()))
@@ -48,7 +53,7 @@ final class RegenieQt {
         });
     }
 
-    private static double quantitative(RegenieQtData data, List<double[]> basis,
+    static double quantitative(RegenieQtData data, List<double[]> basis,
             Map<String,Object> manifest, List<String> warnings) throws IOException {
         int n = data.indices().length;
         int df = n - basis.size();
@@ -108,9 +113,7 @@ final class RegenieQt {
                 // For quantitative tests subtract the standardized LOCO prediction once.
                 Double sr = scales.get(v[0]);
                 if (bt == null && sr == null) {
-                    for (int i = 0; i < n; i++) residual[i] = y[i] - residual[i];
-                    sr = norm(residual) / Math.sqrt(df);
-                    if (!(sr > 0) || !Double.isFinite(sr)) throw new IOException("Invalid LOCO residual scale on " + chr);
+                    sr = residualScale(residual, y, df, v[0]);
                     scales.put(v[0], sr);
                 }
                 if (bytes.readNBytes(packed, 0, packed.length) != packed.length)
@@ -119,10 +122,8 @@ final class RegenieQt {
                 long ac = 0;
                 for (int i = 0; i < n; i++) {
                     int j = data.indices()[i];
-                    int bits = (packed[j / 4] >>> (2 * (j % 4))) & 3;
-                    if (bits == 1) { g[i] = Double.NaN; continue; }
-                    int a1 = bits == 0 ? 2 : bits == 2 ? 1 : 0;
-                    int count = first ? 2 - a1 : a1;
+                    int count = dosage(packed, j, first);
+                    if (count < 0) { g[i] = Double.NaN; continue; }
                     g[i] = count;
                     ac += count;
                     observed++;
@@ -149,21 +150,13 @@ final class RegenieQt {
                     tested++;
                     continue;
                 }
-                project(g, basis);
-                double length = norm(g);
-                if (length <= 1e-10 * Math.sqrt(n)) {
+                Score value = score(g, basis, residual, sy, sr, v[1]);
+                if (value == null) {
                     excluded.printRecord(chr, v[3], v[1], observed, mac, "NO_RESIDUAL_VARIANCE");
                     continue;
                 }
-                double z = dot(g, residual) / (length * sr);
-                double se = sy * sr / length;
-                double beta = z * se;
-                double logP = -(Math.log(2) + Normal.cumulative(-Math.abs(z), 0, 1, true, true)) / Math.log(10);
-                if (!Double.isFinite(z*z) || !Double.isFinite(beta) || !Double.isFinite(logP)
-                        || !Double.isFinite(se) || !(se > 0))
-                    throw new IOException("Invalid score for " + v[1]);
                 result.printRecord(chr, v[3], v[1], v[first ? 4 : 5], v[first ? 5 : 4], mean / 2,
-                        observed, "ADD", beta, se, z*z, Math.max(0, logP));
+                        observed, "ADD", value.beta, value.se, value.chisq, value.logP);
                 imputed += n - observed;
                 tested++;
             }
@@ -180,12 +173,45 @@ final class RegenieQt {
         manifest.put("mean_imputed_calls", imputed);
     }
 
-    private static boolean unknown(String allele) {
+    static int dosage(byte[] packed, int j, boolean first) {
+        int bits = (packed[j / 4] >>> (2 * (j % 4))) & 3;
+        if (bits == 1) return -1;
+        int a1 = bits == 0 ? 2 : bits == 2 ? 1 : 0;
+        return first ? 2 - a1 : a1;
+    }
+
+    /** Mutates the LOCO vector. Compute once per chromosome. */
+    static double residualScale(double[] residual, double[] y, int df, String chromosome) throws IOException {
+        for (int i = 0; i < y.length; i++) residual[i] = y[i] - residual[i];
+        double sr = norm(residual) / Math.sqrt(df);
+        if (!(sr > 0) || !Double.isFinite(sr)) throw new IOException("Invalid LOCO residual scale on " + chromosome);
+        return sr;
+    }
+
+    record Score(double beta, double se, double chisq, double logP) {}
+
+    /** Projects an imputed dosage vector in place. Null means no residual variation. */
+    static Score score(double[] g, List<double[]> basis, double[] residual, double sy, double sr,
+                       String id) throws IOException {
+        project(g, basis);
+        double length = norm(g);
+        if (length <= 1e-10 * Math.sqrt(g.length)) return null;
+        double z = dot(g, residual) / (length * sr);
+        double se = sy * sr / length;
+        double beta = z * se;
+        double logP = -(Math.log(2) + Normal.cumulative(-Math.abs(z), 0, 1, true, true)) / Math.log(10);
+        if (!Double.isFinite(z*z) || !Double.isFinite(beta) || !Double.isFinite(logP)
+                || !Double.isFinite(se) || !(se > 0))
+            throw new IOException("Invalid score for " + id);
+        return new Score(beta, se, z*z, Math.max(0, logP));
+    }
+
+    static boolean unknown(String allele) {
         return allele.equals(".") || allele.equals("0") || allele.contains(",");
     }
 
     /** Modified Gram-Schmidt with a second pass. Never silently discard a fitted column. */
-    private static List<double[]> basis(List<double[]> columns, int n) throws IOException {
+    static List<double[]> basis(List<double[]> columns, int n) throws IOException {
         if (n <= columns.size() + 2) throw new IOException("Need at least two residual degrees of freedom");
         var q = new ArrayList<double[]>();
         double[] intercept = new double[n];

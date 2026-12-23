@@ -555,6 +555,9 @@ final class OmicsCatalogCli {
             case "cytof_software" ->
                     "Skip CyTOF 7.1 acquisition without the instrument and software. For existing MCD v2 files, "
                     +"use imc-prepare list, then export or convert with --acquisition ID. See docs/literature/mcd.md.";
+            case "regenie" -> "Use regenie-tools --method burden-java for quantitative gene masks with matched "
+                    + "LOCO predictions. Check allele orientation and mask membership. See regenie-burden.md. "
+                    + "Use the original runtime for step 1 and unsupported methods. Skip if unavailable.";
             case "phewas-r" -> "Use phewas map-codes for diagnosis mapping and phewas associate for adjusted "
                     + "score or genotype tests. Check outcome coding and missing records. See phewas-association.md.";
             case "deepphewas" -> "Use phewas deep for unrestricted ICD10 counts, earliest dates and exclusions. "
