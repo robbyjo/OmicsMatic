@@ -13,13 +13,14 @@ final class RegenieBurden {
     private RegenieBurden() {}
 
     private static final class Mask {
-        final String id, allele;
+        final String id, allele, name;
         final Set<String> categories;
         final RegenieMasks.Bin bin;
         int sites;
         int[] counts;
 
         Mask(String gene, String name, Set<String> categories, RegenieMasks.Bin bin) {
+            this.name = name;
             this.categories = categories;
             this.bin = bin;
             allele = name + "." + bin.label();
@@ -44,6 +45,12 @@ final class RegenieBurden {
 
     static void run(RegenieMasks masks, RegenieInputs.Genotypes bed, RegenieQtData data, boolean first,
                     double minMac, Path dir, Map<String,Object> manifest, List<String> warnings) throws IOException {
+        run(masks, bed, data, first, minMac, dir, manifest, warnings, null);
+    }
+
+    static void run(RegenieMasks masks, RegenieInputs.Genotypes bed, RegenieQtData data, boolean first,
+                    double minMac, Path dir, Map<String,Object> manifest, List<String> warnings,
+                    RegenieGene joint) throws IOException {
         int n = data.indices().length;
         var basis = RegenieQt.basis(data.covariates(), n);
         double sy = RegenieQt.quantitative(data, basis, manifest, warnings);
@@ -134,11 +141,14 @@ final class RegenieBurden {
                         double mean = (double)coded / observed;
                         if (observed < n)
                             for (int i = 0; i < n; i++) if (Double.isNaN(g[i])) g[i] = mean;
+                        double[] sparse = joint == null ? null : RegenieSbat.sparseDosage(g);
                         var score = RegenieQt.score(g, basis, residual, sy, scales.get(chromosome), mask.id);
                         if (score != null) {
                             double frequency = total / (2.0 * observed * (sum ? mask.sites : 1));
                             result.printRecord(chromosome, gene.pos(), mask.id, "ref", mask.allele, frequency,
                                     observed, masks.test(), score.beta(), score.se(), score.chisq(), score.logP());
+                            if (joint != null) joint.accept(mask.id, mask.name, mask.bin, score.logP(),
+                                    sparse, g, n - basis.size());
                             tested++;
                             imputed += n - observed;
                             continue;
@@ -148,6 +158,7 @@ final class RegenieBurden {
                     skipped++;
                     excluded.printRecord(chromosome, gene.pos(), mask.id, observed, mac, reason);
                 }
+                if (joint != null) joint.finish(gene, residual, scales.get(chromosome), n - basis.size());
             }
         }
         if (tested == 0) throw new IOException("No testable masks. Check annotations, ALT orientation, calls, bins, MAC and coding.");

@@ -95,6 +95,12 @@ final class RegenieVc {
     static void run(Map<String,String> o, RegenieInputs.Genotypes bed, RegenieQtData data, boolean first,
                     double minMac, Path dir, Map<Path,String> hashes, Map<String,Object> manifest,
                     List<String> warnings) throws IOException {
+        run(o, bed, data, first, minMac, dir, hashes, manifest, warnings, null);
+    }
+
+    static void run(Map<String,String> o, RegenieInputs.Genotypes bed, RegenieQtData data, boolean first,
+                    double minMac, Path dir, Map<Path,String> hashes, Map<String,Object> manifest,
+                    List<String> warnings, RegenieGene joint) throws IOException {
         Set<String> requested = tests(required(o, "vc-tests"));
         boolean combine = o.containsKey("combine-masks");
         if (combine && !"acat".equals(o.get("combine-masks")))
@@ -103,7 +109,7 @@ final class RegenieVc {
         var inputs = new HashMap<>(o);
         inputs.put("aaf-bins", required(o, "vc-max-aaf"));
         inputs.put("mask-rule", "max");
-        var masks = RegenieMasks.read(inputs, bed, hashes, warnings);
+        var masks = joint == null ? RegenieMasks.read(inputs, bed, hashes, warnings) : joint.varianceMasks();
         if (masks.bins().size() != 2) throw new IOException("Provide a single --vc-max-aaf cutoff");
         var bin = masks.bins().get(1);
         int n = data.indices().length;
@@ -214,6 +220,7 @@ final class RegenieVc {
                         var value = row.getValue();
                         result.printRecord(chrom, gene.pos(), id, "ref", allele, "NA", n, "ADD-"+row.getKey(),
                                 "NA", "NA", value.chisq(), value.logP(), value.method());
+                        if (joint != null) joint.variance(gene.name(), mask.getKey(), row.getKey(), value.logP());
                         if (combine) byTest.computeIfAbsent(row.getKey(), key -> new LinkedHashMap<>())
                                 .put(mask.getKey(), value.logP());
                         if (value.method().equals("BONFERRONI_FALLBACK")) fallback++;
@@ -232,7 +239,7 @@ final class RegenieVc {
                 }
             }
         }
-        if (tested == 0) throw new IOException("No testable VC masks. Check annotations, orientation, AAF, MAC, calls and residual variance.");
+        if (tested == 0 && joint == null) throw new IOException("No testable VC masks. Check annotations, orientation, AAF, MAC, calls and residual variance.");
         if (skipped > 0) warnings.add("EXCLUSIONS. Inspect excluded.tsv for " + skipped + " empty, filtered or incomplete masks.");
         if (carried > 0) warnings.add("SINGLETON CARRY. Check " + carried + " above-cutoff entries in membership.tsv and their roles.");
         if (imputed > 0) warnings.add("MISSING CALLS. Mean-imputed " + imputed + " effective column values. Review columns.tsv.");

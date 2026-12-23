@@ -18,6 +18,8 @@
 
 [Select gene–environment interactions](logistf/SELECTION.md) for binary or quantitative outcomes and inspect all 100 published R040 discovery sets.
 
+[Combine quantitative burden scores with SBAT and GENE_P](regenie-sbat.md). Start with the P207 example. Compare the number of scored masks with the SBAT rank and check which components entered GENE_P.
+
 [Run quantitative SKAT, SKAT-O and ACAT-V](regenie-vc.md) with existing LOCO predictions. Inspect the alternate allele cutoff, ultra-rare collapse and rho diagnostics for each gene.
 
 [Test quantitative gene burdens with REGENIE predictions](regenie-burden.md) in Java. Use matched LOCO predictions, check the counted allele and review singleton carry in the membership report.

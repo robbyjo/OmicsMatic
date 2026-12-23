@@ -558,6 +558,7 @@ final class OmicsCatalogCli {
             case "regenie" -> "Use regenie-tools --method burden-java or vc-java for quantitative gene masks with matched "
                     + "LOCO predictions. Check allele orientation and mask membership. See regenie-burden.md "
                     + "and regenie-vc.md for SKAT, SKAT-O and ACAT-V. "
+                    + "Use rgc-java for quantitative SBAT and GENE_P. Review partial results in WARNINGS.md. "
                     + "Use the original runtime for step 1 and unsupported methods. Skip if unavailable.";
             case "phewas-r" -> "Use phewas map-codes for diagnosis mapping and phewas associate for adjusted "
                     + "score or genotype tests. Check outcome coding and missing records. See phewas-association.md.";

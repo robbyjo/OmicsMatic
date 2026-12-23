@@ -8,6 +8,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 For quantitative gene tests, [use REGENIE predictions in Java](../regenie-burden.md). The controlled comparisons include burden masks and synonymous controls prepared with the [R010 workflow](../metabolite-masks.md).
 
+For P207, [combine the burden tests with SBAT](../regenie-sbat.md). The native quantitative RGC workflow also reports GENE_P, both directional fits and the retained masks.
+
 For P154 and P207, [test quantitative gene masks with SKAT, SKAT-O and ACAT-V](../regenie-vc.md). Review individual site weights and the effective column count after ultra-rare collapse.
 
 ## Find an analysis

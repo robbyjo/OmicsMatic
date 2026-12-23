@@ -26,7 +26,7 @@ final class RegenieToolsCli {
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
             Map<String,String> o=options(flags,allowed);String method=required(o,"method");
-            if (method.equals("qt-java") || method.equals("bt-java") || method.equals("burden-java") || method.equals("vc-java")) return RegenieQt.run(o, out, err);
+            if (method.equals("qt-java") || method.equals("bt-java") || method.equals("burden-java") || method.equals("vc-java") || method.equals("rgc-java")) return RegenieQt.run(o, out, err);
             choice(o,"method",null,Set.of("fit","test","genes"));
             var applicable=new HashSet<>(COMMON);applicable.addAll(method.equals("fit")?FIT:TEST);if(method.equals("genes"))applicable.addAll(GENES);
             for(String key:o.keySet())if(!applicable.contains(key))throw new IllegalArgumentException("--"+key+" does not apply to "+method);
@@ -227,6 +227,13 @@ final class RegenieToolsCli {
           For either Firth mode supply a threshold. Review failed corrections in excluded.tsv.
           SKIP3 restore missing files. FAIL2 correct inputs and use a fresh directory.
           See docs/literature/regenie-bt.md for assumptions, version differences and replay.
+
+        regenie-tools --method rgc-java --genotypes BED_PREFIX --phenotype-columns NAME
+          Use the qt-java inputs below with --annotations FILE --set-list FILE --masks FILE
+          --aaf-bins CSV --vc-max-aaf FRACTION [--vc-mac-thr 10] [--sbat-draws 10] [--seed 17]
+          Quantitative additive max masks. Default RGC groups, SBAT and GENE_P.
+          Check WARNINGS.md for partial tests and numerical approximations. Review components.tsv,
+          sbat.tsv, weights.tsv and both exclusion tables. See docs/literature/regenie-sbat.md.
 
         regenie-tools --method vc-java --genotypes BED_PREFIX --phenotype-columns NAME
           Use the qt-java trait and prediction inputs below with --annotations FILE --set-list FILE --masks FILE

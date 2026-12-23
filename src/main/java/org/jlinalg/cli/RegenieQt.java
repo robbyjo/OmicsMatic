@@ -19,6 +19,7 @@ final class RegenieQt {
     static int run(Map<String,String> o, PrintStream out, PrintStream err) {
         boolean binary = "bt-java".equals(o.get("method"));
         boolean burden = "burden-java".equals(o.get("method"));
+        boolean joint = "rgc-java".equals(o.get("method"));
         boolean vc = "vc-java".equals(o.get("method"));
         return VariantScoreAnalysis.execute("regenie-tools", o.get("method"), o, out, err, (dir, manifest, warnings) -> {
             String order = required(o, "allele-order");
@@ -33,16 +34,19 @@ final class RegenieQt {
                 hashes.put(pin.path(), pin.sha256());
             }
             var bed = RegenieInputs.inspect("bed", prefix, null);
-            var trait = vc ? RegenieVc.traitOptions(o) : burden ? RegenieMasks.traitOptions(o) : o;
+            var trait = joint ? RegenieGene.traitOptions(o) : vc ? RegenieVc.traitOptions(o) : burden ? RegenieMasks.traitOptions(o) : o;
             var data = RegenieQtData.read(trait, bed, dir, hashes, warnings);
-            manifest.put("engine", vc ? "Java REGENIE quantitative variance-component tests"
+            manifest.put("engine", joint ? "Java REGENIE quantitative RGC gene tests"
+                    : vc ? "Java REGENIE quantitative variance-component tests"
                     : burden ? "Java REGENIE quantitative burden step 2"
                     : "Java REGENIE " + (binary ? "binary" : "quantitative") + " additive single-variant step 2");
             manifest.put("rint", data.rint());
             manifest.put("genotype_samples", bed.sampleKeys().size());
             manifest.put("complete_samples", data.indices().length);
             manifest.put("variants", bed.variants());
-            if (vc) {
+            if (joint) {
+                RegenieGene.run(o, bed, data, order.equals("first"), mac, dir, hashes, manifest, warnings);
+            } else if (vc) {
                 RegenieVc.run(o, bed, data, order.equals("first"), mac, dir, hashes, manifest, warnings);
             } else if (burden) {
                 var masks = RegenieMasks.read(o, bed, hashes, warnings);

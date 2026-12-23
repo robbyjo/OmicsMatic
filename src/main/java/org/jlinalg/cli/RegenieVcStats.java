@@ -19,7 +19,7 @@ final class RegenieVcStats {
     record Rho(double rho, double q, double mean, double sumSquares, double df, int rank, Value value) {}
     record Result(Map<String,Value> tests, List<Rho> grid, String issue) {}
 
-    private static Value fromLog(double logP, String method) {
+    static Value fromLog(double logP, String method) {
         if (!(logP >= 0 && Double.isFinite(logP))) throw new ArithmeticException("Invalid tail probability");
         if (logP > -Math.log10(10*Double.MIN_NORMAL)) {
             // REGENIE's equivalent one-df statistic beyond representable survival probabilities.

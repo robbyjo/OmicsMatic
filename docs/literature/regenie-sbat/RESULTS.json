@@ -1,0 +1,181 @@
+{
+  "scope": "Quantitative REGENIE gene tests with matched LOCO predictions. Simulated hard calls only. P207 annotation categories are synthetic. SBAT, BURDEN-ACAT and GENE_P for quantitative traits only. No participant data or historical replication.",
+  "upstream": "https://github.com/rgcgithub/regenie/tree/v4.1.3",
+  "runtime": "REGENIE 4.1.3 Windows Cygwin",
+  "executable_sha256": "f5436f32547184fbfbd80e1b2bb484003ab37208442e6a0c9c8ddc848cd92b76",
+  "verifier_sha256": "308d4e45ffb0aaaa78876cd8cf7e202edc42e701320afff659d3a9815963fc53",
+  "simulation_helper_sha256": "0c6a0b7793244a834964d75bbb45bb22ea3ce59ed172bdc249e8976663bf05d1",
+  "tolerance": {
+    "relative": 5.1e-06,
+    "absolute": 1e-10,
+    "coefficient_absolute": 1e-09,
+    "sbat_and_gene_absolute": {
+      "CHISQ": 0.005,
+      "LOG10P": 0.001
+    }
+  },
+  "studies": [
+    {
+      "paper_id": "P207",
+      "doi": "10.1016/j.ajhg.2024.08.021",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11480795.1/PMC11480795.1.xml",
+      "sha256": "1b6279053b9a4821088b906ccc02e0b7441f29dc390ae89e2477577070cb9bd9"
+    }
+  ],
+  "notes": [
+    "P207 used REGENIE 3.0. The 4.1.3 RGC gene statistic combines SKATO-ACAT, ACATV-ACAT, BURDEN-ACAT and SBAT where available.",
+    "The verifier compares every marginal and joint score, strongest mask, rank, membership of the fitted design, selected-direction coefficients and unrestricted coefficients.",
+    "The orthant integrator differs from upstream. Review measured SBAT and GENE_P differences before use.",
+    "Exit checks cover changed model predictions, missing masks, negative collapse count, multiple cutoffs and zero subset draws."
+  ],
+  "results": {
+    "regenie": "4.1.3",
+    "fixtures": {
+      "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+      "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+      "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+      "phenotype.txt": "11cefda9d6dcaf5e4501a484e9943666b06f8d659853537ba1b55a6bc5e28028",
+      "covariates.txt": "0d588a0cb4e335f50ace51734128232d5c24e49416182dee446bfaceea2d9749"
+    },
+    "cases": {
+      "r010": {
+        "rows": 76,
+        "joint": 28,
+        "burden": 12,
+        "variance": 36,
+        "retained": 14,
+        "gene_p": 4,
+        "max_abs_sbat_or_gene": {
+          "CHISQ": 0.000182639,
+          "LOG10P": 0.000115802
+        }
+      },
+      "enumerate": {
+        "rows": 76,
+        "joint": 28,
+        "burden": 12,
+        "variance": 36,
+        "retained": 14,
+        "gene_p": 4,
+        "max_abs_sbat_or_gene": {
+          "CHISQ": 0.000128402,
+          "LOG10P": 4.10751e-05
+        }
+      },
+      "control": {
+        "rows": 22,
+        "joint": 14,
+        "burden": 2,
+        "variance": 6,
+        "retained": 2,
+        "gene_p": 2,
+        "max_abs_sbat_or_gene": {
+          "CHISQ": 4.39726e-06,
+          "LOG10P": 3.56713e-07
+        }
+      },
+      "overlap": {
+        "rows": 61,
+        "joint": 14,
+        "burden": 17,
+        "variance": 30,
+        "retained": 8,
+        "gene_p": 2,
+        "max_abs_sbat_or_gene": {
+          "CHISQ": 0.000114302,
+          "LOG10P": 3.48085e-05
+        }
+      },
+      "study": {
+        "rows": 46,
+        "joint": 14,
+        "burden": 20,
+        "variance": 12,
+        "retained": 6,
+        "gene_p": 2,
+        "max_abs_sbat_or_gene": {
+          "CHISQ": 0.000177307,
+          "LOG10P": 5.72796e-05
+        }
+      },
+      "mixed": {
+        "rows": 38,
+        "joint": 14,
+        "burden": 12,
+        "variance": 12,
+        "retained": 6,
+        "gene_p": 2,
+        "max_abs_sbat_or_gene": {
+          "CHISQ": 0.000177307,
+          "LOG10P": 5.72796e-05
+        }
+      },
+      "carry": {
+        "rows": 34,
+        "joint": 14,
+        "burden": 8,
+        "variance": 12,
+        "retained": 2,
+        "gene_p": 2,
+        "max_abs_sbat_or_gene": {
+          "CHISQ": 4.99768e-07,
+          "LOG10P": 2.87748e-07
+        }
+      },
+      "lower-vc": {
+        "rows": 38,
+        "joint": 14,
+        "burden": 12,
+        "variance": 12,
+        "retained": 6,
+        "gene_p": 2,
+        "max_abs_sbat_or_gene": {
+          "CHISQ": 0.000177307,
+          "LOG10P": 5.72796e-05
+        }
+      },
+      "single": {
+        "rows": 34,
+        "joint": 14,
+        "burden": 8,
+        "variance": 12,
+        "retained": 6,
+        "gene_p": 2,
+        "max_abs_sbat_or_gene": {
+          "CHISQ": 0.000177307,
+          "LOG10P": 5.72796e-05
+        }
+      },
+      "signal": {
+        "rows": 46,
+        "joint": 14,
+        "burden": 20,
+        "variance": 12,
+        "retained": 6,
+        "gene_p": 2,
+        "max_abs_sbat_or_gene": {
+          "CHISQ": 0.00165113,
+          "LOG10P": 0.00074052
+        }
+      }
+    },
+    "sealed_tables_matched": 13,
+    "exit_checks": [
+      2,
+      3,
+      2,
+      2,
+      2
+    ],
+    "scores": 471,
+    "joint_scores": 168,
+    "retained": 70,
+    "gene_p": 24,
+    "examples": [
+      "java -jar omicsmatic.jar regenie-tools --method rgc-java --genotypes example_3chr --phenotypes phenotype.txt --phenotype-columns Y1 --covariates covariates.txt --covariate-columns V1,V2,V3 --loco fit_1.loco --allele-order last --min-mac 1 --set-list fixture/sets.txt --annotations fixture/annotations.txt --masks fixture/masks.txt --vc-max-aaf 0.5 --vc-mac-thr 10 --aaf-bins 0.5 --sbat-draws 10 --out java-r010 --no-config --no-log",
+      "java -jar omicsmatic.jar regenie-tools --method rgc-java --genotypes rare --phenotypes phenotype.txt --phenotype-columns Y1 --covariates covariates.txt --covariate-columns V1,V2,V3 --loco fit_1.loco --allele-order last --min-mac 1 --set-list sets.txt --annotations annotations.txt --masks masks.txt --vc-max-aaf 0.01 --vc-mac-thr 10 --aaf-bins 0.01 --sbat-draws 10 --out java-overlap --no-config --no-log",
+      "java -jar omicsmatic.jar regenie-tools --method rgc-java --genotypes rare --phenotypes phenotype.txt --phenotype-columns Y1 --covariates covariates.txt --covariate-columns V1,V2,V3 --loco fit_1.loco --allele-order last --min-mac 1 --set-list study-sets.txt --annotations study-annotations.txt --masks study-masks.txt --vc-max-aaf 0.01 --vc-mac-thr 10 --aaf-bins 0.00001,0.0001,0.001,0.01 --sbat-draws 10 --out java-study --no-config --no-log",
+      "java -jar omicsmatic.jar regenie-tools --method rgc-java --genotypes example_3chr --model model --genome-build b37 --phenotype-columns Y1 --allele-order last --min-mac 1 --set-list fixture/sets.txt --annotations fixture/annotations.txt --masks fixture/masks.txt --vc-max-aaf 0.5 --vc-mac-thr 10 --aaf-bins 0.5 --sbat-draws 10 --out java-sealed --no-config --no-log"
+    ]
+  }
+}
