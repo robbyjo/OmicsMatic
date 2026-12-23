@@ -21,6 +21,10 @@ final class StudyStatsCli {
                 Effective test count for one cis region. Put variant first and diploid sample dosages in order.
               eigenmt-adjust
                 Input gene, variant, nominal_p and effective_tests. Minimum per gene then BH across genes.
+              adc-duplicates --source con --missing FILE.imiss --uds TABLE --mds TABLE
+                Supply an ADC KING .con as --input and authorized visit tables (tab or comma).
+                Use --source psam alone with a post-review #IID SEX file to check renamed IDs.
+                Never pass the script-01b.txt diagnostic to PLINK. See docs/literature/adc-duplicates.md.
               king-cohorts --source kin0|con|seg|king227 --roster TSV --prefer-group LABEL [--review TSV]
                 Read a headered KING report as --input. For the private original Windows runtime
                 use --source king227 --input FILE.bed --king EXE --report seg|con [--timeout SECONDS].
@@ -179,6 +183,7 @@ final class StudyStatsCli {
                 case "simplem" -> "quant";
                 case "eigenmt-adjust" -> "";
                 case "eigenmt" -> "window variance";
+                case "adc-duplicates" -> "source missing uds mds";
                 case "king-cohorts" -> "source roster prefer-group review king report timeout";
                 case "unrelated" -> "roster degree threshold max-states";
                 case "ptdt" -> "child mother father by id";
@@ -209,6 +214,7 @@ final class StudyStatsCli {
                 else if (op.equals("fisher-table")) StudyFisherTables.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
                 else if (op.equals("eigenmt")) StudyEigenMt.run(pin.path(),dir,opts,manifest);
+                else if (op.equals("adc-duplicates")) StudyAdcDuplicates.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("king-cohorts")) StudyKingCohorts.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("unrelated")) StudyUnrelated.run(pin.path(),dir,opts,manifest,warnings);
                 else if (Set.of("he","greml-ldms","mph-original").contains(op))

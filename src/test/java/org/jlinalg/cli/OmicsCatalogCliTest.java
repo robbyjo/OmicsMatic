@@ -1849,6 +1849,17 @@ class OmicsCatalogCliTest {
         assertTrue(commands.contains("docs/literature/king-cohorts.md"));
     }
 
+    @ParameterizedTest
+    @CsvSource({"king","data-table","plink","plink2"})
+    void p130WithinAdcChecksHaveExplicitLimits(String id) throws IOException {
+        run(0,"--paper","P130","--id",id);
+        assertEquals(1,totals().get("observations"));
+        var commands=read("tools.tsv");
+        assertTrue(commands.contains("study-stats adc-duplicates --source con or --source psam"));
+        assertTrue(commands.contains("Never pass script-01b.txt to PLINK"));
+        assertTrue(commands.contains("docs/literature/adc-duplicates.md"));
+    }
+
     @org.junit.jupiter.api.Test
     void p130TableExportHasNoImplicitRemoval() throws IOException {
         run(0,"--paper","P130","--id","data-table");

@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Check duplicate samples within ADC](../adc-duplicates.md) using P130’s visit and missingness rules. Review the two ID transformations before renaming samples. **Never use the 01b output as a PLINK removal list.**
+
 [Review KING matches across cohorts](../king-cohorts.md) with the native Java selector or a private KING 2.2.7 installation. For P130 compare the second-ID export with confirmed overlap before excluding records.
 
 [Fit genetic principal components in Java](../plink-genetic-pca.md) with separate frequency and fitting samples. Check the weights and projection policy. P191 requires the randomized upstream option.

@@ -23,7 +23,7 @@ final class StudyKingCohorts {
         }
     }
     private static final String[] IDS = {"FID1", "ID1", "FID2", "ID2"};
-    private static final String[] CON = {"FID1","ID1","FID2","ID2","N","N_IBS0","N_IBS1","N_IBS2",
+    static final String[] CON = {"FID1","ID1","FID2","ID2","N","N_IBS0","N_IBS1","N_IBS2",
             "Concord","HomConc","HetConc"};
     private static final String[] REVIEW = {"FID1","ID1","FID2","ID2","DECISION"};
     private static final CSVFormat TSV = CSVFormat.TDF.builder().setIgnoreSurroundingSpaces(false)
@@ -59,7 +59,7 @@ final class StudyKingCohorts {
         return new Pair(a,b);
     }
 
-    private static void concordance(CSVRecord r) throws IOException {
+    static void concordance(CSVRecord r) throws IOException {
         int n = positive(field(r, "N"), "N");
         int a = Integer.parseInt(field(r, "N_IBS0")), b = Integer.parseInt(field(r, "N_IBS1"));
         int c = Integer.parseInt(field(r, "N_IBS2"));

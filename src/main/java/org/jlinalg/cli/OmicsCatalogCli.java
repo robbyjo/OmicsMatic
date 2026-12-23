@@ -13,6 +13,9 @@ import static org.jlinalg.cli.VariantScoreAnalysis.output;
 
 /** Offline search of the paper, observation, implementation and supplementary version indexes. */
 final class OmicsCatalogCli {
+    private static final String ADC = "For P130 within ADC use study-stats adc-duplicates --source con or --source psam. "
+            + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
+
     private OmicsCatalogCli() {}
     private static final List<String> SNAPSHOTS = List.of("20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
@@ -537,14 +540,14 @@ final class OmicsCatalogCli {
                     + "For P244 use ldsc-tools gleanr-covariance with fitted diagnostics, screen and sample SDs. "
                     + "Check trait order and docs/literature/ldsc-gleanr.md before interpreting overlap. "
                     + "See docs/literature/ldsc-munge/README.md and ldsc-tools --help for regression options.";
-            case "data-table" -> "For P130 use study-stats king-cohorts --source kin0 to export FID2 and ID2 "
+            case "data-table" -> ADC + "For P130 use study-stats king-cohorts --source kin0 to export FID2 and ID2 "
                     + "in report order. Verify identifiers and cohort membership. See docs/literature/king-cohorts.md. "
                     + "For general table operations use table-tools --help.";
-            case "king" -> "Use study-stats king-cohorts to review duplicate candidates across two cohorts. "
+            case "king" -> ADC + "Use study-stats king-cohorts to review duplicate candidates across two cohorts. "
                     + "For P130 use --prefer-group NACC after confirming shared identities. "
                     + "Inspect the second-ID export separately. See docs/literature/king-cohorts.md. "
                     + "For a native kinship screen use plink-tools --task king --help.";
-            case "plink2" -> "For exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink2. "
+            case "plink2" -> ADC + "For exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink2. "
                     + "For P249 review the chromosome 1 panel. Keep P191 on --engine plink2 --algorithm approx. "
                     + "See docs/literature/plink-genetic-pca.md. "
                     + "Use plink-tools --task prune --engine native for autosomal founder hard calls. "
@@ -557,7 +560,7 @@ final class OmicsCatalogCli {
             case "crossmap" -> "For R047 lift PLINK array VCFs with gwas-liftover array-vcf using the CrossMap 0.2.7 rules. "
                     + "Review REF, strand and genotype flags before concordance. See docs/literature/array-liftover.md. "
                     + "Use crossmap-tools for the separate 0.5.2 and 0.6.3 workflows.";
-            case "plink" -> "For P073 or P175 exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink1. "
+            case "plink" -> ADC + "For P073 or P175 exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink1. "
                     + "Review the marker and sample masks in docs/literature/plink-genetic-pca.md. "
                     + "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. "
