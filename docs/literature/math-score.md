@@ -10,6 +10,8 @@ Use `p042-somatic-qc math` with prepared human tumour variant allele fractions (
 
 Table 12 identifies 45 eligible participants among 1,364. It does not give individual MATH scores. Obtain the authors' selected loci, full-precision scores and assignments before attempting the clinical comparison. Do not swap groups or assign patients from totals. CancerVision execution, clinical interpretation and survival analyses remain outside this command.
 
+[Compare germline genotype counts and ranked signature groups](genotype-comparison.md) for P042. Report carrier and allele frequencies separately.
+
 ## Score prepared loci
 
 Use Java 17 or later with the JAR from this revision. In these examples replace `omicsmatic.jar` with its path. Use UTF-8, literal tabs and a new output directory. Keep inputs and outputs private. Use opaque identifiers without whitespace. Each series is an independent caller or set of reviewed observations. A sample may occur in multiple series. Within a sample and series, supply one measurement per distinct locus identifier.

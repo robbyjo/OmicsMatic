@@ -1,0 +1,383 @@
+{
+  "study": "P042",
+  "article": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml",
+  "article_sha256": "f0afc65188e9145ff67bf07b2368a662d51fa8661da21a7cad0ea07e94230c9d",
+  "doi": "10.1038/s41586-025-09812-3",
+  "source": "Nature Figure 2g and 2i, Supplementary Table 12, figure script at ff4d27a3d5f78dae7ffa6587943a315dce12d6fe",
+  "catalog_sha256": "589783918de44b6de086ca094be14779c17cd10fd71652bcbc34b56905712a74",
+  "catalog_context": [
+    {
+      "table_line": 497,
+      "paper_id": "P042",
+      "tool_id": "ampliconclassifier",
+      "tool": "AmpliconClassifier",
+      "version": "",
+      "use_summary": "The breast cancer Figure 4 analysis read AmpliconClassifier profiles and selected ecDNA-positive tumor amplicons. It also used BFB and decomposition classes to summarize amplification mechanisms.",
+      "evidence_kind": "primary-author-code",
+      "evidence_section": "Figure 4 / focal_amplifications.R, lines 35–55",
+      "source_url": "https://raw.githubusercontent.com/RyulKim-Inocras/breast_cancer/ff4d27a3d5f78dae7ffa6587943a315dce12d6fe/Figure_4/focal_amplifications.R#L35-L55"
+    },
+    {
+      "table_line": 498,
+      "paper_id": "P042",
+      "tool_id": "bcftools",
+      "tool": "BCFtools",
+      "version": "1.9",
+      "use_summary": "Processed breast-cancer VCF files with BCFtools 1.9. VEP supplied consequence annotations, and reviewers curated calls in the Inocras genome browser.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 499,
+      "paper_id": "P042",
+      "tool_id": "bwa",
+      "tool": "BWA",
+      "version": "0.7.17-r1188",
+      "use_summary": "BWA-MEM aligned breast cancer whole-genome reads to GRCh38 for subsequent genomic analysis.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 500,
+      "paper_id": "P042",
+      "tool_id": "cancervision",
+      "tool": "CancerVision",
+      "version": "",
+      "use_summary": "Ran whole-genome cancer analysis and interpretation through the CancerVision platform, including mapping, preprocessing and somatic calling.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 501,
+      "paper_id": "P042",
+      "tool_id": "delly",
+      "tool": "DELLY",
+      "version": "0.7.6",
+      "use_summary": "Called somatic structural variants in breast cancers with DELLY 0.7.6. Tumor and normal read support, mapping quality and panel-of-normals allele frequency determined eligibility for manual review.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 502,
+      "paper_id": "P042",
+      "tool_id": "dndscv",
+      "tool": "dndscv",
+      "version": "",
+      "use_summary": "Used dNdSCV as one of seven components in IntOGen2023 for protein-coding driver discovery, and used its missense and nonsense selection ratios for a separate driver-role classification.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Identification of protein-coding driver genes",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 503,
+      "paper_id": "P042",
+      "tool_id": "gatk",
+      "tool": "GATK",
+      "version": "4.0 (abbreviated)",
+      "use_summary": "Combined Mutect2 and Strelka2 calls in breast tumours and matched normals, then applied the study’s read-support, VAF and population filters.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 504,
+      "paper_id": "P042",
+      "tool_id": "mutect2",
+      "tool": "Mutect2",
+      "version": "GATK 4.0",
+      "use_summary": "Called somatic SNVs and short indels with Mutect2 in GATK 4.0 as part of the CancerVision tumour/normal workflow.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 505,
+      "paper_id": "P042",
+      "tool_id": "strelka2",
+      "tool": "Strelka2",
+      "version": "2.9.10",
+      "use_summary": "Called somatic SNVs and short indels with Strelka2 alongside Mutect2 in the whole-genome cancer analysis.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 506,
+      "paper_id": "P042",
+      "tool_id": "vep",
+      "tool": "Ensembl VEP",
+      "version": "",
+      "use_summary": "VEP release112 annotated germline and somatic variants before separate bcftools and manual browser review.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 507,
+      "paper_id": "P042",
+      "tool_id": "intogen",
+      "tool": "IntOGen",
+      "version": "2023",
+      "use_summary": "Used IntOGen v2023 to integrate seven somatic driver-gene methods across 1,364 breast cancers and compared driver recurrence with 14 external cohorts.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Identification of protein-coding driver genes",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 508,
+      "paper_id": "P042",
+      "tool_id": "gsea",
+      "tool": "GSEA",
+      "version": "",
+      "use_summary": "Reported GSEA results for cell-cycle and DNA-repair pathways in homologous-recombination-deficient breast tumours.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Potential biomarkers from whole genomes",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 509,
+      "paper_id": "P042",
+      "tool_id": "ampliconarchitect",
+      "tool": "AmpliconArchitect",
+      "version": "1.2",
+      "use_summary": "Ran AmpliconArchitect v1.2 to reconstruct focal amplifications and characterize ecDNA in a breast cancer whole-genome cohort.",
+      "evidence_kind": "primary-jats",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 510,
+      "paper_id": "P042",
+      "tool_id": "gistic",
+      "tool": "GISTIC",
+      "version": "2.0.23",
+      "use_summary": "Summarized recurrent copy-number alterations and used GISTIC outputs for displays and subgroup analyses.",
+      "evidence_kind": "primary-jats",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 3871,
+      "paper_id": "P042",
+      "tool_id": "review-pracma",
+      "tool": "pracma",
+      "version": "",
+      "use_summary": "Estimated nonnegative weights for fixed mutational signatures in each sample using active-set least squares.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Mutational signature analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/"
+    },
+    {
+      "table_line": 4220,
+      "paper_id": "P042",
+      "tool_id": "sequenza",
+      "tool": "Sequenza",
+      "version": "3.0.0",
+      "use_summary": "Estimated tumour purity, ploidy and segmented copy-number profiles in the breast cancer cohort.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml"
+    }
+  ],
+  "catalog_supplement": [
+    {
+      "paper_id": "P042",
+      "tool": "dplyr",
+      "panel": "2g, 2i",
+      "source": "https://raw.githubusercontent.com/RyulKim-Inocras/breast_cancer/ff4d27a3d5f78dae7ffa6587943a315dce12d6fe/Figure_2/APOBEC3A3B_germline_deletion.R",
+      "version": "not reported for this operation",
+      "use": "Filter controls, join on tumor_id, sort SBS2 plus SBS13 in descending order, group by bin and count genotypes.",
+      "implementation": "Java requires a one-to-one case match and rejects incomplete joins. Retains a final short bin."
+    },
+    {
+      "paper_id": "P042",
+      "tool": "tibble",
+      "panel": "2g",
+      "source": "https://raw.githubusercontent.com/RyulKim-Inocras/breast_cancer/ff4d27a3d5f78dae7ffa6587943a315dce12d6fe/Figure_2/APOBEC3A3B_germline_deletion.R",
+      "version": "not reported for this operation",
+      "use": "Supply European breast cancer genotype counts to the plotting code.",
+      "implementation": "Java reads the published counts as a fixed comparator. The verifier checks the R source values."
+    },
+    {
+      "paper_id": "P042",
+      "tool": "ggplot2",
+      "panel": "2g, 2i",
+      "source": "https://raw.githubusercontent.com/RyulKim-Inocras/breast_cancer/ff4d27a3d5f78dae7ffa6587943a315dce12d6fe/Figure_2/APOBEC3A3B_germline_deletion.R",
+      "version": "not reported for this operation",
+      "use": "Use proportional genotype displays for cohorts and ordered score bins.",
+      "implementation": "Native horizontal stacked bars on a common fraction scale. No polar plot or theme equivalence claimed."
+    },
+    {
+      "paper_id": "P042",
+      "tool": "R statistical comparisons",
+      "panel": "2g, 2i",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml",
+      "version": "not reported for this operation",
+      "use": "Paper reports chi-square tests and two-sided Fisher enrichment. R stats is an independent reference.",
+      "implementation": "Native Pearson 2 by 3 and two-sided Fisher on the top versus remaining cases. Original engine and version not established."
+    },
+    {
+      "paper_id": "P042",
+      "tool": "pracma",
+      "panel": "2i, upstream",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml",
+      "version": "not reported for this operation",
+      "use": "Fit signature contributions as recorded in the catalog.",
+      "implementation": "Use verified, normalized signature contributions as input. No fitting in genotype-compare."
+    },
+    {
+      "paper_id": "P042",
+      "tool": "geom_signif",
+      "panel": "2h",
+      "source": "https://raw.githubusercontent.com/RyulKim-Inocras/breast_cancer/ff4d27a3d5f78dae7ffa6587943a315dce12d6fe/Figure_2/APOBEC3A3B_germline_deletion.R",
+      "version": "not reported for this operation",
+      "use": "Annotate adjacent genotype contrasts.",
+      "implementation": "Pending. The paper caption specifies a t-test. The plotting function does not explicitly select it. The required measurements are absent from public example tables."
+    }
+  ],
+  "scope": "Aggregate genotype comparisons, matched score ranking and proportional plots. Existing catalog snapshot retained. Supplemental operations are separate from the frozen tool-use count.",
+  "validation": "Public workbook and figure counts, matched synthetic ranking and unmatched public example controls. Base R stats checks. No private participant data included in these records.",
+  "limitations": [
+    "The study top 30 split comes from the published percentages. No matched score roster was available.",
+    "The 46 validated rank bins are simulated. The comparison cohort in Europe consists of cases.",
+    "No CancerVision execution, separate TMB or context analyses, or clinical inference."
+  ],
+  "runtime": "R version 4.6.1 (2026-06-24 ucrt)",
+  "executable_sha256": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+  "helper_sha256": "103eaf38cf397949a533459111dadaa4df95f5da57614f408588338d8a5ee327",
+  "verifier_sha256": "cc304f256bf999083de53cafbd0a1b920faecac9f7bb7be7c662d3656644160b",
+  "reference_sha256": "f099d1ac1ebccd61e960adfe34ed6bca1e2a0ae4c513311a7819555d0ad00b42",
+  "r_reference_sha256": "96846ba265bd4cb51dd06a1d16de70a1d7368128434c98ee3a48f0223f86d333",
+  "sources_sha256": {
+    "src/main/java/org/jlinalg/cli/StudyStatsCli.java": "fdb06645ffa5d8d600c71313bbb863c1923c942a06821a698d701b32cdbd68d5",
+    "src/main/java/org/jlinalg/cli/CnaBurdenWorkbook.java": "103eaf38cf397949a533459111dadaa4df95f5da57614f408588338d8a5ee327",
+    "src/main/java/org/jlinalg/cli/GenotypeComparison.java": "1bf3102748c1c45c6e0ea1b5f5f6ad545317431ec1c5fbeb4828f93134e6aa33",
+    "src/main/java/org/jlinalg/cli/GenotypeRanks.java": "ec2695fa9d9c92c637c9b3cd0e946240e8159b7955069b9e663404a85757c13c",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "d1b9fa3a7d571e6e1b4fb63cec009034a96be10a6b7e23c3951e8b2a8962cb27",
+    "src/main/java/org/jlinalg/cli/GenotypePlot.java": "a0339c68cab285bab98f786e30f60a4a46822754eb3e570522c9d8e6cf7c4043",
+    "src/test/java/org/jlinalg/cli/GenotypeComparisonTest.java": "b8a8e43e5beceb6fa858c1e5ffe5387508747a49db42c2c6b1adc6b9af2cbb2c"
+  },
+  "results": {
+    "exit_checks": [
+      2,
+      3,
+      2
+    ],
+    "fisher_checks": 6,
+    "groups": {
+      "CUBRICS": [
+        628,
+        605,
+        131
+      ],
+      "European_cases": [
+        781,
+        128,
+        14
+      ],
+      "Korean_reference": [
+        810,
+        694,
+        150
+      ]
+    },
+    "inputs": {
+      "article": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml",
+        "f0afc65188e9145ff67bf07b2368a662d51fa8661da21a7cad0ea07e94230c9d"
+      ],
+      "df_apobec.tsv": [
+        "https://raw.githubusercontent.com/RyulKim-Inocras/breast_cancer/ff4d27a3d5f78dae7ffa6587943a315dce12d6fe/Example_data/df_apobec.tsv",
+        "409b529d32636fc5865ea76d0341068adfb2f36e84faaedbc8968bcc16b03b9d"
+      ],
+      "df_sig_snv_proportion.tsv": [
+        "https://raw.githubusercontent.com/RyulKim-Inocras/breast_cancer/ff4d27a3d5f78dae7ffa6587943a315dce12d6fe/Example_data/df_sig_snv_proportion.tsv",
+        "3bb545268c4af10a7ef4d1962a51f54d101117ca1a09268b60b36b8283d6e0fd"
+      ],
+      "figure": [
+        "https://raw.githubusercontent.com/RyulKim-Inocras/breast_cancer/ff4d27a3d5f78dae7ffa6587943a315dce12d6fe/Figure_2/APOBEC3A3B_germline_deletion.R",
+        "d6e69a436a8e8c2b430bd6f034b9eb83c267e21dff266d0a2276862643964e1c"
+      ],
+      "st12.xlsx": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/41586_2025_9812_MOESM3_ESM.xlsx",
+        "ade8a1ca6d097a05da45531caec534620cbb61b0d26201dfb63337136b1d4888"
+      ]
+    },
+    "pearson_checks": 155,
+    "public_id_overlap": 0,
+    "r": "R version 4.6.1 (2026-06-24 ucrt)",
+    "reconstructed": {
+      "fisher_two_sided_p": "2.5847044106285537E-5",
+      "other_carriers": "709",
+      "other_wt": "625",
+      "other_wt_fraction": "0.46851574212893554",
+      "source": "PUBLISHED_PERCENTAGE",
+      "status": "TESTED",
+      "top_carriers": "27",
+      "top_wt": "3",
+      "top_wt_fraction": "0.1"
+    },
+    "simulated_bins": 46,
+    "simulated_ties": 40,
+    "study": [
+      {
+        "chi_square": "2.5748736351245065",
+        "comparison": "Korean_reference",
+        "df": "2",
+        "expected_below_5": "0",
+        "index": "CUBRICS",
+        "log_p": "-1.2874368175622533",
+        "min_expected": "126.99933730947647",
+        "p": "0.2759772573510134",
+        "status": "TESTED"
+      },
+      {
+        "chi_square": "349.3822072345135",
+        "comparison": "European_cases",
+        "df": "2",
+        "expected_below_5": "0",
+        "index": "CUBRICS",
+        "log_p": "-174.69110361725674",
+        "min_expected": "58.519895059029295",
+        "p": "1.357118158371278E-76",
+        "status": "TESTED"
+      }
+    ],
+    "subtypes": {
+      "Basal": [
+        114,
+        114,
+        24
+      ],
+      "Her2": [
+        102,
+        112,
+        28
+      ],
+      "LumA": [
+        105,
+        83,
+        16
+      ],
+      "LumB": [
+        219,
+        222,
+        51
+      ],
+      "NA": [
+        79,
+        66,
+        10
+      ],
+      "Normal": [
+        9,
+        8,
+        2
+      ]
+    }
+  }
+}

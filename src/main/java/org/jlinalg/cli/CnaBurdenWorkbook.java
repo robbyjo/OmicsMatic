@@ -16,7 +16,7 @@ import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
-/** Strict, value-only import of recurrence, panel, clonal hematopoiesis and CNA tables in the R006 supplement. */
+/** Bounded, value-only import of R006 supplement tables and selected columns of P042 ST12. */
 final class CnaBurdenWorkbook {
     private CnaBurdenWorkbook() {}
     private static final String REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
@@ -24,6 +24,15 @@ final class CnaBurdenWorkbook {
 
     static List<List<String>> read(Path path, int table) throws IOException {
         if (table != 1 && table != 3 && table != 5 && table != 6 && table != 7) throw new IOException("Choose R006 supplementary table 1, 3, 5, 6 or 7");
+        String name = table == 1 ? "Supp table 1" : "supp table " + table;
+        return sheet(path, name, (data, strings) -> rows(data, table, strings));
+    }
+
+    private interface Reader<T> {
+        T read(Element data, List<String> strings) throws IOException;
+    }
+
+    private static <T> T sheet(Path path, String name, Reader<T> reader) throws IOException {
         try (var zip = new ZipFile(path.toFile())) {
             if (zip.stream().map(e -> e.getName()).distinct().count() != zip.size())
                 throw new IOException("Duplicate workbook parts");
@@ -34,7 +43,6 @@ final class CnaBurdenWorkbook {
             factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
             var parser = factory.newDocumentBuilder();
             parser.setErrorHandler(new DefaultHandler());
-            String name = table == 1 ? "Supp table 1" : "supp table " + table;
             String id = null;
             for (Element sheet : children(one(xml(zip, parser, "xl/workbook.xml"), "sheets"), "sheet")) {
                 if (!name.equals(sheet.getAttribute("name"))) continue;
@@ -64,11 +72,45 @@ final class CnaBurdenWorkbook {
             var sheet = xml(zip, parser, part);
             if (sheet.getElementsByTagNameNS("*", "f").getLength() != 0)
                 throw new IOException("Remove formulas from " + name + " and use the original values");
-            return rows(one(sheet, "sheetData"), table, strings);
+            return reader.read(one(sheet, "sheetData"), strings);
         } catch (ParserConfigurationException | SAXException | IllegalArgumentException e) {
             // Parser diagnostics can contain identifiers or other cell text.
-            throw new IOException("Invalid R006 workbook XML or cell encoding in table " + table);
+            throw new IOException("Invalid workbook XML or cell encoding in " + name);
         }
+    }
+
+    // The original ST12 has a title at row 1, headers at row 4, and a footnote at row 1370.
+    // Only materialize ID, PAM50 and deletion status. The caller verifies the original digest.
+    static List<List<String>> genotypes(Path path) throws IOException {
+        return sheet(path, "ST12", (data, strings) -> {
+            var records = new ArrayList<List<String>>();
+            var ids = new HashSet<String>();
+            for (Element row : children(data, "row")) {
+                int n = Integer.parseInt(row.getAttribute("r"));
+                if (n < 4 || n > 1368) continue;
+                if (n > 4 && n != records.size() + 5) throw new IOException("Unexpected row order in ST12");
+                var fields = new java.util.HashMap<String,String>();
+                for (Element cell : children(row, "c")) {
+                    String ref = cell.getAttribute("r");
+                    if (ref.equals("A" + n) || ref.equals("P" + n) || ref.equals("S" + n)) {
+                        if (fields.put(ref, value(cell, strings)) != null)
+                            throw new IOException("Duplicate ST12 cell in row " + n);
+                    }
+                }
+                if (fields.size() != 3 || fields.values().stream().anyMatch(String::isBlank))
+                    throw new IOException("Missing ID, PAM50 or deletion status in ST12 row " + n);
+                String id = fields.get("A" + n), subtype = fields.get("P" + n), call = fields.get("S" + n);
+                if (n == 4) {
+                    if (!id.equals("ID") || !subtype.equals("PAM50") || !call.equals("APOBEC3A/3B germline deletion"))
+                        throw new IOException("Unexpected ST12 headers");
+                } else {
+                    if (!ids.add(id)) throw new IOException("Duplicate ST12 identifier in row " + n);
+                    records.add(List.of(subtype, call));
+                }
+            }
+            if (records.size() != 1364) throw new IOException("Expected 1364 observations in P042 ST12");
+            return records;
+        });
     }
 
     private static String internal(Element link) throws IOException {
@@ -81,7 +123,7 @@ final class CnaBurdenWorkbook {
     private static Element xml(ZipFile zip, DocumentBuilder parser, String name) throws IOException, SAXException {
         var part = zip.getEntry(name);
         if (part == null || part.getSize() < 1 || part.getSize() > MAX_XML)
-            throw new IOException("Missing or oversized R006 workbook part");
+            throw new IOException("Missing or oversized workbook part");
         try (var in = zip.getInputStream(part)) {
             byte[] data = in.readNBytes(MAX_XML + 1);
             if (data.length != part.getSize()) throw new IOException("Inconsistent workbook part size");

@@ -91,6 +91,13 @@ final class StudyStatsCli {
               compare --outcome COL --add COL[,COL...] [--adjust COL[,COL...]] [--family gaussian|binomial]
                 Fit nested models on the same observations. Gaussian partial R-squared and likelihood ratio,
                 or logistic likelihood ratio with AUC and standard errors. Enter numeric predictors, no intercept.
+              genotype-compare --source counts|p042|signatures
+                Compare diploid genotype counts with a two-by-three Pearson test.
+                counts uses cohort,wt,hetero,homo and --index COHORT. Optional --top-wt N --top-carriers N.
+                p042 reads the original P042 ST12 workbook and compares published Figure 2g cohorts.
+                signatures reads tumor_id,gdel and optional normal_control. Add --scores TSV with
+                tumor_id,v3_2,v3_13 to rank cases in descending bins [--bin-size 30].
+                Check genotype frequencies, expected counts and WARNINGS.md. See genotype-comparison.md.
               fisher-table [--max-work 10000000]
                 Exact two-sided test for a rectangular table. TSV with TABLE ROW COLUMN COUNT.
                 Include every cell, even zeros. Read fisher.tsv, work.tsv and WARNINGS.md.
@@ -146,6 +153,7 @@ final class StudyStatsCli {
                 case "ptdt-summary" -> "mean se n";
                 case "auc-se" -> "auc positive negative";
                 case "compare" -> "outcome add adjust family";
+                case "genotype-compare" -> "source index scores bin-size top-wt top-carriers";
                 case "fisher-table" -> "max-work";
                 case "fisher" -> "counts";
                 default -> throw new IllegalArgumentException("Unknown statistical operation " + op);
@@ -155,7 +163,8 @@ final class StudyStatsCli {
             return VariantScoreAnalysis.execute("study-stats",op,opts,out,err,(dir,manifest,warnings) -> {
                 var pin = input(opts,"input");
                 manifest.put("input_sha256",pin.sha256());
-                if (op.equals("fisher-table")) StudyFisherTables.run(pin.path(),dir,opts,manifest,warnings);
+                if (op.equals("genotype-compare")) GenotypeComparison.run(pin,dir,opts,manifest,warnings);
+                else if (op.equals("fisher-table")) StudyFisherTables.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
                 else if (op.equals("eigenmt")) StudyEigenMt.run(pin.path(),dir,opts,manifest);
                 else if (op.equals("unrelated")) StudyUnrelated.run(pin.path(),dir,opts,manifest,warnings);
