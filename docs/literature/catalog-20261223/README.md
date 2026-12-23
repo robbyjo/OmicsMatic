@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Fit genetic principal components in Java](../plink-genetic-pca.md) with separate frequency and fitting samples. Check the weights and projection policy. P191 requires the randomized upstream option.
+
 [Draw stacked bars and total counts](../ggplot2/BARS.md) in Java. P073 Figure 3a and its workbook give different totals. Choose the source explicitly.
 
 [Annotate P032 gene results](../gtf-import.md) using the exact GENCODE release. Check unmatched keys and multiple matches before aggregating.

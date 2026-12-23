@@ -1,5 +1,7 @@
 # Omics toolbox handover, 23 December 2026
 
+[Fit genetic principal components in Java](plink-genetic-pca.md) with separate frequency and fitting samples. Check the weights and projection policy. P191 requires the randomized upstream option.
+
 [Draw stacked bars and total counts](ggplot2/BARS.md) in Java. P073 Figure 3a and its workbook give different totals. Choose the source explicitly.
 
 [Native GTF import and gene annotation](gtf-import.md) checks P032's exact gene ID join against GENCODE v41. Keep gene identifiers separate even when names coincide.

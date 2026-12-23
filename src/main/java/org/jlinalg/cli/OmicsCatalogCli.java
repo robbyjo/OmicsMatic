@@ -537,7 +537,10 @@ final class OmicsCatalogCli {
                     + "For P244 use ldsc-tools gleanr-covariance with fitted diagnostics, screen and sample SDs. "
                     + "Check trait order and docs/literature/ldsc-gleanr.md before interpreting overlap. "
                     + "See docs/literature/ldsc-munge/README.md and ldsc-tools --help for regression options.";
-            case "plink2" -> "Use plink-tools --task prune --engine native for autosomal founder hard calls. "
+            case "plink2" -> "For exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink2. "
+                    + "For P249 review the chromosome 1 panel. Keep P191 on --engine plink2 --algorithm approx. "
+                    + "See docs/literature/plink-genetic-pca.md. "
+                    + "Use plink-tools --task prune --engine native for autosomal founder hard calls. "
                     + "Check the pruning window and order in docs/literature/plink-native-pruning.md. "
                     + "Use plink-tools --task glm --engine native for additive autosomal BED tests. "
                     + "See docs/literature/plink-strata.md for P224, P150 and R039. "
@@ -547,7 +550,9 @@ final class OmicsCatalogCli {
             case "crossmap" -> "For R047 lift PLINK array VCFs with gwas-liftover array-vcf using the CrossMap 0.2.7 rules. "
                     + "Review REF, strand and genotype flags before concordance. See docs/literature/array-liftover.md. "
                     + "Use crossmap-tools for the separate 0.5.2 and 0.6.3 workflows.";
-            case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
+            case "plink" -> "For P073 or P175 exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink1. "
+                    + "Review the marker and sample masks in docs/literature/plink-genetic-pca.md. "
+                    + "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. "
                     + "Run plink-tools --task glm --engine native for quantitative or binary BED associations. "
                     + "Use --stratify with a predefined group column. See docs/literature/plink-strata.md. "

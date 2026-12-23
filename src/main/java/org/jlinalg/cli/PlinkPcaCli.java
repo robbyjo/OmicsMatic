@@ -17,12 +17,16 @@ final class PlinkPcaCli {
     private PlinkPcaCli() { }
     static final Set<String> ALLOWED=Set.of("task","engine","home","bfile","samples","variants","out","options-file","genome-build","chromosome-scope","unresolved-alleles",
         "algorithm","pca-missing","components","seed","missing-genotypes","minimum-reference-calls","maximum-relative-eigen-residual","maximum-quality-products",
-        "threads","memory-mib","timeout-seconds","maximum-samples","maximum-variants","maximum-cells","maximum-metadata-mib","maximum-retained-mib","maximum-line-bytes","maximum-bed-mib","maximum-samples-mib","maximum-report-mib","maximum-components");
+        "threads","memory-mib","timeout-seconds","maximum-samples","maximum-variants","maximum-cells","maximum-metadata-mib","maximum-retained-mib","maximum-line-bytes","maximum-bed-mib","maximum-samples-mib","maximum-report-mib","maximum-components","pca-weights","project-samples");
     private static final List<String> CANONICAL=List.of("eigenvalues.tsv","eigenvectors.tsv","variant-weights.tsv");
     private static final String RECOVERY="Required action: read WARNINGS.md,session.yaml,variant-reference.tsv,eigen-quality.tsv when present,and retained upstream logs. Correct the named panel,independent sample masks,component count,explicit approximation tolerance or resource limits;rerun to a new directory. Review low-frequency markers with a declared QC/panel selection;this command never adds --grm-maf yes-really/--bad-freqs,changes the algorithm or silently removes markers. "+PlinkRuntime.setup();
 
     static int run(PlinkToolsCli.Parsed parsed,PrintStream output,PrintStream error) {
-        var options=parsed.options();try {
+        var options=parsed.options();
+        if("native".equals(options.get("engine")))return PlinkPcaNative.run(parsed,output,error);
+        try {
+            if(options.containsKey("pca-weights")||options.containsKey("project-samples"))
+                throw new IllegalArgumentException("--pca-weights and --project-samples require --engine native");
             PlinkToolsCli.validateOptions(options,ALLOWED);if(!required(options,"task").equals("pca"))throw new IllegalArgumentException("Require --task pca");
             for(String key:List.of("bfile","samples","variants","out"))required(options,key);
             String engine=choice(options,"engine",Set.of("plink1","plink2")),algorithm=choice(options,"algorithm",Set.of("exact","approx")),missing=choice(options,"pca-missing",Set.of("pairwise","mean"));
@@ -121,17 +125,17 @@ final class PlinkPcaCli {
         }
         try(var writer=Files.newBufferedWriter(out.resolve("eigenvalues.tsv"))){writer.write("component\teigenvalue\n");for(int c=0;c<k;c++)writer.write((c+1)+"\t"+basis.eigenvalues().get(c).literal()+"\n");}
     }
-    private static void samples(PlinkPcaInputs.Prepared p,Path out) throws IOException {
+    static void samples(PlinkPcaInputs.Prepared p,Path out) throws IOException {
         try(var writer=Files.newBufferedWriter(out.resolve("sample-reference.tsv"))){writer.write("fid\tiid\tupstream_fid\tupstream_iid\trecorded_FAM_founder\tfitted\tfrequency_reference\n");for(var s:p.bed().samples().values())writer.write(s.original().fid()+"\t"+s.original().iid()+"\t"+s.staged().fid()+"\t"+s.staged().iid()+"\t"+s.founder()+"\t"+p.basis().contains(s.staged())+"\t"+p.reference().contains(s.staged())+"\n");}
     }
-    private static void verifyRecipe(PlinkToolsCli.Parsed p)throws Exception {if(p.options().containsKey("options-file")&&!p.recipeSha256().equals(hash(Path.of(p.options().get("options-file")))))throw new IOException("PCA recipe changed during analysis");}
-    private static void snapshotRecipe(PlinkToolsCli.Parsed p,Path out)throws Exception {verifyRecipe(p);if(p.options().containsKey("options-file")){Files.copy(Path.of(p.options().get("options-file")),out.resolve("options-input.json"));if(!p.recipeSha256().equals(hash(out.resolve("options-input.json"))))throw new IOException("PCA recipe snapshot differs from parsed input");}}
+    static void verifyRecipe(PlinkToolsCli.Parsed p)throws Exception {if(p.options().containsKey("options-file")&&!p.recipeSha256().equals(hash(Path.of(p.options().get("options-file")))))throw new IOException("PCA recipe changed during analysis");}
+    static void snapshotRecipe(PlinkToolsCli.Parsed p,Path out)throws Exception {verifyRecipe(p);if(p.options().containsKey("options-file")){Files.copy(Path.of(p.options().get("options-file")),out.resolve("options-input.json"));if(!p.recipeSha256().equals(hash(out.resolve("options-input.json"))))throw new IOException("PCA recipe snapshot differs from parsed input");}}
     private static void status(Path out,String value)throws IOException{Files.writeString(out.resolve("analysis-status.json"),"{\"status\":\""+value+"\"}\n");}
-    private static String choice(Map<String,String> o,String key,Set<String> allowed){String value=required(o,key);if(!allowed.contains(value))throw new IllegalArgumentException("--"+key+" must be one of "+allowed);return value;}
-    private static long positive(Map<String,String> o,String key,Long fallback){long value=Long.parseLong(o.containsKey(key)?o.get(key):fallback==null?required(o,key):fallback.toString());if(value<1)throw new IllegalArgumentException("--"+key+" must be positive");return value;}
-    private static int integer(Map<String,String> o,String key,Integer fallback){return Math.toIntExact(positive(o,key,fallback==null?null:fallback.longValue()));}
-    private static long mib(Map<String,String> o,String key,long fallback){return Math.multiplyExact(positive(o,key,fallback),1048576);}
-    static String help(){return """
+    static String choice(Map<String,String> o,String key,Set<String> allowed){String value=required(o,key);if(!allowed.contains(value))throw new IllegalArgumentException("--"+key+" must be one of "+allowed);return value;}
+    static long positive(Map<String,String> o,String key,Long fallback){long value=Long.parseLong(o.containsKey(key)?o.get(key):fallback==null?required(o,key):fallback.toString());if(value<1)throw new IllegalArgumentException("--"+key+" must be positive");return value;}
+    static int integer(Map<String,String> o,String key,Integer fallback){return Math.toIntExact(positive(o,key,fallback==null?null:fallback.longValue()));}
+    static long mib(Map<String,String> o,String key,long fallback){return Math.multiplyExact(positive(o,key,fallback),1048576);}
+    static String help(){return PlinkPcaNative.HELP+"\n"+"""
         plink-tools --task pca --engine plink1|plink2 --home SEALED_PRIVATE_HOME
           --bfile BED_PREFIX --samples PCA_SAMPLES.tsv --variants DECLARED_PANEL.txt
           --out NEW_DIRECTORY --genome-build GRCh37|GRCh38|unspecified

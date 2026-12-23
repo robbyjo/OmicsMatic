@@ -1,5 +1,7 @@
 # Original genetic PCA with explicit sample roles
 
+[Fit genetic principal components in Java](../../docs/literature/plink-genetic-pca.md) with separate frequency and fitting samples. Check the weights and projection policy. P191 requires the randomized upstream option.
+
 **Development command; released 0.3.7 does not contain this workflow.**
 Use the candidate identified by the retained packaged validation report.
 `plink-tools --task pca` runs the pinned original program on resolved biallelic

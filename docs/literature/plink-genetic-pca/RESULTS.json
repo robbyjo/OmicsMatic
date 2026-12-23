@@ -1,0 +1,298 @@
+{
+  "operation": "plink-tools --task pca --engine native",
+  "scope": "Exact autosomal hard-call PCA and projection in the same fileset. Historical reports checked after one-to-one recovery of staged marker IDs. No original study outputs are inferred.",
+  "reference": {
+    "plink1/plink.exe": {
+      "sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+      "version": "PLINK v1.9.0 64-bit (27 Sep 2026)"
+    },
+    "plink2/plink2.exe": {
+      "sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+      "version": "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)"
+    }
+  },
+  "validation": {
+    "panel": {
+      "sha256": {
+        "1000G.EUR.QC.1.bed": "13daae3e06a3e6fd77cc9f5792fc53c8f2ab9ba0c95fef818f78d4d2b7c94287",
+        "1000G.EUR.QC.1.bim": "871f2a9416994d1b4f630f7b6d2afd9b818762c16a3d854ac5cc1b4bb2c2c4a0",
+        "1000G.EUR.QC.1.fam": "a9d7b791e70aec4903a62d11c44d2a9c7fc9104351523c090c6c7f32dbd0c1ce",
+        "expression.gz": "6516de0924d2e2a13a46cbd0b35510acf6e90c3c7d53d22c4243730ede59353a"
+      },
+      "chromosome": 1,
+      "expression_columns": 462,
+      "source_variants": 779354,
+      "source_samples": 489,
+      "selected_variants": 2839,
+      "fitted": 344,
+      "targets": 145,
+      "interval_bp": 80000,
+      "missing_in_fit": 0,
+      "outputs": {
+        "panel.bed": "3498609c2bf57e1476426f38632df58cd00cfbdc93407484e45d09b1a0562eb3",
+        "panel.bim": "12e7464e1bc3566e574b8db3e4e267a564d8d4ef2acfab809f1a3948b06bcbb9",
+        "panel.fam": "a9d7b791e70aec4903a62d11c44d2a9c7fc9104351523c090c6c7f32dbd0c1ce",
+        "samples.tsv": "44c9d89ed6009a70664a18f59bed2d44ff4eea16bbad622b89099ff015b04910",
+        "targets.tsv": "05da2559597e08caea35f2f679221044099717b788a0a797817071642e9c6192",
+        "variants.txt": "6d8d15d223aba832e96427853c0174f2aba6b0585c46499914af701cba3fc14e"
+      }
+    },
+    "comparisons": {
+      "plink1-pca-all-pairwise": {
+        "samples": 125,
+        "reference_samples": 125,
+        "variants": 87,
+        "components": 5,
+        "weight_rows": 87,
+        "sign_flips": 1,
+        "max_eigenvalue_error": 2.881612201299788e-06,
+        "max_coordinate_error": 4.991468080250971e-07,
+        "max_weight_error": 4.95771161834746e-06,
+        "max_native_orthogonality_error": 2.6867397195928788e-14,
+        "max_original_orthogonality_error": 9.353992178606774e-07,
+        "numeric_fields": 1065,
+        "independent": {
+          "max_spectrum_error": 1.6253665080512292e-13,
+          "max_fitted_error": 3.188074804150176e-14,
+          "max_coefficient_error": 2.007075061705166e-15,
+          "max_projected_error": 5.43315392675936e-15,
+          "projected": 3,
+          "projected_fields": 15,
+          "negative_eigenvalues": 5
+        },
+        "archived": {
+          "eigenval": "2abd956c6600e348f73b3b47af302a380dc585d1aff795cea1235aaa2eaffb81",
+          "eigenvec": "13d5fc1cb7b9b38b0faa662ea50b2fee3424ca6f2c57effc44e1ba3d18c9fae7",
+          "eigenvec.var": "92df98a93e490dc721faa2cf0a5c7e3d6b86a996d92f2f6f0fc4993d94461f7b"
+        }
+      },
+      "chr1-plink1-pairwise": {
+        "samples": 344,
+        "reference_samples": 344,
+        "variants": 2839,
+        "components": 10,
+        "weight_rows": 2839,
+        "sign_flips": 4,
+        "max_eigenvalue_error": 4.8663090432832234e-06,
+        "max_coordinate_error": 4.954297753989589e-07,
+        "max_weight_error": 4.9998926769934116e-06,
+        "max_native_orthogonality_error": 9.636735853746359e-14,
+        "max_original_orthogonality_error": 7.945125788388907e-07,
+        "numeric_fields": 31840,
+        "independent": {
+          "max_spectrum_error": 2.646771690706373e-13,
+          "max_fitted_error": 9.72416591693559e-14,
+          "max_coefficient_error": 5.119873709019673e-16,
+          "max_projected_error": 2.8657631823136853e-14,
+          "projected": 145,
+          "projected_fields": 1450,
+          "negative_eigenvalues": 0
+        }
+      },
+      "plink1-pca-founders-pairwise": {
+        "samples": 125,
+        "reference_samples": 123,
+        "variants": 87,
+        "components": 5,
+        "weight_rows": 87,
+        "sign_flips": 0,
+        "max_eigenvalue_error": 4.703931617555668e-06,
+        "max_coordinate_error": 4.968768851920657e-07,
+        "max_weight_error": 4.884144412242719e-06,
+        "max_native_orthogonality_error": 3.1530333899354446e-14,
+        "max_original_orthogonality_error": 1.0350752446264266e-06,
+        "numeric_fields": 1065,
+        "independent": {
+          "max_spectrum_error": 1.8918200339612667e-13,
+          "max_fitted_error": 2.6064220226551527e-14,
+          "max_coefficient_error": 1.6922227508153753e-15,
+          "max_projected_error": 6.4063337967823486e-15,
+          "projected": 3,
+          "projected_fields": 15,
+          "negative_eigenvalues": 5
+        },
+        "archived": {
+          "eigenval": "3aafa3c83624ed814786cab08ca0eac2698e57f2ff19928949d4655523c224d3",
+          "eigenvec": "1c7752d119786f4e4bfabc5228d28a6f5ce511eee6b4ff3294a2134cb7c62c7b",
+          "eigenvec.var": "1da3cb6acd154b7b35323e1cd72403783fc20af658388b165e3d0945fcd34895"
+        }
+      },
+      "plink2-pca-all-mean": {
+        "samples": 125,
+        "reference_samples": 125,
+        "variants": 87,
+        "components": 5,
+        "weight_rows": 174,
+        "sign_flips": 0,
+        "max_eigenvalue_error": 4.75117971632244e-06,
+        "max_coordinate_error": 4.980127115417066e-07,
+        "max_weight_error": 4.866820059845622e-06,
+        "max_native_orthogonality_error": 3.6415315207705135e-14,
+        "max_original_orthogonality_error": 3.940229765797554e-07,
+        "numeric_fields": 1500,
+        "independent": {
+          "max_spectrum_error": 1.580957587066223e-13,
+          "max_fitted_error": 1.2739809207573671e-14,
+          "max_coefficient_error": 6.857578740970816e-16,
+          "max_projected_error": 2.581268532253489e-15,
+          "projected": 3,
+          "projected_fields": 15,
+          "negative_eigenvalues": 0
+        },
+        "archived": {
+          "eigenval": "753ab39b342203bcd3347e23f6bdb0c768dd5a471d56c6d5d16f834bda70c597",
+          "eigenvec": "0f92f83a272d38a1b428a81c2d04429a2663ffa11e8f96dcb3c4c01d1d9e78b7",
+          "eigenvec.allele": "d445763cdb885c82a74372bd417c6e8a54c7615d5b26be19ae8d08fa7604742c"
+        }
+      },
+      "chr1-plink2-mean": {
+        "samples": 344,
+        "reference_samples": 344,
+        "variants": 2839,
+        "components": 10,
+        "weight_rows": 5678,
+        "sign_flips": 4,
+        "max_eigenvalue_error": 4.8663090432832234e-06,
+        "max_coordinate_error": 4.954297753989589e-07,
+        "max_weight_error": 4.998473098538625e-06,
+        "max_native_orthogonality_error": 9.636735853746359e-14,
+        "max_original_orthogonality_error": 7.945125788388907e-07,
+        "numeric_fields": 60230,
+        "independent": {
+          "max_spectrum_error": 2.646771690706373e-13,
+          "max_fitted_error": 9.72416591693559e-14,
+          "max_coefficient_error": 5.119873709019673e-16,
+          "max_projected_error": 2.8657631823136853e-14,
+          "projected": 145,
+          "projected_fields": 1450,
+          "negative_eigenvalues": 0
+        }
+      },
+      "plink2-pca-all-pairwise": {
+        "samples": 125,
+        "reference_samples": 125,
+        "variants": 87,
+        "components": 5,
+        "weight_rows": 174,
+        "sign_flips": 1,
+        "max_eigenvalue_error": 2.881612201299788e-06,
+        "max_coordinate_error": 4.991468080250971e-07,
+        "max_weight_error": 4.288342460689876e-06,
+        "max_native_orthogonality_error": 2.6867397195928788e-14,
+        "max_original_orthogonality_error": 9.353992178606774e-07,
+        "numeric_fields": 1500,
+        "independent": {
+          "max_spectrum_error": 1.6253665080512292e-13,
+          "max_fitted_error": 3.188074804150176e-14,
+          "max_coefficient_error": 2.007075061705166e-15,
+          "max_projected_error": 5.43315392675936e-15,
+          "projected": 3,
+          "projected_fields": 15,
+          "negative_eigenvalues": 5
+        },
+        "archived": {
+          "eigenval": "2abd956c6600e348f73b3b47af302a380dc585d1aff795cea1235aaa2eaffb81",
+          "eigenvec": "af2879023dfa2214598833e444f3d3981fcd8954dee7e289c697d7d48ac7f188",
+          "eigenvec.allele": "1d732b20025515fb96fd866f8dbfed9a7a081d2bf7d961b51be8a42610ed0f31"
+        }
+      },
+      "chr1-plink2-pairwise": {
+        "samples": 344,
+        "reference_samples": 344,
+        "variants": 2839,
+        "components": 10,
+        "weight_rows": 5678,
+        "sign_flips": 4,
+        "max_eigenvalue_error": 4.8663090432832234e-06,
+        "max_coordinate_error": 4.954297753989589e-07,
+        "max_weight_error": 4.998473098538625e-06,
+        "max_native_orthogonality_error": 9.636735853746359e-14,
+        "max_original_orthogonality_error": 7.945125788388907e-07,
+        "numeric_fields": 60230,
+        "independent": {
+          "max_spectrum_error": 2.646771690706373e-13,
+          "max_fitted_error": 9.72416591693559e-14,
+          "max_coefficient_error": 5.119873709019673e-16,
+          "max_projected_error": 2.8657631823136853e-14,
+          "projected": 145,
+          "projected_fields": 1450,
+          "negative_eigenvalues": 0
+        }
+      },
+      "plink2-pca-founders-mean": {
+        "samples": 125,
+        "reference_samples": 123,
+        "variants": 87,
+        "components": 5,
+        "weight_rows": 174,
+        "sign_flips": 0,
+        "max_eigenvalue_error": 4.324830573665395e-06,
+        "max_coordinate_error": 4.998780474690934e-07,
+        "max_weight_error": 4.91588814321986e-06,
+        "max_native_orthogonality_error": 3.1308289294429414e-14,
+        "max_original_orthogonality_error": 9.639581484144344e-07,
+        "numeric_fields": 1500,
+        "independent": {
+          "max_spectrum_error": 1.7497114868092467e-13,
+          "max_fitted_error": 1.902644708451362e-14,
+          "max_coefficient_error": 1.377804120794579e-15,
+          "max_projected_error": 4.4825254619240695e-15,
+          "projected": 3,
+          "projected_fields": 15,
+          "negative_eigenvalues": 0
+        },
+        "archived": {
+          "eigenval": "dc55d27005a55da12918b49a7d0d9b792d4e343155c2817cc52d49a181f9af6a",
+          "eigenvec": "b987de74c8880afd5622b2ff8647028234fb54e6642a10fb26cfd4e6cde59c34",
+          "eigenvec.allele": "e1f28fef31bfa4fe7e7dcbb1b92efe56e6f9044bb8d38377cf16d10a59fae374"
+        }
+      },
+      "plink2-pca-founders-pairwise": {
+        "samples": 125,
+        "reference_samples": 123,
+        "variants": 87,
+        "components": 5,
+        "weight_rows": 174,
+        "sign_flips": 0,
+        "max_eigenvalue_error": 4.703931617555668e-06,
+        "max_coordinate_error": 4.968768851920657e-07,
+        "max_weight_error": 4.91320882356483e-06,
+        "max_native_orthogonality_error": 3.1530333899354446e-14,
+        "max_original_orthogonality_error": 1.0350752446264266e-06,
+        "numeric_fields": 1500,
+        "independent": {
+          "max_spectrum_error": 1.8918200339612667e-13,
+          "max_fitted_error": 2.6064220226551527e-14,
+          "max_coefficient_error": 1.6922227508153753e-15,
+          "max_projected_error": 6.4063337967823486e-15,
+          "projected": 3,
+          "projected_fields": 15,
+          "negative_eigenvalues": 5
+        },
+        "archived": {
+          "eigenval": "3aafa3c83624ed814786cab08ca0eac2698e57f2ff19928949d4655523c224d3",
+          "eigenvec": "fe97ba132b52d60a90dbb28d3c1878cc875458c86543b399e45156a1d267d9a7",
+          "eigenvec.allele": "ae2321d5d00a9ebedd49d963dd356dc901e1fc980853bfe8753c5a7fba381622"
+        }
+      }
+    },
+    "recovery": {
+      "unavailable": 3,
+      "missing-roster": 3,
+      "target-in-fit": 2,
+      "no-missing": 2,
+      "randomized": 2,
+      "wrong-profile": 2,
+      "budget": 2,
+      "residual": 2
+    },
+    "numeric_fields": 160430,
+    "projected_fields": 4440,
+    "numpy": "1.26.4",
+    "verifier_sha256": "404816eb2d8130733e9b05bc8c8122635b868a245307637a54a062f9f2ba01cd",
+    "reference_sha256": "907415f21183e9bf29f14ba60352c463c7f3c5d0466e59f234a1999ded5df38f",
+    "panel_script_sha256": "71ee58dd599f511c06c3f5850a7e345e8ecf5f27099b92a21e519f77de0ac1f4",
+    "paper_guide_sha256": "c85910ed95f6405b09371929d7b35d7ba3c844c3638453103e3afd775debbe03",
+    "historical_cohort_reproduced": false
+  }
+}

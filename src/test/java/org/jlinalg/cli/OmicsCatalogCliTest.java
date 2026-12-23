@@ -1826,4 +1826,15 @@ class OmicsCatalogCliTest {
         assertTrue(steps.contains("genotype-comparison.md"));
         assertTrue(read("observations.tsv").contains("Box plots"));
     }
+
+    @ParameterizedTest
+    @CsvSource({"P249,plink2,plink2","P073,plink,plink1"})
+    void exactGeneticPcaKeepsTheStudyWeightConvention(String paper,String tool,String profile)throws IOException {
+        run(0,"--paper",paper,"--id",tool);
+        assertEquals(1,totals().get("observations"));
+        var commands=read("tools.tsv");
+        assertTrue(commands.contains("plink-tools --task pca --engine native --pca-weights "+profile));
+        assertTrue(commands.contains("docs/literature/plink-genetic-pca.md"));
+        if(paper.equals("P249"))assertTrue(commands.contains("P191 on --engine plink2 --algorithm approx"));
+    }
 }
