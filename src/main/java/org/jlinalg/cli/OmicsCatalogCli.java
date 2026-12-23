@@ -449,9 +449,13 @@ final class OmicsCatalogCli {
                     + "See docs/literature/ldsc-munge/README.md and ldsc-tools --help for regression options.";
             case "plink2" -> "Use plink-tools --task prune --engine native for autosomal founder hard calls. "
                     + "Check the pruning window and order in docs/literature/plink-native-pruning.md. "
+                    + "Use plink-tools --task glm --engine native for additive autosomal BED tests. "
+                    + "See docs/literature/plink-strata.md for P224, P150 and R039. "
                     + "For the original runtime, " + PlinkRuntime.setup();
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. "
+                    + "Run plink-tools --task glm --engine native for quantitative or binary BED associations. "
+                    + "Use --stratify with a predefined group column. See docs/literature/plink-strata.md. "
                     + "Use plink-clump --bfile PANEL --input GWAS --out NEW for PLINK 1.9 autosomal clump reports. "
                     + "For P076 add --p1 0.01 --p2 0.01 --kb 1000 --r2 0.01 with matched European LD. "
                     + "For P244 use plink-clump --gleanr-studies with the full study roster and GRCh37 panel. "

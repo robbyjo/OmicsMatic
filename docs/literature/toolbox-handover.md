@@ -18,6 +18,8 @@
 
 [Select gene–environment interactions](logistf/SELECTION.md) for binary or quantitative outcomes and inspect all 100 published R040 discovery sets.
 
+[Run additive PLINK models in Java](plink-strata.md). For P224, compare the base and BMI-adjusted panels in each sex stratum. Check the BIM A1 allele, missing genotypes and the actual fit used for each binary test.
+
 [Test binary gene burdens with Firth correction](regenie-bt-burden.md). Review the P090 site and mask thresholds, the P154 correction setting and the R044 recessive example. Check the number of cases, controls and failed tests before using adjusted results.
 
 [Combine quantitative burden scores with SBAT and GENE_P](regenie-sbat.md). Start with the P207 example. Compare the number of scored masks with the SBAT rank and check which components entered GENE_P.

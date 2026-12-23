@@ -174,7 +174,7 @@ final class PlinkGlmInputs {
     private static void token(String value,String label) throws IOException {
         if (value.isEmpty()) throw new IOException("Empty "+label);for (int i=0;i<value.length();i++) if (Character.isISOControl(value.charAt(i)) || Character.isWhitespace(value.charAt(i)) || Character.isSpaceChar(value.charAt(i))) throw new IOException("Whitespace/control in "+label);
     }
-    private static double numeric(String value) throws IOException {
+    static double numeric(String value) throws IOException {
         if (!value.matches("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?")) throw new IOException("Require finite numeric cohort values or exact NA, found: "+value);
         double result=Double.parseDouble(value);if (!Double.isFinite(result)) throw new IOException("Nonfinite cohort number");
         if (result==0 && new java.math.BigDecimal(value).signum()!=0) throw new IOException("Cohort number underflows Java double; preserve the source and use a workflow supporting its resolution");return result;
