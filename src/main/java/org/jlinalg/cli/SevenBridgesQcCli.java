@@ -7,7 +7,7 @@ import java.util.*;
 
 import static org.jlinalg.cli.FollowupSupport.*;
 
-/** R047 Supplementary Note 3, Sanger main phase. Local decisions from measured metrics. */
+/** R047 Supplementary Note 3, Sanger main phase and separate deCODE report review. Local decisions from measured metrics. */
 public final class SevenBridgesQcCli {
     private SevenBridgesQcCli() {}
     private static final String INPUT =
@@ -28,6 +28,8 @@ public final class SevenBridgesQcCli {
 
             Use fractions from 0 through 1, not percentages. min_length is in bp.
             Give double_error_fraction as a decimal or exact double_errors/pairs.
+            coverage_15x, proper_pairs and nrd also accept integer numerator/denominator.
+            Use covered/eligible bases, proper/mapped pairs and discordant/informative calls.
             A dash means missing for double_error_fraction and nrd only.
             At 0.01 <= freemix < 0.05 the main phase requires double_error_fraction < 0.002.
             Pass coverage_15x >= 0.95, proper_pairs > 0.95 and min_length > 100.
@@ -36,7 +38,7 @@ public final class SevenBridgesQcCli {
             can contain failed QC, missing measurements or samples needing more sequencing.
             SKIP3. Restore a readable input. FAIL2. Correct data and use a new output folder.
             Keep sample files private. Use --no-log --no-config for a standalone check.
-            """;
+            """ + DecodeQc.HELP;
 
     public static int run(String[] args,PrintStream out,PrintStream err) {
         if (args.length==0 || Arrays.asList(args).contains("--help")) {
@@ -44,6 +46,8 @@ public final class SevenBridgesQcCli {
             return 0;
         }
         try {
+            if ("decode".equals(args[0]))
+                return DecodeQc.run(Arrays.copyOfRange(args,1,args.length),out,err);
             if ("nrd".equals(args[0]))
                 return SevenBridgesNrd.run(Arrays.copyOfRange(args,1,args.length),out,err);
             var opts=options(args,Set.of("input","out"));

@@ -3,7 +3,6 @@ package org.jlinalg.cli;
 
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.util.regex.Pattern;
 
 /** R047 supplement, paragraph 2278. Evaluate the main-phase gates on unrounded fractions. */
@@ -27,8 +26,8 @@ final class SevenBridgesQc {
                            String minLength, String nrd) throws IOException {
         BigDecimal mix = fraction(freemix, "FREEMIX");
         String haps = doubleErrorCheck(doubleError);
-        boolean covered = fraction(coverage, "autosomal coverage at 15X").compareTo(MIN_COVERAGE) >= 0;
-        boolean paired = fraction(properPairs, "proper pairs").compareTo(MIN_PROPER_PAIRS) > 0;
+        boolean covered = compare(coverage, "autosomal coverage at 15X", MIN_COVERAGE) >= 0;
+        boolean paired = compare(properPairs, "proper pairs", MIN_PROPER_PAIRS) > 0;
         boolean longEnough = bases(minLength) > 100;
 
         // The main-phase rule includes exactly 1% in the interval requiring read_haps.
@@ -48,7 +47,7 @@ final class SevenBridgesQc {
             if (!"-".equals(nrd)) throw new IOException("NRD requires phase 2 PROCEED. Supply '-' before phase 3.");
             identity = "NOT_REACHED";
         } else if ("-".equals(nrd)) identity = "MISSING";
-        else identity = verdict(fraction(nrd, "NRD").compareTo(MAX_NRD) < 0);
+        else identity = verdict(compare(nrd, "NRD", MAX_NRD) < 0);
 
         return new Result(contamination, verdict(covered), verdict(paired), verdict(longEnough), phase2, identity);
     }
@@ -56,17 +55,20 @@ final class SevenBridgesQc {
     // The read_haps summary can round the displayed fraction. With counts, compare to 1/500 directly.
     private static String doubleErrorCheck(String text) throws IOException {
         if ("-".equals(text)) return "MISSING";
-        if (text != null && text.indexOf('/') >= 0) {
-            if (text.length() <= 128 && COUNTS.matcher(text).matches()) {
-                int split = text.indexOf('/');
-                BigInteger errors = new BigInteger(text.substring(0, split));
-                BigInteger pairs = new BigInteger(text.substring(split + 1));
-                if (pairs.signum() > 0 && errors.compareTo(pairs) <= 0)
-                    return verdict(errors.multiply(BigInteger.valueOf(500)).compareTo(pairs) < 0);
-            }
-            throw new IOException("Invalid double error counts. Supply integer errors/pairs with 0 <= errors <= pairs, pairs > 0 and at most 128 characters.");
+        return verdict(compare(text, "double error", MAX_DOUBLE_ERROR) < 0);
+    }
+
+    // A count ratio may lie on the other side of a cutoff from its printed fraction.
+    private static int compare(String text, String name, BigDecimal limit) throws IOException {
+        if (text == null || text.indexOf('/') < 0) return fraction(text, name).compareTo(limit);
+        if (text.length() <= 128 && COUNTS.matcher(text).matches()) {
+            int split = text.indexOf('/');
+            BigDecimal numerator = new BigDecimal(text.substring(0, split));
+            BigDecimal denominator = new BigDecimal(text.substring(split + 1));
+            if (denominator.signum() > 0 && numerator.compareTo(denominator) <= 0)
+                return numerator.compareTo(denominator.multiply(limit));
         }
-        return verdict(fraction(text, "double error").compareTo(MAX_DOUBLE_ERROR) < 0);
+        throw new IOException("Invalid " + name + " counts. Supply integers a/b with 0 <= a <= b, b > 0 and at most 128 characters.");
     }
 
     /** Compare the unrounded discordant and informative counts without overflowing a long. */
@@ -79,10 +81,14 @@ final class SevenBridgesQc {
         return passed ? "PASS" : "FAIL";
     }
 
-    private static BigDecimal fraction(String text, String name) throws IOException {
+    static BigDecimal decimal(String text, String name) throws IOException {
         if (text == null || text.length() > 128 || !DECIMAL.matcher(text).matches())
-            throw new IOException("Invalid " + name + ". Supply a fraction in [0,1] with at most 128 characters and 3 exponent digits.");
-        BigDecimal value = new BigDecimal(text);
+            throw new IOException("Invalid " + name + ". Supply a nonnegative decimal with at most 128 characters and 3 exponent digits.");
+        return new BigDecimal(text);
+    }
+
+    static BigDecimal fraction(String text, String name) throws IOException {
+        BigDecimal value = decimal(text, name);
         if (value.compareTo(BigDecimal.ONE) > 0)
             throw new IOException("Invalid " + name + ". Supply a fraction in [0,1].");
         return value;

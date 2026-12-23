@@ -8,6 +8,8 @@ OmicsMatic implements that documented operation in Java. The [catalog supplement
 
 For the R047 array side, [convert PLINK genotypes to VCF](plink-vcf.md) in the source assembly. Lift coordinates, check alleles against the target assembly and sort and index the converted records before comparing them with sequencing calls.
 
+[Review deCODE and Sanger QC](cohort-qc.md) for R047. Check the center before applying the 95% proper pairing threshold.
+
 ## Prepare the reports
 
 Work in a private directory. Supply existing bcftools 1.9 two-file stats reports with sample statistics enabled. The reported workflow used a reference FASTA, the filters `.,PASS`, SNP collapse, verbose output and matched sample IDs. Under SNP collapse, different alternate alleles can still match by genotype class. Confirm that the upstream comparisons use the intended shared markers, reference, harmonized IDs and the same order of input files. This command cannot check the underlying sites.

@@ -34,14 +34,24 @@ class SevenBridgesQcTest {
         assertEquals("FAIL", evaluate(".02", above + total, "1", "1", "150", "-").contamination());
     }
 
-    @Test void countsRequireDoubleErrorAndValidIntegerPair() {
+    @Test void countsRequireValidIntegerPairAndDoNotReplaceFreemix() {
         for (String counts : new String[]{"0/0", "1/0", "2/1", "-1/2", "0/-1", "+1/500", "0/", "/2", "1//2",
-                "1/2/3", "1.0/2", "1/1e3", " 1/2", "0/1 ", "1/ 2", "0/" + "1".repeat(127)})
+                "1/2/3", "1.0/2", "1/1e3", " 1/2", "0/1 ", "1/ 2", "0/" + "1".repeat(127)}) {
             assertThrows(IOException.class, () -> evaluate("0", counts, "1", "1", "150", "-"));
+            assertThrows(IOException.class, () -> evaluate("0", "-", counts, "1", "150", "-"));
+            assertThrows(IOException.class, () -> evaluate("0", "-", "1", counts, "150", "-"));
+            assertThrows(IOException.class, () -> evaluate("0", "-", "1", "1", "150", counts));
+        }
         assertThrows(IOException.class, () -> evaluate("1/500", "-", "1", "1", "150", "-"));
-        assertThrows(IOException.class, () -> evaluate("0", "-", "1/1", "1", "150", "-"));
-        assertThrows(IOException.class, () -> evaluate("0", "-", "1", "1/1", "150", "-"));
-        assertThrows(IOException.class, () -> evaluate("0", "-", "1", "1", "150", "1/500"));
+    }
+
+    @Test void exactFractionsSeparateCoveragePairAndNrdTies() throws IOException {
+        assertEquals("TOP_UP", evaluate("0", "-", "94/99", "1", "101", "-").phase2());
+        assertEquals("FAIL", evaluate("0", "-", "19/20", "95/100", "101", "-").phase2());
+        assertEquals("FAIL", evaluate("0", "-", "19/20", "20/21", "101", "1/50").identity());
+        String above = "95" + "0".repeat(29) + "1/1" + "0".repeat(32);
+        String below = "1" + "9".repeat(30) + "/1" + "0".repeat(32);
+        assertEquals("PASS", evaluate("0", "-", "19/20", above, "101", below).identity());
     }
 
     @Test void exactFivePercentCannotBeRescued() throws IOException {

@@ -177,12 +177,19 @@ final class OmicsCatalogCli {
             case "svimmer" -> "Use svimmer --input files.txt --chromosomes chr20 --out NEW for v0.1 site merging. "
                     + "Supply one VCF per line from the same assembly. Check type aliases and tied coordinates. "
                     + "Joint genotyping is separate. See docs/literature/catalog-20261220/README.md.";
+            case "samtools", "picard" -> "Check the adapter and required runtime. Install only where permitted. "
+                    + "Skip external execution when unavailable. For R047 deCODE reports use seven-bridges-qc decode "
+                    + "--reports reports.tsv --out NEW. Check sample identifiers and units in cohort-qc.md.";
+            case "verifybamid" -> "Check the validated Java subset. For R047 deCODE review use the selfSM "
+                    + "FREEMIX fraction with seven-bridges-qc decode. See cohort-qc.md.";
             case "bamqc" -> "Use bamqc counts for 13 lane counters or bamqc assess for the paper's Table S24 rules. "
                     + "For full metrics use bamqc run with private BamQC v1.0.0, reference FASTA and Python with SciPy. "
-                    + "Review flagged or incomplete lanes before merging. See docs/literature/catalog-20261220/README.md.";
+                    + "Review flagged or incomplete lanes before merging. "
+                    + "For deCODE Table S23 use seven-bridges-qc decode --help. See cohort-qc.md.";
             case "read-haps" -> "Use read-haps --input sample.bam --markers sites.txt --vcf sample.vcf.gz --out NEW "
                     + "for paired-read contamination QC (763b74e). Supply a matching BAI and high-confidence SNP panel. "
-                    + "Inspect excluded tail pairs and undefined results. See docs/literature/catalog-20261220/README.md.";
+                    + "Inspect excluded tail pairs and undefined results. "
+                    + "For deCODE Table S23 use seven-bridges-qc decode --help. See cohort-qc.md.";
             case "flye" -> "Use flye inspect --info assembly_info.txt --out NEW for existing assembly reports. "
                     + "For long reads see flye assemble-original and docs/literature/flye/ORIGINAL.md.";
             case "pilon" -> "Use pilon changes --changes pilon.changes --out NEW to review edits. "
@@ -270,7 +277,8 @@ final class OmicsCatalogCli {
                     + "See docs/literature/catalog-20261220/README.md.";
             case "gvcf-sexcheck" -> "Use gvcf-sexcheck --input calls.vcf.gz --panel chrX.tsv --out NEW "
                     + "after GenotypeGVCFs. Supply build-matched chrX SNPs and AF_NFE. Independent R047 rule. "
-                    + "Review exclusions and NO_RESULT before interpreting the ratio. See docs/literature/catalog-20261220/README.md.";
+                    + "Review exclusions and NO_RESULT before interpreting the ratio. "
+                    + "For deCODE Table S23 use seven-bridges-qc decode --help. See cohort-qc.md.";
             case "bambi" -> "Use bambi run with original Sanger bambi for run folder demultiplexing and CRAM output. "
                     + "Use bambi decode --input reads.bam --barcodes tags.tsv --out NEW for native assignment. "
                     + "Check unassigned templates. See docs/literature/catalog-20261220/README.md.";

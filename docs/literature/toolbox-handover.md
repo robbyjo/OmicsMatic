@@ -4,6 +4,8 @@
 
 [Check LIANA+ signal noise](causal-fit.md) in R046. Rerun older fits to verify every seed. Supply your own eligible Gurobi license or explicitly choose the independent SciPy analysis.
 
+[Review deCODE and Sanger QC](cohort-qc.md) for R047. Check the center before applying the 95% proper pairing threshold.
+
 [Compute sample NRD from bcftools reports](sevenbridges-nrd.md) for R047. Review informative SNP counts before accepting identity. Hosted execution remains pending.
 
 [Filter by founder frequency before LD pruning](plink-maf-prune.md) for R047, R009 and P116. Separate strict cutoffs from PLINK’s inclusive filter.

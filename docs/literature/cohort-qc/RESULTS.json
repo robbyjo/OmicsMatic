@@ -1,0 +1,189 @@
+{
+  "study": "R047",
+  "article": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/PMC12443626.1.xml",
+  "article_sha256": "172605c82458a985adda4641543cef493468794378f9c8d41a395a856b1ab175",
+  "doi": "10.1038/s41586-025-09272-9",
+  "source": "Supplementary Note 3, Table S23, Figure S14, paragraphs 2218, 2238–2245, 2278 and 2292",
+  "catalog_sha256": "589783918de44b6de086ca094be14779c17cd10fd71652bcbc34b56905712a74",
+  "catalog_context": [
+    {
+      "table_line": 4162,
+      "paper_id": "R047",
+      "tool_id": "bamqc",
+      "tool": "BamQC",
+      "version": "1.0.0",
+      "use_summary": "Assessed each sequencing lane before merging.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Note 3, deCODE / supplement paragraph 2238",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx"
+    },
+    {
+      "table_line": 4163,
+      "paper_id": "R047",
+      "tool_id": "samtools",
+      "tool": "SAMtools",
+      "version": "1.9",
+      "use_summary": "Collected alignment statistics excluding duplicate and overlapping bases.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Note 3, deCODE / supplement paragraph 2239",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx"
+    },
+    {
+      "table_line": 4164,
+      "paper_id": "R047",
+      "tool_id": "picard",
+      "tool": "Picard",
+      "version": "2.20.3",
+      "use_summary": "Measured genome-wide and autosomal coverage with CollectWgsMetrics.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Note 3, deCODE / supplement paragraph 2240",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx"
+    },
+    {
+      "table_line": 4165,
+      "paper_id": "R047",
+      "tool_id": "verifybamid",
+      "tool": "VerifyBamID",
+      "version": "1.1.3",
+      "use_summary": "Estimated contamination using common European autosomal markers in the deCODE pipeline.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Note 3, deCODE / supplement paragraph 2242",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx"
+    },
+    {
+      "table_line": 4167,
+      "paper_id": "R047",
+      "tool_id": "read-haps",
+      "tool": "read_haps",
+      "version": "",
+      "use_summary": "Supplied an independent contamination assessment.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Note 3, deCODE / supplement paragraph 2243",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx"
+    },
+    {
+      "table_line": 4168,
+      "paper_id": "R047",
+      "tool_id": "gvcf-sexcheck",
+      "tool": "gvcf_sexcheck.py",
+      "version": "",
+      "use_summary": "Estimated genetic sex by comparing observed and expected chromosome X heterozygosity.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Note 3, deCODE / supplement paragraph 2244",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx"
+    }
+  ],
+  "scope": "Local summary review and exact threshold decisions. The six catalog rows describe adjacent inputs and processing. No lane analysis, raw sequencing, hosted operation or study participants in these tests.",
+  "validation": "Independent rational calculations and public test fixtures with synthetic companions. samtools stats, Picard concordance and read_haps plus selfSM checked separately. Legacy WGS without adapter exclusions rejected. No inferred sample links.",
+  "limitations": [
+    "Table S23 NX labels differ from the direction of the separate heterozygosity ratio. No conversion assumed.",
+    "At exactly 2% discordance Figure S14 overrides the strict prose threshold.",
+    "Sanger main-phase overview includes exactly 1% FREEMIX in the double error gate.",
+    "Study failure rates and unpublished software behavior remain unverified."
+  ],
+  "runtime": "3.15.3",
+  "executable_sha256": "095bd96a1ed7aa196be8dfd6cee4d72b947e833c3688ae48a263dafd95aac88b",
+  "helper_sha256": "450b435478b66f07f12c8412931d51a11320e748c54ece9c168552cbce824810",
+  "verifier_sha256": "9288ef483f1795b2a96069729b167dc191ae56c88d1646ad4ddfab21b724de2f",
+  "reference_sha256": "98c2fa5613441344c65473124c63c97f50d894c9512cfcd7fb76e385abc01ed1",
+  "sources_sha256": {
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "ed64e65622716da150207ff5f24193dcce280702a4e500a548e5eb9be2d24daa",
+    "src/main/java/org/jlinalg/cli/SevenBridgesQc.java": "ab1b56189004001e47e2a536db338ea1eb6528129823eee7288c451fed5ab115",
+    "src/main/java/org/jlinalg/cli/SevenBridgesQcCli.java": "91a1edba876022baf58bbedda4075e97faae13d35dc3c9ca58eac7d742e330f6",
+    "src/main/java/org/jlinalg/cli/DecodeQc.java": "197eb07038beeede7ea8e605ecef1dbb7d08cb393651a20067bdad1190331e12",
+    "src/main/java/org/jlinalg/cli/DecodeReports.java": "450b435478b66f07f12c8412931d51a11320e748c54ece9c168552cbce824810",
+    "src/test/java/org/jlinalg/cli/DecodeQcTest.java": "798d04c3912151f070a5ed681047d9364538c5c2bf50f1987a78e3043fc1ef6a",
+    "src/test/java/org/jlinalg/cli/SevenBridgesQcTest.java": "8de951933c71bd30904669f4a5b87409f102719519b4632759c1629f132912c7"
+  },
+  "results": {
+    "decode": {
+      "discordance_at_2pct": 648,
+      "fail": 2664,
+      "missing_chip": 648,
+      "missing_haps": 810,
+      "missing_nx": 810,
+      "pass": 192,
+      "review": 384,
+      "review_overridden": 2136,
+      "samples": 3240
+    },
+    "exit_checks": [
+      3,
+      2,
+      2
+    ],
+    "metrics": [
+      "prc_auto_ge_15x",
+      "Coverage",
+      "genetic_sex",
+      "Yield",
+      "read_haps_error_percentage",
+      "freemix_percentage",
+      "prc_proper_pairs",
+      "discordance_prc"
+    ],
+    "reports": {
+      "concordance": {
+        "discordance_at_2pct": 0,
+        "fail": 0,
+        "missing_chip": 0,
+        "missing_haps": 1,
+        "missing_nx": 0,
+        "pass": 1,
+        "review": 0,
+        "review_overridden": 0,
+        "samples": 1
+      },
+      "selfsm": {
+        "discordance_at_2pct": 0,
+        "fail": 0,
+        "missing_chip": 1,
+        "missing_haps": 0,
+        "missing_nx": 0,
+        "pass": 1,
+        "review": 0,
+        "review_overridden": 0,
+        "samples": 1
+      },
+      "stats": {
+        "discordance_at_2pct": 0,
+        "fail": 1,
+        "missing_chip": 0,
+        "missing_haps": 1,
+        "missing_nx": 0,
+        "pass": 0,
+        "review": 0,
+        "review_overridden": 0,
+        "samples": 1
+      }
+    },
+    "rules": 6,
+    "sanger": 324,
+    "sources": {
+      "concordance": [
+        "https://raw.githubusercontent.com/broadinstitute/picard/2.20.3/testdata/picard/vcf/CEUTrio-snps_vs_CEUTrio-snps_GtConcordanceDiff.genotype_concordance_summary_metrics",
+        "f95319898c6cddbe34db2a07c67faf1583767f9067e621ca2f9daf45b239ec43"
+      ],
+      "haps": [
+        "https://raw.githubusercontent.com/DecodeGenetics/read_haps/v0.3/experiments/raw_100_read_haps",
+        "eb7c3fabcf495a92ff58cfdf90211142d09147049dfbab0dbf3fe6443eecf7af"
+      ],
+      "legacy_wgs": [
+        "https://raw.githubusercontent.com/broadinstitute/picard/2.20.3/testdata/picard/analysis/TheoreticalSensitivity/test_Solexa-332667.wgs_metrics",
+        "2e4cace99bb4d91d1414c74eb787e6eee1702f9ea5dfd6dfb1053bc08ad39947"
+      ],
+      "selfsm": [
+        "https://raw.githubusercontent.com/DecodeGenetics/read_haps/v0.3/experiments/raw_100_verifyBamID.selfSM",
+        "e025be816d6cf018e279f968d76990d69f8110a7ce980a52ed91192b8f14d90c"
+      ],
+      "stats": [
+        "https://raw.githubusercontent.com/samtools/samtools/1.9/test/stat/11.stats.expected",
+        "18391ee239d7129788a28fbf672a192d0aceacf2d99f6bd3f65041e6e910e7ef"
+      ],
+      "supplement": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+        "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13"
+      ]
+    }
+  }
+}
