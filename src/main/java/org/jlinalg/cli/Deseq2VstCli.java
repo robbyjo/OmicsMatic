@@ -67,45 +67,8 @@ final class Deseq2VstCli {
         var data = Deseq2NormalizationCli.counts(pins.get("counts").path(),Deseq2SizeFactors.Limits.defaults());
         List<String> samples = data.samples();
         int[][] counts = data.values();
-        double[] sf;
-        if (pins.containsKey("factors")) {
-            String[] values = aligned(pins.get("factors").path(),samples,"size_factor");
-            sf = new double[values.length];
-            for (int i = 0; i < sf.length; i++) {
-                sf[i] = number(values[i],"size factor");
-                if (sf[i] <= 0) throw new IOException("Supply positive size factors");
-            }
-            meta.put("normalization","supplied size factors");
-        } else {
-            String method = opts.getOrDefault("type","ratio");
-            var type = switch (method) {
-                case "ratio" -> Deseq2SizeFactors.Type.RATIO;
-                case "poscounts" -> Deseq2SizeFactors.Type.POSCOUNTS;
-                default -> throw new IOException("Use ratio or poscounts");
-            };
-            var result = Deseq2SizeFactors.estimate(counts,type);
-            if (type == Deseq2SizeFactors.Type.POSCOUNTS) {
-                // estimateSizeFactors(dds) passes the computed positive-count geometric
-                // means back as geoMeans, which triggers centering in the matrix helper.
-                double[] geometric = result.logGeometricMeans();
-                for (int i = 0; i < geometric.length; i++) geometric[i] = Math.exp(geometric[i]);
-                result = Deseq2SizeFactors.estimate(counts,type,geometric,null,
-                        Deseq2SizeFactors.Limits.defaults(),() -> false);
-            }
-            if (!result.usableForFit()) throw new IOException("Invalid size factors. Check library sizes and rows with zeros");
-            sf = result.factors();
-            meta.put("normalization",method);
-        }
-        int[] groups = null;
-        if (pins.containsKey("groups")) {
-            String[] values = aligned(pins.get("groups").path(),samples,"group");
-            var codes = new LinkedHashMap<String,Integer>();
-            groups = new int[values.length];
-            for (int j = 0; j < values.length; j++) groups[j] = codes.computeIfAbsent(values[j], k -> codes.size()+1);
-            if (codes.size() < 2 || codes.size() >= groups.length)
-                throw new IOException("Use at least two groups with replication, or omit --groups for an intercept-only fit");
-            meta.put("groups",codes.size());
-        }
+        double[] sf = sizeFactors(opts,pins,data,meta);
+        int[] groups = groupCodes(pins,samples,meta);
         double[] means = new double[counts.length];
         double maximum = 0;
         for (int i = 0; i < counts.length; i++) {
@@ -142,6 +105,63 @@ final class Deseq2VstCli {
         meta.put("samples",sf.length);
         meta.put("engine","Java VST, DESeq2 1.52.0");
         warnings.add("Use vst.tsv for exploratory comparisons. Retain raw counts and design information for differential testing. Negative transformed values can be valid.");
+    }
+
+    static double[] sizeFactors(Map<String,String> opts, Map<String,Pin> pins,
+                                Deseq2NormalizationCli.Counts data, Map<String,Object> meta) throws IOException {
+        var samples = data.samples();
+        var counts = data.values();
+        double[] sf;
+        if (pins.containsKey("factors")) {
+            String[] values = aligned(pins.get("factors").path(),samples,"size_factor");
+            sf = new double[values.length];
+            for (int i = 0; i < sf.length; i++) {
+                sf[i] = number(values[i],"size factor");
+                if (sf[i] <= 0) throw new IOException("Supply positive size factors");
+            }
+            meta.put("normalization","supplied size factors");
+        } else {
+            String method = opts.getOrDefault("type","ratio");
+            var type = switch (method) {
+                case "ratio" -> Deseq2SizeFactors.Type.RATIO;
+                case "poscounts" -> Deseq2SizeFactors.Type.POSCOUNTS;
+                default -> throw new IOException("Use ratio or poscounts");
+            };
+            var result = Deseq2SizeFactors.estimate(counts,type);
+            if (type == Deseq2SizeFactors.Type.POSCOUNTS) {
+                // estimateSizeFactors(dds) passes the computed positive-count geometric
+                // means back as geoMeans, which triggers centering in the matrix helper.
+                double[] geometric = result.logGeometricMeans();
+                for (int i = 0; i < geometric.length; i++) geometric[i] = Math.exp(geometric[i]);
+                result = Deseq2SizeFactors.estimate(counts,type,geometric,null,
+                        Deseq2SizeFactors.Limits.defaults(),() -> false);
+            }
+            if (!result.usableForFit()) throw new IOException("Invalid size factors. Check library sizes and rows with zeros");
+            sf = result.factors();
+            meta.put("normalization",method);
+        }
+        return sf;
+    }
+
+    static int[] groupCodes(Map<String,Pin> pins, List<String> samples, Map<String,Object> meta) throws IOException {
+        int[] groups = null;
+        if (pins.containsKey("groups")) {
+            String[] values = aligned(pins.get("groups").path(),samples,"group");
+            var codes = new LinkedHashMap<String,Integer>();
+            groups = new int[values.length];
+            for (int j = 0; j < values.length; j++) groups[j] = codes.computeIfAbsent(values[j], k -> codes.size()+1);
+            if (codes.size() < 2 || codes.size() >= groups.length)
+                throw new IOException("Use at least two groups with replication, or omit --groups for an intercept-only fit");
+            meta.put("groups",codes.size());
+        }
+        return groups;
+    }
+
+    static void writeFactors(Path dir, Deseq2NormalizationCli.Counts data, double[] factors) throws IOException {
+        try (var out = Files.newBufferedWriter(dir.resolve("size-factors.tsv"))) {
+            out.write("sample\tsize_factor\n");
+            for (int j = 0; j < factors.length; j++) out.write(data.samples().get(j)+"\t"+factors[j]+"\n");
+        }
     }
 
     private static String[] aligned(Path file, List<String> samples, String value) throws IOException {
@@ -200,10 +220,7 @@ final class Deseq2VstCli {
 
     private static void write(Path dir, Deseq2NormalizationCli.Counts data, double[] factors,
                               DoubleUnaryOperator transform) throws IOException {
-        try (var out = Files.newBufferedWriter(dir.resolve("size-factors.tsv"))) {
-            out.write("sample\tsize_factor\n");
-            for (int j = 0; j < factors.length; j++) out.write(data.samples().get(j)+"\t"+factors[j]+"\n");
-        }
+        writeFactors(dir,data,factors);
         try (var out = Files.newBufferedWriter(dir.resolve("vst.tsv"))) {
             out.write("gene\t"+String.join("\t",data.samples())+"\n");
             for (int i = 0; i < data.values().length; i++) {

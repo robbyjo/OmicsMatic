@@ -1,5 +1,7 @@
 # Remove batch effects from log expression in Java
 
+For P046-style exploratory input, [regularize the log expression in Java](deseq2-rlog.md). Pass the resulting rlog.tsv directly to --matrix.
+
 Use `limma-tools remove-batch` for an exploratory heatmap, sample distances or a PCA. It fits one model per feature and subtracts the estimated contribution of the unwanted terms. Java streams the matrix and optional weight rows together. No R installation is required to run the command.
 
 **Keep the original measurements for inference.** Include batch in the statistical model when testing for differential expression. If donor and condition overlap, inspect `fit.tsv` before interpreting a plot. The [limma manual](https://bioconductor.org/packages/devel/bioc/manuals/limma/man/limma.pdf) describes the intended use of `removeBatchEffect`.

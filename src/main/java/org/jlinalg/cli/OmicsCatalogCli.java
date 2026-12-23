@@ -177,6 +177,9 @@ final class OmicsCatalogCli {
         if ("pending publication".equals(t.get("source_publication")))
             return "Skip in the public build. The implementation is pending publication.";
         String special = switch (t.get("tool_id")) {
+            case "deseq2" -> "Use deseq2-normalize rlog --counts counts.tsv --dispersions dispersions.tsv --out NEW "
+                    + "for exploratory regularized log expression. See docs/literature/deseq2-rlog.md and "
+                    + "docs/literature/DESEQ2_TOOLS.md for the original inference workflow.";
             case "limma" -> "Use limma-tools remove-batch --matrix log.tsv --batch batch.tsv --design design.tsv --out NEW "
                     + "for exploratory adjustment. See docs/literature/limma-batch.md and docs/literature/LIMMA_WORKFLOWS.md.";
             case "edger" -> "Use edger-normalize filter --counts counts.tsv --rule filterByExpr --out NEW. "

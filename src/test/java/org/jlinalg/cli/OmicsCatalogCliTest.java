@@ -76,6 +76,17 @@ class OmicsCatalogCliTest {
         assertEquals(2,read("observations.tsv").lines().count());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"P013","P046","P049","P220"})
+    void deseq2TransformationAndInference(String paper) throws IOException {
+        run(0,"--paper",paper,"--id","deseq2");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("deseq2-normalize rlog --counts"));
+        assertTrue(tools.contains("docs/literature/deseq2-rlog.md"));
+        assertTrue(tools.contains("docs/literature/DESEQ2_TOOLS.md"));
+        assertEquals(2,read("observations.tsv").lines().count());
+    }
+
     @Test void p107UsesPairedCohortsBeforePooling() throws IOException {
         run(0,"--paper","P107","--id","metal");
         String tools = read("tools.tsv");

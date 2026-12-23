@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Transform count data with DESeq2 regularized log](../deseq2-rlog.md) for exploratory analysis. See P013, P046, P049 and P220 for the reported uses.
+
 [Explore native limma batch adjustment](../limma-batch.md) for log RNA and protein measurements, with a paired-donor example from P046.
 
 This edition covers 23 December 2023 through 23 December 2026. It includes 63 Nature, 102 Nature Genetics and 85 American Journal of Human Genetics papers. Each has a distinct PMID, PMCID and DOI.

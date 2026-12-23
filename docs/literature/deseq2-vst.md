@@ -1,5 +1,7 @@
 # DESeq2 variance stabilization
 
+For regularized log expression, use [native rlog](deseq2-rlog.md) with a per-gene dispersion table or a fresh fit.
+
 **Keep the raw count matrix.** Use the transformed matrix for exploration and visualization. Differential expression tests need the original counts and an appropriate design. A successful calculation does not validate sample identity or study design.
 
 `deseq2-normalize vst` applies a fitted dispersion trend in Java. It accepts raw nonnegative integer counts, supports all three DESeq2 1.52.0 VST trend types and keeps sample and feature order. You can also ask the original DESeq2 package to fit the trend. Java computes size factors, selects any requested subset, applies the transformation to every row and publishes the results. [Study evidence and comparison results](deseq2-vst/RESULTS.json) cover four uses in the current catalog.
