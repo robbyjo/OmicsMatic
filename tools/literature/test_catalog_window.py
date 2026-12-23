@@ -124,10 +124,31 @@ class December23WindowTest(unittest.TestCase):
         kept = [s for s in prior if not s.startswith("P172\t")]
         self.assertEqual(4328, len(kept))
         self.assertEqual(kept, uses[:len(kept)])
-        self.assertEqual(["R053"] * 10 + ["P195"], [row.split("\t")[0] for row in uses[len(kept):]])
+        self.assertEqual(["R053"] * 10 + ["P195", "P032"], [row.split("\t")[0] for row in uses[len(kept):]])
         self.assertEqual(1, sum("mmc1.pdf#page=4" in s and "supplement page 4" in s for s in uses[len(kept):len(kept) + 10]))
 
+    def test_p032_appends_one_versioned_pathfindr_use_after_snf(self):
+        current = build(self.previous, self.review)
+        item = self.review["additional_uses"].pop()
+        self.assertEqual(("P032", "pathfindr", "1.6.4"), (item["paper_id"], item["tool_id"], item["version"]))
+        self.assertEqual("44df1e91dbc025680203535757e487d29cfe251baab78512eeda7d08aa9c018a", item["source_sha256"])
+        for term in ("KEGG", "Reactome", "GO-BP", "lowest P value", "visualization"):
+            self.assertIn(term, item["use"])
+        prior = build(self.previous, self.review)
+        for name in ("papers.tsv", "version-evidence.tsv", "../public-source-backlog-20261223.tsv"):
+            self.assertEqual(current[name], prior[name])
+        self.assertIn(b"P032\tclusterprofiler\t", prior["tool-uses.tsv"])
+        for name, prefix in (("tool-uses.tsv", b"P032\tpathfindr\tpathfindR\t1.6.4\t"),
+                             ("implementation-status.tsv", b"pathfindr\tpathfindR\tnative-subset-validated\t1\t1\tpublished\t")):
+            self.assertTrue(current[name].startswith(prior[name]))
+            extra, = current[name][len(prior[name]):].splitlines()
+            self.assertTrue(extra.startswith(prefix))
+        self.assertTrue(extra.endswith(b"/org/jlinalg/enrichment/PathfindR.java"))
+        self.review["additional_uses"].append(dict(item, source_url=item["source_url"].replace("PMC11754113", "PMC11639096")))
+        self.assertRaisesRegex(ValueError, "Source does not match P032", build, self.previous, self.review)
+
     def test_p195_adds_one_native_label_and_keeps_the_umap_observation(self):
+        self.review["additional_uses"] = self.review["additional_uses"][:1]
         current = build(self.previous, self.review)
         item, = self.review.pop("additional_uses")
         self.assertEqual((item["paper_id"], item["tool_id"], item["version"]), ("P195", "snftool", ""))
@@ -148,7 +169,7 @@ class December23WindowTest(unittest.TestCase):
         self.assertTrue(extra.endswith(b"/org/jlinalg/cli/SnfCli.java"))
 
     def test_reject_p195_source_mismatch_or_duplicate_observation(self):
-        item, = self.review["additional_uses"]
+        item = self.review["additional_uses"][0]
         self.review["additional_uses"] = [dict(item, source_url=item["source_url"].replace("PMC11639096", "PMC12256824"))]
         self.assertRaisesRegex(ValueError, "Source does not match P195", build, self.previous, self.review)
         self.review["additional_uses"] = [item, dict(item, use=item["use"].upper())]

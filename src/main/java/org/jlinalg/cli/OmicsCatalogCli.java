@@ -189,6 +189,10 @@ final class OmicsCatalogCli {
                     + "Pair e43+e44 and e33 within each cohort. Verify independent strata and allele alignment. "
                     + "See docs/literature/metal-contrast.md. For standard pooling see docs/literature/metal-native.md. " + apexFrequencies();
             case "apex" -> apexFrequencies();
+            case "pathfindr" -> "Use enrichment-tools pathfindr --input FILE --pin FILE --gmt FILE --networks FILE "
+                    + "--out NEW. To run the search, replace --networks FILE with --search-jar FILE. "
+                    + "For P032 check the 5 and 10 gene minima in script 06. Table S12 covers KEGG only. "
+                    + "Do not infer a Reactome or GO-BP replay. See docs/literature/pathfindr.md.";
             case "snftool" -> "For P195 use cell-embed --method snf --views views.tsv --out fused. "
                     + "Use the same samples in every view. Defaults are K = 20, sigma = 0.3 and 16 iterations. "
                     + "Check the distances before UMAP. See docs/literature/snf.md.";

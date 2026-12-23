@@ -25,8 +25,10 @@ final class EnrichmentToolsCli {
             Ranking ranking,List<String> universe,List<String> query,Map<String,String> disposition,
             List<String[]> membershipAudit,int expectedQuerySize) { }
     static int run(String[] arguments,PrintStream out,PrintStream err) {
-        if(Arrays.asList(arguments).contains("--help")){out.println(help());return 0;}
+        if(Arrays.asList(arguments).contains("--help")){out.println(PathfindRCli.HELP + help());return 0;}
         try {
+            if (arguments.length > 0 && arguments[0].equals("pathfindr"))
+                return PathfindRCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), out, err);
             var allowed=new HashSet<>(COMMON);for(var set:List.of(RANK,EXTERNAL,SAMPLING,ORA,Set.of("score-convention","max-score-cells")))allowed.addAll(set);
             var o=options(arguments,allowed);String method=choice(o,"method",Set.of("score","ora","gsea"));
             var applicable=new HashSet<>(COMMON);

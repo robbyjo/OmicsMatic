@@ -118,6 +118,24 @@ class OmicsCatalogCliTest {
             assertTrue(additions.get(0).contains(term),term);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"20261215","20261220","20261221","20261223"})
+    void p032KeepsPathfindRSeparateFromClusterProfiler(String snapshot) throws IOException {
+        run(0,"--snapshot",snapshot,"--paper","P032");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("clusterprofiler\t"));
+        boolean added = snapshot.equals("20261223");
+        assertEquals(added, tools.contains("pathfindr\tpathfindR\tnative-subset-validated\t"));
+        var matches = read("observations.tsv").lines().filter(s -> s.contains("\tP032\tpathfindr\t")).toList();
+        assertEquals(added ? 1 : 0, matches.size());
+        if (!added) return;
+        for (String term : List.of("1.6.4", "KEGG", "Reactome", "GO-BP", "body paragraph 53", "PMC11754113.1.xml"))
+            assertTrue(matches.get(0).contains(term), term);
+        for (String term : List.of("/org/jlinalg/enrichment/PathfindR.java", "enrichment-tools pathfindr",
+                "--networks FILE", "--search-jar FILE", "Table S12 covers KEGG only", "docs/literature/pathfindr.md"))
+            assertTrue(tools.contains(term), term);
+    }
+
     @Test void heldLabelsListOnlyMatchingPapers() throws IOException {
         String console = run(0,"--paper","P144","--id","maxquant");
         assertTrue(console.contains("skipped.tsv"));
@@ -1364,12 +1382,13 @@ class OmicsCatalogCliTest {
         assertEquals(!december23,ids.contains("P172"));
         assertEquals(december23,ids.contains("R053"));
         if (december23) {
-            assertEquals(Map.of("papers",250,"labels",1040,"paper_tool_pairs",3929,"observations",4339,
+            assertEquals(Map.of("papers",250,"labels",1041,"paper_tool_pairs",3930,"observations",4340,
                     "supplementary_citations",158,"different_versions",8,"skip_labels",22),totals);
             var prior = Path.of("docs","literature","catalog-20261221","implementation-status.tsv");
             var retained = new HashSet<String>();
             Files.readAllLines(prior).stream().skip(1).forEach(s -> retained.add(s.split("\t",2)[0]));
             assertTrue(retained.add("deepphewas"));
+            assertTrue(retained.add("pathfindr"));
             assertTrue(retained.add("snftool"));
             assertTrue(retained.add("zen"));
             var current = new HashSet<String>();

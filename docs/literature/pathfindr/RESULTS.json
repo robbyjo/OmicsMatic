@@ -1,0 +1,1537 @@
+{
+  "scope": [
+    "Java mapping, filtering, enrichment and aggregation use the same scored networks as the R checks. The optional original search JAR uses GR. The adapter does not implement every pathfindR option.",
+    "The four candidate groups use complete condition labels, BioGRID, direct symbols and Bonferroni adjustment. The data version is a release-era selection. Paper-specific graph, alias table, search state and database versions remain unconfirmed.",
+    "Run each collection separately. The original scalar condition rejects the three names together under R 4.6.1. The five-gene check applies the trial minimum to each complete candidate group.",
+    "Each ten-iteration candidate uses a new search. R evaluates iterations individually, then applies the original summarization and annotation functions. The RA two-iteration check also runs uninterrupted. Only shared network inputs support an exact package comparison.",
+    "S12 overlap counts match condition and term ID. Lowest P agreement uses relative tolerance 1e-6. The study did not publish corresponding Reactome or GO-BP rows in S12."
+  ],
+  "article": {
+    "paper_id": "P032",
+    "pmcid": "PMC11754113",
+    "doi": "10.1038/s41586-024-08314-y",
+    "pmid": "39663454",
+    "retracted": false,
+    "license": "CC BY",
+    "version": 1,
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11754113.1/PMC11754113.1.xml",
+    "bytes": 262498,
+    "md5": "ee763a16b05d66cbee3fc7c9f52552c3",
+    "sha256": "44df1e91dbc025680203535757e487d29cfe251baab78512eeda7d08aa9c018a",
+    "paragraphs": 92,
+    "verified": true
+  },
+  "study_audit": {
+    "paper_id": "P032",
+    "doi": "10.1038/s41586-024-08314-y",
+    "software": "pathfindR 1.6.4",
+    "original_run_reproduced": false,
+    "archives": {
+      "tables": {
+        "name": "data_tables.zip",
+        "sha256": "dc9e2efb04d24f1a6d4b8db6a8b1d5cd01c935777c3740088be339de5b5062b4",
+        "bytes": 57967623,
+        "url": "https://zenodo.org/api/records/13924126/files/data_tables.zip/content"
+      },
+      "scripts": {
+        "name": "Statistical_analyses.zip",
+        "sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+        "bytes": 32489,
+        "url": "https://zenodo.org/api/records/13924126/files/Statistical_analyses.zip/content"
+      }
+    },
+    "script": {
+      "name": "Statistical_analyses/06_PathfindR_analysis_bulk_RNAseq.R",
+      "sha256": "3e5d78206d830372432cee0cb3d1f862f61008235d9a2cf18009250d03cc77cb",
+      "bytes": 4414,
+      "trial_min_gset_size": 5,
+      "loop_min_gset_size": 10,
+      "p_val_threshold": 0.05,
+      "enrichment_threshold": 0.05,
+      "requested_gene_sets": [
+        "KEGG",
+        "Reactome",
+        "GO-BP"
+      ],
+      "loop_label": "MED12",
+      "qualification": "The first call is a single-condition trial. The final loop is labelled as S12.",
+      "literal_loop_rows": 0
+    },
+    "s6": {
+      "name": "data_tables/S6_bulk_RNASeq_Mediator_DESeq2_output_significant_differentially_expressed_genes.xlsx",
+      "sha256": "d7d0446866f603560de0f6e970cfcd65b18e0b92bdaea1bb1101d614c062ed81",
+      "bytes": 4199407,
+      "sheet": "20230119_DESeq2_output_independ",
+      "rows": 33909,
+      "blank_tail": 0,
+      "physical_rows": 33910,
+      "padj_lt_005": 33909,
+      "composite_labels": {
+        "MED11_Teff_Resting": 723,
+        "MED11_Teff_Stimulated": 2245,
+        "MED11_Treg_Resting": 1482,
+        "MED11_Treg_Stimulated": 2305,
+        "MED12_Teff_Resting": 1444,
+        "MED12_Teff_Stimulated": 2141,
+        "MED12_Treg_Resting": 2001,
+        "MED12_Treg_Stimulated": 2616,
+        "MED14_Teff_Resting": 243,
+        "MED14_Teff_Stimulated": 641,
+        "MED14_Treg_Resting": 556,
+        "MED14_Treg_Stimulated": 431,
+        "MED24_Teff_Resting": 7,
+        "MED24_Teff_Stimulated": 218,
+        "MED24_Treg_Resting": 93,
+        "MED24_Treg_Stimulated": 277,
+        "MED30_Teff_Resting": 1773,
+        "MED30_Teff_Stimulated": 3215,
+        "MED30_Treg_Resting": 2109,
+        "MED30_Treg_Stimulated": 2649,
+        "MED31_Teff_Resting": 961,
+        "MED31_Teff_Stimulated": 2658,
+        "MED31_Treg_Resting": 1311,
+        "MED31_Treg_Stimulated": 1810
+      }
+    },
+    "s12": {
+      "name": "data_tables/S12_MED12_KO_pathfindR_all_genes.xlsx",
+      "sha256": "0622eed32b067e2cbf21d6d405fdbf66a21790ac82c3b61cfc6ca3143ab59c39",
+      "bytes": 137189,
+      "sheet": "MED12_pathfindR_all_genes",
+      "rows": 777,
+      "blank_tail": 1583,
+      "physical_rows": 2361,
+      "unique_terms": 237,
+      "kegg_ids": 777,
+      "occurrence_counts": {
+        "1": 21,
+        "10": 588,
+        "2": 17,
+        "3": 19,
+        "4": 27,
+        "5": 19,
+        "6": 18,
+        "7": 19,
+        "8": 23,
+        "9": 26
+      },
+      "minimum_lowest_p": 8.78741237162325e-84,
+      "maximum_highest_p": 0.0498608776656998
+    },
+    "conditions": {
+      "MED12_Teff_Resting": {
+        "rows": 1444,
+        "sha256": "9c36e7be842f37fd4121aff5797ed3a40eabce154a9c3af2f6514019445bfa37",
+        "published_terms": 174,
+        "ascending_lowest_p": true,
+        "lowest_p": 2.56478251307641e-71,
+        "Up_regulated": {
+          "unique_symbols": 272,
+          "absent_from_s6": 2,
+          "direction_conflicts": 0
+        },
+        "Down_regulated": {
+          "unique_symbols": 285,
+          "absent_from_s6": 1,
+          "direction_conflicts": 0
+        },
+        "file": "MED12_Teff_Resting.tsv"
+      },
+      "MED12_Teff_Stimulated": {
+        "rows": 2141,
+        "sha256": "2b224cd65665218ef31f4f3ff2c13c7bf249231bbfd5505f3d80977f902171e9",
+        "published_terms": 208,
+        "ascending_lowest_p": true,
+        "lowest_p": 1.54856231266095e-59,
+        "Up_regulated": {
+          "unique_symbols": 361,
+          "absent_from_s6": 2,
+          "direction_conflicts": 0
+        },
+        "Down_regulated": {
+          "unique_symbols": 484,
+          "absent_from_s6": 1,
+          "direction_conflicts": 0
+        },
+        "file": "MED12_Teff_Stimulated.tsv"
+      },
+      "MED12_Treg_Resting": {
+        "rows": 2001,
+        "sha256": "5d46a34a90c2eb5c0987d703e765794681d532cf74e6d1adb10516c799d4d069",
+        "published_terms": 186,
+        "ascending_lowest_p": true,
+        "lowest_p": 8.78741237162325e-84,
+        "Up_regulated": {
+          "unique_symbols": 395,
+          "absent_from_s6": 0,
+          "direction_conflicts": 0
+        },
+        "Down_regulated": {
+          "unique_symbols": 374,
+          "absent_from_s6": 1,
+          "direction_conflicts": 0
+        },
+        "file": "MED12_Treg_Resting.tsv"
+      },
+      "MED12_Treg_Stimulated": {
+        "rows": 2616,
+        "sha256": "52c1f9b5303f862a85ed8334fe5d45a4783ae54ecb0d4f5677b38d519d1d839d",
+        "published_terms": 209,
+        "ascending_lowest_p": true,
+        "lowest_p": 1.21498109085177e-55,
+        "Up_regulated": {
+          "unique_symbols": 465,
+          "absent_from_s6": 1,
+          "direction_conflicts": 0
+        },
+        "Down_regulated": {
+          "unique_symbols": 547,
+          "absent_from_s6": 2,
+          "direction_conflicts": 0
+        },
+        "file": "MED12_Treg_Stimulated.tsv"
+      }
+    },
+    "warnings": [
+      "The trial requires the missing subunit_specific object and later references output_df_aire.",
+      "The archived loop filters composite labels against MED12 alone and matches no S6 rows. It also includes a trailing comma in the call and suppresses errors.",
+      "The trial and loop use different minimum gene set sizes. Neither establishes the settings used for S12.",
+      "All published term IDs are KEGG-style. S12 cannot verify Reactome or GO-BP calculations.",
+      "Candidate inputs match the complete S12 labels to S6 after filtering. Keep this interpretation separate from literal script execution. Review unmatched symbols before comparing results. No aliases were assigned."
+    ]
+  },
+  "additional_script_calls_for_review": [
+    {
+      "tool": "limma",
+      "current_tool_id": "limma",
+      "review": "missing paper link",
+      "use": "Adjust transformed values before PCA.",
+      "script": "Statistical_analyses/09_DESeq2_Teff_H3K4me1-3_SELA_treated.R",
+      "script_sha256": "5663ea679c0c5da06fc51f435bbdc68f11535cf5dff3ae735b71b48c57126427",
+      "lines": "476,564",
+      "function_evidence": "removeBatchEffect"
+    },
+    {
+      "tool": "BiocParallel",
+      "current_tool_id": "review-biocparallel",
+      "review": "missing paper link",
+      "use": "Set the multicore backend for DESeq2.",
+      "script": "Statistical_analyses/03_DESeq2_MED_KO_bulk_RNAseq.R",
+      "script_sha256": "ca685105b664d328605b26e05243160d666dbaa1b04cc397868af9608e291754",
+      "lines": "79,87,95,103",
+      "function_evidence": "MulticoreParam"
+    },
+    {
+      "tool": "ggrepel",
+      "current_tool_id": "review-ggrepel",
+      "review": "missing paper link",
+      "use": "Position text labels on the plot.",
+      "script": "Statistical_analyses/01_write_signficiant_hits_table.R",
+      "script_sha256": "c2071c5b29ab1718ab503a2ed9c87396f24e9458db70a166232981372445031c",
+      "lines": "131",
+      "function_evidence": "geom_text_repel"
+    },
+    {
+      "tool": "readxl",
+      "current_tool_id": "readxl",
+      "review": "missing paper link",
+      "use": "Read the S6 spreadsheet.",
+      "script": "Statistical_analyses/06_PathfindR_analysis_bulk_RNAseq.R",
+      "script_sha256": "3e5d78206d830372432cee0cb3d1f862f61008235d9a2cf18009250d03cc77cb",
+      "lines": "11",
+      "function_evidence": "read_excel"
+    },
+    {
+      "tool": "dplyr",
+      "current_tool_id": "dplyr",
+      "review": "missing paper link",
+      "use": "Filter records and rename columns for pathfindR.",
+      "script": "Statistical_analyses/06_PathfindR_analysis_bulk_RNAseq.R",
+      "script_sha256": "3e5d78206d830372432cee0cb3d1f862f61008235d9a2cf18009250d03cc77cb",
+      "lines": "12,44,64",
+      "function_evidence": "dplyr::"
+    },
+    {
+      "tool": "tibble",
+      "current_tool_id": "tibble",
+      "review": "missing paper link",
+      "use": "Convert row names to a gene_id field.",
+      "script": "Statistical_analyses/03_DESeq2_MED_KO_bulk_RNAseq.R",
+      "script_sha256": "ca685105b664d328605b26e05243160d666dbaa1b04cc397868af9608e291754",
+      "lines": "125,129,133,137",
+      "function_evidence": "rownames_to_column"
+    },
+    {
+      "tool": "tidyr",
+      "current_tool_id": "tidyr",
+      "review": "missing paper link",
+      "use": "Reshape normalized count summaries.",
+      "script": "Statistical_analyses/05_normalize_gene_counts_aavs1_conditions.R",
+      "script_sha256": "bf529d46edd6cd0c1c80465553497ea800bdbac76e7cb734ac70fa7382234eb8",
+      "lines": "70,79",
+      "function_evidence": "gather and spread"
+    },
+    {
+      "tool": "readr",
+      "current_tool_id": "readr",
+      "review": "missing paper link",
+      "use": "Read the count table and metadata.",
+      "script": "Statistical_analyses/03_DESeq2_MED_KO_bulk_RNAseq.R",
+      "script_sha256": "ca685105b664d328605b26e05243160d666dbaa1b04cc397868af9608e291754",
+      "lines": "18,38",
+      "function_evidence": "read_delim"
+    },
+    {
+      "tool": "DESeq2",
+      "current_tool_id": "deseq2",
+      "review": "check existing role",
+      "use": "Transform counts and plot the principal components.",
+      "script": "Statistical_analyses/09_DESeq2_Teff_H3K4me1-3_SELA_treated.R",
+      "script_sha256": "5663ea679c0c5da06fc51f435bbdc68f11535cf5dff3ae735b71b48c57126427",
+      "lines": "474,478,562,571",
+      "function_evidence": "vst and plotPCA"
+    },
+    {
+      "tool": "rtracklayer",
+      "current_tool_id": "rtracklayer",
+      "review": "check existing role",
+      "use": "Read GENCODE v41 gene annotations.",
+      "script": "Statistical_analyses/03_DESeq2_MED_KO_bulk_RNAseq.R",
+      "script_sha256": "ca685105b664d328605b26e05243160d666dbaa1b04cc397868af9608e291754",
+      "lines": "25",
+      "function_evidence": "rtracklayer::import"
+    },
+    {
+      "tool": "enrichplot",
+      "current_tool_id": "",
+      "review": "review new label",
+      "use": "Plot two enrichment results.",
+      "script": "Statistical_analyses/10_GSEA_analysis_MED12_KO.R",
+      "script_sha256": "6e43f327290353b2f9357ece08b3ced83062269c72ae57d02351811ee2cd588f",
+      "lines": "45,46",
+      "function_evidence": "gseaplot"
+    },
+    {
+      "tool": "stringr",
+      "current_tool_id": "",
+      "review": "review new label",
+      "use": "Extract label text up to the first hyphen. Confirm package resolution.",
+      "script": "Statistical_analyses/02_DESeq2_H3K27ac_CUTnRUN_KOs_5000bp.R",
+      "script_sha256": "bad97e46cc202c6ad0ebce7f217b0176d483cc651b2a8edbbda7191db33382d5",
+      "lines": "145",
+      "function_evidence": "str_extract"
+    }
+  ],
+  "original_software": {
+    "archives": {
+      "pathfindR_1.6.4.tar.gz": {
+        "url": "https://cran.r-project.org/src/contrib/Archive/pathfindR/pathfindR_1.6.4.tar.gz",
+        "sha256": "fe48e9389c67a0279ec16fb54cf19f5572b02d503d4b945fcd7d4cced9301590",
+        "bytes": 3495573
+      },
+      "pathfindR.data_1.1.2.tar.gz": {
+        "url": "https://cran.r-project.org/src/contrib/Archive/pathfindR.data/pathfindR.data_1.1.2.tar.gz",
+        "sha256": "d4a5f63c47392b47ad9615b5dc01e349ac8e54e025dac7d4028477589eb3115c",
+        "bytes": 3867230
+      }
+    },
+    "members": {
+      "pathfindR/DESCRIPTION": "cc169841698110a6a28fa793354f384ade96ef2431ef163c483b519cb6920997",
+      "pathfindR/LICENSE": "9e1ffd225b3755519937ba0facaf3e0bb23939b39e7e6efd4c23a0f849e8fc48",
+      "pathfindR/inst/java/ActiveSubnetworkSearch.jar": "789a8c9111e06f09b86218b1cfda8653679fb243cb5f8531b46f37c7ede8d8bb",
+      "pathfindR/R/active_snw_functions.R": "aac3f422d3731b05685dfa3b0c0ef293125ecc5c5b2f4663c76950137171acb3",
+      "pathfindR/R/core_functions.R": "f9e041ee56dcdee7ff9874d205097b6ce6807b4860a44f0675b9d3e3f0f88d55",
+      "pathfindR/R/enrichment_functions.R": "1842ace36def93fce7511bf2c41b1044a29908e17d875114dbfb831465baea90",
+      "pathfindR.data/DESCRIPTION": "ee078f7dd7c37406866f4cbb9f619693486fb86852af3556febea3dce8da279a",
+      "pathfindR.data/LICENSE": "9e1ffd225b3755519937ba0facaf3e0bb23939b39e7e6efd4c23a0f849e8fc48",
+      "pathfindR.data/R/sysdata.rda": "75866c9ad720b58092b0ac3dc4b9539ee661460b9fb9ab3ed7faef7aa890129f",
+      "pathfindR.data/data/RA_input.rda": "9d8cd17d468d2e3c27596a3df1605f7e96e1df7f1ff3165d5f48f117f0b26044",
+      "pathfindR.data/data/kegg_genes.rda": "feeb123ac812b2f98ca7e106d333c138e60dbc0552033817d44579e748de0a5c",
+      "pathfindR.data/data/kegg_descriptions.rda": "0bd8b9a478a805841ea07fd3150a0582d4b13673e96437a9b4868a3bb3f5c6c6",
+      "pathfindR.data/data/go_all_genes.rda": "23f07957879d972f7cab82de54994c1259b8396e2bbdd3b15cd15ece1357e40f",
+      "pathfindR.data/data/reactome_genes.rda": "61a8d90fac0de43fee6a5c2d30c7c15089085ce570e4c84c40462758008324fc",
+      "pathfindR.data/data/reactome_descriptions.rda": "9164768037e170e488c7fd05d3c58ce215d23e5c8e3326b1c845262a6b8d32f6"
+    }
+  },
+  "exported_control_files": {
+    "biogrid.sif": {
+      "sha256": "b22795b9b29b40a7ec393c88ea6b3c10c0d5f17a30397e98234d815cee08f941",
+      "lines": 599271
+    },
+    "GO-BP.gmt": {
+      "sha256": "9ed7779b2fee671ff7088d40112471a04cc3b2a8270d8248bf35a50cd0af0112",
+      "lines": 10196,
+      "eligible_10_300": 1638,
+      "eligible_5_300": 3370
+    },
+    "KEGG.gmt": {
+      "sha256": "2da4252967b2ba89fae6129d37591b6c5794925f9f55e1aba10e4e6baabb5232",
+      "lines": 335,
+      "eligible_10_300": 312,
+      "eligible_5_300": 320
+    },
+    "RA.tsv": {
+      "sha256": "175ccb01364823529798a58713386a77b4994facfaf97ce9382712f519126255",
+      "lines": 573
+    },
+    "Reactome.gmt": {
+      "sha256": "96078f54ffab7896c72a9847551a77517018f4f20701dcd48e74063267f1d17f",
+      "lines": 2504,
+      "eligible_10_300": 1522,
+      "eligible_5_300": 1891
+    }
+  },
+  "validation": {
+    "tests": {
+      "original_study_reproduced": false,
+      "S6_rows": 33909,
+      "S12_rows": 777,
+      "candidate_input_rows": 8202,
+      "unmatched_condition_symbol_pairs": 10,
+      "direction_conflicts": 0,
+      "raw_study_networks_in_ten_iteration_runs": 40000,
+      "reference_comparisons": 32,
+      "numeric_fields_compared": 194368,
+      "largest_relative_error": 3.866016096617563e-15,
+      "tolerance": 1e-10,
+      "zero_requires_exact_match": true,
+      "split_and_serial_RA_two_iterations_all_five_reference_tables_identical": true,
+      "paired_package_runs_with_six_identical_output_tables": 23,
+      "study_exit_codes": {
+        "tables-missing": 3,
+        "scripts-missing": 3,
+        "tables-wrong": 2,
+        "scripts-wrong": 2
+      },
+      "independent_network_checks": {
+        "networks": 69000,
+        "retained": 11473,
+        "tests": 5266248,
+        "hits": 123143
+      },
+      "independent_network_negative_controls": {
+        "missing": 3,
+        "changed_p": 2
+      }
+    },
+    "network_checks": {
+      "RA-KEGG-10": {
+        "networks": 1000,
+        "retained": 184,
+        "terms": 312,
+        "tests": 57408,
+        "hits": 356
+      },
+      "MED12_Teff_Resting-KEGG-10": {
+        "networks": 1000,
+        "retained": 149,
+        "terms": 312,
+        "tests": 46488,
+        "hits": 1257
+      },
+      "MED12_Teff_Resting-KEGG-5": {
+        "networks": 1000,
+        "retained": 149,
+        "terms": 320,
+        "tests": 47680,
+        "hits": 1251
+      },
+      "MED12_Teff_Resting-GO-BP-10": {
+        "networks": 1000,
+        "retained": 149,
+        "terms": 1638,
+        "tests": 244062,
+        "hits": 270
+      },
+      "MED12_Teff_Resting-Reactome-10": {
+        "networks": 1000,
+        "retained": 149,
+        "terms": 1522,
+        "tests": 226778,
+        "hits": 2435
+      },
+      "MED12_Teff_Stimulated-KEGG-10": {
+        "networks": 1000,
+        "retained": 183,
+        "terms": 312,
+        "tests": 57096,
+        "hits": 2454
+      },
+      "MED12_Teff_Stimulated-KEGG-5": {
+        "networks": 1000,
+        "retained": 183,
+        "terms": 320,
+        "tests": 58560,
+        "hits": 2441
+      },
+      "MED12_Teff_Stimulated-GO-BP-10": {
+        "networks": 1000,
+        "retained": 183,
+        "terms": 1638,
+        "tests": 299754,
+        "hits": 652
+      },
+      "MED12_Teff_Stimulated-Reactome-10": {
+        "networks": 1000,
+        "retained": 183,
+        "terms": 1522,
+        "tests": 278526,
+        "hits": 5253
+      },
+      "MED12_Treg_Resting-KEGG-10": {
+        "networks": 1000,
+        "retained": 184,
+        "terms": 312,
+        "tests": 57408,
+        "hits": 2699
+      },
+      "MED12_Treg_Resting-KEGG-5": {
+        "networks": 1000,
+        "retained": 184,
+        "terms": 320,
+        "tests": 58880,
+        "hits": 2690
+      },
+      "MED12_Treg_Resting-GO-BP-10": {
+        "networks": 1000,
+        "retained": 184,
+        "terms": 1638,
+        "tests": 301392,
+        "hits": 648
+      },
+      "MED12_Treg_Resting-Reactome-10": {
+        "networks": 1000,
+        "retained": 184,
+        "terms": 1522,
+        "tests": 280048,
+        "hits": 5128
+      },
+      "MED12_Treg_Stimulated-KEGG-10": {
+        "networks": 1000,
+        "retained": 147,
+        "terms": 312,
+        "tests": 45864,
+        "hits": 1979
+      },
+      "MED12_Treg_Stimulated-KEGG-5": {
+        "networks": 1000,
+        "retained": 147,
+        "terms": 320,
+        "tests": 47040,
+        "hits": 1969
+      },
+      "MED12_Treg_Stimulated-GO-BP-10": {
+        "networks": 1000,
+        "retained": 147,
+        "terms": 1638,
+        "tests": 240786,
+        "hits": 617
+      },
+      "MED12_Treg_Stimulated-Reactome-10": {
+        "networks": 1000,
+        "retained": 147,
+        "terms": 1522,
+        "tests": 223734,
+        "hits": 4326
+      },
+      "control-integrated": {
+        "networks": 10000,
+        "retained": 1870,
+        "terms": 312,
+        "tests": 583440,
+        "hits": 3456
+      },
+      "control-public": {
+        "networks": 2000,
+        "retained": 383,
+        "terms": 312,
+        "tests": 119496,
+        "hits": 727
+      },
+      "ten-MED12_Teff_Resting": {
+        "networks": 10000,
+        "retained": 1639,
+        "terms": 312,
+        "tests": 511368,
+        "hits": 13036
+      },
+      "ten-MED12_Teff_Stimulated": {
+        "networks": 10000,
+        "retained": 1663,
+        "terms": 312,
+        "tests": 518856,
+        "hits": 24939
+      },
+      "ten-MED12_Treg_Resting": {
+        "networks": 10000,
+        "retained": 1674,
+        "terms": 312,
+        "tests": 522288,
+        "hits": 23705
+      },
+      "ten-MED12_Treg_Stimulated": {
+        "networks": 10000,
+        "retained": 1408,
+        "terms": 312,
+        "tests": 439296,
+        "hits": 20855
+      }
+    },
+    "verifier_sha256": "6cfdeccaa073e104f22ddcbc133fd35fad78e21219b8f2cab75c4e0e0d30ba57",
+    "reference_sha256": "0089b94253aeb9e2e7756511e77ade507a3dc7851189dbde21a6ff918476cce8",
+    "code_sha256": {
+      "src/main/java/org/jlinalg/cli/PathfindRCli.java": "62daf57a0ad9e79c2d78fe1aff5fcc944564125ea5169b2bf0153d1a26b404cc",
+      "src/main/java/org/jlinalg/enrichment/PathfindR.java": "3ff5e331e16da5863929da6effad0d1809424aa5cb818856237a2b05f3eeedad",
+      "tools/literature/pathfindr/verify.py": "6cfdeccaa073e104f22ddcbc133fd35fad78e21219b8f2cab75c4e0e0d30ba57",
+      "tools/literature/pathfindr/reference.R": "0089b94253aeb9e2e7756511e77ade507a3dc7851189dbde21a6ff918476cce8",
+      "tools/literature/pathfindr/study.py": "0795485318ed900e9a1fd015427fd2da958d7d8b200ec7fdd921bcd10596210e",
+      "tools/literature/pathfindr/controls.py": "13a6c187a586e0e55c448a6a82d99ccead76e2cf5e01168573f5542a704db582",
+      "tools/literature/pathfindr/prepare.py": "215b0f8d79602342d5f6006449f9333fee54fe30c610919e4d83f1be8d688a4a",
+      "tools/literature/pathfindr/export.R": "73bc7e3fea1778b61b58527a37965184bc534bb060d6fffb2420fb49e9a19ca8",
+      "tools/literature/pathfindr/check_hits.R": "6e31c0e8f5e4762d17ce9f7072137e0bd9233141335ec613a4801b0452c9a4a9"
+    },
+    "cases": 17,
+    "condition_runs": {
+      "MED12_Teff_Resting": {
+        "search_iterations": 10,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1300,
+          "filtered": 1639,
+          "iterations": 1580,
+          "summary": 177
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 2.739225827245959e-16,
+          "adj_p": 4.138990185949386e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.73823171311143e-16,
+          "highest_p": 3.933925795305163e-16
+        },
+        "numeric_comparisons": 14663,
+        "network_sha256": "4267742d2d64fc8573477fab23fbf0aa9aabc7d7b3a578fd61d60381a8d5e78e",
+        "S12": {
+          "published": 174,
+          "candidate": 177,
+          "common": 172,
+          "published_only": 2,
+          "candidate_only": 5,
+          "lowest_p_agree_relative_1e_6": 9,
+          "original_run_reproduced": false
+        }
+      },
+      "MED12_Teff_Stimulated": {
+        "search_iterations": 10,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1929,
+          "filtered": 1663,
+          "iterations": 1871,
+          "summary": 209
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.473648199998489e-16,
+          "adj_p": 4.4256290277539026e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 2.6948416732848456e-16,
+          "highest_p": 3.694443158633232e-16
+        },
+        "numeric_comparisons": 17584,
+        "network_sha256": "ec17bdf2912b9fcaa2c30e7618dfd95f81021de6d5a4d9c9e2cac0dd6dd99e86",
+        "S12": {
+          "published": 208,
+          "candidate": 209,
+          "common": 206,
+          "published_only": 2,
+          "candidate_only": 3,
+          "lowest_p_agree_relative_1e_6": 30,
+          "original_run_reproduced": false
+        }
+      },
+      "MED12_Treg_Resting": {
+        "search_iterations": 10,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1786,
+          "filtered": 1674,
+          "iterations": 1608,
+          "summary": 186
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.5614727117163527e-16,
+          "adj_p": 4.200614409121632e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 2.127783883988589e-16,
+          "highest_p": 3.579587752628074e-16
+        },
+        "numeric_comparisons": 15890,
+        "network_sha256": "9922816004a7a54a6dbd9c78fd1fbfeab93e17b5eb09cd20a78c4f2a48545241",
+        "S12": {
+          "published": 186,
+          "candidate": 186,
+          "common": 178,
+          "published_only": 8,
+          "candidate_only": 8,
+          "lowest_p_agree_relative_1e_6": 8,
+          "original_run_reproduced": false
+        }
+      },
+      "MED12_Treg_Stimulated": {
+        "search_iterations": 10,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 2356,
+          "filtered": 1408,
+          "iterations": 1823,
+          "summary": 209
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 4.120130412270433e-16,
+          "adj_p": 4.541030950392028e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.951296113554078e-16,
+          "highest_p": 3.73823171311143e-16
+        },
+        "numeric_comparisons": 17688,
+        "network_sha256": "b8f8a60cfcb3c3c932abe272f5276a0528af95bb5556e2480ddcc9a22cbf45c4",
+        "S12": {
+          "published": 209,
+          "candidate": 209,
+          "common": 207,
+          "published_only": 2,
+          "candidate_only": 2,
+          "lowest_p_agree_relative_1e_6": 7,
+          "original_run_reproduced": false
+        }
+      }
+    },
+    "comparison_to_S12": {
+      "one_iteration_minimum_10": {
+        "published": 777,
+        "candidate": 697,
+        "common": 690,
+        "published_only": 87,
+        "candidate_only": 7,
+        "lowest_p_agree_relative_1e_6": 44
+      },
+      "one_iteration_minimum_5": {
+        "published": 777,
+        "candidate": 696,
+        "common": 689,
+        "published_only": 88,
+        "candidate_only": 7,
+        "lowest_p_agree_relative_1e_6": 0
+      },
+      "ten_iterations_minimum_10": {
+        "published": 777,
+        "candidate": 781,
+        "common": 763,
+        "published_only": 14,
+        "candidate_only": 18,
+        "lowest_p_agree_relative_1e_6": 54
+      }
+    },
+    "single_iteration_checks": {
+      "RA-KEGG-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 563,
+          "filtered": 184,
+          "iterations": 106,
+          "summary": 106
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.20327951459706e-16,
+          "adj_p": 3.942497864119459e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.942497864119459e-16,
+          "highest_p": 3.942497864119459e-16
+        },
+        "numeric_comparisons": 2554,
+        "network_sha256": "9571e2e03335d1cda19630917c2a37c34542709755be2f241acefd75199023c4"
+      },
+      "MED12_Teff_Resting-KEGG-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1300,
+          "filtered": 149,
+          "iterations": 165,
+          "summary": 165
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 2.522197144562907e-16,
+          "adj_p": 4.138990185949386e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 4.138990185949386e-16,
+          "highest_p": 4.138990185949386e-16
+        },
+        "numeric_comparisons": 4548,
+        "network_sha256": "c512a4e4d8358bfa1ea00be109dc051db76e0c195983cb406c12152be6893e8b",
+        "S12": {
+          "published": 174,
+          "candidate": 165,
+          "common": 160,
+          "published_only": 14,
+          "candidate_only": 5,
+          "lowest_p_agree_relative_1e_6": 21,
+          "original_run_reproduced": false
+        }
+      },
+      "MED12_Teff_Resting-KEGG-5": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1300,
+          "filtered": 149,
+          "iterations": 164,
+          "summary": 164
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 2.522197144562907e-16,
+          "adj_p": 2.0571400752460044e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 2.0571400752460044e-16,
+          "highest_p": 2.0571400752460044e-16
+        },
+        "numeric_comparisons": 4538,
+        "network_sha256": "c512a4e4d8358bfa1ea00be109dc051db76e0c195983cb406c12152be6893e8b",
+        "S12": {
+          "published": 174,
+          "candidate": 164,
+          "common": 159,
+          "published_only": 15,
+          "candidate_only": 5,
+          "lowest_p_agree_relative_1e_6": 0,
+          "original_run_reproduced": false
+        }
+      },
+      "MED12_Teff_Resting-GO-BP-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1300,
+          "filtered": 149,
+          "iterations": 113,
+          "summary": 113
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 2.388475210087201e-16,
+          "adj_p": 2.242864739020993e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 2.242864739020993e-16,
+          "highest_p": 2.242864739020993e-16
+        },
+        "numeric_comparisons": 4028,
+        "network_sha256": "c512a4e4d8358bfa1ea00be109dc051db76e0c195983cb406c12152be6893e8b"
+      },
+      "MED12_Teff_Resting-Reactome-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1300,
+          "filtered": 149,
+          "iterations": 450,
+          "summary": 450
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.160999516777857e-16,
+          "adj_p": 2.3313331270581223e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 2.3313331270581223e-16,
+          "highest_p": 2.3313331270581223e-16
+        },
+        "numeric_comparisons": 7398,
+        "network_sha256": "c512a4e4d8358bfa1ea00be109dc051db76e0c195983cb406c12152be6893e8b"
+      },
+      "MED12_Teff_Stimulated-KEGG-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1929,
+          "filtered": 183,
+          "iterations": 179,
+          "summary": 179
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.189267741441414e-16,
+          "adj_p": 3.925252604850971e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.925252604850971e-16,
+          "highest_p": 3.925252604850971e-16
+        },
+        "numeric_comparisons": 6014,
+        "network_sha256": "bf4224a2d441ad00ee74a556b12dda6bc3f473b034ded2eb99f57b6a052cd0e6",
+        "S12": {
+          "published": 208,
+          "candidate": 179,
+          "common": 179,
+          "published_only": 29,
+          "candidate_only": 0,
+          "lowest_p_agree_relative_1e_6": 8,
+          "original_run_reproduced": false
+        }
+      },
+      "MED12_Teff_Stimulated-KEGG-5": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1929,
+          "filtered": 183,
+          "iterations": 179,
+          "summary": 179
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.189267741441414e-16,
+          "adj_p": 2.5514141931531314e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 2.5514141931531314e-16,
+          "highest_p": 2.5514141931531314e-16
+        },
+        "numeric_comparisons": 6014,
+        "network_sha256": "bf4224a2d441ad00ee74a556b12dda6bc3f473b034ded2eb99f57b6a052cd0e6",
+        "S12": {
+          "published": 208,
+          "candidate": 179,
+          "common": 179,
+          "published_only": 29,
+          "candidate_only": 0,
+          "lowest_p_agree_relative_1e_6": 0,
+          "original_run_reproduced": false
+        }
+      },
+      "MED12_Teff_Stimulated-GO-BP-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1929,
+          "filtered": 183,
+          "iterations": 178,
+          "summary": 178
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 2.638382915458814e-16,
+          "adj_p": 1.6493920057569143e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 1.6493920057569143e-16,
+          "highest_p": 1.6493920057569143e-16
+        },
+        "numeric_comparisons": 6004,
+        "network_sha256": "bf4224a2d441ad00ee74a556b12dda6bc3f473b034ded2eb99f57b6a052cd0e6"
+      },
+      "MED12_Teff_Stimulated-Reactome-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1929,
+          "filtered": 183,
+          "iterations": 705,
+          "summary": 705
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.579309059696088e-15,
+          "adj_p": 3.4115534445460734e-15,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.4115534445460734e-15,
+          "highest_p": 3.4115534445460734e-15
+        },
+        "numeric_comparisons": 11274,
+        "network_sha256": "bf4224a2d441ad00ee74a556b12dda6bc3f473b034ded2eb99f57b6a052cd0e6"
+      },
+      "MED12_Treg_Resting-KEGG-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1786,
+          "filtered": 184,
+          "iterations": 173,
+          "summary": 173
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.033915825821019e-16,
+          "adj_p": 2.4893668314428875e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 2.4893668314428875e-16,
+          "highest_p": 2.4893668314428875e-16
+        },
+        "numeric_comparisons": 5670,
+        "network_sha256": "805698ea14de74e66ec645f5d32e55262897b6d31cf8aff66f371a2076a5b13c",
+        "S12": {
+          "published": 186,
+          "candidate": 173,
+          "common": 171,
+          "published_only": 15,
+          "candidate_only": 2,
+          "lowest_p_agree_relative_1e_6": 13,
+          "original_run_reproduced": false
+        }
+      },
+      "MED12_Treg_Resting-KEGG-5": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1786,
+          "filtered": 184,
+          "iterations": 173,
+          "summary": 173
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.033915825821019e-16,
+          "adj_p": 2.427132660656815e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 2.427132660656815e-16,
+          "highest_p": 2.427132660656815e-16
+        },
+        "numeric_comparisons": 5670,
+        "network_sha256": "805698ea14de74e66ec645f5d32e55262897b6d31cf8aff66f371a2076a5b13c",
+        "S12": {
+          "published": 186,
+          "candidate": 173,
+          "common": 171,
+          "published_only": 15,
+          "candidate_only": 2,
+          "lowest_p_agree_relative_1e_6": 0,
+          "original_run_reproduced": false
+        }
+      },
+      "MED12_Treg_Resting-GO-BP-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1786,
+          "filtered": 184,
+          "iterations": 204,
+          "summary": 204
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.683171986536426e-15,
+          "adj_p": 3.603982908947253e-15,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.603982908947253e-15,
+          "highest_p": 3.603982908947253e-15
+        },
+        "numeric_comparisons": 5980,
+        "network_sha256": "805698ea14de74e66ec645f5d32e55262897b6d31cf8aff66f371a2076a5b13c"
+      },
+      "MED12_Treg_Resting-Reactome-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 1786,
+          "filtered": 184,
+          "iterations": 712,
+          "summary": 712
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.5971519531718844e-15,
+          "adj_p": 3.630240078890943e-15,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.630240078890943e-15,
+          "highest_p": 3.630240078890943e-15
+        },
+        "numeric_comparisons": 11060,
+        "network_sha256": "805698ea14de74e66ec645f5d32e55262897b6d31cf8aff66f371a2076a5b13c"
+      },
+      "MED12_Treg_Stimulated-KEGG-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 2356,
+          "filtered": 147,
+          "iterations": 180,
+          "summary": 180
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 2.51398176861485e-16,
+          "adj_p": 3.84205073885909e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.84205073885909e-16,
+          "highest_p": 3.84205073885909e-16
+        },
+        "numeric_comparisons": 6806,
+        "network_sha256": "aecf0630861e777acb4c94ad30faf409c83cae2803c2bc4d869b21cb24cbd869",
+        "S12": {
+          "published": 209,
+          "candidate": 180,
+          "common": 180,
+          "published_only": 29,
+          "candidate_only": 0,
+          "lowest_p_agree_relative_1e_6": 2,
+          "original_run_reproduced": false
+        }
+      },
+      "MED12_Treg_Stimulated-KEGG-5": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 2356,
+          "filtered": 147,
+          "iterations": 180,
+          "summary": 180
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 2.51398176861485e-16,
+          "adj_p": 3.745999470387613e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.745999470387613e-16,
+          "highest_p": 3.745999470387613e-16
+        },
+        "numeric_comparisons": 6806,
+        "network_sha256": "aecf0630861e777acb4c94ad30faf409c83cae2803c2bc4d869b21cb24cbd869",
+        "S12": {
+          "published": 209,
+          "candidate": 180,
+          "common": 180,
+          "published_only": 29,
+          "candidate_only": 0,
+          "lowest_p_agree_relative_1e_6": 0,
+          "original_run_reproduced": false
+        }
+      },
+      "MED12_Treg_Stimulated-GO-BP-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 2356,
+          "filtered": 147,
+          "iterations": 195,
+          "summary": 195
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.761554793651906e-15,
+          "adj_p": 3.7624733662510884e-15,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.7624733662510884e-15,
+          "highest_p": 3.7624733662510884e-15
+        },
+        "numeric_comparisons": 6956,
+        "network_sha256": "aecf0630861e777acb4c94ad30faf409c83cae2803c2bc4d869b21cb24cbd869"
+      },
+      "MED12_Treg_Stimulated-Reactome-10": {
+        "search_iterations": 1,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 2356,
+          "filtered": 147,
+          "iterations": 741,
+          "summary": 741
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.757110144376608e-15,
+          "adj_p": 3.866016096617563e-15,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.866016096617563e-15,
+          "highest_p": 3.866016096617563e-15
+        },
+        "numeric_comparisons": 12416,
+        "network_sha256": "aecf0630861e777acb4c94ad30faf409c83cae2803c2bc4d869b21cb24cbd869"
+      }
+    },
+    "RA_control_checks": {
+      "2": {
+        "search_iterations": 2,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 563,
+          "filtered": 383,
+          "iterations": 212,
+          "summary": 109
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 2.4813448075103437e-16,
+          "adj_p": 2.0359752266751537e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 1.78931926029679e-16,
+          "highest_p": 2.0359752266751537e-16
+        },
+        "numeric_comparisons": 3497,
+        "network_sha256": "8f9c32c4df5ae90022438cbbc0e84127734a349a93bd560c054f784f0e87b75b"
+      },
+      "10": {
+        "search_iterations": 10,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 563,
+          "filtered": 1870,
+          "iterations": 1038,
+          "summary": 113
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 3.20327951459706e-16,
+          "adj_p": 3.942497864119459e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 3.942497864119459e-16,
+          "highest_p": 0.0
+        },
+        "numeric_comparisons": 10621,
+        "network_sha256": "b2a67f9a9a8a5054048df6bda0902fe45aec5d3b5573373a94e5fc08d0d6f425"
+      }
+    },
+    "small_controls": {
+      "bonferroni": {
+        "search_iterations": 4,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 6,
+          "filtered": 8,
+          "iterations": 7,
+          "summary": 3
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 1.6208822478658294e-16,
+          "adj_p": 1.2967057982926635e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 1.2967057982926635e-16,
+          "highest_p": 0.0
+        },
+        "numeric_comparisons": 78,
+        "network_sha256": "88d647ed78bad0b2d58a866e8751a475309d7fd7e7ab5bb5603b3f3c973bee73"
+      },
+      "holm": {
+        "search_iterations": 4,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 6,
+          "filtered": 8,
+          "iterations": 8,
+          "summary": 3
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 1.6208822478658294e-16,
+          "adj_p": 1.2967057982926635e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 1.2967057982926635e-16,
+          "highest_p": 0.0
+        },
+        "numeric_comparisons": 83,
+        "network_sha256": "88d647ed78bad0b2d58a866e8751a475309d7fd7e7ab5bb5603b3f3c973bee73"
+      },
+      "hochberg": {
+        "search_iterations": 4,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 6,
+          "filtered": 8,
+          "iterations": 8,
+          "summary": 3
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 1.6208822478658294e-16,
+          "adj_p": 1.2967057982926635e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 1.2967057982926635e-16,
+          "highest_p": 0.0
+        },
+        "numeric_comparisons": 83,
+        "network_sha256": "88d647ed78bad0b2d58a866e8751a475309d7fd7e7ab5bb5603b3f3c973bee73"
+      },
+      "BY": {
+        "search_iterations": 4,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 6,
+          "filtered": 8,
+          "iterations": 8,
+          "summary": 3
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 1.6208822478658294e-16,
+          "adj_p": 1.13580069923445e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 1.13580069923445e-16,
+          "highest_p": 0.0
+        },
+        "numeric_comparisons": 83,
+        "network_sha256": "88d647ed78bad0b2d58a866e8751a475309d7fd7e7ab5bb5603b3f3c973bee73"
+      },
+      "BH": {
+        "search_iterations": 4,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 6,
+          "filtered": 8,
+          "iterations": 9,
+          "summary": 3
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 1.6208822478658294e-16,
+          "adj_p": 1.2967057982926635e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 1.2967057982926635e-16,
+          "highest_p": 0.0
+        },
+        "numeric_comparisons": 88,
+        "network_sha256": "88d647ed78bad0b2d58a866e8751a475309d7fd7e7ab5bb5603b3f3c973bee73"
+      },
+      "fdr": {
+        "search_iterations": 4,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 6,
+          "filtered": 8,
+          "iterations": 9,
+          "summary": 3
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 1.6208822478658294e-16,
+          "adj_p": 1.2967057982926635e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 1.2967057982926635e-16,
+          "highest_p": 0.0
+        },
+        "numeric_comparisons": 88,
+        "network_sha256": "88d647ed78bad0b2d58a866e8751a475309d7fd7e7ab5bb5603b3f3c973bee73"
+      },
+      "none": {
+        "search_iterations": 4,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 6,
+          "filtered": 8,
+          "iterations": 9,
+          "summary": 3
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 1.6208822478658294e-16,
+          "adj_p": 1.6208822478658294e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 1.6208822478658294e-16,
+          "highest_p": 0.0
+        },
+        "numeric_comparisons": 88,
+        "network_sha256": "88d647ed78bad0b2d58a866e8751a475309d7fd7e7ab5bb5603b3f3c973bee73"
+      },
+      "empty": {
+        "search_iterations": 4,
+        "reference_status": "no_enrichment",
+        "rows": {
+          "processed": 6,
+          "filtered": 8,
+          "iterations": 0,
+          "summary": 0
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0
+        },
+        "numeric_comparisons": 28,
+        "network_sha256": "88d647ed78bad0b2d58a866e8751a475309d7fd7e7ab5bb5603b3f3c973bee73"
+      },
+      "ties": {
+        "search_iterations": 4,
+        "reference_status": "enriched",
+        "rows": {
+          "processed": 6,
+          "filtered": 4,
+          "iterations": 7,
+          "summary": 3
+        },
+        "max_relative_error": {
+          "CHANGE": 0.0,
+          "P_VALUE": 0.0,
+          "iteration": 0.0,
+          "score": 0.0,
+          "Fold_Enrichment": 0.0,
+          "p_value": 1.6208822478658294e-16,
+          "adj_p": 1.2967057982926635e-16,
+          "support": 0.0,
+          "occurrence": 0.0,
+          "lowest_p": 1.2967057982926635e-16,
+          "highest_p": 0.0
+        },
+        "numeric_comparisons": 70,
+        "network_sha256": "88d647ed78bad0b2d58a866e8751a475309d7fd7e7ab5bb5603b3f3c973bee73"
+      },
+      "exits": {
+        "missing": 3,
+        "invalid": 2,
+        "gap": 2,
+        "both": 2,
+        "bounds": 2
+      }
+    }
+  }
+}
