@@ -83,6 +83,8 @@ class OmicsCatalogCliTest {
         String tools = read("tools.tsv");
         assertTrue(tools.contains("deseq2-normalize rlog --counts"));
         assertTrue(tools.contains("docs/literature/deseq2-rlog.md"));
+        assertTrue(tools.contains("docs/literature/deseq2-pca.md"));
+        assertTrue(tools.contains("deseq2-normalize pca --matrix"));
         assertTrue(tools.contains("docs/literature/DESEQ2_TOOLS.md"));
         assertEquals(2,read("observations.tsv").lines().count());
     }

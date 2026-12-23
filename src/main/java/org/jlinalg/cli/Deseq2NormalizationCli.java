@@ -16,11 +16,12 @@ public final class Deseq2NormalizationCli {
     private static final String ACTION="Read WARNINGS.md, analysis-status.json and the manifest. Preserve the attempt. Correct the named raw-count, identity, geometric-mean, control-selection or capacity issue and use a NEW output path. Undefined, zero or infinite size factors cannot be used for differential fitting. No R installation is required for this normalization command. A separate validated upstream workflow is required for DESeq2 inference; if its runtime is unavailable or installation is forbidden, skip that dependent analysis and report the missing requirement.";
     public static void main(String[] args) { System.exit(run(args,System.out,System.err)); }
     static int run(String[] args,PrintStream out,PrintStream err) {
+        if (args.length>0 && args[0].equals("pca")) return Deseq2PcaCli.run(Arrays.copyOfRange(args,1,args.length),out,err);
         if (args.length>0 && args[0].equals("rlog")) return Deseq2RlogCli.run(Arrays.copyOfRange(args,1,args.length),out,err);
         if (args.length>0 && args[0].equals("vst")) return Deseq2VstCli.run(Arrays.copyOfRange(args,1,args.length),out,err);
         try {
             if(args.length==1&&args[0].equals("--help")) {
-                emit(out,"deseq2-normalize rlog --help\ndeseq2-normalize vst --help\nDeseq2NormalizationCli --request UTF8_JSON\nRequest mode NORMALIZE, schema_version 1; paths resolve against the request directory. Require raw integer gene-by-sample counts TSV and a NEW output directory.\n"+SCOPE+"\n"+ACTION);return 0;
+                emit(out,"deseq2-normalize pca --help\ndeseq2-normalize rlog --help\ndeseq2-normalize vst --help\nDeseq2NormalizationCli --request UTF8_JSON\nRequest mode NORMALIZE, schema_version 1; paths resolve against the request directory. Require raw integer gene-by-sample counts TSV and a NEW output directory.\n"+SCOPE+"\n"+ACTION);return 0;
             }
             if(args.length!=2||!args[0].equals("--request")) throw new IOException("Require --request UTF8_JSON or --help");
             Path request=Path.of(args[1]).toAbsolutePath().normalize();

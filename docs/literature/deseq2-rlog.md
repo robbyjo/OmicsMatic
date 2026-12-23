@@ -1,5 +1,7 @@
 # DESeq2 regularized log for exploratory expression analysis
 
+Pass `rlog.tsv` to [sample PCA](deseq2-pca.md) to inspect variation across samples.
+
 Use `deseq2-normalize rlog` for a sample correlation matrix, PCA or heatmap. It takes nonnegative integer counts and returns log₂ expression, shrinking noisy differences across samples. The [DESeq2 rlog documentation](https://rdrr.io/bioc/DESeq2/man/rlog.html) describes the transformation. Keep the original counts and design for [differential testing](DESEQ2_TOOLS.md).
 
 **Check the fit status before interpreting a gene.** An `iteration_limit` row contains the last estimate. It can change substantially with small differences in input precision. The Java and original-package estimates are reported separately when a replay is available.

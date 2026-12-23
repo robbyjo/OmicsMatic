@@ -1,5 +1,7 @@
 # DESeq2 variance stabilization
 
+Pass `vst.tsv` to [sample PCA](deseq2-pca.md) for feature selection, coordinates and an SVG scatter plot.
+
 For regularized log expression, use [native rlog](deseq2-rlog.md) with a per-gene dispersion table or a fresh fit.
 
 **Keep the raw count matrix.** Use the transformed matrix for exploration and visualization. Differential expression tests need the original counts and an appropriate design. A successful calculation does not validate sample identity or study design.

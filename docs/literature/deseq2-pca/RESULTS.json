@@ -1,0 +1,254 @@
+{
+  "analysis": "Native sample PCA on transformed matrices",
+  "reference": {
+    "R": "4.6.1",
+    "DESeq2": "1.52.0",
+    "limma": "3.68.5",
+    "matrixStats": "1.6.0",
+    "Python": "3.11.9"
+  },
+  "source_paper": "P032",
+  "study_plots_reproduced": false,
+  "reason": "Neither original chromatin peak-count matrix was available. The separate public RNA control preserves the full source matrix. Color fields are literal sample descriptors.",
+  "method": "Compare exact row selection, group labels and sample order. Align signs separately for each component and apply the same signs to the rotation. Flat cases retain undefined fractions and omit rotation comparisons. Independent eigenvectors come from a sample Gram matrix.",
+  "absolute_tolerances": {
+    "transformed": 1e-09,
+    "fraction": 1e-10,
+    "variance_scores_loadings_and_feature_statistics": 1e-07,
+    "svg_coordinates": 1e-09
+  },
+  "warnings": [
+    "The R installation warned that matrixStats was built under R 4.6.2.",
+    "The VST control did not estimate dispersion residual variance for differential testing.",
+    "The donor removal control used an intercept-only design."
+  ],
+  "validation": {
+    "studies": {
+      "paper": "P032",
+      "article": "https://doi.org/10.1038/s41586-024-08314-y",
+      "scope": "Independent sample PCA control on the paper's human bulk RNA counts. The authors' plotPCA calls used separate chromatin peak counts. This control does not reproduce those analyses.",
+      "version_limitations": "The paper reports DESeq2 1.32.0 and R 4.1.0 for differential testing of bulk RNA and chromatin peaks. Script 09 does not pin the DESeq2 or limma versions for PCA.",
+      "accession": "GSE276096",
+      "geo": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE276096",
+      "counts_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE276nnn/GSE276096/suppl/GSE276096_dedup_counts_all.csv.gz",
+      "counts_sha256": "270f0a1ecfcdfb6732398a7c71210ebe7406d0624c0951ec4e5d980778bb7aa5",
+      "scripts_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "scripts_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "rna_import": {
+        "member": "Statistical_analyses/03_DESeq2_MED_KO_bulk_RNAseq.R",
+        "sha256": "ca685105b664d328605b26e05243160d666dbaa1b04cc397868af9608e291754",
+        "lines": [
+          18,
+          21
+        ]
+      },
+      "chromatin_pca": {
+        "member": "Statistical_analyses/09_DESeq2_Teff_H3K4me1-3_SELA_treated.R",
+        "sha256": "5663ea679c0c5da06fc51f435bbdc68f11535cf5dff3ae735b71b48c57126427",
+        "calls": [
+          {
+            "lines": [
+              470,
+              482
+            ],
+            "design": "~Donor + KO",
+            "transform": "vst(dds_total)",
+            "removeBatchEffect": "Donor",
+            "intgroup": [
+              "KO",
+              "Donor"
+            ]
+          },
+          {
+            "lines": [
+              558,
+              576
+            ],
+            "design": "~Batch + Stim",
+            "transform": "vst(dds_total)",
+            "removeBatchEffect": "Batch",
+            "intgroup": [
+              "KO",
+              "Stim"
+            ]
+          }
+        ]
+      },
+      "genes": 61852,
+      "samples": 96,
+      "all_zero_genes": 28810,
+      "metadata": "GEO column order. Donor, cell, state and label are the first four underscore-separated fields of each original library name. No treatment assigned.",
+      "output_sha256": {
+        "counts.tsv": "e2feca2a55bf6280856556396fbd8e5a26bf8987ca42e28ae74b4a02ae635c38",
+        "metadata.tsv": "28bc11dc6b7284cc6dc433edbf1bfc8d10de483cf0788af2deff905f3781fcee"
+      }
+    },
+    "cases": {
+      "vst": {
+        "samples": 96,
+        "features": 61852,
+        "selected": 500,
+        "groups": "cell,state",
+        "pcs": [
+          1,
+          2
+        ],
+        "fractions": [
+          0.4634881735518986,
+          0.2691400305840658
+        ],
+        "max_abs": {
+          "fraction": 3.885780586188048e-16,
+          "variance": 1.4210854715202004e-13,
+          "feature_stats": 4.263256414560601e-14,
+          "score": 1.900701818158268e-13,
+          "loadings": 3.58046925441613e-15
+        },
+        "independent": {
+          "fraction": 2.7755575615628914e-16,
+          "score": 9.237055564881302e-14
+        }
+      },
+      "higher": {
+        "samples": 96,
+        "features": 61852,
+        "selected": 1200,
+        "groups": "donor",
+        "pcs": [
+          4,
+          2
+        ],
+        "fractions": [
+          0.044409682592683644,
+          0.23661095187991102
+        ],
+        "max_abs": {
+          "fraction": 1.0269562977782698e-15,
+          "variance": 6.821210263296962e-13,
+          "feature_stats": 4.263256414560601e-14,
+          "score": 2.6201263381153694e-13,
+          "loadings": 3.2890357104520263e-15
+        },
+        "independent": {
+          "fraction": 2.220446049250313e-16,
+          "score": 1.0462464228311319e-13
+        }
+      },
+      "adjusted": {
+        "samples": 96,
+        "features": 61852,
+        "selected": 500,
+        "groups": "state,cell",
+        "pcs": [
+          1,
+          2
+        ],
+        "fractions": [
+          0.49396588586687123,
+          0.27583972310753435
+        ],
+        "max_abs": {
+          "fraction": 6.661338147750939e-16,
+          "variance": 2.8421709430404007e-13,
+          "feature_stats": 4.263256414560601e-14,
+          "score": 1.0125233984581428e-13,
+          "loadings": 1.8041124150158794e-15
+        },
+        "independent": {
+          "fraction": 2.220446049250313e-16,
+          "score": 6.039613253960852e-14
+        }
+      },
+      "small": {
+        "samples": 12,
+        "features": 8,
+        "selected": 6,
+        "groups": "condition",
+        "pcs": [
+          2,
+          1
+        ],
+        "fractions": [
+          0.08779557154262342,
+          0.81990145418821
+        ],
+        "max_abs": {
+          "fraction": 1.249000902703301e-16,
+          "variance": 2.842170943040401e-14,
+          "feature_stats": 6.217248937900877e-15,
+          "score": 1.2878587085651816e-14,
+          "loadings": 1.9290125052862095e-15
+        },
+        "independent": {
+          "fraction": 1.1102230246251565e-16,
+          "score": 5.329070518200751e-15
+        }
+      },
+      "clamp": {
+        "samples": 12,
+        "features": 8,
+        "selected": 8,
+        "groups": "condition",
+        "pcs": [
+          1,
+          2
+        ],
+        "fractions": [
+          0.8084975709084724,
+          0.09151374231040567
+        ],
+        "max_abs": {
+          "fraction": 5.551115123125783e-16,
+          "variance": 4.618527782440651e-14,
+          "feature_stats": 6.217248937900877e-15,
+          "score": 1.2212453270876722e-14,
+          "loadings": 1.4988010832439613e-15
+        },
+        "independent": {
+          "fraction": 1.1102230246251565e-16,
+          "score": 1.021405182655144e-14
+        }
+      },
+      "flat": {
+        "samples": 12,
+        "features": 8,
+        "selected": 8,
+        "groups": "condition",
+        "pcs": [
+          1,
+          2
+        ],
+        "fractions": [
+          null,
+          null
+        ],
+        "max_abs": {
+          "fraction": 0.0,
+          "variance": 0.0,
+          "feature_stats": 0.0,
+          "score": 0.0
+        },
+        "independent": {
+          "fraction": 0.0,
+          "score": 0.0
+        }
+      }
+    },
+    "matrix_max_abs": {
+      "vst": 5.3290705182007514e-14,
+      "adjusted": 5.3290705182007514e-14
+    },
+    "recovery": {
+      "missing": 3,
+      "misaligned": 2,
+      "unknown": 2,
+      "repeated": 2,
+      "insufficient": 2
+    },
+    "verifier_sha256": "f1db53905cc2b7f1854764b2c8db2586cd6f71daa2c8a90734bd829788be1a7c",
+    "reference_sha256": "995c13d79ddc6fa4fd8435c36329eeff5fcb9518bd40bcef78e0826186bd4c14",
+    "independent_sha256": "6a2e870e30bff96f6a8abc22ac44f57800d98e5dbbe36e64a0ead9eb657ca127",
+    "studies_sha256": "a8ef1a8a586e2900f01853ed11f1c4332bbea11ae033ea6001b6bdc7350c0879",
+    "numpy": "1.26.4"
+  }
+}

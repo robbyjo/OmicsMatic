@@ -1,5 +1,7 @@
 # Remove batch effects from log expression in Java
 
+For complete adjusted matrices, use `adjusted.tsv` with [sample PCA](deseq2-pca.md). Group labels control color only. Check which design terms you retained during adjustment.
+
 For P046-style exploratory input, [regularize the log expression in Java](deseq2-rlog.md). Pass the resulting rlog.tsv directly to --matrix.
 
 Use `limma-tools remove-batch` for an exploratory heatmap, sample distances or a PCA. It fits one model per feature and subtracts the estimated contribution of the unwanted terms. Java streams the matrix and optional weight rows together. No R installation is required to run the command.
