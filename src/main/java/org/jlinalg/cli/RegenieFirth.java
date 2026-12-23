@@ -82,6 +82,11 @@ final class RegenieFirth {
 
     static Fit fit(double[] y, double[][] x, double[] offset, double[] start, int free, boolean penalized)
             throws IOException {
+        return fit(y, x, offset, start, free, penalized, 1e-9);
+    }
+
+    static Fit fit(double[] y, double[][] x, double[] offset, double[] start, int free,
+                   boolean penalized, double tolerance) throws IOException {
         Fit at = evaluate(y, x, offset, Arrays.copyOf(start, x.length), penalized);
         for (int iter = 0; iter < 250; iter++) {
             double[] step = at.direction(y, x, free, penalized);
@@ -91,7 +96,7 @@ final class RegenieFirth {
                 for (int j = 0; j < free; j++) move += x[j][i] * step[j];
                 max = Math.max(max, Math.abs(move));
             }
-            if (max <= 1e-9) return at;
+            if (max <= tolerance) return at;
             if (!Double.isFinite(max)) break;
             // At unit leverage (e.g. one carrier), the adjusted score for that
             // row has slope -2w while ordinary Fisher scoring uses w. Full steps

@@ -1,5 +1,7 @@
 # Test quantitative traits with REGENIE predictions in Java
 
+[Test imputed BGEN probabilities](regenie-bgen.md) with matched REGENIE predictions. Check allele order, Oxford sample IDs and INFO. Review the 2.2.4 sex assignment warning before comparing historical results.
+
 [Run single-variant tests on chromosome X](regenie-x.md) with REGENIE predictions for quantitative or binary traits. Check FAM sex, genome build, dosage compensation and chromosome 23 predictions before interpreting the results.
 
 Use `regenie-tools --method qt-java` for an additive, single-variant test of one quantitative phenotype on autosomes 1–22. It reads a PLINK SNP-major BED/BIM/FAM trio and matched leave-one-chromosome-out (LOCO) predictions. Java runs step 2 locally without downloading or launching REGENIE. **You still need step-1 predictions.** Use the [existing fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) to produce them. For a case-control trait use the [native binary test](regenie-bt.md). The original adapter also covers other data formats, binary tests and gene masks.

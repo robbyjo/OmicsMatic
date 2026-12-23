@@ -1,5 +1,7 @@
 # Chromosome X association with REGENIE predictions
 
+[Test imputed BGEN probabilities](regenie-bgen.md) with matched REGENIE predictions. Check allele order, Oxford sample IDs and INFO. Review the 2.2.4 sex assignment warning before comparing historical results.
+
 Run additive single-variant step 2 in Java with [quantitative traits](regenie-qt.md) or [case-control outcomes](regenie-bt.md). Supply PLINK BED hard calls, the fitted covariates and matching leave-one-chromosome-out (LOCO) predictions. Java does not train a new step-1 predictor or require an installed REGENIE runtime for this test. The [original program adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) supports step 1 and additional input formats.
 
 **Before analysis**, check the genome build, FAM sex, allele order and prediction scale. Use the correct reference version for the study. Male non-PAR calls in BED must be coded as 0 or 2. Supplying 0 or 1 as haploid counts would change both allele frequencies and the association test. Do not silently recode a male heterozygote.
@@ -19,7 +21,7 @@ The permissive example threshold exercises both corrected and uncorrected paths.
 * **Cohort selection.** `--sex-specific male` or `--sex-specific female` restricts the entire test, including autosomes, before complete-case selection and covariate fitting. Supply predictions appropriate to the stratum. Do not add a constant sex covariate to a single-sex analysis. For pooled analysis omit the option and specify the fitted covariates explicitly. FAM sex alone does not add a covariate.
 * **FAM codes.** Male is 1, female is 2, unknown is 0. Unknown is treated as diploid with a warning in a pooled X analysis. Both sex-specific analyses exclude unknowns except that the 2.2.4 female profile includes them with a warning. Correct malformed codes before using X.
 * **Files and estimates.** Use numeric autosomes and `X`, `chrX`, `23` or `chr23` in BIM. These X labels share the same numeric LOCO row 23. Include a prediction for every eligible sample. Preserve FID and IID. For `--model`, the sealed fit fixes the input tables, build and software profile. Direct predictions use the scale in the linked trait guides.
-* **Scope.** The additional options apply to single-marker BED tests. The native gene burden, variance-component and joint mask procedures remain autosomal. Imputed BGEN probabilities, sex inference, X inactivation estimation and meta-analysis are outside this step.
+* **Scope.** The additional options apply to single-marker BED tests. The native gene burden, variance-component and joint mask procedures remain autosomal. For imputed genotypes, see [BGEN input and INFO](regenie-bgen.md). Sex inference, X inactivation estimation and meta-analysis remain outside this step.
 
 ## How counts and dosage differ
 

@@ -1082,6 +1082,7 @@ class OmicsCatalogCliTest {
         run(0,"--id","regenie","--paper","P074");
         assertTrue(read("tools.tsv").contains("LOCO row 23"));
         assertTrue(read("tools.tsv").contains("docs/literature/regenie-x.md"));
+        assertTrue(read("tools.tsv").contains("docs/literature/regenie-bgen.md"));
     }
 
     @Test void ldscSegIsDiscoverableForP162() throws IOException {

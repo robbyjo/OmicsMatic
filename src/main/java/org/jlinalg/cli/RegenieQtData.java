@@ -13,7 +13,7 @@ import static org.jlinalg.cli.FollowupSupport.*;
 import static org.jlinalg.cli.RegenieToolsCli.names;
 import static org.jlinalg.cli.RegenieToolsCli.strings;
 
-/** Bind a single quantitative or binary trait and its predictions to exact PLINK sample pairs. */
+/** Bind a single quantitative or binary trait and its predictions to exact genotype sample pairs. */
 record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                      Map<Integer, double[]> predictions, boolean rint, byte[] sex) {
     // Autosomal gene tests clone the fitted data without needing FAM sex.
@@ -41,7 +41,8 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
         var extra = sealed ? Set.of("model", "genome-build") : DIRECT;
         for (String key : o.keySet()) {
             if (single && (key.equals("genome-build") || key.equals("sex-specific")
-                    || key.equals("skip-dosage-comp") || key.equals("x-profile")))
+                    || key.equals("skip-dosage-comp") || key.equals("x-profile") || key.equals("format")
+                    || key.equals("sample") || key.equals("min-info")))
                 continue;
             if (binary && (correction.contains(key) || !sealed && key.equals("binary-coding"))) continue;
             if (binary && key.equals("rint") || !BASE.contains(key) && !extra.contains(key))
@@ -135,23 +136,34 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
         int[] indices = new int[total];
         byte[] sex = new byte[total];
         int missingY = 0, missingX = 0, otherSex = 0, unknownSex = 0, legacyUnknown = 0;
-        try (var fam = Files.newBufferedReader(bed.files().get(2))) {
+        var people = bed.format().equals("bgen") ? RegenieBgen.samples(bed) : null;
+        String source = people == null ? "FAM" : "BGEN sample order";
+        if (people != null && !people.get(0).hasSex() && stratum != 0)
+            throw new IOException("Sex selection requires --sample with sex in column 4");
+        try (var fam = people == null ? Files.newBufferedReader(bed.files().get(2)) : null) {
             for (int i = 0; i < total; i++) {
                 String key = bed.sampleKeys().get(i);
-                String[] pair = fam.readLine().strip().split("\\s+", 6);
-                Sample id = new Sample(pair[0], pair[1]);
+                Sample id;
+                byte code;
+                if (people != null) {
+                    var person = people.get(i);
+                    id = person.id();
+                    code = person.hasSex() ? person.sex() : -1;
+                } else {
+                    String[] pair = fam.readLine().strip().split("\\s+", 6);
+                    id = new Sample(pair[0], pair[1]);
+                    // Autosomal pooled BED tests historically ignore malformed sex.
+                    code = switch (pair[4]) {
+                        case "0" -> 0;
+                        case "1" -> 1;
+                        case "2" -> 2;
+                        default -> -1;
+                    };
+                }
                 Row ph = y.remove(key), cv = x.get(key);
                 if (!id.upstreamKey().equals(key) || ph != null && !id.equals(ph.sample())
                         || cv != null && !id.equals(cv.sample()))
-                    throw new IOException("Ambiguous FID_IID across FAM and tables at row " + (i+1));
-                // Keep malformed codes distinct from a genuine unknown (0). Autosomal
-                // combined analyses do not depend on sex and retain their old admission.
-                byte code = switch (pair[4]) {
-                    case "0" -> 0;
-                    case "1" -> 1;
-                    case "2" -> 2;
-                    default -> -1;
-                };
+                    throw new IOException("Ambiguous FID_IID across " + source + " and tables at row " + (i+1));
                 if (legacyFemale && code == 0) {
                     legacyUnknown++;
                 } else if (stratum != 0 && code != stratum) {
@@ -173,17 +185,17 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
             }
         }
         if (legacyFemale)
-            warnings.add("REGENIE 2.2.4. Female selection includes FAM sex 0 (unknown) as female."
+            warnings.add("REGENIE 2.2.4. Female selection includes " + source + " sex 0 (unknown) as female."
                     + " Unknown samples admitted before complete-case checks=" + legacyUnknown
                     + ". Verify the study's coding before interpreting the result.");
         if (stratum != 0)
             warnings.add("SEX-SPECIFIC STEP 2. Selected " + (stratum == 1 ? "male" : "female")
-                    + " samples by FAM sex. Excluded other sex=" + otherSex + ", unknown sex=" + unknownSex
+                    + " samples by " + source + " sex. Excluded other sex=" + otherSex + ", unknown sex=" + unknownSex
                     + " before checking phenotypes and covariates. Complete samples=" + keys.size()
                     + ". Confirm the step-1 predictions and covariates match the intended stratum.");
         if (missingY + missingX + y.size() > 0)
             warnings.add("SAMPLE EXCLUSIONS. Missing phenotype=" + missingY + ", then incomplete covariates="
-                    + missingX + ", phenotype rows outside FAM=" + y.size() + ". Verify the retained cohort.");
+                    + missingX + ", phenotype rows outside " + source + "=" + y.size() + ". Verify the retained cohort.");
         int n = keys.size();
         if (n < 3) throw new IOException("Require at least three complete samples");
         var design = new ArrayList<double[]>();

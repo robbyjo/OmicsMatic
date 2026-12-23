@@ -1,5 +1,7 @@
 # Omics toolbox handover, 23 December 2026
 
+[Test imputed BGEN probabilities](regenie-bgen.md) with matched REGENIE predictions. Check allele order, Oxford sample IDs and INFO. Review the 2.2.4 sex assignment warning before comparing historical results.
+
 [Run single-variant tests on chromosome X](regenie-x.md) with REGENIE predictions for quantitative or binary traits. Check FAM sex, genome build, dosage compensation and chromosome 23 predictions before interpreting the results.
 
 [Fit conditional cell-type regressions](ldsc-seg.md) for prepared LD scores as in P150 and P162. Check SNP order, shared baseline annotations and each control set before interpreting the positive-tail tests.

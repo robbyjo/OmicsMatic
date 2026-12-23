@@ -23,7 +23,7 @@ final class RegenieToolsCli {
         if(Arrays.asList(args).contains("--help")){out.println(help());return 0;}
         try{
             var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.addAll(Set.of("loco","sex-specific","skip-dosage-comp","x-profile"));allowed.add("approx-carriers");allowed.addAll(Set.of("vc-tests","vc-mac-thr","combine-masks",
-                    "site-maf-lt","min-homs","adjust"));
+                    "site-maf-lt","min-homs","adjust","min-info"));
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
             Map<String,String> o=options(flags,allowed);String method=required(o,"method");
@@ -261,14 +261,21 @@ final class RegenieToolsCli {
           --model SINGLE_QT_FIT --genome-build b37|b38
           OR --loco FILE --phenotypes FILE [--rint true|false]
              [--covariates FILE --covariate-columns LIST [--categorical LIST]]
-          Java step 2 only. Autosomes 1-22 and X, observed quantitative phenotype, additive BED calls.
+          Java step 2 only. Autosomes 1-22 and X, observed quantitative phenotype, additive BED calls or BGEN dosages.
           Supply matched step-1 predictions. No REGENIE runtime or download in this mode.
           Read results.tsv for test statistics and excluded.tsv for untested variants.
           Missing file skips (3), invalid analysis fails (2). Check WARNINGS.md before using results.
 
+        BGEN input for bt-java and qt-java single variants
+          Replace the BED prefix with --format bgen --genotypes FILE.bgen [--sample FILE.sample]
+          [--min-info 0..1]. Use unphased, biallelic, diploid layout 2, --min-mac >= 0.5.
+          --allele-order first|last specifies the reference. Supply a matched Oxford sample file
+          unless the BGEN supplies unique FID_IID pairs. X and strata require Oxford sex column 4.
+          Check INFO, allele counts, exclusions and dosage means in dosages.tsv before use.
+
         Chromosome X and sex strata for bt-java and qt-java single variants
           X or 23 requires --genome-build b37|b38 and LOCO row 23. Use diploid-coded male BED calls.
-          [--sex-specific male|female] filters the whole analysis using FAM sex before fitting.
+          [--sex-specific male|female] filters the whole analysis using FAM or Oxford sex before fitting.
           [--x-profile 2.2.4|3.1.1|3.2.2|3.2.5|4.1.3] [--skip-dosage-comp true|false]
           Default 4.1.3 uses PAR boundaries and compensated male dosage. Review x-variants.tsv.
           See docs/literature/regenie-x.md before interpreting allele frequencies and MAC.

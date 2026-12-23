@@ -1,5 +1,7 @@
 # Case-control GWAS with REGENIE predictions in Java
 
+[Test imputed BGEN probabilities](regenie-bgen.md) with matched REGENIE predictions. Check allele order, Oxford sample IDs and INFO. Review the 2.2.4 sex assignment warning before comparing historical results.
+
 [Run single-variant tests on chromosome X](regenie-x.md) with REGENIE predictions for quantitative or binary traits. Check FAM sex, genome build, dosage compensation and chromosome 23 predictions before interpreting the results.
 
 Use `regenie-tools --method bt-java` for the additive, single-marker test of one binary phenotype on autosomes 1–22. Supply diploid PLINK BED hard calls and matched step-1 leave-one-chromosome-out (LOCO) predictions on the logit scale. The Java command covers step 2. No additional software or network access is needed to test existing predictions.

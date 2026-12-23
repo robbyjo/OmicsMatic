@@ -4,7 +4,7 @@ package org.jlinalg.genetics;
 
 import java.util.Set;
 
-/** REGENIE step-2 coding of PLINK hard calls on human chromosome X. */
+/** REGENIE step-2 coding of PLINK hard calls and imputed BGEN dosages on human chromosome X. */
 public final class RegenieX {
     public enum Region { PAR1, NONPAR, PAR2, LEGACY_X }
     public static final Set<String> PROFILES = Set.of("2.2.4", "3.1.1", "3.2.2", "3.2.5", "4.1.3");
@@ -32,6 +32,17 @@ public final class RegenieX {
      */
     public static Counts code(String build, int position, String profile, boolean skipCompensation,
                               byte[] sex, double[] dosage) {
+        return code(build, position, profile, skipCompensation, sex, dosage, true);
+    }
+
+    /** BGEN input is an expected count. A dosage of one does not establish heterozygosity. */
+    public static Counts expected(String build, int position, String profile, boolean skipCompensation,
+                                  byte[] sex, double[] dosage) {
+        return code(build, position, profile, skipCompensation, sex, dosage, false);
+    }
+
+    private static Counts code(String build, int position, String profile, boolean skipCompensation,
+                               byte[] sex, double[] dosage, boolean hardCalls) {
         if (build == null) throw new IllegalArgumentException("Specify --genome-build b37 or b38 for chromosome X");
         if (!PROFILES.contains(profile) || skipCompensation && !"4.1.3".equals(profile))
             throw new IllegalArgumentException("Check --x-profile. Only 4.1.3 supports --skip-dosage-comp true");
@@ -46,13 +57,15 @@ public final class RegenieX {
                 throw new IllegalArgumentException("Check FAM sex for chromosome X. Require 0, 1 or 2");
             double g = dosage[i];
             if (Double.isNaN(g)) continue;
-            if (g != 0 && g != 1 && g != 2)
+            if (!Double.isFinite(g) || g < 0 || g > 2)
+                throw new IllegalArgumentException("Expected diploid-coded genotype dosage in [0,2]");
+            if (hardCalls && g != 0 && g != 1 && g != 2)
                 throw new IllegalArgumentException("Expected diploid-coded BED calls on chromosome X");
             called++;
             boolean male = sex[i] == 1;
             if (male) males++;
             if (male && haploid) {
-                if (g == 1) het++;
+                if (hardCalls && g == 1) het++;
                 ac += g / 2;
                 if (skipCompensation) dosage[i] = g / 2;
             } else ac += g;

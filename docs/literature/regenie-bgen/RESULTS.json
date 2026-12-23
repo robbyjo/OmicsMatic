@@ -1,0 +1,246 @@
+{
+  "scope": "Native single-marker tests on diploid BGEN probabilities with supplied REGENIE predictions. Synthetic comparisons and R047 allele definitions only.",
+  "warnings": [
+    "Release 2.2.4 shifts Oxford sex flags. Keep IDs and sex aligned. The header diagnostic is restricted to artificial data.",
+    "36 binary statistics differ beyond the display allowance in release 4.1.3. See differences.tsv in the reproduction.",
+    "The paper check uses artificial genotypes and traits. No study regressions were reproduced."
+  ],
+  "validation": {
+    "reference_sha256": "5baf1b2c9215df7cf0b4c8c8b4499152689455ee5b917194591e1a9ab100df47",
+    "control_pins_sha256": "0d2abd59d61d6425796034972d7f0450863e9f6cca8c9e691799a92c1497ff6a",
+    "runtime_outputs": {
+      "3.2.2": {
+        "QT-combined": "ddc16c7b276023d3f0b9b5421bf8fc164e5a31a413c24b826c84244f20b2bc55",
+        "QT-male": "ca84cd766da55f3e676c64881e455d5924c7a658b59207285551d9c29dc42e18",
+        "QT-female": "ba4f13472857ac1efc1be2340afddd7c7c2ad3a429d061391de2c0b980914168",
+        "QT-reverse": "66120d7239a5cf453807531aced48e86315d18c0aeb1d0a1054d385d6b54d249",
+        "QT-info": "9a46ba9bcaf32c9fac494e1fcb137bcf6aee40f8c4c9b29d54a84636091a138a",
+        "QT-mac25": "6ac8edb69a20941276f667199cf8fa70538cfea3ea5cf4c65254502c8b2fba1d",
+        "BT-combined": "49212a53fcb22c7c338aa5f75ac6def6e09695647f7d292f7f7a9855cfd369f8",
+        "BT-male": "a65c6a8490853f115fd05736f9a8a9dd89b2cbadc9f1dd510a91cb798a778bfd",
+        "BT-female": "15c1fccce3194ec9727ab0a1b81f181611eec2e8ea779e2582b77373c55d3623",
+        "BT-reverse": "352fe9b0302690507dbcf08e6451be6038e2e0908ca0b7268923d84323444a8a",
+        "BT-info": "70756b2e48661666a692a5cb132aee1771e067c8ae7eb3d7e0ce03f262a07412",
+        "BT-mac25": "18df8cf955eb55cf0eb8c687ed89fbedfa0b4111cb9c8a07d2d258b337ce2408"
+      },
+      "4.1.3": {
+        "QT-combined": "ddc16c7b276023d3f0b9b5421bf8fc164e5a31a413c24b826c84244f20b2bc55",
+        "QT-male": "ca84cd766da55f3e676c64881e455d5924c7a658b59207285551d9c29dc42e18",
+        "QT-female": "ba4f13472857ac1efc1be2340afddd7c7c2ad3a429d061391de2c0b980914168",
+        "QT-reverse": "66120d7239a5cf453807531aced48e86315d18c0aeb1d0a1054d385d6b54d249",
+        "QT-info": "9a46ba9bcaf32c9fac494e1fcb137bcf6aee40f8c4c9b29d54a84636091a138a",
+        "QT-mac25": "6ac8edb69a20941276f667199cf8fa70538cfea3ea5cf4c65254502c8b2fba1d",
+        "QT-16bit": "040ef70bfa0e6047e51d7d91da7d8b0b8c95dc6c2b557703020f7700ecfc83e3",
+        "QT-uncompensated-first": "9abf74dfec8c1faae10780898f2a658938caa3d39d557a7824731fe9c0c1871a",
+        "QT-uncompensated-last": "477eea36e2ce739e359e8273b709411cfbdc0e873980d62f4d6acd6d7f903448",
+        "BT-combined": "dc98933d60ff900c0b35a1f050e12cbe78af9dea7dd12d0bc62e678252d675b0",
+        "BT-male": "a65c6a8490853f115fd05736f9a8a9dd89b2cbadc9f1dd510a91cb798a778bfd",
+        "BT-female": "fb6e6abd8ef5e72befc3bf0cfba6c0fd60e1ff6412d73b36cb1e0e2ee5296693",
+        "BT-reverse": "874ea0c7477da4102a321b08579884de4ee7a4fccc5aa1c9bd9055d5598a3436",
+        "BT-info": "83f9596f242ff74befd32feb57821cb7f10b7720167c90547b0d153590248d86",
+        "BT-mac25": "8923b24415a65895ca5781473c43ec9b38084fc69d4e8df2fca5048cbb8c53af",
+        "BT-16bit": "ba2ed34adcd1e8aafa82e2c3f268c4d5fc62ccde9da76f84f9d89830263f6aed",
+        "BT-uncompensated-first": "bddad08796b2e056d663fd1e988ef73d0b34ec572dc2b974aa9b60e98d0efb4f",
+        "BT-uncompensated-last": "6534122dd334560be188f1d65fd1f336fb4811d3476c7494517f73bb11000336",
+        "BT-firth": "0f2951e32d26e1e013de6724014a1dd16562339a491f7f3d300d5bbd8159beab",
+        "BT-firth-approx": "4c066771efe6b1f91817e5f6184e888b3ad8646b272c2c8371c636c520ca244e"
+      },
+      "2.2.4": {
+        "QT-combined": "a96e1e340320c88ff4d6bb505b0ed20065230a5602932a09f0703d8a7555b212",
+        "QT-male": "3792bf9480fd9ed3af0916ae2b3a2b3c0a199e58485a2189702651c9c4072c2b",
+        "QT-female": "86bdf4741940905f3a4b6ced499fc56a556201215472e06d8a949588a8604a8d",
+        "QT-reverse": "bb1e8b186ccec72b4f89ca40f7538b3417bc4d2d68d477c1753f48c4db8794e4",
+        "QT-info": "9a46ba9bcaf32c9fac494e1fcb137bcf6aee40f8c4c9b29d54a84636091a138a",
+        "QT-mac25": "00489f7ea0ed5595a68e02c78c2e62786cbc5c71569cc381aafe4c91c120b2ee",
+        "BT-combined": "a9187426173f754c078eb0b56d918c5c9c955c0ceb66b49ed1076d39fd5bb642",
+        "BT-male": "871bdb05c024d6f1207c9584c368d1c5e5c057da5508189241c192c88936bca4",
+        "BT-female": "2f9fb2abcb8491694d8b85016799a15efb35c99bb12d5e1fa98868ff946fe700",
+        "BT-reverse": "b5b32c3701d39674d15ee23ae57976eed93add682ceaf1746cf2cf3920702834",
+        "BT-info": "70756b2e48661666a692a5cb132aee1771e067c8ae7eb3d7e0ce03f262a07412",
+        "BT-mac25": "3762c4bae28cf728d82a9eb62ec7323073f57ead5d899251f2275557dc05b49d"
+      },
+      "3.1.1": {
+        "QT-combined": "ddc16c7b276023d3f0b9b5421bf8fc164e5a31a413c24b826c84244f20b2bc55",
+        "QT-male": "ca84cd766da55f3e676c64881e455d5924c7a658b59207285551d9c29dc42e18",
+        "QT-female": "ba4f13472857ac1efc1be2340afddd7c7c2ad3a429d061391de2c0b980914168",
+        "QT-reverse": "66120d7239a5cf453807531aced48e86315d18c0aeb1d0a1054d385d6b54d249",
+        "QT-info": "9a46ba9bcaf32c9fac494e1fcb137bcf6aee40f8c4c9b29d54a84636091a138a",
+        "QT-mac25": "6ac8edb69a20941276f667199cf8fa70538cfea3ea5cf4c65254502c8b2fba1d",
+        "BT-combined": "49212a53fcb22c7c338aa5f75ac6def6e09695647f7d292f7f7a9855cfd369f8",
+        "BT-male": "a65c6a8490853f115fd05736f9a8a9dd89b2cbadc9f1dd510a91cb798a778bfd",
+        "BT-female": "15c1fccce3194ec9727ab0a1b81f181611eec2e8ea779e2582b77373c55d3623",
+        "BT-reverse": "352fe9b0302690507dbcf08e6451be6038e2e0908ca0b7268923d84323444a8a",
+        "BT-info": "70756b2e48661666a692a5cb132aee1771e067c8ae7eb3d7e0ce03f262a07412",
+        "BT-mac25": "18df8cf955eb55cf0eb8c687ed89fbedfa0b4111cb9c8a07d2d258b337ce2408"
+      },
+      "3.2.5": {
+        "QT-combined": "ddc16c7b276023d3f0b9b5421bf8fc164e5a31a413c24b826c84244f20b2bc55",
+        "QT-male": "ca84cd766da55f3e676c64881e455d5924c7a658b59207285551d9c29dc42e18",
+        "QT-female": "ba4f13472857ac1efc1be2340afddd7c7c2ad3a429d061391de2c0b980914168",
+        "QT-reverse": "66120d7239a5cf453807531aced48e86315d18c0aeb1d0a1054d385d6b54d249",
+        "QT-info": "9a46ba9bcaf32c9fac494e1fcb137bcf6aee40f8c4c9b29d54a84636091a138a",
+        "QT-mac25": "6ac8edb69a20941276f667199cf8fa70538cfea3ea5cf4c65254502c8b2fba1d",
+        "BT-combined": "49212a53fcb22c7c338aa5f75ac6def6e09695647f7d292f7f7a9855cfd369f8",
+        "BT-male": "a65c6a8490853f115fd05736f9a8a9dd89b2cbadc9f1dd510a91cb798a778bfd",
+        "BT-female": "15c1fccce3194ec9727ab0a1b81f181611eec2e8ea779e2582b77373c55d3623",
+        "BT-reverse": "352fe9b0302690507dbcf08e6451be6038e2e0908ca0b7268923d84323444a8a",
+        "BT-info": "70756b2e48661666a692a5cb132aee1771e067c8ae7eb3d7e0ce03f262a07412",
+        "BT-mac25": "18df8cf955eb55cf0eb8c687ed89fbedfa0b4111cb9c8a07d2d258b337ce2408"
+      }
+    },
+    "synthetic_inputs": {
+      "BT.list": "983e6f7541377a116e0d18a852a0a76a5fe7057eb6603932aec42b773baa0213",
+      "BT.loco": "5b60222248807221533416673e3fb51d77aba5cbe8cff03174a125b5d84f3c5e",
+      "covar.txt": "4741727920f4969c544ada422bbf250e56ee220e2006d5bd197720c35a97733e",
+      "example.bgen": "677d95058ce20ea7a2d1dfe2bb6dfff0d0270ff1674c94aaa0d3628e970bf948",
+      "example.sample": "6aba103394081c0417ca7865134d2b9e4905e93169d04d2c5645ffe88d1bc0e0",
+      "example16.bgen": "58eef3c6ff3b1d6cf87f7b61e4475e68216b932e3be5a2c3dbec54b45b8dfd5d",
+      "phenotypes.txt": "a24cff08dfe05e8da74db512bad7c0891d8fed1b5064a050692174899c827f27",
+      "QT.list": "aa1e87fe9b6f2f97f862128edd2fcd28760dba28d03160483ccadf8980db18ea",
+      "QT.loco": "8aca620cdce65be149ad8171c662bd9a648f65ac41257f77125196da971c8724"
+    },
+    "runs": 68,
+    "totals": {
+      "rows": 1448,
+      "x_rows": 756,
+      "excluded": 184,
+      "corrected": 20
+    },
+    "beyond_print": {
+      "CHISQ": 9,
+      "BETA": 15,
+      "LOG10P": 8,
+      "SE": 4
+    },
+    "max_abs": {
+      "A1FREQ": 4.931506849548128e-07,
+      "INFO": 4.968682481010234e-07,
+      "BETA": 7.655339914702797e-06,
+      "SE": 7.673183527456828e-07,
+      "CHISQ": 9.415847092242302e-06,
+      "LOG10P": 6.755773953148747e-06
+    },
+    "binary_rows": 747,
+    "independent_max_abs": 2.676114885247216e-10,
+    "masked_info": 72,
+    "header_rows": 88,
+    "header_fields": {
+      "N": 88,
+      "A1FREQ": 88,
+      "INFO": 64,
+      "BETA": 88,
+      "SE": 88,
+      "CHISQ": 88,
+      "LOG10P": 88
+    },
+    "legacy_replayed": 252,
+    "body_paragraphs": {
+      "P107": 42,
+      "P168": 54,
+      "P186": 14,
+      "P216": 35,
+      "P250": 78,
+      "R038": 67,
+      "R010": 45
+    },
+    "imputed": 17274,
+    "differences_sha256": "0849f597a77b411d28b88a70b8ede581173322dbc90844a41b3beaeba7d2bbb2",
+    "studies": {
+      "rows": 28674,
+      "per_sheet": {
+        "S9a": {
+          "sheet": "a.QuantitativeTraits",
+          "rows": 23454,
+          "phenotype_count": 68,
+          "distinct_markers": 16769,
+          "x_rows": 683,
+          "method": "qt-java"
+        },
+        "S9b": {
+          "sheet": "b.BinaryDiseaseOutcomes",
+          "rows": 5220,
+          "phenotype_count": 228,
+          "distinct_markers": 3983,
+          "x_rows": 127,
+          "method": "bt-java"
+        }
+      },
+      "distinct_markers": 20335,
+      "snp_rows": 22436,
+      "longer_allele_rows": 6238,
+      "x_rows": 810,
+      "artificial_dosages": true,
+      "artificial_samples": 12,
+      "study_regressions_reproduced": false,
+      "methods": {
+        "genotypes": "GraphTyper VCF converted to biallelic BGEN 1.2. Study REGENIE version unspecified.",
+        "qc": "GraphTyper filters and cohort exclusions for MAC < 25, HWE P < 1e-100 or missingness > 0.1.",
+        "analysis": "Autosomes and X within cohorts, followed by ancestry meta-analysis with METAL.",
+        "scope": "Only the marker definitions and trait labels come from R047. The 12 artificial samples, probabilities, outcomes, covariates and LOCO values have no connection to participants. The diagnostic MAC cutoff of 1 does not reproduce study QC or association estimates."
+      }
+    },
+    "study_audit_sha256": "b33bfd15155ec5b32b3f0e78e72aefb61457c00e7e06bdade688ea2e6320c093",
+    "verifier_sha256": "d3fec7912aa4209c8eaaebb381e352cf5fcc221cc21d493b25013863539372e0",
+    "sources": {
+      "R047.xlsx": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM4_ESM.xlsx",
+        "4f4378c1839bcde87b58fa3d1ebd95f60bdcfa36d8cb8de14fc58a33ae4892ad"
+      ],
+      "R047.docx": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+        "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13"
+      ],
+      "R047.xml": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/PMC12443626.1.xml",
+        "172605c82458a985adda4641543cef493468794378f9c8d41a395a856b1ab175"
+      ],
+      "P107.xml": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649558.1/PMC13649558.1.xml",
+        "3fce222355b45db856e7ebd5e604983d46ad4edbd1a923a3da3853172f10a73f"
+      ],
+      "P168.xml": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447103.1/PMC13447103.1.xml",
+        "58370632a5383a7b5d8e9a2598ccff1249cbcac2a40f86f2a62afe653989d5d3"
+      ],
+      "P186.xml": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11639076.1/PMC11639076.1.xml",
+        "b2bcf356957db1d575ca509294a90c18d5602f47d011deeb58ae2c371709f651"
+      ],
+      "P216.xml": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12696490.1/PMC12696490.1.xml",
+        "fc89a9120bdc97bd281ece0cbfab3e335fb6f0098bbc386fbb4b8ce7ce982b6f"
+      ],
+      "P250.xml": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11390475.1/PMC11390475.1.xml",
+        "eb9935faa515e738af21fb78f2131f9be0ded5b408354b2cd9481a7d55e08a2a"
+      ],
+      "R010.xml": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12513840.1/PMC12513840.1.xml",
+        "15343d460d007d7a302fee280899556befdf63fc90548195fcf18a99ea5336a9"
+      ],
+      "R038.xml": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851931.1/PMC12851931.1.xml",
+        "0dd1c7f36bf36c0050b32ae3ee93d2e370b65f7f577503ceca74f7c1360aa96a"
+      ]
+    },
+    "source_files": {
+      "src/main/java/org/jlinalg/cli/RegenieQt.java": "fea8beed1ee78b03ba114c5be81fb44e33c23341c144e68ca716b10082560c71",
+      "src/main/java/org/jlinalg/cli/RegenieQtData.java": "844f6554fc892f5106d080d387e1236d969698dedce9548300c588e9f3ab07ea",
+      "src/main/java/org/jlinalg/genetics/RegenieX.java": "388c7621bbd12fe3d1471c335fd813222f4665f66cf2a198b6b6e86559943aa9",
+      "src/main/java/org/jlinalg/cli/RegenieToolsCli.java": "3ee7f799951530c7f6700217d2b21689b210204fd3bc192521c8221e4a2d7b6e",
+      "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "ed70c6b457a37123f1c977893c70777bc241aa4233a77e3cce1a6b169464768a",
+      "src/main/java/org/jlinalg/cli/RegenieBgen.java": "4d1f27e15b4c48dab6d13979fe2b7c3f8c8ea3e2496694be8e9f0944bd5fae47",
+      "src/main/java/org/jlinalg/cli/RegenieDosage.java": "42f2d07a12321181d371235d17b5667b000787a1d89e5124aba0f9207e7d5d07",
+      "src/main/java/org/jlinalg/cli/RegenieBt.java": "a31bde081ad1cf04a0cf5540bbd7df378c2b6b7743bc041cee790e516dc121ae",
+      "src/main/java/org/jlinalg/cli/RegenieFirth.java": "a1067470e0998f4fb5e7b24dabfe00851036409a0115998ec14cdf08efbcf4de",
+      "src/test/java/org/jlinalg/cli/RegenieDosageTest.java": "fb004634c8d4482357e2b58f0344ddb1324fe8726220d05c47ee3188b0e6e60f",
+      "src/test/java/org/jlinalg/cli/RegenieBgenReaderTest.java": "2f00b6725872825b2b2b035ef6083f913820a4ba71be37766cc7f510471d94e8",
+      "tools/literature/regenie_bgen/verify.py": "d3fec7912aa4209c8eaaebb381e352cf5fcc221cc21d493b25013863539372e0",
+      "tools/literature/regenie_bgen/reference.py": "5baf1b2c9215df7cf0b4c8c8b4499152689455ee5b917194591e1a9ab100df47",
+      "tools/literature/regenie_bgen/studies.py": "69aaa36b809a99d20c13e5e64fe9d2a92be3479d145630eb21c701af01164f52",
+      "tools/literature/regenie_bgen/independent.py": "38a1bdb6e6ec0c38975da594a5f14619419125289434f3a8b5c6daa97662c4d5",
+      "tools/literature/regenie_x/independent.py": "73243e0f5885a72f163a28970a0fee6bb5bab4b9961f40e0a777922e5ed7e073",
+      "tools/literature/regenie_qt/releases.json": "0d2abd59d61d6425796034972d7f0450863e9f6cca8c9e691799a92c1497ff6a"
+    }
+  }
+}

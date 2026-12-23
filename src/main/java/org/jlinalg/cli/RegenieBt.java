@@ -21,7 +21,7 @@ final class RegenieBt {
     private final double[][] x;
     private final String correction;
     private final double threshold;
-    private final boolean back, carriers;
+    private final boolean back, carriers, probabilities;
     private int chromosome;
     private Fit nullFit;
     private double[] fixed;
@@ -29,6 +29,7 @@ final class RegenieBt {
 
     RegenieBt(Map<String,String> options, RegenieQtData data, List<double[]> basis,
               Map<String,Object> manifest, List<String> warnings) throws IOException {
+        probabilities = "bgen".equals(options.get("format"));
         y = data.y();
         x = basis.toArray(double[][]::new);
         int cases = 0;
@@ -83,7 +84,9 @@ final class RegenieBt {
     // Non-PAR male heterozygotes contribute one half to the allele count.
     Result test(int chr, double[] prediction, double[] g, double mac, boolean flip) throws IOException {
         if (chromosome != chr) {
-            nullFit = RegenieFirth.fit(y, x, prediction, new double[x.length], x.length, false);
+            // Tighten the unpenalized null fit for low-variance imputed dosages.
+            nullFit = RegenieFirth.fit(y, x, prediction, new double[x.length], x.length, false,
+                    probabilities ? 1e-12 : 1e-9);
             fixed = null;
             chromosome = chr;
         }
@@ -105,7 +108,9 @@ final class RegenieBt {
             double raw = g[i], residual = raw;
             for (int j = 0; j < x.length; j++) residual -= coef[j] * x[j][i];
             info += w[i] * residual * residual;
-            score += (sparse ? raw : residual) * (y[i] - nullFit.probability()[i]);
+            // With fractional dosages a small residual null score can change a sparse
+            // marker statistic. Use the weighted projection directly for BGEN.
+            score += (sparse && !probabilities ? raw : residual) * (y[i] - nullFit.probability()[i]);
             if (correction.equals("firth-approx")) g[i] = restrict && raw <= 1e-4 ? 0 : residual;
         }
         if (info < 1e-12) return Result.skip("NO_RESIDUAL_VARIANCE");
