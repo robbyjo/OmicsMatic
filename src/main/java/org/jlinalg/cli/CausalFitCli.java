@@ -21,6 +21,7 @@ final class CausalFitCli {
             causal-fit run --network PKN.tsv --inputs IN.tsv --outputs OUT.tsv --weights W.tsv
               --solver scipy|gurobi --python PYTHON_EXE --out NEW [--timeout 3600]
               PKN: source, mor (+1/-1), target. Inputs and outputs: node, score.
+              Check objective-checks.tsv for all four objective terms and flows without signals.
               Check signal-checks.tsv for the replayed edge perturbation and selected signal count.
               Weights: node, weight (0..1). Supply tab-separated files with headers.
               Fits all 100 seeds with LIANA+ and CORNETO. See docs/literature/causal-fit.md.
@@ -63,7 +64,10 @@ final class CausalFitCli {
         Path scratch = Files.createDirectory(dir.resolve("private"));
         var pins = new ArrayList<Pin>();
         var measured = new HashSet<String>();
-        var edges = new HashMap<List<String>,Integer>();
+        var edges = new LinkedHashMap<List<String>,Integer>();
+        var inputs = new LinkedHashMap<String,Double>();
+        var outputs = new LinkedHashMap<String,Double>();
+        var weights = new LinkedHashMap<String,Double>();
         var nodes = new HashSet<String>();
         for (String name : List.of("network","inputs","outputs","weights")) {
             Pin file = input(opts, name);
@@ -98,6 +102,7 @@ final class CausalFitCli {
                             throw new IOException("Use weights in [0,1] and nonzero signed scores");
                         if (!weight && (!nodes.contains(n) || !measured.add(n)))
                             throw new IOException("Use disjoint input and output nodes present in the network");
+                        (weight ? weights : name.equals("inputs") ? inputs : outputs).put(n,x);
                         out.write(n + "\t" + x + "\n");
                     }
                 }
@@ -148,13 +153,16 @@ final class CausalFitCli {
             default -> throw new IOException("Fit failed. Check network, runtime, memory and selected solver");
         }
         for (Pin pin : pins) pin.check();
-        verify(scratch, solver, nodes.size(), (long)edges.size() + measured.size() + 4);
-        for (String f : List.of("fits.tsv","objectives.tsv","runtime.tsv","signal-checks.tsv"))
+        var terms = verify(scratch, solver, nodes.size(), (long)edges.size() + measured.size() + 4);
+        var graph = CausalTopology.read(scratch, edges, inputs, outputs);
+        CausalReplay.verify(scratch, graph, inputs, outputs, weights, terms);
+        for (String f : List.of("fits.tsv","objectives.tsv","runtime.tsv","signal-checks.tsv","objective-checks.tsv"))
             Files.move(scratch.resolve(f), dir.resolve(f));
         FollowupSupport.removeTree(scratch);
         manifest.put("seeds",100);
         manifest.put("solver_and_objectives_verified",true);
         manifest.put("signal_noise_replayed",true);
+        manifest.put("objective_components_replayed",true);
         if (!gurobi) warnings.add("SciPy HiGHS run. The R046 notebook used Gurobi with IntegralityFocus=1. "
                 + "Keep these results separate from licensed runs.");
     }
@@ -191,10 +199,11 @@ final class CausalFitCli {
             throw new IOException("Runtime versions differ from the requested solver profile. Restore the pinned environment");
     }
 
-    static void verify(Path path, String solver, int maxNodes, long maxEdges) throws IOException {
+    static CausalReplay.Terms[] verify(Path path, String solver, int maxNodes, long maxEdges) throws IOException {
         if (!Set.of("scipy","gurobi").contains(solver)) throw new IOException("Specify scipy or gurobi");
         String requested = solver.toUpperCase(Locale.ROOT);
         int count = 0;
+        var terms = new CausalReplay.Terms[100];
         double[] noise = new double[100], flow = new double[100];
         try (var in = open(path.resolve("objectives.tsv"),"seed","status","solver","total","loss","edge","node","noise")) {
             for (var row : in) {
@@ -205,8 +214,9 @@ final class CausalFitCli {
                 double total = number(field(row,"total"),"total");
                 flow[count] = number(field(row,"edge"),"edge");
                 noise[count] = number(field(row,"noise"),"noise");
-                double calculated = number(field(row,"loss"),"loss") + 0.2 * flow[count]
-                        + number(field(row,"node"),"node") + noise[count];
+                double loss = number(field(row,"loss"),"loss"), node = number(field(row,"node"),"node");
+                terms[count] = new CausalReplay.Terms(total,loss,flow[count],node,noise[count]);
+                double calculated = loss + 0.2 * flow[count] + node + noise[count];
                 double tolerance = 1e-10 + 1e-12 * Math.max(Math.abs(total),Math.abs(calculated));
                 if (!Double.isFinite(calculated) || Math.abs(total - calculated) > tolerance)
                     throw new IOException("Inconsistent objective total at seed " + count
@@ -217,6 +227,7 @@ final class CausalFitCli {
         if (count != 100) throw new IOException("Expected 100 objectives");
         verifyRuntime(path, solver);
         CausalSignals.verify(path, noise, flow, maxNodes, maxEdges);
+        return terms;
     }
 
     private static final String PY = """
@@ -269,6 +280,20 @@ final class CausalFitCli {
             with open('runtime.tsv','w',newline='') as f:
                 csv.writer(f,delimiter='\\t').writerows([('package','version'),('python',platform.python_version()),*pins.items()])
 
+            # Match _extended_carnival_problem's single condition in score table order.
+            from corneto.methods.signflow import create_flow_graph
+            data = {k: ('P', v) for k, v in x.items()}
+            data.update({k: ('M', v) for k, v in y.items()})
+            aug = create_flow_graph(graph, {'c0': data})
+            with open('vertices.tsv','w',newline='',encoding='utf8') as vf, open('edges.tsv','w',newline='',encoding='utf8') as ef:
+                vertices = csv.writer(vf, delimiter='\\t')
+                vertices.writerow(['node'])
+                vertices.writerows((v,) for v in aug.vertices)
+                edges = csv.writer(ef, delimiter='\\t')
+                edges.writerow(['source','target','sign'])
+                for (s,t), meta in zip(aug.edges, aug.edge_properties, strict=True):
+                    edges.writerow([next(iter(s),''), next(iter(t),''), int(meta.get('interaction',0))])
+
             # CORNETO discards the CVXPY problem. Observe the status without altering solve options.
             solve = cp.Problem.solve
             def checked(problem, *args, **kwargs):
@@ -283,7 +308,8 @@ final class CausalFitCli {
             options = dict(MIPGap=0, IntegralityFocus=1) if gu else dict(scipy_options={'mip_rel_gap':0.0})
             unmeasured = len(set(graph.vertices) - x.keys() - y.keys())
             with (open('objectives.tsv','w',newline='') as f, open('fits.tsv','w',newline='') as fits,
-                  gzip.open('signals.bin.gz','wb',compresslevel=1) as signals):
+                  gzip.open('signals.bin.gz','wb',compresslevel=1) as signals,
+                  gzip.open('states.bin.gz','wb',compresslevel=1) as states):
                 signals.write(struct.pack('>i', unmeasured))
                 writer = csv.writer(f,delimiter='\\t')
                 writer.writerow(['seed','status','solver','total','loss','edge','node','noise'])
@@ -304,6 +330,10 @@ final class CausalFitCli {
                     b = P.symbols['reaction_sends_inhibition_c0'].value
                     signals.write(struct.pack('>ii', seed, len(a)))
                     signals.write(np.column_stack((a,b)).astype('>f8').tobytes())
+                    states.write(struct.pack('>iii', seed, len(aug.vertices), len(aug.edges)))
+                    for left, right in [('species_activated_c0','species_inhibited_c0'), ('_flow_ipos','_flow')]:
+                        pair = (P.symbols[left].value, P.symbols[right].value)
+                        states.write(np.column_stack(pair).astype('>f8').tobytes())
                     writer.writerow([seed,'optimal',solver.upper(),values[0],*parts])
                     df['seed'] = seed
                     df.to_csv(fits, sep='\\t', index=False, header=seed==0)

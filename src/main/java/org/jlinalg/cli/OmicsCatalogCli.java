@@ -527,7 +527,7 @@ final class OmicsCatalogCli {
                     + "Skip execution if unavailable. Use modcalls summarize for existing extended 16-column tables.";
             case "review-gurobi" -> "Skip Gurobi without your own licensed installation and private GRB_LICENSE_FILE. "
                     + "Licensed execution remains unverified. Choose --solver scipy explicitly for the separate solver.";
-            case "review-liana-plus" -> "Choose the solver explicitly. LIANA+ validation does not verify Gurobi.";
+            case "review-liana-plus" -> "Choose the solver explicitly. Review objective-checks.tsv for all 100 seeds. LIANA+ validation does not verify Gurobi.";
             case "saintq" -> "See saintq.md. P029 uses the spelling maxLGQ for the separate intensity comparison. "
                     + "Do not infer MaxQuant or a specific LFQ algorithm from that wording.";
             case "qqman" -> "Run qqman plot for Manhattan and QQ plots. For R049 use --format r049 with a complete "

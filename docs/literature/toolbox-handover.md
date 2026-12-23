@@ -6,7 +6,7 @@
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
 
-[Check LIANA+ signal noise](causal-fit.md) in R046. Rerun older fits to verify every seed. Supply your own eligible Gurobi license or explicitly choose the independent SciPy analysis.
+[Check all four LIANA+ objective terms](causal-fit.md) in R046. Rerun older fits for the per-seed checks in `objective-checks.tsv`. Supply your own eligible Gurobi license or explicitly choose the independent SciPy analysis.
 
 [Compare brain QTLs with GWAS signals](brain-coloc.md) per probe. For P183, review the quantitative sample-size rule and distinguish gene counts from trait-specific loci.
 

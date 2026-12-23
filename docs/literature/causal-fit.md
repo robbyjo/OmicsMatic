@@ -8,9 +8,18 @@
 
 **FAIL2 means the run produced no usable tables.** Resolve contradictory signs for a directed pair in your source, keeping an audit of the decision. The direct run rejects self-links, repeated directed pairs and competing signs before it starts a solver. The reverse direction is a separate pair. Never choose a sign just because it occurs first.
 
-The Python helper checks CVXPY's reported solver and optimal status during each fit. Before releasing any tables, Java also checks the runtime package versions, the selected solver and all 100 ordered objective rows. For each seed the reported total must match `loss + 0.2 × edge + node + noise` within `1e-10 + 1e-12 × max(abs(total), abs(recomputed))`. All 100 seeds must have fitted rows. A mismatch means you should check the pinned versions, solver selection and objective weights, then retry in a new directory. A successful run records `solver_and_objectives_verified` and `signal_noise_replayed` in the analysis metadata.
+The Python helper checks CVXPY's reported solver and optimal status during each fit. Before releasing any tables, Java also checks the runtime package versions, the selected solver and all 100 ordered objective rows. For each seed the reported total must match `loss + 0.2 × edge + node + noise` within `1e-10 + 1e-12 × max(abs(total), abs(recomputed))`. All 100 seeds must have fitted rows. A mismatch means you should check the pinned versions, solver selection and objective weights, then retry in a new directory. A successful run records `solver_and_objectives_verified`, `signal_noise_replayed` and `objective_components_replayed` in the analysis metadata.
 
-The previous arithmetic check could admit a wrong noise term if the total changed with it. Rerun earlier fits to check the signal component.
+**Rerun earlier fits if the output lacks `objective-checks.tsv`.** A correct total can hide equal and opposite errors in two terms. For every seed Java now recomputes each term from the original score tables, weights and private solver arrays. Compare each `replayed_*` field with its counterpart in `objectives.tsv`. Each comparison uses the same absolute and relative tolerance as the total.
+
+| Component | Independent calculation |
+| --- | --- |
+| Loss | For each measured score `s` and signed state `z`, add `abs(s) − s × z`. The state is activation minus inhibition. |
+| Edge | Sum positive flow indicators, including flows without signals. Multiply by 0.2 only in the total. |
+| Node | For each unmeasured intermediate, add a uniform draw between 0.005 and 0.01 to its base cost. Multiply by activation plus inhibition. The base is 10 for a missing weight, 1 below 0.1 and 0.1 otherwise. |
+| Noise | Sum the seeded coefficients times activation plus inhibition on every augmented edge. |
+
+Java checks the directed graph against the input, including the retained vertices, signed interactions, artificial endpoints and measurement order. It requires balanced flow and checks that every reported signal has flow. It also matches each exported endpoint, role, score and signed state to its expected position. The [pinned CORNETO constraints](https://github.com/saezlab/corneto/blob/816423f166089b8fe2931d15724301a06af4c945/corneto/methods/signflow.py#L217-L314) allow a positive flow indicator on an edge without a transmitted signal.
 
 For this profile, [LIANA+ 1.0.4](https://github.com/scverse/liana/blob/1543d165a7d6b682f8b2b2557216089a75450c98/liana/method/fun/_causalnet.py#L174-L190) draws one value per unmeasured vertex before drawing positive coefficients between 0.01 and 0.02 in the solver's augmented edge order. Java repeats that sequence with NumPy-compatible PCG64 for each seed. It multiplies each coefficient by the sum of the original activation and inhibition values. It keeps solver residuals in the sum, including on edges omitted from the exported table. The raw arrays stay in temporary private storage. Java requires each binary variable within 0.00001 of zero or one and compares the perturbation to the replay with tolerance `1e-10 + 1e-12 × abs(replay)`.
 
@@ -86,6 +95,7 @@ LIANA+ builds the prior graph and fits seeds 0 through 99. The node cutoff is 0.
 - `fits.tsv` preserves the upstream edges, internal rows and seed. See [CORNETO](corneto.md) before using the study-specific display rules, including the TFF3-to-TFF2 copies.
 - `objectives.tsv` records optimal status, verified solver name, total, loss, active flow indicator count, node cost and perturbation term. CVXPY supplies the weighted total. The adapter observes solver status without changing the optimization.
 - `signal-checks.tsv` records the number of unmeasured vertices, augmented edges, exported signals, active flow indicators and replayed perturbation per seed. Review the [reference check](causal-fit/SIGNALS.json).
+- `objective-checks.tsv` includes all four reconstructed terms, the weighted total and counts of active intermediates, flows without a signal and exported signals. The [two synthetic comparisons](causal-fit/REPLAY.json) show how these counts can differ.
 - `runtime.tsv` lists versions. Inspect `manifest.yaml`, `analysis-status.json` and `WARNINGS.md`. The helper discards raw solver streams to avoid logging private license details.
 
 **FAIL2** means the run failed. Correct invalid input or unreachable measured nodes, check solver limits, or increase the whole-run timeout (default 3,600 seconds). A failed or skipped run publishes diagnostics only. Retry in a fresh directory.
@@ -96,7 +106,7 @@ LIANA+ builds the prior graph and fits seeds 0 through 99. The node cutoff is 0.
 python docs/literature/causal-fit/verify.py --python /path/to/python --java /path/to/java --jar omicsmatic.jar --out check.json
 ```
 
-The verifier compares 100 fits on an eight-link synthetic graph against direct LIANA+ calls. It checks the recorded solver, every row, all four objective components per seed, weighted totals, the 100 independently replayed edge perturbations, branch frequencies and the missing-license exit. The synthetic input includes a sparse matrix with four stored zeros in the selected cells. The solver comparison establishes no agreement with Gurobi or the original study fits.
+The verifier compares 100 fits on an eight-link synthetic graph against direct LIANA+ calls. It checks the recorded solver, every row, all four objective components per seed, weighted totals, the 100 independently replayed edge perturbations, branch frequencies and the missing-license exit. The synthetic input includes a sparse matrix with four stored zeros in the selected cells. On a second, three-link graph, [a separate calculation](causal-fit/exhaustive.py) enumerates the three possible optimal branch selections using NumPy draws. It checks the chosen edges, signs, fitted states, all four costs and weighted totals for another 100 seeds. This example includes a measured output with a nonzero loss in some fits. The solver comparison establishes no agreement with Gurobi or the original study fits.
 
 Use the pinned Python interpreter with public network access for the independent R046 check.
 

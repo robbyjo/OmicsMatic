@@ -94,11 +94,21 @@ def run(a, root):
     check(len(sums) == len(reference) == 100, 'incomplete seed series')
     signals = read(root/'fit/signal-checks.tsv')
     check(len(signals) == 100, 'incomplete edge perturbation checks')
+    replay = read(root/'fit/objective-checks.tsv')
+    check(len(replay) == 100 and not (root/'fit/private').exists(), 'incomplete replay or private files')
+    errors = dict.fromkeys(('loss','edge','node','noise','total'), 0.)
     for i,r in enumerate(sums):
         check(int(r['seed']) == i and r['status'] == 'optimal' and r['solver'] == 'SCIPY', 'nonoptimal fit')
         parts = [float(r[k]) for k in ('loss','edge','node','noise')]
         check(parts == reference[i], 'objective differs')
         loss, edge, node, noise = parts
+        audit = replay[i]
+        check([int(audit[k]) for k in ('seed','active_unmeasured','flows_without_signal','exported_signals')]
+              == [i,2,2,9], 'invalid node, flow or signal counts')
+        for k in errors:
+            diff = abs(float(audit['replayed_' + k]) - float(r[k]))
+            check(diff <= 1e-10 + 1e-12 * abs(float(r[k])), f'wrong replay at seed {i} for {k}')
+            errors[k] = max(errors[k], diff)
         signal = signals[i]
         check([int(signal[k]) for k in ('seed','unmeasured_nodes','model_edges','exported_signals')]
               == [i,4,15,9], 'unexpected augmented graph or export size')
@@ -114,7 +124,14 @@ def run(a, root):
     for r in shown:
         count = sum(t['source']==r['source'] and t['target']==r['target'] for t in direct)
         check(r['drawn']=='true' and count>0 and float(r['occurrence'])==count/100, 'occurrence differs')
-    result = dict(jar_sha256=hashlib.sha256(a.jar.read_bytes()).hexdigest(),
+    import runpy
+    enumeration = Path(__file__).with_name('exhaustive.py')
+    folder = root / 'crossing'
+    folder.mkdir()
+    crossing = runpy.run_path(str(enumeration))['check_crossing'](a, folder, env)
+    result = dict(crossing=crossing, replay_errors=errors, replayed_seeds=len(replay),
+                  enumeration_sha256=hashlib.sha256(enumeration.read_bytes()).hexdigest(),
+                  jar_sha256=hashlib.sha256(a.jar.read_bytes()).hexdigest(),
                   verifier_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   prepared_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
                                    for p in (root/'prior').glob('*.tsv')},

@@ -1,0 +1,193 @@
+{
+  "study": "R046",
+  "doi": "10.1038/s41586-024-07571-1",
+  "implementation": "causal-fit run",
+  "scope": "Three synthetic graphs with SciPy HiGHS and zero relative MIP gap. No original study fits or licensed solver execution. The public graph has a separate check in verify_atlas.py.",
+  "dependencies": "088f88509300164d2d14e2dd6e0034f5913a2dd582ba5a711ee92503b82e6d72",
+  "source_files": {
+    "liana/method/fun/_causalnet.py": {
+      "url": "https://raw.githubusercontent.com/scverse/liana/1543d165a7d6b682f8b2b2557216089a75450c98/liana/method/fun/_causalnet.py",
+      "sha256": "156ae8ba004087607ee58bb38ca2a45756e148a0ceb78317c9830709f15470bc",
+      "upstream_sha256": "156ae8ba004087607ee58bb38ca2a45756e148a0ceb78317c9830709f15470bc"
+    },
+    "corneto/methods/carnival.py": {
+      "url": "https://raw.githubusercontent.com/saezlab/corneto/816423f166089b8fe2931d15724301a06af4c945/corneto/methods/carnival.py",
+      "sha256": "edfe88e2aa6baf27ad8fadced2db33575838736b134e5047095a541d10bd5a7e",
+      "upstream_sha256": "20f0e3adf83ab4802731102851679ba298f88d624dc910195b05ca11a675fdad"
+    },
+    "corneto/methods/signflow.py": {
+      "url": "https://raw.githubusercontent.com/saezlab/corneto/816423f166089b8fe2931d15724301a06af4c945/corneto/methods/signflow.py",
+      "sha256": "36d661c9965fb4b8dd14158504405f0f621208f06664a804f0ca940d4b41228f",
+      "upstream_sha256": "69a0ed4e9bae33bf271a215b2d3be78a884d098e0d700b92452e39502f3652ec"
+    }
+  },
+  "verifier_sha256": "9672641d5b4274406522c0cb8b643fc056fc3fdd8fb3b662b843981a82f03a73",
+  "runtime": [
+    {
+      "package": "python",
+      "version": "3.11.8"
+    },
+    {
+      "package": "liana",
+      "version": "1.0.4"
+    },
+    {
+      "package": "corneto",
+      "version": "0.9.1a5"
+    },
+    {
+      "package": "cvxpy",
+      "version": "1.3.1"
+    },
+    {
+      "package": "numpy",
+      "version": "1.24.4"
+    },
+    {
+      "package": "scipy",
+      "version": "1.10.1"
+    },
+    {
+      "package": "pandas",
+      "version": "2.0.3"
+    }
+  ],
+  "catalog_context": [
+    {
+      "paper_id": "R046",
+      "tool_id": "review-liana-plus",
+      "evidence_section": "Methods / Cell–cell interaction analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11578898/"
+    },
+    {
+      "paper_id": "R046",
+      "tool_id": "review-liana-plus",
+      "evidence_section": "notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA+/2.CCC.ipynb#L484-L484",
+      "source_url": "https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B/2.CCC.ipynb#L484-L484"
+    },
+    {
+      "paper_id": "R046",
+      "tool_id": "review-gurobi",
+      "evidence_section": "notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA+/3.CausalPaths.ipynb#L446-L461",
+      "source_url": "https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B/3.CausalPaths.ipynb#L446-L461"
+    },
+    {
+      "paper_id": "R046",
+      "tool_id": "review-corneto",
+      "evidence_section": "notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA+/3.CausalPaths.ipynb#L679-L679",
+      "source_url": "https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B/3.CausalPaths.ipynb#L679-L679"
+    }
+  ],
+  "results": {
+    "crossing": {
+      "seeds": 100,
+      "branches": {
+        "C_only": 49,
+        "D_only": 0,
+        "both": 51
+      },
+      "nonzero_loss_seeds": 49,
+      "prior_order": [
+        "AB",
+        "BC",
+        "BD"
+      ],
+      "flows_without_signal_per_seed": 2,
+      "min_gap": 3.2647921654138656e-05,
+      "max_errors": {
+        "loss": 0.0,
+        "edge": 0.0,
+        "node": 0.0,
+        "noise": 2.7755575615628914e-17,
+        "total": 4.440892098500626e-16
+      }
+    },
+    "replay_errors": {
+      "loss": 0.0,
+      "edge": 0.0,
+      "node": 0.0,
+      "noise": 2.7755575615628914e-17,
+      "total": 4.440892098500626e-16
+    },
+    "replayed_seeds": 100,
+    "enumeration_sha256": "700211952bcb48c59bbdfae29b497734efef7550adb2f3525919066cda86b07d",
+    "verifier_sha256": "9672641d5b4274406522c0cb8b643fc056fc3fdd8fb3b662b843981a82f03a73",
+    "prepared_sha256": {
+      "inputs.tsv": "b0d8a07e69fc9a871320e3758eb98bb5d966ad4133aaad5c2913644ac239ec1d",
+      "measurements.tsv": "7edae0f1d87108c883ac6e2a087c51aedf44bb44c52e14efad343029b746d502",
+      "network.tsv": "26b061456c27a51f6a2071fbc5071b2b38d4cdf56fd2560f5dc8e11f0c532c50",
+      "nodes.tsv": "5f2e196b3fd5c4689e8ab374d39586959edeaabe2f8f51e926319fabf9202321",
+      "outputs.tsv": "c11b40d8e6cb295b47bb366e7e6f8d87ecac069048928290c7444b8723936787",
+      "retained.tsv": "26b061456c27a51f6a2071fbc5071b2b38d4cdf56fd2560f5dc8e11f0c532c50",
+      "summary.tsv": "6c3759470d1eb71b4554b3bfd7f98f4a725a5b2626979bf5084b71a9c6478a2a",
+      "weights.tsv": "1a3a8bdfc977426dc4041350bba175b321dac7c1618f7b9a340fd988add4a870"
+    },
+    "replayed_perturbations": 100,
+    "model_edges": 15,
+    "unmeasured_nodes": 4,
+    "selected_per_seed": 9,
+    "flow_counts": [
+      11.0
+    ],
+    "max_signal_error": 2.7755575615628914e-17,
+    "direct_rows": 900,
+    "matched_objective_components": 400,
+    "optimal": 100,
+    "solver_confirmed": "SCIPY",
+    "runtime": [
+      {
+        "package": "python",
+        "version": "3.11.8"
+      },
+      {
+        "package": "liana",
+        "version": "1.0.4"
+      },
+      {
+        "package": "corneto",
+        "version": "0.9.1a5"
+      },
+      {
+        "package": "cvxpy",
+        "version": "1.3.1"
+      },
+      {
+        "package": "numpy",
+        "version": "1.24.4"
+      },
+      {
+        "package": "scipy",
+        "version": "1.10.1"
+      },
+      {
+        "package": "pandas",
+        "version": "2.0.3"
+      }
+    ],
+    "branches": {
+      "B": 100,
+      "C": 47,
+      "F": 53
+    },
+    "displayed": 6,
+    "missing_license_exit": 3,
+    "gurobi_executed": false,
+    "study_data": false
+  },
+  "extra_check": {
+    "synthetic_inputs": {
+      "network": "source\tmor\ttarget\nV\t1\tC\nA\t-1\tB\nD\t1\tE\nA\t1\tJ\nB\t1\tC\n",
+      "inputs": "node\tscore\nA\t-2\n",
+      "outputs": "node\tscore\nC\t1\n",
+      "weights": "node\tweight\nJ\t0.9\n"
+    },
+    "negative_input": true,
+    "fit_seeds": 100,
+    "missing_intermediate_penalty": 10,
+    "excluded_prior_edges": 3,
+    "flow_only_per_seed": 2,
+    "missing_python_exit": 3,
+    "max_node_error": 0.0
+  },
+  "extra_check_rule": "Pass the four synthetic TSVs to causal-fit run with --solver scipy. Only A to B to C survives. Input A is negative, B is unlisted and active, C is positive. Require six signals, eight flow indicators, zero loss and node cost 10 plus the first NumPy uniform draw between 0.005 and 0.01 at every seed. Repeat with a nonexistent --python file and require diagnostics only."
+}
