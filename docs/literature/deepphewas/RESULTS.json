@@ -1,0 +1,51 @@
+{
+  "study": "R053",
+  "doi": "10.1016/j.ajhg.2025.06.001",
+  "data": "Synthetic roster and events only. No UK Biobank records.",
+  "reference": "Richard-Packer/DeepPheWAS 0.7.1, unmodified phecoding(), sex_num missing, no global control exclusions. Every unrestricted observed target in the ICD10 map was selected.",
+  "runtime": {
+    "R": "4.6.1",
+    "dplyr": "1.2.1",
+    "lubridate": "1.9.5",
+    "java": "Temurin 21.0.4 targeting Java 17"
+  },
+  "warnings": [
+    "R reported that dplyr and lubridate were built under R 4.6.2 and that two tidyselect expressions in upstream code are deprecated. The comparison completed.",
+    "Duplicate map pairs increase package counts. The separate two-record rule is an interpretation of the paper and is not a verified study classification."
+  ],
+  "checks": [
+    "Exact R count, earliest date and exclusion or control status by eid and phenotype in both packages",
+    "Independent source-record counts, one- and two-record classifications and summary totals",
+    "An extra B83 record exercises one duplicated link again, giving 61 additional matches."
+  ],
+  "discrepancies": 0,
+  "results": {
+    "source_commit": "5674e9c5c9ef7936a05a5917664d2c3ba787ae74",
+    "sha256": {
+      "R/phecode_generating.R": "111b72245787dc72034a92858fc84ef1924826b7795212c1bd8f759e320a6134",
+      "inst/extdata/phecode_map_rollup_ICD10.gz": "6359c8fa9224ff455e6f7dfc3ee14c60c01d435e93507ccbe7c77aa488583a8b",
+      "inst/extdata/phecode_definitions.gz": "a4b9a5015db948df4aff9c99fcbdd4d07492f8c35ae16d9553a2abb4282332ea"
+    },
+    "icd10_keys": 9060,
+    "mapped_links": 14649,
+    "extra_links": 60,
+    "roster": 84,
+    "targets": 1475,
+    "comparisons_per_run": 123900,
+    "policies": {
+      "1": {
+        "case": 11968,
+        "control": 50447,
+        "excluded": 61485,
+        "extra_map_matches": 61
+      },
+      "2": {
+        "below_threshold": 11400,
+        "case": 568,
+        "control": 50447,
+        "excluded": 61485,
+        "extra_map_matches": 61
+      }
+    }
+  }
+}

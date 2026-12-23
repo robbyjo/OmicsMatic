@@ -555,8 +555,9 @@ final class OmicsCatalogCli {
             case "cytof_software" ->
                     "Skip CyTOF 7.1 acquisition without the instrument and software. For existing MCD v2 files, "
                     +"use imc-prepare list, then export or convert with --acquisition ID. See docs/literature/mcd.md.";
-            case "deepphewas" -> "Skip DeepPheWAS assignment until the original software and phenotype definitions are verified. "
-                    + "R053 requires an authorized cohort, the matching ICD-10 mapping and exclusions. The PheWAS R package is separate.";
+            case "deepphewas" -> "Use phewas deep for unrestricted ICD10 counts, earliest dates and exclusions. "
+                    + "Check duplicate mappings and --min-records before classification. Skip R053 replication without "
+                    + "authorized records and matching definitions. See deepphewas.md.";
             case "zen" -> "Skip ZEN acquisition and processing. R053 used ZEISS ZEN 3.3 with an LSM 980. "
                     + "Users need compatible equipment and their own licensed software.";
             case "review-nis-elements-basic-research" ->

@@ -307,7 +307,7 @@ def latest_transition(old, new, review):
         "zen", "review-locuszoom"]
     introduced = sorted(new["metadata"].keys() - old["metadata"].keys())
     assert introduced == ["deepphewas", "zen"]
-    assert new["metadata"]["deepphewas"]["project_status"] == "needs-project-review"
+    assert new["metadata"]["deepphewas"]["project_status"] == "native-subset-validated"
     assert new["metadata"]["zen"]["project_status"] == "missing"
     assert introduced == sorted(t["tool_id"] for t in review["new_tools"])
     for key, prior in old["metadata"].items():
@@ -482,9 +482,9 @@ def check_searches(command, source, stamp, data, root):
         same_export(root, stamp, paper, paper + "_external")
     if stamp == CURRENT:
         assert results["all"] == dict(papers=250, labels=1039, observations=4338, paper_tool_pairs=3928,
-                                      supplementary_citations=158, different_versions=8, skip_labels=23)
+                                      supplementary_citations=158, different_versions=8, skip_labels=22)
         assert results["R053"] == dict(papers=1, labels=8, observations=10, paper_tool_pairs=8,
-                                       supplementary_citations=0, different_versions=0, skip_labels=2)
+                                       supplementary_citations=0, different_versions=0, skip_labels=1)
     return dict(snapshot=stamp, tables_sha256=data["tables_sha256"],
                 version_evidence=dict(collections.Counter(r["version_evidence"] for r in records)), queries=results)
 

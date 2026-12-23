@@ -1264,7 +1264,7 @@ class OmicsCatalogCliTest {
         assertEquals(december23,ids.contains("R053"));
         if (december23) {
             assertEquals(Map.of("papers",250,"labels",1039,"paper_tool_pairs",3928,"observations",4338,
-                    "supplementary_citations",158,"different_versions",8,"skip_labels",23),totals);
+                    "supplementary_citations",158,"different_versions",8,"skip_labels",22),totals);
             var prior = Path.of("docs","literature","catalog-20261221","implementation-status.tsv");
             var retained = new HashSet<String>();
             Files.readAllLines(prior).stream().skip(1).forEach(s -> retained.add(s.split("\t",2)[0]));
@@ -1312,7 +1312,7 @@ class OmicsCatalogCliTest {
             return;
         }
         assertEquals(Map.of("papers",1,"labels",8,"paper_tool_pairs",8,"observations",10,
-                "supplementary_citations",0,"different_versions",0,"skip_labels",2),totals);
+                "supplementary_citations",0,"different_versions",0,"skip_labels",1),totals);
         String paper = read("papers.tsv");
         assertTrue(paper.contains("R053\t2025-06-23\tAmerican Journal of Human Genetics\tSingle-cell transcriptome-wide"));
         assertTrue(paper.contains("\t40555237\tPMC12256824\t"));
@@ -1325,7 +1325,8 @@ class OmicsCatalogCliTest {
             assertEquals("R053",fields[6]);
             assertNull(held.put(fields[0],fields[2]));
         }
-        assertEquals(Map.of("deepphewas","needs-project-review","zen","missing"),held);
+        assertEquals(Map.of("zen","missing"),held);
+        assertTrue(read("tools.tsv").contains("Use phewas deep"));
     }
 
     @Test void rejectUnknownSnapshot() throws IOException {

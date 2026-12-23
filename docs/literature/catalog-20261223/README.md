@@ -4,7 +4,7 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 [Paper list](papers.tsv) · [Tool uses and sources](tool-uses.tsv) · [Implementation status](implementation-status.tsv) · [Supplementary versions](version-evidence.tsv) · [Tool guides](../toolbox-handover.md)
 
-**Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, nine needing review and three excluded by the user. These affect 67 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
+**Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, eight needing review and three excluded by the user. These affect 66 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
 
 ## Find an analysis
 
@@ -17,7 +17,7 @@ java -jar omicsmatic.jar omics-catalog search --paper PMC12256824 --id coloc --r
 java -jar omicsmatic.jar omics-catalog search --snapshot 20261221 --paper P172 --out max-study --no-config --no-log
 ```
 
-The catalog links 4,338 uses to 3,928 distinct paper–tool pairs and 1,039 labels. A single tool can have several roles in a study. The 923 labels with a tested operation include 521 native Java subsets and 402 adapters. They occur in 4,024 records. Check the supported operation, software version and required inputs before treating a study workflow as reproducible. The remaining 93 labels outside the tested and skipped groups cover 63 external annotations, 23 aliases, two existing lookups, four runtimes and one existing adapter.
+The catalog links 4,338 uses to 3,928 distinct paper–tool pairs and 1,039 labels. A single tool can have several roles in a study. The 924 labels with a tested operation include 522 native Java subsets and 402 adapters. They occur in 4,025 records. Check the supported operation, software version and required inputs before treating a study workflow as reproducible. The remaining 93 labels outside the tested and skipped groups cover 63 external annotations, 23 aliases, two existing lookups, four runtimes and one existing adapter.
 
 A blank version means the source did not identify a release. Eight of the 158 supplementary version citations differ from the main entry. Review both sources before choosing a version. For SKIP3 restore the catalog files. For FAIL2 check the options or malformed data and retry with a fresh output path.
 
@@ -29,7 +29,7 @@ A blank version means the source did not identify a release. Eight of the 158 su
 | --- | --- |
 | TwoSampleMR 0.6.8 and R | The authors used clumping for replication instruments, harmonized alleles and selected a Wald ratio or inverse-variance weighting by instrument count. The paper identifies the discovery package version. It gives no separate clumping or R release. |
 | coloc 5.2.3 | The single-instrument analysis used `coloc.abf`. For multiple instruments the authors used `coloc.susie` and the maximum posterior probability for a shared signal across credible sets. |
-| DeepPheWAS | The authors assigned UK Biobank phenotypes using hospital and death records. **Skip this assignment** until the mapping, exclusions, software and authorized cohort are available. The separate PheWAS R package cannot establish this workflow. |
+| DeepPheWAS | The authors assigned UK Biobank phenotypes using hospital and death records. [Assign unrestricted phenotypes](../deepphewas.md) on prepared records. Check the distinction between package matches and source records. Skip replication without authorized data and the study definitions. |
 | Seurat 5.1.0 and UMAP | The authors integrated single-cell data from 15 carotid plaques and visualized the cells in two dimensions. [Figure S3](https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/mmc1.pdf#page=4) reports UMAP without a separate release. |
 | ZEISS ZEN 3.3 | **Skip acquisition and processing** without compatible equipment and a user-supplied licensed installation. The study used a ZEISS LSM 980 microscope. |
 | LocusZoom | Figure 4A displays regional associations for monocyte LIPA expression and two cardiovascular outcomes. |
