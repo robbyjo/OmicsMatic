@@ -10,7 +10,7 @@ import java.util.Arrays;
  * other ties are broken by ascending row index.
  *
  * <p>The search visits each unordered pair once. It stores k-1 entries per row,
- * without materializing the full pairwise matrix. Cosine distance two disconnects
+ * without materializing another pairwise matrix. Cosine distance two disconnects
  * a pair. An insufficient number of eligible neighbours is an explicit error.
  */
 public final class UmapFuzzy {
@@ -23,9 +23,10 @@ public final class UmapFuzzy {
     private static final double TOLERANCE = 1e-5;
 
     /**
-     * @param data one nonempty feature vector per observation
+     * @param data one nonempty feature vector per observation, or a symmetric nonnegative
+     *             distance matrix with a zero diagonal for the precomputed metric
      * @param neighbors effective neighbour count, including self, from 2 to the row count
-     * @param metric euclidean or cosine
+     * @param metric euclidean, cosine or precomputed
      * @param localConnectivity nonnegative interpolated rank of the first full-strength edge
      * @param mix fuzzy union fraction, from 0 (intersection) to 1 (union)
      */
@@ -33,7 +34,7 @@ public final class UmapFuzzy {
                               double localConnectivity, double mix) {
         if (data == null || data.length < 2 || data[0] == null || data[0].length == 0)
             throw new IllegalArgumentException("Supply at least two rows and one feature");
-        int n = data.length, dimensions = data[0].length;
+        int n = data.length;
         if (neighbors < 2 || neighbors > n)
             throw new IllegalArgumentException("The neighbour count includes self and must be in [2, rows]");
         if (!Double.isFinite(localConnectivity) || localConnectivity < 0)
@@ -41,28 +42,14 @@ public final class UmapFuzzy {
         if (!Double.isFinite(mix) || mix < 0 || mix > 1)
             throw new IllegalArgumentException("Fuzzy union fraction must be in [0, 1]");
         boolean cosine = "cosine".equals(metric);
-        if (!cosine && !"euclidean".equals(metric))
-            throw new IllegalArgumentException("Choose euclidean or cosine distance");
+        boolean precomputed = "precomputed".equals(metric);
+        if (!precomputed && !cosine && !"euclidean".equals(metric))
+            throw new IllegalArgumentException("Choose euclidean, cosine or precomputed distance");
         int width = neighbors - 1;
         if (n >= MAX_ARRAY || (long)n * width > MAX_ARRAY)
             throw new IllegalArgumentException("Too many neighbours to index. Reduce --neighbors or supply a sparse graph");
 
-        float[][] points = new float[n][];
-        double[] squaredNorm = cosine ? new double[n] : null;
-        for (int i = 0; i < n; i++) {
-            if (data[i] == null || data[i].length != dimensions)
-                throw new IllegalArgumentException("Ragged feature matrix at row " + (i + 1));
-            points[i] = new float[dimensions];
-            for (int j = 0; j < dimensions; j++) {
-                float x = (float)data[i][j];
-                if (!Float.isFinite(x))
-                    throw new IllegalArgumentException("Nonfinite float32 coordinate at row " + (i+1) + ", column " + (j+1));
-                points[i][j] = x;
-                if (cosine) squaredNorm[i] += (double)x * x;
-            }
-        }
-
-        long[] edges = nearest(points, squaredNorm, width);
+        long[] edges = precomputed ? fromDistances(data, width) : fromFeatures(data, cosine, width);
         double sum = 0;
         for (long edge : edges) sum += distance(edge);
         float globalMean = (float)(sum / ((double)n * neighbors));
@@ -84,6 +71,51 @@ public final class UmapFuzzy {
             Arrays.sort(edges, start, end);
         }
         return symmetric(edges, width, sigmas, rhos, mix);
+    }
+
+    private static long[] fromDistances(double[][] data, int width) {
+        int n = data.length;
+        long[] heap = new long[n * width];
+        Arrays.fill(heap, Long.MAX_VALUE);
+        for (int i = 0; i < n; i++) {
+            if (data[i] == null || data[i].length != n)
+                throw new IllegalArgumentException("Precomputed distances must be square. Check row " + (i+1));
+            if (data[i][i] != 0)
+                throw new IllegalArgumentException("Expected zero diagonal distance at row " + (i+1));
+            for (int j = 0; j < i; j++) {
+                // Validate both triangles before rounding or pruning any pair.
+                double x = data[i][j];
+                if (x < 0 || !Float.isFinite((float)x) || x != data[j][i])
+                    throw new IllegalArgumentException("Expected symmetric, nonnegative finite float32 distances at rows "
+                            + (j+1) + " and " + (i+1));
+                // Normalize signed zero for numeric ordering of the packed keys.
+                float distance = x == 0 ? 0 : (float)x;
+                long key = (long)Float.floatToRawIntBits(distance) << 32;
+                offer(heap, i * width, width, key | j);
+                offer(heap, j * width, width, key | i);
+            }
+        }
+        return heap;
+    }
+
+    private static long[] fromFeatures(double[][] data, boolean cosine, int width) {
+        int n = data.length, dimensions = data[0].length;
+        float[][] points = new float[n][];
+        double[] squaredNorm = cosine ? new double[n] : null;
+        for (int i = 0; i < n; i++) {
+            if (data[i] == null || data[i].length != dimensions)
+                throw new IllegalArgumentException("Ragged feature matrix at row " + (i + 1));
+            points[i] = new float[dimensions];
+            for (int j = 0; j < dimensions; j++) {
+                float x = (float)data[i][j];
+                if (!Float.isFinite(x))
+                    throw new IllegalArgumentException("Nonfinite float32 coordinate at row " + (i+1) + ", column " + (j+1));
+                points[i][j] = x;
+                if (cosine) squaredNorm[i] += (double)x * x;
+            }
+        }
+
+        return nearest(points, squaredNorm, width);
     }
 
     private static long[] nearest(float[][] points, double[] squaredNorm, int width) {

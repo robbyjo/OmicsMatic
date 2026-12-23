@@ -1,8 +1,8 @@
 # UMAP in Java
 
-Use `cell-embed --method umap --engine java` to lay out a feature matrix or an existing weighted neighborhood graph in two or three dimensions. The Java engine runs locally without Python. Omitting `--engine java` keeps the original Python adapter and its own version requirements.
+Use `cell-embed --method umap --engine java` to lay out a feature matrix, a precomputed distance matrix or an existing weighted neighborhood graph in two or three dimensions. The Java engine runs locally without Python. Omitting `--engine java` keeps the original Python adapter and its own version requirements.
 
-**Check the input representation first.** The [47 recorded uses in 46 papers](umap-native-papers.tsv) include new fits, existing layouts, overlays and subgroup selection. The input column recommends what to check for each record. It does not assert that the authors ran this Java command. P009 and P161 report UMAP 0.5.3. Host package versions alone cannot establish which UMAP implementation ran. For P009 retain the distinction between a BBKNN graph and the separate single-batch analysis. For P159 use the projected principal components for the intended group. A new embedding cannot recover a particular published view without its original inputs and settings.
+**Check the input representation first.** The [earlier review of 47 uses in 46 papers](umap-native-papers.tsv) includes new fits, existing layouts, overlays and subgroup selection. The [23 December catalog](catalog-20261223/README.md) includes 48 UMAP uses in 47 papers. The input column in the earlier review recommends what to check for each record. It does not assert that the authors ran this Java command. P009 and P161 report UMAP 0.5.3. Host package versions alone cannot establish which UMAP implementation ran. For P009 retain the distinction between a BBKNN graph and the separate single-batch analysis. For P159 use the projected principal components for the intended group. A new embedding cannot recover a particular published view without its original inputs and settings.
 
 ## Fit and replay a layout
 
@@ -15,6 +15,16 @@ java -jar omicsmatic.jar cell-embed --method umap --engine java --nodes map/node
 ```
 
 The second command skips neighbor search. Retain `nodes.tsv`, `graph.tsv` and the manifest together. A fixed seed, row order and layout settings allow the same Java build to replay the fit. `initial.tsv` records the scaled starting positions. Supplying those positions changes random draws when the first run used random or spectral initialization.
+
+## Start from precomputed distances
+
+For a square table of dissimilarities, use `--metric precomputed`. Give the first column the header `obs_id`. The remaining headers must list the row IDs in order. Both triangles must agree exactly, all values must be nonnegative and finite in float32, and all diagonal entries must be zero. The table may have up to 16 million distance cells. The neighbor search ranks the supplied distances directly after rounding to float32. When distances tie it uses input order, which may differ from other implementations.
+
+```text
+java -jar omicsmatic.jar cell-embed --method umap --engine java --metric precomputed --matrix fused/distances.tsv --neighbors 8 --epochs 200 --init random --seed 42 --out map --no-config --no-log
+```
+
+See [the P195 example](snf.md) for the input and a comparison against umap-learn. For fused similarities, review the original diagonal and the distance convention before fitting. The graph input below expects connectivities.
 
 ## Start from a batch-balanced graph
 
@@ -32,7 +42,7 @@ Use `--nodes` with a one-column `obs_id` table or BBKNN's two-column `cell`, `ba
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `--metric`, `--neighbors` | euclidean, 15 | Exact Euclidean or cosine search. The count includes self. Values at or above the row count are reduced to one less than that count with a warning. |
+| `--metric`, `--neighbors` | euclidean, 15 | Exact Euclidean, cosine or precomputed distances. The count includes self. Values at or above the row count are reduced to one less than that count with a warning. |
 | `--local-connectivity`, `--set-op-mix-ratio` | 1, 1 | Interpolated neighbor rank and fuzzy union fraction. Zero mix gives intersection. These and the search options apply only to matrices. |
 | `--components`, `--seed` | 2, 1 | Choose 2 or 3 dimensions and an unsigned 32-bit seed. |
 | `--init` | spectral | Choose spectral, random or supplied. For supplied, add `--initial` with `obs_id`, `UMAP1`, `UMAP2` and, in 3D, `UMAP3`. IDs are matched before scaling. |

@@ -6,6 +6,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 **Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, eight needing review and three excluded by the user. These affect 66 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
 
+[Compare sample networks and plot distances](../snf.md) for P195. The public boundary scores support one layer. Fusion requires additional matched inputs.
+
 [Compare paired genotypes](../bcftools-concordance.md) with BCFtools and HTSlib 1.9. Review shared records, the sample roster and SNP and indel discordance. Keep verbose reports private.
 
 [Sort and index lifted array VCFs](../array-sort.md) with Java. Use the mapped directory, inspect the target contigs per file and review the original assembly warnings before checking concordance.
@@ -65,7 +67,7 @@ java -jar omicsmatic.jar omics-catalog search --paper PMC12256824 --id coloc --r
 java -jar omicsmatic.jar omics-catalog search --snapshot 20261221 --paper P172 --out max-study --no-config --no-log
 ```
 
-The catalog links 4,338 uses to 3,928 distinct paper–tool pairs and 1,039 labels. A single tool can have several roles in a study. The 924 labels with a tested operation include 522 native Java subsets and 402 adapters. They occur in 4,025 records. Check the supported operation, software version and required inputs before treating a study workflow as reproducible. The remaining 93 labels outside the tested and skipped groups cover 63 external annotations, 23 aliases, two existing lookups, four runtimes and one existing adapter.
+The catalog links 4,339 uses to 3,929 distinct paper–tool pairs and 1,040 labels. A single tool can have several roles in a study. The 925 labels with a tested operation include 523 native Java subsets and 402 adapters. They occur in 4,026 records. Check the supported operation, software version and required inputs before treating a study workflow as reproducible. The remaining 93 labels outside the tested and skipped groups cover 63 external annotations, 23 aliases, two existing lookups, four runtimes and one existing adapter.
 
 A blank version means the source did not identify a release. Eight of the 158 supplementary version citations differ from the main entry. Review both sources before choosing a version. For SKIP3 restore the catalog files. For FAIL2 check the options or malformed data and retry with a fresh output path.
 
@@ -88,8 +90,10 @@ A blank version means the source did not identify a release. Eight of the 158 su
 
 P172 was published on 22 December 2023 and falls outside the current window. Its 11 observations remain searchable in the [December 21 catalog](../catalog-20261221/README.md). The 249 retained papers keep all 4,328 of their uses and all 158 supplementary version citations. Select `--snapshot 20261221`, `20261220` or `20261215` to query prior editions.
 
+For [P195](https://pmc.ncbi.nlm.nih.gov/articles/PMC11639096/), a new SNFtool entry records how the authors combined four networks of medulloblastoma samples before the previously cataloged UMAP step. The authors give the fusion parameters but no SNFtool version. See [the Java workflow](../snf.md).
+
 ## Reproduce the review
 
-[Review decisions and hashes](review.json) identify the four source files, nine article paragraph links and one PDF page link. The open-source pipeline is mentioned in the article's availability statement. This alone does not establish a separate execution of the repository. The P086 correction and the limits of the [DESeq2 validation](../deseq2-vst.md) still apply.
+[Review decisions and hashes](review.json) identify the four R053 source files, nine article paragraph links and one PDF page link. The fifth source file, `P195.xml`, contains the SNF clustering methods in body paragraphs 15–17 (document paragraphs 20–22). The open-source pipeline is mentioned in the article's availability statement. This alone does not establish a separate execution of the repository. The P086 correction and the limits of the [DESeq2 validation](../deseq2-vst.md) still apply.
 
-Run `python tools/literature/roll_catalog.py --edition 20261223` from the repository root to reconstruct and verify the tables. For source checks, install `pypdf==6.12.0` where permitted, save the versioned files under the names listed in `review.json` and add `--sources DIRECTORY`. The checker verifies all four checksums and the one-based paragraph and page references. Run `python docs/literature/omics-catalog/verify.py --jar PATH --out check.json` with a new destination to check the packaged resources and searches across all four editions.
+Run `python tools/literature/roll_catalog.py --edition 20261223` from the repository root to reconstruct and verify the tables. For source checks, install `pypdf==6.12.0` where permitted, save the versioned files under the names listed in `review.json` and add `--sources DIRECTORY`. The checker verifies all five file checksums and the one-based R053 paragraph and page references. Run `python docs/literature/omics-catalog/verify.py --jar PATH --out check.json` with a new destination to check the packaged resources and searches across all four editions.

@@ -274,11 +274,11 @@ def december_21_transition(old, new, review):
 
 
 def latest_transition(old, new, review):
-    """Check the P172 retirement, the remapped citations and the incoming AJHG article."""
+    """Check the P172 retirement, the remapped citations and the incoming AJHG article and P195 fusion."""
     assert review["previous"] == PREVIOUS and review["window"] == ["2023-12-23", "2026-12-23"]
     assert all(old["tables_sha256"][name] == review["baseline"][name] for name in FILES)
     assert not any(review.get(k) for k in ("scope_exclusions", "summary_correction", "supplementary_review",
-                                           "release_review", "additional_uses", "qualified_tools", "publish_sources"))
+                                           "release_review", "qualified_tools", "publish_sources"))
     expired = [p["paper_id"] for p in old["papers"] if p["first_publication_date"] < review["window"][0]]
     assert expired == review["retired"] == ["P172"]
     before = {p["paper_id"]: p for p in old["papers"]}
@@ -300,13 +300,21 @@ def latest_transition(old, new, review):
     assert len({(r["paper_id"], r["tool_id"]) for r in preserved}) == 3920
     assert len(old["records"]) - len(preserved) == 11
     tail = new["records"][len(preserved):]
-    assert check_appended(tail, review, preserved, new["metadata"]) == 0
-    assert len(tail) == 10 and {r["paper_id"] for r in tail} == {"R053"}
-    assert [r["tool_id"] for r in tail] == [
+    additional = check_appended(tail, review, preserved, new["metadata"])
+    assert additional == 1
+    incoming, fusion = tail[:-additional], tail[-1]
+    assert len(incoming) == 10 and {r["paper_id"] for r in incoming} == {"R053"}
+    assert [r["tool_id"] for r in incoming] == [
         "twosamplemr", "twosamplemr", "review-r", "coloc", "coloc", "deepphewas", "seurat", "umap",
         "zen", "review-locuszoom"]
     introduced = sorted(new["metadata"].keys() - old["metadata"].keys())
-    assert introduced == ["deepphewas", "zen"]
+    assert introduced == ["deepphewas", "snftool", "zen"]
+    assert before["P195"]["pmcid"] == "PMC11639096"
+    assert (fusion["paper_id"], fusion["tool_id"], fusion["version"]) == ("P195", "snftool", "")
+    assert fusion["source_url"] == "https://pmc-oa-opendata.s3.amazonaws.com/PMC11639096.1/PMC11639096.1.xml"
+    assert review["additional_uses"][0]["source_sha256"] == "f42adfaae63376a0e3e7dd8c67a92e4032fc806cb606803d4c5062dcff5715d9"
+    assert new["metadata"]["snftool"]["project_status"] == "native-subset-validated"
+    assert any(r["paper_id"] == "P195" and r["tool_id"] == "umap" for r in preserved)
     assert new["metadata"]["deepphewas"]["project_status"] == "native-subset-validated"
     assert new["metadata"]["zen"]["project_status"] == "missing"
     assert introduced == sorted(t["tool_id"] for t in review["new_tools"])
@@ -320,7 +328,7 @@ def latest_transition(old, new, review):
     assert added_citations == 0
     return dict(retired=expired, scope_exclusions=[], added=["R053"], retained_papers=len(common),
                 retained_observations=len(preserved), retained_citations=citations, retired_labels=[],
-                added_labels=introduced, added_observations=len(tail), additional_observations=0,
+                added_labels=introduced, added_observations=len(incoming), additional_observations=additional,
                 additional_citations=added_citations)
 
 
@@ -386,6 +394,8 @@ def check_searches(command, source, stamp, data, root):
     queries = [
         ("all", [], lambda r: True),
         ("external", ["--catalog", str(source.resolve())], lambda r: True),
+        ("p195_snf", ["--paper", "P195", "--id", "snftool"],
+         lambda r: r["paper_id"] == "P195" and r["tool_id"] == "snftool"),
         ("p247", ["--paper", "P247"], lambda r: r["paper_id"] == "P247"),
         ("p247_external", ["--catalog", str(source.resolve()), "--paper", "P247"],
          lambda r: r["paper_id"] == "P247"),
@@ -470,6 +480,8 @@ def check_searches(command, source, stamp, data, root):
     assert results["published_model"]["paper_tool_pairs"] == 1
     for name in ("module", "runtime_spelling", "partial"):
         assert results[name]["observations"] == 0, (stamp, name)
+    assert results["p195_snf"]["observations"] == int(stamp == CURRENT)
+    assert results["p195_snf"]["paper_tool_pairs"] == int(stamp == CURRENT)
     assert results["all"] == results["external"]
     assert results["p247"] == results["p247_external"]
     assert results["retired_tool"]["observations"] == (1 if stamp == FIRST else 0)
@@ -481,7 +493,7 @@ def check_searches(command, source, stamp, data, root):
         assert results[paper]["papers"] == int(paper in added), paper
         same_export(root, stamp, paper, paper + "_external")
     if stamp == CURRENT:
-        assert results["all"] == dict(papers=250, labels=1039, observations=4338, paper_tool_pairs=3928,
+        assert results["all"] == dict(papers=250, labels=1040, observations=4339, paper_tool_pairs=3929,
                                       supplementary_citations=158, different_versions=8, skip_labels=22)
         assert results["R053"] == dict(papers=1, labels=8, observations=10, paper_tool_pairs=8,
                                        supplementary_citations=0, different_versions=0, skip_labels=1)

@@ -64,11 +64,13 @@ final class UmapNative {
         List<String> ids;
         UmapTables.Edges graph;
         if (matrix) {
-            var x = UmapTables.matrix(pins.get("matrix").path());
+            String metric = o.getOrDefault("metric","euclidean");
+            boolean precomputed = metric.equals("precomputed");
+            var x = UmapTables.matrix(pins.get("matrix").path(), precomputed);
             ids = x.ids();
             int n = ids.size();
             if (n < 3) throw new IllegalArgumentException("Supply at least three observations");
-            if ((long)n*(n-1)/2 > 200_000_000L/x.data()[0].length)
+            if (!precomputed && (long)n*(n-1)/2 > 200_000_000L/x.data()[0].length)
                 throw new IllegalArgumentException("Exact distance search exceeds 200 million feature comparisons. Supply --nodes and --graph");
             int k = integer(o,"neighbors",15,2,Integer.MAX_VALUE);
             if (k >= n) {
@@ -77,11 +79,11 @@ final class UmapNative {
             }
             if ((long)n*k > 10_000_000L)
                 throw new IllegalArgumentException("Reduce --neighbors to fit 10 million neighbor slots or supply a graph");
-            String metric = o.getOrDefault("metric","euclidean");
             var g = UmapFuzzy.build(x.data(), k, metric, number(o,"local-connectivity",1), number(o,"set-op-mix-ratio",1));
             graph = new UmapTables.Edges(g.offsets(),g.columns(),g.weights());
             manifest.put("effective_neighbors",k);
             manifest.put("metric",metric);
+            if (precomputed) manifest.put("distance_cells",(long)n*n);
             try (var t = output(dir,"bandwidths.tsv","obs_id","sigma","rho")) {
                 for (int i = 0; i < n; i++) t.printRecord(ids.get(i),g.sigmas()[i],g.rhos()[i]);
             }

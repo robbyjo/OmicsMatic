@@ -1,10 +1,12 @@
 # Omics toolbox handover, 23 December 2026
 
-[Search the current 250 papers](catalog-20261223/README.md) or open the [tool uses](catalog-20261223/tool-uses.tsv) and [implementation status](catalog-20261223/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,338 uses across 3,928 paper–tool pairs and 1,039 labels. Of those labels, 924 have tested operations, including 522 native Java subsets and 402 upstream adapters.
+[Search the current 250 papers](catalog-20261223/README.md) or open the [tool uses](catalog-20261223/tool-uses.tsv) and [implementation status](catalog-20261223/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,339 uses across 3,929 paper–tool pairs and 1,040 labels. Of those labels, 925 have tested operations, including 523 native Java subsets and 402 upstream adapters.
 
 **[Review skipped analyses](#skipped-analyses-for-23-december-2026).** The 22 skipped labels affect 66 uses across 53 papers. Eleven tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
+
+[Compare sample networks and plot distances](snf.md) for P195. The public boundary scores support one layer. Fusion requires additional matched inputs.
 
 [Compare paired genotypes](bcftools-concordance.md) with BCFtools and HTSlib 1.9. Review shared records, the sample roster and SNP and indel discordance. Keep verbose reports private.
 
@@ -277,7 +279,7 @@ The remaining notes describe the previous catalog. Use `--snapshot 20261220` to 
 
 **Check allele order before using an LD matrix.** The [Java PLINK LD command](plink-ld.md) exports signed or squared correlations, paired counts and marker order. See the [13 study uses](plink-ld-papers.tsv) for panel requirements and differences between strict and inclusive cutoffs.
 
-**UMAP in Java.** Use [the native engine](umap-native.md) for numeric matrices and weighted graphs, including BBKNN output. Check the [47 uses in 46 current papers](umap-native-papers.tsv) before fitting a new layout. The Python adapter remains the default. The catalog counts UMAP once.
+**UMAP in Java.** Use [the native engine](umap-native.md) for numeric matrices, precomputed distances and weighted graphs, including BBKNN output. The [earlier review](umap-native-papers.tsv) covers 47 uses in 46 papers. The current catalog includes 48 uses in 47 papers. The Python adapter remains the default. The catalog counts UMAP once.
 
 **Check cohort overlap before pooling.** The [Java METAL command](metal-native.md) supports fixed-effect and sample-size analyses, genomic control before and after pooling, frequency summaries and heterogeneity. For shared participants, review [sequential correction](metal-native.md#account-for-shared-participants) and check the frequency denominator before interpretation. See the [30-paper cross-reference](metal-native-papers.tsv) for the scope of each reported use and the guide for the G845 rounding difference.
 

@@ -171,6 +171,13 @@ final class OmicsCatalogCli {
         if ("pending publication".equals(t.get("source_publication")))
             return "Skip in the public build. The implementation is pending publication.";
         String special = switch (t.get("tool_id")) {
+            case "snftool" -> "For P195 use cell-embed --method snf --views views.tsv --out fused. "
+                    + "Use the same samples in every view. Defaults are K = 20, sigma = 0.3 and 16 iterations. "
+                    + "Check the distances before UMAP. See docs/literature/snf.md.";
+            case "umap" -> "For P195 use cell-embed --engine java --method umap --metric precomputed "
+                    + "--matrix fused/distances.tsv --out map. Check sample order and docs/literature/snf.md. "
+                    + "See docs/literature/umap-native.md for numeric matrices and weighted graphs. "
+                    + "The default Python adapter requires a separate runtime. Skip it if unavailable.";
             case "tsne" -> "For R006 use cell-embed --method tsne --metric spearman --perplexity 10 "
                     + "--iterations 1000 with corrected expression. Confirm the 400-gene panel and distance convention. "
                     + "See tsne-spearman.md. For P003 use sklearn tsne on the six supplied features.";

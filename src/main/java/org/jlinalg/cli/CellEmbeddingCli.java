@@ -19,6 +19,7 @@ final class CellEmbeddingCli {
     private CellEmbeddingCli() { }
     static int run(String[] arguments, PrintStream output, PrintStream error) {
         if (Arrays.asList(arguments).contains("--help")) { output.println(help()); return 0; }
+        if (SnfCli.requested(arguments)) return SnfCli.run(arguments, output, error);
         if (UmapNative.requested(arguments)) return UmapNative.run(arguments, output, error);
         try {
             Map<String, String> o = options(arguments, Set.of("method", "matrix", "nodes", "graph", "python", "out", "metadata", "batch", "batch-columns", "neighbors", "components", "resolution", "min-dist", "seed", "timeout", "perplexity", "iterations", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm", "engine", "rscript", "r-library", "theta", "lambda", "sigma", "clusters", "early-stop", "objective", "resolution-sweep", "split-ratio", "metric", "top-mad", "gene-list", "exclude-genes", "gene-annotations"));
@@ -153,8 +154,12 @@ final class CellEmbeddingCli {
         Upstream methods below require --python PYTHON:
         UMAP (default Python adapter): [--neighbors 15 --components 2 --min-dist 0.1 --seed 1]
         Native UMAP requires no Python. Use cell-embed --method umap --engine java --out NEW
-          --matrix TSV (obs_id and finite feature columns) [--metric euclidean|cosine --neighbors 15
+          --matrix TSV [--metric euclidean|cosine|precomputed --neighbors 15
           --local-connectivity 1 --set-op-mix-ratio 1] or --nodes TSV --graph TSV_OR_MTX.
+          For euclidean (default) or cosine, supply obs_id or cell and finite feature columns.
+          For --metric precomputed, use obs_id or cell followed by observation IDs in row order.
+          Give square, symmetric, nonnegative finite distances with a zero diagonal, up to
+          16 million cells. Self counts as one neighbor. Remaining ties use input order.
           Nodes use obs_id or BBKNN cell,batch. Supply unique undirected source,target,weight edges
           or symmetric Matrix Market data. Results retain node order, with NA for isolates.
           [--components 2|3 --min-dist 0.1 --spread 1 --seed 1 --init spectral|random|supplied
@@ -187,5 +192,5 @@ final class CellEmbeddingCli {
         Other failures preserve diagnostics and return 2. A skipped attempt has no successful results.tsv.
         Exact graph construction is bounded to 200 million distance work units; UMAP <=100000 observations.
         These are exploratory representations, not population-level inference or automatic cell annotation.
-        """; }
+        """ + SnfCli.HELP; }
 }

@@ -44,6 +44,27 @@ class OmicsCatalogCliTest {
             assertTrue(observations.contains(term),term);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"20261215","20261220","20261221","20261223"})
+    void p195SeparatesFusionFromVisualization(String snapshot) throws IOException {
+        run(0,"--snapshot",snapshot,"--paper","P195");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("umap\tUMAP\tupstream-adapter-validated\t"));
+        assertTrue(tools.contains("--metric precomputed --matrix fused/distances.tsv"));
+        assertTrue(tools.contains("docs/literature/umap-native.md"));
+        boolean current = snapshot.equals("20261223");
+        assertEquals(current,tools.contains("snftool\tSNFtool\tnative-subset-validated\t"));
+        var additions = read("observations.tsv").lines().filter(row -> row.contains("\tP195\tsnftool\t")).toList();
+        assertEquals(current ? 1 : 0,additions.size());
+        if (!current) return;
+        assertTrue(tools.contains("/org/jlinalg/cli/SnfCli.java"));
+        assertTrue(tools.contains("cell-embed --method snf --views views.tsv --out fused"));
+        assertEquals(2,tools.lines().filter(row -> row.contains("docs/literature/snf.md")).count());
+        for (String term : List.of("Jaccard", "squared Euclidean", "K = 20", "T = 16",
+                "body paragraphs 15–17", "PMC11639096.1.xml"))
+            assertTrue(additions.get(0).contains(term),term);
+    }
+
     @Test void heldLabelsListOnlyMatchingPapers() throws IOException {
         String console = run(0,"--paper","P144","--id","maxquant");
         assertTrue(console.contains("skipped.tsv"));
@@ -1263,12 +1284,13 @@ class OmicsCatalogCliTest {
         assertEquals(!december23,ids.contains("P172"));
         assertEquals(december23,ids.contains("R053"));
         if (december23) {
-            assertEquals(Map.of("papers",250,"labels",1039,"paper_tool_pairs",3928,"observations",4338,
+            assertEquals(Map.of("papers",250,"labels",1040,"paper_tool_pairs",3929,"observations",4339,
                     "supplementary_citations",158,"different_versions",8,"skip_labels",22),totals);
             var prior = Path.of("docs","literature","catalog-20261221","implementation-status.tsv");
             var retained = new HashSet<String>();
             Files.readAllLines(prior).stream().skip(1).forEach(s -> retained.add(s.split("\t",2)[0]));
             assertTrue(retained.add("deepphewas"));
+            assertTrue(retained.add("snftool"));
             assertTrue(retained.add("zen"));
             var current = new HashSet<String>();
             read("tools.tsv").lines().skip(1).forEach(s -> current.add(s.split("\t",2)[0]));

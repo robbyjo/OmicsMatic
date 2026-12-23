@@ -47,24 +47,35 @@ final class UmapTables {
     }
 
     static Matrix matrix(Path file) throws IOException {
+        return matrix(file, false);
+    }
+
+    static Matrix matrix(Path file, boolean precomputed) throws IOException {
         try (BufferedReader in = FollowupSupport.textReader(file)) {
             String header = in.readLine();
             if (header == null) throw new IOException("Empty UMAP matrix");
             String[] names = header.split("\t", -1);
             if (names.length < 2 || !(names[0].equals("obs_id") || names[0].equals("cell")))
                 throw new IOException("Expected obs_id or cell followed by numeric feature columns");
+            int columns = names.length - 1;
+            if (precomputed && (long)columns * columns > 16_000_000L)
+                throw new IOException("Precomputed distances exceed 16 million cells. Supply --nodes and --graph");
             var seen = new HashSet<String>();
-            for (String name : names)
-                if (!seen.add(label(name))) throw new IOException("Duplicate matrix column " + name);
+            for (int j = precomputed ? 1 : 0; j < names.length; j++)
+                if (!seen.add(label(names[j]))) throw new IOException("Duplicate matrix column " + names[j]);
             seen.clear();
             var ids = new ArrayList<String>();
             var data = new ArrayList<double[]>();
             for (String line; (line = in.readLine()) != null;) {
                 String[] row = fields(line, names.length);
                 if (!seen.add(label(row[0]))) throw new IOException("Duplicate matrix ID " + row[0]);
+                if (precomputed && (ids.size() >= columns || !names[ids.size()+1].equals(row[0])))
+                    throw new IOException("Distance row IDs must match column IDs in order. Check row " + (ids.size()+1));
                 ids.add(row[0]);
                 data.add(values(row));
             }
+            if (precomputed && ids.size() != columns)
+                throw new IOException("Precomputed distances must be square. Supply a row for every column ID");
             if (ids.size() < 2) throw new IOException("UMAP needs at least two observations");
             return new Matrix(List.copyOf(ids), data.toArray(double[][]::new));
         }

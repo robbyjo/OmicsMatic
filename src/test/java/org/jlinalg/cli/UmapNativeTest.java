@@ -74,6 +74,88 @@ class UmapNativeTest {
         assertEquals(Files.readAllLines(first.resolve("graph.tsv")), Files.readAllLines(graph.resolve("graph.tsv")));
     }
 
+    @Test void precomputedAndFeatureRunsAgreeOnBandwidthsGraphAndLayout() throws IOException {
+        int[] x = {1,1,4,7,12,15,19,27};
+        var features = new StringBuilder("obs_id\tx\n");
+        var distances = new StringBuilder("obs_id\ta\tb\tc\td\te\tf\tg\th\n");
+        for (int i = 0; i < x.length; i++) {
+            char name = (char)('a' + i);
+            features.append(name).append('\t').append(x[i]).append('\n');
+            distances.append(name);
+            for (int value : x) distances.append('\t').append(Math.abs(x[i] - value));
+            distances.append('\n');
+        }
+        Path first = run(0, "features", "--matrix", file("features.tsv", features.toString()),
+                "--neighbors", "4", "--init", "random");
+        Path second = run(0, "distances", "--matrix", file("distances.tsv", distances.toString()),
+                "--neighbors", "4", "--init", "random", "--metric", "precomputed");
+        checkResults(second, 2, false);
+        for (String name : List.of("results.tsv", "nodes.tsv", "graph.tsv", "initial.tsv", "bandwidths.tsv"))
+            assertEquals(-1L, Files.mismatch(first.resolve(name), second.resolve(name)), name);
+        String manifest = Files.readString(second.resolve("manifest.yaml"));
+        assertTrue(manifest.contains("metric: precomputed"));
+        assertTrue(manifest.contains("distance_cells: 64"));
+    }
+
+    @Test void precomputedNeedsSquareInputAndMatchingOrderedAxes() throws IOException {
+        String header = "obs_id\ta\tb\tc\n";
+        String rows = "a\t0\t1\t2\nb\t1\t0\t3\nc\t2\t3\t0\n";
+        int i = 0;
+        for (String malformed : List.of("obs_id\tb\ta\tc\n" + rows, "obs_id\ta\tb\tb\n" + rows,
+                header + rows.replace("b\t", "a\t"), header + rows.replace("c\t", "other\t"),
+                header + rows.substring(0, rows.indexOf('c')), header + rows + "d\t1\t2\t3\n",
+                header + rows.replace("c\t2\t3", "c\t2"), header + rows.replace("a\t0", "a\t0.1"),
+                header + rows.replace("b\t1", "b\t9"), header + rows.replace("c\t2", "c\tNaN"),
+                header + rows.replace("\t1", "\t-1"))) {
+            String name = "invalid-distance-" + i++;
+            Path out = run(2, name, "--matrix", file(name + ".tsv", malformed), "--metric", "precomputed");
+            assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("FAIL2"));
+            assertFalse(Files.exists(out.resolve("graph.tsv")));
+        }
+    }
+
+    @Test void precomputedLimitIsCheckedBeforeReadingRows() throws IOException {
+        StringBuilder header = new StringBuilder("obs_id");
+        for (int i = 0; i <= 4000; i++) header.append('\t').append(i);
+        Path out = run(2, "too-big", "--matrix", file("too-big.tsv", header + "\n"),
+                "--metric", "precomputed");
+        assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("16 million cells"));
+    }
+
+    @Test void precomputedWorkCountsDistanceCellsRatherThanFeaturesPerPair() throws IOException {
+        // 740^2 distance values, but 202 million feature comparisons if treated as coordinates.
+        int n = 740;
+        Path path = directory.resolve("pairwise.tsv");
+        try (var writer = Files.newBufferedWriter(path)) {
+            writer.write("cell");
+            for (int j = 0; j < n; j++) writer.write("\t" + j);
+            writer.write("\n");
+            for (int i = 0; i < n; i++) {
+                var row = new StringBuilder().append(i);
+                for (int j = 0; j < n; j++) row.append('\t').append(Math.abs(i-j));
+                writer.write(row.append('\n').toString());
+            }
+        }
+        Path out = run(0, "pairwise", "--matrix", path.toString(), "--metric", "precomputed",
+                "--neighbors", "3", "--init", "random");
+        assertEquals(n+1, Files.readAllLines(out.resolve("results.tsv")).size());
+        assertTrue(Files.readString(out.resolve("manifest.yaml")).contains("distance_cells: 547600"));
+    }
+
+    @Test void precomputedIsAnExplicitJavaMatrixOptionOnly() throws IOException {
+        assertTrue(CellEmbeddingCli.help().contains("--metric precomputed"));
+        var messages = new ByteArrayOutputStream();
+        try (var stream = new PrintStream(messages)) {
+            assertEquals(2, CellEmbeddingCli.run(new String[]{"--method","umap","--metric","precomputed",
+                    "--matrix",file("features.tsv", MATRIX),"--out",directory.resolve("python").toString()},
+                    stream,stream));
+        }
+        assertTrue(messages.toString().contains("native UMAP"));
+        assertFalse(Files.exists(directory.resolve("python")));
+        run(2, "graph-distance", "--nodes", file("nodes.tsv", NODES), "--graph",
+                file("edges.tsv", EDGES + "a\tb\t1\n"), "--metric", "precomputed");
+    }
+
     @Test void cosineAndCustomCurveWithThreeComponents() throws IOException {
         String matrix = file("x.tsv", MATRIX);
         Path out = run(0, "cosine", "--matrix", matrix, "--neighbors", "4", "--metric", "cosine",

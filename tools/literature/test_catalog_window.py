@@ -124,8 +124,35 @@ class December23WindowTest(unittest.TestCase):
         kept = [s for s in prior if not s.startswith("P172\t")]
         self.assertEqual(4328, len(kept))
         self.assertEqual(kept, uses[:len(kept)])
-        self.assertEqual(["R053"] * 10, [row.split("\t")[0] for row in uses[len(kept):]])
-        self.assertEqual(1, sum("mmc1.pdf#page=4" in s and "supplement page 4" in s for s in uses[-10:]))
+        self.assertEqual(["R053"] * 10 + ["P195"], [row.split("\t")[0] for row in uses[len(kept):]])
+        self.assertEqual(1, sum("mmc1.pdf#page=4" in s and "supplement page 4" in s for s in uses[len(kept):len(kept) + 10]))
+
+    def test_p195_adds_one_native_label_and_keeps_the_umap_observation(self):
+        current = build(self.previous, self.review)
+        item, = self.review.pop("additional_uses")
+        self.assertEqual((item["paper_id"], item["tool_id"], item["version"]), ("P195", "snftool", ""))
+        self.assertEqual(item["source_sha256"], "f42adfaae63376a0e3e7dd8c67a92e4032fc806cb606803d4c5062dcff5715d9")
+        self.assertIn("body paragraphs 15–17", item["evidence_section"])
+        self.assertIn("document paragraphs 20–22", item["evidence_section"])
+        for term in ("squared Euclidean", "Jaccard", "K = 20", "sigma = 0.3", "T = 16", "concordanceNetworkNMI"):
+            self.assertIn(term, item["use"])
+        prior = build(self.previous, self.review)
+        for name in ("papers.tsv", "version-evidence.tsv", "../public-source-backlog-20261223.tsv"):
+            self.assertEqual(current[name], prior[name])
+        self.assertIn(b"P195\tumap\t", prior["tool-uses.tsv"])
+        for name, prefix in (("tool-uses.tsv", b"P195\tsnftool\tSNFtool\t\t"),
+                             ("implementation-status.tsv", b"snftool\tSNFtool\tnative-subset-validated\t1\t1\tpublished\t")):
+            self.assertTrue(current[name].startswith(prior[name]))
+            extra, = current[name][len(prior[name]):].splitlines()
+            self.assertTrue(extra.startswith(prefix))
+        self.assertTrue(extra.endswith(b"/org/jlinalg/cli/SnfCli.java"))
+
+    def test_reject_p195_source_mismatch_or_duplicate_observation(self):
+        item, = self.review["additional_uses"]
+        self.review["additional_uses"] = [dict(item, source_url=item["source_url"].replace("PMC11639096", "PMC12256824"))]
+        self.assertRaisesRegex(ValueError, "Source does not match P195", build, self.previous, self.review)
+        self.review["additional_uses"] = [item, dict(item, use=item["use"].upper())]
+        self.assertRaisesRegex(ValueError, "Duplicate additional use", build, self.previous, self.review)
 
     def test_unapproved_retirement(self):
         self.review["retired"].append("P072")

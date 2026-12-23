@@ -151,6 +151,40 @@ class UmapFuzzyTest {
         }
     }
 
+    @Test void precomputedDistancesProduceTheSameGraphAsTheOriginalFeatureVectors() {
+        double[][] distances = {{0,1,3,7}, {1,0,2,6}, {3,2,0,4}, {7,6,4,0}};
+        for (double mix : new double[]{0, .35, 1}) {
+            var expected = line(1.25, mix);
+            var actual = UmapFuzzy.build(distances, 3, "precomputed", 1.25, mix);
+            checkGraph(actual, 4);
+            assertArrayEquals(expected.offsets(), actual.offsets());
+            assertArrayEquals(expected.columns(), actual.columns());
+            assertArrayEquals(expected.weights(), actual.weights());
+            assertArrayEquals(expected.rhos(), actual.rhos());
+            assertArrayEquals(expected.sigmas(), actual.sigmas());
+        }
+    }
+
+    @Test void zeroDistancesKeepSelfReservedAndTiedObservationsInIndexOrder() {
+        double[][] distances = {{0,0,0,5}, {-0.0,0,0,5}, {0,0,-0.0,5}, {5,5,5,0}};
+        var graph = UmapFuzzy.build(distances, 2, "precomputed", 1, 1);
+        checkGraph(graph, 4);
+        assertArrayEquals(new int[]{0,3,4,5,6}, graph.offsets());
+        assertArrayEquals(new int[]{1,2,3,0,0,0}, graph.columns());
+        assertArrayEquals(new double[]{0,0,0,5}, graph.rhos());
+        assertEquals(Double.doubleToRawLongBits(-0.0), Double.doubleToRawLongBits(distances[1][0]));
+    }
+
+    @Test void validatePrecomputedPairsAtInputPrecisionEvenWhenTheyWouldBeDiscarded() {
+        for (double[][] bad : new double[][][]{
+                {{0}, {0}}, {{0,1}, null}, {{0,1}, {1}}, {{0,1}, {1,1e-80}},
+                {{0,-1}, {-1,0}}, {{0,Double.NaN}, {Double.NaN,0}},
+                {{0,Double.POSITIVE_INFINITY}, {Double.POSITIVE_INFINITY,0}},
+                {{0,Double.MAX_VALUE}, {Double.MAX_VALUE,0}},
+                {{0,1,2.000000001}, {1,0,1}, {2,1,0}}})
+            assertThrows(IllegalArgumentException.class, () -> UmapFuzzy.build(bad, 2, "precomputed", 1, 1));
+    }
+
     @Test void rejectsInvalidShapesValuesAndOptions() {
         double[][] data = {{0}, {1}};
         for (double[][] bad : new double[][][]{null, {}, {{1}}, {{}, {}}, {{1}, null}, {{1}, {1, 2}},
