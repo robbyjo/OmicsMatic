@@ -32,7 +32,7 @@ final class MetalPooling {
         if (logP == 0) return 0;
         return Math.copySign(positive(Normal.quantile(logP-LN2,0,1,false,true),"absolute Z"),sign);
     }
-    private static double log10P(double z) throws IOException {
+    static double log10P(double z) throws IOException {
         return z == 0 ? 0 : finite((LN2 + Normal.cumulative(Math.abs(z),0,1,false,true))/LN10,"log10 P");
     }
 
@@ -88,13 +88,29 @@ final class MetalPooling {
         private int count;
 
         Marker(Row row, int studies) {
-            id = row.id;
-            alleles = row.alleles;
-            complement = row.complement;
+            this(row.id, row.alleles, row.complement, studies);
+        }
+
+        Marker(String id, String alleles, boolean complement, int studies) {
+            this.id = id;
+            this.alleles = alleles;
+            this.complement = complement;
             direction = new char[studies];
             Arrays.fill(direction,'?');
         }
         void add(int study, Row row) throws IOException {
+            addEstimate(study, row);
+            n = positive(n + row.n, "DeclaredN sum");
+        }
+
+        // A contrast has a precision but no declared sample-size or frequency fields.
+        void addContrast(int study, double effect, double error) throws IOException {
+            double precision = positive(1 / (error * error), "contrast inverse variance");
+            addEstimate(study, new Row(id, alleles, complement, effect, precision,
+                    finite(effect / error, "contrast Z"), Double.NaN, Double.NaN));
+        }
+
+        private void addEstimate(int study, Row row) throws IOException {
             if (!row.id.equals(id)) throw new IOException("Marker case collision between " + row.id + " and " + id);
             if (!row.alleles.equals(alleles)) throw new IOException("Incompatible alleles for " + id);
             if (direction[study] != '?') throw new IOException("Duplicate marker in study " + (study+1) + ": " + id);
@@ -113,14 +129,15 @@ final class MetalPooling {
                 max = Math.max(max,row.frequency);
             }
             total = combined;
-            n = positive(n+row.n,"DeclaredN sum");
             count++;
         }
         double adjustedN() { return overlapWeight==0 ? n : effectiveN; }
         double adjustedWeight() { return overlapWeight==0 ? total : overlapWeight; }
         int cohorts() { return count; }
 
-        private double correctedQ() throws IOException {
+        double estimate() { return mean; }
+
+        double correctedQ() throws IOException {
             double displacement = mean * (1 - total / adjustedWeight());
             return finite(q + total*displacement*displacement,"corrected Q");
         }
@@ -144,7 +161,7 @@ final class MetalPooling {
         double pooledZ() throws IOException {
             return finite(overlapWeight==0 ? mean*Math.sqrt(total) : mean*total/Math.sqrt(overlapWeight),"pooled Z");
         }
-        private double se() throws IOException { return positive(1/Math.sqrt(total),"pooled standard error"); }
+        double se() throws IOException { return positive(1/Math.sqrt(total),"pooled standard error"); }
         private static double rounded(double x,int places) {
             return new BigDecimal(x).setScale(places,RoundingMode.HALF_EVEN).doubleValue();
         }

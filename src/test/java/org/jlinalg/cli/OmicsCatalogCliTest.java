@@ -44,6 +44,16 @@ class OmicsCatalogCliTest {
             assertTrue(observations.contains(term),term);
     }
 
+    @Test void p107UsesPairedCohortsBeforePooling() throws IOException {
+        run(0,"--paper","P107","--id","metal");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("metal-native --contrast p107 --estimates pairs.tsv"));
+        assertTrue(tools.contains("docs/literature/metal-contrast.md"));
+        assertTrue(tools.contains("e43+e44 and e33 within each cohort"));
+        assertEquals(2,read("observations.tsv").lines().count());
+        assertTrue(read("observations.tsv").contains("inverse-variance fixed effects"));
+    }
+
     @ParameterizedTest
     @ValueSource(strings={"20261215","20261220","20261221","20261223"})
     void p195SeparatesFusionFromVisualization(String snapshot) throws IOException {

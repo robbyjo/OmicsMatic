@@ -2,6 +2,8 @@
 
 `metal-native` combines independent or overlapping cohort summaries for one trait and hypothesis at a time. It accepts the same nine-column study files used in the [original METAL workflow](../vignettes/metal-captured-workflow.md). It needs only the OmicsMatic JAR. No original executable, Linux host or installation is required.
 
+[Calculate paired effect differences](metal-contrast.md) before pooling for P107. Compare the combined ε43+ε44 stratum with ε33 within each cohort. Keep the dosage regression, direct interaction model and marginal summaries separate.
+
 [Apply paper-specific selection rules](metal-eligibility.md) for six GWAS studies or audit published summary rows with `--qc-summary`. Read `eligibility.tsv` before using the selected results.
 
 **Check whether participants overlap.** Independent pooling is the default. For overlapping cohorts, use the [sample-size overlap options](#account-for-shared-participants) after checking study order, weights and marker coverage. Do not combine a study with a pooled table containing it as if they were independent. Repeated path checks cannot detect shared participants.
@@ -106,7 +108,7 @@ For STDERR, divide inverse-variance weights by the input inflation factors. For 
 
 ## Study evidence and limits
 
-The [30-paper cross-reference](metal-native-papers.tsv) identifies the reported use, operation to check and limitations for each study. The first-pass classification includes 18 inverse-variance and two sample-size analyses, plus separate frequency, genomic-control and overlap roles. Seven need the weighting scheme confirmed. Each label counts once in the main catalog. METAL retains its upstream adapter classification and also has this Java implementation.
+The [METAL cross-reference](metal-native-papers.tsv) identifies the reported use, operation to check and limitations for each study. Filter the catalog_20261223 column to current for the 29 papers in this edition. P076 was first published on 20 December 2023 and remains marked retired for the earlier edition. The current classification includes 18 inverse-variance and two sample-size analyses, plus separate frequency, genomic-control and overlap roles. Six current papers need the weighting scheme confirmed. Each label counts once in the main catalog. METAL retains its upstream adapter classification and also has this Java implementation.
 
 [Study P200](https://pmc.ncbi.nlm.nih.gov/articles/PMC13393102/) describes correction on both sides of the pooled analysis and a Q test. [P162](https://pmc.ncbi.nlm.nih.gov/articles/PMC13447099/) motivates I², [P140](https://pmc.ncbi.nlm.nih.gov/articles/PMC12695639/) uses sample-size weighting and [P212](https://pmc.ncbi.nlm.nih.gov/articles/PMC12614742/) uses pooled allele frequencies. The original cohorts and settings are required to reproduce those studies. Historical 2011 editions, raw genotypes and paper-specific preprocessing remain outside this Java comparison.
 

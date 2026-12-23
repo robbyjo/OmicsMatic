@@ -6,6 +6,8 @@
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
 
+[Calculate a GWAS effect difference within each cohort](metal-contrast.md) for P107, then combine the differences with inverse-variance weights. Check the effect allele and unmatched strata before interpreting the pooled result.
+
 [Compare sample networks and plot distances](snf.md) for P195. The public boundary scores support one layer. Fusion requires additional matched inputs.
 
 [Compare paired genotypes](bcftools-concordance.md) with BCFtools and HTSlib 1.9. Review shared records, the sample roster and SNP and indel discordance. Keep verbose reports private.
@@ -281,7 +283,7 @@ The remaining notes describe the previous catalog. Use `--snapshot 20261220` to 
 
 **UMAP in Java.** Use [the native engine](umap-native.md) for numeric matrices, precomputed distances and weighted graphs, including BBKNN output. The [earlier review](umap-native-papers.tsv) covers 47 uses in 46 papers. The current catalog includes 48 uses in 47 papers. The Python adapter remains the default. The catalog counts UMAP once.
 
-**Check cohort overlap before pooling.** The [Java METAL command](metal-native.md) supports fixed-effect and sample-size analyses, genomic control before and after pooling, frequency summaries and heterogeneity. For shared participants, review [sequential correction](metal-native.md#account-for-shared-participants) and check the frequency denominator before interpretation. See the [30-paper cross-reference](metal-native-papers.tsv) for the scope of each reported use and the guide for the G845 rounding difference.
+**Check cohort overlap before pooling.** The [Java METAL command](metal-native.md) supports fixed-effect and sample-size analyses, genomic control before and after pooling, frequency summaries and heterogeneity. For shared participants, review [sequential correction](metal-native.md#account-for-shared-participants) and check the frequency denominator before interpretation. See the [METAL cross-reference](metal-native-papers.tsv) for the 29 current papers and the retired P076 row. See the guide for the G845 rounding difference.
 
 **Check the six P127 differences.** [REMETA and SuSiE conditioning](remeta/README.md) covers two-stage ACAT and selection of conditioning variants from fitted credible sets. Java matched REMETA 0.9.0 on all 294 combinations of printed study components. Six recomputed totals differ from the published table by more than 0.0001 on the −log₁₀(P) scale. No significance call changed at P < 2.5 × 10⁻⁶.
 

@@ -394,6 +394,9 @@ def check_searches(command, source, stamp, data, root):
     queries = [
         ("all", [], lambda r: True),
         ("external", ["--catalog", str(source.resolve())], lambda r: True),
+        ("p107_metal", ["--paper", "P107", "--id", "metal"],
+         lambda r: r["paper_id"] == "P107" and r["tool_id"] == "metal"),
+        ("metal", ["--id", "metal"], lambda r: r["tool_id"] == "metal"),
         ("p195_snf", ["--paper", "P195", "--id", "snftool"],
          lambda r: r["paper_id"] == "P195" and r["tool_id"] == "snftool"),
         ("p247", ["--paper", "P247"], lambda r: r["paper_id"] == "P247"),

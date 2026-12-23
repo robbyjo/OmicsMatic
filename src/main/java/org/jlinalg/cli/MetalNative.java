@@ -13,6 +13,13 @@ import static org.jlinalg.cli.MetalPooling.*;
 public final class MetalNative {
     private MetalNative() {}
     private static final String HELP = """
+            metal-native --contrast p107 --estimates TSV --out NEW
+            metal-native --contrast difference --strata FIRST,SECOND --tests N --estimates TSV --out NEW
+              Estimate header COHORT MARKER ALLELE1 ALLELE2 STRAND STRATUM EFFECT STDERR (tabs).
+              Pair within cohort, subtract SECOND from FIRST, then pool by inverse variance.
+              P107 fixes e43+e44 minus e33 and P < 0.05/29. Check independence and effect alleles.
+              For supplied cohort differences use --differences TSV with no STRATUM column instead.
+              Inspect contrasts.tsv, cohorts.tsv and WARNINGS.md. See docs/literature/metal-contrast.md.
             metal-native --scheme stderr|samplesize --inputs FILE [FILE ...] --out NEW
               --gc off|auto|LAMBDA[,LAMBDA...]   Input GC, one value for all or one per study
               --post-gc off|auto|LAMBDA          Second pass on METAL-rounded results
@@ -49,6 +56,12 @@ public final class MetalNative {
             if (flags.isEmpty() || flags.contains("-h") || flags.contains("--help")) {
                 out.print(HELP);
                 return 0;
+            }
+            if (flags.contains("--contrast")) {
+                var opts = FollowupSupport.options(flags.toArray(String[]::new),
+                        Set.of("contrast","estimates","differences","out","strata","tests"));
+                return VariantScoreAnalysis.execute("metal-native","contrast",opts,out,err,
+                        (dir,meta,warnings) -> MetalContrast.execute(opts,dir,meta,warnings));
             }
             var inputs = new ArrayList<String>();
             var options = new ArrayList<String>();

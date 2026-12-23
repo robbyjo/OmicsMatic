@@ -6,6 +6,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 **Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, eight needing review and three excluded by the user. These affect 66 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
 
+[Calculate a GWAS effect difference within each cohort](../metal-contrast.md) for P107, then combine the differences with inverse-variance weights. Check the effect allele and unmatched strata before interpreting the pooled result.
+
 [Compare sample networks and plot distances](../snf.md) for P195. The public boundary scores support one layer. Fusion requires additional matched inputs.
 
 [Compare paired genotypes](../bcftools-concordance.md) with BCFtools and HTSlib 1.9. Review shared records, the sample roster and SNP and indel discordance. Keep verbose reports private.

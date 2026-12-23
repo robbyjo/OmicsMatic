@@ -1,0 +1,347 @@
+{
+  "paper": "P107",
+  "doi": "10.1038/s41588-026-02713-9",
+  "sources": {
+    "P107.xml": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649558.1/PMC13649558.1.xml",
+      "sha256": "3fce222355b45db856e7ebd5e604983d46ad4edbd1a923a3da3853172f10a73f",
+      "bytes": 299781
+    },
+    "2_APOE_STRATA_ANALYSIS": {
+      "url": "https://raw.githubusercontent.com/JesperQT/APOEstratGWAS/1f733e5efbe8a31fa6b86e085c24989fe839775f/2_APOE_STRATA_ANALYSIS",
+      "sha256": "dcd33a0e7a8fcfc04f6421539fc1f7c7fc5b5bdf51079a83026864b67a822517",
+      "bytes": 1977
+    },
+    "41588_2026_2713_MOESM1_ESM.pdf": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649558.1/41588_2026_2713_MOESM1_ESM.pdf",
+      "sha256": "7f5086b82c8cb3562c88ddb192b4336a59cc010fdabadbefc7bd790be8bc88a7",
+      "bytes": 7610630
+    },
+    "41588_2026_2713_MOESM4_ESM.xlsx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649558.1/41588_2026_2713_MOESM4_ESM.xlsx",
+      "sha256": "7d398726e5627538ce89f4165de166114b6fda7073c10d294a5a3313fb32a1d3",
+      "bytes": 508197
+    }
+  },
+  "study_data": "49 digitized differences in seven plotted panels. No original individual measurements or combined-carrier cohort inputs.",
+  "verifier_sha256": "8ed158d84c3e0a573b49cd807a26ca3a7bb07b1992518d8f246be7cbed822c00",
+  "reference_verifier_sha256": "a929489b95a645b8fbb0719b7f8f6d1a0a512e13ef7896ce02b200e8cd899b94",
+  "raster_script_sha256": "c1e890bff0c2c539ee5d4a996ea8f02259d4a5a1bb42c0a2a1a45ee31f8d0600",
+  "sensitivity_input_sha256": "ea62a8adf3600d3a2e0a1be564f04f2654f311a1c00a6bdbbc58c7ba7018cac6",
+  "metal_source": "https://codeload.github.com/statgen/METAL/tar.gz/e2253cc3901df8403a331bd725d4d9fe1edfb19f",
+  "metal_sha256": "59d9f41b0204b3d5e64e4737e78b68f7c466bc66bbb65f541cd7eeb47e52e179",
+  "comparison": "Java and independent R, original METAL 2020-05-05 on the same R-prepared contrasts. Inputs matched by digest and directions by cohort ID. Original run was private on Linux.",
+  "validation": {
+    "planned_tests": 29,
+    "main_rows": 28,
+    "mixed_model_extra": "rs3740688",
+    "threshold": 0.001724137931034483,
+    "cases": {
+      "paired": {
+        "contributing": 6,
+        "unpaired": 2,
+        "input_rows": 14,
+        "markers": 3,
+        "r_maximum_errors": {
+          "Effect": 1.1102230246251565e-16,
+          "HetChiSq": 2.220446049250313e-16,
+          "HetDf": 0.0,
+          "HetISq": 4.973799150320701e-14,
+          "StdErr": 5.551115123125783e-17,
+          "Zscore": 3.552713678800501e-15,
+          "log10HetP": 1.1102230246251565e-16,
+          "log10P": 6.217248937900877e-15
+        },
+        "metal_output_sha256": "aecaeebf81dfaf00bc5bbd7e1eb3efe509ac6dd160a2091a38582f7d383b33c6"
+      },
+      "sensitivity": {
+        "contributing": 13,
+        "unpaired": 3,
+        "input_rows": 29,
+        "markers": 2,
+        "r_maximum_errors": {
+          "Effect": 4.440892098500626e-16,
+          "HetChiSq": 3.552713678800501e-15,
+          "HetDf": 0.0,
+          "HetISq": 0.0,
+          "StdErr": 4.85722573273506e-17,
+          "Zscore": 2.220446049250313e-15,
+          "log10HetP": 2.914335439641036e-16,
+          "log10P": 2.220446049250313e-16
+        },
+        "metal_output_sha256": "90eb53d51e6159922804a6bc0553e958b29902a0bf828e74383f858ea776e5ec"
+      },
+      "visible": {
+        "contributing": 49,
+        "unpaired": 0,
+        "input_rows": 49,
+        "markers": 7,
+        "r_maximum_errors": {
+          "Effect": 4.996003610813204e-16,
+          "HetChiSq": 3.552713678800501e-15,
+          "HetDf": 0.0,
+          "HetISq": 3.552713678800501e-14,
+          "StdErr": 3.8163916471489756e-17,
+          "Zscore": 5.773159728050814e-15,
+          "log10HetP": 3.3306690738754696e-16,
+          "log10P": 6.217248937900877e-15
+        },
+        "metal_output_sha256": "defbce3c1dbf604df90419f32f27c548353d55dbfbecaaa01b41629960ddc647"
+      },
+      "omit-bonn": {
+        "contributing": 48,
+        "unpaired": 0,
+        "input_rows": 48,
+        "markers": 7,
+        "r_maximum_errors": {
+          "Effect": 4.996003610813204e-16,
+          "HetChiSq": 3.552713678800501e-15,
+          "HetDf": 0.0,
+          "HetISq": 3.552713678800501e-14,
+          "StdErr": 3.8163916471489756e-17,
+          "Zscore": 5.773159728050814e-15,
+          "log10HetP": 3.3306690738754696e-16,
+          "log10P": 6.217248937900877e-15
+        },
+        "metal_output_sha256": "b4a59b52b4ef06a87622962cee60dc202e6ebc692342bd6903fb623a4604d3a2"
+      },
+      "interior": {
+        "contributing": 39,
+        "unpaired": 0,
+        "input_rows": 39,
+        "markers": 7,
+        "r_maximum_errors": {
+          "Effect": 3.3306690738754696e-16,
+          "HetChiSq": 4.440892098500626e-15,
+          "HetDf": 0.0,
+          "HetISq": 0.0,
+          "StdErr": 4.5102810375396984e-17,
+          "Zscore": 4.884981308350689e-15,
+          "log10HetP": 4.996003610813204e-16,
+          "log10P": 4.440892098500626e-15
+        },
+        "metal_output_sha256": "4713e6d33fa3a64ba8144b904692adc9787ef89223fd65083330be80ce7ac75c"
+      }
+    },
+    "metal_rows": 26,
+    "study": {
+      "rs12726330": {
+        "reported": {
+          "coord": "chr1:155135691:g:a",
+          "locus": "SLC50A1",
+          "delta": -0.19,
+          "se": 0.051,
+          "p": 0.00016
+        },
+        "diamond": -0.19255319148936195,
+        "pixels_per_unit": 188.0,
+        "visible": {
+          "delta": -0.1932840298054425,
+          "p": 0.00016104447902360182,
+          "distance_pixels": -0.13739760342314045,
+          "agrees": true
+        },
+        "omit-bonn": {
+          "delta": -0.1932840298054425,
+          "p": 0.00016104447902360182,
+          "distance_pixels": -0.13739760342314045,
+          "agrees": true
+        },
+        "interior": {
+          "delta": -0.19557067752642934,
+          "p": 0.00014391773873045427,
+          "distance_pixels": -0.5672873749686694,
+          "agrees": true
+        }
+      },
+      "rs7805419": {
+        "reported": {
+          "coord": "chr7:12242825:t:c",
+          "locus": "TMEM106B",
+          "delta": 0.065,
+          "se": 0.018,
+          "p": 0.00031
+        },
+        "diamond": 0.0649895178197065,
+        "pixels_per_unit": 954.0,
+        "visible": {
+          "delta": 0.06512274298066355,
+          "p": 0.00030688284301755487,
+          "distance_pixels": 0.12709680355302946,
+          "agrees": true
+        },
+        "omit-bonn": {
+          "delta": 0.06512274298066355,
+          "p": 0.00030688284301755487,
+          "distance_pixels": 0.12709680355302946,
+          "agrees": true
+        },
+        "interior": {
+          "delta": 0.05624205383387374,
+          "p": 0.002399026218307446,
+          "distance_pixels": -8.345080642484445,
+          "agrees": false
+        }
+      },
+      "rs187023552": {
+        "reported": {
+          "coord": "chr14:33428905:g:c",
+          "locus": "NPAS3",
+          "delta": -0.37,
+          "se": 0.091,
+          "p": 4.2e-05
+        },
+        "diamond": -0.37209876543209885,
+        "pixels_per_unit": 405.0,
+        "visible": {
+          "delta": -0.3723033384059632,
+          "p": 4.535601633374743e-05,
+          "distance_pixels": -0.08285205441505628,
+          "agrees": true
+        },
+        "omit-bonn": {
+          "delta": -0.3723033384059632,
+          "p": 4.535601633374743e-05,
+          "distance_pixels": -0.08285205441505628,
+          "agrees": true
+        },
+        "interior": {
+          "delta": -0.34246913580246924,
+          "p": 0.0002633111826799251,
+          "distance_pixels": 11.999999999999995,
+          "agrees": true
+        }
+      },
+      "rs6733839": {
+        "reported": {
+          "coord": "chr2:127135234:c:t",
+          "locus": "BIN1",
+          "delta": 0.064,
+          "se": 0.018,
+          "p": 0.00037
+        },
+        "diamond": 0.06384928716904281,
+        "pixels_per_unit": 982.0,
+        "visible": {
+          "delta": 0.06389628093989981,
+          "p": 0.00035590927510815453,
+          "distance_pixels": 0.046147882981572436,
+          "agrees": true
+        },
+        "omit-bonn": {
+          "delta": 0.06389628093989981,
+          "p": 0.00035590927510815453,
+          "distance_pixels": 0.046147882981572436,
+          "agrees": true
+        },
+        "interior": {
+          "delta": 0.06369125215195466,
+          "p": 0.0004282665795523903,
+          "distance_pixels": -0.15519038678056443,
+          "agrees": true
+        }
+      },
+      "rs17208902": {
+        "reported": {
+          "coord": "chr6:32411770:c:t",
+          "locus": "HLA-DRA-1",
+          "delta": 0.078,
+          "se": 0.02,
+          "p": 0.00011
+        },
+        "diamond": 0.07807133421400267,
+        "pixels_per_unit": 757.0,
+        "visible": {
+          "delta": 0.07769196721271561,
+          "p": 0.00011064859931980723,
+          "distance_pixels": -0.28718081997430384,
+          "agrees": true
+        },
+        "omit-bonn": {
+          "delta": 0.07769196721271561,
+          "p": 0.00011064859931980723,
+          "distance_pixels": -0.28718081997430384,
+          "agrees": true
+        },
+        "interior": {
+          "delta": 0.08099456034466669,
+          "p": 8.351648201038994e-05,
+          "distance_pixels": 2.212882180912665,
+          "agrees": true
+        }
+      },
+      "rs867230": {
+        "reported": {
+          "coord": "chr8:27610986:c:a",
+          "locus": "CLU",
+          "delta": 0.06,
+          "se": 0.018,
+          "p": 0.0008
+        },
+        "diamond": 0.059726295210166196,
+        "pixels_per_unit": 1023.0000000000001,
+        "visible": {
+          "delta": 0.05496800344990216,
+          "p": 0.002005183454879513,
+          "distance_pixels": -4.86773247075011,
+          "agrees": false
+        },
+        "omit-bonn": {
+          "delta": 0.055753098900845434,
+          "p": 0.0018111753775969276,
+          "distance_pixels": -4.06457982443514,
+          "agrees": false
+        },
+        "interior": {
+          "delta": 0.055753098900845434,
+          "p": 0.0018111753775969276,
+          "distance_pixels": -4.06457982443514,
+          "agrees": false
+        }
+      },
+      "rs10131116": {
+        "reported": {
+          "coord": "chr14:53394351:t:c",
+          "locus": "DDHD1",
+          "delta": -0.1,
+          "se": 0.018,
+          "p": 1.1e-08
+        },
+        "diamond": -0.10290620871862613,
+        "pixels_per_unit": 757.0,
+        "visible": {
+          "delta": -0.10231916231235934,
+          "p": 1.1869100189800536e-08,
+          "distance_pixels": 0.4443941295439614,
+          "agrees": true
+        },
+        "omit-bonn": {
+          "delta": -0.10231916231235934,
+          "p": 1.1869100189800536e-08,
+          "distance_pixels": 0.4443941295439614,
+          "agrees": true
+        },
+        "interior": {
+          "delta": -0.09942051891478874,
+          "p": 3.481393995943555e-08,
+          "distance_pixels": 2.6386671815049008,
+          "agrees": true
+        }
+      }
+    },
+    "explicit_arrows": [
+      [
+        "rs12726330",
+        "Bonn",
+        "left"
+      ],
+      [
+        "rs12726330",
+        "GERAD",
+        "right"
+      ]
+    ],
+    "double_boundary": "rs867230 Bonn",
+    "caution": "The visible and omit-Bonn approximations both disagree with the printed CLU significance decision. Dropping all boundary or arrow rows also changes the TMEM106B decision. These checks cannot verify author-level estimates from original cohorts."
+  }
+}
