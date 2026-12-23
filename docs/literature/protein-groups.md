@@ -1,6 +1,8 @@
 # Protein-group measurement tables
 
 `protein-groups` processes previously quantified protein groups in Java.
+[Read P230 directly from mmc2.xlsx](ibaq-sensitivity.md) using `protein-groups p230`. For independent tables use `protein-groups ibaq --reference GROUP` to compare pooled and Welch tests before and after MinDet.
+
 The `ibaq` mode follows the measurement preparation in [P230, HDAC3](https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/).
 The `tmt` mode follows the reported inclusion rules in [P144, mitochondrial
 ribosomal RNA](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597822/).

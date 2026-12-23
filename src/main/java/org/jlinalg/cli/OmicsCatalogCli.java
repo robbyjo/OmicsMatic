@@ -570,10 +570,14 @@ final class OmicsCatalogCli {
                     + "Check the adjustment sets, complete pairs and ranking choices in docs/literature/openmx.md.";
             case "smtpred" -> "Use smtpred ldsc or extract for R048 parameters, then smtpred scores for individual predictions. "
                     + "Confirm h2 grouping, pair estimates, target order and sample IDs in docs/literature/smtpred.md.";
+            case "perseus" -> "For P230 use protein-groups p230 on the original mmc2.xlsx. "
+                    + "Review pooled and Welch decisions with and without MinDet in contrasts.tsv. "
+                    + "See docs/literature/ibaq-sensitivity.md. For other designs see perseus --help.";
             case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. "
                     + "For separate P144 binomial comparisons of published counts see binomial-enrichment.md. "
                     + "For existing proteinGroups.txt use protein-groups fdr to inspect score thresholds and reported ratios within ties. Check for omitted groups before using selected.tsv. "
                     + "Use protein-groups audit --format p014 for published Table 15 measurements or --format tsv for matching exports. Preserve zero intensities and check reported totals. "
+                    + "For the deposited P230 workbook use protein-groups p230. See docs/literature/ibaq-sensitivity.md. "
                     + "For P230 use reporter-quant ibaq-counts with the matching FASTA or supply observable_peptides to reporter-quant ibaq. Check the enzyme and length settings. "
                     + "For independent label-free measurements use maxlfq evidence with existing unique-group "
                     + "exports or maxlfq quantify with a linear intensity table. See maxlfq.md. "

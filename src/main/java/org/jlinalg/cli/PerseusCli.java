@@ -208,6 +208,10 @@ final class PerseusCli {
     }
     private static Object numeric(double value) { return Double.isNaN(value)?"NA":value; }
 
+    static boolean ibaqPass(PerseusStatistics.Test t) {
+        return t.p()<0.05 && Math.abs(t.difference())>=Math.log(1.5)/Math.log(2);
+    }
+
     private static void contrasts(Path dir,Map<String,String> opts,Design d,List<String> ids,double[][] rows,
                                   Map<String,Object> m,List<String> warnings) throws IOException {
         String ref=FollowupSupport.required(opts,"reference");
@@ -228,7 +232,7 @@ final class PerseusCli {
                     if (g==index) continue;
                     var t=PerseusStatistics.two(rows[i],d.columns[g],d.columns[index],variance.equals("welch"),0);
                     if (t.se()==0) zero++;
-                    boolean selected=t.p()<0.05 && Math.abs(t.difference())>=Math.log(1.5)/Math.log(2);
+                    boolean selected=ibaqPass(t);
                     if (selected) pass++;
                     writer.printRecord(ids.get(i),d.groups[g],ref,t.difference(),t.se(),t.df(),t.statistic(),t.p(),selected);
                 }

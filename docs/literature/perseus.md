@@ -40,6 +40,8 @@ Every mode writes `results.tsv`, `excluded.tsv`, input digests and settings in `
 
 ### P230 · Two-sample comparisons
 
+[Read P230 directly from mmc2.xlsx](ibaq-sensitivity.md) using `protein-groups p230`. For independent tables use `protein-groups ibaq --reference GROUP` to compare pooled and Welch tests before and after MinDet.
+
 [The AJHG study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/#sec2.13) reports Perseus 2.0.11. Use [protein-groups ibaq](protein-groups.md) to log2 transform, filter for at least two-thirds observed in each condition and apply MinDet first. Its output starts with `protein_id`. Use the same design again.
 
 ```sh

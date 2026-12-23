@@ -6,6 +6,8 @@
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
 
+[Compare HDAC3 protein measurements](ibaq-sensitivity.md) with pooled and Welch tests. Check which decisions depend on missing-value imputation. The licensed MaxQuant search remains skipped.
+
 [Convert UK Biobank array VCFs to GRCh38](array-liftover.md) with the historical CrossMap 0.2.7 rules. Review changed reference alleles, strand and rejected markers before calculating concordance.
 
 [Check all four LIANA+ objective terms](causal-fit.md) in R046. Rerun older fits for the per-seed checks in `objective-checks.tsv`. Supply your own eligible Gurobi license or explicitly choose the independent SciPy analysis.

@@ -27,9 +27,15 @@ final class ProteinGroupsCli {
               SKIP3. Restore missing input. FAIL2. Check headers, values or workbook version.
               See docs/literature/protein-groups-audit.md.
 
+            protein-groups p230 --input mmc2.xlsx --out NEW
+              Read the original P230 Table S4 (worksheet Table S3). Compare four groups with WT.
+              The licensed MaxQuant search is skipped. See docs/literature/ibaq-sensitivity.md.
+
             protein-groups ibaq|tmt --input TABLE.tsv --design DESIGN.tsv [--id-column "Protein IDs"] --out NEW
               Design columns sample and group. Each sample names an exact input intensity column.
               ibaq   log2 positive values, >=2/3 observed in each group, per-sample MinDet q=0.01.
+                     Add --reference GROUP to compare pooled and Welch tests with and without fills.
+                     Review contrasts.tsv and WARNINGS.md for decision changes and nominal P values.
               tmt    corrected intensities only. Filter identification flags and unique peptides,
                      then require all replicates in at least one group. No transformation or imputation.
               Both treat zero, blank and NA as missing. Review excluded.tsv and any WARNINGS.md.
@@ -38,7 +44,7 @@ final class ProteinGroupsCli {
 
     private static final List<String> FLAGS = List.of("Reverse","Potential contaminant","Only identified by site");
     private static final String UNIQUE = "Unique peptides";
-    private record Protein(String id, double[] values) {}
+    record Protein(String id, double[] values) {}
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length==0 || List.of(args).contains("--help")) { out.print(HELP); return 0; }
@@ -56,12 +62,22 @@ final class ProteinGroupsCli {
                 return VariantScoreAnalysis.execute("protein-groups",mode,opts,out,err,
                         (dir,m,w) -> ProteinGroupsAudit.run(input(opts,"input"),dir,opts,m,w));
             }
-            if (!Set.of("ibaq","tmt").contains(mode)) throw new IllegalArgumentException("Choose audit, fdr, ibaq or tmt");
-            var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),
-                    Set.of("input","design","id-column","out"));
+            var flags = switch (mode) {
+                case "p230" -> Set.of("input","out");
+                case "ibaq" -> Set.of("input","design","id-column","out","reference");
+                case "tmt" -> Set.of("input","design","id-column","out");
+                default -> throw new IllegalArgumentException("Choose audit, fdr, ibaq, p230 or tmt");
+            };
+            var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),flags);
             return VariantScoreAnalysis.execute("protein-groups",mode,opts,out,err,(dest,m,w) -> {
-                boolean ibaq = mode.equals("ibaq");
-                Pin data = input(opts,"input"), design = input(opts,"design");
+                boolean p230 = mode.equals("p230"), ibaq = mode.equals("ibaq") || p230;
+                String reference = p230 ? "WT" : opts.get("reference");
+                Pin data = input(opts,"input"), design;
+                if (p230) {
+                    IbaqSensitivity.extract(data,dest,m,w);
+                    data = Pin.read(dest.resolve("p230.tsv"));
+                    design = Pin.read(dest.resolve("design.tsv"));
+                } else design = input(opts,"design");
                 String id = opts.getOrDefault("id-column","Protein IDs");
                 m.put("input_sha256",data.sha256());
                 m.put("design_sha256",design.sha256());
@@ -116,6 +132,10 @@ final class ProteinGroupsCli {
                 }
                 if (ids.isEmpty()) throw new IOException("No protein measurements");
                 if (kept.isEmpty()) w.add("NO PROTEINS RETAINED. Inspect excluded.tsv, study groups and measurement scale.");
+                // Capture the original observation mask before MinDet updates the matrix in place.
+                var observed = new ArrayList<BitSet>();
+                if (reference!=null)
+                    for (Protein protein : kept) observed.add(IbaqSensitivity.observed(protein.values));
                 long imputed=0;
                 if (ibaq) {
                     try (var replacements = output(dest,"imputed.tsv","protein_id","sample","log2_value");
@@ -129,6 +149,8 @@ final class ProteinGroupsCli {
                                 if (!Double.isNaN(value)) column[count++]=value;
                             }
                             if (count==0) {
+                                if (reference!=null && !kept.isEmpty())
+                                    throw new IOException("Cannot compute MinDet for "+sample+". Check the design and eligible intensities");
                                 thresholds.printRecord(sample,0,"NA");
                                 if (!kept.isEmpty()) w.add("No observed values for "+sample+
                                         ". MinDet left NA. Check sample assignment before downstream analysis.");
@@ -170,6 +192,7 @@ final class ProteinGroupsCli {
                 m.put("retained",kept.size());
                 m.put("excluded",ids.size()-kept.size());
                 m.put("imputed",imputed);
+                if (reference!=null) IbaqSensitivity.compare(dest,reference,groups,kept,observed,m,w);
                 data.check();
                 design.check();
             });
