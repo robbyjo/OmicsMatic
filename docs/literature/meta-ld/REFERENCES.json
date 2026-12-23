@@ -1,0 +1,56 @@
+{
+  "uri": "gs://fhs-data/joehanes/omicsmatic/references/meta-ld/P200/305d83c3ce6a792211e8/P200-public-inputs.zip",
+  "generation": "1798015896601348",
+  "bytes": 2373971,
+  "sha256": "305d83c3ce6a792211e89a9b30eb80f4a74274621edd10b4c23ca75b0ab1fc60",
+  "md5Hash": "NUTM9gqgXKHiBhgmPrK8jQ==",
+  "crc32c": "KCFelA==",
+  "verified_full_readback_sha256": "305d83c3ce6a792211e89a9b30eb80f4a74274621edd10b4c23ca75b0ab1fc60",
+  "description": "Reduced public GCST90809428 summary and matched NYGC public EUR, EAS and AMR reference subset. No user cohorts or private runtimes. The archive contains the input tables, local numeric sample labels, BED set, sample selection and indexed data range checksums.",
+  "source_files": {
+    "regions.tsv": "ae4ae5f5754dbc5c7781b1dc51228fa9163be781a1f23182403d473b323b457d",
+    "groups.tsv": "6e7f85236dcd280193ce26b67773aee08e5a55ad99877e6a3d4dd8675ef8b499",
+    "unmatched.tsv": "6feecd276864347f41e5c57c126c1ad91864e28afe812fd39b665c32d1126f85",
+    "summary.tsv": "eb400f234e7128ccb3ffe8b8c53fd57aa52b94d1c0f5e1819de9230ceb301953",
+    "panel.bed": "29bd92d38c70eb1b9793038c13a6cef07f3547b1da8d11e6e5a8c73e8b1d954a",
+    "panel.bim": "06080ac1883e2851c16e4c7db95fc39ed796282b4f07e28490325e9fad192648",
+    "panel.fam": "99295d5e7e9a7d885c5fd82d373f512a4fb41b6ec74a29d26697943a01965f8e",
+    "selected.tsv": "0b589f5a1ee5ca2adc5a3c5a8732fd0e54346abf82c9dc974101343c9655ddc5",
+    "weights.tsv": "92a208eb684c0b24f2758aaf977e33535b07d0e25354d8e9b1014b419aeff4c5"
+  },
+  "sources_sha256": "00c1a16502a4946badf8676fcbbc2dc64980bb237b4e52c041816c685e97e84e",
+  "study_download": {
+    "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90809001-GCST90810000/GCST90809428/GCST90809428.tsv.gz",
+    "bytes": 543999930,
+    "sha256": "e8e9f71f4ef732b5047839782873b88c347703786747fcd99a8456e44adc5120",
+    "total": 13423260,
+    "selected": 18759
+  },
+  "population": {
+    "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/20130606_g1k_3202_samples_ped_population.txt",
+    "sha256": "4e164b717433fc9bfc16e29b20e5b4659b4216185b3275322d421fe3d323c132"
+  },
+  "chromosomes": [
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr6.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "index_sha256": "d6959b676342df598443b7890e9d98f3ed6a0bd5fc18c2738d5dd73cc664314b",
+      "byte_ranges": 15
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr8.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "index_sha256": "7a1754bf008d94960c14481f6aac202eac37302f2e2847dc1994153131f5d0b9",
+      "byte_ranges": 20
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr10.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "index_sha256": "e59464f9bcf7780f10e515c07094cdaf0f2a5f7af2f92f66238833f7dbe00b2e",
+      "byte_ranges": 13
+    }
+  ],
+  "restore": [
+    "gcloud storage cp \"gs://fhs-data/joehanes/omicsmatic/references/meta-ld/P200/305d83c3ce6a792211e8/P200-public-inputs.zip#1798015896601348\" P200-public-inputs.zip",
+    "Check SHA-256 305d83c3ce6a792211e89a9b30eb80f4a74274621edd10b4c23ca75b0ab1fc60 before extraction.",
+    "python -m zipfile -e P200-public-inputs.zip data",
+    "Verify the source and file digests with tools/literature/meta_ld/verify.py."
+  ]
+}

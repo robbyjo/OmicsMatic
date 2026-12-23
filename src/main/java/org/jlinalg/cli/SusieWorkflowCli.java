@@ -16,6 +16,9 @@ public final class SusieWorkflowCli {
     public static void main(String[] args){int code=run(args,System.out,System.err);if(code!=0)System.exit(code);}
     static int run(String[] args,PrintStream out,PrintStream err) {
         try {
+            if(args.length>0&&args[0].equals("meta-ld"))
+                return SusieMetaLd.run(Arrays.copyOfRange(args,1,args.length),out,err);
+            if(args.length==1&&args[0].equals("--help"))out.print(SusieMetaLd.HELP);
             if(args.length>0&&args[0].equals("resolution"))
                 return SusieResolution.run(Arrays.copyOfRange(args,1,args.length),out,err);
             if(args.length==1&&args[0].equals("--help"))out.print(SusieResolution.HELP);

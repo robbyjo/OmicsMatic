@@ -1,0 +1,402 @@
+{
+  "scope": "P200 sensitivity analysis using European and East Asian reference samples. Independent LD check and original R diagnostic and fits. Exact study weight and participant lists remain unresolved.",
+  "runtime": "R 4.6.1 / susieR 0.14.2",
+  "executable_sha256": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+  "verifier_sha256": "1970d9be636d7f328a090412c834c77f5558f416188fe42dc189e49dd154c5f2",
+  "helper_sha256": "ac17d925c432e1637fad265530745d7bd33598aa68a5a7d3c2593abae1d56331",
+  "reference_script_sha256": "30ec04fff79330f41f506c33db7b3032fab828ca86baf5a4e34e2c40bca4a1e8",
+  "r_script_sha256": "2c79b37cc3529e3cf15530f596ef12047cd8650329321d7674232face8e5b9f0",
+  "tabix_helper_sha256": "994b6fbd2dea67095326d0424d16555c395c447f365b909b46dba2da74f72f21",
+  "gwas_helper_sha256": "85453de3761e9146ac6b971025c88aa2c460ee1ee72848b08e519f5159f43bf1",
+  "public_inputs_sha256": "305d83c3ce6a792211e89a9b30eb80f4a74274621edd10b4c23ca75b0ab1fc60",
+  "catalog_article": {
+    "paper_id": "P200",
+    "doi": "10.1016/j.ajhg.2026.05.011",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13393102.1/PMC13393102.1.xml",
+    "sha256": "40d98589f46ace1a254b3190e5fff5c333127e3d49d753289be0c5cbc1ca9299"
+  },
+  "final_article": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13393102.2/PMC13393102.2.xml",
+    "sha256": "a4302e5a85f213028cbe3cd664b4f97a3ceb06651c43def1e1815c4d3ea764d9"
+  },
+  "supplemental_tables": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13393102.2/mmc2.xlsx",
+    "sha256": "f2b5c2c595e0797a900c7d15a7b7f4b4f3206a3d74eff6437bde30db21225da1"
+  },
+  "power_supplement": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13393102.2/mmc1.pdf",
+    "sha256": "04d1f61d9134d0519926420be072ef78e56066b64569efad4794faae4eb0277d"
+  },
+  "notes": [
+    "The two-group weights do not allocate 365 remaining cases. RSS n=35713 uses all cases and controls as a sensitivity assumption.",
+    "77 of 81 S7 Z scores have opposite signs to the deposited ratios. Do not infer a correction. The per-marker reports preserve both values.",
+    "Only one of six diagnostic values meets the reported s threshold. Check the panel, sample counts and original model inputs. No biological replication claim."
+  ],
+  "results": {
+    "reference_sha256": "305d83c3ce6a792211e89a9b30eb80f4a74274621edd10b4c23ca75b0ab1fc60",
+    "numpy": "2.4.3",
+    "summary_rows": 18759,
+    "shared_union": 4668,
+    "reference_people": 1708,
+    "weights": [
+      {
+        "group": "EUR",
+        "samples": "633",
+        "effective_n": "29076.250493784424",
+        "weight": "0.8490825052872107"
+      },
+      {
+        "group": "EAS",
+        "samples": "585",
+        "effective_n": "5168.06653398084",
+        "weight": "0.15091749471278915"
+      }
+    ],
+    "rss_n": 35713,
+    "windows": [
+      {
+        "chromosome": 6,
+        "center_bp": 133184618,
+        "in_window": 5155,
+        "not_shared": 3820,
+        "excluded": 1,
+        "kept": 1334,
+        "a1_reversed": 0,
+        "cells": 1779556,
+        "max_abs_error": 4.218847493575595e-15,
+        "matrix_sha256": "553c8fa92829fde3c286cb6c39614f2b9d671680df7beffbf7ec06f92e8cdad9",
+        "z_sha256": "cdcac8da0537baa07d33f200f2c706acb45470c7ff04f72779047db767edbd21",
+        "selection_sha256": "bf5a63a77b19c63835107651f2980a2e687b5140319ce35d0d6e00fa3a2c97db",
+        "rank": 725,
+        "s": 0.004374705936632693,
+        "susieR_s": 0.00437470593718394,
+        "reference": "0.14.2",
+        "converged": true,
+        "iterations": 7,
+        "warnings": [],
+        "sets": {
+          "L1": {
+            "size": 6,
+            "coverage": 0.961780245713902,
+            "top": "6:133394072:A:G",
+            "top_pip": 0.247846881843834
+          },
+          "L2": {
+            "size": 15,
+            "coverage": 0.953169673693443,
+            "top": "6:133247575:T:A",
+            "top_pip": 0.15385943171638
+          }
+        },
+        "index_window_comparison": {
+          "S5": {
+            "count": 15,
+            "missing": [],
+            "same_z": 15,
+            "reversed_z": 0,
+            "other_z": 0,
+            "reported_median_abs_r": 0.952,
+            "observed_median_abs_r": 0.9537245612773353,
+            "reported_top": "rs3777781",
+            "reported_top_id": "6:133247575:T:A",
+            "reported_max_pip": 0.154411964685983,
+            "sensitivity_pip_at_reported_top": 0.15385943171638,
+            "shared_with_sets": {
+              "L1": 0,
+              "L2": 15
+            }
+          },
+          "S6": {
+            "count": 6,
+            "missing": [],
+            "same_z": 6,
+            "reversed_z": 0,
+            "other_z": 0,
+            "reported_median_abs_r": 0.986,
+            "observed_median_abs_r": 0.9869929789789336,
+            "reported_top": "rs3777811",
+            "reported_top_id": "6:133394072:A:G",
+            "reported_max_pip": 0.251895529698954,
+            "sensitivity_pip_at_reported_top": 0.247846881843834,
+            "shared_with_sets": {
+              "L1": 6,
+              "L2": 0
+            }
+          }
+        }
+      },
+      {
+        "chromosome": 6,
+        "center_bp": 133394072,
+        "in_window": 4703,
+        "not_shared": 3612,
+        "excluded": 0,
+        "kept": 1091,
+        "a1_reversed": 0,
+        "cells": 1190281,
+        "max_abs_error": 4.218847493575595e-15,
+        "matrix_sha256": "6ff361bdce9f3ae1c5dc13ac4c4fc1ee3d92f6685bc9d216ba3707cb9d020949",
+        "z_sha256": "45c9f95515db2fe500f9192e606db359de919396dd67c4126103c485eca3aa3d",
+        "selection_sha256": "962b27d95b1c35ef6a811db3fa3523da4b322215fc227484899a1bb625381f90",
+        "rank": 665,
+        "s": 0.004161747792073877,
+        "susieR_s": 0.00416174779288157,
+        "reference": "0.14.2",
+        "converged": true,
+        "iterations": 12,
+        "warnings": [],
+        "sets": {
+          "L1": {
+            "size": 6,
+            "coverage": 0.961963132704716,
+            "top": "6:133394072:A:G",
+            "top_pip": 0.245369773481335
+          }
+        },
+        "index_window_comparison": {
+          "S5": {
+            "count": 15,
+            "missing": [],
+            "same_z": 15,
+            "reversed_z": 0,
+            "other_z": 0,
+            "reported_median_abs_r": 0.952,
+            "observed_median_abs_r": 0.9537245612773353,
+            "reported_top": "rs3777781",
+            "reported_top_id": "6:133247575:T:A",
+            "reported_max_pip": 0.154411964685983,
+            "sensitivity_pip_at_reported_top": 0.149244311706768,
+            "shared_with_sets": {
+              "L1": 0
+            }
+          },
+          "S6": {
+            "count": 6,
+            "missing": [],
+            "same_z": 6,
+            "reversed_z": 0,
+            "other_z": 0,
+            "reported_median_abs_r": 0.986,
+            "observed_median_abs_r": 0.9869929789789336,
+            "reported_top": "rs3777811",
+            "reported_top_id": "6:133394072:A:G",
+            "reported_max_pip": 0.251895529698954,
+            "sensitivity_pip_at_reported_top": 0.245369773481335,
+            "shared_with_sets": {
+              "L1": 6
+            }
+          }
+        }
+      },
+      {
+        "chromosome": 6,
+        "center_bp": 133289345,
+        "in_window": 4869,
+        "not_shared": 3696,
+        "excluded": 1,
+        "kept": 1172,
+        "a1_reversed": 0,
+        "cells": 1373584,
+        "max_abs_error": 4.218847493575595e-15,
+        "matrix_sha256": "ecf0370de4336505f9d0959c411a8ba96c6effc372c81ca815295d63092630df",
+        "z_sha256": "a73a671994843eb4dab1249113e0a2d290d7500e5d7bdb5feb03d20359721800",
+        "selection_sha256": "41c385e05f67624894e625fdf9255da9ca84a4c5c13bd6963f976c6ade073c1b",
+        "rank": 661,
+        "s": 0.004318862936496965,
+        "susieR_s": 0.0043188629365118,
+        "reference": "0.14.2",
+        "converged": true,
+        "iterations": 8,
+        "warnings": [],
+        "sets": {
+          "L1": {
+            "size": 6,
+            "coverage": 0.961337495105265,
+            "top": "6:133394072:A:G",
+            "top_pip": 0.250885782958021
+          }
+        }
+      },
+      {
+        "chromosome": 8,
+        "center_bp": 71007227,
+        "in_window": 4280,
+        "not_shared": 3248,
+        "excluded": 0,
+        "kept": 1032,
+        "a1_reversed": 0,
+        "cells": 1065024,
+        "max_abs_error": 3.9968028886505635e-15,
+        "matrix_sha256": "152ae37236856c1361cd27da5b16ed27727dbf2c4196bfd90230a699c226017d",
+        "z_sha256": "98854bf1845c2df9186ff9f8ea0ec6e34fdb9bbd66dd039f33ce7107d231dbbd",
+        "selection_sha256": "029cd234f5382c65a57f43431384688709da5231c47739777daa492f4457502b",
+        "rank": 589,
+        "s": 0.0028175918830295544,
+        "susieR_s": 0.00281759187926997,
+        "reference": "0.14.2",
+        "converged": true,
+        "iterations": 3,
+        "warnings": [],
+        "sets": {
+          "L1": {
+            "size": 155,
+            "coverage": 0.951120283695451,
+            "top": "8:71008075:G:A",
+            "top_pip": 0.0135759655244714
+          }
+        }
+      },
+      {
+        "chromosome": 8,
+        "center_bp": 71583477,
+        "in_window": 5047,
+        "not_shared": 3667,
+        "excluded": 0,
+        "kept": 1380,
+        "a1_reversed": 0,
+        "cells": 1904400,
+        "max_abs_error": 3.9968028886505635e-15,
+        "matrix_sha256": "fad4511d1ed05c57f68557a9a01e469b8a7f17a088959f13d4ea1a6d0884c830",
+        "z_sha256": "5f39d54afe542e290bac3d6a68bf58590b0f3ae4be0b96e9845f93e47df1eee4",
+        "selection_sha256": "19f7c49bcc8ea2e51ffb41d0b397e7423fe655d92a8ccf0a708f7c1be13c0c46",
+        "rank": 917,
+        "s": 0.006254057295999649,
+        "susieR_s": 0.00625405725537667,
+        "reference": "0.14.2",
+        "converged": true,
+        "iterations": 4,
+        "warnings": [],
+        "sets": {
+          "L2": {
+            "size": 7,
+            "coverage": 0.990207497041211,
+            "top": "8:71085266:A:G",
+            "top_pip": 0.443364441319285
+          },
+          "L1": {
+            "size": 29,
+            "coverage": 0.953355452828823,
+            "top": "8:71583477:A:G",
+            "top_pip": 0.0925370341116578
+          }
+        }
+      },
+      {
+        "chromosome": 10,
+        "center_bp": 93191324,
+        "in_window": 5255,
+        "not_shared": 3992,
+        "excluded": 0,
+        "kept": 1263,
+        "a1_reversed": 0,
+        "cells": 1595169,
+        "max_abs_error": 4.551914400963142e-15,
+        "matrix_sha256": "10ececa7d343d940a43891a50988cd178c8b430acf41ca6efbbdd8e544fb93a0",
+        "z_sha256": "a844344a8ac75e1aa747559312ab7329996bdb9f891f0f476280fcc5b94786a5",
+        "selection_sha256": "ccc071aee928846045df50eae1bd5bd52dfd277d05a58fa69cee4ff949136b5b",
+        "rank": 776,
+        "s": 0.004914675401339101,
+        "susieR_s": 0.00491467540755629,
+        "reference": "0.14.2",
+        "converged": true,
+        "iterations": 8,
+        "warnings": [],
+        "sets": {
+          "L1": {
+            "size": 2,
+            "coverage": 0.985975322404187,
+            "top": "10:93191324:G:A",
+            "top_pip": 0.9014863704461
+          }
+        }
+      }
+    ],
+    "reported": {
+      "S5": {
+        "count": 15,
+        "missing": [],
+        "same_z": 15,
+        "reversed_z": 0,
+        "other_z": 0,
+        "reported_median_abs_r": 0.952,
+        "observed_median_abs_r": 0.9537245612773353,
+        "reported_top": "rs3777781",
+        "reported_top_id": "6:133247575:T:A",
+        "reported_max_pip": 0.154411964685983,
+        "sensitivity_pip_at_reported_top": 0.151217579667587,
+        "shared_with_sets": {
+          "L1": 0
+        }
+      },
+      "S6": {
+        "count": 6,
+        "missing": [],
+        "same_z": 6,
+        "reversed_z": 0,
+        "other_z": 0,
+        "reported_median_abs_r": 0.986,
+        "observed_median_abs_r": 0.9869929789789336,
+        "reported_top": "rs3777811",
+        "reported_top_id": "6:133394072:A:G",
+        "reported_max_pip": 0.251895529698954,
+        "sensitivity_pip_at_reported_top": 0.250885782958021,
+        "shared_with_sets": {
+          "L1": 6
+        }
+      },
+      "S7": {
+        "count": 81,
+        "missing": [],
+        "same_z": 4,
+        "reversed_z": 77,
+        "other_z": 0,
+        "reported_median_abs_r": 0.996,
+        "observed_median_abs_r": 0.9973578554877317,
+        "reported_top": "rs2639898",
+        "reported_top_id": "8:71008075:G:A",
+        "reported_max_pip": 0.0201708126753459,
+        "sensitivity_pip_at_reported_top": 0.0135759655244714,
+        "shared_with_sets": {
+          "L1": 81
+        }
+      },
+      "S8": {
+        "count": 29,
+        "missing": [],
+        "same_z": 29,
+        "reversed_z": 0,
+        "other_z": 0,
+        "reported_median_abs_r": 0.982,
+        "observed_median_abs_r": 0.9904896701006809,
+        "reported_top": "rs145240113",
+        "reported_top_id": "8:71583477:A:G",
+        "reported_max_pip": 0.0883473521871344,
+        "sensitivity_pip_at_reported_top": 0.0925370341116578,
+        "shared_with_sets": {
+          "L2": 0,
+          "L1": 29
+        }
+      },
+      "S9": {
+        "count": 2,
+        "missing": [],
+        "same_z": 2,
+        "reversed_z": 0,
+        "other_z": 0,
+        "reported_median_abs_r": 0.972,
+        "observed_median_abs_r": 0.9815019764148923,
+        "reported_top": "rs61861121",
+        "reported_top_id": "10:93191324:G:A",
+        "reported_max_pip": 0.901517964852732,
+        "sensitivity_pip_at_reported_top": 0.9014863704461,
+        "shared_with_sets": {
+          "L1": 2
+        }
+      }
+    },
+    "exit_checks": [
+      3,
+      2
+    ]
+  }
+}

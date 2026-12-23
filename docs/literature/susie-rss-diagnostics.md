@@ -4,6 +4,8 @@ Use `susie-tools rss-diagnostic` before fine-mapping a locus. It runs in Java wi
 
 **Verify effect alleles, genome build, ancestry, sample size and phenotype first.** Identical IDs alone cannot establish agreement. A mismatched reference, different sample sets, imputation or unmodeled effects can also produce unusual residuals. No command here flips alleles or excludes variants.
 
+For summary results across cohorts, [construct a signed LD matrix](meta-ld.md) using an explicit reference sample list and stratum weights. Keep the sample size used by the diagnostic separate from those weights.
+
 ## Prepare one locus
 
 Use 2 to 5,000 variants in a single order. Supply UTF-8 tab-separated files with the exact column names below. Text inputs can have a `.gz` suffix.

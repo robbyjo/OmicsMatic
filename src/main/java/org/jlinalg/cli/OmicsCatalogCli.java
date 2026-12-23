@@ -433,7 +433,9 @@ final class OmicsCatalogCli {
             case "remeta" -> "Use remeta merge --htp HTP --genep-def MASK_GROUPS --out NEW for GENE_P or "
                     + "remeta merge --p127 TABLE.csv --out NEW to review published component tests. "
                     + "For conditioning SNPs use susie-tools condition-list. See docs/literature/remeta/README.md.";
-            case "susie" -> "Use susie-tools --help for original fits. For P127 use susie-tools condition-list "
+            case "susie" -> "Use susie-tools --help for original fits. "
+                    + "Prepare signed ancestry-weighted LD with susie-tools meta-ld for P200. See docs/literature/meta-ld.md. "
+                    + "For P127 use susie-tools condition-list "
                     + "with effect-specific posterior probabilities. See docs/literature/remeta/README.md.";
             case "coloc" -> "For P234 use coloc-signals groups --gwas GWAS --pairs PAIRS --susie SUSIE --out NEW "
                     + "with the deposited archives. Read direct.tsv separately from connected groups. "
