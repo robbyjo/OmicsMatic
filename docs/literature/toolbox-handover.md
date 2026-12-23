@@ -1,5 +1,7 @@
 # Omics toolbox handover, 23 December 2026
 
+[Native GTF import and gene annotation](gtf-import.md) checks P032's exact gene ID join against GENCODE v41. Keep gene identifiers separate even when names coincide.
+
 [Apply imputed-panel QC to REGENIE](regenie-qc.md) for R038, R040 or P250. Check the sample roster, marker IDs and the source of each INFO score.
 
 [Test dominant and recessive inheritance](regenie-nonadditive.md) with REGENIE step-2 predictions. Check ALLELE1, expected homozygote counts and sparse Firth diagnostics.

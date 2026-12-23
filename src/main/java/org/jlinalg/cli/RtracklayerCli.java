@@ -11,7 +11,11 @@ final class RtracklayerCli {
     private RtracklayerCli() {}
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        int methodIndex = Arrays.asList(args).indexOf("--method");
+        if (methodIndex>=0 && methodIndex+1<args.length && Set.of("gtf","gtf-ranges").contains(args[methodIndex+1]))
+            return GtfImportCli.run(args,out,err);
         if (args.length == 0 || Arrays.asList(args).contains("--help")) {
+            out.println(GtfImportCli.HELP);
             out.println("""
                     rtracklayer --method import --bigwig TRACK [--regions RANGES.tsv] --out NEW_DIR
                     rtracklayer --method liftover --chain FILE --regions RANGES.tsv --out NEW_DIR

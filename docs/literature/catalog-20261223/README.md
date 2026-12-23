@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Annotate P032 gene results](../gtf-import.md) using the exact GENCODE release. Check unmatched keys and multiple matches before aggregating.
+
 [Apply imputed-panel QC to REGENIE](../regenie-qc.md) for R038, R040 or P250. Check the sample roster, marker IDs and the source of each INFO score.
 
 [Test dominant and recessive inheritance](../regenie-nonadditive.md) with REGENIE step-2 predictions. Check ALLELE1, expected homozygote counts and sparse Firth diagnostics.

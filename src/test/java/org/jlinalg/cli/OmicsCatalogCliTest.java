@@ -134,6 +134,8 @@ class OmicsCatalogCliTest {
                 .filter(s -> s.contains("Statistical_analyses.zip")).toList();
         assertEquals(added ? 12 : 0, scripts.size());
         if (added) {
+            assertTrue(tools.contains("rtracklayer --method gtf --gtf"));
+            assertTrue(tools.contains("docs/literature/gtf-import.md"));
             assertEquals(53, totals().get("observations"));
             assertEquals(51, totals().get("paper_tool_pairs"));
             assertEquals(2, scripts.stream().filter(s -> s.contains("\tdeseq2\t") ||

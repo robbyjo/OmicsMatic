@@ -60,7 +60,7 @@ The [catalog](catalog-20261223/tool-uses.tsv) records twelve additional script r
 | Visualization and text parsing | Native enrichplot panels and stringr extraction as described above. General ggrepel label placement remains unverified. |
 | Transformation and batch adjustment | See [DESeq2 VST](deseq2-vst.md) and [limma batch removal](limma-batch.md). The archived plotPCA and BiocParallel MulticoreParam runs remain unverified. |
 | Import and reshaping | The existing table tools include text import, renaming and pivoting. Check type inference and ordering before comparing to readxl, readr, dplyr and tidyr. The complete filtering expressions and tibble row-name conversion remain unverified. |
-| Annotation | The rtracklayer role imports a GENCODE v41 GTF file. Existing BigWig support does not establish that import. |
+| Annotation | [Native GTF import](gtf-import.md) matches P032’s GENCODE v41 gene lookup. Its separate GEO control keeps all RNA libraries. The full differential results are still needed for the historical plot. |
 
 ## Verification and troubleshooting
 

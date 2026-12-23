@@ -1,0 +1,103 @@
+{
+  "analysis": "GTF interval projection, distinct gene lookup and exact result annotation",
+  "source_paper": "P032",
+  "method": "Compare all distinct pairs and their order with two original rtracklayer releases. Check the dplyr left join on the full set of public GEO keys. Independently verify every annotation interval, selected attribute and count column using Python. Compare 512 original and five synthetic range rows, missing fields and many-to-many joins against R.",
+  "limitations": [
+    "The script does not identify the GTF importer version.",
+    "Count rows provide an independent validation and do not reproduce the original differential-expression tests.",
+    "The format of the R031 annotation is unspecified."
+  ],
+  "validation": {
+    "studies": {
+      "paper": "P032",
+      "article": "https://doi.org/10.1038/s41586-024-08314-y",
+      "scope": "The authors joined distinct GTF gene ID and name pairs to differential expression results. This control uses the original unfiltered count matrix to check the same exact left join. It does not perform differential testing.",
+      "gtf_url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_41/gencode.v41.basic.annotation.gtf.gz",
+      "gtf_sha256": "5d226e52471e8a5de7090739b45c25c7045378c1f1d207d224dbd59dfb710704",
+      "accession": "GSE276096",
+      "counts_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE276nnn/GSE276096/suppl/GSE276096_dedup_counts_all.csv.gz",
+      "counts_sha256": "270f0a1ecfcdfb6732398a7c71210ebe7406d0624c0951ec4e5d980778bb7aa5",
+      "scripts_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "scripts_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "script": "Statistical_analyses/03_DESeq2_MED_KO_bulk_RNAseq.R",
+      "script_sha256": "ca685105b664d328605b26e05243160d666dbaa1b04cc397868af9608e291754",
+      "script_lines_checked": [
+        18,
+        20,
+        21,
+        25,
+        26,
+        27,
+        28,
+        29,
+        125,
+        129,
+        133,
+        137,
+        139,
+        144
+      ],
+      "feature_counts": {
+        "gene": 61852,
+        "transcript": 116649,
+        "exon": 839796,
+        "CDS": 644711,
+        "start_codon": 63611,
+        "stop_codon": 63465,
+        "UTR": 178680,
+        "Selenocysteine": 95
+      },
+      "records": 1968859,
+      "unique_pairs": 61852,
+      "distinct_gene_ids": 61852,
+      "ambiguous_ids": 0,
+      "duplicate_names": 122,
+      "diagnostics": "Ambiguous IDs have multiple names. Duplicate names correspond to multiple distinct IDs. Version-only matches count unmatched inputs sharing a versionless ID with GENCODE. These rows remain unmatched.",
+      "genes": 61852,
+      "samples": 96,
+      "all_zero_genes": 28810,
+      "matched": 61852,
+      "unmatched": 0,
+      "version_only_matches": 0,
+      "expanded_rows": 0,
+      "output_rows": 61852,
+      "output_sha256": {
+        "expected-genes.tsv": "45a6b0b0f3752580af5308c1fb8cc494c3c840b6409eb5166486c90b172b3531",
+        "results.tsv": "fd9baaf897bd3a3a5079960d6504e205e03eb5f0248be2ca836d8ecdd77c8ac7",
+        "expected-annotated.tsv": "d1fc84e7269af4eaf222c8e7365b39b42384fade82293da338df4ce4a5368877"
+      }
+    },
+    "original": {
+      "1.62.0": {
+        "R": "4.3.3",
+        "rtracklayer": "1.62.0",
+        "dplyr": "NA",
+        "records": "1968859",
+        "pairs": "61852"
+      },
+      "1.72.0": {
+        "R": "4.6.2",
+        "rtracklayer": "1.72.0",
+        "dplyr": "1.2.1",
+        "records": "1968859",
+        "pairs": "61852"
+      }
+    },
+    "intervals": 1968859,
+    "reference_sha256": "f63914926ad52bea880dcd702cbc47c8aa8d4d8d483646ac47a79c13edda49db",
+    "verifier_sha256": "2192959f3043775983f0f9a14e0e477d0bd851b9260c7594d8b57d7abc8fdb2c",
+    "studies_sha256": "8f1e8cca3e6065e83f5e97d25b4e5f1560efa710f7939605ea8e17b99d716927",
+    "recovery": {
+      "missing": 3,
+      "no-results": 3,
+      "ragged": 2,
+      "malformed": 2,
+      "reserved": 2,
+      "invalid-method-argument": 2
+    },
+    "probe_features": 517,
+    "ranges_sha256": "11c1416cc50b1c16f934714128e181ca2f5a25c4ca6663ddd8f5153e54a60b94",
+    "counts_comparison_cells": 5937792,
+    "results_reproduced": false
+  }
+}

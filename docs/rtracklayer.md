@@ -1,5 +1,7 @@
 # rtracklayer and GenomicAlignments
 
+For GTF input use [native range import and gene-name joins](literature/gtf-import.md). These two commands run without an R installation.
+
 OmicsMatic can import BigWig signal with the original rtracklayer package, convert genomic coordinates with its `liftOver` function, and calculate the polymerase pausing index from the T-cell study. The facial-development atlas used rtracklayer for coordinate conversion to hg38. [T-cell study](https://doi.org/10.1038/s41586-024-08314-y) · [Facial-development atlas](https://doi.org/10.1038/s41588-026-02748-y)
 
 ## Install the R packages
