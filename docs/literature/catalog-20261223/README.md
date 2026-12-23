@@ -6,6 +6,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 **Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, eight needing review and three excluded by the user. These affect 66 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
 
+[Select and refit regional GWAS leads](../joint-leads.md) with SuSiE and joint regression. R010 publishes refitted coefficients. Keep the initial decisions separate.
+
 Review [seven Genomic SEM uses](../genetic-parallel/study-uses.md). [Run genetic parallel analysis](../genetic-parallel.md) before choosing a model. P150 used factor eigenvalues. Supply both standardized LDSC matrices and review the crossing rules.
 
 [Test enrichment and effect direction](../binomial-enrichment.md) with exact binomial probabilities. Review the P144 correction mismatch and the P126 concordance denominator.

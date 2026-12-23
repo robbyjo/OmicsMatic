@@ -450,6 +450,8 @@ final class OmicsCatalogCli {
                     + "remeta merge --p127 TABLE.csv --out NEW to review published component tests. "
                     + "For conditioning SNPs use susie-tools condition-list. See docs/literature/remeta/README.md.";
             case "susie" -> "Use susie-tools --help for original fits. "
+                    + "For R010 use study-stats joint-leads to scan, select and refit regional leads. "
+                    + "The workbook reports refits. Check joint-leads.md before interpreting discrepancies. "
                     + "Prepare signed ancestry-weighted LD with susie-tools meta-ld for P200. See docs/literature/meta-ld.md. "
                     + "For P127 use susie-tools condition-list "
                     + "with effect-specific posterior probabilities. See docs/literature/remeta/README.md.";
@@ -457,6 +459,7 @@ final class OmicsCatalogCli {
                     + "For genetic parallel analysis use study-stats genetic-parallel with S_Stand and V_Stand. "
                     + "P150 used factor spectra. Skip FA without psych and Matrix. See genetic-parallel.md.";
             case "review-r-stats" -> "Use r-stats --help for supported original workflows. "
+                    + "For R010 joint Gaussian models see study-stats joint-leads and joint-leads.md. "
                     + "For exact aggregate count tests use study-stats binomial. See binomial-enrichment.md "
                     + "for direction concordance and the P144 correction discrepancy.";
             case "twosamplemr" -> "Use twosamplemr-tools --help for qualified original workflows. "

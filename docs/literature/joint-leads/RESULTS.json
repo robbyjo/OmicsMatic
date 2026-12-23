@@ -1,0 +1,158 @@
+{
+  "studies": [
+    {
+      "paper_id": "R010",
+      "pmcid": "PMC12513840",
+      "doi": "10.1038/s41588-025-02355-3",
+      "pmid": "41044249",
+      "retracted": false,
+      "license": "CC BY",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12513840.1/PMC12513840.1.xml",
+      "bytes": 218745,
+      "md5": "c2672c043ca6a983994704c2165710a0",
+      "sha256": "15343d460d007d7a302fee280899556befdf63fc90548195fcf18a99ea5336a9",
+      "paragraphs": 79,
+      "verified": true
+    }
+  ],
+  "catalog_sha256": "589783918de44b6de086ca094be14779c17cd10fd71652bcbc34b56905712a74",
+  "catalog_context": [
+    {
+      "table_line": 2754,
+      "paper_id": "R010",
+      "tool_id": "review-r-stats",
+      "tool": "R stats",
+      "version": "",
+      "use_summary": "Fitted joint locus–metabolite models to assess the evidence for distinct lead credible-set variants.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Regional clumping and fine-mapping",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12513840/"
+    },
+    {
+      "table_line": 2763,
+      "paper_id": "R010",
+      "tool_id": "susie",
+      "tool": "SuSiE",
+      "version": "0.12.35",
+      "use_summary": "Fine-mapped metabolite associations with summary statistics and matching dosage correlations.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Regional clumping and fine-mapping",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12513840/"
+    }
+  ],
+  "sources": {
+    "analysis_script": "https://raw.githubusercontent.com/comp-med/ukb-mgwas/9f1f1fb7c73433dfce264715d7bd7ff1657ddea6/03_finemapping/05_run_susie.R",
+    "script_sha256": "05825934628f84dd54abce0dcef00df74f38954b0cd5b1a758b1b15fa0b64522",
+    "workbook": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12513840.1/41588_2025_2355_MOESM4_ESM.xlsx",
+    "workbook_sha256": "9d98d479da85d937465cef5018081e7e3e20fe569dd450b9eb2686f589ee50cf",
+    "workbook_bytes": 38544493,
+    "source_workflow": "https://raw.githubusercontent.com/comp-med/ukb-mgwas/9f1f1fb7c73433dfce264715d7bd7ff1657ddea6/03_finemapping/05_finemapping_workflow.smk",
+    "source_R": "4.3.2",
+    "sheet": "ST5",
+    "first_data_row": 4,
+    "last_data_row": 43325,
+    "susieR_0.12.35_archive_sha256": "ede62644fbbeb5e534e4d049638a990f8e2ffcf54f9c67054c9a5038e9600d3a",
+    "package_snapshot": "https://packagemanager.posit.co/cran/2026-11-15"
+  },
+  "scope": "Regional lead scan with original susieR 0.12.35 or saved summaries, Java joint selection and a single refit, plus an independent audit of published refits. The original participant data and Wakefield helper were unavailable.",
+  "validation": "All 18 published fields per row compared as text. RSS and regression checks use a synthetic example. P errors are relative and all other numerical errors are absolute.",
+  "results": {
+    "workbook_sha256": "9d98d479da85d937465cef5018081e7e3e20fe569dd450b9eb2686f589ee50cf",
+    "workbook": {
+      "methods": {
+        "SuSie": 42498,
+        "Wakefield": 824
+      },
+      "joint_infinite": {
+        "SuSie": 805,
+        "Wakefield": 26
+      },
+      "missing_hg38": 18,
+      "cells": 779796,
+      "traits": 249,
+      "regions": 763,
+      "groups": 3007,
+      "refit_counts": {
+        "method": "SuSie",
+        "stage": "POST_REFIT",
+        "rows": "42498",
+        "concordant": "41429",
+        "discordant": "1069",
+        "joint_only": "311",
+        "magnitude_only": "613",
+        "joint_and_magnitude": "145",
+        "other": "0",
+        "marginal_inf": "0",
+        "joint_inf": "805"
+      }
+    },
+    "models": {
+      "regular": {
+        "status": "REFIT",
+        "L": "10",
+        "samples": "600",
+        "initial_n": "478",
+        "initial_df": "462",
+        "refit_n": "598",
+        "refit_df": "583",
+        "candidates": "3",
+        "retained": "2",
+        "outside_after_refit": "1"
+      },
+      "alias": {
+        "status": "REFIT",
+        "L": "10",
+        "samples": "600",
+        "initial_n": "478",
+        "initial_df": "463",
+        "refit_n": "598",
+        "refit_df": "584",
+        "candidates": "3",
+        "retained": "2",
+        "outside_after_refit": "1"
+      }
+    },
+    "reference_errors": {
+      "pip": 3.3306690738754696e-16,
+      "lead_r2": 0.0,
+      "initial_beta": 1.7763568394002505e-15,
+      "initial_se": 9.367506770274758e-17,
+      "initial_t": 6.394884621840902e-14,
+      "initial_p": 1.4281527678482869e-13,
+      "refit_beta": 2.886579864025407e-15,
+      "refit_se": 1.5959455978986625e-16,
+      "refit_p": 3.479493759934013e-13,
+      "refit_log10p": 1.5631940186722204e-13
+    },
+    "versions": [
+      "R version 4.6.1 (2026-06-24 ucrt)",
+      "susieR 0.12.35",
+      "matrixStats 1.5.0",
+      "Matrix 1.7.5",
+      "mixsqp 0.3.54",
+      "ggplot2 4.0.4"
+    ],
+    "rss_runs": 9,
+    "rss_variant_rows": 126,
+    "matched_single_command": true,
+    "exit_checks": [
+      3,
+      2,
+      3
+    ]
+  },
+  "executable_sha256": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+  "runtime": [
+    "R version 4.6.1 (2026-06-24 ucrt)",
+    "susieR 0.12.35",
+    "matrixStats 1.5.0",
+    "Matrix 1.7.5",
+    "mixsqp 0.3.54",
+    "ggplot2 4.0.4"
+  ],
+  "helper_sha256": "0f103cc6d85798287dcf0b63e67ad1d19ba58aecadfa81eb74a0fdb6130c2b09",
+  "verifier_sha256": "82c3e6275fb929b98b54734631af06ef71f453c89372aa3770d12429c253d53e",
+  "reference_sha256": "45e9f8407b72b659357d6c71da3f51863a1baf16e5381b5f629482f321dc3293",
+  "example_sha256": "f1bbae73340f2a2db5db91fba0478cd8314e831acd69c7aab85fbfb6908092cd"
+}

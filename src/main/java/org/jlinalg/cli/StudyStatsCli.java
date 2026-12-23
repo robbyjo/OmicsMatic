@@ -91,6 +91,11 @@ final class StudyStatsCli {
               compare --outcome COL --add COL[,COL...] [--adjust COL[,COL...]] [--family gaussian|binomial]
                 Fit nested models on the same observations. Gaussian partial R-squared and likelihood ratio,
                 or logistic likelihood ratio with AUC and standard errors. Enter numeric predictors, no intercept.
+              joint-leads --source scan|models|filter|r010
+                Scan L=2..10 with --ld LD.tsv and either --rscript FILE [--library DIR] [--timeout 3600]
+                for susieR 0.12.35 or --fits fits.tsv for saved summaries. For models also supply
+                --samples participants.tsv with aligned dosages. Filter takes initial joint statistics.
+                R010 reads only the original workbook and audits refits. Read WARNINGS.md and joint-leads.md.
               genetic-parallel --method pca|fa --sampling V.tsv [--covariance full|diagonal]
                 Input named S_Stand with unit diagonal and matching V_Stand in lower triangle
                 column order. Defaults --replicates 1000 --percentile 0.95 --seed 150519.
@@ -169,6 +174,7 @@ final class StudyStatsCli {
                 case "ptdt-summary" -> "mean se n";
                 case "auc-se" -> "auc positive negative";
                 case "compare" -> "outcome add adjust family";
+                case "joint-leads" -> "source ld samples fits rscript library timeout";
                 case "genetic-parallel" -> "method sampling covariance replicates percentile seed audit rscript timeout";
                 case "binomial" -> "source";
                 case "mr-replication" -> "source map signals";
@@ -182,7 +188,8 @@ final class StudyStatsCli {
             return VariantScoreAnalysis.execute("study-stats",op,opts,out,err,(dir,manifest,warnings) -> {
                 var pin = input(opts,"input");
                 manifest.put("input_sha256",pin.sha256());
-                if (op.equals("genetic-parallel")) StudyGeneticParallel.run(pin.path(),dir,opts,manifest,warnings);
+                if (op.equals("joint-leads")) StudyJointLeads.run(pin,dir,opts,manifest,warnings);
+                else if (op.equals("genetic-parallel")) StudyGeneticParallel.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("binomial")) StudyBinomial.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("mr-replication")) StudyMrReplication.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("genotype-compare")) GenotypeComparison.run(pin,dir,opts,manifest,warnings);

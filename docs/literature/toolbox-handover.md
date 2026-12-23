@@ -8,6 +8,8 @@
 
 [Check LIANA+ signal noise](causal-fit.md) in R046. Rerun older fits to verify every seed. Supply your own eligible Gurobi license or explicitly choose the independent SciPy analysis.
 
+[Select and refit regional GWAS leads](joint-leads.md) with SuSiE and joint regression. R010 publishes refitted coefficients. Keep the initial decisions separate.
+
 Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic parallel analysis](genetic-parallel.md) before choosing a model. P150 used factor eigenvalues. Supply both standardized LDSC matrices and review the crossing rules.
 
 [Test enrichment and effect direction](binomial-enrichment.md) with exact binomial probabilities. Review the P144 correction mismatch and the P126 concordance denominator.
