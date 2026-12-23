@@ -1,5 +1,7 @@
 # Omics toolbox handover, 21 December 2026
 
+[Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
+
 [Check LIANA+ signal noise](causal-fit.md) in R046. Rerun older fits to verify every seed. Supply your own eligible Gurobi license or explicitly choose the independent SciPy analysis.
 
 [Compute sample NRD from bcftools reports](sevenbridges-nrd.md) for R047. Review informative SNP counts before accepting identity. Hosted execution remains pending.

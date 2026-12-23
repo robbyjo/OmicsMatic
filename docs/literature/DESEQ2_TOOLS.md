@@ -1,5 +1,7 @@
 # DESeq2: native normalization and original-runtime analysis
 
+[Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
+
 Current workspace source provides two main commands: `deseq2-normalize` for native Java size factors/count normalization, and `deseq2-tools` for original DESeq2 inference, shrinkage, transformations and portable verification. The tested development executable has both commands. Older canonical/released JARs lack these routes; this work has not been released, pushed or deployed.
 
 ## Quick start

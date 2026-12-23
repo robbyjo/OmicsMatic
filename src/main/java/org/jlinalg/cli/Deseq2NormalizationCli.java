@@ -8,17 +8,18 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 
-/** Standalone development command for native DESeq2 median-location normalization. */
+/** Native DESeq2 median-location normalization and fitted variance stabilization. */
 public final class Deseq2NormalizationCli {
     private Deseq2NormalizationCli() { }
     private static final Set<String> KEYS=Set.of("schema_version","mode","type","counts","geometric_means","controls","out","maximum_entries","maximum_work","scratch_entries","maximum_input_bytes","maximum_output_bytes");
-    private static final String SCOPE="NATIVE NORMALIZATION ONLY: DESeq2 1.52.0 estimateSizeFactorsForMatrix median-location subset (ratio/poscounts). No dispersion, differential test, VST, rlog, shrinkage, quantifier import or historical whole-package analysis is performed. This development command is not registered in the main dispatcher and earns no full DESeq2 catalog credit.";
+    private static final String SCOPE="NATIVE NORMALIZATION ONLY: DESeq2 1.52.0 estimateSizeFactorsForMatrix median-location subset (ratio/poscounts). No dispersion, differential test, VST, rlog, shrinkage, quantifier import or historical whole-package analysis is performed. Use the separate deseq2-normalize vst operation for fitted variance stabilization.";
     private static final String ACTION="Read WARNINGS.md, analysis-status.json and the manifest. Preserve the attempt. Correct the named raw-count, identity, geometric-mean, control-selection or capacity issue and use a NEW output path. Undefined, zero or infinite size factors cannot be used for differential fitting. No R installation is required for this normalization command. A separate validated upstream workflow is required for DESeq2 inference; if its runtime is unavailable or installation is forbidden, skip that dependent analysis and report the missing requirement.";
     public static void main(String[] args) { System.exit(run(args,System.out,System.err)); }
     static int run(String[] args,PrintStream out,PrintStream err) {
+        if (args.length>0 && args[0].equals("vst")) return Deseq2VstCli.run(Arrays.copyOfRange(args,1,args.length),out,err);
         try {
             if(args.length==1&&args[0].equals("--help")) {
-                emit(out,"Deseq2NormalizationCli --request UTF8_JSON\nRequest mode NORMALIZE, schema_version 1; paths resolve against the request directory. Require raw integer gene-by-sample counts TSV and a NEW output directory.\n"+SCOPE+"\n"+ACTION);return 0;
+                emit(out,"deseq2-normalize vst --help\nDeseq2NormalizationCli --request UTF8_JSON\nRequest mode NORMALIZE, schema_version 1; paths resolve against the request directory. Require raw integer gene-by-sample counts TSV and a NEW output directory.\n"+SCOPE+"\n"+ACTION);return 0;
             }
             if(args.length!=2||!args[0].equals("--request")) throw new IOException("Require --request UTF8_JSON or --help");
             Path request=Path.of(args[1]).toAbsolutePath().normalize();
@@ -82,8 +83,8 @@ public final class Deseq2NormalizationCli {
             emit(code[0]==0?out:err,(code[0]==0?"Completed native normalization: ":"FAIL2 — NO NORMALIZATION RESULT ADMITTED: ")+destination+"\nRead WARNINGS.md and analysis-status.json. "+ACTION);return code[0];
         }catch(Exception failure){emit(err,"FAIL2 — NO NORMALIZATION RESULT ADMITTED: "+failure+"\n"+ACTION);return 2;}
     }
-    private record Counts(List<String> genes,List<String> samples,int[][] values) { }
-    private static Counts counts(Path path,Deseq2SizeFactors.Limits limits)throws IOException {
+    record Counts(List<String> genes,List<String> samples,int[][] values) { }
+    static Counts counts(Path path,Deseq2SizeFactors.Limits limits)throws IOException {
         try(var reader=Files.newBufferedReader(path,StandardCharsets.UTF_8)) {
             String line=reader.readLine();if(line==null)throw new IOException("Counts TSV is empty");String[] header=line.split("\t",-1);
             if(header.length<2||!header[0].equals("gene"))throw new IOException("Counts header must be gene followed by sample IDs");

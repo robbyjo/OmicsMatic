@@ -1,0 +1,188 @@
+{
+  "scope": "Native variance stabilization with a supplied dispersion trend or an optional DESeq2 trend fit. Both completed EPICC comparisons use the public counts and the patient factor. The authors' saved model and transformed matrix were unavailable.",
+  "runtime": "DESeq2 1.52.0 on R 4.6.1, Java 21",
+  "DESeq2_vst_source_sha256": "859e61a270307fdc6c634f15a6412c20aa606284fad344d451cebd7382bc833f",
+  "paper_evidence": {
+    "P086": {
+      "doi": "10.1038/s41588-025-02419-4",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807868.1/PMC12807868.1.xml",
+      "sha256": "e86d82649ded7514aeefc415766183634f634fcadb6bf176194b7fdaa4b400a1",
+      "paragraph_index": 43,
+      "paragraph_sha256": "607052e171c9c715f7d2bef299174218dfc1f056f0e5502892bb06feaaf5ebb3"
+    },
+    "P092": {
+      "doi": "10.1038/s41588-026-02755-z",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649587.1/PMC13649587.1.xml",
+      "sha256": "fc014a5aa8da660c539697a0420623b1288783da0719eb32c7d0b637989eeae2",
+      "paragraph_index": 64,
+      "paragraph_sha256": "2441e205f57e64748844108772f5d78d6f43aaa888236fd902cbcfb83ddc6c67",
+      "script": "https://raw.githubusercontent.com/EthanZhaoChem/Crohns-Disease-scATAC-seq-Analysis/ec3570ab3f112b29905a7f744d640f1f3434c173/15caQTL%20part1/7box%20plot/1prepare_mtx.R",
+      "script_sha256": "bdeb503fe1c6c2142dc7d9f11083c5e5541713431de7285c29e2d311e6812387"
+    },
+    "P098": {
+      "doi": "10.1038/s41588-026-02745-1",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649585.1/PMC13649585.1.xml",
+      "sha256": "ba9e42bab5724fa432d1ebca231aee315fb21f8925fda26a7236a176ca94b9ed",
+      "paragraph_index": 55,
+      "paragraph_sha256": "183fe61a071f189cc812cb32ee38d4c4b406d8ed58ac7287f13cba26168fc57e"
+    },
+    "P137": {
+      "doi": "10.1038/s41588-025-02349-1",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695633.1/PMC12695633.1.xml",
+      "sha256": "7624e120d8d8c4dedd44a2c9747667ca0122063cd2a0795b72c14cb845420ddc",
+      "paragraph_index": 57,
+      "paragraph_sha256": "ca4ec995d499a7737e1546e2ecd2c3aa8a026880c3d5af905b005c807333956d",
+      "script": "https://raw.githubusercontent.com/JacobHouseham/EPICC_transcriptome/ca98c2362073d66297a9d2d552ba8c6b06440fb0/2.gene_expression_normalisation_and_filtering.Rmd",
+      "script_sha256": "8785518d225d0ee659615cfedaccb8cde9a5b05450d1e10c48f63573a715e3e5"
+    }
+  },
+  "source_commit": "ca98c2362073d66297a9d2d552ba8c6b06440fb0",
+  "source_sha256": {
+    "All_EPICC_counts.allgenes.txt.gz": "db39679bdb812e8f17aef2320f953cdc1ea82b6ddcf019806e32daa2bfe6dd1b",
+    "compiledGeneInfo.txt.gz": "bc1eaeee5500fda9951c9e46d09b904bd3f7560579849922904b75c0e40667b4",
+    "ribosomal_genes_hsa03010.txt": "ec303b95671d99197e7c9509a5452979a3ddc6b0f1a9c419158641876387b1db",
+    "ListRNAPass.EPICC.txt": "ab98586517872db2fcdf455bf828b6fb4e21699bfd15436c7277a5cf0a256b9a",
+    "2.gene_expression_normalisation_and_filtering.Rmd": "8785518d225d0ee659615cfedaccb8cde9a5b05450d1e10c48f63573a715e3e5"
+  },
+  "validation_sources": {
+    "tools/literature/deseq2_vst/control.R": "dfd5e7668039bb3c7da31ea35d53029c3d75bdd0962d9e87e53257cc0915cead",
+    "tools/literature/deseq2_vst/verify.py": "d0a71fbf7093ca0596dd4a238794620ccbb63b771b0be2e30f137c17cb9da466",
+    "tools/literature/deseq2_vst/reference.R": "9feedb9d3dd5f3a49fe271e1b782f8a0bf8f9a54ec4182d25de62aa08a84111a"
+  },
+  "selection": "58,243 source rows. Retain nonribosomal protein coding genes on chr1 through chr22, chrX and chrY, in the published sample order. Pool the normal regions into a single group.",
+  "reference": "Estimate size factors, gene-wise dispersions and the parametric trend with the Patient factor. Apply varianceStabilizingTransformation with blind set to FALSE. The result matched the direct transformation of the grouped dataset byte for byte.",
+  "absolute_tolerances": {
+    "size_factors": 1e-12,
+    "vst": 1e-08
+  },
+  "epicc": {
+    "dimensions": {
+      "genes": "19671",
+      "samples": "297",
+      "groups": "28",
+      "normal": "18",
+      "zeros": "967",
+      "total": "6972084888",
+      "fit": "parametric",
+      "reference": "trend-only",
+      "replaced": "NA"
+    },
+    "supplied": {
+      "values": 5842287,
+      "max_absolute_error": 5.684341886080802e-14,
+      "factors": {
+        "values": 297,
+        "max_absolute_error": 0.0
+      }
+    },
+    "estimated": {
+      "values": 5842287,
+      "max_absolute_error": 5.684341886080802e-14,
+      "factors": {
+        "values": 297,
+        "max_absolute_error": 1.7763568394002505e-14
+      }
+    }
+  },
+  "grouped_fit": {
+    "values": 5842287,
+    "max_absolute_error": 1.586315079293854e-09,
+    "factors": {
+      "values": 297,
+      "max_absolute_error": 1.7763568394002505e-14
+    },
+    "actual_fit": "parametric"
+  },
+  "grouped_against_direct_transformation": {
+    "values": 5842287,
+    "max_absolute_error": 1.586315079293854e-09
+  },
+  "controls": {
+    "controls": {
+      "mean": {
+        "values": 16000,
+        "max_absolute_error": 5.3290705182007514e-14,
+        "actual_fit": "mean",
+        "factors": {
+          "values": 8,
+          "max_absolute_error": 0.0
+        }
+      },
+      "parametric": {
+        "values": 16000,
+        "max_absolute_error": 5.1514348342607263e-14,
+        "actual_fit": "parametric",
+        "factors": {
+          "values": 8,
+          "max_absolute_error": 0.0
+        }
+      },
+      "local": {
+        "values": 16000,
+        "max_absolute_error": 7.105427357601002e-14,
+        "actual_fit": "local",
+        "factors": {
+          "values": 8,
+          "max_absolute_error": 0.0
+        }
+      },
+      "fast": {
+        "values": 16000,
+        "max_absolute_error": 5.3290705182007514e-14,
+        "actual_fit": "parametric",
+        "factors": {
+          "values": 8,
+          "max_absolute_error": 0.0
+        }
+      },
+      "grouped": {
+        "values": 16000,
+        "max_absolute_error": 5.1514348342607263e-14,
+        "actual_fit": "mean",
+        "factors": {
+          "values": 8,
+          "max_absolute_error": 0.0
+        }
+      },
+      "positive": {
+        "values": 16000,
+        "max_absolute_error": 9.138689804899514e-11,
+        "actual_fit": "local",
+        "factors": {
+          "values": 8,
+          "max_absolute_error": 1.1102230246251565e-16
+        }
+      }
+    },
+    "subset_exact": 400,
+    "missing_runtime": 3,
+    "bad_trend": 2
+  },
+  "comparisons": {
+    "supplied": "Java uses the reference dispersion trend and sample size factors.",
+    "estimated": "Java computes ratio size factors and uses the reference dispersion trend.",
+    "grouped_fit": "Java computes ratio size factors and calls DESeq2 for gene-wise dispersion estimates and a trend with the patient factor. Java applies this independently estimated trend to all rows."
+  },
+  "checks": {
+    "independently_checked_group_assignments": 297,
+    "frozen_synthetic_replays_byte_identical": 6,
+    "invalid_matrices_rejected": [
+      "order",
+      "label",
+      "gene_order",
+      "width",
+      "added",
+      "removed",
+      "numeric",
+      "nan",
+      "inf"
+    ]
+  },
+  "expanded_model_verified": false,
+  "limits": [
+    "The separate expanded model run with betaPrior ended without a reference matrix. Outlier replacement and differential testing remain unverified.",
+    "P086 does not name the precise API.",
+    "P092 and P098 were reviewed for usage only. The DESeq2 1.40.2 analysis remains unverified.",
+    "Testing covers variance stabilization. The biological results and downstream analyses remain separate."
+  ]
+}

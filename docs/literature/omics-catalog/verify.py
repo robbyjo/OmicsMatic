@@ -84,7 +84,11 @@ def check_retained(previous, current, common, releases=(), correction=None, supp
     if correction is not None:
         # Check the entire provenance record independently of the catalog generator.
         proof = json.dumps(correction, sort_keys=True, separators=(",", ":")).encode()
-        assert hashlib.sha256(proof).hexdigest() == "e41acdb3aa83acece4d9ea16564779bb8a8870641b7a8f923408ee5dc66b2604"
+        expected = {
+            ("P234", "coloc"): "e41acdb3aa83acece4d9ea16564779bb8a8870641b7a8f923408ee5dc66b2604",
+            ("P086", "deseq2"): "e9df56f60f3682660339ad85928c265724974fdb82536af2df9bd2093bd2cc30",
+        }
+        assert hashlib.sha256(proof).hexdigest() == expected[correction["paper_id"], correction["tool_id"]]
         index = correction["observation_row"] - 1
         assert index < len(preserved)
         original = preserved[index]
@@ -207,7 +211,9 @@ def latest_transition(old, new, review):
     """Verify the dated removals separately from the scope decision and incoming papers."""
     assert review["previous"] == PREVIOUS and review["window"] == ["2023-12-21", "2026-12-21"]
     assert all(old["tables_sha256"][name] == review["baseline"][name] for name in FILES)
-    assert not any(review.get(k) for k in ("summary_correction", "release_review"))
+    assert not review.get("release_review")
+    change = review["summary_correction"]
+    assert (change["paper_id"], change["tool_id"], change["observation_row"]) == ("P086", "deseq2", 879)
     inference, heteroplasmy = review["additional_uses"]
     assert (inference["paper_id"], inference["tool_id"], inference["version"]) == ("P088", "prscs", "2022-11")
     assert inference["source_file"] == "P088.xml" and inference["evidence_kind"] == "article"
@@ -243,7 +249,7 @@ def latest_transition(old, new, review):
     assert supplement["sha256"] == "85d5bb4f5eaff11b1c0687abcddf158af590dab1c90e56f154a2391ab8438f26"
     assert supplement["bytes"] == 3927826
     assert supplement["anchor"] == "mean-rank gene set test implemented in the limma R package (v3.63.13)"
-    preserved = check_retained(old["records"], new["records"], common, supplementary=supplement)
+    preserved = check_retained(old["records"], new["records"], common, correction=change, supplementary=supplement)
     citations = sum(bool(r["supplementary_url"]) for r in preserved)
     assert len(common) == 245 and len(preserved) == 4236 and citations == 157
     additional_citations = sum(bool(r["supplementary_url"]) for r in new["records"]) - citations

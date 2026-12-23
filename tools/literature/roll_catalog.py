@@ -316,22 +316,24 @@ def release_review(previous, manifest, retained, uses, citations, sources):
 
 
 def apply_summary_correction(manifest, retained, uses):
-    """Bind the December 20 pcQTL correction to one retained row and its article review."""
+    """Bind each reviewed correction to one retained row and its article."""
     correction = manifest.get("summary_correction")
-    if manifest["window"][1] != "2026-12-20":
+    expected = {
+        "2026-12-20": "e41acdb3aa83acece4d9ea16564779bb8a8870641b7a8f923408ee5dc66b2604",
+        "2026-12-21": "e9df56f60f3682660339ad85928c265724974fdb82536af2df9bd2093bd2cc30",
+    }.get(manifest["window"][1])
+    if expected is None:
         require("summary_correction" not in manifest, "Unexpected summary correction for this edition")
         return
-    # Pin the reviewed replacement, original row hash, XML digest and three Methods anchors.
-    require(digest(json.dumps(correction, sort_keys=True, separators=(",", ":")).encode()) ==
-            "e41acdb3aa83acece4d9ea16564779bb8a8870641b7a8f923408ee5dc66b2604",
-            "Missing or changed P234 coloc correction")
+    require(digest(json.dumps(correction, sort_keys=True, separators=(",", ":")).encode()) == expected,
+            "Missing or changed summary correction")
     i = correction["observation_row"] - 1
     require(i < len(uses) and digest("\t".join(uses[i].values()).encode()) == correction["original_use_sha256"],
-            "Changed original P234 coloc observation")
+            "Changed original observation for summary correction")
     paper = retained[correction["paper_id"]]
     require(paper["article_url"] == correction["source_url"] == uses[i]["source_url"]
             and all(uses[i][key] == correction[key] for key in ("paper_id", "tool_id")),
-            "P234 correction does not match the article")
+            "Summary correction does not match the article")
     uses[i] = dict(uses[i], use_summary=correction["use_summary"])
 
 
