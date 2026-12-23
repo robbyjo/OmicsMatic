@@ -46,6 +46,24 @@ public final class FisherTables {
         return Math.log(ratio(a.shiftLeft(shift),b))-shift*Math.log(2.0);
     }
 
+    /**
+     * Two-sided 2-by-2 Fisher test with the R probability ordering tolerance.
+     * Rows are (a,b) and (c,d). A constant outcome has only one possible table.
+     */
+    public static Result fisherTwoSidedR(int a, int b, int c, int d) {
+        if (Math.min(Math.min(a, b), Math.min(c, d)) < 0 || (long) a + b + c + d > MAX_TOTAL)
+            throw new IllegalArgumentException("Use nonnegative counts with total at most " + MAX_TOTAL);
+        int first = a + b, second = c + d, positives = a + c;
+        if (first == 0 || second == 0)
+            throw new IllegalArgumentException("Both samples must be nonempty");
+        var network = new Network(new int[]{positives, b + d}, DEFAULT_WORK);
+        BigInteger observed = network.choose(first, a).multiply(network.choose(second, c));
+        // Inclusive probability <= observed * (1 + 1e-7), evaluated on integer weights.
+        BigInteger limit = observed.add(observed.divide(BigInteger.valueOf(10_000_000)));
+        BigInteger tail = network.binary(first, second, positives, limit);
+        return new Result(tail, observed, network.ways[0], network.work, 0, 0);
+    }
+
     /** Ignore redundant zero margins. Require two nonempty rows and columns. */
     public static Result test(int[][] table,long maxWork) {
         if (table==null || table.length<2 || table[0]==null || table[0].length<2 || maxWork<1)

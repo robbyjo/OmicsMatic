@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Audit rounded percentages and Fisher tests](../frequency-audit.md) from R006 or an aggregate table. Confirm the INFL3 and IFNL3 labels before comparison.
+
 [Transform count data with DESeq2 regularized log](../deseq2-rlog.md) for exploratory analysis. See P013, P046, P049 and P220 for the reported uses.
 
 [Explore native limma batch adjustment](../limma-batch.md) for log RNA and protein measurements, with a paired-donor example from P046.

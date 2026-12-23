@@ -3,7 +3,7 @@ package org.jlinalg.cli;
 
 import java.io.*;
 import java.math.BigDecimal;
-import java.math.RoundingMode;
+import org.jlinalg.stats.RoundedFrequency;
 import java.nio.file.*;
 import java.util.*;
 import static org.jlinalg.cli.AnalysisFileSupport.*;
@@ -204,19 +204,8 @@ final class AmlRecurrence {
                 + " Supply reviewed protein-altering and false-positive flags. Churchill execution is skipped.");
     }
 
-    // The workbook displays percentages to two decimals, equivalent to four places on the fraction scale.
-    private static int compatible(BigDecimal f, int n) {
-        int places = 4;
-        BigDecimal printed = f.setScale(places, RoundingMode.HALF_UP);
-        int count = -1;
-        for (int i = 0; i <= n; i++) {
-            if (BigDecimal.valueOf(i).divide(BigDecimal.valueOf(n), places, RoundingMode.HALF_UP)
-                    .compareTo(printed) == 0) {
-                if (count != -1) return -1;
-                count = i;
-            }
-        }
-        return count;
+    private static int compatible(BigDecimal fraction, int n) {
+        return RoundedFrequency.fromFraction(fraction, 2).counts(n).uniqueOrMissing();
     }
 
     static void published(Pin book, Path dir, Map<String,Object> meta, List<String> warnings) throws IOException {

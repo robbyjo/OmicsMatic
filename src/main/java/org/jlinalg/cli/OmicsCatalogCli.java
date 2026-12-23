@@ -245,9 +245,11 @@ final class OmicsCatalogCli {
                     + "Supply the mapping quality and panel frequency. Keep caller evidence separate.";
             case "review-sas", "review-tibco-spotfire-s" -> "For R006 use clone-tracking recurrence-compare "
                     + "for the Table 1 Fisher tests and the Table 7 patient tally. Read aml-comparison.md. "
+                    + "Audit Figure 1c using clone-tracking recurrence-audit --source r006. Read docs/literature/frequency-audit.md. "
                     + "Figure 1c labels a different denominator. The paper lists statistical packages jointly. "
                     + "See aml-statistics.md for outcome comparisons.";
             case "review-churchill" -> "Skip Churchill execution. Its original study configuration is unavailable. "
+                    + "For aggregate counts only use clone-tracking recurrence-audit --source r006. See docs/literature/frequency-audit.md. "
                     + "Use gatk-tools --method cna-burden for R006 Tables 5 and 6. Review the conflicting group counts. "
                     + "Use gatk-tools --method genotype-hets to review R006 allele counts. No LOH call is made. "
                     + "Use exome-tmb for the separate R006 burden calculation and clone-tracking screen for supplied SNV evidence.";

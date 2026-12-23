@@ -1,5 +1,7 @@
 # Omics toolbox handover, 23 December 2026
 
+[Check reported percentages and P values](frequency-audit.md) with Java. Keep the R006 FLT3 comparator count unresolved and confirm the Figure 1c INFL3 label.
+
 [Native DESeq2 regularized log](deseq2-rlog.md) covers a transformation used in P013, P046, P049 and P220. Review the P046 count and donor assumptions before interpretation.
 
 [Native limma batch adjustment](limma-batch.md) covers the P046, P168 and P201 methods. Review the P046 donor and cell-type confounding before interpreting the combined fit.

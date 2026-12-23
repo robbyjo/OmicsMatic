@@ -352,6 +352,10 @@ def check_results(dest, expected, data, stderr, origin, warning):
     for t in selected:
         key = t["tool_id"]
         assert t["next_step"].strip()
+        if key in {"review-sas", "review-tibco-spotfire-s", "review-churchill"}:
+            assert "docs/literature/frequency-audit.md" in t["next_step"]
+            if key == "review-churchill":
+                assert "Skip Churchill execution" in t["next_step"]
         assert int(t["matching_papers"]) == papers_per_tool[key]
         assert int(t["matching_uses"]) == uses_per_tool[key]
         assert all(t[k] == data["metadata"][key][k] for k in ("tool", "project_status", "source_publication",
@@ -394,6 +398,10 @@ def check_searches(command, source, stamp, data, root):
     queries = [
         ("all", [], lambda r: True),
         ("external", ["--catalog", str(source.resolve())], lambda r: True),
+        ("r006_frequencies", ["--paper", "R006", "--id", "review-sas"],
+         lambda r: r["paper_id"] == "R006" and r["tool_id"] == "review-sas"),
+        ("r006_churchill", ["--paper", "R006", "--id", "review-churchill"],
+         lambda r: r["paper_id"] == "R006" and r["tool_id"] == "review-churchill"),
         ("deseq2", ["--id", "deseq2"], lambda r: r["tool_id"] == "deseq2"),
         ("p013_rlog", ["--paper", "P013", "--id", "deseq2"],
          lambda r: r["paper_id"] == "P013" and r["tool_id"] == "deseq2"),

@@ -28,6 +28,8 @@ The command checks SHA-256 against the original workbook, reads Tables 1 and 3 a
 
 **Resolve FLT3 before treating comparator counts as exact.** The article reports 43 comparator recurrences. The supplement gives FLT3 as 25.00% of 323. Neither 80 nor 81 carriers would give that displayed percentage. This is well above the frequency of a singleton, but the original numerator cannot be recovered. The output marks it `INCOMPATIBLE` and leaves the count `NA`. Confirm the denominator and unrounded value with the authors. The 34 overlapping gene names cannot establish how many patients had no panel hits.
 
+[Check the rounding sensitivity](frequency-audit.md) at alternative denominators. The original FLT3 result remains missing under the stated precision.
+
 ## Count reviewed observations
 
 Use three UTF-8 TSVs with the exact headers shown. Keep all data and outputs private. Use opaque identifiers without whitespace. Use 0 or 1 for flags. The following example is synthetic.

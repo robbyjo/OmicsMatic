@@ -32,12 +32,14 @@ Of the 32 remaining genes, 14 have nominal P below 0.05. The figure displays 27 
 |---|---:|---:|
 | PHIP | <0.001 | 0.000225 |
 | ASXL2 | <0.001 | 0.012175 |
-| IFNL3 | 0.005 | 0.012175 |
+| INFL3 (assumed IFNL3) | 0.005 | 0.012175 |
 | MN1 | 0.005 | 0.002982 |
 | MYC | 0.003 | 0.029881 |
 | SRSF2 | 0.01 | 0.067265 |
 | TUBB8B | 0.005 | 0.002982 |
 | WNK2 | <0.001 | 0.012175 |
+
+**Confirm the gene label.** Figure 1c prints INFL3. Table 1, Figure 1a and Figure 1d give IFNL3. The comparison pairs them provisionally. The [frequency audit](frequency-audit.md) keeps both labels and tests all possible comparator counts at 323, 531 and 762. None of the three denominators reconciles the full figure with Table 1.
 
 ### Check reported clonal hematopoiesis
 

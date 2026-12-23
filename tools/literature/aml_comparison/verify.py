@@ -77,13 +77,16 @@ def contrasts(target, source, rscript):
                                    for t in ("0.05", "0.01", "0.001")}
         check(list(report["nominal_below"].values()) == [14, 8, 1], "study cutoffs")
         # Manually transcribed annotations in the publisher's Figure 1c, separate from Table 1.
-        labels = {"PHIP": "<0.001", "ASXL2": "<0.001", "IFNL3": "0.005", "MN1": "0.005",
+        labels = {"PHIP": "<0.001", "ASXL2": "<0.001", "INFL3": "0.005", "MN1": "0.005",
                   "MYC": "0.003", "SRSF2": "0.01", "TUBB8B": "0.005", "WNK2": "<0.001"}
         audit = {}
-        for gene, label in labels.items():
+        for figure_gene, label in labels.items():
+            # Preserve the printed label. The proposed Table 1 correspondence is unconfirmed.
+            gene = "IFNL3" if figure_gene == "INFL3" else figure_gene
             p = exact[gene]
             agrees = p < .001 if label.startswith("<") else format(p, "." + str(len(label)-2) + "f") == label
-            audit[gene] = dict(figure_label=label, workbook_p=p, compatible=agrees)
+            audit[gene] = dict(figure_gene=figure_gene, pairing_assumed=gene != figure_gene,
+                               figure_label=label, workbook_p=p, compatible=agrees)
         check([g for g, item in audit.items() if item["compatible"]] == ["PHIP"], "figure discrepancy")
         report["figure_annotations"] = audit
     return report

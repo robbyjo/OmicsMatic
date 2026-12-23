@@ -395,6 +395,22 @@ class OmicsCatalogCliTest {
         assertEquals(1,totals().get("skip_labels"));
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"review-sas","review-tibco-spotfire-s","review-churchill"})
+    void r006AggregateAuditKeepsOriginalToolStatus(String tool) throws IOException {
+        run(0,"--paper","R006","--id",tool);
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("clone-tracking recurrence-audit --source r006"));
+        assertTrue(tools.contains("docs/literature/frequency-audit.md"));
+        if (tool.equals("review-churchill")) {
+            assertTrue(read("skipped.tsv").contains("Skip Churchill execution"));
+            assertTrue(tools.contains("needs-project-review"));
+        } else {
+            assertTrue(tools.contains("native-subset-validated"));
+            assertTrue(tools.contains("statistical packages jointly"));
+        }
+    }
+
     @Test void r006BurdenIsSeparateFromChurchill() throws IOException {
         run(0,"--paper","R006","--id","review-churchill");
         assertTrue(read("tools.tsv").contains("Skip Churchill execution"));
