@@ -1,5 +1,7 @@
 # APEX fixed-effect cis-eQTL meta-analysis
 
+[Add pooled METAL frequencies to APEX signals](FREQUENCIES.md) for P212. Choose gene-specific or shared markers and check the reported allele before using a frequency.
+
 `apex-qtl marginal` combines independent cohorts for each gene and variant. `apex-qtl stepwise` identifies conditionally distinct leads using study-specific covariate-adjusted genotype cross-products. P212 used APEX for skeletal muscle cis-eQTLs in GTEx and FUSION, then used the separately named Apex2R package to isolate each signal in genes with multiple leads. The article reports fixed effects and a selection threshold of 10⁻⁵. Its exact executable version and full command line were unspecified. [P212 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12614742/) · [APEX meta-analysis guide](https://corbinq.github.io/apex/doc/mode_meta/) · [Study-cited source](https://github.com/lin-lab/apex/tree/c8ff6b38b202919c34df41bc94809e96fee857ff)
 
 ```sh

@@ -7,6 +7,10 @@ import java.util.*;
 final class ApexQtlCli {
     private ApexQtlCli() {}
     static final String HELP="""
+            apex-qtl frequencies --results FILE --metal FILE --build ASSEMBLY --scope gene|variant --out NEW
+            Results TSV: gene build variant (ALT dosage). METAL TSV: MarkerName Allele1 Allele2 Freq1.
+            MarkerName is gene|CHROM:POS:REF:ALT or CHROM:POS:REF:ALT for shared frequencies.
+            Use forward alleles on the declared build. See docs/literature/apex/FREQUENCIES.md.
             apex-qtl marginal --scores FILE [--weight ivw0|ivw1] --out NEW
             apex-qtl stepwise --scores FILE --covariance FILE [--pvalue 1e-5] [--rsq 0.7]
               [--backward] [--max-signals 10] [--import-receipt FILE] --out NEW
@@ -23,9 +27,13 @@ final class ApexQtlCli {
         if (args.length==0 || Set.of("help","-h","--help").contains(args[0])) {out.print(HELP);return 0;}
         String op=args[0];
         String[] tail=Arrays.copyOfRange(args,1,args.length);
+        if (op.equals("frequencies")) {
+            if (tail.length==1 && Set.of("help","-h","--help").contains(tail[0])) {out.print(HELP);return 0;}
+            return ApexFrequency.run(tail,out,err);
+        }
         if (op.equals("import-original")) return ApexQtlImport.run(tail,out,err);
         if (op.endsWith("-original")) return ApexQtlOriginal.run(op,tail,out,err);
-        if (!Set.of("marginal","stepwise").contains(op)) {err.println("FAIL2. Choose apex-qtl marginal or stepwise. See apex-qtl --help.");return 2;}
+        if (!Set.of("marginal","stepwise").contains(op)) {err.println("FAIL2. Choose apex-qtl marginal, stepwise or frequencies. See apex-qtl --help.");return 2;}
         if (tail.length==1 && Set.of("help","-h","--help").contains(tail[0])) {out.print(HELP);return 0;}
         boolean stepwise=op.equals("stepwise");
         try {

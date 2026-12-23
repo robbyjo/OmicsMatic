@@ -41,7 +41,11 @@ final class AnalysisFileSupport {
     }
 
     static CSVParser open(Path file, String... required) throws IOException {
-        CSVParser table = CSVFormat.TDF.builder().setHeader().setSkipHeaderRecord(true).get()
+        return open(file, CSVFormat.TDF, required);
+    }
+
+    static CSVParser open(Path file, CSVFormat format, String... required) throws IOException {
+        CSVParser table = format.builder().setHeader().setSkipHeaderRecord(true).get()
                 .parse(FollowupSupport.textReader(file));
         List<String> header = table.getHeaderNames();
         if (header.contains("") || new HashSet<>(header).size() != header.size()

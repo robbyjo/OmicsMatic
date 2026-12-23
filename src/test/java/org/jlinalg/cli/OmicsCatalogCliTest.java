@@ -44,6 +44,17 @@ class OmicsCatalogCliTest {
             assertTrue(observations.contains(term),term);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"apex","metal"})
+    void p212LinksBothToolsToForwardAlleleChecks(String id) throws IOException {
+        run(0,"--paper","P212","--id",id);
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("apex-qtl frequencies --results signals.tsv --metal primary.tsv"));
+        assertTrue(tools.contains("--scope gene"));
+        assertTrue(tools.contains("docs/literature/apex/FREQUENCIES.md"));
+        assertEquals(2,read("observations.tsv").lines().count());
+    }
+
     @Test void p107UsesPairedCohortsBeforePooling() throws IOException {
         run(0,"--paper","P107","--id","metal");
         String tools = read("tools.tsv");

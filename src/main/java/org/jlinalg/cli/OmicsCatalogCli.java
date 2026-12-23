@@ -167,13 +167,20 @@ final class OmicsCatalogCli {
         };
     }
 
+    private static String apexFrequencies() {
+        return "For P212 use apex-qtl frequencies --results signals.tsv --metal primary.tsv --build GRCh38 "
+                + "--scope variant --out NEW for shared frequencies. Choose --scope gene for gene-specific markers. "
+                + "Check forward alleles and METAL weights. See docs/literature/apex/FREQUENCIES.md.";
+    }
+
     private static String action(CSVRecord t) {
         if ("pending publication".equals(t.get("source_publication")))
             return "Skip in the public build. The implementation is pending publication.";
         String special = switch (t.get("tool_id")) {
             case "metal" -> "For P107 use metal-native --contrast p107 --estimates pairs.tsv --out NEW. "
                     + "Pair e43+e44 and e33 within each cohort. Verify independent strata and allele alignment. "
-                    + "See docs/literature/metal-contrast.md. For standard pooling see docs/literature/metal-native.md.";
+                    + "See docs/literature/metal-contrast.md. For standard pooling see docs/literature/metal-native.md. " + apexFrequencies();
+            case "apex" -> apexFrequencies();
             case "snftool" -> "For P195 use cell-embed --method snf --views views.tsv --out fused. "
                     + "Use the same samples in every view. Defaults are K = 20, sigma = 0.3 and 16 iterations. "
                     + "Check the distances before UMAP. See docs/literature/snf.md.";

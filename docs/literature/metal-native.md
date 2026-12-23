@@ -2,6 +2,8 @@
 
 `metal-native` combines independent or overlapping cohort summaries for one trait and hypothesis at a time. It accepts the same nine-column study files used in the [original METAL workflow](../vignettes/metal-captured-workflow.md). It needs only the OmicsMatic JAR. No original executable, Linux host or installation is required.
 
+[Add pooled METAL frequencies to APEX signals](apex/FREQUENCIES.md) for P212. Choose gene-specific or shared markers and check the reported allele before using a frequency.
+
 [Calculate paired effect differences](metal-contrast.md) before pooling for P107. Compare the combined ε43+ε44 stratum with ε33 within each cohort. Keep the dosage regression, direct interaction model and marginal summaries separate.
 
 [Apply paper-specific selection rules](metal-eligibility.md) for six GWAS studies or audit published summary rows with `--qc-summary`. Read `eligibility.tsv` before using the selected results.
