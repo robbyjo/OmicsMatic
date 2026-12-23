@@ -1,5 +1,7 @@
 # Omics toolbox handover, 23 December 2026
 
+[Draw stacked bars and total counts](ggplot2/BARS.md) in Java. P073 Figure 3a and its workbook give different totals. Choose the source explicitly.
+
 [Native GTF import and gene annotation](gtf-import.md) checks P032's exact gene ID join against GENCODE v41. Keep gene identifiers separate even when names coincide.
 
 [Apply imputed-panel QC to REGENIE](regenie-qc.md) for R038, R040 or P250. Check the sample roster, marker IDs and the source of each INFO score.

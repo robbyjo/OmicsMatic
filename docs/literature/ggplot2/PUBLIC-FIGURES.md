@@ -2,6 +2,8 @@
 
 ## Splicing QTLs across 19 blood cell types
 
+[Native stacked bars and total points](BARS.md) now cover both P073 sources. The historical comparisons below retain their original versions and scope.
+
 P073 Figure 3a overlays sGene counts on stacked proportions of genes with one, two, three, four or at least five independent sQTLs. The authors’ script groups by cell type and gene, caps the category at five, and draws a count layer using `position="fill"`. The point height is the sGene count divided by 1.10 times the largest cell-type total. The script lists 15,106 internal records after annotation merging. The Figure 3a source workbook contains 11,577 association rows, including comma-separated gene labels. [Study](https://doi.org/10.1038/s41588-024-02019-8) · [Authors’ code](https://github.com/boxiangliulab/AIDA_phase1_sQTL/blob/81c54ad947c843d78255ba8ac623f79a6863df43/Figures/Figure3/Figure3A.R)
 
 **Specify which counts you used.** Splitting the workbook’s gene labels yields 13,961 assignments and 11,480 distinct cell-type/gene pairs. Supplementary Table 4 sums to 10,717. The published points sum to 12,154. Every cell-type total differs across the three constructions. Of 95 cell-type/category counts, 50 workbook values agree with the figure. The authors’ exact intermediate annotation table remains unavailable. [Per-cell comparison](P073-PLOTTED-COUNTS.tsv)

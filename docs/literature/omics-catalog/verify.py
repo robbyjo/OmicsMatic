@@ -498,6 +498,8 @@ def check_searches(command, source, stamp, data, root):
     if stamp != FIRST:
         queries.append(("explicit", ["--snapshot", stamp], lambda r: True))
     if stamp == CURRENT:
+        queries.append(("p073_bars", ["--paper", "P073", "--id", "ggplot2"],
+                        lambda r: r["paper_id"] == "P073" and r["tool_id"] == "ggplot2"))
         queries.append(("p032_gtf", ["--paper", "P032", "--id", "rtracklayer"],
                         lambda r: r["paper_id"] == "P032" and r["tool_id"] == "rtracklayer"))
         queries.append(("p032_pca", ["--paper", "P032", "--id", "deseq2"],
@@ -571,6 +573,8 @@ def check_searches(command, source, stamp, data, root):
     for name in ("p032_enrichplot", "p032_stringr"):
         assert results[name]["observations"] == results[name]["paper_tool_pairs"] == int(stamp == CURRENT)
     if stamp == CURRENT:
+        assert results["p073_bars"]["observations"] == 1
+        assert results["p073_bars"]["paper_tool_pairs"] == 1
         assert results["p032_gtf"]["observations"] == 2
         assert results["p032_gtf"]["paper_tool_pairs"] == 1
         assert results["p032_pca"]["observations"] == 2

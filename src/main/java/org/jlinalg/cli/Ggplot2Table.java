@@ -6,10 +6,10 @@ import java.nio.file.Path;
 import java.util.*;
 import org.apache.commons.csv.CSVFormat;
 
-/** Interprets the aesthetics of an unweighted, single-layer Cartesian plot. */
+/** Interprets the aesthetics of a Cartesian plot. */
 final class Ggplot2Table {
     record Row(int index, int panel, int group, double x, double y, String colour, String fill,
-               double xmin,double xmax,double ymin,double ymax) {}
+               double xmin,double xmax,double ymin,double ymax,double weight) {}
     final List<Row> rows;
     final List<String> panels;
     final Axis x, y, colour, fill;
@@ -26,14 +26,18 @@ final class Ggplot2Table {
             String type=opt.getOrDefault(key+"-type","auto");
             if (!Set.of("auto","factor","numeric").contains(type)) throw new IOException("Invalid "+key+" type");
             String order=opt.get(key+"-levels");
-            if (order!=null && type.equals("numeric")) throw new IOException("Factor levels conflict with numeric "+key);
-            factor=order!=null || type.equals("factor") || type.equals("auto") && data.stream().anyMatch(s->!missing(s)&&!numeric(s));
+            boolean appearance=key.equals("x")&&opt.containsKey("x-order");
+            if(appearance && (!"appearance".equals(opt.get("x-order"))||order!=null))
+                throw new IOException("Choose --x-order appearance or --x-levels, without combining them");
+            if ((order!=null || appearance) && type.equals("numeric")) throw new IOException("Factor levels conflict with numeric "+key);
+            factor=appearance || order!=null || type.equals("factor") || type.equals("auto") && data.stream().anyMatch(s->!missing(s)&&!numeric(s));
             boolean numericCategories=order==null && (key.equals("group")||key.equals("facet"))
                     && data.stream().allMatch(s->missing(s)||numeric(s));
             var observed=numericCategories ? new TreeSet<String>(Comparator.comparingDouble(Double::parseDouble)) : new TreeSet<String>();
             if (factor) {
                 for (String s:data) if (!missing(s)) observed.add(s);
-                if (order==null) levels=List.copyOf(observed);
+                if (appearance) levels=List.copyOf(new LinkedHashSet<>(data));
+                else if (order==null) levels=List.copyOf(observed);
                 else {
                     var declared=List.of(order.split(",",-1));
                     if (new HashSet<>(declared).size()!=declared.size() || declared.stream().anyMatch(Ggplot2Table::missing)
@@ -102,9 +106,12 @@ final class Ggplot2Table {
     }
     static Ggplot2Table read(Path file,Map<String,String> opt) throws IOException {
         String xName=FollowupSupport.required(opt,"x"),yName=opt.get("y");
-        if (!opt.get("geom").equals("density") && yName==null) throw new IOException("Supply --y");
-        if (opt.get("geom").equals("density") && yName!=null) throw new IOException("For density supply only --x; y is computed");
-        List<String> keys=List.of("x","y","group","colour","fill","facet","xmin","xmax","ymin","ymax");
+        String geom=opt.get("geom");
+        boolean computed=geom.equals("density") || geom.equals("bar");
+        if (!computed && yName==null) throw new IOException("Supply --y");
+        if (computed && yName!=null) throw new IOException("For "+geom+" supply only --x. The y axis is computed.");
+        if (opt.containsKey("weight")&&!geom.equals("bar")) throw new IOException("Only bar counts accept --weight. Use --y for col.");
+        List<String> keys=List.of("x","y","group","colour","fill","facet","weight","xmin","xmax","ymin","ymax");
         for(String axis:List.of("x","y")) if(opt.containsKey(axis+"min")!=opt.containsKey(axis+"max")
                 || opt.containsKey(axis+"min")&&!opt.get("geom").equals("point"))throw new IOException("Interval endpoints require point and both --"+axis+"min/--"+axis+"max");
         Map<String,List<String>> cols=new HashMap<>();
@@ -121,7 +128,7 @@ final class Ggplot2Table {
         }
         int size=cols.get("x").size();
         if(size==0) throw new IOException("The plotting table is empty");
-        Axis x=new Axis("x",xName,cols.get("x"),opt,false),y=new Axis("y",yName==null?"density":yName,cols.get("y"),opt,false);
+        Axis x=new Axis("x",xName,cols.get("x"),opt,false),y=new Axis("y",yName==null?(geom.equals("bar")?"count":"density"):yName,cols.get("y"),opt,false);
         Axis colour=new Axis("colour",opt.get("colour"),cols.get("colour"),opt,true);
         Axis fill=new Axis("fill",opt.get("fill"),cols.get("fill"),opt,true);
         Axis group=new Axis("group",opt.get("group"),cols.get("group"),Map.of("group-type","factor"),true);
@@ -150,10 +157,13 @@ final class Ggplot2Table {
             String col=cols.get("colour").get(i),f=cols.get("fill").get(i);
             if (colour.name!=null) colour.value(col);
             if (fill.name!=null) fill.value(f);
+            String weight=cols.get("weight").get(i);
+            if (!missing(weight)&&!Axis.numeric(weight)) throw new IOException("Supply finite numeric --weight values. Check data row "+(i+1));
+            double w=!opt.containsKey("weight")?1:missing(weight)?Double.NaN:Double.parseDouble(weight);
             rows.add(new Row(i+1,facet.name==null?1:facet.codes.get(cols.get("facet").get(i)),ids.get(categories.get(i)),
                     x.value(cols.get("x").get(i)),y.value(cols.get("y").get(i)),col,f,
                     x.value(cols.get("xmin").get(i)),x.value(cols.get("xmax").get(i)),
-                    y.value(cols.get("ymin").get(i)),y.value(cols.get("ymax").get(i))));
+                    y.value(cols.get("ymin").get(i)),y.value(cols.get("ymax").get(i)),w));
         }
         return new Ggplot2Table(rows,facet.name==null?List.of(""):facet.levels,x,y,colour,fill);
     }

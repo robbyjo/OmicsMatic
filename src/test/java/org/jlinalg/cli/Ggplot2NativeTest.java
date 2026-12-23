@@ -96,4 +96,47 @@ class Ggplot2NativeTest {
         assertEquals(2,run("bad","boxplot","--x","g","--y","y","--x-levels","Z"));assertFalse(Files.exists(root.resolve("bad/figure.png")));
         assertEquals(2,run("unsupported","density2d","--x","g","--y","y"));
     }
+
+    @Test void weightedProportionsExportTotalPointsAndPaletteInAppearanceOrder()throws Exception{
+        data("cell\tk\tn\nZ\t1\t2\nZ\t2\t6\nA\t1\t3\nA\t1\t1\n");
+        assertEquals(0,run("bars","bar","--x","cell","--weight","n","--x-order","appearance",
+                "--fill","k","--fill-levels","1,2","--fill-values","#ADD8E6,#68838B","--position","fill",
+                "--total-points","true","--total-headroom","1.25","--total-breaks","0,5,10","--bar-labels","true"));
+        var points=read("bars/layer-2.tsv");
+        assertEquals(List.of("Z","A"),points.stream().map(p->p.get("x_level")).toList());
+        assertEquals(List.of("0.8","0.4"),points.stream().map(p->p.get("y")).toList());
+        var bars=read("bars/bars.tsv");
+        assertEquals(3,bars.size());
+        assertEquals("2",bars.get(2).get("bar_rows"));
+        assertEquals("NA",bars.get(2).get("input_row"));
+        assertEquals("4.0",read("bars/layer.tsv").get(2).get("count"));
+        var image=ImageIO.read(root.resolve("bars/figure.png").toFile());
+        int[] pixels=image.getRGB(0,0,image.getWidth(),image.getHeight(),null,0,image.getWidth());
+        for(int rgb:new int[]{0xADD8E6,0x68838B,0xEE0000})
+            assertTrue(Arrays.stream(pixels).filter(v->(v&0xffffff)==rgb).count()>10);
+    }
+    @Test void perPanelTotalsShareASingleScale()throws Exception{
+        data("x\tn\tp\nA\t3\tB\nA\t1\tA\nA\t2\tB\n");
+        assertEquals(0,run("panel","col","--x","x","--y","n","--facet","p","--position","fill","--total-points","true"));
+        var totals=read("panel/layer-2.tsv");
+        assertEquals(List.of("1.0","5.0"),totals.stream().map(p->p.get("total")).toList());
+        assertTrue(totals.stream().allMatch(p->p.get("multiplier").equals("5.5")));
+        assertEquals("2",read("panel/bars.tsv").get(0).get("input_row"));
+    }
+    @Test void invalidBarRequestsLeaveNoPartialOutput()throws Exception{
+        data("x\tn\nB\t-1\nA\t2\n");
+        assertEquals(2,run("neg","col","--x","x","--y","n","--position","fill","--total-points","true"));
+        assertEquals(2,run("opt","bar","--x","x","--total-label","Total"));
+        assertEquals(2,run("order","bar","--x","x","--x-order","appearance","--x-levels","A,B"));
+        assertEquals(2,run("ticks","bar","--x","x","--position","fill","--total-points","true","--total-breaks","1,0"));
+        assertEquals(2,run("y","bar","--x","x","--y","n"));
+        assertEquals(2,run("other","point","--x","x","--y","n","--position","stack"));
+        data("x\tn\nZ\tInfinity\n");
+        assertEquals(2,run("weight","bar","--x","x","--weight","n"));
+        for(String name:List.of("neg","opt","order","ticks","y","other","weight")){
+            assertTrue(Files.readString(root.resolve(name).resolve("WARNINGS.md")).contains("FAIL2"),name);
+            for(String path:List.of("bars.tsv","layer.tsv","layer-2.tsv","figure.png"))
+                assertFalse(Files.exists(root.resolve(name).resolve(path)),name);
+        }
+    }
 }

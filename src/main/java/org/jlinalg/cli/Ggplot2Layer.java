@@ -13,7 +13,8 @@ final class Ggplot2Layer {
         final String colour,fill;
         double x,y,xmin=NA,xmax=NA,ymin=NA,ymax=NA,lower=NA,middle=NA,upper=NA;
         double notchlower=NA,notchupper=NA,density=NA,scaled=NA,violinwidth=NA,quantile=NA,bw=NA;
-        int n;
+        double count=NA,prop=NA,barValue=NA,barX=NA,barPoint=NA,barMultiplier=NA;
+        int n,barRows;
         List<Double> outliers=List.of();
         Mark(Row row){panel=row.panel();group=row.group();source=row.index();x=row.x();y=row.y();colour=row.colour();fill=row.fill();
             xmin=row.xmin();xmax=row.xmax();ymin=row.ymin();ymax=row.ymax();}
@@ -31,6 +32,7 @@ final class Ggplot2Layer {
         if (!Double.isFinite(coef)||coef<0 || !(adjust>0)||!Double.isFinite(adjust)) throw new IOException("Use finite nonnegative --coef and positive --adjust");
         boolean old=switch(options.getOrDefault("stat-version","4.0.3")){
             case "4.0.3"->false;case "3.4.2"->true;default->throw new IOException("Choose --stat-version 4.0.3 or 3.4.2");};
+        if(geom.equals("bar")||geom.equals("col")) return Ggplot2Bars.calculate(geom,t,options,warnings);
         var marks=new ArrayList<Mark>();
         var groups=new TreeMap<Key,List<Row>>();
         boolean statistic=Set.of("boxplot","violin","density").contains(geom);

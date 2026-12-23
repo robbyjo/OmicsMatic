@@ -1816,4 +1816,14 @@ class OmicsCatalogCliTest {
         assertTrue(records.contains("1.6.15.0") && records.contains("2.0.11"));
         assertFalse(records.contains("P013"));
     }
+
+    @Test void p073PointsToSeparateFigureAndWorkbookBarChecks() throws IOException {
+        run(0,"--paper","P073","--id","ggplot2");
+        assertEquals(1,totals().get("observations"));
+        var steps=read("tools.tsv");
+        assertTrue(steps.contains("ggplot2 render --geom bar --position fill --total-points true"));
+        assertTrue(steps.contains("ggplot2/BARS.md"));
+        assertTrue(steps.contains("genotype-comparison.md"));
+        assertTrue(read("observations.tsv").contains("Box plots"));
+    }
 }

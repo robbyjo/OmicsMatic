@@ -252,7 +252,10 @@ final class OmicsCatalogCli {
                     + "Read polysolver.md. Skip raw reads, mutation calling and clinical interpretation.";
             case "review-pracma" -> "Check the native region area or signature fitting subset. For P042 use study-stats "
                     + "genotype-compare on the resulting proportions and matched genotypes. See genotype-comparison.md.";
-            case "dplyr", "ggplot2" -> "Check the native table or plotting subset. For P042 Figures 2g and 2i use "
+            case "ggplot2" -> "For P073 Figure 3a use ggplot2 render --geom bar --position fill --total-points true. "
+                    + "Keep printed and workbook counts separate. See docs/literature/ggplot2/BARS.md. "
+                    + "For P042 Figures 2g and 2i use study-stats genotype-compare for proportional plots and ranked bins. See genotype-comparison.md.";
+            case "dplyr" -> "Check the native table subset. For P042 Figures 2g and 2i use "
                     + "study-stats genotype-compare for proportional plots and ranked bins. See genotype-comparison.md.";
             case "cancervision" -> "Skip CancerVision execution. For existing copy-number calls see cna-timing.md. "
                     + "For local P042 threshold review only, "

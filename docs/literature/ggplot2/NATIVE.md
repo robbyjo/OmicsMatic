@@ -1,6 +1,6 @@
 # Native ggplot2 layers for omics and GWAS figures
 
-`ggplot2 render` draws one Cartesian layer from a TSV or gzipped TSV, writes its numerical coordinates to `layer.tsv`, and saves a PNG. Supported geometries are point, line, step, tile, boxplot, violin and one-dimensional density. The original R command supports additional geometries and layered specifications. [Original ggplot2 operations](ORIGINAL.md)
+`ggplot2 render` draws a Cartesian plot from a TSV or gzipped TSV, writes its numerical coordinates to `layer.tsv`, and saves a PNG. Supported geometries are point, line, step, tile, boxplot, violin, one-dimensional density, bar and col. For weighted counts, precomputed heights and a total-count overlay see [Native bars](BARS.md). The original R command supports additional geometries and layered specifications. [Original ggplot2 operations](ORIGINAL.md)
 
 ## Plot a quantitative measurement by category
 

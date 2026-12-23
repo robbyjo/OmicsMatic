@@ -1,0 +1,488 @@
+{
+  "operation": "ggplot2 render --geom bar|col",
+  "scope": "Java vertical bars, compound totals and P073 layer coordinates. The full paper and the authors' internal annotation records remain outside this comparison.",
+  "reference_R": "4.6.1",
+  "reference_releases": {
+    "3.4.2": {
+      "url": "https://cran.r-project.org/src/contrib/Archive/ggplot2/ggplot2_3.4.2.tar.gz",
+      "compatibility": {
+        "file": "R/backports.R",
+        "before": "386f8351e5fb43e0d651ec550ea76ddef3600c878fb99d3c216eaa7ba8a5f7cb",
+        "after": "f575a3531868360dfb1765327558b2ff5f10ebf1f70d47984b0cd2d2d269a373",
+        "change": "Quote 3.3 and 3.5 in the two getRversion() comparisons for R 4.6.1. Update MD5."
+      },
+      "sha256": "70230aa70a2c6f844fc41dd93e5f62af6859dfed390026ae58f223637e5283ca",
+      "bytes": 3153811,
+      "installed_description": "11b87e914d483dd7c43e2f0d4f80d95fbd873391b210fae922ff92824445d832"
+    },
+    "4.0.3": {
+      "url": "https://cran.r-project.org/src/contrib/Archive/ggplot2/ggplot2_4.0.3.tar.gz",
+      "compatibility": {},
+      "sha256": "690224bd61642b6222adb109470988e87f786e193cca77a15c0923cf9da73fa5",
+      "bytes": 6327703,
+      "installed_description": "aaab30e57792d58a24caf8d0d74f4f7a3c9de7942f1f42903427aa946fcba9c5"
+    }
+  },
+  "validation": {
+    "study": {
+      "study": "P073 Figure 3a",
+      "doi": "10.1038/s41588-024-02019-8",
+      "cells": [
+        "Naive CD4+ T",
+        "cm CD4+ T",
+        "CD16+ NK",
+        "CD14+ Monocyte",
+        "Naive CD8+ T",
+        "GZMBhi CD8+ T",
+        "CD16+ Monocyte",
+        "GZMKhi CD8+ T",
+        "em CD4+ T",
+        "IGHMlo memory B",
+        "Naive B",
+        "cDC2",
+        "MAIT",
+        "Treg",
+        "IGHMhi memory B",
+        "GZMKhi gdT",
+        "cyt CD4+ T",
+        "GZMBhi gdT",
+        "CD56+ NK"
+      ],
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4",
+        ">=5"
+      ],
+      "rows": 11577,
+      "assignments": 13961,
+      "pairs": 95,
+      "figure_total": 12154,
+      "workbook_total": 11480,
+      "supplement_total": 10717,
+      "same_bins": 50,
+      "positive_bins": {
+        "figure": 88,
+        "workbook": 87
+      },
+      "manifest_sha256": "8333152d641e777c1e92e3724677f680fb7d6b2ed9f5f4be74e558665cc992d1",
+      "archive_sha256": "2159f4e00172b1192776f9c964146b25b2a92fe16a7aeca08738fa1fec9a7963",
+      "sources_sha256": {
+        "p073.pdf": "aed48e6c50f8ea77b1a67b5a745d14853e4448838a2ff3eb50f93639781a4348",
+        "p114.pdf": "5c95346bc720d19be756179d6e9427acf69dde1af2bfe86239a972882884a098",
+        "41588_2024_2019_MOESM4_ESM.xlsx": "8461899b50e85766188f0d98cb983558b0f0715d20b253900caf516684361b6e",
+        "41588_2024_2019_MOESM6_ESM.xlsx": "49b480095873b47799da7a4b34aedb3c83008d55650a1f472dfa1d68e47b6548",
+        "41588_2026_2732_MOESM4_ESM.xlsx": "01b41be3a949dd56548907c04e604fa8029c7e83743aac1979fe1696fff6cdaa",
+        "gene_assoc_META.txt": "a285dc4991a9b482c064361673384413a3aad65782bc0b5348a9334bad45a792",
+        "gnomad.v2.1.1.lof_metrics.by_gene.txt.bgz": "153031d34b6794e8e99eb0306bc3c50b13b18accda8b0ffef91c2623dd3affd5"
+      },
+      "counts_sha256": "572c953fc9ff21dc7f6f97a84d4df6bf1c543775850af779f3028ba52b3ed23b",
+      "reference_sha256": "232949d1b7342eb6f0ed87110d238e963fc43f731c527e2e888801aa3c794183",
+      "supplement_trim_ws": {
+        "GZMKhi CD8+ T ": "GZMKhi CD8+ T"
+      },
+      "output_sha256": {
+        "figure.tsv": "2d578f6747ef1f74c9d9bd5c5606e8ecf0e354da5f59d99163efb335763db7df",
+        "figure-rows.tsv": "8c11e87b753fa9d0202d5c21cc7c0e90efa5a0234befe23896d213164e7803b1",
+        "workbook.tsv": "2e85eb77675a78dba20525091758f646758e035c5c7df1aac44eb9fec1781241",
+        "workbook-rows.tsv": "5372adfa68ba33686b3ab020732aff8b0ba9e83ffc508f5d49f6b844c357c54a"
+      },
+      "authors_script": "https://github.com/boxiangliulab/AIDA_phase1_sQTL/blob/81c54ad947c843d78255ba8ac623f79a6863df43/Figures/Figure3/Figure3A.R",
+      "authors_script_in_archive": false,
+      "scope": [
+        "Figure counts use the pinned PDF readback. The PDF digest is checked without remeasuring it.",
+        "Workbook and supplement totals differ from the plot and are retained separately.",
+        "Repeated rows exercise the count statistic. They do not recover individual gene identities.",
+        "The authors' 15,106 internal records are unavailable. Only the script citation and the local reference R script are checked. Tracked text hashes use LF line endings."
+      ]
+    },
+    "releases": {
+      "3.4.2": {
+        "checks": {
+          "figure-rows": {
+            "rows": 88,
+            "fields": 968,
+            "undefined": 0,
+            "max_abs": 4.996003610813204e-16,
+            "actual": "d5822572a518d661f5e883258ddbe345b99dbd598ba61de2785eb4cb200b4668",
+            "reference": "c6133d6f26952fe18fb2e46a8a7d1379c2543992a725e035d127c36309710b7f"
+          },
+          "figure-rows-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "4bb634494eb1aef691821b139ecff99dd4be9c42cc3826115206b2dfb9e451e0",
+            "reference": "3b837d4702751a7cddfab04a713fc1d27d6c77be432cb8840171fd1b1b3b9900"
+          },
+          "figure-weighted": {
+            "rows": 88,
+            "fields": 968,
+            "undefined": 0,
+            "max_abs": 4.996003610813204e-16,
+            "actual": "25cd82c5faeccc99be7a1efcc4d6a6ace0466614150b135fdc4ee29b21d4f297",
+            "reference": "c6133d6f26952fe18fb2e46a8a7d1379c2543992a725e035d127c36309710b7f"
+          },
+          "figure-weighted-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "4bb634494eb1aef691821b139ecff99dd4be9c42cc3826115206b2dfb9e451e0",
+            "reference": "3b837d4702751a7cddfab04a713fc1d27d6c77be432cb8840171fd1b1b3b9900"
+          },
+          "figure-col": {
+            "rows": 88,
+            "fields": 792,
+            "undefined": 0,
+            "max_abs": 4.996003610813204e-16,
+            "actual": "2706b12579468326a543ec215bbc96eb2459e3ba724fc14b17186e0bc335a79a",
+            "reference": "af06ffcb7af1dbfbc6e053fe4b3fe56758a4f064a3a3f9b42e643e93ffc33a64"
+          },
+          "figure-col-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "4bb634494eb1aef691821b139ecff99dd4be9c42cc3826115206b2dfb9e451e0",
+            "reference": "3b837d4702751a7cddfab04a713fc1d27d6c77be432cb8840171fd1b1b3b9900"
+          },
+          "workbook-rows": {
+            "rows": 87,
+            "fields": 957,
+            "undefined": 0,
+            "max_abs": 4.440892098500626e-16,
+            "actual": "9a38c1c0da099d3d49c6eddff1d4bc68f842199d60c0189e6ae6f95c4d31e6d7",
+            "reference": "66de9591c9f6fd7102a32d6d58472510165d565a56ffc40066fed0d9beb14fa4"
+          },
+          "workbook-rows-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "d5a6f625bc5d77dce407ed993ea634e6aade364d795bdcfd49445dfd75163887",
+            "reference": "dcb3bcbe713d8d0fdc73e0ca1bfa730b0270fe4a71dd02b093a67de10c78041b"
+          },
+          "workbook-weighted": {
+            "rows": 87,
+            "fields": 957,
+            "undefined": 0,
+            "max_abs": 4.440892098500626e-16,
+            "actual": "5245a096ef5ac740dbd58a8e9bc8ae5e4b19e1149af378f2bec1cb46165cd82f",
+            "reference": "66de9591c9f6fd7102a32d6d58472510165d565a56ffc40066fed0d9beb14fa4"
+          },
+          "workbook-weighted-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "d5a6f625bc5d77dce407ed993ea634e6aade364d795bdcfd49445dfd75163887",
+            "reference": "dcb3bcbe713d8d0fdc73e0ca1bfa730b0270fe4a71dd02b093a67de10c78041b"
+          },
+          "workbook-col": {
+            "rows": 87,
+            "fields": 783,
+            "undefined": 0,
+            "max_abs": 4.440892098500626e-16,
+            "actual": "b8cd122e18ed9cd3fd8712a911166e610a63bdc1164d6f64bc0948b1c70dca5e",
+            "reference": "88d5c3b251c68e03428dbd6d2688b9a2396cfc30f335dc43a0b23b7cb5082e21"
+          },
+          "workbook-col-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "d5a6f625bc5d77dce407ed993ea634e6aade364d795bdcfd49445dfd75163887",
+            "reference": "dcb3bcbe713d8d0fdc73e0ca1bfa730b0270fe4a71dd02b093a67de10c78041b"
+          },
+          "signed": {
+            "rows": 12,
+            "fields": 96,
+            "undefined": 0,
+            "max_abs": 0.0,
+            "actual": "7e4aebd1ac36749349877db15a29fbdd8444144ea213c08a1e54eb616f1debf0",
+            "reference": "6e31dde68b379248052d792ca8a1855507a99854286c3902ed34a257fc8080ad"
+          },
+          "reverse": {
+            "rows": 12,
+            "fields": 96,
+            "undefined": 0,
+            "max_abs": 3.3306690738754696e-16,
+            "actual": "3a68cc4d4ab524040cfddb5c36eba53e3a125609660a947204652c5c1bc7be59",
+            "reference": "092c3f1d822fe6bf96a1bc8e56ec4979041a09d38933a902f2b0431b47dc3ce6"
+          },
+          "identity": {
+            "rows": 12,
+            "fields": 96,
+            "undefined": 0,
+            "max_abs": 0.0,
+            "actual": "1ed793632baab0c49fce9328a4f0327c754e908da361cfa933463f573aab2ba9",
+            "reference": "93b01cc909c4f05f51a25ded62ccfbb52fe1beeea4a1c684769e6a18e5174b0d"
+          },
+          "dodge": {
+            "rows": 12,
+            "fields": 96,
+            "undefined": 0,
+            "max_abs": 3.552713678800501e-15,
+            "actual": "3bae141c7095484a302180d29bb090be2ee5e65bcec2e99e287e33c308ad24ae",
+            "reference": "e4a01dfb665c9792968a492b2bf02fcd1546c4222fb412692a29052876afc47a"
+          },
+          "faceted": {
+            "rows": 12,
+            "fields": 96,
+            "undefined": 0,
+            "max_abs": 0.0,
+            "actual": "62688bc1175417ccd5bd218df6147f08a5189c209b7afb4f6925030061cd529d",
+            "reference": "44c607de1c339062459c50128aae651cfa2500bc30a09c10fba3f7227c574b4d"
+          },
+          "weighted": {
+            "rows": 11,
+            "fields": 110,
+            "undefined": 0,
+            "max_abs": 4.440892098500626e-16,
+            "actual": "b9feadca7a77c7ea7f5fbfed0c341cc2bc69bca3f2f81828b2870a05ce68b548",
+            "reference": "75b56f7cdae1c79e1c528e5dbd64cc873b969b8d58f1ff2b45bbaf6c284d7e2c"
+          },
+          "count": {
+            "rows": 4,
+            "fields": 40,
+            "undefined": 0,
+            "max_abs": 3.3306690738754696e-16,
+            "actual": "3dad4999f9e02266d8069bc119b91f2394bf15b7fdbb1b3c2cae4c2a4c524c1d",
+            "reference": "872ac2b44de2c233a32615871504c529a4108780a725a4e88c4bbd8e85574f74"
+          },
+          "zero": {
+            "rows": 5,
+            "fields": 40,
+            "undefined": 6,
+            "max_abs": 0.0,
+            "actual": "9f9cc48948f8a4952a45828bf12afc0d0defaf0826c79190c5b8bedd035bc689",
+            "reference": "51341ae8caaadaea77f8093faaab7fb16d6fd77a88028467447e30e8e448b3fb"
+          }
+        },
+        "prior_sha256": {
+          "figure-layer-1.tsv": "e541d31cce2dd4cdcab671903ca55c77674fce4e661487fc1ad639153cfce101",
+          "figure-layer-2.tsv": "6021a038c62c937a78e4ce60f45a7c5dfecd4add287030e4ab2584253a7d47e3",
+          "workbook-layer-1.tsv": "d0f47aa69625fef557585caafa5ee9e2d63c30c271883b780fa09d26081d00ae",
+          "workbook-layer-2.tsv": "56853d307fc4500eadfec975f627868b4b1b9b0397af077924a99136b814f65e"
+        },
+        "png_sha256": {
+          "figure-rows": "b6cfa8e989d55cce94dd6c38ec07d3f458177279fc2c4cd413f54af0349b7ebf",
+          "figure-weighted": "b6cfa8e989d55cce94dd6c38ec07d3f458177279fc2c4cd413f54af0349b7ebf",
+          "figure-col": "b6cfa8e989d55cce94dd6c38ec07d3f458177279fc2c4cd413f54af0349b7ebf",
+          "workbook-rows": "d977503f84ee5b66e575cff3facd86b7de837a1ae7ed7d2aa8c849a8a7b70a69",
+          "workbook-weighted": "d977503f84ee5b66e575cff3facd86b7de837a1ae7ed7d2aa8c849a8a7b70a69",
+          "workbook-col": "d977503f84ee5b66e575cff3facd86b7de837a1ae7ed7d2aa8c849a8a7b70a69",
+          "signed": "a03eede2560908cc2488b00e11866e6593b00a2e46b7602c382a59f3dbe7c9a5",
+          "reverse": "fa1321ddbacc571098eb200c2934b685542c5f35d2644e79f704d03655672a1a",
+          "identity": "5e2f9d467806ead7a84a94adec6a840ad7ef11e04d3a6e4b091b2fe738815ffe",
+          "dodge": "531a49082ef60fb377fd661740de4a1edc29bf4f4b4e6b15d97a993c888eb705",
+          "faceted": "f189cc57107bcb76a5379547114f4270bcece8b72d741947bcb451459e15d281",
+          "weighted": "ade5fc1b8008c3bca41cb058ab71da520ca6797d210a890cff84429c725e3bbd",
+          "count": "e4ede46d8194453dce82f38a3fc0cbd4bf4979791341171f08963575c173fe0f",
+          "zero": "f69a3cb174c3ef3b11018cd39b5de71258596317225a00d899bd5178b65c81ef"
+        },
+        "fields": 6893,
+        "rows": 719,
+        "max_abs": 2.2737367544323206e-13
+      },
+      "4.0.3": {
+        "checks": {
+          "figure-rows": {
+            "rows": 88,
+            "fields": 968,
+            "undefined": 0,
+            "max_abs": 4.996003610813204e-16,
+            "actual": "d5822572a518d661f5e883258ddbe345b99dbd598ba61de2785eb4cb200b4668",
+            "reference": "c6133d6f26952fe18fb2e46a8a7d1379c2543992a725e035d127c36309710b7f"
+          },
+          "figure-rows-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "4bb634494eb1aef691821b139ecff99dd4be9c42cc3826115206b2dfb9e451e0",
+            "reference": "3b837d4702751a7cddfab04a713fc1d27d6c77be432cb8840171fd1b1b3b9900"
+          },
+          "figure-weighted": {
+            "rows": 88,
+            "fields": 968,
+            "undefined": 0,
+            "max_abs": 4.996003610813204e-16,
+            "actual": "25cd82c5faeccc99be7a1efcc4d6a6ace0466614150b135fdc4ee29b21d4f297",
+            "reference": "c6133d6f26952fe18fb2e46a8a7d1379c2543992a725e035d127c36309710b7f"
+          },
+          "figure-weighted-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "4bb634494eb1aef691821b139ecff99dd4be9c42cc3826115206b2dfb9e451e0",
+            "reference": "3b837d4702751a7cddfab04a713fc1d27d6c77be432cb8840171fd1b1b3b9900"
+          },
+          "figure-col": {
+            "rows": 88,
+            "fields": 792,
+            "undefined": 0,
+            "max_abs": 4.996003610813204e-16,
+            "actual": "2706b12579468326a543ec215bbc96eb2459e3ba724fc14b17186e0bc335a79a",
+            "reference": "af06ffcb7af1dbfbc6e053fe4b3fe56758a4f064a3a3f9b42e643e93ffc33a64"
+          },
+          "figure-col-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "4bb634494eb1aef691821b139ecff99dd4be9c42cc3826115206b2dfb9e451e0",
+            "reference": "3b837d4702751a7cddfab04a713fc1d27d6c77be432cb8840171fd1b1b3b9900"
+          },
+          "workbook-rows": {
+            "rows": 87,
+            "fields": 957,
+            "undefined": 0,
+            "max_abs": 4.440892098500626e-16,
+            "actual": "9a38c1c0da099d3d49c6eddff1d4bc68f842199d60c0189e6ae6f95c4d31e6d7",
+            "reference": "66de9591c9f6fd7102a32d6d58472510165d565a56ffc40066fed0d9beb14fa4"
+          },
+          "workbook-rows-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "d5a6f625bc5d77dce407ed993ea634e6aade364d795bdcfd49445dfd75163887",
+            "reference": "dcb3bcbe713d8d0fdc73e0ca1bfa730b0270fe4a71dd02b093a67de10c78041b"
+          },
+          "workbook-weighted": {
+            "rows": 87,
+            "fields": 957,
+            "undefined": 0,
+            "max_abs": 4.440892098500626e-16,
+            "actual": "5245a096ef5ac740dbd58a8e9bc8ae5e4b19e1149af378f2bec1cb46165cd82f",
+            "reference": "66de9591c9f6fd7102a32d6d58472510165d565a56ffc40066fed0d9beb14fa4"
+          },
+          "workbook-weighted-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "d5a6f625bc5d77dce407ed993ea634e6aade364d795bdcfd49445dfd75163887",
+            "reference": "dcb3bcbe713d8d0fdc73e0ca1bfa730b0270fe4a71dd02b093a67de10c78041b"
+          },
+          "workbook-col": {
+            "rows": 87,
+            "fields": 783,
+            "undefined": 0,
+            "max_abs": 4.440892098500626e-16,
+            "actual": "b8cd122e18ed9cd3fd8712a911166e610a63bdc1164d6f64bc0948b1c70dca5e",
+            "reference": "88d5c3b251c68e03428dbd6d2688b9a2396cfc30f335dc43a0b23b7cb5082e21"
+          },
+          "workbook-col-points": {
+            "rows": 19,
+            "fields": 133,
+            "undefined": 0,
+            "max_abs": 2.2737367544323206e-13,
+            "actual": "d5a6f625bc5d77dce407ed993ea634e6aade364d795bdcfd49445dfd75163887",
+            "reference": "dcb3bcbe713d8d0fdc73e0ca1bfa730b0270fe4a71dd02b093a67de10c78041b"
+          },
+          "signed": {
+            "rows": 12,
+            "fields": 96,
+            "undefined": 0,
+            "max_abs": 0.0,
+            "actual": "7e4aebd1ac36749349877db15a29fbdd8444144ea213c08a1e54eb616f1debf0",
+            "reference": "6e31dde68b379248052d792ca8a1855507a99854286c3902ed34a257fc8080ad"
+          },
+          "reverse": {
+            "rows": 12,
+            "fields": 96,
+            "undefined": 0,
+            "max_abs": 3.3306690738754696e-16,
+            "actual": "3a68cc4d4ab524040cfddb5c36eba53e3a125609660a947204652c5c1bc7be59",
+            "reference": "092c3f1d822fe6bf96a1bc8e56ec4979041a09d38933a902f2b0431b47dc3ce6"
+          },
+          "identity": {
+            "rows": 12,
+            "fields": 96,
+            "undefined": 0,
+            "max_abs": 0.0,
+            "actual": "1ed793632baab0c49fce9328a4f0327c754e908da361cfa933463f573aab2ba9",
+            "reference": "93b01cc909c4f05f51a25ded62ccfbb52fe1beeea4a1c684769e6a18e5174b0d"
+          },
+          "dodge": {
+            "rows": 12,
+            "fields": 96,
+            "undefined": 0,
+            "max_abs": 3.552713678800501e-15,
+            "actual": "3bae141c7095484a302180d29bb090be2ee5e65bcec2e99e287e33c308ad24ae",
+            "reference": "e4a01dfb665c9792968a492b2bf02fcd1546c4222fb412692a29052876afc47a"
+          },
+          "faceted": {
+            "rows": 12,
+            "fields": 96,
+            "undefined": 0,
+            "max_abs": 5.551115123125783e-17,
+            "actual": "62d11af792924af3ac72906c02687c4a696c5c4dbc5a22020c530a9340a6ff5d",
+            "reference": "5524843ac9effb9796108889851da88ce639f98d1af5c99ad4474fe16dfd869d"
+          },
+          "weighted": {
+            "rows": 11,
+            "fields": 110,
+            "undefined": 0,
+            "max_abs": 4.440892098500626e-16,
+            "actual": "b9feadca7a77c7ea7f5fbfed0c341cc2bc69bca3f2f81828b2870a05ce68b548",
+            "reference": "75b56f7cdae1c79e1c528e5dbd64cc873b969b8d58f1ff2b45bbaf6c284d7e2c"
+          },
+          "count": {
+            "rows": 4,
+            "fields": 40,
+            "undefined": 0,
+            "max_abs": 3.3306690738754696e-16,
+            "actual": "3dad4999f9e02266d8069bc119b91f2394bf15b7fdbb1b3c2cae4c2a4c524c1d",
+            "reference": "872ac2b44de2c233a32615871504c529a4108780a725a4e88c4bbd8e85574f74"
+          },
+          "zero": {
+            "rows": 5,
+            "fields": 40,
+            "undefined": 0,
+            "max_abs": 0.0,
+            "actual": "4c02e018bd1227af812a4f151c23132c12a769fd204d988ffe57beed70e5aeec",
+            "reference": "48fd0e87ffb2db67d664fa25763009b313eb4f54fb868b7cfbd749a2236a9347"
+          }
+        },
+        "prior_sha256": {
+          "figure-layer-1.tsv": "e541d31cce2dd4cdcab671903ca55c77674fce4e661487fc1ad639153cfce101",
+          "figure-layer-2.tsv": "6021a038c62c937a78e4ce60f45a7c5dfecd4add287030e4ab2584253a7d47e3",
+          "workbook-layer-1.tsv": "d0f47aa69625fef557585caafa5ee9e2d63c30c271883b780fa09d26081d00ae",
+          "workbook-layer-2.tsv": "56853d307fc4500eadfec975f627868b4b1b9b0397af077924a99136b814f65e"
+        },
+        "png_sha256": {
+          "figure-rows": "b6cfa8e989d55cce94dd6c38ec07d3f458177279fc2c4cd413f54af0349b7ebf",
+          "figure-weighted": "b6cfa8e989d55cce94dd6c38ec07d3f458177279fc2c4cd413f54af0349b7ebf",
+          "figure-col": "b6cfa8e989d55cce94dd6c38ec07d3f458177279fc2c4cd413f54af0349b7ebf",
+          "workbook-rows": "d977503f84ee5b66e575cff3facd86b7de837a1ae7ed7d2aa8c849a8a7b70a69",
+          "workbook-weighted": "d977503f84ee5b66e575cff3facd86b7de837a1ae7ed7d2aa8c849a8a7b70a69",
+          "workbook-col": "d977503f84ee5b66e575cff3facd86b7de837a1ae7ed7d2aa8c849a8a7b70a69",
+          "signed": "a03eede2560908cc2488b00e11866e6593b00a2e46b7602c382a59f3dbe7c9a5",
+          "reverse": "fa1321ddbacc571098eb200c2934b685542c5f35d2644e79f704d03655672a1a",
+          "identity": "5e2f9d467806ead7a84a94adec6a840ad7ef11e04d3a6e4b091b2fe738815ffe",
+          "dodge": "531a49082ef60fb377fd661740de4a1edc29bf4f4b4e6b15d97a993c888eb705",
+          "faceted": "fe48294e28c306a4ee8b84e0d47c73735f8c589113fce6beb8f09fdeec84e8f4",
+          "weighted": "ade5fc1b8008c3bca41cb058ab71da520ca6797d210a890cff84429c725e3bbd",
+          "count": "e4ede46d8194453dce82f38a3fc0cbd4bf4979791341171f08963575c173fe0f",
+          "zero": "08410304069e985c1144d3398164eaf390a07dfef097d10ea985e3704afcfeb5"
+        },
+        "fields": 6893,
+        "rows": 719,
+        "max_abs": 2.2737367544323206e-13
+      }
+    },
+    "completed": 28,
+    "fail2": 3,
+    "skip3": 1,
+    "verifier_sha256": "58d974ac7eb6d1f3c8c064912b153c8fa7480e693f960aebabda2305bd5e7ee3",
+    "reference_sha256": "a33b5ed2e7987899a5546aad263349cee9fb65f125ad0b35a9ce0f676dd8985e",
+    "studies_sha256": "d0ae7ccf7692026e2be2f5e6ef6617ea819785a6bfc9a016dcfb005aae86720e",
+    "results_reproduced": false
+  }
+}
