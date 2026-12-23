@@ -18,6 +18,8 @@
 
 [Select gene–environment interactions](logistf/SELECTION.md) for binary or quantitative outcomes and inspect all 100 published R040 discovery sets.
 
+[Run quantitative SKAT, SKAT-O and ACAT-V](regenie-vc.md) with existing LOCO predictions. Inspect the alternate allele cutoff, ultra-rare collapse and rho diagnostics for each gene.
+
 [Test quantitative gene burdens with REGENIE predictions](regenie-burden.md) in Java. Use matched LOCO predictions, check the counted allele and review singleton carry in the membership report.
 
 [Test case-control associations with REGENIE predictions](regenie-bt.md) in Java. Choose the score test or a Firth correction and verify the original cohort settings.

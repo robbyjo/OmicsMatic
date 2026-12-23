@@ -4,6 +4,8 @@ Use `regenie-tools --method qt-java` for an additive, single-variant test of one
 
 For multiple variants grouped by gene, [test quantitative burden masks](regenie-burden.md) with the same predictions and trait inputs.
 
+For SKAT, SKAT-O and ACAT-V, [test multiple sites per mask](regenie-vc.md) and audit the effective columns and their weights.
+
 ## Choose one input mode
 
 For an existing single-trait quantitative fit, pass `--model FIT_DIR --genome-build b37` or `b38` in place of the phenotype, covariate, RINT and LOCO options below. Keep `--phenotype-columns Y1` and set it to the fitted trait. The model reader checks the declared build, version, prediction list and sealed file hashes. Use the same assembly in both steps. A build declaration cannot establish the coordinates in a BIM file.

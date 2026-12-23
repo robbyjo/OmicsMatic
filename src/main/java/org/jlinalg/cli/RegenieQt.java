@@ -19,6 +19,7 @@ final class RegenieQt {
     static int run(Map<String,String> o, PrintStream out, PrintStream err) {
         boolean binary = "bt-java".equals(o.get("method"));
         boolean burden = "burden-java".equals(o.get("method"));
+        boolean vc = "vc-java".equals(o.get("method"));
         return VariantScoreAnalysis.execute("regenie-tools", o.get("method"), o, out, err, (dir, manifest, warnings) -> {
             String order = required(o, "allele-order");
             if (!Set.of("first", "last").contains(order))
@@ -32,14 +33,18 @@ final class RegenieQt {
                 hashes.put(pin.path(), pin.sha256());
             }
             var bed = RegenieInputs.inspect("bed", prefix, null);
-            var data = RegenieQtData.read(burden ? RegenieMasks.traitOptions(o) : o, bed, dir, hashes, warnings);
-            manifest.put("engine", burden ? "Java REGENIE quantitative burden step 2"
+            var trait = vc ? RegenieVc.traitOptions(o) : burden ? RegenieMasks.traitOptions(o) : o;
+            var data = RegenieQtData.read(trait, bed, dir, hashes, warnings);
+            manifest.put("engine", vc ? "Java REGENIE quantitative variance-component tests"
+                    : burden ? "Java REGENIE quantitative burden step 2"
                     : "Java REGENIE " + (binary ? "binary" : "quantitative") + " additive single-variant step 2");
             manifest.put("rint", data.rint());
             manifest.put("genotype_samples", bed.sampleKeys().size());
             manifest.put("complete_samples", data.indices().length);
             manifest.put("variants", bed.variants());
-            if (burden) {
+            if (vc) {
+                RegenieVc.run(o, bed, data, order.equals("first"), mac, dir, hashes, manifest, warnings);
+            } else if (burden) {
                 var masks = RegenieMasks.read(o, bed, hashes, warnings);
                 RegenieBurden.run(masks, bed, data, order.equals("first"), mac, dir, manifest, warnings);
             } else test(bed, data, order.equals("first"), mac, dir, manifest, warnings, binary ? o : null);
@@ -236,7 +241,7 @@ final class RegenieQt {
         for (int i = 0; i < values.length; i++) values[i] -= origin;
     }
 
-    private static double dot(double[] a, double[] b) {
+    static double dot(double[] a, double[] b) {
         double sum = 0;
         for (int i = 0; i < a.length; i++) sum += a[i] * b[i];
         return sum;
@@ -244,7 +249,7 @@ final class RegenieQt {
 
     private static double norm(double[] v) { return Math.sqrt(dot(v, v)); }
 
-    private static void project(double[] v, List<double[]> basis) {
+    static void project(double[] v, List<double[]> basis) {
         for (double[] q : basis) {
             double coeff = dot(q, v);
             for (int i = 0; i < v.length; i++) v[i] -= coeff * q[i];

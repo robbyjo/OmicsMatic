@@ -8,6 +8,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 For quantitative gene tests, [use REGENIE predictions in Java](../regenie-burden.md). The controlled comparisons include burden masks and synonymous controls prepared with the [R010 workflow](../metabolite-masks.md).
 
+For P154 and P207, [test quantitative gene masks with SKAT, SKAT-O and ACAT-V](../regenie-vc.md). Review individual site weights and the effective column count after ultra-rare collapse.
+
 ## Find an analysis
 
 Use a fresh output directory for each search. Replace `omicsmatic.jar` with the executable JAR path. Searches run offline and do not start the listed software.

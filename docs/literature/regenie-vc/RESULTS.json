@@ -1,0 +1,375 @@
+{
+  "scope": "Quantitative REGENIE gene tests with matched LOCO predictions. Simulated hard calls only. P207 annotation categories are synthetic. No study replication, binary-trait tests, SBAT or GENE_P verification.",
+  "upstream": "https://github.com/rgcgithub/regenie/tree/v4.1.3",
+  "runtime": "REGENIE 4.1.3 Windows Cygwin",
+  "executable_sha256": "f5436f32547184fbfbd80e1b2bb484003ab37208442e6a0c9c8ddc848cd92b76",
+  "verifier_sha256": "ed7b160cdffb73dccf16aa4c7300e4d8ea7da9eb09e3d21ef5e2bb882498550d",
+  "simulation_helper_sha256": "0c6a0b7793244a834964d75bbb45bb22ea3ce59ed172bdc249e8976663bf05d1",
+  "tolerance": {
+    "relative": 5.1e-06,
+    "absolute": 1e-10
+  },
+  "studies": [
+    {
+      "paper_id": "P154",
+      "doi": "10.1038/s41588-024-01919-z",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525182.1/PMC11525182.1.xml",
+      "sha256": "db2dca5dafe1882d8e1412a2059f43656fed1a408ad1585366c59e64bd724aad"
+    },
+    {
+      "paper_id": "P207",
+      "doi": "10.1016/j.ajhg.2024.08.021",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11480795.1/PMC11480795.1.xml",
+      "sha256": "1b6279053b9a4821088b906ccc02e0b7441f29dc390ae89e2477577070cb9bd9"
+    }
+  ],
+  "notes": [
+    "The two RGC checks use the Cauchy SKAT-O and ACAT-V per-mask results. An independent calculation checks all four source tests.",
+    "The standalone SKAT-O test uses numerical integration. It is kept separate from Cauchy SKAT-O in both output tables.",
+    "Exit checks cover changed model predictions, missing masks, negative collapse count, multiple cutoffs and duplicate tests."
+  ],
+  "results": {
+    "regenie": "4.1.3",
+    "fixtures": {
+      "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+      "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+      "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+      "phenotype.txt": "11cefda9d6dcaf5e4501a484e9943666b06f8d659853537ba1b55a6bc5e28028",
+      "covariates.txt": "0d588a0cb4e335f50ace51734128232d5c24e49416182dee446bfaceea2d9749"
+    },
+    "cases": {
+      "r010": {
+        "rows": 60,
+        "tests": {
+          "ADD-ACATO": 12,
+          "ADD-ACATV": 12,
+          "ADD-SKAT": 12,
+          "ADD-SKATO": 12,
+          "ADD-SKATO-ACAT": 12
+        },
+        "columns": 170,
+        "rho_rows": 89,
+        "tails": {
+          "CHI1": 2,
+          "DAVIES": 56,
+          "KUONEN": 31
+        },
+        "max_absolute_error": {
+          "CHISQ": 4.88869e-07,
+          "LOG10P": 4.77709e-07
+        }
+      },
+      "control": {
+        "rows": 8,
+        "tests": {
+          "ADD-ACATO": 2,
+          "ADD-ACATV": 2,
+          "ADD-SKAT": 2,
+          "ADD-SKATO": 2
+        },
+        "columns": 10,
+        "rho_rows": 16,
+        "tails": {
+          "DAVIES": 7,
+          "KUONEN": 9
+        },
+        "max_absolute_error": {
+          "CHISQ": 2.56723e-07,
+          "LOG10P": 4.80386e-07
+        }
+      },
+      "acato": {
+        "rows": 36,
+        "tests": {
+          "ADD-ACATO": 12,
+          "ADD-ACATV": 12,
+          "ADD-SKAT": 12
+        },
+        "columns": 170,
+        "rho_rows": 23,
+        "tails": {
+          "CHI1": 2,
+          "DAVIES": 8,
+          "KUONEN": 13
+        },
+        "max_absolute_error": {
+          "CHISQ": 4.88869e-07,
+          "LOG10P": 4.07765e-07
+        }
+      },
+      "skat": {
+        "rows": 12,
+        "tests": {
+          "ADD-SKAT": 12
+        },
+        "columns": 170,
+        "rho_rows": 12,
+        "tails": {
+          "CHI1": 1,
+          "DAVIES": 8,
+          "KUONEN": 3
+        },
+        "max_absolute_error": {
+          "CHISQ": 4.88869e-07,
+          "LOG10P": 3.33854e-07
+        }
+      },
+      "acatv": {
+        "rows": 12,
+        "tests": {
+          "ADD-ACATV": 12
+        },
+        "columns": 170,
+        "rho_rows": 0,
+        "tails": {},
+        "max_absolute_error": {
+          "CHISQ": 3.00258e-07,
+          "LOG10P": 3.46319e-07
+        }
+      },
+      "reverse-common": {
+        "rows": 12,
+        "tests": {
+          "ADD-ACATO": 3,
+          "ADD-ACATV": 3,
+          "ADD-SKAT": 3,
+          "ADD-SKATO": 3
+        },
+        "columns": 7,
+        "rho_rows": 17,
+        "tails": {
+          "CHI1": 2,
+          "KUONEN": 15
+        },
+        "max_absolute_error": {
+          "CHISQ": 3.00258e-07,
+          "LOG10P": 3.46319e-07
+        }
+      },
+      "rare": {
+        "rows": 50,
+        "tests": {
+          "ADD-ACATO": 10,
+          "ADD-ACATV": 10,
+          "ADD-SKAT": 10,
+          "ADD-SKATO": 10,
+          "ADD-SKATO-ACAT": 10
+        },
+        "columns": 10,
+        "rho_rows": 10,
+        "tails": {
+          "CHI1": 10
+        },
+        "max_absolute_error": {
+          "CHISQ": 4.57513e-06,
+          "LOG10P": 4.85748e-06
+        }
+      },
+      "individual": {
+        "rows": 65,
+        "tests": {
+          "ADD-ACATO": 13,
+          "ADD-ACATV": 13,
+          "ADD-SKAT": 13,
+          "ADD-SKATO": 13,
+          "ADD-SKATO-ACAT": 13
+        },
+        "columns": 21,
+        "rho_rows": 41,
+        "tails": {
+          "CHI1": 9,
+          "DAVIES": 15,
+          "KUONEN": 17
+        },
+        "max_absolute_error": {
+          "CHISQ": 4.93034e-06,
+          "LOG10P": 4.9092e-06
+        }
+      },
+      "unfolded": {
+        "rows": 65,
+        "tests": {
+          "ADD-ACATO": 13,
+          "ADD-ACATV": 13,
+          "ADD-SKAT": 13,
+          "ADD-SKATO": 13,
+          "ADD-SKATO-ACAT": 13
+        },
+        "columns": 13,
+        "rho_rows": 13,
+        "tails": {
+          "CHI1": 13
+        },
+        "max_absolute_error": {
+          "CHISQ": 4.57513e-06,
+          "LOG10P": 4.85748e-06
+        }
+      },
+      "two-tests": {
+        "rows": 20,
+        "tests": {
+          "ADD-ACATV": 10,
+          "ADD-SKAT": 10
+        },
+        "columns": 14,
+        "rho_rows": 10,
+        "tails": {
+          "CHI1": 7,
+          "DAVIES": 1,
+          "KUONEN": 2
+        },
+        "max_absolute_error": {
+          "CHISQ": 4.57513e-06,
+          "LOG10P": 4.85748e-06
+        }
+      },
+      "reverse-rare": {
+        "rows": 55,
+        "tests": {
+          "ADD-ACATO": 11,
+          "ADD-ACATV": 11,
+          "ADD-SKAT": 11,
+          "ADD-SKATO": 11,
+          "ADD-SKATO-ACAT": 11
+        },
+        "columns": 15,
+        "rho_rows": 25,
+        "tails": {
+          "CHI1": 9,
+          "KUONEN": 16
+        },
+        "max_absolute_error": {
+          "CHISQ": 1.36901e-06,
+          "LOG10P": 4.85748e-06
+        }
+      },
+      "carry": {
+        "rows": 28,
+        "tests": {
+          "ADD-ACATO": 7,
+          "ADD-ACATV": 7,
+          "ADD-SKAT": 7,
+          "ADD-SKATO": 7
+        },
+        "columns": 7,
+        "rho_rows": 7,
+        "tails": {
+          "CHI1": 7
+        },
+        "max_absolute_error": {
+          "CHISQ": 8.64357e-09,
+          "LOG10P": 3.39579e-08
+        }
+      },
+      "mac": {
+        "rows": 15,
+        "tests": {
+          "ADD-ACATO": 3,
+          "ADD-ACATV": 3,
+          "ADD-SKAT": 3,
+          "ADD-SKATO": 3,
+          "ADD-SKATO-ACAT": 3
+        },
+        "columns": 10,
+        "rho_rows": 24,
+        "tails": {
+          "DAVIES": 7,
+          "KUONEN": 17
+        },
+        "max_absolute_error": {
+          "CHISQ": 4.93034e-06,
+          "LOG10P": 4.43775e-07
+        }
+      },
+      "mixed": {
+        "rows": 50,
+        "tests": {
+          "ADD-ACATO": 10,
+          "ADD-ACATV": 10,
+          "ADD-SKAT": 10,
+          "ADD-SKATO": 10,
+          "ADD-SKATO-ACAT": 10
+        },
+        "columns": 13,
+        "rho_rows": 31,
+        "tails": {
+          "CHI1": 7,
+          "DAVIES": 8,
+          "KUONEN": 16
+        },
+        "max_absolute_error": {
+          "CHISQ": 4.89566e-06,
+          "LOG10P": 4.85748e-06
+        }
+      },
+      "study": {
+        "rows": 16,
+        "tests": {
+          "ADD-ACATV": 4,
+          "ADD-SKAT": 4,
+          "ADD-SKATO": 4,
+          "ADD-SKATO-ACAT": 4
+        },
+        "columns": 10,
+        "rho_rows": 25,
+        "tails": {
+          "CHI1": 1,
+          "DAVIES": 22,
+          "KUONEN": 2
+        },
+        "max_absolute_error": {
+          "CHISQ": 4.57513e-06,
+          "LOG10P": 4.18171e-06
+        }
+      },
+      "signal": {
+        "rows": 50,
+        "tests": {
+          "ADD-ACATO": 10,
+          "ADD-ACATV": 10,
+          "ADD-SKAT": 10,
+          "ADD-SKATO": 10,
+          "ADD-SKATO-ACAT": 10
+        },
+        "columns": 18,
+        "rho_rows": 38,
+        "tails": {
+          "CHI1": 6,
+          "KUONEN": 32
+        },
+        "max_absolute_error": {
+          "CHISQ": 0.000373933,
+          "LOG10P": 4.05489e-05
+        }
+      }
+    },
+    "sealed_tables_matched": 5,
+    "exit_checks": [
+      2,
+      3,
+      2,
+      2,
+      2
+    ],
+    "scores": 554,
+    "independent_gene_acat_checks": 4,
+    "upstream_gene_acat": {
+      "ADD-ACATV": {
+        "upstream_test": "ADD-ACATV-ACAT",
+        "masks": 4,
+        "log10p": 0.826292
+      },
+      "ADD-SKATO-ACAT": {
+        "upstream_test": "ADD-SKATO-ACAT",
+        "masks": 4,
+        "log10p": 0.818666
+      }
+    },
+    "examples": [
+      "java -jar omicsmatic.jar regenie-tools --method vc-java --genotypes example_3chr --phenotypes phenotype.txt --phenotype-columns Y1 --covariates covariates.txt --covariate-columns V1,V2,V3 --loco fit_1.loco --allele-order last --min-mac 1 --set-list fixture/sets.txt --annotations fixture/annotations.txt --masks fixture/masks.txt --vc-max-aaf 0.5 --vc-mac-thr 10 --vc-tests skat,skato,skato-acat,acatv,acato-full --out java-r010 --no-config --no-log",
+      "java -jar omicsmatic.jar regenie-tools --method vc-java --genotypes rare --phenotypes phenotype.txt --phenotype-columns Y1 --covariates covariates.txt --covariate-columns V1,V2,V3 --loco fit_1.loco --allele-order last --min-mac 1 --set-list sets.txt --annotations annotations.txt --masks masks.txt --vc-max-aaf 0.005 --vc-mac-thr 2 --vc-tests skat,skato,skato-acat,acatv,acato-full --out java-mixed --no-config --no-log",
+      "java -jar omicsmatic.jar regenie-tools --method vc-java --genotypes rare --phenotypes phenotype.txt --phenotype-columns Y1 --covariates covariates.txt --covariate-columns V1,V2,V3 --loco fit_1.loco --allele-order last --min-mac 1 --set-list study-sets.txt --annotations study-annotations.txt --masks study-masks.txt --vc-max-aaf 0.01 --vc-mac-thr 2 --vc-tests skato,skato-acat,acatv --combine-masks acat --out java-study --no-config --no-log",
+      "java -jar omicsmatic.jar regenie-tools --method vc-java --genotypes example_3chr --model model --genome-build b37 --phenotype-columns Y1 --allele-order last --min-mac 1 --set-list fixture/sets.txt --annotations fixture/annotations.txt --masks fixture/masks.txt --vc-max-aaf 0.5 --vc-mac-thr 10 --vc-tests skat,skato,skato-acat,acatv,acato-full --out java-sealed --no-config --no-log"
+    ]
+  }
+}

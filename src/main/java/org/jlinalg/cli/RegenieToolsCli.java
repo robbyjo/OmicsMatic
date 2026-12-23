@@ -22,11 +22,11 @@ final class RegenieToolsCli {
     static int run(String[] args,PrintStream out,PrintStream err){
         if(Arrays.asList(args).contains("--help")){out.println(help());return 0;}
         try{
-            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.add("loco");allowed.add("approx-carriers");
+            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.add("loco");allowed.add("approx-carriers");allowed.addAll(Set.of("vc-tests","vc-mac-thr","combine-masks"));
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
             Map<String,String> o=options(flags,allowed);String method=required(o,"method");
-            if (method.equals("qt-java") || method.equals("bt-java") || method.equals("burden-java")) return RegenieQt.run(o, out, err);
+            if (method.equals("qt-java") || method.equals("bt-java") || method.equals("burden-java") || method.equals("vc-java")) return RegenieQt.run(o, out, err);
             choice(o,"method",null,Set.of("fit","test","genes"));
             var applicable=new HashSet<>(COMMON);applicable.addAll(method.equals("fit")?FIT:TEST);if(method.equals("genes"))applicable.addAll(GENES);
             for(String key:o.keySet())if(!applicable.contains(key))throw new IllegalArgumentException("--"+key+" does not apply to "+method);
@@ -227,6 +227,13 @@ final class RegenieToolsCli {
           For either Firth mode supply a threshold. Review failed corrections in excluded.tsv.
           SKIP3 restore missing files. FAIL2 correct inputs and use a fresh directory.
           See docs/literature/regenie-bt.md for assumptions, version differences and replay.
+
+        regenie-tools --method vc-java --genotypes BED_PREFIX --phenotype-columns NAME
+          Use the qt-java trait and prediction inputs below with --annotations FILE --set-list FILE --masks FILE
+          --vc-max-aaf FRACTION [--vc-mac-thr 10] --vc-tests CSV [--combine-masks acat]
+          Select skat, skato, skato-acat, acatv, acato or acato-full. Quantitative hard calls only.
+          Optional gene-acat.tsv combines masks separately per test.
+          Inspect membership.tsv, columns.tsv, rho.tsv and excluded.tsv. See docs/literature/regenie-vc.md.
 
         regenie-tools --method burden-java --genotypes BED_PREFIX --phenotype-columns NAME
           Use the qt-java inputs below and --annotations FILE --set-list FILE --masks FILE
