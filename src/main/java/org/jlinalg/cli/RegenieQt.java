@@ -61,7 +61,8 @@ final class RegenieQt {
                     : vc ? "Java REGENIE quantitative variance-component tests"
                     : binary && burden ? "Java REGENIE binary burden step 2"
                     : burden ? "Java REGENIE quantitative burden step 2"
-                    : "Java REGENIE " + (binary ? "binary" : "quantitative") + " additive single-variant step 2");
+                    : "Java REGENIE " + (binary ? "binary" : "quantitative") + " "
+                    + o.getOrDefault("test", "additive") + " single-variant step 2");
             manifest.put("rint", data.rint());
             manifest.put("genotype_samples", bed.sampleKeys().size());
             manifest.put("complete_samples", data.indices().length);
@@ -128,6 +129,7 @@ final class RegenieQt {
         long xRows = 0, maleHets = 0, negativeInfo = 0, belowInfo = 0;
         int n = data.indices().length;
         var basis = basis(data.covariates(), n);
+        var model = RegenieNonAdditive.read(options, skip, bgen, n, manifest, warnings);
         var bt = binary == null ? null : new RegenieBt(binary, data, basis, manifest, warnings);
         double sy = bt == null ? quantitative(data, basis, manifest, warnings) : 1;
         int df = n - basis.size();
@@ -152,6 +154,7 @@ final class RegenieQt {
              var audit = build == null ? null : VariantScoreAnalysis.output(dir, "x-variants.tsv",
                      "CHROM", "GENPOS", "ID", "REGION", "N_OBSERVED", "N_MALE", "N_HET_MALE", "AN",
                      "AC", "MAC", "A1FREQ", "MEAN_DOSAGE");
+             var inheritance = model == null ? null : model.open(dir);
              var doses = bgen ? RegenieDosage.open(dir, bt != null) : null;
              var excluded = VariantScoreAnalysis.output(dir, "excluded.tsv", rejected.toArray(String[]::new))) {
             if (!bgen) bytes.skipNBytes(3); // magic and length checked by RegenieInputs
@@ -160,7 +163,7 @@ final class RegenieQt {
                 int chr, pos;
                 String id, a, b;
                 if (bgen) {
-                    marker = probabilities.next(data.indices(), first, g, variance);
+                    marker = probabilities.next(data.indices(), first, g, variance, model);
                     if (marker == null) break;
                     chr = RegenieDosage.chromosome(marker.chrom());
                     pos = marker.position();
@@ -233,6 +236,12 @@ final class RegenieQt {
                 String reason = observed == 0 ? "NO_CALLS" : mac == 0 ? "MONOMORPHIC"
                         : mac < minMac ? "LOW_MAC" : info < minInfo ? "LOW_INFO" : null;
                 if ("LOW_INFO".equals(reason)) belowInfo++;
+                if (model != null) {
+                    String rejection = model.recode(inheritance, chr, pos, id, first ? b : a, g, observed,
+                            bgen ? marker.bits() : 0, counts, data.sex());
+                    if (reason == null) reason = rejection;
+                    mean = model.mean();
+                }
                 if (reason == null) {
                     if (observed < n)
                         for (int i = 0; i < n; i++) if (Double.isNaN(g[i])) g[i] = mean;
@@ -240,9 +249,9 @@ final class RegenieQt {
                     // Keep the original unrounded value in the audit even when masked on output.
                     if (bgen) record.add(info < 0 && !profile.equals("2.2.4") ? "NA" : info);
                     record.add(observed);
-                    record.add("ADD");
+                    record.add(model == null ? "ADD" : model.label());
                     if (bt != null) {
-                        var value = bt.test(chr, residual, g, mac, mean > 1);
+                        var value = bt.test(chr, residual, g, mac, model == null && mean > 1);
                         reason = value.reason();
                         if (reason == null) record.addAll(List.of(value.beta(), value.se(), value.chisq(),
                                 value.logP(), value.scoreLogP(), value.method()));
@@ -305,6 +314,11 @@ final class RegenieQt {
             throw new IOException("X-specific settings requested without chromosome X variants");
         } else if (build != null) {
             Files.delete(dir.resolve("x-variants.tsv"));
+        }
+        if (model != null) {
+            model.finish(xRows, warnings);
+            if (tested == 0) throw new IOException("No testable " + model.label()
+                    + " variants. Check ALLELE1, --require-minor, homozygotes, MAC, INFO and residual variation");
         }
         if (tested == 0 && bgen)
             throw new IOException("No testable BGEN variants. Check INFO, MAC, missingness, covariates and fit diagnostics");

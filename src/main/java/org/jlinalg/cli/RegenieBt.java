@@ -21,7 +21,7 @@ final class RegenieBt {
     private final double[][] x;
     private final String correction;
     private final double threshold;
-    private final boolean back, carriers, probabilities;
+    private final boolean back, carriers, preciseProjection;
     private int chromosome;
     private Fit nullFit;
     private double[] fixed;
@@ -29,7 +29,8 @@ final class RegenieBt {
 
     RegenieBt(Map<String,String> options, RegenieQtData data, List<double[]> basis,
               Map<String,Object> manifest, List<String> warnings) throws IOException {
-        probabilities = "bgen".equals(options.get("format"));
+        preciseProjection = "bgen".equals(options.get("format"))
+                || "bt-java".equals(options.get("method")) && !"additive".equals(options.getOrDefault("test", "additive"));
         y = data.y();
         x = basis.toArray(double[][]::new);
         int cases = 0;
@@ -86,11 +87,11 @@ final class RegenieBt {
         if (chromosome != chr) {
             // Tighten the unpenalized null fit for low-variance imputed dosages.
             nullFit = RegenieFirth.fit(y, x, prediction, new double[x.length], x.length, false,
-                    probabilities ? 1e-12 : 1e-9);
+                    preciseProjection ? 1e-12 : 1e-9);
             fixed = null;
             chromosome = chr;
         }
-        // Residualize the minor-allele dosage in the null logistic metric, preserving
+        // Residualize the coded marker in the null logistic metric, preserving
         // the original requested allele for the reported frequency and effect.
         double[] coef = new double[x.length], w = nullFit.weight();
         int nonzero = 0;
@@ -109,8 +110,8 @@ final class RegenieBt {
             for (int j = 0; j < x.length; j++) residual -= coef[j] * x[j][i];
             info += w[i] * residual * residual;
             // With fractional dosages a small residual null score can change a sparse
-            // marker statistic. Use the weighted projection directly for BGEN.
-            score += (sparse && !probabilities ? raw : residual) * (y[i] - nullFit.probability()[i]);
+            // marker statistic. Project directly for BGEN and non-additive markers.
+            score += (sparse && !preciseProjection ? raw : residual) * (y[i] - nullFit.probability()[i]);
             if (correction.equals("firth-approx")) g[i] = restrict && raw <= 1e-4 ? 0 : residual;
         }
         if (info < 1e-12) return Result.skip("NO_RESIDUAL_VARIANCE");

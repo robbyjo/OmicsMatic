@@ -666,6 +666,7 @@ final class OmicsCatalogCli {
                     + "Use bt-burden-java for case-control burdens. Verify Firth settings and case counts. "
                     + "For chromosome X use qt-java or bt-java with --genome-build b37 or b38 and LOCO row 23. "
                     + "For imputed probabilities check --format bgen, --sample and --min-info in docs/literature/regenie-bgen.md. "
+                    + "For --test dominant or recessive check ALLELE1 and --min-homs in docs/literature/regenie-nonadditive.md. "
                     + "Check FAM sex, --sex-specific and --x-profile in docs/literature/regenie-x.md. "
                     + "Use the original runtime for step 1 and unsupported methods. Skip if unavailable.";
             case "phewas-r" -> "Use phewas map-codes for diagnosis mapping and phewas associate for adjusted "

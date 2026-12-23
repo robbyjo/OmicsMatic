@@ -1,0 +1,235 @@
+{
+  "scope": "Native dominant and recessive single-marker tests with supplied REGENIE predictions. Synthetic comparisons and P186 publication checks.",
+  "warnings": [
+    "REGENIE 2.2.4 missing 8-bit BGEN calls affected four results. Preserve sample alignment and verify sample sex.",
+    "REGENIE 4.1.3 dominant BED approximate Firth reported TEST_FAIL at r5 while Java and the independent optimizer converged. Review rare genotype groups and compare full Firth.",
+    "194 fields among successful Firth comparisons differ beyond print precision. Compare borderline estimates with the intended release.",
+    "FinnGen genotypes, individual carrier counts and regressions were not reconstructed."
+  ],
+  "validation": {
+    "reference_sha256": "54b75f91d040146c223cef862e813a159779ba53b20cabf9f2fe213f33483462",
+    "control_pins_sha256": "0d2abd59d61d6425796034972d7f0450863e9f6cca8c9e691799a92c1497ff6a",
+    "runtime_outputs": {
+      "3.2.2": {
+        "QT-bed-dominant": "581de737001457b0e872847915cc699220c2bfc41f89be5e9c2b7b94edac5923",
+        "QT-bed-dominant-reverse": "6fc8d2506ae3af37c1043d9235f4971c5f025983471a4c388672b8e3344ca32f",
+        "QT-bed-recessive": "5751665193d51e25341e268ea2581709dd0e8bcc0a65e80015b0f52b535a8fef",
+        "QT-bed-recessive-reverse": "8eeb37f370859bdc1ac68ef3f4e7ec3aab8421b575fa80d1a3920c821ff2e195",
+        "QT-bgen-dominant": "18381ddde60e763f8070369df6a4a57c36ad1e5fd3967263c679ca54e93ecc82",
+        "QT-bgen-dominant-reverse": "75cfe2ec69e610ea69ee7ef16f38e1c4860b8a53a075e36833e53ff5885d3bd4",
+        "QT-bgen-recessive": "d626ffe782541ba110c49ad014ec2901da07bbec7591f040732ca8696ea0a092",
+        "QT-bgen-recessive-reverse": "1ea65a35fcc7ccd487149a1823efe3a1e9e165f96faa66fbae7ad7330983a7fb",
+        "BT-bed-dominant": "42ef477ed07fb171f9d79bd9fc31b6cbf3987585faeaa5662057d7e77259a856",
+        "BT-bed-dominant-reverse": "7c467ded8d76b118d17cc89253ef2e7db7a3c6837ad22bf132645b2f0f2d1a33",
+        "BT-bed-recessive": "68bdfb94fe4ca1eb4ffa59796a2fd31c06a858b658f62239d9757473477db01c",
+        "BT-bed-recessive-reverse": "88ff0c6ed6b3b5af34a6f62a32a106eb51f0142ac7258d88f0e3a37068298da5",
+        "BT-bgen-dominant": "5f99ac13a22ae68f323fd04faffaf0a4e29d4986be799197af2587e0358c296c",
+        "BT-bgen-dominant-reverse": "1025f599b6bd211b6839fc9c302ee81537d8b03bf8387b4b3f2d57468dae820c",
+        "BT-bgen-recessive": "d0088c245b04cedefc20c216b2084d297fbef7411999ecd2e0d3e65b6bd96da1",
+        "BT-bgen-recessive-reverse": "cc6fd6afea0540270017595e6419bafdb8c520f4947c644186f3fb313629ca44"
+      },
+      "4.1.3": {
+        "QT-bed-dominant": "581de737001457b0e872847915cc699220c2bfc41f89be5e9c2b7b94edac5923",
+        "QT-bed-dominant-reverse": "6fc8d2506ae3af37c1043d9235f4971c5f025983471a4c388672b8e3344ca32f",
+        "QT-bed-recessive": "5751665193d51e25341e268ea2581709dd0e8bcc0a65e80015b0f52b535a8fef",
+        "QT-bed-recessive-reverse": "8eeb37f370859bdc1ac68ef3f4e7ec3aab8421b575fa80d1a3920c821ff2e195",
+        "QT-bgen-dominant": "18381ddde60e763f8070369df6a4a57c36ad1e5fd3967263c679ca54e93ecc82",
+        "QT-bgen-dominant-reverse": "75cfe2ec69e610ea69ee7ef16f38e1c4860b8a53a075e36833e53ff5885d3bd4",
+        "QT-bgen-dominant-missing": "48a943cb3a61c70712e31c03f79587c851ca88bf7013d1fcac61bc8474c7888f",
+        "QT-bgen-dominant-16bit": "0c3017f7671eba791bdaeae5158e5031c12eeff66f26618f6834cb8e62baf7e3",
+        "QT-bgen-recessive": "d626ffe782541ba110c49ad014ec2901da07bbec7591f040732ca8696ea0a092",
+        "QT-bgen-recessive-reverse": "1ea65a35fcc7ccd487149a1823efe3a1e9e165f96faa66fbae7ad7330983a7fb",
+        "QT-bgen-recessive-missing": "9fd82607574c718d516d044c717e40a5bb8049be77353428e9daf069f7581752",
+        "QT-bgen-recessive-16bit": "f434d71e71da9197fae5b63fe3a0a4ecc8af2283fe6ef6edad2d937423c3a191",
+        "BT-bed-dominant": "c94f0acb4f64e7fa6b78c5ee34401f9975729fa4eb027f53ad52ea35870949a8",
+        "BT-bed-dominant-reverse": "1e046bda4919a1eb94fb8853580b2fae661722080fb85ca701a594e86b11dd1d",
+        "BT-bed-dominant-firth": "54384437331900d0bc4e5e4848fca9c8e327cecaf4b4b466af50fc942750a64f",
+        "BT-bed-dominant-firth-approx": "688dd8817e7cf704edd0e32cfdd77b806a89b6a9c34799783416f7c576c43e81",
+        "BT-bed-recessive": "50e91147d87c5ff14cab475c7624a9370f2b3369443ebdf601b019ec0a323ffb",
+        "BT-bed-recessive-reverse": "f21323461cc3d15900e01419432cd2f8369604dedd9294a89b3596ad6a8c96c1",
+        "BT-bed-recessive-firth": "8db4060cf4892c878ac09b10def9c2a26a8ad9f9e30f9e6172868391ea2c3de3",
+        "BT-bed-recessive-firth-approx": "617c4fbd25de916de84530a9988101ed64e24187bcb4c15bf9584c3e01a324c2",
+        "BT-bgen-dominant": "5f99ac13a22ae68f323fd04faffaf0a4e29d4986be799197af2587e0358c296c",
+        "BT-bgen-dominant-reverse": "1025f599b6bd211b6839fc9c302ee81537d8b03bf8387b4b3f2d57468dae820c",
+        "BT-bgen-dominant-missing": "ea8c67cd905b8916c3bee6d0710ed41d0c7842efe51862ff055cbf538ee55dbd",
+        "BT-bgen-dominant-16bit": "e41983d05edf3e71bd7b622da25371b8ab913ea042d057926a02f4519495e616",
+        "BT-bgen-dominant-firth": "d4cb8420a160ee910c97ed48a2802efdf69db294174f4ff9f5673bf82a1f72d0",
+        "BT-bgen-dominant-firth-approx": "4f948a79742165f293b8faa86633e09526c592afd0cf5a318032c19a443260d1",
+        "BT-bgen-recessive": "1501c3b6a06bdafd27d47d74fa04b5f7172c6eb56f5dd4550f75dd1e0cd3e245",
+        "BT-bgen-recessive-reverse": "cc6fd6afea0540270017595e6419bafdb8c520f4947c644186f3fb313629ca44",
+        "BT-bgen-recessive-missing": "b05de2cad97eaa05447919bd720255d895e3081e9352f319f3bb99b8b1be0e7c",
+        "BT-bgen-recessive-16bit": "f0993b3afb9bfbe4c6ccd50ecd98c3647be6582ab7713e8bbf78fed61bf11041",
+        "BT-bgen-recessive-firth": "5d9b72b1e72316eae389392d282da2584c9b667f8f5a0955e7bb3aba6be3418b",
+        "BT-bgen-recessive-firth-approx": "d608a0f9ca54098f0e7019807db25c0addb38fdbed749f4ecba590a6d8d45916"
+      },
+      "2.2.4": {
+        "QT-bed-dominant": "581de737001457b0e872847915cc699220c2bfc41f89be5e9c2b7b94edac5923",
+        "QT-bed-dominant-reverse": "6fc8d2506ae3af37c1043d9235f4971c5f025983471a4c388672b8e3344ca32f",
+        "QT-bed-recessive": "897bd089a48f2be6ef05e83ef6bd2563df0221e5ec4fa61888c3ab4e7279e5c6",
+        "QT-bed-recessive-reverse": "92930257410e9745451e719190f1d11cdb709fc938397aceacb585893a491d69",
+        "QT-bgen-dominant": "18381ddde60e763f8070369df6a4a57c36ad1e5fd3967263c679ca54e93ecc82",
+        "QT-bgen-dominant-reverse": "75cfe2ec69e610ea69ee7ef16f38e1c4860b8a53a075e36833e53ff5885d3bd4",
+        "QT-bgen-dominant-missing": "c811c0f9643305e0c6c55eeda62bb148c9c8d2c1c81aaffd3db9259983f05862",
+        "QT-bgen-recessive": "c74a98c5fa9e85a6b84287fe8a90d974881f05811494e7d66492234762b5f44e",
+        "QT-bgen-recessive-reverse": "43d4ea0a47262c3714791fac99057f57e7f76955d6ed625854fb55314c64c1a8",
+        "QT-bgen-recessive-missing": "62c4065ca8d96790251b3501db0e6f501ee2f5cc9ff5240801a70805119f0d57",
+        "BT-bed-dominant": "42ef477ed07fb171f9d79bd9fc31b6cbf3987585faeaa5662057d7e77259a856",
+        "BT-bed-dominant-reverse": "7c467ded8d76b118d17cc89253ef2e7db7a3c6837ad22bf132645b2f0f2d1a33",
+        "BT-bed-recessive": "b3bbfe6d8d2ea0bb19c7d34b2b800adfae16a73223281b764946df3399e27d81",
+        "BT-bed-recessive-reverse": "82e6921bbfd34984f7d950a4faf3a0ab257b5f3d70bfaa21fc38933f91c9fb03",
+        "BT-bgen-dominant": "5f99ac13a22ae68f323fd04faffaf0a4e29d4986be799197af2587e0358c296c",
+        "BT-bgen-dominant-reverse": "1025f599b6bd211b6839fc9c302ee81537d8b03bf8387b4b3f2d57468dae820c",
+        "BT-bgen-dominant-missing": "685127615015355759bdb9494301b9886ca3ac31771378a70f6963d0f187273a",
+        "BT-bgen-recessive": "fc6d9da59d8e9f6648c73ff3e86820a615ac03717ede2060a3d015e8da2f2d55",
+        "BT-bgen-recessive-reverse": "6bf13935b7a2ee57255e92494668e86823fdff81501174ff675f2db9bc357fb7",
+        "BT-bgen-recessive-missing": "a0f9549a9b1497fd2753e95e7c92c3646f4527593820071537c1260f96f2eba5"
+      },
+      "3.1.1": {
+        "QT-bed-dominant": "581de737001457b0e872847915cc699220c2bfc41f89be5e9c2b7b94edac5923",
+        "QT-bed-dominant-reverse": "6fc8d2506ae3af37c1043d9235f4971c5f025983471a4c388672b8e3344ca32f",
+        "QT-bed-recessive": "5751665193d51e25341e268ea2581709dd0e8bcc0a65e80015b0f52b535a8fef",
+        "QT-bed-recessive-reverse": "8eeb37f370859bdc1ac68ef3f4e7ec3aab8421b575fa80d1a3920c821ff2e195",
+        "QT-bgen-dominant": "18381ddde60e763f8070369df6a4a57c36ad1e5fd3967263c679ca54e93ecc82",
+        "QT-bgen-dominant-reverse": "75cfe2ec69e610ea69ee7ef16f38e1c4860b8a53a075e36833e53ff5885d3bd4",
+        "QT-bgen-recessive": "d626ffe782541ba110c49ad014ec2901da07bbec7591f040732ca8696ea0a092",
+        "QT-bgen-recessive-reverse": "1ea65a35fcc7ccd487149a1823efe3a1e9e165f96faa66fbae7ad7330983a7fb",
+        "BT-bed-dominant": "42ef477ed07fb171f9d79bd9fc31b6cbf3987585faeaa5662057d7e77259a856",
+        "BT-bed-dominant-reverse": "7c467ded8d76b118d17cc89253ef2e7db7a3c6837ad22bf132645b2f0f2d1a33",
+        "BT-bed-recessive": "68bdfb94fe4ca1eb4ffa59796a2fd31c06a858b658f62239d9757473477db01c",
+        "BT-bed-recessive-reverse": "88ff0c6ed6b3b5af34a6f62a32a106eb51f0142ac7258d88f0e3a37068298da5",
+        "BT-bgen-dominant": "5f99ac13a22ae68f323fd04faffaf0a4e29d4986be799197af2587e0358c296c",
+        "BT-bgen-dominant-reverse": "1025f599b6bd211b6839fc9c302ee81537d8b03bf8387b4b3f2d57468dae820c",
+        "BT-bgen-recessive": "d0088c245b04cedefc20c216b2084d297fbef7411999ecd2e0d3e65b6bd96da1",
+        "BT-bgen-recessive-reverse": "cc6fd6afea0540270017595e6419bafdb8c520f4947c644186f3fb313629ca44"
+      },
+      "3.2.5": {
+        "QT-bed-dominant": "581de737001457b0e872847915cc699220c2bfc41f89be5e9c2b7b94edac5923",
+        "QT-bed-dominant-reverse": "6fc8d2506ae3af37c1043d9235f4971c5f025983471a4c388672b8e3344ca32f",
+        "QT-bed-recessive": "5751665193d51e25341e268ea2581709dd0e8bcc0a65e80015b0f52b535a8fef",
+        "QT-bed-recessive-reverse": "8eeb37f370859bdc1ac68ef3f4e7ec3aab8421b575fa80d1a3920c821ff2e195",
+        "QT-bgen-dominant": "18381ddde60e763f8070369df6a4a57c36ad1e5fd3967263c679ca54e93ecc82",
+        "QT-bgen-dominant-reverse": "75cfe2ec69e610ea69ee7ef16f38e1c4860b8a53a075e36833e53ff5885d3bd4",
+        "QT-bgen-recessive": "d626ffe782541ba110c49ad014ec2901da07bbec7591f040732ca8696ea0a092",
+        "QT-bgen-recessive-reverse": "1ea65a35fcc7ccd487149a1823efe3a1e9e165f96faa66fbae7ad7330983a7fb",
+        "BT-bed-dominant": "42ef477ed07fb171f9d79bd9fc31b6cbf3987585faeaa5662057d7e77259a856",
+        "BT-bed-dominant-reverse": "7c467ded8d76b118d17cc89253ef2e7db7a3c6837ad22bf132645b2f0f2d1a33",
+        "BT-bed-recessive": "68bdfb94fe4ca1eb4ffa59796a2fd31c06a858b658f62239d9757473477db01c",
+        "BT-bed-recessive-reverse": "88ff0c6ed6b3b5af34a6f62a32a106eb51f0142ac7258d88f0e3a37068298da5",
+        "BT-bgen-dominant": "5f99ac13a22ae68f323fd04faffaf0a4e29d4986be799197af2587e0358c296c",
+        "BT-bgen-dominant-reverse": "1025f599b6bd211b6839fc9c302ee81537d8b03bf8387b4b3f2d57468dae820c",
+        "BT-bgen-recessive": "d0088c245b04cedefc20c216b2084d297fbef7411999ecd2e0d3e65b6bd96da1",
+        "BT-bgen-recessive-reverse": "cc6fd6afea0540270017595e6419bafdb8c520f4947c644186f3fb313629ca44"
+      }
+    },
+    "synthetic_inputs": {
+      "BT.list": "983e6f7541377a116e0d18a852a0a76a5fe7057eb6603932aec42b773baa0213",
+      "BT.loco": "5b60222248807221533416673e3fb51d77aba5cbe8cff03174a125b5d84f3c5e",
+      "covar.txt": "4741727920f4969c544ada422bbf250e56ee220e2006d5bd197720c35a97733e",
+      "example.bed": "1c3465dd06e8a86ea4716b29325319e62c9cf1580b685d1cff8c12bdf76135fc",
+      "example.bgen": "8875659340d6c76a05bc29a38191abe748f5084ff0db2e20c3807cbb52f4e63e",
+      "example.bim": "2e45c5952013256b59031963f715d7b4597966df05a069bbce52d3c841cbfe87",
+      "example.fam": "b54eb6e4cd6cb71d7f146564e80c0677cc977bc5e859c1202f5a8a466379fe5b",
+      "example.sample": "6aba103394081c0417ca7865134d2b9e4905e93169d04d2c5645ffe88d1bc0e0",
+      "example16.bgen": "b91f9c68baf81c257d5e2c3141b660b104dca261849e9f7f2410143744dbc96a",
+      "missing.bgen": "dd81588b8be28b74309b853dc7a1f442cd551e1621e3323cc761b4fb0d40f292",
+      "phenotypes.txt": "a24cff08dfe05e8da74db512bad7c0891d8fed1b5064a050692174899c827f27",
+      "QT.list": "aa1e87fe9b6f2f97f862128edd2fcd28760dba28d03160483ccadf8980db18ea",
+      "QT.loco": "8aca620cdce65be149ad8171c662bd9a648f65ac41257f77125196da971c8724"
+    },
+    "runs": 100,
+    "totals": {
+      "rows": 2362,
+      "x_rows": 1200,
+      "excluded": 38,
+      "corrected": 114
+    },
+    "beyond_print": {
+      "BETA": 99,
+      "SE": 20,
+      "CHISQ": 37,
+      "LOG10P": 38
+    },
+    "max_abs": {
+      "A1FREQ": 4.931506849548128e-07,
+      "INFO": 4.792040446677248e-07,
+      "BETA": 0.00047028078788674543,
+      "SE": 0.0002732299388550352,
+      "CHISQ": 7.46005780465353e-05,
+      "LOG10P": 2.2704386782868013e-05
+    },
+    "binary_rows": 1275,
+    "independent_max_abs": 1.4440837137197349e-09,
+    "masked_info": 0,
+    "shifted_rows": 4,
+    "shifted_fields": {
+      "BETA": 4,
+      "SE": 4,
+      "CHISQ": 4,
+      "LOG10P": 4
+    },
+    "legacy_replayed": 288,
+    "upstream_failures": {
+      "4.1.3/BT-bed-dominant-firth-approx": [
+        "r5"
+      ]
+    },
+    "imputed": 12856,
+    "differences_sha256": "f82a587e0a1495c3c04d1c466de70f5f55fae7b61428724c23bc38d43f7fd931",
+    "studies": {
+      "paper": "P186",
+      "rows": 7,
+      "cohort": {
+        "cases": 22849,
+        "controls": 198989,
+        "early": 9185,
+        "late": 13664,
+        "n": 221838,
+        "controls_without_pcos": 198399,
+        "imputed_variants": 21296962,
+        "recessive_variants": 15421131
+      },
+      "supplementary_effects": 15,
+      "synthetic_admitted": 28,
+      "synthetic_low_homs": 4,
+      "study_regressions_reproduced": false,
+      "study_carrier_counts_reconstructed": false,
+      "warnings": [
+        "No FinnGen individual data. Synthetic controls use certain calls and arbitrary counts. The study's posterior threshold and exact homozygote counts were not inferred.",
+        "PKHD1L1 Table 2 representative rs17368310 differs from footnote lead rs58870933. Figure S7 plots C/C, C/G, G/G for rs17368310. Synthetic SNPID order G,C does not establish the study effect allele or resolve strand.",
+        "TBPL2 Table 2 and S1 use rs144313315. Figure 2 prints rs14413315 and S8 prints rs144315. These captions are not used to identify variants.",
+        "S1 PheWAS effects are separate from Table 2 GWAS effects."
+      ]
+    },
+    "study_audit_sha256": "cd16eb10b90d5a964c02102a4c7473e76c6d5e722e8319141ecb9801c6f8d4d5",
+    "verifier_sha256": "d904d3736e80270ebb64ff9a189c6c6113016541a96e853db17d7c3e779c4a8a",
+    "sources": {
+      "P186.xml": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11639076.1/PMC11639076.1.xml",
+        "b2bcf356957db1d575ca509294a90c18d5602f47d011deeb58ae2c371709f651"
+      ],
+      "P186.pdf": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11639076.1/mmc1.pdf",
+        "a348189ad25617ff0d3f96516a3af2014158f24641721b9fd906a1bad9f2d4b1"
+      ]
+    },
+    "source_files": {
+      "src/main/java/org/jlinalg/cli/RegenieQt.java": "3106d611ca1e8af44e7602f00fb5d31272c419c2e1bf679cc792f86f48b6ec22",
+      "src/main/java/org/jlinalg/cli/RegenieQtData.java": "f0f596b9f6ef27b2eff45d23400669d6ed1dfcc7e46f58b70347c507132b7239",
+      "src/main/java/org/jlinalg/cli/RegenieToolsCli.java": "a130a0dfbec42f7d6a15110cd4bcd12793656dbde247f8513b5fc0f863a59a12",
+      "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "d85e673860871e4fe4b59b6d58c1cf368b66ddc21381c91f6f49c83e32989d1c",
+      "src/main/java/org/jlinalg/cli/RegenieBgen.java": "4cbbbfca013fb76ca2e86d8fbb3d468c9f6870d08e6b4d63f0e49d5cfacda4f4",
+      "src/main/java/org/jlinalg/cli/RegenieNonAdditive.java": "4b3ea99e1f5945fe177ff99e999455330049ae91678c22c8bb99203f707800bc",
+      "src/main/java/org/jlinalg/cli/RegenieBt.java": "f22550e4df45ce546ce4dc86e5fb92036c81a22d7555b9ea9af6209ae460c728",
+      "src/test/java/org/jlinalg/cli/RegenieNonAdditiveTest.java": "300dcce3548d6618ccc9c953a6b394d6cb618e71a0b5029aa1dc85ab856d790e",
+      "src/test/java/org/jlinalg/cli/RegenieDosageTest.java": "efd307177248b576ccd46134a5e65502d814c3185e5c521f0fca0fd6f4bf6d41",
+      "src/test/java/org/jlinalg/cli/RegenieDosageFixture.java": "01cfbde210798d42174a99eb70ef3121acaa702a73677f0745d01fb6f3960f9b",
+      "tools/literature/regenie_nonadditive/verify.py": "d904d3736e80270ebb64ff9a189c6c6113016541a96e853db17d7c3e779c4a8a",
+      "tools/literature/regenie_nonadditive/reference.py": "54b75f91d040146c223cef862e813a159779ba53b20cabf9f2fe213f33483462",
+      "tools/literature/regenie_nonadditive/studies.py": "efe6b21ebc6b089ece2fe7cb92cfed74249def34f9be49b04db2b5c8ab493006",
+      "tools/literature/regenie_nonadditive/independent.py": "f7376a5a260cb332c530431d3c09d0d25ef69e313529db8a62b9fccc2385f37b",
+      "tools/literature/regenie_bgen/independent.py": "38a1bdb6e6ec0c38975da594a5f14619419125289434f3a8b5c6daa97662c4d5",
+      "tools/literature/regenie_x/independent.py": "73243e0f5885a72f163a28970a0fee6bb5bab4b9961f40e0a777922e5ed7e073",
+      "tools/literature/regenie_qt/releases.json": "0d2abd59d61d6425796034972d7f0450863e9f6cca8c9e691799a92c1497ff6a"
+    }
+  }
+}

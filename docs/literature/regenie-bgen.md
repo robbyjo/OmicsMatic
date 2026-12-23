@@ -1,5 +1,7 @@
 # Test BGEN genotype probabilities with REGENIE predictions
 
+[Test dominant and recessive inheritance](regenie-nonadditive.md) with REGENIE step-2 predictions. Check ALLELE1, expected homozygote counts and sparse Firth diagnostics.
+
 Use `regenie-tools --method qt-java` for quantitative traits or `bt-java` for binary traits. These single-variant additive tests run in Java with either a sealed fitted model or phenotype-specific leave-one-chromosome-out (LOCO) predictions. The [original REGENIE adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) supports fitting the predictor. See the [quantitative](regenie-qt.md) and [binary](regenie-bt.md) guides for the two prediction scales and the original model settings.
 
 **Check the study's reference allele, sample order and genome build.** For studies using an Oxford sample file with REGENIE 2.2.4, verify the actual sex strata and chromosome X allele counts before comparing estimates. The [2.2.4 reader](https://github.com/rgcgithub/regenie/blob/v2.2.4/src/Geno.cpp#L395-L441) appended two sex flags for header lines. That could assign another person's sex to a sample even when IDs matched. [Version 3.1.1](https://github.com/rgcgithub/regenie/blob/v3.1.1/src/Geno.cpp#L422-L447) reads sex inside the sample branch. Java keeps each person's actual sex attached to their ID, including with `--x-profile 2.2.4`. Only the synthetic verification code simulates the header problem.
@@ -41,7 +43,7 @@ The [catalog](catalog-20261223/README.md) records the individual study roles. Th
 | [R047](https://doi.org/10.1038/s41586-025-09272-9) | The [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx) describes biallelic BGEN 1.2 and prefilters including MAC ≥25. It does not establish a REGENIE release or minimum INFO threshold. Retain cohort QC and the distinction between cohort fits and meta-analysis. |
 | [P107](https://doi.org/10.1038/s41588-026-02713-9) | Dosages and Firth regression were used for REGENIE cohorts. Distinguish SNPTEST and PLINK2 analyses. |
 | [P168](https://doi.org/10.1038/s41588-026-02697-6) | REGENIE 4.0 tested imputed and sequenced variants separately for plasma protein traits. |
-| [P186](https://doi.org/10.1016/j.ajhg.2024.10.018) | FinnGen women, REGENIE 2.2.4 and both additive and recessive hypotheses. This workflow covers additive tests. A female-only cohort alone provides no evidence of which sample reader was used. |
+| [P186](https://doi.org/10.1016/j.ajhg.2024.10.018) | FinnGen women, REGENIE 2.2.4 and both additive and recessive hypotheses. For the recessive analysis see the [inheritance guide](regenie-nonadditive.md). A female-only cohort alone provides no evidence of which sample reader was used. |
 | [P216](https://doi.org/10.1016/j.ajhg.2025.08.016) | Genome-wide prediction preceded testing of 9,607,831 imputed variants. Verify the two different marker panels. |
 | [P250](https://doi.org/10.1038/s41588-024-01898-1) | The analysis used approximate Firth, an INFO criterion strictly above 0.7 and a MAC minimum of 400. Match the authors' cohort filters separately. |
 | [R010](https://doi.org/10.1038/s41588-025-02355-3) | Additive association with REGENIE 3.2.5, including X. Keep ancestry-specific predictor training and analysis aligned. |

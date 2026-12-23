@@ -1,5 +1,7 @@
 # Chromosome X association with REGENIE predictions
 
+[Test dominant and recessive inheritance](regenie-nonadditive.md) with REGENIE step-2 predictions. Check ALLELE1, expected homozygote counts and sparse Firth diagnostics.
+
 [Test imputed BGEN probabilities](regenie-bgen.md) with matched REGENIE predictions. Check allele order, Oxford sample IDs and INFO. Review the 2.2.4 sex assignment warning before comparing historical results.
 
 Run additive single-variant step 2 in Java with [quantitative traits](regenie-qt.md) or [case-control outcomes](regenie-bt.md). Supply PLINK BED hard calls, the fitted covariates and matching leave-one-chromosome-out (LOCO) predictions. Java does not train a new step-1 predictor or require an installed REGENIE runtime for this test. The [original program adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) supports step 1 and additional input formats.

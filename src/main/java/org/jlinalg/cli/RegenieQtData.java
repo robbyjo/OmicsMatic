@@ -42,7 +42,8 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
         for (String key : o.keySet()) {
             if (single && (key.equals("genome-build") || key.equals("sex-specific")
                     || key.equals("skip-dosage-comp") || key.equals("x-profile") || key.equals("format")
-                    || key.equals("sample") || key.equals("min-info")))
+                    || key.equals("sample") || key.equals("min-info") || key.equals("test")
+                    || key.equals("min-homs") || key.equals("require-minor")))
                 continue;
             if (binary && (correction.contains(key) || !sealed && key.equals("binary-coding"))) continue;
             if (binary && key.equals("rint") || !BASE.contains(key) && !extra.contains(key))

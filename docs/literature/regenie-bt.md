@@ -1,5 +1,7 @@
 # Case-control GWAS with REGENIE predictions in Java
 
+[Test dominant and recessive inheritance](regenie-nonadditive.md) with REGENIE step-2 predictions. Check ALLELE1, expected homozygote counts and sparse Firth diagnostics.
+
 [Test imputed BGEN probabilities](regenie-bgen.md) with matched REGENIE predictions. Check allele order, Oxford sample IDs and INFO. Review the 2.2.4 sex assignment warning before comparing historical results.
 
 [Run single-variant tests on chromosome X](regenie-x.md) with REGENIE predictions for quantitative or binary traits. Check FAM sex, genome build, dosage compensation and chromosome 23 predictions before interpreting the results.
@@ -50,7 +52,7 @@ java -jar omicsmatic.jar regenie-tools --method bt-java --genotypes src/test/res
 
 In `results.tsv`, `ALLELE1` is the counted allele, `A1FREQ` is its frequency and `N` counts observed genotypes. Read `SCORE_LOG10P` for the uncorrected negative log10 P value and `CORRECTION` for the method used. `BETA`, `SE`, `CHISQ` and `LOG10P` refer to the selected test. The uncorrected effect is a one-step score estimate. Consult `manifest.yaml` for fitted sample counts, thresholds, input hashes and correction totals.
 
-**SKIP3** means a prerequisite is unavailable. Restore the indicated file or runtime. **FAIL2** means the analysis failed. Check sample identities, class counts, LOCO scale, design rank, allele order and input integrity before retrying with a new directory. For imputed dosage, SPA, non-additive testing, gene masks or original version behavior use the [upstream adapter](omics-2023-2026/REGENIE_WORKFLOWS.md). For quantitative traits use [qt-java](regenie-qt.md).
+**SKIP3** means a prerequisite is unavailable. Restore the indicated file or runtime. **FAIL2** means the analysis failed. Check sample identities, class counts, LOCO scale, design rank, allele order and input integrity before retrying with a new directory. For SPA or exact original version behavior use the [upstream adapter](omics-2023-2026/REGENIE_WORKFLOWS.md). For quantitative traits use [qt-java](regenie-qt.md).
 
 ## Validation and limits
 

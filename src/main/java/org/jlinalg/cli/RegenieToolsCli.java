@@ -23,7 +23,7 @@ final class RegenieToolsCli {
         if(Arrays.asList(args).contains("--help")){out.println(help());return 0;}
         try{
             var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.addAll(Set.of("loco","sex-specific","skip-dosage-comp","x-profile"));allowed.add("approx-carriers");allowed.addAll(Set.of("vc-tests","vc-mac-thr","combine-masks",
-                    "site-maf-lt","min-homs","adjust","min-info"));
+                    "site-maf-lt","min-homs","require-minor","adjust","min-info"));
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
             Map<String,String> o=options(flags,allowed);String method=required(o,"method");
@@ -231,7 +231,7 @@ final class RegenieToolsCli {
              [--covariates FILE --covariate-columns LIST [--categorical LIST]]
           [--correction none|firth|firth-approx --p-threshold P [--firth-se true|false]]
           [--approx-carriers true|false] for the 4.1.3 sparse approximation (default false).
-          Additive binary score test on autosomes and X with LOCO logit offsets. Default coding 0/1.
+          Binary score test on autosomes and X with LOCO logit offsets. Default coding 0/1.
           For either Firth mode supply a threshold. Review failed corrections in excluded.tsv.
           SKIP3 restore missing files. FAIL2 correct inputs and use a fresh directory.
           See docs/literature/regenie-bt.md for assumptions, version differences and replay.
@@ -261,10 +261,16 @@ final class RegenieToolsCli {
           --model SINGLE_QT_FIT --genome-build b37|b38
           OR --loco FILE --phenotypes FILE [--rint true|false]
              [--covariates FILE --covariate-columns LIST [--categorical LIST]]
-          Java step 2 only. Autosomes 1-22 and X, observed quantitative phenotype, additive BED calls or BGEN dosages.
+          Java step 2 only. Autosomes 1-22 and X, observed quantitative phenotype, BED calls or BGEN probabilities.
           Supply matched step-1 predictions. No REGENIE runtime or download in this mode.
           Read results.tsv for test statistics and excluded.tsv for untested variants.
           Missing file skips (3), invalid analysis fails (2). Check WARNINGS.md before using results.
+
+        Single-variant inheritance for bt-java and qt-java
+          --test additive (default) or --test dominant|recessive [--require-minor true|false]
+          [--min-homs NUMBER] for recessive only. Check inheritance.tsv for the tested ALLELE1.
+          The cutoff uses observed homozygotes for BED and expected homozygotes for BGEN.
+          See docs/literature/regenie-nonadditive.md for coding, exclusions and version differences.
 
         BGEN input for bt-java and qt-java single variants
           Replace the BED prefix with --format bgen --genotypes FILE.bgen [--sample FILE.sample]

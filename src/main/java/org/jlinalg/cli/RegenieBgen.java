@@ -164,6 +164,11 @@ final class RegenieBgen implements Closeable {
 
     /** Fill selected dosages and posterior variances in request order. Both are NaN if missing. */
     Marker next(int[] indices, boolean first, double[] g, double[] variance) throws IOException {
+        return next(indices, first, g, variance, null);
+    }
+
+    Marker next(int[] indices, boolean first, double[] g, double[] variance,
+                RegenieNonAdditive model) throws IOException {
         if (closed) throw new IOException("BGEN reader closed");
         if (count == variants) return null;
         if (indices.length != g.length || g.length != variance.length || variance == g)
@@ -186,7 +191,7 @@ final class RegenieBgen implements Closeable {
             if (a.isEmpty() || b.isEmpty() || a.equals(b) || RegenieQt.unknown(a) || RegenieQt.unknown(b))
                 throw new IOException("Require two distinct nonmissing BGEN alleles at " + rsid);
             int size = readBlock();
-            int bits = decode(size, first, g, variance);
+            int bits = decode(size, first, g, variance, model);
             if (++count == variants && in.read() != -1)
                 throw new IOException("Trailing bytes after declared BGEN variants");
             return new Marker(chrom, (int) position, id, rsid, a, b, bits);
@@ -229,7 +234,8 @@ final class RegenieBgen implements Closeable {
         return size;
     }
 
-    private int decode(int size, boolean first, double[] g, double[] variance) throws IOException {
+    private int decode(int size, boolean first, double[] g, double[] variance,
+                       RegenieNonAdditive model) throws IOException {
         var header = ByteBuffer.wrap(raw).order(java.nio.ByteOrder.LITTLE_ENDIAN);
         if (header.getInt() != n || header.getShort() != 2)
             throw new IOException("BGEN probability dimensions differ at variant " + (count + 1));
@@ -276,6 +282,7 @@ final class RegenieBgen implements Closeable {
             }
             double p0 = a / (double) mask, p1 = b / (double) mask;
             double homozygote = first ? Math.max(1 - p0 - p1, 0) : p0;
+            if (model != null) model.probabilities(j, first ? mask - a - b : a, b);
             g[j] = p1 + 2 * homozygote;
             variance[j] = 4 * homozygote + p1 - g[j] * g[j];
         }
