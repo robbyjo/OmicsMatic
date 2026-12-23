@@ -77,7 +77,7 @@ final class RegenieGene {
             for (String s : notices) warnings.add("variance/ " + s);
             notices.clear();
             RegenieBurden.run(masks, bed, data, first, minMac, Files.createDirectory(dir.resolve("burden")),
-                    burden, notices, joint);
+                    burden, notices, joint, null);
             for (String s : notices) warnings.add("burden/ " + s);
             manifest.put("variance", variance);
             manifest.put("burden", burden);

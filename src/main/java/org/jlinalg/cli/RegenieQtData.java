@@ -21,9 +21,13 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
     private static final Set<String> DIRECT = Set.of("loco", "phenotypes", "covariates",
             "covariate-columns", "categorical", "rint");
 
+    static boolean binary(Map<String,String> o) {
+        return "bt-java".equals(o.get("method")) || "bt-burden-java".equals(o.get("method"));
+    }
+
     static RegenieQtData read(Map<String,String> o, RegenieInputs.Genotypes bed, Path dir,
                               Map<Path,String> hashes, List<String> warnings) throws Exception {
-        boolean binary = "bt-java".equals(o.get("method"));
+        boolean binary = binary(o);
         String type = binary ? "binary" : "quantitative";
         Set<String> correction = Set.of("correction", "p-threshold", "firth-se", "approx-carriers");
         boolean sealed = o.containsKey("model");

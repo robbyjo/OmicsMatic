@@ -4,6 +4,8 @@ Use `regenie-tools --method bt-java` for the additive, single-marker test of one
 
 **Check coding and correction before interpreting results.** The defaults are 0 for control, 1 for case and no correction. An uncorrected score test can be unreliable with rare alleles or imbalanced outcomes. Use the actual study settings. Review `WARNINGS.md`, `analysis-status.json` and `excluded.tsv`. A failed Firth correction never returns a substitute uncorrected association.
 
+For [case-control gene burdens](regenie-bt-burden.md), use the same binary input model with explicit masks and bins. The shared logistic solver now damps persistent penalized steps to handle oscillation at unit leverage.
+
 ## Choose the fitted inputs
 
 - For a single-trait binary model from the [upstream fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md), supply `--model FIT_DIR --genome-build b37` or `b38` and the fitted `--phenotype-columns NAME`. The reader checks version, declared build, coding, file hashes and prediction list. Do not override the sealed phenotype, covariates, coding or predictions.

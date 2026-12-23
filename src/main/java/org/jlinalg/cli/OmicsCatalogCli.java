@@ -559,6 +559,7 @@ final class OmicsCatalogCli {
                     + "LOCO predictions. Check allele orientation and mask membership. See regenie-burden.md "
                     + "and regenie-vc.md for SKAT, SKAT-O and ACAT-V. "
                     + "Use rgc-java for quantitative SBAT and GENE_P. Review partial results in WARNINGS.md. "
+                    + "Use bt-burden-java for case-control burdens. Verify Firth settings and case counts. "
                     + "Use the original runtime for step 1 and unsupported methods. Skip if unavailable.";
             case "phewas-r" -> "Use phewas map-codes for diagnosis mapping and phewas associate for adjusted "
                     + "score or genotype tests. Check outcome coding and missing records. See phewas-association.md.";

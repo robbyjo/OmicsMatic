@@ -22,11 +22,12 @@ final class RegenieToolsCli {
     static int run(String[] args,PrintStream out,PrintStream err){
         if(Arrays.asList(args).contains("--help")){out.println(help());return 0;}
         try{
-            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.add("loco");allowed.add("approx-carriers");allowed.addAll(Set.of("vc-tests","vc-mac-thr","combine-masks"));
+            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.add("loco");allowed.add("approx-carriers");allowed.addAll(Set.of("vc-tests","vc-mac-thr","combine-masks",
+                    "site-maf-lt","min-homs","adjust"));
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
             Map<String,String> o=options(flags,allowed);String method=required(o,"method");
-            if (method.equals("qt-java") || method.equals("bt-java") || method.equals("burden-java") || method.equals("vc-java") || method.equals("rgc-java")) return RegenieQt.run(o, out, err);
+            if (method.equals("qt-java") || method.equals("bt-java") || method.equals("bt-burden-java") || method.equals("burden-java") || method.equals("vc-java") || method.equals("rgc-java")) return RegenieQt.run(o, out, err);
             choice(o,"method",null,Set.of("fit","test","genes"));
             var applicable=new HashSet<>(COMMON);applicable.addAll(method.equals("fit")?FIT:TEST);if(method.equals("genes"))applicable.addAll(GENES);
             for(String key:o.keySet())if(!applicable.contains(key))throw new IllegalArgumentException("--"+key+" does not apply to "+method);
@@ -216,6 +217,13 @@ final class RegenieToolsCli {
     private static Map<String,String> pathHashes(Map<Path,String> values){var result=new LinkedHashMap<String,String>();for(var e:values.entrySet())result.put(e.getKey().toString(),e.getValue());return result;}
     private static void validateIds(Path file)throws IOException {var seen=new HashSet<String>();try(var reader=Files.newBufferedReader(file)){String line;while((line=reader.readLine())!=null)if(line.isBlank()||!line.matches("\\S+")||!seen.add(line))throw new IOException("Extract list requires unique one-per-line variant IDs without a header");}if(seen.isEmpty())throw new IOException("Extract list is empty");}
     static String help(){return"""
+        regenie-tools --method bt-burden-java --genotypes BED_PREFIX --phenotype-columns NAME
+          Supply the bt-java inputs and correction settings below with --annotations FILE --set-list FILE
+          --masks FILE --mask-rule max|sum|comphet --aaf-bins CSV [--test additive|dominant|recessive]
+          [--site-maf-lt FRACTION] [--min-homs COUNT for recessive tests] [--adjust bh]
+          Check case and control counts, carried singletons, failures and the family size in bh.tsv.
+          See docs/literature/regenie-bt-burden.md for threshold and correction choices.
+
         regenie-tools --method bt-java --genotypes BED_PREFIX --phenotype-columns NAME
           --allele-order first|last --min-mac COUNT --out NEW_DIR
           --model SINGLE_BINARY_FIT --genome-build b37|b38

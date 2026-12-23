@@ -6,6 +6,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 **Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, eight needing review and three excluded by the user. These affect 66 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
 
+For P090, P154 and R044, [test binary gene burdens with matched LOCO predictions](../regenie-bt-burden.md). Check the frequency population, minimum count, Firth mode and the genes included in each adjustment.
+
 For quantitative gene tests, [use REGENIE predictions in Java](../regenie-burden.md). The controlled comparisons include burden masks and synonymous controls prepared with the [R010 workflow](../metabolite-masks.md).
 
 For P207, [combine the burden tests with SBAT](../regenie-sbat.md). The native quantitative RGC workflow also reports GENE_P, both directional fits and the retained masks.

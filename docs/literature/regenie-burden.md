@@ -4,6 +4,8 @@ Use `regenie-tools --method burden-java` to test one quantitative phenotype agai
 
 **Check the counted allele and the fit first.** Set `--allele-order` to the position of the **reference** allele in the BIM file. With `last`, Java counts the first allele. Reversing the order changes site frequencies and can change mask membership. Match the phenotype, covariates, transformation, genome build and sample identifiers to the fit. An external prediction file cannot establish those choices by itself.
 
+For [case-control burdens](regenie-bt-burden.md), supply a binary prediction model with logit offsets. Review observed cases and controls, the selected Firth method and any failed scores before adjusting across genes.
+
 For [joint quantitative SBAT and GENE_P](regenie-sbat.md), use additive max masks and specify the variance-component cutoff. Check which columns remain independent before interpreting the fitted coefficients.
 
 For [SKAT, SKAT-O and ACAT-V in Java](regenie-vc.md), use the same step-1 inputs with an explicit frequency cutoff. A variance-component test can retain distinct variant effects within a mask.

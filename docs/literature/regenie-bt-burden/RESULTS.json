@@ -1,0 +1,454 @@
+{
+  "scope": "Binary human gene burden score, full and approximate Firth tests on anonymous synthetic hard calls. The 500-person example uses fitted offsets. The 2,000-person control uses zero offsets to verify thresholds. No participant data or historical replication.",
+  "upstream": "https://github.com/rgcgithub/regenie/tree/v4.1.3",
+  "runtime": "REGENIE 4.1.3 Windows Cygwin",
+  "executable_sha256": "f5436f32547184fbfbd80e1b2bb484003ab37208442e6a0c9c8ddc848cd92b76",
+  "verifier_sha256": "eaf4dfebb57ed0c0c533d19def9fc7c8accc29fb78fda74f6480ce6a43f7f314",
+  "simulation_helper_sha256": "0c6a0b7793244a834964d75bbb45bb22ea3ce59ed172bdc249e8976663bf05d1",
+  "independent_R_sha256": "a723a093f5c1ccd4e1fcc9c9e57774d86d6000e1e73706a74b246a1c6569f15b",
+  "rscript_sha256": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+  "tolerance": {
+    "relative": 5.1e-06,
+    "absolute": 1e-12,
+    "firth_absolute": {
+      "BETA": 0.0002,
+      "SE": 0.0003,
+      "CHISQ": 2e-05,
+      "LOG10P": 1e-05
+    },
+    "stress_absolute_overrides": {
+      "BETA": 0.003,
+      "SE": 0.001,
+      "back_SE": 0.03
+    },
+    "independent_absolute": 1e-07
+  },
+  "studies": [
+    {
+      "paper_id": "P090",
+      "doi": "10.1038/s41588-024-01952-y",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631752.1/PMC11631752.1.xml",
+      "sha256": "02d7324ce0ef727ade8cf4906f5b89ef8910eb22a01d48fa5c9ef03830858590"
+    },
+    {
+      "paper_id": "P154",
+      "doi": "10.1038/s41588-024-01919-z",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525182.1/PMC11525182.1.xml",
+      "sha256": "db2dca5dafe1882d8e1412a2059f43656fed1a408ad1585366c59e64bd724aad"
+    },
+    {
+      "paper_id": "R044",
+      "doi": "10.1038/s41586-026-10667-5",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13489957.1/PMC13489957.1.xml",
+      "sha256": "e313f9700a9fe85b46bd91809e36d643ee9d5ad4b4b5d886aff1dfa8089c004a"
+    }
+  ],
+  "notes": [
+    "The original binary threshold used for the synthetic P090-style correction is a test choice. P154 specifies an approximate Firth threshold of 0.01. R044 motivates the two test codings.",
+    "Stress cases full, fast, all and back correct weak scores at 0.99. Near zero, the back-calculated SE is sensitive to the coefficient convergence point. Independent base R optimizations check both a singleton and the largest discrepancy.",
+    "BH uses a separate family for each mask and bin. A direct probability calculation checks each adjusted result.",
+    "Changed sealed model, missing definitions, negative MAC, invalid rule and unrecognized adjustment are negative controls."
+  ],
+  "results": {
+    "regenie": "4.1.3",
+    "fixtures": {
+      "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+      "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+      "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+      "phenotype.txt": "11cefda9d6dcaf5e4501a484e9943666b06f8d659853537ba1b55a6bc5e28028",
+      "covariates.txt": "0d588a0cb4e335f50ace51734128232d5c24e49416182dee446bfaceea2d9749",
+      "phenotype_bin.txt": "1f5878159e0d83290c01ed6d1da7f32dd244585111f1794e75d36ec41cdc3415"
+    },
+    "cases": {
+      "r010": {
+        "rows": 12,
+        "methods": {
+          "SCORE": 12
+        },
+        "families": 6,
+        "literal_snp_lists": 12,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 0.0,
+          "A1FREQ_CASES": 4.214876e-07,
+          "A1FREQ_CONTROLS": 3.905013e-07,
+          "BETA": 4.697971e-07,
+          "SE": 4.933071e-07,
+          "CHISQ": 4.340714e-06,
+          "LOG10P": 4.825803e-07
+        }
+      },
+      "control": {
+        "rows": 2,
+        "methods": {
+          "SCORE": 2
+        },
+        "families": 1,
+        "literal_snp_lists": 2,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 0.0,
+          "A1FREQ_CASES": 2.727273e-07,
+          "A1FREQ_CONTROLS": 3.957784e-07,
+          "BETA": 2.808048e-07,
+          "SE": 4.628326e-07,
+          "CHISQ": 2.471031e-07,
+          "LOG10P": 1.790242e-07
+        }
+      },
+      "score": {
+        "rows": 50,
+        "methods": {
+          "SCORE": 50
+        },
+        "families": 31,
+        "literal_snp_lists": 50,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 4.472542e-06,
+          "SE": 4.552728e-06,
+          "CHISQ": 4.874278e-07,
+          "LOG10P": 4.681605e-07
+        }
+      },
+      "mac": {
+        "rows": 12,
+        "methods": {
+          "SCORE": 12
+        },
+        "families": 12,
+        "literal_snp_lists": 12,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 4.457036e-07,
+          "SE": 2.997743e-06,
+          "CHISQ": 4.874278e-07,
+          "LOG10P": 4.211403e-07
+        }
+      },
+      "reverse": {
+        "rows": 17,
+        "methods": {
+          "SCORE": 17
+        },
+        "families": 14,
+        "literal_snp_lists": 17,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 3.62173e-08,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 4.775726e-07,
+          "BETA": 4.472542e-06,
+          "SE": 2.193453e-06,
+          "CHISQ": 3.707329e-07,
+          "LOG10P": 4.681605e-07
+        }
+      },
+      "sum": {
+        "rows": 50,
+        "methods": {
+          "SCORE": 50
+        },
+        "families": 31,
+        "literal_snp_lists": 50,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 3.782696e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 4.472542e-06,
+          "SE": 4.552728e-06,
+          "CHISQ": 4.874278e-07,
+          "LOG10P": 4.681605e-07
+        }
+      },
+      "comphet": {
+        "rows": 50,
+        "methods": {
+          "SCORE": 50
+        },
+        "families": 31,
+        "literal_snp_lists": 50,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 4.472542e-06,
+          "SE": 4.552728e-06,
+          "CHISQ": 4.874278e-07,
+          "LOG10P": 4.681605e-07
+        }
+      },
+      "dominant": {
+        "rows": 49,
+        "methods": {
+          "SCORE": 49
+        },
+        "families": 30,
+        "literal_snp_lists": 50,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 4.472542e-06,
+          "SE": 4.438691e-05,
+          "CHISQ": 4.28097e-07,
+          "LOG10P": 4.681605e-07
+        }
+      },
+      "recessive": {
+        "rows": 26,
+        "methods": {
+          "SCORE": 26
+        },
+        "families": 18,
+        "literal_snp_lists": 26,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 3.515462e-06,
+          "SE": 4.438691e-05,
+          "CHISQ": 4.116366e-07,
+          "LOG10P": 4.211403e-07
+        }
+      },
+      "recessive-min": {
+        "rows": 6,
+        "methods": {
+          "SCORE": 6
+        },
+        "families": 6,
+        "literal_snp_lists": 6,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 0.0,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 3.515462e-06,
+          "SE": 1.938902e-06,
+          "CHISQ": 3.249421e-07,
+          "LOG10P": 4.211403e-07
+        }
+      },
+      "recessive-firth": {
+        "rows": 12,
+        "methods": {
+          "SCORE": 11,
+          "FIRTH": 1
+        },
+        "families": 6,
+        "literal_snp_lists": 12,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 0.0,
+          "A1FREQ_CASES": 4.214876e-07,
+          "A1FREQ_CONTROLS": 3.905013e-07,
+          "BETA": 2.762088e-05,
+          "SE": 3.73157e-06,
+          "CHISQ": 4.062384e-06,
+          "LOG10P": 3.181653e-06
+        }
+      },
+      "compound-recessive": {
+        "rows": 28,
+        "methods": {
+          "SCORE": 28
+        },
+        "families": 20,
+        "literal_snp_lists": 28,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 3.364231e-06,
+          "SE": 4.438691e-05,
+          "CHISQ": 4.784605e-07,
+          "LOG10P": 4.211403e-07
+        }
+      },
+      "carry": {
+        "rows": 57,
+        "methods": {
+          "SCORE": 57
+        },
+        "families": 35,
+        "literal_snp_lists": 50,
+        "carried_masks": 7,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 4.472542e-06,
+          "SE": 4.552728e-06,
+          "CHISQ": 4.874278e-07,
+          "LOG10P": 4.681605e-07
+        }
+      },
+      "full": {
+        "rows": 50,
+        "methods": {
+          "FIRTH": 50
+        },
+        "families": 31,
+        "literal_snp_lists": 50,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 0.002593675,
+          "SE": 0.0009472212,
+          "CHISQ": 6.228219e-07,
+          "LOG10P": 1.158548e-06
+        }
+      },
+      "fast": {
+        "rows": 50,
+        "methods": {
+          "FIRTH_APPROX": 50
+        },
+        "families": 31,
+        "literal_snp_lists": 50,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 0.002104776,
+          "SE": 0.0008050997,
+          "CHISQ": 8.786609e-06,
+          "LOG10P": 1.513059e-06
+        }
+      },
+      "all": {
+        "rows": 50,
+        "methods": {
+          "FIRTH_APPROX": 50
+        },
+        "families": 31,
+        "literal_snp_lists": 50,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 0.001912641,
+          "SE": 0.0007265516,
+          "CHISQ": 1.006569e-05,
+          "LOG10P": 2.718572e-06
+        }
+      },
+      "back": {
+        "rows": 50,
+        "methods": {
+          "FIRTH": 50
+        },
+        "families": 31,
+        "literal_snp_lists": 50,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 4.048096e-09,
+          "A1FREQ_CASES": 3.801653e-07,
+          "A1FREQ_CONTROLS": 3.060686e-07,
+          "BETA": 0.002593675,
+          "SE": 0.02647507,
+          "CHISQ": 6.228219e-07,
+          "LOG10P": 1.158548e-06
+        }
+      },
+      "ukb": {
+        "rows": 4,
+        "methods": {
+          "FIRTH": 1,
+          "SCORE": 3
+        },
+        "families": 2,
+        "literal_snp_lists": 4,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 0.0,
+          "A1FREQ_CASES": 0.0,
+          "A1FREQ_CONTROLS": 0.0,
+          "BETA": 1.820668e-05,
+          "SE": 2.711569e-06,
+          "CHISQ": 9.128687e-06,
+          "LOG10P": 3.603145e-06
+        }
+      },
+      "gel": {
+        "rows": 8,
+        "methods": {
+          "FIRTH": 1,
+          "SCORE": 7
+        },
+        "families": 2,
+        "literal_snp_lists": 8,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 0.0,
+          "A1FREQ_CASES": 0.0,
+          "A1FREQ_CONTROLS": 0.0,
+          "BETA": 1.820668e-05,
+          "SE": 2.711569e-06,
+          "CHISQ": 9.128687e-06,
+          "LOG10P": 3.603145e-06
+        }
+      },
+      "approx": {
+        "rows": 8,
+        "methods": {
+          "FIRTH_APPROX": 1,
+          "SCORE": 7
+        },
+        "families": 2,
+        "literal_snp_lists": 8,
+        "carried_masks": 0,
+        "max_absolute_error": {
+          "A1FREQ": 0.0,
+          "A1FREQ_CASES": 0.0,
+          "A1FREQ_CONTROLS": 0.0,
+          "BETA": 1.815832e-05,
+          "SE": 2.798799e-06,
+          "CHISQ": 4.828856e-05,
+          "LOG10P": 3.603145e-06
+        }
+      }
+    },
+    "sealed_tables_matched": 5,
+    "exit_checks": [
+      2,
+      3,
+      2,
+      2,
+      2
+    ],
+    "scores": 591,
+    "families": 371,
+    "corrected": 204,
+    "independent_firth_fits": 8,
+    "r_max_absolute_error": {
+      "BETA": 1.5466976e-09,
+      "SE": 1.5859876e-08,
+      "CHISQ": 1.7286261e-10,
+      "LOG10P": 7.4752537e-11,
+      "SCORE_LOG10P": 1.8041124e-16
+    },
+    "examples": [
+      "java -jar omicsmatic.jar regenie-tools --method bt-burden-java --genotypes example_3chr --phenotypes phenotype_bin.txt --phenotype-columns Y1 --covariates covariates.txt --covariate-columns V1,V2,V3 --loco fit_1.loco --allele-order last --min-mac 1 --set-list fixture/sets.txt --annotations fixture/annotations.txt --masks fixture/masks.txt --mask-rule max --aaf-bins .5 --test recessive --adjust bh --min-homs 2 --correction firth --p-threshold .05 --out java-recessive-firth --no-config --no-log",
+      "java -jar omicsmatic.jar regenie-tools --method bt-burden-java --genotypes cardiac --phenotypes cardiac.txt --phenotype-columns Y1 --loco unadjusted.loco --allele-order last --min-mac 20 --set-list cardiac-sets.txt --annotations cardiac-annotations.txt --masks cardiac-masks.txt --mask-rule max --aaf-bins .001 --test additive --adjust bh --site-maf-lt .001 --correction firth --p-threshold .01 --out java-ukb --no-config --no-log",
+      "java -jar omicsmatic.jar regenie-tools --method bt-burden-java --genotypes cardiac --phenotypes cardiac.txt --phenotype-columns Y1 --loco unadjusted.loco --allele-order last --min-mac 3 --set-list cardiac-sets.txt --annotations cardiac-annotations.txt --masks cardiac-masks.txt --mask-rule max --aaf-bins .001 --test additive --adjust bh --site-maf-lt .001 --correction firth-approx --p-threshold .01 --approx-carriers true --out java-approx --no-config --no-log",
+      "java -jar omicsmatic.jar regenie-tools --method bt-burden-java --genotypes example_3chr --model model --genome-build b37 --phenotype-columns Y1 --allele-order last --min-mac 1 --set-list fixture/sets.txt --annotations fixture/annotations.txt --masks fixture/masks.txt --mask-rule max --aaf-bins .5 --test additive --adjust bh --out java-sealed --no-config --no-log"
+    ]
+  }
+}

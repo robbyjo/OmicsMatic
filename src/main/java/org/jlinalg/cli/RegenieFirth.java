@@ -93,7 +93,11 @@ final class RegenieFirth {
             }
             if (max <= 1e-9) return at;
             if (!Double.isFinite(max)) break;
-            double scale = Math.min(1, 5 / max);
+            // At unit leverage (e.g. one carrier), the adjusted score for that
+            // row has slope -2w while ordinary Fisher scoring uses w. Full steps
+            // can then oscillate across the optimum. Damp persistent penalized
+            // fits without relaxing either the step or likelihood checks.
+            double scale = Math.min(penalized && iter >= 20 ? 0.5 : 1, 5 / max);
             Fit next = null;
             for (int search = 0; search < 30; search++, scale *= .5) {
                 double[] proposal = at.beta.clone();

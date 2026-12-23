@@ -17,8 +17,8 @@ final class RegenieQt {
     private RegenieQt() {}
 
     static int run(Map<String,String> o, PrintStream out, PrintStream err) {
-        boolean binary = "bt-java".equals(o.get("method"));
-        boolean burden = "burden-java".equals(o.get("method"));
+        boolean binary = RegenieQtData.binary(o);
+        boolean burden = "burden-java".equals(o.get("method")) || "bt-burden-java".equals(o.get("method"));
         boolean joint = "rgc-java".equals(o.get("method"));
         boolean vc = "vc-java".equals(o.get("method"));
         return VariantScoreAnalysis.execute("regenie-tools", o.get("method"), o, out, err, (dir, manifest, warnings) -> {
@@ -34,10 +34,13 @@ final class RegenieQt {
                 hashes.put(pin.path(), pin.sha256());
             }
             var bed = RegenieInputs.inspect("bed", prefix, null);
-            var trait = joint ? RegenieGene.traitOptions(o) : vc ? RegenieVc.traitOptions(o) : burden ? RegenieMasks.traitOptions(o) : o;
+            var trait = joint ? RegenieGene.traitOptions(o) : vc ? RegenieVc.traitOptions(o)
+                    : burden && binary ? RegenieBtBurden.traitOptions(o)
+                    : burden ? RegenieMasks.traitOptions(o) : o;
             var data = RegenieQtData.read(trait, bed, dir, hashes, warnings);
             manifest.put("engine", joint ? "Java REGENIE quantitative RGC gene tests"
                     : vc ? "Java REGENIE quantitative variance-component tests"
+                    : binary && burden ? "Java REGENIE binary burden step 2"
                     : burden ? "Java REGENIE quantitative burden step 2"
                     : "Java REGENIE " + (binary ? "binary" : "quantitative") + " additive single-variant step 2");
             manifest.put("rint", data.rint());
@@ -50,7 +53,7 @@ final class RegenieQt {
                 RegenieVc.run(o, bed, data, order.equals("first"), mac, dir, hashes, manifest, warnings);
             } else if (burden) {
                 var masks = RegenieMasks.read(o, bed, hashes, warnings);
-                RegenieBurden.run(masks, bed, data, order.equals("first"), mac, dir, manifest, warnings);
+                RegenieBurden.run(masks, bed, data, order.equals("first"), mac, dir, manifest, warnings, null, binary ? o : null);
             } else test(bed, data, order.equals("first"), mac, dir, manifest, warnings, binary ? o : null);
             var sources = new LinkedHashMap<String,String>();
             for (var input : hashes.entrySet()) {
