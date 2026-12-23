@@ -12,6 +12,8 @@ For the R047 array side, [convert PLINK genotypes to VCF](plink-vcf.md) in the s
 
 ## Prepare the reports
 
+To produce reports from indexed VCF or BCF pairs, use the [BCFtools 1.9 comparison](bcftools-concordance.md). It runs this Java aggregation automatically.
+
 Work in a private directory. Supply existing bcftools 1.9 two-file stats reports with sample statistics enabled. The reported workflow used a reference FASTA, the filters `.,PASS`, SNP collapse, verbose output and matched sample IDs. Under SNP collapse, different alternate alleles can still match by genotype class. Confirm that the upstream comparisons use the intended shared markers, reference, harmonized IDs and the same order of input files. This command cannot check the underlying sites.
 
 Make a tab-separated `reports.tsv`. Paths may be absolute or relative to this list. Reports may be plain text, gzip or BGZF. The following example uses the artificial controls from the verification steps below.

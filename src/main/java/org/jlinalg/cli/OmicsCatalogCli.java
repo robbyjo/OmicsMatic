@@ -232,10 +232,14 @@ final class OmicsCatalogCli {
                     + "automation. Use sb-task rheo-validate with local exports, sb-task rheo-check for package review, rheo-status and rheo-state to inspect "
                     + "one run. The client was tested over local HTTPS only. See sevenbridges-rheo.md. "
                     + "For separate study QC use seven-bridges-qc --input metrics.tsv --out NEW.";
+            case "bcftools" -> "For R047 use bcftools-study --method stats --version 1.9 --inputs pairs.tsv "
+                    + "--reference ref.fa --out NEW. Match HTSlib 1.9 and inspect shared counts and warnings. "
+                    + "Skip if unavailable. See docs/literature/bcftools-concordance.md and docs/bcftools-studies.md.";
             case "seven-bridges" ->
                     "Skip hosted execution. Platform and RHEO deployments remain unverified. "
                     + "Use seven-bridges-qc --input metrics.tsv --out NEW for the local R047 main-phase QC rules only. "
-                    + "Supply fractions. See docs/literature/catalog-20261220/README.md.";
+                    + "Supply fractions. See docs/literature/catalog-20261220/README.md. "
+                    + "For paired local calls see docs/literature/bcftools-concordance.md.";
             case "rtg-tools" -> "Use rtg-eval --rtg-jar RTG.jar --reference ref.fa --baseline truth.vcf.gz "
                     + "--calls query.vcf.gz --regions confidence.bed --out NEW. P247 used vcfeval 3.12.1. "
                     + "For vcfmerge use rtg-merge --rtg-jar RTG.jar --first A.vcf.gz --second B.vcf.gz --out NEW. "

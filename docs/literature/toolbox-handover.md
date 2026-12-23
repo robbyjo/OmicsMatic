@@ -6,6 +6,8 @@
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
 
+[Compare paired genotypes](bcftools-concordance.md) with BCFtools and HTSlib 1.9. Review shared records, the sample roster and SNP and indel discordance. Keep verbose reports private.
+
 [Sort and index lifted array VCFs](array-sort.md) with Java. Use the mapped directory, inspect the target contigs per file and review the original assembly warnings before checking concordance.
 
 [Compare HDAC3 protein measurements](ibaq-sensitivity.md) with pooled and Welch tests. Check which decisions depend on missing-value imputation. The licensed MaxQuant search remains skipped.

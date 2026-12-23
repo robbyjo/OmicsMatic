@@ -1,0 +1,133 @@
+{
+  "paper_id": "R047",
+  "doi": "10.1038/s41586-025-09272-9",
+  "source_location": "Supplementary Note 3 paragraphs 2266 and 2292, Table S2 page 7",
+  "sources": {
+    "R047.docx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+      "sha256": "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13"
+    },
+    "SevenBridges.pdf": {
+      "url": "https://raw.githubusercontent.com/UKBseq500k-methods/sb-ukb-tables/f1a94561243e550e862b991a7500335074245679/Seven_Bridges_UKB_data_processing_supplementary_tables.pdf",
+      "sha256": "45c59404a9dfc8a020971d75b0e8596d5ecd7ef336741bdddfd7f273c763aa71"
+    },
+    "stats.a.vcf": {
+      "url": "https://raw.githubusercontent.com/samtools/bcftools/1.9/test/stats.a.vcf",
+      "sha256": "ddb75191e841f6c8f4a95be39b1ff229649771f51d6c62b1bfe580ac7b99c0a8"
+    },
+    "stats.b.vcf": {
+      "url": "https://raw.githubusercontent.com/samtools/bcftools/1.9/test/stats.b.vcf",
+      "sha256": "f865b9ccf08ed7e673afd4697df4b4ca4fabcda50053559b7e19ba3b127d8e5d"
+    },
+    "stats.chk": {
+      "url": "https://raw.githubusercontent.com/samtools/bcftools/1.9/test/stats.chk",
+      "sha256": "1937077eb92cc73415746724a8593efd6899e8418de3049da64fc59d6d95189d"
+    },
+    "stats.B.chk": {
+      "url": "https://raw.githubusercontent.com/samtools/bcftools/1.9/test/stats.B.chk",
+      "sha256": "655e3a3acb555efa1d1adda62d68d5242d17d59b2f85ea1b8eed5b2dce58df0b"
+    }
+  },
+  "tool": "bcftools",
+  "edition": "20261223",
+  "method": "stats",
+  "operation": "Paired comparisons with SNP collapse, filters .,PASS, named or matched samples, verbose output and a FASTA reference. Group by target contig and optionally restrict positions using BED.",
+  "scope": "Public test VCFs and artificial calls. No private participant comparisons, original marker subset, hosted execution or comparison with the internal parser.",
+  "verifier_sha256": "9bd7b39ad2d3171a63372150e7c2b80d483b0117eeed0aa937d6323a572274ef",
+  "reference_verifier_sha256": "1ac2d2a404cd23ef320027660eff40b4251645268243a5bce9359ec3515ba9a2",
+  "version_source": "https://github.com/samtools/bcftools/blob/1.9/vcfstats.c",
+  "validation": {
+    "bcftools": "1.9",
+    "htslib": "1.9",
+    "public": {
+      "stats.a.vcf": "ddb75191e841f6c8f4a95be39b1ff229649771f51d6c62b1bfe580ac7b99c0a8",
+      "stats.b.vcf": "f865b9ccf08ed7e673afd4697df4b4ca4fabcda50053559b7e19ba3b127d8e5d",
+      "stats.chk": "1937077eb92cc73415746724a8593efd6899e8418de3049da64fc59d6d95189d",
+      "stats.B.chk": "655e3a3acb555efa1d1adda62d68d5242d17d59b2f85ea1b8eed5b2dce58df0b"
+    },
+    "counts": {
+      "all": {
+        "sample_classes": 6,
+        "chromosome_classes": 6,
+        "cells": 300
+      },
+      "B": {
+        "sample_classes": 2,
+        "chromosome_classes": 2,
+        "cells": 100
+      },
+      "native": {
+        "sample_classes": 6,
+        "chromosome_classes": 6,
+        "cells": 300
+      },
+      "split": {
+        "sample_classes": 8,
+        "chromosome_classes": 24,
+        "cells": 800
+      },
+      "subset": {
+        "sample_classes": 8,
+        "chromosome_classes": 24,
+        "cells": 800
+      },
+      "single": {
+        "sample_classes": 2,
+        "chromosome_classes": 2,
+        "cells": 100
+      }
+    },
+    "negative": {
+      "missing": 3,
+      "mismatch": 2,
+      "same": 2,
+      "absent": 2,
+      "duplicate": 2,
+      "wrong-sites": 2,
+      "no-index": 3,
+      "bad-index": 2
+    },
+    "shared": {
+      "all": [
+        4
+      ],
+      "B": [
+        4
+      ],
+      "native": [
+        4
+      ],
+      "split": [
+        53,
+        101,
+        5003
+      ],
+      "subset": [
+        4,
+        4,
+        4
+      ],
+      "single": [
+        101
+      ],
+      "empty": [
+        0
+      ]
+    },
+    "participant_data": false,
+    "hosted_execution": false,
+    "array_pairs": {
+      "a": "99bcc0c00d081f441fbdf8356649d27617858684e3368827744207f8b27c90a0",
+      "a.tbi": "57044aa60e9d511de2139a837daa97a88769a3e2c4421e6c2138838e70bb19fc",
+      "b": "92ed1c2abe6eeee82cdc96e07b24131a1414c5919c53347c8d203a270fcd70a6",
+      "b.tbi": "693e4a1858567978ff0e1ca652ea902951824cbb13d7a7e960f806e6ca8d50b0"
+    },
+    "decisions": {
+      "edge": "FAIL",
+      "below": "PASS",
+      "zero": "MISSING",
+      "grid": "FAIL",
+      "topup": "NOT_REACHED"
+    }
+  }
+}

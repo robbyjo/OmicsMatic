@@ -10,6 +10,7 @@ final class BcfStudyCli {
     private BcfStudyCli() {}
     private static final Set<String> COMMON=Set.of("method","version","executable","timeout","out");
     private static final Map<String,Set<String>> METHODS=Map.of(
+        "stats",Set.of("inputs","reference","targets","metrics"),
         "merge",Set.of("inputs","sites"),
         "filter",Set.of("input","biallelic","snps-only","min-r2","r2-tag","regions","id-format"),
         "normalize",Set.of("input","reference"),
@@ -19,6 +20,11 @@ final class BcfStudyCli {
     private static final Set<String> EDITIONS=Set.of("1.9","1.10","1.11","1.12","1.14","1.15.1","1.16","1.20","1.21");
     private static final String HELP="""
         bcftools-study --method METHOD --version EDITION --out NEW [--executable PATH]
+          stats --version 1.9 --inputs pairs.tsv --reference FASTA [--targets sites.bed] [--metrics metrics.tsv]
+            R047 local genotype comparison. Pairs header: chromosome, first, second, sample (tabs).
+            Use indexed VCF.gz or BCF and an uncompressed FASTA with .fai. Use one matched ID
+            or - for identical sample sets. Optional plain BED selects record positions.
+            See docs/literature/bcftools-concordance.md. Keep verbose reports private.
           merge --inputs paths.txt [--sites union|exact-shared]
           filter --input VCF [--biallelic true] [--snps-only true] [--r2-tag R2 --min-r2 0.8]
                             [--regions BED] [--id-format FORMAT]
@@ -36,11 +42,20 @@ final class BcfStudyCli {
     static int run(String[] args,PrintStream out,PrintStream err) {
         if (Arrays.asList(args).contains("--help")) {out.print(HELP);return 0;}
         try {
+            // This command already avoids a general run log. Accept the standalone
+            // switch without enabling logging for sample names, file paths or options.
+            var standalone = new ArrayList<>(Arrays.asList(args));
+            int flag = standalone.indexOf("--no-log");
+            if (flag>=0 && flag%2==0) {
+                standalone.remove(flag);
+                args = standalone.toArray(String[]::new);
+            }
             var allowed=new HashSet<>(COMMON);METHODS.values().forEach(allowed::addAll);
             var o=options(args,allowed);String method=required(o,"method"),version=o.getOrDefault("version","1.21");
             if (!METHODS.containsKey(method) || !EDITIONS.contains(version)) throw new IOException("Unknown method or edition. See bcftools-study --help");
             var valid=new HashSet<>(COMMON);valid.addAll(METHODS.get(method));
             if (!valid.containsAll(o.keySet())) throw new IOException("An option does not apply to "+method);
+            if ("stats".equals(method)) return BcfConcordance.run(o,out,err);
             int[] code={0};
             externalTransaction(o,"bcftools-"+method,(dir,manifest)->{
                 boolean unavailable=false;

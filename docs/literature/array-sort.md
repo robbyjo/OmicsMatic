@@ -2,7 +2,7 @@
 
 Use `ukb-array-index --sort vcftools` after the [PLINK export](plink-vcf.md) and [CrossMap conversion](array-liftover.md). This native Java command sorts each file, writes BGZF and builds a TBI index. It needs no VCFtools, bgzip or tabix installation.
 
-**Check the assembly before comparing genotypes.** Supply the **mapped** VCFs. Keep rejected rows separate. A coordinate sort leaves genotypes, alleles, sample labels and source contig declarations untouched. Review the lift's `records.tsv` and `mitochondrial.tsv` and reconcile the contig dictionary with the target assembly. See [non-reference discordance](sevenbridges-nrd.md) for the later report step.
+**Check the assembly before comparing genotypes.** Supply the **mapped** VCFs. Keep rejected rows separate. A coordinate sort leaves genotypes, alleles, sample labels and source contig declarations untouched. Review the lift's `records.tsv` and `mitochondrial.tsv` and reconcile the contig dictionary with the target assembly. Use [BCFtools 1.9](bcftools-concordance.md) to compare reviewed calls on each target contig. See [non-reference discordance](sevenbridges-nrd.md) for the later report step.
 
 ## Run the command
 

@@ -20,13 +20,13 @@ final class SevenBridgesNrd {
                 out,err,(dir,meta,warnings)->combine(opts,dir,meta,warnings));
     }
 
-    private static void verify(Pin pin) throws IOException {
+    static void verify(Pin pin) throws IOException {
         pin.check();
         if (!pin.sha256().equals(FollowupSupport.hash(pin.path()))) throw new IOException("File content changed during analysis");
         pin.check();
     }
 
-    private static void combine(Map<String,String> opts, Path dir, Map<String,Object> meta,
+    static void combine(Map<String,String> opts, Path dir, Map<String,Object> meta,
                                 List<String> warnings) throws IOException {
         if (opts.getOrDefault("input","").isBlank())
             throw new VariantScoreAnalysis.Unavailable("Supply --input reports.tsv");
