@@ -453,6 +453,9 @@ final class OmicsCatalogCli {
                     + "Prepare signed ancestry-weighted LD with susie-tools meta-ld for P200. See docs/literature/meta-ld.md. "
                     + "For P127 use susie-tools condition-list "
                     + "with effect-specific posterior probabilities. See docs/literature/remeta/README.md.";
+            case "review-r-stats" -> "Use r-stats --help for supported original workflows. "
+                    + "For exact aggregate count tests use study-stats binomial. See binomial-enrichment.md "
+                    + "for direction concordance and the P144 correction discrepancy.";
             case "twosamplemr" -> "Use twosamplemr-tools --help for qualified original workflows. "
                     + "For R053 use study-stats mr-replication on prepared instruments or the workbook. "
                     + "Check the stage-specific allele choices in mr-replication.md.";
@@ -557,6 +560,7 @@ final class OmicsCatalogCli {
             case "smtpred" -> "Use smtpred ldsc or extract for R048 parameters, then smtpred scores for individual predictions. "
                     + "Confirm h2 grouping, pair estimates, target order and sample IDs in docs/literature/smtpred.md.";
             case "maxquant" -> "Skip the licensed search. MaxQuant integration remains pending. "
+                    + "For separate P144 binomial comparisons of published counts see binomial-enrichment.md. "
                     + "For existing proteinGroups.txt use protein-groups fdr to inspect score thresholds and reported ratios within ties. Check for omitted groups before using selected.tsv. "
                     + "Use protein-groups audit --format p014 for published Table 15 measurements or --format tsv for matching exports. Preserve zero intensities and check reported totals. "
                     + "For P230 use reporter-quant ibaq-counts with the matching FASTA or supply observable_peptides to reporter-quant ibaq. Check the enzyme and length settings. "

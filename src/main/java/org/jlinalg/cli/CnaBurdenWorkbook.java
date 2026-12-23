@@ -16,7 +16,7 @@ import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
-/** Bounded, value-only import of R006 supplement tables and selected columns of P042 ST12. */
+/** Bounded, value-only import of R006, P042 and P144 supplement tables. */
 final class CnaBurdenWorkbook {
     private CnaBurdenWorkbook() {}
     private static final String REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
@@ -110,6 +110,32 @@ final class CnaBurdenWorkbook {
             }
             if (records.size() != 1364) throw new IOException("Expected 1364 observations in P042 ST12");
             return records;
+        });
+    }
+
+    // Only the two count tables of the digest-checked P144 workbook. In Table 2
+    // data records begin with an extra index, absent from the header.
+    static List<List<String>> binomial(Path path, int table) throws IOException {
+        if (table != 2 && table != 4) throw new IOException("Choose P144 Table 2 or 4");
+        String name = "Supplementary Table " + table;
+        return sheet(path, name, (data, strings) -> {
+            var fields = new ArrayList<List<String>>();
+            String columns = table == 2 ? "ABCJKMNO" : "ABDEFG";
+            for (var row : children(data,"row")) {
+                int n = Integer.parseInt(row.getAttribute("r"));
+                if (n <= 2) continue;
+                var values = new ArrayList<String>();
+                if (n != fields.size() + 3) throw new IOException("Unexpected P144 row order");
+                for (var cell : children(row,"c")) {
+                    String ref = cell.getAttribute("r");
+                    if (values.size() < columns.length() && ref.equals(columns.charAt(values.size()) + Integer.toString(n)))
+                        values.add(value(cell, strings));
+                }
+                if (values.size() != columns.length()) throw new IOException("Missing P144 fields in " + name);
+                fields.add(values);
+            }
+            if (fields.size() != (table == 2 ? 138 : 26)) throw new IOException("Unexpected size of " + name);
+            return fields;
         });
     }
 

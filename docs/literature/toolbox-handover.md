@@ -8,6 +8,8 @@
 
 [Check LIANA+ signal noise](causal-fit.md) in R046. Rerun older fits to verify every seed. Supply your own eligible Gurobi license or explicitly choose the independent SciPy analysis.
 
+[Test enrichment and effect direction](binomial-enrichment.md) with exact binomial probabilities. Review the P144 correction mismatch and the P126 concordance denominator.
+
 [Trace two-stage MR and colocalization](mr-replication.md) for R053. Check how broad replication groups map to fine cell types and review the published count discrepancy.
 
 [Compare germline genotype counts and ranked signature groups](genotype-comparison.md) for P042. Report carrier and allele frequencies separately.

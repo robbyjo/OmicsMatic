@@ -2,6 +2,8 @@
 
 Use `r-stats` to fit a model to a prepared table, test an association, or combine and adjust results. Commands ending in `-original` call the selected R installation. The remaining commands run in Java. The December 15 catalog has 63 R stats observations across 40 papers. Some sources list several packages without identifying the function used. [Search the catalog by tool ID `review-r-stats`](literature/catalog-20261215/tool-uses.tsv)
 
+[Run exact binomial tests in Java](literature/binomial-enrichment.md) for aggregate counts. Check one-sided and two-sided GWAS comparisons, published values and declared testing families.
+
 ## Run a first analysis
 
 Save the following tab-separated text as `tests.tsv`. The three hypotheses belong to one correction family.

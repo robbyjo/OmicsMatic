@@ -91,6 +91,11 @@ final class StudyStatsCli {
               compare --outcome COL --add COL[,COL...] [--adjust COL[,COL...]] [--family gaussian|binomial]
                 Fit nested models on the same observations. Gaussian partial R-squared and likelihood ratio,
                 or logistic likelihood ratio with AUC and standard errors. Enter numeric predictors, no intercept.
+              binomial --source table|p144
+                Test counts using greater, less, two.sided or strict.greater. Supply a TSV with
+                family, id, successes, trials, probability, alternative, tests and rule, or the
+                original P144 Supplementary Tables 1-5 workbook. See binomial-enrichment.md for
+                the rules and audit limits. Review WARNINGS.md before interpreting adjusted P.
               mr-replication --source r053|tables
                 R053 reads the original AJHG workbook, Tables S1 to S9. For prepared data use
                 --source tables --input instruments.tsv --map cells.tsv [--signals signals.tsv].
@@ -159,6 +164,7 @@ final class StudyStatsCli {
                 case "ptdt-summary" -> "mean se n";
                 case "auc-se" -> "auc positive negative";
                 case "compare" -> "outcome add adjust family";
+                case "binomial" -> "source";
                 case "mr-replication" -> "source map signals";
                 case "genotype-compare" -> "source index scores bin-size top-wt top-carriers";
                 case "fisher-table" -> "max-work";
@@ -170,7 +176,8 @@ final class StudyStatsCli {
             return VariantScoreAnalysis.execute("study-stats",op,opts,out,err,(dir,manifest,warnings) -> {
                 var pin = input(opts,"input");
                 manifest.put("input_sha256",pin.sha256());
-                if (op.equals("mr-replication")) StudyMrReplication.run(pin,dir,opts,manifest,warnings);
+                if (op.equals("binomial")) StudyBinomial.run(pin,dir,opts,manifest,warnings);
+                else if (op.equals("mr-replication")) StudyMrReplication.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("genotype-compare")) GenotypeComparison.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("fisher-table")) StudyFisherTables.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
