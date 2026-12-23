@@ -1,0 +1,169 @@
+{
+  "scope": "Covariate-only linear models, residual ranking and additive forward conditioning. Simulated fits and independent consistency checks of two published summary sheets. No participant-level replication.",
+  "upstream": "https://www.cog-genomics.org/plink/1.9/assoc",
+  "runtime": "PLINK v1.9.0 64-bit (27 Sep 2026)",
+  "executable_sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+  "verifier_sha256": "4589eaf302202459694cfda75db34efa632d5ebc061a64721f830311835174ad",
+  "rscript_version": "Rscript (R) version 4.6.1 (2026-06-24)",
+  "rscript_sha256": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+  "independent_reference_sha256": "7dfb1da6416d680612e0436131b59bcade61b14110adc0f39790cfa54f947a79",
+  "scale_verifier_sha256": "b71a5b45c2eb3f3e17562a4a011b1a36b0eb91ebad38117c500513b68d6b7b40",
+  "simulation_helper_sha256": "ac17d925c432e1637fad265530745d7bd33598aa68a5a7d3c2593abae1d56331",
+  "tolerance": {
+    "plink_rounded_relative": 0.00051,
+    "rank_absolute": 1e-11,
+    "scale_absolute": 1e-08
+  },
+  "studies": [
+    {
+      "paper_id": "P097",
+      "doi": "10.1038/s41588-025-02413-w",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695657.1/PMC12695657.1.xml",
+      "sha256": "12a61d748afa7a2a4f2d5e5491e64d9710f68655ea775f0240b68ff8669a8419"
+    },
+    {
+      "paper_id": "R034",
+      "doi": "10.1038/s41586-024-07148-y",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10990933.1/PMC10990933.1.xml",
+      "sha256": "2b84aaa2489c1134fc8cefd830df1cc4dd3922e137ca759ae642d17bcdbe3489"
+    },
+    {
+      "paper_id": "P136",
+      "doi": "10.1038/s41588-024-01913-5",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525193.1/PMC11525193.1.xml",
+      "sha256": "7daf4391c4f89b38930128e04a2198eb1a3d2558b7b470cf7fb27423da254c3f"
+    }
+  ],
+  "notes": [
+    "P097 motivates log scaling, age, sex and ten PC predictors and two significance cutoffs. The rank convention and simulated genotype effects are validation choices. R034 and P136 supply additional uses of residual ranking.",
+    "ST3 was checked for significance and counts by signal number. ST4 used N minus 13 degrees of freedom and intervals for four printed significant digits in the t statistic and P value.",
+    "The scale check uses independently simulated quantitative traits. One additional protein matrix is shared between the two small plotting-position checks."
+  ],
+  "synthetic_scale": {
+    "samples": "1260",
+    "traits": "1980",
+    "estimates": "23760",
+    "scores": "2320426",
+    "excluded": "174374",
+    "beta": "2.88657986402541e-15",
+    "se": "2.84494650060196e-16",
+    "t": "3.83693077310454e-13",
+    "p": "6.78346268045971e-14",
+    "rank_score": "1.11022302462516e-16"
+  },
+  "results": {
+    "study": {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695657.1/41588_2025_2413_MOESM10_ESM.xlsx",
+      "sha256": "7214c9fb3b735de3962b65cafa27668ada0461ed1475c2856f3b58ab939775c8",
+      "ST3_counts": {
+        "1": 364,
+        "2": 52,
+        "3": 19,
+        "4": 3
+      },
+      "ST4_rows": 23760,
+      "ST4_proteins": 1980,
+      "ST4_terms": 12,
+      "ST4_intervals_agree": 23760
+    },
+    "samples": 500,
+    "variants": 102,
+    "fixtures": {
+      "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+      "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+      "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+      "phenotype.txt": "11cefda9d6dcaf5e4501a484e9943666b06f8d659853537ba1b55a6bc5e28028",
+      "phenotype_bin.txt": "1f5878159e0d83290c01ed6d1da7f32dd244585111f1794e75d36ec41cdc3415"
+    },
+    "ranked": 1486,
+    "terms": 38,
+    "tests": 497,
+    "cases": [
+      {
+        "label": "scan",
+        "round": 1,
+        "conditions": [
+          "inf_100",
+          "inf_65"
+        ],
+        "eligible": 481,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_125",
+        "action": "SCAN"
+      },
+      {
+        "label": "forward",
+        "round": 1,
+        "conditions": [],
+        "eligible": 495,
+        "tested": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_65",
+        "action": "ADD"
+      },
+      {
+        "label": "forward",
+        "round": 2,
+        "conditions": [
+          "inf_65"
+        ],
+        "eligible": 488,
+        "tested": 100,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_100",
+        "action": "ADD"
+      },
+      {
+        "label": "forward",
+        "round": 3,
+        "conditions": [
+          "inf_65",
+          "inf_100"
+        ],
+        "eligible": 481,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_125",
+        "action": "ADD"
+      },
+      {
+        "label": "forward",
+        "round": 4,
+        "conditions": [
+          "inf_65",
+          "inf_100",
+          "inf_125"
+        ],
+        "eligible": 475,
+        "tested": 98,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "null_10",
+        "action": "STOP_THRESHOLD"
+      }
+    ],
+    "exit_checks": [
+      3,
+      2,
+      2,
+      2
+    ],
+    "examples": [
+      "java -jar omicsmatic.jar plink-tools --task quantitative --engine native --missing exclude --covariates age,sex,pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10 --model no-snp --cohort multi.tsv --transform log --out joint",
+      "java -jar omicsmatic.jar plink-tools --task quantitative --engine native --missing exclude --covariates age,sex,pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10 --model prepare --cohort multi.tsv --transform log-residual-int --rank-method midpoint --out ranked",
+      "java -jar omicsmatic.jar plink-tools --task quantitative --engine native --missing exclude --covariates age,sex,pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10 --model no-snp --cohort single.tsv --transform log --bfile test --genome-build GRCh37 --condition-list fixed.txt --out fixed",
+      "java -jar omicsmatic.jar plink-tools --task quantitative --engine native --missing exclude --covariates age,sex,pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10 --model scan --cohort single.tsv --transform log --bfile test --genome-build GRCh37 --condition-list fixed.txt --out scan",
+      "java -jar omicsmatic.jar plink-tools --task quantitative --engine native --missing exclude --covariates age,sex,pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10 --model stepwise --cohort single.tsv --transform log-residual-int --rank-method blom --bfile test --genome-build GRCh37 --initial-p 5e-8 --conditional-p 1e-6 --max-steps 6 --out forward"
+    ]
+  }
+}

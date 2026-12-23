@@ -18,6 +18,8 @@
 
 [Select gene–environment interactions](logistf/SELECTION.md) for binary or quantitative outcomes and inspect all 100 published R040 discovery sets.
 
+[Fit quantitative protein or metabolite associations](plink-quantitative.md). For P097, check age and sex effects, prepare phenotypes before screening variants and inspect each conditioning round. Use explicit plotting positions for residual ranks.
+
 [Run additive PLINK models in Java](plink-strata.md). For P224, compare the base and BMI-adjusted panels in each sex stratum. Check the BIM A1 allele, missing genotypes and the actual fit used for each binary test.
 
 [Test binary gene burdens with Firth correction](regenie-bt-burden.md). Review the P090 site and mask thresholds, the P154 correction setting and the R044 recessive example. Check the number of cases, controls and failed tests before using adjusted results.

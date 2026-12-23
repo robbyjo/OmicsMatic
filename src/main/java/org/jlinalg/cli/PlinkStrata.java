@@ -152,7 +152,7 @@ final class PlinkStrata {
         return result;
     }
 
-    private static double number(String text, String missing) throws IOException {
+    static double number(String text, String missing) throws IOException {
         if (!text.equals("NA")) return PlinkGlmInputs.numeric(text);
         if (missing.equals("error")) throw new IOException("Resolve missing values or choose --missing exclude");
         return Double.NaN;
@@ -228,7 +228,7 @@ final class PlinkStrata {
 
     record Estimate(String method, double beta, double se, double lp) {}
 
-    private static Estimate fit(Panel panel, int base, double[] dosage, int n, String model) throws IOException {
+    static Estimate fit(Panel panel, int base, double[] dosage, int n, String model) throws IOException {
         double[] y = new double[n], g = new double[n];
         double[][] cov = new double[panel.terms][n];
         int i = 0;
@@ -331,7 +331,7 @@ final class PlinkStrata {
         RegenieQt.project(v, q);
     }
 
-    private static Estimate estimate(String fit, double beta, double se, int df) throws IOException {
+    static Estimate estimate(String fit, double beta, double se, int df) throws IOException {
         double z = Math.abs(beta/se);
         if (!(se > 0) || !Double.isFinite(se) || !Double.isFinite(z)) throw new IOException("UNSTABLE_FIT");
         double tail = df == 0 ? Normal.cumulative(z, 0, 1, false, true) : T.cumulative(z, df, false, true);
